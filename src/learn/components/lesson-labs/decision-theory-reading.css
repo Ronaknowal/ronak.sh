@@ -1,0 +1,100 @@
+/* Decision Theory drawings and labs in the reading flow: no frames, banners or headings.
+   Colour roles follow docs/teaching/math-foundations-reading-flow/visual-vocabulary.md:
+   amber = selected action/result (an outline or envelope that keeps identity fill),
+   pale neutral = fixed reference, cyan dashed = comparison quantity;
+   action identities: release lavender circle, quarantine rose square, fallback coral triangle. */
+.decision-lesson {
+  --dt-amber: #edc267;
+  --dt-ref: #ded5bf;
+  --dt-cmp: #97bfca;
+  --dt-release: #baa4e8;
+  --dt-quarantine: #dc99ad;
+  --dt-fallback: #e79584;
+  --dt-text: #d9d3c6;
+  --dt-muted: #a8a294;
+  --dt-grid: #4a4740;
+  --dt-cell: #2a2824;
+}
+
+.decision-lesson .dt-figure { margin: 1.75rem 0; }
+.decision-lesson .dt-panels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: flex-start;
+}
+.decision-lesson .dt-svg {
+  display: block;
+  width: min(100%, 26rem);
+  height: auto;
+  overflow: visible;
+}
+.decision-lesson .dt-svg--wide { width: min(100%, 40rem); }
+.decision-lesson .dt-svg--small { width: min(100%, 13.5rem); }
+.decision-lesson .dt-caption {
+  margin: 0.6rem 0 0;
+  color: var(--dt-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  max-width: 44rem;
+}
+
+.decision-lesson .dt-svg text { font-size: 13px; fill: var(--dt-text); font-family: inherit; paint-order: stroke; stroke: #0b0b0b; stroke-width: 3px; stroke-linejoin: round; }
+.decision-lesson .dt-svg .dt-small { font-size: 11.5px; fill: var(--dt-muted); }
+.decision-lesson .dt-svg .dt-strong { font-weight: 650; }
+.decision-lesson .dt-axes line { stroke: var(--dt-grid); stroke-width: 1; }
+.decision-lesson .dt-axes text { fill: var(--dt-muted); font-size: 11.5px; }
+.decision-lesson .dt-axis-name { font-style: italic; }
+
+.decision-lesson .dt-line { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.decision-lesson .dt-thick { stroke-width: 4; }
+.decision-lesson .dt-release { stroke: var(--dt-release); }
+.decision-lesson .dt-quarantine { stroke: var(--dt-quarantine); }
+.decision-lesson .dt-fallback { stroke: var(--dt-fallback); }
+.decision-lesson .dt-result { stroke: var(--dt-amber); }
+.decision-lesson .dt-ref { stroke: var(--dt-ref); }
+.decision-lesson .dt-row-one { stroke: var(--dt-text); }
+.decision-lesson .dt-row-two { stroke: var(--dt-muted); stroke-dasharray: 2 4; }
+.decision-lesson .dt-axes-tick { stroke: var(--dt-grid); stroke-width: 1; }
+.decision-lesson .dt-cmp { stroke: var(--dt-cmp); stroke-dasharray: 6 4; }
+.decision-lesson .dt-guide { stroke: var(--dt-muted); stroke-width: 1; stroke-dasharray: 2 4; fill: none; }
+.decision-lesson .dt-envelope { stroke: var(--dt-amber); stroke-width: 6; opacity: 0.35; fill: none; stroke-linecap: round; }
+
+.decision-lesson .dt-fill-release { fill: var(--dt-release); }
+.decision-lesson .dt-fill-quarantine { fill: var(--dt-quarantine); }
+.decision-lesson .dt-fill-fallback { fill: var(--dt-fallback); }
+.decision-lesson .dt-fill-ref { fill: var(--dt-ref); }
+.decision-lesson .dt-fill-muted { fill: var(--dt-muted); }
+.decision-lesson .dt-fill-amber { fill: var(--dt-amber); }
+.decision-lesson .dt-fill-cmp { fill: var(--dt-cmp); }
+.decision-lesson .dt-cell { fill: var(--dt-cell); stroke: var(--dt-grid); stroke-width: 1; }
+.decision-lesson .dt-hatch { fill: url(#dt-hatch); }
+.decision-lesson .dt-selected { fill: none; stroke: var(--dt-amber); stroke-width: 3; }
+.decision-lesson .dt-outline { fill: none; stroke: var(--dt-text); stroke-width: 1.2; }
+.decision-lesson .dt-node { fill: var(--dt-cell); stroke: var(--dt-text); stroke-width: 1.4; }
+.decision-lesson .dt-edge { stroke: var(--dt-muted); stroke-width: 1.4; fill: none; }
+.decision-lesson .dt-text-amber { fill: var(--dt-amber) !important; }
+
+.decision-lesson .dt-table-scroll { max-width: 100%; overflow-x: auto; }
+.decision-lesson .dt-reset {
+  background: transparent;
+  color: var(--dt-text);
+  border: 1px solid var(--dt-grid);
+  border-radius: 6px;
+  padding: 0.35rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+}
+.decision-lesson .dt-reset:focus-visible { outline: 2px solid var(--dt-amber); outline-offset: 2px; }
+
+/* Practice tasks keep their disclosure for hints and solutions. */
+.decision-lesson .decision-practice { margin: 1.5rem 0; }
+.decision-lesson .decision-practice details { margin: 0.5rem 0; }
+.decision-lesson .decision-practice summary { cursor: pointer; color: var(--dt-amber); }
+
+/* Narrow screens scale the drawings down; enlarge their labels so they stay near reading size. */
+@media (max-width: 560px) {
+  .decision-lesson .dt-svg text { font-size: 16px; }
+  .decision-lesson .dt-svg .dt-small,
+  .decision-lesson .dt-axes text { font-size: 14.5px; }
+}

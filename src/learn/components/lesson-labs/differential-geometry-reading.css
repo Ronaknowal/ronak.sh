@@ -1,0 +1,28 @@
+/* Differential Geometry reading-flow drawings. Lesson root: .lesson-flow.differential-geometry-reading.
+   Drawings scale with the reading column and never scroll inside their own box. */
+.differential-geometry-reading .dgr-figure {
+  margin: 1.75rem 0;
+  min-width: 0;
+}
+.differential-geometry-reading .dgr-svg {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+.differential-geometry-reading .dgr-figure--wide .dgr-svg { max-width: 40rem; }
+.differential-geometry-reading .dgr-label {
+  font-family: inherit;
+  paint-order: stroke;
+  stroke: #141414;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.differential-geometry-reading .flow-lab .dgr-figure { margin: 0 0 0.25rem; }
+.differential-geometry-reading .flow-readout { overflow-wrap: anywhere; }
+.differential-geometry-reading .lesson-table-wrap { max-width: 100%; }
+@media (max-width: 30rem) {
+  .differential-geometry-reading .dgr-svg { max-width: 100%; }
+}

@@ -1,0 +1,290 @@
+[
+ {
+  "layout": "desktop",
+  "figures": 37,
+  "ids": [
+   "DG01",
+   "DG02",
+   "L1",
+   "DG03",
+   "DG04",
+   "DG05",
+   "DG06",
+   "DG08",
+   "DG07",
+   "DG09",
+   "L2",
+   "DG10",
+   "L3",
+   "DG12",
+   "DG13",
+   "DG14",
+   "DG15",
+   "L4",
+   "DG16",
+   "DG19",
+   "DG17",
+   "L5",
+   "DG20",
+   "L6",
+   "DG21",
+   "DG22",
+   "DG23",
+   "L7",
+   "DG24",
+   "DG25",
+   "DG26",
+   "DG27",
+   "L8",
+   "DG29",
+   "DG30",
+   "DG31",
+   "DG32"
+  ],
+  "errors": [],
+  "pageOverflow": 0,
+  "issues": [],
+  "textLength": 92097,
+  "joined": [
+   "s.Ma",
+   "s.In",
+   "t.Pr",
+   "t.Po"
+  ],
+  "sweepStates": 453,
+  "interactions": [
+   {
+    "name": "Two angle charts on the circle",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Coordinate shear and physical y-cost",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Arc length and chord between two sphere points",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Exponential map and retraction for one step",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "A straight line in polar coordinates",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Parallel transport around a wedge loop",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Circles of the same geodesic radius on three surfaces",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Distance from the centre of the Poincaré disk",
+    "changed": true,
+    "restored": true
+   }
+  ]
+ },
+ {
+  "layout": "phone",
+  "figures": 37,
+  "ids": [
+   "DG01",
+   "DG02",
+   "L1",
+   "DG03",
+   "DG04",
+   "DG05",
+   "DG06",
+   "DG08",
+   "DG07",
+   "DG09",
+   "L2",
+   "DG10",
+   "L3",
+   "DG12",
+   "DG13",
+   "DG14",
+   "DG15",
+   "L4",
+   "DG16",
+   "DG19",
+   "DG17",
+   "L5",
+   "DG20",
+   "L6",
+   "DG21",
+   "DG22",
+   "DG23",
+   "L7",
+   "DG24",
+   "DG25",
+   "DG26",
+   "DG27",
+   "L8",
+   "DG29",
+   "DG30",
+   "DG31",
+   "DG32"
+  ],
+  "errors": [],
+  "pageOverflow": 0,
+  "issues": [],
+  "textLength": 92097,
+  "joined": [
+   "s.Ma",
+   "s.In",
+   "t.Pr",
+   "t.Po"
+  ],
+  "sweepStates": 453,
+  "interactions": [
+   {
+    "name": "Two angle charts on the circle",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Coordinate shear and physical y-cost",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Arc length and chord between two sphere points",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Exponential map and retraction for one step",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "A straight line in polar coordinates",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Parallel transport around a wedge loop",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Circles of the same geodesic radius on three surfaces",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Distance from the centre of the Poincaré disk",
+    "changed": true,
+    "restored": true
+   }
+  ]
+ },
+ {
+  "layout": "tablet200",
+  "figures": 37,
+  "ids": [
+   "DG01",
+   "DG02",
+   "L1",
+   "DG03",
+   "DG04",
+   "DG05",
+   "DG06",
+   "DG08",
+   "DG07",
+   "DG09",
+   "L2",
+   "DG10",
+   "L3",
+   "DG12",
+   "DG13",
+   "DG14",
+   "DG15",
+   "L4",
+   "DG16",
+   "DG19",
+   "DG17",
+   "L5",
+   "DG20",
+   "L6",
+   "DG21",
+   "DG22",
+   "DG23",
+   "L7",
+   "DG24",
+   "DG25",
+   "DG26",
+   "DG27",
+   "L8",
+   "DG29",
+   "DG30",
+   "DG31",
+   "DG32"
+  ],
+  "errors": [],
+  "pageOverflow": 0,
+  "issues": [],
+  "textLength": 92097,
+  "joined": [
+   "s.Ma",
+   "s.In",
+   "t.Pr",
+   "t.Po"
+  ],
+  "sweepStates": 453,
+  "interactions": [
+   {
+    "name": "Two angle charts on the circle",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Coordinate shear and physical y-cost",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Arc length and chord between two sphere points",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Exponential map and retraction for one step",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "A straight line in polar coordinates",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Parallel transport around a wedge loop",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Circles of the same geodesic radius on three surfaces",
+    "changed": true,
+    "restored": true
+   },
+   {
+    "name": "Distance from the centre of the Poincaré disk",
+    "changed": true,
+    "restored": true
+   }
+  ]
+ }
+]

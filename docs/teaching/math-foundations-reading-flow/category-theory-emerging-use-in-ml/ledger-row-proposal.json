@@ -1,0 +1,81 @@
+{
+  "topic": "category-theory-emerging-use-in-ml",
+  "row": {
+    "revision": 2,
+    "deliveryMode": "full",
+    "record": "docs/teaching/math-foundations-reading-flow/category-theory-emerging-use-in-ml/reading-flow-revision.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-10-18T00:28:17.068972+00:00",
+      "manuscript": "src/learn/components/lesson-labs/CategoryTheoryReadingLesson.jsx",
+      "visualSpecifications": "docs/teaching/math-foundations-reading-flow/category-theory-emerging-use-in-ml/design-r2.md",
+      "files": {
+        "src/learn/components/lesson-labs/CategoryTheoryReadingLesson.jsx": "3376f980339d236452e90671ec3794a0bf6797dd534cffd5ea0ec8e3652691a8",
+        "src/learn/components/lesson-labs/CategoryTheoryReadingLater.jsx": "e520aaf8a1bf2c5f68f765758c8d35a1d4d36501e23da2bdfc37a9fdefe37063",
+        "src/learn/components/lesson-labs/CategoryTheoryReadingParts.jsx": "ebdc9883e085eddddeb88fb4c4da51bcfb48315a2e3616d7968126aa8b040329",
+        "src/learn/components/lesson-labs/CategoryTheoryDrawings.jsx": "9e8721e62e432db27b8f4aedd256ec43fac624be77b2341c6f893e0fc9beb6bd",
+        "src/learn/components/lesson-labs/CategoryTheoryDrawingKit.jsx": "ccafe7b7fa5f819bfea44fcd0d151db5aa8d5e24e9c4cf3b8e12f56b209218d6",
+        "src/learn/components/lesson-labs/CategoryTheoryLabs.jsx": "aeec7478894ec5729a96e836caec9e9e4caf585e0f07b8b1cf1a56e5654f3506",
+        "src/learn/components/lesson-labs/category-theory-labs.css": "2584c792d4d0ad07e2a91b285811102bf6775703826ce7cd7b211fba39cd2c38",
+        "src/learn/data/category-theory-models.js": "2736fb6247f94bb885ac0f8c2db592422c1965ae1cf2455b9a1ea89f6353ceb2",
+        "src/learn/data/topics/category-theory-emerging-use-in-ml.jsx": "90604f79bc3f07142c301be89f1eb7f1b7a01aefc0b84c652d3c06a3fbd0c2c1",
+        "public/learn-assets/category-theory/adjunction.py": "d510a79a98c107a12dffee607b9f46f8311ffcdfcd631243dd879c82668a23a3",
+        "public/learn-assets/category-theory/adjunction.py.stdout.txt": "ecfa384d173c3313a3e1bbffe3db6ff5b1678a1a724c2a864f5afeb06182f323",
+        "public/learn-assets/category-theory/capstone.py": "1713b119f9d236cd60001ab99aa98f1cbf55e2abd85c6b944bf17c02e0f1f7c7",
+        "public/learn-assets/category-theory/capstone.py.stdout.txt": "b0d86177fc95f0807fb21660565340eef94f359fa86e87dfabcf52c29c4a9b5c",
+        "public/learn-assets/category-theory/composition.py": "263d76fd1d2a69293531a68cf94ef77541018875f191a973b3ba9498e3e94c48",
+        "public/learn-assets/category-theory/composition.py.stdout.txt": "55f8620fa002df7bfcd24f7e169fb0e0e00dc3efc086260eba16a41802e9c82d",
+        "public/learn-assets/category-theory/discopy_schema.py": "5975e10636177eea1af3e9739c30c610c8badd3b6b29eae42dfe2279acd7cbca",
+        "public/learn-assets/category-theory/discopy_schema.py.stdout.txt": "50916bd030738bf8ea88d60c21a215661396f36574ec898047f09f05b1dd1ae3",
+        "public/learn-assets/category-theory/equivariance.py": "6b72d650d2dc672d50bc5221685fad7a40a1e715c8275ae68571976f789fb451",
+        "public/learn-assets/category-theory/equivariance.py.stdout.txt": "767047fb3e9e6c686411d53256ac41abdc447f90627b805b5462f9ca40e7c0ff",
+        "public/learn-assets/category-theory/homology.py": "484327a3794e8162c283ff10c60e4d279c5e374e9c2275d65dc25775b0648745",
+        "public/learn-assets/category-theory/homology.py.stdout.txt": "07a5089449c2be3f2b07507b3c6edc429a0e2361d96f55e87e4f5af4642d94b5",
+        "public/learn-assets/category-theory/lens.py": "2ea5c524e0035ed178db69680cbdca55dff75b4817f75533c2f382ef6c2be04d",
+        "public/learn-assets/category-theory/lens.py.stdout.txt": "52ebf2791c9ba0889f21b8e27e078a9d044758c75ae0c41938fe3215114c276b",
+        "public/learn-assets/category-theory/naturality.py": "d3ce73f5bbee49856789db8fd09666cd1655c3e211919ad8a28ffe88a95350e9",
+        "public/learn-assets/category-theory/naturality.py.stdout.txt": "a048b1a9c5d3ad8a5940963e88f9c44b5a6eb3f9cc63297286bfd36e86533bd3",
+        "public/learn-assets/category-theory/option.py": "f82139c29fad7d63b0635b73faf215759f25f72b446bccace210790473148de0",
+        "public/learn-assets/category-theory/option.py.stdout.txt": "dc6cb2a08a4f6658a72c3a954862181d52086b44df242e31c95474132541c569",
+        "public/learn-assets/category-theory/probability.py": "7749d10f35b6c7859753727b3e2f1f661e48146ae640df7222f6869511a441b9",
+        "public/learn-assets/category-theory/probability.py.stdout.txt": "5588a131146ee6202c3bcaf0bea8e121600ef808295a2bb105c84f1d2fc86536",
+        "public/learn-assets/category-theory/schema.py": "c81ac2e9581e0f0949524073651b547359decc90c87610cf5c6ab50257ff2582",
+        "public/learn-assets/category-theory/schema.py.stdout.txt": "b4542c23e6d0b0a1ac41e75132992b1b819610469993064031ff7d4deda00557",
+        "public/learn-assets/category-theory/tangent.py": "d4a9d20bc6dee1740ab89dba6d82d708ae5487a18268f918722fbae67608d0ec",
+        "public/learn-assets/category-theory/tangent.py.stdout.txt": "a3cf05655ef6e14b1166d47b0c167600e3ddc4a82989cf6570a8b8bc5633724c",
+        "public/learn-assets/category-theory/universal.py": "33c11b9a5d2373e63875148f1cd634a1d40e9e5665551dfeeb04af889a2f51bf",
+        "public/learn-assets/category-theory/universal.py.stdout.txt": "39ae162fb7c40610a444fdc76f9a53ef0e700d4ae3ad6664a8806112ab29b9be",
+        "public/learn-assets/category-theory/yoneda.py": "593337fb993ffeb94ec49a86ecd630d950e85ef851bc1e461013a4bdd72a19e3",
+        "public/learn-assets/category-theory/yoneda.py.stdout.txt": "b96c1062a325f5637f1fafff11c83bc9a58ff67a0e39215d9c4fe815ea360e64",
+        "docs/teaching/math-foundations-reading-flow/category-theory-emerging-use-in-ml/reading-flow-revision.md": "4b8f336a3d09b1259e1c81d49612ff37a91ad1c824f5f737c89e943460682aa3",
+        "docs/teaching/math-foundations-reading-flow/category-theory-emerging-use-in-ml/design-r1.md": "c92eb1f7a13171c9d8dd96ceb5d2da3d75f6bf4519d7fdb322838c6a35d46a4b",
+        "docs/teaching/math-foundations-reading-flow/category-theory-emerging-use-in-ml/design-r2.md": "b552cd2852dce06b4889c689d7c989138f83b6f836747be44353205bbdf94815",
+        "docs/teaching/math-foundations-reading-flow/category-theory-emerging-use-in-ml/design-fixtures-r1.py": "432ee9d2f0f0d36965d39894741a0b41f873115d973bb934544de90552102042",
+        "docs/teaching/math-foundations-reading-flow/category-theory-emerging-use-in-ml/design-fixtures-r1.stdout.txt": "44ffaa7be4559431174a9bd323c902925c354de663655dd89bea644e092ed844",
+        "docs/teaching/math-foundations-reading-flow/category-theory-emerging-use-in-ml/design-fixtures-r2.py": "6d3f36a1a10e75084143269aa18ffd3b04a41e26e37535582337214f94286895",
+        "docs/teaching/math-foundations-reading-flow/category-theory-emerging-use-in-ml/design-fixtures-r2.stdout.txt": "abefebd4a172c4159a8a8d185916fa47a291f85c7745dd3aebd07d7710a3c09e",
+        "docs/teaching/math-foundations-reading-flow/category-theory-emerging-use-in-ml/independent-design-review-r1.md": "bc59803e4c77644a4bdc85879947939fecd1656fe44d4acc38cddf0020642c78",
+        "docs/teaching/math-foundations-reading-flow/category-theory-emerging-use-in-ml/prose-numbers-r2.py": "e7e86f715f3698890abe14a466a1c65d85c95c1bae082c09b309acece33d1386",
+        "docs/teaching/math-foundations-reading-flow/category-theory-emerging-use-in-ml/browser-check-r2.cjs": "c6f01e62ea00f7c2bd67b5c6e1fb0051d83924362bb1c59bc35a09e9c8ea63c1"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent runtime review of revision 2 (content and rendering), author corrections, reviewer closure, then coordinator integration (CI sequence, normal Reader, registry entry).",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "docs/teaching/CATEGORY-THEORY-VERIFICATION.md",
+        "legacyReview": true
+      }
+    ]
+  }
+}

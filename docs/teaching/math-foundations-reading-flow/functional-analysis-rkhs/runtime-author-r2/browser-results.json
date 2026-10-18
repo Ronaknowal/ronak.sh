@@ -1,0 +1,455 @@
+{
+ "route": "/learn/topic/functional-analysis-rkhs",
+ "layouts": [
+  {
+   "layout": "desktop",
+   "missing": [],
+   "overlaps": {},
+   "states": [
+    {
+     "id": "FA-L1",
+     "value": 0.02,
+     "readout": "The reading stays f(0.5) = 1 while the squared L² size is 2η/3 = 0.013333.",
+     "overlaps": 0,
+     "file": "desktop-FA-L1-value-0p02.png"
+    },
+    {
+     "id": "FA-L2",
+     "value": 0.3,
+     "readout": "Shaded slope area f(x) = ⟨f, kₓ⟩ = 0.45; with ‖f‖² = 1.5, the bound is √x‖f‖ = 0.67082. The faint curve is the function of the same norm that attains the bound at this x.",
+     "overlaps": 0,
+     "file": "desktop-FA-L2-value-0p3.png"
+    },
+    {
+     "id": "FA-L2",
+     "value": 1,
+     "readout": "Shaded slope area f(x) = ⟨f, kₓ⟩ = 0.5; with ‖f‖² = 1.5, the bound is √x‖f‖ = 1.224745. The faint curve is the function of the same norm that attains the bound at this x.",
+     "overlaps": 0,
+     "file": "desktop-FA-L2-value-1.png"
+    },
+    {
+     "id": "FA-L4",
+     "value": -1.2,
+     "readout": "The readings at 0.5 and 1 are still 1 and 0, but the energy is 4 + 8A² = 15.52.",
+     "overlaps": 0,
+     "file": "desktop-FA-L4-value-m1p2.png"
+    },
+    {
+     "id": "FA-L5",
+     "value": 0.0005,
+     "readout": "Training MSE 0.000001, squared function norm 1.401445, objective 0.000702 (diagonal shift nλ = 0.0025).",
+     "overlaps": 0,
+     "file": "desktop-FA-L5-value-0p0005.png"
+    },
+    {
+     "id": "FA-L5",
+     "value": 0.4,
+     "readout": "Training MSE 0.131994, squared function norm 0.270079, objective 0.240026 (diagonal shift nλ = 2).",
+     "overlaps": 0,
+     "file": "desktop-FA-L5-value-0p4.png"
+    },
+    {
+     "id": "FA-L6",
+     "value": -1,
+     "readout": "Similarity falls to e⁻¹ at distance 3.162. Training MSE 0.117532, validation MSE 0.212424 (λ = 0.001).",
+     "overlaps": 0,
+     "file": "desktop-FA-L6-value-m1.png"
+    },
+    {
+     "id": "FA-L6",
+     "value": 1.6,
+     "readout": "Similarity falls to e⁻¹ at distance 0.158. Training MSE 0.006245, validation MSE 0.068341 (λ = 0.001).",
+     "overlaps": 0,
+     "file": "desktop-FA-L6-value-1p6.png"
+    },
+    {
+     "id": "FA-L7",
+     "value": 0.25,
+     "readout": "Gaussian MMD² = 0.026966, so the unit witness separates the laws by 0.164212; the polynomial kernel gives 0.",
+     "overlaps": 0,
+     "file": "desktop-FA-L7-value-0p25.png"
+    },
+    {
+     "id": "FA-L7",
+     "value": 3,
+     "readout": "Gaussian MMD² = 1.006628, so the unit witness separates the laws by 1.003309; the polynomial kernel gives 0.",
+     "overlaps": 0,
+     "file": "desktop-FA-L7-value-3.png"
+    },
+    {
+     "id": "FA-L7",
+     "value": 6,
+     "readout": "Gaussian MMD² = 1.089412, so the unit witness separates the laws by 1.043749; the polynomial kernel gives 0.",
+     "overlaps": 0,
+     "file": "desktop-FA-L7-value-6.png"
+    },
+    {
+     "id": "FA-L7",
+     "value": 8,
+     "readout": "Gaussian MMD² = 1.093163, so the unit witness separates the laws by 1.045544; the polynomial kernel gives 0.",
+     "overlaps": 0,
+     "file": "desktop-FA-L7-value-8.png"
+    },
+    {
+     "id": "FA-L8",
+     "value": 1,
+     "readout": "Best weight w = 0.5; worst-case error over ‖f‖ ≤ 1 is 0.288675. For f(t) = t the estimate is 0.5 against the integral 0.5.",
+     "overlaps": 0,
+     "file": "desktop-FA-L8-value-1.png"
+    },
+    {
+     "id": "FA-L2",
+     "value": 0,
+     "readout": "Shaded slope area f(x) = ⟨f, kₓ⟩ = 0; with ‖f‖² = 1.5, the bound is √x‖f‖ = 0. At the anchor every function in the space reads 0, so both the reading and the bound are 0.",
+     "overlaps": 0,
+     "file": "desktop-FA-L2-value-0.png"
+    },
+    {
+     "id": "FA-L8",
+     "value": 0.67,
+     "readout": "Best weight w = 0.665; worst-case error over ‖f‖ ≤ 1 is 0.192464. For f(t) = t the estimate is 0.44555 against the integral 0.5.",
+     "overlaps": 0,
+     "file": "desktop-FA-L8-value-0p67.png"
+    },
+    {
+     "id": "FA-L8",
+     "value": 0,
+     "readout": "Every function is zero at the anchor; this observation supplies no integral information. Any weight has the same error.",
+     "overlaps": 0,
+     "file": "desktop-FA-L8-value-0.png"
+    },
+    {
+     "id": "FA-L3",
+     "choice": "Three-object score",
+     "readout": "Adding the nine products gives cᵀKc = −0.6. A squared length cannot be negative, so this score is not a kernel, even though every pair looks reasonable.",
+     "overlaps": 0,
+     "file": "desktop-FA-L3-Three-object-score.png"
+    },
+    {
+     "id": "FA-L3",
+     "choice": "String bigrams",
+     "readout": "Adding the nine products gives cᵀKc = 5. This kernel is built from features, so every such sum is a squared length and cannot be negative.",
+     "overlaps": 0,
+     "file": "desktop-FA-L3-String-bigrams.png"
+    },
+    {
+     "id": "FA-L4",
+     "choice": "Add 0.25",
+     "readout": "With a reading at 0.25 the wiggle is no longer invisible: the curve misses the new target by 1.2.",
+     "overlaps": 0,
+     "file": "desktop-FA-L4-Add-0-25.png"
+    }
+   ],
+   "keyboard": {
+    "changed": true,
+    "resetRestores": true,
+    "after": "The reading stays f(0.5) = 1 while the squared L² size is 2η/3 = 0.09."
+   },
+   "errors": [],
+   "missingText": [],
+   "pageOverflow": 0,
+   "overflowing": [],
+   "svgFontPx": 16
+  },
+  {
+   "layout": "phone",
+   "missing": [],
+   "overlaps": {},
+   "states": [
+    {
+     "id": "FA-L1",
+     "value": 0.02,
+     "readout": "The reading stays f(0.5) = 1 while the squared L² size is 2η/3 = 0.013333.",
+     "overlaps": 0,
+     "file": "phone-FA-L1-value-0p02.png"
+    },
+    {
+     "id": "FA-L2",
+     "value": 0.3,
+     "readout": "Shaded slope area f(x) = ⟨f, kₓ⟩ = 0.45; with ‖f‖² = 1.5, the bound is √x‖f‖ = 0.67082. The faint curve is the function of the same norm that attains the bound at this x.",
+     "overlaps": 0,
+     "file": "phone-FA-L2-value-0p3.png"
+    },
+    {
+     "id": "FA-L2",
+     "value": 1,
+     "readout": "Shaded slope area f(x) = ⟨f, kₓ⟩ = 0.5; with ‖f‖² = 1.5, the bound is √x‖f‖ = 1.224745. The faint curve is the function of the same norm that attains the bound at this x.",
+     "overlaps": 0,
+     "file": "phone-FA-L2-value-1.png"
+    },
+    {
+     "id": "FA-L4",
+     "value": -1.2,
+     "readout": "The readings at 0.5 and 1 are still 1 and 0, but the energy is 4 + 8A² = 15.52.",
+     "overlaps": 0,
+     "file": "phone-FA-L4-value-m1p2.png"
+    },
+    {
+     "id": "FA-L5",
+     "value": 0.0005,
+     "readout": "Training MSE 0.000001, squared function norm 1.401445, objective 0.000702 (diagonal shift nλ = 0.0025).",
+     "overlaps": 0,
+     "file": "phone-FA-L5-value-0p0005.png"
+    },
+    {
+     "id": "FA-L5",
+     "value": 0.4,
+     "readout": "Training MSE 0.131994, squared function norm 0.270079, objective 0.240026 (diagonal shift nλ = 2).",
+     "overlaps": 0,
+     "file": "phone-FA-L5-value-0p4.png"
+    },
+    {
+     "id": "FA-L6",
+     "value": -1,
+     "readout": "Similarity falls to e⁻¹ at distance 3.162. Training MSE 0.117532, validation MSE 0.212424 (λ = 0.001).",
+     "overlaps": 0,
+     "file": "phone-FA-L6-value-m1.png"
+    },
+    {
+     "id": "FA-L6",
+     "value": 1.6,
+     "readout": "Similarity falls to e⁻¹ at distance 0.158. Training MSE 0.006245, validation MSE 0.068341 (λ = 0.001).",
+     "overlaps": 0,
+     "file": "phone-FA-L6-value-1p6.png"
+    },
+    {
+     "id": "FA-L7",
+     "value": 0.25,
+     "readout": "Gaussian MMD² = 0.026966, so the unit witness separates the laws by 0.164212; the polynomial kernel gives 0.",
+     "overlaps": 0,
+     "file": "phone-FA-L7-value-0p25.png"
+    },
+    {
+     "id": "FA-L7",
+     "value": 3,
+     "readout": "Gaussian MMD² = 1.006628, so the unit witness separates the laws by 1.003309; the polynomial kernel gives 0.",
+     "overlaps": 0,
+     "file": "phone-FA-L7-value-3.png"
+    },
+    {
+     "id": "FA-L7",
+     "value": 6,
+     "readout": "Gaussian MMD² = 1.089412, so the unit witness separates the laws by 1.043749; the polynomial kernel gives 0.",
+     "overlaps": 0,
+     "file": "phone-FA-L7-value-6.png"
+    },
+    {
+     "id": "FA-L7",
+     "value": 8,
+     "readout": "Gaussian MMD² = 1.093163, so the unit witness separates the laws by 1.045544; the polynomial kernel gives 0.",
+     "overlaps": 0,
+     "file": "phone-FA-L7-value-8.png"
+    },
+    {
+     "id": "FA-L8",
+     "value": 1,
+     "readout": "Best weight w = 0.5; worst-case error over ‖f‖ ≤ 1 is 0.288675. For f(t) = t the estimate is 0.5 against the integral 0.5.",
+     "overlaps": 0,
+     "file": "phone-FA-L8-value-1.png"
+    },
+    {
+     "id": "FA-L2",
+     "value": 0,
+     "readout": "Shaded slope area f(x) = ⟨f, kₓ⟩ = 0; with ‖f‖² = 1.5, the bound is √x‖f‖ = 0. At the anchor every function in the space reads 0, so both the reading and the bound are 0.",
+     "overlaps": 0,
+     "file": "phone-FA-L2-value-0.png"
+    },
+    {
+     "id": "FA-L8",
+     "value": 0.67,
+     "readout": "Best weight w = 0.665; worst-case error over ‖f‖ ≤ 1 is 0.192464. For f(t) = t the estimate is 0.44555 against the integral 0.5.",
+     "overlaps": 0,
+     "file": "phone-FA-L8-value-0p67.png"
+    },
+    {
+     "id": "FA-L8",
+     "value": 0,
+     "readout": "Every function is zero at the anchor; this observation supplies no integral information. Any weight has the same error.",
+     "overlaps": 0,
+     "file": "phone-FA-L8-value-0.png"
+    },
+    {
+     "id": "FA-L3",
+     "choice": "Three-object score",
+     "readout": "Adding the nine products gives cᵀKc = −0.6. A squared length cannot be negative, so this score is not a kernel, even though every pair looks reasonable.",
+     "overlaps": 0,
+     "file": "phone-FA-L3-Three-object-score.png"
+    },
+    {
+     "id": "FA-L3",
+     "choice": "String bigrams",
+     "readout": "Adding the nine products gives cᵀKc = 5. This kernel is built from features, so every such sum is a squared length and cannot be negative.",
+     "overlaps": 0,
+     "file": "phone-FA-L3-String-bigrams.png"
+    },
+    {
+     "id": "FA-L4",
+     "choice": "Add 0.25",
+     "readout": "With a reading at 0.25 the wiggle is no longer invisible: the curve misses the new target by 1.2.",
+     "overlaps": 0,
+     "file": "phone-FA-L4-Add-0-25.png"
+    }
+   ],
+   "keyboard": {
+    "changed": true,
+    "resetRestores": true,
+    "after": "The reading stays f(0.5) = 1 while the squared L² size is 2η/3 = 0.09."
+   },
+   "errors": [],
+   "missingText": [],
+   "pageOverflow": 0,
+   "overflowing": [],
+   "svgFontPx": 14
+  },
+  {
+   "layout": "tablet-200",
+   "missing": [],
+   "overlaps": {},
+   "states": [
+    {
+     "id": "FA-L1",
+     "value": 0.02,
+     "readout": "The reading stays f(0.5) = 1 while the squared L² size is 2η/3 = 0.013333.",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L1-value-0p02.png"
+    },
+    {
+     "id": "FA-L2",
+     "value": 0.3,
+     "readout": "Shaded slope area f(x) = ⟨f, kₓ⟩ = 0.45; with ‖f‖² = 1.5, the bound is √x‖f‖ = 0.67082. The faint curve is the function of the same norm that attains the bound at this x.",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L2-value-0p3.png"
+    },
+    {
+     "id": "FA-L2",
+     "value": 1,
+     "readout": "Shaded slope area f(x) = ⟨f, kₓ⟩ = 0.5; with ‖f‖² = 1.5, the bound is √x‖f‖ = 1.224745. The faint curve is the function of the same norm that attains the bound at this x.",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L2-value-1.png"
+    },
+    {
+     "id": "FA-L4",
+     "value": -1.2,
+     "readout": "The readings at 0.5 and 1 are still 1 and 0, but the energy is 4 + 8A² = 15.52.",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L4-value-m1p2.png"
+    },
+    {
+     "id": "FA-L5",
+     "value": 0.0005,
+     "readout": "Training MSE 0.000001, squared function norm 1.401445, objective 0.000702 (diagonal shift nλ = 0.0025).",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L5-value-0p0005.png"
+    },
+    {
+     "id": "FA-L5",
+     "value": 0.4,
+     "readout": "Training MSE 0.131994, squared function norm 0.270079, objective 0.240026 (diagonal shift nλ = 2).",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L5-value-0p4.png"
+    },
+    {
+     "id": "FA-L6",
+     "value": -1,
+     "readout": "Similarity falls to e⁻¹ at distance 3.162. Training MSE 0.117532, validation MSE 0.212424 (λ = 0.001).",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L6-value-m1.png"
+    },
+    {
+     "id": "FA-L6",
+     "value": 1.6,
+     "readout": "Similarity falls to e⁻¹ at distance 0.158. Training MSE 0.006245, validation MSE 0.068341 (λ = 0.001).",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L6-value-1p6.png"
+    },
+    {
+     "id": "FA-L7",
+     "value": 0.25,
+     "readout": "Gaussian MMD² = 0.026966, so the unit witness separates the laws by 0.164212; the polynomial kernel gives 0.",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L7-value-0p25.png"
+    },
+    {
+     "id": "FA-L7",
+     "value": 3,
+     "readout": "Gaussian MMD² = 1.006628, so the unit witness separates the laws by 1.003309; the polynomial kernel gives 0.",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L7-value-3.png"
+    },
+    {
+     "id": "FA-L7",
+     "value": 6,
+     "readout": "Gaussian MMD² = 1.089412, so the unit witness separates the laws by 1.043749; the polynomial kernel gives 0.",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L7-value-6.png"
+    },
+    {
+     "id": "FA-L7",
+     "value": 8,
+     "readout": "Gaussian MMD² = 1.093163, so the unit witness separates the laws by 1.045544; the polynomial kernel gives 0.",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L7-value-8.png"
+    },
+    {
+     "id": "FA-L8",
+     "value": 1,
+     "readout": "Best weight w = 0.5; worst-case error over ‖f‖ ≤ 1 is 0.288675. For f(t) = t the estimate is 0.5 against the integral 0.5.",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L8-value-1.png"
+    },
+    {
+     "id": "FA-L2",
+     "value": 0,
+     "readout": "Shaded slope area f(x) = ⟨f, kₓ⟩ = 0; with ‖f‖² = 1.5, the bound is √x‖f‖ = 0. At the anchor every function in the space reads 0, so both the reading and the bound are 0.",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L2-value-0.png"
+    },
+    {
+     "id": "FA-L8",
+     "value": 0.67,
+     "readout": "Best weight w = 0.665; worst-case error over ‖f‖ ≤ 1 is 0.192464. For f(t) = t the estimate is 0.44555 against the integral 0.5.",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L8-value-0p67.png"
+    },
+    {
+     "id": "FA-L8",
+     "value": 0,
+     "readout": "Every function is zero at the anchor; this observation supplies no integral information. Any weight has the same error.",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L8-value-0.png"
+    },
+    {
+     "id": "FA-L3",
+     "choice": "Three-object score",
+     "readout": "Adding the nine products gives cᵀKc = −0.6. A squared length cannot be negative, so this score is not a kernel, even though every pair looks reasonable.",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L3-Three-object-score.png"
+    },
+    {
+     "id": "FA-L3",
+     "choice": "String bigrams",
+     "readout": "Adding the nine products gives cᵀKc = 5. This kernel is built from features, so every such sum is a squared length and cannot be negative.",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L3-String-bigrams.png"
+    },
+    {
+     "id": "FA-L4",
+     "choice": "Add 0.25",
+     "readout": "With a reading at 0.25 the wiggle is no longer invisible: the curve misses the new target by 1.2.",
+     "overlaps": 0,
+     "file": "tablet-200-FA-L4-Add-0-25.png"
+    }
+   ],
+   "keyboard": {
+    "changed": true,
+    "resetRestores": true,
+    "after": "The reading stays f(0.5) = 1 while the squared L² size is 2η/3 = 0.09."
+   },
+   "errors": [],
+   "missingText": [],
+   "pageOverflow": 0,
+   "overflowing": [],
+   "svgFontPx": 17
+  }
+ ]
+}

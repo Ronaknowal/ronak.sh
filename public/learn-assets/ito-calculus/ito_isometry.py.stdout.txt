@@ -1,0 +1,4 @@
+mean (rounded): 0.000000
+integral second moment: 0.677500
+expected coefficient energy: 0.677500
+analytic value: 0.677500

@@ -14,6 +14,7 @@ export default {
   ],
   prerequisites: [
     "Stochastic Processes (Markov Chains, Brownian Motion, Poisson)",
+    "Ordinary Differential Equations & Linear Systems",
     "Dynamical Systems Theory & Chaos",
     "Multivariate Calculus & Gradients",
     "Measure Theory & Probability Spaces",

@@ -1,0 +1,23 @@
+{
+ "desktop CS05 k1": "At x = 2⁻¹, the direct path returns 2.247449×10⁻¹ and the rationalized path 2.247449×10⁻¹. The direct result differs from the rationalized one by a relative 4.94×10⁻¹⁶, about 4.4 units of u: the subtraction exposes the rounding of √(1 + x).",
+ "desktop CS05 k30": "At x = 2⁻³⁰, the direct path returns 4.656613×10⁻¹⁰ and the rationalized path 4.656613×10⁻¹⁰. The direct result differs from the rationalized one by a relative 2.33×10⁻¹⁰, about 2.1×10⁶ units of u: the subtraction exposes the rounding of √(1 + x).",
+ "desktop CS05 k52": "At x = 2⁻⁵², the direct path returns 0 and the rationalized path 1.110223×10⁻¹⁶. The direct result differs from the rationalized one by a relative 1: the subtraction exposes the rounding of √(1 + x).",
+ "desktop CS05 k54": "At x = 2⁻⁵⁴, the direct path returns 0 and the rationalized path 2.775558×10⁻¹⁷. 1 + x already rounded to exactly 1, so the direct subtraction can only return 0: every digit of the answer was lost before the subtraction.",
+ "desktop CS08 eps16": "The second line moves by Δb₂ = 0.00390625 and the crossing moves from (1, 1) to (0.9375, 1.0625): a relative change of 0.0625, which is Δb₂/ε. The bound κ∞·|Δb₂|/‖b‖∞ is 0.128906 with κ∞ = 68.0625.",
+ "desktop CS08 eps2": "The second line moves by Δb₂ = 0.00390625 and the crossing moves from (1, 1) to (0.992188, 1.007813): a relative change of 0.007813, which is Δb₂/ε. The bound κ∞·|Δb₂|/‖b‖∞ is 0.019531 with κ∞ = 12.5.",
+ "desktop CS08 eps0": "With ε = 0 the rows say x₁ + x₂ = 2 and x₁ + x₂ = 2 + Δb₂: parallel lines, no solution at all.",
+ "phone CS05 k1": "At x = 2⁻¹, the direct path returns 2.247449×10⁻¹ and the rationalized path 2.247449×10⁻¹. The direct result differs from the rationalized one by a relative 4.94×10⁻¹⁶, about 4.4 units of u: the subtraction exposes the rounding of √(1 + x).",
+ "phone CS05 k30": "At x = 2⁻³⁰, the direct path returns 4.656613×10⁻¹⁰ and the rationalized path 4.656613×10⁻¹⁰. The direct result differs from the rationalized one by a relative 2.33×10⁻¹⁰, about 2.1×10⁶ units of u: the subtraction exposes the rounding of √(1 + x).",
+ "phone CS05 k52": "At x = 2⁻⁵², the direct path returns 0 and the rationalized path 1.110223×10⁻¹⁶. The direct result differs from the rationalized one by a relative 1: the subtraction exposes the rounding of √(1 + x).",
+ "phone CS05 k54": "At x = 2⁻⁵⁴, the direct path returns 0 and the rationalized path 2.775558×10⁻¹⁷. 1 + x already rounded to exactly 1, so the direct subtraction can only return 0: every digit of the answer was lost before the subtraction.",
+ "phone CS08 eps16": "The second line moves by Δb₂ = 0.00390625 and the crossing moves from (1, 1) to (0.9375, 1.0625): a relative change of 0.0625, which is Δb₂/ε. The bound κ∞·|Δb₂|/‖b‖∞ is 0.128906 with κ∞ = 68.0625.",
+ "phone CS08 eps2": "The second line moves by Δb₂ = 0.00390625 and the crossing moves from (1, 1) to (0.992188, 1.007813): a relative change of 0.007813, which is Δb₂/ε. The bound κ∞·|Δb₂|/‖b‖∞ is 0.019531 with κ∞ = 12.5.",
+ "phone CS08 eps0": "With ε = 0 the rows say x₁ + x₂ = 2 and x₁ + x₂ = 2 + Δb₂: parallel lines, no solution at all.",
+ "tablet200 CS05 k1": "At x = 2⁻¹, the direct path returns 2.247449×10⁻¹ and the rationalized path 2.247449×10⁻¹. The direct result differs from the rationalized one by a relative 4.94×10⁻¹⁶, about 4.4 units of u: the subtraction exposes the rounding of √(1 + x).",
+ "tablet200 CS05 k30": "At x = 2⁻³⁰, the direct path returns 4.656613×10⁻¹⁰ and the rationalized path 4.656613×10⁻¹⁰. The direct result differs from the rationalized one by a relative 2.33×10⁻¹⁰, about 2.1×10⁶ units of u: the subtraction exposes the rounding of √(1 + x).",
+ "tablet200 CS05 k52": "At x = 2⁻⁵², the direct path returns 0 and the rationalized path 1.110223×10⁻¹⁶. The direct result differs from the rationalized one by a relative 1: the subtraction exposes the rounding of √(1 + x).",
+ "tablet200 CS05 k54": "At x = 2⁻⁵⁴, the direct path returns 0 and the rationalized path 2.775558×10⁻¹⁷. 1 + x already rounded to exactly 1, so the direct subtraction can only return 0: every digit of the answer was lost before the subtraction.",
+ "tablet200 CS08 eps16": "The second line moves by Δb₂ = 0.00390625 and the crossing moves from (1, 1) to (0.9375, 1.0625): a relative change of 0.0625, which is Δb₂/ε. The bound κ∞·|Δb₂|/‖b‖∞ is 0.128906 with κ∞ = 68.0625.",
+ "tablet200 CS08 eps2": "The second line moves by Δb₂ = 0.00390625 and the crossing moves from (1, 1) to (0.992188, 1.007813): a relative change of 0.007813, which is Δb₂/ε. The bound κ∞·|Δb₂|/‖b‖∞ is 0.019531 with κ∞ = 12.5.",
+ "tablet200 CS08 eps0": "With ε = 0 the rows say x₁ + x₂ = 2 and x₁ + x₂ = 2 + Δb₂: parallel lines, no solution at all."
+}

@@ -1,0 +1,6 @@
+after f (point, tangent): 1 1
+after g (point, tangent): 1 2
+wrong: g' evaluated at the input 0 gives 0
+prediction and loss: 14 8
+dL/dw = outer 28 + inner 24 = 52  dL/db = 8
+after one step of size 1/100: w = 37/25  b = 23/25  loss = 834632/390625

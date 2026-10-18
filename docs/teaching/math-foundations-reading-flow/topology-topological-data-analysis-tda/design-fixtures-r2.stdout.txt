@@ -1,0 +1,56 @@
+A. Rips barcodes, diameter convention
+  square H0 [(0.0, 2.0), (0.0, 2.0), (0.0, 2.0), (0.0, inf)]
+  square H1 [(2.0, 2.828427)] sqrt8 = 2.828427
+  rectangle 4x3 H0 [(0.0, 3.0), (0.0, 3.0), (0.0, 4.0), (0.0, inf)]
+  rectangle 4x3 H1 [(4.0, 5.0)]
+B. Cech versus Rips, equilateral side 2
+  Jung ratio sqrt(d/(2(d+1))) = 0.57735  radius for diameter 2 = 1.154701  2/sqrt3 = 1.154701
+  Cech face enters at eps = 2.309401
+C. Ring image from the lesson (values 1 ring, 3 centre), sublevel
+  H1 [(np.float64(1.0), np.float64(3.0))]
+D. Real data: scikit-learn digits (UCI optical digits), superlevel ink filtration
+  digit 0: n=178 mean long H1=1.011 share 0/1/2 loops=0.006/0.978/0.017
+  digit 1: n=182 mean long H1=0.000 share 0/1/2 loops=1.000/0.000/0.000
+  digit 2: n=177 mean long H1=0.203 share 0/1/2 loops=0.819/0.158/0.023
+  digit 3: n=183 mean long H1=0.273 share 0/1/2 loops=0.765/0.197/0.038
+  digit 4: n=181 mean long H1=0.669 share 0/1/2 loops=0.420/0.492/0.088
+  digit 5: n=182 mean long H1=0.088 share 0/1/2 loops=0.929/0.060/0.005
+  digit 6: n=181 mean long H1=0.945 share 0/1/2 loops=0.077/0.901/0.022
+  digit 7: n=179 mean long H1=0.279 share 0/1/2 loops=0.749/0.223/0.028
+  digit 8: n=174 mean long H1=1.580 share 0/1/2 loops=0.046/0.362/0.557
+  digit 9: n=180 mean long H1=0.867 share 0/1/2 loops=0.183/0.767/0.050
+E. Persistence-image pixel and landscape values
+  pixel [0,1]x[2,3], bar [0,3), h=0.5: 0.227767437
+  landscape at eps=1.5: lambda1=1.5 lambda2=0.5
+  landscape at eps=2.0: lambda1=1.0 lambda2=1.0
+F. Matching practice: A={(2,10),(4,10)}, B={(3,10),(0,10)}
+  greedy [1, 4] max 4  swap [2, 1] max 2 W2 2.236068
+G. Rectangle 3x1 (lab sample and GUDHI bridge)
+  H0 [(0.0, 1.0), (0.0, 1.0), (0.0, 3.0), (0.0, inf)]
+  H1 [(3.0, 3.162278)] sqrt10 = 3.162278
+H. Rips-Cech chain in the lesson convention (Cech_eps uses balls of radius eps/2)
+  N=2: Rips_eps subset Cech_(eps*sqrt(2N/(N+1))), factor = 1.154701
+  N=3: Rips_eps subset Cech_(eps*sqrt(2N/(N+1))), factor = 1.224745
+  planar check: Rips face at 2, Cech face at 2.309401 = 2 * 1.154701
+I. One far outlier: square plus (11, 0)
+  nearest-vertex distance 10.049876 = sqrt(101) 10.049876
+  H0 with outlier [(0.0, 2.0), (0.0, 2.0), (0.0, 2.0), (0.0, 10.049876), (0.0, inf)]
+  H1 with outlier [(2.0, 2.828427)]
+  bottleneck H0 square vs square+outlier = 5.024938  half of bar = 5.024938
+J. Elder-rule pixel preset (sublevel): top row 1,3,2; other pixels 3
+  H0 [(np.float64(1.0), inf), (np.float64(2.0), np.float64(3.0))]  H1 []
+K. Selected digit images (first index meeting each description, lifetime >= 4)
+  a 0 with one loop: index 0; long H1 bars as (ink birth, ink death) = [(np.float64(8.0), np.float64(0.0))]
+    image rows: [[0, 0, 5, 13, 9, 1, 0, 0], [0, 0, 13, 15, 10, 15, 5, 0], [0, 3, 15, 2, 0, 11, 8, 0], [0, 4, 12, 0, 0, 8, 8, 0], [0, 5, 8, 0, 0, 9, 8, 0], [0, 4, 11, 0, 1, 12, 7, 0], [0, 2, 14, 5, 10, 12, 0, 0], [0, 0, 6, 13, 10, 0, 0, 0]]
+  a 1 with none: index 1; long H1 bars as (ink birth, ink death) = []
+    image rows: [[0, 0, 0, 12, 13, 5, 0, 0], [0, 0, 0, 11, 16, 9, 0, 0], [0, 0, 3, 15, 16, 6, 0, 0], [0, 7, 15, 16, 16, 2, 0, 0], [0, 0, 1, 16, 16, 3, 0, 0], [0, 0, 1, 16, 16, 6, 0, 0], [0, 0, 1, 16, 16, 6, 0, 0], [0, 0, 0, 11, 16, 10, 0, 0]]
+  an 8 with two: index 8; long H1 bars as (ink birth, ink death) = [(np.float64(13.0), np.float64(1.0)), (np.float64(10.0), np.float64(0.0))]
+    image rows: [[0, 0, 9, 14, 8, 1, 0, 0], [0, 0, 12, 14, 14, 12, 0, 0], [0, 0, 9, 10, 0, 15, 4, 0], [0, 0, 3, 16, 12, 14, 2, 0], [0, 0, 4, 16, 16, 2, 0, 0], [0, 3, 16, 8, 10, 13, 2, 0], [0, 1, 15, 1, 3, 16, 8, 0], [0, 0, 11, 16, 15, 11, 1, 0]]
+  an 8 with one: index 18; long H1 bars as (ink birth, ink death) = [(np.float64(10.0), np.float64(1.0))]
+    image rows: [[0, 0, 10, 7, 13, 9, 0, 0], [0, 0, 9, 10, 12, 15, 2, 0], [0, 0, 4, 11, 10, 11, 0, 0], [0, 0, 1, 16, 10, 1, 0, 0], [0, 0, 12, 13, 4, 0, 0, 0], [0, 0, 12, 1, 12, 0, 0, 0], [0, 1, 10, 2, 14, 0, 0, 0], [0, 0, 11, 14, 5, 0, 0, 0]]
+L. Lifetime-cutoff sensitivity (share of images)
+  cutoff 2: 0 with one loop 0.966; 8 with two loops 0.615
+  cutoff 3: 0 with one loop 0.978; 8 with two loops 0.621
+  cutoff 4: 0 with one loop 0.978; 8 with two loops 0.557
+  cutoff 5: 0 with one loop 0.978; 8 with two loops 0.511
+  cutoff 6: 0 with one loop 0.944; 8 with two loops 0.425

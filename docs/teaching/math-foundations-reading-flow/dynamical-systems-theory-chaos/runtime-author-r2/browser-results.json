@@ -1,0 +1,498 @@
+{
+ "route": "/learn/topic/dynamical-systems-theory-chaos",
+ "checks": [
+  {
+   "name": "desktop: all 56 drawings visible",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "desktop: no page-level horizontal overflow",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "desktop: drawings scrolling internally",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "desktop: section anchors",
+   "pass": true,
+   "detail": [
+    "1-choose-a-state-and-a-clock",
+    "2-ask-what-a-disturbance-does",
+    "3-read-the-landscape-and-its-basins",
+    "4-see-time-through-a-phase-portrait",
+    "5-build-an-attracting-oscillation",
+    "6-feed-an-output-back-into-the-rule",
+    "7-measure-sensitivity-without-overclaiming",
+    "8-see-why-stretching-and-folding-matter",
+    "9-keep-the-full-state-behind-a-projection",
+    "10-check-the-dynamics-of-the-numerical-method",
+    "11-transfer-the-reasoning-and-practise",
+    "further-learning",
+    "technical-references"
+   ]
+  },
+  {
+   "name": "D09 a=0.25, x0=−0.7 approaches −0.5",
+   "pass": true,
+   "detail": "a = 0.25: equilibria −0.5 (attracting), 0 (repelling), 0.5 (attracting). The rate at x₀ = −0.7 is 0.168, so the state moves right and approaches −0.5."
+  },
+  {
+   "name": "D09 incomplete draft shows alert and keeps value",
+   "pass": true
+  },
+  {
+   "name": "D10 shares the D09 state",
+   "pass": true,
+   "detail": "At x₀ = −0.7: V = −0.0012, rate x′ = 0.168, and dV/dt = −(x′)² = −0.0282. After t = 8 the computed state is −0.5023."
+  },
+  {
+   "name": "D09 reset restores a = 1, x0 = 0.2 and clears alert",
+   "pass": true,
+   "detail": "a = 1: equilibria −1 (attracting), 0 (repelling), 1 (attracting). The rate at x₀ = 0.2 is 0.192, so the state moves right and approaches 1."
+  },
+  {
+   "name": "D14 fold shows a one-sided root",
+   "pass": true,
+   "detail": "b = 0.3849: equilibria −0.5774 (attracting from one side), 1.1547 (attracting). From x₀ = 0.2 the state is 1.1547 at t = 8."
+  },
+  {
+   "name": "D18 saddle announces horizon 4 and extent",
+   "pass": true,
+   "detail": "Horizon 4, extent ±5.5. At t = 2 the state is (2.2255, 0), distance 2.2255."
+  },
+  {
+   "name": "D20 exact ln2 gives norm 1.520691",
+   "pass": true,
+   "detail": "Initial norm 1; at t = 0.693147 (exact ln 2) the state is (1.5, 0.25) with norm 1.520691, larger than at the start."
+  },
+  {
+   "name": "D20 start (1,0) at ln 2 gives (0.5, 0)",
+   "pass": true,
+   "detail": "Initial norm 1; at t = 0.693147 (exact ln 2) the state is (0.5, 0) with norm 0.5."
+  },
+  {
+   "name": "D24 limiting distance sin(π/8)=0.382683",
+   "pass": true,
+   "detail": "φ = 0.785398: at t = 6.2832 the two states are 0.36878 apart; the limiting distance is 0.382683, not zero: both reach the circle but keep their phase gap."
+  },
+  {
+   "name": "D25 returns 0.481834, 0.499172 and multiplier 0.043214",
+   "pass": true,
+   "detail": "Starting section point 0.3; returns after 2π and 4π: 0.481834, 0.499172. Fixed radius √a = 0.5 with radial return multiplier e^(−4πa) = 0.043214."
+  },
+  {
+   "name": "D25 a=−0.25 has no attracting cycle; returns 0.053785, 0.011119",
+   "pass": true,
+   "detail": "Starting section point 0.3; returns after 2π and 4π: 0.053785, 0.011119.  For a ≤ 0 there is no positive fixed radius and no attracting cycle."
+  },
+  {
+   "name": "D27 update 3 is 0.6",
+   "pass": true,
+   "detail": "Update 3: x₃ = 0.6, computed as 2.5 × 0.6 × (1 − 0.6)."
+  },
+  {
+   "name": "D29 multiplier 0.16",
+   "pass": true,
+   "detail": "At update 20 the state is 0.799455. Near the cycle, a small error is multiplied by −0.0835 then −1.9165: 0.16 per two-step return."
+  },
+  {
+   "name": "D30 r=3.83 column has 3 distinct values",
+   "pass": true,
+   "detail": "Column r = 3.83: 3 distinct values (to 5 decimals) among its 48 retained states, after 1,000 discarded updates from 0.217."
+  },
+  {
+   "name": "D32 default exponent from x0 = 0.2 is 0.49126",
+   "pass": true,
+   "detail": "Requested δ = 1 × 10⁻⁶; representable δ = 1.000000000001 × 10⁻⁶. At update 20 the separation is 0.039082. Finite tangent average from x₀ (natural log, 1,000 discarded, 2,000 averaged): 0.49126 per update."
+  },
+  {
+   "name": "D32 out-of-range δ shows alert",
+   "pass": true
+  },
+  {
+   "name": "D32 r=2.5 exponent −0.693147",
+   "pass": true,
+   "detail": "Requested δ = 1 × 10⁻⁶; representable δ = 1.000000000001 × 10⁻⁶. At update 20 the separation is 2.86 × 10⁻¹². Finite tangent average from x₀ (natural log, 1,000 discarded, 2,000 averaged): −0.693147 per update."
+  },
+  {
+   "name": "D38 LR repeating point 2/5",
+   "pass": true,
+   "detail": "Interval [1/4, 1/2] of width 2⁻² = 0.25. Its repeating point 2/5 visits 0.4 → 0.8 and returns after 2 updates (its smallest period may divide 2)."
+  },
+  {
+   "name": "D38 LRR interval width 2⁻³",
+   "pass": true,
+   "detail": "Interval [1/4, 3/8] of width 2⁻³ = 0.125. Its repeating point 2/7 visits 0.285714 → 0.571429 → 0.857143 and returns after 3 updates (its smallest period may divide 3)."
+  },
+  {
+   "name": "D42 middle preset 1/3",
+   "pass": true,
+   "detail": "P(0.25 ≤ x ≤ 0.75) = H(0.75) − H(0.25) = 0.333333, the same as the uniform width of y in [0.333333, 0.666667]."
+  },
+  {
+   "name": "D42 whole preset 1",
+   "pass": true,
+   "detail": "P(0 ≤ x ≤ 1) = H(1) − H(0) = 1, the same as the uniform width of y in [0, 1]."
+  },
+  {
+   "name": "D40 both paths 0.345492",
+   "pass": true,
+   "detail": "Tent path: 0.3454915028; logistic path: 0.3454915028; difference 5.55 × 10⁻¹⁷ (rounding only)."
+  },
+  {
+   "name": "D45 at rho 10: equilibria ±4.898979, 9",
+   "pass": true,
+   "detail": "ρ = 10: equilibria at the origin and (±4.898979, ±4.898979, 9) with matching signs. Divergence −σ − 1 − β = −13.666667 everywhere."
+  },
+  {
+   "name": "D48 h=1.5 multiplier −2, growing, 8, −16, 32",
+   "pass": true,
+   "detail": "h = 1.5: Euler multiplier 1 − 2h = −2 (growing); exact factor per interval e^(−2h) = 0.049787. First Euler states: 8, −16, 32, −64, 128; the vertical axis has grown to ±128."
+  },
+  {
+   "name": "D53 h=0.5 endpoint energies 3761.581923, 0.512198, 0.5",
+   "pass": true,
+   "detail": "h = 0.5, 40 updates to t = 20. Endpoint energies: Euler E = 3761.581923, symplectic E = 0.512198, symplectic Ẽ = 0.5. These are endpoint values, not maximum errors."
+  },
+  {
+   "name": "D53 h=0.1 endpoint energies 3.658009, 0.483734",
+   "pass": true,
+   "detail": "h = 0.1, 200 updates to t = 20. Endpoint energies: Euler E = 3.658009, symplectic E = 0.483734, symplectic Ẽ = 0.5. These are endpoint values, not maximum errors."
+  },
+  {
+   "name": "D16 time slider responds to keyboard",
+   "pass": true,
+   "detail": [
+    "160",
+    "161"
+   ]
+  },
+  {
+   "name": "desktop: no page or console errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "phone: all 56 drawings visible",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "phone: no page-level horizontal overflow",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "phone: drawings scrolling internally",
+   "pass": true,
+   "detail": [
+    "D46"
+   ]
+  },
+  {
+   "name": "phone: section anchors",
+   "pass": true,
+   "detail": [
+    "1-choose-a-state-and-a-clock",
+    "2-ask-what-a-disturbance-does",
+    "3-read-the-landscape-and-its-basins",
+    "4-see-time-through-a-phase-portrait",
+    "5-build-an-attracting-oscillation",
+    "6-feed-an-output-back-into-the-rule",
+    "7-measure-sensitivity-without-overclaiming",
+    "8-see-why-stretching-and-folding-matter",
+    "9-keep-the-full-state-behind-a-projection",
+    "10-check-the-dynamics-of-the-numerical-method",
+    "11-transfer-the-reasoning-and-practise",
+    "further-learning",
+    "technical-references"
+   ]
+  },
+  {
+   "name": "phone: no page or console errors",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "tablet200: all 56 drawings visible",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "tablet200: no page-level horizontal overflow",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "tablet200: drawings scrolling internally",
+   "pass": true,
+   "detail": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D24",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "D32",
+    "D33",
+    "D34",
+    "D35",
+    "D36",
+    "D37",
+    "D38",
+    "D39",
+    "D40",
+    "D41",
+    "D42",
+    "D43",
+    "D44",
+    "D45",
+    "D46",
+    "D47",
+    "D48",
+    "D49",
+    "D50",
+    "D51",
+    "D52",
+    "D53",
+    "D54",
+    "D56"
+   ]
+  },
+  {
+   "name": "tablet200: section anchors",
+   "pass": true,
+   "detail": [
+    "1-choose-a-state-and-a-clock",
+    "2-ask-what-a-disturbance-does",
+    "3-read-the-landscape-and-its-basins",
+    "4-see-time-through-a-phase-portrait",
+    "5-build-an-attracting-oscillation",
+    "6-feed-an-output-back-into-the-rule",
+    "7-measure-sensitivity-without-overclaiming",
+    "8-see-why-stretching-and-folding-matter",
+    "9-keep-the-full-state-behind-a-projection",
+    "10-check-the-dynamics-of-the-numerical-method",
+    "11-transfer-the-reasoning-and-practise",
+    "further-learning",
+    "technical-references"
+   ]
+  },
+  {
+   "name": "tablet200: no page or console errors",
+   "pass": true,
+   "detail": []
+  }
+ ],
+ "images": [
+  "desktop-D01.png",
+  "desktop-D02.png",
+  "desktop-D03.png",
+  "desktop-D04.png",
+  "desktop-D05.png",
+  "desktop-D06.png",
+  "desktop-D07.png",
+  "desktop-D08.png",
+  "desktop-D09.png",
+  "desktop-D10.png",
+  "desktop-D11.png",
+  "desktop-D12.png",
+  "desktop-D13.png",
+  "desktop-D14.png",
+  "desktop-D15.png",
+  "desktop-D16.png",
+  "desktop-D17.png",
+  "desktop-D18.png",
+  "desktop-D19.png",
+  "desktop-D20.png",
+  "desktop-D21.png",
+  "desktop-D22.png",
+  "desktop-D23.png",
+  "desktop-D24.png",
+  "desktop-D25.png",
+  "desktop-D26.png",
+  "desktop-D27.png",
+  "desktop-D28.png",
+  "desktop-D29.png",
+  "desktop-D30.png",
+  "desktop-D31.png",
+  "desktop-D32.png",
+  "desktop-D33.png",
+  "desktop-D34.png",
+  "desktop-D35.png",
+  "desktop-D36.png",
+  "desktop-D37.png",
+  "desktop-D38.png",
+  "desktop-D39.png",
+  "desktop-D40.png",
+  "desktop-D41.png",
+  "desktop-D42.png",
+  "desktop-D43.png",
+  "desktop-D44.png",
+  "desktop-D45.png",
+  "desktop-D46.png",
+  "desktop-D47.png",
+  "desktop-D48.png",
+  "desktop-D49.png",
+  "desktop-D50.png",
+  "desktop-D51.png",
+  "desktop-D52.png",
+  "desktop-D53.png",
+  "desktop-D54.png",
+  "desktop-D55.png",
+  "desktop-D56.png",
+  "state-a025-D09.png",
+  "state-fold-D14.png",
+  "state-saddle-D18.png",
+  "state-ln2-D20.png",
+  "state-aneg-D25.png",
+  "state-update3-D27.png",
+  "state-383-D30.png",
+  "state-r25-D32.png",
+  "state-LRR-D38.png",
+  "state-rho10-D44.png",
+  "state-h15-D48.png",
+  "state-h01-D53.png",
+  "phone-D01.png",
+  "phone-D02.png",
+  "phone-D03.png",
+  "phone-D04.png",
+  "phone-D05.png",
+  "phone-D06.png",
+  "phone-D07.png",
+  "phone-D08.png",
+  "phone-D09.png",
+  "phone-D10.png",
+  "phone-D11.png",
+  "phone-D12.png",
+  "phone-D13.png",
+  "phone-D14.png",
+  "phone-D15.png",
+  "phone-D16.png",
+  "phone-D17.png",
+  "phone-D18.png",
+  "phone-D19.png",
+  "phone-D20.png",
+  "phone-D21.png",
+  "phone-D22.png",
+  "phone-D23.png",
+  "phone-D24.png",
+  "phone-D25.png",
+  "phone-D26.png",
+  "phone-D27.png",
+  "phone-D28.png",
+  "phone-D29.png",
+  "phone-D30.png",
+  "phone-D31.png",
+  "phone-D32.png",
+  "phone-D33.png",
+  "phone-D34.png",
+  "phone-D35.png",
+  "phone-D36.png",
+  "phone-D37.png",
+  "phone-D38.png",
+  "phone-D39.png",
+  "phone-D40.png",
+  "phone-D41.png",
+  "phone-D42.png",
+  "phone-D43.png",
+  "phone-D44.png",
+  "phone-D45.png",
+  "phone-D46.png",
+  "phone-D47.png",
+  "phone-D48.png",
+  "phone-D49.png",
+  "phone-D50.png",
+  "phone-D51.png",
+  "phone-D52.png",
+  "phone-D53.png",
+  "phone-D54.png",
+  "phone-D55.png",
+  "phone-D56.png",
+  "tablet200-D01.png",
+  "tablet200-D02.png",
+  "tablet200-D03.png",
+  "tablet200-D04.png",
+  "tablet200-D05.png",
+  "tablet200-D06.png",
+  "tablet200-D07.png",
+  "tablet200-D08.png",
+  "tablet200-D09.png",
+  "tablet200-D10.png",
+  "tablet200-D11.png",
+  "tablet200-D12.png",
+  "tablet200-D13.png",
+  "tablet200-D14.png",
+  "tablet200-D15.png",
+  "tablet200-D16.png",
+  "tablet200-D17.png",
+  "tablet200-D18.png",
+  "tablet200-D19.png",
+  "tablet200-D20.png",
+  "tablet200-D21.png",
+  "tablet200-D22.png",
+  "tablet200-D23.png",
+  "tablet200-D24.png",
+  "tablet200-D25.png",
+  "tablet200-D26.png",
+  "tablet200-D27.png",
+  "tablet200-D28.png",
+  "tablet200-D29.png",
+  "tablet200-D30.png",
+  "tablet200-D31.png",
+  "tablet200-D32.png",
+  "tablet200-D33.png",
+  "tablet200-D34.png",
+  "tablet200-D35.png",
+  "tablet200-D36.png",
+  "tablet200-D37.png",
+  "tablet200-D38.png",
+  "tablet200-D39.png",
+  "tablet200-D40.png",
+  "tablet200-D41.png",
+  "tablet200-D42.png",
+  "tablet200-D43.png",
+  "tablet200-D44.png",
+  "tablet200-D45.png",
+  "tablet200-D46.png",
+  "tablet200-D47.png",
+  "tablet200-D48.png",
+  "tablet200-D49.png",
+  "tablet200-D50.png",
+  "tablet200-D51.png",
+  "tablet200-D52.png",
+  "tablet200-D53.png",
+  "tablet200-D54.png",
+  "tablet200-D55.png",
+  "tablet200-D56.png"
+ ]
+}

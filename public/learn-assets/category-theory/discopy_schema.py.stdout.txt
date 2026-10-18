@@ -1,0 +1,5 @@
+route: deviceOf >> siteOf | dom: Sensor | cod: Site
+instance(route)('s2'): South
+instance(identity)('s1'): s1
+same diagram object: False
+equal after normal_form(): True

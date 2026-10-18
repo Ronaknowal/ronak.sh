@@ -1,0 +1,123 @@
+/* Conditioning, Stability & Numerical Analysis: reading-flow drawings and labs.
+   No frames, panels or headings. Colour roles follow
+   docs/teaching/math-foundations-reading-flow/visual-vocabulary.md:
+   amber = selected/computed result, pale neutral = exact or reference,
+   cyan dashed = comparison or perturbed object, grey hatching = lost bits. */
+.conditioning-lesson {
+  --cs-amber: #edc267;
+  --cs-ref: #ded5bf;
+  --cs-cmp: #97bfca;
+  --cs-text: #d9d3c6;
+  --cs-muted: #a8a294;
+  --cs-grid: #4a4740;
+  --cs-lost: #8a857a;
+}
+
+.conditioning-lesson .cs-figure { margin: 1.75rem 0; min-width: 0; }
+.conditioning-lesson .cs-panels { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: flex-start; min-width: 0; }
+.conditioning-lesson .cs-svg { display: block; width: min(100%, 26rem); height: auto; overflow: visible; }
+.conditioning-lesson .cs-figure--wide .cs-svg { width: min(100%, 24rem); }
+.conditioning-lesson .cs-caption { margin: 0.6rem 0 0; color: var(--cs-muted); font-size: 0.92rem; line-height: 1.55; max-width: 44rem; }
+
+.conditioning-lesson .cs-svg text { font-size: 12.5px; fill: var(--cs-text); font-family: inherit; }
+.conditioning-lesson .cs-svg .cs-small { font-size: 11.5px; fill: var(--cs-muted); }
+.conditioning-lesson .cs-hatch-line { stroke: var(--cs-lost); stroke-width: 1.4; }
+.conditioning-lesson .cs-arrowhead { fill: var(--cs-muted); }
+.conditioning-lesson .cs-arrowhead--result { fill: var(--cs-amber); }
+.conditioning-lesson .cs-arrowhead--cmp { fill: var(--cs-cmp); }
+
+.conditioning-lesson .cs-axis { stroke: var(--cs-grid); stroke-width: 1.2; }
+.conditioning-lesson .cs-guide { stroke: #6a665c; stroke-width: 1; stroke-dasharray: 2 3; }
+.conditioning-lesson .cs-wall { stroke: var(--cs-text); stroke-width: 2.5; }
+.conditioning-lesson .cs-tick { stroke: var(--cs-ref); stroke-width: 1.4; }
+.conditioning-lesson .cs-tick--sub { stroke: var(--cs-lost); }
+.conditioning-lesson .cs-tick--result { stroke: var(--cs-amber); stroke-width: 3; }
+.conditioning-lesson .cs-cell-band { fill: rgba(222, 213, 191, 0.08); stroke: rgba(237, 194, 103, 0.6); }
+.conditioning-lesson .cs-stem { stroke: var(--cs-ref); stroke-width: 2; }
+.conditioning-lesson .cs-stem--sub { stroke: var(--cs-lost); }
+.conditioning-lesson .cs-stem--result { stroke: var(--cs-amber); }
+.conditioning-lesson .cs-stem--cmp { stroke: var(--cs-cmp); stroke-dasharray: 3 2; }
+.conditioning-lesson .cs-lost-fill { fill: url(#cs-hatch); stroke: var(--cs-lost); stroke-width: 0.8; }
+.conditioning-lesson .cs-break { stroke: #1b1a17; stroke-width: 3; fill: none; }
+
+.conditioning-lesson .cs-dot--ref { fill: var(--cs-ref); }
+.conditioning-lesson .cs-dot--result { fill: var(--cs-amber); }
+.conditioning-lesson .cs-dot--cmp { fill: none; stroke: var(--cs-cmp); stroke-width: 2; }
+.conditioning-lesson .cs-point { fill: var(--cs-text); }
+.conditioning-lesson .cs-mean { stroke: var(--cs-cmp); stroke-width: 1.4; stroke-dasharray: 6 4; }
+.conditioning-lesson .cs-bar--result { fill: var(--cs-amber); }
+.conditioning-lesson .cs-bar--ref { fill: var(--cs-ref); }
+.conditioning-lesson .cs-bar--cmp { fill: rgba(151, 191, 202, 0.25); stroke: var(--cs-cmp); stroke-dasharray: 4 3; }
+.conditioning-lesson .cs-region--ref { fill: rgba(222, 213, 191, 0.14); stroke: var(--cs-ref); stroke-width: 1.4; }
+
+.conditioning-lesson .cs-line { fill: none; stroke-width: 2; }
+.conditioning-lesson .cs-line--ref { stroke: var(--cs-ref); }
+.conditioning-lesson .cs-line--second { stroke-dasharray: 9 3 2 3; opacity: 0.9; }
+.conditioning-lesson .cs-line--cmp { stroke: var(--cs-cmp); stroke-dasharray: 6 4; }
+
+/* Links of the error chain: told apart by pattern and label, not hue. */
+.conditioning-lesson .cs-link { stroke: var(--cs-muted); stroke-width: 1.6; fill: none; }
+.conditioning-lesson .cs-link--model { stroke-dasharray: 10 5; }
+.conditioning-lesson .cs-link--data { stroke-dasharray: 2 4; stroke-linecap: round; }
+.conditioning-lesson .cs-link--exact { stroke-dasharray: 0; opacity: 0.6; }
+.conditioning-lesson .cs-svg .cs-link-label { font-size: 11.5px; fill: var(--cs-muted); font-style: italic; }
+.conditioning-lesson .cs-svg .cs-repair { font-size: 12px; fill: var(--cs-amber); }
+.conditioning-lesson .cs-arc { fill: none; stroke-width: 1.8; }
+.conditioning-lesson .cs-arc--forward { stroke: var(--cs-cmp); stroke-dasharray: 6 4; }
+.conditioning-lesson .cs-arc--backward { stroke: var(--cs-amber); }
+.conditioning-lesson .cs-svg .cs-arc-label { font-size: 11.5px; fill: var(--cs-cmp); }
+.conditioning-lesson .cs-svg .cs-arc-label--result { fill: var(--cs-amber); }
+
+.conditioning-lesson .cs-node rect { fill: #24221e; stroke: var(--cs-ref); stroke-width: 1.1; }
+.conditioning-lesson .cs-node--result rect { stroke: var(--cs-amber); stroke-width: 2; }
+.conditioning-lesson .cs-node--ref rect { stroke: var(--cs-ref); stroke-dasharray: 0; }
+.conditioning-lesson .cs-node--half rect { stroke: var(--cs-cmp); stroke-dasharray: 5 3; }
+.conditioning-lesson .cs-node--lost rect { fill: url(#cs-hatch); stroke: var(--cs-lost); }
+.conditioning-lesson .cs-node--cancel rect { stroke: var(--cs-cmp); stroke-width: 2; stroke-dasharray: 5 3; }
+.conditioning-lesson .cs-svg .cs-node-value { font-size: 11px; fill: var(--cs-muted); font-variant-numeric: tabular-nums; }
+
+.conditioning-lesson .cs-bit { fill: #24221e; stroke: var(--cs-ref); stroke-width: 1; }
+.conditioning-lesson .cs-bit--lost { fill: url(#cs-hatch); stroke: var(--cs-lost); }
+.conditioning-lesson .cs-bit--changed { stroke: var(--cs-amber); stroke-width: 2; }
+.conditioning-lesson .cs-bit--result { fill: #24221e; stroke: var(--cs-amber); }
+.conditioning-lesson .cs-svg .cs-bit-text { font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.conditioning-lesson .cs-bits--sign { fill: var(--cs-ref); }
+.conditioning-lesson .cs-bits--exponent { fill: rgba(151, 191, 202, 0.55); stroke: var(--cs-cmp); stroke-width: 0.6; }
+.conditioning-lesson .cs-bits--fraction { fill: var(--cs-amber); stroke: var(--cs-amber); stroke-width: 0.6; }
+
+.conditioning-lesson .cs-cell { fill: #24221e; stroke: var(--cs-ref); stroke-width: 1; }
+.conditioning-lesson .cs-cell--result { stroke: var(--cs-amber); stroke-width: 2.2; fill: #24221e; }
+.conditioning-lesson .cs-cell--locked { fill: url(#cs-hatch); stroke: var(--cs-lost); }
+.conditioning-lesson .cs-svg .cs-cell-text { font-size: 12px; }
+
+.conditioning-lesson .cs-table-scroll { max-width: 100%; overflow-x: auto; margin: 0.8rem 0 0; }
+.conditioning-lesson .cs-table { border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.conditioning-lesson .cs-table th,
+.conditioning-lesson .cs-table td { padding: 0.35rem 0.7rem; border-bottom: 1px solid #ffffff1a; text-align: left; vertical-align: top; }
+.conditioning-lesson .cs-table th { font-weight: 550; color: var(--cs-muted); }
+.conditioning-lesson .cs-td-lost { color: var(--cs-text); background: repeating-linear-gradient(135deg, transparent 0 5px, rgba(138, 133, 122, 0.35) 5px 6px); }
+.conditioning-lesson .cs-table-scroll:focus-visible { outline: 2px solid var(--cs-amber); outline-offset: 3px; }
+
+.conditioning-lesson .flow-reset {
+  background: #27231d; color: #f0dfc3; border: 1px solid #9c7b4a; border-radius: 0.3rem;
+  padding: 0.5rem 0.9rem; font: inherit; min-height: 2.5rem; cursor: pointer; align-self: flex-end;
+}
+.conditioning-lesson .flow-reset:disabled { opacity: 0.5; cursor: default; }
+.conditioning-lesson .flow-reset:focus-visible { outline: 2px solid var(--cs-amber); outline-offset: 3px; }
+
+/* Exact fractions such as 11453246123/34359738368 have no break opportunity; let them wrap. */
+.conditioning-lesson p, .conditioning-lesson li { overflow-wrap: break-word; }
+
+/* Long display formulas scroll inside themselves instead of widening the page at large text sizes. */
+.conditioning-lesson .katex-display { position: relative; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+
+@media (max-width: 640px) {
+  .conditioning-lesson .cs-panels { flex-direction: column; }
+  .conditioning-lesson .cs-figure--wide .cs-svg { width: min(100%, 26rem); }
+}
+.conditioning-lesson .cs-dot--ring { fill: none; stroke: var(--cs-ref); stroke-width: 1.8; }
+.conditioning-lesson .cs-cell--cmp { stroke: var(--cs-cmp); stroke-width: 2; stroke-dasharray: 5 3; }
+.conditioning-lesson .cs-residual { stroke: var(--cs-muted); stroke-width: 1.8; stroke-dasharray: 1.5 3.5; stroke-linecap: round; fill: none; }
+.conditioning-lesson .cs-stem--cmp { stroke-width: 2.5; }
+.conditioning-lesson .cs-dot--lost { fill: none; stroke: var(--cs-lost); stroke-width: 2; }

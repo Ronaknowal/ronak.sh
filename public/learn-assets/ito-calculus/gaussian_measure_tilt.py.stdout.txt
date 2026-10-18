@@ -1,0 +1,4 @@
+total weight: 1.000000000
+new mean: 0.280000000; target: 0.280000000
+new variance: 0.700000000; target: 0.700000000
+This finite-horizon constant shift is normalized by the Gaussian moment formula.

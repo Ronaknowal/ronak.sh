@@ -73,7 +73,7 @@ def cylinder(word):
     if not 1 <= len(word) <= 10 or any(letter not in 'LR' for letter in word):
         raise ValueError('Use one to ten L/R letters.')
     slope, intercept = Fraction(1), Fraction(0)
-    # Build the outer inverse last: LR means L(R(u)).
+    # Build the outer inverse last: LR means L⁻¹(R⁻¹(u)).
     for letter in reversed(word):
         if letter == 'L':
             slope, intercept = slope / 2, intercept / 2
@@ -114,11 +114,11 @@ if __name__ == '__main__':
         print(error)
     print('transient starts', transient_state((1, 0), math.log(2)),
           transient_state((0, 1), math.log(2)))
-    fixture = [(0, (1, 0)), (0.5, (0.8, 0.3)), (1, (-1, 0.2)),
+    samples = [(0, (1, 0)), (0.5, (0.8, 0.3)), (1, (-1, 0.2)),
                (1.5, (-1, -0.2)), (2, (0.8, -0.3)), (2.5, (1, 0)),
                (3, (0.8, 0.3)), (3.5, (0.8, -0.3)), (4, (0.8, 0.3)),
                (5, (-1, -0.1)), (6, (-1, 0.1))]
-    print('section crossings', upward_positive_section(fixture))
+    print('section crossings', upward_positive_section(samples))
     root = math.sqrt((3.2 - 3) * (3.2 + 1))
     exact_pair = [(4.2 - root) / 6.4, (4.2 + root) / 6.4]
     rounded_pair = [0.513045, 0.799455]

@@ -1,0 +1,5 @@
+h∘(g∘f) at 4: 7  (h∘g)∘f at 4: 7
+agree on -50..50: True
+g∘f at 4: 10  f∘g at 4: 9
+f∘id at 4: 5  id∘f at 4: 5
+left == right as Python objects: False

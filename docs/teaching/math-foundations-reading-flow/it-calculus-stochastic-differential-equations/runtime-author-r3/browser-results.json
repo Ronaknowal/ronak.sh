@@ -1,0 +1,204 @@
+{
+ "route": "/learn/topic/it-calculus-stochastic-differential-equations",
+ "measuredAt": "2026-10-17T16:52:08.681Z",
+ "sourceHashes": {
+  "src/learn/data/topics/ito-calculus-stochastic-differential-equations.jsx": "e6db7cb15412d1bf24cc15e38ef0fd7dd6c6c800849da1146ef24ab1ff663127",
+  "src/learn/components/lesson-labs/ItoReadingLesson.jsx": "1f458679a0af7e35cc9b1f3e263a3ebb9c3938d1a8f23f3df9d90974adafaefb",
+  "src/learn/components/lesson-labs/ItoReadingLater.jsx": "17252c9caf492a2543b3d175e378b228b4aa4f73d74a11bc9c65de391f51cc33",
+  "src/learn/components/lesson-labs/ItoReadingShared.jsx": "3dcef4e8c5a20890d330af1849f0df1504372c0be59b9d660c01d19e8812d86f",
+  "src/learn/components/lesson-labs/ItoReadingPrimitives.jsx": "ff56315a8808296f5487160373963aea063dc9003632755f08c2c6a13c265b1a",
+  "src/learn/components/lesson-labs/ItoFoundationDrawings.jsx": "d9c1d7f77f1dc7308c4ec1a147fd01562b41d62d05dcf21d808ff556b29a1638",
+  "src/learn/components/lesson-labs/ItoLawDrawings.jsx": "12a7ae64889081deb9cf4c6b4dfa376257d553a1a619b2d08971d2256996b185",
+  "src/learn/components/lesson-labs/ItoNumericDrawings.jsx": "beb87469ef6276b859b8d2d8abbc6294b2d3c1c8525da2dadd5df26e01e6ca24",
+  "src/learn/components/lesson-labs/ItoProbabilityDrawings.jsx": "bb889a9ae1172f7a8d08f03315537afa9fc8348db455448abe6f2f555f2fe01c",
+  "src/learn/components/lesson-labs/ito-reading.css": "4426677e7f74d21ed28dec0f176ddf30c513656494f456d538ac3a4398fbb5c0",
+  "src/learn/data/ito-reading-models.js": "cbe0d2832f55752e1de8d1e4cb75bcf226d85b3f89342630d73a8d1f2c804dc6"
+ },
+ "layouts": [
+  {
+   "viewport": "desktop",
+   "missing": [],
+   "scrolling": [],
+   "tinyText": [],
+   "pageOverflow": 0,
+   "programmes": 19,
+   "actions": [
+    [
+     "D01 h=1",
+     "With h = 1 the drift adds 0.3, the same normal draw contributes −0.4, and the variance of the noise part is b²h = 0.64."
+    ],
+    [
+     "D02 b=0",
+     "Each split of one time unit still accumulates variance 0; the mean moves by 0.3 per unit time. With b = 0 every increment is a point mass at its mean: the model is an ordinary differential equation."
+    ],
+    [
+     "D02 reset",
+     "Each split of one time unit still accumulates variance 0.64; the mean moves by 0.3 per unit time."
+    ],
+    [
+     "D05 invalid",
+     "ΔW of interval 3 must be a number from −2 to 2; the drawing keeps 0.75."
+    ],
+    [
+     "D05 valid",
+     "The arrows cancel to an endpoint of −1.75, but the squares cannot cancel: Q = 2.8125."
+    ],
+    [
+     "D10 follows",
+     "Number line: half the squared endpoint, minus half the finite sum of squares, versus minus half the elapsed time"
+    ],
+    [
+     "D08 right",
+     "Over all four intervals the right sum is 2.9375; left 0.125, right 2.9375, symmetric 1.5313. Right minus left is always Q = 2.8125."
+    ],
+    [
+     "D05 reset",
+     "The arrows cancel to an endpoint of 0.5, but the squares cannot cancel: Q = 1.125."
+    ],
+    [
+     "D06 next",
+     "One path refined: Q = 1.505 → 1.045 → 0.969 → 1.107. The model's standard deviation shrinks as √(2/n); a single path need not approach 1 monotonically."
+    ],
+    [
+     "D17 rho=1",
+     "The coefficient rows' dot product is the covariance rate: 1. At ρ = ±1 the second row lies on the first: both states move with W₁ alone (rank one)."
+    ],
+    [
+     "D21 sigma=0",
+     "At T = 2: median 1.4918, mean 1.4918, middle 90% from 1.4918 to 1.4918. With σ = 0 or T = 0 the law is a single point."
+    ],
+    [
+     "D26 theta=0",
+     "With θ = 0 and η > 0 the variance grows like η²t without limit: there is no stationary probability law."
+    ],
+    [
+     "D26 corner",
+     "Noise injects variance at rate η² = 1.44; the pull removes it at rate 2θv. They balance at v = η²/(2θ) = 14.4."
+    ],
+    [
+     "D58 n=4096",
+     "At n = 4096: Euler–Maruyama is 0.003 from the Itô solution and Heun is 0.0001 from the Stratonovich solution. The two exact solutions differ by a factor e^(σ²T/2) = 1.896 on every path."
+    ],
+    [
+     "D42 n=512",
+     "At n = 512: signed bias E Y − E X = −0.00023296 (EM underestimates the mean); its plotted magnitude is 0.00023296. RMS: EM 0.02012, Milstein 0.001184."
+    ],
+    [
+     "D42 mu=0",
+     "At n = 512: signed bias E Y − E X = 0 (no first-moment error); its plotted magnitude is 0. RMS: EM 0.013465, Milstein 0.000206."
+    ],
+    [
+     "D43 pending",
+     "Shown: the completed run with 256 paths, 16 steps, μ = 0.4, σ = 0.6, seed 13. Press Run to use 1024 paths. RMS estimate √MSE = 0.14717; the MSE's standard error is in squared units and cannot be attached to the RMS directly."
+    ],
+    [
+     "D43 ran",
+     "Shown: the completed run with 1024 paths, 16 steps, μ = 0.4, σ = 0.6, seed 13. RMS estimate √MSE = 0.11779; the MSE's standard error is in squared units and cannot be attached to the RMS directly."
+    ],
+    [
+     "D44 h=1.5",
+     "EM's second-moment factor (1 − λh)² + σ²h = 1.75: the second moment grows at h = 1.5, although the exact equation (σ² = 1 < 2λ = 2) is mean-square stable for every h."
+    ],
+    [
+     "D56 h=1.9",
+     "ULA's variance recursion v′ = (1 − h)²v + 2h settles at 20, an excess of 19 over the target at h = 1.9."
+    ],
+    [
+     "D57 sde prior run",
+     "Exact output from N(0, 1): reverse SDE gives N(1.990715, 0.250016). Completed run (512 steps, seed 13): mean 1.9746 ± 0.0114, variance 0.2603 ± 0.0082."
+    ],
+    [
+     "D57 exact",
+     "Exact output from p_T: reverse SDE gives N(2, 0.25). Press Run to draw a seeded sample for this pair."
+    ],
+    [
+     "D09 keyboard",
+     "The midpoint is 0.25 + 0.25·z = 0.5625; the two half-step increments are 0.5625 and −0.0625 and still add to 0.5. The endpoint average stays 0.25 whatever z is."
+    ]
+   ],
+   "errors": []
+  },
+  {
+   "viewport": "phone",
+   "missing": [],
+   "scrolling": [],
+   "tinyText": [],
+   "pageOverflow": 0,
+   "programmes": 19,
+   "errors": []
+  },
+  {
+   "viewport": "tablet200",
+   "missing": [],
+   "scrolling": [
+    "D01",
+    "D02",
+    "D03",
+    "D05",
+    "D06",
+    "D09",
+    "D10",
+    "D11",
+    "D13",
+    "D14",
+    "D17",
+    "D18",
+    "D19",
+    "D20",
+    "D22",
+    "D23",
+    "D24",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D32",
+    "D33",
+    "D34",
+    "D35",
+    "D36",
+    "D37",
+    "D38",
+    "D39",
+    "D40",
+    "D41",
+    "D42",
+    "D43",
+    "D44",
+    "D45",
+    "D47",
+    "D48",
+    "D49",
+    "D50",
+    "D52",
+    "D53",
+    "D54",
+    "D57",
+    "D59",
+    "D60",
+    "D61"
+   ],
+   "tinyText": [],
+   "stacked": [
+    "D04",
+    "D07",
+    "D08",
+    "D12",
+    "D15",
+    "D16",
+    "D21",
+    "D30",
+    "D31",
+    "D46",
+    "D51",
+    "D55",
+    "D56",
+    "D58"
+   ],
+   "pageOverflow": 0,
+   "programmes": 19,
+   "errors": []
+  }
+ ]
+}

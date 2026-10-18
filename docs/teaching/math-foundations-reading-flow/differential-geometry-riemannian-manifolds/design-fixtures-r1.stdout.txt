@@ -1,0 +1,133 @@
+
+## A charts
+225 deg labels (theta-, theta+): (-135, 225)
+practice 315 deg labels: (-45, 315)
+practice 315 unit tangent: [0.707107, 0.707107]
+transition on the overlap: theta+ = theta- on (0,pi); theta+ = theta- + 2pi on (-pi,0)
+
+## B tangent space and induced metric
+radius-2 sphere at theta=60: |d_theta F| (=R): 2.0
+radius-2 sphere at theta=60: |d_phi F| (=R sin theta): 1.732051
+ratio check sqrt(3): 1.732051
+DG07 theta=15: unit ellipse semi-axes (dtheta, dphi): (1.0, 3.863703)
+DG07 theta=30: unit ellipse semi-axes (dtheta, dphi): (1.0, 2.0)
+DG07 theta=60: unit ellipse semi-axes (dtheta, dphi): (1.0, 1.154701)
+DG07 theta=90: unit ellipse semi-axes (dtheta, dphi): (1.0, 1.0)
+
+## C differential and metric gradient
+shear 1 cost 1: G: [[1.0, 1.0], [1.0, 2.0]]
+omega: [2.0, 1.0]
+xi: [3.0, -1.0]
+world: [2.0, -1.0]
+df(v) and <xi,v>_G for v=(1,2): (4.0, 4.0)
+shear 1 cost 2 world gradient (old programme print; leaked old practice 3): [2.0, -0.25]
+shear 1 cost 1.5 world gradient (new programme print): [2.0, -0.444444]
+PRACTICE 3 (shear 2, dx^2+9dy^2): G: [[1.0, 2.0], [2.0, 13.0]]
+omega: [2.0, 3.0]
+xi: [2.222222, -0.111111]
+world: [2.0, -0.111111]
+PRACTICE 3 world y-component -1/9: -0.111111
+unit sphere projection at (1,0,0) of (1,2,0): [0.0, 2.0, 0.0]
+practice 2 projection: [2.0, 0.0, -1.0]
+
+## D length, distance and area
+90 deg: arc, chord (unit): (1.5707963267948966, 1.4142135623730951)
+separation 30: arc, chord: (0.5235987755982988, 0.5176380902050415)
+separation 60: arc, chord: (1.0471975511965976, 0.9999999999999999)
+separation 120: arc, chord: (2.0943951023931953, 1.7320508075688772)
+separation 179: arc, chord: (3.12413936106985, 1.9999238461283426)
+band fraction [30,60] (old practice 4; not used in main text): 0.183013
+PRACTICE 4 R=3 latitude length at 20 deg: 6.446928
+PRACTICE 4 equator length R=3: 18.849556
+PRACTICE 4 band fraction [20,50]: 0.148453
+DG13 18-degree band area fractions: [0.024472, 0.07102, 0.110616, 0.139384, 0.154508, 0.154508, 0.139384, 0.110616, 0.07102, 0.024472]
+DG13 exact cap fraction within 30 deg of north pole: 0.066987
+DG13 theta-uniform sample fraction in that cap (seed 20261017, n=2000): 0.1555
+DG13 z-uniform sample fraction in that cap: 0.074
+DG13 theta-uniform expected fraction 30/180: 0.166667
+
+## E exponential, logarithm and retraction
+step 0.8: Exp angle, retraction angle atan: (0.8, 0.6747409422235527)
+step 1.0: Exp angle, retraction angle atan: (1.0, 0.7853981633974483)
+DG15 |v|=4: Exp endpoint: [-0.653644, -0.756802, -0.0]
+DG15 shortest Log: [0.0, -2.283185, 0.0]
+DG15 shortest Log length 2pi-4: 2.283185
+practice 5 (3pi/2) Exp endpoint: [-0.0, -1.0, -0.0]
+practice 5 shortest Log: [0.0, -1.570796, 0.0]
+DG16 angle gap t - atan t: [0.214602, 0.008543, 0.000331, 9e-06, 0.0]
+DG16 t^3/3: [0.333333, 0.009, 0.000333, 9e-06, 0.0]
+DG16 log-log slope (t <= 0.1): 2.9974
+
+## F connection in polar coordinates
+line (t,1) at t=0: r'', -r th'^2, residuals: (1.0, -1.0, 0.0, 0.0)
+line (t,1) at t=1: r'', -r th'^2, residuals: (0.353553, -0.353553, 0.0, 0.0)
+line (t,2) at t=0: r'', -r th'^2, residuals: (0.5, -0.5, 0.0, 0.0)
+
+## G transport, path dependence and angle excess
+octant loop final arrow: [0.0, 1.0, 0.0]
+DG20 N->A direct arrival: [0.0, 0.0, -1.0]
+DG20 N->B->A arrival: [0.0, -1.0, 0.0]
+DG20 angle between arrivals (deg): 90.0
+wedge 50: area on R=3, K, area*K (turn, deg): (7.853981633974483, 0.1111111111111111, 50.0)
+wedge 60: area on R=3, K, area*K (turn, deg): (9.42477796076938, 0.1111111111111111, 59.99999999999999)
+DG21 octant: angle sum (deg), excess (rad), area (rad^2): (270.0, 1.5707963267948966, 1.5707963267948966)
+DG21 small right-angle triangle (legs 0.2 rad): angle sum (deg), excess, area: (181.15355957606758, 0.020133412720289456, 0.020133412720289266)
+PRACTICE 12 angles 90,75,60 on R=2: excess (rad), excess (deg), area: (0.7853981633974483, 45, 3.141592653589793)
+
+## H curvature family, Jacobi spread and Gauss-Bonnet
+practice 8 K at u=0 for a=1+u^2, scalar: (-2.0, -4.0)
+s/R=0.5: S/R flat, sphere, hyperbolic: (0.5, 0.479425538604203, 0.5210953054937474)
+s/R=1.0: S/R flat, sphere, hyperbolic: (1.0, 0.8414709848078965, 1.1752011936438014)
+s/R=1.5: S/R flat, sphere, hyperbolic: (1.5, 0.9974949866040544, 2.1292794550948173)
+sphere total curvature 4pi and 2pi*chi (chi=2): (12.566370614359172, 12.566370614359172)
+torus R=2 r=1: K outer, K inner: (0.3333333333333333, -1.0)
+torus total curvature (numerical, chi=0): -0.0
+
+## I means, SPD paths, Fisher and hyperbolic
+circle chord mean of 0,0,90 (deg): 26.565051
+circle intrinsic mean of 0,0,90 (deg): 30.0
+diag(1,4)/diag(4,1): arithmetic, affine, log-Euclidean midpoint diagonals: (array([2.5, 2.5]), array([2., 2.]), array([2., 2.]))
+determinants: endpoints, arithmetic midpoint (swelling), affine midpoint: (4.0, 6.250000000000001, 4.0)
+DG25 non-commuting pair T2: [[0.875, 0.649519], [0.649519, 1.625]]
+DG25 arithmetic midpoint: [[1.4375, 0.32476], [0.32476, 1.0625]]
+DG25 log-Euclidean midpoint: [[1.237437, 0.306186], [0.306186, 0.883883]]
+DG25 affine midpoint: [[1.205528, 0.272352], [0.272352, 0.891042]]
+DG25 midpoint dets arithmetic, log-E, affine (endpoints 1): (1.421875, 0.9999999999999997, 1.0000000000000004)
+DG25 log-E vs affine midpoint Frobenius gap: 0.057956
+PRACTICE 9 arithmetic, affine midpoints: (array([2.5, 5. ]), array([2., 3.]))
+PRACTICE 9 affine distance: 2.598001
+PRACTICE 10 Bernoulli distance p=1/4 to boundary (pi/3): (1.0471975511965979, 1.0471975511965976)
+DG26 equal-u ticks at k*pi/8: p values: [0.03806, 0.146447, 0.308658, 0.5, 0.691342, 0.853553, 0.96194]
+upper half-plane vertical distance y=1 to y=e: 1.0
+Poincare disk distance from centre to radius 0.5: 1.098612
+Poincare disk distance from centre to radius 0.9: 2.944439
+Poincare disk distance from centre to radius 0.99: 5.293305
+DG27 d((0.5,0),(0,0.5)): 1.6807
+PRACTICE 13 d((0.6,0),(0,0.8)): 2.960588
+PRACTICE 13 check |u-v|^2: 1.0
+DG27 tree depth 1: hyperbolic radius 1.5 -> Euclidean radius, circle length: (0.6351489523872873, 13.378657387131112)
+DG27 tree depth 2: hyperbolic radius 3.0 -> Euclidean radius, circle length: (0.9051482536448664, 62.94416455306467)
+DG27 tree depth 3: hyperbolic radius 4.5 -> Euclidean radius, circle length: (0.9780261147388136, 282.7622584490338)
+Laplace-Beltrami of cos(theta) on unit sphere: coefficient: -2.0
+
+## J Rayleigh optimization
+PRACTICE 11 start (0, 0, 1): status, value, gradient norm: ('stationary', 7.0, '0.000e+00')
+PRACTICE 11 start (1, 2, 3): status, value, gradient norm: ('stationary', 1.0, '5.264e-07')
+PRACTICE 11 Hessian curvatures at e3 (2(mu-7)): (-12, -8)
+diag(1,2,4) from (1,1,1), first step 1: status, iterations (overshoot case): ('iteration limit', 500)
+overshoot case: first three iterates: [[0.57735, 0.57735, 0.57735], [0.787726, 0.358057, -0.50128], [0.917366, 0.195426, 0.346768]]
+DG29 diag(1,2,4) from (1,1,1), first step 0.25, tol 1e-6: status, value, |grad|, iterations: ('stationary', 1.0, '8.489e-07', 22)
+DG29 first five iterates: [[0.57735, 0.57735, 0.57735], [0.816497, 0.571548, 0.08165], [0.927621, 0.372629, -0.025826], [0.977788, 0.209312, 0.010925], [0.994061, 0.108697, -0.005193]]
+DG30 central-difference errors for h=1e-1..1e-7: ['5.43e-03', '5.44e-05', '5.44e-07', '5.44e-09', '4.78e-11', '8.54e-11', '5.29e-10']
+DG30 slope between h=1e-1 and 1e-3: 1.999566
+
+## U library probes (scratch environment)
+pymanopt version: 2.2.1
+pymanopt SteepestDescent cost, |first component| (e1 eigenvector), eigh minimum: (1.0, 1.0, 1.0)
+geoopt version: 0.5.1
+geoopt PoincareBall.dist((0.6,0),(0,0.8)) vs formula: (2.960588, 2.960588)
+geomstats version: 2.8.0
+geomstats exp, log: ([0.696707, 0.717356, 0.0], [0.0, 0.8, 0.0])
+geomstats parallel transport N->A of (1,0,0): [0.0, 0.0, -1.0]
+
+numpy 2.3.5

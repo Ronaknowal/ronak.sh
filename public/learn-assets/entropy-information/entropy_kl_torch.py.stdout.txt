@@ -1,0 +1,6 @@
+manual KL(P||Q) per row: [0.141113, 0.358298]
+batchmean: 0.249705 = mean of rows 0.249705
+reduction='mean': 0.083235 = batchmean / 3 classes
+soft CE - KL per row: [0.801819, 0.693147] teacher entropy: [0.801819, 0.693147]
+autograd gradient row 1: [0.166813, -0.08269, -0.084124]
+Q - P row 1:            [0.166813, -0.08269, -0.084124]

@@ -1,0 +1,94 @@
+{
+  "topic": "decision-theory-risk-cost-sensitive-decisions",
+  "row": {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/reading-flow-revision.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-10-18T07:23:55.694765+00:00",
+      "manuscript": "src/learn/data/topics/decision-theory-risk-cost-sensitive-decisions.jsx",
+      "visualSpecifications": "docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/design-r1.md",
+      "files": {
+        "src/learn/data/topics/decision-theory-risk-cost-sensitive-decisions.jsx": "b5f27e98c15c2a56807374a767b033ced9f922925e7ab611751292ae074753bb",
+        "src/learn/components/lesson-labs/DecisionTheoryDrawings.jsx": "3378698608969a9653286f0dfd82eec85e841934004c6e4d03a4d9c5ccb51288",
+        "src/learn/components/lesson-labs/DecisionTheoryLabs.jsx": "00305a43185cb974161b56c51b98fa42bac1c788c968759a9a2160d6afb52119",
+        "src/learn/components/lesson-labs/decision-theory-reading.css": "a086744ed536e8b82bd55395ae13e887ea52bffe0fca81f7f53ef2256be985c9",
+        "src/learn/data/decision-theory-models.js": "d37146e3e6af263d123e65f4c19f45de5df253ecd0acce2859503cfa770c29f8",
+        "src/learn/data/decision-theory-examples.js": "04b1459c773fb7644ddbf6e5c4f3c3c1767b3ea236f5022079034bc0a603023a",
+        "src/learn/data/decision-theory-library-example.js": "9a1c9ad3159074a6b4022d13455431f915bdb8f8369ac740daaa333206bd1dad",
+        "src/learn/data/curriculum/blueprints/decision-theory-risk-cost-sensitive-decisions.js": "88082bbbb7437c0d71671244a0654804b7e6277cae13443ec3c7d07842893004",
+        "docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/reading-flow-revision.md": "e73e05389a2969a64110e53342b1221ddc6183f3b1c4be0e1f9359b48a4bb405",
+        "docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/design-r1.md": "629d5cc2cc7e2506f2e59831ae72d151b041b19293ad5f485e9776f613ae038c",
+        "docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/design-r2.md": "a28e75893369794876ed24f48634a78fcba78e561e190c4af2ed56f509ee6be0",
+        "docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/design-fixtures-r2.py": "7242473ea480af3c9ba83006ffefc46f9b5fb544deaa5fcf31dd889bf8d06894",
+        "docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/design-fixtures-r2.stdout.txt": "bab13b435a1882ecace9ff40bcd33465eb2880852a573b91cbdd8587ea47c9bc",
+        "docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/research/decision-sklearn-probe-r2.py": "c0d9f09a816044447d7a3817414b9bf5a9ff6fe79a05af8a3bf07985f004b5c5",
+        "docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/research/decision-sklearn-probe-r2.stdout.txt": "70ba119e29637ce11938c776dcee1e4d6ecd1735c8fbe9f5c3bae5da3735b039",
+        "docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/independent-design-review-r1.md": "2d5c1bff812cf0f18b932fcf93adb54548ab5ff0fa0e07f21f53fa896e39c8ae",
+        "docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/numbers-r3.py": "a1e4523fbd13d9db3c5386d6572363833c12c6b54f124f70b263bb0d0c7dd69c",
+        "docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/browser-check-r3.cjs": "056698b1827b0a897ae88f3d5019114b6364e59704a4cc9cf86ee1a640586894"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent runtime review of revision 3 (reading-flow-revision.md lists the reading order and evidence); then focused corrections, reviewer closure and coordinator integration.",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "docs/teaching/DECISION-THEORY-VERIFICATION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:47.571Z",
+          "manuscript": "src/learn/data/topics/decision-theory-risk-cost-sensitive-decisions.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/decision-theory-risk-cost-sensitive-decisions.jsx": "4fc3db155c2e1eb243f23351202b3a1eb81aba68fa5df31d7b162bd38c34d7de",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/decision-theory-risk-cost-sensitive-decisions.js": "e2aeba0b608b721cca100342d57b8d406051f425b1c0fcef24b5517a3f8dec5a",
+            "src/learn/data/decision-theory-examples.js": "04b1459c773fb7644ddbf6e5c4f3c3c1767b3ea236f5022079034bc0a603023a"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:47.573Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/decision-theory-risk-cost-sensitive-decisions.jsx": "4fc3db155c2e1eb243f23351202b3a1eb81aba68fa5df31d7b162bd38c34d7de",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/DecisionTheoryLabs.jsx": "505d82061a8353b112dcba1788365b0d8be26d735927217e53658f4ff30ba862",
+            "src/learn/data/decision-theory-models.js": "9778efca2609e6dc9605ecce0fc1c929d88c090863f64876976bb6819d572918",
+            "src/learn/components/lesson-labs/decision-theory-labs.css": "d9955a0411dfa04d0daf39e2b3ed50bc4df5505bb72370bb59c4515b2a9a0ece",
+            "src/learn/components/lesson-labs/DecisionTheoryFigures.jsx": "93e7ab812622522f1b562ec7e9b1d20aac4a509293c7994fb1f8e6581d8577bf",
+            "src/learn/data/decision-theory-examples.js": "04b1459c773fb7644ddbf6e5c4f3c3c1767b3ea236f5022079034bc0a603023a",
+            "src/learn/data/curriculum/blueprints/decision-theory-risk-cost-sensitive-decisions.js": "e2aeba0b608b721cca100342d57b8d406051f425b1c0fcef24b5517a3f8dec5a"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      }
+    ]
+  }
+}

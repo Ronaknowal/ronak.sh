@@ -1,0 +1,3 @@
+candidate families: 1024
+natural families: 4
+recovered arrows A -> B: [(0, 0), (0, 1), (1, 0), (1, 1)]

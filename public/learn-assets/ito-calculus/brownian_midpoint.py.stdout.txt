@@ -1,0 +1,5 @@
+endpoint average (symmetric tag): 0.2500
+conditional midpoint mean 0.2500, variance 0.0625
+z=+1.0: midpoint 0.5000, half-step increments 0.5000 and 0.0000, sum 0.5000
+z=+0.0: midpoint 0.2500, half-step increments 0.2500 and 0.2500, sum 0.5000
+z=-1.0: midpoint 0.0000, half-step increments 0.0000 and 0.5000, sum 0.5000

@@ -1,0 +1,4 @@
+mean=0.177192; variance=0.175672
+Cov(deltaW,J)=0.213440; Var(J)=0.183829
+Var(J | deltaW)=0.001601164
+deltaW=0.200000; coupled J=0.142742

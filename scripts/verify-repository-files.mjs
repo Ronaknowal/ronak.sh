@@ -15,7 +15,7 @@ function localAuthoringArtifact(file) {
   const parts = file.slice('docs/teaching/'.length).split('/');
   const stoppedWorkspaces = {
     'classical-ml-reading-flow': ['t-sne-umap-manifold-learning', 'non-negative-matrix-factorization-nmf', 'feature-scaling-encoding-imputation', 'cross-validation-hyperparameter-tuning', 'regularization-l1-l2-elastic-net-dropout'],
-    'math-foundations-reading-flow': ['entropy-cross-entropy-kl-divergence', 'mutual-information-information-bottleneck', 'rate-distortion-theory', 'f-divergences-integral-probability-metrics', 'dynamical-systems-theory-chaos', 'it-calculus-stochastic-differential-equations'],
+    'math-foundations-reading-flow': ['entropy-cross-entropy-kl-divergence', 'mutual-information-information-bottleneck', 'rate-distortion-theory', 'f-divergences-integral-probability-metrics', 'dynamical-systems-theory-chaos', 'it-calculus-stochastic-differential-equations', 'functional-analysis-rkhs', 'topology-topological-data-analysis-tda', 'category-theory-emerging-use-in-ml', 'differential-geometry-riemannian-manifolds', 'conditioning-stability-numerical-analysis', 'decision-theory-risk-cost-sensitive-decisions'],
     'deep-learning-beginner': [], 'deep-learning-completion': [], 'llm-architecture-training': [],
   };
   if (Object.hasOwn(stoppedWorkspaces, parts[0]) && parts[1] && !stoppedWorkspaces[parts[0]].includes(parts[1])) {

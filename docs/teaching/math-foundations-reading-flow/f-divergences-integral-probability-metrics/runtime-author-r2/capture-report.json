@@ -1,0 +1,1181 @@
+[
+ {
+  "layout": "desktop",
+  "heading": "f-Divergences & Integral Probability Metrics",
+  "pageOverflow": 0,
+  "errors": [],
+  "figures": [
+   {
+    "id": "D01",
+    "width": 760,
+    "height": 684,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D02",
+    "width": 760,
+    "height": 678,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D03",
+    "width": 760,
+    "height": 1145,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D04",
+    "width": 760,
+    "height": 877,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D05",
+    "width": 760,
+    "height": 719,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D06",
+    "width": 760,
+    "height": 872,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D07",
+    "width": 760,
+    "height": 2524,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D08",
+    "width": 760,
+    "height": 872,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D09",
+    "width": 760,
+    "height": 754,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D10",
+    "width": 760,
+    "height": 560,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D11",
+    "width": 760,
+    "height": 639,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D12",
+    "width": 760,
+    "height": 515,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D13",
+    "width": 760,
+    "height": 890,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D14",
+    "width": 760,
+    "height": 824,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D15",
+    "width": 760,
+    "height": 1007,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D16",
+    "width": 760,
+    "height": 1106,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D17",
+    "width": 760,
+    "height": 1035,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D18",
+    "width": 760,
+    "height": 2009,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D19",
+    "width": 760,
+    "height": 1465,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D20",
+    "width": 760,
+    "height": 1654,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D21",
+    "width": 760,
+    "height": 1903,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D22",
+    "width": 760,
+    "height": 562,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D23",
+    "width": 760,
+    "height": 750,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D24",
+    "width": 760,
+    "height": 2302,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D25",
+    "width": 760,
+    "height": 1332,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D26",
+    "width": 760,
+    "height": 1031,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D27",
+    "width": 760,
+    "height": 1091,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D28",
+    "width": 760,
+    "height": 1706,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D29",
+    "width": 760,
+    "height": 2329,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D30",
+    "width": 760,
+    "height": 893,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D31",
+    "width": 760,
+    "height": 1323,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D32",
+    "width": 760,
+    "height": 1960,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D33",
+    "width": 760,
+    "height": 1481,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D34",
+    "width": 760,
+    "height": 1109,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D35",
+    "width": 760,
+    "height": 1663,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D36",
+    "width": 760,
+    "height": 466,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D37",
+    "width": 760,
+    "height": 1323,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D38",
+    "width": 760,
+    "height": 2828,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D39",
+    "width": 760,
+    "height": 517,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D40",
+    "width": 760,
+    "height": 1999,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D41",
+    "width": 760,
+    "height": 1364,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D42",
+    "width": 760,
+    "height": 904,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D43",
+    "width": 760,
+    "height": 1403,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D44",
+    "width": 760,
+    "height": 838,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D45",
+    "width": 760,
+    "height": 1133,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D46",
+    "width": 760,
+    "height": 638,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D47",
+    "width": 760,
+    "height": 977,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D48",
+    "width": 760,
+    "height": 851,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D49",
+    "width": 760,
+    "height": 853,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D50",
+    "width": 760,
+    "height": 815,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D51",
+    "width": 760,
+    "height": 1003,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D52",
+    "width": 760,
+    "height": 414,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D53",
+    "width": 760,
+    "height": 1669,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D54",
+    "width": 760,
+    "height": 873,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D55",
+    "width": 760,
+    "height": 806,
+    "scrollers": 0,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "layout": "phone",
+  "heading": "f-Divergences & Integral Probability Metrics",
+  "pageOverflow": 0,
+  "errors": [],
+  "figures": [
+   {
+    "id": "D01",
+    "width": 350,
+    "height": 492,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D02",
+    "width": 350,
+    "height": 464,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D03",
+    "width": 350,
+    "height": 715,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D04",
+    "width": 350,
+    "height": 698,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D05",
+    "width": 350,
+    "height": 740,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D06",
+    "width": 350,
+    "height": 1663,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D07",
+    "width": 350,
+    "height": 2711,
+    "scrollers": 2,
+    "wider": false
+   },
+   {
+    "id": "D08",
+    "width": 350,
+    "height": 884,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D09",
+    "width": 350,
+    "height": 539,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D10",
+    "width": 350,
+    "height": 855,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D11",
+    "width": 350,
+    "height": 702,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D12",
+    "width": 350,
+    "height": 792,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D13",
+    "width": 350,
+    "height": 741,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D14",
+    "width": 350,
+    "height": 1620,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D15",
+    "width": 350,
+    "height": 637,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D16",
+    "width": 350,
+    "height": 968,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D17",
+    "width": 350,
+    "height": 696,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D18",
+    "width": 350,
+    "height": 2029,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D19",
+    "width": 350,
+    "height": 945,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D20",
+    "width": 350,
+    "height": 1503,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D21",
+    "width": 350,
+    "height": 1531,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D22",
+    "width": 350,
+    "height": 661,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D23",
+    "width": 350,
+    "height": 654,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D24",
+    "width": 350,
+    "height": 1421,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D25",
+    "width": 350,
+    "height": 788,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D26",
+    "width": 350,
+    "height": 766,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D27",
+    "width": 350,
+    "height": 759,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D28",
+    "width": 350,
+    "height": 1349,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D29",
+    "width": 350,
+    "height": 1835,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D30",
+    "width": 350,
+    "height": 711,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D31",
+    "width": 350,
+    "height": 1059,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D32",
+    "width": 350,
+    "height": 1685,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D33",
+    "width": 350,
+    "height": 931,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D34",
+    "width": 350,
+    "height": 933,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D35",
+    "width": 350,
+    "height": 1290,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D36",
+    "width": 350,
+    "height": 934,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D37",
+    "width": 350,
+    "height": 1117,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D38",
+    "width": 350,
+    "height": 2424,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D39",
+    "width": 350,
+    "height": 882,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D40",
+    "width": 350,
+    "height": 1928,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D41",
+    "width": 350,
+    "height": 1251,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D42",
+    "width": 350,
+    "height": 1432,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D43",
+    "width": 350,
+    "height": 1144,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D44",
+    "width": 350,
+    "height": 739,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D45",
+    "width": 350,
+    "height": 1300,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D46",
+    "width": 350,
+    "height": 511,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D47",
+    "width": 350,
+    "height": 867,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D48",
+    "width": 350,
+    "height": 659,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D49",
+    "width": 350,
+    "height": 1710,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D50",
+    "width": 350,
+    "height": 690,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D51",
+    "width": 350,
+    "height": 1084,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D52",
+    "width": 350,
+    "height": 782,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D53",
+    "width": 350,
+    "height": 1415,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D54",
+    "width": 350,
+    "height": 876,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D55",
+    "width": 350,
+    "height": 674,
+    "scrollers": 0,
+    "wider": false
+   }
+  ]
+ },
+ {
+  "layout": "tablet200",
+  "heading": "f-Divergences & Integral Probability Metrics",
+  "pageOverflow": 0,
+  "errors": [],
+  "figures": [
+   {
+    "id": "D01",
+    "width": 411,
+    "height": 918,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D02",
+    "width": 411,
+    "height": 908,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D03",
+    "width": 411,
+    "height": 1256,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D04",
+    "width": 411,
+    "height": 1576,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D05",
+    "width": 411,
+    "height": 1651,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D06",
+    "width": 411,
+    "height": 2788,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D07",
+    "width": 411,
+    "height": 5499,
+    "scrollers": 2,
+    "wider": false
+   },
+   {
+    "id": "D08",
+    "width": 411,
+    "height": 1851,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D09",
+    "width": 411,
+    "height": 1145,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D10",
+    "width": 411,
+    "height": 1546,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D11",
+    "width": 411,
+    "height": 1830,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D12",
+    "width": 411,
+    "height": 1804,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D13",
+    "width": 411,
+    "height": 1479,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D14",
+    "width": 411,
+    "height": 3021,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D15",
+    "width": 411,
+    "height": 1165,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D16",
+    "width": 411,
+    "height": 1960,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D17",
+    "width": 411,
+    "height": 1357,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D18",
+    "width": 411,
+    "height": 4311,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D19",
+    "width": 411,
+    "height": 1816,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D20",
+    "width": 411,
+    "height": 3093,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D21",
+    "width": 411,
+    "height": 3143,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D22",
+    "width": 411,
+    "height": 1612,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D23",
+    "width": 411,
+    "height": 1500,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D24",
+    "width": 411,
+    "height": 2481,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D25",
+    "width": 411,
+    "height": 1310,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D26",
+    "width": 411,
+    "height": 1483,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D27",
+    "width": 411,
+    "height": 1637,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D28",
+    "width": 411,
+    "height": 2649,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D29",
+    "width": 411,
+    "height": 3548,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D30",
+    "width": 411,
+    "height": 1612,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D31",
+    "width": 411,
+    "height": 2333,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D32",
+    "width": 411,
+    "height": 3426,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D33",
+    "width": 411,
+    "height": 1760,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D34",
+    "width": 411,
+    "height": 2206,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D35",
+    "width": 411,
+    "height": 2503,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D36",
+    "width": 411,
+    "height": 2088,
+    "scrollers": 2,
+    "wider": false
+   },
+   {
+    "id": "D37",
+    "width": 411,
+    "height": 2608,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D38",
+    "width": 411,
+    "height": 5316,
+    "scrollers": 2,
+    "wider": false
+   },
+   {
+    "id": "D39",
+    "width": 411,
+    "height": 2121,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D40",
+    "width": 411,
+    "height": 4162,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D41",
+    "width": 411,
+    "height": 2711,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D42",
+    "width": 411,
+    "height": 3471,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D43",
+    "width": 411,
+    "height": 2597,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D44",
+    "width": 411,
+    "height": 1895,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D45",
+    "width": 411,
+    "height": 3236,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D46",
+    "width": 411,
+    "height": 1100,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D47",
+    "width": 411,
+    "height": 2225,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D48",
+    "width": 411,
+    "height": 1453,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D49",
+    "width": 411,
+    "height": 4009,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D50",
+    "width": 411,
+    "height": 1353,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D51",
+    "width": 411,
+    "height": 2365,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D52",
+    "width": 411,
+    "height": 1171,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D53",
+    "width": 411,
+    "height": 2957,
+    "scrollers": 0,
+    "wider": false
+   },
+   {
+    "id": "D54",
+    "width": 411,
+    "height": 2262,
+    "scrollers": 1,
+    "wider": false
+   },
+   {
+    "id": "D55",
+    "width": 411,
+    "height": 1601,
+    "scrollers": 1,
+    "wider": false
+   }
+  ]
+ }
+]

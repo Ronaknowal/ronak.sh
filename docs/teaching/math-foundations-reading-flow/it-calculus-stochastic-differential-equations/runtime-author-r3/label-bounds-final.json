@@ -1,0 +1,740 @@
+{
+ "desktop": {
+  "D01": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D02": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D03": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D04": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D05": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D06": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D07": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D08": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D09": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D10": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D11": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D12": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D13": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D14": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D15": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D16": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D17": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D18": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D19": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D20": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D21": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D22": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D23": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D24": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D25": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D26": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D27": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D28": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D29": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D30": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D31": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D32": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D33": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D34": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D35": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D36": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D37": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D38": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D39": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D40": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D41": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D42": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D43": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D44": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D45": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D46": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D47": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D48": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D49": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D50": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D51": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D52": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D53": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D54": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D55": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D56": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D57": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D58": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D59": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D60": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D61": {
+   "clipped": [],
+   "overlaps": []
+  }
+ },
+ "phone": {
+  "D01": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D02": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D03": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D04": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D05": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D06": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D07": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D08": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D09": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D10": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D11": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D12": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D13": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D14": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D15": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D16": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D17": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D18": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D19": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D20": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D21": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D22": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D23": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D24": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D25": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D26": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D27": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D28": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D29": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D30": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D31": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D32": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D33": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D34": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D35": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D36": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D37": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D38": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D39": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D40": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D41": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D42": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D43": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D44": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D45": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D46": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D47": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D48": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D49": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D50": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D51": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D52": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D53": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D54": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D55": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D56": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D57": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D58": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D59": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D60": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D61": {
+   "clipped": [],
+   "overlaps": []
+  }
+ },
+ "tablet200": {
+  "D01": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D02": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D03": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D04": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D05": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D06": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D07": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D08": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D09": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D10": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D11": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D12": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D13": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D14": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D15": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D16": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D17": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D18": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D19": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D20": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D21": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D22": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D23": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D24": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D25": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D26": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D27": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D28": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D29": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D30": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D31": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D32": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D33": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D34": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D35": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D36": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D37": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D38": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D39": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D40": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D41": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D42": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D43": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D44": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D45": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D46": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D47": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D48": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D49": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D50": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D51": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D52": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D53": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D54": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D55": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D56": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D57": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D58": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D59": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D60": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D61": {
+   "clipped": [],
+   "overlaps": []
+  }
+ }
+}

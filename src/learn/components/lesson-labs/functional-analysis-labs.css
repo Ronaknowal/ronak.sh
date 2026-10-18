@@ -1,48 +1,112 @@
-.functional-lab,.functional-inline{margin:2rem 0;padding:1.4rem 1.25rem;border:1px solid #343c48;border-radius:12px;background:#111720;color:#d9e0ea;min-width:0}
-.functional-lab h3,.functional-inline h3{margin:0 0 .8rem;color:#f1e3bd;font-size:1.18rem;line-height:1.45}
-.functional-lab p,.functional-inline figcaption{font-size:.96rem;line-height:1.75;color:#bfc9d8}
-.functional-control{display:flex;flex-direction:column;gap:.45rem;margin:1rem 0;font-size:.95rem;line-height:1.55;color:#d8e1ee}
-.functional-control input:not([type=range]),.functional-control select{font:inherit;color:#e6edf5;background:#0b1018;padding:.7rem;border:1px solid #536071;border-radius:6px;width:100%;min-width:0;box-sizing:border-box}
-.functional-control input[type=range]{width:100%;accent-color:#d9b969;min-height:28px}
-.functional-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0 .2rem}
-.functional-lab button{font:inherit;font-size:.9rem;color:#e8d8b1;background:#1b2530;border:1px solid #596271;padding:.65rem .85rem;min-height:44px;border-radius:6px;cursor:pointer}
-.functional-lab :focus-visible,.functional-inline :focus-visible{outline:3px solid #e6c475;outline-offset:3px}
-.functional-checkbox{display:flex;align-items:center;gap:.7rem;margin:1rem 0;font-size:.95rem;line-height:1.5;min-height:44px}
-.functional-checkbox input{width:19px;height:19px;accent-color:#d9b969;flex-shrink:0}
-.functional-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem 1.2rem;margin:1.2rem 0;border-top:1px solid #344151;padding-top:.8rem}
-.functional-metrics div{min-width:0;padding:.4rem 0}
-.functional-metrics dt{color:#aebacb;font-size:.85rem;line-height:1.5}
-.functional-metrics dd{margin:.2rem 0 0;font-size:1.1rem;line-height:1.5;color:#e8d8b1;overflow-wrap:anywhere}
-.functional-plot{margin:1.2rem 0;min-width:0}
-.functional-plot svg{display:block;width:100%;max-width:570px;margin:auto;overflow:visible}
-.functional-plot text{font-family:inherit;fill:#c3ccda;font-size:17px}
-.functional-grid{stroke:#2d3846;stroke-width:1}
-.functional-zero{stroke:#62748a;stroke-width:1}
-.functional-query{stroke:#ded3b5;stroke-width:1.4;stroke-dasharray:3 4}
-.functional-curve{fill:none;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
-.functional-tone-0{stroke:#e7c26b}.functional-tone-1{stroke:#71c9b4}.functional-tone-2{stroke:#aeb1ee}
-.functional-fill{fill:#bfa257;fill-opacity:.17}
-.functional-marker{fill:#e9c771;stroke:#101722;stroke-width:1.2}
-.functional-marker-alt{fill:#91b6e7;stroke:#101722;stroke-width:1.2}
-.functional-plot figcaption{font-size:.87rem;line-height:1.65;color:#aebbc9;margin-top:.7rem}
-.functional-legend{display:inline-block;margin-right:1rem;white-space:normal}
-.functional-legend-0{color:#e7c26b}.functional-legend-1{color:#71c9b4}.functional-legend-2{color:#aeb1ee}
-.functional-matrix-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;min-width:0}
-.functional-matrix-pair>*{min-width:0}
-.functional-slope-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;padding:1rem 0}
-.functional-slope-strip>div{text-align:center;font-size:.95rem}
-.functional-slope-strip small{display:block;font-size:.8rem;line-height:1.5}
-.functional-overlap{height:18px;border:1px solid #627183;margin:.5rem 0;overflow:hidden}
-.functional-overlap span{height:100%;display:block;background:#6abbab}
-.functional-error{padding:.7rem;border-left:3px solid #e38f87;color:#f2c4bc!important}
-.functional-atoms{display:flex;justify-content:space-around;border-bottom:1px solid #637086;padding:1rem .2rem .5rem;margin:1rem 0}
-.functional-atoms>div{text-align:center;min-width:35px}
-.functional-atom-bars{height:96px;display:flex;gap:4px;align-items:flex-end;justify-content:center;margin-bottom:.4rem}
-.functional-atom-bars span{width:15px;background:#e2bd6b}.functional-atom-bars span+span{background:#7bb7d8}
-.functional-sequence{overflow:auto;max-width:100%;padding:.4rem 0}
-.functional-sequence-row{display:grid;grid-template-columns:56px repeat(5,1fr) 20px;gap:5px;min-width:450px;padding:.35rem 0;font-size:.95rem}
-.functional-sequence-row span{text-align:center;padding:.2rem;background:#1a2430}
-.functional-kept{color:#e4ca87;border-bottom:2px solid #c3a569}
-.functional-mode-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1rem;margin:.7rem 0;padding:.8rem;border-left:3px solid #d2b465;background:#19232e;font-size:.94rem;line-height:1.5}
-@media(max-width:620px){.functional-lab,.functional-inline{padding:1rem .65rem;margin:1.5rem 0}.functional-matrix-pair{grid-template-columns:1fr}.functional-metrics{grid-template-columns:1fr 1fr;gap:.5rem}.functional-mode-row{grid-template-columns:1fr;gap:.35rem}.functional-plot svg{max-width:420px}.functional-lab .lesson-table-wrap{font-size:.85rem}.functional-lab h3{font-size:1.1rem}.functional-slope-strip small{font-size:.74rem}}
-@media(max-width:350px){.functional-metrics{grid-template-columns:1fr}.functional-lab,.functional-inline{padding:1rem .5rem}.functional-atom-bars span{width:12px}}
+/* Functional Analysis & RKHS drawings and labs. Reading-flow presentation: no frames,
+   panels or headings. Colour roles follow docs/teaching/math-foundations-reading-flow/visual-vocabulary.md. */
+.functional-analysis-lesson {
+  --fa-amber: #edc267;
+  --fa-ref: #ded5bf;
+  --fa-cmp: #97bfca;
+  --fa-lav: #b8a6da;
+  --fa-rose: #e6a1b0;
+  --fa-text: #d9d3c6;
+  --fa-muted: #a8a294;
+  --fa-grid: #4a4740;
+}
+
+.functional-analysis-lesson .fa-figure { margin: 1.75rem 0; }
+.functional-analysis-lesson .fa-panels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: flex-start;
+}
+.functional-analysis-lesson .fa-panels--stack { flex-direction: column; }
+.functional-analysis-lesson .fa-svg {
+  display: block;
+  width: min(100%, 24rem);
+  height: auto;
+  overflow: visible;
+}
+.functional-analysis-lesson .fa-svg--small { width: min(100%, 13rem); }
+.functional-analysis-lesson .fa-caption,
+.functional-analysis-lesson .fa-moments {
+  margin: 0.6rem 0 0;
+  color: var(--fa-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  max-width: 44rem;
+}
+
+.functional-analysis-lesson .fa-svg text { font-size: 12.5px; fill: var(--fa-text); font-family: inherit; }
+.functional-analysis-lesson .fa-axes line { stroke: var(--fa-grid); stroke-width: 1; }
+.functional-analysis-lesson .fa-axes text { fill: var(--fa-muted); font-size: 11.5px; }
+.functional-analysis-lesson .fa-axes .fa-zero { stroke: #6a665c; stroke-dasharray: 2 3; }
+.functional-analysis-lesson .fa-axis-name { font-style: italic; }
+
+.functional-analysis-lesson .fa-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.functional-analysis-lesson .fa-thick { stroke-width: 3; }
+.functional-analysis-lesson .fa-result { stroke: var(--fa-amber); }
+.functional-analysis-lesson .fa-ref { stroke: var(--fa-ref); }
+.functional-analysis-lesson .fa-cmp { stroke: var(--fa-cmp); stroke-dasharray: 6 4; }
+.functional-analysis-lesson .fa-lav { stroke: var(--fa-lav); }
+.functional-analysis-lesson .fa-rose { stroke: var(--fa-rose); }
+.functional-analysis-lesson .fa-section { stroke: var(--fa-ref); stroke-width: 1.1; opacity: 0.7; }
+.functional-analysis-lesson .fa-ghost { stroke: var(--fa-amber); stroke-width: 1.2; opacity: 0.35; }
+.functional-analysis-lesson .fa-resid { stroke: var(--fa-text); stroke-width: 1.6; stroke-dasharray: 1.5 3.5; fill: none; }
+.functional-analysis-lesson .fa-query { stroke: var(--fa-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.functional-analysis-lesson .fa-zero-witness { stroke: var(--fa-ref); stroke-width: 2.5; opacity: 0.55; }
+.functional-analysis-lesson .fa-stack { stroke-width: 3; }
+.functional-analysis-lesson .fa-stem { stroke-width: 4; }
+.functional-analysis-lesson .fa-stem.fa-cmp { stroke-dasharray: 4 2; }
+.functional-analysis-lesson .fa-vector { stroke-width: 2.4; }
+.functional-analysis-lesson .fa-vector.fa-cmp { stroke-dasharray: 6 4; }
+.functional-analysis-lesson .fa-subspace { stroke: var(--fa-muted); stroke-width: 1.5; }
+.functional-analysis-lesson .fa-level { stroke: var(--fa-grid); stroke-width: 1.2; }
+.functional-analysis-lesson .fa-right-angle { fill: none; stroke: var(--fa-text); stroke-width: 1; }
+.functional-analysis-lesson .fa-lift { stroke: var(--fa-muted); stroke-width: 1; stroke-dasharray: 1 3; }
+.functional-analysis-lesson .fa-tick-mark { stroke: var(--fa-amber); stroke-width: 3; }
+
+.functional-analysis-lesson .fa-dot { stroke: none; }
+.functional-analysis-lesson .fa-dot.fa-result { fill: var(--fa-amber); }
+.functional-analysis-lesson .fa-dot.fa-ref { fill: var(--fa-ref); }
+.functional-analysis-lesson .fa-dot.fa-lav { fill: var(--fa-lav); }
+.functional-analysis-lesson .fa-dot.fa-rose { fill: var(--fa-rose); }
+.functional-analysis-lesson .fa-dot.fa-cmp { fill: var(--fa-cmp); stroke: none; stroke-dasharray: none; }
+.functional-analysis-lesson .fa-cmp-fill { fill: none; stroke: var(--fa-cmp); stroke-width: 1.4; }
+
+.functional-analysis-lesson .fa-area { fill: var(--fa-amber); fill-opacity: 0.2; stroke: none; }
+.functional-analysis-lesson .fa-bar { stroke: none; }
+.functional-analysis-lesson .fa-bar.fa-result { fill: var(--fa-amber); }
+.functional-analysis-lesson .fa-bar.fa-ref { fill: var(--fa-ref); fill-opacity: 0.35; }
+.functional-analysis-lesson .fa-bar.fa-missing { fill: var(--fa-ref); fill-opacity: 0.12; }
+.functional-analysis-lesson .fa-bar.fa-overlap { fill-opacity: 0.75; }
+.functional-analysis-lesson .fa-step-0 { opacity: 0.4; }
+.functional-analysis-lesson .fa-step-1 { opacity: 0.7; }
+.functional-analysis-lesson .fa-step-2 { opacity: 1; }
+
+.functional-analysis-lesson .fa-cell { fill: var(--fa-ref); stroke: var(--fa-grid); stroke-width: 1; }
+.functional-analysis-lesson .fa-hatch-lines line { stroke: #f4efe4; stroke-width: 1.1; opacity: 0.55; }
+.functional-analysis-lesson .fa-cell-text { font-weight: 600; fill: #f4efe4; paint-order: stroke; stroke: #15140f; stroke-width: 3.5px; stroke-linejoin: round; }
+
+.functional-analysis-lesson .fa-label.fa-result { fill: var(--fa-amber); stroke: none; }
+.functional-analysis-lesson .fa-label.fa-ref { fill: var(--fa-ref); stroke: none; }
+.functional-analysis-lesson .fa-label.fa-cmp { fill: var(--fa-cmp); stroke: none; stroke-dasharray: none; }
+.functional-analysis-lesson .fa-label.fa-lav { fill: var(--fa-lav); stroke: none; }
+.functional-analysis-lesson .fa-label.fa-rose { fill: var(--fa-rose); stroke: none; }
+.functional-analysis-lesson .fa-label.fa-muted { fill: var(--fa-muted); }
+
+.functional-analysis-lesson .fa-reset {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--fa-text);
+  background: transparent;
+  border: 1px solid #5a564c;
+  border-radius: 0.35rem;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+}
+.functional-analysis-lesson .fa-reset:hover { border-color: var(--fa-amber); color: var(--fa-amber); }
+.functional-analysis-lesson .fa-reset:focus-visible { outline: 2px solid var(--fa-amber); outline-offset: 2px; }
+
+/* Display maths scrolls inside its own box; position keeps KaTeX's hidden MathML inside it. */
+.functional-analysis-lesson .katex-display { position: relative; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.2rem; }
+.functional-analysis-lesson .fa-thin { stroke-width: 1.2; }
+.functional-analysis-lesson .fa-sub { font-size: 75%; }

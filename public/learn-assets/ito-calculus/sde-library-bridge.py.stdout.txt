@@ -1,0 +1,4 @@
+Euler library max_error 0.00e+00
+terminal exact/Euler/Milstein/coarse Euler [1.166451361, 1.137738417, 1.166095848, 1.147363476]
+coarse/fine Brownian endpoint agreement True
+two-state additive terminal [-0.043612965, 0.085165292]

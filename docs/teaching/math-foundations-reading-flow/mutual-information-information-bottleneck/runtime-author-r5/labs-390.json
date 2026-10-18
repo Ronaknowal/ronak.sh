@@ -1,0 +1,136 @@
+{
+ "width": "390",
+ "root": "",
+ "results": [
+  {
+   "name": "M03 unequal rows give .601747 and .120181",
+   "ok": true,
+   "detail": "joint law: area = p(x,y) width = H(Y|X=x) H(Y) = .721928 .468996 1 0 X0 .75 X1 .25 .675 .125 .125 Y0 Y1 H(Y) H(Y|X) .601747 0 1 bits H(Y|X) I(X;Y) H(Y|X) = .75×.468996 + .25×1 = .601747 bits. I(X;Y) ="
+  },
+  {
+   "name": "M03 inverted channel gives 1 bit",
+   "ok": true,
+   "detail": "joint law: area = p(x,y) width = H(Y|X=x) H(Y) = 1 0 0 0 X0 .5 X1 .5 .5 .5 Y0 Y1 H(Y) H(Y|X) = 0 I(X;Y) 1 0 1 bits H(Y|X) I(X;Y) H(Y|X) = .5×0 + .5×0 = 0 bits. I(X;Y) = 1 − 0 = 1 bits. P(X=1), height "
+  },
+  {
+   "name": "M03 empty row handled",
+   "ok": true,
+   "detail": "joint law: area = p(x,y) width = H(Y|X=x) H(Y) = 0 0 0 X0 1 1 Y0 Y1 H(Y) H(Y|X) = 0 I(X;Y) = 0 0 1 bits H(Y|X) I(X;Y) H(Y|X) = 1×0 + 0×(no row) = 0 bits. I(X;Y) = 0 − 0 = 0 bits. P(X=1), height of row"
+  },
+  {
+   "name": "M03 reset",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M12 both reveals 1 bit",
+   "ok": true,
+   "detail": "up A1 B1, mass .25 Y0 = 1 Y1 = 0 Revealing both: remaining H(Y|·) = 0 bits, information 1 bits. Revealed feature A only B only Both A and B Reset to revealing A"
+  },
+  {
+   "name": "M12 B alone 0 bits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M16 encoder .5 keeps 0",
+   "ok": true,
+   "detail": ") kept lost Y and Z disagree when exactly one flip happens: .1×.5 + .9×.5 = .5. Kept 0 of .531004 bits; lost .531004. Label flip probability: 0.1 Encoder flip probability: 0.5 Reset to flips .1 and .2"
+  },
+  {
+   "name": "M16 encoder 0 loses 0",
+   "ok": true,
+   "detail": ". Kept .531004 of .531004 bits; lost 0. Label flip probability: 0.1 Encoder flip probability: 0 Reset to flips .1 and .2"
+  },
+  {
+   "name": "M25 noise control appears for noisy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M25 beta 0 vertical",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M25 noise control hidden otherwise",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M31 last stored update",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M31 step 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M35 mismatched gaps open",
+   "ok": true,
+   "detail": " ◇ decoder s(Y|Z1) Y0 = 0.6 Y1 = 0.4 U = .278072 + .736966 = 1.015037; L = .173254 − .343091 = −.169838 bits. The true point does not move. Reference P(Z=1): 0.9 Decoder flip probability: 0.6 Reset to matched auxiliaries"
+  },
+  {
+   "name": "M35 reset matched",
+   "ok": true,
+   "detail": "r s(Y|Z1) Y0 = 0.26 Y1 = 0.74 U = .278072 + 0 = .278072; L = .173254 − 0 = .173254 bits. The true point does not move. Reference P(Z=1): 0.5 Decoder flip probability: 0.26 Reset to matched auxiliaries"
+  },
+  {
+   "name": "M41 zero noise infinite",
+   "ok": true,
+   "detail": "ensity curve. 0 4 0 3.5 I(X;Z), bits noise SD σ σ = 0: I(X;Z) = ½ log₂(1 + 1/σ²) = ∞ bits. Noise SD σ: 0 Reset to σ = .5"
+  },
+  {
+   "name": "M41 sigma 1 gives .5",
+   "ok": true,
+   "detail": " given X = 1 0 4 0 3.5 I(X;Z), bits noise SD σ σ = 1: I(X;Z) = ½ log₂(1 + 1/σ²) = .5 bits. Noise SD σ: 1 Reset to σ = .5"
+  },
+  {
+   "name": "M42 scale 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M44 eight categories .460927",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M44 new sample",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M44 reset",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M45 shuffle 20",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M48 2009 grouped",
+   "ok": true,
+   "detail": "Species (rows) by island (columns), 2009, N = 120 Adelie .433333 Chinstrap .2 Gentoo .366667 16 36 24 44 Biscoe other (Dream + Torgersen) Empirical MI: three islands .735118 bits; Biscoe / other .6141"
+  },
+  {
+   "name": "M48 reset",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "controls present",
+   "ok": true,
+   "detail": "41"
+  },
+  {
+   "name": "no page or console errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

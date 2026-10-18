@@ -1,0 +1,5 @@
+all four pairs once  mediator counts [1, 1, 1, 1]  product: True
+remove p00           mediator counts [0, 1, 1, 1]  product: False
+duplicate q00        mediator counts [2, 1, 1, 1]  product: False
+compatible pairs: [('s0', 't0'), ('s1', 't0'), ('s2', 't1'), ('s2', 't2')] (4 of 9)
+unique job map: {'j0': ('s1', 't0'), 'j1': ('s2', 't2')}  lands in pullback: True

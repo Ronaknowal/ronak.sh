@@ -1,0 +1,28 @@
+import {pathToFileURL} from 'node:url';
+const root='C:/Personal Projects and files/Portfolio/Portfolio/src/learn/data/';
+const M=await import(pathToFileURL(root+'mutual-information-models.js'));
+const R=await import(pathToFileURL(root+'information-reading-models.js'));
+const f=v=>Number(v.toFixed(6));
+const out={};
+const fair=M.finiteInformation([[.4,.1],[.1,.4]]);
+out.fair={hx:f(fair.hx),hy:f(fair.hy),hxy:f(fair.hxy),mi:f(fair.mi),hyx:f(fair.conditionalEntropy)};
+const un=R.rowLaw(.25,.1,.5);out.unequal={joint:un.joint,hy:f(un.hy),hyx:f(un.conditionalEntropy),mi:f(un.mi)};
+out.cap=[.1,.3,.5,.7].map(p=>[p,f(R.rowLaw(p,.2,.8).mi)]);
+const init=M.bottleneckIterations(3,0,'signal',.1).current;
+out.initial={objective:f(init.objective),pZ:init.pZ.map(f),rate:f(init.rate),relevance:f(init.relevance)};
+const kl=(p,q)=>p.reduce((s,v,i)=>s+(v===0?0:v*(Math.log(v)-Math.log(q[i]))),0);
+const r=[.2,.8],w=[[.6,.4],[.4,.6]];
+const gr=kl(init.pZ,r)/Math.LN2,gs=3*init.pZ.reduce((s,p,z)=>s+p*kl(init.decoder[z],w[z])/Math.LN2,0),c=3*init.inputRelevance;
+out.free={J:f(init.objective),constant:f(c),gr:f(gr),gs:f(gs),F:f(init.objective+c+gr+gs)};
+const it=M.bottleneckIterations(3,40,'signal',.1).current,sym=M.bottleneckIterations(3,40,'symmetric',.1).current;
+out.iter={J:f(it.objective),R:f(it.rate),T:f(it.relevance),enc:it.encoder.map(r=>r.map(f)),symJ:f(sym.objective)};
+const vb=M.variationalInformationBounds(.8,.4,3);out.gap={J:f(vb.objective),upper:f(vb.objectiveUpper),gr:f(vb.rateGap),gs3:f(3*vb.predictiveGap),U:f(vb.rateUpper),L:f(vb.predictiveLower)};
+const m0=M.variationalInformationBounds(.5,.26,3);out.matched={R:f(m0.rate),T:f(m0.relevance),U:f(m0.rateUpper),L:f(m0.predictiveLower)};
+let ext={uMax:-1,lMin:9,lMax:-9};for(let a=.1;a<=.9001;a+=.01)for(let b=.05;b<=.6001;b+=.01){const v=M.variationalInformationBounds(Math.min(a,.9),Math.min(b,.6),3);ext.uMax=Math.max(ext.uMax,v.rateUpper);ext.lMin=Math.min(ext.lMin,v.predictiveLower);ext.lMax=Math.max(ext.lMax,v.predictiveLower);}
+out.boundsRange=Object.fromEntries(Object.entries(ext).map(([k,v])=>[k,f(v)]));
+const smp=R.sampleWithDonors({categories:4,count:100,seed:831,mode:'independent'});out.sample={mi:f(smp.mi),shuffled:smp.shuffled.map(f),counts:smp.counts};
+const smp8=R.sampleWithDonors({categories:8,count:100,seed:831,mode:'independent'});out.sample8=f(smp8.mi);
+out.gauss=[.5,1,2].map(s=>[s,f(M.gaussianNoiseInformation(s))]);
+out.critic={loss:f(-Math.log2(.6)),bound:f(2+Math.log2(.6)),rareE:f(.99+.01*Math.exp(5)),logRare:f(Math.log(.99+.01*Math.exp(5))),miss50:f(.99**50)};
+out.interaction={xor:1-0,common:0-1};
+console.log(JSON.stringify(out,null,1));

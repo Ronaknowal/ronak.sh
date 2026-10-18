@@ -1,0 +1,5 @@
+violating sensors: ['s1']
+repaired direct map: ('North', 'North', 'South')
+violations after repair: []
+deviceOf ∘ id = deviceOf: True
+id ∘ deviceOf = deviceOf: True

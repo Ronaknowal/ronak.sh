@@ -1,978 +1,754 @@
-// Exact complete content-r3 projection; see runtime-manuscript-projection-r1.json.
-import {Prose,H2,H3,CodeBlock} from '../content';
-import {Math as InlineMath,MathBlock} from '../content/Math.jsx';
+// Mutual Information & Information Bottleneck, revision 5 reading flow.
+import {Prose,H2,H3} from '../content';
+import {MathBlock} from '../content/Math.jsx';
 import RemoteCodeBlock from '../content/RemoteCodeBlock.jsx';
-import {NeuralTable} from './NeuralLessonElements.jsx';
 import Drawing from './InformationReadingDrawings.jsx';
 import {InformationProvider} from './InformationReadingState.jsx';
 import './information-reading.css';
-function Payload({file,output}){return <section data-payload={file}><RemoteCodeBlock source={'/learn-assets/mutual-information/'+file} filename={file} language={output?'output':'python'}/></section>;}
-export default function InformationReadingLesson(){return <InformationProvider><div className="lesson-pilot lesson-flow information-reading"><Prose opening="summary">{"Two sensors can produce equally long streams while answering very different questions. One may reveal a fault; another may mostly record an irrelevant lighting change. We first measure how an observation changes a probability law. Then we design a representation that preserves the distinctions useful for a chosen task."}</Prose>
 
-<Prose opening="prerequisites">{"Use joint and conditional probability, weighted averages and logarithms from Probability and Entropy. We reconstruct the necessary table operations here. The finite optimization section later uses a derivative under a normalization constraint; the neural computation reconnects the Gaussian pathwise derivative from Variational Inference. The first five sections establish the central ideas. The later sections retain the algorithms, derivations, continuous cases and estimation limits, with complete code beside the mechanism it implements."}</Prose>
+function Payload({file,output}){return <section data-payload={file}><RemoteCodeBlock source={'/learn-assets/mutual-information/'+file} filename={file} language={output?'output':'python'}/></section>;}
+function Equation({children}){return <div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{children}</MathBlock></div>;}
+const entropyLesson='/learn/path/full-curriculum/entropy-cross-entropy-kl-divergence';
+
+export default function InformationReadingLesson(){return <InformationProvider><div className="lesson-pilot lesson-flow information-reading">
+<Prose opening="summary">{"Two sensors can produce equally long streams while answering very different questions. One may reveal a fault; another may mostly record an irrelevant lighting change. This lesson measures how much an observation tells us about a variable we care about, then designs representations that keep the useful part and discard the rest."}</Prose>
+
+<Prose opening="prerequisites">{"Joint and conditional probability, weighted averages and logarithms, and conditional entropy with its chain rule from Entropy, Cross-Entropy & KL Divergence, section 6. Section 6 here uses a derivative under a normalization constraint; section 7 reuses the Gaussian pathwise derivative from Variational Inference."}</Prose>
+
+<Prose opening="route">{"First pass: sections 1–5, with the labs in sections 1, 3 and 4 and practice 1–8. They build mutual information, its three equivalent forms, conditional information, data processing and the bottleneck objective. Return for sections 6–9: computing a bottleneck, variational training bounds, continuous variables and estimating information from samples. Blocks marked Deeper can wait."}</Prose>
+
+<Prose opening="exploration">{"Every lab opens on the worked example in the text. Its readout states the live numbers; Reset returns to that example."}</Prose>
 
 <H2>{"1. Measure the value of an observation"}</H2>
 
-<Prose>{"In the preceding Entropy example, two bits agreed 90% of the time. Here we deliberately choose a noisier observation: a binary feature X agrees with a fair target bit Y 80% of the time. X names the observation; Y names the label we want to infer. The picture describes the complete declared probability law, not four collected samples."}</Prose>
+<Prose>{"Entropy section 6 measured how uncertain a label Y remains once a context X is known: H(Y|X), each row's remaining entropy weighted by how often that row occurs. The next question is how much knowing X helped. Take a binary observation X that agrees with a fair label Y 80% of the time, noisier than Entropy's 90% context. The drawing shows the complete declared probability law, not four collected samples."}</Prose>
 
 <Drawing id="M01"/>
 
-<Prose>{"The pair (X=0,Y=0) has probability .4, as does (1,1). Each disagreement has probability .1. These four possibilities exhaust the experiment, since their probabilities sum to one. Adding the two cells with Y=0 gives .5; adding the Y=1 cells also gives .5. Before looking at X, either label is equally likely and H(Y)=1 bit."}</Prose>
+<Prose>{"Read the square as one unit of probability. The top row is X0 and the bottom row X1; each has height .5 because both observations are equally likely. Inside a row, the cut shows how Y is distributed when that row occurs: X0 is split .8 to Y0 (amber) and .2 to Y1 (blue), X1 the other way round. Each cell's area is a joint probability: .5 × .8 = .4 for (X0, Y0), .5 × .2 = .1 for (X0, Y1), and .1 and .4 in the bottom row. Adding the amber areas gives P(Y0) = .4 + .1 = .5, so before X is seen the label is a fair bit with H(Y) = 1 bit."}</Prose>
 
-<Prose>{"An observation retains one row of this joint table. To turn its remaining masses into probabilities, divide by that row's total."}</Prose>
+<Prose>{"Observing X keeps one row. To read that row as a probability law, stretch it to total width one by dividing its cells by the row's probability."}</Prose>
 
 <Drawing id="M02"/>
 
-<Prose>{"For X=0, the retained masses are .4 and .1, with total .5. Dividing each by .5 gives P(Y=0|X=0)=.8 and P(Y=1|X=0)=.2. For X=1, the conditional probabilities are (.2,.8). The vertical bar means “given”; it changes the reference population to the selected row. A row with zero probability has no conditional distribution determined by this law, so the display labels it unavailable rather than inventing an all-zero probability vector."}</Prose>
+<Prose>{"The kept X0 row has masses .4 and .1 with total .5; dividing gives P(Y0 | X0) = .8 and P(Y1 | X0) = .2. The vertical bar reads “given”: the selected row has become the whole population. Its remaining uncertainty is the binary entropy H₂(.2) = .721928 bits, where H₂(p) = −p log₂ p − (1 − p) log₂(1 − p) as in Entropy section 2. The X1 row gives the same value. A row with zero probability has no conditional law, so the drawings leave such a row as an empty dotted line rather than inventing one."}</Prose>
 
-<Prose>{"Each conditional label distribution has entropy h₂(.2), where h₂(p)=−p log₂p−(1−p)log₂(1−p). As before, a zero-mass term contributes zero by its limit. We must weight the row entropies by the probability of encountering each observation."}</Prose>
+<Prose>{"Each row's remaining entropy must be weighted by how often the row occurs. The lab draws that weighting as area, next to the joint law it comes from."}</Prose>
 
 <Drawing id="M03"/>
 
-<Prose>{"Here both row weights are .5 and both row entropies are .721928095 bits. The weighted contributions are .360964047 bits each, giving H(Y|X)=.721928095 bits. The bracket between the initial one bit and this conditional total is .278071905 bits. This average reduction is "}<strong>{"mutual information"}</strong>{", abbreviated MI:"}</Prose>
+<Prose>{"Beside the joint law (below it on a narrow screen), each row's remaining entropy is a bar with the same height as its row, so the bar's area is p(x) H(Y | X = x). Here both bars have width .721928 and height .5, giving .360964 bits each and a total H(Y | X) = .721928 bits. The dashed rectangle has width H(Y) = 1 and the full height, so its area is H(Y). The lavender part it covers beyond the bars, 1 − .721928 = .278072 bits, is the average reduction in uncertainty about Y from seeing X. This is "}<strong>{"mutual information"}</strong>{", abbreviated MI:"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"I(X;Y)=H(Y)-H(Y\\mid X),\\qquad\nH(Y\\mid X)=\\sum_x p(x)H(Y\\mid X=x)."}</MathBlock></div>
+<Equation>{"I(X;Y)=H(Y)-H(Y\\mid X),\\qquad\nH(Y\\mid X)=\\sum_x p(x)\\,H(Y\\mid X=x)."}</Equation>
 
-<Prose>{"MI is a property of the joint probability law. It is not the success rate of one classifier, the number of input features, or evidence that one variable caused the other. The .278 bits describes expected uncertainty removed; it does not say that 27.8% of labels are correct."}</Prose>
+<Prose>{"MI belongs to the whole joint law. It is not the accuracy of a classifier and not evidence that X causes Y: .278 bits is uncertainty removed on average, not 27.8% of labels made correct."}</Prose>
 
-<Prose>{"Equal row entropies can hide an incorrect implementation. The later practice table (.45,.15; .10,.30) has unequal row masses (.6,.4), but both normalized rows have entropy .811278124 bits. A wrong uniform average happens to agree there. To expose the error, use joint rows (.675,.075) and (.125,.125). Their masses are .75 and .25, and their conditional label laws are (.9,.1) and (.5,.5). The correct remaining uncertainty is "}{".75×"}<wbr/>{".468995594+"}<wbr/>{".25×"}<wbr/>{"1="}<wbr/>{".601746695"}{" bits. A uniform average gives .734497797 bits because it overweights the rarer, more uncertain context. The unequal-entropy preset draws both actual multipliers; it keeps its whole table fixed while you select a row."}</Prose>
+<Prose>{"Try the controls one at a time. Moving P(X=1) changes the row heights while each bar keeps its width: the weights change, the row entropies do not. Now set P(X=1) = .25, P(Y=1 | X=0) = .1 and P(Y=1 | X=1) = .5. These are Entropy's unequal rows, joint (.675, .075) and (.125, .125). Their entropies are .468996 and 1 bit; weighted by .75 and .25 they give H(Y|X) = .601747 bits. The label is no longer fair: H(Y) = H₂(.2) = .721928, so MI = .120181 bits. Now the X1 bar sticks out past the dashed rectangle, coloured coral: seeing X1 leaves Y more uncertain than it was before. The area rule still holds once both parts count. The lavender gap left by X0 is .75 × (.721928 − .468996) = .189699, the coral excess from X1 is .25 × (1 − .721928) = .069518, and MI is their difference, .189699 − .069518 = .120181 bits. Finally set the two label probabilities equal. Both rows are then cut at the same place, the bars reach the dashed rectangle, and MI is zero."}</Prose>
 
-<Prose>{"The binary-channel preset allows source prevalence and channel error to change. Every joint cell, row weight and conditional entropy follows that new law. Reset returns to the fair 80%-agreement law. The later product-law view shares this state; scrolling to it does not create a second experiment."}</Prose>
+<Prose>{"That coral excess is the case Entropy also met. In its "}<a href={entropyLesson+'#6-predict-with-the-information-you-have'}>{"A OR B example"}</a>{", seeing A = 0 raised the label's uncertainty from .811278 to 1 bit, while A = 1 removed it. Weighted, H(Y | A) = .5 and I(A;Y) = .311278 bits: positive on average although one observation made things worse. Decision trees use this same quantity: a split's information gain is the label entropy at a node minus the weighted entropy of its branches, which is the MI between the split outcome and the label under that node's training law ("}<a href={'/learn/topic/decision-trees-random-forests'}>{"Decision Trees & Random Forests"}</a>{")."}</Prose>
 
-<Prose>{"“Observation reduces uncertainty” is an average statement. Consider independent fair bits U,V and let Y=U OR V: Y is one unless both inputs are zero. The following partition shows why an individual observation can do the opposite."}</Prose>
-
-<Drawing id="M04"/>
-
-<Prose>{"Three of the four equally likely pairs give Y=1, so the initial entropy is "}{"h₂(.75)="}<wbr/>{".811278124"}{" bits. If U=0, the label is exactly the still-fair V, with entropy one bit: this observation increases uncertainty. If U=1, Y is certainly one, with entropy zero. Each U case occurs half the time, so H(Y|U)=.5 bits and I(U;Y)=.311278124 bits. Averaging over the declared observation law is essential."}</Prose>
-
-<Prose>{"A feature can also be perfectly informative while a particular decision rule is always wrong. Set the binary channel's error to one and follow the two crossed paths."}</Prose>
+<Prose>{"A feature can also be perfectly informative while a particular decision rule is always wrong. In the lab, set P(Y=1 | X=0) = 1 and P(Y=1 | X=1) = 0, then look at the channel drawn as edges."}</Prose>
 
 <Drawing id="M05"/>
 
-<Prose>{"Now X=0 means Y=1 and X=1 means Y=0. Copying X as the predicted label has zero accuracy; inverting X is perfect. The conditional entropy is zero and MI is one bit. Information concerns the distinctions a suitable decoder could exploit, not whether a chosen decoder uses the right correspondence. At error .5 the two rows are identical, so observing X changes nothing and MI is zero. At errors zero and one, the correspondence differs but the information is equally complete."}</Prose>
+<Prose>{"Every edge crosses: X0 always produces Y1 and X1 always produces Y0. Each row is pure, so H(Y | X) = 0 and MI is one full bit. Copying X as the guess is always wrong; inverting it is always right. MI measures the distinctions a suitable decoder could exploit, not whether a chosen decoder uses the right correspondence."}</Prose>
 
 <H2>{"2. Compare the pairing with independence"}</H2>
 
-<Prose>{"The conditional calculation starts with one row at a time. A second view asks how the whole pairing differs from a law in which X and Y are independent while keeping their marginal distributions unchanged."}</Prose>
+<Prose>{"Section 1 worked row by row. A second view compares the whole table with the law X and Y would have if they were independent but kept the same totals: the product of the marginals."}</Prose>
 
 <Drawing id="M06"/>
 
-<Prose>{"For the fair 80%-agreement example, both marginals are (.5,.5). Multiplying a row mass by a column mass gives .25 in every independent-reference cell. The actual joint law has .4 on the agreement cells and .1 on the disagreement cells. Its dependence lives in which values occur together, even though its row and column totals match the reference exactly."}</Prose>
+<Prose>{"In the product law every cell is row total × column total = .5 × .5 = .25, so every row is cut at the same place, the dashed line at P(Y0) = .5. The actual rows are cut at .8 and .2. Both tables have identical row and column totals; the dependence lives entirely in which values occur together."}</Prose>
 
-<Prose>{"Take one positive joint cell and compare its probability with that independent-reference probability. A logarithm measures the relative change on the same additive scale used for information prices."}</Prose>
+<Prose>{"Compare each cell with its product-law probability. A logarithm puts the ratio on the same additive scale as information."}</Prose>
 
 <Drawing id="M07"/>
 
-<Prose>{"For an agreement cell, .4/.25=1.6 and "}{"log₂(1.6)="}<wbr/>{".678071905"}{" bits. For a disagreement cell, .1/.25=.4 and "}{"log₂(.4)="}<wbr/>{"−1.321928095"}{" bits. The signed quantity is "}<strong>{"pointwise mutual information"}</strong>{":"}</Prose>
+<Prose>{"An agreement cell has .4 / .25 = 1.6, and log₂ 1.6 = .678072 bits. A disagreement cell has .1 / .25 = .4, and log₂ .4 = −1.321928 bits. This signed value for one pair of outcomes is "}<strong>{"pointwise mutual information"}</strong>{":"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"\\imath(x;y)=\\log_2 p(x,y)-\\log_2 p(x)-\\log_2 p(y)."}</MathBlock></div>
+<Equation>{"\\imath(x;y)=\\log_2 p(x,y)-\\log_2 p(x)-\\log_2 p(y)."}</Equation>
 
-<Prose>{"A negative value says this particular pair occurs less often than the independent reference predicts. It does not contradict nonnegative average MI. Weight the two positive values by .4 each and the two negative values by .1 each: "}<span className="ir-inline-calculation"><wbr/>{"2"}<wbr/>{"×.4"}<wbr/>{"×.678071905"}<wbr/>{"+2"}<wbr/>{"×.1"}<wbr/>{"×(−1.321928095)"}<wbr/>{"=.278071905"}</span>{" bits. In the linked investigation, selecting a cell traces exactly one of these contributions. Changing the common law updates both this product comparison and the earlier conditional calculation."}</Prose>
+<Prose>{"A negative value means the pair occurs less often than independence would predict. Weighting each value by its joint probability and adding gives 2 × .4 × .678072 + 2 × .1 × (−1.321928) = .278072 bits, the same MI as section 1."}</Prose>
 
-<Prose>{"The two calculations agree because the same terms regroup. The next drawing aligns the joint, marginal and conditional contributions before cancellation."}</Prose>
+<Prose>{"The two routes agree because the same terms regroup. Write p(x,y) = p(x) p(y|x) inside the first logarithm: the pointwise value becomes log₂ p(y|x) − log₂ p(y). Averaging −log₂ p(y) over the joint law gives H(Y); averaging −log₂ p(y|x) gives H(Y|X). So"}</Prose>
 
-<Drawing id="M08"/>
+<Equation>{"\\begin{aligned}\nI(X;Y)\n&=\\sum_{x,y}p(x,y)\\log_2\\frac{p(x,y)}{p(x)p(y)}\\\\\n&=H(Y)-H(Y\\mid X)\\\\\n&=D_{\\rm KL}(P_{XY}\\Vert P_XP_Y).\n\\end{aligned}"}</Equation>
 
-<Prose>{"For an occupied cell, "}{"p(x,"}<wbr/>{"y)="}<wbr/>{"p(x)p(y|"}<wbr/>{"x)."}{" Substituting this factorization leaves "}{"log₂p(y|"}<wbr/>{"x)−log₂p(y)."}{" Averaging the negative second term gives H(Y); averaging the negative conditional term gives H(Y|X). Thus"}</Prose>
+<Prose>{"The last line is KL divergence from the product law. "}<a href={entropyLesson+'#5-prove-the-bound-and-respect-the-direction'}>{"Gibbs' inequality"}</a>{" then gives MI ≥ 0, with equality exactly when the joint law equals the product law, which is independence. The same line says MI is the improvement in expected log loss from predicting with the true p(y|x) instead of the true p(y)."}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"\\begin{aligned}\nI(X;Y)\n&=\\sum_{x,y}p(x,y)\\log_2\\frac{p(x,y)}{p(x)p(y)}\\\\\n&=H(Y)-H(Y\\mid X)\\\\\n&=D_{\\rm KL}(P_{XY}\\Vert P_XP_Y).\n\\end{aligned}"}</MathBlock></div>
+<Prose>{"Entropy's chain rule, H(X,Y) = H(X) + H(Y|X), gives a third form. Substituting H(Y|X) = H(X,Y) − H(X) yields I(X;Y) = H(X) + H(Y) − H(X,Y). The information diagram draws all three forms at once."}</Prose>
 
-<Prose>{"This is also the improvement in expected log loss when predictions use the true conditional label distribution instead of the true marginal label distribution. The KL interpretation supplies nonnegativity and its equality condition: MI is zero exactly when the joint law equals the product law, which is independence."}</Prose>
+<Drawing id="M53"/>
 
-<Prose>{"Support matters when implementing the sum. A zero joint cell contributes zero; skip it before evaluating a logarithm. A positive joint cell necessarily has positive row and column marginals. Their product can nevertheless underflow in floating-point arithmetic if both are tiny. The difference of three logarithms avoids forming that product. Do not “repair” a valid tiny probability by adding an arbitrary epsilon: that changes the law being measured. A general helper should reject negative, nonfinite, nonrectangular and nonnormalized inputs before calculation; the compact preserved example below instead starts with a declared valid table."}</Prose>
+<Prose>{"H(X) = 1 bit is drawn from the left and H(Y) = 1 bit from the right, inside the joint entropy H(X,Y) = 1.721928 bits. They overlap by 1 + 1 − 1.721928 = .278072 bits: the MI. The part of H(X) outside the overlap is H(X|Y) = .721928 bits, what remains unknown about X once Y is seen; the part of H(Y) outside it is H(Y|X). Every identity in this section is a statement about these lengths, and for two variables every region is nonnegative. Section 3 shows why the picture does not extend to three."}</Prose>
 
-<Prose>{"Swapping the table's axes or consistently renaming its categories cannot change these weighted ratios. The correspondence, not the category name, carries the information."}</Prose>
+<Prose>{"To implement the sum, skip zero cells before taking logarithms; they contribute zero. A positive cell always has positive marginals, but their product can underflow when both are tiny, so subtract three logarithms rather than divide by the product. Do not add an epsilon to a valid tiny probability: that changes the law being measured."}</Prose>
+
+<Prose>{"Renaming categories or swapping the table's axes moves cells around without changing any ratio."}</Prose>
 
 <Drawing id="M09"/>
 
-<Prose>{"Transposition makes the symmetry I(X;Y)=I(Y;X) visible. This does not make predicting X from Y and predicting Y from X equally easy for a particular model or loss. For finite discrete laws, nonnegative conditional entropy also gives "}{"0≤I(X;"}<wbr/>{"Y)≤min(H(X),"}<wbr/>{"H(Y))."}{" Seeing the exact value X removes all its discrete uncertainty, so I(X;X)=H(X). If Y=f(X), then I(X;Y)=H(Y); X may still distinguish many inputs with the same Y. The continuous case requires a different treatment, developed in section8."}</Prose>
+<Prose>{"Transposing gives I(X;Y) = I(Y;X): the overlap in the information diagram does not depend on which bar is called X. Symmetry of MI does not make predicting X from Y as easy as predicting Y from X for a particular model or loss. Because conditional entropies are nonnegative, 0 ≤ I(X;Y) ≤ min(H(X), H(Y)). An exact copy (right panel) leaves no remaining uncertainty, so I(X;X) = H(X); if Y = f(X), then I(X;Y) = H(Y), even though X may distinguish many inputs with the same Y. Continuous variables need a different treatment, in section 8."}</Prose>
 
-<Prose>{"File: "}<code>{"mi_original.py"}</code>{""}</Prose>
+<Prose>{"This programme computes the section's numbers from the declared table: both marginals, each occupied cell's log contribution, MI and H(Y)."}</Prose>
 
 <Payload file="mi_original.py" output={false}/>
-
-<Prose>{"Output:"}</Prose>
-
 <Payload file="mi_original.stdout.txt" output={true}/>
 
-<Prose>{"The programme first sums rows and columns, then calculates each occupied cell's log contribution. It separately calculates H(Y), and prints MI, H(Y) and the difference H(Y)−MI. That last number uses the identity just derived; this compact file does not independently calculate the conditional row entropies or assert their agreement. The validated practice helper later performs that additional calculation. The finite-table operations take time proportional to the number of cells; storing the two marginals needs space proportional to the number of rows plus columns. The input table itself remains the dominant stored object."}</Prose>
+<Prose>{"It prints MI, H(Y) and their difference, rounded to three decimals: .278, 1.0 and .722, the last being H(Y|X) by the identity just derived. This short file forms the ratio p/(p(x)p(y)) directly, which is safe for these moderate probabilities; the validated helper in practice 3 uses log differences and computes the weighted row entropies directly, an independent check of the same number. The work is proportional to the number of cells. Bits use log₂; natural logarithms give nats, and one bit is ln 2 nats. To try another law, change the table as a whole valid law and recompute both marginals: reusing old marginals would compare the new joint with the wrong reference."}</Prose>
 
-<Prose>{"Change a cell only as part of a complete valid law, then recompute both marginals. Reusing the old marginals would compare the new joint with the wrong reference. The independent practice later supplies a validated helper and a zero-row/tiny-cell debugging case. Bits use log₂; natural logarithms give nats, and one bit equals ln2 nats. We state the units whenever a later implementation changes its log base."}</Prose>
+<H3>{"Deeper: what MI means for a channel"}</H3>
+
+<Prose>{"Read the 80% observation as a communication channel: an input X is sent, and the receiver sees Y, flipped with probability .2. The flip probability belongs to the channel; the input law is ours to choose. Hold the channel fixed and vary the input law."}</Prose>
+
+<Drawing id="M54"/>
+
+<Prose>{"MI is .104818 bits at P(X=1) = .1, .236114 at .3 and largest, .278072, at .5. The largest MI over all input laws is the "}<strong>{"channel capacity"}</strong>{", C = max over p(x) of I(X;Y). For this binary symmetric channel it is 1 − H₂(.2) = .278072 bits per use, reached by a fair input. Shannon's noisy-channel coding theorem gives the number its meaning: by coding long blocks of inputs, messages can be sent at any rate below C bits per channel use with error probability as small as desired, and at no rate above C. The proof needs long blocks and typical sequences; "}<a href={'/learn/path/full-curriculum/rate-distortion-theory'}>{"Rate–Distortion Theory"}</a>{" develops that coding side for compression. Here the point is that MI is the quantity measured both by the channel-coding theorem and by the rate–distortion theorem developed there."}</Prose>
 
 <H2>{"3. Find information that single features miss"}</H2>
 
-<Prose>{"Mutual information compares complete probability laws. It can therefore detect dependence that a summary of linear association misses. Take X equally likely to be −1,0,1 and Y=X². The picture puts each possible observation at its actual coordinates."}</Prose>
+<Prose>{"Mutual information compares complete probability laws, so it can detect dependence that a linear summary misses. Take X equally likely to be −1, 0 or 1, and Y = X². The picture places each possible outcome at its coordinates."}</Prose>
 
 <Drawing id="M10"/>
 
-<Prose>{"The points are "}{"(−1,"}<wbr/>{"1),"}<wbr/>{"(0,"}<wbr/>{"0),"}<wbr/>{"(1,"}<wbr/>{"1),"}{" each with mass1/3. Their symmetry makes E[X]=0 and E[XY]=0, hence covariance zero. Yet X determines Y exactly. The label is zero with probability1/3 and one with probability2/3, so "}{"I(X;"}<wbr/>{"Y)="}<wbr/>{"H(Y)="}<wbr/>{"h₂(1/3)="}<wbr/>{".918295834"}{" bits. Zero covariance has not made the variables independent."}</Prose>
+<Prose>{"The points are (−1, 1), (0, 0) and (1, 1), each with probability 1/3. Their symmetry gives E[X] = 0 and E[XY] = (−1 + 0 + 1)/3 = 0, so the covariance is zero. Yet X determines Y exactly. Y is 0 with probability 1/3 and 1 with probability 2/3, so I(X;Y) = H(Y) = H₂(1/3) = .918296 bits. Zero covariance has not made the variables independent."}</Prose>
 
-<Prose>{"Now compress X in two different ways. Follow the actual inputs merged into each output group."}</Prose>
+<Prose>{"Now compress X in two different ways and follow which inputs each output group receives."}</Prose>
 
 <Drawing id="M11"/>
 
-<Prose>{"The magnitude map Z₁=|X| merges −1 and1; both have Y=1. Its other group contains only0, with Y=0. Each group has a single label, so it preserves all the label information. The sign-threshold map Z₂=1[X>0] instead merges −1 with0. This group has probability2/3 and a fair conditional label, while Z₂=1 determines Y=1. Its remaining label entropy is2/3 bit, and its MI is "}{".918295834−2/3="}<wbr/>{".251629167"}{" bits. A grouping preserves the task when it merges inputs with the same conditional label law, not merely when it has few output values."}</Prose>
-
-<Prose>{"File: "}<code>{"mi_nonlinear.py"}</code>{""}</Prose>
+<Prose>{"The magnitude map Z₁ = |X| merges −1 and 1, which both have Y = 1; its other group holds only 0, with Y = 0. Each group carries a single label, so Z₁ keeps all the label information. The sign threshold Z₂ = 1[X > 0] instead merges −1 with 0. That group has probability 2/3 and a fair label, while Z₂ = 1 fixes Y = 1. Its remaining label entropy is 2/3 bit and its MI is .918296 − 2/3 = .251629 bits. A grouping preserves the task when it merges inputs with the same conditional label law, not merely when it has few output values."}</Prose>
 
 <Payload file="mi_nonlinear.py" output={false}/>
-
-<Prose>{"Output:"}</Prose>
-
 <Payload file="mi_nonlinear.stdout.txt" output={true}/>
 
-<Prose>{"The code enumerates the three equally likely states rather than estimating a curve from a sample. Its first two moments check the covariance cancellation. Its joint tables then compare the full observation and the sign-threshold grouping through the same MI function. The magnitude grouping is established by the preceding label-pure groups and revisited in practice; this file does not compute a separate magnitude table. This is linear work in the listed states, followed by the finite table sums. Changing the map means moving each state's probability to its new group; keeping an old marginal would mix two experiments."}</Prose>
+<Prose>{"The code enumerates the three equally likely states rather than estimating a curve from samples. Its moments confirm the covariance cancellation; its joint tables compare the full observation with the sign threshold through the same MI function. Changing the map means moving each state's probability to its new group and recomputing the marginals."}</Prose>
 
-<Prose>{"A useful combination can also have individually uninformative parts. Let independent fair bits A,B determine Y=A XOR B, which is one when the bits differ. Draw all four pairs and then group them by what has been revealed."}</Prose>
+<Prose>{"A useful combination can also have individually useless parts. Let independent fair bits A and B determine Y = A XOR B, which is 1 when the bits differ. Choose which feature is revealed and see which groups an observer can tell apart."}</Prose>
 
 <Drawing id="M12"/>
 
-<Prose>{"Every row at fixed A contains one Y=0 and one Y=1, each with equal conditional probability. Every column at fixed B does too. Thus I(A;Y)=I(B;Y)=0, although the pair identifies a single cell and determines Y, giving I((A,B);Y)=1 bit. Rejecting every feature with zero individual MI would discard both ingredients. The investigation's A/B/both selection changes the grouping of this same law; it does not fabricate additional data."}</Prose>
+<Prose>{"Revealing A outlines the two rows. Each row holds one Y0 cell and one Y1 cell with equal probability, so I(A;Y) = 0. Revealing B outlines the columns, with the same result: I(B;Y) = 0. Revealing both outlines single cells, each of one colour: I((A,B);Y) = 1 bit. Rejecting every feature with zero individual MI would discard both ingredients."}</Prose>
 
-<Prose>{"To measure what A adds after B is already known, work inside each B slice and then weight those calculations by the slice probability."}</Prose>
+<Prose>{"To measure what A adds once B is known, work inside each B slice, then weight the slices by their probability."}</Prose>
 
 <Drawing id="M13"/>
 
-<Prose>{"When B=0, Y=A; when B=1, Y is the inverted A. Each slice has one bit of MI. With slice masses .5 and .5, their average is one bit. This "}<strong>{"conditional mutual information"}</strong>{" is"}</Prose>
+<Prose>{"When B = 0, Y = A; when B = 1, Y is A inverted. Inside each slice the normalized table is a pure diagonal, far from the dashed independence cut, and carries 1 bit. The slices have weight .5 each, so the average is 1 bit. This is "}<strong>{"conditional mutual information"}</strong>{":"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"I(A;Y\\mid B)=\\sum_b p(b)D_{\\rm KL}\\bigl(P_{AY\\mid b}\\Vert P_{A\\mid b}P_{Y\\mid b}\\bigr)."}</MathBlock></div>
+<Equation>{"I(A;Y\\mid B)=\\sum_b p(b)\\,D_{\\rm KL}\\bigl(P_{AY\\mid b}\\Vert P_{A\\mid b}P_{Y\\mid b}\\bigr)."}</Equation>
 
-<Prose>{"The joint table inside each KL is normalized within its B slice. A zero-mass slice contributes nothing and has no determined conditional law. Adding and subtracting H(Y|B) gives the chain rule"}</Prose>
+<Prose>{"Each KL uses the table normalized within its slice; a zero-probability slice contributes nothing. Adding and subtracting H(Y|B) gives the chain rule for information:"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"I((A,B);Y)=I(B;Y)+I(A;Y\\mid B)."}</MathBlock></div>
+<Equation>{"I((A,B);Y)=I(B;Y)+I(A;Y\\mid B)."}</Equation>
 
-<Prose>{"Revealing B first and A second removes the same total uncertainty as revealing the pair. The incremental term need not equal the unconditional I(A;Y). In XOR it is larger. To see the opposite direction, use a different declared law: X=Y=C, all the same fair bit."}</Prose>
+<Prose>{"The stacked bars show it: revealing B first gives 0 bits, then A adds 1, the same total as revealing the pair. The added amount need not equal A's information on its own; for XOR it is larger. Conditioning can also do the opposite. Take X = Y = C, all the same fair bit."}</Prose>
 
 <Drawing id="M14"/>
 
-<Prose>{"Before C is revealed, X and Y share one bit. Inside C=0, both are fixed zero; inside C=1, both are fixed one. Consequently I(X;Y|C)=0. Conditioning can reveal or remove dependence. An ordinary three-circle diagram with only nonnegative overlap regions cannot express all these interaction patterns; the actual conditional tables can."}</Prose>
+<Prose>{"Before C is known, X and Y share one bit. Inside C = 0 both are fixed at 0; inside C = 1 both are fixed at 1. Each slice has a single occupied cell, so I(X;Y | C) = 0."}</Prose>
 
-<Prose>{"File: "}<code>{"mi_conditional.py"}</code>{""}</Prose>
+<Prose>{""}<strong>{"Interaction information"}</strong>{" compares the two cases: I(A;Y|B) − I(A;Y). XOR gives 1 − 0 = +1 bit, synergy: the pair says more than its parts. The common bit gives 0 − 1 = −1 bit, redundancy: C already carries what X and Y share. Sources use both sign conventions; the other one, called co-information, is I(A;Y) − I(A;Y|B), so check which a paper uses. Co-information is what the centre of a three-circle Venn diagram would have to show, and for XOR it is −1 bit, a negative area. That is why the two-variable picture of section 2 does not extend to three variables. Splitting joint information into unique, redundant and synergistic parts, partial information decomposition (Williams and Beer, 2010), is an active research area without one agreed definition."}</Prose>
 
 <Payload file="mi_conditional.py" output={false}/>
-
-<Prose>{"Output:"}</Prose>
-
 <Payload file="mi_conditional.stdout.txt" output={true}/>
 
-<Prose>{"The programme changes the XOR fixture to P(B=1)=.25 while keeping A fair and independent. Y remains fair, but A now has "}{"1−h₂(.25)="}<wbr/>{".188721876"}{" bits about it; B still has zero and the pair still has one. The code constructs each marginal joint from the same enumerated law. For the conditional calculation it directly constructs the known normalized XOR table for each fixed B: each A value has mass .5 and its label is A XOR B. It computes that table's MI and weights it by the declared context probability, .75 or .25. It does not gather arbitrary context slices or perform a general normalization step; the practice helper later implements those operations for joint-mass layers. This final weighting is the same operation that mattered for conditional entropy in section1."}</Prose>
+<Prose>{"The programme changes the XOR law to P(B=1) = .25 while keeping A fair and independent. Y stays fair, but A alone now carries 1 − H₂(.25) = .188722 bits about it; B alone still carries zero, and the pair one bit. For the conditional calculation it builds the normalized table inside each B value, computes its MI and weights it by .75 or .25, the same weighting as conditional entropy in section 1."}</Prose>
 
-<Prose>{"For sensor pairs, genetic markers or image channels, the practical question is often what another feature adds to the current set. Conditional information asks that question about a specified probability law. Selecting or estimating it from data adds validation requirements, developed in section9. Observational dependence by itself still does not identify the effect of an intervention."}</Prose>
+<Prose>{"For sensor pairs, genetic markers or image channels, the practical question is often what another feature adds to the current set. Conditional information answers it for a specified probability law. Selecting features by estimating it from data adds validation requirements, covered in section 9. Observational dependence alone does not identify the effect of an intervention."}</Prose>
 
 <H2>{"4. Follow information through a processing step"}</H2>
 
-<Prose>{"We have compared a full observation with deterministic groupings. A representation can also randomize. Let an encoder q(z|x) assign probabilities to output states Z for each observed X. The next picture shows the branching operation itself."}</Prose>
+<Prose>{"So far each representation was a deterministic grouping. A representation can also be random. An "}<strong>{"encoder"}</strong>{" q(z|x) assigns probabilities to output states Z for each input X. The picture shows the label law and the encoder side by side, both leaving X."}</Prose>
 
 <Drawing id="M15"/>
 
-<Prose>{"For each X, the outgoing probabilities q(z|x) sum to one. The label Y follows its own conditional law p(y|x). Our restriction is that the encoder's random draw does not additionally consult Y after X is known. Thus"}</Prose>
+<Prose>{"From each input, the edges to the left carry the label law p(y|x) and the edges to the right carry the encoder q(z|x); each fan of edges sums to one. The encoder's random draw does not consult Y once X is known, so"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"p(x,y,z)=p(x,y)q(z\\mid x)=p(x)p(y\\mid x)q(z\\mid x)."}</MathBlock></div>
+<Equation>{"p(x,y,z)=p(x,y)\\,q(z\\mid x)=p(x)\\,p(y\\mid x)\\,q(z\\mid x)."}</Equation>
 
-<Prose>{"This is the Markov condition Y–X–Z. The drawn branches describe conditional probability structure; they do not establish causal directions from observational data. In a deterministic encoder one branch per row has probability one. In a randomized encoder several branches may remain possible, even for exactly the same input."}</Prose>
+<Prose>{"This is the Markov condition Y–X–Z: Y and Z are connected only through X. The edges describe conditional probability structure, not causal directions established from data. A deterministic encoder has one edge of probability 1 per input; a randomized one may send the same input to several outputs."}</Prose>
 
-<Prose>{"Take fair X, with Y flipping X with probability .1 and Z independently flipping X with probability .2. Trace the paths that make Y and Z disagree."}</Prose>
+<Prose>{"In the drawn example X is fair, Y flips X with probability .1 and Z independently flips X with probability .2. The lab asks how much of the label information survives the second channel."}</Prose>
 
 <Drawing id="M16"/>
 
-<Prose>{"Exactly one flip produces disagreement: label flip without encoder flip has probability .1×.8=.08, and encoder flip without label flip has probability .9×.2=.18. Adding gives .26. No flip or two flips gives agreement. The original label information "}{"is1−h₂(.1)="}<wbr/>{".531004406"}{" bits; after encoding it "}{"is1−h₂(.26)="}<wbr/>{".173253628"}{" bits. Their difference is .357750778 bits. The processing investigation changes the two named noise channels while preserving conditional independence. Encoder error zero preserves the original information; error .5 makes Z independent of the task. Label error .5 leaves no original task information to preserve."}</Prose>
+<Prose>{"Y and Z disagree exactly when one of the two flips happens: label flip without encoder flip, .1 × .8 = .08, or encoder flip without label flip, .9 × .2 = .18, together .26. The original label information is 1 − H₂(.1) = .531004 bits; after encoding it is 1 − H₂(.26) = .173254 bits, a loss of .357751 bits. Set the encoder flip to 0 and nothing is lost; set it to .5 and Z becomes independent of everything. Label flip .5 leaves no information to keep in the first place."}</Prose>
 
-<Prose>{"The general statement is the "}<strong>{"data-processing inequality"}</strong>{" I(Y;Z)≤I(Y;X). We can locate its exact gap by decomposing the same joint information in two orders."}</Prose>
+<Prose>{"The general statement is the "}<strong>{"data-processing inequality"}</strong>{", I(Y;Z) ≤ I(Y;X). The chain rule from section 3 locates the exact gap by revealing the same pair in two orders."}</Prose>
 
 <Drawing id="M17"/>
 
-<Prose>{"First reveal X, then Z. The Markov condition makes the second revelation uninformative about Y: I(Y;Z|X)=0. Instead reveal Z, then X; the extra information is I(Y;X|Z). The two totals agree:"}</Prose>
+<Prose>{"Reveal X first, then Z. The Markov condition makes the second step useless for Y: I(Y;Z | X) = 0. Reveal Z first, then X; the extra amount is I(Y;X | Z). Both orders reach the same total:"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"\\begin{aligned}\nI(Y;X,Z)&=I(Y;X)+I(Y;Z\\mid X)=I(Y;X),\\\\\nI(Y;X,Z)&=I(Y;Z)+I(Y;X\\mid Z),\\\\\nI(Y;X)-I(Y;Z)&=I(Y;X\\mid Z)\\geq0.\n\\end{aligned}"}</MathBlock></div>
+<Equation>{"\\begin{aligned}\nI(Y;X,Z)&=I(Y;X)+I(Y;Z\\mid X)=I(Y;X),\\\\\nI(Y;X,Z)&=I(Y;Z)+I(Y;X\\mid Z),\\\\\nI(Y;X)-I(Y;Z)&=I(Y;X\\mid Z)\\geq0.\n\\end{aligned}"}</Equation>
 
-<Prose>{"The lost .357750778 bits in the example is therefore an actual conditional dependence, not just a visual distance between bars. Processing can make an existing pattern easier for a limited classifier to exploit, but under this factorization it cannot increase the population information about Y."}</Prose>
+<Prose>{"The lost .357751 bits is therefore a real conditional dependence: knowing X still helps once Z is known. Processing can make a pattern easier for a limited classifier to use, but under this factorization it cannot increase the information about Y."}</Prose>
 
-<Prose>{"Equality asks whether X can still help after Z is known. Compare the conditional label mixtures of the inputs within one representation group."}</Prose>
+<Prose>{"Equality asks whether X can still help after Z is known. Return to the two groupings of the squared sensor and compare the labels written on the inputs merged into each group."}</Prose>
 
 <Drawing id="M18"/>
 
-<Prose>{"If every input merged into a group has the same label distribution, retaining the original input adds no label information within that group. More generally, equality holds exactly when I(Y;X|Z)=0. Such a representation is sufficient for predicting Y under the specified law. It need not reconstruct X. The earlier magnitude map was sufficient for Y=X², although it discarded the sign of X."}</Prose>
+<Prose>{"If every input merged into a group has the same label distribution, the original input adds nothing within that group. In general equality holds exactly when I(Y;X | Z) = 0. Such a representation is "}<strong>{"sufficient"}</strong>{" for predicting Y under the specified law; it need not reconstruct X. The magnitude map is sufficient for Y = X² although it discards the sign."}</Prose>
 
-<Prose>{"Now change the construction by appending the true label to the representation. The new input edge changes the probability model."}</Prose>
+<Prose>{"Now change the construction by appending the true label to the representation."}</Prose>
 
 <Drawing id="M19"/>
 
-<Prose>{"Z can now depend on Y beyond X, violating p(x,y)q(z|x). Observing information above the earlier bound would not refute data processing; its premise no longer applies. With a learned encoder, evaluate fresh pairs with fitted parameters fixed, or explicitly include training-data and parameter randomness in the joint model. Treating a map trained on labels and those same training observations as an independent fresh experiment can conceal leakage."}</Prose>
-
-<Prose>{"File: "}<code>{"mi_processing.py"}</code>{""}</Prose>
+<Prose>{"The new edge lets Z depend on Y beyond X, so p(x,y) q(z|x) no longer describes the experiment. Measuring more information than the earlier bound would not refute data processing; its premise has gone. With a learned encoder, evaluate fresh pairs with the fitted parameters held fixed, or include the training data and fitting randomness in the joint model. Treating an encoder fitted on the same labelled observations as an independent fresh experiment can hide this kind of leakage."}</Prose>
 
 <Payload file="mi_processing.py" output={false}/>
-
-<Prose>{"Output:"}</Prose>
-
 <Payload file="mi_processing.stdout.txt" output={true}/>
 
-<Prose>{"The programme enumerates all eight (X,Y,Z) combinations using the two independent conditional noise factors. Summing over X yields the Y,Z table. It then calculates the original information, processed information and lost conditional information independently from that full law. The cost is proportional to |X||Y||Z| for this direct enumeration. Its result verifies this declared finite experiment; it does not infer the factorization from an observed correlation."}</Prose>
+<Prose>{"The programme enumerates all eight (X, Y, Z) combinations from the two independent flip factors, sums over X to obtain the Y–Z table, and computes the original, processed and lost information from that one full law. Direct enumeration costs time proportional to |X| |Y| |Z|."}</Prose>
 
 <H3>{"Connect remaining information to a decision error"}</H3>
 
-<Prose>{"Information measures distributions; classification asks for a label decision. A useful bridge is to choose, for every observed Z, the most probable label. This is the Bayes decoder for zero-one error under a known law. The next picture divides each Z row into correct and incorrect mass for that chosen label."}</Prose>
+<Prose>{"Information describes distributions; classification makes a decision. A useful bridge is to choose, for every observed Z, the most probable label. This is the Bayes decoder for zero–one error under a known law. In the mosaic each Z row is cut by its label law, and the guessed cell is outlined."}</Prose>
 
 <Drawing id="M20"/>
 
-<Prose>{"For the fair binary table (.4,.1; .1,.4), choose label0 in row0 and label1 in row1. The two discarded cells sum to error probability Pₑ=.2. For the three-label joint with Z rows (.30,.10,.10) and (.05,.25,.20), choose labels0 and1. Correct mass is .30+.25=.55 and Pₑ=.45. Ties use the lowest label index consistently. No decision at a zero-probability observation affects the expected error."}</Prose>
+<Prose>{"For the fair binary table (.4, .1; .1, .4), the decoder guesses Y0 in row Z0 and Y1 in row Z1. The cells outside the outlines add up to the error probability Pₑ = .2. For the three-label law with rows (.30, .10, .10) and (.05, .25, .20), the guesses are Y0 and Y1; correct mass .30 + .25 = .55 and Pₑ = .45. Ties go to the lowest label index, and a decision at a zero-probability observation does not affect the error."}</Prose>
 
-<Prose>{"Introduce the error flag E, equal to one when the chosen decision is wrong. Knowing Z and E=0 identifies Y. Knowing Z and E=1 leaves at most K−1 labels, where K≥2 is the number of possible labels. The drawing separates the uncertainty of the flag from the remaining wrong-label choice."}</Prose>
+<Prose>{"Introduce the error flag E, equal to 1 when the guess is wrong. Knowing Z and E = 0 identifies Y; knowing Z and E = 1 leaves one of the K − 1 other labels, where K ≥ 2 is the number of labels. The trees separate the flag from the remaining choice."}</Prose>
 
 <Drawing id="M21"/>
 
-<Prose>{"Because E is determined by (Y,Z), the chain rule gives "}{"H(Y|"}<wbr/>{"Z)="}<wbr/>{"H(E|"}<wbr/>{"Z)+"}<wbr/>{"H(Y|"}<wbr/>{"E,"}<wbr/>{"Z)."}{" The first term is at most H(E)=h₂(Pₑ); the second is at most Pₑ log₂(K−1). This yields "}<strong>{"Fano's inequality"}</strong>{":"}</Prose>
+<Prose>{"Because E is determined by (Y, Z), the chain rule gives H(Y|Z) = H(E|Z) + H(Y | E, Z). The first term is at most H(E) = H₂(Pₑ); the second is at most Pₑ log₂(K − 1), since only the error branch leaves choices. This is "}<strong>{"Fano's inequality"}</strong>{":"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"H(Y\\mid Z)\\leq h_2(P_e)+P_e\\log_2(K-1)."}</MathBlock></div>
+<Equation>{"H(Y\\mid Z)\\leq H_2(P_e)+P_e\\log_2(K-1)."}</Equation>
 
-<Prose>{"This form holds for any deterministic decoder; the Bayes choice makes its error minimal. The fair binary symmetric example reaches equality: both sides are .721928095 bits. In the three-label example, remaining "}{"entropy1.365957321"}{" is below the bound1.442774454 bits. The term is log₂(K−1), not log₂K, because an error already excludes the guessed label. Using h₂(Pₑ)≤1 and log₂(K−1)≤log₂K gives the weaker "}{"Pₑ≥(H(Y|"}<wbr/>{"Z)−1)/log₂K,"}{" which may be negative and therefore uninformative. High remaining uncertainty can force errors; this is a "}{"distribution-specific"}{" relation, not an identity between MI and accuracy."}</Prose>
-
-<Prose>{"File: "}<code>{"finite_fano.py"}</code>{""}</Prose>
+<Prose>{"It holds for any decoder; the Bayes choice gives the smallest error. The binary example reaches equality: both sides are H₂(.2) = .721928 bits. In the three-label example the remaining entropy 1.365957 bits sits below the bound H₂(.45) + .45 log₂ 2 = 1.442774 bits. The last term is log₂(K − 1), not log₂ K, because an error already excludes the guessed label. Read the other way round, high remaining uncertainty forces errors. This is a relation for a given distribution, not an identity between MI and accuracy."}</Prose>
 
 <Payload file="finite_fano.py" output={false}/>
-
-<Prose>{"Output:"}</Prose>
-
 <Payload file="finite_fano.stdout.txt" output={true}/>
 
-<Prose>{"The scalar implementation validates a finite normalized joint, chooses a row maximum, sums error mass, and computes conditional entropy with the actual row weights. Its NumPy counterpart applies the same operations to active rows and writes logarithms only where probabilities are positive. Both take O(|Z|K) work. The extra perfect and tied cases expose zero-error and tie conventions. This is an exact known-law calculation; learning those conditional probabilities from data is a separate statistical problem."}</Prose>
+<Prose>{"The scalar route validates a normalized joint table, picks each row's maximum, sums the error mass and computes the conditional entropy with the actual row weights; the NumPy route does the same on active rows, taking logarithms only of positive probabilities. Both cost O(|Z| K). The extra perfect and tied cases exercise the zero-error and tie conventions. Learning those conditional probabilities from data is a separate statistical problem."}</Prose>
 
 <H2>{"5. Keep the signal without the nuisance"}</H2>
 
-<Prose>{"Data processing describes what an encoder loses. We now choose what it should keep. Declare a new input X=(S,N), containing two independent fair bits. The target Y is S flipped with probability .1. The picture separates the two coordinates before we decide which one matters."}</Prose>
+<Prose>{"Data processing describes what an encoder loses. Now we choose what it should keep. Take an input X = (S, N) made of two independent fair bits, and a target Y that copies S except for a flip with probability .1. The grid lays out the four inputs by their two coordinates."}</Prose>
 
 <Drawing id="M22"/>
 
-<Prose>{"The four input records 00,01,10,11 each have probability .25. Their conditional label laws are "}{"(.9,"}<wbr/>{".1),"}<wbr/>{"(.9,"}<wbr/>{".1),"}<wbr/>{"(.1,"}<wbr/>{".9),"}<wbr/>{"(.1,"}<wbr/>{".9)."}{" S is useful for this task; N could represent an irrelevant acquisition setting. The words signal and nuisance are task-relative. If we instead ask for the label N, their roles change."}</Prose>
+<Prose>{"Each input has probability .25. The label law depends only on the row: (.9, .1) when S = 0 and (.1, .9) when S = 1. S is useful for this task; N could be an irrelevant acquisition setting. Signal and nuisance are roles relative to the task: if the target were N, the roles would swap."}</Prose>
 
-<Prose>{"Compare five actual representation operations on these same four inputs."}</Prose>
+<Prose>{"Compare five encoders acting on these same four inputs."}</Prose>
 
 <Drawing id="M23"/>
 
-<Prose>{"A constant encoder merges all inputs. A signal encoder merges 00 with01 and10 with11. A nuisance encoder groups by the second coordinate. Keeping both coordinates assigns a different codeword to each input. A noisy-signal encoder flips S with probability .2, so each input splits between two codewords rather than entering one fixed group. The small label mixtures inside each codeword show what remains predictable there."}</Prose>
+<Prose>{"The constant encoder sends everything to one codeword. Keep S merges 00 with 01 and 10 with 11. Keep N groups by the second coordinate instead. Keep both gives each input its own codeword. Noisy S flips S with probability .2, so each input splits between two codewords. The strips under each encoder show the label mixture inside each codeword: what a decoder could still predict there."}</Prose>
 
-<Prose>{"We need two quantities to compare these operations. One asks how many input distinctions survive; the other asks how many task distinctions survive."}</Prose>
+<Prose>{"Two numbers summarize each encoder: how many input distinctions survive, and how many task distinctions survive. In the next three figures colours and shapes name the five encoders, repeated in their written names; they are not label or codeword colours."}</Prose>
 
 <Drawing id="M24"/>
 
-<Prose>{"Call R=I(X;Z) the "}<strong>{"rate"}</strong>{" and T=I(Y;Z) the "}<strong>{"relevance"}</strong>{". The constant has (R,T)=(0,0). Keeping S gives (1,.531004406); keeping N gives (1,0); keeping both gives (2,.531004406). The noisy signal gives "}{"(.278071905,"}<wbr/>{".173253628)."}{" Its codeword entropy is still one bit, but part of that entropy is encoder randomness. For a deterministic finite encoder R=H(Z); for a randomized encoder R=H(Z)−H(Z|X). A random fair codeword independent of X has one bit of entropy and zero input information."}</Prose>
+<Prose>{"Call R = I(X;Z) the "}<strong>{"rate"}</strong>{" and T = I(Y;Z) the "}<strong>{"relevance"}</strong>{". The constant has (R, T) = (0, 0). Keep S gives (1, .531004); keep N gives (1, 0); keep both gives (2, .531004). Noisy S gives (.278072, .173254). Its codeword has one bit of entropy, but part of that is encoder randomness: R = H(Z) − H(Z|X) = 1 − H₂(.2). For a deterministic encoder H(Z|X) = 0 and R = H(Z)."}</Prose>
 
-<Prose>{"The "}<strong>{"information bottleneck"}</strong>{" trades these two quantities by minimizing"}</Prose>
+<Prose>{"The "}<strong>{"information bottleneck"}</strong>{" trades the two by minimizing"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"J(q)=I(X;Z)-\\beta I(Y;Z),\\qquad \\beta\\geq0,\n\\qquad p(x,y,z)=p(x,y)q(z\\mid x)."}</MathBlock></div>
+<Equation>{"J(q)=I(X;Z)-\\beta\\,I(Y;Z),\\qquad \\beta\\geq0,\n\\qquad p(x,y,z)=p(x,y)\\,q(z\\mid x)."}</Equation>
 
-<Prose>{"Beta is the relevance weight: increasing it makes task information worth more relative to retained input information. Some papers instead put a coefficient on compression. Check the actual objective rather than inferring the convention from the letter. Now place the candidates on axes for R and T, and draw one line of constant objective."}</Prose>
+<Prose>{"β is the relevance weight: increasing it makes task information worth more relative to retained input information. Some papers put the coefficient on the rate term instead, so check the actual objective before comparing numbers. Plot the candidates with R across and T up; lines of equal objective then rise with slope 1/β."}</Prose>
 
 <Drawing id="M25"/>
 
-<Prose>{"With R horizontal and T vertical, J=R−βT rearranges to T=R/β−J/β when β>0. Equal-objective lines therefore have slope1/β. For β=0, J=R and equal-objective lines are vertical. At β=3, signal gives J=−.593013219, both gives .406986781 and constant gives zero. The extra nuisance bit costs one without increasing relevance. The noisy-signal family is drawn as a labelled set of feasible candidates; it is not a certified frontier over every possible encoder."}</Prose>
-
-<Prose>{"The investigation changes the selected encoder and the tradeoff weight separately. Changing beta alters the objective assigned to a fixed point; it does not move that encoder's R,T coordinates. A noise control appears only for the noisy encoder whose operation it changes. Selecting a candidate is a comparison, not a claim that a hidden solver found a global optimum."}</Prose>
-
-<Prose>{"File: "}<code>{""}{"mi_"}<wbr/>{"representations.py"}{""}</code>{""}</Prose>
+<Prose>{"Rearranging J = R − βT gives T = R/β − J/β for β > 0: every line of slope 1/β is a set of equal objective, and lines further up and to the left are better. At β = 3, keep S has J = 1 − 3 × .531004 = −.593013, keep both .406987 and the constant 0. The extra nuisance bit costs one unit of rate without adding relevance. Changing β turns the dashed line but never moves the points; the noisy-S slider moves only that encoder along its dashed coral family. These five are candidates to compare, not a certified frontier over every possible encoder."}</Prose>
 
 <Payload file="mi_representations.py" output={false}/>
-
-<Prose>{"Output:"}</Prose>
-
 <Payload file="mi_representations.stdout.txt" output={true}/>
 
-<Prose>{"The code constructs each encoder as rows of conditional probabilities, builds p(x,z) and p(y,z), and applies the same finite MI calculation to both. The number of codewords differs between candidates and is explicit in each array. To change the target to N, change its conditional label law and recompute relevance; the encoder's rate stays the same because p(x) and q(z|x) have not changed. The complete source is small enough to audit each assignment against the picture."}</Prose>
+<Prose>{"The code builds each encoder as rows of conditional probabilities, forms p(x,z) and p(y,z), and applies the same finite MI function to both. To make N the target, change the label law and recompute relevance; the rate stays put because p(x) and q(z|x) are unchanged."}</Prose>
 
-<Prose>{"Two limits clarify what the objective rewards. The nonnegative region implied by data processing is an inequality constraint, not an algorithm's fitted curve."}</Prose>
+<Prose>{"Data processing limits where any encoder can sit."}</Prose>
 
 <Drawing id="M26"/>
 
-<Prose>{"The encoder's Markov condition gives T≤R, so for0≤β≤1,"}</Prose>
+<Prose>{"The Markov condition gives T ≤ R, the shaded region. So for 0 ≤ β ≤ 1,"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"J=R-\\beta T\\geq(1-\\beta)R\\geq0."}</MathBlock></div>
+<Equation>{"J=R-\\beta T\\geq(1-\\beta)R\\geq0."}</Equation>
 
-<Prose>{"An input-independent representation achieves zero and is globally optimal in this range. At β=1, informative equality cases may tie, so the optimum need not be uniquely constant. For larger beta an informative encoder can beat zero. Even a very large beta need not memorize all of X: among equally relevant candidates the positive rate term still favours the one retaining less irrelevant detail."}</Prose>
+<Prose>{"An input-independent encoder reaches J = 0 and is optimal throughout this range; at β = 1 encoders on the line T = R tie with it. For larger β an informative encoder can do better. Even a very large β need not keep all of X: among equally relevant encoders the rate term still favours the one that keeps less irrelevant detail."}</Prose>
 
-<Prose>{"Neither latent dimension nor MI alone equals a file's serialized bytes, its memory traffic or the length of a single physical message. Operational compression requires additional assumptions about repeated source draws, coding and allowed error. The next lesson makes that question precise. Here the immediate goal is an encoder with useful information under a chosen law and objective."}</Prose>
+<Prose>{"Neither a latent dimension nor an MI value equals a file's size in bytes or the length of a single message. Turning rate into compressed bits needs extra assumptions about repeated source draws, coding and allowed error; Rate–Distortion, the next lesson, makes those precise. Here the goal is an encoder with useful information under a chosen law and objective."}</Prose>
 
 <H2>{"6. Compute a finite bottleneck"}</H2>
 
-<Prose>{"The comparison suggests what a good representation could do; we still need to construct one. Keep the four equiprobable inputs and their label laws from section5, and allow two codewords. An encoder is a four-by-two table q(z|x), with each row summing to one. Begin with positive rows "}{"(.8,"}<wbr/>{".2),"}<wbr/>{"(.6,"}<wbr/>{".4),"}<wbr/>{"(.3,"}<wbr/>{".7),"}<wbr/>{"(.2,"}<wbr/>{".8)."}{" The drawing carries the actual assigned probability mass into each codeword."}</Prose>
+<Prose>{"Section 5 compared candidates; now we construct an encoder. Keep the four equally likely inputs and their label laws, and allow two codewords. An encoder is then a four-by-two table q(z|x) whose rows each sum to one. Start from rows (.8, .2), (.6, .4), (.3, .7) and (.2, .8). The drawing carries each input's probability into the codewords."}</Prose>
 
 <Drawing id="M27"/>
 
-<Prose>{"Multiply every encoder row by its source mass .25. Summing these assigned masses down the first column gives p(Z=0)=.475; the second column gives .525. In general "}{"p(z)="}<wbr/>{"Σₓp(x)q(z|"}<wbr/>{"x)."}{" These are codeword frequencies implied by the encoder, not new free parameters. Their sum stays one because each source row contributes its entire probability mass."}</Prose>
+<Prose>{"Each input sends p(x) q(z|x) to each codeword: input 00 sends .25 × .8 = .2 to Z0 and .25 × .2 = .05 to Z1. Adding everything that reaches Z0 gives p(Z0) = .2 + .15 + .075 + .05 = .475, and Z1 receives .525. In general p(z) = Σₓ p(x) q(z|x). These codeword probabilities are implied by the encoder, not new free parameters."}</Prose>
 
-<Prose>{"To obtain a label predictor inside one codeword, retain the identities of the input fragments that reached it and normalize by the codeword mass."}</Prose>
+<Prose>{"To predict the label from a codeword, keep track of which inputs reached it, split each arriving fragment by that input's label law, regroup by label and divide by the codeword's probability."}</Prose>
 
 <Drawing id="M28"/>
 
-<Prose>{"For z=0, the assigned source fragments are "}{"(.2,"}<wbr/>{".15,"}<wbr/>{".075,"}<wbr/>{".05),"}{" with total .475. Multiply these unnormalized fragments by their corresponding conditional label laws, (.9,.1), (.9,.1), (.1,.9), (.1,.9), and add by label. This gives joint masses p(Y=0,z=0)=.3275 and p(Y=1,z=0)=.1475. Divide these two masses by .475 exactly once to obtain "}{"p(Y|"}<wbr/>{"z="}<wbr/>{"0)="}<wbr/>{"(.689473684,"}<wbr/>{".310526316)."}{" Equivalently, divide the source fragments by .475 first and mix the label laws with those conditional input weights; that sum is already the conditional decoder and needs no further normalization. For z=1 the joint label masses are (.1725,.3525), so dividing by .525 gives "}{"(.328571429,"}<wbr/>{".671428571)."}{" The general operations are"}</Prose>
+<Prose>{"For Z0 the fragments from inputs 00, 01, 10 and 11 are .2, .15, .075 and .05. Splitting each by its label law, (.9, .1) for the first two and (.1, .9) for the last two, and regrouping gives joint masses p(Y0, Z0) = .3275 and p(Y1, Z0) = .1475. Dividing both by .475 gives the decoder p(Y | Z0) = (.689474, .310526). For Z1 the joint masses are (.1725, .3525), and dividing by .525 gives (.328571, .671429). In symbols:"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"p(x\\mid z)=\\frac{p(x)q(z\\mid x)}{p(z)},\\qquad\np(y\\mid z)=\\sum_x p(x\\mid z)p(y\\mid x)."}</MathBlock></div>
+<Equation>{"p(x\\mid z)=\\frac{p(x)\\,q(z\\mid x)}{p(z)},\\qquad\np(y\\mid z)=\\sum_x p(x\\mid z)\\,p(y\\mid x)."}</Equation>
 
-<Prose>{"The denominator is necessary: without it, the sum remains a joint mass rather than a probability law within that codeword. A codeword with zero mass has no determined decoder. The demonstrated algorithm uses positive starts and this positive label fixture; it is not presented as a general solver with arbitrary support deletion and revival."}</Prose>
+<Prose>{"Without the division the regrouped masses are joint probabilities, not a label law within the codeword. A codeword with zero probability has no decoder; the starting rows here are all positive so every codeword stays in use."}</Prose>
 
-<Prose>{"Next compare the label law of one input with the label mixture currently represented by each codeword."}</Prose>
+<Prose>{"Next, compare an input's own label law with the label law each codeword currently represents."}</Prose>
 
 <Drawing id="M29"/>
 
-<Prose>{"Their KL divergence "}{"d(x,"}<wbr/>{"z)="}<wbr/>{"D_"}<wbr/>{"KL(p(y|"}<wbr/>{"x)‖p(y|"}<wbr/>{"z))"}{" is the "}<strong>{"predictive distortion"}</strong>{". It measures a mismatch in label distributions, not Euclidean distance between the numeric input labels. Assigning an input to a codeword whose label mixture differs from its own can discard task detail. Common codewords also make a compact description attractive. The update combines those two considerations."}</Prose>
+<Prose>{"Their KL divergence, d(x, z) = D_KL(p(y|x) ‖ p(y|z)), is the "}<strong>{"predictive distortion"}</strong>{". Input 00 has label law (.9, .1); measured in nats, it sits .126510 from Z0's mixture (.689474, .310526) and .716453 from Z1's (.328571, .671429). Sending an input to a codeword whose label law differs from its own discards task detail. Codewords that are used often are also cheap to describe. The update balances these two pressures."}</Prose>
 
-<Prose>{"Use the small row example r=(.25,.75), beta2, and predictive distortions (0,ln2) nats to trace one update before returning to the full four-input law."}</Prose>
+<Prose>{"First see the update on one small row. Take reference probabilities r = (.25, .75), β = 2 and distortions (0, ln 2) nats."}</Prose>
 
 <Drawing id="M30"/>
 
-<Prose>{"The unnormalized weights are .25×exp(0)=.25 and "}{".75×"}<wbr/>{"exp(−2ln2)="}<wbr/>{".1875."}{" Dividing by their sum .4375 gives the new row (4/7,3/7). In the full update r is the current codeword marginal:"}</Prose>
+<Prose>{"Multiply each reference probability by exp(−βd): .25 × exp(0) = .25 and .75 × exp(−2 ln 2) = .1875. Their sum is .4375; dividing by it gives the new row (4/7, 3/7). In the full update, r is the current codeword probability p(z):"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"a_z(x)=p(z)\\exp[-\\beta d(x,z)],\\qquad\nq_{\\rm new}(z\\mid x)=\\frac{a_z(x)}{\\sum_j a_j(x)}."}</MathBlock></div>
+<Equation>{"a_z(x)=p(z)\\exp[-\\beta\\,d(x,z)],\\qquad\nq_{\\rm new}(z\\mid x)=\\frac{a_z(x)}{\\sum_j a_j(x)}."}</Equation>
 
-<Prose>{"The exponential requires d in nats. With bit-valued distortion, use 2^(−βd) instead. Feeding a displayed one bit directly into exp(−βd) changes the encoder, not just its units. For numerical stability form log weights log p(z)−βd, subtract their row maximum, then exponentiate. Subtracting a common constant multiplies every weight by the same factor and leaves the normalized row unchanged."}</Prose>
+<Prose>{"The exponential needs d in nats; with distortions in bits use 2^(−βd) instead. Feeding a one-bit distortion into exp(−βd) changes the encoder, not just the units. For numerical stability form the log weights log p(z) − βd, subtract the row's largest log weight, then exponentiate: a common constant multiplies every weight by the same factor and leaves the normalized row unchanged."}</Prose>
 
-<Prose>{"The live investigation returns to the complete four-input fixture. Its proposed row uses the current decoder. Applying the update creates a new encoder, which implies a new marginal and a new decoder. Keep those times distinct."}</Prose>
+<Prose>{"The lab applies complete updates to the four-input example. One update prices every input with the current decoder, builds all four new rows at once, and then recomputes the codeword probabilities and decoder from the new encoder."}</Prose>
 
 <Drawing id="M31"/>
 
-<Prose>{"The distortion table labelled t prices assignments for the transition from q_t to q_(t+1). After that transition, the current assignment bars and objective belong to q_(t+1), while its recomputed decoder is the one used for the next step. Previous/next and the step selector navigate one coherent sequence. Changing beta, label error or initialization regenerates the sequence from its named initial state. Both later mounts share that state; scrolling does not reset it."}</Prose>
+<Prose>{"Left is the state at update t; right is the state after one more update. The table prices the transition using the decoder at t. Step t forward and watch the rows for 00 and 01 move towards Z0 and those for 10 and 11 towards Z1, while J falls. Changing β restarts the sequence from the same initial rows."}</Prose>
 
-<H3>{"Derive the update and understand its guarantee"}</H3>
+<H3>{"Derive the update and its guarantee"}</H3>
 
-<Prose>{"Introduce an auxiliary codeword law r(z) and auxiliary label decoder w(y|z). They temporarily stand apart from the distributions implied by q. In nats, define"}</Prose>
+<Prose>{"Introduce an auxiliary codeword law r(z) and an auxiliary label decoder w(y|z), which temporarily stand apart from the distributions the encoder implies. In nats, define"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"D_w(x,z)=D_{\\rm KL}(p(y\\mid x)\\Vert w(y\\mid z)),\\qquad\nF(q,r,w)=\\mathbb E_{p(x)q(z\\mid x)}\\left[\\log\\frac{q(z\\mid x)}{r(z)}+\\beta D_w(x,z)\\right]."}</MathBlock></div>
+<Equation>{"D_w(x,z)=D_{\\rm KL}(p(y\\mid x)\\Vert w(y\\mid z)),\\qquad\nF(q,r,w)=\\mathbb E_{p(x)q(z\\mid x)}\\left[\\log\\frac{q(z\\mid x)}{r(z)}+\\beta D_w(x,z)\\right]."}</Equation>
 
-<Prose>{"The next ruler decomposes this auxiliary objective into the bottleneck objective, a source-law constant and two nonnegative mismatches."}</Prose>
+<Prose>{"The bar decomposes this auxiliary objective into the bottleneck objective, a constant fixed by the source law and two nonnegative mismatches."}</Prose>
 
 <Drawing id="M32"/>
 
-<Prose>{"Add and subtract log p(z) in the first expectation. It becomes "}{"I(X;"}<wbr/>{"Z)+"}<wbr/>{"D_"}<wbr/>{"KL(p(z)‖r(z))."}{" In the distortion term, add and subtract log p(y|z). The remaining average difference between input-specific and codeword-specific label laws is I(X;Y)−I(Z;Y), using the Markov condition. Therefore"}</Prose>
+<Prose>{"Add and subtract log p(z) in the first term: it becomes I(X;Z) + D_KL(p(z) ‖ r(z)). In the distortion term add and subtract log p(y|z): using the Markov condition, the average difference between input-level and codeword-level label laws is I(X;Y) − I(Z;Y). Therefore"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"\\begin{aligned}\nF(q,r,w)={}&J(q)+\\beta I(X;Y)\\\\\n&+D_{\\rm KL}(p(z)\\Vert r(z))\\\\\n&+\\beta\\sum_zp(z)D_{\\rm KL}(p(y\\mid z)\\Vert w(y\\mid z)).\n\\end{aligned}"}</MathBlock></div>
+<Equation>{"\\begin{aligned}\nF(q,r,w)={}&J(q)+\\beta I(X;Y)\\\\\n&+D_{\\rm KL}(p(z)\\Vert r(z))\\\\\n&+\\beta\\sum_zp(z)\\,D_{\\rm KL}(p(y\\mid z)\\Vert w(y\\mid z)).\n\\end{aligned}"}</Equation>
 
-<Prose>{"All terms here use one common log base. For fixed q, choose r=p(z) and w=p(y|z) on positive-mass codewords to remove both mismatch terms. At beta0 the decoder term is absent and its minimizer is not unique."}</Prose>
+<Prose>{"In the drawn state, with β = 3, r = (.2, .8) and a decoder that flips with probability .4, J = −.113492 bits, the fixed term is 3 × .531004 = 1.593013, and the two mismatches add .273732 and .060124, so F = 1.813378 bits. For a fixed encoder, choosing r = p(z) and w = p(y|z) removes both mismatches. At β = 0 the decoder term disappears and its minimizer is not unique."}</Prose>
 
-<Prose>{"For fixed r,w, each positive-source row of q minimizes Σ_z q_z[log q_z−log r_z+βD_w(x,z)] subject to Σ_zq_z=1. Its derivative is log q_z−log "}{"r_"}<wbr/>{"z+"}<wbr/>{"1+"}<wbr/>{"βD_"}<wbr/>{"w(x,"}<wbr/>{"z)+"}<wbr/>{"λₓ."}{" Setting it to zero and normalizing produces the exponential row update. This is a separate block minimization, not a rule to deterministically pick the nearest codeword."}</Prose>
+<Prose>{"For fixed r and w, each input's row minimizes Σ_z q_z [log q_z − log r_z + β D_w(x,z)] subject to Σ_z q_z = 1. Setting the derivative log q_z − log r_z + 1 + β D_w(x,z) + λₓ to zero and normalizing gives the exponential row update. It is an exact minimization over the whole row, not a rule that picks the nearest codeword."}</Prose>
 
-<Prose>{"Each exact block minimization cannot increase F. After recomputing r and w from q, both mismatch terms vanish, so F=J+βI(X;Y). The final term is fixed by the original input/label law; consequently complete updates cannot increase J, apart from roundoff. The blocks are not jointly convex. Monotone objective values can stabilize at an inferior stationary encoder."}</Prose>
+<Prose>{"Each exact block minimization cannot increase F. After r and w are recomputed from q, both mismatches vanish and F = J + β I(X;Y), whose last term never changes. So complete updates cannot increase J, apart from roundoff. The blocks are not jointly convex, however, and a decreasing sequence can settle at a poor stationary encoder."}</Prose>
 
-<Prose>{"Compare two initializations on the same scale and inspect the encoders they reach."}</Prose>
+<Prose>{"Compare two starting encoders on the same objective axis."}</Prose>
 
 <Drawing id="M33"/>
 
-<Prose>{"At beta3, the informative start reaches J=−.600834647 after40 updates, slightly better than the deterministic signal encoder's −.593013219. Its rate .948950829 is below one, and its relevance .516595159 is below the deterministic .531004406: the reduction in rate compensates for the relevance loss at this beta. A perfectly symmetric start keeps both codewords identical and stays at R=T=J=0. “Nothing changed” is not a certificate that a better encoder is impossible. These are finite iteration results, not a proof of convergence to a global optimum."}</Prose>
-
-<Prose>{"File: "}<code>{"mi_iteration.py"}</code>{""}</Prose>
+<Prose>{"At β = 3 the informative start reaches J = −.600835 after 40 updates, slightly better than keep S at −.593013. Its rate .948951 is below one and its relevance .516595 below .531004: at this β the rate saved outweighs the relevance lost. A perfectly symmetric start keeps both codewords identical and stays at R = T = J = 0. An unchanged objective is therefore not evidence that no better encoder exists, and 40 updates are a finite run, not a proof of global optimality."}</Prose>
 
 <Payload file="mi_iteration.py" output={false}/>
-
-<Prose>{"Output:"}</Prose>
-
 <Payload file="mi_iteration.stdout.txt" output={true}/>
 
-<Prose>{"The original scratch programme makes the entire sequence explicit: assigned mass, codeword label mixture, KL distances, shifted row weights and normalized new rows. The assertions check finite descent for its positive fixture. They do not certify every possible input support or every initialization. Preserve the distinction between this local optimization problem and the convex rate-distortion problem in the next lesson; its stronger certificates do not transfer automatically."}</Prose>
+<Prose>{"The from-scratch programme makes every quantity in one update explicit: assigned mass, codeword label mixture, KL distortions, shifted log weights and normalized rows. Its assertions check descent for this positive example. Rate–Distortion's problem is convex and has stronger guarantees; they do not carry over to this nonconvex objective."}</Prose>
 
-<Prose>{"The same calculation can use ordinary array operations. Keep the axes visible before reading the broadcasting code."}</Prose>
+<Prose>{"The same calculation is shorter with array operations. Keep the axes in view before reading the broadcasting code."}</Prose>
 
 <Drawing id="M34"/>
 
-<Prose>{"Let A be the input alphabet size, K the codeword count and B the label count. q has shape(A,K), the label conditional has shape(A,B), and multiplying q by p(x) gives assigned mass of shape(A,K). Transposing that mass and multiplying by the label table gives p(z,y) of shape(K,B). Its row sums give p(z), and row normalization gives the decoder. For distortions, an(A,1,B) input-label view and a(1,K,B) decoder view broadcast to(A,K,B); summing over the label axis leaves(A,K). The dense update costs O(ABK) arithmetic. The explicit broadcast temporary costs O(ABK) memory, while a looped implementation can avoid storing that temporary and retain the smaller tables."}</Prose>
-
-<Prose>{"File: "}<code>{""}{"finite_"}<wbr/>{"ib_"}<wbr/>{"reference.py"}{""}</code>{""}</Prose>
+<Prose>{"Let A be the number of inputs, K the number of codewords and B the number of labels. p(x) has shape (A, 1) after expansion; multiplying by q of shape (A, K) gives the assigned mass, shape (A, K). Transposing it and multiplying by the label table of shape (A, B) gives p(z, y) of shape (K, B), whose traced entry is .2 × .9 + .15 × .9 + .075 × .1 + .05 × .1 = .3275. Its row sums give p(z), and dividing each row gives the decoder. For distortions, an (A, 1, B) view of the input label laws and a (1, K, B) view of the decoder broadcast to (A, K, B); summing the KL terms over the label axis leaves (A, K). The dense update costs O(ABK) arithmetic, and the broadcast temporary O(ABK) memory; a loop can avoid storing it."}</Prose>
 
 <Payload file="finite_ib_reference.py" output={false}/>
 
-<Prose>{"This helper contains the exact complete function definitions and fixture constants from the original scratch programme before its demonstration loop. Keeping the executable example outside this helper means importing it does not repeat an unrelated programme. The array programme calls these functions only as the declared comparison route for its new matched run."}</Prose>
-
-<Prose>{"File: "}<code>{""}{"finite_"}<wbr/>{"ib_"}<wbr/>{"numpy.py"}{""}</code>{""}</Prose>
+<Prose>{"This helper holds the scalar functions and constants from the from-scratch programme without its demonstration loop, so importing it runs nothing. The array programme below uses it as the reference route."}</Prose>
 
 <Payload file="finite_ib_numpy.py" output={false}/>
-
-<Prose>{"Output:"}</Prose>
-
 <Payload file="finite_ib_numpy.stdout.txt" output={true}/>
 
-<Prose>{"At steps0,1,4,40 the code compares the entire encoder, marginal and decoder, as well as R,T,J, against the scalar route. It also calculates F with matched auxiliaries and checks F−J=βI(X;Y). Natural-log distortions drive the update; division by ln2 converts the reported information and free energy to bits. The informative and symmetric outputs preserve the earlier finite-run interpretation."}</Prose>
+<Prose>{"At steps 0, 1, 4 and 40 the code compares the whole encoder, codeword probabilities and decoder, together with R, T and J, against the scalar route. It also evaluates F with matched auxiliaries and checks F − J = β I(X;Y). Distortions in nats drive the update; dividing by ln 2 reports information in bits."}</Prose>
 
-<Prose>{"The final SciPy call solves just the two-entry row with fixed r=(.25,.75), "}{"distortions(0,"}<wbr/>{"ln2)"}{" and beta2. SLSQP enforces a unit sum and positive numerical bounds. Its "}{"row(.571428570,"}<wbr/>{".428571430)"}{" agrees with the exact Gibbs row(4/7,3/7) within the stated tolerance. This comparison verifies an ordinary "}{"constrained-optimizer"}{" route for that fixed convex row problem. It is not a SciPy implementation or global certificate for the entire nonconvex bottleneck problem. A solver's success flag must be interpreted within the objective and constraints actually supplied."}</Prose>
+<Prose>{"The final SciPy call solves only the two-entry row with fixed r = (.25, .75), distortions (0, ln 2) and β = 2. SLSQP enforces the unit sum with positive bounds and returns (.571428570, .428571430), which agrees with the exact row (4/7, 3/7) within tolerance. This checks an ordinary constrained-optimizer route for that fixed convex row problem; the whole bottleneck problem remains nonconvex, and a solver's success flag refers only to the objective and constraints it was given."}</Prose>
 
-<Prose>{"For huge input alphabets, estimating and storing the necessary laws is itself difficult. We next replace the inaccessible marginal and decoder with tractable distributions, while keeping track of the price of those replacements."}</Prose>
+<Prose>{"For large input alphabets even storing p(z) and p(y|z) is hard. The next section replaces them with tractable distributions and keeps track of what that replacement costs."}</Prose>
 
 <H2>{"7. Distinguish a training bound from information"}</H2>
 
-<Prose>{"A high-dimensional encoder may be easy to sample but hard to average over all inputs. Its marginal p(z)=Eₓq(z|x) and its true label conditional p(y|z) can then be inaccessible. A variational method substitutes tractable distributions and tracks how those substitutions change the objective. Keep the encoder q(z|x), codeword reference r(z), and predictive decoder s(y|z) as three distinct objects."}</Prose>
+<Prose>{"A high-dimensional encoder may be easy to sample from but hard to average over all inputs, so its marginal p(z) = Eₓ q(z|x) and its decoder p(y|z) are out of reach. A variational method substitutes tractable distributions and tracks how the substitutions change the objective. Keep three objects apart: the encoder q(z|x), a reference r(z) standing in for p(z), and a predictive decoder s(y|z) standing in for p(y|z)."}</Prose>
 
-<Prose>{"First consider the cost "}{"U="}<wbr/>{"EₓD_"}<wbr/>{"KL(q(z|"}<wbr/>{"x)‖r(z))."}{" Adding and subtracting log p(z) separates it into true input information and marginal mismatch:"}</Prose>
+<Prose>{"On the rate side, take the cost U = Eₓ D_KL(q(z|x) ‖ r(z)). Adding and subtracting log p(z) splits it into the true input information and a marginal mismatch:"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"U=I(X;Z)+D_{\\rm KL}(p(z)\\Vert r(z))\\geq I(X;Z)."}</MathBlock></div>
+<Equation>{"U=I(X;Z)+D_{\\rm KL}(p(z)\\Vert r(z))\\geq I(X;Z)."}</Equation>
 
-<Prose>{"For prediction let C=E_(Y,Z)[−log s(Y|Z)] be the decoder cross-entropy. Subtracting conditional entropy leaves "}{"G_"}<wbr/>{"s="}<wbr/>{"E_"}<wbr/>{"zD_"}<wbr/>{"KL(p(y|"}<wbr/>{"z)‖s(y|"}<wbr/>{"z))."}{" Therefore the relevance surrogate is"}</Prose>
+<Prose>{"On the relevance side, let C = E[−log s(Y|Z)] be the decoder's cross-entropy. Subtracting the conditional entropy leaves G_s = E_z D_KL(p(y|z) ‖ s(y|z)), so"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"L=H(Y)-C=I(Y;Z)-G_s\\leq I(Y;Z)."}</MathBlock></div>
+<Equation>{"L=H(Y)-C=I(Y;Z)-G_s\\leq I(Y;Z)."}</Equation>
 
-<Prose>{"The first substitution gives an upper bound on rate; the second gives a lower bound on relevance. The following picture fixes the true information coordinates and changes only the two auxiliary choices."}</Prose>
+<Prose>{"U is an upper bound on rate and L a lower bound on relevance. The lab holds the noisy-S encoder of section 5 fixed, so its true point never moves, and changes only the two auxiliary choices."}</Prose>
 
 <Drawing id="M35"/>
 
-<Prose>{"The fixed noisy encoder has R=.278071905 and T=.173253628 bits. Matching the reference to the true marginal closes the rate gap. Matching the decoder to the true conditional closes the relevance gap. A poor decoder can make L negative even though true MI cannot be negative. A zero decoder probability on a positive-mass event gives infinite cross-entropy; compatible support is a mathematical requirement, not an optional plotting adjustment. The live controls alter these auxiliaries while the encoder and its true dots remain fixed on the same axes."}</Prose>
+<Prose>{"The true point is (R, T) = (.278072, .173254). At reset the reference equals the true marginal (.5, .5) and the decoder's flip probability equals the true .26, so both gaps are zero and the bound point sits on the true point. Move the reference away from .5: the lavender gap opens and U moves right. Move the decoder away from .26: the coral gap opens and L moves down, below zero if the decoder is poor enough, although true MI is never negative. A decoder that gives probability zero to an event that occurs makes the cross-entropy infinite; support compatibility is a requirement, not a plotting detail."}</Prose>
 
-<Prose>{"Combining the two bounds gives an upper objective. The next ruler labels each piece of its gap and shows the coefficient conversion used by many training losses."}</Prose>
+<Prose>{"Combining the two bounds gives an upper objective. With G_r = D_KL(p(z) ‖ r(z)):"}</Prose>
+
+<Equation>{"\\begin{aligned}\nJ&=R-\\beta T,\\\\\n\\widetilde J&=U-\\beta L=U+\\beta C-\\beta H(Y),\\\\\n\\widetilde J-J&=G_r+\\beta G_s\\geq0.\n\\end{aligned}"}</Equation>
 
 <Drawing id="M36"/>
 
-<Prose>{"Writing "}{"G_"}<wbr/>{"r="}<wbr/>{"D_"}<wbr/>{"KL(p(z)‖r(z)),"}{" we have"}</Prose>
-
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"\\begin{aligned}\nJ&=R-\\beta T,\\\\\n\\widetilde J&=U-\\beta L=U+\\beta C-\\beta H(Y),\\\\\n\\widetilde J-J&=G_r+\\beta G_s\\geq0.\n\\end{aligned}"}</MathBlock></div>
-
-<Prose>{"For a fixed data law H(Y) is constant, so minimizing U+βC minimizes the same upper objective. For β>0, dividing the entire expression by beta gives C+λU with λ=1/β. A larger compression weight lambda thus corresponds to a smaller relevance weight beta in the earlier convention. At beta0 this division is invalid; the original objective simply minimizes rate. Tightening an auxiliary mismatch can lower the upper objective while both true information values remain unchanged."}</Prose>
-
-<Prose>{"File: "}<code>{"mi_bounds.py"}</code>{""}</Prose>
+<Prose>{"With r = (.2, .8), a decoder flip of .4 and β = 3, the true objective is −.241689 bits and the upper objective .267168: the gap is .321928 from the reference plus 3 × .062309 = .186928 from the decoder. For a fixed data law H(Y) is constant, so minimizing U + βC minimizes the upper objective. For β > 0, dividing by β gives the common training form C + λU with λ = 1/β: a larger compression weight λ means a smaller relevance weight β. At β = 0 the division is undefined and the original objective is rate only. Tightening an auxiliary lowers the upper objective while both true information values stay where they were."}</Prose>
 
 <Payload file="mi_bounds.py" output={false}/>
-
-<Prose>{"Output:"}</Prose>
-
 <Payload file="mi_bounds.stdout.txt" output={true}/>
 
-<Prose>{"The finite programme computes the true encoder laws first, then separately evaluates the reference and decoder replacements. It checks the two exact gap identities rather than calling either bound an MI estimate. With matched auxiliaries the reported upper objective equals the true objective; with mismatched auxiliaries their difference is the sum of the declared nonnegative gaps. This finite example makes quantities visible that a large neural model may not permit us to evaluate exactly."}</Prose>
+<Prose>{"The finite programme computes the true encoder laws first, then evaluates the reference and decoder replacements separately, and checks both gap identities. With matched auxiliaries the upper objective equals the true one; with mismatched auxiliaries their difference is the sum of the two gaps. A large neural model rarely lets us evaluate these quantities exactly, which is why the finite case is worth seeing once."}</Prose>
 
 <H3>{"Compute a small Gaussian bottleneck step"}</H3>
 
-<Prose>{"A neural encoder can output a mean μ(x) and a positive standard deviation σ(x), defining a diagonal Gaussian q(z|x). Draw independent standard-normal noise epsilon and use "}{"z="}<wbr/>{"μ(x)+"}<wbr/>{"σ(x)⊙epsilon."}{" The actual mechanism is an affine transformation of independent noise, followed by a label decoder."}</Prose>
+<Prose>{"A neural encoder can output a mean μ(x) and a positive standard deviation σ(x), defining a Gaussian q(z|x). Draw standard-normal noise ε and set z = μ(x) + σ(x) ε. The graph shows the whole computation from inputs to training objective."}</Prose>
 
 <Drawing id="M37"/>
 
-<Prose>{"The mean sets the centre of the conditional distribution; the standard deviation scales the random displacement. This is the pathwise derivative mechanism from "}<a href={"/learn/path/full-curriculum/variational-inference#6-differentiate-an-expectation"}>{"Variational Inference"}</a>{": hold the sampled epsilon fixed while differentiating through the transformation. Valid differentiation of the expected objective additionally requires the usual integrability and interchange conditions. The earlier programme applies this technique to an ELBO; here the task is supervised label prediction."}</Prose>
+<Prose>{"The mean sets the centre of the code; σ = exp(d) scales the random displacement ε. The code feeds a logistic decoder ℓ = uz + v, whose cross-entropy with the observed label is the prediction term. Separately, μ and σ give the KL to the standard-normal reference, weighted by λ. This is the pathwise derivative from "}<a href={'/learn/path/full-curriculum/variational-inference#6-differentiate-an-expectation'}>{"Variational Inference"}</a>{": hold the sampled ε fixed and differentiate through z, under the usual conditions for exchanging derivative and expectation. There it served an ELBO; here the task is supervised prediction."}</Prose>
 
-<Prose>{"For a standard-normal reference, write v_j=σ_j². The per-input Gaussian KL is"}</Prose>
+<Prose>{"For a standard-normal reference and variance v_j = σ_j², the per-input KL in nats is"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"D_{\\rm KL}(q(z\\mid x)\\Vert\\mathcal N(0,I))\n=\\tfrac12\\sum_j(\\mu_j^2+v_j-1-\\log v_j)."}</MathBlock></div>
+<Equation>{"D_{\\rm KL}(q(z\\mid x)\\Vert\\mathcal N(0,I))\n=\\tfrac12\\sum_j\\left(\\mu_j^2+v_j-1-\\log v_j\\right)."}</Equation>
 
-<Prose>{"This formula uses natural logarithms and gives nats. Use decoder cross-entropy in nats too. Averaging its analytic KL removes sampling noise from that term, but does not make it exact I(X;Z): the marginal mismatch gap remains."}</Prose>
+<Prose>{"Use the decoder cross-entropy in nats as well. Using this exact KL removes sampling noise from that term, but the result is still the upper bound U, not I(X;Z): the marginal gap remains."}</Prose>
 
-<Prose>{"To see every computational step, use a scalar encoder μ=aS+bN+c, shared standard deviation exp(d), and binary-decoder logit ℓ=uz+v. Declare four input "}{"rows(S,"}<wbr/>{"N)="}<wbr/>{"00,"}<wbr/>{"01,"}<wbr/>{"10,"}<wbr/>{"11,"}{" targets(0,0,1,0), and fixed comparison "}{"noises(−1,"}<wbr/>{".5,"}<wbr/>{".5,"}<wbr/>{"−1)."}{" These are constructed batch and noise values for checking arithmetic, not a claim that this four-row batch exactly realizes the earlier population's .1 label-noise law. "}{"Initialize(a,"}<wbr/>{"b,"}<wbr/>{"c)="}<wbr/>{"(.8,"}<wbr/>{".3,"}<wbr/>{"−.4),"}{" d=ln(.7), "}{"and(u,"}<wbr/>{"v)="}<wbr/>{"(1.1,"}<wbr/>{"−.2)."}{" Use compression weight λ=.2 and a single gradient step of size .01."}</Prose>
+<Prose>{"To see every step, use a scalar encoder μ = aS + bN + c with a shared σ = exp(d), and the logistic decoder above. The batch has inputs (S, N) = 00, 01, 10, 11, targets 0, 0, 1, 0 and fixed noise values −1, .5, .5, −1, chosen to check arithmetic rather than to reproduce section 5's population. Start from (a, b, c) = (.8, .3, −.4), d = ln .7 and (u, v) = (1.1, −.2), with λ = .2 and one gradient step of size .01."}</Prose>
 
 <Drawing id="M38"/>
 
-<Prose>{"In the first row μ=−.4, "}{"z="}<wbr/>{"−.4+"}<wbr/>{".7×"}<wbr/>{"(−1)="}<wbr/>{"−1.1,"}{" and "}{"ℓ="}<wbr/>{"1.1×"}<wbr/>{"(−1.1)−.2="}<wbr/>{"−1.41."}{" For target0 its stable logistic cross-entropy is .218447167 nats. The Gaussian KL is "}{".5[(−.4)²+"}<wbr/>{".7²−1−2ln(.7)]="}<wbr/>{".181674944"}{" nats. Each row contributes to the mean objective C+λU; no "}{"batch-size-dependent"}{" sum is silently substituted."}</Prose>
+<Prose>{"In the first row μ = −.4, z = −.4 + .7 × (−1) = −1.1 and ℓ = 1.1 × (−1.1) − .2 = −1.41. For target 0 its stable logistic cross-entropy is .218447 nats, and its KL is .5[(−.4)² + .7² − 1 − 2 ln .7] = .181675 nats. The objective is the batch mean of CE + λ KL; a sum would silently multiply the step by the batch size."}</Prose>
 
-<Prose>{"For one row, the derivative of logistic cross-entropy with respect to its logit is g= sigmoid(ℓ)−y. The label path gives ∂CE/∂μ=ug and "}{"∂CE/∂d="}<wbr/>{"ug·σ·epsilon."}{" The KL derivatives are μ and σ²−1, respectively. Thus the combined mean-gradient contributions before averaging are"}</Prose>
+<Prose>{"For one row the cross-entropy's derivative with respect to its logit is g = sigmoid(ℓ) − y. Following the dashed backward edges, the prediction path gives ∂CE/∂μ = ug and ∂CE/∂d = ugσε; the KL path adds λμ and λ(σ² − 1). Before averaging over rows, the contributions are"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"\\begin{aligned}\ng_\\mu&=ug+\\lambda\\mu,\\\\\n(g_a,g_b,g_c)&=(Sg_\\mu,Ng_\\mu,g_\\mu),\\\\\ng_d&=ug\\sigma\\epsilon+\\lambda(\\sigma^2-1),\\\\\n(g_u,g_v)&=(gz,g).\n\\end{aligned}"}</MathBlock></div>
-
-<Prose>{"File: "}<code>{""}{"gaussian_"}<wbr/>{"vib_"}<wbr/>{"step.py"}{""}</code>{""}</Prose>
+<Equation>{"\\begin{aligned}\ng_\\mu&=ug+\\lambda\\mu,\\\\\n(g_a,g_b,g_c)&=(Sg_\\mu,\\;Ng_\\mu,\\;g_\\mu),\\\\\ng_d&=ug\\sigma\\epsilon+\\lambda(\\sigma^2-1),\\\\\n(g_u,g_v)&=(gz,\\;g).\n\\end{aligned}"}</Equation>
 
 <Payload file="gaussian_vib_step.py" output={false}/>
-
-<Prose>{"Output:"}</Prose>
-
 <Payload file="gaussian_vib_step.stdout.txt" output={true}/>
 
-<Prose>{"The standard-library route evaluates stable softplus as "}{"max(ℓ,"}<wbr/>{"0)+"}<wbr/>{"log1p(exp(−|"}<wbr/>{"ℓ|"}<wbr/>{"))"}{" and differentiates the same expression analytically. The Torch route uses CPU float64 tensors, "}<code>{""}{"binary_"}<wbr/>{"cross_"}<wbr/>{"entropy_"}<wbr/>{"with_"}<wbr/>{"logits"}{""}</code>{" with mean reduction, the analytic Gaussian KL, and "}<code>{"autograd.grad"}</code>{". It does not apply sigmoid before the logits loss. All six gradients agree within the asserted tolerance on identical inputs and fixed noise."}</Prose>
+<Prose>{"The standard-library route evaluates the stable softplus max(ℓ, 0) + log1p(exp(−|ℓ|)) and differentiates it by hand. The PyTorch route uses CPU float64 tensors, "}<code>{"binary_cross_entropy_with_logits"}</code>{" with mean reduction, the same analytic KL and "}<code>{"autograd.grad"}</code>{", without applying sigmoid before the logits loss. All six gradients agree within the asserted tolerance. The initial batch objective is .534994 nats and one step lowers it to .532473 on the same fixed noise. That is one optimization step, not a value of MI or a generalization result: real training draws fresh noise, averages over data and evaluates accuracy, calibration and the surrogate on held-out examples."}</Prose>
 
-<Prose>{"The initial mean cross-entropy is .494159214, the mean KL .204174944, and their weighted objective .534994203 nats. The declared step produces .532473082 on that same fixed-noise batch. This is one bounded optimization calculation, not true MI, a converged learner or a generalization result. Intended stochastic training would draw fresh independent noise, average over data, and evaluate task performance, calibration and the declared surrogate on fresh held-out examples. The scalar-width calculation takes O(N) work for N rows; larger tensor widths introduce their own matrix costs."}</Prose>
-
-<Prose>{"A variational autoencoder reconstructs X under a generative model; this supervised bottleneck predicts Y. Similar Gaussian and KL operations can serve different objectives. A further distinction matters when the representation contains a sensitive attribute as well as task information."}</Prose>
+<Prose>{"A variational autoencoder reconstructs X under a generative model; this supervised bottleneck predicts Y. Similar Gaussian and KL operations serve different objectives. One more distinction matters when a representation might reveal a sensitive attribute A."}</Prose>
 
 <Drawing id="M39"/>
 
-<Prose>{"Exact population I(Z;A)=0 implies marginal independence from attribute A. It does not imply independence after another variable is known. Reuse XOR: if fair independent A,B produce Z=A XOR B, then Z is marginally independent of A, but knowing B and Z recovers A exactly. An estimated MI near zero is weaker still. An information-plane plot alone therefore does not establish fairness, privacy, causality, robustness or performance on a changed deployment law. Those questions require their own variables, threat or decision model, and evaluation."}</Prose>
+<Prose>{"Reuse XOR: if fair independent A and B produce Z = A XOR B, then both A rows split Z evenly, so I(Z;A) = 0. But each (B, Z) pair holds a single A, so knowing B and Z recovers A exactly: I(Z;A | B) = 1 bit. Exact population independence from A therefore does not imply independence once another variable is known, and an estimated MI near zero is weaker still. An information-plane plot alone does not establish fairness, privacy, causality or robustness; those questions need their own variables, threat or decision model and evaluation."}</Prose>
 
 <H2>{"8. Handle continuous values and measurement noise"}</H2>
 
-<Prose>{"The "}{"joint-versus-product"}{" definition extends beyond tables: "}{"I(X;"}<wbr/>{"Z)="}<wbr/>{"D_"}<wbr/>{"KL(P_"}<wbr/>{"XZ‖P_"}<wbr/>{"XP_"}<wbr/>{"Z),"}{" with probability measures in place of finite masses. It remains nonnegative and can be infinite. To see what changes, draw a continuous joint distribution before trying to subtract entropy formulas."}</Prose>
+<Prose>{"The definition through the product law carries over beyond tables: I(X;Z) = D_KL(P_XZ ‖ P_X P_Z), with probability measures in place of finite masses. It stays nonnegative and can be infinite. Draw a continuous joint law before subtracting any entropy formulas."}</Prose>
 
 <Drawing id="M40"/>
 
-<Prose>{"Let X and E be independent standard normals and let Z=X+σE for σ>0. The joint cloud has mean zero and covariance matrix [[1,1],[1,1+σ²]]. At a fixed X=x, its conditional slice in Z is normal with mean x and standard deviation sigma. The width is a standard deviation on the coordinate axis, not a probability mass or a variance drawn as a length. Narrower conditional slices make the observation more precise about X."}</Prose>
+<Prose>{"Let X and E be independent standard normals and Z = X + σE with σ > 0. The joint law has mean zero and covariance matrix [[1, 1], [1, 1 + σ²]]; the lavender ellipse is one contour of its density for σ = .5. At a fixed X = x, the conditional law of Z is normal with mean x and standard deviation σ, drawn as the coral segment at x = 1. Narrower conditional spreads make Z more precise about X."}</Prose>
 
-<Prose>{"When joint densities exist and the required differential entropies are finite, one may write "}{"I(X;"}<wbr/>{"Z)="}<wbr/>{"h(X)+"}<wbr/>{"h(Z)−h(X,"}<wbr/>{"Z),"}{" or h(Z)−h(Z|X). Differential entropy can be negative and depends on the coordinate units. Do not subtract undefined or infinite differential entropies. For jointly Gaussian scalars with correlation rho and |rho|<1, the finite result is−.5log(1−rho²) in the chosen log base."}</Prose>
+<Prose>{"When joint densities exist and the differential entropies are finite, I(X;Z) = h(Z) − h(Z|X) = h(X) + h(Z) − h(X,Z). Differential entropy can be negative and depends on coordinate units, so never subtract undefined or infinite ones. For jointly Gaussian scalars with correlation ρ, |ρ| < 1, the result is −½ log(1 − ρ²) in the chosen log base."}</Prose>
 
-<Prose>{"For the additive-noise law, the observation variance is1+σ² and the conditional variance isσ². The noise enters a specific addition node; connect that operation to the information curve."}</Prose>
+<Prose>{"The noise enters at one addition. The lab connects its size to the information that survives."}</Prose>
 
 <Drawing id="M41"/>
 
-<Prose>{"Using "}{"h(N(0,"}<wbr/>{"v))="}<wbr/>{".5log₂(2πev),"}{" the shared constants cancel and give"}</Prose>
+<Prose>{"Write h₂ for differential entropy in bits, as in Entropy section 8. Using h₂(N(0, v)) = ½ log₂(2πev), the observation has variance 1 + σ² and the conditional variance is σ², and the constants cancel:"}</Prose>
 
-<div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"I(X;Z)=\\tfrac12\\log_2\\left(1+\\frac1{\\sigma^2}\\right)."}</MathBlock></div>
+<Equation>{"I(X;Z)=\\tfrac12\\log_2\\left(1+\\frac1{\\sigma^2}\\right)."}</Equation>
 
-<Prose>{"At sigma.5 this is "}{".5log₂5="}<wbr/>{"1.160964047"}{" bits; at sigma1 it is .5 bit. Halving a standard deviation quarters its variance, which explains the squared scale. The investigation changes noise and coordinate scale separately. Small positive sigma still denotes a noisy, "}{"finite-information"}{" law; it must not be rounded into the exact zero-noise branch."}</Prose>
+<Prose>{"At σ = .5 this is ½ log₂ 5 = 1.160964 bits; at σ = 1 it is .5 bit and at σ = 2, .160964 bit. Halving a standard deviation quarters the variance, which is why the curve rises so steeply as σ shrinks. Any positive σ, however small, still gives a finite value; σ = 0 is a different case, taken up below."}</Prose>
 
-<Prose>{"Now multiply the entire observation by10. Trace corresponding physical outcomes under the two coordinate rulers."}</Prose>
+<Prose>{"Now multiply the whole observation by 10 and follow one event through both coordinate systems."}</Prose>
 
 <Drawing id="M42"/>
 
-<Prose>{"The transformation Z′=10Z is invertible. Its density is stretched horizontally and scaled vertically by1/10 to preserve total probability. Both h(Z) and h(Z|X) increase by log₂10, so their finite difference stays unchanged. The covariance with X scales by10, and the observation variance by100. This is a change of units. Adding fresh noise or quantizing into bins instead changes the information-preserving relationship and cannot increase population MI under the processing assumption."}</Prose>
-
-<Prose>{"File: "}<code>{"mi_continuous.py"}</code>{""}</Prose>
+<Prose>{"Z′ = 10Z is invertible. The event 0 ≤ Z ≤ 1 becomes 0 ≤ Z′ ≤ 10: the density is stretched ten times wider and divided by 10 in height, so the shaded probability is unchanged. Both h₂(Z) and h₂(Z|X) grow by log₂ 10, and their difference does not move. Rescaling is a change of units. Adding fresh noise or rounding into bins is different: under the processing assumption it cannot increase the information."}</Prose>
 
 <Payload file="mi_continuous.py" output={false}/>
-
-<Prose>{"Output:"}</Prose>
-
 <Payload file="mi_continuous.stdout.txt" output={true}/>
 
-<Prose>{"The preserved numerical loop calculates the Gaussian determinant and repeats it after the coordinate transformation. Its equal results verify the declared positive-noise cases. The explanatory zero-noise sentence appears here in prose rather than being printed as if it were another measured numerical output. The loop is a closed-form Gaussian calculation, not a general continuous-data estimator."}</Prose>
+<Prose>{"The loop computes the Gaussian answer from covariance determinants, then repeats it after rescaling; the equal results confirm the positive-noise cases. It is a closed-form calculation, not an estimator for continuous data."}</Prose>
 
-<Prose>{"At sigma0 the joint cloud collapses to an exact line. Compare that line with what the product of two continuous marginals assigns to it."}</Prose>
+<Prose>{"At σ = 0 the joint law collapses onto the line Z = X. Compare that line with what independent draws would put there."}</Prose>
 
 <Drawing id="M43"/>
 
-<Prose>{"The joint law places probability one on Z=X. Independent continuous draws put probability zero on that diagonal. The joint is therefore not absolutely continuous with respect to the product law, and its KL—and MI—is infinite. No finite-height bar represents this value. More generally, a deterministic output Z=f(X) with a nonatomic output law has infinite MI with X: exact real values preserve arbitrarily fine distinctions."}</Prose>
+<Prose>{"The joint law puts probability one on the diagonal; independent continuous draws put probability zero on it. The joint is not absolutely continuous with respect to the product law, so the KL, and the MI, is infinite. More generally, a deterministic output Z = f(X) with a continuous output law has infinite MI with X: an exact real number preserves arbitrarily fine distinctions. A finite-valued output is different. The sign of a standard-normal X is a fair bit, so its MI with X is one bit. A one-dimensional output can therefore carry finite or infinite information depending on noise and precision."}</Prose>
 
-<Prose>{"A deterministic finite-valued output is different. For the sign of standard-normal X, the zero event has probability zero and the two signs are equally likely. Its MI with X is the one-bit entropy of that sign. Thus a one-dimensional output can carry finite or infinite information depending on noise and precision. Any finite reported “MI of a deterministic neural layer” needs its quantization, injected noise, estimator or other measurement convention stated. A finite estimate does not refute the infinite exact-value conclusion."}</Prose>
+<H3>{"Deeper: the information-plane debate"}</H3>
+
+<Prose>{"This matters for a well-known claim about deep networks. Shwartz-Ziv and Tishby (2017, a preprint) plotted each layer's estimated I(X;T) and I(Y;T) during training and reported a late “compression phase” linked to generalization. Saxe and colleagues (ICLR 2018) found that compression appeared with saturating tanh activations but not with ReLU, depended on how activations were binned, and did not track generalization; the original authors disputed some of these conclusions in the public review discussion. Goldfeld and colleagues (ICML 2019) showed that for a deterministic network with continuous inputs the true MI is infinite or constant, so the plotted values measured the binning: in effect, how tightly same-class inputs cluster. Adding explicit noise makes the quantity finite and estimable. Any reported “MI of a layer” therefore needs its quantization, injected noise or estimator stated before it can be interpreted."}</Prose>
 
 <H2>{"9. Check what a sample can support"}</H2>
 
-<Prose>{"Until now we knew a complete probability law. With observed data, a simple "}<strong>{"plug-in estimator"}</strong>{" counts paired values, divides by the sample size, and computes MI of that empirical table. The drawing distinguishes a declared population law from the particular rows it generated."}</Prose>
+<Prose>{"Until now the probability law was known. With data, the simplest "}<strong>{"plug-in estimator"}</strong>{" counts paired values, divides by the sample size and computes the MI of that empirical table. The lab draws samples from a law where X and Y are independent, so the true MI is exactly zero."}</Prose>
 
 <Drawing id="M44"/>
 
-<Prose>{"An independent population has MI zero. Its finite sample need not contain exactly the proportions that factor into independent row and column marginals. The empirical MI can therefore be positive. An8×8 table has many more cells to estimate than a2×2 table at the same sample size, making sparse counts consequential. This independence example does not prove a universal sign for estimation error under every dependent law. An individual estimate can also move in either direction when more observations are added."}</Prose>
+<Prose>{"Each mosaic row is cut by its own empirical label proportions; the dashed lines show where every row would be cut if the sample happened to be exactly independent. Random counts rarely fall exactly there, so the plug-in MI is positive: .068262 bits for the first 4 × 4 sample of 100 draws. Switch to 8 categories: 64 cells now share the same 100 draws, the cuts scatter and this sample gives .460927 bits. Raise N to 2000 and the estimate shrinks towards zero. Draw new samples to see that an individual estimate can move either way when settings change; the tendency is what persists."}</Prose>
 
-<Prose>{"The simulation exposes its sample count, alphabet, law and seed. Within one setting, increasing the count uses a coherent prefix of the same seeded stream. The browser's xorshift generator and Python's "}<code>{"random.Random"}</code>{" are different declared generators; a matching seed number would not make their streams identical. The plotted quantity is always the MI of the current empirical table, with the known population value as a separate reference."}</Prose>
-
-<Prose>{"Now keep the actual observed X and Y values, but permute the donor rows supplying Y. Follow one permutation before inspecting a collection of shuffled scores."}</Prose>
+<Prose>{"Shuffling gives a reference built from the data itself. Keep each row's X, but hand out the Y values in a random order."}</Prose>
 
 <Drawing id="M45"/>
 
-<Prose>{"Every original Y appears exactly once in the new paired rows, so its marginal count is unchanged; X's marginal is unchanged because its rows stayed in place. The joint pairing changes. A particular shuffled table is not guaranteed to factor exactly or have MI zero. Twenty shuffled values illustrate the variability of this diagnostic under the observed marginals; they are not a confidence interval or a calibrated significance test. A formal permutation test needs an exchangeability argument, a statistic and a stated decision rule. Temporal, grouped or repeated observations may not permit unrestricted shuffling."}</Prose>
-
-<Prose>{"File: "}<code>{"mi_estimation.py"}</code>{""}</Prose>
+<Prose>{"Every original Y value is used exactly once, so the Y totals are unchanged, and the X totals are unchanged because X stayed in place. Only the pairing changes. Twenty shuffles show how large the plug-in MI is when the pairing carries no information but the marginals are exactly these. A single shuffled table need not have MI zero. Twenty values illustrate variability; they are not a calibrated significance test, which needs an exchangeability argument, a statistic and a decision rule. Grouped, repeated or time-ordered observations may not allow unrestricted shuffling."}</Prose>
 
 <Payload file="mi_estimation.py" output={false}/>
-
-<Prose>{"Output:"}</Prose>
-
 <Payload file="mi_estimation.stdout.txt" output={true}/>
 
-<Prose>{"The programme constructs a count table from a specified independent generator and evaluates its empirical law. Its seeded examples expose how a small alphabet and a larger sample can change the apparent dependence; they do not assert monotonicity for every realized sequence. Direct counting costs O(N+AB) for N records and an A-by-B table; making twenty complete permutations adds O(20N) work. Exact table probabilities, sample estimates and shuffled diagnostics remain separate objects."}</Prose>
+<Prose>{"The programme draws count tables from a declared independent law with a fixed seed and evaluates their empirical MI: for a 2 × 2 table with 40 draws, an 8 × 8 table with 40 draws and an 8 × 8 table with 4000. Counting costs O(N + AB) for N records and an A-by-B table; twenty complete shuffles add O(20N)."}</Prose>
 
-<Prose>{"The final programme example assigns every observed row a unique ID. Draw its singleton groups next to an ID that was never observed."}</Prose>
+<Prose>{"The extreme case gives every observed row a unique ID."}</Prose>
 
 <Drawing id="M46"/>
 
-<Prose>{"Each training ID determines its one recorded label, so the empirical conditional entropy is zero and the empirical MI equals the one-bit label entropy. No rule for a new ID follows. Finer measurement bins can create a similar sparse-table effect. Storage as an integer does not make a continuous measurement a categorical variable. Choose an estimator according to the variable's meaning and sampling assumptions, not its array dtype."}</Prose>
+<Prose>{"Each training ID determines its single recorded label, so the empirical H(Y | ID) is zero and the empirical MI equals the one-bit label entropy. Nothing follows for the new ID 9. Very fine measurement bins create the same effect. Storing a continuous measurement as an integer does not make it categorical: choose an estimator for what the variable means and how it was sampled, not for its array type."}</Prose>
 
-<Prose>{"Fit feature selection, binning and estimator tuning inside the training portion of each evaluation fold. For deployment to new participants, keep whole participants out of training. Splitting only after choosing features using all labels leaks evaluation information. "}<a href={"/learn/topic/feature-selection-importance-shap-permutation-mutual-info"}>{"Feature Selection & Importance"}</a>{" owns the full train-only selection and held-out workflow; the information statistic by itself is not that validation procedure."}</Prose>
+<Prose>{"Fit feature selection, binning and estimator tuning inside the training part of each evaluation fold. For deployment to new participants, keep whole participants out of training. Choosing features with all the labels and splitting afterwards leaks evaluation information. "}<a href={'/learn/topic/feature-selection-importance-shap-permutation-mutual-info'}>{"Feature Selection & Importance"}</a>{" covers the full workflow; an information statistic is not itself a validation procedure."}</Prose>
 
 <H3>{"Use the same counts in the ordinary API"}</H3>
 
-<Prose>{"The next comparison carries one integer contingency table into both a manual sum and library calls. The row/column labels and units remain explicit."}</Prose>
+<Prose>{"Carry one integer table into a manual sum and into two library routes, keeping units explicit."}</Prose>
 
 <Drawing id="M47"/>
 
-<Prose>{"The table [[30,10],[10,30]] has80 observations. Its agreement fraction is .75, deliberately different from section1's .8 law. Its MI is .130812036 nats, or .188721876 bits. "}<code>{""}{"mutual_"}<wbr/>{"info_"}<wbr/>{"score(contingency="}<wbr/>{"counts)"}{""}</code>{" takes actual counts rather than a normalized probability table. "}<code>{""}{"mutual_"}<wbr/>{"info_"}<wbr/>{"classif"}{""}</code>{" on the expanded80 rows uses "}<code>{""}{"discrete_"}<wbr/>{"features="}<wbr/>{"True"}{""}</code>{" because these values are categories. Both return nats, so divide by ln2 for bits."}</Prose>
-
-<Prose>{"File: "}<code>{"mutual-information-library-bridge.py"}</code>{""}</Prose>
+<Prose>{"The table [[30, 10], [10, 30]] has 80 observations. Its agreement fraction is .75, deliberately different from section 1's .8, and its MI is .130812 nats, or .188722 bits. "}<code>{"mutual_info_score(None, None, contingency=counts)"}</code>{" takes the count table itself, not normalized probabilities. "}<code>{"mutual_info_classif"}</code>{" on the 80 expanded rows needs "}<code>{"discrete_features=True"}</code>{" because these values are categories. Both return nats; divide by ln 2 for bits."}</Prose>
 
 <Payload file="mutual-information-library-bridge.py" output={false}/>
-
-<Prose>{"Output:"}</Prose>
-
 <Payload file="mutual-information-library-bridge.stdout.txt" output={true}/>
 
-<Prose>{"The bridge validates nonnegative integer counts and masks empty cells before taking logs. Duplicating all counts or consistently relabelling categories preserves the plug-in MI. The replacement table [[2,4],[3,6]] factors into its marginals and gives zero up to roundoff. Adding an all-zero category changes no occupied contribution. The unique-ID example again gives empirical one-bit information without establishing population usefulness; that interpretation belongs to the text rather than a printed pseudo-measurement."}</Prose>
+<Prose>{"The bridge validates nonnegative integer counts and skips empty cells before taking logarithms. Doubling every count or consistently relabelling categories leaves the plug-in MI unchanged. The table [[2, 4], [3, 6]] factors exactly into its marginals and gives zero up to roundoff, and an extra all-zero category changes nothing. The dense table costs O(rc) time and storage for r-by-c categories; a large sparse table should stay sparse."}</Prose>
 
-<Prose>{"The dense table route needs O(rc) time and storage for r-by-c categories. Expanding N rows here makes the feature-estimator API visible; a large sparse contingency table should remain sparse. Continuous nearest-neighbour estimators use different assumptions and tuning. The discrete-feature flag changes the statistical treatment, not just storage. Some estimated MI outputs are clipped at zero by the API; a returned zero does not certify population independence. An MI feature score is also not an information-bottleneck optimizer: the latter requires the encoder, relevance objective and iterative construction from section6."}</Prose>
+<Prose>{"For continuous features, "}<code>{"mutual_info_classif"}</code>{" and "}<code>{"mutual_info_regression"}</code>{" use k-nearest-neighbour estimators (Kraskov, Stögbauer and Grassberger, 2004; Ross, 2014) with "}<code>{"n_neighbors=3"}</code>{" by default. They add a little noise to continuous columns to break ties, controlled by "}<code>{"random_state"}</code>{", and replace negative estimates by zero, so a returned zero does not show independence. With the default "}<code>{"discrete_features='auto'"}</code>{", dense inputs are treated as continuous; treating a categorical column as continuous, or the reverse, gives wrong answers. For comparing clusterings, raw MI grows with the number of clusters; normalized MI rescales it and adjusted MI also corrects for chance agreement ("}<a href={'/learn/topic/clustering-evaluation-validation-silhouette-ari-nmi'}>{"Clustering Evaluation"}</a>{"). An MI feature score is also not an information-bottleneck optimizer, which needs the encoder and iteration of section 6."}</Prose>
+
+<H3>{"Deeper: calibrate a plug-in estimate with the G test"}</H3>
+
+<Prose>{"The plug-in estimate has an exact link to a classical test. Its value in nats, multiplied by 2N, is the "}<strong>{"G statistic"}</strong>{" of the log-likelihood-ratio test for independence. For [[30, 10], [10, 30]], 2 × 80 × .130812 = 20.929926. When the variables are independent and the expected count in every cell is not small, G approximately follows a chi-square distribution with (A − 1)(B − 1) degrees of freedom. Since a chi-square variable's mean is its degrees of freedom, the plug-in MI under independence averages about (A − 1)(B − 1)/(2N) nats."}</Prose>
+
+<Drawing id="M55"/>
+
+<Prose>{"Over 4000 independent tables each, the simulated mean matches the approximation closely for 2 × 2 and 4 × 4 tables with 100 draws and for 8 × 8 with 2000 draws. For 8 × 8 with only 100 draws, about 1.6 per cell, the mean is .294 nats against the approximate .245: the chi-square reference itself needs adequate counts. For the 80-observation table, the chi-square reference with one degree of freedom gives p ≈ 4.8 × 10⁻⁶. That is evidence against independence under the sampling assumptions, not a measure of how much information there is."}</Prose>
+
+<Payload file="mi_gtest.py" output={false}/>
+<Payload file="mi_gtest.stdout.txt" output={true}/>
+
+<Prose>{"The programme computes the plug-in MI, compares 2N × MI with SciPy's "}<code>{"chi2_contingency(..., lambda_=\"log-likelihood\")"}</code>{", and simulates the bias with a fixed seed. Pass "}<code>{"correction=False"}</code>{": SciPy otherwise applies Yates' continuity correction to 2 × 2 tables, and G is no longer exactly 2N × MI."}</Prose>
 
 <H3>{"Inspect an observed law and a deliberate coarsening"}</H3>
 
-<Prose>{"Use the offline Palmer penguins records from the preceding Entropy example. This time the question is descriptive association, not held-out prediction cost. Species, island and year are present in all344 records; missing body measurements do not remove rows from this calculation. The actual table and a specified grouping make the change visible."}</Prose>
+<Prose>{"Return to the Palmer penguins records used in Entropy. Here the question is descriptive association, not held-out prediction. Species, island and year are recorded for all 344 penguins; missing body measurements do not remove rows from this calculation."}</Prose>
 
 <Drawing id="M48"/>
 
-<Prose>{"With species rows "}{"Adelie,"}<wbr/>{"Chinstrap,"}<wbr/>{"Gentoo"}{" and island columns "}{"Biscoe,"}<wbr/>{"Dream,"}<wbr/>{"Torgersen,"}{" the observed counts are "}{"[[44,"}<wbr/>{"56,"}<wbr/>{"52],"}<wbr/>{"[0,"}<wbr/>{"68,"}<wbr/>{"0],"}<wbr/>{"[124,"}<wbr/>{"0,"}<wbr/>{"0]]."}{" Computing MI of this empirical law gives .750428171 bits. Merge Dream and Torgersen into “other,” retaining Biscoe separately. The new table is "}{"[[44,"}<wbr/>{"108],"}<wbr/>{"[0,"}<wbr/>{"68],"}<wbr/>{"[124,"}<wbr/>{"0]],"}{" with MI .616057102 bits. The .134371069-bit loss is a deterministic coarsening under the same empirical law, so it obeys data processing exactly. This does not establish that island causes species or that the study is a random census of all Antarctic penguins."}</Prose>
+<Prose>{"With species rows Adelie, Chinstrap and Gentoo and island columns Biscoe, Dream and Torgersen, the counts are [[44, 56, 52], [0, 68, 0], [124, 0, 0]], and the MI of this empirical law is .750428 bits: Chinstrap and Gentoo each live on one island, Adelie on all three. Merging Dream and Torgersen into “other” gives [[44, 108], [0, 68], [124, 0]], with MI .616057 bits. The .134371-bit loss is a deterministic coarsening of the same empirical law, so it obeys data processing exactly. None of this says that island causes species or that the study is a random census of Antarctic penguins."}</Prose>
 
-<Prose>{"Year selection asks a different question: it changes which observations define the law. There are110 records from2007,114 from2008 and120 from2009. Conditional information "}{"I(species;"}<wbr/>{"island|"}<wbr/>{"year)"}{" weights the within-year MI values by these actual frequencies. It is .744684498 bits; the unweighted average .745617934 is different. Switching years is not an encoder operation on one fixed source law. The live view labels the year and denominator beside every table; grouping within that selected table then compares like with like."}</Prose>
-
-<Prose>{"File: "}<code>{""}{"penguins_"}<wbr/>{"information.py"}{""}</code>{""}</Prose>
+<Prose>{"Choosing a year asks a different question: it changes which records define the law. There are 110 records from 2007, 114 from 2008 and 120 from 2009. The conditional information I(species; island | year) weights the within-year values by these frequencies and is .744684 bits; an unweighted average of the three years, .745618, answers a different question. Switching years is not an encoder applied to one fixed law; the coarsening comparison within a chosen year compares like with like."}</Prose>
 
 <Payload file="penguins_information.py" output={false}/>
-
-<Prose>{"Output:"}</Prose>
-
 <Payload file="penguins_information.stdout.txt" output={true}/>
 
-<Prose>{"The CSV reader validates the selected categorical fields and checks the declared file hash. The scalar sum uses integer counts and log differences; scikit-learn receives the same contingency. Assertions compare their units, verify coarsening does not increase empirical MI, and check that merging every island into one group gives zero. Counting costs O(N); the tiny fixed tables cost O(rc). There is no fitted predictive model or train/test estimate in this descriptive experiment. Keep the file's CC0 provenance with it: "}<a href={"https://allisonhorst.github.io/palmerpenguins/"}>{"Palmer penguins documentation"}</a>{" describes the dataset, and "}<a href={"https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0090081"}>{"Gorman, Williams and Fraser"}</a>{" describes the field study."}</Prose>
+<Prose>{"The reader validates the categorical fields and checks the file's hash. The scalar sum uses integer counts and log differences, and scikit-learn receives the same contingency table. Assertions compare units, confirm that coarsening does not increase the empirical MI and that merging every island gives zero. There is no fitted model or train/test estimate in this descriptive experiment. The data are CC0: the "}<a href={'https://allisonhorst.github.io/palmerpenguins/'}>{"Palmer penguins documentation"}</a>{" describes the dataset and "}<a href={'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0090081'}>{"Gorman, Williams and Fraser"}</a>{" the field study."}</Prose>
 
 <H3>{"Distinguish a critic objective from exact information"}</H3>
 
-<Prose>{"An information-based training objective can avoid an explicit density estimate while still depending on a precise sampling law. InfoNCE asks which candidate belongs with a context. Draw how the candidate set is made before interpreting a score."}</Prose>
+<Prose>{"Some training objectives use information without estimating any density, but they still depend on a precise sampling experiment. InfoNCE asks which of several candidates belongs with a context. Draw how the candidates are made before interpreting a score."}</Prose>
 
 <Drawing id="M49"/>
 
-<Prose>{"For context X, one candidate Y⁺ comes from the conditional law p(y|X). The other K−1 candidates come independently from the target marginal p(y). A fixed positive critic f(x,y) scores all candidates, and the selected positive receives normalized score "}{"f(X,"}<wbr/>{"Y⁺)/Σ_"}<wbr/>{"jf(X,"}<wbr/>{"Y_"}<wbr/>{"j)."}{" Its negative log is a classification loss. Averaging over this population sampling experiment gives L_K. Negatives drawn from a different law, dependent selection rules or an adaptive critic require rechecking the argument."}</Prose>
+<Prose>{"For a context X, one candidate Y⁺ is drawn from the conditional law p(y|X); the other K − 1 candidates are drawn independently from the marginal p(y). A positive critic f(x, y) scores every candidate, and the positive's normalized score is f(X, Y⁺) / Σⱼ f(X, Yⱼ). In the drawn example with K = 4 and scores 6, 1, 2, 1, that is 6/10 = .6, and its loss is −log₂ .6 = .736966 bits. Averaging the loss over this whole experiment gives the population loss L_K. Negatives drawn from a different law, chosen depending on the positive, or scored by a critic adapted to them, need the argument redone."}</Prose>
 
-<Prose>{"The population bound and one finite observed score are distinct quantities. The next scale shows the bound's own ceiling without turning that ceiling into a claim about true MI."}</Prose>
+<Prose>{"Under the stated experiment, I(X;Y) ≥ log K − L_K in the same log units. The scale shows what that bound can and cannot say."}</Prose>
 
 <Drawing id="M50"/>
 
-<Prose>{"Under the stated sampling setup, I(X;Y)≥log K−L_K in the same log units. Since L_K≥0, this displayed lower bound cannot exceed log K. True MI can be larger. An observed minibatch loss is a random estimate of the population expectation; optimizing a critic on those same observations creates an additional selection issue. A good classification loss is therefore not automatically a trustworthy measurement of true MI."}</Prose>
+<Prose>{"If the population loss were .736966 bits, the bound would be 2 − .736966 = 1.263034 bits. Because L_K ≥ 0, the bound can never exceed log₂ 4 = 2 bits, however informative the pair is; the true MI lies somewhere from the bound upward, possibly above 2. A minibatch loss is a random estimate of L_K, and training the critic on the same samples adds selection. A good classification loss is therefore not automatically a measurement of MI."}</Prose>
 
-<Prose>{"Another variational route uses a real-valued critic T and the population functional E_joint[T]−log "}{"E_"}<wbr/>{"product[exp(T)],"}{" under conditions making these expectations meaningful. Its value is at most "}{"joint-versus-product"}{" KL. The exponential term is sensitive to events that a finite sample can miss."}</Prose>
+<Prose>{"Another family, used by MINE, takes a real-valued critic T and the population quantity E_joint[T] − log E_product[exp T], which is at most the KL from the product law under conditions making these expectations finite. The exponential average is sensitive to rare events."}</Prose>
 
 <Drawing id="M51"/>
 
-<Prose>{"The product-law picture contains a rare region with large critic score. If a sample misses it, its empirical mean of exp(T) can underestimate the population denominator, making the empirical functional look too large. This explains a risk; it is not by itself a proof of every estimator's finite-sample error. MINE parameterizes a critic and optimizes such variational objectives, with its own gradient and estimation choices. Distribution-free high-confidence lower bounds from finite data have formal limitations of order log(sample size). That statement has a particular distribution-free confidence setting; it does not impose one universal ceiling on exact known-law calculations or every estimator using additional structural assumptions."}</Prose>
+<Prose>{"In this declared example the product law gives the critic T = 0 with probability .99 and T = 5 in a rare region of probability .01. The population average of exp T is .99 + .01 e⁵ = 2.474132, whose log is .905889 nats. A sample of 50 product-law draws misses the rare region with probability .99⁵⁰ = .605006, and then averages exactly 1, whose log is 0. Such a sample understates the subtracted term by .905889 nats and makes the empirical value look larger than the population one. MINE optimizes a neural critic on objectives of this kind, with its own gradient corrections. Separately, McAllester and Stratos showed that any distribution-free high-confidence lower bound on MI from N samples cannot exceed order log N; estimators that assume more structure, and exact calculations from a known law, are not limited this way."}</Prose>
 
-<Prose>{"The contrastive-learning destination develops augmentation, negative sampling and full training. Here the owned outcome is to identify the population sampling law, distinguish the bound from a batch score, and state what a reported number measures. Original papers provide deeper derivations: "}<a href={"https://proceedings.mlr.press/v97/poole19a/poole19a.pdf"}>{"Poole and colleagues"}</a>{" compare variational bounds, "}<a href={"https://proceedings.mlr.press/v80/belghazi18a/belghazi18a.pdf"}>{"MINE"}</a>{" develops the neural critic route, and "}<a href={"https://proceedings.mlr.press/v108/mcallester20a/mcallester20a.pdf"}>{"McAllester and Stratos"}</a>{" state the distribution-free limitation precisely."}</Prose>
+<Prose>{"Contrastive representation learning builds on these objectives with augmentations, negative sampling and full training loops. The outcome here is narrower: identify the sampling experiment, tell the population bound from a batch score, and say what a reported number measures. For deeper derivations see "}<a href={'https://proceedings.mlr.press/v97/poole19a/poole19a.pdf'}>{"Poole and colleagues"}</a>{" on variational bounds, "}<a href={'https://proceedings.mlr.press/v80/belghazi18a/belghazi18a.pdf'}>{"MINE"}</a>{" on neural critics, and "}<a href={'https://proceedings.mlr.press/v108/mcallester20a/mcallester20a.pdf'}>{"McAllester and Stratos"}</a>{" for the limitation."}</Prose>
 
-<Prose>{"Before trusting an information claim, identify the variables and population, whether the number is exact information or a bound or an empirical estimate, its log units and measurement resolution, the assumed factorization and support, and how fitting was separated from evaluation. These are different parts of the experiment, not interchangeable caveats."}</Prose>
+<Prose>{"Before trusting any information claim, identify the variables and the population; whether the number is an exact value, a bound or an estimate; its log units and measurement resolution; the assumed factorization and support; and how fitting was separated from evaluation."}</Prose>
 
 <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>{"10. Practise and connect the next question"}</H2>
 
-<Prose>{"Try each prompt before opening its hint or solution. The tasks ask for operations and changed cases, not only remembered definitions. The code files remain complete and runnable; the small repair file collects reusable exercise functions."}</Prose>
+<Prose>{"Try each prompt before opening its hint or solution. The tasks ask for calculations, implementations and changed cases. The code files are complete and runnable; the repair file collects reusable exercise functions."}</Prose>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Weight the contexts"}</H3>
 
-<Prose>{"Start with joint rows (.45,.15) and (.10,.30). Compute both marginals, I(X;Y), H(Y|X), and one negative pointwise information value. Explain why this table cannot expose a helper that uniformly averages row entropies. Repair that helper using joint rows (.675,.075), (.125,.125); then change only the context masses to (.5,.5) and finally (1,0), preserving both conditional rows."}</Prose>
+<Prose>{"Start with joint rows (.45, .15) and (.10, .30). Compute both marginals, I(X;Y), H(Y|X) and one negative pointwise information value. Explain why this table cannot expose a helper that averages row entropies uniformly. Repair that helper using joint rows (.675, .075) and (.125, .125); then change only the context masses to (.5, .5) and finally (1, 0), keeping both conditional rows."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"Normalize each positive row, but weight its entropy by the original row mass. For the first table the row totals are (.6, .4) and the column totals (.55, .45). Compare the two row entropies before deciding whether a uniform mean is a useful test."}</Prose></details>
 
-<summary>Hint</summary>
-
-<Prose>{"Normalize each positive row, but weight its entropy by the original row mass. For the first table, the row totals are (.6,.4) and column totals (.55,.45). Compare the two row entropies before deciding whether a uniform mean is a useful test."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{""}{"H(Y)="}<wbr/>{"h₂(.45)≈.992774"}{" bits. Each row, after normalization, has probabilities (.75,.25) or (.25,.75), so "}{"H(Y|"}<wbr/>{"X)="}<wbr/>{"h₂(.25)≈.811278."}{" MI≈.181496 bits. For cell (0,1), "}{"log₂(.15/(.6·.45))="}<wbr/>{"log₂(5/9)≈−.847997"}{" bits; its weighted contribution is about −.127200. Negative local contributions do not make the total negative."}</Prose>
-
-<Prose>{"Because the first table has equal row entropies, uniform averaging accidentally agrees. The repair fixture has conditional rows (.9,.1) and (.5,.5), with entropies .468995594 and 1. Their actual weights (.75,.25) give .601746695, while the incorrect uniform mean gives .734497797. Equal context masses produce joint rows (.45,.05), (.25,.25) and make the latter value correct. With masses (1,0), the joint rows are (.9,.1), (0,0), so the total is .468995594 and the empty conditional is skipped. "}<code>{""}{"checked_"}<wbr/>{"information"}{""}</code>{" returns the weighted total as its second result."}</Prose>
-
+<details><summary>Explained solution</summary>
+<Prose>{"H(Y) = H₂(.45) ≈ .992774 bits. Each normalized row is (.75, .25) or (.25, .75), so H(Y|X) = H₂(.25) ≈ .811278 and MI ≈ .181496 bits. For cell (0, 1), log₂(.15 / (.6 × .45)) = log₂(5/9) ≈ −.847997 bits, with weighted contribution about −.127200. Negative local terms do not make the total negative."}</Prose>
+<Prose>{"Because the first table's rows have equal entropies, a uniform average happens to agree. The repair table has conditional rows (.9, .1) and (.5, .5), with entropies .468996 and 1. Their actual weights (.75, .25) give .601747, while the uniform mean gives .734498. Equal context masses give joint rows (.45, .05), (.25, .25), and then the uniform value is correct. With masses (1, 0) the joint rows are (.9, .1), (0, 0); the total is .468996 and the empty row is skipped. "}<code>{"checked_information"}</code>{" returns the weighted total as its second result."}</Prose>
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"2. Separate average information from a decision"}</H3>
 
-<Prose>{"For independent fair U,V and Y=U OR V, identify which U observation increases uncertainty, compute the weighted average, and design the correct decoder when a fair observed bit always disagrees with its label."}</Prose>
+<Prose>{"For independent fair A, B and Y = A OR B, identify which A observation increases uncertainty, compute the weighted average and I(A;Y), and design the correct decoder when a fair observed bit always disagrees with its label."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"List the four equally likely pairs first; keep the entropy after each observation separate from their average."}</Prose></details>
 
-<summary>Hint</summary>
-
-<Prose>{"List the four equally likely pairs first; keep the observation-specific and average entropies separate."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{"Y has entropy "}{"h₂(.75)="}<wbr/>{".811278124."}{" U=0 leaves a fair label and entropy1, while U=1 fixes the label and entropy0. The average is .5, so MI is .311278124 bits. An always-wrong feature should be inverted: it has one bit of information even when the copying decoder has zero accuracy. The two crossed paths, not the accuracy of that mistaken rule, determine the information."}</Prose>
-
+<details><summary>Explained solution</summary>
+<Prose>{"Y has entropy H₂(.75) = .811278 bits. A = 0 leaves a fair label with entropy 1, while A = 1 fixes the label, entropy 0. The average is .5, so MI is .311278 bits. An always-wrong feature should be inverted: it carries one bit of information even though the copying decoder has zero accuracy. The crossed edges, not the accuracy of a mistaken rule, determine the information."}</Prose>
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"3. Repair a finite-law implementation"}</H3>
 
-<Prose>{"Write a validated rectangular-joint helper. Diagnose "}<code>{"p*log2(p/(px*py))"}</code>{" on "}{"[[1-2e-200,"}<wbr/>{"1e-200],"}<wbr/>{"[1e-200,"}<wbr/>{"1e-200],"}<wbr/>{"[0,"}<wbr/>{"0]],"}{" and diagnose a uniform row-entropy mean. Reject negative, nonfinite and nonnormalized inputs. Check transposition, relabelling and splitting one row into two proportional subrows."}</Prose>
+<Prose>{"Write a validated rectangular-joint helper. Diagnose "}<code>{"p*log2(p/(px*py))"}</code>{" on [[1−2e−200, 1e−200], [1e−200, 1e−200], [0, 0]], and diagnose a uniform row-entropy mean. Reject negative, nonfinite and unnormalized inputs. Check transposition, relabelling and splitting one row into two proportional rows."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"Skip zero cells and zero rows before logarithms. Use a difference of logs to avoid an underflowed product. A proportional row split adds an independent refinement inside that row."}</Prose></details>
 
-<summary>Hint</summary>
-
-<Prose>{"Skip zero cells and zero rows before logarithms. Use a difference of logs to avoid an underflowed product. A proportional row split adds an independent refinement inside that row."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{"The tiny positive bottom-right occupied cell can have a positive joint mass while its product marginal underflows. Log differences stay finite. The displayed "}<code>{"1-2e-200"}</code>{" rounds to1 in ordinary float64; this fixture specifically tests arithmetic representation and the helper accepts the normalized total within its declared tolerance. It does not pretend to retain a decimal subtraction smaller than machine precision. Transposition and relabelling preserve MI. Splitting a row into proportional copies preserves its conditional law and leaves MI unchanged. The complete repair file below supplies the validated calculation and the later small exercise helpers; it defines functions without running a demonstration."}</Prose>
-
+<details><summary>Explained solution</summary>
+<Prose>{"The tiny positive bottom-right cell has positive joint mass while its marginal product underflows to zero, so the ratio form fails; log differences stay finite. In float64, 1 − 2e−200 rounds to 1, and the helper accepts the total within its stated tolerance. Transposition and relabelling preserve MI. Splitting a row into proportional copies keeps its conditional law and leaves MI unchanged. The repair file below supplies the validated calculation and the smaller exercise helpers; it defines functions without running a demonstration."}</Prose>
 <Payload file="practice-solutions.py" output={false}/>
-
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Build the preimage groups"}</H3>
 
-<Prose>{"For X uniform on {−1,0,1} and Y=X², draw every source-to-group edge for Z₁=|X| and Z₂=1[X>0]. Compute each group’s label mixture and MI, identify the sufficient representation, and calculate the conditional information lost by Z₂."}</Prose>
+<Prose>{"For X uniform on {−1, 0, 1} and Y = X², draw every input-to-group edge for Z₁ = |X| and Z₂ = 1[X > 0]. Compute each group's label mixture and MI, identify the sufficient representation, and calculate the conditional information lost by Z₂."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"Write each input beside its output group. Z₂ = 0 contains the equally likely X = −1 and X = 0; Z₂ = 1 fixes Y."}</Prose></details>
 
-<summary>Hint</summary>
-
-<Prose>{"Write each source member beside its output group. Z₂=0 contains equally likely X=−1 and X=0; Z₂=1 determines Y."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{"The magnitude groups {−1,1} and {0} are label-pure. Thus Z₁ determines Y and "}{"I(Y;"}<wbr/>{"Z₁)="}<wbr/>{"H(Y)≈.918296"}{" bits. The threshold groups are {−1,0} and {1}; the first has mass 2/3 and a fair label, while the second has mass 1/3 and a fixed label. Consequently H(Y|Z₂)=2/3 bit, I(Y;Z₂)≈.251629 bits and I(Y;X|Z₂)=2/3 bit. Z₁ is sufficient for this task; Z₂ discards magnitude information. The cancellation of positive and negative covariance contributions does not erase this dependence."}</Prose>
-
+<details><summary>Explained solution</summary>
+<Prose>{"The magnitude groups {−1, 1} and {0} are each label-pure, so Z₁ determines Y and I(Y;Z₁) = H(Y) ≈ .918296 bits. The threshold groups are {−1, 0} and {1}; the first has mass 2/3 and a fair label, the second mass 1/3 and a fixed label. So H(Y|Z₂) = 2/3 bit, I(Y;Z₂) ≈ .251629 bits and I(Y;X|Z₂) = 2/3 bit. Z₁ is sufficient for this task; Z₂ discards the needed magnitude information, even though the covariance between X and Y was zero."}</Prose>
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"5. Compute conditional information"}</H3>
 
-<Prose>{"Implement conditional MI from joint context layers. Use context 0 table (.375,0;0,.375), context 1 table "}{"(.0625,"}<wbr/>{".0625;"}<wbr/>{".0625,"}<wbr/>{".0625),"}{" and an optional zero layer. Compare with an unweighted mean and the copied common-bit example X=Y=C. Then apply the chain rule to a different law: A is fair, B is independent with P(B=1)=.1, and Y=A XOR B. Find I(A;Y), I(B;Y), I((A,B);Y) and I(A;Y|B); explain why adding the first two misses information."}</Prose>
+<Prose>{"Implement conditional MI from joint context layers. Use context 0 table (.375, 0; 0, .375), context 1 table (.0625, .0625; .0625, .0625) and an optional zero layer. Compare with an unweighted mean and with the common-bit example X = Y = C. Then apply the chain rule to a new law: A is fair, B is independent with P(B=1) = .1, and Y = A XOR B. Find I(A;Y), I(B;Y), I((A,B);Y) and I(A;Y|B), and explain why adding the first two misses information."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"Normalize each positive-mass layer, compute its MI, then weight by the layer's original mass. In the XOR law Y is fair, B is the uncertainty that remains after A, and A determines Y once B is known."}</Prose></details>
 
-<summary>Hint</summary>
-
-<Prose>{"Normalize each positive-mass layer, calculate its MI, then weight by the layer’s original mass. In the XOR law, Y is fair, B is the uncertainty remaining after A, and A determines Y once B is known."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{"The first context masses are .75 and .25; their conditional MIs are 1 and 0, giving .75 bit. A uniform mean incorrectly gives .5. A zero layer contributes nothing. "}<code>{""}{"conditional_"}<wbr/>{"information"}{""}</code>{" implements these operations. For X=Y=C, unconditional MI is 1 but every conditional slice is constant, so conditional MI is 0."}</Prose>
-
-<Prose>{"The answers are 1−h₂(.1)≈.531004, zero, one and one bit. Adding individual MI gives only .531004. The correct chain decomposition is "}{"I(B;"}<wbr/>{"Y)+"}<wbr/>{"I(A;"}<wbr/>{"Y|"}<wbr/>{"B)="}<wbr/>{"0+"}<wbr/>{"1."}{" The extra value of A after B is known differs from its value alone."}</Prose>
-
+<details><summary>Explained solution</summary>
+<Prose>{"The context masses are .75 and .25 and their conditional MIs 1 and 0, giving .75 bit; a uniform mean wrongly gives .5. A zero layer contributes nothing. "}<code>{"conditional_information"}</code>{" implements these steps. For X = Y = C the unconditional MI is 1, but every slice is constant, so the conditional MI is 0."}</Prose>
+<Prose>{"The answers are 1 − H₂(.1) ≈ .531004, 0, 1 and 1 bit. Adding the individual values gives only .531004. The chain rule decomposes the pair correctly: I(B;Y) + I(A;Y|B) = 0 + 1. What A adds once B is known differs from what A carries alone; the interaction information here is 1 − .531004 = .468996 bit."}</Prose>
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"6. Audit a processing claim"}</H3>
 
-<Prose>{"Compose the label-error .1 and encoder-error .2 channels from their conditional factors. Compute the remaining information and the exact loss, then explain what changes if the encoder is allowed to append the true label."}</Prose>
+<Prose>{"Compose the label-flip .1 and encoder-flip .2 channels from their conditional factors. Compute the remaining information and the exact loss, then explain what changes if the encoder may append the true label."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"Disagreement needs exactly one flip. The proof uses the same triple law in two chain-rule orders."}</Prose></details>
 
-<summary>Hint</summary>
-
-<Prose>{"Disagreement requires exactly one flip. The proof uses the same triple law in two chain-rule orders."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{"The effective disagreement is .1×.8+.9×.2=.26. Original MI is .531004406, remaining MI .173253628, and loss .357750778 bits, equal to I(Y;X|Z). Appending Y violates the assumed factorization p(x,y)q(z|x). The apparent contradiction concerns a changed premise, not an invalid inequality. A fitted encoder must be evaluated on fresh observations with its fitting randomness handled explicitly."}</Prose>
-
+<details><summary>Explained solution</summary>
+<Prose>{"The effective disagreement is .1 × .8 + .9 × .2 = .26. Original MI is .531004, remaining MI .173254 and loss .357751 bits, equal to I(Y;X|Z). Appending Y breaks the factorization p(x,y) q(z|x), so the inequality's premise no longer holds; nothing about the inequality is wrong. A fitted encoder must be evaluated on fresh observations with its fitting randomness handled explicitly."}</Prose>
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"7. Implement the error partition"}</H3>
 
-<Prose>{"For Z "}{"rows(.30,"}<wbr/>{".10,"}<wbr/>{".10),"}<wbr/>{"(.05,"}<wbr/>{".25,"}<wbr/>{".20),"}{" implement a Bayes decoder with lowest-index ties and construct the wrong-label mass table. Compute Pe,H(Y|Z), and the Fano upper bound. Replace the second row by(.05,.20,.25) and state what changes."}</Prose>
+<Prose>{"For Z rows (.30, .10, .10) and (.05, .25, .20), implement a Bayes decoder with lowest-index ties and build the wrong-label mass table. Compute Pₑ, H(Y|Z) and the Fano bound. Replace the second row by (.05, .20, .25) and state what changes."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"Both rows have mass .5. Exclude the guessed label when counting the remaining alternatives."}</Prose></details>
 
-<summary>Hint</summary>
-
-<Prose>{"The two rows have equal mass .5. Exclude the guessed label when counting the remaining error alternatives."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{""}<code>{"bayes_error"}</code>{" returns decisions[0,1], wrong-mass "}{"rows(0,"}<wbr/>{".10,"}<wbr/>{".10),"}<wbr/>{"(.05,"}<wbr/>{"0,"}<wbr/>{".20),"}{" and Pe=.45. "}{"H(Y|"}<wbr/>{"Z)="}<wbr/>{"1.365957321"}{" and the bound "}{"h₂(.45)+"}<wbr/>{".45log₂2="}<wbr/>{"1.442774454"}{" bits. Replacing the second row swaps its final two label identities: the decision becomes2, but its maximum, entropy, total error and bound are unchanged. Using log₂3 would give a weaker expression, not the stated Fano term. For a binary Bayes decoder Pe≤.5, which matters before inverting binary entropy on its increasing branch."}</Prose>
-
+<details><summary>Explained solution</summary>
+<Prose>{""}<code>{"bayes_error"}</code>{" returns decisions [0, 1], wrong-mass rows (0, .10, .10) and (.05, 0, .20), and Pₑ = .45. H(Y|Z) = 1.365957 and the bound is H₂(.45) + .45 log₂ 2 = 1.442774 bits. Swapping the second row's last two labels changes its decision to 2, but its maximum, entropy, total error and bound stay the same. Using log₂ 3 instead of log₂ 2 gives a weaker statement, not Fano's. For a binary Bayes decoder Pₑ ≤ .5, which matters before inverting binary entropy on its increasing branch."}</Prose>
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"8. Change the task before choosing the encoder"}</H3>
 
-<Prose>{"For the signal/nuisance law, compare constant, signal and both at β=.5 and β=4. Add a signal encoder corrupted by an independent fair coin: write its rows and compare output entropy with input information. Finally change the target to the noiseless label Y=N and compare retaining S, N and both at β=4."}</Prose>
+<Prose>{"For the signal/nuisance law, compare constant, keep S and keep both at β = .5 and β = 4. Add a keep-S encoder corrupted by an independent fair coin: write its rows and compare its output entropy with its input information. Finally change the target to the noiseless label Y = N and compare keeping S, N and both at β = 4."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"Use the (rate, relevance) pairs (0, 0), (1, .531004) and (2, .531004). Rate is H(Z) − H(Z|X), so encoder randomness matters. Recompute relevance under the changed label law."}</Prose></details>
 
-<summary>Hint</summary>
-
-<Prose>{"Use the original (rate,relevance) pairs (0,0), (1,.531004) and (2,.531004). Rate is H(Z)−H(Z|X), so encoder randomness matters. Recompute relevance under the changed label law."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{"At β=.5 the original objectives are 0, .734498 and 1.734498; at β=4 they are 0, −1.124018 and −.124018. Signal is best among those three, without proving optimality among every stochastic encoder. Each fair-coin-corrupted row is (.5,.5), so H(Z)=H(Z|X)=1 and both rate and relevance are 0. With target Y=N, retaining N gives (R,T)=(1,1), hence J=−3; retaining S gives J=1, and retaining both gives J=−2. Nuisance status belongs to the task, so the label change requires recomputing the joint law."}</Prose>
-
+<details><summary>Explained solution</summary>
+<Prose>{"At β = .5 the objectives are 0, .734498 and 1.734498; at β = 4 they are 0, −1.124018 and −.124018. Keep S is best of these three, without proving it optimal among all stochastic encoders. Each fair-coin-corrupted row is (.5, .5), so H(Z) = H(Z|X) = 1 and both rate and relevance are 0. With target Y = N, keeping N gives (R, T) = (1, 1) and J = −3; keeping S gives J = 1 and keeping both J = −2. Nuisance status belongs to the task, so changing the label means recomputing the joint law."}</Prose>
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"9. Repair an update"}</H3>
 
-<Prose>{"Implement a two-codeword Gibbs update for r=(.25,.75), β=2 and predictive distortions (0,ln 2) nats. Calculate the row, compare common log-weight offsets 0 and −1000, and diagnose substituting the displayed bit value 1 inside exp. Explain why zero reference support requires an explicit policy."}</Prose>
+<Prose>{"Implement a two-codeword Gibbs update for r = (.25, .75), β = 2 and distortions (0, ln 2) nats. Compute the row, compare common log-weight offsets 0 and −1000, and diagnose putting the bit value 1 inside exp. Explain why zero reference probability needs an explicit policy."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"Form r(z) exp(−βd), then subtract the largest log weight before exponentiating. A common additive offset changes no normalized ratio; changing the logarithm base needs the matching exponential base."}</Prose></details>
 
-<summary>Hint</summary>
-
-<Prose>{"Form r(z)exp(−βd), then subtract the maximum log weight before exponentiating. A common additive log offset changes no normalized ratio; a change of logarithm base needs a corresponding exponential base."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{"The weights are "}{"(.25,"}<wbr/>{".75/4)="}<wbr/>{"(.25,"}<wbr/>{".1875),"}{" giving (4/7,3/7). "}<code>{""}{"gibbs_"}<wbr/>{"row([.25,"}<wbr/>{".75],"}<wbr/>{"[0,"}<wbr/>{"log(2)],"}<wbr/>{"2)"}{""}</code>{" produces that row, and offset −1000 preserves it within roundoff. Unshifted exponentials can both underflow and produce 0/0. Substituting exp(−2·1) wrongly treats a bit as a nat; the equivalent base-2 weight is .75·2⁻². Zero reference probability excludes a codeword from this positive-support formula. The helper rejects it explicitly; adding epsilon would change the optimization problem."}</Prose>
-
+<details><summary>Explained solution</summary>
+<Prose>{"The weights are (.25, .75/4) = (.25, .1875), giving (4/7, 3/7). "}<code>{"gibbs_row([.25, .75], [0, log(2)], 2)"}</code>{" produces that row, and an offset of −1000 preserves it within roundoff, whereas unshifted exponentials can both underflow and give 0/0. Writing exp(−2 × 1) treats a bit as a nat; the equivalent base-2 weight is .75 × 2⁻². A codeword with zero reference probability is excluded by this formula. The helper rejects it explicitly; adding an epsilon would change the optimization problem."}</Prose>
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"10. Diagnose an optimization result"}</H3>
 
-<Prose>{"For a fixed nonuniform source and encoder, verify the free-energy identity with mismatched r and w and identify each block-minimizing update. Then build the changed-task experiment with fair independent X=(S,N), label flip .2 and β=4: compare constant, signal and both, and run 40 updates from informative and symmetric starts. Explain why an unchanged constant encoder need not be optimal."}</Prose>
+<Prose>{"For a fixed nonuniform source and encoder, verify the free-energy identity with mismatched r and w and identify each block-minimizing update. Then build the changed-task experiment with fair independent X = (S, N), label flip .2 and β = 4: compare constant, keep S and keep both, and run 40 updates from informative and symmetric starts. Explain why an unchanged constant encoder need not be optimal."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"Compute every term from the same joint law and log base. Use label rows (.8, .2) twice, then (.2, .8) twice; validate encoder row sums and check that the objective never increases. Compare explicit candidates before interpreting the optimizer."}</Prose></details>
 
-<summary>Hint</summary>
-
-<Prose>{"Calculate every term from the same joint law and log base. Use two LABEL rows (.8,.2) followed by two (.2,.8), validate encoder row sums and check finite objective descent. Compare explicit candidates before interpreting the optimizer."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{"Form p(z), p(y|z), R, T and I(X;Y) from p(x,y)q(z|x). Directly evaluate F and compare it with "}{"J+"}<wbr/>{"βI(X;"}<wbr/>{"Y)+"}<wbr/>{"KL(pz|"}<wbr/>{"|"}<wbr/>{"r)+"}<wbr/>{"βΣz"}{" pz KL(py|z||w). Matching r and w removes their respective KL terms; holding them fixed gives the row Gibbs update. These are block minimizations, not a proof of joint convexity. Identical codeword predictors can keep symmetric rows unchanged."}</Prose>
-
-<Prose>{"The constant, signal and both objectives are 0, −.112288 and .887712. The informative start after 40 updates gives rate .698380, relevance .218212 and J=−.174466. Its first two encoder rows have P(Z=1|X)≈.053630 and the last two ≈.946370. The symmetric start remains at "}{"rate="}<wbr/>{"relevance="}<wbr/>{"J="}<wbr/>{"0."}{" These are independently checked results for the declared initialization and finite run; verify them to about 10⁻⁵, row sums within 10⁻¹², and no objective increase beyond roundoff. They demonstrate an improved feasible stochastic encoder and an inferior stationary initialization. They do not establish the global optimum of every encoder family or performance on a different deployment distribution."}</Prose>
-
-<Prose>{"The complete solution below includes both initializations. Its output belongs to the original finite 40-step run."}</Prose>
-
-<Prose>{"File: "}<code>{""}{"mi_"}<wbr/>{"changed_"}<wbr/>{"task.py"}{""}</code>{""}</Prose>
-
+<details><summary>Explained solution</summary>
+<Prose>{"Form p(z), p(y|z), R, T and I(X;Y) from p(x,y) q(z|x). Evaluate F directly and compare it with J + βI(X;Y) + KL(p(z) ‖ r) + β Σ_z p(z) KL(p(y|z) ‖ w). Matching r and w removes their terms; holding them fixed gives the Gibbs row update. These are block minimizations, not a proof of joint convexity, and identical codeword decoders keep symmetric rows unchanged."}</Prose>
+<Prose>{"The constant, keep S and keep both objectives are 0, −.112288 and .887712. The informative start after 40 updates reaches rate .698380, relevance .218212 and J = −.174466, with P(Z=1 | X) ≈ .053630 for the first two inputs and ≈ .946370 for the last two. The symmetric start stays at rate = relevance = J = 0. These are checked results for the stated starts and a finite run (to about 10⁻⁵, row sums within 10⁻¹², no objective increase beyond roundoff): an improved stochastic encoder and an inferior stationary start, not the global optimum over every encoder."}</Prose>
+<Prose>{"The complete solution runs both starts."}</Prose>
 <Payload file="mi_changed_task.py" output={false}/>
-
-<Prose>{"Output:"}</Prose>
-
 <Payload file="mi_changed_task.stdout.txt" output={true}/>
-
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"11. Interpret a variational improvement"}</H3>
 
-<Prose>{"Suppose true rate is .6 bits, relevance .4 bits, reference mismatch .2 bits and decoder mismatch .1 bits. Find the variational bounds and objective gap at β=3. Hold the encoder and decoder fixed while moving only the reference toward its true marginal: identify what can change and whether a lower bound-objective proves lower true MI. Rewrite U+βC in prediction-plus-penalty form and handle β=0."}</Prose>
+<Prose>{"Suppose the true rate is .6 bits, relevance .4 bits, reference mismatch .2 bits and decoder mismatch .1 bits. Find the variational bounds and the objective gap at β = 3. Hold the encoder and decoder fixed while moving only the reference towards the true marginal: what can change, and does a lower upper objective prove lower true MI? Rewrite U + βC in prediction-plus-penalty form and handle β = 0."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"Reference mismatch adds to rate; decoder mismatch subtracts from relevance. The true joint law does not change when only an auxiliary does. Dividing by β needs β > 0."}</Prose></details>
 
-<summary>Hint</summary>
-
-<Prose>{"Reference mismatch adds to rate; decoder mismatch subtracts from relevance. The true joint law stays fixed under an auxiliary-only edit. Dividing by β is valid only for positive β."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{"The upper rate is .8 and lower relevance .3. True J=.6−3·.4=−.6, while its upper bound is .8−3·.3=−.1; the gap is .5=.2+3·.1. Moving only the reference changes its rate gap and U, but leaves R, T and the unchanged decoder gap fixed. A tighter objective therefore need not indicate any change in true MI. For β>0, dividing U+βC by β gives C+(1/β)U; comparison with J also accounts for the fixed H(Y) term. At β=0 division is invalid and the original objective is rate-only."}</Prose>
-
+<details><summary>Explained solution</summary>
+<Prose>{"The upper rate is .8 and the lower relevance .3. The true J = .6 − 3 × .4 = −.6, while the upper objective is .8 − 3 × .3 = −.1; the gap is .5 = .2 + 3 × .1. Moving only the reference changes the rate gap and U, but leaves R, T and the decoder gap fixed, so a tighter objective need not mean any change in true MI. For β > 0, dividing U + βC by β gives C + (1/β)U; comparing with J also accounts for the constant H(Y). At β = 0 the division is undefined and the objective is rate only."}</Prose>
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"12. Differentiate one VIB row"}</H3>
 
-<Prose>{"Implement the row0 contribution to the six-parameter gradient using the declared batch, then average all four rows. Diagnose using sigma where sigma² belongs in Gaussian KL, a negative KL penalty, and a sum instead of mean. Recompute row0 at lambda0 and at lambda.4; then change its signal input from0 to1 while keeping its label/noise fixed."}</Prose>
+<Prose>{"Implement row 0's contribution to the six-parameter gradient using the declared batch, then average all four rows. Diagnose using σ where σ² belongs in the Gaussian KL, a negative KL penalty, and a sum instead of a mean. Recompute row 0 at λ = 0 and at λ = .4; then change its signal input from 0 to 1 while keeping its label and noise."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"Use g = sigmoid(ℓ) − y, g_μ = ug + λμ, and the separate noise path through d = log σ. Recompute μ, z and ℓ after changing an input."}</Prose></details>
 
-<summary>Hint</summary>
-
-<Prose>{"Use "}{"g="}<wbr/>{"sigmoid(logit)−y,"}{" "}{"g_"}<wbr/>{"mu="}<wbr/>{"u*g+"}<wbr/>{"lambda*mu,"}{" and the separate noise path through log_sd. Recompute mu,z,logit after changing an input."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{"The complete "}<code>{"hand"}</code>{" function in "}{"gaussian_"}<wbr/>{"vib_"}<wbr/>{"step.py"}{" is the executable solution: call it with a single-row list to obtain that row’s contribution, or with all ROWS for the mean. For row0, "}{"mu="}<wbr/>{"−.4,"}<wbr/>{"z="}<wbr/>{"−1.1,"}<wbr/>{"logit="}<wbr/>{"−1.41"}{" and g=sigmoid(−1.41). At lambda0 the mu derivative is1.1g; at lambda.4 it is1.1g−.16, while the log_sd KL contribution changes from0 "}{"to.4(.49−1)="}<wbr/>{"−.204."}{" Signal/nuisance gradients are zero for this original row because both inputs are0. With signal1, recompute "}{"mu="}<wbr/>{".4,"}<wbr/>{"z="}<wbr/>{"−.3,"}<wbr/>{"logit="}<wbr/>{"−.53,"}{" and the a derivative now equals the mu derivative. A negative penalty rewards departure from the reference; replacing variance by standard deviation is a different incorrect formula. Summing instead of averaging multiplies all row contributions by4 and changes the effective step unless other factors are adjusted. A finite objective decrease on these fixed noises is not a change in exact MI."}</Prose>
-
+<details><summary>Explained solution</summary>
+<Prose>{"The "}<code>{"hand"}</code>{" function in gaussian_vib_step.py is the executable solution: call it with a one-row list for that row's contribution, or with all rows for the mean. For row 0, μ = −.4, z = −1.1, ℓ = −1.41 and g = sigmoid(−1.41). At λ = 0 the μ derivative is 1.1g; at λ = .4 it is 1.1g − .16, while the d-derivative's KL part changes from 0 to .4 × (.49 − 1) = −.204. The a and b gradients are zero for this row because both inputs are 0. With S = 1, recompute μ = .4, z = −.3 and ℓ = −.53; the a derivative then equals the μ derivative. A negative penalty rewards moving away from the reference; replacing variance by standard deviation is simply a different, wrong formula. Summing instead of averaging multiplies every contribution by 4 and changes the effective step size."}</Prose>
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"13. State the random variables and resolution"}</H3>
 
-<Prose>{"Let X and E be independent standard normals and Z=X+.5E. Compare Z with Z′=10Z, tracing the event Z∈[0,1] into the new units. Then remove the noise and compare exact X with sign(X). Finally use fair independent A,B and Z=A XOR B to compare marginal and conditional information about A."}</Prose>
+<Prose>{"Let X and E be independent standard normals and Z = X + .5E. Compare Z with Z′ = 10Z, tracing the event Z ∈ [0, 1] into the new units. Then remove the noise and compare the exact X with sign(X). Finally use fair independent A, B and Z = A XOR B to compare marginal and conditional information about A."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"The same physical event becomes Z′ ∈ [0, 10]. Keep invertible unit changes, exact real observation, quantization and fresh noise apart. In XOR, knowing B changes what Z reveals."}</Prose></details>
 
-<summary>Hint</summary>
-
-<Prose>{"The same physical event becomes Z′∈[0,10]. Separate invertible unit conversion, exact real observation, quantization and fresh noise. In XOR, knowing B changes what Z reveals."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{"Both noisy observations have ½log₂5≈1.160964 bits. Density rescales by 1/10, preserving the event probability, while both finite differential entropies shift by log₂10. Exact X has infinite MI with itself; sign(X) is a fair binary variable up to a zero-probability event and has one bit. Dimension alone does not determine information. In XOR, I(Z;A)=0 but I(Z;A|B)=1: marginal independence does not establish conditional privacy, and an estimated near-zero value is weaker than exact independence."}</Prose>
-
+<details><summary>Explained solution</summary>
+<Prose>{"Both noisy observations carry ½ log₂ 5 ≈ 1.160964 bits. The density rescales by 1/10, preserving the event's probability, while both finite differential entropies shift by log₂ 10. The exact X has infinite MI with itself; sign(X) is a fair bit, apart from a zero-probability event, and carries one bit. Dimension alone does not determine information. In XOR, I(Z;A) = 0 but I(Z;A|B) = 1: marginal independence does not give conditional privacy, and an estimated near-zero value is weaker than exact independence."}</Prose>
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"14. Keep counting and validation distinct"}</H3>
 
-<Prose>{"Write a paired-row count helper, shuffle Y with an explicit permutation, and verify both marginals. For categorical integer features, choose the estimator flag and convert units; repeat relabelling, duplicate-count and zero-category checks, and explain the independent replacement [[2,4],[3,6]]. Next compare the declared independent eight-category experiment at 20 and 2000 observations, recording the experiment rather than assuming monotonic estimates. Finally design feature selection for a neural sensor model with repeated recordings per participant, identifying leakage and the validation split required for new-participant deployment."}</Prose>
+<Prose>{"Write a paired-row count helper, shuffle Y with an explicit permutation, and verify both marginals. For categorical integer features, choose the estimator flag and convert units; repeat the relabelling, duplicated-count and zero-category checks, and explain the independent replacement [[2, 4], [3, 6]]. Compare the declared independent eight-category experiment at 20 and 2000 observations, recording the experiment rather than assuming the estimates fall steadily. Compute the G statistic for one of your tables and say what it adds. Finally design feature selection for a neural sensor model with repeated recordings per participant, identifying the leakage and the split required for deployment to new participants."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"A permutation uses every donor exactly once; integer storage does not decide whether a variable is categorical. Record the population, seed, table, estimator and sample size. G is 2N times the plug-in MI in nats. Repeated rows from one participant are not independent evidence about a new participant, and feature selection uses labels."}</Prose></details>
 
-<summary>Hint</summary>
-
-<Prose>{"A permutation uses every donor exactly once; integer storage does not determine whether a variable is categorical. Record the population, seed, table, estimator and sample size. Repeated participant rows are not independent evidence about a new participant, and feature selection uses labels."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{""}<code>{"paired_counts"}</code>{" constructs the count table. A donor permutation preserves row and column sums, but can change the joint and MI. Use "}{"discrete_"}<wbr/>{"features="}<wbr/>{"True"}{" for categorical inputs and divide the nat result by ln2 for bits. Relabelling, duplicating every count and appending an empty category preserve empirical MI; the replacement table factors into its marginals and has zero MI up to roundoff."}</Prose>
-
-<Prose>{"Record both sample sizes, their empirical tables and MI values, seed, population, estimator and any shuffle diagnostics. The known independent population has MI zero at both sizes. Sparse pairings can give positive estimates, and a particular larger sample can fluctuate either way. One positive estimate does not prove population dependence, causality or a calibrated rejection of independence."}</Prose>
-
-<Prose>{"Participant or session identity may correlate with training labels, and global channel selection can leak held-out labels. Split by participant first. Within each fold, fit preprocessing, binning and MI selection on training participants only, then evaluate on held-out participants. Report task performance and uncertainty and inspect changed acquisition conditions. Neither a small representation nor low estimated identity MI replaces this validation."}</Prose>
-
+<details><summary>Explained solution</summary>
+<Prose>{""}<code>{"paired_counts"}</code>{" builds the count table. A donor permutation keeps row and column totals but can change the joint table and its MI. Use "}<code>{"discrete_features=True"}</code>{" for categorical inputs and divide the nat result by ln 2 for bits. Relabelling, doubling every count and appending an empty category leave the empirical MI unchanged; the replacement table factors into its marginals and has zero MI up to roundoff."}</Prose>
+<Prose>{"Record both sample sizes, their tables and MI values, the seed, population, estimator and any shuffle results. The known independent population has MI zero at both sizes; sparse tables can give clearly positive estimates, and a particular larger sample can still fluctuate. G = 2N × MI(nats) turns the estimate into a test statistic with a chi-square reference when the expected counts are adequate; it addresses evidence against independence, not the amount of information or causality."}</Prose>
+<Prose>{"Participant or session identity may correlate with training labels, and selecting channels globally can leak held-out labels. Split by participant first. Within each fold, fit preprocessing, binning and MI selection on the training participants only, then evaluate on the held-out participants. Report task performance with its uncertainty and check changed acquisition conditions. Neither a small representation nor a low estimated identity MI replaces this validation."}</Prose>
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"15. Coarsen the observed table"}</H3>
 
-<Prose>{"From the offline records construct species/island counts, then merge Dream and Torgersen. Compute discarded information using the same denominator. Merge all islands next; then select2009 and explain why the comparison with all years has a different interpretation. Compute the year-weighted conditional MI."}</Prose>
+<Prose>{"From the penguin records, build the species-by-island counts and merge Dream with Torgersen. Compute the discarded information with the same denominator. Merge all islands next; then select 2009 and explain why its comparison with all years means something different. Compute the year-weighted conditional MI."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"Grouping merges table columns. Choosing a year selects different rows before any grouping."}</Prose></details>
 
-<summary>Hint</summary>
-
-<Prose>{"Grouping merges table columns. Year filtering selects a different set of rows before any grouping."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{"For all344 records, full MI .750428171 becomes .616057102 after Biscoe/other grouping, losing .134371069 bits. Merging all islands yields one column and exactly zero MI up to roundoff. Selecting2009 leaves120 rows with full MI .735117842; this is another empirical law, not data processing of the all-year law. Actual year "}{"weights110/344,"}<wbr/>{"114/344,"}<wbr/>{"120/344"}{" give conditional MI .744684498; the uniform-year average .745617934 answers a different weighted question. The complete "}<code>{"count_table"}</code>{" and "}<code>{"information"}</code>{" functions supply the implementation, with labels and provenance retained."}</Prose>
-
+<details><summary>Explained solution</summary>
+<Prose>{"For all 344 records the full MI .750428 becomes .616057 after the Biscoe/other grouping, losing .134371 bits. Merging all islands leaves one column and exactly zero MI up to roundoff. Selecting 2009 leaves 120 rows with full MI .735118: another empirical law, not data processing of the all-year law. Year weights 110/344, 114/344 and 120/344 give conditional MI .744684; the uniform-year average .745618 answers a differently weighted question. The "}<code>{"count_table"}</code>{" and "}<code>{"information"}</code>{" functions supply the implementation, with labels and provenance kept."}</Prose>
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"16. Audit a critic-based claim"}</H3>
 
-<Prose>{"Draw an InfoNCE candidate set with K=4. Identify the positive and three negative sampling laws. Explain what can be concluded from a population loss L4 and from one trained minibatch score. Diagnose replacing marginal negatives with deliberately easy alternatives."}</Prose>
+<Prose>{"Draw an InfoNCE candidate set with K = 4. Identify the positive and the three negative sampling laws. Explain what can be concluded from a population loss L₄ and from one trained minibatch score. Diagnose replacing marginal negatives with deliberately easy alternatives."}</Prose>
 
-<details>
+<details><summary>Hint</summary><Prose>{"The inequality concerns an expectation under one specified candidate-generation experiment."}</Prose></details>
 
-<summary>Hint</summary>
+<details><summary>Explained solution</summary>
+<Prose>{"The positive is drawn given the context; the other three are independent marginal draws. In base-2 units the population lower bound is 2 − L₄ and cannot exceed 2 bits, while the true MI can. A minibatch score is a random estimate, and fitting the critic on those same samples adds selection. Easy negatives change the experiment, so the old bound's interpretation no longer follows. The distribution-free limitation does not prevent exact calculations or estimation under additional assumptions."}</Prose>
+</details></div>
 
-<Prose>{"The inequality concerns an expectation under one specified candidate-generation experiment."}</Prose>
-
-</details>
-
-<details>
-
-<summary>Explained solution</summary>
-
-<Prose>{"The positive is conditional on the context; the other three are independent marginal draws. With base2 units, the population lower bound is2−L4 and cannot exceed2bits. True MI can exceed2. A minibatch score is a random estimate, and fitting a critic on those same samples introduces selection. Easy negatives change the population experiment, so the old bound interpretation does not follow automatically. Distribution-free high-confidence limitations do not prohibit exact calculations or estimation under additional assumptions."}</Prose>
-
-</details>
-
-<Prose>{"Before moving on, explain one joint-to-conditional calculation, draw a task-preserving grouping, implement a stable finite update, and distinguish a true information value from an auxiliary bound and an empirical estimate. Then change the question from preserving a label to reconstructing the observation itself."}</Prose>
+<Prose>{"Before moving on, you should be able to explain one joint-to-conditional calculation, read MI from an information diagram, draw a task-preserving grouping, implement a stable finite update, and tell an exact information value from an auxiliary bound and from an empirical estimate. Then change the question from preserving a label to reconstructing the observation itself."}</Prose>
 
 <Drawing id="M52"/>
 
-<Prose>{"In the squared-sensor example, inputs−1 and1 have the same label Y=X² and can be merged without losing label information. A decoder asked to reconstruct the signed input cannot recover both from that one group. The next topic, "}<a href={"/learn/path/full-curriculum/rate-distortion-theory"}>{"Rate-Distortion Theory"}</a>{", fixes a reconstruction cost d(x,xhat) and asks what rate supports an acceptable expected distortion. Here the predictive distortion emerged from conditional label distributions. The new criterion and coding assumptions make a different question; an information penalty alone is not a serialized bitstream."}</Prose></div></section>
+<Prose>{"In the squared-sensor example, inputs −1 and 1 have the same label Y = X² and can be merged without losing label information. A decoder asked to reconstruct the signed input cannot recover both from that one group. The next topic, "}<a href={'/learn/path/full-curriculum/rate-distortion-theory'}>{"Rate–Distortion Theory"}</a>{", fixes a reconstruction cost d(x, x̂) and asks what rate supports an acceptable expected distortion. Here the distortion came from conditional label laws; there it is chosen directly, and the coding assumptions that turn rate into bits become part of the question."}</Prose></section>
 
 <section className="lesson-ending lesson-ending--further-learning" data-lesson-ending="further-learning" data-lesson-resource-list=""><H2>{"Further learning"}</H2>
 
-<ul><li>{""}<a href={"https://sites.stat.columbia.edu/liam/teaching/neurostat-spr11/papers/EM/Cover%26Thomas-Ch2.pdf"}>{"Cover and Thomas, chapter2"}</a>{": the finite identities, data-processing proof, sufficiency and Fano error-flag argument. Work through the conditional tables here before reading its compact proofs."}</li><li>{""}<a href={"https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/184197ca5d5418da2415d37e929860b9_MIT6_441S16_chapter_2.pdf"}>{"MIT6.441, Mutual Information"}</a>{": a second treatment organized around channels and probability measures, useful for connecting the finite diagrams to Gaussian and singular examples."}</li><li>{""}<a href={"https://arxiv.org/html/physics/0004057"}>{"The Information Bottleneck Method"}</a>{", section3: the predictive distortion and alternating equations. Read its annealing and solution discussion with the distinction between block minimization and joint global optimization in mind."}</li><li>{""}<a href={"https://arxiv.org/html/1612.00410v7"}>{"Deep Variational Information Bottleneck"}</a>{", section3: the two surrogate bounds and Gaussian training objective. Translate its compression coefficient to this lesson’s reciprocal relevance convention before comparing formulas."}</li><li>{""}<a href={"https://proceedings.mlr.press/v97/poole19a/poole19a.pdf"}>{"On Variational Bounds of Mutual Information"}</a>{", sections2.1–2.3: population variational and multisample bounds, with their sampling assumptions. "}<a href={"https://arxiv.org/html/1807.03748"}>{"CPC"}</a>{" explains the candidate-classification motivation; the rigorous bound treatment above avoids relying on the approximation in its original appendix."}</li></ul></section>
+<ul><li><a href={'https://sites.stat.columbia.edu/liam/teaching/neurostat-spr11/papers/EM/Cover%26Thomas-Ch2.pdf'}>{"Cover and Thomas, chapter 2"}</a>{": the finite identities, the information diagram, data processing, sufficiency and Fano's argument. Work through the mosaics here before reading its compact proofs."}</li><li><a href={'https://www.inference.org.uk/itprnn/book.pdf'}>{"MacKay, Information Theory, Inference, and Learning Algorithms"}</a>{", chapters 8–10: dependent variables with the same bar diagram, a warning about three-variable Venn diagrams, and channel capacity with worked binary channels."}</li><li><a href={'https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/184197ca5d5418da2415d37e929860b9_MIT6_441S16_chapter_2.pdf'}>{"MIT 6.441, Mutual Information"}</a>{": a second treatment organized around channels and probability measures, useful for the Gaussian and singular examples."}</li><li><a href={'https://arxiv.org/html/physics/0004057'}>{"The Information Bottleneck Method"}</a>{", section 3: the predictive distortion and the alternating equations. Read its annealing discussion with section 6's distinction between block minimization and global optimality in mind."}</li><li><a href={'https://arxiv.org/html/1612.00410v7'}>{"Deep Variational Information Bottleneck"}</a>{", section 3: the two bounds and the Gaussian training objective. Translate its compression coefficient to this lesson's relevance weight before comparing formulas."}</li><li><a href={'https://proceedings.mlr.press/v97/poole19a/poole19a.pdf'}>{"On Variational Bounds of Mutual Information"}</a>{", sections 2.1–2.3: population and multisample bounds with their sampling assumptions. "}<a href={'https://arxiv.org/html/1807.03748'}>{"CPC"}</a>{" gives the candidate-classification motivation."}</li><li><a href={'https://arxiv.org/abs/cond-mat/0305641'}>{"Kraskov, Stögbauer and Grassberger, Estimating Mutual Information"}</a>{": the k-nearest-neighbour estimator behind scikit-learn's continuous routes."}</li><li><a href={'https://openreview.net/forum?id=ry_WPG-A-'}>{"Saxe and colleagues, On the Information Bottleneck Theory of Deep Learning"}</a>{" and "}<a href={'https://proceedings.mlr.press/v97/goldfeld19a.html'}>{"Goldfeld and colleagues, Estimating Information Flow in Deep Neural Networks"}</a>{": the evidence behind section 8's information-plane discussion."}</li></ul></section>
 
 <section className="lesson-ending lesson-ending--references" data-lesson-ending="references" data-lesson-resource-list=""><H2>{"Technical references"}</H2>
 
-<ul><li>{""}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mutual_info_score.html"}>{"Scikit-learn mutual_info_score"}</a>{" and "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.mutual_info_classif.html"}>{""}{"mutual_"}<wbr/>{"info_"}<wbr/>{"classif"}{""}</a>{": count inputs, nat outputs, categorical/continuous distinctions and estimator controls. Use the full local bridge to compare the same fixture before choosing an estimator for new data."}</li><li>{""}<a href={"https://docs.pytorch.org/docs/2.14/generated/torch.nn.BCEWithLogitsLoss.html"}>{"Torch BCEWithLogitsLoss"}</a>{", "}<a href={"https://docs.pytorch.org/docs/2.14/generated/torch.autograd.grad.html"}>{"autograd.grad"}</a>{" and "}<a href={"https://docs.scipy.org/doc/scipy/reference/optimize.minimize-slsqp.html"}>{"SciPy SLSQP"}</a>{": the ordinary operations used by the bounded comparisons, including reduction, gradient and termination contracts."}</li></ul>
+<ul><li><a href={'https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mutual_info_score.html'}>{"scikit-learn mutual_info_score"}</a>{" and "}<a href={'https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.mutual_info_classif.html'}>{"mutual_info_classif"}</a>{": count inputs, nat outputs, the discrete/continuous distinction, k-NN defaults and clipping at zero."}</li><li><a href={'https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chi2_contingency.html'}>{"SciPy chi2_contingency"}</a>{": the log-likelihood option for the G statistic and the continuity correction."}</li><li><a href={'https://docs.pytorch.org/docs/2.14/generated/torch.nn.BCEWithLogitsLoss.html'}>{"PyTorch BCEWithLogitsLoss"}</a>{", "}<a href={'https://docs.pytorch.org/docs/2.14/generated/torch.autograd.grad.html'}>{"autograd.grad"}</a>{" and "}<a href={'https://docs.scipy.org/doc/scipy/reference/optimize.minimize-slsqp.html'}>{"SciPy SLSQP"}</a>{": the reduction, gradient and termination contracts used by the comparison programmes."}</li></ul>
 
-<Prose>{"The original small programmes use Python’s standard library. The array and observed-data routes additionally use NumPy2.3.5, SciPy1.18.1 and "}{"scikit-learn1.9.1;"}{" the Gaussian comparison uses Torch2.14.0 on CPU. Save each complete source under its shown filename. Keep "}<code>{""}{"finite_"}<wbr/>{"ib_"}<wbr/>{"reference.py"}{""}</code>{" beside "}<code>{""}{"finite_"}<wbr/>{"ib_"}<wbr/>{"numpy.py"}{""}</code>{", and the attributed "}<code>{"penguins.csv"}</code>{" beside "}<code>{""}{"penguins_"}<wbr/>{"information.py"}{""}</code>{". Each executable file has its own stated example; the helper and exercise files define reusable functions."}</Prose></section><Prose><a href="/learn-assets/mutual-information/penguins.csv" download>Download penguins.csv</a>{' · '}<a href="/learn-assets/mutual-information/DATA-PROVENANCE.md" download>Data source and attribution</a></Prose></div></InformationProvider>;}
+<Prose>{"The small programmes use only Python's standard library. The array, observed-data and G-test programmes also use NumPy, SciPy and scikit-learn, and the Gaussian comparison uses PyTorch on CPU. Save each file under its shown name; keep finite_ib_reference.py beside finite_ib_numpy.py, and penguins.csv with its attribution beside penguins_information.py."}</Prose></section><Prose><a href="/learn-assets/mutual-information/penguins.csv" download>Download penguins.csv</a>{' · '}<a href="/learn-assets/mutual-information/DATA-PROVENANCE.md" download>Data source and attribution</a></Prose></div></InformationProvider>;}

@@ -1,0 +1,7 @@
+superstable parameters: ['2.0000000', '3.2360680', '3.4985617', '3.5546409', '3.5666674', '3.5692435']
+superstable ratios: ['4.7089', '4.6808', '4.6630', '4.6684']
+period-three window opens at 1+sqrt(8) = 3.828427
+Lorenz largest exponent, h=0.005: 0.9082
+Lorenz largest exponent, h=0.0025: 0.9055
+Lorenz equilibria at rho=28: +/-8.485281, z=27; divergence -13.666667
+edge-of-stability threshold for eta=0.25 on L=kx^2/2: curvature 2/eta = 8.0

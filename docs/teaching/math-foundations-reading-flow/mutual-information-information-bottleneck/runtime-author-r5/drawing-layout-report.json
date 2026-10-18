@@ -1,0 +1,23 @@
+{
+ "desktop": {
+  "graphs": 29,
+  "stacks": 20,
+  "problems": [],
+  "pageOverflow": 0,
+  "errors": []
+ },
+ "phone": {
+  "graphs": 29,
+  "stacks": 21,
+  "problems": [],
+  "pageOverflow": 0,
+  "errors": []
+ },
+ "tablet200": {
+  "graphs": 29,
+  "stacks": 21,
+  "problems": [],
+  "pageOverflow": 0,
+  "errors": []
+ }
+}

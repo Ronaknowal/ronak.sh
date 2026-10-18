@@ -1,0 +1,15 @@
+Rate-Distortion revision 4 programme check, 2026-10-17T13:20Z
+Python 3.12.8 NumPy 2.4.4 SciPy 1.16.2 zlib 1.3.1
+MATCH finite_rd_library.py
+MATCH gaussian_rd_library.py
+DIFF  penguins_quantization.py: < zlib build / runtime 1.3.1 1.3.1 > zlib build / runtime 1.3.2 1.3.2 
+DIFF  rd_biasedChannel.py: < information bits: 0.252933 > information bits: 0.252933 
+DIFF  rd_bitstream.py: < error fraction: 0.25 > error fraction: 0.25 
+DIFF  rd_blockCode.py: < worst block error fraction: 0.333333 > worst block error fraction: 0.333333 
+DIFF  rd_fidelity.py: < independent signs MSE 2.0 same marginal True > independent signs MSE 2.0 same marginal True 
+DIFF  rd_finiteOptimizer.py: < missing output D, I, lower, upper, gap: (0.5, 0.0, -0.087463, 1.0, 1.087463) > missing output D, I, lower, upper, gap: (0.5, 0.0, -0.087463, 1.0, 1.087463) 
+DIFF  rd_gaussianAllocation.py: < budget 10.0 errors [9.0, 1.0] total bits 0.0 > budget 10.0 errors [9.0, 1.0] total bits 0.0 
+MATCH rd_highResolution.py
+DIFF  rd_originalBinary.py: < 0.5 0.0 > 0.5 0.0 
+MATCH rd_practice.py
+Note: every DIFF except penguins_quantization.py shows identical text; the published .stdout.txt lacks a final newline. penguins differs only in the zlib version line (1.3.1 here, 1.3.2 recorded); all byte counts and values match.

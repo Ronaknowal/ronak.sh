@@ -1,0 +1,7 @@
+H1(K) has 2 classes (dimension 1 over F2)
+H1(L) has 1 class (dimension 0 over F2)
+the K-cycle is a boundary in L: True
+boundary of the face: [(0, 1), (0, 2), (1, 2)]
+boundary twice: []
+∂∘c = c∘∂ on all 8 edge chains of K: True
+the induced H1 map sends the K-cycle class to 0 in L: True

@@ -1,7 +1,8 @@
 """Blockwise RBF MMD, Gram-matrix oracle, and an exact SciPy permutation test.
 
 Run: python mmd-library-bridge.py
-Dependencies: numpy==2.3.5, scipy==1.18.1, scikit-learn==1.9.1.
+Dependencies: numpy, scipy and scikit-learn. The printed output was reproduced
+with numpy 2.4.4, scipy 1.16.2 and scikit-learn 1.7.2.
 The production-style sum uses O(B^2) kernel scratch memory, not an N^2 Gram
 matrix; time remains quadratic in observations times feature dimension.
 The tiny exact permutation example intentionally caches its six-point Gram.

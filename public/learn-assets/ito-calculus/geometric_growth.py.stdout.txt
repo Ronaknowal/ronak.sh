@@ -1,0 +1,4 @@
+mean=1.491825; median=0.548812; variance=14.219106
+pointwise 5th/95th percentiles: [0.053602, 5.619116]
+almost-sure long-run log rate: -0.300
+second-moment exponential rate: 1.400

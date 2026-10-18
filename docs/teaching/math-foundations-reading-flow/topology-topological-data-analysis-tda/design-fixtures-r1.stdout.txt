@@ -1,0 +1,27 @@
+A. Rips barcodes, diameter convention
+  square H0 [(0.0, 2.0), (0.0, 2.0), (0.0, 2.0), (0.0, inf)]
+  square H1 [(2.0, 2.828427)] sqrt8 = 2.828427
+  rectangle 4x3 H0 [(0.0, 3.0), (0.0, 3.0), (0.0, 4.0), (0.0, inf)]
+  rectangle 4x3 H1 [(4.0, 5.0)]
+B. Cech versus Rips, equilateral side 2
+  Jung ratio sqrt(d/(2(d+1))) = 0.57735  radius for diameter 2 = 1.154701  2/sqrt3 = 1.154701
+  Cech face enters at eps = 2.309401
+C. Ring image from the lesson (values 1 ring, 3 centre), sublevel
+  H1 [(np.float64(1.0), np.float64(3.0))]
+D. Real data: scikit-learn digits (UCI optical digits), superlevel ink filtration
+  digit 0: n=178 mean long H1=1.011 share 0/1/2 loops=0.006/0.978/0.017
+  digit 1: n=182 mean long H1=0.000 share 0/1/2 loops=1.000/0.000/0.000
+  digit 2: n=177 mean long H1=0.203 share 0/1/2 loops=0.819/0.158/0.023
+  digit 3: n=183 mean long H1=0.273 share 0/1/2 loops=0.765/0.197/0.038
+  digit 4: n=181 mean long H1=0.669 share 0/1/2 loops=0.420/0.492/0.088
+  digit 5: n=182 mean long H1=0.088 share 0/1/2 loops=0.929/0.060/0.005
+  digit 6: n=181 mean long H1=0.945 share 0/1/2 loops=0.077/0.901/0.022
+  digit 7: n=179 mean long H1=0.279 share 0/1/2 loops=0.749/0.223/0.028
+  digit 8: n=174 mean long H1=1.580 share 0/1/2 loops=0.046/0.362/0.557
+  digit 9: n=180 mean long H1=0.867 share 0/1/2 loops=0.183/0.767/0.050
+E. Persistence-image pixel and landscape values
+  pixel [0,1]x[2,3], bar [0,3), h=0.5: 0.227767437
+  landscape at eps=1.5: lambda1=1.5 lambda2=0.5
+  landscape at eps=2.0: lambda1=1.0 lambda2=1.0
+F. Matching practice: A={(2,10),(4,10)}, B={(3,10),(0,10)}
+  greedy [1, 4] max 4  swap [2, 1] max 2 W2 2.236068

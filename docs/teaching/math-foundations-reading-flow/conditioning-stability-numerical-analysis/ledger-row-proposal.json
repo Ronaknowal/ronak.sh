@@ -1,0 +1,116 @@
+{
+  "topic": "conditioning-stability-numerical-analysis",
+  "row": {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/reading-flow-revision.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-10-18T12:42:14.141735+00:00",
+      "manuscript": "src/learn/data/topics/conditioning-stability-numerical-analysis.jsx",
+      "visualSpecifications": "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/design-r2.md",
+      "files": {
+        "src/learn/data/topics/conditioning-stability-numerical-analysis.jsx": "dae7d4cd67685fb8716f11f3dfa29161cdfaf1639154727949cc878d7587f5ea",
+        "src/learn/components/lesson-labs/ConditioningReadingDrawings.jsx": "eef35ed946c3733c0366d2ad6e9d1c3aaf7568c179c8750ab5e0908afaa3c372",
+        "src/learn/components/lesson-labs/ConditioningReadingLabs.jsx": "15a3fa9defaaa15161c87aa6186889f309ea8cc7c28f7c8f673da2702ea6f8af",
+        "src/learn/components/lesson-labs/conditioning-reading.css": "098d9a8f37dffad78d7913740ea1f6f466c8c641f553833390ad15dd492378b4",
+        "src/learn/data/conditioning-reading-models.js": "253a63652c7c245392400b696e01b384e2020330903d80e09d12bef946dc9ae1",
+        "src/learn/data/conditioning-stability-examples.js": "2882f3a96b8e1acea05189deb18dc0c680cf62f9a966a63dccaec47bc79939b0",
+        "scripts/generate-conditioning-stability-examples.py": "ef0c72713b46d639c7eb5735ba348e9b58eb0bb3a42d7e1f01037c0e2c7c82e5",
+        "scripts/conditioning-stability-programmes/backward.py": "fe99fed2c3893eafca9933bddb68084e2fe231081090494521dbff16bed452d4",
+        "scripts/conditioning-stability-programmes/cancellation.py": "e3d489842c914442c13d59427222d55923bb58ca8b6583ad1a0326a3d0aa5020",
+        "scripts/conditioning-stability-programmes/consistency.py": "f03badcb656986ab75726770f71bab4da003b825f4891f9761ade42400f9165b",
+        "scripts/conditioning-stability-programmes/formats.py": "131f06d7cb13039c3ab5c8b25c89d9ba9a104cd0920b5a29ad87c35478a20b30",
+        "scripts/conditioning-stability-programmes/least-squares.py": "2808962f089bc44ca73a059497102dd2df3d50a0ad4ad7fac142f6c6d718abee",
+        "scripts/conditioning-stability-programmes/logsumexp.py": "cb05fd82e608045941f62b4b60a620ca308dd5c8fab316592821eecdc213fe4c",
+        "scripts/conditioning-stability-programmes/mixed-precision.py": "eb3c541be38250bee15510ef91bb84f3c1b06333b9b693dbc4ff5fe80756a4f3",
+        "scripts/conditioning-stability-programmes/programmes.json": "4d6ea15ef98025b09f8932c66fc2f95cf8bfe1c880d80bc42b3964ed9dd12789",
+        "scripts/conditioning-stability-programmes/propagation.py": "58a5806225884e672b808f5224491acdd04b224aea23402a98468bb32bfbe4ba",
+        "scripts/conditioning-stability-programmes/refinement.py": "f13de52e8c207d74ae4b743059441007fd3c81343b001756fba63a2ed6f3d3d6",
+        "scripts/conditioning-stability-programmes/report.py": "f923bef5bac21a72c7c5d818990bc1f5b56568b2a2d977192d8481bcf31b917e",
+        "scripts/conditioning-stability-programmes/rounding.py": "06636da81f77af93e6cd369553f7874d088e539ab40ddb966914501f2ebfe9f6",
+        "scripts/conditioning-stability-programmes/sensitivity.py": "072a94454818f80b60bd7cd5644012a556a106863e05ac5814f57c0747fe13ce",
+        "scripts/conditioning-stability-programmes/small-changes.py": "314832e3afa405a3b76dd9d6d794c5ecd7eb3f6cc0764c3eaa86288ad9075d07",
+        "scripts/conditioning-stability-programmes/summation-growth.py": "8173c374fbc88478edd5ab9ca55418a3df6c5e68ca4f1772b9995051bb5206a1",
+        "scripts/conditioning-stability-programmes/summation.py": "e1d6147228690d3c415af9d1c4712609b747c675d68ac777d2027fa5f2e6559c",
+        "scripts/conditioning-stability-programmes/variance.py": "36cb6e5d46668e0f37ef52f9de94bf643a2e7c47a5ff79644b65a9de09a1cd22",
+        "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/design-r1.md": "660fedaa0815954bf3a74b252209231971244e595c0ace5b140ffd868d9f7907",
+        "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/design-r2.md": "0e9c396a14ad97f208747e3593bb1d4626402ad5d61da6cfc133918e89a0d3c1",
+        "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/design-fixtures-r2.py": "20629449148e94e6d6cee59b67fd70aee5cb7c2bcb4b8d3c3728340b8df47df7",
+        "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/independent-design-review-r1.md": "a5275584a37928e343162c4f2347767c0e948b40de80e8799d4217b7ca7cac7b",
+        "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/reading-flow-revision.md": "9f85037a889f118c13f03052e43d1cbb05813cee5c5feabd9e70aa9697e4c72d",
+        "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/numbers-r3.py": "7b375d1537485c3e14304b041e6ffdaf29f980e0836860b2147a2365c2ae0606",
+        "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/leaks-r3.py": "c1305be7e20503f3b0b6023e5069614feb1b1c47676790df09ef31715e686da1",
+        "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/programmes-r3.mjs": "34988402c6d46d5627acc74fdf63e55c1900e63b470f9d2bba82583a013c67c2",
+        "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/browser-check-r3.cjs": "64af2e314b97fd28f9b58b378a26d10a878de81726f390fdea1e3c30d689711a",
+        "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/lab-readouts-r3.mjs": "2865ed01f6f8642d88f23428b5b34690a9b0c8a9501594503c9ddbe59ecec542",
+        "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/independent-review-r3.md": "594f689eea335ba173a9f567dd30e98f0264ff7882204bd9a189daf8bb50126d",
+        "docs/teaching/topic-notes/matrix-decompositions-svd-qr-cholesky-lu.md": "51baed3d29ae7530086321cab8dc959818bd9b55766f344240d1bd18060d9afa"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent runtime review of revision 3 (record: reading-flow-revision.md), corrections and closure, then coordinator integration (CI sequence, normal Reader, registry entry).",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete",
+          "evidence": [
+            "docs/teaching/LESSON-VISUAL-LAYOUT-REVIEW.md",
+            "docs/teaching/evidence/lesson-visual-layout-review.json"
+          ]
+        },
+        "record": "docs/teaching/CONDITIONING-STABILITY-VERIFICATION.md",
+        "legacyReview": true,
+        "nextAction": "Both phases have recorded completion; use the current user request for the next scope. Visual-layout follow-up reviewed on 14 September 2026; see docs/teaching/LESSON-VISUAL-LAYOUT-REVIEW.md for the current presentation evidence and its limits."
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:47.542Z",
+          "manuscript": "src/learn/data/topics/conditioning-stability-numerical-analysis.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/conditioning-stability-numerical-analysis.jsx": "063b53d3cf318da8b587ab13412f0fd98b86f6fbdb58524ae7217164a7d820db",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/conditioning-stability-numerical-analysis.js": "866ed0ecf0ef28bd6fbf96b375b9275a7a712660f9178231b8e537eeceb15e00",
+            "src/learn/data/conditioning-stability-examples.js": "ff34eeee2340a6d9817574c4cf4811e9891b51637b0b0f21cb77e91e30100ad9"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:47.544Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/conditioning-stability-numerical-analysis.jsx": "063b53d3cf318da8b587ab13412f0fd98b86f6fbdb58524ae7217164a7d820db",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/ConditioningStabilityLabs.jsx": "7ce84555247038ae8a3187f8d40f94915c64ac2d33280b308c9b3cebebe278cf",
+            "src/learn/data/conditioning-stability-models.js": "23a93f998e57d9ac9ceb346ec68d97667e31770c0e299f67c988fa55347a3358",
+            "src/learn/components/lesson-labs/conditioning-stability-labs.css": "41cf2b148fc60d9fd0406a58de13b91429eef4ac9bb8cbae2f313fbccebd2f00",
+            "src/learn/data/conditioning-stability-examples.js": "ff34eeee2340a6d9817574c4cf4811e9891b51637b0b0f21cb77e91e30100ad9",
+            "src/learn/data/curriculum/blueprints/conditioning-stability-numerical-analysis.js": "866ed0ecf0ef28bd6fbf96b375b9275a7a712660f9178231b8e537eeceb15e00"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      }
+    ]
+  }
+}

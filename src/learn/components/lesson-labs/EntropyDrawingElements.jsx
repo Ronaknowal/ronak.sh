@@ -1,4 +1,4 @@
-import { useId, useState, useEffect, useRef, createContext, useContext, Children, isValidElement } from 'react';
+import { useId, useState, useEffect, useRef, useCallback, createContext, useContext, Children, isValidElement } from 'react';
 export const COLORS = ['#e6ad55', '#79b8e8', '#baa4e8', '#e79584'];
 export const LETTERS = ['A', 'B', 'C', 'D'];
 export function number(x, d = 5) {
@@ -15,8 +15,19 @@ export function Figure({
   children,
   caption
 }) {
-  return <figure className="en-figure" data-entropy-drawing={id}><figcaption><span className="en-figure-id">{id}</span> {title}</figcaption>{children}{caption && <p className="en-caption">{caption}</p>}</figure>;
+  // Figures sit in the reading flow: no visible title, number or frame. The lead sentence
+  // before each drawing names what to look at; the title remains the accessible name.
+  // Drawings report horizontal scrolling here so the figure prints one hint, not one per drawing.
+  const [scrolling, setScrolling] = useState(() => new Set());
+  const report = useCallback((drawing, scrollable) => setScrolling(current => {
+    if (current.has(drawing) === scrollable) return current;
+    const next = new Set(current);
+    if (scrollable) next.add(drawing); else next.delete(drawing);
+    return next;
+  }), []);
+  return <FigureScrollContext.Provider value={report}><figure className="en-figure" data-entropy-drawing={id} data-mechanism={id} aria-label={title}>{scrolling.size > 0 && <p className="en-scroll-hint">{scrolling.size > 1 ? 'Some drawings below scroll horizontally at this text size; their labels keep the selected size.' : 'A drawing below scrolls horizontally at this text size; its labels keep the selected size.'}</p>}{children}{caption && <p className="en-caption">{caption}</p>}</figure></FigureScrollContext.Provider>;
 }
+const FigureScrollContext = createContext(null);
 export function Key({
   labels = LETTERS
 }) {
@@ -47,8 +58,15 @@ export function Drawing({
   minWidth = 310
 }) {
   const el = useRef(null),
+    drawing = useId(),
+    report = useContext(FigureScrollContext),
     [scale, setScale] = useState(1),
     [scrollable, setScrollable] = useState(false);
+  useEffect(() => {
+    if (!report) return undefined;
+    report(drawing, scrollable);
+    return () => report(drawing, false);
+  }, [report, drawing, scrollable]);
   useEffect(() => {
     const resize = new ResizeObserver(() => {
       setScale(el.current.getBoundingClientRect().width / width);
@@ -66,7 +84,7 @@ export function Drawing({
   return <>{axis && <p className="en-axis-labels"><span>Vertical: {axis.props.yLabel}{vertical ? ` [${vertical.map(v => number(v)).join(' to ')}]` : ''}.</span> <span>Horizontal: {axis.props.xLabel}{horizontal ? ` [${horizontal.map(v => number(v)).join(' to ')}]` : ''}.</span></p>}<div className="en-canvas-scroll" tabIndex={0} role="region" aria-label={label + '; scroll horizontally if needed'}><svg ref={el} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} style={{
         minWidth: `${minWidth / 16}rem`,
         fontSize: `calc(1rem / ${scale || 1})`
-      }}>{children}</svg></div>{scrollable && <p className="en-scroll-hint">Scroll this drawing horizontally; its labels keep the selected text size.</p>}</>;
+      }}>{children}</svg></div>{scrollable && !report && <p className="en-scroll-hint">Scroll this drawing horizontally; its labels keep the selected text size.</p>}</>;
 }
 export function Arrow({
   x1,
@@ -111,7 +129,15 @@ export function Table({
   headers,
   rows
 }) {
-  return <div className="en-table-scroll" role="region" aria-label={caption} tabIndex={0}><table><caption>{caption}</caption><thead><tr>{headers.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i}>{r.map((v, j) => j === 0 ? <th key={j} scope="row">{v}</th> : <td key={j}>{v}</td>)}</tr>)}</tbody></table></div>;
+  // Say that the table scrolls only when it actually overflows its column.
+  const el = useRef(null),
+    [scrollable, setScrollable] = useState(false);
+  useEffect(() => {
+    const resize = new ResizeObserver(() => setScrollable(el.current.scrollWidth > el.current.clientWidth + 8));
+    resize.observe(el.current);
+    return () => resize.disconnect();
+  }, []);
+  return <><div ref={el} className="en-table-scroll" role="region" aria-label={caption} tabIndex={0}><table><caption>{caption}</caption><thead><tr>{headers.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i}>{r.map((v, j) => j === 0 ? <th key={j} scope="row">{v}</th> : <td key={j}>{v}</td>)}</tr>)}</tbody></table></div>{scrollable && <p className="en-scroll-hint">Scroll this table horizontally to read the remaining columns.</p>}</>;
 }
 export function Strip({
   values,
@@ -242,10 +268,12 @@ export function FlowPath({
   steps,
   identity = 0
 }) {
+  // identity null marks a quantity shared by every class: neutral colour, no class shape.
+  const shared = identity === null;
   return <div className="en-flow-path" role="group" aria-label={title} style={{
-    '--en-flow-color': COLORS[identity % 4]
+    '--en-flow-color': shared ? '#dedad2' : COLORS[identity % 4]
   }}>
-    <p className="en-flow-title"><span aria-hidden="true">{['●', '■', '▲', '◆'][identity % 4]}</span> {title}</p>
+    <p className="en-flow-title">{!shared && <span aria-hidden="true">{['●', '■', '▲', '◆'][identity % 4]}</span>} {title}</p>
     <ol>{steps.map((step, i) => <li key={i}><span className="en-flow-operation">{step.label}</span><output>{step.value}</output></li>)}</ol>
   </div>;
 }

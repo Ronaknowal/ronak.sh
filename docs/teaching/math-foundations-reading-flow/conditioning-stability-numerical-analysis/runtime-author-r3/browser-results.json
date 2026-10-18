@@ -1,0 +1,170 @@
+{
+ "route": "/learn/topic/conditioning-stability-numerical-analysis",
+ "layouts": [
+  {
+   "layout": "desktop",
+   "missing": [],
+   "geometry": [],
+   "labs": {
+    "CS02": {
+     "statesVisited": 7,
+     "distinctReadouts": 7,
+     "resetRestores": true,
+     "problems": []
+    },
+    "CS05": {
+     "statesVisited": 60,
+     "distinctReadouts": 60,
+     "resetRestores": true,
+     "problems": []
+    },
+    "CS08": {
+     "statesVisited": 35,
+     "distinctReadouts": 30,
+     "resetRestores": true,
+     "problems": []
+    },
+    "CS10b": {
+     "statesVisited": 2,
+     "distinctReadouts": 2,
+     "resetRestores": true,
+     "problems": []
+    },
+    "CS11": {
+     "statesVisited": 3,
+     "distinctReadouts": 3,
+     "resetRestores": true,
+     "problems": []
+    },
+    "CS15": {
+     "statesVisited": 3,
+     "distinctReadouts": 3,
+     "resetRestores": true,
+     "problems": []
+    }
+   },
+   "errors": [],
+   "rawMarkup": [],
+   "joinedWords": [
+    "nBalanced",
+    "mQuantity",
+    "sRecord",
+    "eVeque"
+   ],
+   "processWords": [],
+   "practiceLeaks": [],
+   "overflow": 0,
+   "newTextRendered": true
+  },
+  {
+   "layout": "phone",
+   "missing": [],
+   "geometry": [],
+   "labs": {
+    "CS02": {
+     "statesVisited": 7,
+     "distinctReadouts": 7,
+     "resetRestores": true,
+     "problems": []
+    },
+    "CS05": {
+     "statesVisited": 60,
+     "distinctReadouts": 60,
+     "resetRestores": true,
+     "problems": []
+    },
+    "CS08": {
+     "statesVisited": 35,
+     "distinctReadouts": 30,
+     "resetRestores": true,
+     "problems": []
+    },
+    "CS10b": {
+     "statesVisited": 2,
+     "distinctReadouts": 2,
+     "resetRestores": true,
+     "problems": []
+    },
+    "CS11": {
+     "statesVisited": 3,
+     "distinctReadouts": 3,
+     "resetRestores": true,
+     "problems": []
+    },
+    "CS15": {
+     "statesVisited": 3,
+     "distinctReadouts": 3,
+     "resetRestores": true,
+     "problems": []
+    }
+   },
+   "errors": [],
+   "rawMarkup": [],
+   "joinedWords": [
+    "nBalanced",
+    "mQuantity",
+    "sRecord",
+    "eVeque"
+   ],
+   "processWords": [],
+   "practiceLeaks": [],
+   "overflow": 0,
+   "newTextRendered": true
+  },
+  {
+   "layout": "tablet200",
+   "missing": [],
+   "geometry": [],
+   "labs": {
+    "CS02": {
+     "statesVisited": 7,
+     "distinctReadouts": 7,
+     "resetRestores": true,
+     "problems": []
+    },
+    "CS05": {
+     "statesVisited": 60,
+     "distinctReadouts": 60,
+     "resetRestores": true,
+     "problems": []
+    },
+    "CS08": {
+     "statesVisited": 35,
+     "distinctReadouts": 30,
+     "resetRestores": true,
+     "problems": []
+    },
+    "CS10b": {
+     "statesVisited": 2,
+     "distinctReadouts": 2,
+     "resetRestores": true,
+     "problems": []
+    },
+    "CS11": {
+     "statesVisited": 3,
+     "distinctReadouts": 3,
+     "resetRestores": true,
+     "problems": []
+    },
+    "CS15": {
+     "statesVisited": 3,
+     "distinctReadouts": 3,
+     "resetRestores": true,
+     "problems": []
+    }
+   },
+   "errors": [],
+   "rawMarkup": [],
+   "joinedWords": [
+    "nBalanced",
+    "mQuantity",
+    "sRecord",
+    "eVeque"
+   ],
+   "processWords": [],
+   "practiceLeaks": [],
+   "overflow": 0,
+   "newTextRendered": true
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "python": "3.12.8",
+ "numpy_scipy_sklearn": "2.4.4 1.16.2 1.7.2",
+ "noise_lines_replaced": 1,
+ "results": [
+  {
+   "id": "original",
+   "ok": true,
+   "stderr": ""
+  },
+  {
+   "id": "measurements",
+   "ok": true,
+   "stderr": ""
+  },
+  {
+   "id": "features",
+   "ok": true,
+   "stderr": ""
+  },
+  {
+   "id": "interpolation",
+   "ok": true,
+   "stderr": ""
+  },
+  {
+   "id": "ridge",
+   "ok": true,
+   "stderr": ""
+  },
+  {
+   "id": "primal",
+   "ok": true,
+   "stderr": ""
+  },
+  {
+   "id": "validation",
+   "ok": true,
+   "stderr": ""
+  },
+  {
+   "id": "means",
+   "ok": true,
+   "stderr": ""
+  },
+  {
+   "id": "quadrature",
+   "ok": true,
+   "stderr": ""
+  },
+  {
+   "id": "spectra",
+   "ok": true,
+   "stderr": ""
+  },
+  {
+   "id": "approximation",
+   "ok": true,
+   "stderr": ""
+  },
+  {
+   "id": "modes",
+   "ok": true,
+   "stderr": ""
+  },
+  {
+   "id": "kernel_ridge_library",
+   "ok": true,
+   "stderr": ""
+  },
+  {
+   "id": "H noise .35",
+   "ok": true,
+   "missing": []
+  },
+  {
+   "id": "H linear target",
+   "ok": true,
+   "missing": []
+  }
+ ]
+}

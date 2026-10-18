@@ -1,0 +1,19 @@
+Gaussian source, variance 9: midpoint quantizer plus ideal entropy coding
+ step   index bits     MSE      step^2/12   R(MSE)    gap bits
+ 2.00     2.658292   0.333333   0.333333  2.377444   0.280848
+ 1.00     3.638706   0.083333   0.083333  3.377444   0.261263
+ 0.50     4.633726   0.020833   0.020833  4.377444   0.256282
+ 0.25     5.632475   0.005208   0.005208  5.377444   0.255032
+High-resolution limit of the gap: 0.5*log2(pi*e/6) = 0.254614 bit
+                         as a distortion ratio: 1.5329 dB
+
+Uniform source on [-3, 3]: variance 3, differential entropy log2(6) bits
+ cells   step    MSE      index bits  Shannon lower  Gaussian upper
+    6   1.000  0.083333    2.584963     2.330348       2.584963
+   10   0.600  0.030000    3.321928     3.067314       3.321928
+   20   0.300  0.007500    4.321928     4.067314       4.321928
+Here the aligned quantizer rate equals the Gaussian upper bound exactly.
+At D = 0.3: lower 1.406350, upper 1.660964 bits per sample
+Upper minus lower for every 0 < D < 3: 0.254614 bit
+
+SciPy check at step 0.5: index bits 4.633726, MSE 0.020833

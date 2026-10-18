@@ -1,0 +1,464 @@
+{
+ "checks": [
+  {
+   "name": "desktop: new KL subsection renders",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: E46 visible (former normal-reader timeout)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: no literal anchor markup",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: no visible mechanism ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: no process language",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: no page-level horizontal overflow",
+   "passed": true,
+   "detail": "excess 0px"
+  },
+  {
+   "name": "desktop: 48 figures present",
+   "passed": true,
+   "detail": "48"
+  },
+  {
+   "name": "desktop: no figure title banners",
+   "passed": true,
+   "detail": "0"
+  },
+  {
+   "name": "desktop: at most one drawing hint per figure",
+   "passed": true,
+   "detail": "0"
+  },
+  {
+   "name": "desktop: no table hint for <=8px overflow",
+   "passed": true,
+   "detail": "0"
+  },
+  {
+   "name": "desktop: E06 marker visible without scrolling",
+   "passed": true,
+   "detail": "{\"inside\":true,\"dot\":963.0833129882812,\"right\":1104}"
+  },
+  {
+   "name": "desktop: new programme source loads",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: new programme output loads",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "E30 default loss 4.142931628",
+   "passed": true,
+   "detail": "Loss = 4.1429316285 nats. The target is applied to log probabilities, not to exponentiated values."
+  },
+  {
+   "name": "E30 extreme scores give 2000 nats",
+   "passed": true,
+   "detail": "Loss = 2000 nats. The target is applied to log probabilities, not to exponentiated values."
+  },
+  {
+   "name": "E30 common shift leaves loss unchanged",
+   "passed": true,
+   "detail": "Loss = 2000 nats. The target is applied to log probabilities, not to exponentiated values."
+  },
+  {
+   "name": "E30 observed class 0 gives ~0 loss",
+   "passed": true,
+   "detail": "Loss = 0 nats. The target is applied to log probabilities, not to exponentiated values."
+  },
+  {
+   "name": "E30 malformed draft shows error and keeps last valid",
+   "passed": true,
+   "detail": "Enter three scores in class order. The drawing retains the last valid value."
+  },
+  {
+   "name": "E30 reset restores default and clears error",
+   "passed": true,
+   "detail": "Loss = 4.1429316285 nats. The target is applied to log probabilities, not to exponentiated values."
+  },
+  {
+   "name": "E06 keyboard slider changes the drawing",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "scroll regions are keyboard focusable",
+   "passed": true,
+   "detail": "139"
+  },
+  {
+   "name": "phone: new KL subsection renders",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: E46 visible (former normal-reader timeout)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: no literal anchor markup",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: no visible mechanism ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: no process language",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: no page-level horizontal overflow",
+   "passed": true,
+   "detail": "excess 0px"
+  },
+  {
+   "name": "phone: 48 figures present",
+   "passed": true,
+   "detail": "48"
+  },
+  {
+   "name": "phone: no figure title banners",
+   "passed": true,
+   "detail": "0"
+  },
+  {
+   "name": "phone: at most one drawing hint per figure",
+   "passed": true,
+   "detail": "0"
+  },
+  {
+   "name": "phone: no table hint for <=8px overflow",
+   "passed": true,
+   "detail": "0"
+  },
+  {
+   "name": "phone: E06 marker visible without scrolling",
+   "passed": true,
+   "detail": "{\"inside\":true,\"dot\":305.1041564941406,\"right\":370}"
+  },
+  {
+   "name": "phone: new programme source loads",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: new programme output loads",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet-200: new KL subsection renders",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet-200: E46 visible (former normal-reader timeout)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet-200: no literal anchor markup",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet-200: no visible mechanism ids",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet-200: no process language",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet-200: no page-level horizontal overflow",
+   "passed": true,
+   "detail": "excess 0px"
+  },
+  {
+   "name": "tablet-200: 48 figures present",
+   "passed": true,
+   "detail": "48"
+  },
+  {
+   "name": "tablet-200: no figure title banners",
+   "passed": true,
+   "detail": "0"
+  },
+  {
+   "name": "tablet-200: at most one drawing hint per figure",
+   "passed": true,
+   "detail": "1"
+  },
+  {
+   "name": "tablet-200: no table hint for <=8px overflow",
+   "passed": true,
+   "detail": "0"
+  },
+  {
+   "name": "tablet-200: E06 marker visible without scrolling",
+   "passed": true,
+   "detail": "{\"inside\":true,\"dot\":653.362548828125,\"right\":729.609375}"
+  },
+  {
+   "name": "tablet-200: new programme source loads",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet-200: new programme output loads",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "no page or console errors",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "errors": [],
+ "images": [
+  "entropy-shots\\desktop-E01.png",
+  "entropy-shots\\desktop-E02.png",
+  "entropy-shots\\desktop-E03.png",
+  "entropy-shots\\desktop-E04.png",
+  "entropy-shots\\desktop-E05.png",
+  "entropy-shots\\desktop-E06.png",
+  "entropy-shots\\desktop-E07.png",
+  "entropy-shots\\desktop-E08.png",
+  "entropy-shots\\desktop-E09.png",
+  "entropy-shots\\desktop-E10.png",
+  "entropy-shots\\desktop-E11.png",
+  "entropy-shots\\desktop-E12.png",
+  "entropy-shots\\desktop-E13.png",
+  "entropy-shots\\desktop-E14.png",
+  "entropy-shots\\desktop-E15.png",
+  "entropy-shots\\desktop-E16.png",
+  "entropy-shots\\desktop-E17.png",
+  "entropy-shots\\desktop-E18.png",
+  "entropy-shots\\desktop-E19.png",
+  "entropy-shots\\desktop-E20.png",
+  "entropy-shots\\desktop-E21.png",
+  "entropy-shots\\desktop-E22.png",
+  "entropy-shots\\desktop-E23.png",
+  "entropy-shots\\desktop-E24.png",
+  "entropy-shots\\desktop-E25.png",
+  "entropy-shots\\desktop-E26.png",
+  "entropy-shots\\desktop-E27.png",
+  "entropy-shots\\desktop-E28.png",
+  "entropy-shots\\desktop-E29.png",
+  "entropy-shots\\desktop-E30.png",
+  "entropy-shots\\desktop-E31.png",
+  "entropy-shots\\desktop-E32.png",
+  "entropy-shots\\desktop-E33.png",
+  "entropy-shots\\desktop-E34.png",
+  "entropy-shots\\desktop-E35.png",
+  "entropy-shots\\desktop-E36.png",
+  "entropy-shots\\desktop-E37.png",
+  "entropy-shots\\desktop-E38.png",
+  "entropy-shots\\desktop-E39.png",
+  "entropy-shots\\desktop-E40.png",
+  "entropy-shots\\desktop-E41.png",
+  "entropy-shots\\desktop-E42.png",
+  "entropy-shots\\desktop-E43.png",
+  "entropy-shots\\desktop-E44.png",
+  "entropy-shots\\desktop-E45.png",
+  "entropy-shots\\desktop-E46.png",
+  "entropy-shots\\desktop-E47.png",
+  "entropy-shots\\desktop-E48.png",
+  "entropy-shots\\phone-E01.png",
+  "entropy-shots\\phone-E02.png",
+  "entropy-shots\\phone-E03.png",
+  "entropy-shots\\phone-E04.png",
+  "entropy-shots\\phone-E05.png",
+  "entropy-shots\\phone-E06.png",
+  "entropy-shots\\phone-E07.png",
+  "entropy-shots\\phone-E08.png",
+  "entropy-shots\\phone-E09.png",
+  "entropy-shots\\phone-E10.png",
+  "entropy-shots\\phone-E11.png",
+  "entropy-shots\\phone-E12.png",
+  "entropy-shots\\phone-E13.png",
+  "entropy-shots\\phone-E14.png",
+  "entropy-shots\\phone-E15.png",
+  "entropy-shots\\phone-E16.png",
+  "entropy-shots\\phone-E17.png",
+  "entropy-shots\\phone-E18.png",
+  "entropy-shots\\phone-E19.png",
+  "entropy-shots\\phone-E20.png",
+  "entropy-shots\\phone-E21.png",
+  "entropy-shots\\phone-E22.png",
+  "entropy-shots\\phone-E23.png",
+  "entropy-shots\\phone-E24.png",
+  "entropy-shots\\phone-E25.png",
+  "entropy-shots\\phone-E26.png",
+  "entropy-shots\\phone-E27.png",
+  "entropy-shots\\phone-E28.png",
+  "entropy-shots\\phone-E29.png",
+  "entropy-shots\\phone-E30.png",
+  "entropy-shots\\phone-E31.png",
+  "entropy-shots\\phone-E32.png",
+  "entropy-shots\\phone-E33.png",
+  "entropy-shots\\phone-E34.png",
+  "entropy-shots\\phone-E35.png",
+  "entropy-shots\\phone-E36.png",
+  "entropy-shots\\phone-E37.png",
+  "entropy-shots\\phone-E38.png",
+  "entropy-shots\\phone-E39.png",
+  "entropy-shots\\phone-E40.png",
+  "entropy-shots\\phone-E41.png",
+  "entropy-shots\\phone-E42.png",
+  "entropy-shots\\phone-E43.png",
+  "entropy-shots\\phone-E44.png",
+  "entropy-shots\\phone-E45.png",
+  "entropy-shots\\phone-E46.png",
+  "entropy-shots\\phone-E47.png",
+  "entropy-shots\\phone-E48.png",
+  "entropy-shots\\tablet-200-E01.png",
+  "entropy-shots\\tablet-200-E02.png",
+  "entropy-shots\\tablet-200-E03.png",
+  "entropy-shots\\tablet-200-E04.png",
+  "entropy-shots\\tablet-200-E05.png",
+  "entropy-shots\\tablet-200-E06.png",
+  "entropy-shots\\tablet-200-E07.png",
+  "entropy-shots\\tablet-200-E08.png",
+  "entropy-shots\\tablet-200-E09.png",
+  "entropy-shots\\tablet-200-E10.png",
+  "entropy-shots\\tablet-200-E11.png",
+  "entropy-shots\\tablet-200-E12.png",
+  "entropy-shots\\tablet-200-E13.png",
+  "entropy-shots\\tablet-200-E14.png",
+  "entropy-shots\\tablet-200-E15.png",
+  "entropy-shots\\tablet-200-E16.png",
+  "entropy-shots\\tablet-200-E17.png",
+  "entropy-shots\\tablet-200-E18.png",
+  "entropy-shots\\tablet-200-E19.png",
+  "entropy-shots\\tablet-200-E20.png",
+  "entropy-shots\\tablet-200-E21.png",
+  "entropy-shots\\tablet-200-E22.png",
+  "entropy-shots\\tablet-200-E23.png",
+  "entropy-shots\\tablet-200-E24.png",
+  "entropy-shots\\tablet-200-E25.png",
+  "entropy-shots\\tablet-200-E26.png",
+  "entropy-shots\\tablet-200-E27.png",
+  "entropy-shots\\tablet-200-E28.png",
+  "entropy-shots\\tablet-200-E29.png",
+  "entropy-shots\\tablet-200-E30.png",
+  "entropy-shots\\tablet-200-E31.png",
+  "entropy-shots\\tablet-200-E32.png",
+  "entropy-shots\\tablet-200-E33.png",
+  "entropy-shots\\tablet-200-E34.png",
+  "entropy-shots\\tablet-200-E35.png",
+  "entropy-shots\\tablet-200-E36.png",
+  "entropy-shots\\tablet-200-E37.png",
+  "entropy-shots\\tablet-200-E38.png",
+  "entropy-shots\\tablet-200-E39.png",
+  "entropy-shots\\tablet-200-E40.png",
+  "entropy-shots\\tablet-200-E41.png",
+  "entropy-shots\\tablet-200-E42.png",
+  "entropy-shots\\tablet-200-E43.png",
+  "entropy-shots\\tablet-200-E44.png",
+  "entropy-shots\\tablet-200-E45.png",
+  "entropy-shots\\tablet-200-E46.png",
+  "entropy-shots\\tablet-200-E47.png",
+  "entropy-shots\\tablet-200-E48.png"
+ ],
+ "desktop-scrollingFigures": [],
+ "desktop-scrollingTables": [],
+ "phone-scrollingFigures": [],
+ "phone-scrollingTables": [
+  "E11",
+  "E12",
+  "E13",
+  "E14",
+  "E27",
+  "E28",
+  "E33",
+  "E47",
+  "E35"
+ ],
+ "tablet-200-scrollingFigures": [
+  "E02",
+  "E04",
+  "E07",
+  "E11",
+  "E15",
+  "E16",
+  "E17",
+  "E18",
+  "E19",
+  "E23",
+  "E24",
+  "E25",
+  "E27",
+  "E28",
+  "E33",
+  "E34",
+  "E47",
+  "E35",
+  "E37",
+  "E38",
+  "E39",
+  "E40",
+  "E41",
+  "E44",
+  "E45",
+  "E46"
+ ],
+ "tablet-200-scrollingTables": [
+  "E10",
+  "E11",
+  "E12",
+  "E13",
+  "E14",
+  "E15",
+  "E22",
+  "E26",
+  "E27",
+  "E28",
+  "E31",
+  "E32",
+  "E33",
+  "E47",
+  "E35",
+  "E36",
+  "E37",
+  "E40",
+  "E45",
+  "E46"
+ ],
+ "inspectedAndRetained": [
+  "desktop-E34.png",
+  "desktop-E47.png",
+  "desktop-E48.png",
+  "desktop-E27.png",
+  "phone-E30.png",
+  "phone-E22.png",
+  "tablet-200-E06.png"
+ ]
+}

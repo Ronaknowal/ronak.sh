@@ -1,0 +1,62 @@
+/* Topology & TDA reading-flow lesson. Drawings sit on the page background; panels are sized in rem
+   so that geometry and labels grow together with the reader's text size and wrap rather than shrink. */
+.topology-reading .tr-figure { margin: 1.75rem 0; min-width: 0; }
+.topology-reading .tr-panels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: flex-start;
+  min-width: 0;
+}
+.topology-reading .tr-panel { flex: 0 1 22rem; max-width: 100%; min-width: 0; }
+.topology-reading .tr-panel--small { flex-basis: 10.5rem; }
+.topology-reading .tr-panel--digit { flex-basis: 22rem; }
+.topology-reading .tr-panel--wide { flex-basis: 22rem; }
+.topology-reading .tr-panel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+.topology-reading .tr-panel-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.92rem;
+  color: #d8d2c6;
+}
+.topology-reading .tr-figure > figcaption {
+  color: #bdb8ad;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-top: 0.75rem;
+}
+.topology-reading .tr-hit { cursor: pointer; outline: none; }
+.topology-reading .tr-hit:focus-visible > :is(line, circle, rect, polygon):last-of-type {
+  stroke: #edc267;
+  stroke-width: 3px;
+}
+.topology-reading .tr-hit:focus-visible rect { stroke: #edc267; stroke-width: 3px; }
+
+.topology-reading .tr-matrix-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  margin: 0.75rem 0;
+}
+.topology-reading .tr-matrix-scroll:focus-visible { outline: 2px solid #edc267; outline-offset: 3px; }
+.topology-reading .tr-matrix { border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.topology-reading .tr-matrix caption { text-align: left; color: #bdb8ad; font-size: 0.9rem; margin-bottom: 0.4rem; }
+.topology-reading .tr-matrix th,
+.topology-reading .tr-matrix td { padding: 0.18rem 0.32rem; text-align: center; border: 1px solid #ffffff14; }
+.topology-reading .tr-matrix th[scope='row'] { text-align: left; white-space: nowrap; font-weight: 500; }
+.topology-reading .tr-matrix td { color: #77736b; }
+.topology-reading .tr-matrix td.tr-one { color: #ece6d8; font-weight: 600; }
+.topology-reading .tr-matrix .tr-current { background: rgba(237, 194, 103, 0.18); }
+.topology-reading .tr-matrix td.tr-current.tr-one { color: #edc267; }
+.topology-reading .tr-matrix .tr-future { opacity: 0.55; }
+
+/* Display formulas keep their size at large text settings and scroll inside their own box. */
+.topology-reading .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.25rem; max-width: 100%; }
+.topology-reading a { overflow-wrap: anywhere; }
+.topology-reading .tr-matrix-caption { color: #bdb8ad; font-size: 0.9rem; margin: 0.75rem 0 0.25rem; }
+.topology-reading .tr-matrix th[scope='row'] { position: sticky; left: 0; background: #141414; z-index: 1; }

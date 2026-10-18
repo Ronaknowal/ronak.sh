@@ -1,0 +1,6 @@
+reverse on [2, 0, 1]: [1, 2, 0] vs [1, 2, 0] agree: True
+sort    on [2, 0, 1]: [2, 1, 0] vs [0, 1, 2] agree: False
+reverse fails on 0 of 1080 cases
+sort    fails on 318 of 1080 cases
+length natural on all cases: True
+sort passes with flip on 10 of 40 lists, each with at most one distinct value: True

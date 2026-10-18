@@ -1,0 +1,8 @@
+W(T)=0.124682  Ito exact 0.711589  Stratonovich exact 1.349516
+n=   4: EM 1.141555 (to Ito +0.429965)  Heun 1.338560 (to Stratonovich -0.010956)  smooth-noise ODE 1.349516
+n=  16: EM 0.768123 (to Ito +0.056533)  Heun 1.384003 (to Stratonovich +0.034487)  smooth-noise ODE 1.349516
+n=  64: EM 0.611896 (to Ito -0.099693)  Heun 1.361400 (to Stratonovich +0.011884)  smooth-noise ODE 1.349516
+n= 256: EM 0.630013 (to Ito -0.081576)  Heun 1.352870 (to Stratonovich +0.003354)  smooth-noise ODE 1.349516
+n=1024: EM 0.694185 (to Ito -0.017405)  Heun 1.350731 (to Stratonovich +0.001215)  smooth-noise ODE 1.349516
+n=4096: EM 0.710631 (to Ito -0.000959)  Heun 1.349996 (to Stratonovich +0.000481)  smooth-noise ODE 1.349516
+one step h=.25, dW=.3: EM 1.265000, Heun 1.300113, Stratonovich 1.303431, Ito 1.203218

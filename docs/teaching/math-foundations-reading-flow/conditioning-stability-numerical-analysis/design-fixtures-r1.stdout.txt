@@ -1,0 +1,74 @@
+
+== A toy lattice
+17/16 -> 1  gap 1/8
+19/16 -> 5/4  gap 1/8
+17/8 -> 2  gap 1/4
+19/8 -> 5/2  gap 1/4
+
+== B binary64
+gap above 1 = True u = 1.1102230246251565e-16
+1+u -> True  1+3u -> True
+min normal True  min subnormal True
+float('10000000000000001') = 10000000000000000
+
+== C formats
+float64        sig bits 53  gap@1 2.22045e-16  u 1.11022e-16  max 1.79769e+308  min normal 2.22507e-308  min subnormal 4.94066e-324
+float32        sig bits 24  gap@1 1.19209e-07  u 5.96046e-08  max 3.40282e+38  min normal 1.17549e-38  min subnormal 1.4013e-45
+float16        sig bits 11  gap@1 0.000976562  u 0.000488281  max 65504  min normal 6.10352e-05  min subnormal 5.96046e-08
+bfloat16       sig bits  8  gap@1 0.0078125  u 0.00390625  max 3.38953e+38  min normal 1.17549e-38  min subnormal 9.18355e-41
+float8_e4m3fn  sig bits  4  gap@1 0.125  u 0.0625  max 448  min normal 0.015625  min subnormal 0.00195312
+float8_e5m2    sig bits  3  gap@1 0.25  u 0.125  max 57344  min normal 6.10352e-05  min subnormal 1.52588e-05
+
+== D stalled counters
+float16: counting by 1 stalls at 2048
+bfloat16: counting by 1 stalls at 256
+float32: counting by 1 stalls at 16777216
+
+== E float16 underflow and loss scaling
+Adam default eps in float16 -> 0.0  in bfloat16 -> 1.00117e-08
+gradient 3e-8 in float16 -> 5.96046e-08 (nearest subnormal multiple of 2^-24 = 5.96046e-08)
+gradient 1e-8 unscaled in float16 -> 0.0
+scaled by 2^16 -> 0.000655174 in float16; unscaled in float32 -> 9.99717e-09; relative error 0.000283
+float16 overflow: 300*300 in float16 -> inf
+
+== F cancellation repair
+direct 0.0  rationalized 2.7755575615628914e-17
+kappa_f(x) at 2^-54 = 1.0
+expm1(1e-10) = 1.00000000005e-10  exp(1e-10)-1 = 1.000000082740371e-10
+
+== G sensitivity
+x = (Fraction(15, 16), Fraction(17, 16))  relative change 1/16  kappa_inf = 1089/16  bound 33/256
+practice: x = (Fraction(3, 2), Fraction(1, 2))  bound 257/256
+
+== H backward error
+residual [0.e+00 1.e-06], normwise 5e-07, componentwise 1
+
+== I summation
+[1e+16, 1.0, -1e+16] naive 0.0 kahan 0.0 neumaier 1.0 fsum 1.0 builtin sum 1.0
+[1e+16, -1e+16, 1.0] naive 1.0 kahan 1.0 neumaier 1.0 fsum 1.0 builtin sum 1.0
+[9007199254740992.0, 1, 1, 1, 1] naive 9007199254740992.0 kahan 9007199254740996.0 neumaier 9007199254740996.0 fsum 9007199254740996.0 builtin sum 9007199254740992.0
+[1e+16, 3.0, -1e+16] naive 4.0 kahan 4.0 neumaier 3.0 fsum 3.0 builtin sum 3.0
+n=1000000: worst-case n*u32 = 0.0596, sqrt(n)*u32 = 5.96e-05, observed relative error naive float32 = 1.268e-06, np.sum (pairwise) = 1.704e-08
+
+== J log-sum-exp
+naive inf [nan nan nan]  shifted np.float64(1000.4076059644444) [0.665241 0.244728 0.090031] sum 0.9999999999999518
+torch.logsumexp 1000.4076059644444
+float16 exp(12) -> inf (max 65504); shifted softmax in float16 [0.665, 0.2448, 0.09]
+
+== K variance
+shift 1e+08 float64: one-pass 29.3333, two-pass 30, Welford 30  (exact 30)
+shift 1e+09 float64: one-pass -170.667, two-pass 30, Welford 30  (exact 30)
+shift 10000 float32: one-pass 21.3333, two-pass 30, Welford 30  (exact 30)
+
+== L normal equations
+Gram lower-right stored np.float64(3.0) exact 3+2^-53; det(G) = 0.0
+lstsq [ 1. -1.]
+kappa2(A) 24494.9, kappa2(A^T A) 6e+08
+
+== M propagation
+constant disturbance n=8: 51/2560 = (1/50)(1-2^-8) 51/2560
+alternating n=8: 17/2560  envelope 51/2560
+consistent-but-unstable e_8 = 255/64  N=8 fixed T error (2^N-1)/N^2 = 255/64
+nonnormal transient peak |B^n e0|_inf = 10 at n= 1
+
+versions: python 3.12.8 numpy 2.4.4 ml_dtypes 0.5.3 torch 2.6.0+cu124

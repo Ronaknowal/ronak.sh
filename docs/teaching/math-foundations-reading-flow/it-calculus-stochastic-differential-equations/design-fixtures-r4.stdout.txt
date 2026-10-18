@@ -1,0 +1,15 @@
+start exact p_T: SDE N(2.000000, 0.250000)  ODE N(2.000000, 0.250000)
+start N(0,1): SDE N(1.990715, 0.250016)  ODE N(1.863725, 0.253482)
+mean-error factors: SDE 0.034305  ODE 0.503470
+RK4 SDE from N(0,1): N(1.990715, 0.250016)
+T18 score 0.294247; per unit forward time: flow -1.294247, reverse-SDE drift -1.588494; per unit reverse time: flow 1.294247, SDE mean motion 1.588494
+D44 h=0.5: EM mean-square factor (1-lam h)^2 + sig^2 h = 0.75
+D44 h=1.0: EM mean-square factor (1-lam h)^2 + sig^2 h = 1.0
+D44 h=1.5: EM mean-square factor (1-lam h)^2 + sig^2 h = 1.75
+D45 lam=.25 sig=1: mean-square rate -2lam+sig^2 = 0.5  a.s. rate -lam-sig^2/2 = -0.75
+D56 h=0.5: ULA factor (1-h)^2 = 0.25, stationary variance 1.3333333333333333
+D56 h=1.0: ULA factor (1-h)^2 = 0.0, stationary variance 2.0
+D56 h=1.5: ULA factor (1-h)^2 = 0.25, stationary variance 4.0
+D56 h=1.9: ULA factor (1-h)^2 = 0.8099999999999998, stationary variance 19.999999999999982
+one step: EM 1.265000, Heun 1.300113, Stratonovich exact 1.303431, Ito exact 1.203218
+D59 band 1.96: -0.268 2.8680000000000003

@@ -2,8 +2,8 @@ import math
 
 
 def lorenz(time, state):
-    q, p, z = state
-    return (10 * (p - q), q * (28 - z) - p, q * p - (8 / 3) * z)
+    x, y, z = state
+    return (10 * (y - x), x * (28 - z) - y, x * y - (8 / 3) * z)
 
 
 def rk4_step(field, time, state, step):
@@ -38,7 +38,7 @@ def fixed_grid(field, initial, horizon, step):
 
 
 if __name__ == '__main__':
-    # These six-decimal reference states are retained DOP853 outputs.
+    # Six-decimal reference states from the adaptive DOP853 programme (dynamics_lorenz.py).
     reference = {0.5: (1.198273, -8.867198, 32.454740),
                  1.0: (-9.378570, -8.357034, 29.362325)}
     for step in (0.005, 0.0025):

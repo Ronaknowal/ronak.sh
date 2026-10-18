@@ -1,0 +1,102 @@
+[
+ {
+  "name": "desktop D47 ten keyboard steps",
+  "pass": true,
+  "detail": "After 10 marginal updates: I = 0.43263 bits, D = 0.244515, b"
+ },
+ {
+  "name": "desktop D47 End reaches stop",
+  "pass": true,
+  "detail": "After 148 marginal updates: I = 0.437215 bits, D = 0.225057, bracket [0.66227119"
+ },
+ {
+  "name": "desktop D47 locked start",
+  "pass": true,
+  "detail": "After 0 marginal updates: I = 0 bits, D = 1.1, bracket [-4.57881468, 1.1], gap 5"
+ },
+ {
+  "name": "desktop D47 locked stays stuck",
+  "pass": true,
+  "detail": "After 30 marginal updates: I = 0 bits, D = 1.1, bracket [-4.57881468, 1.1], gap 5.68 bits. Every state is identical: the"
+ },
+ {
+  "name": "desktop D47 reset",
+  "pass": true,
+  "detail": "After 0 marginal updates: I = 0.442624 bits, D = 0.36236, bracket [0.366703266, "
+ },
+ {
+  "name": "desktop D04 four entries",
+  "pass": true,
+  "detail": "M entries4Index bits per block2Fixed rate, bits / source bit0.6666667Cardinality log₂M / 30.6666667Expected wrong fraction0.1666667Worst positive-probability block0.3333333"
+ },
+ {
+  "name": "desktop D04 refuses empty codebook",
+  "pass": true,
+  "detail": "Keep at least one reconstruction. The previous codebook remains."
+ },
+ {
+  "name": "desktop D40 multiplier 10 recomputes",
+  "pass": true,
+  "detail": "High source 3: conditional row cost Σⱼ qⱼ|ᵢ dᵢⱼ = 0.5478468Population contribution pᵢ × row cost = 0.1 × 0.5478468 = 0.0"
+ },
+ {
+  "name": "desktop D40 rejects text",
+  "pass": true,
+  "detail": "Enter a finite number from 1 to 10. The last valid result remains."
+ },
+ {
+  "name": "desktop no page errors",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D47 ten keyboard steps",
+  "pass": true,
+  "detail": "After 10 marginal updates: I = 0.43263 bits, D = 0.244515, b"
+ },
+ {
+  "name": "phone D47 End reaches stop",
+  "pass": true,
+  "detail": "After 148 marginal updates: I = 0.437215 bits, D = 0.225057, bracket [0.66227119"
+ },
+ {
+  "name": "phone D47 locked start",
+  "pass": true,
+  "detail": "After 0 marginal updates: I = 0 bits, D = 1.1, bracket [-4.57881468, 1.1], gap 5"
+ },
+ {
+  "name": "phone D47 locked stays stuck",
+  "pass": true,
+  "detail": "After 30 marginal updates: I = 0 bits, D = 1.1, bracket [-4.57881468, 1.1], gap 5.68 bits. Every state is identical: the"
+ },
+ {
+  "name": "phone D47 reset",
+  "pass": true,
+  "detail": "After 0 marginal updates: I = 0.442624 bits, D = 0.36236, bracket [0.366703266, "
+ },
+ {
+  "name": "phone D04 four entries",
+  "pass": true,
+  "detail": "M entries4Index bits per block2Fixed rate, bits / source bit0.6666667Cardinality log₂M / 30.6666667Expected wrong fraction0.1666667Worst positive-probability block0.3333333"
+ },
+ {
+  "name": "phone D04 refuses empty codebook",
+  "pass": true,
+  "detail": "Keep at least one reconstruction. The previous codebook remains."
+ },
+ {
+  "name": "phone D40 multiplier 10 recomputes",
+  "pass": true,
+  "detail": "High source 3: conditional row cost Σⱼ qⱼ|ᵢ dᵢⱼ = 0.5478468Population contribution pᵢ × row cost = 0.1 × 0.5478468 = 0.0"
+ },
+ {
+  "name": "phone D40 rejects text",
+  "pass": true,
+  "detail": "Enter a finite number from 1 to 10. The last valid result remains."
+ },
+ {
+  "name": "phone no page errors",
+  "pass": true,
+  "detail": ""
+ }
+]

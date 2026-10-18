@@ -1,0 +1,82 @@
+[
+  {
+    "id": "rounding",
+    "title": "Inspect the stored input before judging the answer",
+    "question": "Does converting the rounded float to Decimal restore the missing one?"
+  },
+  {
+    "id": "formats",
+    "title": "Compare the formats a training run uses",
+    "question": "Which format can count past 256, and which survives 300²?"
+  },
+  {
+    "id": "cancellation",
+    "title": "Check equivalent expressions against an exact enclosure",
+    "question": "At x = 2⁻⁵⁴, which intermediate first loses the increment?"
+  },
+  {
+    "id": "small-changes",
+    "title": "Use APIs designed to retain a small change",
+    "question": "Why can exp(x)-1 and log(1+x) return zero for a nonzero x?"
+  },
+  {
+    "id": "logsumexp",
+    "title": "Shift the maximum out of a log-sum-exp",
+    "question": "Does subtracting the maximum change the answer, or only whether it can be computed?"
+  },
+  {
+    "id": "variance",
+    "title": "Compute a variance without cancelling it away",
+    "question": "Which variance formulas return the exact 30 for values just above one billion?"
+  },
+  {
+    "id": "sensitivity",
+    "title": "Solve the changed measurement equations exactly",
+    "question": "For ε = 1/16, how far does the crossing move when the second reading changes by 1/256, and what does the bound allow?"
+  },
+  {
+    "id": "backward",
+    "title": "Make the nearby problem explicit",
+    "question": "Why can the normwise model alter an original zero while the componentwise model cannot?"
+  },
+  {
+    "id": "summation",
+    "title": "Trace three repairs and an order-dependent counterexample",
+    "question": "Which methods recover the 1 in [1e16, 1.0, −1e16], and does the compensated built-in sum agree with fsum on every order?"
+  },
+  {
+    "id": "summation-growth",
+    "title": "Compare a million-term sum with its two bounds",
+    "question": "How large is the actual float32 error next to the worst-case and the probabilistic bound?"
+  },
+  {
+    "id": "refinement",
+    "title": "Reuse a low-precision factor while inspecting a more accurate residual",
+    "question": "What is the exact reference: the original thirds or the solution of the stored A and b?"
+  },
+  {
+    "id": "mixed-precision",
+    "title": "Keep small values alive in a float16 training step",
+    "question": "Where does a float16 optimizer first lose information, and what does loss scaling recover?"
+  },
+  {
+    "id": "least-squares",
+    "title": "Inspect the direction that Gram formation loses",
+    "question": "Is the mathematical design matrix rank deficient, or did forming A transpose A erase a distinction?"
+  },
+  {
+    "id": "propagation",
+    "title": "Compare a signed error with a worst-case envelope",
+    "question": "When does an alternating disturbance make the envelope loose?"
+  },
+  {
+    "id": "consistency",
+    "title": "Refine a consistent method that amplifies its start error",
+    "question": "Why does the error grow although the starting perturbation shrinks as h squared?"
+  },
+  {
+    "id": "report",
+    "title": "Complete a changed accuracy report",
+    "question": "Can a perfect solve of the recorded central readings certify the requested amount accuracy?"
+  }
+]

@@ -1,0 +1,4 @@
+covariance rate: [[1.0, 0.6], [0.6, 1.0]]
+E[X_T Y_T]=0.900000
+Var(Y_T-X_T)=1.200000
+For f(x,y)=xy, the two symmetric Hessian entries cancel the one-half factor.

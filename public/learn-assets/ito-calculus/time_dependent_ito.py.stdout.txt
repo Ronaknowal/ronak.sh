@@ -1,0 +1,5 @@
+current transformed value: 0.497000000
+conditional future mean: 0.497000000
+Ito drift: f_t + f_xx/2 = -3x + 3x = 0
+diffusion coefficient: f_x = 3x^2 - 3t
+For W0=0: E[(W_T^3-3*T*W_T)^2] = 6*T^3

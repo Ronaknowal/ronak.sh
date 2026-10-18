@@ -1,0 +1,108 @@
+
+== A. composition on three-element sets
+h∘(g∘f) = (2, 0, 2)  (h∘g)∘f = (2, 0, 2)  equal: True
+path of 0: [0, 1, 0, 2]
+g∘f = (0, 2, 0)  f∘g = (1, 1, 0)  equal: False
+g(f(4)) = 10  f(g(4)) = 9
+associativity on all 19683 triples of 3-set functions: True
+
+== B. preorder (divisibility on divisors of 12) as a category
+objects: 6  arrows (a divides b): 18  non-identity: 12
+arrow 2→4 exists: True  inverse 4→2 exists: False
+
+== B2. matrices as a category (finite integer check)
+(M3 M2) M1 = [[4, 0], [22, 18], [5, 15], [6, 6]]
+M3 (M2 M1) = [[4, 0], [22, 18], [5, 15], [6, 6]]
+composite type: 2 → 4 has shape 4 x 2
+
+== B3. free category on a graph
+composable paths of length 0..5: [2, 2, 2, 2, 2, 2] (nonzero at every length → infinitely many arrows)
+
+== B4. one-sided inverse
+r∘i on {0}: {0: 0}  i∘r on {0,1}: {0: 0, 1: 0}
+
+== C. schema instance (lab L2)
+via device: {'s0': 'North', 's1': 'South', 's2': 'South'}  stored direct: {'s0': 'North', 's1': 'North', 's2': 'South'}
+violations: ['s1']
+
+== C2. List functor laws (finite check on all functions 3→3, lists up to length 3)
+identity law: True  composition law: True  lists checked: 40
+
+== D. naturality of reverse, length; failure of sort
+reverse natural on all 1080 cases: True  length natural: True
+sort counterexamples: 318  e.g. map (2,1,0) on [2,0,1]: sort then map [2, 1, 0]  map then sort [0, 1, 2]
+
+== D2. equivariance is naturality (cyclic shift on length-4 signals)
+conv(shift x) = [-1, 1, -1, 5]  shift(conv x) = [-1, 1, -1, 5]
+weighted(shift x) = [-1, 2, 0, 8]  shift(weighted x) = [-4, 1, 0, 6]
+
+== E. product candidates over A={0,1}, B={0,1} (lab L4)
+all four pairs once  mediator counts {(0, 0): 1, (0, 1): 1, (1, 0): 1, (1, 1): 1}  product: True
+remove p00           mediator counts {(0, 0): 0, (0, 1): 1, (1, 0): 1, (1, 1): 1}  product: False
+duplicate q00        mediator counts {(0, 0): 2, (0, 1): 1, (1, 0): 1, (1, 1): 1}  product: False
+
+== E2. pullback (join on site) for the design worked example
+compatible pairs: [('s0', 't0'), ('s1', 't0'), ('s2', 't1'), ('s2', 't2')]  count: 4  of 9
+
+== E3. ordinary union is not a coproduct
+A=B={x}; maps to {0,1}: x↦0 and x↦1. Union {x} admits functions [{'x': 0}, {'x': 1}] — neither restricts to both; tagged union {(L,x),(R,x)} has exactly one: {(L,x):0,(R,x):1}
+
+== F. triangle edges → filled triangle over F2
+∂1(cycle) mod 2 = [0, 0, 0]  → cycle; H1(edges) dim 1, H1(filled) dim 0, induced map rank 0
+
+== G. interchange law in Set (finite check)
+(h⊗k)∘(f⊗g) = (h∘f)⊗(k∘g) on sampled maps: True
+
+== G2. Option pipeline: nonnegative → reciprocal → add one
+input -4 → None
+input 0 → None
+input 4 → 5/4
+input 5 → 6/5
+
+== G3. Kleisli associativity on all partial functions 2→2 (as Option-valued)
+triples checked: 729  associative: True
+
+== H. composition of channels (keep 3/4, flip 1/4)
+two-stage channel rows: [['5/8', '3/8'], ['3/8', '5/8']]  rows sum: [Fraction(1, 1), Fraction(1, 1)]
+
+== H2. copy one draw vs two independent draws
+p=1/2: copy ['1/2', '0', '0', '1/2']  independent ['1/4', '1/4', '1/4', '1/4']  disagree 1/2
+p=1/4: copy ['3/4', '0', '0', '1/4']  independent ['9/16', '3/16', '3/16', '1/16']  disagree 3/8
+p=3/10: copy ['7/10', '0', '0', '3/10']  independent ['49/100', '21/100', '21/100', '9/100']  disagree 21/50
+
+== H3. Bayes reversal is not an inverse channel (prior 1/2,1/2 through P)
+P then reverse R gives rows [['5/8', '3/8'], ['3/8', '5/8']] (not the identity)
+
+== I. chain rule keeps the base point
+composite derivative at 0: 2  wrong (g′ at x): 0
+
+== I2. tangent / cotangent example f=x², g=y³ at x=2, v=−1, w=2
+tangent -1 → -4 → -192  cotangent 2 → 96 → 384  pairing -384 -384
+
+== I3. parameter used twice: prediction w(wx+b), half squared error
+prediction 14  loss 8  dL/dw 52  dL/db 8
+
+== I4. lens composition reproduces the reverse chain rule
+composite lens at x=2: forward 64  backward(2, dz=2) 384
+
+== J. image ⊣ preimage for f: {a,b,c,d} → {0,1,2,3}, a,b↦0, c↦1, d↦2 (3 unreached)
+f(S)⊆T ⇔ S⊆f⁻¹(T) for all 256 pairs: True
+unit example S={a}: f⁻¹(f(S)) = ['a', 'b']  counit example T={0,3}: f(f⁻¹(T)) = [0]
+image preserves intersection of {a},{b}? False
+
+== K. Yoneda count: natural transformations h_2 ⇒ h_2
+candidate families: 1024  natural: 4  |Hom(2,2)| = 4
+
+== M. practice 7: changed pullback
+compatible pairs: [('s0', 't0'), ('s0', 't1'), ('s1', 't2'), ('s2', 't2')]
+
+== M2. practice 13: two candidate maps against the cyclic shift
+pair_sum: map∘shift [5, 2, -1, 2]  shift∘map [5, 2, -1, 2]
+first_only: map∘shift [2, 0, 0, 0]  shift∘map [0, 3, 0, 0]
+pair_sum equivariant on all 81 signals in {-1,0,1}^4: True
+
+== M3. practice 14: lens composite for f(x)=3x+1, g(y)=sin y at x=0, dz=1
+forward 0.841471  backward 1.620907  = 3cos(1)
+
+== L. data migration: merge North/South into Region
+old pairs 2  new pairs 4  images of old pairs 2  surjective: False

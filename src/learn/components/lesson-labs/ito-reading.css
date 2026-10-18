@@ -1,0 +1,28 @@
+/* Itô Calculus & SDEs reading-flow lesson. Shared flow rules come from lesson-flow.css;
+   these rules only refine this lesson's own figures, equations and programmes. */
+.ito-reading .ito-figure { margin-block: 1.75rem; }
+.ito-reading .ito-figure > figcaption { color: #b9b9b9; font-size: 0.95rem; line-height: 1.7; margin-top: 0.6rem; }
+.ito-reading .ito-canvas { overflow-x: auto; max-width: 100%; }
+.ito-reading .ito-stack { display: grid; gap: 1.25rem; }
+.ito-reading .ito-canvas:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
+.ito-reading .ito-canvas svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ito-reading .ito-canvas svg text { font-family: inherit; }
+.ito-reading .ito-scroll-hint { color: #a9a9a9; font-size: 0.85rem; margin: 0.35rem 0 0; }
+.ito-reading .ito-panels { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.ito-reading .ito-equation { overflow-x: auto; max-width: 100%; }
+.ito-reading .ito-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
+.ito-reading .ito-programme { margin-block: 1.25rem; }
+/* Long output filenames in a not-yet-loaded programme's download link must wrap, not widen the page. */
+.ito-reading .ito-programme a { overflow-wrap: anywhere; }
+.ito-reading .ito-deeper { color: #e4b752; font-weight: 600; letter-spacing: 0.01em; }
+.ito-reading .ito-readout strong { color: #f3d48f; font-weight: 600; }
+.ito-reading .ito-key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; list-style: none; padding: 0; margin: 0.5rem 0 0; color: #c9c9cf; font-size: 0.92rem; }
+.ito-reading .ito-key li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.ito-reading .ito-field-error { color: #f0b39e; font-size: 0.9rem; margin: 0.25rem 0 0; }
+.ito-reading .ito-number { display: inline-flex; flex-direction: column; gap: 0.2rem; font-size: 0.92rem; color: #d6d6db; }
+.ito-reading .ito-number input { width: 6.5rem; }
+.ito-reading table.ito-table { border-collapse: collapse; margin-block: 1rem; font-size: 0.95rem; }
+.ito-reading .ito-table-wrap { overflow-x: auto; max-width: 100%; }
+.ito-reading table.ito-table th, .ito-reading table.ito-table td { border-bottom: 1px solid #333; padding: 0.4rem 0.75rem; text-align: left; vertical-align: top; }
+.ito-reading table.ito-table th { color: #e4b752; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .ito-reading * { transition: none !important; } }

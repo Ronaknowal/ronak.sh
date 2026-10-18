@@ -1,332 +1,324 @@
-import { useId, useState } from 'react';
-import { abstentionDecision, allocateInspections, binaryDecision, contingentInspection, finiteTailRisk, formatDecisionNumber as number, informationValue, inspectionProbabilities, mixedStateRisk, provisioningRisk, signalRuleRisks, utilityLottery } from '../../data/decision-theory-models.js';
-import './decision-theory-labs.css';
-function Range({
-  label,
-  value,
-  onChange,
-  min = 0,
-  max = 1,
-  step = 0.01
-}) {
-  const id = useId();
-  return <label className="decision-control" htmlFor={id}><span>{label} <output>{number(value)}</output></span>
-    <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={event => onChange(Number(event.target.value))} />
-  </label>;
-}
-function Investigation({
-  title,
-  children,
-  reset,
-  prompt
-}) {
-  return <section data-live-exploration className="decision-investigation" aria-label={title}>
-    <div className="decision-investigation-heading"><h3>{title}</h3><button onClick={reset}>Reset</button></div>
-    <p className="decision-guidance"> {prompt}</p>{children}
-  </section>;
-}
-function Plot({
-  label,
-  xLabel,
-  yLabel,
-  xMax = 1,
-  yMax,
-  series,
-  markers = [],
-  children
-}) {
-  const x = value => 43 + 240 * value / xMax;
-  const y = value => 210 - 170 * value / yMax;
-  return <svg className="decision-plot" viewBox="0 0 310 258" role="img" aria-label={label}>
-    {[0, 0.5, 1].map(fraction => <g key={fraction}>
-      <line x1="43" x2="283" y1={y(fraction * yMax)} y2={y(fraction * yMax)} className="decision-grid" />
-      <text x="37" y={y(fraction * yMax) + 4} textAnchor="end">{number(fraction * yMax, 2)}</text>
-      <text x={x(fraction * xMax)} y="229" textAnchor="middle">{number(fraction * xMax, 2)}</text>
-    </g>)}
-    <text x="163" y="249" textAnchor="middle">{xLabel}</text>
-    <text x="43" y="21">{yLabel}</text>
-    {series.map(({
-      points,
-      color,
-      dashed = false
-    }, index) => <polyline key={index} fill="none" stroke={color} strokeWidth="2.4" strokeDasharray={dashed ? '5 4' : undefined} points={points.map(([horizontal, vertical]) => `${x(horizontal)},${y(vertical)}`).join(' ')} />)}
-    {markers.map(({
-      point,
-      color
-    }, index) => <circle key={index} cx={x(point[0])} cy={y(point[1])} r="4" fill={color} stroke="var(--color-bg)" strokeWidth="1.5" />)}
-    {children}
-  </svg>;
-}
-const gold = '#e8b44a';
-const blue = '#75b7ed';
-const mint = '#78cfab';
-export function ConditionalLossLab() {
+import { useState } from 'react';
+import { FlowChoice, FlowControls, FlowLab, FlowReadout, FlowSlider } from './LessonFlow.jsx';
+import { Axes, Marker, Panel, fmt, scales } from './DecisionTheoryDrawings.jsx';
+import { abstentionDecision, binaryDecision, contingentInspection, finiteTailRisk, informationValue, inspectionProbabilities, mixedStateRisk, provisioningRisk, signalRuleRisks, utilityLottery } from '../../data/decision-theory-models.js';
+import './decision-theory-reading.css';
+
+const Reset = ({ onClick }) => <button type="button" className="dt-reset" onClick={onClick}>Reset</button>;
+const path = (s, rows) => rows.map(([x, y], i) => `${i ? 'L' : 'M'}${s.sx(x).toFixed(1)},${s.sy(y).toFixed(1)}`).join(' ');
+const actionName = ['release', 'quarantine', 'fallback'];
+
+// L1 (DT03): two risk lines, their lower envelope and the crossing.
+export function RiskLinesLab() {
   const [p, setP] = useState(0.08);
-  const [losses, setLosses] = useState([[0, 80], [10, 10]]);
-  const result = binaryDecision(p, losses);
-  const names = ['Release', 'Quarantine'];
-  return <Investigation title="Read the lower loss envelope" prompt="Raise the faulty-quarantine cell. Which line tilts, and does the crossing move?" reset={() => {
-    setP(0.08);
-    setLosses([[0, 80], [10, 10]]);
-  }}>
-    <div className="decision-matrix" role="group" aria-label="Editable loss matrix">
-      <span /> <strong>Sound</strong><strong>Faulty</strong>
-      {losses.map((row, action) => <div className="decision-matrix-row" key={action}><strong>{names[action]}</strong>{row.map((loss, state) => <label key={state}><span className="decision-sr">{names[action]} when {state ? 'faulty' : 'sound'} loss</span><input type="number" min="0" max="100" step="1" value={loss} onChange={event => {
-            const value = Number(event.target.value);
-            if (event.target.value !== '' && Number.isFinite(value) && value >= 0 && value <= 100) setLosses(losses.map((old, index) => index === action ? old.map((cell, column) => column === state ? value : cell) : old));
-          }} /></label>)}</div>)}
+  const [handling, setHandling] = useState(10);
+  const result = binaryDecision(p, [[0, 80], [handling, handling]]);
+  const s = scales({ width: 380, height: 240, x: [0, 1], y: [0, 80] });
+  const cross = handling / 80;
+  const envelope = [[0, 0], [Math.min(cross, 1), Math.min(handling, 80)], [1, Math.min(handling, 80)]];
+  const chosen = result.actions.length === 2 ? 'both' : actionName[result.actions[0]];
+  return <FlowLab id="dt-lab-risk-lines" label="Expected loss of release and quarantine as the fault probability changes">
+    <div className="dt-panels" data-mechanism="DT03">
+      <Panel s={s} label={`Release line 80p and quarantine line ${handling}; current p ${fmt(p)}`}>
+        <Axes s={s} xTicks={[0, 0.125, 0.5, 1]} yTicks={[0, 20, 40, 60, 80]} xLabel="fault probability p" yLabel="expected loss" />
+        <path className="dt-envelope" d={path(s, envelope)} />
+        <line className="dt-line dt-release" x1={s.sx(0)} y1={s.sy(0)} x2={s.sx(1)} y2={s.sy(80)} />
+        <line className="dt-line dt-quarantine" x1={s.sx(0)} y1={s.sy(handling)} x2={s.sx(1)} y2={s.sy(handling)} />
+        <line className="dt-guide" x1={s.sx(p)} x2={s.sx(p)} y1={s.sy(0)} y2={s.sy(80)} />
+        <Marker kind="release" x={s.sx(p)} y={s.sy(80 * p)} r={5} selected={result.actions.includes(0)} />
+        <Marker kind="quarantine" x={s.sx(p)} y={s.sy(handling)} r={5} selected={result.actions.includes(1)} />
+        {cross > 0 && cross < 1 && <circle className="dt-fill-amber" cx={s.sx(cross)} cy={s.sy(handling)} r="3.5" />}
+        <text x={s.sx(0.55)} y={s.sy(56)} textAnchor="end" className="dt-small">release 80p</text>
+        <text x={s.sx(0.62)} y={s.sy(handling) - 8} className="dt-small">quarantine {fmt(handling)}</text>
+      </Panel>
     </div>
-    <Range label="Probability faulty" value={p} onChange={setP} step={0.005} />
-    <Plot label="Two conditional risk lines with the current probability marked" xLabel="Probability faulty" yLabel="Expected loss / item" yMax={Math.max(1, ...losses.flat())} series={losses.map((row, index) => ({
-      points: [[0, row[0]], [1, row[1]]],
-      color: [gold, blue][index]
-    }))} markers={result.risks.map((risk, index) => ({
-      point: [p, risk],
-      color: [gold, blue][index]
-    }))} />
-    <p className="decision-legend"><span style={{
-        color: gold
-      }}>Gold: release</span><span style={{
-        color: blue
-      }}>Blue: quarantine</span></p>
-    <div className="decision-contributions">{names.map((name, index) => <p key={name}><strong>{name}</strong>: {number(result.contributions[index][0])} sound + {number(result.contributions[index][1])} faulty = <strong>{number(result.risks[index])}</strong></p>)}</div>
-    <p className="decision-result" aria-live="polite">Best action{result.actions.length > 1 ? 's (tie)' : ''}: {result.actions.map(index => names[index]).join(' or ')}. {result.identical ? 'The two loss rows are identical.' : result.crossing !== null && result.crossing >= 0 && result.crossing <= 1 ? `The lines meet at p=${number(result.crossing, 5)}.` : 'No unique crossing lies in [0, 1].'}</p>
-    <p className="lesson-note">Each line joins its two actual loss cells. Readouts are rounded; calculations use the input numbers. The bounded editor accepts losses from 0 to 100.</p>
-  </Investigation>;
+    <FlowControls>
+      <FlowSlider name="Fault probability p" value={p} onChange={setP} min={0} max={1} step={0.005} format={v => fmt(v)} />
+      <FlowSlider name="Quarantine cost" value={handling} onChange={setHandling} min={0} max={40} step={1} format={v => fmt(v)} />
+      <Reset onClick={() => { setP(0.08); setHandling(10); }} />
+    </FlowControls>
+    <FlowReadout>Release costs <strong>{fmt(result.risks[0])}</strong> and quarantine <strong>{fmt(result.risks[1])}</strong> in expectation, so the lower envelope picks <strong>{chosen}</strong>. The lines cross at p = {fmt(handling)}/80 = <strong>{fmt(cross)}</strong>.</FlowReadout>
+  </FlowLab>;
 }
-export function ProcedureRiskLab() {
+
+// L2 (DT05): joint masses of state and signal; the selected rule's error cells.
+export function JointGridLab() {
+  const [rule, setRule] = useState(2);
   const [prior, setPrior] = useState(0.3);
-  const [selected, setSelected] = useState(2);
   const result = signalRuleRisks(prior);
-  const names = ['Always low', 'Always high', 'Follow signal', 'Invert signal'];
-  return <Investigation title="Hold the state fixed, then average the states" prompt="If high states become rare, does following the same 80%-accurate signal still give the best rule?" reset={() => {
-    setPrior(0.3);
-    setSelected(2);
-  }}>
-    <Range label="Prior probability of high state" value={prior} onChange={setPrior} />
-    <label className="decision-select">Rule fixed before the signal <select value={selected} onChange={event => setSelected(Number(event.target.value))}>{names.map((name, index) => <option key={name} value={index}>{name}</option>)}</select></label>
-    <div className="decision-state-columns">{['Low state held fixed', 'High state held fixed'].map((name, state) => <div key={name}>
-      <h4>{name}</h4><div className="decision-signal-tiles">{[0, 1].map(signal => <div key={signal} className={result.rules[selected][signal] === state ? 'decision-correct' : 'decision-error'}>
-        <strong>X={signal}</strong><span>chance {signal === state ? '.8' : '.2'}</span><span>announce {result.rules[selected][signal] ? 'high' : 'low'}</span><span>{result.rules[selected][signal] === state ? 'loss 0' : 'loss 1'}</span>
-      </div>)}</div><p>R = <strong>{number(result.ruleRisks[selected][state])}</strong></p><p>Prior weight: {number(result.prior[state])}</p>
-    </div>)}</div>
-    <p className="decision-result" aria-live="polite">Bayes risk of {names[selected].toLowerCase()}: {number(result.prior[0])} × {number(result.ruleRisks[selected][0])} + {number(result.prior[1])} × {number(result.ruleRisks[selected][1])} = <strong>{number(result.bayesRisks[selected])}</strong>. Best rule{result.actions.length > 1 ? 's' : ''}: {result.actions.map(index => names[index]).join(' or ')}.</p>
-    <p>Posterior high: after X=0, {number(result.signals[0].posterior)}; after X=1, {number(result.signals[1].posterior)}. These conditional probabilities average a different set of cases from a fixed-state error rate.</p>
-  </Investigation>;
-}
-export function ProvisioningLab() {
-  const [quantity, setQuantity] = useState(2);
-  const [under, setUnder] = useState(4);
-  const result = provisioningRisk(quantity, undefined, undefined, under, 1);
-  const samples = Array.from({
-    length: 41
-  }, (_, index) => index / 4);
-  const curve = samples.map(q => [q, provisioningRisk(q, undefined, undefined, under, 1).risk]);
-  return <Investigation title="See the shortage behind the weighted average" prompt="Move the order from 2 to 10. Which scenario gets cheaper, and which scenarios now carry surplus?" reset={() => {
-    setQuantity(2);
-    setUnder(4);
-  }}>
-    <Range label="Order quantity" value={quantity} onChange={setQuantity} min={0} max={10} step={0.25} />
-    <Range label="Underage cost per unit (overage stays 1)" value={under} onChange={setUnder} min={1} max={6} step={0.5} />
-    <div className="decision-demand">{result.terms.map(term => <div key={term.value}><div className="decision-demand-label"><strong>Demand {term.value}</strong><span>mass {number(term.mass)}</span></div>
-      <div className="decision-demand-track"><span style={{
-            width: `${term.value * 10}%`
-          }} /><i style={{
-            left: `${quantity * 10}%`
-          }} /></div>
-      <p>{term.shortage ? `${number(term.shortage)} short × ${under}` : `${number(term.surplus)} surplus × 1`}; weighted cost <strong>{number(term.contribution)}</strong></p>
-    </div>)}</div>
-    <Plot label="Computed asymmetric expected cost across order quantities" xLabel="Order quantity" yLabel="Expected cost" xMax={10} yMax={Math.max(...curve.map(point => point[1]), 1)} series={[{
-      points: curve,
-      color: gold
-    }]} markers={[{
-      point: [quantity, result.risk],
-      color: blue
-    }]} />
-    <p className="decision-result" aria-live="polite">Expected cost {number(result.risk)}. Target quantile level {number(result.quantileLevel)}. Gold demand bars show required quantity; the vertical marker is your order.</p>
-  </Investigation>;
-}
-export function FallbackCapacityLab() {
-  const [p, setP] = useState(0.3);
-  const [fallback, setFallback] = useState(0.6);
-  const [capacity, setCapacity] = useState(2);
-  const abstention = abstentionDecision(p, fallback);
-  const allocation = allocateInspections(undefined, capacity);
-  const names = ['Predict sound', 'Predict faulty', 'Use fallback'];
-  const strips = Array.from({
-    length: 101
-  }, (_, index) => abstentionDecision(index / 100, fallback).actions);
-  return <Investigation title="Add a real fallback, then share limited slots" prompt="The upper example permits three independent actions. The lower one couples six items. Which item loses a slot when capacity falls from 3 to 2?" reset={() => {
-    setP(0.3);
-    setFallback(0.6);
-    setCapacity(2);
-  }}>
-    <h4>A. A separate classification loss: FN 8, FP 2, correct 0</h4>
-    <Range label="Probability faulty in fallback example" value={p} onChange={setP} step={0.005} />
-    <Range label="Fixed fallback loss" value={fallback} onChange={setFallback} min={0} max={2} step={0.1} />
-    <div className="decision-region" aria-label="Optimal action across probability from zero to one">{strips.map((actions, index) => <span key={index} style={{
-        background: actions.length > 1 ? '#eeeeee' : [gold, blue, mint][actions[0]]
-      }} />)}<i style={{
-        left: `${p * 100}%`
-      }} /></div>
-    <p className="decision-legend"><span style={{
-        color: gold
-      }}>Sound</span><span style={{
-        color: blue
-      }}>Faulty</span><span style={{
-        color: mint
-      }}>Fallback</span><span>left p=0 → right p=1</span></p>
-    <p className="lesson-note">This strip samples 101 probabilities at intervals of .01. Narrow ties and boundaries, such as .075, can fall between samples. The selected-point risks below are calculated directly at your chosen probability.</p>
-    <p aria-live="polite">Risks {abstention.risks.map(value => number(value)).join(' / ')}. Best: <strong>{abstention.actions.map(index => names[index]).join(' or ')}</strong>.</p>
-    <h4>B. Original release/quarantine losses: damage 80, handling 10</h4>
-    <Range label="Quarantine slots for all six items" value={capacity} onChange={setCapacity} min={0} max={6} step={1} />
-    <div className="decision-items">{inspectionProbabilities.map((probability, index) => <div key={index} className={allocation.selected.includes(index) ? 'decision-item-selected' : ''}>
-      <strong>Item {index + 1}</strong><span>p={number(probability)}</span><span>saving {number(allocation.benefits[index])}</span><b>{allocation.selected.includes(index) ? 'Quarantine' : 'Release'}</b><span>cost {number(allocation.contributions[index])}</span>
-    </div>)}</div>
-    <p className="decision-result" aria-live="polite">Used {allocation.selected.length} of {capacity} slots. Total expected loss <strong>{number(allocation.risk)}</strong>. Only positive savings use slots; equal savings favor the earlier item.</p>
-  </Investigation>;
-}
-export function InformationValueLab() {
-  const [p, setP] = useState(0.08);
-  const [sensitivity, setSensitivity] = useState(0.8);
-  const [falsePositive, setFalsePositive] = useState(0.1);
-  const [price, setPrice] = useState(2);
-  const [early, setEarly] = useState(false);
-  const result = informationValue(p, sensitivity, falsePositive, price);
-  return <Investigation title="Put the information on the correct side of the decision" prompt="An informative signal arrives after you must act. Can its posterior now change the action for this item?" reset={() => {
-    setP(0.08);
-    setSensitivity(0.8);
-    setFalsePositive(0.1);
-    setPrice(2);
-    setEarly(false);
-  }}>
-    <div className="decision-controls"><Range label="Prior faulty probability" value={p} onChange={setP} step={0.01} /><Range label="Sensitivity P(+ | faulty)" value={sensitivity} onChange={setSensitivity} /><Range label="False-positive P(+ | sound)" value={falsePositive} onChange={setFalsePositive} /><Range label="Test price" value={price} onChange={setPrice} min={0} max={8} step={0.1} /></div>
-    <label className="decision-checkbox"><input type="checkbox" checked={early} onChange={event => setEarly(event.target.checked)} /> Commit the action before the result arrives</label>
-    <div className="decision-tree" aria-label="Signal branches and their contingent decisions">
-      <div className="decision-tree-root">{early ? 'Choose once → test result' : 'Observe test → choose within each branch'}</div>
-      <div className="decision-branches">{result.branches.map((branch, index) => <div key={index} className={branch.mass === 0 ? 'decision-impossible' : ''}>
-        <h4>{index ? 'Positive' : 'Negative'} result</h4><p>Branch mass <strong>{number(branch.mass)}</strong></p><p>Sound joint {number(branch.joint[0])}<br />Faulty joint {number(branch.joint[1])}</p>
-        <p>Posterior faulty: <strong>{branch.posterior === null ? 'undefined: impossible' : number(branch.posterior)}</strong></p>
-        <p>{branch.mass === 0 ? 'No action needed on this null branch.' : early ? `Already committed: ${binaryDecision(p).actions.map(action => ['release', 'quarantine'][action]).join(' or ')}.` : `Choose ${branch.actions.map(action => ['release', 'quarantine'][action]).join(' or ')}.`}</p>
-        <p>Contribution before price: <strong>{number(early ? branch.weightedRisks[binaryDecision(p).actions[0]] : branch.minimum)}</strong></p>
-      </div>)}</div>
+  const names = ['always low', 'always high', 'follow signal', 'invert signal'];
+  const actions = result.rules[rule];
+  const conditional = [[0.8, 0.2], [0.2, 0.8]];
+  const rowMass = [1 - prior, prior];
+  const W = 300, H = 200, x0 = 70, y0 = 50;
+  const rowError = [0, 1].map(theta => [0, 1].reduce((sum, x) => sum + conditional[theta][x] * Number(actions[x] !== theta), 0));
+  const signalContribution = [0, 1].map(x => [0, 1].reduce((sum, theta) => sum + rowMass[theta] * conditional[theta][x] * Number(actions[x] !== theta), 0));
+  let y = y0;
+  return <FlowLab id="dt-lab-joint-grid" label="Joint masses of model state and signal, with the chosen rule's errors">
+    <div className="dt-panels" data-mechanism="DT05">
+      <Panel s={{ width: 470, height: 288 }} label={`Mosaic of joint masses at prior ${fmt(prior)} for rule ${names[rule]}`}>
+        <text x={x0} y="15" className="dt-small">width = P(X | θ), height = π(θ)</text>
+        <text x={x0 + W + 6} y="15" className="dt-small">error area</text>
+        <text x={x0 + W + 6} y="37" className="dt-small">π(θ)R(θ, δ)</text>
+        {[0, 1].map(theta => {
+          const h = rowMass[theta] * H;
+          const top = y;
+          y += h;
+          let x = x0;
+          return <g key={theta}>
+            <text x={x0 - 8} y={top + h / 2 + 4} textAnchor="end">{theta ? 'high' : 'low'}</text>
+            {[0, 1].map(signal => {
+              const w = conditional[theta][signal] * W;
+              const error = actions[signal] !== theta;
+              const left = x;
+              x += w;
+              return <g key={signal}>
+                {error ? <rect className="dt-hatch" x={left} y={top} width={w} height={h} /> : <rect className="dt-cell" x={left} y={top} width={w} height={h} />}
+                <rect className="dt-outline" x={left} y={top} width={w} height={h} />
+                {error && <rect className="dt-selected" x={left + 1.5} y={top + 1.5} width={Math.max(w - 3, 0)} height={Math.max(h - 3, 0)} />}
+                {h > 18 && <text x={left + w / 2} y={top + h / 2 + 4} textAnchor="middle" className="dt-small">{w > 96 ? `X=${signal} · ` : ''}{fmt(rowMass[theta] * conditional[theta][signal])}</text>}
+              </g>;
+            })}
+            <text x={x0 + W + 6} y={top + h / 2 + 4} className="dt-small">{fmt(rowMass[theta] * rowError[theta])}</text>
+          </g>;
+        })}
+        <text x={x0 + W + 6} y={y0 + H + 16} className="dt-small">sum {fmt(result.bayesRisks[rule])}</text>
+      </Panel>
     </div>
-    <p className="decision-result" aria-live="polite">No-test risk {number(result.baseline)}. With the chosen timing and price: <strong>{number((early ? result.baseline : result.afterSignal) + price)}</strong>. Gross information value {number(early ? 0 : result.value)}; perfect-state value {number(result.perfectValue)}.</p>
-    <p className="lesson-note">Each branch contribution already includes its probability. Average chance branches; minimize only when a decision may actually use that information. Signal precision and costs are synthetic inputs.</p>
-  </Investigation>;
+    <FlowControls>
+      <FlowChoice label="Rule" options={names.map((name, i) => [i, name])} value={rule} onChange={setRule} />
+      <FlowSlider name="Prior P(high)" value={prior} onChange={setPrior} min={0.05} max={0.95} step={0.05} format={v => fmt(v)} />
+      <Reset onClick={() => { setRule(2); setPrior(0.3); }} />
+    </FlowControls>
+    <FlowReadout>Error width in each row is the fixed-state risk: R(low, δ) = <strong>{fmt(rowError[0])}</strong>, R(high, δ) = <strong>{fmt(rowError[1])}</strong>. The prior changes the row heights, so the error areas π(θ)R(θ, δ) are {fmt(rowMass[0] * rowError[0])} and {fmt(rowMass[1] * rowError[1])}, and their total is the Bayes risk <strong>{fmt(result.bayesRisks[rule])}</strong>. Grouped by signal instead, the same areas give {fmt(signalContribution[0])} for X = 0 and {fmt(signalContribution[1])} for X = 1.</FlowReadout>
+  </FlowLab>;
 }
+
+// L3 (DT07): cumulative demand, the target quantile and the expected-cost curve.
+export function ProvisioningLab() {
+  const [under, setUnder] = useState(4);
+  const values = [0, 2, 10], weights = [0.2, 0.5, 0.3];
+  const tau = under / (under + 1);
+  const candidates = [0, 2, 10];
+  const costs = candidates.map(q => provisioningRisk(q, values, weights, under, 1).risk);
+  const best = Math.min(...costs);
+  const minimizers = candidates.filter((_, i) => Math.abs(costs[i] - best) < 1e-9);
+  const curve = Array.from({ length: 121 }, (_, i) => [i / 10, provisioningRisk(i / 10, values, weights, under, 1).risk]);
+  const yMax = Math.max(...curve.map(point => point[1]));
+  const cdf = scales({ width: 260, height: 200, left: 40, right: 12, x: [0, 12], y: [0, 1] });
+  const cost = scales({ width: 260, height: 200, left: 40, right: 12, x: [0, 12], y: [0, Math.ceil(yMax / 5) * 5] });
+  const steps = [[0, 0.2], [2, 0.2], [2, 0.7], [10, 0.7], [10, 1], [12, 1]];
+  const range = minimizers.length > 1 ? `every order from ${minimizers[0]} to ${minimizers[minimizers.length - 1]}` : `order ${minimizers[0]}`;
+  return <FlowLab id="dt-lab-provisioning" label="Choosing an order quantity when shortage and surplus cost differently">
+    <div className="dt-panels" data-mechanism="DT07">
+      <Panel s={cdf} label={`Cumulative demand probability with the target level ${fmt(tau)}`}>
+        <Axes s={cdf} xTicks={[0, 2, 10]} yTicks={[0, 0.2, 0.7, 1]} xLabel="order quantity q" yLabel="P(S ≤ q)" />
+        <path className="dt-line dt-ref" d={path(cdf, steps)} />
+        <line className="dt-line dt-cmp" x1={cdf.sx(0)} x2={cdf.sx(12)} y1={cdf.sy(tau)} y2={cdf.sy(tau)} />
+        <text x={cdf.sx(6)} y={cdf.sy(tau) - 6} textAnchor="middle" className="dt-small">τ = {fmt(tau)}</text>
+      </Panel>
+      <Panel s={cost} label="Expected cost of each order quantity">
+        <Axes s={cost} xTicks={[0, 2, 10]} yTicks={[0, Math.ceil(yMax / 5) * 5]} xLabel="order quantity q" yLabel="expected cost" />
+        <path className="dt-line dt-ref" d={path(cost, curve)} />
+        {minimizers.map(q => <circle key={q} className="dt-fill-amber" cx={cost.sx(q)} cy={cost.sy(best)} r="5" />)}
+      </Panel>
+    </div>
+    <FlowControls>
+      <FlowSlider name="Shortage cost per unit" value={under} onChange={setUnder} min={0.5} max={9} step={0.5} format={v => fmt(v)} />
+      <Reset onClick={() => setUnder(4)} />
+    </FlowControls>
+    <FlowReadout>Target level τ = c<sub>u</sub>/(c<sub>u</sub> + c<sub>o</sub>) = <strong>{fmt(tau)}</strong>. Expected costs at orders 0, 2 and 10 are {costs.map(c => fmt(c)).join(', ')}; the minimum <strong>{fmt(best)}</strong> is reached by {range}.</FlowReadout>
+  </FlowLab>;
+}
+
+// L4 (DT08): two prediction lines and a flat fallback.
+export function FallbackLab() {
+  const [fallback, setFallback] = useState(0.6);
+  const s = scales({ width: 380, height: 230, x: [0, 1], y: [0, 2] });
+  const sound = fallback / 8, faulty = 1 - fallback / 2;
+  const middle = sound < faulty;
+  const at = p => abstentionDecision(p, fallback);
+  const envelope = Array.from({ length: 201 }, (_, i) => [i / 200, Math.min(...at(i / 200).risks)]);
+  const boundary = fallback === 0 ? 'use the fallback everywhere; it ties with predict sound at p = 0 and with predict faulty at p = 1' : middle ? `predict sound below ${fmt(sound)}, use the fallback between ${fmt(sound)} and ${fmt(faulty)}, predict faulty above ${fmt(faulty)}` : `never use the fallback; predict sound below .2 and faulty above it`;
+  return <FlowLab id="dt-lab-fallback" label="When an abstain-and-review action beats both predictions">
+    <div className="dt-panels" data-mechanism="DT08">
+      <Panel s={s} label={`Risk lines 8p, 2(1 − p) and fallback ${fmt(fallback)}`}>
+        <Axes s={s} xTicks={[0, 0.5, 1]} yTicks={[0, 1, 2]} xLabel="fault probability p" yLabel="expected loss" />
+        <path className="dt-envelope" d={path(s, envelope)} />
+        <line className="dt-line dt-release" x1={s.sx(0)} y1={s.sy(0)} x2={s.sx(0.25)} y2={s.sy(2)} />
+        <line className="dt-line dt-quarantine" x1={s.sx(0)} y1={s.sy(2)} x2={s.sx(1)} y2={s.sy(0)} />
+        <line className="dt-line dt-fallback" x1={s.sx(0)} x2={s.sx(1)} y1={s.sy(Math.min(fallback, 2))} y2={s.sy(Math.min(fallback, 2))} />
+        <text x={s.sx(0.28)} y={s.sy(1.62)} className="dt-small">predict sound: 8p</text>
+        <text x={s.width - s.right} y={s.sy(1.32)} textAnchor="end" className="dt-small">predict faulty: 2(1 − p)</text>
+        <Marker kind="fallback" x={s.sx(0.93)} y={s.sy(Math.min(fallback, 2))} r={5} />
+      </Panel>
+    </div>
+    <FlowControls>
+      <FlowSlider name="Fallback expected loss" value={fallback} onChange={setFallback} min={0} max={2} step={0.05} format={v => fmt(v)} />
+      <Reset onClick={() => setFallback(0.6)} />
+    </FlowControls>
+    <FlowReadout>With fallback loss <strong>{fmt(fallback)}</strong>: {boundary}. At each boundary the two neighbouring actions tie.</FlowReadout>
+  </FlowLab>;
+}
+
+// L6 (DT13): fold a test tree back to the value of observing it.
+export function TestTreeLab() {
+  const [prior, setPrior] = useState(0.08);
+  const [timing, setTiming] = useState('before');
+  const result = informationValue(prior, 0.8, 0.1, 2);
+  const committed = timing === 'after';
+  const after = committed ? result.baseline : result.afterSignal;
+  const branches = [result.branches[1], result.branches[0]];
+  const s = { width: 440, height: 220 };
+  return <FlowLab id="dt-lab-test-tree" label="Value of a test that can change the action">
+    <div className="dt-panels" data-mechanism="DT13">
+      <Panel s={s} size="wide" label={`Test tree at prior ${fmt(prior)}`}>
+        <circle className="dt-node" cx="40" cy="110" r="14" />
+        <text x="40" y="146" textAnchor="middle" className="dt-small">test</text>
+        {branches.map((branch, i) => {
+          const y = i ? 168 : 52;
+          const action = committed ? binaryDecision(prior).actions[0] : branch.actions[0];
+          return <g key={i}>
+            <line className="dt-edge" x1="54" y1="110" x2="150" y2={y} />
+            <text x="100" y={y + (i ? 18 : -8)} textAnchor="middle" className="dt-small">{i ? 'negative' : 'positive'} · {fmt(branch.mass)}</text>
+            <text x="160" y={y - 14} className="dt-small">faulty {fmt(branch.joint[1], 4)}, sound {fmt(branch.joint[0], 4)}</text>
+            <text x="160" y={y + 4}>posterior {branch.posterior === null ? '—' : fmt(branch.posterior)}</text>
+            {action !== undefined && <Marker kind={actionName[action]} x={330} y={y} r={6} selected />}
+            <text x="344" y={y + 4}>{action === undefined ? 'no cases' : actionName[action]}</text>
+            <text x="160" y={y + 22} className="dt-small">contributes {fmt(committed ? (action === 0 ? 80 * branch.joint[1] : 10 * branch.mass) : branch.weightedRisks[branch.actions[0]] ?? 0)}</text>
+          </g>;
+        })}
+      </Panel>
+    </div>
+    <FlowControls>
+      <FlowSlider name="Prior fault probability" value={prior} onChange={setPrior} min={0.01} max={0.6} step={0.01} format={v => fmt(v)} />
+      <FlowChoice label="Action is fixed" options={[['before', 'after the result'], ['after', 'before the result']]} value={timing} onChange={setTiming} />
+      <Reset onClick={() => { setPrior(0.08); setTiming('before'); }} />
+    </FlowControls>
+    <FlowReadout>No test: <strong>{fmt(result.baseline)}</strong>. {committed ? 'The action is fixed before the result arrives, so it cannot depend on it: ' : 'Choosing after the result: '}<strong>{fmt(after)}</strong>, a value of <strong>{fmt(result.baseline - after)}</strong> before the price 2, so the test {result.baseline - after > 2 ? 'is worth buying' : 'is not worth buying'} (total {fmt(after + 2)}).</FlowReadout>
+  </FlowLab>;
+}
+
+// L7 (DT18): mix rules A and B and watch the worst-state risk.
 export function MinimaxMixLab() {
   const [weight, setWeight] = useState(0.4);
   const result = mixedStateRisk(weight);
-  return <Investigation title="Balance the two state risks" prompt="Rule C has risk 2.5 in either state. Where does the A–B segment first fit inside a smaller square?" reset={() => setWeight(0.4)}>
-    <Range label="Probability of choosing rule A" value={weight} onChange={setWeight} />
-    <Plot label="Risk plane: rule A at (0,6), B at (4,0), C at (2.5,2.5), current mixture on segment" xLabel="Risk if state 0" yLabel="Risk if state 1" xMax={6} yMax={6} series={[{
-      points: [[0, 6], [4, 0]],
-      color: gold
-    }, {
-      points: [[0, result.worst], [result.worst, result.worst], [result.worst, 0]],
-      color: mint,
-      dashed: true
-    }]} markers={[{
-      point: [0, 6],
-      color: gold
-    }, {
-      point: [4, 0],
-      color: gold
-    }, {
-      point: [2.5, 2.5],
-      color: blue
-    }, {
-      point: result.risk,
-      color: mint
-    }]}>
-      <text x="50" y="37">A</text><text x="208" y="205">B</text><text x="150" y="131">C</text>
-    </Plot>
-    <p className="decision-legend"><span style={{
-        color: gold
-      }}>A–B mixtures</span><span style={{
-        color: blue
-      }}>Rule C</span><span style={{
-        color: mint
-      }}>Current mixture / worst-risk square</span></p>
-    <p className="decision-result" aria-live="polite">State risks ({number(result.risk[0])}, {number(result.risk[1])}); worst <strong>{number(result.worst)}</strong>. At weight .4 the worst risk is 2.4.</p>
-    <p>The state weights (.6, .4) give A and B average risk 2.4 and C risk 2.5. Any mixture has an average of at least 2.4, and its worst risk is at least its average. This certifies the global finite minimax value, independently of the drawing.</p>
-  </Investigation>;
+  const s = scales({ width: 300, height: 270, left: 40, right: 18, top: 22, bottom: 44, x: [0, 6.5], y: [0, 6.5] });
+  const rules = [['A', 0, 6, 'release'], ['B', 4, 0, 'quarantine'], ['C', 2.5, 2.5, 'fallback']];
+  return <FlowLab id="dt-lab-minimax" label="Randomizing between two rules to lower the worst-state risk">
+    <div className="dt-panels" data-mechanism="DT18">
+      <Panel s={s} label={`Risk plane; mixture with weight ${fmt(weight)} on A`}>
+        <Axes s={s} xTicks={[0, 2, 4, 6]} yTicks={[0, 2, 4, 6]} xLabel="risk in state 0" />
+        <text className="dt-axis-name" x={s.left + 64} y={s.top - 6}>risk in state 1</text>
+        <line className="dt-guide" x1={s.sx(0)} y1={s.sy(0)} x2={s.sx(6.5)} y2={s.sy(6.5)} />
+        <line className="dt-line dt-cmp" x1={s.sx(0)} y1={s.sy(6)} x2={s.sx(4)} y2={s.sy(0)} />
+        {rules.map(([name, x, y]) => <g key={name}>
+          <text x={s.sx(x) + 8} y={s.sy(y) - 6} className="dt-strong">{name}</text>
+          {name === 'A' ? <circle className="dt-outline" cx={s.sx(x)} cy={s.sy(y)} r="5" />
+            : name === 'B' ? <rect className="dt-outline" x={s.sx(x) - 5} y={s.sy(y) - 5} width="10" height="10" />
+              : <path className="dt-outline" d={`M${s.sx(x)},${s.sy(y) - 6.5} L${s.sx(x) + 6.5},${s.sy(y)} L${s.sx(x)},${s.sy(y) + 6.5} L${s.sx(x) - 6.5},${s.sy(y)} Z`} />}
+        </g>)}
+        <circle className="dt-fill-amber" cx={s.sx(result.risk[0])} cy={s.sy(result.risk[1])} r="6" />
+      </Panel>
+    </div>
+    <FlowControls>
+      <FlowSlider name="Weight λ on rule A" value={weight} onChange={setWeight} min={0} max={1} step={0.02} format={v => fmt(v)} />
+      <Reset onClick={() => setWeight(0.4)} />
+    </FlowControls>
+    <FlowReadout>The mixture's risks are <strong>{fmt(result.risk[0])}</strong> and <strong>{fmt(result.risk[1])}</strong>, worst <strong>{fmt(result.worst)}</strong>, against 2.5 for the best single rule C. The dashed segment from A to B lies on the line .6 × (risk in state 0) + .4 × (risk in state 1) = 2.4, and C lies above it at 2.5.</FlowReadout>
+  </FlowLab>;
 }
-export function UtilityTailLab() {
-  const [sure, setSure] = useState(95);
+
+// L8 (DT19): a concave utility and the certainty equivalent of a symmetric lottery.
+export function UtilityLab() {
+  const [spread, setSpread] = useState(50);
+  const result = utilityLottery(100 - spread, 100 + spread, 0.5, 95);
+  const s = scales({ width: 380, height: 240, x: [0, 210], y: [0, 15] });
+  const curve = Array.from({ length: 106 }, (_, i) => [2 * i, Math.sqrt(2 * i)]);
+  const low = 100 - spread, high = 100 + spread;
+  return <FlowLab id="dt-lab-utility" label="Expected utility of a lottery against the utility of its mean">
+    <div className="dt-panels" data-mechanism="DT19">
+      <Panel s={s} label={`Square-root utility; lottery ${low} or ${high}`}>
+        <Axes s={s} xTicks={[0, 50, 100, 150, 200]} yTicks={[0, 5, 10, 15]} xLabel="final outcome w" yLabel="utility √w" />
+        <path className="dt-line dt-ref" d={path(s, curve)} />
+        <line className="dt-line dt-cmp" x1={s.sx(low)} y1={s.sy(Math.sqrt(low))} x2={s.sx(high)} y2={s.sy(Math.sqrt(high))} />
+        <circle className="dt-fill-cmp" cx={s.sx(100)} cy={s.sy(result.expectedUtility)} r="5" />
+        <circle className="dt-fill-amber" cx={s.sx(result.certaintyEquivalent)} cy={s.sy(result.expectedUtility)} r="5" />
+        <line className="dt-guide" x1={s.sx(result.certaintyEquivalent)} x2={s.sx(100)} y1={s.sy(result.expectedUtility)} y2={s.sy(result.expectedUtility)} />
+      </Panel>
+    </div>
+    <FlowControls>
+      <FlowSlider name="Spread around 100" value={spread} onChange={setSpread} min={0} max={100} step={5} format={v => fmt(v)} />
+      <Reset onClick={() => setSpread(50)} />
+    </FlowControls>
+    <FlowReadout>The lottery pays {fmt(low)} or {fmt(high)} with equal chance: mean <strong>{fmt(result.mean)}</strong>, expected utility <strong>{fmt(result.expectedUtility)}</strong>, certainty equivalent <strong>{fmt(result.certaintyEquivalent)}</strong>. A sure 95 is {result.sureUtility > result.expectedUtility ? 'preferred to' : result.sureUtility === result.expectedUtility ? 'tied with' : 'less attractive than'} the lottery under this utility.</FlowReadout>
+  </FlowLab>;
+}
+
+// L9 (DT21): fill exactly the worst 1 − α of probability mass.
+export function TailFillLab() {
   const [alpha, setAlpha] = useState(0.9);
-  const utility = utilityLottery(50, 150, 0.5, sure);
-  const tail = finiteTailRisk(undefined, undefined, alpha);
-  const curve = Array.from({
-    length: 81
-  }, (_, index) => {
-    const value = index * 2;
-    return [value, Math.sqrt(value)];
-  });
-  return <Investigation title="Change the consequence criterion explicitly" prompt="The lottery's mean is 100. Is a certain 95 preferred under square-root utility? Then fill exactly the worst tenth of the separate loss distribution." reset={() => {
-    setSure(95);
-    setAlpha(0.9);
-  }}>
-    <h4>A. Declared utility u(w)=√w of nonnegative final outcomes</h4>
-    <Range label="Sure final outcome" value={sure} onChange={setSure} min={50} max={150} step={1} />
-    <Plot label="Square-root utility curve and lottery chord; sure outcome lies on the curve" xLabel="Final outcome w" yLabel="Utility √w" xMax={160} yMax={13} series={[{
-      points: curve,
-      color: gold
-    }, {
-      points: [[50, Math.sqrt(50)], [150, Math.sqrt(150)]],
-      color: blue
-    }]} markers={[{
-      point: [100, utility.expectedUtility],
-      color: blue
-    }, {
-      point: [sure, utility.sureUtility],
-      color: mint
-    }]} />
-    <p aria-live="polite">Lottery: mean {number(utility.mean)}, expected utility {number(utility.expectedUtility)}, certainty equivalent {number(utility.certaintyEquivalent)}. Sure {sure}: utility {number(utility.sureUtility)}. Prefer {utility.sureUtility > utility.expectedUtility ? 'the sure outcome' : utility.sureUtility < utility.expectedUtility ? 'the lottery' : 'either (tie)'}.</p>
-    <p className="decision-legend"><span style={{
-        color: gold
-      }}>Utility curve</span><span style={{
-        color: blue
-      }}>Lottery chord / mean utility</span><span style={{
-        color: mint
-      }}>Sure outcome</span></p>
-    <h4>B. A different question: the upper tail of loss</h4>
-    <Range label="Tail level alpha" value={alpha} onChange={setAlpha} min={0.5} max={0.99} step={0.01} />
-    <div className="decision-tail" aria-label={`Loss atoms with exactly ${number(1 - alpha)} mass in the upper tail`}>{tail.atoms.map(atom => {
-        const used = tail.tail.find(entry => entry.index === atom.index).usedMass;
-        return <div key={atom.index} style={{
-          flexGrow: atom.mass
-        }} aria-label={`Loss ${atom.value}, mass ${atom.mass}, selected mass ${used}`}><span className="decision-tail-fill" style={{
-            width: `${100 * used / atom.mass}%`
-          }} /></div>;
-      })}</div>
-    <p className="lesson-note">Left to right: loss 0 (mass .8), loss 10 (mass .15), loss 100 (mass .05). Widths are probability masses. Hatching selects the worst tail, including a partial atom when needed; the ledger below supplies exact readouts.</p>
-    <div className="decision-tail-ledger">{tail.tail.map(atom => <p key={atom.index}>Loss {atom.value}: use {number(atom.usedMass, 5)} of mass {number(atom.mass)} → tail weight {number(atom.usedMass / tail.tailMass, 5)}</p>)}</div>
-    <p className="decision-result" aria-live="polite">VaR {number(tail.valueAtRisk)}; CVaR <strong>{number(tail.cvar)}</strong>; mean {number(tail.mean)}. The selected mass totals {number(tail.tailMass)}.</p>
-  </Investigation>;
+  const result = finiteTailRisk([0, 10, 100], [0.8, 0.15, 0.05], alpha);
+  const s = { width: 440, height: 176 };
+  const total = 380, x0 = 30;
+  const atoms = [...result.atoms].reverse();
+  let x = x0;
+  const rankOf = index => atoms.findIndex(a => a.index === index);
+  return <FlowLab id="dt-lab-tail" label="Upper-tail average loss with probability atoms">
+    <div className="dt-panels" data-mechanism="DT21">
+      <Panel s={s} size="wide" label={`Loss masses sorted from worst; tail mass ${fmt(1 - alpha)}`}>
+        {atoms.map(atom => {
+          const used = result.tail.find(t => t.index === atom.index)?.usedMass ?? 0;
+          const w = atom.mass * total, wu = used * total;
+          const left = x;
+          const rank = rankOf(atom.index);
+          x += w;
+          return <g key={atom.index}>
+            <rect className="dt-cell" x={left} y="30" width={w} height="40" />
+            {wu > 0 && <rect className="dt-fill-amber" opacity="0.55" x={left} y="30" width={wu} height="40" />}
+            <rect className="dt-outline" x={left} y="30" width={w} height="40" />
+            <line className="dt-guide" x1={left + w / 2} x2={left + w / 2} y1="70" y2={84 + rank * 36} />
+            <text x={left + w / 2} y={96 + rank * 36} textAnchor={rank === 2 ? 'middle' : 'start'} dx={rank === 2 ? 0 : -4} className="dt-small">loss {atom.value}, mass {fmt(atom.mass)}</text>
+          </g>;
+        })}
+        <text x={x0} y="20" className="dt-small">worst losses first; amber = the tail mass {fmt(1 - alpha)}</text>
+      </Panel>
+    </div>
+    <FlowControls>
+      <FlowSlider name="Level α" value={alpha} onChange={setAlpha} min={0.5} max={0.98} step={0.01} format={v => fmt(v)} />
+      <Reset onClick={() => setAlpha(0.9)} />
+    </FlowControls>
+    <FlowReadout>VaR<sub>α</sub> = <strong>{fmt(result.valueAtRisk)}</strong>; the tail takes {result.tail.filter(t => t.usedMass > 0).map(t => `${fmt(t.usedMass)} at ${t.value}`).join(' and ')}, so CVaR<sub>α</sub> = <strong>{fmt(result.cvar)}</strong> (mean loss {fmt(result.mean)}).</FlowReadout>
+  </FlowLab>;
 }
-export function ContingentInspectionLab() {
-  const [index, setIndex] = useState(3);
-  const [price, setPrice] = useState(1);
-  const [capacity, setCapacity] = useState(2);
-  const result = contingentInspection(index, price, capacity);
-  const candidates = inspectionProbabilities.map((_, testIndex) => contingentInspection(testIndex, price, capacity));
-  const best = Math.min(result.baseline.risk, ...candidates.map(candidate => candidate.total));
-  return <Investigation title="Test first; reallocate after the result" prompt="The most uncertain item and the highest-risk item need not have the most valuable test. Which result could change the two-slot allocation?" reset={() => {
-    setIndex(3);
-    setPrice(1);
-    setCapacity(2);
-  }}>
-    <label className="decision-select">Item receiving a perfect test <select value={index} onChange={event => setIndex(Number(event.target.value))}>{inspectionProbabilities.map((p, item) => <option key={item} value={item}>Item {item + 1}, prior {p}</option>)}</select></label>
-    <Range label="Price of the one test" value={price} onChange={setPrice} min={0} max={15} step={0.1} />
-    <Range label="Available quarantine slots" value={capacity} onChange={setCapacity} min={0} max={6} step={1} />
-    <div className="decision-branches">{result.branches.map(branch => <div key={branch.state}><h4>Item {index + 1} is {branch.state ? 'faulty' : 'sound'}</h4>
-      <p>Probability {number(branch.mass)}</p><div className="decision-mini-items">{inspectionProbabilities.map((_, item) => <span key={item} className={branch.selected.includes(item) ? 'decision-item-selected' : ''}>{item + 1}<small>{branch.selected.includes(item) ? 'hold' : 'release'}</small></span>)}</div>
-      <p>Conditional expected loss <strong>{number(branch.risk)}</strong></p><p>Weighted contribution {number(branch.mass * branch.risk)}</p>
-    </div>)}</div>
-    <p className="decision-result" aria-live="polite">Selected test: {number(result.afterSignal)} expected operational loss + {number(price)} price = <strong>{number(result.total)}</strong>. No test: {number(result.baseline.risk)}.</p>
-    <div className="decision-candidate-costs" aria-label="All possible test costs">{candidates.map((candidate, item) => <p key={item}>Test {item + 1}: <strong>{number(candidate.total)}</strong>{candidate.total === best ? ' · optimal' : ''}</p>)}<p>No test: <strong>{number(result.baseline.risk)}</strong>{result.baseline.risk === best ? ' · optimal' : ''}</p></div>
-    <p className="lesson-note">Only this capstone assumes independent faults, so learning one item's state leaves the others' probabilities unchanged. A test consumes money but no quarantine slot. Actions are recomputed within each branch.</p>
-  </Investigation>;
+
+// L10 (DT22): which item to test before allocating two quarantine slots.
+export function CapstoneLab() {
+  const [item, setItem] = useState(3);
+  const result = contingentInspection(item, 1, 2);
+  const s = { width: 440, height: 190 };
+  return <FlowLab id="dt-lab-capstone" label="Test one item, then allocate two quarantine slots">
+    <div className="dt-panels" data-mechanism="DT22">
+      <Panel s={s} size="wide" label={`Branches after testing item ${item + 1}`}>
+        {result.branches.map((branch, row) => <g key={branch.state}>
+          <text x="6" y={44 + row * 84} className="dt-small">item {item + 1} {branch.state ? 'faulty' : 'sound'}</text>
+          <text x="6" y={60 + row * 84} className="dt-small">probability {fmt(branch.mass)}</text>
+          {inspectionProbabilities.map((p, i) => {
+            const prob = i === item ? branch.state : p;
+            const chosen = branch.selected.includes(i);
+            return <g key={i}>
+              <Marker kind={chosen ? 'quarantine' : 'release'} x={150 + i * 40} y={44 + row * 84} r={7} selected={chosen} />
+              <text x={150 + i * 40} y={70 + row * 84} textAnchor="middle" className="dt-small">{fmt(prob)}</text>
+            </g>;
+          })}
+          <text x="436" y={48 + row * 84} textAnchor="end" className="dt-small">loss {fmt(branch.risk)}</text>
+        </g>)}
+      </Panel>
+    </div>
+    <FlowControls>
+      <FlowChoice label="Item to test" options={inspectionProbabilities.map((p, i) => [i, `${i + 1}`])} value={item} onChange={setItem} />
+      <Reset onClick={() => setItem(3)} />
+    </FlowControls>
+    <FlowReadout>Testing item {item + 1} (prior {fmt(inspectionProbabilities[item])}): expected operational loss <strong>{fmt(result.afterSignal)}</strong>, plus price 1 gives <strong>{fmt(result.total)}</strong>, against <strong>{fmt(result.baseline.risk)}</strong> with no test. Squares mark the two quarantined items in each branch.</FlowReadout>
+  </FlowLab>;
 }

@@ -1,0 +1,5 @@
+4 steps: EM=1.190663, Milstein=1.092875, exact=1.078167
+16 steps: EM=1.087403, Milstein=1.086825, exact=1.078167
+64 steps: EM=0.969409, Milstein=1.085464, exact=1.078167
+Every exact endpoint uses the same summed Brownian increments.
+negative EM step: -0.6000000000000001

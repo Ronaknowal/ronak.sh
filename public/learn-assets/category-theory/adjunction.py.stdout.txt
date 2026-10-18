@@ -1,0 +1,6 @@
+f(S) ⊆ U  ⇔  S ⊆ f⁻¹(U) on all 256 pairs: True
+unit, S = {b}:  f⁻¹(f(S)) = ['b', 'c']
+counit, U = {1, 3}:  f(f⁻¹(U)) = [1]
+triangle identities: f(f⁻¹(f(S))) = f(S) for all S: True  f⁻¹(f(f⁻¹(U))) = f⁻¹(U) for all U: True
+image of {b} ∩ {c}: []  but f({b}) ∩ f({c}) = [1]
+preimage ⊣ ∀_f on all pairs: True  ∀_f({a, b}) = [0, 3]

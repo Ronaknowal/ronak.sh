@@ -49,6 +49,12 @@ node_modules/
 !/docs/teaching/math-foundations-reading-flow/f-divergences-integral-probability-metrics/
 !/docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/
 !/docs/teaching/math-foundations-reading-flow/it-calculus-stochastic-differential-equations/
+!/docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/
+!/docs/teaching/math-foundations-reading-flow/topology-topological-data-analysis-tda/
+!/docs/teaching/math-foundations-reading-flow/category-theory-emerging-use-in-ml/
+!/docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/
+!/docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/
+!/docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/
 /docs/teaching/deep-learning-beginner/*
 !/docs/teaching/deep-learning-beginner/*.md
 !/docs/teaching/deep-learning-beginner/scope.json

@@ -1,6 +1,6 @@
 {
   "purpose": "Lessons that no longer need the full deep-dive research pass. Before revising a lesson, look up its stable ID here. If it is absent, the revision must start with the full deep-dive research (skills/lesson-authoring/references/teaching.md, 'Go deep on every topic') and record a coverage map; when the revision is complete, add the lesson here. If it is present, research only what the revision changes, new claims and time-sensitive material.",
-  "updatedOn": "2026-10-09",
+  "updatedOn": "2026-10-18",
   "topics": {
     "perceptrons-neurons-activation-functions": {
       "basis": "user decision",
@@ -626,6 +626,66 @@
       "basis": "Completed source-bound deep research and whole reading-flow revision",
       "record": "docs/teaching/math-foundations-reading-flow/constrained-multi-objective-optimization/design-proposal-r1.md",
       "completion": "docs/teaching/math-foundations-reading-flow/constrained-multi-objective-optimization/runtime-root-final-acceptance-r3.json"
+    },
+    "entropy-cross-entropy-kl-divergence": {
+      "basis": "Full deep-dive research pass with coverage map and whole reading-flow revision 4; independent review closed (19 findings + N1, N2); normal production reader passed 2026-10-17.",
+      "record": "docs/teaching/math-foundations-reading-flow/entropy-cross-entropy-kl-divergence/reading-flow-revision.md",
+      "independentReview": "docs/teaching/math-foundations-reading-flow/entropy-cross-entropy-kl-divergence/independent-review-r4.md"
+    },
+    "f-divergences-integral-probability-metrics": {
+      "basis": "Full deep-dive research pass with coverage map and whole reading-flow revision 5; independent review closed (R1, L1-L3, minors, N1, N2); CI sequence and normal production Reader (56 figures, three layouts) passed 2026-10-17.",
+      "record": "docs/teaching/math-foundations-reading-flow/f-divergences-integral-probability-metrics/reading-flow-revision.md",
+      "independentReview": "docs/teaching/math-foundations-reading-flow/f-divergences-integral-probability-metrics/independent-review-r5.md"
+    },
+    "dynamical-systems-theory-chaos": {
+      "basis": "Full deep-dive research pass with coverage map; prepared content independently reviewed and implemented as the canonical reading-flow lesson (revision 3); independent review closed (5 material, 13 minor, 2 closure items); CI sequence and normal production Reader (56 figures, three layouts) passed 2026-10-17.",
+      "record": "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/reading-flow-revision.md",
+      "independentReview": "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/independent-review-r2.md"
+    },
+    "mutual-information-information-bottleneck": {
+      "basis": "Full deep-dive research pass with coverage map and whole reading-flow revision 5; independent review closed after two correction rounds (3 material, 14 minor, N1-N3); CI sequence and normal production Reader (53 figures, three layouts) passed 2026-10-17.",
+      "record": "docs/teaching/math-foundations-reading-flow/mutual-information-information-bottleneck/reading-flow-revision.md",
+      "independentReview": "docs/teaching/math-foundations-reading-flow/mutual-information-information-bottleneck/independent-review-r5.md"
+    },
+    "functional-analysis-rkhs": {
+      "basis": "Full deep-dive research pass; independently reviewed design (r1 + r2) and whole reading-flow revision 4; runtime independent review closed (12 findings + 2 closure notes); CI sequence and normal production Reader (11 figures, 8 labs, three layouts) passed 2026-10-17.",
+      "record": "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/reading-flow-revision.md",
+      "independentReview": "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/independent-review-r4.md"
+    },
+    "it-calculus-stochastic-differential-equations": {
+      "basis": "Full deep-dive research pass; independently reviewed design (r2-r4, two design reviews closed), complete content and reading-flow implementation (revision 4); runtime independent review closed (8 material + minors, N1-N3); CI sequence and normal production Reader (61 figures, three layouts) passed 2026-10-18.",
+      "record": "docs/teaching/math-foundations-reading-flow/it-calculus-stochastic-differential-equations/reading-flow-revision.md",
+      "independentReview": "docs/teaching/math-foundations-reading-flow/it-calculus-stochastic-differential-equations/independent-review-r4.md"
+    },
+    "rate-distortion-theory": {
+      "basis": "Full deep-dive research pass; accepted content corrected and implemented as the canonical reading-flow lesson (revision 4); independent review closed (C1, L1, minors, N1); CI sequence and normal production Reader (49 figures, three layouts) passed 2026-10-18.",
+      "record": "docs/teaching/math-foundations-reading-flow/rate-distortion-theory/reading-flow-revision.md",
+      "independentReview": "docs/teaching/math-foundations-reading-flow/rate-distortion-theory/independent-review-r4.md"
+    },
+    "topology-topological-data-analysis-tda": {
+      "basis": "Full deep-dive research pass; independently reviewed design (r1 + r2) and whole reading-flow revision 5; runtime independent review closed (3 material, 11 minor); CI sequence and normal production Reader (25 figures, 8 labs, three layouts) passed 2026-10-18.",
+      "record": "docs/teaching/math-foundations-reading-flow/topology-topological-data-analysis-tda/reading-flow-revision.md",
+      "independentReview": "docs/teaching/math-foundations-reading-flow/topology-topological-data-analysis-tda/independent-review-r5.md"
+    },
+    "category-theory-emerging-use-in-ml": {
+      "basis": "Full deep-dive research pass; independently reviewed design (r1 + r2) and whole reading-flow revision 2; runtime independent review closed (3 material, 13 minor incl. m14 phone labels); CI sequence and normal production Reader (21 figures, 7 labs, three layouts) passed 2026-10-18.",
+      "record": "docs/teaching/math-foundations-reading-flow/category-theory-emerging-use-in-ml/reading-flow-revision.md",
+      "independentReview": "docs/teaching/math-foundations-reading-flow/category-theory-emerging-use-in-ml/independent-review-r2.md"
+    },
+    "differential-geometry-riemannian-manifolds": {
+      "basis": "Full deep-dive research pass; independently reviewed design (r1 + r2) and whole reading-flow revision 3; runtime independent review closed (5 material, 11 minor); lab-range sweep clean; CI sequence and normal production Reader (29 figures, 8 labs, three layouts) passed 2026-10-18.",
+      "record": "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/reading-flow-revision.md",
+      "independentReview": "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/independent-review-r3.md"
+    },
+    "decision-theory-risk-cost-sensitive-decisions": {
+      "basis": "Full deep-dive research pass; independently reviewed design (r1 + r2) and whole reading-flow revision 3; runtime independent review closed (1 material, 9 minor); lab-reachability and leak checks clean; CI sequence and normal production Reader (24 figures, 9 labs, three layouts) passed 2026-10-18.",
+      "record": "docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/reading-flow-revision.md",
+      "independentReview": "docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/independent-review-r3.md"
+    },
+    "conditioning-stability-numerical-analysis": {
+      "basis": "Full deep-dive research pass; independently reviewed design (r1 + r2) and whole reading-flow revision 3; runtime independent review closed (3 material, 15 minor, CS09 nit); lab-readout, leak and sweep checks clean; CI sequence and normal production Reader (21 figures and labs, three layouts) passed 2026-10-18.",
+      "record": "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/reading-flow-revision.md",
+      "independentReview": "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/independent-review-r3.md"
     }
   },
   "notes": "Deep Learning1–12 use targeted research by the user decision. Additional completed deep-dive revisions are listed explicitly below with their coverage-map records. Any absent stable ID requires the full pass on its next substantive revision; historical implementation alone does not satisfy it."

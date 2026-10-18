@@ -1,0 +1,42 @@
+/* Dynamical Systems reading flow. Figures sit on the page background without frames;
+   drawings keep reader-size labels by holding a minimum width in rem. */
+.dyn-lesson { overflow-wrap: anywhere; }
+.dyn-figure { margin: 1.5rem 0 1.9rem; padding: 0; border: 0; background: transparent; min-width: 0; }
+.dyn-figure figcaption { margin-top: .8rem; line-height: 1.7; color: #bdb9b0; font-size: .95rem; }
+.dyn-region { min-width: 0; max-width: 100%; }
+.dyn-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.dyn-scroll:focus-visible { outline: 2px solid #efb95f; outline-offset: 3px; }
+.dyn-scroll-hint { margin: .4rem 0; font-size: .85rem; color: #bdb9b0; }
+.dyn-scene { display: block; width: 100%; height: auto; overflow: visible; }
+.dyn-label { font-family: inherit; font-variant-numeric: tabular-nums; }
+.dyn-equation { width: max-content; min-width: 100%; }
+.dyn-stack { display: grid; gap: .6rem; min-width: 0; }
+/* Side-by-side panels stack when each would be narrower than about 20 text widths, so
+   enlarged text stacks them as well as a narrow screen does. */
+.dyn-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.2rem; min-width: 0; }
+.dyn-key { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; list-style: none; padding: 0 !important; margin: .5rem 0 .8rem !important; font-size: .92rem; color: #d6d2ca; }
+.dyn-key li { margin: 0 !important; display: flex; align-items: center; gap: .45rem; }
+.dyn-swatch { display: inline-block; flex: 0 0 auto; width: 1.6rem; height: 0; border-top: 3px solid var(--dyn-swatch); }
+.dyn-key-marker { flex: 0 0 auto; width: 1.15em; height: 1.15em; }
+.dyn-swatch--dashed { border-top-style: dashed; }
+.dyn-swatch--dotted { border-top-style: dotted; }
+.dyn-swatch--dot { width: .7rem; height: .7rem; border: 0; border-radius: 50%; background: var(--dyn-swatch); }
+.dyn-swatch--open { width: .7rem; height: .7rem; border: 2px solid var(--dyn-swatch); border-radius: 50%; }
+.dyn-swatch--square { width: .7rem; height: .7rem; border: 0; background: var(--dyn-swatch); }
+.dyn-values { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; list-style: none; padding: 0 !important; margin: .5rem 0 !important; font-size: .93rem; font-variant-numeric: tabular-nums; }
+.dyn-values li { margin: 0 !important; }
+.dyn-table { margin: 1rem 0; }
+.dyn-table table { width: max-content; min-width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.dyn-table caption { text-align: left; font-weight: 600; margin-bottom: .5rem; }
+.dyn-table th, .dyn-table td { padding: .55rem .75rem; border-bottom: 1px solid #333; text-align: left; vertical-align: top; }
+.dyn-lesson .flow-controls { align-items: end; }
+.dyn-editor { display: grid; gap: .35rem; min-width: 0; flex: 1 1 11rem; }
+.dyn-editor input { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; min-height: 2.25rem; padding: .3rem .6rem; width: 100%; max-width: 12rem; }
+.dyn-editor input[aria-invalid='true'] { border-color: #ec8f82; }
+.dyn-editor input:focus-visible { outline: 2px solid #efb95f; outline-offset: 2px; }
+.dyn-editor small { color: #bdb9b0; font-size: .85rem; line-height: 1.5; }
+.dyn-editor small[role='alert'] { color: #f0b3a6; }
+.dyn-lesson .flow-slider output, .dyn-lesson .flow-readout strong { white-space: nowrap; }
+.dyn-practice { margin-block: 1.6rem; }
+.dyn-practice details { margin-block: .6rem; }
+.dyn-practice summary { cursor: pointer; }

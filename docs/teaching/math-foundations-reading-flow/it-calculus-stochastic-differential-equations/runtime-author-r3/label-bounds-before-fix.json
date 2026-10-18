@@ -1,0 +1,1020 @@
+{
+ "desktop": {
+  "D01": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D02": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D03": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D04": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D05": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D06": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D07": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D08": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D09": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D10": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D11": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D12": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D13": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D14": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D15": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D16": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D17": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D18": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D19": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D20": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D21": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D22": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D23": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D24": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D25": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D26": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D27": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D28": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D29": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D30": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D31": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D32": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D33": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D34": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D35": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D36": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D37": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D38": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D39": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D40": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D41": {
+   "clipped": [],
+   "overlaps": [
+    "each step: A = 1 + μh + σΔW  × 1.3364"
+   ]
+  },
+  "D42": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D43": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D44": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D45": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D46": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D47": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D48": {
+   "clipped": [
+    "current x (6px)"
+   ],
+   "overlaps": []
+  },
+  "D49": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D50": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D51": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D52": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D53": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D54": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D55": {
+   "clipped": [],
+   "overlaps": [
+    "−2 × score −U′(x) = −x",
+    "−1 × score −4x(x²−1)"
+   ]
+  },
+  "D56": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D57": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D58": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D59": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D60": {
+   "clipped": [],
+   "overlaps": []
+  }
+ },
+ "phone": {
+  "D01": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D02": {
+   "clipped": [
+    "h=0.25 (2px)",
+    "h=0.0625 (18px)",
+    "16 × b²/16 (11px)"
+   ],
+   "overlaps": [
+    "±b√h = ±0.2 × variance accumulated over on"
+   ]
+  },
+  "D03": {
+   "clipped": [
+    "state x (2px)"
+   ],
+   "overlaps": []
+  },
+  "D04": {
+   "clipped": [
+    "shock +1, prob 1/2 (39px)",
+    "shock −1, prob 1/2 (39px)"
+   ],
+   "overlaps": []
+  },
+  "D05": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D06": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D07": {
+   "clipped": [
+    "w² (2px)",
+    "per interval: 2wΔw and (ΔW)² (22px)"
+   ],
+   "overlaps": []
+  },
+  "D08": {
+   "clipped": [
+    "endpoint average 0.625 (17px)",
+    "coefficient height × increment width = c (14px)"
+   ],
+   "overlaps": []
+  },
+  "D09": {
+   "clipped": [
+    "conditional law (3px)",
+    "mean 0.25, SD 0.25 (22px)"
+   ],
+   "overlaps": []
+  },
+  "D10": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D11": {
+   "clipped": [],
+   "overlaps": [
+    "H₀ = 1 × ΔW₀ known",
+    "ΔW₀ = +0.7071 × sets H₁"
+   ]
+  },
+  "D12": {
+   "clipped": [],
+   "overlaps": [
+    "time × E I² = 0.5 + 0.495 = 0.995"
+   ]
+  },
+  "D13": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D14": {
+   "clipped": [
+    "log₂ size (2px)"
+   ],
+   "overlaps": [
+    "−4 × h²"
+   ]
+  },
+  "D15": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D16": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D17": {
+   "clipped": [
+    "Cov rate = 1·0.6 + 0·0.8 (29px)"
+   ],
+   "overlaps": []
+  },
+  "D18": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D19": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D20": {
+   "clipped": [
+    "positive state x (spacing is logarithmic (47px)"
+   ],
+   "overlaps": [
+    "log-coordinate ruler: log x × (μ − σ²/2)T = −0.6"
+   ]
+  },
+  "D21": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D22": {
+   "clipped": [
+    "x (2px)"
+   ],
+   "overlaps": []
+  },
+  "D23": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D24": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D25": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D26": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D27": {
+   "clipped": [
+    "h = 0.25   c = ∫e^(−θ(h−s))ds = 0.216    (94px)"
+   ],
+   "overlaps": [
+    "time within the step × h = 0.25   c = ∫e^(−θ(h−s))d"
+   ]
+  },
+  "D28": {
+   "clipped": [
+    "conditional mean of J: (c/h)ΔW (33px)",
+    "shortcut: √(v_J/h)ΔW (wrong) (27px)"
+   ],
+   "overlaps": []
+  },
+  "D29": {
+   "clipped": [
+    "log X (2px)",
+    "Itô, drift 0.1 (16px)",
+    "Stratonovich 0.1 (42px)",
+    "= Itô 0.42 (7px)"
+   ],
+   "overlaps": []
+  },
+  "D30": {
+   "clipped": [
+    "B = (1, 2) constant (16px)"
+   ],
+   "overlaps": []
+  },
+  "D31": {
+   "clipped": [
+    "strong: driver is given (4px)",
+    "weak: driver and output built together (67px)",
+    "a pair whose joint law solves the equati (71px)"
+   ],
+   "overlaps": [
+    "same driver + same start → s × a pair whose joint law solve"
+   ]
+  },
+  "D32": {
+   "clipped": [
+    "iterate X⁽ᵏ⁾ (2px)"
+   ],
+   "overlaps": []
+  },
+  "D33": {
+   "clipped": [
+    "x (2px)",
+    "t = 1: no solution beyond (35px)"
+   ],
+   "overlaps": []
+  },
+  "D34": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D35": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D36": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D37": {
+   "clipped": [
+    "y (2px)",
+    "Milstein (10px)"
+   ],
+   "overlaps": [
+    "EM × exact"
+   ]
+  },
+  "D38": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D39": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D40": {
+   "clipped": [
+    "approx. Y (9px)",
+    "mean error 0 · mean squared error 0.015  (149px)"
+   ],
+   "overlaps": []
+  },
+  "D41": {
+   "clipped": [
+    "each step: A = 1 + μh + σΔW and B = e^(( (138px)",
+    "over n independent steps every moment of (73px)"
+   ],
+   "overlaps": [
+    "each step: A = 1 + μh + σΔW  × 1.3364"
+   ]
+  },
+  "D42": {
+   "clipped": [
+    "log₁₀ error (2px)"
+   ],
+   "overlaps": []
+  },
+  "D43": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D44": {
+   "clipped": [
+    "v = σ²h (2px)",
+    "ray h ↦ (h, h) (10px)"
+   ],
+   "overlaps": []
+  },
+  "D45": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D46": {
+   "clipped": [],
+   "overlaps": [
+    "slope 2x·a × curvature ½f″η²"
+   ]
+  },
+  "D47": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D48": {
+   "clipped": [
+    "current x (4px)",
+    "terminal y (2px)",
+    "slice x = 1: N(0.3679, 0.4323) (41px)",
+    "forward: average over x, (18px)",
+    "weighted by today's law (22px)",
+    "backward: average over y, (29px)",
+    "weighted by the question g(y) (54px)"
+   ],
+   "overlaps": []
+  },
+  "D49": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D50": {
+   "clipped": [
+    "bars: weight given to three illustrative (55px)"
+   ],
+   "overlaps": []
+  },
+  "D51": {
+   "clipped": [
+    "means add: 0.1 + 0.18 = 0.28 = c·T; weig (136px)"
+   ],
+   "overlaps": [
+    "0 × 0.1",
+    "ΔW₁ (h = 0.25) × means add: 0.1 + 0.18 = 0.28",
+    "0 × 0.18",
+    "ΔW₂ (h = 0.45) × means add: 0.1 + 0.18 = 0.28"
+   ]
+  },
+  "D52": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D53": {
+   "clipped": [],
+   "overlaps": [
+    "state x × mean x₀e^(−βt/2) = 1.2131   "
+   ]
+  },
+  "D54": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D55": {
+   "clipped": [],
+   "overlaps": [
+    "−2 × score −U′(x) = −x",
+    "0 × score −U′(x) = −x",
+    "−1 × score −4x(x²−1)",
+    "0 × score −4x(x²−1)"
+   ]
+  },
+  "D56": {
+   "clipped": [
+    "stationary variance (2px)",
+    "target N(0, 1) (6px)",
+    "ULA N(0, 1.333) (14px)"
+   ],
+   "overlaps": []
+  },
+  "D57": {
+   "clipped": [
+    "x (2px)"
+   ],
+   "overlaps": []
+  },
+  "D58": {
+   "clipped": [
+    "W and its straight-line versions (2px)",
+    "x (2px)",
+    "Heun → Stratonovich (dash-dot) (25px)"
+   ],
+   "overlaps": [
+    "0 × n = 4 dashed, n = 16 solid",
+    "1 × n = 4 dashed, n = 16 solid",
+    "2 × n = 4 dashed, n = 16 solid",
+    "smooth-noise solution = Stra × Heun → Stratonovich (dash-do",
+    "0 × EM → Itô (solid)",
+    "1 × EM → Itô (solid)"
+   ]
+  },
+  "D59": {
+   "clipped": [
+    "state x (2px)",
+    "traced path (13px)"
+   ],
+   "overlaps": []
+  },
+  "D60": {
+   "clipped": [
+    "x (2px)"
+   ],
+   "overlaps": []
+  }
+ },
+ "tablet200": {
+  "D01": {
+   "clipped": [
+    "one normal draw z = −0.5 (9px)"
+   ],
+   "overlaps": []
+  },
+  "D02": {
+   "clipped": [
+    "h=0.25 (9px)",
+    "h=0.0625 (41px)",
+    "4 × b²/4 (6px)",
+    "16 × b²/16 (24px)"
+   ],
+   "overlaps": [
+    "±b√h = ±0.2 × variance accumulated over on"
+   ]
+  },
+  "D03": {
+   "clipped": [
+    "state x (6px)"
+   ],
+   "overlaps": []
+  },
+  "D04": {
+   "clipped": [
+    "shock +1, prob 1/2 (85px)",
+    "shock −1, prob 1/2 (85px)"
+   ],
+   "overlaps": []
+  },
+  "D05": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D06": {
+   "clipped": [],
+   "overlaps": [
+    "2 × ±0.71",
+    "sum of squares Q × 2.356"
+   ]
+  },
+  "D07": {
+   "clipped": [
+    "w² (6px)",
+    "per interval: 2wΔw and (ΔW)² (59px)"
+   ],
+   "overlaps": []
+  },
+  "D08": {
+   "clipped": [
+    "endpoint average 0.625 (46px)",
+    "coefficient height × increment width = c (66px)"
+   ],
+   "overlaps": []
+  },
+  "D09": {
+   "clipped": [
+    "W (3px)",
+    "conditional law (14px)",
+    "mean 0.25, SD 0.25 (52px)"
+   ],
+   "overlaps": []
+  },
+  "D10": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D11": {
+   "clipped": [
+    "coefficient H (3px)",
+    "−0.0071 (5px)"
+   ],
+   "overlaps": [
+    "H₀ = 1 × ΔW₀ known",
+    "ΔW₀ = +0.7071 × sets H₁"
+   ]
+  },
+  "D12": {
+   "clipped": [],
+   "overlaps": [
+    "time × E I² = 0.5 + 0.495 = 0.995"
+   ]
+  },
+  "D13": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D14": {
+   "clipped": [
+    "log₂ size (6px)"
+   ],
+   "overlaps": [
+    "−4 × h²"
+   ]
+  },
+  "D15": {
+   "clipped": [
+    "log x (3px)",
+    "|x| (3px)",
+    "slope +1 (7px)"
+   ],
+   "overlaps": [
+    "−1 × no second derivative",
+    "0 × no second derivative"
+   ]
+  },
+  "D16": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D17": {
+   "clipped": [
+    "Cov rate = 1·0.6 + 0·0.8 (71px)"
+   ],
+   "overlaps": []
+  },
+  "D18": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D19": {
+   "clipped": [
+    "eigenvalue 1 − ρ = 0.4 (5px)"
+   ],
+   "overlaps": []
+  },
+  "D20": {
+   "clipped": [
+    "positive state x (spacing is logarithmic (130px)"
+   ],
+   "overlaps": [
+    "log-coordinate ruler: log x × (μ − σ²/2)T = −0.6"
+   ]
+  },
+  "D21": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D22": {
+   "clipped": [
+    "x (6px)"
+   ],
+   "overlaps": []
+  },
+  "D23": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D24": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D25": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D26": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D27": {
+   "clipped": [
+    "h = 0.25   c = ∫e^(−θ(h−s))ds = 0.216    (224px)"
+   ],
+   "overlaps": [
+    "time within the step × h = 0.25   c = ∫e^(−θ(h−s))d"
+   ]
+  },
+  "D28": {
+   "clipped": [
+    "conditional mean of J: (c/h)ΔW (81px)",
+    "shortcut: √(v_J/h)ΔW (wrong) (69px)",
+    "residual SD √(v_J − c²/h) (11px)"
+   ],
+   "overlaps": []
+  },
+  "D29": {
+   "clipped": [
+    "log X (6px)",
+    "Itô, drift 0.1 (38px)",
+    "Stratonovich 0.1 (89px)",
+    "= Itô 0.42 (18px)"
+   ],
+   "overlaps": []
+  },
+  "D30": {
+   "clipped": [
+    "B = (1, 2) constant (41px)"
+   ],
+   "overlaps": []
+  },
+  "D31": {
+   "clipped": [
+    "strong: driver is given (8px)",
+    "weak: driver and output built together (149px)",
+    "a pair whose joint law solves the equati (158px)"
+   ],
+   "overlaps": [
+    "same driver + same start → s × a pair whose joint law solve"
+   ]
+  },
+  "D32": {
+   "clipped": [
+    "iterate X⁽ᵏ⁾ (6px)"
+   ],
+   "overlaps": []
+  },
+  "D33": {
+   "clipped": [
+    "x (6px)",
+    "t = 1: no solution beyond (82px)"
+   ],
+   "overlaps": []
+  },
+  "D34": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D35": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D36": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D37": {
+   "clipped": [
+    "y (6px)",
+    "Milstein (23px)",
+    "exact (2px)"
+   ],
+   "overlaps": [
+    "EM × exact"
+   ]
+  },
+  "D38": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D39": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D40": {
+   "clipped": [
+    "exact X (3px)",
+    "approx. Y (22px)",
+    "mean error 0 · mean squared error 0.015  (333px)"
+   ],
+   "overlaps": []
+  },
+  "D41": {
+   "clipped": [
+    "each step: A = 1 + μh + σΔW and B = e^(( (302px)",
+    "cross moment E[AB] (8px)",
+    "over n independent steps every moment of (181px)"
+   ],
+   "overlaps": [
+    "each step: A = 1 + μh + σΔW  × 1.3364"
+   ]
+  },
+  "D42": {
+   "clipped": [
+    "log₁₀ error (6px)"
+   ],
+   "overlaps": []
+  },
+  "D43": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D44": {
+   "clipped": [
+    "v = σ²h (6px)",
+    "ray h ↦ (h, h) (25px)"
+   ],
+   "overlaps": []
+  },
+  "D45": {
+   "clipped": [],
+   "overlaps": [
+    "almost-sure rate −λ − σ²/2 × 0: growth to the right, deca"
+   ]
+  },
+  "D46": {
+   "clipped": [
+    "drift θ(m−x) = −0.84 (12px)"
+   ],
+   "overlaps": [
+    "slope 2x·a × curvature ½f″η²",
+    "curvature ½f″η² × L(x²)"
+   ]
+  },
+  "D47": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D48": {
+   "clipped": [
+    "current x (9px)",
+    "terminal y (6px)",
+    "slice x = 1: N(0.3679, 0.4323) (93px)",
+    "forward: average over x, (49px)",
+    "weighted by today's law (55px)",
+    "backward: average over y, (70px)",
+    "weighted by the question g(y) (121px)"
+   ],
+   "overlaps": []
+  },
+  "D49": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D50": {
+   "clipped": [
+    "bars: weight given to three illustrative (145px)"
+   ],
+   "overlaps": []
+  },
+  "D51": {
+   "clipped": [
+    "means add: 0.1 + 0.18 = 0.28 = c·T; weig (310px)"
+   ],
+   "overlaps": [
+    "0 × 0.1",
+    "ΔW₁ (h = 0.25) × means add: 0.1 + 0.18 = 0.28",
+    "0 × 0.18",
+    "ΔW₂ (h = 0.45) × means add: 0.1 + 0.18 = 0.28"
+   ]
+  },
+  "D52": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D53": {
+   "clipped": [],
+   "overlaps": [
+    "state x × mean x₀e^(−βt/2) = 1.2131   "
+   ]
+  },
+  "D54": {
+   "clipped": [],
+   "overlaps": []
+  },
+  "D55": {
+   "clipped": [],
+   "overlaps": [
+    "−2 × score −U′(x) = −x",
+    "0 × score −U′(x) = −x",
+    "−1 × score −4x(x²−1)",
+    "0 × score −4x(x²−1)"
+   ]
+  },
+  "D56": {
+   "clipped": [
+    "stationary variance (6px)",
+    "target N(0, 1) (18px)",
+    "ULA N(0, 1.333) (35px)"
+   ],
+   "overlaps": []
+  },
+  "D57": {
+   "clipped": [
+    "x (6px)"
+   ],
+   "overlaps": []
+  },
+  "D58": {
+   "clipped": [
+    "W and its straight-line versions (6px)",
+    "x (6px)",
+    "Heun → Stratonovich (dash-dot) (66px)"
+   ],
+   "overlaps": [
+    "0 × n = 4 dashed, n = 16 solid",
+    "1 × n = 4 dashed, n = 16 solid",
+    "2 × n = 4 dashed, n = 16 solid",
+    "W and its straight-line vers × x",
+    "smooth-noise solution = Stra × Heun → Stratonovich (dash-do",
+    "0 × EM → Itô (solid)",
+    "1 × EM → Itô (solid)"
+   ]
+  },
+  "D59": {
+   "clipped": [
+    "state x (6px)",
+    "traced path (34px)"
+   ],
+   "overlaps": []
+  },
+  "D60": {
+   "clipped": [
+    "x (6px)"
+   ],
+   "overlaps": []
+  }
+ }
+}

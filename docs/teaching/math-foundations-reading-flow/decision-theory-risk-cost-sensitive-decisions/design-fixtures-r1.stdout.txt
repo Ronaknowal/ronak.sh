@@ -1,0 +1,144 @@
+== A. Core item table (release 0/80, quarantine 10/10)
+release risk at p=2/25: 32/5 = 6.400000
+quarantine risk at p=2/25: 10 = 10.000000
+release risk at p=1/5: 16 = 16.000000
+quarantine risk at p=1/5: 10 = 10.000000
+general two-action threshold (Elkan form, nonzero diagonal): 1/8 = 0.125000
+misused zero-diagonal formula 10/(10+80): 1/9 = 0.111111
+
+== B. Threshold moving versus reweighting (Elkan 2001, Theorem 1 form)
+weight on sound examples relative to faulty, k: 1/7 = 0.142857
+equivalently faulty weight relative to sound: 7 = 7.000000
+posterior after odds scaling at p=1/8 (should be 1/2): 1/2 = 0.500000
+
+== C. Noisy signal rules (prior high .3, accuracy .8, 0-1 loss)
+  always low: R(low)=0, R(high)=1, Bayes=3/10
+  always high: R(low)=1, R(high)=0, Bayes=7/10
+  follow: R(low)=1/5, R(high)=1/5, Bayes=1/5
+  invert: R(low)=4/5, R(high)=4/5, Bayes=4/5
+posterior high after X=1: 12/19 = 0.631579
+posterior high after X=1 at prior .1 (practice C): 4/13 = 0.307692
+posterior high after X=0 at prior .1 (practice C): 1/37 = 0.027027
+
+== D. Least-favourable prior for the follow-signal rule (equalizer)
+  follow has constant risk (.2,.2); it is Bayes for prior .5, so it is minimax among the four pure rules
+Bayes risk and rule at prior 1/2: (Fraction(1, 5), 'follow')
+
+== E. Provisioning: demand 0/2/10 with .2/.5/.3, underage 4, overage 1
+expected cost of order 2: 10 = 10.000000
+expected cost of order 4: 9 = 9.000000
+expected cost of order 10: 6 = 6.000000
+tau = cu/(cu+co): 4/5 = 0.800000
+mean demand: 4 = 4.000000
+
+== F. Fallback (FN 8, FP 2, fallback .6) and Chow's reject rule
+sound vs fallback boundary 8p=.6: 3/40 = 0.075000
+faulty vs fallback boundary 2(1-p)=.6: 7/10 = 0.700000
+Chow: predict-best expected 0-1 loss: 1/2 = 0.500000
+Chow: reject cost d: 2/5 = 0.400000
+  reject because max posterior .5 < 1-d = .6
+Chow reject region bound for binary, d=.2 (reject when max < .8): 4/5 = 0.800000
+
+== G. Capacity (two slots, six items)
+  savings: ['-42/5', '-26/5', '-2', '6', '18', '38']
+best loss with 2 slots (items [6, 5]): 252/5 = 50.400000
+best loss with 3 slots (items [6, 5, 4]): 222/5 = 44.400000
+body knapsack sizes (3,2,2) benefits (5,3.5,3.5) cap 4: (Fraction(7, 1), (1, 2))
+
+== H. Calibration and forecast scores
+Brier truthful at p=.1: 9/100 = 0.090000
+Brier reporting .2 at p=.1: 1/10 = 0.100000
+coarse score .2, quarantine 20: release-all cost: 16 = 16.000000
+group rule cost: 14 = 14.000000
+
+== I. Held-out evaluation (supplied scores)
+frozen threshold and validation total: (50, Fraction(1, 10))
+test total at frozen: 40
+test total at .5: 100
+
+== J. Label shift with likelihood ratio 4
+posterior at prior 1/10: 4/13 = 0.307692
+posterior at prior 1/50: 4/53 = 0.075472
+
+== K. Value of information (sens .8, FPR .1)
+  prior 2/25: no-test 32/5 (6.4000), after-signal 71/25 (2.8400), EVSI 89/25 (3.5600)
+  prior 1/50: no-test 8/5 (1.6000), after-signal 73/50 (1.4600), EVSI 7/50 (0.1400)
+  prior 1/100: no-test 4/5 (0.8000), after-signal 4/5 (0.8000), EVSI 0 (0.0000)
+  prior 1/200: no-test 2/5 (0.4000), after-signal 2/5 (0.4000), EVSI 0 (0.0000)
+EVPI at .08: 28/5 = 5.600000
+  practice G' prior 1/2: no-test 10, after-signal 10, EVSI 0
+practice G' positive posterior at prior .5: 8/9 = 0.888889
+practice G' negative posterior at prior .5: 2/11 = 0.181818
+negative-branch posterior exceeds 1/8 when prior exceeds: 9/23 = 0.391304
+
+== L. Intervention benefit (value 50, cost 6) and practice J' (value 40, cost 5)
+group A: -7/2 = -3.500000
+group B: 13/2 = 6.500000
+J' group A (.6 -> .5): -1 = -1.000000
+J' group B (.2 -> .05): 1 = 1.000000
+
+== M. Worst loss, regret, randomization
+  body A=(0,10), B=(6,7): {'A': (10, 3), 'B': (7, 6)}
+  practice H' A=(1,9), B=(6,7): {'A': (9, 2), 'B': (7, 5)}
+body rules A=(0,6),B=(4,0),C=(2.5,2.5) minimax: (Fraction(12, 5), (('A', Fraction(2, 5)), ('B', Fraction(3, 5))))
+adversary sees draw (.4 A, .6 B): 24/5 = 4.800000
+practice H' rules A=(0,8),B=(5,0),C=(3,3) minimax: (3, (('C', Fraction(1, 1)),))
+H' A/B equalizer value (not optimal): 40/13 = 3.076923
+
+== N. Utility, Allais, tail measures
+  EU sqrt lottery 50/150: 9.659258; certainty equivalent: 93.301270
+  Allais differences equal: True (-0.005273, -0.005273)
+  Allais differences equal: True (-0.009174, -0.009174)
+  Allais differences equal: True (-0.028987, -0.028987)
+mean loss: 13/2 = 6.500000
+VaR .9: 10
+CVaR .9: 55 = 55.000000
+E[loss|loss>=10]: 65/2 = 32.500000
+practice I' VaR 3/4: 20
+practice I' CVaR 3/4: 26 = 26.000000
+practice I' VaR 9/10: 20
+practice I' CVaR 9/10: 35 = 35.000000
+practice I' mean: 15/2 = 7.500000
+
+== O. KL ambiguity ball around p=.08 (link to f-divergences lesson)
+  rho=0.02 nats: worst-case p=0.139445, worst release risk=11.155604 vs quarantine 10
+  rho=0.05 nats: worst-case p=0.178249, worst release risk=14.259957 vs quarantine 10
+
+== P. Capstone: two slots, one perfect test
+  price 1, slots 2: no-test 252/5 (50.4), tested [50.36, 48.28, 46.2, 41.0, 41.0, 45.0], best item(s) [4, 5]
+  price 12, slots 2: no-test 252/5 (50.4), tested [61.36, 59.28, 57.2, 52.0, 52.0, 56.0], best item(s) [4, 5]
+  price 11, slots 2: no-test 252/5 (50.4), tested [60.36, 58.28, 56.2, 51.0, 51.0, 55.0], best item(s) [4, 5]
+  price 6, slots 2: no-test 252/5 (50.4), tested [55.36, 53.28, 51.2, 46.0, 46.0, 50.0], best item(s) [4, 5]
+  price 1, slots 1: no-test 342/5 (68.4), tested [68.76, 67.48, 66.2, 63.0, 58.2, 58.2], best item(s) [5, 6]
+  price 1, slots 3: no-test 222/5 (44.4), tested [44.12, 41.56, 39.0, 37.4, 38.9, 41.4], best item(s) [4]
+
+== R. Where the test has zero action value (sens .8, FPR .1, threshold 1/8)
+EVSI is zero for priors at or below: 1/57 = 0.017544
+EVSI is zero for priors at or above: 9/23 = 0.391304
+  check EVSI at 1/57: 0
+  check EVSI at 9/23: 0
+EVSI peak on a .005 grid at prior: 1/8 = 0.125000
+EVSI at that prior: 49/8 = 6.125000
+
+== S. Practice N: class weights equivalent to a .2 threshold (handling 12, damage 60)
+target threshold 12/60: 1/5 = 0.200000
+faulty weight relative to sound for a 0.5-threshold learner: 4 = 4.000000
+
+== T. Remaining design numbers
+positive branch mass: 39/250 = 0.156000
+posterior after positive: 16/39 = 0.410256
+posterior after negative: 4/211 = 0.018957
+positive contribution (quarantine): 39/25 = 1.560000
+negative contribution (release): 32/25 = 1.280000
+worst release risk on [.08,.18]: 72/5 = 14.400000
+capstone item 4 sound branch (hold 5, 6): 172/5 = 34.400000
+capstone item 4 faulty branch (hold 4, 6): 312/5 = 62.400000
+H' certificate weighted risk A: 16/5 = 3.200000
+H' certificate weighted risk B: 3 = 3.000000
+H' certificate weighted risk C: 3 = 3.000000
+
+== Q. Practice E' and K' replacements
+E' coarse score .15 release-all cost (damage 80): 12 = 12.000000
+E' group rule (.05 release, .25 quarantine 15): 19/2 = 9.500000
+K' sizes (4,3,3,2) benefits (8,6,6,1) cap 6: (Fraction(12, 1), (1, 2))
+  greedy by benefit: item1 (size 4, 8) then item4 (size 2, 1) = 9

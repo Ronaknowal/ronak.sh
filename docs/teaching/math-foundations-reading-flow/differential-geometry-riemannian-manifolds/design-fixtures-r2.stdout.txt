@@ -1,0 +1,75 @@
+
+## K Rayleigh step-size contrast at one tolerance (M1)
+Hessian curvatures at the minimum e1: 2(mu-1) for mu=2,4: (2.0, 6.0)
+fixed-step local factors 1 - t*6 for t=0.1, 0.25, 0.4: (0.4, -0.5, -1.4)
+DG29 fixed step 0.1: status, steps, final value: ('stationary', 66, 1.0)
+DG29 fixed step 0.1: z-component of iterates 0..6: [0.57735, 0.373457, 0.203234, 0.09809, 0.044319, 0.019266, 0.00816]
+DG29 fixed step 0.1: |z| at iterates 20, 40, 60, last: [0.0, 0.0, 0.0, 0.0]
+DG29 fixed step 0.4: status, steps, final value: ('not stationary', 200, 1.25)
+DG29 fixed step 0.4: z-component of iterates 0..6: [0.57735, -0.136234, 0.141239, -0.174123, 0.213127, -0.246078, 0.267948]
+DG29 fixed step 0.4: |z| at iterates 20, 40, 60, last: [0.288675, 0.288675, 0.288675, 0.288675]
+Armijo first step 1.0, tol 1e-06: status, iterations, |grad|: ('stationary', 23, '5.552e-07')
+Armijo first step 1.0, tol 1e-08: status, iterations, |grad|: ('iteration limit', 500, '3.119e-08')
+Armijo first step 0.25, tol 1e-06: status, iterations, |grad|: ('stationary', 22, '8.489e-07')
+Armijo first step 0.25, tol 1e-08: status, iterations, |grad|: ('stationary', 29, '6.632e-09')
+
+## L one quantity, four routes, and Gauss-Bonnet by triangulation (M2)
+wedge 30: loop turn (deg), triangle excess (deg), K*area (deg, unit sphere): (30.0, 30.0, 30)
+wedge 50: loop turn (deg), triangle excess (deg), K*area (deg, unit sphere): (50.0, 50.0, 50)
+wedge 90: loop turn (deg), triangle excess (deg), K*area (deg, unit sphere): (90.0, 90.0, 90)
+wedge 135: loop turn (deg), triangle excess (deg), K*area (deg, unit sphere): (135.0, 135.0, 135)
+octahedral triangulation: faces, each excess (rad): (8, 1.570796)
+sum of excesses, 4pi: (12.566370614359172, 12.566370614359172)
+V - E + F, 2pi*chi: (2, 12.566370614359172)
+torus chi from Betti numbers (1,2,1): 0
+
+## M geodesic rings and one K = -1 geometry in three charts (M3)
+curvature length l=1, geodesic radius s=0.5: ring length flat, sphere, hyperbolic: (3.141592653589793, 3.0123195000445877, 3.2741383671185713)
+curvature length l=1, geodesic radius s=1.0: ring length flat, sphere, hyperbolic: (6.283185307179586, 5.287118128162912, 7.384006872882645)
+curvature length l=1, geodesic radius s=1.5: ring length flat, sphere, hyperbolic: (9.42477796076938, 6.267445843815893, 13.378657387131112)
+disk ring of hyperbolic radius 1.5: 2*pi*r*2/(1-r^2) vs 2*pi*sinh(rho): (13.378657387131112, 13.378657387131112)
+disk ring of hyperbolic radius 3.0: 2*pi*r*2/(1-r^2) vs 2*pi*sinh(rho): (62.94416455306464, 62.94416455306467)
+Poincare disk K at (0.3,0.2) [metric e^(2 lam), lam = log 2 - log(1-|x|^2)]: -1.0
+upper half-plane K at (0.4,1.7) [lam = -log y]: -1.0
+warped chart w(u)=e^u: K = -w''/w at u=0.7: -1.0
+dg_poincare.py main-text pair d((0.5,0),(0,0.5)) (M4): 1.6807
+dg_poincare.py centre distances r=0.5,0.9: (1.0986122886681098, 2.9444389791664407)
+
+## N practice values and lab ranges
+PRACTICE 1 at 310 deg: labels (phi-, phi+): (-50, 310)
+PRACTICE 1 unit tangent (-sin, cos): [0.766044, 0.642788]
+L1 positions: multiples of 15 deg; 310 reachable?: False
+L5 b range 0.25..1.75 step 0.25 includes practice 6's b=2?: False
+PRACTICE 4 R=3, polar angle theta=20: circle length; latitude-20 length (not used): (6.446927817909893, 17.712788604561297)
+L2 shear -1.5: coordinate v, omega, df(v), <xi,v>_G (cost 0.5 and 2.5 equal): ([6.0, 2.0], [2.0, -4.0], 4.0, 4.0)
+L2 shear 0.0: coordinate v, omega, df(v), <xi,v>_G (cost 0.5 and 2.5 equal): ([3.0, 2.0], [2.0, -1.0], 4.0, 4.0)
+L2 shear 1.0: coordinate v, omega, df(v), <xi,v>_G (cost 0.5 and 2.5 equal): ([1.0, 2.0], [2.0, 1.0], 4.0, 4.0)
+L2 shear 1.5: coordinate v, omega, df(v), <xi,v>_G (cost 0.5 and 2.5 equal): ([0.0, 2.0], [2.0, 2.0], 4.0, 4.0)
+L2 ranges: shear -1.5..1.5 (step 0.1), cost 0.5..2.5 (step 0.1); practice 3 shear 2 or cost 3 reachable?: False
+
+## O vector transport, continuity links and new hurdle examples
+DG31 alpha=1: y: [0.540302, 0.841471, 0.0]
+DG31 projection transport, length (= cos 1): (array([-0.45464871,  0.29192658,  0.        ]), 0.5403023058681398)
+DG31 parallel transport, length: (array([-0.84147098,  0.54030231,  0.        ]), 1.0)
+Bernoulli Fisher at p=0.2 (Second-Order Methods section 4): 6.25
+Hopf-Rinow example: Bernoulli p=0.5 to boundary distance (pi/2): 1.570796
+Theorema Egregium example: cylinder w(u)=R constant, K: 0.0
+Riemannian SGD (noise sd 0.5, step 0.2/sqrt(k), seed 20261018): value at k=10, 100, 400: (1.035768, 1.001694, 1.001617)
+Riemannian SGD mean value over k=301..400: 1.001328
+
+## P Stiefel St(3,2)
+X (QR of [[1,0],[1,1],[1,0]]): [[0.57735, -0.408248], [0.57735, 0.816497], [0.57735, -0.408248]]
+X^T X - I residual: 0.0
+f(X) = tr(X^T H X): 4.5
+Riemannian gradient Z - X sym(X^T Z): [[-1.732051, 1.224745], [0.0, -0.0], [1.732051, -1.224745]]
+tangent check ||X^T V + V^T X||: 0.0
+QR retraction: f, residual: (3.674311926605504, 5.024790585528282e-16)
+polar retraction: f, residual: (3.674311926605503, 7.409485209934154e-16)
+minimum tr(X^T H X) over St(3,2) = 1 + 2: 3.0
+St(3,1) projection equals sphere projector: True
+
+## T library probes
+pymanopt Stiefel(3,2) cost, feasibility residual: (3.0, 2.325126635702583e-16)
+geoopt PoincareBall.dist((0.5,0),(0,0.5)) vs formula: (1.6807, 1.6807)
+
+numpy 2.3.5

@@ -1,0 +1,6 @@
+h=0.1: exact ULA stationary variance 1.052632 (target 1)
+h=0.5: exact ULA stationary variance 1.333333 (target 1)
+h=1.0: exact ULA stationary variance 2.000000 (target 1)
+h=1.9: exact ULA stationary variance 20.000000 (target 1)
+seeded ULA chain at h=0.5: mean of X^2 1.3322, batch-means SE 0.0060, exact 1.3333
+double well U=(x^2-1)^2: Z=1.973732, density at 0 0.186388, at +-1 0.506654

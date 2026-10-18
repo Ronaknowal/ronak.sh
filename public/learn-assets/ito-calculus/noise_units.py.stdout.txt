@@ -1,0 +1,5 @@
+h=1.0000: drift=0.3000, noise=-0.4000, variance=0.6400
+h=0.2500: drift=0.0750, noise=-0.2000, variance=0.1600
+h=0.0625: drift=0.0187, noise=-0.1000, variance=0.0400
+same update in seconds: -0.125000
+same update in milliseconds: -0.125000

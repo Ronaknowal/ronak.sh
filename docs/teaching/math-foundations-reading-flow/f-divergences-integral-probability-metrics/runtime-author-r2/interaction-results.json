@@ -1,0 +1,222 @@
+[
+ {
+  "name": "desktop D07 remove support → ∞",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D07 JS stays finite",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D07 invalid weight feedback",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D07 reset",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D18 event edit changes gap",
+  "ok": true,
+  "detail": "Current event gap=0.3"
+ },
+ {
+  "name": "desktop D21 keyboard slope edit",
+  "ok": true,
+  "detail": "Current signed gap=1.188"
+ },
+ {
+  "name": "desktop D24 h=0 gives zero divergences",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D29 invalid list feedback",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D29 valid list updates",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D32 query edit",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D38 edited estimator",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D38 reset to identical lists",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D41 next allocation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D45 keyboard offset .5",
+  "ok": true,
+  "detail": "gap 0.148721 nats"
+ },
+ {
+  "name": "desktop D46 follows D45",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D45 constant critic bound 0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D46 a≠1 note",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D53 petal B",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D53 mm keeps B",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D53 self comparison B=0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop D53 reset sepal",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "desktop no page errors",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D07 remove support → ∞",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D07 JS stays finite",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D07 invalid weight feedback",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D07 reset",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D18 event edit changes gap",
+  "ok": true,
+  "detail": "Current event gap=0.3"
+ },
+ {
+  "name": "phone D21 keyboard slope edit",
+  "ok": true,
+  "detail": "Current signed gap=1.188"
+ },
+ {
+  "name": "phone D24 h=0 gives zero divergences",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D29 invalid list feedback",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D29 valid list updates",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D32 query edit",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D38 edited estimator",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D38 reset to identical lists",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D41 next allocation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D45 keyboard offset .5",
+  "ok": true,
+  "detail": "gap 0.148721 nats"
+ },
+ {
+  "name": "phone D46 follows D45",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D45 constant critic bound 0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D46 a≠1 note",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D53 petal B",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D53 mm keeps B",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D53 self comparison B=0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone D53 reset sepal",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "phone no page errors",
+  "ok": true,
+  "detail": ""
+ }
+]

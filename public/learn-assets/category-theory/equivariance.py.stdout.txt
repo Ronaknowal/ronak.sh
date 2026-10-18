@@ -1,0 +1,5 @@
+correlate: map∘r [-1, 1, -1, 5]  r∘map [-1, 1, -1, 5]
+weighted:  map∘r [-1, 2, 0, 8]  r∘map [-4, 1, 0, 6]
+correlate commutes with r^k for k = 0..3: [True, True, True, True]
+r^4 is the identity: True
+sum(x) = 2  sum(r x) = 2

@@ -1,0 +1,4 @@
+-1 -> None
+0 -> None
+3 -> Some(value=Fraction(4, 3))
+Some(None) stays a success: Some(value=None)

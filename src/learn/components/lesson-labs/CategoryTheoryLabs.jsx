@@ -1,204 +1,316 @@
-import { useId, useState } from 'react';
-import { compositionSnapshot, schemaSnapshot, naturalitySnapshot, productSnapshot, stochasticCopySnapshot, tangentSnapshot, tangentFunctionChoices, adjunctionSnapshot } from '../../data/category-theory-models.js';
+import { useState } from 'react';
+import { FlowChoice, FlowControls, FlowLab, FlowReadout, FlowSlider, flowNumber } from './LessonFlow.jsx';
+import { Arrow, CtFigure, Dot, ObjectBox, Region, Tag, ink, useMarkers } from './CategoryTheoryDrawingKit.jsx';
+import {
+  adjunctionSnapshot, adjunctionSources, compositionSnapshot, naturalitySnapshot, productSnapshot,
+  schemaSnapshot, stochasticCopySnapshot, tangentSnapshot
+} from '../../data/category-theory-models.js';
 import './category-theory-labs.css';
-const format = value => Number(value.toPrecision(7)).toString();
-const functionOptions = [['cycle', 'Cycle: 0→1, 1→2, 2→0'], ['reverse', 'Flip: 0→2, 1→1, 2→0'], ['collapse', 'Merge: 0→0, 1→0, 2→2'], ['identity', 'Identity: each stays itself']];
-function Choice({
-  label,
-  value,
-  options,
-  onChange,
-  numeric = false
-}) {
-  return <label className="category-control">{label}<select aria-label={label} value={value} onChange={event => onChange(numeric ? Number(event.target.value) : event.target.value)}>{options.map(([key, title]) => <option key={key} value={key}>{title}</option>)}</select></label>;
+
+const fmt = value => flowNumber(value, 4);
+const listText = values => values.length ? `[${values.join(', ')}]` : '[ ]';
+function Reset({ onClick }) {
+  return <button type="button" onClick={onClick}>Reset</button>;
 }
-function Range({
-  label,
-  value,
-  min,
-  max,
-  step = 1,
-  onChange
-}) {
-  return <label className="category-control">{label}: <strong>{format(value)}</strong><input aria-label={label} type="range" min={min} max={max} step={step} value={value} onChange={event => onChange(Number(event.target.value))} /></label>;
-}
-function Tokens({
-  values,
-  prefix = ''
-}) {
-  return <span className="category-tokens" aria-label={values.length ? values.join(', ') : 'empty list'}>{values.length ? values.map((value, index) => <span key={index} className={'category-token category-tone-' + (Number.isInteger(value) ? value % 3 : index % 3)}>{prefix}{value}</span>) : <span className="category-empty">[ ]</span>}</span>;
-}
-function Reset({
-  onClick
-}) {
-  return <button className="category-reset" onClick={onClick}>Reset investigation</button>;
-}
-function Result({
-  children
-}) {
-  return <p className="category-result" aria-live="polite">{children}</p>;
-}
+
+// L1 with drawing C01: follow one element through f, g and h.
 export function CompositionLab() {
-  const marker = useId().replaceAll(':', '');
   const [input, setInput] = useState(0);
-  const [names, setNames] = useState(['cycle', 'collapse', 'reverse']);
-  const [group, setGroup] = useState('first');
-  const result = compositionSnapshot(input, ...names);
-  const columns = [25, 102, 179, 256];
-  const row = value => 68 + value * 58;
-  const update = (index, value) => setNames(old => old.map((name, position) => position === index ? value : name));
-  return <section className="category-lab" aria-label="Typed composition investigation">
-    <h3>Follow one element through typed arrows</h3>
-    <p>The pale lines show the entire finite function. The solid gold path follows your selected input. A, B, C and D are separately labelled three-element sets.</p>
-    <div className="category-controls"><Choice label="Starting element in A" value={input} onChange={setInput} numeric options={[0, 1, 2].map(value => [value, String(value)])} />{names.map((name, index) => <Choice key={index} label={['f: A → B', 'g: B → C', 'h: C → D'][index]} value={name} onChange={value => update(index, value)} options={functionOptions} />)}<Choice label="Group the calculation" value={group} onChange={setGroup} options={[['first', 'First g∘f, then h'], ['last', 'First h∘g, then f enters it']]} /></div>
-    <svg className="category-path" viewBox="0 0 282 242" role="img" aria-label={'Selected path: ' + result.path.join(' to ')}>
-      <defs><marker id={marker} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor" /></marker></defs>
-      {result.maps.flatMap((mapping, column) => mapping.map((target, source) => <line key={column + '-' + source} x1={columns[column] + 14} y1={row(source)} x2={columns[column + 1] - 16} y2={row(target)} className={result.path[column] === source ? 'category-active-edge' : 'category-edge'} markerEnd={'url(#' + marker + ')'} />))}
-      {columns.map((x, column) => <g key={column}><text x={x} y={26} textAnchor="middle">{['A', 'B', 'C', 'D'][column]}</text>{[0, 1, 2].map(value => <g key={value}><circle cx={x} cy={row(value)} r={14} className={result.path[column] === value ? 'category-active-node' : 'category-node'} /><text x={x} y={row(value) + 6} textAnchor="middle">{value}</text></g>)}</g>)}
-      <path d={group === 'first' ? 'M25 218v9h154v-9' : 'M102 218v9h154v-9'} className="category-bracket" />
-    </svg>
-    <Result>{group === 'first' ? 'h ∘ (g ∘ f)' : '(h ∘ g) ∘ f'} sends {input} to {result.path[3]}. Both parenthesizations have the same full lookup table [{result.left.join(', ')}]. The bracket changes; arrow order stays fixed.</Result>
-    <p>As a separate comparison on the common index set, g∘f has table [{result.intermediate.join(', ')}], while f∘g has [{result.swapped.join(', ')}]. Such a swap uses relabelled common domains; the original typed path does not itself permit f after g.</p>
-    <Reset onClick={() => {
-      setInput(0);
-      setNames(['cycle', 'collapse', 'reverse']);
-      setGroup('first');
-    }} />
-  </section>;
+  const result = compositionSnapshot(input);
+  const m = useMarkers();
+  const xs = [40, 140, 240, 340];
+  const y = value => 64 + value * 54;
+  return <FlowLab id="L1" label="Follow one element through three typed functions">
+    <CtFigure id="C01" viewBox="0 0 380 222" maxWidth={500}
+      label={`Four three-element sets A, B, C, D in columns, joined by the functions f, g and h. The traced element ${input} follows ${result.path.join(' to ')}.`}>
+      {m.defs}
+      {['A', 'B', 'C', 'D'].map((name, i) => <Tag key={name} x={xs[i]} y={24} tone="muted">{name}</Tag>)}
+      {['f', 'g', 'h'].map((name, i) => <Tag key={name} x={(xs[i] + xs[i + 1]) / 2} y={24} size="small" tone="muted">{name}</Tag>)}
+      {result.maps.flatMap((mapping, column) => mapping.map((target, source) => {
+        const active = result.path[column] === source;
+        return <Arrow key={`${column}-${source}`} from={[xs[column], y(source)]} to={[xs[column + 1], y(target)]}
+          r1={14} r2={15} tone={active ? 'amber' : 'faint'} width={active ? 2.4 : 1.3} markers={m} />;
+      }))}
+      {xs.map((x, column) => [0, 1, 2].map(value => <Dot key={`${column}-${value}`} x={x} y={y(value)} r={14}
+        label={String(value)} tone={result.path[column] === value ? 'amber' : 'pale'} />))}
+    </CtFigure>
+    <FlowControls>
+      <FlowChoice label="Starting element in A" options={[[0, '0'], [1, '1'], [2, '2']]} value={input} onChange={setInput} />
+      <Reset onClick={() => setInput(0)} />
+    </FlowControls>
+    <FlowReadout>Both h∘(g∘f) and (h∘g)∘f send <strong>{input}</strong> to <strong>{result.path[3]}</strong>, along {result.path.join(' → ')}. Over all three starting elements both groupings have the table <strong>({result.left.join(', ')})</strong>. Swapping the first two functions is a different question: g∘f = ({result.gf.join(', ')}) but f∘g = ({result.fg.join(', ')}).</FlowReadout>
+  </FlowLab>;
 }
+
+// L2 with drawing C06: a schema category and its instance in finite sets.
 export function SchemaFunctorLab() {
   const [sensor, setSensor] = useState(1);
   const [direct, setDirect] = useState([0, 1, 1]);
   const result = schemaSnapshot(sensor, direct);
-  return <section className="category-lab" aria-label="Schema functor investigation">
-    <h3>Does the data respect the schema triangle?</h3>
-    <p>The schema requires directSite = siteOf ∘ deviceOf for every sensor. Start with s1: its stored shortcut disagrees with its device's site.</p>
-    <div className="category-schema-map" aria-label="Sensor to Device to Site, with a direct Sensor to Site route"><div>Sensor <strong>deviceOf →</strong> Device <strong>siteOf →</strong> Site</div><div className="category-shortcut">Sensor <strong>directSite →</strong> Site</div></div>
-    <div className="category-controls"><Choice label="Inspect sensor" value={sensor} onChange={setSensor} numeric options={result.sensors.map((name, index) => [index, name])} /><Choice label={'Stored direct site for s' + sensor} value={direct[sensor]} numeric onChange={value => setDirect(old => old.map((site, index) => index === sensor ? value : site))} options={result.sites.map((name, index) => [index, name])} /></div>
-    <div className="category-route-comparison">
-      <div><h4>Through the device</h4><ol><li>s{sensor}</li><li>d{result.deviceOf[sensor]}</li><li>{result.sites[result.composed[sensor]]}</li></ol></div>
-      <div><h4>Stored shortcut</h4><ol><li>s{sensor}</li><li>{result.sites[direct[sensor]]}</li></ol></div>
-    </div>
-    <table className="category-table"><caption>All sensors, not just the selected one</caption><thead><tr><th scope="col">Sensor</th><th scope="col">Device</th><th scope="col">Via device</th><th scope="col">Direct</th></tr></thead><tbody>{result.sensors.map((name, index) => <tr key={name} className={sensor === index ? 'category-selected-row' : ''}><th scope="row">{name}</th><td>d{result.deviceOf[index]}</td><td>{result.sites[result.composed[index]]}</td><td>{result.sites[direct[index]]}</td></tr>)}</tbody></table>
-    <Result>{result.violations.length ? 'The schema equation fails at ' + result.violations.map(index => 's' + index).join(', ') + '.' : 'Every sensor satisfies the schema equation. Together with the specified identity maps, this is a valid instance of this schema.'}</Result>
-    <div className="category-actions"><button onClick={() => setDirect(result.composed.slice())}>Repair direct sites from devices</button><Reset onClick={() => {
-        setSensor(1);
-        setDirect([0, 1, 1]);
-      }} /></div>
-  </section>;
+  const m = useMarkers();
+  const sy = i => 214 + i * 46;          // sensors s0, s1, s2
+  const dy = i => [226, 306][i];         // devices d0, d1
+  const ty = i => [226, 306][i];         // sites North, South (boxes)
+  const siteLeft = 346;
+  const viaDevice = result.composed[sensor];
+  const shortcutBend = [-70, 150, 110][sensor]; // route each stored shortcut clear of the device column
+  return <FlowLab id="L2" label="Check a schema instance against its path equation">
+    <CtFigure id="C06" viewBox="0 0 440 372" maxWidth={560}
+      label={`Top: the schema category with objects Sensor, Device and Site, arrows deviceOf and siteOf, and a direct arrow directSite. Bottom: its instance as sets of rows. Sensor ${result.sensors[sensor]} reaches ${result.sites[viaDevice]} through its device and ${result.sites[direct[sensor]]} by its stored shortcut.`}>
+      {m.defs}
+      <Region x={8} y={8} width={424} height={136} label="schema category" />
+      <ObjectBox x={66} y={98} width={92} label="Sensor" />
+      <ObjectBox x={220} y={98} width={92} label="Device" />
+      <ObjectBox x={382} y={98} width={76} label="Site" />
+      <Arrow from={[114, 98]} to={[172, 98]} label="deviceOf" labelOffset={36} markers={m} />
+      <Arrow from={[268, 98]} to={[342, 98]} label="siteOf" labelOffset={36} markers={m} />
+      <Arrow from={[66, 80]} to={[382, 80]} bend={-40} label="directSite" labelOffset={-8} markers={m} />
+      <Region x={8} y={160} width={424} height={206} label="instance in finite sets" />
+      {[66, 220, 382].map(x => <line key={x} x1={x} y1={116} x2={x} y2={160} stroke={ink.faint} strokeWidth="1.3" strokeDasharray="2 5" />)}
+      {result.deviceOf.map((d, s) => <Arrow key={`d${s}`} from={[66, sy(s)]} to={[220, dy(d)]} r1={16} r2={16}
+        tone={s === sensor ? 'amber' : 'faint'} width={s === sensor ? 2.2 : 1.2} markers={m} />)}
+      {result.siteOf.map((t, d) => <Arrow key={`t${d}`} from={[220, dy(d)]} to={[siteLeft, ty(t)]} r1={16} r2={2}
+        tone={d === result.deviceOf[sensor] ? 'amber' : 'faint'} width={d === result.deviceOf[sensor] ? 2.2 : 1.2} markers={m} />)}
+      <Arrow from={[66, sy(sensor)]} to={[siteLeft, ty(direct[sensor]) + (shortcutBend > 0 ? 10 : -10)]} r1={16} r2={2} bend={shortcutBend}
+        tone="cyan" style="dashed" width={2} markers={m} />
+      {result.sensors.map((name, i) => <g key={name} role="button" tabIndex={0} aria-pressed={sensor === i}
+        aria-label={`Select sensor ${name}`} className="ct-hit" onClick={() => setSensor(i)}
+        onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSensor(i); } }}>
+        <Dot x={66} y={sy(i)} r={15} label={name} tone={sensor === i ? 'amber' : 'pale'} />
+      </g>)}
+      {result.devices.map((name, i) => <Dot key={name} x={220} y={dy(i)} r={15} label={name} tone={result.deviceOf[sensor] === i ? 'amber' : 'pale'} />)}
+      {result.sites.map((name, i) => <ObjectBox key={name} x={siteLeft + 36} y={ty(i)} width={72} height={30} label={name}
+        tone={viaDevice === i ? 'amber' : 'pale'} />)}
+    </CtFigure>
+    <FlowControls>
+      <FlowChoice label={`Stored directSite for ${result.sensors[sensor]}`} options={[[0, 'North'], [1, 'South']]}
+        value={direct[sensor]} onChange={value => setDirect(old => old.map((site, i) => i === sensor ? value : site))} />
+      <Reset onClick={() => { setSensor(1); setDirect([0, 1, 1]); }} />
+    </FlowControls>
+    <FlowReadout>Select a sensor on the drawing. {result.sensors[sensor]}: through its device (amber) it reaches <strong>{result.sites[viaDevice]}</strong>; its stored shortcut (cyan, dashed) says <strong>{result.sites[direct[sensor]]}</strong>. {result.violations.length
+      ? <>The equation directSite = siteOf ∘ deviceOf fails at <strong>{result.violations.map(i => result.sensors[i]).join(', ')}</strong>, so this data is not an instance of the schema.</>
+      : <>Every sensor satisfies directSite = siteOf ∘ deviceOf, so this data, with identity lookups, is an instance of the schema.</>}</FlowReadout>
+  </FlowLab>;
+}
+
+// L3 with drawing C08: the naturality square for List and the element map flip.
+function Tokens({ x, y, values, tone = 'pale' }) {
+  if (!values.length) return <Tag x={x} y={y + 5} tone="muted">[ ]</Tag>;
+  const w = 26;
+  const start = x - (values.length * w) / 2;
+  return <g>{values.map((v, i) => <g key={i}>
+    <rect x={start + i * w + 1} y={y - 13} width={w - 2} height={26} rx="4" fill="#171717" stroke={ink[tone]} strokeWidth="1.4" />
+    <text x={start + i * w + w / 2} y={y + 5} textAnchor="middle" className="ct-label" fill={ink.text}>{v}</text>
+  </g>)}</g>;
 }
 export function NaturalityLab() {
   const [operation, setOperation] = useState('reverse');
-  const [mapping, setMapping] = useState('reverse');
-  const [list, setList] = useState('distinct');
-  const lists = {
-    distinct: [2, 0, 1],
-    repeated: [2, 0, 2, 1],
-    empty: [],
-    singleton: [2]
-  };
-  const result = naturalitySnapshot(lists[list], operation, mapping);
-  return <section className="category-lab" aria-label="Naturality square investigation">
-    <h3>Go around the square both ways</h3>
-    <p>Horizontal arrows {operation === 'reverse' ? 'reverse the positions' : 'sort using 0 < 1 < 2'}. Vertical arrows apply the same element function to every entry. Compare the two results at the lower-right corner.</p>
-    <div className="category-controls"><Choice label="Proposed list transformation" value={operation} onChange={setOperation} options={[['reverse', 'Reverse positions'], ['sort', 'Sort values']]} /><Choice label="Element function" value={mapping} onChange={setMapping} options={functionOptions} /><Choice label="Input list" value={list} onChange={setList} options={[['distinct', '[2, 0, 1]'], ['repeated', '[2, 0, 2, 1]'], ['empty', 'Empty list'], ['singleton', '[2]']]} /></div>
-    <div className="category-square">
-      <div className="category-corner"><h4>List(A): start</h4><Tokens values={result.original} /></div><span className="category-square-arrow" aria-hidden="true">→</span><div className="category-corner"><h4>List(A): {operation}</h4><Tokens values={result.transformed} /></div>
-      <span className="category-square-arrow" aria-hidden="true">↓</span><span /><span className="category-square-arrow" aria-hidden="true">↓</span>
-      <div className="category-corner"><h4>List(B): mapped</h4><Tokens values={result.mapped} /></div><span className="category-square-arrow" aria-hidden="true">→</span><div className="category-corner"><h4>List(B): compare</h4><p>Top then right</p><Tokens values={result.topThenRight} /><p>Left then bottom</p><Tokens values={result.leftThenBottom} /></div>
-    </div>
-    <Result>{result.commutesHere ? 'These routes agree on this input. That alone is not a proof for every map and list.' : 'The routes disagree. This one counterexample refutes naturality across all maps.'} {operation === 'reverse' ? 'The position-by-position proof explains why reversal always works.' : 'Sorting can agree for a particular case and still fail the universal requirement.'}</Result>
-    <Reset onClick={() => {
-      setOperation('reverse');
-      setMapping('reverse');
-      setList('distinct');
-    }} />
-  </section>;
+  const [listKey, setListKey] = useState('distinct');
+  const result = naturalitySnapshot(listKey, operation);
+  const m = useMarkers();
+  const name = { reverse: 'reverse', sort: 'sort', length: 'length' }[operation];
+  // Length lands in ℕ, so its outputs are numbers, not lists.
+  const show = values => operation === 'length' ? `the number ${values[0]}` : listText(values);
+  return <FlowLab id="L3" label="Go around the naturality square both ways">
+    <CtFigure id="C08" viewBox="0 0 440 280" maxWidth={560}
+      label={`Naturality square. Top left ${listText(result.values)}. Across the top, ${name}. Down the left, apply flip to every entry. Bottom right: convert then translate gives ${listText(result.convertThenTranslate)}; translate then convert gives ${listText(result.translateThenConvert)}.`}>
+      {m.defs}
+      <Tag x={92} y={22} tone="muted" size="small">List(A)</Tag>
+      <Tag x={348} y={22} tone="muted" size="small">{operation === 'length' ? 'ℕ' : 'List(A)'}</Tag>
+      <Tag x={92} y={272} tone="muted" size="small">List(B)</Tag>
+      <Tag x={348} y={272} tone="muted" size="small">{operation === 'length' ? 'ℕ' : 'List(B)'}</Tag>
+      <Tokens x={92} y={48} values={result.values} />
+      <Tokens x={348} y={48} values={result.transformed} tone="amber" />
+      <Tokens x={92} y={240} values={result.mapped} tone="cyan" />
+      <Tokens x={348} y={196} values={result.convertThenTranslate} tone="amber" />
+      <Tokens x={348} y={240} values={result.translateThenConvert} tone="cyan" />
+      <Arrow from={[160, 48]} to={[276, 48]} tone="amber" label={`η_A = ${name}`} markers={m} />
+      <Arrow from={[348, 66]} to={[348, 176]} tone="amber" label={operation === 'length' ? 'id' : 'map flip'} labelOffset={-38} markers={m} />
+      <Arrow from={[92, 66]} to={[92, 222]} tone="cyan" style="dashed" label="map flip" labelOffset={38} markers={m} />
+      <Arrow from={[160, 240]} to={[276, 240]} tone="cyan" style="dashed" label={`η_B = ${name}`} labelOffset={-11} markers={m} />
+    </CtFigure>
+    <FlowControls>
+      <FlowChoice label="Proposed transformation η" options={[['reverse', 'Reverse'], ['sort', 'Sort'], ['length', 'Length']]} value={operation} onChange={setOperation} />
+      <FlowChoice label="Input list" options={[['distinct', '[2, 0, 1]'], ['repeated', '[2, 0, 2, 1]'], ['constant', '[1, 1]'], ['empty', '[ ]']]} value={listKey} onChange={setListKey} />
+      <Reset onClick={() => { setOperation('reverse'); setListKey('distinct'); }} />
+    </FlowControls>
+    <FlowReadout>Convert then translate (amber) gives <strong>{show(result.convertThenTranslate)}</strong>; translate then convert (cyan) gives <strong>{show(result.translateThenConvert)}</strong>. {result.agree
+      ? 'They agree on this input. One agreeing square is evidence, not a proof for every list and every map.'
+      : <>They disagree, so <strong>{name}</strong> is not natural: one failing square is a complete refutation.</>}</FlowReadout>
+  </FlowLab>;
 }
+
+// L4 with drawing C11: does the candidate give exactly one mediator for every pair?
 export function UniversalProductLab() {
   const [mode, setMode] = useState('complete');
   const [pair, setPair] = useState([0, 0]);
   const result = productSnapshot(mode, ...pair);
-  return <section className="category-lab" aria-label="Universal product investigation">
-    <h3>Ask for exactly one point with these projections</h3>
-    <p>A point must report one a-value and one b-value. Select a cell to ask for that pair. A product must answer every such request with exactly one point.</p>
-    <Choice label="Candidate object" value={mode} onChange={setMode} options={[['complete', 'All four pairs once'], ['missing', 'Remove p00'], ['duplicate', 'Add distinct q00 with the same projections']]} />
-    <table className="category-product"><caption>Rows are the first projection; columns are the second</caption><thead><tr><td /><th scope="col">b = 0</th><th scope="col">b = 1</th></tr></thead><tbody>{[0, 1].map(row => <tr key={row}><th scope="row">a = {row}</th>{[0, 1].map(column => <td key={column}><button aria-label={'Choose pair (' + row + ', ' + column + ')'} aria-pressed={pair[0] === row && pair[1] === column} onClick={() => setPair([row, column])}>{result.points.filter(point => point.row === row && point.column === column).map(point => <span key={point.id} className="category-product-point">{point.id}</span>)}{result.counts[row][column] === 0 && <span className="category-empty">No point</span>}</button></td>)}</tr>)}</tbody></table>
-    <Result>For ({pair.join(', ')}), there {result.mediators.length === 1 ? 'is one mediator' : 'are ' + result.mediators.length + ' mediators'}{result.mediators.length ? ': ' + result.mediators.map(point => point.id).join(', ') : ''}. {result.universal ? 'Every pair has exactly one: this candidate is a product.' : 'This candidate fails the product requirement at (0, 0), even if your selected pair works.'}</Result>
-    <p>A mediator from the singleton probe chooses one candidate point. For an arbitrary set Z, repeat that forced choice for every z in Z; that gives the general pairing function.</p>
-    <Reset onClick={() => {
-      setMode('complete');
-      setPair([0, 0]);
-    }} />
-  </section>;
+  const m = useMarkers();
+  const cellX = column => 184 + column * 52;
+  const cellY = row => 40 + row * 52;
+  return <FlowLab id="L4" label="Count mediators into a product candidate">
+    <CtFigure id="C11" viewBox="0 0 420 300" maxWidth={520}
+      label={`Product cone. A one-point object Z at the bottom has arrows a and b to A and B. The candidate P above holds points arranged by their projections. For the pair (${pair.join(', ')}) there ${result.mediators.length === 1 ? 'is one mediator' : `are ${result.mediators.length} mediators`}.`}>
+      {m.defs}
+      <rect x={140} y={14} width={140} height={132} rx="8" fill="none" stroke={ink.faint} strokeWidth="1.3" />
+      <Tag x={150} y={36} tone="muted" size="small" anchor="start">P</Tag>
+      {[0, 1].map(r => [0, 1].map(c => {
+        const here = result.points.filter(p => p.row === r && p.column === c);
+        const chosen = pair[0] === r && pair[1] === c;
+        return <g key={`${r}${c}`} role="button" tabIndex={0} className="ct-hit" aria-pressed={chosen}
+          aria-label={`Ask for the pair (${r}, ${c})`} onClick={() => setPair([r, c])}
+          onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setPair([r, c]); } }}>
+          <rect x={cellX(c) - 24} y={cellY(r) - 2} width={48} height={48} rx="5" fill={chosen ? '#2c2517' : '#171717'}
+            stroke={chosen ? ink.amber : ink.faint} strokeWidth="1.3" />
+          {here.length ? here.map((p, i) => <Tag key={p.id} x={cellX(c)} y={cellY(r) + 18 + i * 16} size="small" tone={chosen ? 'amber' : 'text'}>{p.id}</Tag>)
+            : <Tag x={cellX(c)} y={cellY(r) + 27} size="small" tone="muted">none</Tag>}
+        </g>;
+      }))}
+      <ObjectBox x={60} y={210} width={70} label="A" />
+      <ObjectBox x={360} y={210} width={70} label="B" />
+      <ObjectBox x={210} y={276} width={70} label="Z = {•}" />
+      <Arrow from={[140, 132]} to={[80, 192]} label="π_A" labelOffset={14} markers={m} />
+      <Arrow from={[280, 132]} to={[340, 192]} label="π_B" labelOffset={-14} markers={m} />
+      <Arrow from={[176, 270]} to={[90, 226]} label={`a = ${pair[0]}`} labelOffset={12} markers={m} />
+      <Arrow from={[244, 270]} to={[330, 226]} label={`b = ${pair[1]}`} markers={m} />
+      {result.mediators.map((p, i) => {
+        // Enter the chosen cell from its outer side so the dotted mediator never crosses another cell.
+        const side = pair[1] === 0 ? -1 : 1;
+        const offset = (i - (result.mediators.length - 1) / 2) * 10;
+        return <Arrow key={p.id} from={[210 + side * 12 + offset, 258]} to={[cellX(pair[1]) + side * 24, cellY(pair[0]) + 22 + offset]}
+          bend={side * 70} tone="amber" style="dotted" markers={m} />;
+      })}
+    </CtFigure>
+    <FlowControls>
+      <FlowChoice label="Candidate object P" options={[['complete', 'All four pairs once'], ['missing', 'p00 removed'], ['duplicate', 'Extra q00']]} value={mode} onChange={setMode} />
+      <Reset onClick={() => { setMode('complete'); setPair([0, 0]); }} />
+    </FlowControls>
+    <FlowReadout>Click a cell to ask for a pair. For ({pair.join(', ')}) there {result.mediators.length === 1 ? <>is <strong>one</strong> mediator</> : <>are <strong>{result.mediators.length}</strong> mediators</>}{result.mediators.length ? `: ${result.mediators.map(p => p.id).join(', ')}` : ''}. {result.universal
+      ? 'Every pair has exactly one, so this candidate is a product.'
+      : <>The pair (0, 0) has <strong>{result.counts[0][0]}</strong>, so this candidate is not a product{result.counts[0][0] === 0 ? ': existence fails' : ': uniqueness fails'}.</>}</FlowReadout>
+  </FlowLab>;
 }
-function JointGrid({
-  title,
-  joint
-}) {
-  return <div className="category-joint"><h4>{title}</h4><table><caption>First bit = row; second bit = column</caption><thead><tr><td /><th scope="col">0</th><th scope="col">1</th></tr></thead><tbody>{joint.map((row, i) => <tr key={i}><th scope="row">{i}</th>{row.map((p, j) => <td key={j} style={{
-            '--category-probability': p
-          }}><span>{format(p)}</span></td>)}</tr>)}</tbody></table></div>;
+
+// L5 with drawing C15: copy one draw, or draw twice?
+function JointGrid({ x, y, joint, title }) {
+  // Each cell: the probability as text in its top row, and as a bar of that height fraction below it.
+  const w = 66;
+  const h = 58;
+  const bar = 22;
+  return <g>
+    <Tag x={x + w} y={y - 12} tone="muted" size="small">{title}</Tag>
+    {joint.map((row, i) => row.map((p, j) => <g key={`${i}${j}`}>
+      <rect x={x + j * w} y={y + i * h} width={w - 4} height={h - 4} fill="#171717" stroke={ink.faint} strokeWidth="1.2" />
+      <rect x={x + j * w + 6} y={y + i * h + (h - 10) - bar * p} width={w - 16} height={bar * p} fill={ink.amber} opacity="0.8" />
+      <Tag x={x + j * w + (w - 4) / 2} y={y + i * h + 21} size="small">{fmt(p)}</Tag>
+    </g>))}
+    <Tag x={x - 12} y={y + 32} size="small" tone="muted">0</Tag>
+    <Tag x={x - 12} y={y + h + 32} size="small" tone="muted">1</Tag>
+    <Tag x={x + (w - 4) / 2} y={y + 2 * h + 12} size="small" tone="muted">0</Tag>
+    <Tag x={x + w + (w - 4) / 2} y={y + 2 * h + 12} size="small" tone="muted">1</Tag>
+  </g>;
 }
 export function StochasticCopyLab() {
   const [percent, setPercent] = useState(50);
   const result = stochasticCopySnapshot(percent);
-  return <section className="category-lab" aria-label="Stochastic copying investigation">
-    <h3>Copy one draw, or draw twice?</h3>
-    <p>The same source probability governs both experiments. Each table is an exact theoretical joint distribution calculated from that probability, not a simulated sample.</p>
-    <Range label="Chance of bit 1, percent" min={0} max={100} value={percent} onChange={setPercent} />
-    <div className="category-two">
-      <div><div className="category-wire"><span>One coin</span><strong>↓ copy its result</strong><span>(bit, same bit)</span></div><JointGrid title="One draw copied" joint={result.copied} /></div>
-      <div><div className="category-wire"><span>Coin 1 <b>∥</b> Coin 2</span><strong>↓ independent draws</strong><span>(first bit, second bit)</span></div><JointGrid title="Two independent draws" joint={result.independent} /></div>
-    </div>
-    <Result>Each marginal is [{result.marginal.map(format).join(', ')}]. Disagreement has probability 0 after copying and {format(result.independentDisagreement)} after independent draws. {result.copyCommutes ? 'At this deterministic endpoint the joints coincide.' : 'The identical marginals do not determine the joint distribution.'}</Result>
-    <Reset onClick={() => setPercent(50)} />
-  </section>;
+  const m = useMarkers();
+  return <FlowLab id="L5" label="Copy one random draw, or draw twice">
+    <CtFigure id="C15" viewBox="0 0 440 290" maxWidth={560}
+      label={`Left string diagram: one coin box feeds a copy node whose two output wires carry the same bit. Right: two coin boxes side by side. Under each, a two by two joint grid; with chance ${fmt(result.p)} of 1 the copied grid has diagonal ${fmt(result.copied[0][0])} and ${fmt(result.copied[1][1])}, the independent grid ${result.independent.flat().map(fmt).join(', ')}.`}>
+      {m.defs}
+      <rect x={30} y={44} width={54} height={34} rx="4" fill="#171717" stroke={ink.pale} strokeWidth="1.6" />
+      <Tag x={57} y={66}>coin</Tag>
+      <line x1={84} y1={61} x2={120} y2={61} stroke={ink.pale} strokeWidth="1.8" />
+      <circle cx={124} cy={61} r={5} fill={ink.pale} />
+      <path d="M124 61C140 61 140 36 172 36" fill="none" stroke={ink.pale} strokeWidth="1.8" />
+      <path d="M124 61C140 61 140 86 172 86" fill="none" stroke={ink.pale} strokeWidth="1.8" />
+      <Tag x={120} y={110} size="small" tone="muted">copy node</Tag>
+      <Tag x={180} y={40} size="small" anchor="start">bit</Tag>
+      <Tag x={180} y={90} size="small" anchor="start">same bit</Tag>
+      {[36, 86].map(y => <g key={y}>
+        <rect x={262} y={y - 17} width={54} height={34} rx="4" fill="#171717" stroke={ink.pale} strokeWidth="1.6" />
+        <Tag x={289} y={y + 5}>coin</Tag>
+        <line x1={316} y1={y} x2={360} y2={y} stroke={ink.pale} strokeWidth="1.8" />
+      </g>)}
+      <Tag x={392} y={40} size="small">first</Tag>
+      <Tag x={392} y={90} size="small">second</Tag>
+      <JointGrid x={44} y={150} joint={result.copied} title="joint after copying" />
+      <JointGrid x={276} y={150} joint={result.independent} title="two independent draws" />
+    </CtFigure>
+    <FlowControls>
+      <FlowSlider name="Chance of a 1" value={percent} min={0} max={100} step={5} onChange={setPercent} format={value => `${value} %`} />
+      <Reset onClick={() => setPercent(50)} />
+    </FlowControls>
+    <FlowReadout>In both grids each bit alone has chance <strong>{fmt(result.p)}</strong> of 1: rows and columns add to ({result.marginal.map(fmt).join(', ')}). The two bits disagree with probability <strong>0</strong> after copying and <strong>{fmt(result.independentDisagreement)}</strong> for independent draws. {result.deterministic ? 'At this deterministic endpoint the grids coincide.' : 'Equal marginals do not determine the joint distribution.'}</FlowReadout>
+  </FlowLab>;
 }
-export function TangentCompositionLab() {
-  const [input, setInput] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const [incoming, setIncoming] = useState(1);
-  const [choice, setChoice] = useState('shiftedSquare');
-  const result = tangentSnapshot(input, direction, choice, incoming);
-  const stages = [['Input', result.input, result.tangent, result.inputCotangent], ['After f', result.firstValue, result.intermediateTangent, result.intermediateCotangent], ['After g', result.secondValue, result.outputTangent, result.cotangent]];
-  return <section className="category-lab" aria-label="Tangent composition investigation">
-    <h3>Carry the point beside its infinitesimal change</h3>
-    <div className="category-controls"><Choice label="Polynomial composition" value={choice} onChange={setChoice} options={Object.entries(tangentFunctionChoices).map(([key, value]) => [key, value.first + '; ' + value.second])} /><Range label="Input x" min={-3} max={3} step={0.1} value={input} onChange={setInput} /><Range label="Input tangent v" min={-2} max={2} step={0.25} value={direction} onChange={setDirection} /><Range label="Output cotangent w" min={-2} max={2} step={0.25} value={incoming} onChange={setIncoming} /></div>
-    <p>Read the primal and tangent lanes forward. Read the cotangent lane backward, using the derivative values computed at the saved primal points.</p>
-    <div className="category-derivative-lanes">{stages.map(([name, point, tangent, cotangent], index) => <div key={name} className="category-derivative-stage"><h4>{name}</h4><p className="category-primal">Point <strong>{format(point)}</strong>{index < 2 && <span aria-hidden="true" className="category-flow-forward" />}</p><p className="category-tangent">Tangent <strong>{format(tangent)}</strong>{index < 2 && <span aria-hidden="true" className="category-flow-forward" />}</p><p className="category-cotangent">{index > 0 && <span aria-hidden="true" className="category-flow-backward" />}Cotangent <strong>{format(cotangent)}</strong></p></div>)}</div>
-    <dl className="category-metrics"><div><dt>f′ evaluated at x = {format(input)}</dt><dd>{format(result.firstDerivative)}</dd></div><div><dt>g′ evaluated at f(x) = {format(result.firstValue)}</dt><dd>{format(result.secondDerivative)}</dd></div><div><dt>Composite derivative</dt><dd>{format(result.composedDerivative)}</dd></div><div><dt>Direct derivative of the composite formula</dt><dd>{format(result.directDerivative)}</dd></div></dl>
-    <Result>Evaluating g′ at x instead would give the derivative {format(result.wrongDerivative)}. {Math.abs(result.wrongDerivative - result.composedDerivative) < 1e-12 ? 'It happens to agree here; this is not a valid general replacement.' : 'That is the wrong evaluation point for this composition.'} The pairing check is w·output tangent = {format(result.outputPairing)} = input cotangent·v.</Result>
-    <Reset onClick={() => {
-      setInput(0);
-      setDirection(1);
-      setIncoming(1);
-      setChoice('shiftedSquare');
-    }} />
-  </section>;
+
+// L6 with the forward lanes of C16: where must g′ be evaluated?
+export function TangentLab() {
+  const [x, setX] = useState(0);
+  const r = tangentSnapshot(x);
+  const m = useMarkers();
+  const xs = [106, 246, 386];
+  return <FlowLab id="L6" label="Carry the point beside its tangent">
+    <CtFigure id="C16f" viewBox="0 0 428 196" maxWidth={560}
+      label={`Point lane ${fmt(r.input)}, ${fmt(r.intermediate)}, ${fmt(r.output)} and tangent lane 1, 1, ${fmt(r.tangentAfterG)}, for f(x) = x + 1 then g(y) = y squared.`}>
+      {m.defs}
+      {['x', 'f(x) = x + 1', 'g(f(x))'].map((name, i) => <Tag key={name} x={xs[i]} y={20} tone="muted" size="small">{name}</Tag>)}
+      <Tag x={8} y={66} anchor="start" size="small" tone="muted">point</Tag>
+      <Tag x={8} y={152} anchor="start" size="small" tone="muted">tangent</Tag>
+      <Arrow from={[xs[0], 62]} to={[xs[1], 62]} r1={31} r2={31} label="f" markers={m} />
+      <Arrow from={[xs[1], 62]} to={[xs[2], 62]} r1={31} r2={31} label="g" markers={m} />
+      {[r.input, r.intermediate, r.output].map((v, i) => <Dot key={i} x={xs[i]} y={62} r={31} label={fmt(v)} />)}
+      <Arrow from={[xs[0], 148]} to={[xs[1], 148]} r1={31} r2={31} tone="amber" label={`× f′(${fmt(r.input)}) = 1`} labelOffset={-40} markers={m} />
+      <Arrow from={[xs[1], 148]} to={[xs[2], 148]} r1={31} r2={31} tone="amber" label={`× g′(${fmt(r.intermediate)}) = ${fmt(r.secondDerivative)}`} labelOffset={-40} markers={m} />
+      {[1, r.tangentAfterF, r.tangentAfterG].map((v, i) => <Dot key={i} x={xs[i]} y={148} r={31} label={fmt(v)} tone="amber" />)}
+      <line x1={xs[1]} y1={95} x2={xs[1]} y2={115} stroke={ink.faint} strokeDasharray="2 5" strokeWidth="1.3" />
+    </CtFigure>
+    <FlowControls>
+      <FlowSlider name="Input x" value={x} min={-3} max={3} step={0.5} onChange={setX} />
+      <Reset onClick={() => setX(0)} />
+    </FlowControls>
+    <FlowReadout>The composite derivative at x = <strong>{fmt(x)}</strong> is f′(x)·g′(f(x)) = 1 · <strong>{fmt(r.secondDerivative)}</strong>. Evaluating g′ at x instead would give <strong>{fmt(r.wrongDerivative)}</strong>, which is wrong at every x because f(x) = x + 1 never equals x. The dotted line marks the saved point f(x) that the second step needs.</FlowReadout>
+  </FlowLab>;
 }
+
+// L7 with drawing C18: image ⊣ preimage, by clicking elements.
 export function ImagePreimageLab() {
-  const [sourceMask, setSourceMask] = useState(1);
-  const [targetMask, setTargetMask] = useState(1);
-  const result = adjunctionSnapshot(sourceMask, targetMask);
-  return <section className="category-lab" aria-label="Image preimage adjunction investigation">
-    <h3>Choose a source selection and a target filter</h3>
-    <p>The fixed map sends a and b to 0, c to 1, and d to 2. Selecting both a and b can add no new output: this is where information is lost.</p>
-    <div className="category-two"><fieldset><legend>Source subset S</legend>{['a', 'b', 'c', 'd'].map((name, index) => <label key={name} className="category-membership"><input type="checkbox" checked={(sourceMask & 1 << index) !== 0} onChange={() => setSourceMask(old => old ^ 1 << index)} aria-label={'Include source ' + name} /><span>{name}</span><strong>→ {result.mapping[index]}</strong>{result.preimage.includes(index) && <small>passes T</small>}</label>)}</fieldset><fieldset><legend>Target subset T</legend>{[0, 1, 2].map(index => <label key={index} className="category-membership"><input type="checkbox" checked={(targetMask & 1 << index) !== 0} onChange={() => setTargetMask(old => old ^ 1 << index)} aria-label={'Include target ' + index} /><span>{index}</span>{result.image.includes(index) && <small>reached by S</small>}</label>)}</fieldset></div>
-    <dl className="category-metrics"><div><dt>Image f(S)</dt><dd>{'{' + result.image.join(', ') + '}'}</dd></div><div><dt>Preimage f⁻¹(T)</dt><dd>{'{' + result.preimage.map(index => 'abcd'[index]).join(', ') + '}'}</dd></div><div><dt>Round trip f⁻¹(f(S))</dt><dd>{'{' + result.saturation.map(index => 'abcd'[index]).join(', ') + '}'}</dd></div></dl>
-    <Result>f(S) ⊆ T is {String(result.imageContained)}. S ⊆ f⁻¹(T) is {String(result.sourceContained)}. {result.sourceFailures.length ? 'Source witness ' + 'abcd'[result.sourceFailures[0]] + ' maps to ' + result.mapping[result.sourceFailures[0]] + ', which is outside T, so both containments fail.' : 'Every selected source lands in T, so both containments hold. This includes an empty source selection.'}</Result>
-    <Reset onClick={() => {
-      setSourceMask(1);
-      setTargetMask(1);
-    }} />
-  </section>;
-}
-export function HomologyFunctorFigure() {
-  return <figure className="category-figure"><div className="category-homology-row">{[false, true].map(filled => <div key={String(filled)}><svg viewBox="0 0 180 146" role="img" aria-label={filled ? 'A filled triangle whose boundary cycle is zero in homology' : 'An unfilled triangle with a nonzero cycle class'}><polygon points="90,18 25,117 155,117" fill={filled ? '#273649' : 'none'} stroke="#eac06e" strokeWidth="3" />{[[90, 18], [25, 117], [155, 117]].map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="7" fill="#eac06e" /><text x={x} y={y + (i === 0 ? 27 : -15)} textAnchor="middle">{i}</text></g>)}</svg><strong>{filled ? 'Face added: [cycle] = 0' : 'Only edges: [cycle] ≠ 0'}</strong></div>)}</div><div className="category-map-equation">Inclusion of spaces <strong>→</strong> Induced map H₁: F₂ → {'{0}'}</div><figcaption>The edge chain is still there. What changed is the set of boundaries we identify with zero. The space inclusion is injective; its induced H₁ map is not.</figcaption><p>C₁ is the edge-chain space; C₀ is the vertex-chain space. Horizontal arrows carry chains into the target. Vertical arrows take their boundaries. Both routes must agree.</p><div className="category-chain-square" role="img" aria-label="Commuting chain square: C1(K) maps by c1 to C1(L); both map down by boundary to C0(K) and C0(L), joined by c0."><strong>C₁(K)</strong><span>c₁ →</span><strong>C₁(L)</strong><span>∂ ↓</span><span /><span>∂ ↓</span><strong>C₀(K)</strong><span>c₀ →</span><strong>C₀(L)</strong></div><p className="category-map-equation">∂ ∘ c₁ = c₀ ∘ ∂</p></figure>;
-}
-export function ParallelCompositionFigure() {
-  return <figure className="category-figure"><div className="category-wire-pair"><div>A <b>─ f →</b> B <b>─ h →</b> C</div><div>X <b>─ g →</b> Y <b>─ k →</b> Z</div></div><figcaption>Two independent lanes. Execute f and g in parallel, then h and k; or compose h∘f and k∘g within their lanes, then pair them. The interchange law equates these typed arrangements. It does not permit crossing a value into the other lane without an additional specified arrow.</figcaption></figure>;
-}
-export function OptionCompositionFigure() {
-  return <figure className="category-figure"><div className="category-option-root">A <strong>─ f →</strong> Option(B)</div><div className="category-option-branches"><div><strong>None</strong><span>stop this pipeline</span><b>↓</b><strong>None</strong></div><div><strong>Some(b)</strong><span>give b to g</span><b>↓</b><strong>g(b) in Option(C)</strong></div></div><figcaption>The failure branch bypasses g. The successful branch passes the payload, not the Some wrapper. A later failure is still possible.</figcaption></figure>;
+  const [sourceMask, setSourceMask] = useState(2);
+  const [targetMask, setTargetMask] = useState(10);
+  const r = adjunctionSnapshot(sourceMask, targetMask);
+  const m = useMarkers();
+  const sy = i => 50 + i * 54;
+  const ty = i => 50 + i * 54;
+  const toggle = (setter, bit) => setter(old => old ^ (1 << bit));
+  const key = (setter, bit) => event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(setter, bit); } };
+  const names = list => `{${list.map(i => adjunctionSources[i]).join(', ')}}`;
+  return <FlowLab id="L7" label="Compare a forward question with a backward filter">
+    <CtFigure id="C18" viewBox="0 0 400 270" maxWidth={480}
+      label={`Map f from a, b, c, d to 0, 1, 2, 3: a to 0, b and c to 1, d to 2; nothing reaches 3. Source subset S = ${names(r.source)}, target subset U = {${r.target.join(', ')}}.`}>
+      {m.defs}
+      <Tag x={90} y={20} tone="muted" size="small">click to choose S</Tag>
+      <Tag x={310} y={20} tone="muted" size="small">click to choose U</Tag>
+      {r.mapping.map((t, s) => <Arrow key={s} from={[90, sy(s)]} to={[310, ty(t)]} r1={18} r2={18}
+        tone={r.source.includes(s) ? 'amber' : 'faint'} width={r.source.includes(s) ? 2.2 : 1.3} markers={m} />)}
+      {adjunctionSources.map((name, s) => <g key={name} role="button" tabIndex={0} className="ct-hit" aria-pressed={r.source.includes(s)}
+        aria-label={`Include source ${name} in S`} onClick={() => toggle(setSourceMask, s)} onKeyDown={key(setSourceMask, s)}>
+        <Dot x={90} y={sy(s)} r={17} label={name} tone={r.source.includes(s) ? 'amber' : 'pale'} filled={r.source.includes(s)} />
+        {r.preimage.includes(s) && <Tag x={40} y={sy(s) + 5} size="small" tone="cyan">in f⁻¹(U)</Tag>}
+      </g>)}
+      {[0, 1, 2, 3].map(t => <g key={t} role="button" tabIndex={0} className="ct-hit" aria-pressed={r.target.includes(t)}
+        aria-label={`Include target ${t} in U`} onClick={() => toggle(setTargetMask, t)} onKeyDown={key(setTargetMask, t)}>
+        <circle cx={310} cy={ty(t)} r={17} fill="#171717" stroke={r.target.includes(t) ? ink.cyan : ink.pale}
+          strokeWidth={r.target.includes(t) ? 3 : 1.8} strokeDasharray={r.target.includes(t) ? '6 4' : undefined} />
+        <Tag x={310} y={ty(t) + 5}>{t}</Tag>
+        {r.image.includes(t) && <Tag x={360} y={ty(t) + 5} size="small" tone="amber">in f(S)</Tag>}
+      </g>)}
+    </CtFigure>
+    <FlowControls>
+      <Reset onClick={() => { setSourceMask(2); setTargetMask(10); }} />
+    </FlowControls>
+    <FlowReadout>With S = {names(r.source)} and U = {`{${r.target.join(', ')}}`}: f(S) = <strong>{`{${r.image.join(', ')}}`}</strong> and f⁻¹(U) = <strong>{names(r.preimage)}</strong>. “f(S) ⊆ U” is <strong>{String(r.imageContained)}</strong> and “S ⊆ f⁻¹(U)” is <strong>{String(r.sourceContained)}</strong>{r.sourceFailures.length
+      ? <>: {adjunctionSources[r.sourceFailures[0]]} is in S but lands on {r.mapping[r.sourceFailures[0]]}, outside U, which breaks both.</>
+      : '. They always agree.'} Round trips: f⁻¹(f(S)) = {names(r.saturation)} and f(f⁻¹(U)) = {`{${r.imageOfPreimage.join(', ')}}`}.</FlowReadout>
+  </FlowLab>;
 }

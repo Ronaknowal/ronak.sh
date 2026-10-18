@@ -1,0 +1,142 @@
+{
+  "python": "3.12.8",
+  "numpy": "2.3.5",
+  "scipy": "1.18.1",
+  "sdeint": "0.3.0",
+  "results": {
+    "noise_units.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.08,
+      "source_sha256": "002e832ecc818d771a0cf8f8f92f244a012d61b52566440c575267770a7dd8fb",
+      "stderr": ""
+    },
+    "adapted_sums.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.26,
+      "source_sha256": "3bfb00a4b344fc3f61762eca6da5073e792d08fb97d8b06fc824f57ba86ccc19",
+      "stderr": ""
+    },
+    "ito_isometry.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 1.49,
+      "source_sha256": "d5a88bbc8b9b9580eb67779a18781d81a4b4c105e1ebb4640d2311c42907b816",
+      "stderr": ""
+    },
+    "geometric_growth.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.1,
+      "source_sha256": "ac9faa25321cdbc00219a4624f35e5abedacccd6945a08e78031c5052431f020",
+      "stderr": ""
+    },
+    "ou_weighted_noise.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.07,
+      "source_sha256": "e9ff5c1ef1429aff747baaf49528708c54de7c79faca5608791806f7b56f83c5",
+      "stderr": ""
+    },
+    "calculus_conventions.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.06,
+      "source_sha256": "e3ead815273273911f340ef49fd0ac1f357ae9b0a5d1f8dac06c0d2afb420c90",
+      "stderr": ""
+    },
+    "shared_noise_covariance.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.25,
+      "source_sha256": "a3250535e8fb483de5132cb173ba3aef035dff852498fe5fa60d857a5b787f5b",
+      "stderr": ""
+    },
+    "original_sde.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.07,
+      "source_sha256": "d6e7e4d89494fd6e32736a61d99144f8a047e1d0c51efb383df302a1a71e65be",
+      "stderr": ""
+    },
+    "coupled_solvers.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.07,
+      "source_sha256": "770a26be341b4dc374e97d048797f6dc3e9bf99cd9b80143e11f11c235e1ae62",
+      "stderr": ""
+    },
+    "sde_error_moments.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.08,
+      "source_sha256": "984ec6c28ade1ef6bb45f5021c8dea697b94716ff3b87a507a45d0d2d43f8890",
+      "stderr": ""
+    },
+    "ou_generator.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.06,
+      "source_sha256": "17e21e1035d0fae9b7c76b0e8a5d3018431b208788e4dd777be7794366e68dae",
+      "stderr": ""
+    },
+    "gaussian_measure_tilt.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.48,
+      "source_sha256": "dc1288161d7a63fe9cf1954a4b4b03ed90d7449913a29fed1aa099280cb4c1d7",
+      "stderr": ""
+    },
+    "time_dependent_ito.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.29,
+      "source_sha256": "b84fb00fd31d146735dd7e4e1de51cb6a582516d0647699359ed3f9c44be8fd2",
+      "stderr": ""
+    },
+    "sde-library-bridge.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.78,
+      "source_sha256": "651318a295897759be7364d1ec598072d7224664cfe2ac7f7a4e96eeda79d01d",
+      "stderr": ""
+    },
+    "brownian_midpoint.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.07,
+      "source_sha256": "c9deb3cea65452b8c791c8e8b39e12a143366b3999eb6cc4ad368ad7e1159fce",
+      "stderr": ""
+    },
+    "wong_zakai_gbm.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.12,
+      "source_sha256": "8fbe6891e12521f1623337177ee434fdd264cc0f980ba0d52d118741790e3306",
+      "stderr": ""
+    },
+    "langevin_sampling.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.43,
+      "source_sha256": "3d7fc89a0cbd75f5c1148600449157fe3df42423b8ce21d4dbfd9e2455859f37",
+      "stderr": ""
+    },
+    "reverse_time_gaussian.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 5.04,
+      "source_sha256": "092b5f38063d23569159db380c43f2a0d0e01a1fd71305732329c1ca378baf65",
+      "stderr": ""
+    },
+    "ito_transfer_practice.py": {
+      "returncode": 0,
+      "match": true,
+      "seconds": 0.14,
+      "source_sha256": "bf5ecb3c1253bf40a6a4b805d99262d3a62b49433f3228315ebd6a5bff3031bc",
+      "stderr": ""
+    }
+  },
+  "failures": []
+}

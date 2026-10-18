@@ -1,0 +1,14 @@
+desktop | heading: f-Divergences & Integral Probability Metrics | page overflow: 0 | errors: 0 []
+  missing: none
+  internal scroll: D29
+phone | heading: f-Divergences & Integral Probability Metrics | page overflow: 0 | errors: 0 []
+  missing: none
+  internal scroll: D07,D08,D29,D32,D38,D45,D50
+tablet200 | heading: f-Divergences & Integral Probability Metrics | page overflow: 0 | errors: 0 []
+  missing: none
+  internal scroll: D04,D07,D08,D21,D23,D29,D31,D32,D34,D36,D37,D38,D40,D41,D43,D45,D47,D48,D50,D54,D55
+== 1280px @100%: 0
+== 390px @100%: 0
+== 768px @200%: 0
+44/44 passed
+{ "D35": [  "expm1" ], "prose": [  "expm1",  "mmd2" ]}

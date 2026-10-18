@@ -1,7 +1,7 @@
 import { SourceLaw, Halving, ProductTree, Units, Expectation, Coin, Concavity } from './EntropyProbabilityDrawings.jsx';
 import { Prefix, Decoder, CodeLengths, RoundLengths, Blocks, KraftCapacity, KraftGap } from './EntropyCodingDrawings.jsx';
 import { CrossPrices, DivergenceLab, MissingSupport, WeightContract, LogBound, SupportProof, CrossCurve, UniformBound, Direction, TriangleFailure, InfiniteTail } from './EntropyDivergenceDrawings.jsx';
-import { TargetSelection, Conditional, ORCondition, LikelihoodTraces, Logits, UnderflowPaths, TensorContract, AccuracyCosts, Perplexity, PenguinSplit, PenguinCosts, RealizedPath } from './EntropyPredictionDrawings.jsx';
+import { TargetSelection, Conditional, ORCondition, LikelihoodTraces, Logits, UnderflowPaths, TensorContract, AccuracyCosts, Perplexity, PooledPerplexity, GradientPull, PenguinSplit, PenguinCosts, RealizedPath } from './EntropyPredictionDrawings.jsx';
 import { UniformLab, QuantizationLab, DensityKL, EmpiricalContinuous } from './EntropyContinuousDrawings.jsx';
 import { ProbabilitySimplex, FeasibleSlice, MaximumCandidate, MovingConstraint, BaseMeasure } from './EntropyMaximumDrawings.jsx';
 import './entropy-reading.css';
@@ -51,7 +51,9 @@ const drawings = {
   E43: FeasibleSlice,
   E44: MaximumCandidate,
   E45: MovingConstraint,
-  E46: BaseMeasure
+  E46: BaseMeasure,
+  E47: PooledPerplexity,
+  E48: GradientPull
 };
 export default function Drawing({
   id

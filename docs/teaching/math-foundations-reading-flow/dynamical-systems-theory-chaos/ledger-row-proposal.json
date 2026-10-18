@@ -1,0 +1,127 @@
+{
+  "revision": 3,
+  "deliveryMode": "full",
+  "record": "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/reading-flow-revision.md",
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+        "status": "complete"
+      },
+      "implementation": {
+        "status": "complete",
+        "evidence": [
+          "docs/teaching/LESSON-VISUAL-LAYOUT-REVIEW.md",
+          "docs/teaching/evidence/lesson-visual-layout-review.json"
+        ]
+      },
+      "record": "docs/teaching/DYNAMICAL-SYSTEMS-VERIFICATION.md",
+      "legacyReview": true,
+      "nextAction": "Both phases have recorded completion; use the current user request for the next scope. Visual-layout follow-up reviewed on 14 September 2026; see docs/teaching/LESSON-VISUAL-LAYOUT-REVIEW.md for the current presentation evidence and its limits."
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:47.103Z",
+        "manuscript": "src/learn/data/topics/dynamical-systems-theory-chaos.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/dynamical-systems-theory-chaos.jsx": "26b3c22fb1570d389fd82c6fb8c69882b0840b7ef148c89f4d9155c9c2ea49a4",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/dynamical-systems-theory-chaos.js": "f742827de99291801cd843f5fc9faf2a0dd9e140b056bbad4b3aa1a4afc7b283",
+          "src/learn/data/dynamical-systems-examples.js": "3af5b2d3e6303ea9193712b9a6786be7361ffa9373b997efc67b28bae39bbbf1"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:47.105Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/dynamical-systems-theory-chaos.jsx": "26b3c22fb1570d389fd82c6fb8c69882b0840b7ef148c89f4d9155c9c2ea49a4",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/DynamicalSystemsLabs.jsx": "a67fa41772255058e98331338d70fcbdab2d8bbb9a83db1fa24d6305995976e8",
+          "src/learn/data/dynamical-systems-models.js": "b5bf068e357558100f73f5336b53a43382d0a1decc73a3aaa1467f494732909f",
+          "src/learn/components/lesson-labs/dynamical-systems-labs.css": "719e3bf2f52acfdffaee002f60d95e5991d20f045b1fe0c25005f728818b7d87",
+          "src/learn/data/dynamical-systems-examples.js": "3af5b2d3e6303ea9193712b9a6786be7361ffa9373b997efc67b28bae39bbbf1",
+          "src/learn/data/curriculum/blueprints/dynamical-systems-theory-chaos.js": "f742827de99291801cd843f5fc9faf2a0dd9e140b056bbad4b3aa1a4afc7b283"
+        }
+      },
+      "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+    }
+  ],
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-10-17T12:27:08.825899+00:00",
+    "manuscript": "src/learn/data/topics/dynamical-systems-theory-chaos.jsx",
+    "visualSpecifications": "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/reading-flow-revision.md",
+    "files": {
+      "src/learn/data/topics/dynamical-systems-theory-chaos.jsx": "01c8647e77f1bf322d2f017a8eb1c66d73094d736130eea877b540f1f122adde",
+      "src/learn/components/lesson-labs/DynamicalSystemsLaterSections.jsx": "0f6a847d406c1094fbfce5ce072c13c2ac52044c5c638d10fa11fd62479e2945",
+      "src/learn/components/lesson-labs/DynamicalSystemsReadingFlow.jsx": "1c582f995a048571e78af2ca8ca7a8220f1cf79556362f992ec2253b4f8a20b7",
+      "src/learn/components/lesson-labs/DynamicalSystemsReadingPrimitives.jsx": "589e5bc636784d3106fab67c8f3a2980578d22b4fa928e27c5b50eb32c764fa5",
+      "src/learn/components/lesson-labs/DynamicalSystemsStateDrawings.jsx": "6ec252a63ff322f97232cd8d1c8904bf9068044cd1e0b2446cad74d77234831f",
+      "src/learn/components/lesson-labs/DynamicalSystemsLandscapeDrawings.jsx": "88873c8b8f5f3b45c878ba7ca08d19475365523988d288f81a0483af4d314522",
+      "src/learn/components/lesson-labs/DynamicalSystemsPlaneDrawings.jsx": "6e7bbe7de8ee888312f30465b1639f371111686b1d235d96adf6dc0bb1549ebf",
+      "src/learn/components/lesson-labs/DynamicalSystemsMapDrawings.jsx": "94e730efb844d6ae662c8693b1b61a393de9fb6db989fd91b6003bb6eca8b35d",
+      "src/learn/components/lesson-labs/DynamicalSystemsTentDrawings.jsx": "41724e158d0abf3b6530549db3738b0d0e1b9b0e0fd0f048a30ebd720e4ea5d6",
+      "src/learn/components/lesson-labs/DynamicalSystemsNumericsDrawings.jsx": "3a6381040d4f89a7547f3d0da61c95485d0d4e5e20591c1d99b57812336c6dd7",
+      "src/learn/components/lesson-labs/dynamical-systems-reading.css": "c69af03b98bc30ab2e218afcd7f7b8334d0687463d706586958887d183cc59df",
+      "src/learn/data/dynamical-systems-models.js": "4cba9432e73f653d2c4090f348003473b703bd2723388340376d3b79c2d8e50d",
+      "src/learn/data/dynamical-systems-reading-models.js": "1c7439c23f0dbd5ec05e71b2e701a4dadb6726475306c73d475ca5ded019ee6f",
+      "src/learn/data/dynamical-systems-reading-examples.js": "68e294b0cc05c92b691cefcac061cd608467bfb1b20778f65df2615f1d0e15cc",
+      "src/learn/data/curriculum/blueprints/dynamical-systems-theory-chaos.js": "3d66e87af66ed822bad24af3341d9438d4c10759f5f0aea7cac3c02d436763d9",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/reading-flow-revision.md": "126a5d3b7c0ecc9b805933287e129589d3f9b69fa1ad889e807c77fe45245f34",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/manuscript-r1.md": "df80a4ceb02eab6f0d4c32b47c7bb540b0cbc652708c384fd9b2357725eaa3b3",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/visual-specifications-r1.md": "2d558dca7f172438ae5a720f0e1df2066c934f872f1cf47cd8c23370226c7326",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/check-deep-dive-numbers-r2.py": "a5bdd14edb74e591555f0ca084fc4d80dd9e25fbe8e706c5c563251b865b3c25",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/deep-dive-numbers-r2.stdout.txt": "49ee27806f1d050b84e06b0920a65fde0eca9fbd9fc26821daddc07a57fc3901",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/build-reading-examples-r2.py": "de51f919e1ac8ba9eb6613506a8fad5d0845220fb0c76f63947a787d928ccb1f",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/browser-check-r2.cjs": "2534c636faae59a7caf567d38f81bb7b7fd5db815cac239784863bfdf7c192d4",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_cooling.py": "0d02f1a58985b7649028cb21629b24afc17720a69cf3a5eb965e172d7613f8fb",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_cooling.py.stdout.txt": "20c9f85674c41eb91ba505abb3b9108cb45d995d59f0c0ddca71eae6c8e1c67f",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_cycles.py": "e790914b7a64f62351bed307cd389958a0996ba16c46ece820a86265f5fc0318",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_cycles.py.stdout.txt": "7837b31b081a4d9f3c591fe3556a806f9d23e3a5c7309e9b9bfcdb937ea88d04",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_energy.py": "f818e24c2b8523dd93134af64d283bfbecf2f8d4dd2071364300e22faf0656c1",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_energy.py.stdout.txt": "bf37937a2e07452149d473341f6f9dcc375fd91c28e235e81c48736be39e6f5a",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_exponent.py": "9d24a9875be2c12595f90345456eedc6371877cfa3006069170a2cb055f482e3",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_exponent.py.stdout.txt": "f2595008a74c580059abbb1122c12bd6076fc25cf983ef2b9c98f922fb6c6ce6",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_hopf.py": "943e22353d7e93e82241f6aba82510eb2a784644663f75c1036a1adfed1d8fac",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_hopf.py.stdout.txt": "93e21712808b7d0d98332588058aefc3296a42299a611b45cb4b3cf968eb5536",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_lorenz.py": "b0d85072f0404e3d548ad12dc1a7a851e0c468814cd504d22f99ea84ee063346",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_lorenz.py.stdout.txt": "8df90187029a7c02c7ca4e7bda208b5ba4242b636f86ed2905a7bbd9c139bd0b",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_original.py": "2b254948457a07c5bca874d030667468aa3dec1f5677108d4927f67efc9e70b8",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_original.py.stdout.txt": "6cac36c97deab32a7d8c10ddeda6e190f9351b33743c7057a6b686bbdb2f5b8f",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_practice.py": "f9dd4c2214aed17d3cb29fcb810911af870fbe4f1be66332efc38d362a37c814",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_practice.py.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_practice.py.stdout.txt": "924ad78c1bd7117d015035a9fc9041714774d5821a69c9ebddbbc6bac4734c7e",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_products.py": "c23a184ed232082fb38e935955673ddd1ca4fe1e63d389301ddbbe0273a72964",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_products.py.stdout.txt": "7d2bd79605f8abba0f29353ebe2d718d2ade06ce90d3b017b1890a26334ffaba",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_scalar.py": "27658dddb8069d3f8aaf5ec13eb8cc5ba4a0047038f07cbb0e4d8acb6ab5f945",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_scalar.py.stdout.txt": "3db0eccfc7133c476ad43706f42667424d3f5ce0a7d333b2ac55d320418d1460",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_tent.py": "e558b745ef3be6d8d72e60b5b78edcf73905191b0e8e37bdb64759a3d1b82bd5",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_tent.py.stdout.txt": "e00de61c0d924cd2accea7736b5ba1795f235b9b94e58854a0fc9686b8a65dfb",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_transient.py": "bbc847c2bce3422657cb5971ff01bacbbcd8fd2676b0d9538b0d4f51e0c6d38d",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/dynamics_transient.py.stdout.txt": "45c1c0bd93811800046511b9a4c3aa16d242d3ed1d7a78439f00c62559b35c45",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/lorenz_rk4_scratch.py": "ba1698517dfd80ef9511a4b42ee7d02b1a4620b1c821baf377e56a5857e0f871",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/lorenz_rk4_scratch.py.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "docs/teaching/math-foundations-reading-flow/dynamical-systems-theory-chaos/content-prepared/programmes/lorenz_rk4_scratch.py.stdout.txt": "e7d2ada06a33f8c059812b96e2a73f4c55d03764b999168762f89d44151af3f9"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "nextAction": "Independent reviewer confirms closure of independent-review-r2 findings; then coordinator integration (CI sequence, normal Reader) and registry entry."
+}

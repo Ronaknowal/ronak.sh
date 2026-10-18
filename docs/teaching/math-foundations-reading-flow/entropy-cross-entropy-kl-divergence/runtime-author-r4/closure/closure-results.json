@@ -1,0 +1,100 @@
+{
+  "checks": [
+    {
+      "name": "desktop: section 7 heading order",
+      "passed": true,
+      "detail": "Compute and interpret log loss | Confidence changes what accuracy cannot see | Score a small observed dataset | Deeper: KL as a training term | Deeper: price differences accumulate as evidence | Change continuous units without changing the experiment"
+    },
+    {
+      "name": "desktop: no heading directly followed by another heading",
+      "passed": true,
+      "detail": "P,P,P,P,P,P"
+    },
+    {
+      "name": "desktop: all in-page anchors resolve",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: section 7 has an id and an index link",
+      "passed": true,
+      "detail": "7-compute-and-interpret-log-loss"
+    },
+    {
+      "name": "desktop: H3 subsections carry no ids (index is H2-only)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: no page overflow",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "phone: section 7 heading order",
+      "passed": true,
+      "detail": "Compute and interpret log loss | Confidence changes what accuracy cannot see | Score a small observed dataset | Deeper: KL as a training term | Deeper: price differences accumulate as evidence | Change continuous units without changing the experiment"
+    },
+    {
+      "name": "phone: no heading directly followed by another heading",
+      "passed": true,
+      "detail": "P,P,P,P,P,P"
+    },
+    {
+      "name": "phone: all in-page anchors resolve",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone: section 7 has an id and an index link",
+      "passed": true,
+      "detail": "7-compute-and-interpret-log-loss"
+    },
+    {
+      "name": "phone: H3 subsections carry no ids (index is H2-only)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone: no page overflow",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "tablet-200: section 7 heading order",
+      "passed": true,
+      "detail": "Compute and interpret log loss | Confidence changes what accuracy cannot see | Score a small observed dataset | Deeper: KL as a training term | Deeper: price differences accumulate as evidence | Change continuous units without changing the experiment"
+    },
+    {
+      "name": "tablet-200: no heading directly followed by another heading",
+      "passed": true,
+      "detail": "P,P,P,P,P,P"
+    },
+    {
+      "name": "tablet-200: all in-page anchors resolve",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-200: section 7 has an id and an index link",
+      "passed": true,
+      "detail": "7-compute-and-interpret-log-loss"
+    },
+    {
+      "name": "tablet-200: H3 subsections carry no ids (index is H2-only)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet-200: no page overflow",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "name": "no page or console errors",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}

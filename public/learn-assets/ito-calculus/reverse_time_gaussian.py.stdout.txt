@@ -1,0 +1,5 @@
+p_T = N(0.270671, 0.986263); data N(2.0, 0.25)
+exact p_T reverse SDE           exact N(2.000000, 0.250000); 512-step bias (-0.000898, +0.003712); sample N(2.0092 +- 0.0112, 0.2490 +- 0.0079)
+exact p_T probability-flow ODE  exact N(2.000000, 0.250000); 512-step bias (-0.002105, +0.002135); sample N(1.9904 +- 0.0114, 0.2596 +- 0.0082)
+N(0,1)    reverse SDE           exact N(1.990715, 0.250016); 512-step bias (-0.000862, +0.003712); sample N(1.9999 +- 0.0112, 0.2490 +- 0.0079)
+N(0,1)    probability-flow ODE  exact N(1.863725, 0.253482); 512-step bias (-0.002686, +0.002165); sample N(1.8535 +- 0.0115, 0.2632 +- 0.0083)

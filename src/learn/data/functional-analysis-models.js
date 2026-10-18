@@ -1,4 +1,5 @@
 /** Finite, deterministic teaching models; ranges are intentional arithmetic contracts. */
+import { capstoneData } from './functional-analysis-capstone-data.js';
 function bounded(value, minimum, maximum, label) {
   if (typeof value !== 'number' || !Number.isFinite(value) || value < minimum || value > maximum) {
     throw new RangeError(`${label} must be a finite number from ${minimum} to ${maximum}.`);
@@ -11,17 +12,18 @@ export function functionalNumber(value) {
   if (Math.abs(value) < 0.0001 || Math.abs(value) >= 100000) return value.toExponential(3);
   return Number(value.toFixed(5)).toString();
 }
-export function spikeState(epsilon = 0.125, height = 1) {
-  bounded(epsilon, 0.005, 0.45, 'Half-width');
+// Triangle of the given height and half-width eta centred at .5.
+export function spikeState(eta = 0.125, height = 1) {
+  bounded(eta, 0.005, 0.45, 'Half-width');
   bounded(height, 0, 3, 'Height');
   return {
-    epsilon,
+    eta,
     height,
     center: 0.5,
-    squaredSize: 2 * epsilon * height ** 2 / 3,
-    slopeEnergy: 2 * height ** 2 / epsilon,
+    squaredSize: 2 * eta * height ** 2 / 3,
+    slopeEnergy: 2 * height ** 2 / eta,
     maximum: height,
-    value: t => height * Math.max(0, 1 - Math.abs(t - 0.5) / epsilon)
+    value: t => height * Math.max(0, 1 - Math.abs(t - 0.5) / eta)
   };
 }
 export const slopeBreaks = [0, 0.25, 0.5, 0.75, 1];
@@ -165,7 +167,7 @@ export function kernelRidgeState(gamma = 1, lambda = 0.05, query = 0.5, fixture 
   const residuals = xs.map((value, i) => predict(value) - ys[i]);
   // This finite Gaussian kernel is PSD; use its explicit Gaussian feature series
   // for a nonnegative norm sum, avoiding cancellation in alpha^T K alpha.
-  // exp(-gamma*x²) (sqrt(2gamma)*x)^m/sqrt(m!), with m up to192.
+  // exp(-gamma*x²) (sqrt(2gamma)*x)^m/sqrt(m!), with m up to 192.
   let features = xs.map(value => Math.exp(-gamma * value ** 2));
   let squaredNorm = 0;
   for (let degree = 0; degree <= 192; degree += 1) {
@@ -230,7 +232,7 @@ export function kernelQuadratureState(node = 0.5, weight = null) {
   const chosen = weight === null ? optimal : weight;
   const mean = t => t - t * t / 2;
   const residual = t => mean(t) - chosen * Math.min(node, t);
-  // Exact integrals of (1-t-weight)^2 on[0,node] and (1-t)^2 on[node,1].
+  // Exact integrals of (1-t-weight)^2 on [0,node] and (1-t)^2 on [node,1].
   // Midpoint mean-square + interval variance is nonnegative term by term.
   const first = node * ((1 - node / 2 - chosen) ** 2 + node ** 2 / 12);
   const second = (1 - node) ** 3 / 3;
@@ -248,5 +250,130 @@ export function kernelQuadratureState(node = 0.5, weight = null) {
     linearError: Math.abs(0.5 - chosen * node),
     worstCase: t => residual(t) / Math.sqrt(squaredError),
     endpointNote: node === 0 ? 'Every function is zero at the anchor; this observation supplies no integral information. Any weight has the same error.' : null
+  };
+}
+
+// Two curves and their sum (F01) and the anchored difference measured three ways (F02).
+export const sumCurves = {
+  f: t => t,
+  g: t => Math.sin(Math.PI * t) / 2,
+  marks: [0.25, 0.5, 0.75]
+};
+export const differenceMeasures = {
+  difference: t => t - Math.sin(Math.PI * t) / 2,
+  slope: t => 1 - Math.PI / 2 * Math.cos(Math.PI * t),
+  // sup|d| is attained at t=1; the two integrals are exact closed forms.
+  supremum: 1,
+  supremumAt: 1,
+  squaredL2: 1 / 3 - 1 / Math.PI + 1 / 8,
+  slopeEnergy: 1 + Math.PI ** 2 / 8
+};
+
+// Orthonormal L2[0,1] eigenfunctions of f -> int_0^1 min(x,t) f(t) dt and their eigenvalues.
+export const minKernelMode = (j, t) => Math.SQRT2 * Math.sin((j - 0.5) * Math.PI * t);
+export const minKernelEigenvalue = j => 1 / ((j - 0.5) * Math.PI) ** 2;
+// Exact L2 coefficients of f(t)=t in those modes, and the partial expansion with `terms` modes.
+export const identityCoefficient = j => Math.SQRT2 * (j % 2 === 1 ? 1 : -1) / ((j - 0.5) * Math.PI) ** 2;
+export function identityPartialSum(terms, t) {
+  let sum = 0;
+  for (let j = 1; j <= terms; j += 1) sum += identityCoefficient(j) * minKernelMode(j, t);
+  return sum;
+}
+export function identityPartialMeasures(terms) {
+  let squaredL2 = 0;
+  let energy = 0;
+  for (let j = 1; j <= terms; j += 1) {
+    squaredL2 += identityCoefficient(j) ** 2;
+    energy += identityCoefficient(j) ** 2 / minKernelEigenvalue(j);
+  }
+  return { squaredL2, energy };
+}
+
+// Cyclic Jacobi eigen-decomposition for a small symmetric matrix (columns are eigenvectors).
+export function symmetricEigen(matrix) {
+  const n = matrix.length;
+  const a = matrix.map(row => row.slice());
+  const v = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));
+  for (let sweep = 0; sweep < 100; sweep += 1) {
+    let off = 0;
+    for (let p = 0; p < n; p += 1) for (let q = p + 1; q < n; q += 1) off += a[p][q] ** 2;
+    if (off < 1e-22) break;
+    for (let p = 0; p < n; p += 1) {
+      for (let q = p + 1; q < n; q += 1) {
+        if (Math.abs(a[p][q]) < 1e-300) continue;
+        const theta = (a[q][q] - a[p][p]) / (2 * a[p][q]);
+        const t = Math.sign(theta || 1) / (Math.abs(theta) + Math.sqrt(theta * theta + 1));
+        const c = 1 / Math.sqrt(t * t + 1);
+        const s = t * c;
+        for (let k = 0; k < n; k += 1) {
+          const akp = a[k][p];
+          const akq = a[k][q];
+          a[k][p] = c * akp - s * akq;
+          a[k][q] = s * akp + c * akq;
+        }
+        for (let k = 0; k < n; k += 1) {
+          const apk = a[p][k];
+          const aqk = a[q][k];
+          a[p][k] = c * apk - s * aqk;
+          a[q][k] = s * apk + c * aqk;
+        }
+        for (let k = 0; k < n; k += 1) {
+          const vkp = v[k][p];
+          const vkq = v[k][q];
+          v[k][p] = c * vkp - s * vkq;
+          v[k][q] = s * vkp + c * vkq;
+        }
+      }
+    }
+  }
+  const order = a.map((row, i) => i).sort((i, j) => a[j][j] - a[i][i]);
+  return { values: order.map(i => a[i][i]), vectors: order.map(i => v.map(row => row[i])) };
+}
+
+// The Gram matrix of min(x,z) on midpoints (i-1/2)/n, divided by n: its leading
+// eigenvalues approach the operator's, and sqrt(n) times its eigenvectors sample the modes.
+export function gramOperatorBridge(n, count = 3) {
+  if (!Number.isInteger(n) || n < 3 || n > 60) throw new RangeError('Use 3 to 60 grid points.');
+  const grid = Array.from({ length: n }, (_, i) => (i + 0.5) / n);
+  const { values, vectors } = symmetricEigen(grid.map(x => grid.map(z => Math.min(x, z) / n)));
+  return {
+    grid,
+    values: values.slice(0, count),
+    vectors: vectors.slice(0, count).map((vector, rank) => {
+      const scaled = vector.map(value => value * Math.sqrt(n));
+      const alignment = scaled.reduce((sum, value, i) => sum + value * minKernelMode(rank + 1, grid[i]), 0);
+      return alignment < 0 ? scaled.map(value => -value) : scaled;
+    })
+  };
+}
+
+// The exact two-dimensional slice span{p, h} for the representer lab: the tent p
+// (squared norm 4) and the unit-amplitude wiggle h (squared norm 8) are orthogonal.
+export function representerSlice(amplitude) {
+  bounded(amplitude, -1.5, 1.5, 'Wiggle amplitude');
+  return { p: [2, 0], hidden: [0, amplitude * Math.sqrt(8)], total: [2, amplitude * Math.sqrt(8)], squaredNorm: 4 + 8 * amplitude ** 2 };
+}
+
+// Bandwidth lab: the capstone's standardized training/validation draws, lambda fixed at .001.
+export function bandwidthState(gamma = 10) {
+  bounded(gamma, 0.05, 40, 'Gamma');
+  const lambda = 0.001;
+  const xs = capstoneData.train.map(row => row[0]);
+  const ys = capstoneData.train.map(row => row[1]);
+  const n = xs.length;
+  const kernel = (a, b) => Math.exp(-gamma * (a - b) ** 2);
+  const shifted = xs.map((a, i) => xs.map((b, j) => kernel(a, b) + (i === j ? n * lambda : 0)));
+  const alpha = solvePositiveDefinite(shifted, ys);
+  const predict = t => xs.reduce((sum, value, i) => sum + alpha[i] * kernel(value, t), 0);
+  const mse = rows => rows.reduce((sum, [x, y]) => sum + (predict(x) - y) ** 2, 0) / rows.length;
+  return {
+    gamma,
+    lambda,
+    predict,
+    train: capstoneData.train,
+    validation: capstoneData.validation,
+    trainMse: mse(capstoneData.train),
+    validationMse: mse(capstoneData.validation),
+    reach: 1 / Math.sqrt(gamma)
   };
 }

@@ -1,0 +1,5 @@
+failing sensor square: {'s1': ('Region', 'Wrong')}
+after repair both squares commute
+old compatible pairs: [('s0', 't0'), ('s1', 't1')]
+their images: [('S0', 'T0'), ('S1', 'T1')]
+new pairs no old pair reaches: [('S0', 'T1'), ('S1', 'T0')]

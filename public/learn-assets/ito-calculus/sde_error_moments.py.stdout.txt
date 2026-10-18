@@ -1,0 +1,9 @@
+euler, n=4: RMS=0.25060757, mean bias=-0.02772470
+milstein, n=4: RMS=0.12920177, mean bias=-0.02772470
+euler, n=16: RMS=0.11793833, mean bias=-0.00731908
+milstein, n=16: RMS=0.03634495, mean bias=-0.00731908
+euler, n=64: RMS=0.05742640, mean bias=-0.00185589
+milstein, n=64: RMS=0.00938284, mean bias=-0.00185589
+euler, n=256: RMS=0.02849217, mean bias=-0.00046564
+milstein, n=256: RMS=0.00236506, mean bias=-0.00046564
+small-error case: RMS=1.246263736118e-08, mean bias=0.0

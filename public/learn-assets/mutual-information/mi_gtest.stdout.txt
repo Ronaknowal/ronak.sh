@@ -1,0 +1,6 @@
+plug-in MI: 0.130812 nats = 0.188722 bits
+2N * MI: 20.929926   SciPy G: 20.929926   dof: 1   p-value: 4.76e-06
+2x2, N=100: mean plug-in 0.005188 nats, approximation 0.005000
+4x4, N=100: mean plug-in 0.047176 nats, approximation 0.045000
+8x8, N=100: mean plug-in 0.294185 nats, approximation 0.245000
+8x8, N=2000: mean plug-in 0.012344 nats, approximation 0.012250

@@ -1,0 +1,4 @@
+forward at x = 1: 1
+backward at x = 1 with q = 1: 6
+direct derivative of x^6 at 1: 6
+reverse of copy at q = (28, 24): 52
