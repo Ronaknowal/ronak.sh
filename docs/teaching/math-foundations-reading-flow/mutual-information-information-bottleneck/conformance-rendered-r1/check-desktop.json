@@ -1,0 +1,27 @@
+{
+ "layout": "desktop",
+ "fresh": true,
+ "errors": [],
+ "overflow": 0,
+ "rawNotation": [
+  "eimage groupsFor X uniform on {−2, −1, 0, 1, 2} an",
+  " X uniform on {−2, −1, 0, 1, 2} and Y = X², draw e",
+  "28 bits. The magnitude groups {−2, 2}, {−1, 1} and",
+  "s. The magnitude groups {−2, 2}, {−1, 1} and {0} a",
+  "The magnitude groups {−2, 2}, {−1, 1} and {0} are ",
+  "gnitude groups {−2, 2}, {−1, 1} and {0} are each l",
+  "e groups {−2, 2}, {−1, 1} and {0} are each label-p",
+  "groups {−2, 2}, {−1, 1} and {0} are each label-pur",
+  "l referencesscikit-learn mutual_info_score and mut",
+  "erencesscikit-learn mutual_info_score and mutual_i",
+  "rn mutual_info_score and mutual_info_classif: coun",
+  "tual_info_score and mutual_info_classif: count inp",
+  "der its shown name; keep finite_ib_reference.py be",
+  " its shown name; keep finite_ib_reference.py besid",
+  "e_ib_reference.py beside finite_ib_numpy.py, and p",
+  "b_reference.py beside finite_ib_numpy.py, and peng",
+  "its attribution beside penguins_information.py.Dow"
+ ],
+ "overlaps": [],
+ "sweep": []
+}

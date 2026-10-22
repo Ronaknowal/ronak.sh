@@ -115,7 +115,7 @@ export const complexTransformExamples = {
     "language": "python",
     "code": "import sympy as sp\n\nt = sp.symbols('t', nonnegative=True)\ns = sp.symbols('s', positive=True)\nY = (2/s + 3)/(s+2)\ny = 1 + 2*sp.exp(-2*t)\nprint('partial fractions:', sp.apart(Y, s))\nprint('ODE residual:', sp.simplify(sp.diff(y,t)+2*y-2))\nprint('initial:', y.subs(t,0))\nprint('transform agrees:', sp.simplify(sp.laplace_transform(y,t,s,noconds=True)-Y) == 0)\n",
     "expected": "partial fractions: 2/(s + 2) + 1/s\nODE residual: 0\ninitial: 3\ntransform agrees: True",
-    "interpretation": "The extra 3/(s+2) is the initial-state contribution. The result y=1+2e^(−2t) satisfies both the differential equation and the prescribed initial value.",
+    "interpretation": "The extra 3/(s+2) is the initial-state contribution. The result y=1+2e⁻²ᵗ satisfies both the differential equation and the prescribed initial value.",
     "environment": "Python 3.12; SymPy",
     "file": "laplace_initial_conditions.py"
   },
@@ -135,13 +135,13 @@ export const complexTransformExamples = {
     "language": "python",
     "code": "import sympy as sp\n\nt, s = sp.symbols('t s', positive=True)\nh = t*sp.exp(-t)\nH = 1/(s+1)**2\nprint('ordinary residual after impulse:', sp.simplify(sp.diff(h,t,2)+2*sp.diff(h,t)+h))\nprint('position at 0+:', sp.limit(h,t,0,dir='+'))\nprint('velocity at 0+:', sp.limit(sp.diff(h,t),t,0,dir='+'))\nprint('transform agrees:', sp.simplify(sp.laplace_transform(h,t,s,noconds=True)-H) == 0)\n",
     "expected": "ordinary residual after impulse: 0\nposition at 0+: 0\nvelocity at 0+: 1\ntransform agrees: True",
-    "interpretation": "The impulse response t e^(−t) is zero in position at the initial instant but has right derivative 1. A unit impulse in the second-order equation changes velocity, not position.",
+    "interpretation": "The impulse response te⁻ᵗ is zero in position at the initial instant but has right derivative 1. A unit impulse in the second-order equation changes velocity, not position.",
     "environment": "Python 3.12; SymPy",
     "file": "repeated_pole_impulse.py"
   },
   "shift": {
     "title": "Rewrite the function after shifting time",
-    "question": "Is the transform of u(t−1)t just e^(−s)/s²?",
+    "question": "Is the transform of u(t−1)t just e⁻ˢ/s²?",
     "language": "python",
     "code": "import math\nfrom scipy.integrate import quad\n\nfor s in [1, 2, 3]:\n    actual = quad(lambda t: t*math.exp(-s*t), 1, math.inf)[0]\n    correct = math.exp(-s)*(1/s**2+1/s)\n    wrong = math.exp(-s)/s**2\n    print(f's={s}: integral={actual:.6f}, correct={correct:.6f}, shortcut={wrong:.6f}')\n",
     "expected": "s=1: integral=0.735759, correct=0.735759, shortcut=0.367879\ns=2: integral=0.101501, correct=0.101501, shortcut=0.033834\ns=3: integral=0.022128, correct=0.022128, shortcut=0.005532",
@@ -155,7 +155,7 @@ export const complexTransformExamples = {
     "language": "python",
     "code": "import math\n\nfor t in [0, 1, 2]:\n    state = [math.exp(t), math.exp(-t)]\n    output = state[1]\n    print(f't={t}: hidden={state[0]:.6f}, visible={output:.6f}')\nprint('A=diag(1,-1), B=(0,1), C=(0,1): H(s)=1/(s+1)')\n",
     "expected": "t=0: hidden=1.000000, visible=1.000000\nt=1: hidden=2.718282, visible=0.367879\nt=2: hidden=7.389056, visible=0.135335\nA=diag(1,-1), B=(0,1), C=(0,1): H(s)=1/(s+1)",
-    "interpretation": "The input-output transfer is 1/(s+1), but the unseen first state grows like e^t. Stable visible poles do not certify stability for every initial condition of a nonminimal realization.",
+    "interpretation": "The input-output transfer is 1/(s+1), but the unseen first state grows like eᵗ. Stable visible poles do not certify stability for every initial condition of a nonminimal realization.",
     "environment": "Python 3.12 standard library",
     "file": "hidden_state_response.py"
   },

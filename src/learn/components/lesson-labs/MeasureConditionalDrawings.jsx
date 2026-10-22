@@ -128,7 +128,7 @@ export function WeightedCells({ state = conditionalMeanState() }) {
                   {c.faces.map((face, j) => (
                     <g key={face}>
                       <MLabel x={12} y={26 + j * 62} colour={mc[1]}>
-                        p{face}Y{face}=
+                        p{'₀₁₂₃₄₅₆'[face]}Y{'₀₁₂₃₄₅₆'[face]}=
                         {mt(state.rows[face - 1].weight * state.rows[face - 1].loss, 3)}
                       </MLabel>
                       <MArrow
@@ -161,7 +161,10 @@ function EventIdentities() {
     events = informationState('pairs', 3).algebra;
   return (
     <>
-      <WeightedCells state={s} />
+      <p>
+        The three cell predictions 1, 4 and 10 come from the weighted cells above. Each row adds
+        their contributions over one observable event.
+      </p>
       <MTable
         label="Every observable event preserves its loss integral"
         columns={['Event', '∑pY', '∑pZ', '∑p(Y−Z)']}
@@ -274,7 +277,7 @@ function ProjectionTriangle() {
     </>
   );
 }
-export function PatientTimeline({ risk = false }) {
+export function PatientTimeline() {
   return (
     <>
       <p>
@@ -331,10 +334,9 @@ export function PatientTimeline({ risk = false }) {
       </MResponsive>
       <p>
         Cyan past measurements enter h(X); the pink future outcome enters evaluation after
-        prediction. Crossing the amber boundary backward with Y would leak information.{' '}
-        {risk
-          ? 'Risk integrates the measurable loss against the deployment patient law. A finite value requires integrability; train-data and seed randomness must be included or conditioned on.'
-          : 'This drawing assigns neither independence to repeated measurements nor an invented accuracy score.'}
+        prediction. Crossing the amber boundary backward with Y would leak information. Notice
+        that each patient contributes several measurements but one trajectory: the sampled unit is
+        the patient line, not the dot.
       </p>
     </>
   );
@@ -343,10 +345,23 @@ function RNConstruction() {
   const s = conditionalMeanState();
   return (
     <>
-      <WeightedCells state={s} />
+      <p>
+        The same three pair cells as the weighted-cell drawing in section 9, now read as two
+        measures on 𝒢: the reference P and the loss measure ν.
+      </p>
       <MTable
         label="The same three events under reference and loss measures"
-        columns={['𝒢 cell A', 'μ(A)=P(A)', 'ν(A)=∫A Y dP', 'Density Z on A', '∫A Z dP']}
+        columns={[
+          '𝒢 cell A',
+          'μ(A)=P(A)',
+          <>
+            ν(A)=∫<sub>A</sub>Y dP
+          </>,
+          'Density Z on A',
+          <>
+            ∫<sub>A</sub>Z dP
+          </>,
+        ]}
         rows={s.cells.map((c) => [
           set(c.faces),
           mt(c.mass),
@@ -362,8 +377,7 @@ function RNConstruction() {
         integral against μ reproduces ν on every 𝒢 event.
       </p>
       <p>
-        The pictured finite cell division verifies this example; the theorem supplies existence
-        beyond cells. For signed integrable Y, construct ν⁺ and ν⁻ from Y⁺ and Y⁻ and subtract their
+        For signed integrable Y, construct ν⁺ and ν⁻ from Y⁺ and Y⁻ and subtract their
         two finite-integral densities.
       </p>
     </>
@@ -400,8 +414,8 @@ export default function ConditionalDrawing({ id }) {
         <>
           <TriangleSupport conditional />
           <p>
-            For every Borel A⊆(0,1), the original integral ∫A∫₀ˣ2y dy dx and prediction integral
-            ∫A(x/2)(2x) dx both equal ∫A x² dx. At x=0 choose a version without changing any
+            For every Borel A⊆(0,1), the original integral ∫<sub>A</sub>∫₀ˣ2y dy dx and prediction
+            integral ∫<sub>A</sub>(x/2)(2x) dx both equal ∫<sub>A</sub>x² dx. At x=0 choose a version without changing any
             integral; never divide by P(X=x)=0.
           </p>
         </>

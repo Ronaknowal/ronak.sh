@@ -71,6 +71,7 @@
 .decision-lesson .dt-hatch { fill: url(#dt-hatch); }
 .decision-lesson .dt-selected { fill: none; stroke: var(--dt-amber); stroke-width: 3; }
 .decision-lesson .dt-outline { fill: none; stroke: var(--dt-text); stroke-width: 1.2; }
+.decision-lesson .dt-ring-ref { fill: none; stroke: var(--dt-ref); stroke-width: 1.8; }
 .decision-lesson .dt-node { fill: var(--dt-cell); stroke: var(--dt-text); stroke-width: 1.4; }
 .decision-lesson .dt-edge { stroke: var(--dt-muted); stroke-width: 1.4; fill: none; }
 .decision-lesson .dt-text-amber { fill: var(--dt-amber) !important; }
@@ -92,8 +93,10 @@
 .decision-lesson .decision-practice details { margin: 0.5rem 0; }
 .decision-lesson .decision-practice summary { cursor: pointer; color: var(--dt-amber); }
 
-/* Narrow screens scale the drawings down; enlarge their labels so they stay near reading size. */
-@media (max-width: 560px) {
+/* Narrow drawing columns scale the drawings down; enlarge their labels so they stay near reading size.
+   A container query also catches 768 px with 200% text, where the column is narrow but the viewport is not. */
+.decision-lesson .dt-panels { container-type: inline-size; }
+@container (max-width: 560px) {
   .decision-lesson .dt-svg text { font-size: 16px; }
   .decision-lesson .dt-svg .dt-small,
   .decision-lesson .dt-axes text { font-size: 14.5px; }

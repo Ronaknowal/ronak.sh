@@ -1,0 +1,1394 @@
+== D04 default
+Three-entry worked example: fixed binary addresses
+
+Address	Reconstruction
+00	000
+01	001
+10	111
+11	unused address
+
+Three entries: log₂3 / 3 ≈ 0.52832 cardinality bits; ⌈log₂3⌉ / 3 = 2/3 fixed index bits per source bit.
+
+000
+001
+010
+011
+100
+101
+110
+111
+index 0: 000
+index 1: 111
+
+Each flow colour names one reconstruction word, as in the worked figure above; it is not the bit-value colour.
+
+Your codebook and its complete fixed-width address space
+
+Address	Reconstruction
+0	000
+1	111
+M entries
+2
+Index bits per block
+1
+Fixed rate, bits / source bit
+0.3333333
+Cardinality log₂M / 3
+0.3333333
+Expected wrong fraction
+0.25
+Worst positive-probability block
+0.3333333
+Codebook (ascending order breaks ties)
+000 / 111 (worked two-entry code)
+000 / 001 / 111 (three entries, one unused address)
+000 / 001 / 110 / 111 (four entries)
+all eight words (lossless)
+Source bit-one probability p
+Reset investigation
+
+== D12 default
+Joint cell area = source-row mass × conditional width
+
+source 0: row height 0.8, solid boundary
+source 1: row height 0.2, dashed boundary
+reconstruction 0: amber width
+reconstruction 1: blue width
+
+Same joint law, now select a source row
+
+source X ↓ / reconstruction X̂ →	0	1
+0	0.7875	0.0125
+1	0.0875	0.1125
+Joint cell (0,1) = 0.0125
+Source-row denominator p(X=0) = 0.8
+q(1|0) = 0.0125 / 0.8 = 0.015625
+Forward false positive
+0.015625
+Forward false negative
+0.4375
+Actual mismatch
+0.1
+
+Compare with a symmetric forward channel at the same source and actual error
+
+Rule	False positive	False negative	MI bits
+Backward optimum	0.015625	0.4375	0.2529325
+Symmetric forward candidate	0.1	0.1	0.3577508
+Binary source probability p
+p = .1
+p = .2
+p = .5 (fair bits)
+Binary error budget D
+Reset investigation
+
+== D14 default
+0
+0.5
+0
+1
+Information I · bits/source bit
+Distortion D · wrong-bit fraction
+● Selected budget D
+0.25
+● R at that budget
+0.1887219
+Constant threshold
+0.5
+◇ Priced optimum D
+0.2
+◇ Priced optimum I
+0.2780719
+Objective intercept I + λD
+0.6780719
+
+× Actual fair-source 000/111 code: D=.25, fixed rate=1/3. Its point differs from the theoretical frontier.
+
+Dashed support line slope −2 bits per distortion unit. Moving λ preserves the selected budget marker.
+
+Source probability p
+p = .1
+p = .5 (fair bits)
+Selected budget D
+Distortion price λ
+Reset investigation
+
+== D31 default
+-12
+0
+12
+-12
+0
+12
+Conditional mean of X̂
+Source x
+
+Dashed reference: identity. Blue line: μ+(1−D/v)(x−μ) in the interior, with μ=0; edge branches are stated below.
+
+-5.2
+0
+5.2
+0
+0.353
+Probability density / source unit
+(X̂ − 2.25) / 1 · detail coordinate
+
+X̂ conditional on selected x=3: mean 2.25, variance 1.6875, standard deviation 1.299038. Thick baseline spans ±1 standard deviation.
+
+This detail view uses offsets from the conditional mean: one axis unit is 1 source unit, so multiply an axis coordinate by 1, then add 2.25. Density height retains its original units.
+
+Branch
+Interior Gaussian
+Rate · bits
+1
+Shrink
+0.75
+Conditional mean
+2.25
+Conditional variance
+1.6875
+Actual distortion
+2.25
+Unused budget
+0
+
+Backward interior law: independent X̂ variance 6.75 plus error variance 2.25 gives source variance 9. The forward noise variance is D(1−D/v), not D.
+
+Gaussian source variance v
+Gaussian error budget D
+Selected source value x
+Reset investigation
+
+== D34 default
+0
+3
+0
+9
+Variance or allowed error · squared units
+Component 1 · Component 2
+
+Neutral hatch = allowed error. Unfilled height = retained variance. Amber outline = component 1; blue outline = component 2. Dashed horizontal level θ=2.
+
+Current allocation: rates add per vector
+
+Component	Variance	Error	Retained variance	Rate bits
+Component 1	9	2	7	1.084963
+Component 2	1	1	0	0
+Total allocated error
+3
+Common level θ
+2
+Total bits per vector
+1.084963
+Unused total budget
+0
+Component 1 variance
+Component 2 variance
+Total vector error budget
+Reset investigation
+
+== D39 default
+Source-row height and conditional-output width encode the actual joint law
+
+source −1: row height 0.5, solid boundary
+source +1: row height 0.5, dashed boundary
+reconstruction -1: amber width
+reconstruction 1: blue width
+
+Paired probabilities
+
+source sign ↓ / reconstruction →	-1	1
+−1	0.25	0.25
++1	0.25	0.25
+
+Reconstruction marginal
+
+X̂=-1 = 0.5
+X̂=1 = 0.5
+Selected pair: X=-1, X̂=1, probability 0.25
+Residual -2 → squared cost 4
+Weighted contribution 1
+Current MSE
+2
+Current MI bits
+0
+
+Three rules on the same fair-sign source
+
+Rule	MSE	MI bits	Input-dependent message?
+Constant zero	1	0	no
+Independent signs	2	0	no
+Copy source	0	1	yes
+Reconstruction rule
+Constant zero
+Independent signs
+Copy the source sign
+Independent output plus-one probability
+
+Changing the independent output prevalence changes its histogram, but MSE remains 2. At prevalence .5 the histogram matches the source.
+
+Reset investigation
+
+== D40 default
+Source probabilities stay fixed while consequences change
+
+Source	p	cost to 0	cost to 1	cost to 3
+0	0.7	0	1	9
+1	0.2	1	0	4
+3	0.1	9	4	0
+
+Conditional channel after exactly 500 marginal updates
+
+source ↓ / reconstruction →	0	1	3
+0	0.5363933	0.4636067	9.324e-79
+1	0.5018004	0.4981996	1.322e-78
+3	0.4328931	0.5671069	2.620e-78
+
+Induced output law from this channel
+
+X̂=0 = 0.5191247
+X̂=1 = 0.4808753
+X̂=3 = 1.179e-78
+High source 3: conditional row cost Σⱼ qⱼ|ᵢ dᵢⱼ = 6.164465
+Population contribution pᵢ × row cost = 0.1 × 6.164465 = 0.6164465
+Applied marginal updates
+500
+I bits
+0.00292709
+Weighted D
+1.041331
+Actual I + λD
+0.1070602
+All-column lower bound
+0.1070465
+Achieved objective gap
+0.0000136984
+
+Every edit restarts from the uniform output guess and applies exactly 500 marginal updates; the gap readout states how far that result can be from the optimum.
+
+High-source-row cost multiplier
+Distortion price λ
+Reset investigation
+
+== D41 default
+Source blocks choose codewords before byte framing
+
+Block	Source (padded)	Index bit	Reconstruction
+0	
+0
+0
+1
+0
+2
+0
+	0	
+0
+0
+1
+0
+2
+0
+
+1	
+3
+0
+4
+0
+5
+1
+	0	
+3
+0
+4
+0
+5
+0
+changed
+
+2	
+6
+0
+7
+1
+8
+0
+	0	
+6
+0
+7
+0
+changed
+8
+0
+
+3	
+9
+0
+10
+1
+11
+1
+	1	
+9
+1
+changed
+10
+1
+11
+1
+
+4	
+12
+1
+13
+0
+14
+0
+	0	
+12
+0
+changed
+13
+0
+14
+0
+
+5	
+15
+1
+16
+0
+17
+1
+	1	
+15
+1
+16
+1
+changed
+17
+1
+
+6	
+18
+1
+19
+1
+20
+0
+	1	
+18
+1
+19
+1
+20
+1
+changed
+
+7	
+21
+1
+22
+1
+23
+1
+	1	
+21
+1
+22
+1
+23
+1
+Selected block 0
+0
+0
+1
+0
+2
+0
+One index bit 
+0
+0
+Reconstruction 
+0
+0
+1
+0
+2
+0
+
+Byte 0: count header · 0x00
+
+0
+0
+0
+0
+0
+0
+0
+0
+
+Byte 1: count header · 0x00
+
+0
+0
+0
+0
+0
+0
+0
+0
+
+Byte 2: count header · 0x00
+
+0
+0
+0
+0
+0
+0
+0
+0
+
+Byte 3: count header · 0x18
+
+0
+0
+0
+1
+1
+0
+0
+0
+
+Byte 4: payload · 0x17
+
+0
+0
+0
+1
+0
+1
+1
+1
+
+Header is unsigned 32-bit big-endian count 24. White outline identifies the selected payload bit; neutral hatch identifies unused payload padding. Index bits keep a neutral message identity.
+
+Payload bits
+8
+Complete bytes
+5
+Raw packed source bytes
+3
+Payload bits / source bit
+0.3333333
+Complete bits / source bit
+1.666667
+Wrong original positions
+6
+Binary source, at most 48 positions
+Selected source block
+0: 000
+1: 001
+2: 010
+3: 011
+4: 100
+5: 101
+6: 110
+7: 111
+Reset investigation
+
+== D47 default
+0
+148
+-10
+1
+log₁₀ objective gap (upper − lower), bits
+Marginal updates t
+
+Neutral marks describe the whole objective: the gap curve, the displayed update and the interval below. Amber, blue and lavender keep naming the columns X̂=0, X̂=1 and X̂=3.
+
+Objective interval in bits: the unknown optimum J* lies between the endpoints
+
+-0.1
+1.1
+□ Lower bound: 0.3667033
+● Achieved I + λD: 0.8049835
+0
+1.88
+Score gⱼ; dashed line g = 1
+Bars, left to right: X̂=0, X̂=1, X̂=3; number = score
+1.591
+1.101
+0.3086
+
+Old output law rᵗ that produced this channel
+
+X̂=0 = 0.3333333
+X̂=1 = 0.3333333
+X̂=3 = 0.3333333
+
+After 0 marginal updates: I = 0.442624 bits, D = 0.36236, bracket [0.366703266, 0.804983525], gap 0.438 bits.
+
+First output guess
+Uniform (1/3, 1/3, 1/3)
+Locked to X̂=0: (1, 0, 0)
+Marginal updates shown:
+0
+Reset investigation
+
+== D04 Codebook (ascending order breaks ties) = 0,7
+Three-entry worked example: fixed binary addresses
+
+Address	Reconstruction
+00	000
+01	001
+10	111
+11	unused address
+
+Three entries: log₂3 / 3 ≈ 0.52832 cardinality bits; ⌈log₂3⌉ / 3 = 2/3 fixed index bits per source bit.
+
+000
+001
+010
+011
+100
+101
+110
+111
+index 0: 000
+index 1: 111
+
+Each flow colour names one reconstruction word, as in the worked figure above; it is not the bit-value colour.
+
+Your codebook and its complete fixed-width address space
+
+Address	Reconstruction
+0	000
+1	111
+M entries
+2
+Index bits per block
+1
+Fixed rate, bits / source bit
+0.3333333
+Cardinality log₂M / 3
+0.3333333
+Expected wrong fraction
+0.25
+Worst positive-probability block
+0.3333333
+Codebook (ascending order breaks ties)
+000 / 111 (worked two-entry code)
+000 / 001 / 111 (three entries, one unused address)
+000 / 001 / 110 / 111 (four entries)
+all eight words (lossless)
+Source bit-one probability p
+Reset investigation
+
+== D04 Codebook (ascending order breaks ties) = 0,1,7
+Three-entry worked example: fixed binary addresses
+
+Address	Reconstruction
+00	000
+01	001
+10	111
+11	unused address
+
+Three entries: log₂3 / 3 ≈ 0.52832 cardinality bits; ⌈log₂3⌉ / 3 = 2/3 fixed index bits per source bit.
+
+000
+001
+010
+011
+100
+101
+110
+111
+index 0: 000
+index 1: 001
+index 2: 111
+
+Each flow colour names one reconstruction word, as in the worked figure above; it is not the bit-value colour.
+
+Your codebook and its complete fixed-width address space
+
+Address	Reconstruction
+00	000
+01	001
+10	111
+11	unused address
+M entries
+3
+Index bits per block
+2
+Fixed rate, bits / source bit
+0.6666667
+Cardinality log₂M / 3
+0.5283208
+Expected wrong fraction
+0.2083333
+Worst positive-probability block
+0.3333333
+Codebook (ascending order breaks ties)
+000 / 111 (worked two-entry code)
+000 / 001 / 111 (three entries, one unused address)
+000 / 001 / 110 / 111 (four entries)
+all eight words (lossless)
+Source bit-one probability p
+Reset investigation
+
+== D04 Codebook (ascending order breaks ties) = 0,1,6,7
+Three-entry worked example: fixed binary addresses
+
+Address	Reconstruction
+00	000
+01	001
+10	111
+11	unused address
+
+Three entries: log₂3 / 3 ≈ 0.52832 cardinality bits; ⌈log₂3⌉ / 3 = 2/3 fixed index bits per source bit.
+
+000
+001
+010
+011
+100
+101
+110
+111
+index 0: 000
+index 1: 001
+index 2: 110
+index 3: 111
+
+Each flow colour names one reconstruction word, as in the worked figure above; it is not the bit-value colour.
+
+Your codebook and its complete fixed-width address space
+
+Address	Reconstruction
+00	000
+01	001
+10	110
+11	111
+M entries
+4
+Index bits per block
+2
+Fixed rate, bits / source bit
+0.6666667
+Cardinality log₂M / 3
+0.6666667
+Expected wrong fraction
+0.1666667
+Worst positive-probability block
+0.3333333
+Codebook (ascending order breaks ties)
+000 / 111 (worked two-entry code)
+000 / 001 / 111 (three entries, one unused address)
+000 / 001 / 110 / 111 (four entries)
+all eight words (lossless)
+Source bit-one probability p
+Reset investigation
+
+== D04 Codebook (ascending order breaks ties) = 0,1,2,3,4,5,6,7
+Three-entry worked example: fixed binary addresses
+
+Address	Reconstruction
+00	000
+01	001
+10	111
+11	unused address
+
+Three entries: log₂3 / 3 ≈ 0.52832 cardinality bits; ⌈log₂3⌉ / 3 = 2/3 fixed index bits per source bit.
+
+000
+001
+010
+011
+100
+101
+110
+111
+index 0: 000
+index 1: 001
+index 2: 010
+index 3: 011
+index 4: 100
+index 5: 101
+index 6: 110
+index 7: 111
+
+Each flow colour names one reconstruction word, as in the worked figure above; it is not the bit-value colour.
+
+Your codebook and its complete fixed-width address space
+
+Address	Reconstruction
+000	000
+001	001
+010	010
+011	011
+100	100
+101	101
+110	110
+111	111
+M entries
+8
+Index bits per block
+3
+Fixed rate, bits / source bit
+1
+Cardinality log₂M / 3
+1
+Expected wrong fraction
+0
+Worst positive-probability block
+0
+Codebook (ascending order breaks ties)
+000 / 111 (worked two-entry code)
+000 / 001 / 111 (three entries, one unused address)
+000 / 001 / 110 / 111 (four entries)
+all eight words (lossless)
+Source bit-one probability p
+Reset investigation
+
+== D04 Source bit-one probability p = 0
+Three-entry worked example: fixed binary addresses
+
+Address	Reconstruction
+00	000
+01	001
+10	111
+11	unused address
+
+Three entries: log₂3 / 3 ≈ 0.52832 cardinality bits; ⌈log₂3⌉ / 3 = 2/3 fixed index bits per source bit.
+
+000
+001
+010
+011
+100
+101
+110
+111
+index 0: 000
+index 1: 001
+index 2: 010
+index 3: 011
+index 4: 100
+index 5: 101
+index 6: 110
+index 7: 111
+
+Each flow colour names one reconstruction word, as in the worked figure above; it is not the bit-value colour.
+
+Your codebook and its complete fixed-width address space
+
+Address	Reconstruction
+000	000
+001	001
+010	010
+011	011
+100	100
+101	101
+110	110
+111	111
+M entries
+8
+Index bits per block
+3
+Fixed rate, bits / source bit
+1
+Cardinality log₂M / 3
+1
+Expected wrong fraction
+0
+Worst positive-probability block
+0
+Codebook (ascending order breaks ties)
+000 / 111 (worked two-entry code)
+000 / 001 / 111 (three entries, one unused address)
+000 / 001 / 110 / 111 (four entries)
+all eight words (lossless)
+Source bit-one probability p
+Reset investigation
+
+== D04 Source bit-one probability p = 1
+Three-entry worked example: fixed binary addresses
+
+Address	Reconstruction
+00	000
+01	001
+10	111
+11	unused address
+
+Three entries: log₂3 / 3 ≈ 0.52832 cardinality bits; ⌈log₂3⌉ / 3 = 2/3 fixed index bits per source bit.
+
+000
+001
+010
+011
+100
+101
+110
+111
+index 0: 000
+index 1: 001
+index 2: 010
+index 3: 011
+index 4: 100
+index 5: 101
+index 6: 110
+index 7: 111
+
+Each flow colour names one reconstruction word, as in the worked figure above; it is not the bit-value colour.
+
+Your codebook and its complete fixed-width address space
+
+Address	Reconstruction
+000	000
+001	001
+010	010
+011	011
+100	100
+101	101
+110	110
+111	111
+M entries
+8
+Index bits per block
+3
+Fixed rate, bits / source bit
+1
+Cardinality log₂M / 3
+1
+Expected wrong fraction
+0
+Worst positive-probability block
+0
+Codebook (ascending order breaks ties)
+000 / 111 (worked two-entry code)
+000 / 001 / 111 (three entries, one unused address)
+000 / 001 / 110 / 111 (four entries)
+all eight words (lossless)
+Source bit-one probability p
+Reset investigation
+
+== D04 Source bit-one probability p = 0.5
+Three-entry worked example: fixed binary addresses
+
+Address	Reconstruction
+00	000
+01	001
+10	111
+11	unused address
+
+Three entries: log₂3 / 3 ≈ 0.52832 cardinality bits; ⌈log₂3⌉ / 3 = 2/3 fixed index bits per source bit.
+
+000
+001
+010
+011
+100
+101
+110
+111
+index 0: 000
+index 1: 001
+index 2: 010
+index 3: 011
+index 4: 100
+index 5: 101
+index 6: 110
+index 7: 111
+
+Each flow colour names one reconstruction word, as in the worked figure above; it is not the bit-value colour.
+
+Your codebook and its complete fixed-width address space
+
+Address	Reconstruction
+000	000
+001	001
+010	010
+011	011
+100	100
+101	101
+110	110
+111	111
+M entries
+8
+Index bits per block
+3
+Fixed rate, bits / source bit
+1
+Cardinality log₂M / 3
+1
+Expected wrong fraction
+0
+Worst positive-probability block
+0
+Codebook (ascending order breaks ties)
+000 / 111 (worked two-entry code)
+000 / 001 / 111 (three entries, one unused address)
+000 / 001 / 110 / 111 (four entries)
+all eight words (lossless)
+Source bit-one probability p
+Reset investigation
+
+== D12 Binary source probability p = 0.1
+Joint cell area = source-row mass × conditional width
+
+source 0: row height 0.9, solid boundary
+source 1: row height 0.1, dashed boundary
+reconstruction 0: amber width
+reconstruction 1: blue width
+
+Same joint law, now select a source row
+
+source X ↓ / reconstruction X̂ →	0	1
+0	0.9	0
+1	0.1	0
+Joint cell (0,1) = 0
+Source-row denominator p(X=0) = 0.9
+q(1|0) = 0 / 0.9 = 0
+Forward false positive
+0
+Forward false negative
+1
+Actual mismatch
+0.1
+
+Compare with a symmetric forward channel at the same source and actual error
+
+Rule	False positive	False negative	MI bits
+Backward optimum	0	1	0
+Symmetric forward candidate	0.1	0.1	0.2110815
+Binary source probability p
+p = .1
+p = .2
+p = .5 (fair bits)
+Binary error budget D
+Reset investigation
+
+== D12 Binary source probability p = 0.2
+Joint cell area = source-row mass × conditional width
+
+source 0: row height 0.8, solid boundary
+source 1: row height 0.2, dashed boundary
+reconstruction 0: amber width
+reconstruction 1: blue width
+
+Same joint law, now select a source row
+
+source X ↓ / reconstruction X̂ →	0	1
+0	0.7875	0.0125
+1	0.0875	0.1125
+Joint cell (0,1) = 0.0125
+Source-row denominator p(X=0) = 0.8
+q(1|0) = 0.0125 / 0.8 = 0.015625
+Forward false positive
+0.015625
+Forward false negative
+0.4375
+Actual mismatch
+0.1
+
+Compare with a symmetric forward channel at the same source and actual error
+
+Rule	False positive	False negative	MI bits
+Backward optimum	0.015625	0.4375	0.2529325
+Symmetric forward candidate	0.1	0.1	0.3577508
+Binary source probability p
+p = .1
+p = .2
+p = .5 (fair bits)
+Binary error budget D
+Reset investigation
+
+== D12 Binary source probability p = 0.5
+Joint cell area = source-row mass × conditional width
+
+source 0: row height 0.5, solid boundary
+source 1: row height 0.5, dashed boundary
+reconstruction 0: amber width
+reconstruction 1: blue width
+
+Same joint law, now select a source row
+
+source X ↓ / reconstruction X̂ →	0	1
+0	0.45	0.05
+1	0.05	0.45
+Joint cell (0,1) = 0.05
+Source-row denominator p(X=0) = 0.5
+q(1|0) = 0.05 / 0.5 = 0.1
+Forward false positive
+0.1
+Forward false negative
+0.1
+Actual mismatch
+0.1
+
+Compare with a symmetric forward channel at the same source and actual error
+
+Rule	False positive	False negative	MI bits
+Backward optimum	0.1	0.1	0.5310044
+Symmetric forward candidate	0.1	0.1	0.5310044
+Binary source probability p
+p = .1
+p = .2
+p = .5 (fair bits)
+Binary error budget D
+Reset investigation
+
+== D12 Binary error budget D = 0
+Joint cell area = source-row mass × conditional width
+
+source 0: row height 0.5, solid boundary
+source 1: row height 0.5, dashed boundary
+reconstruction 0: amber width
+reconstruction 1: blue width
+
+Same joint law, now select a source row
+
+source X ↓ / reconstruction X̂ →	0	1
+0	0.5	0
+1	0	0.5
+Joint cell (0,1) = 0
+Source-row denominator p(X=0) = 0.5
+q(1|0) = 0 / 0.5 = 0
+Forward false positive
+0
+Forward false negative
+0
+Actual mismatch
+0
+
+Compare with a symmetric forward channel at the same source and actual error
+
+Rule	False positive	False negative	MI bits
+Backward optimum	0	0	1
+Symmetric forward candidate	0	0	1
+Binary source probability p
+p = .1
+p = .2
+p = .5 (fair bits)
+Binary error budget D
+Reset investigation
+
+== D12 Binary error budget D = 0.5
+Joint cell area = source-row mass × conditional width
+
+source 0: row height 0.5, solid boundary
+source 1: row height 0.5, dashed boundary
+reconstruction 0: amber width
+reconstruction 1: blue width
+
+Same joint law, now select a source row
+
+source X ↓ / reconstruction X̂ →	0	1
+0	0.5	0
+1	0.5	0
+Joint cell (0,1) = 0
+Source-row denominator p(X=0) = 0.5
+q(1|0) = 0 / 0.5 = 0
+Forward false positive
+0
+Forward false negative
+1
+Actual mismatch
+0.5
+
+Compare with a symmetric forward channel at the same source and actual error
+
+Rule	False positive	False negative	MI bits
+Backward optimum	0	1	0
+Symmetric forward candidate	0.5	0.5	0
+Binary source probability p
+p = .1
+p = .2
+p = .5 (fair bits)
+Binary error budget D
+Reset investigation
+
+== D12 Binary error budget D = 0.1
+Joint cell area = source-row mass × conditional width
+
+source 0: row height 0.5, solid boundary
+source 1: row height 0.5, dashed boundary
+reconstruction 0: amber width
+reconstruction 1: blue width
+
+Same joint law, now select a source row
+
+source X ↓ / reconstruction X̂ →	0	1
+0	0.45	0.05
+1	0.05	0.45
+Joint cell (0,1) = 0.05
+Source-row denominator p(X=0) = 0.5
+q(1|0) = 0.05 / 0.5 = 0.1
+Forward false positive
+0.1
+Forward false negative
+0.1
+Actual mismatch
+0.1
+
+Compare with a symmetric forward channel at the same source and actual error
+
+Rule	False positive	False negative	MI bits
+Backward optimum	0.1	0.1	0.5310044
+Symmetric forward candidate	0.1	0.1	0.5310044
+Binary source probability p
+p = .1
+p = .2
+p = .5 (fair bits)
+Binary error budget D
+Reset investigation
+
+== D14 Source probability p = 0.1
+0
+0.5
+0
+1
+Information I · bits/source bit
+Distortion D · wrong-bit fraction
+● Selected budget D
+0.25
+● R at that budget
+0
+Constant threshold
+0.1
+◇ Priced optimum D
+0.1
+◇ Priced optimum I
+0
+Objective intercept I + λD
+0.2
+
+The fair-source finite-code comparison is hidden because the source law changed.
+
+Dashed support line slope −2 bits per distortion unit. Moving λ preserves the selected budget marker.
+
+Source probability p
+p = .1
+p = .5 (fair bits)
+Selected budget D
+Distortion price λ
+Reset investigation
+
+== D14 Source probability p = 0.5
+0
+0.5
+0
+1
+Information I · bits/source bit
+Distortion D · wrong-bit fraction
+● Selected budget D
+0.25
+● R at that budget
+0.1887219
+Constant threshold
+0.5
+◇ Priced optimum D
+0.2
+◇ Priced optimum I
+0.2780719
+Objective intercept I + λD
+0.6780719
+
+× Actual fair-source 000/111 code: D=.25, fixed rate=1/3. Its point differs from the theoretical frontier.
+
+Dashed support line slope −2 bits per distortion unit. Moving λ preserves the selected budget marker.
+
+Source probability p
+p = .1
+p = .5 (fair bits)
+Selected budget D
+Distortion price λ
+Reset investigation
+
+== D14 Selected budget D = 0
+0
+0.5
+0
+1
+Information I · bits/source bit
+Distortion D · wrong-bit fraction
+● Selected budget D
+0
+● R at that budget
+1
+Constant threshold
+0.5
+◇ Priced optimum D
+0.2
+◇ Priced optimum I
+0.2780719
+Objective intercept I + λD
+0.6780719
+
+× Actual fair-source 000/111 code: D=.25, fixed rate=1/3. Its point differs from the theoretical frontier.
+
+Dashed support line slope −2 bits per distortion unit. Moving λ preserves the selected budget marker.
+
+Source probability p
+p = .1
+p = .5 (fair bits)
+Selected budget D
+Distortion price λ
+Reset investigation
+
+== D14 Selected budget D = 0.5
+0
+0.5
+0
+1
+Information I · bits/source bit
+Distortion D · wrong-bit fraction
+● Selected budget D
+0.5
+● R at that budget
+0
+Constant threshold
+0.5
+◇ Priced optimum D
+0.2
+◇ Priced optimum I
+0.2780719
+Objective intercept I + λD
+0.6780719
+
+× Actual fair-source 000/111 code: D=.25, fixed rate=1/3. Its point differs from the theoretical frontier.
+
+Dashed support line slope −2 bits per distortion unit. Moving λ preserves the selected budget marker.
+
+Source probability p
+p = .1
+p = .5 (fair bits)
+Selected budget D
+Distortion price λ
+Reset investigation
+
+== D14 Selected budget D = 0.25
+0
+0.5
+0
+1
+Information I · bits/source bit
+Distortion D · wrong-bit fraction
+● Selected budget D
+0.25
+● R at that budget
+0.1887219
+Constant threshold
+0.5
+◇ Priced optimum D
+0.2
+◇ Priced optimum I
+0.2780719
+Objective intercept I + λD
+0.6780719
+
+× Actual fair-source 000/111 code: D=.25, fixed rate=1/3. Its point differs from the theoretical frontier.
+
+Dashed support line slope −2 bits per distortion unit. Moving λ preserves the selected budget marker.
+
+Source probability p
+p = .1
+p = .5 (fair bits)
+Selected budget D
+Distortion price λ
+Reset investigation
+
+== D14 Distortion price λ = 0
+0
+0.5
+0
+1
+Information I · bits/source bit
+Distortion D · wrong-bit fraction
+● Selected budget D
+0.25
+● R at that budget
+0.1887219
+Constant threshold
+0.5
+◇ Priced optimum D
+0.5
+◇ Priced optimum I
+0
+Objective intercept I + λD
+0
+
+× Actual fair-source 000/111 code: D=.25, fixed rate=1/3. Its point differs from the theoretical frontier.
+
+Dashed support line slope 0 bits per distortion unit. This best-constant representative is one of the zero-rate minimizers. Moving λ preserves the selected budget marker.
+
+Source probability p
+p = .1
+p = .5 (fair bits)
+Selected budget D
+Distortion price λ
+Reset investigation
+
+== D14 Distortion price λ = 8
+0
+0.5
+0
+1
+Information I · bits/source bit
+Distortion D · wrong-bit fraction
+● Selected budget D
+0.25
+● R at that budget
+0.1887219
+Constant threshold
+0.5
+◇ Priced optimum D
+0.003891051
+◇ Priced optimum I
+0.963247
+Objective intercept I + λD
+0.9943755
+
+× Actual fair-source 000/111 code: D=.25, fixed rate=1/3. Its point differs from the theoretical frontier.
+
+Dashed support line slope −8 bits per distortion unit. Moving λ preserves the selected budget marker.
+
+Source probability p
+p = .1
+p = .5 (fair bits)
+Selected budget D
+Distortion price λ
+Reset investigation
+
+== D14 Distortion price λ = 2
+0
+0.5
+0
+1
+Information I · bits/source bit
+Distortion D · wrong-bit fraction
+● Selected budget D
+0.25
+● R at that budget
+0.1887219
+Constant threshold
+0.5
+◇ Priced optimum D
+0.2
+◇ Priced optimum I
+0.2780719
+Objective intercept I + λD
+0.6780719
+
+× Actual fair-source 000/111 code: D=.25, fixed rate=1/3. Its point differs from the theoretical frontier.
+
+Dashed support line slope −2 bits per distortion unit. Moving λ preserves the selected budget marker.
+
+Source probability p
+p = .1
+p = .5 (fair bits)
+Selected budget D
+Distortion price λ
+Reset investigation

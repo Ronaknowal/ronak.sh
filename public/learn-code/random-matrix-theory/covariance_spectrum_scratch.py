@@ -1,8 +1,8 @@
-"""Form a covariance and inspect every mode using the earlier Jacobi owner.
+"""Form a covariance and inspect every mode using the Jacobi solver from the Eigenvalues lesson.
 
 Python standard library only. Pass --eigen symmetric_eigen_scratch.py,
 downloaded from the Eigenvalues lesson, or keep it beside this file.
-The imported owner returns (values, Q, rotations, trace), with Q columns.
+The imported solver returns (values, Q, rotations, trace), with Q columns.
 """
 import argparse
 import importlib.util
@@ -15,14 +15,14 @@ def covariance(rows, centered=False):
     if not isinstance(centered, bool):
         raise ValueError('centered must be a boolean.')
     if not isinstance(rows, (list, tuple)) or not 2 <= len(rows) <= 192:
-        raise ValueError('Use between two and192 observations.')
+        raise ValueError('Use between two and 192 observations.')
     if not isinstance(rows[0], (list, tuple)) or not 1 <= len(rows[0]) <= 64:
-        raise ValueError('Use between one and64 features.')
+        raise ValueError('Use between one and 64 features.')
     p = len(rows[0])
     if any(not isinstance(row, (list, tuple)) or len(row) != p for row in rows):
         raise ValueError('All observation rows must have the same width.')
     if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or abs(v) > 100 for row in rows for v in row):
-        raise ValueError('Use finite real entries in[-100,100].')
+        raise ValueError('Use finite real entries in [-100, 100].')
     n = len(rows)
     means = [math.fsum(row[j] for row in rows) / n for j in range(p)]
     applied_mean = means if centered else [0.0] * p

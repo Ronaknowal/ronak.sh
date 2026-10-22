@@ -1,4 +1,4 @@
-import { useState, useId } from 'react';
+import { useState } from 'react';
 import { FlowLab, FlowControls, FlowSlider } from './LessonFlow.jsx';
 import { MFigure, MTable, mt } from './MeasureReadingPrimitives.jsx';
 import { InformationPicture, MapPicture } from './MeasureFoundationDrawings.jsx';
@@ -10,7 +10,6 @@ import {
   INFORMATION_PARTITIONS,
   LIMIT_MODES,
   TARGET_MEASURES,
-  DIE_LOSSES,
   informationState,
   preimageState,
   mixedMeasureState,
@@ -18,7 +17,6 @@ import {
   limitIntegralState,
   jointCellState,
   conditionalMeanState,
-  parseLosses,
   reweightState,
 } from '../../data/measure-theory-models.js';
 
@@ -60,7 +58,7 @@ export function EventInformationLab() {
   const state = informationState(partition, mask);
   return (
     <Lab id="MT06" label="Observable die events">
-      <InformationPicture state={state} />
+      <InformationPicture state={state} onToggle={(face) => setMask((old) => old ^ (1 << (face - 1)))} />
       <p aria-live="polite">
         {state.observableEventCount} observable events; selected event is{' '}
         {state.observable ? 'observable' : 'not observable'}.
@@ -77,24 +75,6 @@ export function EventInformationLab() {
           onChange={setPartition}
           options={entries(INFORMATION_PARTITIONS)}
         />
-        <div className="mt-bit-controls" role="group" aria-label="Select event faces">
-          {[1, 2, 3, 4, 5, 6].map((face) => (
-            <button
-              type="button"
-              key={face}
-              aria-pressed={!!(mask & (1 << (face - 1)))}
-              onClick={() => setMask((old) => old ^ (1 << (face - 1)))}
-            >
-              Face {face}
-            </button>
-          ))}
-        </div>
-        <button type="button" onClick={() => setMask(0)}>
-          Empty event
-        </button>
-        <button type="button" onClick={() => setMask(63)}>
-          Every outcome
-        </button>
       </Controls>
       <MTable
         label="Every union of the current whole information cells"
@@ -110,7 +90,7 @@ export function EventInformationLab() {
   );
 }
 export function PreimageLab() {
-  const [t, setT] = useState(1),
+  const [t, setT] = useState(0),
     state = preimageState(t);
   return (
     <Lab id="MT12" label="Complete preimage of an output threshold">
@@ -119,7 +99,7 @@ export function PreimageLab() {
         Z≤{t}: faces {'{' + state.preimage.join(', ') + '}'}, probability {mt(state.probability)}.
         The four-point law stays fixed.
       </p>
-      <Controls reset={() => setT(1)}>
+      <Controls reset={() => setT(0)}>
         <FlowSlider name="Output threshold t" value={t} onChange={setT} min={0} max={3} step={1} />
       </Controls>
       <MTable
@@ -284,23 +264,15 @@ export function CoordinateLab() {
 export function ConditionalLab() {
   const [partition, setPartition] = useState('pairs'),
     [sampling, setSampling] = useState('fair'),
-    [values, setValues] = useState([...DIE_LOSSES]),
-    [draft, setDraft] = useState(DIE_LOSSES.join(', ')),
-    [error, setError] = useState(''),
-    [nullValue, setNullValue] = useState(0),
-    errorId = useId();
-  const state = conditionalMeanState(partition, sampling, values, nullValue);
+    [nullValue, setNullValue] = useState(0);
+  const state = conditionalMeanState(partition, sampling, undefined, nullValue);
   const reset = () => {
     setPartition('pairs');
     setSampling('fair');
-    setValues([...DIE_LOSSES]);
-    setDraft(DIE_LOSSES.join(', '));
-    setError('');
     setNullValue(0);
   };
   const controls = (
-    <>
-      <Controls reset={reset}>
+    <Controls reset={reset}>
         <Choice
           label="Prediction information"
           value={partition}
@@ -326,36 +298,7 @@ export function ConditionalLab() {
             step={1}
           />
         )}
-      </Controls>
-      <form
-        className="mt-loss-form"
-        onSubmit={(e) => {
-          e.preventDefault();
-          try {
-            setValues(parseLosses(draft));
-            setError('');
-          } catch (ex) {
-            setError(ex.message);
-          }
-        }}
-      >
-        <label className="mt-input">
-          Six losses, each from −100 to 100
-          <input
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            aria-invalid={!!error}
-            aria-describedby={error ? errorId : undefined}
-          />
-        </label>
-        <button type="submit">Apply losses</button>
-        {error && (
-          <p role="alert" id={errorId}>
-            {error} The last valid calculation remains displayed.
-          </p>
-        )}
-      </form>
-    </>
+    </Controls>
   );
   return (
     <Lab id="MT50" label="Conditional means from available information">

@@ -8,6 +8,31 @@ import { LessonIntro } from './LessonElements.jsx';
 import Draw from './MonteCarloReadingDrawings.jsx';
 import text from '../../data/monte-carlo-reading-flow-text.js';
 
+// Distribution notation such as X ~ N(0,1) uses single tildes; only ~~double~~ strikes through.
+const gfm = [remarkGfm, { singleTilde: false }];
+// Render _{…} and ^{…} in the manuscript as real subscripts and superscripts.
+function remarkScripts() {
+  const pattern = /([_^])\{([^{}]*)\}/g;
+  const visit = node => {
+    if (!node.children) return;
+    node.children = node.children.flatMap(child => {
+      if (child.type !== 'text' || !pattern.test(child.value)) { visit(child); return [child]; }
+      pattern.lastIndex = 0;
+      const parts = [];
+      let last = 0;
+      for (const match of child.value.matchAll(pattern)) {
+        if (match.index > last) parts.push({ type: 'text', value: child.value.slice(last, match.index) });
+        parts.push({ type: 'mcScript', data: { hName: match[1] === '_' ? 'sub' : 'sup' }, children: [{ type: 'text', value: match[2] }] });
+        last = match.index + match[0].length;
+      }
+      if (last < child.value.length) parts.push({ type: 'text', value: child.value.slice(last) });
+      return parts;
+    });
+  };
+  return tree => { visit(tree); };
+}
+const remarkPlugins = [gfm, remarkScripts];
+
 function CompleteProgramme({ file }) {
   const programme = text.programmes[file];
   if (!programme) throw new Error(`Missing complete programme ${file}`);
@@ -20,19 +45,30 @@ function CompleteProgramme({ file }) {
   </section>;
 }
 
+function Practice() {
+  return <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice" aria-label="Practice tasks">
+    {text.practice.map((task, index) => <div className="lesson-exercise" data-lesson-exercise={index + 1} key={task.title}>
+      <H3>{`${index + 1}. ${task.title}`}</H3>
+      <Markdown>{`**Task.** ${task.task}`}</Markdown>
+      <details><summary>Hint</summary><Markdown>{task.hint}</Markdown></details>
+      <details><summary>Solution and checks</summary><Markdown>{task.solution}</Markdown></details>
+    </div>)}
+  </section>;
+}
+
 function ReadingParagraph({ children }) {
   const output = [];
   let current = [];
   const flush = () => { if (current.length) { output.push(<Prose key={`p${output.length}`}>{current}</Prose>); current = []; } };
   for (const child of Children.toArray(children)) {
     if (typeof child !== 'string') { current.push(child); continue; }
-    const pattern = /\[MC_(DRAW_(M\d{2})|FILE_([^\]]+))\]/g;
+    const pattern = /\[MC_(DRAW_(M\d{2})|FILE_([^\]]+)|(PRACTICE))\]/g;
     let start = 0;
     for (const match of child.matchAll(pattern)) {
       const before = child.slice(start, match.index);
       if (before.trim()) current.push(before);
       flush();
-      output.push(match[2] ? <Draw key={`d${output.length}`} id={match[2]} /> : <CompleteProgramme key={`f${output.length}`} file={match[3]} />);
+      output.push(match[2] ? <Draw key={`d${output.length}`} id={match[2]} /> : match[4] ? <Practice key="practice" /> : <CompleteProgramme key={`f${output.length}`} file={match[3]} />);
       start = match.index + match[0].length;
     }
     const remaining = child.slice(start);
@@ -46,14 +82,14 @@ const components = {
   h2: ({ children }) => <H2>{Children.toArray(children).join('')}</H2>,
   h3: ({ children }) => <H3>{children}</H3>,
   code: ({ className, children }) => className ? <code className={className}>{children}</code> : <Code>{children}</Code>,
-  table: ({ children }) => <div className="mc-table-region" role="region" tabIndex={0} aria-label="Complete lesson table; scroll horizontally when needed"><table className="mc-manuscript-table">{children}</table></div>,
+  table: ({ children }) => <div className="mc-table-region" role="region" tabIndex={0} aria-label="Lesson table"><table className="mc-manuscript-table">{children}</table></div>,
 };
 function Markdown({ children, excerptFile }) {
   const localComponents = { ...components, pre: ({ children: codeChildren }) => {
     const code = Children.toArray(codeChildren)[0];
     return <CodeBlock language="python" title="Exact excerpt; use the complete file below to run" filename={excerptFile}>{code.props.children}</CodeBlock>;
   } };
-  return <ReactMarkdown remarkPlugins={[remarkGfm]} components={localComponents}>{children}</ReactMarkdown>;
+  return <ReactMarkdown remarkPlugins={remarkPlugins} components={localComponents}>{children}</ReactMarkdown>;
 }
 
 export default function MonteCarloReadingLesson() {

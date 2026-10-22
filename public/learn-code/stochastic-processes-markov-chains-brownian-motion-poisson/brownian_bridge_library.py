@@ -1,4 +1,4 @@
-"""Maintained Brownian-grid and conditional-bridge calculations.
+"""Brownian-grid and conditional-bridge calculations.
 
 Run: python brownian_bridge_library.py
 Requires NumPy and SciPy. One fixed finite Gaussian stream supplies every

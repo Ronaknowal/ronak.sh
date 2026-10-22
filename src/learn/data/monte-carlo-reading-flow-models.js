@@ -212,3 +212,107 @@ export function diagnosticDetails(kind = 'agreement') {
   const rankRhat = rhat(z), foldedRhat = rhat(foldedZ);
   return { chains, split, values, median, ranks, folded, foldRanks, z, foldedZ, rankRhat, foldedRhat, maximum: rankRhat === null || foldedRhat === null ? null : Math.max(rankRhat, foldedRhat) };
 }
+
+// Correlated two-dimensional normal target, correlation .95 and unit marginal
+// variances. A seeded random walk and a seeded identity-metric HMC chain start
+// at the same off-ridge point and spend the same 50 evaluations: 50 density
+// evaluations for the random walk, 5 trajectories of 10 leapfrog gradients.
+export const correlatedTarget = Object.freeze({ correlation: .95, start: Object.freeze([-2, -1.6]) });
+const correlatedPotential = ([a, b]) => { const r = correlatedTarget.correlation; return (a * a - 2 * r * a * b + b * b) / (2 * (1 - r * r)); };
+const correlatedGradient = ([a, b]) => { const r = correlatedTarget.correlation, det = 1 - r * r; return [(a - r * b) / det, (b - r * a) / det]; };
+function correlatedRandomWalk(seed, transitions, scale, start) {
+  const random = seededRandom(seed);
+  let state = start.slice();
+  const states = [state.slice()], proposals = [];
+  let accepted = 0;
+  for (let index = 0; index < transitions; index += 1) {
+    const proposal = [state[0] + scale * random.normal(), state[1] + scale * random.normal()];
+    const accept = Math.log(random.uniform()) < correlatedPotential(state) - correlatedPotential(proposal);
+    proposals.push({ from: state.slice(), proposal, accept });
+    if (accept) { state = proposal; accepted += 1; }
+    states.push(state.slice());
+  }
+  return { states, proposals, acceptance: accepted / transitions };
+}
+function correlatedHmc(seed, transitions, step, steps, start) {
+  const random = seededRandom(seed);
+  let state = start.slice();
+  const states = [state.slice()], trajectories = [];
+  let accepted = 0;
+  for (let index = 0; index < transitions; index += 1) {
+    let q = state.slice(), p = [random.normal(), random.normal()];
+    const initial = correlatedPotential(q) + (p[0] ** 2 + p[1] ** 2) / 2;
+    const path = [q.slice()];
+    for (let item = 0; item < steps; item += 1) {
+      let gradient = correlatedGradient(q);
+      p = p.map((value, dimension) => value - step / 2 * gradient[dimension]);
+      q = q.map((value, dimension) => value + step * p[dimension]);
+      gradient = correlatedGradient(q);
+      p = p.map((value, dimension) => value - step / 2 * gradient[dimension]);
+      path.push(q.slice());
+    }
+    const energyError = correlatedPotential(q) + (p[0] ** 2 + p[1] ** 2) / 2 - initial;
+    const accept = Math.log(random.uniform()) < -energyError;
+    trajectories.push({ path, accept, energyError });
+    if (accept) { state = q; accepted += 1; }
+    states.push(state.slice());
+  }
+  return { states, trajectories, acceptance: accepted / transitions };
+}
+export function lagCorrelation(values, lag = 1) {
+  const centre = values.reduce((sum, value) => sum + value, 0) / values.length;
+  let numerator = 0, denominator = 0;
+  values.forEach((value, index) => { denominator += (value - centre) ** 2; if (index >= lag) numerator += (value - centre) * (values[index - lag] - centre); });
+  return numerator / denominator;
+}
+export function correlatedComparison() {
+  const scale = .25, step = .2, steps = 10, seed = 7;
+  const walk = correlatedRandomWalk(seed, 50, scale, correlatedTarget.start);
+  const hmc = correlatedHmc(seed, 5, step, steps, correlatedTarget.start);
+  // Long runs from the mode at equal work, 20,000 evaluations each.
+  const longWalk = correlatedRandomWalk(seed, 20000, scale, [0, 0]).states.map(state => state[0]);
+  const longHmc = correlatedHmc(seed, 2000, step, steps, [0, 0]).states.map(state => state[0]);
+  return {
+    scale, step, steps, seed, walk, hmc,
+    walkLag1: lagCorrelation(longWalk, 1), walkLag10: lagCorrelation(longWalk, steps), hmcLag1: lagCorrelation(longHmc, 1),
+  };
+}
+
+// Rank-normalized split R-hat (maximum of rank and folded) for any equal-length chains.
+export function rankSplitRhat(chains) {
+  const half = Math.floor(chains[0].length / 2);
+  const split = [...chains.map(chain => chain.slice(0, half)), ...chains.map(chain => chain.slice(half, 2 * half))];
+  const values = split.flat();
+  const sorted = values.slice().sort((a, b) => a - b);
+  const median = values.length % 2 ? sorted[(values.length - 1) / 2] : (sorted[values.length / 2 - 1] + sorted[values.length / 2]) / 2;
+  const score = flat => tiedRanks(flat).map(rank => normalScore((rank - 3 / 8) / (flat.length + 1 / 4)));
+  const mean = array => array.reduce((total, value) => total + value, 0) / array.length;
+  const variance = array => { const centre = mean(array); return array.reduce((total, value) => total + (value - centre) ** 2, 0) / (array.length - 1); };
+  const rhat = flat => {
+    const halves = split.map((_, index) => flat.slice(index * half, (index + 1) * half));
+    const w = mean(halves.map(variance));
+    const b = half * variance(halves.map(mean));
+    return w === 0 ? null : Math.sqrt(((half - 1) * w / half + b / half) / w);
+  };
+  const rank = rhat(score(values)), folded = rhat(score(values.map(value => Math.abs(value - median))));
+  return { rank, folded, maximum: rank === null || folded === null ? null : Math.max(rank, folded) };
+}
+
+// Two separated modes, .5 Normal(-2.5, .5²) + .5 Normal(2.5, .5²). Random-walk
+// chains with scale .5 do not cross the low-density gap in these 1,000-step runs.
+export const bimodalTarget = Object.freeze({ centres: Object.freeze([-2.5, 2.5]), sd: .5 });
+export const bimodalDensity = x => bimodalTarget.centres.reduce((sum, centre) => sum + .5 * Math.exp(-.5 * ((x - centre) / bimodalTarget.sd) ** 2) / (bimodalTarget.sd * Math.sqrt(2 * Math.PI)), 0);
+export function bimodalChains(starts, { seed = 31, transitions = 1000, scale = .5 } = {}) {
+  const chains = starts.map((start, chain) => {
+    const random = seededRandom(seed + chain);
+    let state = start;
+    const values = [];
+    for (let index = 0; index < transitions; index += 1) {
+      const proposal = state + scale * random.normal();
+      if (Math.log(random.uniform()) < Math.log(bimodalDensity(proposal)) - Math.log(bimodalDensity(state))) state = proposal;
+      values.push(state);
+    }
+    return values;
+  });
+  return { starts, chains, rhat: rankSplitRhat(chains) };
+}

@@ -3,3 +3,5 @@
 .nm-scroll-cue{font-size:.875rem;color:#bbb;line-height:1.6}.nm-table-caption{margin-bottom:.25rem}.nm-controls label{min-width:0}.nm-controls select{width:100%}.numerical-reading p,.numerical-reading li{overflow-wrap:anywhere}
 
 .numerical-reading .neural-table-scroll table,.numerical-reading .neural-table-caption{font-size:.875rem}.reader-content:has(.numerical-reading) .lesson-code-downloads>h2{font-size:1.375rem}
+
+.nm-axis{margin:.25rem 0;font-size:.875rem;line-height:1.45;color:#ccc}.nm-axis-x{text-align:center}.nm-axis-y{text-align:left}.nm-plot svg .nm-lane{fill:#bbb}

@@ -2,30 +2,41 @@
 .bayes-flow-figure{margin:1.8rem 0 2.2rem;padding:0;border:0;background:transparent;min-width:0;container-type:inline-size}
 .bayes-flow-figure .bf-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
 .bf-panel{min-width:0}
-.bf-drawing-title,.bf-table-title{font-weight:600;margin:1rem 0 .6rem;overflow-wrap:anywhere}
+.bf-drawing-title,.bf-table-title,.bf-group-label{font-weight:400;color:#c9c9d2;margin:1rem 0 .6rem;overflow-wrap:anywhere}
+.bayes-flow-figure>.bf-drawing-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bf-readout{margin:.4rem 0 1rem;font-variant-numeric:tabular-nums;line-height:1.6}
 .bf-scene-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-gutter:stable}
-.bf-scene{display:block;width:100%;min-width:340px;height:auto;overflow:visible}
+.bayes-flow-figure>.bf-scene-scroll{max-width:min(100%,34rem)}
+.bf-scene{display:block;width:100%;min-width:0;height:auto;overflow:visible}
 .bf-label{fill:#d8d8dc;font-family:inherit;font-size:14px}
+.bf-label.axis-name{fill:#b9b9c5}
+.bf-label.note.prior,.bf-label.legend.prior{fill:#79c8e8}
+.bf-label.note.posterior,.bf-label.legend.posterior{fill:#e6b65b}
+.bf-label.note.neutral,.bf-label.legend.neutral,.bf-label.note.future,.bf-label.legend.future{fill:#ded5bf}
+.bf-label.note.category-2{fill:#ca9de8}
 .bf-axis,.bf-zero{stroke:#a1a1ab;stroke-width:1.25;fill:none}
 .bf-grid{stroke:#45454c;stroke-width:.7}
 .bf-reference{stroke:#aaaab4;stroke-dasharray:4 4;fill:none}
+.bf-reference.prior{stroke:#79c8e8}
 .bf-curve{fill:none;stroke:#e6b65b;stroke-width:2.2}
 .bf-curve.prior{stroke:#79c8e8}
-.bf-curve.future{stroke:#ca9de8}
+.bf-curve.future{stroke:#ded5bf}
 .bf-curve.neutral{stroke:#d1d1d8}
 .bf-curve.dashed,.bf-arrow.dashed{stroke-dasharray:6 4}
 .bf-area{fill:#e6b65b;opacity:.22}
 .bf-area.prior{fill:#79c8e8}
-.bf-area.future{fill:#ca9de8}
+.bf-area.future,.bf-area.neutral{fill:#ded5bf}
+.bf-area.square{opacity:.6;stroke-width:1.5}
+.bf-area.square.prior{stroke:#79c8e8}.bf-area.square.posterior{stroke:#e6b65b}.bf-area.square.future{stroke:#ded5bf}
 .bf-point,.bf-bar,.bf-outcome{fill:#e6b65b;stroke:#e6b65b;stroke-width:1.25}
 .bf-point.prior,.bf-bar.prior{fill:#79c8e8;stroke:#79c8e8}
-.bf-point.future,.bf-bar.future{fill:#ca9de8;stroke:#ca9de8}
+.bf-point.future,.bf-bar.future{fill:#ded5bf;stroke:#ded5bf}
 .bf-point.neutral,.bf-bar.neutral{fill:#bfc0ca;stroke:#bfc0ca}
-.bf-cell{fill:none;stroke:#ca9de8;stroke-dasharray:5 4;stroke-width:1.5}
+.bf-cell{fill:none;stroke:#ded5bf;stroke-dasharray:5 4;stroke-width:1.5}
 .bf-bar.selected{stroke:#f5f5f8;stroke-width:1.7}
 .bf-arrow{stroke:#e6b65b;fill:none;stroke-width:1.5}
 .bf-arrow.prior{stroke:#79c8e8}
-.bf-arrow.future{stroke:#ca9de8}
+.bf-arrow.future,.bf-arrow.neutral{stroke:#ded5bf}
 .bf-outcome.success{fill:#e6b65b;stroke:#e6b65b}
 .bf-outcome.failure{fill:#79c8e8;stroke:#79c8e8}
 .bf-outcome+.bf-label{fill:#17171b}
@@ -52,10 +63,12 @@
 .bf-controls button:focus-visible,.bf-control input:focus-visible,.bf-control select:focus-visible{outline:2px solid #e6b65b;outline-offset:3px}
 .bf-error{color:#f4ada7;margin:1rem 0}
 .bf-simplex{stroke:#a1a1ab;stroke-width:1.5;fill:none}
-.bf-word-row{display:flex;align-items:center;gap:.75rem;min-width:0;margin:.5rem 0}
-.bf-word-row>span{min-width:3rem;font-variant-numeric:tabular-nums}.bf-word{display:block;width:100%;max-width:360px;min-width:0}
+.bf-word-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;min-width:0;margin:.5rem 0}
+.bf-word-row>span{min-width:3rem;font-variant-numeric:tabular-nums}.bf-word{display:block;flex:1 1 18rem;width:100%;max-width:30rem;min-width:0}.bf-word.compact{flex-basis:12rem;max-width:20rem}
 .bf-word-label{fill:#121216;font-size:15px;font-family:inherit}.bf-run-bracket{fill:none;stroke:#bbbcc8;stroke-width:1.2}.bf-word.event .bf-run-bracket{stroke:#f4f4fa;stroke-width:2}
 .bf-word-atlas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem 1rem}
 .bayes-flow-figure figcaption{margin:1rem 0 0;color:#b9b9c5;line-height:1.7}
-@container(max-width:42rem){.bayes-flow-figure .bf-compare,.bf-controls,.bf-ledger,.bf-word-atlas{grid-template-columns:1fr}.bf-controls button{width:100%}}
+@container(max-width:42rem){.bayes-flow-figure .bf-compare,.bf-controls,.bf-ledger,.bf-word-atlas{grid-template-columns:1fr}.bf-controls button{width:100%}.bf-label{font-size:16px}}
+/* Text enlarged relative to a narrow column (768 px with 200% text): larger labels in the same geometry. */
+@container(max-width:16rem){.bf-label{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.bf-scene-scroll,.bf-table-scroll{scroll-behavior:auto}}

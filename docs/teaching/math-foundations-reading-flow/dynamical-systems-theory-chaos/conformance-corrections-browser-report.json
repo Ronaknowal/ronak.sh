@@ -1,0 +1,112 @@
+{
+  "url": "http://127.0.0.1:5896/learn/topic/dynamical-systems-theory-chaos",
+  "layouts": {
+    "desktop": {
+      "staleMissing": [],
+      "overflow": 0,
+      "scrollNotes": 0,
+      "rawNotation": [
+        "Outputdynamics_cooling-output.txt",
+        "Outputdynamics_scalar-output.txt",
+        "Outputdynamics_transient-output.t",
+        "Outputdynamics_hopf-output.txt",
+        "Outputdynamics_cycles-output.txt",
+        "Outputdynamics_pair_separation-output.",
+        "Outputdynamics_exponent-output.tx",
+        "Outputdynamics_tent-output.txt",
+        "Outputlorenz_rk4_scratch-output.txt",
+        "t_eval",
+        "Outputdynamics_lorenz-output.txt",
+        "Outputdynamics_energy-output.txt",
+        "Outputdynamics_products-output.tx",
+        "Outputdynamics_practice-output.tx",
+        "solve_ivp",
+        "t_eval",
+        "t_eval"
+      ],
+      "badWords": [],
+      "bodyLeaks": [],
+      "problems": [],
+      "scrolling": [],
+      "maxLabelScale": 1,
+      "minLabelScale": 1,
+      "errors": [],
+      "sweep": {
+        "states": 116,
+        "problems": [],
+        "badWords": [],
+        "leaks": [],
+        "errorsAfter": 0
+      }
+    },
+    "phone": {
+      "staleMissing": [],
+      "overflow": 0,
+      "scrollNotes": 0,
+      "rawNotation": [
+        "Outputdynamics_cooling-output.txt",
+        "Outputdynamics_scalar-output.txt",
+        "Outputdynamics_transient-output.t",
+        "Outputdynamics_hopf-output.txt",
+        "Outputdynamics_cycles-output.txt",
+        "Outputdynamics_pair_separation-output.",
+        "Outputdynamics_exponent-output.tx",
+        "Outputdynamics_tent-output.txt",
+        "Outputlorenz_rk4_scratch-output.txt",
+        "t_eval",
+        "Outputdynamics_lorenz-output.txt",
+        "Outputdynamics_energy-output.txt",
+        "Outputdynamics_products-output.tx",
+        "Outputdynamics_practice-output.tx",
+        "solve_ivp",
+        "t_eval",
+        "t_eval"
+      ],
+      "badWords": [],
+      "bodyLeaks": [],
+      "problems": [],
+      "scrolling": [],
+      "maxLabelScale": 1,
+      "minLabelScale": 1,
+      "errors": []
+    },
+    "tablet200": {
+      "staleMissing": [],
+      "overflow": 0,
+      "scrollNotes": 0,
+      "rawNotation": [
+        "Outputdynamics_cooling-output.txt",
+        "Outputdynamics_scalar-output.txt",
+        "Outputdynamics_transient-output.t",
+        "Outputdynamics_hopf-output.txt",
+        "Outputdynamics_cycles-output.txt",
+        "Outputdynamics_pair_separation-output.",
+        "Outputdynamics_exponent-output.tx",
+        "Outputdynamics_tent-output.txt",
+        "Outputlorenz_rk4_scratch-output.txt",
+        "t_eval",
+        "Outputdynamics_lorenz-output.txt",
+        "Outputdynamics_energy-output.txt",
+        "Outputdynamics_products-output.tx",
+        "Outputdynamics_practice-output.tx",
+        "solve_ivp",
+        "t_eval",
+        "t_eval"
+      ],
+      "badWords": [],
+      "bodyLeaks": [],
+      "problems": [],
+      "scrolling": [],
+      "maxLabelScale": 1.2,
+      "minLabelScale": 1,
+      "errors": [],
+      "sweep": {
+        "states": 116,
+        "problems": [],
+        "badWords": [],
+        "leaks": [],
+        "errorsAfter": 0
+      }
+    }
+  }
+}

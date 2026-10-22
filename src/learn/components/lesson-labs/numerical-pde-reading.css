@@ -3,7 +3,12 @@
 .npde-lesson .npde-reading-object,.npde-lesson .npde-investigation{margin:1.5rem 0;min-width:0}
 .npde-lesson .npde-scene{width:100%;min-width:0}
 .npde-lesson .npde-scene svg{display:block;width:100%;overflow:hidden}
-.npde-lesson .npde-scene text{fill:#e5e7ec;font:15px ui-monospace,monospace}
+.npde-lesson .npde-scene text{font:15px ui-monospace,monospace}
+.npde-lesson .npde-scene text:not([fill]){fill:#e5e7ec}
+.npde-lesson .npde-scene text:is(.npde-mark-label,.npde-cell,.npde-coef){font-size:13px}
+.npde-lesson .npde-scene text.npde-tick{font-size:12px}
+.npde-lesson .npde-scene text.npde-tick:not([fill]){fill:#b9bec7}
+.npde-lesson .npde-pair.npde-stack{grid-template-columns:minmax(0,1fr)}
 .npde-lesson .npde-axis-keys{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem}
 .npde-lesson .npde-axis-keys p{margin:.4rem 0;font-size:.9rem}
 .npde-lesson .npde-legend{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1rem}
@@ -39,7 +44,7 @@
 .npde-lesson .npde-matrix-row{display:grid;gap:.2rem}
 .npde-lesson .npde-matrix-row>div{min-width:0;text-align:center;border-bottom:1px solid #555963;padding:.35rem .1rem;background:#111820}
 .npde-lesson .npde-matrix-row strong,.npde-lesson .npde-matrix-row small{display:block;font-size:.9rem}
-@container(min-width:48rem){.npde-lesson .npde-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(min-width:48rem){.npde-lesson .npde-pair:not(.npde-stack){grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .npde-lesson .npde-pair> *{min-width:0;max-width:100%}
 .npde-lesson :not(pre)>code{white-space:normal;overflow-wrap:anywhere}

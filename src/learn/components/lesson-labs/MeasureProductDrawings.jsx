@@ -125,9 +125,9 @@ export function CoordinatePicture({ state, controls = null }) {
         ]}
       />
       <p>
-        The area-times-centre-density equality is exact for this bilinear fixture. Density is
-        q(u,v)=4uv/(a²b²) inside the transformed support, zero outside. Other densities require
-        their integrals.
+        Density is q(u,v)=4uv/(a²b²) inside the transformed support and zero outside. Notice that
+        the cell's area grows by the factor ab while the density at its corresponding centre shrinks
+        by the same factor, so the probability does not move.
       </p>
     </>
   );
@@ -255,6 +255,129 @@ function SignedArray({ columns }) {
     </>
   );
 }
+function TonelliPanel({ strip = null, density, scale, label, corner = false }) {
+  return (
+    <MResponsive maximum={320}>
+      {(width) => {
+        const left = 34,
+          top = 12,
+          side = width - 50,
+          x = (v) => left + v * side,
+          y = (v) => top + side - v * side,
+          cells = Array.from({ length: 64 }, (_, i) => [i % 8, Math.floor(i / 8)]);
+        return (
+          <MScene label={label} width={width} height={side + 64}>
+            {cells.map(([c, r]) => (
+              <rect
+                key={c + ',' + r}
+                x={x(c / 8)}
+                y={y((r + 1) / 8)}
+                width={side / 8}
+                height={side / 8}
+                fill={mc[0]}
+                fillOpacity={0.06 + 0.8 * Math.min(1, density((c + 0.5) / 8, (r + 0.5) / 8) / scale)}
+              />
+            ))}
+            <rect x={x(0)} y={y(1)} width={side} height={side} fill="none" stroke="#888" />
+            {strip === 'vertical' && (
+              <rect
+                x={x(0.5)}
+                y={y(1)}
+                width={side / 8}
+                height={side}
+                fill="none"
+                stroke={mc[1]}
+                strokeWidth={2.5}
+                strokeDasharray="6 3"
+              />
+            )}
+            {strip === 'horizontal' && (
+              <rect
+                x={x(0)}
+                y={y(0.625)}
+                width={side}
+                height={side / 8}
+                fill="none"
+                stroke={mc[1]}
+                strokeWidth={2.5}
+                strokeDasharray="6 3"
+              />
+            )}
+            {corner && (
+              <MLabel x={x(0) + 6} y={y(0) - 8} colour="#171717">
+                +∞
+              </MLabel>
+            )}
+            <MLabel x={x(0)} y={y(0) + 22} anchor="middle">
+              0
+            </MLabel>
+            <MLabel x={x(1)} y={y(0) + 22} anchor="middle">
+              1
+            </MLabel>
+            <MLabel x={x(0.5)} y={y(0) + 40} anchor="middle">
+              x
+            </MLabel>
+            <MLabel x={left - 10} y={y(1) + 12} anchor="end">
+              1
+            </MLabel>
+            <MLabel x={left - 10} y={y(0.5) + 5} anchor="end">
+              y
+            </MLabel>
+          </MScene>
+        );
+      }}
+    </MResponsive>
+  );
+}
+function TonelliOrders() {
+  const bilinear = (u, v) => 4 * u * v,
+    corner = (u, v) => 1 / (u * v);
+  return (
+    <>
+      <p>
+        Amber shading is the density: brighter, more saturated amber where it is larger; the first two panels repeat the
+        4xy grid from section 7. The dashed cyan strip is the section integrated first.
+      </p>
+      <div className="mt-tonelli">
+        <div>
+          <TonelliPanel
+            strip="vertical"
+            density={bilinear}
+            scale={4}
+            label="Density 4xy with a vertical strip at fixed x, integrated over y first"
+          />
+          <p>
+            y first: at fixed x, the strip gives ∫₀¹4xy dy=2x. Then ∫₀¹2x dx=1.
+          </p>
+        </div>
+        <div>
+          <TonelliPanel
+            strip="horizontal"
+            density={bilinear}
+            scale={4}
+            label="Density 4xy with a horizontal strip at fixed y, integrated over x first"
+          />
+          <p>
+            x first: at fixed y, the strip gives ∫₀¹4xy dx=2y. Then ∫₀¹2y dy=1.
+          </p>
+        </div>
+        <div>
+          <TonelliPanel
+            strip="vertical"
+            density={corner}
+            scale={16}
+            corner
+            label="Function 1 over xy, growing without bound toward the corner at the origin"
+          />
+          <p>
+            1/(xy) on (0,1]²: at every fixed x the strip already gives (1/x)∫₀¹dy/y=+∞, and the
+            other order is the same by symmetry. Both orders give +∞.
+          </p>
+        </div>
+      </div>
+    </>
+  );
+}
 export default function ProductDrawing({ id }) {
   let picture;
   const state = jointCellState();
@@ -324,10 +447,9 @@ export default function ProductDrawing({ id }) {
     case 'MT41':
       picture = (
         <>
-          <ProbabilityGrid />
           <TriangleSupport />
           <p>
-            The square law factors as (2x)(2y). The triangular law has marginals 2x and 2(1−y),
+            The square law of the 4xy grid above factors as (2x)(2y). The triangular law has marginals 2x and 2(1−y),
             whose product would be positive in parts of the forbidden upper triangle. Both laws use
             the same product-length reference.
           </p>
@@ -337,47 +459,7 @@ export default function ProductDrawing({ id }) {
     case 'MT42':
       picture = (
         <>
-          <MPlot
-            label="Horizontal and vertical sections of the nonnegative unit-square domain"
-            xDomain={[0, 1]}
-            yDomain={[0, 1]}
-            equal
-            xLabel="x"
-            yLabel="y"
-            background={({ x, y }) => (
-              <>
-                <rect
-                  x={x(0)}
-                  y={y(1)}
-                  width={x(1) - x(0)}
-                  height={y(0) - y(1)}
-                  fill={mc[1]}
-                  opacity={0.1}
-                />
-                {[0.25, 0.5, 0.75].map((t) => (
-                  <g key={t}>
-                    <line x1={x(t)} x2={x(t)} y1={y(0)} y2={y(1)} stroke={mc[0]} />
-                    <line
-                      x1={x(0)}
-                      x2={x(1)}
-                      y1={y(t)}
-                      y2={y(t)}
-                      stroke={mc[1]}
-                      strokeDasharray="5 3"
-                    />
-                  </g>
-                ))}
-              </>
-            )}
-          />
-          <MTable
-            label="Both valid Tonelli orders"
-            columns={['Nonnegative function', 'Integrate y then x', 'Integrate x then y']}
-            rows={[
-              ['4xy', '∫₀¹2x dx = 1', '∫₀¹2y dy = 1'],
-              ['1/(xy), x,y>0', '+∞', '+∞'],
-            ]}
-          />
+          <TonelliOrders />
           <p>
             Both factors are sigma-finite length measures. An infinite nonnegative result is
             permitted; no positive/negative subtraction occurs.

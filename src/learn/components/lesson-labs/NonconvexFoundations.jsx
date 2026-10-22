@@ -9,9 +9,9 @@ const W = ({
   children
 }) => <Plot domain={domain} range={range} xLabel="parameter x" yLabel="objective W(x)">{p => <>{p.curve(x => wellValue(x, tilt))}{children?.(p)}</>}</Plot>;
 export function Candidate() {
-  return <Figure id="N01" caption="Horizontal movement changes the adjustable parameter; the vertical guide evaluates that candidate. A model input and its parameters enter different ports."><W tilt={0} range={[0, .6]}>{p => <>{p.line([.8, 0], [.8, wellValue(.8, 0)], C.a, {
+  return <Figure id="N01" caption="Horizontal movement changes the adjustable parameter; the vertical guide evaluates that candidate. A model input and its parameters enter different ports."><W tilt={0} range={[-.12, .6]}>{p => <>{p.line([.8, 0], [.8, wellValue(.8, 0)], C.a, {
           strokeDasharray: '4 4'
-        })}{p.mark([.8, 0], 'a', 'x=.8')}{p.mark([.8, wellValue(.8, 0)], 'a')}{p.arrow([.2, 0], [.6, 0], C.a)}</>}</W><OperationGraph label="Input and adjustable parameter enter model; prediction and target enter the objective" stages={[{
+        })}{p.mark([.8, 0], 'a', 'x=.8', false, 1.3)}{p.mark([.8, wellValue(.8, 0)], 'a')}{p.arrow([.2, 0], [.6, 0], C.a)}</>}</W><OperationGraph label="Input and adjustable parameter enter model; prediction and target enter the objective" stages={[{
       symbol: 'u',
       value: 'input 3',
       colour: C.reference
@@ -79,7 +79,7 @@ export function ThreeGeometries() {
   return <Figure id="N09" caption="Each family shows one actual height surface, its equal-height contours and its x/y restrictions. F is objective height above a two-parameter domain, not a third parameter.">{['bowl', 'cap', 'saddle'].map(kind => <div key={kind}><GeometryFamily kind={kind} /></div>)}</Figure>;
 }
 export function HessianColumns() {
-  return <Figure id="N10" caption="Parameter displacements and gradient differences occupy separate coordinate planes. Dividing each gradient change by .1 gives one Hessian column."><Plot domain={[-.1, .4]} range={[-.2, .2]} xLabel="parameter x" yLabel="parameter y" equal>{p => <>{p.mark([.2, -.1], 'reference')}{p.arrow([.2, -.1], [.3, -.1], C.x)}{p.arrow([.2, -.1], [.2, 0], C.y)}{p.mark([.3, -.1], 'x')}{p.mark([.2, 0], 'y')}</>}</Plot><Plot domain={[-.05, .6]} range={[-.3, .3]} xLabel="gradient x component" yLabel="gradient y component" equal>{p => <>{p.arrow([0, 0], [.3, -.2], C.reference)}{p.arrow([0, 0], [.5, -.1], C.x)}{p.arrow([0, 0], [.4, .2], C.y)}{p.arrow([.3, -.2], [.5, -.1], C.x)}{p.arrow([.3, -.2], [.4, .2], C.y)}</>}</Plot><Table caption="Actual changes before the matrix" headers={['move', 'old gradient', 'new gradient', 'change / .1']} rows={[["x + .1", '(.3,−.2)', '(.5,−.1)', '(2,1)'], ['y + .1', '(.3,−.2)', '(.4,.2)', '(1,4)']]} /><Matrix label="Hessian columns: x move cyan, y move amber" columns={[C.x, C.y]} rows={[[2, 1], [1, 4]]} /></Figure>;
+  return <Figure id="N10" caption="Parameter displacements and gradient differences occupy separate coordinate planes. Dividing each gradient change by .1 gives one Hessian column."><Plot domain={[.1, .4]} range={[-.2, .1]} xLabel="parameter x" yLabel="parameter y" equal>{p => <>{p.mark([.2, -.1], 'reference', 'base', false, 1.4)}{p.arrow([.2, -.1], [.3, -.1], C.x)}{p.arrow([.2, -.1], [.2, 0], C.y)}{p.mark([.3, -.1], 'x', 'x+.1', false, { dx: .5, dy: .35 })}{p.mark([.2, 0], 'y', 'y+.1', false, { dx: .5, dy: .35 })}</>}</Plot><Plot domain={[-.05, .6]} range={[-.3, .3]} xLabel="gradient x component" yLabel="gradient y component" equal>{p => <>{p.arrow([0, 0], [.3, -.2], C.reference)}{p.arrow([0, 0], [.5, -.1], C.x)}{p.arrow([0, 0], [.4, .2], C.y)}{p.arrow([.3, -.2], [.5, -.1], C.x)}{p.arrow([.3, -.2], [.4, .2], C.y)}</>}</Plot><Table caption="Actual changes before the matrix" headers={['move', 'old gradient', 'new gradient', 'change / .1']} rows={[["x + .1", '(.3,−.2)', '(.5,−.1)', '(2,1)'], ['y + .1', '(.3,−.2)', '(.4,.2)', '(1,4)']]} /><Matrix label="Hessian columns: x move cyan, y move amber" columns={[C.x, C.y]} rows={[[2, 1], [1, 4]]} /></Figure>;
 }
 export function TaylorChange() {
   return <Figure id="N11" caption="The actual height change .04 splits into gradient contribution .02 and quadratic contribution .02. This quadratic has exactly zero remainder."><Surface fn={(x, y) => x * x + x * y + 2 * y * y} extent={.4} range={[0, .65]} label="F=x²+xy+2y²" selected={[{
@@ -123,7 +123,7 @@ export function DegenerateGeometry() {
         })}{p.mark([0, 0], 'reference')}</>}</Plot><Equation>Quartic actual heights at t=.2 are ±.0016 while the quadratic prediction is zero. The entire x=0 line minimizes x².</Equation></Figure>;
 }
 export function Boundary() {
-  return <Figure id="N16" caption="The origin is an allowed boundary point. Negative x would improve F=x but is forbidden; every feasible positive move increases the objective."><Plot domain={[-1, 1]} range={[-1, 1]} xLabel="candidate x; allowed x≥0" yLabel="objective F=x">{p => <>{p.polygon([[-1, -1], [0, -1], [0, 1], [-1, 1]], C.invalid, {
+  return <Figure id="N16" caption="The origin is an allowed boundary point. Negative x would improve F=x but is forbidden: the rose arrow is that blocked descent direction. Every feasible positive move increases the objective."><Plot domain={[-1, 1]} range={[-1, 1]} xLabel="candidate x; allowed x≥0" yLabel="objective F=x">{p => <>{p.polygon([[-1, -1], [0, -1], [0, 1], [-1, 1]], C.invalid, {
           fill: 'url(#none)',
           fillOpacity: 0
         })}{linspace(-1, 0, 11).map(x => p.line([x, -1], [Math.min(0, x + .2), 1], C.neutral, {

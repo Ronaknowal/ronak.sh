@@ -59,3 +59,6 @@
 .mt-mass-scale i{flex:1;height:.75rem;background:linear-gradient(to right,#e7b54a14,#e7b54a);}
 
 .mt-series-key>span{display:flex;align-items:center;gap:.4rem;}
+.mt-tonelli{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1.5rem;align-items:start;}
+.mt-tonelli>div{min-width:0;}
+.mt-tonelli p{line-height:1.6;}

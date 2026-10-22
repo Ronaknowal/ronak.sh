@@ -8,7 +8,7 @@ import './decision-theory-reading.css';
 // rows/columns, and faulty cells carry a hatch rather than a hue.
 export const fmt = (value, digits = 3) => flowNumber(value, digits);
 
-export function scales({ width = 380, height = 230, left = 44, right = 16, top = 18, bottom = 42, x = [0, 1], y = [0, 1] }) {
+export function scales({ width = 380, height = 230, left = 44, right = 16, top = 22, bottom = 42, x = [0, 1], y = [0, 1] }) {
   const sx = value => left + (value - x[0]) * (width - left - right) / (x[1] - x[0]);
   const sy = value => height - bottom - (value - y[0]) * (height - top - bottom) / (y[1] - y[0]);
   return { sx, sy, width, height, left, right, top, bottom, x, y };
@@ -151,14 +151,14 @@ export function TableShapesDrawing() {
   return <Drawing id="DT04" label="Three small plots: risk lines crossing inside the interval, lines tying only at an endpoint, and a dominated row"
     caption="Left: release 80p (lavender) against a flat quarantine 10 (rose), crossing at 1/8 inside the interval. Middle: rows (0, 40) and (0, 80) tie only at p = 0; for every p above 0 the first is better, so the crossing sits at an endpoint. The first row is never worse and is better only when the item is faulty, so the strict conditions on p* fail and there is no interior threshold. Right: row (5, 20) is strictly better than (10, 60) in both states, so it is chosen everywhere. In the middle and right plots the solid line is row 1 and the dotted line row 2.">
     {cases.map((c, index) => {
-      const s = scales({ width: 200, height: 160, left: 30, right: 10, top: 22, bottom: 34, y: [0, c.max] });
+      const s = scales({ width: 200, height: 160, left: 30, right: 10, top: 28, bottom: 34, y: [0, c.max] });
       return <Panel key={c.name} s={s} size="small" label={c.name}>
         <Axes s={s} xTicks={[0, 1]} yTicks={[0, c.max]} xLabel="p" />
         <line className={`dt-line ${index === 0 ? 'dt-release' : 'dt-row-one'}`} x1={s.sx(0)} y1={s.sy(c.a[0])} x2={s.sx(1)} y2={s.sy(c.a[1])} />
         <line className={`dt-line ${index === 0 ? 'dt-quarantine' : 'dt-row-two'}`} x1={s.sx(0)} y1={s.sy(c.b[0])} x2={s.sx(1)} y2={s.sy(c.b[1])} />
         {index === 0 && <circle className="dt-fill-amber" cx={s.sx(0.125)} cy={s.sy(10)} r="4" />}
         {index === 1 && <circle className="dt-fill-amber" cx={s.sx(0)} cy={s.sy(0)} r="4" />}
-        <text x={s.left} y="12" className="dt-small">{c.name}</text>
+        <text x={s.left} y="16" className="dt-small">{c.name}</text>
       </Panel>;
     })}
   </Drawing>;
@@ -196,7 +196,8 @@ export function RiskSetDrawing({ hull = false }) {
 
 // DT08b: Chow's reject rule with K = 3 classes and reject cost c_r = .4.
 export function ChowRejectDrawing() {
-  const s = scales({ width: 320, height: 200, left: 40, right: 60, top: 18, bottom: 38, x: [0, 3], y: [0, 1] });
+  // Tall enough that each value label sits inside its bar, clear of the bar's top edge.
+  const s = scales({ width: 320, height: 240, left: 40, right: 60, top: 18, bottom: 38, x: [0, 3], y: [0, 1] });
   const posterior = [0.5, 0.3, 0.2];
   const threshold = 0.6;
   return <Drawing id="DT08b" label="Posterior bars .5, .3 and .2 against the line 1 minus reject cost = .6"
@@ -206,7 +207,7 @@ export function ChowRejectDrawing() {
       {posterior.map((p, k) => <g key={k}>
         <rect className="dt-fill-muted" opacity="0.75" x={s.sx(k + 0.2)} y={s.sy(p)} width={s.sx(0.6) - s.sx(0)} height={s.sy(0) - s.sy(p)} />
         <text x={s.sx(k + 0.5)} y={s.height - s.bottom + 17} textAnchor="middle">class {k + 1}</text>
-        <text x={s.sx(k + 0.5)} y={s.sy(p) + 18} textAnchor="middle">{fmt(p)}</text>
+        <text x={s.sx(k + 0.5)} y={(s.sy(p) + s.sy(0)) / 2 + 5} textAnchor="middle" className="dt-strong">{fmt(p)}</text>
       </g>)}
       <line className="dt-line dt-ref" x1={s.sx(0)} x2={s.sx(3)} y1={s.sy(threshold)} y2={s.sy(threshold)} />
       <text x={s.sx(3) + 4} y={s.sy(threshold) + 4} className="dt-small">1 − c<tspan baselineShift="sub" fontSize="9">r</tspan></text>
@@ -244,23 +245,27 @@ export function CapacityBoardDrawing() {
 // DT10: unequal sizes break the single-score ordering.
 export function KnapsackDrawing() {
   const unit = 52;
-  const block = (x, y, size, label, saving, kind = 'muted') => <g key={`${x}${y}`}>
-    <rect className={`dt-fill-${kind}`} opacity="0.55" x={x} y={y} width={size * unit - 4} height="34" />
-    <rect className="dt-outline" x={x} y={y} width={size * unit - 4} height="34" />
-    <text x={x + (size * unit - 4) / 2} y={y + 22} textAnchor="middle">{label} · {saving}</text>
+  // Each block names its size on the first line and its saving on the second.
+  const block = (x, y, size, saving, kind = 'muted') => <g key={`${x}${y}`}>
+    <rect className={`dt-fill-${kind}`} opacity="0.55" x={x} y={y} width={size * unit - 4} height="44" />
+    <rect className="dt-outline" x={x} y={y} width={size * unit - 4} height="44" />
+    <text x={x + (size * unit - 4) / 2} y={y + 19} textAnchor="middle">size {size}</text>
+    <text x={x + (size * unit - 4) / 2} y={y + 36} textAnchor="middle" className="dt-small">saves {saving}</text>
   </g>;
-  const s = { width: 380, height: 150 };
+  const s = { width: 380, height: 166 };
   return <Drawing id="DT10" label="A capacity-4 bin packed two ways: one size-3 item saving 5, or two size-2 items saving 7"
     caption="Capacity 4. Taking the item with the largest saving (size 3, saving 5) leaves room for nothing else. The two size-2 items (savings 3.5 each) fill the bin and save 7. Sorting by saving fails here, and no single score proves optimality in general; with unequal sizes the choice needs the whole-item search of a knapsack problem.">
     <Panel s={s} size="wide" label="Two packings of the same bin">
       {[0, 1].map(row => <g key={row}>
-        <rect className="dt-outline" x="96" y={22 + row * 62} width={4 * unit} height="38" />
-        <text x="6" y={46 + row * 62}>{row ? 'two small' : 'largest first'}</text>
-        <text x={100 + 4 * unit + 10} y={46 + row * 62} className={row ? 'dt-strong dt-text-amber' : 'dt-strong'}>saves {row ? 7 : 5}</text>
+        <rect className="dt-outline" x="96" y={18 + row * 74} width={4 * unit} height="48" />
+        <text x="88" y={36 + row * 74} textAnchor="end">{row ? 'two' : 'largest'}</text>
+        <text x="88" y={57 + row * 74} textAnchor="end">{row ? 'small' : 'first'}</text>
+        <text x={100 + 4 * unit + 10} y={47 + row * 74} className={row ? 'dt-strong dt-text-amber' : 'dt-strong'}>total {row ? 7 : 5}</text>
       </g>)}
-      {block(98, 24, 3, 'size 3', 5)}
-      {block(98, 86, 2, 'size 2', 3.5)}
-      {block(98 + 2 * unit, 86, 2, 'size 2', 3.5)}
+      {block(98, 20, 3, 5)}
+      {block(98, 94, 2, 3.5)}
+      {block(98 + 2 * unit, 94, 2, 3.5)}
+      <text x="96" y="158" className="dt-small">bin capacity 4</text>
     </Panel>
   </Drawing>;
 }
@@ -352,7 +357,7 @@ export function InformationCurveDrawing() {
       <Axes s={s} xTicks={[0, 0.125, 9 / 23, 0.6]} xFormat={t => (t === 0.125 ? '1/8' : t === 9 / 23 ? '9/23' : fmt(t))} yTicks={[0, 3, 6, 9]} xLabel="prior fault probability" yLabel="value before price" />
       <line className="dt-axes-tick" x1={s.sx(1 / 57)} x2={s.sx(1 / 57)} y1={s.sy(0)} y2={s.sy(0) + 4} />
       <line className="dt-guide" x1={s.sx(1 / 57)} x2={s.sx(1 / 57)} y1={s.sy(0)} y2={s.sy(4.6)} />
-      <text x={s.sx(1 / 57)} y={s.sy(5)} textAnchor="middle" className="dt-small">1/57</text>
+      <text x={s.sx(1 / 57) - 2} y={s.sy(5)} className="dt-small">1/57</text>
       <path className="dt-line dt-cmp" d={path(evpi)} />
       <path className="dt-line dt-result" d={path(evsi)} />
       <line className="dt-guide" x1={s.sx(0.125)} x2={s.sx(0.125)} y1={s.sy(0)} y2={s.sy(9)} />
@@ -390,7 +395,9 @@ export function AmbiguityDrawing() {
       <line className="dt-edge" x1={s.sx(0)} x2={s.sx(0.25)} y1={s.sy(0.5)} y2={s.sy(0.5)} />
       <rect className="dt-fill-amber" opacity="0.35" x={s.sx(0.08)} y={s.sy(0.5) - 8} width={s.sx(0.18) - s.sx(0.08)} height="16" />
       <line className="dt-line dt-ref" x1={s.sx(0.125)} x2={s.sx(0.125)} y1={s.sy(0.5) - 22} y2={s.sy(0.5) + 22} />
-      <line className="dt-line dt-cmp" x1={s.sx(0.178249)} x2={s.sx(0.178249)} y1={s.sy(0.5) + 10} y2={s.sy(0.5) + 26} />
+      {/* The KL-ball end (.178) sits just inside the interval end .18, so its tick rises above the band with its own label. */}
+      <line className="dt-line dt-cmp" x1={s.sx(0.178249)} x2={s.sx(0.178249)} y1={s.sy(0.5) - 10} y2={s.sy(0.5) - 24} />
+      <text x={s.sx(0.178249) - 4} y={s.sy(0.5) - 30} className="dt-small">KL-ball end .178</text>
       {marks.map(([x, label], i) => <text key={label} x={s.sx(x)} y={s.sy(0.5) + (i === 1 ? -28 : 40)} textAnchor="middle">{label}</text>)}
       {[0, 0.25].map(t => <text key={t} x={s.sx(t)} y={s.sy(0.5) + 4} dx={t ? 6 : -6} textAnchor={t ? 'start' : 'end'} className="dt-small">{fmt(t)}</text>)}
     </Panel>
@@ -428,35 +435,99 @@ export function RegretDrawing() {
 
 // DT20: the Allais lotteries as probability strips sharing an 89% slice.
 export function AllaisDrawing() {
-  const s = { width: 460, height: 210 };
-  // Outcomes in millions: 0, 1, 5. Strips: 1% | 10% | 89%.
+  // Outcomes in millions: 0, 1, 5. Strips: 1% | 10% | 89%. The 10% and 89% slices are drawn to scale;
+  // the 1% slice is widened to a minimum readable cell so its prize can sit inside it.
   const lotteries = [
     ['1A', [1, 1, 1]], ['1B', [0, 5, 1]],
     ['2A', [1, 1, 0]], ['2B', [0, 5, 0]],
   ];
-  const width = [0.01, 0.10, 0.89];
-  const x0 = 60, total = 316;
+  const scale = 270;
+  const widths = [28, 0.10 * scale, 0.89 * scale];
+  const shares = ['1%', '10%', '89%'];
+  const x0 = 40, top = 34, rowGap = 46;
+  const lefts = widths.map((_, k) => x0 + widths.slice(0, k).reduce((a, b) => a + b, 0));
+  const s = { width: x0 + widths.reduce((a, b) => a + b, 0) + 10, height: top + 4 * rowGap };
   return <Drawing id="DT20" label="Four Allais lotteries as strips: a 1% slice, a 10% slice and a shared 89% slice"
-    caption="Each strip is one lottery, divided into slices of 1%, 10% and 89% probability, labelled with the prize in millions. Pairs 1 and 2 differ only in the 89% slice, which is the same within each pair (amber outline): 1 in pair 1, 0 in pair 2. The independence axiom says a shared slice cannot change which lottery you prefer, so 1A over 1B forces 2A over 2B. Many people choose 1A and 2B.">
-    <Panel s={s} size="wide" label="Four probability strips">
+    caption="Each strip is one lottery, divided into slices of 1%, 10% and 89% probability, labelled with the prize in millions inside each slice. The 10% and 89% slices are drawn to scale; the 1% slice is widened so its prize can be read. Pairs 1 and 2 differ only in the 89% slice, which is the same within each pair (amber outline): 1 in pair 1, 0 in pair 2. The independence axiom says a shared slice cannot change which lottery you prefer, so 1A over 1B forces 2A over 2B. Many people choose 1A and 2B.">
+    <Panel s={s} label="Four probability strips">
+      {shares.map((share, k) => <text key={share} x={lefts[k] + widths[k] / 2} y={top - 9} textAnchor="middle" className="dt-small">{share}</text>)}
       {lotteries.map(([name, prizes], row) => {
-        let x = x0;
+        const y = top + row * rowGap;
         return <g key={name}>
-          <text x="10" y={36 + row * 44}>{name}</text>
-          {prizes.map((prize, k) => {
-            const w = width[k] * total;
-            const cell = <g key={k}>
-              <rect className={k === 2 ? 'dt-fill-muted' : 'dt-cell'} opacity={k === 2 ? 0.3 : 1} x={x} y={18 + row * 44} width={w} height="28" />
-              <rect className="dt-outline" x={x} y={18 + row * 44} width={w} height="28" />
-              {k > 0 && <text x={x + w / 2} y={37 + row * 44} textAnchor="middle" className="dt-small">{prize}</text>}
-              {k === 2 && <rect className="dt-selected" x={x} y={18 + row * 44} width={w} height="28" />}
-            </g>;
-            x += w;
-            return cell;
-          })}
-          <text x={x0 + total + 8} y={36 + row * 44} className="dt-small">1%: {prizes[0]}</text>
+          <text x={x0 - 8} y={y + 19} textAnchor="end">{name}</text>
+          {prizes.map((prize, k) => <g key={k}>
+            <rect className={k === 2 ? 'dt-fill-muted' : 'dt-cell'} opacity={k === 2 ? 0.3 : 1} x={lefts[k]} y={y} width={widths[k]} height="28" />
+            <rect className="dt-outline" x={lefts[k]} y={y} width={widths[k]} height="28" />
+            {k === 2 && <rect className="dt-selected" x={lefts[k]} y={y} width={widths[k]} height="28" />}
+            <text x={lefts[k] + widths[k] / 2} y={y + 19} textAnchor="middle" className="dt-strong">{prize}</text>
+          </g>)}
         </g>;
       })}
+    </Panel>
+  </Drawing>;
+}
+
+// DT03b: squared error as a parabola over the order q, resting on the floor Var(S).
+export function SquaredErrorDrawing() {
+  const s = scales({ width: 330, height: 230, left: 40, right: 50, top: 26, bottom: 40, x: [0, 12], y: [0, 80] });
+  const mean = 4, variance = 16;
+  const curve = Array.from({ length: 121 }, (_, i) => [i / 10, variance + (mean - i / 10) ** 2]);
+  return <Drawing id="DT03b" label="Expected squared error of an order q: a parabola with floor 16 and its minimum at the mean 4"
+    caption="Demand 0, 2 or 10 with probabilities .2, .5 and .3, as above. The curve is the expected squared error Var(S) + (μ − q)² of ordering q. It rests on the floor Var(S) = 16 (dotted), which no order can remove, and touches it only at the mean μ = 4 (amber). At q = 10 the curve stands (4 − 10)² = 36 above the floor (dashed bracket), so the expected squared error there is 52. The asymmetric cost in the next lab is built from straight pieces instead, so its minimum sits at a corner, on one of the demand values.">
+    <Panel s={s} label="Parabola over the order quantity">
+      <Axes s={s} xTicks={[0, 2, 4, 10]} yTicks={[0, 16, 40, 80]} xLabel="order quantity q" yLabel="E[(S − q)²]" />
+      <line className="dt-guide" x1={s.sx(0)} x2={s.sx(12)} y1={s.sy(variance)} y2={s.sy(variance)} />
+      <path className="dt-line dt-ref" d={curve.map(([x, y], i) => `${i ? 'L' : 'M'}${s.sx(x).toFixed(1)},${s.sy(y).toFixed(1)}`).join(' ')} />
+      <line className="dt-line dt-cmp" x1={s.sx(10)} x2={s.sx(10)} y1={s.sy(variance)} y2={s.sy(52)} />
+      <text x={s.sx(10) + 6} y={s.sy(36)}>(μ − q)²</text>
+      <text x={s.sx(10) + 6} y={s.sy(36) + 20} className="dt-small">= 36</text>
+      <circle className="dt-fill-amber" cx={s.sx(mean)} cy={s.sy(variance)} r="5" />
+      <text x={s.sx(mean)} y={s.sy(variance) - 12} textAnchor="middle" className="dt-text-amber">q = μ = 4</text>
+      <text x={s.sx(12)} y={s.sy(variance) + 20} textAnchor="end" className="dt-small">floor Var(S) = 16</text>
+    </Panel>
+  </Drawing>;
+}
+
+// DT12b: label shift and class weights as shifts on a log-odds line (likelihood ratio 4, threshold 1/8).
+export function OddsShiftDrawing() {
+  const logit = p => Math.log(p / (1 - p));
+  const s = scales({ width: 340, height: 250, left: 22, right: 18, top: 20, bottom: 20, x: [-4.2, 0.4], y: [0, 1] });
+  const threshold = logit(1 / 8);
+  const rows = [
+    { y: 62, prior: 0.1, priorLabel: 'prior .1', post: 4 / 13, postLabel: '4/13', kind: 'quarantine', anchor: 'end' },
+    { y: 132, prior: 0.02, priorLabel: 'prior .02', post: 4 / 53, postLabel: '4/53', kind: 'release', anchor: 'start' },
+  ];
+  const axisY = 178, weightedY = 226;
+  const shift = Math.log(7);
+  return <Drawing id="DT12b" label="Log-odds line: likelihood ratio 4 moves priors .1 and .02 by the same step; only the first crosses the threshold 1/8. A weighted scale with γ = 7 puts its .5 on the true 1/8."
+    caption="Positions are log-odds, so multiplying the odds is a fixed step to the right. Evidence with likelihood ratio 4 moves both priors by the same step (arrows). From prior .1 it reaches 4/13 ≈ .31, past the threshold 1/8, so quarantine (rose square); from prior .02 it reaches only 4/53 ≈ .075, so release (lavender circle). Bottom: training with class weight γ = 7 multiplies every odds by 7, shifting the whole scale. Its default .5 then sits over the true 1/8 (dashed connector).">
+    <Panel s={s} label="Two odds shifts and a weighted scale">
+      <line className="dt-line dt-ref" x1={s.sx(threshold)} x2={s.sx(threshold)} y1="24" y2={axisY} />
+      <text x={s.sx(threshold) + 6} y="20" className="dt-small">threshold 1/8</text>
+      {rows.map(row => {
+        const a = s.sx(logit(row.prior)), b = s.sx(logit(row.post));
+        return <g key={row.priorLabel}>
+          <path className="dt-edge" d={`M${a.toFixed(1)},${row.y} H${(b - 12).toFixed(1)} m-6,-5 l6,5 l-6,5`} />
+          <circle className="dt-fill-ref" cx={a} cy={row.y} r="4" />
+          <text x={row.anchor === 'end' ? a + 4 : a - 4} y={row.y - 14} textAnchor={row.anchor}>{row.priorLabel}</text>
+          <text x={(a + b) / 2} y={row.y + 22} textAnchor="middle" className="dt-small">× 4</text>
+          <Marker kind={row.kind} x={b} y={row.y} r={6} />
+          <text x={b} y={row.y - 14} textAnchor="middle" className="dt-strong">{row.postLabel}</text>
+        </g>;
+      })}
+      <g className="dt-axes">
+        <line x1={s.sx(-4.2)} x2={s.sx(0.4)} y1={axisY} y2={axisY} />
+        {[[0.02, '.02'], [1 / 8, '1/8'], [0.5, '.5']].map(([p, label]) => <g key={label}>
+          <line x1={s.sx(logit(p))} x2={s.sx(logit(p))} y1={axisY} y2={axisY + 5} />
+          <text x={s.sx(logit(p))} y={axisY + 18} textAnchor="middle">{label}</text>
+        </g>)}
+        <line x1={s.sx(-4.2)} x2={s.sx(0.4)} y1={weightedY} y2={weightedY} />
+        <line x1={s.sx(-shift)} x2={s.sx(-shift)} y1={weightedY} y2={weightedY + 5} />
+        <text x={s.sx(-shift)} y={weightedY + 18} textAnchor="middle">.5</text>
+      </g>
+      <text x={s.sx(0.4)} y={axisY - 6} textAnchor="end" className="dt-small">true probability</text>
+      <text x={s.sx(0.4)} y={weightedY - 6} textAnchor="end" className="dt-small">weighted, γ = 7</text>
+      <line className="dt-line dt-cmp" x1={s.sx(-shift)} x2={s.sx(-shift)} y1={axisY + 24} y2={weightedY - 2} />
     </Panel>
   </Drawing>;
 }

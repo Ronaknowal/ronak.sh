@@ -2,23 +2,25 @@
 .mc-figure figcaption { margin-top:1rem; line-height:1.7; color:var(--text-secondary,#aaa); overflow-wrap:anywhere; }
 .mc-compare { display:grid; grid-template-columns:minmax(0,1fr); gap:1.5rem; align-items:start; }
 .mc-compare > * { min-width:0; }
-.mc-reading-region { min-width:0; max-width:100%; }
-.mc-scroll-hint { margin:.5rem 0 .75rem; color:var(--text-secondary,#aaa); line-height:1.6; overflow-wrap:anywhere; }
-.mc-scene-region { overflow-x:auto; max-width:100%; scrollbar-gutter:stable; }
-.mc-scene { display:block; width:100%; height:auto; color:#ddd; overflow:visible; }
-.mc-scene-region:focus-visible,.mc-table-region:focus-visible { outline:2px solid #e7b54a; outline-offset:4px; }
-.mc-label { font:15px ui-monospace,SFMono-Regular,Consolas,monospace; }
-.mc-table-label { margin:0 0 .65rem; font-weight:600; line-height:1.6; overflow-wrap:anywhere; }
-.mc-table-region { max-width:100%; overflow:auto; scrollbar-gutter:stable; }
-.mc-table-region--tall { max-height:24rem; }
-.mc-table table { width:max-content; min-width:100%; border-collapse:collapse; }
-.mc-table th,.mc-table td { padding:.6rem .8rem; white-space:nowrap; border-bottom:1px solid #333; text-align:right; font-variant-numeric:tabular-nums; }
-.mc-table th:first-child { text-align:left; }.mc-table thead { position:sticky; top:0; background:#171717; z-index:1; }
-.mc-manuscript-table { width:max-content; min-width:100%; border-collapse:collapse; }
+.mc-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:1.25rem; align-items:start; }
+.mc-pair > * { min-width:0; }
+.mc-scene-region { max-width:100%; min-width:0; }
+.mc-scene { display:block; width:100%; height:auto; color:#ddd; overflow:hidden; }
+.mc-label { font:15px ui-monospace,SFMono-Regular,Consolas,monospace; paint-order:stroke; stroke:#050505; stroke-width:3px; stroke-linejoin:round; }
+.mc-table { margin:.75rem 0 0; }
+.mc-table > summary { cursor:pointer; min-height:44px; display:list-item; padding:.55rem 0; box-sizing:border-box; line-height:1.5; color:var(--text-secondary,#bbb); overflow-wrap:anywhere; }
+.mc-table > summary:focus-visible { outline:2px solid #edc267; outline-offset:3px; }
+.mc-table-region { max-width:100%; overflow-x:auto; margin-top:.4rem; }
+.mc-table table { width:100%; border-collapse:collapse; }
+.mc-table th,.mc-table td { padding:.5rem .7rem; border-bottom:1px solid #333; text-align:right; font-variant-numeric:tabular-nums; overflow-wrap:normal; word-break:normal; }
+.mc-table th:first-child { text-align:left; }
+.mc-manuscript-table { width:100%; border-collapse:collapse; }
 .mc-manuscript-table th,.mc-manuscript-table td { padding:.65rem .8rem; border-bottom:1px solid #333; text-align:left; max-width:32rem; }
 .mc-programme { margin:1.5rem 0 2rem; padding:0; border:0; background:transparent; }
 .monte-carlo-mcmc-lesson { overflow-wrap:anywhere; }
 .monte-carlo-mcmc-lesson .flow-slider output { flex:0 0 auto; white-space:nowrap; overflow-wrap:normal; }
 .monte-carlo-mcmc-lesson .flow-readout strong { display:inline-block; white-space:nowrap; overflow-wrap:normal; }
 .monte-carlo-mcmc-lesson .flow-lab { container-name:mc-figure; }
-/* The reader is narrower than two full native canvases, including enlarged text. */
+.monte-carlo-mcmc-lesson .flow-lab > .mc-figure { margin-bottom:.75rem; }
+.mc-panel-label { margin:0 0 .5rem; color:var(--text-secondary,#bbb); line-height:1.5; }
+.mc-scene-region[data-compact] .mc-label { font-size:16px; }

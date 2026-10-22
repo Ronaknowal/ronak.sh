@@ -26,9 +26,9 @@ def js(text):
 
 
 def inline(text):
-    """Convert links, bold and code spans to JSX children."""
+    """Convert links, bold, code spans and sub/superscripts to JSX children."""
     out, pos = [], 0
-    pattern = re.compile(r'\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`')
+    pattern = re.compile(r'\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`|<(sub|sup)>(.+?)</\5>')
     for match in pattern.finditer(text):
         if match.start() > pos:
             out.append('{' + js(text[pos:match.start()]) + '}')
@@ -36,8 +36,10 @@ def inline(text):
             out.append('<a href={' + js(match.group(2)) + '}>' + inline(match.group(1)) + '</a>')
         elif match.group(3) is not None:
             out.append('<strong>' + inline(match.group(3)) + '</strong>')
-        else:
+        elif match.group(4) is not None:
             out.append('<code>{' + js(match.group(4)) + '}</code>')
+        else:
+            out.append(f'<{match.group(5)}>' + inline(match.group(6)) + f'</{match.group(5)}>')
         pos = match.end()
     if pos < len(text):
         out.append('{' + js(text[pos:]) + '}')
@@ -72,9 +74,16 @@ def convert(markdown):
     pending_caption = None
     section_open = None  # closing tag for an ending section
     practice_mode = False
+    details_open = False  # a practice solution stays disclosed until the next heading
+
+    def close_details():
+        nonlocal details_open
+        if details_open:
+            out.append('</details>')
+            details_open = False
 
     def flush():
-        nonlocal paragraph, in_opening
+        nonlocal paragraph, in_opening, details_open
         if not paragraph:
             return
         text = ' '.join(paragraph).strip()
@@ -85,6 +94,12 @@ def convert(markdown):
         hint = re.match(r'\*\*(Hint|Solution)\.\*\*\s*(.*)', text)
         if hint:
             label = 'Hint' if hint.group(1) == 'Hint' else 'Show solution'
+            if practice_mode and hint.group(1) == 'Solution':
+                # Later paragraphs, programmes and outputs of this task belong to its solution.
+                close_details()
+                out.append(f'<details><summary>{label}</summary><Prose>{inline(hint.group(2))}</Prose>')
+                details_open = True
+                return
             out.append(f'<details><summary>{label}</summary><Prose>{inline(hint.group(2))}</Prose></details>')
             return
         out.append(f'<Prose>{inline(text)}</Prose>')
@@ -102,6 +117,7 @@ def convert(markdown):
             continue
         if line.startswith('## '):
             flush()
+            close_details()
             in_opening = False
             title = line[3:].strip()
             close_section()
@@ -123,6 +139,7 @@ def convert(markdown):
             continue
         if line.startswith('### '):
             flush()
+            close_details()
             out.append(f'<H3>{{{js(line[4:].strip())}}}</H3>')
             i += 1
             continue
@@ -145,6 +162,16 @@ def convert(markdown):
                 block = [line[2:-2]]
             tex = '\n'.join(block).strip()
             out.append('<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally if needed" tabIndex={0}><MathBlock>{' + js(tex) + '}</MathBlock></div>')
+            i += 1
+            continue
+        disclosure = re.fullmatch(r'Disclosure: (.+)', line.strip())
+        if disclosure:
+            flush()
+            if not practice_mode:
+                problems.append('Disclosure: is reserved for practice material')
+            close_details()
+            out.append(f'<details><summary>{{{js(disclosure.group(1))}}}</summary>')
+            details_open = True
             i += 1
             continue
         caption_line = re.fullmatch(r'Table: (.+)', line.strip())
@@ -209,6 +236,7 @@ def convert(markdown):
         paragraph.append(line.strip())
         i += 1
     flush()
+    close_details()
     close_section()
     return '\n\n'.join(out)
 

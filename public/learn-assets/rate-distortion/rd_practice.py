@@ -125,13 +125,15 @@ def prefix_message(text,codebook):
 
 def main():
     words=[''.join(bits) for bits in itertools.product('01',repeat=3)]
-    parity=('000','011','101','110')
-    indices=[nearest_index(w,parity) for w in words]
-    errors=[sum(a!=b for a,b in zip(w,parity[j])) for w,j in zip(words,indices)]
-    weights=[.3**w.count('1')*.7**w.count('0') for w in words]
-    assert max(errors)==1
-    print('parity-code indices / errors',indices,errors)
-    print('p=.3 expected error per bit / worst block error',
+    three=('000','011','110')
+    indices=[nearest_index(w,three) for w in words]
+    errors=[sum(a!=b for a,b in zip(w,three[j])) for w,j in zip(words,indices)]
+    weights=[.35**w.count('1')*.65**w.count('0') for w in words]
+    assert max(errors)==2 and words[errors.index(2)]=='101'
+    print('three-entry indices / errors',indices,errors)
+    print('index bits per source bit / cardinality rate',
+          round(math.ceil(math.log2(len(three)))/3,9),round(math.log2(len(three))/3,9))
+    print('p=.35 expected error per bit / worst block error',
           round(sum(q*e for q,e in zip(weights,errors))/3,9),round(max(errors)/3,9))
     locked=3*.8
     lam_point=1/(1+2**3)
@@ -140,16 +142,19 @@ def main():
     print('lambda=3 locked objective / constant-0 objective / optimum / D',
           round(locked,9),round(3*.2,9),round(optimum,9),round(lam_point,9))
     print('locked all-column scores g0 / g1',round(scores[0],9),round(scores[1],9))
-    for budget in (2.5,6):
-        component_errors,component_rates=allocate([9,2],budget)
-        print('variances 9,2 budget / errors / rates / total',budget,
+    for budget in (2.4,7.5):
+        component_errors,component_rates=allocate([9,4,2],budget)
+        print('variances 9,4,2 budget / errors / rates / total',budget,
               [round(e,9) for e in component_errors],[round(r,9) for r in component_rates],
               round(sum(component_rates),9))
     levels=(-1,0,1)
     print('three-level constant-0 / independent copy MSE / copy bits',
           round(sum(x*x for x in levels)/3,9),
           round(sum((x-y)**2 for x in levels for y in levels)/9,9),round(math.log2(3),9))
-    print('binary rate p=.5,D=.9 / p=0,D=0',binary_rate(.5,.9),binary_rate(0,0))
+    reported=[round(max(0.,binary_entropy(.3)-binary_entropy(d)),9) for d in (.2,.4,.8)]
+    print('p=.3 positive-part helper at D=.2,.4,.8',reported)
+    print('validated p=.3 rate at D=.2,.4,.8 / p=0,D=0',
+          [round(binary_rate(.3,d),9) for d in (.2,.4,.8)],binary_rate(0,0))
     try:binary_rate(.5,-.1)
     except ValueError:pass
     else:raise AssertionError('negative budget accepted')
@@ -171,6 +176,15 @@ def main():
     average=.5*(1-binary_entropy(.05))+.5*(1-binary_entropy(.25))
     assert mi_mixture<average
     print('channel-mixture MI / time-share mean MI',round(mi_mixture,9),round(average,9))
+    source=[.6,.4];channel=[[.9,.1],[.2,.8]];millimetres=[[0,2],[5,0]]
+    output=[sum(source[i]*channel[i][j] for i in range(2)) for j in range(2)]
+    information=sum(source[i]*channel[i][j]*math.log2(channel[i][j]/output[j])
+                    for i in range(2) for j in range(2))
+    distortion_mm=sum(source[i]*channel[i][j]*millimetres[i][j] for i in range(2) for j in range(2))
+    distortion_um=sum(source[i]*channel[i][j]*1000*millimetres[i][j] for i in range(2) for j in range(2))
+    assert abs((information+.5*distortion_mm)-(information+.0005*distortion_um))<1e-12
+    print('unit change I / D mm / D um / objective',round(information,9),round(distortion_mm,9),
+          round(distortion_um,9),round(information+.5*distortion_mm,9))
     p=[.7,.2,.1];values=[0,1,3];initial=[.2,.3,.5]
     costs=[[(x-y)**2*(10 if x==3 else 1) for y in values] for x in values]
     scalar=one_ba_scalar(p,costs,.1,initial)
@@ -188,7 +202,10 @@ def main():
     print('rotated eigenvalues / errors / error covariance / trace / bits',
           np.round(values,9).tolist(),[round(e,9) for e in errors],
           np.round(error_covariance,9).tolist(),round(float(np.trace(error_covariance)),9),round(rate,9))
-    print('variance6 sign MSE / one-bit limit',round(6*(1-2/math.pi),9),1.5)
+    designed=3*math.sqrt(2/math.pi)
+    mean_abs=2*math.sqrt(2/math.pi)
+    print('variance4 sign MSE, levels for variance 9 / retuned / one-bit limit',
+          round(4-2*designed*mean_abs+designed**2,9),round(4*(1-2/math.pi),9),1.0)
     total,rows,units,omitted=load_measurements()
     print('changed observed steps retained / omitted',len(units),omitted)
     for step in (7,15):

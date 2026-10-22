@@ -35,7 +35,9 @@ function Paragraph({ children }) {
   flush();return <Fragment>{rendered}</Fragment>;
 }
 const components={p:Paragraph,h2:({children})=><H2>{Children.toArray(children).join('')}</H2>,h3:({children})=><H3>{children}</H3>,code:({children})=><Code>{children}</Code>,table:({children})=><ERegion label="Complete exponential-family lesson table" kind="table" className="ef-table-region"><table className="ef-manuscript-table">{children}</table></ERegion>};
-function Markdown({ children }) {return <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>{children}</ReactMarkdown>;}
+// Single tildes are ordinary text here (approximation signs), not strikethrough.
+const gfm=[[remarkGfm,{singleTilde:false}]];
+function Markdown({ children }) {return <ReactMarkdown remarkPlugins={gfm} components={components}>{children}</ReactMarkdown>;}
 function InlineMarkdown({ children }) {return <ReactMarkdown components={{p:({children:parts})=><Fragment>{parts}</Fragment>,code:({children:parts})=><Code>{parts}</Code>}}>{children}</ReactMarkdown>;}
 export default function ExponentialReadingLesson() {
   const index=text.manuscript.indexOf('### Independent transfer');

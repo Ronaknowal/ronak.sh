@@ -1,4 +1,4 @@
-// Static drawings for sections 1-6 of the Topology & TDA lesson (T01-T17).
+// Static drawings for sections 1-6 of the Topology & TDA lesson (T01-T17b).
 // Every value printed here is recomputed by
 // docs/teaching/math-foundations-reading-flow/topology-topological-data-analysis-tda/check-content-r5.mjs.
 import { AMBER, AMBER_FILL, Arrow, Axis, CYAN, CYAN_FILL, Complex, Dot, FACE_FILL, Fig, INK, Label, MUTED,
@@ -541,7 +541,7 @@ export function InterleavingDrawing() {
     <rect x={x - 46} y={y - 20} width={92} height={38} rx={5} fill="none" stroke={tone} strokeWidth={1.8} strokeDasharray={dashed ? '5 4' : undefined} />
     <Label x={x} y={y + 5} tone={tone}>{text}</Label>
   </g>;
-  return <Fig id="T16" label="Two rows of nested complexes, K^f and K^g, joined by slanted shift arrows of size eta"
+  return <Fig id="T16" label="Two rows of nested complexes, Kᶠ and Kᵍ, joined by slanted shift arrows of size η"
     caption={<>Top row: the f-filtration; bottom row (dashed): the g-filtration on the same complex. Horizontal arrows are ordinary inclusions. If every cell’s entry values differ by at most η, a cell present in K<sup>f</sup><sub>ε</sub> is present in K<sup>g</sup><sub>ε+η</sub>, and back again: the slanted arrows. Going down and up returns you two steps along the row, matching its inclusion. That compatible ladder is an <em>interleaving</em>, and the stability theorem turns it into d<sub>B</sub> ≤ η.</>}>
     <Panel label="Interleaving ladder between two filtrations" viewBox="0 0 352 214">
       {xs.map((x, i) => <g key={i}>
@@ -581,6 +581,42 @@ export function OutlierDrawing() {
       <Label x={20} y={196} anchor="start" size={12} tone={MUTED}>H₀ with it</Label>
       {withOutlier.map(([b, d], i) => <line key={i} x1={bx(b)} y1={208 + i * 10} x2={bx(d)} y2={208 + i * 10} stroke={i === 3 ? AMBER : NEUTRAL} strokeWidth={4} />)}
       <Label x={bx(far) - 4} y={256} anchor="end" size={12} tone={AMBER}>[0, √101): d<tspan dy={3} fontSize={9}>B</tspan><tspan dy={-3}> = √101/2 ≈ 5.02</tspan></Label>
+    </Panel>
+  </Fig>;
+}
+
+// T17b — the same five points under ordinary Rips and under DTM-Rips (k = 2), on one ε axis.
+// Bars are the recorded GUDHI 3.13.0 output of public/learn-assets/topology-tda/outlier_dtm.py (outlierOutput).
+export function DtmBarsDrawing() {
+  const end = 19;
+  const bx = v => 44 + Math.min(v, end) / end * 270;
+  const rows = [
+    { group: 'Ordinary Rips', y: 40, bars: [
+      { b: 0, d: 2, n: 3 }, { b: 0, d: Math.sqrt(101), outlier: true, text: 'outlier: lifetime 10.05' }, { b: 0, d: Infinity }, { b: 2, d: SQRT8, h1: true }] },
+    { group: 'DTM-Rips, k = 2', y: 132, bars: [
+      { b: SQRT8, d: 4.82843, n: 3 }, { b: 14.2127, d: 18.5704, outlier: true, text: 'outlier: lifetime 4.36', left: true }, { b: SQRT8, d: Infinity },
+      { b: 4.82843, d: 5.65685, h1: true }] },
+  ];
+  return <Fig id="T17b" label="Barcodes of the square plus (11, 0) under ordinary Rips and under DTM-Rips with k = 2 on one epsilon axis: the outlier's H0 bar shrinks from lifetime 10.05 to 4.36 but remains"
+    caption={<>Same five points, two filtrations, one ε axis. Top, ordinary Rips: the three tied H₀ bars [0, 2) are drawn once and marked ×3, the outlier’s bar [0, √101) is amber, and the square’s loop (triangle) is [2, 2√2). Bottom, DTM-Rips with k = 2: each vertex now enters at its own distance-to-measure value, so the square’s bars start at 2.83 and its loop moves to [4.83, 5.66). The outlier enters late, at 14.21, and its bar lasts 4.36 instead of 10.05: shorter, but still there.</>}>
+    <Panel label="Ordinary Rips and DTM-Rips barcodes for the square with one far outlier" viewBox="0 0 352 232">
+      {rows.map(row => <g key={row.group}>
+        <Label x={8} y={row.y - 16} anchor="start" size={12} tone={MUTED}>{row.group}</Label>
+        {row.bars.map((bar, i) => {
+          const y = row.y + i * 18;
+          const x2 = bar.d === Infinity ? bx(end) : bx(bar.d);
+          return <g key={i}>
+            <Label x={8} y={y + 4} anchor="start" size={11} tone={MUTED}>{bar.h1 ? 'H₁' : 'H₀'}</Label>
+            <line x1={bx(bar.b)} y1={y} x2={x2} y2={y} stroke={bar.outlier ? AMBER : NEUTRAL} strokeOpacity={bar.outlier ? 1 : 0.8} strokeWidth={5} />
+            <Marker dimension={bar.h1 ? 1 : 0} x={bx(bar.b)} y={y} size={3.5} fill={bar.outlier ? AMBER : NEUTRAL} />
+            {bar.n && <Label x={x2 + 6} y={y + 4} anchor="start" size={12}>{`×${bar.n}`}</Label>}
+            {bar.d === Infinity && <Label x={x2 + 6} y={y + 4} anchor="start" size={12}>∞</Label>}
+            {bar.text && <Label x={bar.left ? bx(bar.b) - 8 : x2 + 6} y={y + 4} anchor={bar.left ? 'end' : 'start'} size={12} tone={AMBER}>{bar.text}</Label>}
+          </g>;
+        })}
+      </g>)}
+      <Axis x0={bx(0)} x1={bx(end)} y={210} ticks={[0, 5, 10, 15]} scale={bx} label="" />
+      <Label x={bx(end)} y={226} anchor="end" size={12} tone={MUTED} italic>ε</Label>
     </Panel>
   </Fig>;
 }

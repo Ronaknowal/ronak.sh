@@ -113,10 +113,10 @@ export function ClockMark({kind}) {
   </svg>;
 }
 
-export function Ledger({ caption, headers, rows }) {
+export function Ledger({ caption, headers, rows, selectedRow, onSelectRow }) {
   const ref=useRef(null),[overflow,setOverflow]=useState(false),id=useId();
   useEffect(()=>{const el=ref.current;const update=()=>setOverflow(el.scrollWidth>el.clientWidth+1);update();const observer=new ResizeObserver(update);observer.observe(el);observer.observe(el.querySelector('table'));return()=>observer.disconnect();},[rows,headers]);
-  return <div className="lr-ledger-container">{overflow&&<p className="lr-scroll-hint" id={id}>More columns → Swipe horizontally, or focus the table and use ← / →.</p>}<div ref={ref} className="lr-ledger" role="region" aria-label={caption} aria-describedby={overflow?id:undefined} tabIndex={0}><table><caption>{caption}</caption><thead><tr>{headers.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead><tbody>{rows.map((row,i)=><tr key={i}>{row.map((v,j)=>j===0?<th scope="row" key={j}>{v}</th>:<td key={j}>{v}</td>)}</tr>)}</tbody></table></div></div>;
+  return <div className="lr-ledger-container">{overflow&&<p className="lr-scroll-hint" id={id}>More columns → Swipe horizontally, or focus the table and use ← / →.</p>}<div ref={ref} className="lr-ledger" role="region" aria-label={caption} aria-describedby={overflow?id:undefined} tabIndex={0}><table><caption>{caption}</caption><thead><tr>{headers.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead><tbody>{rows.map((row,i)=><tr key={i} className={onSelectRow&&i===selectedRow?'lr-row-selected':undefined}>{row.map((v,j)=>j===0?<th scope="row" key={j}>{onSelectRow?<button type="button" className="lr-row-select" aria-pressed={i===selectedRow} onClick={()=>onSelectRow(i)}>{v}</button>:v}</th>:<td key={j}>{v}</td>)}</tr>)}</tbody></table></div></div>;
 }
 
 export function NumberControl({ label, value, onChange, min, max, integer=false, step='any' }) {

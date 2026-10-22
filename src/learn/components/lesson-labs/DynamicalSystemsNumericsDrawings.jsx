@@ -71,13 +71,13 @@ export function LorenzEquilibria() {
       <Projection label="x–z projection of the whole path with the equilibria marked by their stability" rows={trace.rows} cursor={4800} axes={[0, 2]} colour="#efb95f55" showSelected={false}
         extra={({ x, y }) => trace.equilibria.map((e, k) => <g key={k}><DynPoint x={x(e[0])} y={y(e[2])} kind={equilibriumKind(s.rho, k)} colour={c.derived} r={7} />
           <DynText x={x(e[0]) + (k === 2 ? -12 : 12)} y={y(e[2]) + (k === 0 ? -12 : -14)} anchor={k === 2 ? 'end' : 'start'} colour={c.derived}>{k === 0 ? 'origin' : k === 1 ? 'C+' : 'C−'}</DynText></g>)} />
-      <DynScene label="Schematic: a small ball becomes a thinner, stretched ellipse with smaller volume" width={440} height={150}>
+      <DynScene label="Schematic: a small ball becomes a thinner, stretched ellipse with smaller volume" width={440} height={176}>
         <circle cx={90} cy={75} r={44} fill={c.second} fillOpacity={0.25} stroke={c.second} />
         <DynArrow x1={150} y1={75} x2={240} y2={75} colour={c.guide} />
         <DynText x={195} y={62} anchor="middle" colour={c.guide}>flow for time t</DynText>
         <ellipse cx={340} cy={75} rx={80} ry={10} fill={c.second} fillOpacity={0.25} stroke={c.second} />
-        <DynText x={300} y={112} anchor="middle" colour={c.text}>volume × e^(−41t/3)</DynText>
-        <DynText x={300} y={134} anchor="middle" colour={c.guide}>schematic, not to scale</DynText>
+        <DynText x={300} y={124} anchor="middle" colour={c.text}>volume × e<tspan dy="-0.5em" fontSize="75%">−41t/3</tspan></DynText>
+        <DynText x={300} y={158} anchor="middle" colour={c.guide}>schematic, not to scale</DynText>
       </DynScene>
     </DynFigure>
     <FlowControls>
@@ -91,13 +91,15 @@ export function LorenzEquilibria() {
 // D46 — four vector probes make one RK4 step.
 export function RungeKuttaProbes() {
   const { trials, accepted, times } = lorenzProbeFixture;
-  const rows = trials.map((trial, k) => [`k${k + 1} at t = ${['0', 'h/2', 'h/2', 'h'][k]}`,
-    `(${trial.state.map(v => dynNumber(v, 6)).join(', ')})`, `(${trial.slope.map(v => dynNumber(v, 5)).join(', ')})`]);
+  // One coordinate per line, so the table fits a narrow column without breaking a number.
+  const column = values => <span className="dyn-coords">{values.map((v, i) => <span key={i}>{v}{i < 2 ? ',' : ''}</span>)}</span>;
+  const rows = trials.map((trial, k) => [<>k{['₁', '₂', '₃', '₄'][k]}, t = {['0', 'h/2', 'h/2', 'h'][k]}</>,
+    column(trial.state.map(v => dynNumber(v, 6))), column(trial.slope.map(v => dynNumber(v, 5)))]);
   return <DynFigure id="D46" label="RK4 trial states and rates for one Lorenz step of h = 1/200 from (1, 1, 1)"
     caption={`Every trial state is built from the original state (1, 1, 1) plus a fraction of one rate; the two middle probes share time h/2 but differ. The accepted endpoint (${accepted.map(v => dynNumber(v, 6)).join(', ')}) uses (k₁ + 2k₂ + 2k₃ + k₄)/6. The projection uses unequal x and y scales.`}>
-    <DynTable label="Trial states and the field evaluated at each (all three coordinates)" columns={['probe', 'trial state (x, y, z)', 'rate (x′, y′, z′)']} rows={rows} />
+    <DynTable label="Trial states and the field evaluated at each (all three coordinates)" columns={['probe', 'trial state x, y, z', 'rate x′, y′, z′']} rows={rows} />
     <DynPlot label="x–y projection of the start, the three trial states and the accepted endpoint" xDomain={[0.999, 1.005]} yDomain={[0.99, 1.14]} height={260}
-      xTicks={[0.999, 1, 1.005]} yTicks={[1, 1.065, 1.13]} xLabel="x (span 0.006)" yLabel="y (span 0.15)">
+      xTicks={[0.999, 1.002, 1.005]} yTicks={[1, 1.065, 1.13]} xLabel="x (span 0.006)" yLabel="y (span 0.15)">
       {({ x, y }) => <g>
         {trials.slice(1).map((trial, k) => <g key={k}>
           <line x1={x(1)} y1={y(1)} x2={x(trial.state[0])} y2={y(trial.state[1])} stroke={c.guide} strokeDasharray="4 3" />
@@ -106,7 +108,7 @@ export function RungeKuttaProbes() {
         </g>)}
         <DynPoint x={x(1)} y={y(1)} colour={c.first} /><DynText x={x(1) + 8} y={y(1) + 4} colour={c.first}>start</DynText>
         <DynPoint x={x(accepted[0])} y={y(accepted[1])} kind="square" colour={c.second} r={5} />
-        <DynText x={x(accepted[0]) - 8} y={y(accepted[1]) - 8} anchor="end" colour={c.second}>accepted endpoint</DynText>
+        <DynText x={x(accepted[0])} y={y(accepted[1]) + 24} anchor="middle" colour={c.second}>accepted endpoint</DynText>
       </g>}
     </DynPlot>
     <p className="dyn-values">Probe times: {times.map(t => dynNumber(t, 4)).join(', ')}.</p>
@@ -121,7 +123,7 @@ export function SolverClocks() {
     caption="Schematic, not stored solver output. Top: an adaptive solver chooses its own accepted steps. Middle: t_eval requests 101 report times (only 0, 0.5 and 1 labelled); values there come from interpolation. Bottom: a directed event finds where p crosses zero upward with q > 0, excluding the starting point.">
     <DynScene label="Three time rulers: irregular accepted steps, regular requested reports, and one event bracket" width={440} height={230}>
       {[50, 120, 190].map(yRow => <line key={yRow} x1={x(0)} x2={x(1)} y1={yRow} y2={yRow} stroke={c.guide} />)}
-      <DynText x={x(0)} y={30} colour={c.first}>accepted solver steps (chosen by error control)</DynText>
+      <DynText x={x(0)} y={30} colour={c.first}>accepted solver steps (error control)</DynText>
       {mesh.map(t => <line key={t} x1={x(t)} x2={x(t)} y1={42} y2={58} stroke={c.first} strokeWidth={2} />)}
       <DynText x={x(0)} y={100} colour={c.second}>requested reports t_eval (101 times)</DynText>
       {Array.from({ length: 101 }, (_, k) => <line key={k} x1={x(k / 100)} x2={x(k / 100)} y1={115} y2={125} stroke={c.second} strokeOpacity={0.6} />)}
@@ -129,7 +131,7 @@ export function SolverClocks() {
       <DynText x={x(0)} y={172} colour={c.derived}>event: p crosses 0 upward with q &gt; 0</DynText>
       <rect x={x(0.6)} y={182} width={x(0.71) - x(0.6)} height={16} fill={c.derived} fillOpacity={0.25} stroke={c.derived} />
       <DynPoint x={x(0.66)} y={190} kind="filled" colour={c.derived} r={5} />
-      <DynText x={x(0.66)} y={222} anchor="middle" colour={c.derived}>interpolated crossing</DynText>
+      <DynText x={x(1)} y={222} anchor="end" colour={c.derived}>interpolated crossing</DynText>
       <DynPoint x={x(0)} y={190} kind="open" colour={c.guide} r={5} />
       <DynText x={x(0) + 10} y={222} colour={c.guide}>start excluded</DynText>
     </DynScene>
@@ -150,13 +152,13 @@ export function NumericalCooling() {
       <DynPlot label={`Vertical extent ±${dynNumber(extent, 4)}; Euler squares at times 0 to 6`} xDomain={[0, 6]} yDomain={[-extent, extent]} height={280}
         xTicks={[0, 3, 6]} yTicks={[-extent, 0, extent]} xLabel="time t" yLabel={`x (extent ±${dynNumber(extent, 4)})`}
         series={[{ points: dynSamples(0, 6, t => 8 * Math.exp(-2 * t), 200), colour: c.exact, dashed: true }, { points: trace.rows.map(r => [r.time, r.euler]), colour: c.correction, dotted: true, marks: 'square', markSize: 4 }]} />
-      <DynKey items={[[{ colour: c.exact, shape: 'dashed' }, 'exact 8e^(−2t)'], [{ colour: c.correction, shape: 'square' }, 'Euler update result']]} />
+      <DynKey items={[[{ colour: c.exact, shape: 'dashed' }, <>exact 8e<sup>−2t</sup></>], [{ colour: c.correction, shape: 'square' }, 'Euler update result']]} />
     </DynFigure>
     <FlowControls>
       <FlowChoice label="step h" options={[[0.25, '0.25'], [0.5, '0.5'], [1, '1'], [1.5, '1.5']]} value={s.h} onChange={h => cooling.set({ h })} />
       <button type="button" onClick={cooling.reset}>Reset h = 0.5</button>
     </FlowControls>
-    <FlowReadout>h = <strong>{s.h}</strong>: Euler multiplier 1 − 2h = <strong>{dynNumber(trace.multiplier, 4)}</strong> ({status}); exact factor per interval e^(−2h) = {dynNumber(trace.exactMultiplier, 6)}. First Euler states: {values.slice(0, 5).map(v => dynNumber(v, 4)).join(', ')}{extent > 9 ? `; the vertical axis has grown to ±${dynNumber(extent, 4)}` : ''}.</FlowReadout>
+    <FlowReadout>h = <strong>{s.h}</strong>: Euler multiplier 1 − 2h = <strong>{dynNumber(trace.multiplier, 4)}</strong> ({status}); exact factor per interval e<sup>−2h</sup> = {dynNumber(trace.exactMultiplier, 6)}. First Euler states: {values.slice(0, 5).map(v => dynNumber(v, 4)).join(', ')}{extent > 9 ? `; the vertical axis has grown to ±${dynNumber(extent, 4)}` : ''}.</FlowReadout>
   </FlowLab>;
 }
 
@@ -212,7 +214,7 @@ export function UpdateArea() {
   return <DynFigure id="D51" label="Unit square mapped by the forward Euler and kick–drift matrices at h = 0.5"
     caption="The unit square (dashed) is mapped by [[1, 0.5], [−0.5, 1]] to a parallelogram of area 1.25 (forward Euler) and by [[0.75, 0.5], [−0.5, 1]] to one of area 1 (kick–drift). Equal area does not mean every point keeps its radius.">
     <div className="dyn-stack">{shapes.map(shape => <DynPlot key={shape.name} label={`Square and its image under ${shape.name}`} xDomain={[-0.2, 1.8]} yDomain={[-0.8, 1.2]} equal width={320} height={320}
-      xTicks={[0, 1, 1.5]} yTicks={[-0.5, 0, 1]} xLabel="q" yLabel="p">
+      xTicks={[0, 1, 1.5]} yTicks={[-0.5, 0, 0.5]} xLabel="q" yLabel="p">
       {({ x, y }) => <g>
         <polygon points={square.map(([u, v]) => `${x(u)},${y(v)}`).join(' ')} fill="none" stroke={c.exact} strokeDasharray="5 4" />
         <polygon points={square.map(p => apply(shape.m, p)).map(([u, v]) => `${x(u)},${y(v)}`).join(' ')} fill={shape.colour} fillOpacity={0.25} stroke={shape.colour} strokeWidth={2} />
@@ -231,16 +233,18 @@ export function LevelSets() {
     return [r * u, r * v];
   });
   return <DynFigure id="D52" label="Unit circle and the modified-energy ellipse at h = 0.5; the degenerate lines at h = 2"
-    caption="Left (axes ±1.8): the ordinary energy level q² + p² = 1 is the dashed circle; the level of the modified energy (q² + p² − 0.5qp)/2 = 0.5 through (1, 0) is the blue ellipse, which bounds the numerical orbit. Right (scale changed to ±8): at h = 2 the form becomes (q − p)²/2 and its level is the pair of lines q − p = ±1; the states (−3, −2), (5, 4), (−7, −6) stay on it while growing.">
+    caption="Left (axes ±1.8): the ordinary energy level q² + p² = 1 is the dashed circle; the level of the modified energy (q² + p² − 0.5qp)/2 = 0.5 through (1, 0) is the blue ellipse, which bounds the numerical orbit. Right (scale changed to ±8): at h = 2 the form becomes (q − p)²/2 and its level through (1, 0) is the pair of parallel lines q − p = ±1, which extend without bound and so no longer confine the state.">
     <div className="dyn-pair">
       <DynPlot label="Circle and tilted ellipse through (1, 0)" xDomain={[-1.8, 1.8]} yDomain={[-1.8, 1.8]} equal width={320} height={320} xTicks={[-1.8, 0, 1, 1.8]} yTicks={[-1.8, 0, 1.8]} xLabel="q" yLabel="p"
         series={[{ points: ellipse, colour: c.second }]}>
         {({ x, y }) => <g><circle cx={x(0)} cy={y(0)} r={x(1) - x(0)} fill="none" stroke={c.exact} strokeDasharray="6 4" /><DynPoint x={x(1)} y={y(0)} colour={c.first} /></g>}
       </DynPlot>
-      <DynPlot label="Two parallel lines q − p = ±1 with three growing states on them" xDomain={[-8, 8]} yDomain={[-8, 8]} equal width={320} height={320} xTicks={[-8, 0, 8]} yTicks={[-8, 0, 8]} xLabel="q (scale ±8)" yLabel="p"
+      <DynPlot label="Two parallel lines q − p = ±1 through the start (1, 0)" xDomain={[-8, 8]} yDomain={[-8, 8]} equal width={320} height={320} xTicks={[-8, 0, 8]} yTicks={[-8, 0, 8]} xLabel="q (scale ±8)" yLabel="p"
         series={[{ points: [[-7, -8], [8, 7]], colour: c.second }, { points: [[-8, -7], [7, 8]], colour: c.second }]}>
-        {({ x, y }) => [[1, 0], [-3, -2], [5, 4], [-7, -6]].map(([q, p], k) => <g key={k}><DynPoint x={x(q)} y={y(p)} kind={k === 0 ? 'filled' : 'square'} colour={k === 0 ? c.first : c.correction} r={4} />
-          <DynText x={x(q) + 8} y={y(p) + (k % 2 ? 16 : -6)} colour={c.correction}>{`(${dynNumber(q)}, ${dynNumber(p)})`}</DynText></g>)}
+        {({ x, y }) => <g><DynPoint x={x(1)} y={y(0)} colour={c.first} r={4} />
+          <DynText x={x(1) + 10} y={y(0) + 18} colour={c.first}>(1, 0)</DynText>
+          <DynText x={x(-7.6)} y={y(6.6)} colour={c.second}>q − p = −1</DynText>
+          <DynText x={x(7.6)} y={y(-6.6)} anchor="end" colour={c.second}>q − p = 1</DynText></g>}
       </DynPlot>
     </div>
   </DynFigure>;
@@ -278,7 +282,7 @@ export function GradientMultiplier() {
   return <DynFigure id="D54" label="Gradient steps on L(x) = x² (k = 2) from x = 1 with η = 0.25 and η = 1.25"
     caption="With k = 2 the update x ← x − η·2x has multiplier 1 − 2η. η = 0.25 gives multiplier 0.5: x = 0.5, loss 0.25. η = 1.25 gives multiplier −1.5: x = −1.5, loss 2.25 — it overshoots to the other side and the loss rises. Gradient flow instead has dL/dt = −4x² ≤ 0.">
     <DynPlot label="Parabola with a start at 1 and two steps landing at 0.5 and −1.5" xDomain={[-1.8, 1.8]} yDomain={[0, 3.3]} height={280}
-      xTicks={[-1.5, 0, 0.5, 1, 1.8]} yTicks={[0, 0.25, 1, 2.25, 3.3]} xLabel="parameter x" yLabel="loss L(x) = kx²/2"
+      xTicks={[-1.5, 0, 0.5, 1, 1.8]} yTicks={[0, 1, 2.25, 3.3]} xLabel="parameter x" yLabel="loss L(x) = kx²/2"
       series={[{ points: dynSamples(-1.8, 1.8, L, 160), colour: c.derived }]}>
       {({ x, y }) => <g>
         <DynPoint x={x(1)} y={y(1)} colour={c.first} /><DynText x={x(1) + 8} y={y(1) - 8} colour={c.first}>start</DynText>
@@ -293,7 +297,7 @@ export function GradientMultiplier() {
 
 // A 2 × 2 matrix as a cell grid: rows are output coordinates, columns input coordinates.
 function MatrixGrid({ name, entries, highlight, colour }) {
-  return <DynScene label={`${name} as a grid; row = output coordinate, column = input coordinate`} width={200} height={130} minRem={10}>
+  return <DynScene label={`${name} as a grid; row = output coordinate, column = input coordinate`} width={200} height={130}>
     <DynText x={10} y={22} colour={colour} weight={600}>{name}</DynText>
     <DynText x={95} y={22} anchor="middle" colour={c.guide} size={13}>in e₁</DynText><DynText x={145} y={22} anchor="middle" colour={c.guide} size={13}>in e₂</DynText>
     {entries.map((row, i) => <g key={i}>
@@ -308,18 +312,18 @@ function MatrixGrid({ name, entries, highlight, colour }) {
 
 // D55 — ordered Jacobian products.
 export function OrderedTransfer() {
-  const panel = (vector, title, colour) => <DynPlot label={`${title}: vector (${vector.join(', ')})`} xDomain={[-4.5, 4.5]} yDomain={[-4.5, 4.5]} equal width={220} height={240} minRem={12}
+  const panel = (vector, title, colour) => <DynPlot label={`${title}: vector (${vector.join(', ')})`} xDomain={[-4.5, 4.5]} yDomain={[-4.5, 4.5]} equal width={220} height={240}
     xTicks={[-4, 0, 4]} yTicks={[-4, 0, 4]} xLabel="e₁" yLabel="e₂" margin={{ left: 44, bottom: 50 }}>
     {({ x, y }) => <g><DynArrow x1={x(0)} y1={y(0)} x2={x(vector[0])} y2={y(vector[1])} colour={colour} width={3} />
       <DynText x={x(0) + 6} y={y(4.2)} colour={colour}>{title}</DynText></g>}
   </DynPlot>;
   return <DynFigure id="D55" label="The vector e₂ carried by A to 2e₁ and then by B to 4e₂"
     caption="The shaded cell of A takes input e₂ to output e₁ with weight 2, so A sends e₂ to 2e₁; the shaded cell of B takes e₁ to e₂ with weight 2, so B then sends 2e₁ to 4e₂. Each matrix alone has only the eigenvalue 0, yet the ordered product BA has eigenvalue 4 along e₂. The order matters: AB sends e₂ to 0.">
-    <div className="dyn-stack" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(11rem, 1fr))' }}>
+    <div className="dyn-stack" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 11rem), 1fr))' }}>
       <MatrixGrid name="A" entries={[[0, 2], [0, 0]]} highlight={[0, 1]} colour={c.second} />
       <MatrixGrid name="B" entries={[[0, 0], [2, 0]]} highlight={[1, 0]} colour={c.derived} />
     </div>
-    <div className="dyn-stack" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(13rem, 1fr))' }}>
+    <div className="dyn-stack" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 13rem), 1fr))' }}>
       {panel([0, 1], 'start e₂', c.first)}{panel([2, 0], 'after A: 2e₁', c.second)}{panel([0, 4], 'after B: 4e₂', c.derived)}
     </div>
   </DynFigure>;
@@ -335,8 +339,59 @@ export function RolloutDefect() {
       xTicks={[0, 1, 2, 3, 4]} yTicks={[0, 0.25, 0.5, 1]} xLabel="update n" yLabel="state"
       series={[{ points: truth.map((v, n) => [n, v]), colour: c.exact, dashed: true, marks: 'filled', markSize: 4 }, { points: model.map((v, n) => [n, v]), colour: c.correction, marks: 'square', markSize: 4 }]}>
       {({ x, y }) => truth.map((v, n) => n > 0 && <g key={n}><line x1={x(n)} x2={x(n)} y1={y(v)} y2={y(model[n])} stroke={c.derived} strokeWidth={3} />
-        <DynText x={x(n) + 6} y={y((v + model[n]) / 2) + 4} colour={c.derived}>{dynNumber(model[n] - v, 4)}</DynText></g>)}
+        <DynText x={x(n) + (n === 4 ? -8 : 6)} y={n === 4 ? y(model[n]) - 22 : y((v + model[n]) / 2) + 4} anchor={n === 4 ? 'end' : 'start'} colour={c.derived}>{dynNumber(model[n] - v, 4)}</DynText></g>)}
     </DynPlot>
     <DynKey items={[[{ colour: c.exact, shape: 'dashed' }, 'true rule F(x) = x/2'], [{ colour: c.correction, shape: 'square' }, 'model G(x) = x/2 + 0.1'], [{ colour: c.derived }, 'rollout error']]} />
+  </DynFigure>;
+}
+
+// D57 — sensitive dependence in the Lorenz flow: two starts 10⁻⁸ apart on the computed path.
+const LORENZ_PAIR_STEP = 0.005;
+const LORENZ_PAIR_STEPS = 5000;
+let lorenzPairCache = null;
+function lorenzPair() {
+  if (lorenzPairCache) return lorenzPairCache;
+  const field = ([x, y, z]) => [SIGMA * (y - x), x * (28 - z) - y, x * y - BETA * z];
+  const step = state => {
+    const h = LORENZ_PAIR_STEP;
+    const shift = (s, k, a) => s.map((v, i) => v + a * k[i]);
+    const k1 = field(state), k2 = field(shift(state, k1, h / 2)), k3 = field(shift(state, k2, h / 2)), k4 = field(shift(state, k3, h));
+    return state.map((v, i) => v + h * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) / 6);
+  };
+  // The reference start is the state at t = 24 of the path drawn above, from (1, 1, 1).
+  let start = [1, 1, 1];
+  for (let i = 0; i < 4800; i += 1) start = step(start);
+  let a = start, b = [start[0] + 1e-8, start[1], start[2]];
+  const rows = [{ time: 0, a, b, gap: Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) }];
+  for (let i = 1; i <= LORENZ_PAIR_STEPS; i += 1) {
+    a = step(a); b = step(b);
+    rows.push({ time: i * LORENZ_PAIR_STEP, a, b, gap: Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) });
+  }
+  const firstLarge = rows.find(row => row.gap > 1);
+  lorenzPairCache = { start, rows, firstLarge, last: rows[rows.length - 1] };
+  return lorenzPairCache;
+}
+
+export function LorenzSeparation() {
+  const { start, rows, firstLarge, last } = lorenzPair();
+  const late = rows.filter(row => row.time >= 20);
+  const thin = rows.filter((_, i) => i % 4 === 0);
+  return <DynFigure id="D57" label="Two Lorenz trajectories from starts 10⁻⁸ apart, in the x–z projection, with their base-10 log separation"
+    caption={<>Both starts lie on the computed path at ρ = 28: the reference is its state at t = 24, ({start.map(v => dynNumber(v, 4)).join(', ')}), and the partner differs by 10⁻⁸ in x. Same RK4 step h = 0.005 for both, 25 further time units. Upper: the two paths are indistinguishable for a long time; their last five time units are drawn thicker, and they end at different places (circle and square). Lower: the separation grows roughly along the dashed line of slope 0.906/ln 10 per time unit, first exceeds 1 at t ≈ {dynNumber(firstLarge.time, 3)}, and is {dynNumber(last.gap, 3)} at t = 25, the size of the attractor. Growth stops there; it cannot continue past the attractor's scale.</>}>
+    <DynPlot label="x–z projection: reference path amber, partner path dashed blue; they separate in the final time units" xDomain={[-25, 25]} yDomain={[0, 55]} width={400} height={300}
+      xTicks={[-25, 0, 25]} yTicks={[0, 55]} xLabel="x" yLabel="z"
+      series={[{ points: thin.map(r => [r.a[0], r.a[2]]), colour: '#efb95f55', width: 1 },
+        { points: late.map(r => [r.a[0], r.a[2]]), colour: c.first, width: 2 },
+        { points: late.map(r => [r.b[0], r.b[2]]), colour: c.second, width: 2, dashed: true }]}>
+      {({ x, y }) => <g>
+        <DynPoint x={x(last.a[0])} y={y(last.a[2])} colour={c.first} r={6} />
+        <DynPoint x={x(last.b[0])} y={y(last.b[2])} kind="square" colour={c.second} r={5} />
+      </g>}
+    </DynPlot>
+    <DynPlot label="Base-10 log of the separation against time, rising from −8 to about 1" xDomain={[0, 25]} yDomain={[-9, 2]} height={220}
+      xTicks={[0, 10, 20, 25]} yTicks={[-8, -4, 0]} xLabel="time after the split" yLabel="log₁₀ separation"
+      series={[{ points: rows.filter((_, i) => i % 5 === 0).map(r => [r.time, Math.log10(r.gap)]), colour: c.correction, width: 1.6 },
+        { points: [[0, -8], [25, -8 + 25 * 0.906 / Math.LN10]], colour: c.exact, dashed: true }]} />
+    <DynKey items={[[{ colour: c.first }, 'reference path'], [{ colour: c.second, shape: 'dashed' }, 'partner from 10⁻⁸ away'], [{ colour: c.correction }, 'log₁₀ separation'], [{ colour: c.exact, shape: 'dashed' }, 'slope of λ ≈ 0.906 per time unit']]} />
   </DynFigure>;
 }

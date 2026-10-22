@@ -5,9 +5,7 @@ import RemoteCodeBlock from '../content/RemoteCodeBlock.jsx';
 import {NeuralTable} from './NeuralLessonElements.jsx';
 import Drawing from './ConstrainedReadingDrawings.jsx';
 function Payload({file,output=false}){return <section data-payload={file}><RemoteCodeBlock source={'/learn-assets/constrained-optimization/'+file} filename={file} language={output?'output':'python'}/></section>;}
-export default function ConstrainedReadingLesson(){return <div className="lesson-pilot lesson-flow constrained-reading"><H2>{"Start with an allowed decision"}</H2>
-
-<Prose opening="summary">{"The model with the smallest error takes 70 milliseconds per request. Your service permits 25. That model's low error has not solved the decision: it is outside the allowed set. Among the models that fit, one may be faster while another is more accurate. We will first learn to keep a decision feasible, then make its trade-off explicit."}</Prose>
+export default function ConstrainedReadingLesson(){return <div className="lesson-pilot lesson-flow constrained-reading"><Prose opening="summary">{"The model with the smallest error takes 70 milliseconds per request. Your service permits 25. That model's low error has not solved the decision: it is outside the allowed set. Among the models that fit, one may be faster while another is more accurate. We will first learn to keep a decision feasible, then make its trade-off explicit."}</Prose>
 
 <Prose opening="prerequisites">{"You need vectors, dot products and gradients from "}<a href={"/learn/topic/multivariate-calculus-gradients#4-choose-a-direction-and-measure-its-rate"}>{"Multivariate Calculus"}</a>{", convex sets and supporting inequalities from "}<a href={"/learn/topic/convex-optimization#4-certify-a-constrained-solution"}>{"Convex Optimization"}</a>{", and the distinction between a local condition and a global answer from "}<a href={"/learn/topic/non-convex-optimization-landscape#2-read-stationary-geometry"}>{"Non-Convex Optimization"}</a>{". We recap projection, introduce the two copies used in splitting, and define vector comparisons here. The shared-price method in "}<a href={"/learn/topic/convex-duality-lagrangian-methods-kkt-conditions#7-coordinate-local-decisions-with-a-shared-price"}>{"Duality"}</a>{" is useful context; the agreement updates below are a different algorithm."}</Prose>
 
@@ -34,7 +32,7 @@ export default function ConstrainedReadingLesson(){return <div className="lesson
 
 <Prose>{"To compare more than one goal, we will expand the catalogue explicitly. Add Compact and Legacy, and give every candidate a memory measurement:"}</Prose>
 
-<NeuralTable caption={"1. Name the decision and its requirements"} headers={[<>{"ID and model"}</>,<>{"Error fraction"}</>,<>{"Error percentage"}</>,<>{"Latency (ms)"}</>,<>{"Memory (MB)"}</>]} rows={[[<>{"S Small"}</>,<>{".12"}</>,<>{"12%"}</>,<>{"8"}</>,<>{"32"}</>],[<>{"C Compact"}</>,<>{".11"}</>,<>{"11%"}</>,<>{"15"}</>,<>{"48"}</>],[<>{"M Medium"}</>,<>{".08"}</>,<>{"8%"}</>,<>{"18"}</>,<>{"96"}</>],[<>{"L Large"}</>,<>{".07"}</>,<>{"7%"}</>,<>{"70"}</>,<>{"384"}</>],[<>{"G Legacy"}</>,<>{".13"}</>,<>{"13%"}</>,<>{"22"}</>,<>{"128"}</>]]} />
+<NeuralTable caption={"Five hypothetical deployment choices"} headers={[<>{"ID and model"}</>,<>{"Error fraction"}</>,<>{"Error percentage"}</>,<>{"Latency (ms)"}</>,<>{"Memory (MB)"}</>]} rows={[[<>{"S Small"}</>,<>{".12"}</>,<>{"12%"}</>,<>{"8"}</>,<>{"32"}</>],[<>{"C Compact"}</>,<>{".11"}</>,<>{"11%"}</>,<>{"15"}</>,<>{"48"}</>],[<>{"M Medium"}</>,<>{".08"}</>,<>{"8%"}</>,<>{"18"}</>,<>{"96"}</>],[<>{"L Large"}</>,<>{".07"}</>,<>{"7%"}</>,<>{"70"}</>,<>{"384"}</>],[<>{"G Legacy"}</>,<>{".13"}</>,<>{"13%"}</>,<>{"22"}</>,<>{"128"}</>]]} />
 
 <Drawing id="C01" expanded/>
 
@@ -107,13 +105,13 @@ export default function ConstrainedReadingLesson(){return <div className="lesson
 
 <Drawing id="C12"/>
 
-<Prose>{"Change the target coordinates, compulsory budget or projection order. The stage control selects the original target, first correction or second correction; the true joint projection remains visible for comparison. Coordinates stay on one fixed scale for a chosen input, so moving between stages cannot create apparent motion by rescaling the axes. An already feasible target such as (.2, .8) at B=1 stays fixed under every projection. Reset restores target (2, −.6), B=1, clamp-then-line and the final stage."}</Prose>
+<Prose>{"Drag the amber target v, or focus the drawing and nudge it with the arrow keys, then choose the projection order. Step and Back move between the original target, the first correction and the second correction; the hollow violet triangle is the true joint projection throughout. The axes stay fixed, so every movement on the page is a real change of coordinates. At v=(3, .5) clamping changes nothing, so the line correction alone gives (1.75, −.75), which is negative, while the joint projection is (1, 0). Drag v onto the segment, for example to (.2, .8), and every projection leaves it where it is. Reset restores v=(2, −.6), clamp-then-line and the final stage."}</Prose>
 
 <Prose>{"The complete NumPy programme validates a finite two-coordinate target and positive budget, implements each operation, and reports the sum and smallest coordinate. Those two diagnostics expose the two different failures. "}<code>{"np.clip"}</code>{" implements the derived interval projection, not an iterative solver."}</Prose>
 
 <Payload file="projection.py"/><Prose>Recorded output:</Prose><Payload file="projection.stdout.txt" output/>
 
-<Prose>{"The output shows sum 1 with minimum−.5 for the first order, sum 1.8 with minimum 0 for the reverse order, and sum 1/minimum 0 for the intersection. Each claim refers to a concrete condition. Next we can use the joint projection to make an optimization update, rather than merely repair one arbitrary target."}</Prose>
+<Prose>{"The output shows sum 1 with minimum −.5 for the first order, sum 1.8 with minimum 0 for the reverse order, and sum 1/minimum 0 for the intersection. Each claim refers to a concrete condition. Next we can use the joint projection to make an optimization update, rather than merely repair one arbitrary target."}</Prose>
 
 <span id="3-make-a-feasible-descent-step"/>
 <H2>{"3. Turn a gradient into a feasible update"}</H2>
@@ -128,11 +126,11 @@ export default function ConstrainedReadingLesson(){return <div className="lesson
 
 <Drawing id="C13"/>
 
-<Prose>{"At the starting point the gradient is(−1.5, 0). With "}<InlineMath>{"\\eta=.2"}</InlineMath>{", the proposed point is (.8, .5), with sum 1.3. The line correction subtracts .15 from each entry, producing (.65, .35), already nonnegative. The trial point and applied point are different objects; the latter is the iterate that must be used in the next gradient."}</Prose>
+<Prose>{"At the starting point the gradient is (−1.5, 0). With "}<InlineMath>{"\\eta=.2"}</InlineMath>{", the proposed point is (.8, .5), with sum 1.3. The line correction subtracts .15 from each entry, producing (.65, .35), already nonnegative. The trial point and applied point are different objects; the latter is the iterate that must be used in the next gradient."}</Prose>
 
 <Drawing id="C14"/>
 
-<Prose>{"Substitute "}<InlineMath>{"x=(t,1-t)"}</InlineMath>{" into the objective. Its derivative along this line is "}<InlineMath>{"(t-2)+4(t-.5)=5t-4"}</InlineMath>{", so the constrained optimum is "}<InlineMath>{"t=.8"}</InlineMath>{", or "}<InlineMath>{"x^*=(.8,.2)"}</InlineMath>{". Yet its ordinary gradient is(−1.2, −1.2), not zero. Both feasible tangent directions have opposite coordinate changes, so their dot product with that gradient is zero. The forbidden negative-gradient move increases the total allocation; its nonzero size is not evidence of a missing feasible improvement."}</Prose>
+<Prose>{"Substitute "}<InlineMath>{"x=(t,1-t)"}</InlineMath>{" into the objective. Its derivative along this line is "}<InlineMath>{"(t-2)+4(t-.5)=5t-4"}</InlineMath>{", so the constrained optimum is "}<InlineMath>{"t=.8"}</InlineMath>{", or "}<InlineMath>{"x^*=(.8,.2)"}</InlineMath>{". Yet its ordinary gradient is (−1.2, −1.2), not zero. Both feasible tangent directions have opposite coordinate changes, so their dot product with that gradient is zero. The forbidden negative-gradient move increases the total allocation; its nonzero size is not evidence of a missing feasible improvement."}</Prose>
 
 <Drawing id="C15"/>
 
@@ -140,7 +138,7 @@ export default function ConstrainedReadingLesson(){return <div className="lesson
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"G_\\eta(x)=\\frac{x-P_{\\mathcal F}(x-\\eta\\nabla f(x))}{\\eta}."}</MathBlock></div>
 
-<Prose>{"The mapping is zero exactly when the projected step fixes x. At the constrained optimum the trial (.8+.24, .2+.24) projects back to(.8, .2). A solver that waited for the ordinary gradient to vanish would miss this valid stopping condition. The mapping measures an optimization residual in coordinate-per-step units; feasibility residuals still need their own checks."}</Prose>
+<Prose>{"The mapping is zero exactly when the projected step fixes x. At the constrained optimum the trial (.8+.24, .2+.24) projects back to (.8, .2). A solver that waited for the ordinary gradient to vanish would miss this valid stopping condition. The mapping measures an optimization residual in coordinate-per-step units; feasibility residuals still need their own checks."}</Prose>
 
 <H3>{"Deeper: why the projection gives a useful direction"}</H3>
 
@@ -300,11 +298,11 @@ export default function ConstrainedReadingLesson(){return <div className="lesson
 
 <Drawing id="C32"/>
 
-<Prose>{"Take c=(2, −.6), B=1, ρ=1 and "}<InlineMath>{"x^0=z^0=(.5,.5),u^0=0"}</InlineMath>{". The weighted mean for x is(1.25, −.05); nonnegativity gives "}<InlineMath>{"x^1=(1.25,0)"}</InlineMath>{". Its sum is 1.25, so the z projection subtracts .125 from both entries: "}<InlineMath>{"z^1=(1.125,-.125)"}</InlineMath>{". Their difference is (.125, .125), hence "}<InlineMath>{"u^1=(.125,.125)"}</InlineMath>{". x satisfies its nonnegative constraint while missing the sum; z satisfies the sum while containing a negative entry. Local feasibility is not yet joint feasibility."}</Prose>
+<Prose>{"Take c=(2, −.6), B=1, ρ=1 and "}<InlineMath>{"x^0=z^0=(.5,.5),u^0=0"}</InlineMath>{". The weighted mean for x is (1.25, −.05); nonnegativity gives "}<InlineMath>{"x^1=(1.25,0)"}</InlineMath>{". Its sum is 1.25, so the z projection subtracts .125 from both entries: "}<InlineMath>{"z^1=(1.125,-.125)"}</InlineMath>{". Their difference is (.125, .125), hence "}<InlineMath>{"u^1=(.125,.125)"}</InlineMath>{". x satisfies its nonnegative constraint while missing the sum; z satisfies the sum while containing a negative entry. Local feasibility is not yet joint feasibility."}</Prose>
 
 <Drawing id="C33"/>
 
-<Prose>{"The "}<strong>{"primal residual"}</strong>{" "}<InlineMath>{"r^{k+1}=x^{k+1}-z^{k+1}"}</InlineMath>{" measures disagreement. The "}<strong>{"dual residual"}</strong>{" for this consensus form is "}<InlineMath>{"s^{k+1}=-\\rho(z^{k+1}-z^k)"}</InlineMath>{", measuring the stationarity disturbance from the latest z change. At the first update r=(.125, .125) and s=(−.625, .625), with norms≈.176777 and .883883. Their norms conceal direction, so first follow their components in the drawing."}</Prose>
+<Prose>{"The "}<strong>{"primal residual"}</strong>{" "}<InlineMath>{"r^{k+1}=x^{k+1}-z^{k+1}"}</InlineMath>{" measures disagreement. The "}<strong>{"dual residual"}</strong>{" for this consensus form is "}<InlineMath>{"s^{k+1}=-\\rho(z^{k+1}-z^k)"}</InlineMath>{", measuring the stationarity disturbance from the latest z change. At the first update r=(.125, .125) and s=(−.625, .625), with norms ≈.176777 and .883883. Their norms conceal direction, so first follow their components in the drawing."}</Prose>
 
 <Prose>{"For a general equality Ax+Bz=c, the corresponding dual residual is "}<InlineMath>{"\\rho A^\\top B(z^{k+1}-z^k)"}</InlineMath>{". Here A=I and B=−I, explaining the sign. Primal and dual residuals need not belong to the same space in a general problem."}</Prose>
 
@@ -314,19 +312,17 @@ export default function ConstrainedReadingLesson(){return <div className="lesson
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\begin{aligned}\n\\epsilon_{\\rm pri}&=\\sqrt2\\,\\epsilon_{\\rm abs}+\\epsilon_{\\rm rel}\\max(\\|x\\|,\\|z\\|),\\\\\n\\epsilon_{\\rm dual}&=\\sqrt2\\,\\epsilon_{\\rm abs}+\\epsilon_{\\rm rel}\\|\\rho u\\|.\n\\end{aligned}"}</MathBlock></div>
 
-<Prose>{"The investigation uses absolute 10⁻⁴ and relative 10⁻³ tolerances. The square-root factor accounts for vector dimension in the absolute part, while the relative part scales with the relevant quantities. At frame 0, x=z gives r0=0, but there is no previous z update for s0. Displaying an unavailable dual residual prevents a false “already converged” result."}</Prose>
+<Prose>{"The investigation uses absolute 10⁻⁴ and relative 10⁻³ tolerances. The square-root factor accounts for vector dimension in the absolute part, while the relative part scales with the relevant quantities. At iteration 0, x⁰=z⁰ gives r⁰=0, but there is no previous z update for s⁰. Displaying an unavailable dual residual prevents a false “already converged” result."}</Prose>
 
 <Drawing id="C35"/>
 
-<Prose>{"Select frames 0, 1, 40 or 80; change c, B or ρ and follow the recomputed fixed 80-step trace. The penalty stays fixed within each trace. Compare ρ=.1 and 10 at the same frame; no universal faster value follows from these examples. Reset restores c=(2, −.6), B=1, ρ=1 and frame 40. A separately labelled joint projection of z supplies a feasible diagnostic repair; it is not secretly used as the next ADMM iterate."}</Prose>
+<Prose>{"The investigation keeps the worked example c=(2, −.6), B=1 and starts at iteration 1, the step just traced. Step forward and watch r shrink while u settles; the sentence under the controls compares each residual norm with its own tolerance. Changing ρ starts a new run with that fixed penalty. At ρ=1 both tests first pass at iteration 14; at ρ=.1 they have not passed after 80 iterations, while ρ=10 needs 20, so no single value is fastest in general. The hollow diamond, a joint projection of z, is a feasible diagnostic repair; it is never used as the next ADMM iterate. Reset restores ρ=1 and iteration 1."}</Prose>
 
 <Prose>{"The programme implements the same three updates and retains the old z before replacing it, so the dual residual uses the correct difference. It checks both thresholds, retains the first update for explanation, and reports the original sum residual even when stopping passes. Save as "}<code>{"admm.py"}</code>{"; NumPy supplies vector arithmetic while the algorithm itself is visible."}</Prose>
 
 <Payload file="admm.py"/><Prose>Recorded output:</Prose><Payload file="admm.stdout.txt" output/>
 
-<Prose>{"The stopped x prints approximately (1.001, 0), and its original sum residual is .001221. Passing relative/absolute numerical thresholds means the specified tests passed, not exact equality in real arithmetic. If the application requires a stricter allocation tolerance, state it and solve or repair accordingly, then report the repaired objective too."}</Prose>
-
-<Drawing id="C36"/>
+<Prose>{"The run stops at iteration 14; the printed history lists every iteration up to that point. The stopped x prints approximately (1.001, 0), and its original sum residual is .001221. Passing relative/absolute numerical thresholds means the specified tests passed, not exact equality in real arithmetic. If the application requires a stricter allocation tolerance, state it and solve or repair accordingly, then report the repaired objective too."}</Prose>
 
 <Prose>{"For the classical convex two-block result, f and g are proper closed convex functions, the unaugmented problem has a saddle point, the subproblems attain their minima and are solved as required, and ρ is fixed positive. Under these assumptions the primal residual tends to zero, objective values approach the optimum, and the dual sequence has the standard convergence guarantee. General convergence of both primal variable sequences is not supplied without further assumptions. Our quadratic/indicator fixture has explicit attained minimizers, which is why each update is well-defined."}</Prose>
 
@@ -410,7 +406,7 @@ export default function ConstrainedReadingLesson(){return <div className="lesson
 
 <Drawing id="C48"/>
 
-<Prose>{"At α=.5 and ε=1, the two formulations both select x=1. Change α to .25 or ε to .25: both now select 1.5 with objectives(2.25, .25). The numerical agreement is specific to these settings. One statement prices a trade-off; the other imposes a requirement. Endpoints α=0 or α=1 and ε=0 or ε=4 remain valid. Switching methods restores its stated default; Reset returns to weighted α=.5."}</Prose>
+<Prose>{"At α=.5 and ε=1, the two formulations both select x=1. Change α to .25 or ε to .25: both now select 1.5 with objectives (2.25, .25). The numerical agreement is specific to these settings. One statement prices a trade-off; the other imposes a requirement. Endpoints α=0 or α=1 and ε=0 or ε=4 remain valid. Switching methods restores its stated default; Reset returns to weighted α=.5."}</Prose>
 
 <Payload file="continuous.py"/><Prose>Recorded output:</Prose><Payload file="continuous.stdout.txt" output/>
 
@@ -437,7 +433,7 @@ export default function ConstrainedReadingLesson(){return <div className="lesson
 
 <Drawing id="C52"/>
 
-<Prose>{"In more dimensions, form the "}<strong>{"convex hull of the gradients"}</strong>{": all weighted mixtures with nonnegative weights summing to one. Let v be its point of smallest Euclidean norm. With g1=(2, 0), g2=(0, 2), the hull is their segment and its nearest point to zero is(1, 1). The direction d=−v=(−1, −1) gives rate−2 for both objectives."}</Prose>
+<Prose>{"In more dimensions, form the "}<strong>{"convex hull of the gradients"}</strong>{": all weighted mixtures with nonnegative weights summing to one. Let v be its point of smallest Euclidean norm. With g1=(2, 0), g2=(0, 2), the hull is their segment and its nearest point to zero is (1, 1). The direction d=−v=(−1, −1) gives rate−2 for both objectives."}</Prose>
 
 <Prose>{"For two gradients, parametrize the segment by "}<InlineMath>{"v=g_2+\\alpha(g_1-g_2)"}</InlineMath>{", 0≤α≤1. Differentiating its squared norm gives"}</Prose>
 
@@ -455,7 +451,7 @@ export default function ConstrainedReadingLesson(){return <div className="lesson
 
 <Drawing id="C54"/>
 
-<Prose>{"Edit both gradient vectors. Opposite gradients(2, 0)/(−2, 0) put zero on the segment. Identical gradients(1, 1)/(1, 1) collapse it to one point; the denominator in the coefficient formula is zero, but the point and direction remain well-defined. One zero gradient is another instructive case. Reset returns to(2, 0)/(0, 2). The investigation supplies local rates, not a hidden line search or optimized trajectory."}</Prose>
+<Prose>{"Edit both gradient vectors. Opposite gradients (2, 0)/(−2, 0) put zero on the segment. Identical gradients (1, 1)/(1, 1) collapse it to one point; the denominator in the coefficient formula is zero, but the point and direction remain well-defined. One zero gradient is another instructive case. Reset returns to (2, 0)/(0, 2). The investigation supplies local rates, not a hidden line search or optimized trajectory."}</Prose>
 
 <Prose>{"The complete programme validates equally shaped finite vectors, computes the segment coefficient and prints both directional products. Its identical-gradient branch chooses α=0. The investigation chooses α=.5 for the same case: when g1=g2, every coefficient gives the same v, so these are equivalent representations rather than algorithm disagreement. For distinct gradients, the displayed formula fixes the minimizing coefficient."}</Prose>
 
@@ -513,9 +509,9 @@ export default function ConstrainedReadingLesson(){return <div className="lesson
 
 <Drawing id="C61"/>
 
-<Prose>{"At the initial requirements, 18 rows are feasible and six row IDs are nondominated:377, 381, 384, 386, 391, 395. Their actual values are:"}</Prose>
+<Prose>{"At the initial requirements, 18 rows are feasible and six row IDs are nondominated: 377, 381, 384, 386, 391, 395. Their actual values are:"}</Prose>
 
-<NeuralTable caption={"9. Audit a frontier from recorded data"} headers={[<>{"Row ID"}</>,<>{"Recorded name"}</>,<>{"mpg"}</>,<>{"horsepower"}</>]} rows={[[<>{"377"}</>,<>{"mazda glc custom l"}</>,<>{"37"}</>,<>{"68"}</>],[<>{"381"}</>,<>{"nissan stanza xe"}</>,<>{"36"}</>,<>{"88"}</>],[<>{"384"}</>,<>{"honda civic"}</>,<>{"38"}</>,<>{"67"}</>],[<>{"386"}</>,<>{"datsun 310 gx"}</>,<>{"38"}</>,<>{"67"}</>],[<>{"391"}</>,<>{"toyota celica gt"}</>,<>{"32"}</>,<>{"96"}</>],[<>{"395"}</>,<>{"vw pickup"}</>,<>{"44"}</>,<>{"52"}</>]]} />
+<NeuralTable caption={"The six nondominated records at 4 cylinders and 30 mpg"} headers={[<>{"Row ID"}</>,<>{"Recorded name"}</>,<>{"mpg"}</>,<>{"horsepower"}</>]} rows={[[<>{"377"}</>,<>{"mazda glc custom l"}</>,<>{"37"}</>,<>{"68"}</>],[<>{"381"}</>,<>{"nissan stanza xe"}</>,<>{"36"}</>,<>{"88"}</>],[<>{"384"}</>,<>{"honda civic"}</>,<>{"38"}</>,<>{"67"}</>],[<>{"386"}</>,<>{"datsun 310 gx"}</>,<>{"38"}</>,<>{"67"}</>],[<>{"391"}</>,<>{"toyota celica gt"}</>,<>{"32"}</>,<>{"96"}</>],[<>{"395"}</>,<>{"vw pickup"}</>,<>{"44"}</>,<>{"52"}</>]]} />
 
 <Prose>{"The preference selects 391 because its 96 horsepower is largest among the feasible records. Rows 384 and 386 share the same objective vector but remain distinct. The drawing keeps them at their true shared coordinate, with separate labels; moving one for visual convenience would invent a measurement difference."}</Prose>
 
@@ -572,27 +568,27 @@ export default function ConstrainedReadingLesson(){return <div className="lesson
 
 <Prose>{"State the feasible set, objective or objective vector, units and tolerance before calculating. Work independently before opening the hint and solution. A changed case should explain why the result follows, not merely reproduce an expected number."}</Prose>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Repair a changed coupled projection"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Project onto a capped shared budget"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" Project v=(0.5, 3) onto x≥0, x₁+x₂=2. Compare both separate orders and compute the exact minimum squared distance."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" Two servers share a workload of 1.5 units, and each server can take at most 1 unit. A scheduler proposes v=(2.4, 0.1). Project v onto the allowed set 0≤x₁≤1, 0≤x₂≤1, x₁+x₂=1.5. Apply the two one-pass orders (clip to the box, then correct the sum; correct the sum, then clip to the box), say which requirement each result breaks, and compute the exact projection and its squared distance from v."}</Prose>
 
-<Prose>{""}<strong>{"Implementation extension."}</strong>{" Reconstruct the two-coordinate joint projection from its contract, without calling "}<code>{"projection.py"}</code>{". For finite v and B>0, implement the clipped segment coordinate. Check the task's target and the new target v=(−1,0), B=2. Explain why clamp-then-project is an incorrect replacement."}</Prose>
+<Prose>{""}<strong>{"Implementation extension."}</strong>{" Write a function for two coordinates with a common cap U and budget B, valid when 0<B≤2U, without calling "}<code>{"projection.py"}</code>{". Check it on the task's proposal and on a second proposal v=(−1, 0.4) with the same cap and budget. Explain why clip-then-correct is not a valid replacement."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Use t=(v₁−v₂+B)/2 before clipping. Then calculate both individual projection orders."}</Prose>
+<Prose>{"The allowed set is still a segment on the line x₂=B−x₁, but the caps shorten it: both x₁≤U and B−x₁≤U must hold. Find the interval for t=x₁, then clip the unrestricted minimizer (v₁−v₂+B)/2 to that interval."}</Prose>
 
 </details>
 
 <details><summary>Solution and checks</summary>
 
-<Prose>{"With v=(0.5, 3), B=2, the unconstrained t is −0.25, so the joint projection is (0, 2), with squared distance 0.25+1=1.25. Clamping first changes nothing; line projection then yields (−0.25, 2.25), violating nonnegativity. Line projection then clamping yields (0, 2.25), violating the sum. Acceptance: the joint result has nonnegative coordinates, exact sum 2, and no other t∈[0, 2] lowers the convex one-variable distance."}</Prose>
+<Prose>{"The caps give t∈[B−U, U]=[0.5, 1]. The unrestricted t is (2.4−0.1+1.5)/2=1.9, so t=1 and the projection is (1, 0.5), with squared distance 1.4²+0.4²=2.12. Clipping to the box first gives (1, 0.1); its sum is 1.1, so the sum correction adds 0.2 to each coordinate and gives (1.2, 0.3), which breaks the cap on x₁. Correcting the sum first subtracts 0.5 from each coordinate, giving (1.9, −0.4); clipping then gives (1, 0), whose sum is 1 rather than 1.5. The box-first result (1.2, 0.3) is closer to v, squared distance 1.48, but it is not allowed. Acceptance: the projection lies within both caps, sums to exactly 1.5, and no other t∈[0.5, 1] lowers the convex one-variable distance."}</Prose>
 
 <Prose>{""}<strong>{"Worked implementation."}</strong>{""}</Prose>
 
-<CodeBlock language={"python"}>{"def joint_projection_2d(v, budget):\n    # Contract: two finite coordinates and a positive finite budget.\n    t = min(budget, max(0.0, (v[0] - v[1] + budget) / 2))\n    return t, budget - t"}</CodeBlock>
+<CodeBlock language={"python"}>{"def capped_budget_projection_2d(v, budget, cap):\n    # Contract: two finite coordinates, finite cap > 0 and 0 < budget <= 2 * cap.\n    low, high = max(0.0, budget - cap), min(cap, budget)\n    t = min(high, max(low, (v[0] - v[1] + budget) / 2))\n    return t, budget - t"}</CodeBlock>
 
-<Prose>{"The changed target (−1,0) gives t=.5 and output (.5,1.5), with sum 2 and squared distance 4.5. The original task gives (0,2). The function minimizes the one-variable strictly convex distance on [0,B], so both requirements hold simultaneously. A sequential repair can break the requirement that the preceding operation satisfied."}</Prose>
+<Prose>{"For the second proposal (−1, 0.4) the unrestricted t is 0.05, which clips up to 0.5, so the output is (0.5, 1) with sum 1.5 and squared distance 2.61. The task's proposal gives (1, 0.5). The function minimizes one strictly convex distance over the whole allowed interval, so the caps and the budget hold at the same time. A sequential repair can break the requirement that the preceding operation had just satisfied."}</Prose>
 
 </details></div>
 
@@ -612,27 +608,27 @@ export default function ConstrainedReadingLesson(){return <div className="lesson
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"3. Trace a different consensus update"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"3. Split a weighted allocation"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" Use c=(1.5, −0.5), B=1 and ρ=1. Calculate the first x, z, u and both residuals. Explain why a correct primal answer and a failed numerical stopping test can coexist at this frame."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" A planner splits exactly 1 unit of a resource between two projects. Its preferred amounts are c=(0.6, −0.8), the second below zero because that project is being wound down, and missing the first project's amount costs three times as much: minimize ½[3(x₁−0.6)²+(x₂+0.8)²] subject to x≥0 and x₁+x₂=1. Split it as in the lesson, with the weighted objective and nonnegativity on the x copy and the sum on the z copy. Derive the x update, then use ρ=1, x⁰=z⁰=(0.5, 0.5) and u⁰=0 to calculate x¹, z¹, u¹ and both residual norms. Is either copy an allowed allocation after one iteration, and if one is, may the algorithm stop there?"}</Prose>
 
-<Prose>{""}<strong>{"Debugging extension."}</strong>{" A refactor computes the z update from "}<code>{"x_old + u_old"}</code>{" after calculating "}<code>{"x_new"}</code>{". Repair that data dependency, then reconstruct one complete step for the task's changed c. Keep old z for the dual residual."}</Prose>
+<Prose>{""}<strong>{"Debugging extension."}</strong>{" A refactor computes the z update from "}<code>{"x_old + u_old"}</code>{" after calculating "}<code>{"x_new"}</code>{". Repair that data dependency for the weighted step. Keep old z for the dual residual."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Start with x⁰=z⁰=(0.5, 0.5), u⁰=0. Remember that z¹ uses the new x¹."}</Prose>
+<Prose>{"Each coordinate of the x subproblem is now ½wᵢ(xᵢ−cᵢ)²+½ρ(xᵢ−zᵢ+uᵢ)² with weights w=(3, 1). Set its derivative to zero, then clip at zero. The z update still projects the new x¹+u⁰ onto the sum line."}</Prose>
 
 </details>
 
 <details><summary>Solution and checks</summary>
 
-<Prose>{"For c=(1.5, −0.5), ρ=1, B=1, x¹=(1, 0). Its sum is already 1, so z¹=(1, 0) and u¹=(0, 0). Primal norm is zero, but the dual vector is −(z¹−z⁰)=(−0.5, 0.5), with norm √0.5≈0.707107. One small residual is insufficient. The exact projection is (1, 0); this special run has reached the primal optimum at its first update while its standard dual stopping test has not yet passed. At the next update x becomes (1.25, 0) and z becomes (1.125, −0.125): the copies move away from that first primal answer while the multiplier adjusts. Agreement and primal location alone did not establish the full optimality conditions."}</Prose>
+<Prose>{"The weighted mean is xᵢ=(wᵢcᵢ+ρ(zᵢ−uᵢ))/(wᵢ+ρ), clipped at zero. First coordinate: (3·0.6+0.5)/4=0.575. Second: (−0.8+0.5)/2=−0.15, clipped to 0. So x¹=(0.575, 0), whose sum is only 0.575. Projecting x¹+u⁰ onto the sum line adds 0.2125 to each coordinate: z¹=(0.7875, 0.2125). Then r¹=x¹−z¹=(−0.2125, −0.2125) and u¹=(−0.2125, −0.2125). The primal norm is ≈0.300520 against a tolerance of about 0.000957, and s¹=−(z¹−z⁰)=(−0.2875, 0.2875) has norm ≈0.406586 against about 0.000442, so both tests fail. x¹ is not allowed, since it misses the total by 0.425. z¹ is allowed, nonnegative with sum 1, but its cost 0.5653125 exceeds the optimum: along the line, 3(x₁−0.6)=(1.8−x₁) gives x₁=0.9, so the answer is (0.9, 0.1) with cost 0.54. A feasible copy is not a stopping certificate; ADMM continues until both residual tests pass."}</Prose>
 
 <Prose>{""}<strong>{"Worked repair."}</strong>{""}</Prose>
 
-<CodeBlock language={"python"}>{"def consensus_step(c, budget, rho, z_old, u_old):\n    x_new = tuple(max(0.0, (ci + rho * (zi - ui)) / (1 + rho))\n                  for ci, zi, ui in zip(c, z_old, u_old))\n    incoming = tuple(xi + ui for xi, ui in zip(x_new, u_old))\n    correction = (sum(incoming) - budget) / 2\n    z_new = tuple(value - correction for value in incoming)\n    primal = tuple(xi - zi for xi, zi in zip(x_new, z_new))\n    u_new = tuple(ui + ri for ui, ri in zip(u_old, primal))\n    dual = tuple(-rho * (zi - old) for zi, old in zip(z_new, z_old))\n    return x_new, z_new, u_new, primal, dual"}</CodeBlock>
+<CodeBlock language={"python"}>{"def weighted_consensus_step(c, w, budget, rho, z_old, u_old):\n    x_new = tuple(max(0.0, (wi * ci + rho * (zi - ui)) / (wi + rho))\n                  for ci, wi, zi, ui in zip(c, w, z_old, u_old))\n    incoming = tuple(xi + ui for xi, ui in zip(x_new, u_old))\n    correction = (sum(incoming) - budget) / 2\n    z_new = tuple(value - correction for value in incoming)\n    primal = tuple(xi - zi for xi, zi in zip(x_new, z_new))\n    u_new = tuple(ui + ri for ui, ri in zip(u_old, primal))\n    dual = tuple(-rho * (zi - old) for zi, old in zip(z_new, z_old))\n    return x_new, z_new, u_new, primal, dual"}</CodeBlock>
 
-<Prose>{"Its contract is the lesson's finite two-coordinate fixture with B>0 and rho>0. For c=(1.5,−.5), B=1, rho=1, z_old=(.5,.5), u_old=(0,0), it returns x_new=z_new=(1,0), u_new=primal=(0,0), dual=(−.5,.5). The erroneous old-x input instead leaves z at (.5,.5), manufacturing disagreement (.5,−.5). The repair follows the ordered subproblem minimizations; copying the right index is part of the algorithm. A stopping implementation must require both residual-norm comparisons, and must mark the dual residual unavailable before any update."}</Prose>
+<Prose>{"Its contract is two finite coordinates, positive weights, B>0 and rho>0. For the task it returns the new x (0.575, 0), the new z (0.7875, 0.2125), the new u and primal residual (−0.2125, −0.2125), and the dual residual (−0.2875, 0.2875), up to floating-point rounding. The erroneous old-x input instead leaves z at (0.5, 0.5), manufacturing a disagreement (0.075, −0.5) that the algorithm never produced. The repair follows the ordered subproblem minimizations; using the right index is part of the algorithm. A stopping implementation must require both residual-norm comparisons, and must mark the dual residual unavailable before any update."}</Prose>
 
 </details></div>
 
@@ -780,7 +776,7 @@ export default function ConstrainedReadingLesson(){return <div className="lesson
 
 <CodeBlock language={"python"}>{"import numpy as np\n\ndef frontier_mask(values):\n    # Contract: a finite nonempty n-by-m numeric array with m >= 1.\n    values = np.asarray(values, dtype=float)\n    no_worse = (values[:, None, :] <= values[None, :, :]).all(axis=2)\n    strict = (values[:, None, :] < values[None, :, :]).any(axis=2)\n    dominates = no_worse & strict\n    return ~dominates.any(axis=0)"}</CodeBlock>
 
-<Prose>{"The mask is [True, True, True, False]. A and C are separate retained decisions with equal objective vectors; B is incomparable with both. D is dominated by A, B and C. A scratch comparison must test each target against every *other* candidate using all-no-worse and any-strict; it reaches the same mask. In the observed catalogue, the new preference chooses row 395=(44 mpg,52 hp), while the previously declared horsepower-first preference chose 391. Feasibility and the frontier remain unchanged: this variation changes the choice rule, not the measurements or dominance relation."}</Prose>
+<Prose>{"The mask is [True, True, True, False]. A and C are separate retained decisions with equal objective vectors; B is incomparable with both. D is dominated by A, B and C. A scratch comparison must test each target against every *other* candidate using all-no-worse and any-strict; it reaches the same mask. In the observed catalogue, the new preference chooses row 395=(44 mpg, 52 hp), while the previously declared horsepower-first preference chose 391. Feasibility and the frontier remain unchanged: this variation changes the choice rule, not the measurements or dominance relation."}</Prose>
 
 </details></div>
 
@@ -826,7 +822,7 @@ export default function ConstrainedReadingLesson(){return <div className="lesson
 
 <section className="lesson-ending lesson-ending--references" data-lesson-ending="references" data-lesson-resource-list=""><H3>{"Technical references and ordinary tools"}</H3>
 
-<ul><li>{""}<a href={"https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"}>{"Boyd and Vandenberghe, Convex Optimization"}</a>{", §4.7 and§11.2: vector order, weighted support and logarithmic barriers. These sections explain the positive-versus-nonnegative weight distinction and strict interior domain used here."}</li><li>{""}<a href={"https://web.stanford.edu/~boyd/papers/pdf/admm_distr_stats.pdf"}>{"Boyd et al., Distributed Optimization and Statistical Learning via ADMM"}</a>{", §§3.1–3.3: scaled updates, convex assumptions, residuals and stopping thresholds. Match its general Ax+Bz=c notation to A=I, B=−I before transferring a formula."}</li><li>{""}<a href={"https://docs.scipy.org/doc/scipy/reference/optimize.minimize-slsqp.html"}>{"SciPy SLSQP reference"}</a>{": objective/jacobian arguments, equality constraints and termination controls. Compare its reported status with feasibility and mapping residuals on the identical fixture."}</li><li>{""}<a href={"https://archive.ics.uci.edu/dataset/9/auto+mpg"}>{"UCI Auto MPG"}</a>{": schema, historical provenance and CC BY 4.0 attribution. Use the source row identifiers and declared missing-value handling to reproduce the finite catalogue."}</li></ul></section>
+<ul><li>{""}<a href={"https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"}>{"Boyd and Vandenberghe, Convex Optimization"}</a>{", §4.7 and §11.2: vector order, weighted support and logarithmic barriers. These sections explain the positive-versus-nonnegative weight distinction and strict interior domain used here."}</li><li>{""}<a href={"https://web.stanford.edu/~boyd/papers/pdf/admm_distr_stats.pdf"}>{"Boyd et al., Distributed Optimization and Statistical Learning via ADMM"}</a>{", §§3.1–3.3: scaled updates, convex assumptions, residuals and stopping thresholds. Match its general Ax+Bz=c notation to A=I, B=−I before transferring a formula."}</li><li>{""}<a href={"https://docs.scipy.org/doc/scipy/reference/optimize.minimize-slsqp.html"}>{"SciPy SLSQP reference"}</a>{": objective/jacobian arguments, equality constraints and termination controls. Compare its reported status with feasibility and mapping residuals on the identical fixture."}</li><li>{""}<a href={"https://archive.ics.uci.edu/dataset/9/auto+mpg"}>{"UCI Auto MPG"}</a>{": schema, historical provenance and CC BY 4.0 attribution. Use the source row identifiers and declared missing-value handling to reproduce the finite catalogue."}</li></ul></section>
 
 <section className="lesson-ending lesson-ending--next" data-lesson-ending="next"><H3>{"Where to go next"}</H3>
 

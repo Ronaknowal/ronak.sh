@@ -59,7 +59,8 @@
 .conditioning-lesson .cs-link { stroke: var(--cs-muted); stroke-width: 1.6; fill: none; }
 .conditioning-lesson .cs-link--model { stroke-dasharray: 10 5; }
 .conditioning-lesson .cs-link--data { stroke-dasharray: 2 4; stroke-linecap: round; }
-.conditioning-lesson .cs-link--exact { stroke-dasharray: 0; opacity: 0.6; }
+.conditioning-lesson .cs-link--exact { stroke-dasharray: 0; stroke-width: 1; opacity: 0.55; }
+.conditioning-lesson .cs-link--arith-chain { stroke: var(--cs-text); stroke-width: 2.8; stroke-dasharray: none; }
 .conditioning-lesson .cs-svg .cs-link-label { font-size: 11.5px; fill: var(--cs-muted); font-style: italic; }
 .conditioning-lesson .cs-svg .cs-repair { font-size: 12px; fill: var(--cs-amber); }
 .conditioning-lesson .cs-arc { fill: none; stroke-width: 1.8; }
@@ -121,3 +122,37 @@
 .conditioning-lesson .cs-residual { stroke: var(--cs-muted); stroke-width: 1.8; stroke-dasharray: 1.5 3.5; stroke-linecap: round; fill: none; }
 .conditioning-lesson .cs-stem--cmp { stroke-width: 2.5; }
 .conditioning-lesson .cs-dot--lost { fill: none; stroke: var(--cs-lost); stroke-width: 2; }
+
+/* Fluid drawings: laid out in CSS pixels at the column width; labels use --cs-l (set per drawing). */
+.conditioning-lesson .cs-fluid-holder { flex: 1 1 100%; width: 100%; min-width: 0; }
+.conditioning-lesson svg.cs-svg.cs-fluid { max-width: 100%; height: auto; }
+.conditioning-lesson svg.cs-svg.cs-fluid text { font-size: var(--cs-l); }
+.conditioning-lesson svg.cs-svg.cs-fluid .cs-small { font-size: calc(var(--cs-l) * 0.94); }
+.conditioning-lesson svg.cs-svg.cs-fluid .cs-bit-text { font-size: calc(var(--cs-l) * 1.08); }
+.conditioning-lesson .cs-line--result { stroke: var(--cs-amber); stroke-width: 2.4; }
+.conditioning-lesson .cs-mark--cmp { fill: #24221e; stroke: var(--cs-cmp); stroke-width: 2; }
+.conditioning-lesson .cs-mean--ref { stroke: var(--cs-ref); stroke-dasharray: 4 4; }
+.conditioning-lesson .cs-anchor { fill: var(--cs-text); }
+.conditioning-lesson .cs-boundary { stroke: var(--cs-text); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.conditioning-lesson .cs-cell-win { fill: rgba(237, 194, 103, 0.18); stroke: var(--cs-amber); stroke-width: 1.4; }
+.conditioning-lesson .cs-cell-other { fill: rgba(222, 213, 191, 0.07); stroke: var(--cs-ref); stroke-width: 1; }
+.conditioning-lesson .cs-arrow-result { stroke: var(--cs-amber); stroke-width: 2.2; }
+.conditioning-lesson .cs-svg .cs-bit-even { fill: var(--cs-amber); font-weight: 700; }
+
+/* Tables that become labelled rows in a narrow column instead of scrolling. */
+.conditioning-lesson .cs-table-wrap { container-type: inline-size; flex: 1 1 100%; width: 100%; min-width: 0; margin: 0.8rem 0 0; }
+@container (max-width: 40rem) {
+  .conditioning-lesson .cs-table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .conditioning-lesson .cs-table--stack,
+  .conditioning-lesson .cs-table--stack tbody,
+  .conditioning-lesson .cs-table--stack tr { display: block; width: 100%; }
+  .conditioning-lesson .cs-table--stack tr { padding: 0.45rem 0; border-bottom: 1px solid #ffffff1a; }
+  .conditioning-lesson .cs-table--stack td { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.1rem 1rem; padding: 0.12rem 0.2rem; border: 0; }
+  .conditioning-lesson .cs-table--stack td::before { content: attr(data-label); color: var(--cs-muted); }
+  .conditioning-lesson .cs-table--stack td:first-child { font-weight: 600; color: var(--cs-text); }
+  .conditioning-lesson .cs-table--stack td:first-child::before { content: none; }
+}
+.conditioning-lesson .cs-line--offaxis { stroke-dasharray: 5 4; }
+.conditioning-lesson .cs-line--mode { stroke: var(--cs-ref); stroke-width: 2; stroke-dasharray: 1.5 4; stroke-linecap: round; }
+.conditioning-lesson .cs-mean--lost { stroke: var(--cs-lost); stroke-dasharray: 6 3; }
+.conditioning-lesson svg.cs-svg.cs-fluid .cs-node-value { font-size: calc(var(--cs-l) * 0.88); }

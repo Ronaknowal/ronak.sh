@@ -188,6 +188,24 @@ export function wedgeLoop(wedgeDegrees, progress) {
   return { wedgeDegrees, progress, vertices, vectors, current, currentArrow, turn, excess: triangle.excess, area: triangle.area, arrowLength: norm(currentArrow) };
 }
 
+// Section 7 (DG33): transport a unit arrow across the coordinate cell θ ∈ [θ₀, θ₀ + h], φ ∈ [φ₀, φ₀ + k]
+// of the unit sphere, from p = (θ₀, φ₀) to q = (θ₀ + h, φ₀ + k), along X = h∂θ then Y = k∂φ, and in the
+// other order. Angles are measured from e_θ toward e_φ in the unit frame. Along a meridian that frame is
+// parallel, so the angle is fixed; along a latitude circle at polar angle θ it falls by cos θ · Δφ.
+export function cellTransport(theta0Degrees, hDegrees, kDegrees, zDegrees) {
+  const theta0 = radians(theta0Degrees), h = radians(hDegrees), k = radians(kDegrees), z = radians(zDegrees);
+  const xThenY = z - Math.cos(theta0 + h) * k; // meridian first, then the latitude at θ₀ + h
+  const yThenX = z - Math.cos(theta0) * k; // latitude at θ₀ first, then the meridian
+  const frame = angle => [Math.cos(angle), Math.sin(angle)];
+  const a = frame(xThenY), b = frame(yThenX);
+  const gap = [b[0] - a[0], b[1] - a[1]]; // (Y then X) − (X then Y), in q's unit frame
+  const area = (Math.cos(theta0) - Math.cos(theta0 + h)) * k;
+  // Leading order at p: Rm(X, Y)Z = ⟨Y, Z⟩X − ⟨X, Z⟩Y on the unit sphere, with |X| = h and |Y| = k sin θ₀.
+  const X = [h, 0], Y = [0, k * Math.sin(theta0)], Z = frame(z);
+  const rm = [dot(Y, Z) * X[0] - dot(X, Z) * Y[0], dot(Y, Z) * X[1] - dot(X, Z) * Y[1]];
+  return { start: z, xThenY, yThenX, turn: yThenX - xThenY, area, gap, gapLength: norm(gap), rm, rmLength: norm(rm) };
+}
+
 // L7: circles of geodesic radius s (curvature length ℓ = 1) on flat, sphere and hyperbolic surfaces.
 export function geodesicRings(radius) {
   bounded(radius, 0.1, 1.6, 'Geodesic radius');

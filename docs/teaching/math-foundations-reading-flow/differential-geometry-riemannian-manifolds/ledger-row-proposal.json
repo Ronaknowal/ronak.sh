@@ -1,23 +1,23 @@
 {
   "topic": "differential-geometry-riemannian-manifolds",
   "row": {
-    "revision": 3,
+    "revision": 4,
     "deliveryMode": "full",
     "record": "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/reading-flow-revision.md",
     "content": {
       "status": "complete",
-      "completedAt": "2026-10-18T00:39:25.677812+00:00",
+      "completedAt": "2026-10-21T04:11:22.619548+00:00",
       "manuscript": "src/learn/data/topics/differential-geometry-riemannian-manifolds.jsx",
       "visualSpecifications": "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-r2.md",
       "files": {
-        "src/learn/data/topics/differential-geometry-riemannian-manifolds.jsx": "9cc0aa891b7417b0da9366ac10de25d5804dbe02f92fd367f764051c50428c65",
-        "src/learn/data/differential-geometry-reading-models.js": "bc74e32b73675927b33ec3c3a484769fa39a9f3eb5333f13684335fdede12b94",
+        "src/learn/data/topics/differential-geometry-riemannian-manifolds.jsx": "345c9d877bf9f3e0f8a683fb4a675d2c4ca35b0b549e98d08eb39557974c9a0b",
+        "src/learn/data/differential-geometry-reading-models.js": "1721b29875815effe6bfe161c10149077ca27da84ff8e9110b864e3d5d58771d",
         "src/learn/data/differential-geometry-reading-examples.js": "7433d35a18045cc0905552060c27c7015c590694b1076e2c32decb9d024c541a",
-        "src/learn/components/lesson-labs/DifferentialGeometryReadingPrimitives.jsx": "93a6e066edc2bd019756d6b8f4b482ca814e50579b8ce2ef53b20a55a321647d",
-        "src/learn/components/lesson-labs/DifferentialGeometryFoundationDrawings.jsx": "4d78a82b48404f9d2c22d6f59d4ee29cd142fa29431e4b907a7ad3968dfd6205",
-        "src/learn/components/lesson-labs/DifferentialGeometryCurvatureDrawings.jsx": "72a6e2c973fbb1c403cdfd31485ad4d7f221fdfd19603984094cdcd865201117",
-        "src/learn/components/lesson-labs/DifferentialGeometryReadingLabs.jsx": "02c8266dc4c61eb509b35f76dc983c889acff39e979d65daf4d434d1ee9a1b5a",
-        "src/learn/components/lesson-labs/differential-geometry-reading.css": "79bb93dccc6b9788cf682252b22002e26f276588a9dd37401090bccbe69f82ea",
+        "src/learn/components/lesson-labs/DifferentialGeometryReadingPrimitives.jsx": "20aa70de75b489684979f4cc1a59e4149432c39b82ed38293a9625f34f199fc6",
+        "src/learn/components/lesson-labs/DifferentialGeometryFoundationDrawings.jsx": "fbb2d7e7bbcbdd5826ed60c3f3b361f960e16d422fbd2115754344fa7ab24f9a",
+        "src/learn/components/lesson-labs/DifferentialGeometryCurvatureDrawings.jsx": "818358880100a87e724aa4247e7c7ecf73190e3bdf23e147916499a18da5a6f3",
+        "src/learn/components/lesson-labs/DifferentialGeometryReadingLabs.jsx": "df3bb35e0c9ffcf5b13dd439d6f223c741c9ac771ec5514793ae5d5c5576324a",
+        "src/learn/components/lesson-labs/differential-geometry-reading.css": "4c651a4644844e8e396b1e87c98166a770c22d4b090f90dcc3616fc3550859bc",
         "src/learn/data/curriculum/blueprints/differential-geometry-riemannian-manifolds.js": "7b0def5bc645b263fbea0279b99b8f695420b5f9e6cda053cd5ebfccedf46682",
         "scripts/build-differential-geometry-reading-examples.py": "67e20df266d68845c85ce5e15cd904f26c4ae8c63b3775a9946b9db087c53638",
         "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-r1.md": "e51f6f406e57be4be860732b96ea1d87157262486f0b3a423713c77a25d63e80",
@@ -27,13 +27,15 @@
         "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-fixtures-r1.stdout.txt": "40e0d6374d8eeb43245e1f57ac1e6e33f37707b4b812929880353ca21a49f6e8",
         "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-fixtures-r2.stdout.txt": "80d479293a1e8c46fdb7f4f05b3f9067a8e597d8a343ea3f9170afd624edaf5f",
         "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/reading-flow-revision.md": "283839c2c0ad68f0667af1636a4d54ec85eafd06c3f16f8bf7075f9ed1855c7e",
-        "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/browser-check-r3.cjs": "7938f16c4bd76c856d050237d9d390cf04303027e0d55cefbb5b8ae7d8678dba"
+        "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/browser-check-r3.cjs": "7938f16c4bd76c856d050237d9d390cf04303027e0d55cefbb5b8ae7d8678dba",
+        "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/check-corrections-r4.py": "77c8d52ca883854a2828a530aab71ee2d4a3e9ad15dd8f30f69224b52a7bdee8",
+        "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/browser-check-r4.cjs": "7c1d73bbd1603dd9acc89fa004020669d69173584bc5dab8b6424cee59119b0c"
       }
     },
     "implementation": {
       "status": "in-progress"
     },
-    "nextAction": "Independent reviewer confirms closure of independent-review-r3.md corrections (record: reading-flow-revision.md, corrections section); then coordinator integration (CI sequence, normal Reader, registry entry).",
+    "nextAction": "Reviewer confirms skill-conformance corrections; coordinator integration.",
     "previousRevisions": [
       {
         "revision": 1,
@@ -92,6 +94,64 @@
           }
         },
         "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/reading-flow-revision.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-10-18T00:39:25.677812+00:00",
+          "manuscript": "src/learn/data/topics/differential-geometry-riemannian-manifolds.jsx",
+          "visualSpecifications": "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-r2.md",
+          "files": {
+            "src/learn/data/topics/differential-geometry-riemannian-manifolds.jsx": "9cc0aa891b7417b0da9366ac10de25d5804dbe02f92fd367f764051c50428c65",
+            "src/learn/data/differential-geometry-reading-models.js": "bc74e32b73675927b33ec3c3a484769fa39a9f3eb5333f13684335fdede12b94",
+            "src/learn/data/differential-geometry-reading-examples.js": "7433d35a18045cc0905552060c27c7015c590694b1076e2c32decb9d024c541a",
+            "src/learn/components/lesson-labs/DifferentialGeometryReadingPrimitives.jsx": "93a6e066edc2bd019756d6b8f4b482ca814e50579b8ce2ef53b20a55a321647d",
+            "src/learn/components/lesson-labs/DifferentialGeometryFoundationDrawings.jsx": "4d78a82b48404f9d2c22d6f59d4ee29cd142fa29431e4b907a7ad3968dfd6205",
+            "src/learn/components/lesson-labs/DifferentialGeometryCurvatureDrawings.jsx": "72a6e2c973fbb1c403cdfd31485ad4d7f221fdfd19603984094cdcd865201117",
+            "src/learn/components/lesson-labs/DifferentialGeometryReadingLabs.jsx": "02c8266dc4c61eb509b35f76dc983c889acff39e979d65daf4d434d1ee9a1b5a",
+            "src/learn/components/lesson-labs/differential-geometry-reading.css": "79bb93dccc6b9788cf682252b22002e26f276588a9dd37401090bccbe69f82ea",
+            "src/learn/data/curriculum/blueprints/differential-geometry-riemannian-manifolds.js": "7b0def5bc645b263fbea0279b99b8f695420b5f9e6cda053cd5ebfccedf46682",
+            "scripts/build-differential-geometry-reading-examples.py": "67e20df266d68845c85ce5e15cd904f26c4ae8c63b3775a9946b9db087c53638",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-r1.md": "e51f6f406e57be4be860732b96ea1d87157262486f0b3a423713c77a25d63e80",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-r2.md": "fc6a6fa17bdbbfb9399212b7305b3487004a28a9783b20c5b10610204626a714",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-fixtures-r1.py": "fe878dcc0a86f4fefd884f68e13bb1ab34e8c9a0f8fd75e62380f75e515b8813",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-fixtures-r2.py": "76ef3b3c473d7b3193d1e8173761dad9e0d35ed0260d4730f3e9bf99590e2b14",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-fixtures-r1.stdout.txt": "40e0d6374d8eeb43245e1f57ac1e6e33f37707b4b812929880353ca21a49f6e8",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-fixtures-r2.stdout.txt": "80d479293a1e8c46fdb7f4f05b3f9067a8e597d8a343ea3f9170afd624edaf5f",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/reading-flow-revision.md": "283839c2c0ad68f0667af1636a4d54ec85eafd06c3f16f8bf7075f9ed1855c7e",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/browser-check-r3.cjs": "7938f16c4bd76c856d050237d9d390cf04303027e0d55cefbb5b8ae7d8678dba"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-10-18T00:53:21.333993+00:00",
+          "reviewedFiles": {
+            "src/learn/data/topics/differential-geometry-riemannian-manifolds.jsx": "9cc0aa891b7417b0da9366ac10de25d5804dbe02f92fd367f764051c50428c65",
+            "src/learn/data/differential-geometry-reading-models.js": "bc74e32b73675927b33ec3c3a484769fa39a9f3eb5333f13684335fdede12b94",
+            "src/learn/data/differential-geometry-reading-examples.js": "7433d35a18045cc0905552060c27c7015c590694b1076e2c32decb9d024c541a",
+            "src/learn/components/lesson-labs/DifferentialGeometryReadingPrimitives.jsx": "93a6e066edc2bd019756d6b8f4b482ca814e50579b8ce2ef53b20a55a321647d",
+            "src/learn/components/lesson-labs/DifferentialGeometryFoundationDrawings.jsx": "4d78a82b48404f9d2c22d6f59d4ee29cd142fa29431e4b907a7ad3968dfd6205",
+            "src/learn/components/lesson-labs/DifferentialGeometryCurvatureDrawings.jsx": "72a6e2c973fbb1c403cdfd31485ad4d7f221fdfd19603984094cdcd865201117",
+            "src/learn/components/lesson-labs/DifferentialGeometryReadingLabs.jsx": "02c8266dc4c61eb509b35f76dc983c889acff39e979d65daf4d434d1ee9a1b5a",
+            "src/learn/components/lesson-labs/differential-geometry-reading.css": "79bb93dccc6b9788cf682252b22002e26f276588a9dd37401090bccbe69f82ea",
+            "src/learn/data/curriculum/blueprints/differential-geometry-riemannian-manifolds.js": "7b0def5bc645b263fbea0279b99b8f695420b5f9e6cda053cd5ebfccedf46682",
+            "scripts/build-differential-geometry-reading-examples.py": "67e20df266d68845c85ce5e15cd904f26c4ae8c63b3775a9946b9db087c53638",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-r1.md": "e51f6f406e57be4be860732b96ea1d87157262486f0b3a423713c77a25d63e80",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-r2.md": "fc6a6fa17bdbbfb9399212b7305b3487004a28a9783b20c5b10610204626a714",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-fixtures-r1.py": "fe878dcc0a86f4fefd884f68e13bb1ab34e8c9a0f8fd75e62380f75e515b8813",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-fixtures-r2.py": "76ef3b3c473d7b3193d1e8173761dad9e0d35ed0260d4730f3e9bf99590e2b14",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-fixtures-r1.stdout.txt": "40e0d6374d8eeb43245e1f57ac1e6e33f37707b4b812929880353ca21a49f6e8",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/design-fixtures-r2.stdout.txt": "80d479293a1e8c46fdb7f4f05b3f9067a8e597d8a343ea3f9170afd624edaf5f",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/reading-flow-revision.md": "283839c2c0ad68f0667af1636a4d54ec85eafd06c3f16f8bf7075f9ed1855c7e",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/browser-check-r3.cjs": "7938f16c4bd76c856d050237d9d390cf04303027e0d55cefbb5b8ae7d8678dba",
+            "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/independent-review-r3.md": "223547dfd6f53a03e4b2021cc4c0b89e2919bb52943b6363eb2c0e028af1a9d7"
+          },
+          "independentReview": "docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/independent-review-r3.md"
+        },
+        "nextAction": "None in this scope. User acceptance pending. Five unused legacy Differential Geometry files await a keep/remove decision."
       }
     ]
   }

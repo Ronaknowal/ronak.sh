@@ -3,8 +3,11 @@ import { SOURCE, MODEL, informationState, supportState, numericDraft } from '../
 import { Figure, Key, Drawing, Arrow, Axis, Curve, Mark, Table, Strip, Bars, CostGap, Controls, Range, Draft, Choice, COLORS, number } from './EntropyDrawingElements.jsx';
 function parseFour(text) {
   const parts = text.trim().split(/[\s,]+/);
-  if (parts.length !== 4) throw Error('Enter four nonnegative weights in A, B, C, D order.');
+  if (parts.length !== 4) throw Error('Enter four whole-number weights from 1 to 100 in A, B, C, D order.');
   const v = parts.map((p, i) => numericDraft(p, 0, 100, 'Weight ' + 'ABCD'[i]));
+  // This investigation compares two fully supported laws; zero model slots are studied in the next drawing.
+  // Whole numbers from 1 to 100 keep every label at least 1/301 of the mass, so no entry can imitate a zero.
+  if (v.some(x => !Number.isInteger(x) || x < 1)) throw Error('Use whole-number weights from 1 to 100 here; the next drawing studies a zero model slot.');
   informationState(v);
   return v;
 }
@@ -49,7 +52,7 @@ export function MissingSupport() {
       setB(.5);
       setQB(0);
       setAlpha(0);
-    }}><Range label="Source probability of B" value={b} onChange={setB} /><Draft label="Original model weight B" value={qB} parse={t => numericDraft(t, 0, 100, 'Model weight B')} onApply={setQB} /><Range label="Pseudocount alpha" value={alpha} onChange={setAlpha} /></Controls></Figure>;
+    }}><Range label="Source probability of B" value={b} onChange={setB} /><Draft label="Original model weight B" value={qB} parse={t => numericDraft(t, 0, 99, 'Model weight B')} onApply={setQB} /><Range label="Pseudocount alpha" value={alpha} onChange={setAlpha} /></Controls></Figure>;
 }
 export function WeightContract() {
   return <Figure id="E16" title="Weights and probabilities are different input contracts"><div className="en-steps"><span>Raw weights (2, 1)</span>→<span>Total 3</span>→<span>Divide each by 3</span></div><Strip title="Normalized probabilities" labels={['first', 'second']} values={[2 / 3, 1 / 3]} /><Drawing label="A strict probability API rejects a vector whose total is three; a weights API explicitly normalizes it" height={130}><text x="30" y="35">(2, 1)</text><Arrow x1={120} y1={30} x2={210} y2={30} /><path d="M230 18L250 42M250 18L230 42" stroke={COLORS[3]} strokeWidth="3" /><text x="275" y="37">sum ≠ 1</text><text x="30" y="104">(⅔, ⅓)</text><Arrow x1={140} y1={98} x2={260} y2={98} /><text x="285" y="104">sum = 1</text></Drawing><p>A strict probability API rejects the first vector. The live weight editors above explicitly normalize it; malformed drafts leave the active drawing unchanged.</p></Figure>;
@@ -93,7 +96,7 @@ export function Direction() {
 }
 export function TriangleFailure() {
   const d = (p, q) => informationState([p, 1 - p], [q, 1 - q], Math.E).kl;
-  return <Figure id="E24" title="Directed costs do not obey a triangle inequality"><Drawing label="Bernoulli point one, point five and point nine joined by directed KL cost edges. Geometry is not a distance scale." height={270}><Mark x={65} y={190} /><Mark x={240} y={45} index={1} /><Mark x={415} y={190} index={2} /><Arrow x1={75} y1={180} x2={228} y2={55} /><Arrow x1={250} y1={55} x2={405} y2={180} /><Arrow x1={78} y1={205} x2={400} y2={205} color={COLORS[3]} /><text x="65" y="235" textAnchor="middle">.1</text><text x="240" y="28" textAnchor="middle">.5</text><text x="415" y="235" textAnchor="middle">.9</text></Drawing><Table caption="KL costs in nats; positions do not encode cost" headers={['Directed path', 'Cost']} rows={[[".1 → .5", number(d(.1, .5), 9)], ['.5 → .9', number(d(.5, .9), 9)], ['via .5 total', number(d(.1, .5) + d(.5, .9), 9)], ['.1 → .9 direct', number(d(.1, .9), 9)]]} /><p>Direct 1.757780 exceeds the two-edge sum .878890. KL is not a metric distance.</p></Figure>;
+  return <Figure id="E24" title="Directed costs do not obey a triangle inequality"><Drawing label="Bernoulli point one, point five and point nine joined by directed KL cost edges. Geometry is not a distance scale." height={270}><Mark x={65} y={190} /><Mark x={240} y={45} index={1} /><Mark x={415} y={190} index={2} /><Arrow x1={75} y1={180} x2={228} y2={55} /><Arrow x1={250} y1={55} x2={405} y2={180} /><Arrow x1={78} y1={205} x2={400} y2={205} color={COLORS[3]} /><text x="65" y="235" textAnchor="middle">.1</text><text x="262" y="50">.5</text><text x="415" y="235" textAnchor="middle">.9</text></Drawing><Table caption="KL costs in nats; positions do not encode cost" headers={['Directed path', 'Cost']} rows={[[".1 → .5", number(d(.1, .5), 9)], ['.5 → .9', number(d(.5, .9), 9)], ['via .5 total', number(d(.1, .5) + d(.5, .9), 9)], ['.1 → .9 direct', number(d(.1, .9), 9)]]} /><p>Direct 1.757780 exceeds the two-edge sum .878890. KL is not a metric distance.</p></Figure>;
 }
 export function InfiniteTail() {
   const points = Array.from({

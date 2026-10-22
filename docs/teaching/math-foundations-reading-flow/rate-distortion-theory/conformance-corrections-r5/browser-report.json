@@ -1,0 +1,202 @@
+{
+ "url": "http://127.0.0.1:5888/learn/topic/rate-distortion-theory",
+ "layouts": {
+  "desktop": {
+   "overflow": 0,
+   "errors": [],
+   "rawNotation": [
+    "{0,1}",
+    "{4,5};"
+   ],
+   "flowIds": [],
+   "labelProblems": [
+    "D14: mark outside drawing (path)"
+   ]
+  },
+  "phone": {
+   "overflow": 0,
+   "errors": [],
+   "rawNotation": [
+    "{0,1}",
+    "{4,5};"
+   ],
+   "flowIds": [],
+   "labelProblems": [
+    "D14: mark outside drawing (path)"
+   ]
+  },
+  "tablet200": {
+   "overflow": 0,
+   "errors": [],
+   "rawNotation": [
+    "{0,1}",
+    "{4,5};"
+   ],
+   "flowIds": [],
+   "labelProblems": []
+  }
+ },
+ "sweeps": [
+  {
+   "id": "D04",
+   "control": "Codebook (ascending order breaks ties)",
+   "value": "0,7",
+   "problems": [],
+   "nonFinite": false
+  },
+  {
+   "id": "D04",
+   "control": "Codebook (ascending order breaks ties)",
+   "value": "0,1,7",
+   "problems": [],
+   "nonFinite": false
+  },
+  {
+   "id": "D04",
+   "control": "Codebook (ascending order breaks ties)",
+   "value": "0,1,6,7",
+   "problems": [],
+   "nonFinite": false
+  },
+  {
+   "id": "D04",
+   "control": "Codebook (ascending order breaks ties)",
+   "value": "0,1,2,3,4,5,6,7",
+   "problems": [],
+   "nonFinite": false
+  },
+  {
+   "id": "D04",
+   "control": "Source bit-one probability p",
+   "value": "0",
+   "problems": [],
+   "nonFinite": false
+  },
+  {
+   "id": "D04",
+   "control": "Source bit-one probability p",
+   "value": "1",
+   "problems": [],
+   "nonFinite": false
+  },
+  {
+   "id": "D04",
+   "control": "Source bit-one probability p",
+   "value": "0.5",
+   "problems": [],
+   "nonFinite": false
+  },
+  {
+   "id": "D12",
+   "control": "Binary source probability p",
+   "value": "0.1",
+   "problems": [],
+   "nonFinite": false
+  },
+  {
+   "id": "D12",
+   "control": "Binary source probability p",
+   "value": "0.2",
+   "problems": [],
+   "nonFinite": false
+  },
+  {
+   "id": "D12",
+   "control": "Binary source probability p",
+   "value": "0.5",
+   "problems": [],
+   "nonFinite": false
+  },
+  {
+   "id": "D12",
+   "control": "Binary error budget D",
+   "value": "0",
+   "problems": [],
+   "nonFinite": false
+  },
+  {
+   "id": "D12",
+   "control": "Binary error budget D",
+   "value": "0.5",
+   "problems": [],
+   "nonFinite": false
+  },
+  {
+   "id": "D12",
+   "control": "Binary error budget D",
+   "value": "0.1",
+   "problems": [],
+   "nonFinite": false
+  },
+  {
+   "id": "D14",
+   "control": "Source probability p",
+   "value": "0.1",
+   "problems": [
+    "D14: mark outside drawing (path)"
+   ],
+   "nonFinite": false
+  },
+  {
+   "id": "D14",
+   "control": "Source probability p",
+   "value": "0.5",
+   "problems": [
+    "D14: mark outside drawing (path)"
+   ],
+   "nonFinite": false
+  },
+  {
+   "id": "D14",
+   "control": "Selected budget D",
+   "value": "0",
+   "problems": [
+    "D14: mark outside drawing (path)"
+   ],
+   "nonFinite": false
+  },
+  {
+   "id": "D14",
+   "control": "Selected budget D",
+   "value": "0.5",
+   "problems": [
+    "D14: mark outside drawing (path)"
+   ],
+   "nonFinite": false
+  },
+  {
+   "id": "D14",
+   "control": "Selected budget D",
+   "value": "0.25",
+   "problems": [
+    "D14: mark outside drawing (path)"
+   ],
+   "nonFinite": false
+  },
+  {
+   "id": "D14",
+   "control": "Distortion price λ",
+   "value": "0",
+   "problems": [],
+   "nonFinite": false
+  },
+  {
+   "id": "D14",
+   "control": "Distortion price λ",
+   "value": "8",
+   "problems": [
+    "D14: mark outside drawing (path)"
+   ],
+   "nonFinite": false
+  },
+  {
+   "id": "D14",
+   "control": "Distortion price λ",
+   "value": "2",
+   "problems": [
+    "D14: mark outside drawing (path)"
+   ],
+   "nonFinite": false
+  }
+ ]
+}

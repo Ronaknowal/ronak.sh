@@ -8,6 +8,7 @@ export function transpose2(matrix) {
 export function apply2(matrix, vector) {
   return matrix.map(row => row.reduce((sum, value, index) => sum + value * vector[index], 0));
 }
+const signed = value => String(value).replace(/-/g, '−');
 function assertFiniteValues(values) {
   if (!values.every(Number.isFinite)) throw new Error('Use finite numerical values.');
 }
@@ -82,9 +83,9 @@ export function eliminationTrace(presetName = 'coupled', targetOffset = 0) {
   upper[1][1] -= multiplier * upper[0][1];
   upper[1][0] = 0;
   transformedTarget[1] -= multiplier * transformedTarget[0];
-  record(`Subtract ${multiplier} times row 1 from row 2, including its target. L stores the multiplier needed to reconstruct the original system.`, 'eliminate');
+  record(`Subtract ${signed(multiplier)} times row 1 from row 2, including its target. L stores the multiplier needed to reconstruct the original system.`, 'eliminate');
   if (upper[1][1] === 0) {
-    record(transformedTarget[1] === 0 ? 'The last equation is 0 = 0: one constraint is redundant and the solution is not unique.' : `The last equation is 0 = ${transformedTarget[1]}: these targets are inconsistent.`, 'singular');
+    record(transformedTarget[1] === 0 ? 'The last equation is 0 = 0: one constraint is redundant and the solution is not unique.' : `The last equation is 0 = ${signed(transformedTarget[1])}: these targets are inconsistent.`, 'singular');
     return {
       matrix,
       target,
@@ -96,10 +97,10 @@ export function eliminationTrace(presetName = 'coupled', targetOffset = 0) {
     };
   }
   const second = transformedTarget[1] / upper[1][1];
-  record(`The last equation contains only x₂. Divide by its coefficient: x₂ = ${second}.`, 'back-bottom', [null, second]);
+  record(`The last equation contains only x₂. Divide by its coefficient: x₂ = ${signed(second)}.`, 'back-bottom', [null, second]);
   const first = (transformedTarget[0] - upper[0][1] * second) / upper[0][0];
   const solution = [first, second];
-  record(`Substitute x₂ into the first equation: x₁ = ${first}. Check the original equations, not only the transformed rows.`, 'back-top', solution);
+  record(`Substitute x₂ into the first equation: x₁ = ${signed(first)}. Check the original equations, not only the transformed rows.`, 'back-top', solution);
   return {
     matrix,
     target,

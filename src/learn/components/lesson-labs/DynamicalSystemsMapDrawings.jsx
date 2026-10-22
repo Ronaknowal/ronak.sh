@@ -141,7 +141,7 @@ export function ParameterAtlas() {
   return <FlowLab id="D30" label="A finite parameter atlas of the logistic map">
     <DynFigure id="D30" label="Logistic atlas: 151 parameter columns from 2.5 to 4, 48 retained states each">
       <DynPlot label={`Atlas of 7,248 sampled states; selected column r = ${dynNumber(column.growth, 4)}`} xDomain={[2.5, 4]} yDomain={[0, 1]} height={340}
-        xTicks={[2.5, 3, 3.449, 3.83, 4]} yTicks={[0, 0.5, 1]} xLabel="growth parameter r (each column is a different rule)" yLabel="retained states">
+        xTicks={[2.5, 3, 3.449, 3.83, 4]} yTicks={[0, 0.5, 1]} xLabel="growth parameter r (one rule per column)" yLabel="retained states">
         {({ x, y }) => <g>
           <path d={atlas.rows.map(row => row.values.map(v => `M${x(row.growth).toFixed(1)} ${y(v).toFixed(1)}h1.6`).join('')).join('')}
             stroke={c.exact} strokeWidth={1.6} strokeOpacity={0.55} />
@@ -156,7 +156,7 @@ export function ParameterAtlas() {
       <FlowChoice label="jump to" options={[[0, 'r = 2.5'], [70, 'r = 3.2'], [100, 'r = 3.5'], [133, 'r = 3.83'], [140, 'r = 3.9']]} value={s.column} onChange={value => atlasFamily.set({ column: value })} />
       <button type="button" onClick={atlasFamily.reset}>Reset r = 2.5</button>
     </FlowControls>
-    <FlowReadout>Column r = <strong>{dynNumber(column.growth, 6)}</strong>: {new Set(column.values.map(v => v.toFixed(5))).size} distinct values (to 5 decimals) among its 48 retained states, after 1,000 discarded updates from 0.217.</FlowReadout>
+    <FlowReadout>Column r = <strong>{dynNumber(column.growth, 6)}</strong>: {(n => `${n} distinct ${n === 1 ? 'value' : 'values'}`)(new Set(column.values.map(v => v.toFixed(5))).size)} (to 5 decimals) among its 48 retained states, after 1,000 discarded updates from 0.217.</FlowReadout>
   </FlowLab>;
 }
 
@@ -167,16 +167,16 @@ export function TangentProduct() {
   const tangents = [0.001, 0.0015, 0.00075, -0.000375];
   return <DynFigure id="D31" label="Three derivative factors acting on a tangent displacement"
     caption="Reference states 0.2 → 0.4 → 0.6 → 0.6 at r = 2.5 have derivative factors 1.5, 0.5 and −0.5. A tangent displacement 0.001 becomes 0.0015, 0.00075 and −0.000375 (arrows drawn 100 times longer than the ruler scale). The signed total multiplier is −3/8; ln|−3/8| = ln 1.5 + ln 0.5 + ln 0.5 ≈ −0.980829.">
-    <DynScene label="Four rows: reference state on a ruler and a magnified tangent arrow, linked by derivative factors" width={440} height={330}>
+    <DynScene label="Four rows: reference state on a ruler and a magnified tangent arrow, linked by derivative factors" width={440} height={366}>
       {states.map((state, n) => {
-        const yRow = 40 + n * 80;
-        const x = v => 40 + v * 290;
+        const yRow = 40 + n * 92;
+        const x = v => 40 + v * 270;
         return <g key={n}>
           <line x1={x(0)} x2={x(1)} y1={yRow} y2={yRow} stroke={c.guide} />
           <DynText x={x(0)} y={yRow + 20} anchor="middle" colour="#c8c5bf">0</DynText><DynText x={x(1)} y={yRow + 20} anchor="middle" colour="#c8c5bf">1</DynText>
           <DynPoint x={x(state)} y={yRow} colour={c.first} r={5} />
           <DynText x={x(state)} y={yRow - 12} anchor="middle" colour={c.first}>x{toSubscript(n)} = {state}</DynText>
-          <DynArrow x1={x(state)} y1={yRow + 8} x2={x(state) + tangents[n] * 100 * 290} y2={yRow + 8} colour={c.derived} width={2.4} />
+          <DynArrow x1={x(state)} y1={yRow + 8} x2={x(state) + tangents[n] * 100 * 270} y2={yRow + 8} colour={c.derived} width={2.4} />
           <DynText x={430} y={yRow + 4} anchor="end" colour={c.derived}>{dynNumber(tangents[n], 6)}</DynText>
           {n < 3 && <DynText x={12} y={yRow + 52} colour={c.text}>× F′(x{toSubscript(n)}) = {dynNumber(factors[n])}</DynText>}
         </g>;
@@ -266,10 +266,10 @@ export function UnstableFixedReference() {
 // D35 — a constructed growth budget, and renormalized tangent measurement.
 export function GrowthBudget() {
   const crossing = Math.log(2000) / 0.4;
-  return <DynFigure id="D35" label="Constructed error curve 10⁻⁵ e^(0.4 n) crossing the tolerance 0.02"
-    caption={`Upper: a constructed growth model e(n) = 10⁻⁵ e^(0.4n) on a base-10 axis crosses the tolerance 0.02 at n = ln(2000)/0.4 ≈ ${dynNumber(crossing, 4)}, between updates 19 and 20. It is an illustration, not a fit to a logistic run. Lower: tangent renormalization multiplies a tiny vector, records its gain, rescales it, and repeats along the same reference orbit.`}>
+  return <DynFigure id="D35" label="Constructed error curve 10⁻⁵ exp(0.4n) crossing the tolerance 0.02"
+    caption={<>Upper: a constructed growth model e(n) = 10⁻⁵e<sup>0.4n</sup> on a base-10 axis crosses the tolerance 0.02 at n = ln(2000)/0.4 ≈ {dynNumber(crossing, 4)}, between updates 19 and 20. It is an illustration, not a fit to a logistic run. Lower: tangent renormalization multiplies a tiny vector, records its gain, rescales it, and repeats along the same reference orbit.</>}>
     <DynPlot label="Straight rising line on a log axis crossing a dashed tolerance line near n = 19" xDomain={[0, 25]} yDomain={[-5, -1]} height={240}
-      xTicks={[0, 10, 19, 25]} yTicks={[-5, -3, Math.log10(0.02), -1]} xLabel="update n" yLabel="log₁₀ e(n)"
+      xTicks={[0, 10, 19, 25]} yTicks={[-5, -3, Math.log10(0.02), -1]} margin={{ left: 72 }} xLabel="update n" yLabel="log₁₀ e(n)"
       series={[{ points: dynSamples(0, 25, n => Math.log10(1e-5) + 0.4 * n / Math.LN10), colour: c.correction }]}
       references={[{ axis: 'y', value: Math.log10(0.02), colour: c.guide }, { axis: 'x', value: crossing, colour: c.text }]}>
       {({ x, y }) => <DynText x={x(24.5)} y={y(Math.log10(0.02)) + 18} anchor="end" colour={c.guide}>tolerance 0.02</DynText>}

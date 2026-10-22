@@ -3,19 +3,30 @@
 .sampling-lesson .sm-scroll{max-width:100%;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;outline-offset:4px}
 .sampling-lesson .sm-table-scroll{max-height:34rem}
 .sampling-lesson .sm-scroll:focus-visible{outline:2px solid #e5ad43}
-.sampling-lesson .sm-scene{display:block;width:100%;min-width:21.25rem;max-width:32rem;height:auto;overflow:visible}
+.sampling-lesson .sm-scene-wrap{min-width:0;max-width:100%}
+.sampling-lesson .sm-scene{display:block;width:100%;min-width:0;max-width:32rem;height:auto;overflow:visible}
 .sampling-lesson .sm-label{fill:#ccc;font:15px ui-monospace,monospace}
 .sampling-lesson .sm-gold{color:#e5ad43;fill:#e5ad43;stroke:#e5ad43}
 .sampling-lesson .sm-cyan{color:#72bfcf;fill:#72bfcf;stroke:#72bfcf}
 .sampling-lesson .sm-rose{color:#dca0ad;fill:#dca0ad;stroke:#dca0ad}
 .sampling-lesson .sm-violet{color:#b6a6de;fill:#b6a6de;stroke:#b6a6de}
-.sampling-lesson .sm-label.sm-gold,.sampling-lesson .sm-label.sm-cyan,.sampling-lesson .sm-label.sm-rose,.sampling-lesson .sm-label.sm-violet{stroke:none}
+.sampling-lesson .sm-pale{color:#ded5bf;fill:#ded5bf;stroke:#ded5bf}
+.sampling-lesson .sm-label.sm-gold,.sampling-lesson .sm-label.sm-cyan,.sampling-lesson .sm-label.sm-rose,.sampling-lesson .sm-label.sm-violet,.sampling-lesson .sm-label.sm-pale{stroke:none}
 .sampling-lesson .sm-axis{fill:none;stroke:#777;stroke-width:1.3}
 .sampling-lesson .sm-grid{fill:none;stroke:#444;stroke-width:.7}
 .sampling-lesson .sm-line{fill:none;stroke-width:2}
 .sampling-lesson .sm-unit{fill:#222;stroke-width:2}
 .sampling-lesson .sm-selected{stroke:#eee;stroke-width:3}
 .sampling-lesson .sm-open{fill:none;stroke-dasharray:4 3}
+.sampling-lesson .sm-dashed{stroke-dasharray:5 3}
+.sampling-lesson .sm-unit.sm-filled{fill:#5c5648}
+.sampling-lesson .sm-cell{fill:#1c1c1c;stroke:#555;stroke-width:1}
+.sampling-lesson .sm-cell-on{fill:#ded5bf;fill-opacity:.35;stroke:#ded5bf;stroke-width:1}
+.sampling-lesson .sm-cell-pick{fill:none;stroke:#eee;stroke-width:3}
+.sampling-lesson .sm-bar{fill:#ded5bf;fill-opacity:.7;stroke:none}
+.sampling-lesson .sm-hatched{stroke:#555;stroke-width:1}
+.sampling-lesson .sm-hatch{stroke:#6f6a5f;stroke-width:2}
+.sampling-lesson .sm-ring{fill:none;stroke:#eee;stroke-width:2}
 .sampling-lesson .sm-table{border-collapse:collapse;min-width:max-content;width:100%;font-size:.9rem;line-height:1.6;text-align:right}
 .sampling-lesson .sm-table caption{text-align:left;margin-bottom:.7rem;color:#bbb}
 .sampling-lesson .sm-table th,.sampling-lesson .sm-table td{padding:.6rem .9rem;border-bottom:1px solid #383838;white-space:nowrap}
@@ -30,9 +41,24 @@
 .sampling-lesson .sm-reset:focus-visible{outline:2px solid #e5ad43;outline-offset:3px}
 .sampling-lesson .sm-values{display:flex;flex-wrap:wrap;gap:.7rem 1.3rem;color:#ccc;line-height:1.8;margin:.8rem 0}
 @media(max-width:760px){.sampling-lesson .sm-compare{grid-template-columns:minmax(0,1fr)}}
+.sampling-lesson .sm-compare:has(.sm-table th:nth-child(3)){grid-template-columns:minmax(0,1fr)}
 
 .sampling-lesson{container-type:inline-size;container-name:sampling}
 @container sampling (max-width:44rem){.sampling-lesson .sm-compare{grid-template-columns:minmax(0,1fr)}}
 .sampling-lesson .sm-table-block{min-width:0}
 .sampling-lesson .sm-table-title{margin:0 0 .7rem;color:#bbb;font-size:.94rem;line-height:1.7;overflow-wrap:anywhere}
 .sampling-lesson .sm-semantic-caption{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container sampling (max-width:40rem){
+.sampling-lesson .sm-table{min-width:0}
+.sampling-lesson .sm-table th,.sampling-lesson .sm-table td{white-space:normal;overflow-wrap:normal}
+.sampling-lesson .sm-table.sm-table-wide{min-width:0;display:block}
+.sampling-lesson .sm-table-scroll:has(.sm-table-wide){max-height:none;overflow:visible}
+.sampling-lesson .sm-table-wide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sampling-lesson .sm-table-wide tbody,.sampling-lesson .sm-table-wide tr{display:block}
+.sampling-lesson .sm-table-wide tr{border:1px solid #383838;border-radius:4px;margin:0 0 .7rem;padding:.25rem .8rem}
+.sampling-lesson .sm-table-wide td{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;white-space:normal;overflow-wrap:normal;text-align:right;padding:.35rem 0;border-bottom:1px solid #2a2a2a}
+.sampling-lesson .sm-table-wide td:first-child{text-align:right}
+.sampling-lesson .sm-table-wide td:last-child{border-bottom:0}
+.sampling-lesson .sm-table-wide td::before{content:attr(data-label);color:#aaa;text-align:left;flex:0 1 auto}
+}
+.sampling-lesson .sm-prop{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}

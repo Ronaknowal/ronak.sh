@@ -32,7 +32,7 @@ function RemoteCode({ source, filename, language = 'python', title }) {
     {code !== null ? <CodeBlock filename={file} language={language} title={title} downloadUrl={source}>{code}</CodeBlock>
       : <div className="lesson-code-source__pending"><p>{title || file}</p>
         {error ? <p role="alert">The program could not load. <button type="button" onClick={() => setAttempt(value => value + 1)}>Retry</button></p>
-          : <p role="status">{near ? 'Loading program…' : 'The program loads here as you reach this part of the lesson.'}</p>}
+          : <p role="status">Loading program…</p>}
         <a href={source} download={file}>Download {file}</a>
       </div>}
   </div>;

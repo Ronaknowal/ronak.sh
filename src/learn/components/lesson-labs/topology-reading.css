@@ -60,3 +60,14 @@
 .topology-reading a { overflow-wrap: anywhere; }
 .topology-reading .tr-matrix-caption { color: #bdb8ad; font-size: 0.9rem; margin: 0.75rem 0 0.25rem; }
 .topology-reading .tr-matrix th[scope='row'] { position: sticky; left: 0; background: #141414; z-index: 1; }
+
+/* Narrow reading columns (under 15rem, e.g. 768 px with 200% text) show the re-broken form of a
+   display equation, so formulas keep their size instead of scrolling. */
+.topology-reading .tr-equation { container-type: inline-size; }
+.topology-reading .tr-equation-narrow { display: none; }
+@container (max-width: 15rem) {
+  .topology-reading .tr-equation-wide { display: none; }
+  .topology-reading .tr-equation-narrow { display: block; }
+}
+/* Table cells hold long setting names; let them wrap rather than scroll on narrow columns. */
+.topology-reading .lesson-table-wrap :is(th, td) { overflow-wrap: anywhere; }

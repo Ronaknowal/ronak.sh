@@ -1,0 +1,15 @@
+{
+ "checked": 52,
+ "reach": {
+  "E14 rejects zero weights": true,
+  "E30 accepts exactly three scores": true,
+  "E38/E39 width at most 4 m": true,
+  "E27 symmetric rows mirror each other": true,
+  "E27 unequal rows fixed at (.9,.1),(.5,.5)": true,
+  "E15 model keeps weight 1 on A and 0 on C, D": true,
+  "practice 5 rows unreachable in E27": true,
+  "practice 4 unreachable": true
+ },
+ "rawNotationStrings": 0,
+ "failures": []
+}

@@ -13,8 +13,8 @@
 .reader-article .lesson-code-source__pending :is(a, button),
 .lesson-code-downloads li > :is(a, button) {
   display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
-  min-height: 40px; padding: 8px 12px; margin: 0; border: 1px solid #51432a; border-radius: 3px;
-  background: #15130f; color: #e2b55a; font: inherit; font-size: .8rem; line-height: 1.4; text-decoration: none; cursor: pointer;
+  min-height: 40px; max-width: 100%; padding: 8px 12px; margin: 0; border: 1px solid #51432a; border-radius: 3px;
+  background: #15130f; color: #e2b55a; font: inherit; font-size: .8rem; line-height: 1.4; text-align: center; overflow-wrap: anywhere; text-decoration: none; cursor: pointer;
 }
 .reader-article .lesson-code .lesson-code__actions :is(a,button):hover,
 .lesson-code-downloads li > :is(a,button):hover { border-color: #e2b55a; background: #211c12; }
@@ -43,7 +43,7 @@
 .reader-article .lesson-code :focus-visible,
 .reader-article .lesson-code-source :focus-visible,
 .lesson-code-downloads :focus-visible { outline: 2px solid #e2b55a; outline-offset: 3px; }
-@media(max-width: 600px) {
+@media(max-width: 37.5em) {
   .reader-article .lesson-code__toolbar { padding: 12px; }
   .reader-article .lesson-code__actions { width: 100%; }
   .reader-article .lesson-code pre { padding: 12px; }

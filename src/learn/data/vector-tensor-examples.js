@@ -63,7 +63,7 @@ total resources: [39, 30]
 large-only orders: [[15, 12]]`,
   },
   affine: {
-    title: 'Retained example: four observations through an affine layer',
+    title: 'Four observations through an affine layer',
     code: `import numpy as np
 
 X = np.array([[1., 2., 3.], [2., 1., 0.],
@@ -202,16 +202,21 @@ print("after equal offset:", float(difference @ (readings + same_offset)))
 print("rejected offset:", float(difference @ same_offset))
 A = np.array([[1., 1.], [0., 0.]])
 print("two inputs, same output:", (A @ [1., 0.]).tolist(), (A @ [0., 1.]).tolist())
-print("lost direction:", (A @ [1., -1.]).tolist())
-z = np.array([1j])
-print("ordinary product:", z @ z)
-print("conjugate product:", z.conj() @ z)`,
+print("lost direction:", (A @ [1., -1.]).tolist())`,
     expected: `difference: 4.0
 after equal offset: 4.0
 rejected offset: 0.0
 two inputs, same output: [1.0, 0.0] [1.0, 0.0]
-lost direction: [0.0, 0.0]
-ordinary product: (-1+0j)
+lost direction: [0.0, 0.0]`,
+  },
+  conjugate: {
+    title: 'Transpose alone versus conjugate transpose',
+    code: `import numpy as np
+
+z = np.array([1j])
+print("ordinary product:", z @ z)
+print("conjugate product:", z.conj() @ z)`,
+    expected: `ordinary product: (-1+0j)
 conjugate product: (1+0j)`,
   },
 };

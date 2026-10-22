@@ -6,7 +6,7 @@ import { S16, S17, S18, S19, S20, S21, S22, S23, S24, S25 } from '../../componen
 import { S26, S27, S28, S29, S30, S31, S32, S33, S34, S35, S36, S37 } from '../../components/lesson-labs/SecondOrderProbabilityDrawings.jsx';
 import { S38, S39, S40, S41, S42, S43, S44, S45, S46, S47 } from '../../components/lesson-labs/SecondOrderLayerDrawings.jsx';
 import { S48, S49, S50, S51, S52, S53, S54, S55, S56, S57, S58, S59, S60, S61 } from '../../components/lesson-labs/SecondOrderMatrixDrawings.jsx';
-import { S62, S63, S64, S65, S66, S67 } from '../../components/lesson-labs/SecondOrderComputationDrawings.jsx';
+import { S61A, S62, S63, S64, S65, S66, S67 } from '../../components/lesson-labs/SecondOrderComputationDrawings.jsx';
 export default {
  title: 'Second-Order Methods (L-BFGS, K-FAC, Shampoo, Natural Gradient)',
  readTime: '~110 min read + extended practice',
@@ -110,7 +110,7 @@ export default {
 
 <div className="neural-equation"><MathBlock>{"d=-H^{-1}g,\\qquad g^\\top d=-g^\\top H^{-1}g<0."}</MathBlock></div>
 
-<Prose>{"The inverse is positive definite, so the last quadratic form is positive before the minus sign. This establishes a descent direction: sufficiently short movement lowers a differentiable actual loss. If g = 0, the solve returns d = 0 and the strict inequality is replaced by equality. Our convention here is θ_new = θ + αd. Section 1's step to subtract was s = −d; the two conventions describe the same move."}</Prose>
+<Prose>{"The inverse is positive definite, so the last quadratic form is positive before the minus sign. This establishes a descent direction: sufficiently short movement lowers a differentiable actual loss. If g = 0, the solve returns d = 0 and the strict inequality is replaced by equality. Our convention here is θ"}<sub>{"new"}</sub>{" = θ + αd. Section 1's step to subtract was s = −d; the two conventions describe the same move."}</Prose>
 
 <Prose>{"Positive definiteness matters because a stationary point need not be a minimum. The nonlinear example makes the failure visible."}</Prose>
 
@@ -122,13 +122,13 @@ export default {
 
 <S11 />
 
-<Prose>{"The x gradient is −.192 and curvature −.88, so solving −.88d_x = .192 gives d_x = −12/55. The new x is −1/55. Starting from (.2,0), this increases loss from .2304 to approximately .249835. Starting from (.2,.5), raw Newton also removes the y error, reducing total loss from .3554 to that same .249835. Removing y's contribution happens to outweigh the harmful x move. Indefiniteness removes the positive-definite descent argument; it does not assert that every resulting total loss must increase."}</Prose>
+<Prose>{"The x gradient is −.192 and curvature −.88, so solving −.88d"}<sub>{"x"}</sub>{" = .192 gives d"}<sub>{"x"}</sub>{" = −12/55. The new x is −1/55. Starting from (.2,0), this increases loss from .2304 to approximately .249835. Starting from (.2,.5), raw Newton also removes the y error, reducing total loss from .3554 to that same .249835. Removing y's contribution happens to outweigh the harmful x move. Indefiniteness removes the positive-definite descent argument; it does not assert that every resulting total loss must increase."}</Prose>
 
 <Prose>{"We can repair the local model by shifting its curvature. The shift must make every eigenvalue positive."}</Prose>
 
 <S12 />
 
-<Prose>{""}<strong>{"Damping"}</strong>{" solves (H + λI)d = −g. At (.2,.5), λ = 1.2 changes eigenvalues −.88 and 1 to .32 and 2.2. The resulting direction is (.6, −.5/2.2), or approximately (.6,−.22727). It moves x toward the right-hand minimum. A shift of exactly .88 leaves zero curvature and a singular system. A merely positive shift can still leave negative curvature; the sufficient condition is λ > −λ_min(H), together with positive definiteness of all shifted directions."}</Prose>
+<Prose>{""}<strong>{"Damping"}</strong>{" solves (H + λI)d = −g. At (.2,.5), λ = 1.2 changes eigenvalues −.88 and 1 to .32 and 2.2. The resulting direction is (.6, −.5/2.2), or approximately (.6,−.22727). It moves x toward the right-hand minimum. A shift of exactly .88 leaves zero curvature and a singular system. A merely positive shift can still leave negative curvature. The condition λ > −λ"}<sub>{"min"}</sub>{"(H) makes every shifted eigenvalue positive, so H + λI is positive definite."}</Prose>
 
 <Prose>{"That repairs the direction, but a good local direction can still travel too far. Hold the direction fixed and compare proposed lengths against the actual loss."}</Prose>
 
@@ -176,7 +176,7 @@ export default {
 
 <S16 />
 
-<Prose>{"The parameter-space arrow is s = θ_new − θ. Its matching gradient-space arrow is y = g_new − g. These arrows connect corresponding evaluations but live in different spaces. For a fixed quadratic, y = Hs exactly. For a differentiable gradient along the whole segment,"}</Prose>
+<Prose>{"The parameter-space arrow is s = θ"}<sub>{"new"}</sub>{" − θ. Its matching gradient-space arrow is y = g"}<sub>{"new"}</sub>{" − g. These arrows connect corresponding evaluations but live in different spaces. For a fixed quadratic, y = Hs exactly. For a differentiable gradient along the whole segment,"}</Prose>
 
 <div className="neural-equation"><MathBlock>{"y=\\int_0^1 H(\\theta+ts)s\\,dt."}</MathBlock></div>
 
@@ -186,7 +186,7 @@ export default {
 
 <S17 />
 
-<Prose>{"For H = [[4,1],[1,2]], moving by s = (1,0) changes the gradient by y = (4,1). The inverse approximation must send this particular y back to s. This is the "}<strong>{"secant equation"}</strong>{", M_new y = s. It fixes the action on one direction; the view leaves the other directions unresolved. A "}<strong>{"quasi-Newton"}</strong>{" method combines the observation with a previous approximation rather than treating the pair as a full curvature measurement."}</Prose>
+<Prose>{"For H = [[4,1],[1,2]], moving by s = (1,0) changes the gradient by y = (4,1). The inverse approximation must send this particular y back to s. This is the "}<strong>{"secant equation"}</strong>{", M"}<sub>{"new"}</sub>{" y = s. It fixes the action on one direction; the view leaves the other directions unresolved. A "}<strong>{"quasi-Newton"}</strong>{" method combines the observation with a previous approximation rather than treating the pair as a full curvature measurement."}</Prose>
 
 <Prose>{"The BFGS update, named for Broyden, Fletcher, Goldfarb and Shanno, uses two complementary terms. Watch their action on the measured y."}</Prose>
 
@@ -310,7 +310,7 @@ export default {
 
 <div className="neural-equation"><MathBlock>{"D_{\\rm KL}(p\\|p+\\Delta)\n=p\\log\\frac p{p+\\Delta}+(1-p)\\log\\frac{1-p}{1-p-\\Delta}."}</MathBlock></div>
 
-<Prose>{"At Δ = 0 it is zero. Differentiating with respect to Δ gives −p/(p + Δ) + (1 − p)/(1 − p − Δ), which is zero at the origin. Its second derivative there is 1/p + 1/(1 − p) = F_p. Thus the local quadratic is ½F_pΔ². The exact curve and quadratic touch in height, slope and curvature at zero; farther away they separate. The allowable interval keeps p + Δ between zero and one. As a boundary assigns zero probability to a possible old outcome, the divergence becomes unbounded. KL is directional rather than symmetric."}</Prose>
+<Prose>{"At Δ = 0 it is zero. Differentiating with respect to Δ gives −p/(p + Δ) + (1 − p)/(1 − p − Δ), which is zero at the origin. Its second derivative there is 1/p + 1/(1 − p) = F"}<sub>{"p"}</sub>{". Thus the local quadratic is ½F"}<sub>{"p"}</sub>{"Δ². The exact curve and quadratic touch in height, slope and curvature at zero; farther away they separate. The allowable interval keeps p + Δ between zero and one. As a boundary assigns zero probability to a possible old outcome, the divergence becomes unbounded. KL is directional rather than symmetric."}</Prose>
 
 <Prose>{"For several parameters, the score is a vector and Fisher is its expected outer product. A local distribution-change budget has the form ½dᵀFd ≤ δ. To see how that budget changes a preferred direction, use a separate two-dimensional geometric example: F = diag(4,1), gradient g = (1,1), and δ = .5."}</Prose>
 
@@ -324,11 +324,11 @@ export default {
 
 <H3>{"Coordinate invariance is local"}</H3>
 
-<Prose>{"Return to the scalar Bernoulli model. Its negative natural direction is −F_p⁻¹f′(p) = q − p. The same distribution can be described by a different coordinate, its logit θ = log[p/(1 − p)]. The inverse map is p = sigmoid(θ) = 1/(1 + exp(−θ))."}</Prose>
+<Prose>{"Return to the scalar Bernoulli model. Its negative natural direction is −F"}<sub>{"p"}</sub>{"⁻¹f′(p) = q − p. The same distribution can be described by a different coordinate, its logit θ = log[p/(1 − p)]. The inverse map is p = sigmoid(θ) = 1/(1 + exp(−θ))."}</Prose>
 
 <S30 />
 
-<Prose>{"At p = .2, θ = log(.25), and the tangent slope dp/dθ = p(1 − p) = .16. The probability axis has finite endpoints; the logit approaches infinity in magnitude at them. The two coordinate arrows therefore have different units and lengths. The chain rule transforms the loss gradient to g_θ = p − q and Fisher to F_θ = p(1 − p)."}</Prose>
+<Prose>{"At p = .2, θ = log(.25), and the tangent slope dp/dθ = p(1 − p) = .16. The probability axis has finite endpoints; the logit approaches infinity in magnitude at them. The two coordinate arrows therefore have different units and lengths. The chain rule transforms the loss gradient to g"}<sub>{"θ"}</sub>{" = p − q and Fisher to F"}<sub>{"θ"}</sub>{" = p(1 − p)."}</Prose>
 
 <Prose>{"The logit natural direction is (q − p)/(p(1 − p)). Multiplying it by dp/dθ maps it back to q − p. The local distribution change agrees in either coordinate. A finite addition tests a different question."}</Prose>
 
@@ -364,13 +364,13 @@ export default {
 
 <S34 />
 
-<Prose>{"The training means are (6.3, 2.87375) cm and population standard deviations approximately (.66951475, .33531468) cm. Subtract those means and divide by those scales for every plant, including held rows. Append a 1 for the intercept. Thus x_i = ((length_i − mean_length)/scale_length, (width_i − mean_width)/scale_width, 1). Held rows pass through the training transformation but do not help estimate it. This prevents their measurements from defining the fitting coordinates."}</Prose>
+<Prose>{"The training means are (6.3, 2.87375) cm and population standard deviations approximately (.66951475, .33531468) cm. Subtract those means and divide by those scales for every plant, including held rows. Append a 1 for the intercept. Thus x"}<sub>{"i"}</sub>{" = ((length"}<sub>{"i"}</sub>{" − mean"}<sub>{"length"}</sub>{")/scale"}<sub>{"length"}</sub>{", (width"}<sub>{"i"}</sub>{" − mean"}<sub>{"width"}</sub>{")/scale"}<sub>{"width"}</sub>{", 1). Held rows pass through the training transformation but do not help estimate it. This prevents their measurements from defining the fitting coordinates."}</Prose>
 
-<Prose>{"The parameter vector θ has three coefficients. Their dot product with x_i is the logit z_i; sigmoid maps it to p_i. Follow one row through its loss, gradient and curvature contributions."}</Prose>
+<Prose>{"The parameter vector θ has three coefficients. Their dot product with x"}<sub>{"i"}</sub>{" is the logit z"}<sub>{"i"}</sub>{"; sigmoid maps it to p"}<sub>{"i"}</sub>{". Follow one row through its loss, gradient and curvature contributions."}</Prose>
 
 <S35 />
 
-<Prose>{"The negative log probability can be written as log(1 + exp(z_i)) − y_i z_i. "}<code>{"logaddexp(0, z_i)"}</code>{" evaluates the first term stably without separately forming a potentially huge exponential. Its derivative with respect to z_i is p_i − y_i. Because z_i = x_iᵀθ is affine, its derivative is x_i and its second derivative is zero. The row therefore contributes (p_i − y_i)x_i to the gradient and p_i(1 − p_i)x_i x_iᵀ to the Hessian."}</Prose>
+<Prose>{"The negative log probability can be written as log(1 + exp(z"}<sub>{"i"}</sub>{")) − y"}<sub>{"i"}</sub>{" z"}<sub>{"i"}</sub>{". "}<code>{"logaddexp(0, z_i)"}</code>{" evaluates the first term stably without separately forming a potentially huge exponential. Its derivative with respect to z"}<sub>{"i"}</sub>{" is p"}<sub>{"i"}</sub>{" − y"}<sub>{"i"}</sub>{". Because z"}<sub>{"i"}</sub>{" = x"}<sub>{"i"}</sub>{"ᵀθ is affine, its derivative is x"}<sub>{"i"}</sub>{" and its second derivative is zero. The row therefore contributes (p"}<sub>{"i"}</sub>{" − y"}<sub>{"i"}</sub>{")x"}<sub>{"i"}</sub>{" to the gradient and p"}<sub>{"i"}</sub>{"(1 − p"}<sub>{"i"}</sub>{")x"}<sub>{"i"}</sub>{" x"}<sub>{"i"}</sub>{"ᵀ to the Hessian."}</Prose>
 
 <Prose>{"We average the 80 likelihood contributions and add ridge .1 to all three coefficients, including the intercept:"}</Prose>
 
@@ -378,7 +378,7 @@ export default {
 
 <div className="neural-equation"><MathBlock>{"g=\\frac1{80}\\sum_i(p_i-y_i)x_i+.1\\theta,\\qquad\nH=\\frac1{80}\\sum_i p_i(1-p_i)x_ix_i^\\top+.1I."}</MathBlock></div>
 
-<Prose>{"The likelihood Hessian equals the model Fisher for this affine-logit Bernoulli likelihood: averaging (y − p)² over the model's two outcomes gives p(1 − p). The ridge contributes an additional .1I to the objective Hessian. This is a specific identity resulting from the affine logit, not a statement that every Hessian or observed-score outer product is Fisher. Section 4's probability-coordinate loss had different derivatives; the coordinate choice matters."}</Prose>
+<Prose>{"The likelihood Hessian equals the model Fisher for this affine-logit Bernoulli likelihood: averaging (y − p)² over the model's two outcomes gives p(1 − p). The ridge contributes an additional .1I to the objective Hessian. This is a specific identity resulting from the affine logit, not a statement that every Hessian or observed-score outer product is Fisher. The scalar Bernoulli loss above, written in probability coordinates, had different derivatives; the coordinate choice matters."}</Prose>
 
 <Prose>{"The new programme uses the explicit formulas above, solves a Newton direction and checks Armijo decrease. Its library route uses the same mean-plus-ridge objective inside a real PyTorch L-BFGS closure. Compare the recorded outcomes without inventing intermediate library steps."}</Prose>
 
@@ -410,15 +410,15 @@ export default {
 
 <S38 />
 
-<Prose>{"The input a has two entries, and W has two rows and two columns. Each output z_j sums the incoming products w_jk a_k. The leading input a₁ = 1 makes the first column act as two biases. For a = (1,−1) and W = [[.8,−.5],[−.4,.6]], the logits are (1.3,−1). Applying sigmoid to each logit gives two Bernoulli probabilities; the outputs are independent conditional on this input. The second possible input is (1,2), equally likely, giving different logits and probabilities. We have drawn the complete layer rather than assuming an unintroduced neural network."}</Prose>
+<Prose>{"The input a has two entries, and W has two rows and two columns. Each output z"}<sub>{"j"}</sub>{" sums the incoming products w"}<sub>{"jk"}</sub>{" a"}<sub>{"k"}</sub>{". The leading input a₁ = 1 makes the first column act as two biases. For a = (1,−1) and W = [[.8,−.5],[−.4,.6]], the logits are (1.3,−1). Applying sigmoid to each logit gives two Bernoulli probabilities; the outputs are independent conditional on this input. The second possible input is (1,2), equally likely, giving different logits and probabilities. We have drawn the complete layer rather than assuming an unintroduced neural network."}</Prose>
 
-<Prose>{"Cyan circle a₁ and amber square a₂ identify the two input coordinates. Lavender diamond z₁ and rose triangle z₂ identify the output coordinates. These labels and shapes continue into matrix rows, columns and flattened weight names. Matrix-cell fill, where present, encodes signed magnitude separately from these identities."}</Prose>
+<Prose>{"Cyan circle a₁ and amber square a₂ identify the two input coordinates. Lavender diamond z₁ and rose triangle z₂ identify the output coordinates. These labels and shapes continue into matrix rows, columns and flattened weight names. Matrix cells here, as everywhere in this lesson, are shaded by size alone, with a dashed inner border on negative entries, so these hues keep naming identities."}</Prose>
 
-<Prose>{"For an outcome y drawn from the current model, the log-probability derivative at each logit is u_j = y_j − p_j. Follow one such outcome into all four weight derivatives."}</Prose>
+<Prose>{"For an outcome y drawn from the current model, the log-probability derivative at each logit is u"}<sub>{"j"}</sub>{" = y"}<sub>{"j"}</sub>{" − p"}<sub>{"j"}</sub>{". Follow one such outcome into all four weight derivatives."}</Prose>
 
 <S39 />
 
-<Prose>{"Weight w_jk affects logit j by a_k, so its score is u_j a_k. The score matrix is uaᵀ: one output score multiplies each input coordinate. When differentiating negative log probability for fixed observed labels, the sign becomes p_j − y_j. The Fisher construction below uses model-generated outcomes and the score y − p; the supervised gradient later uses observed labels and p − y."}</Prose>
+<Prose>{"Weight w"}<sub>{"jk"}</sub>{" affects logit j by a"}<sub>{"k"}</sub>{", so its score is u"}<sub>{"j"}</sub>{" a"}<sub>{"k"}</sub>{". The score matrix is uaᵀ: one output score multiplies each input coordinate. When differentiating negative log probability for fixed observed labels, the sign becomes p"}<sub>{"j"}</sub>{" − y"}<sub>{"j"}</sub>{". The Fisher construction below uses model-generated outcomes and the score y − p; the supervised gradient later uses observed labels and p − y."}</Prose>
 
 <Prose>{"To construct an outer product over weights, we need a consistent vector order. We stack columns, not rows."}</Prose>
 
@@ -432,11 +432,11 @@ export default {
 
 <Prose>{"There are four binary output vectors: (0,0), (0,1), (1,0), (1,1). Conditional independence gives each branch the product of its two Bernoulli masses. Their expected u is zero. The score covariance is S(a) = diag(p₁(1 − p₁), p₂(1 − p₂)); the off-diagonal expectation is zero because the independent centered scores multiply. Average these conditional weight-score outer products over the two equally likely inputs to obtain true Fisher for this declared layer."}</Prose>
 
-<Prose>{"Each input's outer product aaᵀ multiplies its corresponding S(a). The Kronecker form makes the block anatomy visible."}</Prose>
+<Prose>{"Each input's outer product aaᵀ multiplies its corresponding S(a). Draw that product for the first input, a = (1,−1), to see where each of the sixteen numbers comes from."}</Prose>
 
 <S42 />
 
-<Prose>{"Every entry of aaᵀ expands into a complete 2 × 2 scaled copy of S(a). For example, the block linking weights connected to inputs a₁ and a₂ is a₁a₂S(a). Trace a row/output identity and a column/output identity inside that block to locate one of the sixteen entries. This yields the exact expectation"}</Prose>
+<Prose>{"Start at the top-left grid. Each of its four cells is a product of two input coordinates; the outlined cell is a₂a₁ = −1. Follow the dashed leader: that one number becomes a whole 2 × 2 block, a₂a₁S(a) = −S(a), framed in the middle grid. The outer labels a₁ and a₂ choose the block; the inner labels z₁ and z₂ choose the entry inside it. Inside the framed block, the outlined lower-right entry is a₂a₁S₂₂ = −1 × .196612 ≈ −.197. The second leader drops it into the flat 4 × 4 matrix at row (z₂,a₂), column (z₂,a₁). Gluing the four blocks together without gaps gives exactly that flat matrix in the paired weight order. This block anatomy is the Kronecker product (aaᵀ) ⊗ S(a). Averaging it over the two inputs yields the exact expectation"}</Prose>
 
 <div className="neural-equation"><MathBlock>{"F=\\mathbb E_a[(aa^\\top)\\otimes S(a)]."}</MathBlock></div>
 
@@ -446,7 +446,7 @@ export default {
 
 <Prose>{"The exact expectation keeps each input matrix paired with its own output-score covariance. The product of means includes cross-pair products as well. If the covariances differ with input, those artificial cross-pair combinations need not have the same average. In this fixture A = [[1,.5],[.5,2.5]]. At W = 0, both outputs have p = .5 for either input, so S(a) = .25I is constant and the factorization is exact. At the displayed nonzero W, the probabilities depend on input and the approximation has a measurable error."}</Prose>
 
-<Prose>{"The investigation compares the exact, factored and difference matrices with shared scales when their entries are compared. Selecting an entry only outlines its correspondence; it never changes its identity or value. Layer strength scales W. The damping λ acts on the direction calculations, while the displayed undamped Fisher matrices retain their meanings."}</Prose>
+<Prose>{"The investigation compares the exact, factored and difference matrices on one shared scale. Layer strength scales W. The outline follows the entry where exact and factored differ most; it never changes an entry's identity or value. The damping λ adds the same λI to both matrices before computing directions, while the displayed undamped Fisher matrices keep their meanings."}</Prose>
 
 <S44 />
 
@@ -458,7 +458,7 @@ export default {
 
 <Prose>{"First solve S T = G for T. Then solve A Dᵀ = Tᵀ and transpose the result. This computes D = S⁻¹GA⁻¹ without forming those inverses. Column stacking connects it to (A ⊗ S)vec(D) = vec(G), because vec(S D A) = (Aᵀ ⊗ S)vec(D) and A is symmetric. A layer with m outputs and n inputs stores m × m and n × n factors instead of one mn × mn block."}</Prose>
 
-<Prose>{"The programme constructs scores by explicitly enumerating every binary output for each input, verifies the exact Fisher, constructs the approximation and applies the declared damped solves. NumPy supplies the small dense linear algebra; the expectation and factorization are explicit."}</Prose>
+<Prose>{"The programme constructs scores by explicitly enumerating every binary output for each input, verifies the exact Fisher, constructs the approximation and applies the declared damped solves. NumPy supplies the small dense linear algebra; the expectation and factorization are explicit. Its fifth printed line checks a different damping policy, factor damping, which the next subsection draws and expands."}</Prose>
 
 <Prose>{""}<strong>{"Enumerate a small layer's true Fisher and inspect its factorization."}</strong>{" Save as "}<code>{"fisherFactors.py"}</code>{"."}</Prose>
 
@@ -480,7 +480,7 @@ export default {
 
 <div className="neural-equation"><MathBlock>{"(A+\\sqrt\\lambda I)\\otimes(S+\\sqrt\\lambda I)\n=A\\otimes S+\\sqrt\\lambda(A\\otimes I+I\\otimes S)+\\lambda I."}</MathBlock></div>
 
-<Prose>{"The two cross terms occupy the corresponding Kronecker blocks. They are generally more than a diagonal shift. The lab labels this third direction as factor-damped so its convenience is not confused with the full λI policy."}</Prose>
+<Prose>{"The two cross terms occupy the corresponding Kronecker blocks. They are generally more than a diagonal shift. The table under the drawing places the factor-damped direction beside the two λI directions from the investigation above, so its convenience is not confused with the full λI policy."}</Prose>
 
 <Prose>{"A larger model introduces another approximation before or alongside factorization: restricting interactions among parameter blocks."}</Prose>
 
@@ -508,9 +508,9 @@ export default {
 
 <S50 />
 
-<Prose>{"For a symmetric positive definite L = Q diag(λ_i)Qᵀ, first rotate a vector into Q's eigenbasis. Multiply each coordinate by λ_i⁻¹ᐟ⁴, then rotate back. Thus L⁻¹ᐟ⁴ = Q diag(λ_i⁻¹ᐟ⁴)Qᵀ. Taking the fourth root of every matrix entry would ignore how its coordinates mix. The εI initialization keeps eigenvalues positive in exact arithmetic; a numerical implementation must still use appropriate precision and a symmetric eigensolver."}</Prose>
+<Prose>{"For a symmetric positive definite L = Q diag(λ"}<sub>{"i"}</sub>{")Qᵀ, first rotate a vector into Q's eigenbasis. Multiply each coordinate by λ"}<sub>{"i"}</sub>{"⁻¹ᐟ⁴, then rotate back. Thus L⁻¹ᐟ⁴ = Q diag(λ"}<sub>{"i"}</sub>{"⁻¹ᐟ⁴)Qᵀ. Taking the fourth root of every matrix entry would ignore how its coordinates mix. The εI initialization keeps eigenvalues positive in exact arithmetic; a numerical implementation must still use appropriate precision and a symmetric eigensolver."}</Prose>
 
-<Prose>{"The matrix direction is D_t = L_t⁻¹ᐟ⁴G_tR_t⁻¹ᐟ⁴, followed by W_{t+1} = W_t − ηD_t. Why use a quarter power on each side?"}</Prose>
+<Prose>{"The matrix direction is D"}<sub>{"t"}</sub>{" = L"}<sub>{"t"}</sub>{"⁻¹ᐟ⁴G"}<sub>{"t"}</sub>{"⁠R"}<sub>{"t"}</sub>{"⁻¹ᐟ⁴, followed by W"}<sub>{"t+1"}</sub>{" = W"}<sub>{"t"}</sub>{" − ηD"}<sub>{"t"}</sub>{". Why use a quarter power on each side?"}</Prose>
 
 <S51 />
 
@@ -520,7 +520,7 @@ export default {
 
 <S52 />
 
-<Prose>{"The first G₂₁ is zero, but D₂₁ is approximately −.533234. In D_ij = Σ_k Σ_l (L⁻¹ᐟ⁴)_ik G_kl (R⁻¹ᐟ⁴)_lj, other G entries can contribute to the same output. The signed contribution paths explain where the nonzero result comes from; it is not elementwise division or a rounding accident."}</Prose>
+<Prose>{"The first G₂₁ is zero, but D₂₁ is approximately −.533234. In D"}<sub>{"ij"}</sub>{" = Σ"}<sub>{"k"}</sub>{" Σ"}<sub>{"l"}</sub>{" (L⁻¹ᐟ⁴)"}<sub>{"ik"}</sub>{" G"}<sub>{"kl"}</sub>{" (R⁻¹ᐟ⁴)"}<sub>{"lj"}</sub>{", other G entries can contribute to the same output. The signed contribution paths explain where the nonzero result comes from; it is not elementwise division or a rounding accident."}</Prose>
 
 <Prose>{"The investigation changes how many of the three supplied gradients have entered the history, the positive initialization ε, and a common orthogonal rotation of the row basis."}</Prose>
 
@@ -610,7 +610,11 @@ export default {
 
 <H2>{"7. Spend computation on useful information"}</H2>
 
-<Prose>{"Each method transforms a gradient, but the additional information has a different meaning. Newton uses the current objective Hessian. L-BFGS uses recent changes in parameters and gradients. Natural gradient uses a model-score expectation; K-FAC approximates structured blocks of it. Original Shampoo uses accumulated gradient contractions. The matrix-geometry branch shapes singular magnitudes and retains momentum under a declared state rule. These meanings determine which errors and costs we should inspect."}</Prose>
+<Prose>{"Each method transforms a gradient, but the additional information has a different meaning. Place the methods side by side: the same gradient g enters every lane, each lane applies what it has stored, and each returns a direction d."}</Prose>
+
+<S61A />
+
+<Prose>{"Read the lanes from top to bottom. Newton uses the current objective Hessian, a full grid of d² numbers. L-BFGS keeps only a few recent pairs of parameter and gradient changes and applies them through the two-loop recursion. Natural gradient uses a model-score expectation, again d × d when formed; K-FAC approximates one layer's block of it by two small factors. Original Shampoo accumulates gradient contractions on each side of the gradient matrix. The matrix-geometry branch shapes singular magnitudes and keeps momentum under a declared state rule, with no curvature matrix at all. These meanings determine which errors and costs we should inspect; the storage written under each lane is the first of those costs."}</Prose>
 
 <Prose>{"Start by counting what a dense matrix and a short history actually retain."}</Prose>
 
@@ -658,11 +662,11 @@ export default {
 
 <Prose>{"First verify the objective and derivative: compare directional derivatives with finite differences over sensible step sizes, check mean versus sum reduction, and inspect finite values. Then check the linear algebra: symmetry, curvature signs, solve/root residuals and conditioning. Finally inspect state: whether pairs came from the same objective, which distribution supplied Fisher expectations, and how old the factors are. An optimizer cannot repair data leakage or an incorrect gradient."}</Prose>
 
-<Prose>{"The changed-fit exercise supplies one actual comparison. Read its residual and evaluation count as different measurements."}</Prose>
+<Prose>{"A comparison of optimizers needs a unit of work. What does one optimizer call cost, compared with one gradient update?"}</Prose>
 
 <S67 />
 
-<Prose>{"On that fixed generated decay problem, L-BFGS uses 15 objective/gradient evaluations including the final check and satisfies the declared gradient tolerance. Fixed-rate gradient descent reaches its 1,000-evaluation budget first; both final residuals are on the perturbation scale. One closure call and one gradient update are not equal units of work. The drawing therefore keeps residuals, counts and convergence flags separately labelled and adds no elapsed-time column."}</Prose>
+<Prose>{"Each dot is one evaluation of the objective and its gradient. In the upper lane, one call to the PyTorch L-BFGS optimizer contains several iterations, and the line search inside an iteration may evaluate several trial points before it accepts one. In the lower lane, each gradient-descent update evaluates once. The hollow final dot is an independent check that both lanes should count. A fair comparison therefore counts dots with a counter inside the closure, not optimizer calls and not updates, and reports that count beside the reevaluated residual and whether the stopping criterion was met. Neither count is elapsed time. Task 7 in section 8 asks you to make exactly this comparison on new data."}</Prose>
 
 <Prose>{"For a broader comparison, hold initialization, observations, reductions and stopping criteria fixed, state the tuning budget, and report objective/gradient evaluations alongside optimizer calls. Timing additionally requires disclosed hardware and repeated measurements; stochastic work needs multiple seeds and variation. The decision is whether the additional information helps on the declared workload."}</Prose>
 
@@ -686,17 +690,17 @@ export default {
 
 </details>
 
-<Prose>{""}<strong>{"2. An indefinite stationary-model direction."}</strong>{" Start at (.2,0) on the double-well objective. Find raw Newton's x direction, directional slope and full-step loss. Give a sufficient damping condition for positive definiteness."}</Prose>
+<Prose>{""}<strong>{"2. An indefinite stationary-model direction."}</strong>{" A wider double well has loss f(x,y) = ¼x⁴ − x² + y², with minima at (±√2, 0). Start at (.5,0). Find raw Newton's x direction, its directional slope and the full-step loss. Give a sufficient damping condition for positive definiteness."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"The x gradient is −.192 and curvature −.88. Local descent requires negative gᵀd."}</Prose>
+<Prose>{"Differentiate twice: the x gradient is x³ − 2x and the x curvature is 3x² − 2; the y curvature is 2. Local descent requires negative gᵀd."}</Prose>
 
 </details>
 
 <details><summary>Worked solution and check</summary>
 
-<Prose>{"The direction is −12/55≈−.218182, so gᵀd≈.041891>0. New x=−1/55 and loss≈.249835, above .2304 initially. Damping λ>.88 makes both shifted eigenvalues positive; equality leaves singular x curvature. The resulting descent direction still needs an actual nonlinear step check."}</Prose>
+<Prose>{"At x = .5 the x gradient is −.875 and the x curvature is −1.25, so raw Newton solves −1.25d = .875 and gives d = −.7. Then gᵀd = (−.875)(−.7) = .6125 > 0: the direction climbs. The full step reaches x = −.2, where the loss is −.0396, above the starting −.234375. Damping λ > 1.25 makes both shifted eigenvalues, −1.25 + λ and 2 + λ, positive; λ = 1.25 leaves singular x curvature. The resulting descent direction still needs an actual nonlinear step check."}</Prose>
 
 </details>
 
@@ -704,13 +708,13 @@ export default {
 
 <details><summary>Hint</summary>
 
-<Prose>{"Use ρ=.5, V=I−ρsyᵀ and M_new=VVᵀ+ρssᵀ."}</Prose>
+<Prose>{"Use ρ=.5, V=I−ρsyᵀ and M"}<sub>{"new"}</sub>{"=VVᵀ+ρssᵀ."}</Prose>
 
 </details>
 
 <details><summary>Worked solution and check</summary>
 
-<Prose>{"V=[[0,−.5],[0,1]], so M_new=[[.75,−.5],[−.5,1]]. Multiplication by y gives s. Its determinant .5 and leading entry .75 prove positive definiteness. Mg=(−.25,1.5), so d=(.25,−1.5) and gᵀd=−2.75. Reversing y gives sᵀy=−2; the proof's second term is no longer nonnegative. Finite entries do not establish a safe pair."}</Prose>
+<Prose>{"V=[[0,−.5],[0,1]], so M"}<sub>{"new"}</sub>{"=[[.75,−.5],[−.5,1]]. Multiplication by y gives s. Its determinant .5 and leading entry .75 prove positive definiteness. Mg=(−.25,1.5), so d=(.25,−1.5) and gᵀd=−2.75. Reversing y gives sᵀy=−2; the proof's second term is no longer nonnegative. Finite entries do not establish a safe pair."}</Prose>
 
 </details>
 
@@ -718,7 +722,7 @@ export default {
 
 <details><summary>Hint</summary>
 
-<Prose>{"F_p=4, F_θ=.25 and θ=0. The observed fraction determines the objective gradient."}</Prose>
+<Prose>{"F"}<sub>{"p"}</sub>{"=4, F"}<sub>{"θ"}</sub>{"=.25 and θ=0. The observed fraction determines the objective gradient."}</Prose>
 
 </details>
 
@@ -780,33 +784,33 @@ export default {
 
 </details>
 
-<Prose>{""}<strong>{"8. A finite matrix iteration on a deficient input."}</strong>{" Let M=diag(2,0). Normalize by its Frobenius norm and apply one quintic iteration from section 6. What is its rank? Compare its action with the positive-support polar and with a full orthogonal completion. Modify the supplied "}<code>{"polynomial_trace"}</code>{" input to a 3×2 matrix with only entry (0,0)=2; which property should the output check?"}</Prose>
+<Prose>{""}<strong>{"8. A finite matrix iteration on a three-dimensional deficient input."}</strong>{" Let M = diag(4,0,3), a 3×3 matrix. Normalize by its Frobenius norm and apply one quintic iteration from section 6. What is the result's rank, and which magnitude is now larger? Compare its action with the positive-support polar and with a full orthogonal completion. Then modify the supplied "}<code>{"polynomial_trace"}</code>{" input to a 2×3 matrix whose only nonzero entries are (0,0)=4 and (1,2)=3; which property should the output check?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"The nonzero normalized magnitude is 1. Every term of the polynomial has a factor of its input magnitude. A missing singular direction stays zero."}</Prose>
+<Prose>{"The Frobenius norm is 5. A diagonal matrix keeps its coordinate directions, so apply φ(s) = 3.4445s − 4.775s³ + 2.0315s⁵ to each diagonal magnitude separately."}</Prose>
 
 </details>
 
 <details><summary>Worked solution and check</summary>
 
-<Prose>{"Normalization gives diag(1,0). The first nonzero result is 3.4445−4.775+2.0315=.701, so the matrix becomes diag(.701,0) and remains rank one. Every finite odd-polynomial iterate maps the missing direction to zero. The positive-support polar is diag(1,0); full orthogonal completions diag(1,1) and diag(1,−1) differ in their arbitrary action on the missing direction. A library SVD may select one completion, so compare action on the supported direction and zero action of the polynomial, not a uniquely imagined complement."}</Prose>
+<Prose>{"Normalization gives diag(.8,0,.6). One iteration gives φ(.8) ≈ .976482 and φ(.6) ≈ 1.193269, so the matrix becomes about diag(.976482, 0, 1.193269). It keeps rank two, and the magnitudes have crossed: the third coordinate, smaller before, is now larger. φ(0) = 0 because every term of the odd polynomial contains its input magnitude, so the middle direction stays exactly zero at every finite iteration. The positive-support polar is diag(1,0,1); the full orthogonal completions diag(1,1,1) and diag(1,−1,1) differ only in their arbitrary action on the missing direction. A library SVD may select one completion, so compare action on the supported directions and zero action of the polynomial, not a uniquely imagined complement."}</Prose>
 
-<Prose>{"Reuse "}<code>{"polynomial_trace"}</code>{" from "}<code>{"matrix_geometry_muon.py"}</code>{": set "}<code>{"changed = np.zeros((3, 2)); changed[0, 0] = 2"}</code>{" and calculate "}<code>{"frames = polynomial_trace(changed, steps=1)"}</code>{". The first output column is (.701,0,0) and the second is zero. Check "}<code>{"frames[-1][:, 1] == 0"}</code>{" and rank one within an explicit numerical tolerance. These values follow directly from the same scalar polynomial; this exercise's modification is a derived case, not a newly recorded execution."}</Prose>
+<Prose>{"Reuse "}<code>{"polynomial_trace"}</code>{" from "}<code>{"matrix_geometry_muon.py"}</code>{": set "}<code>{"changed = np.zeros((2, 3)); changed[0, 0] = 4; changed[1, 2] = 3"}</code>{" and calculate "}<code>{"frames = polynomial_trace(changed, steps=1)"}</code>{". The result has .976482 at (0,0), 1.193269 at (1,2) and zeros elsewhere; its middle column is zero. Check "}<code>{"frames[-1][:, 1] == 0"}</code>{" and rank two within an explicit numerical tolerance. These values follow directly from the same scalar polynomial; this exercise's modification is a derived case, not a newly recorded execution."}</Prose>
 
 </details>
 
-<Prose>{""}<strong>{"9. A gradient matrix is not a Hessian."}</strong>{" Use f(w)=½wᵀHw with H=diag(2,4,4,2), W=[[1,.25],[.25,1]], and column-major w=vec(W). Derive G, the Newton displacement, a unit-rate polar displacement, and a unit-rate entrywise-sign displacement. Compare resulting losses. Why is G⁻¹ not an inverse Hessian here?"}</Prose>
+<Prose>{""}<strong>{"9. A gradient matrix is not a Hessian."}</strong>{" A lopsided weight matrix W = [[1,.5],[0,1]] sits in the loss f(w) = ½wᵀHw with H = diag(1,3,3,1) and column-major w = vec(W). Derive G, the Newton displacement, a unit-rate polar displacement and a unit-rate entrywise-sign displacement. Compare the resulting losses. Why is G⁻¹ not an inverse Hessian here?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"The loss has four parameters. Multiply H by the four-vector before reshaping the gradient. Evaluate each proposal in the original four-parameter objective."}</Prose>
+<Prose>{"The loss has four parameters. Multiply H by the four-vector before reshaping the gradient. G is not symmetric, so find its polar factor from an SVD. Evaluate each proposal in the original four-parameter objective."}</Prose>
 
 </details>
 
 <details><summary>Worked solution and check</summary>
 
-<Prose>{"The gradient vector is (2,1,1,2), so G=[[2,1],[1,2]]. Newton gives dW=−W. The positive-definite gradient matrix has polar I, giving proposal −I; its entrywise sign is all ones, giving proposal −ones. The original loss is ½(2+4/16+4/16+2)=2.25. Newton leaves W=0 and loss 0. The polar proposal leaves off-diagonal entries .25, producing loss .25. The sign proposal leaves off-diagonal entries −.75, producing loss 2.25. These are exact outcomes for this quadratic and these unit rates. G⁻¹ acts on two-dimensional vectors; the loss Hessian inverse acts on four parameter directions, so the former cannot replace the latter."}</Prose>
+<Prose>{"Here w = (1,0,.5,1), so the gradient vector is Hw = (1,0,1.5,1) and G = [[1,1.5],[0,1]]. Newton gives dW = −W. G has singular values 2 and .5, and its polar factor is the rotation [[.8,.6],[−.6,.8]], giving proposal minus that rotation. Its entrywise sign is [[1,1],[0,1]] (the sign of 0 is 0), giving proposal −[[1,1],[0,1]]. The original loss is ½(1 + 3 × .25 + 1) = 1.375. Newton leaves W = 0 and loss 0. The polar proposal leaves [[.2,−.1],[.6,.2]], with loss ½(.04 + 3 × .36 + 3 × .01 + .04) = .595. The sign proposal leaves [[0,−.5],[0,0]], with loss ½ × 3 × .25 = .375. Here the crude sign step happens to beat the polar step; neither shaping rule knows this loss's curvature. These are exact outcomes for this quadratic and these unit rates. G⁻¹ acts on two-dimensional vectors; the loss Hessian inverse acts on four parameter directions, so the former cannot replace the latter."}</Prose>
 
 </details>
 

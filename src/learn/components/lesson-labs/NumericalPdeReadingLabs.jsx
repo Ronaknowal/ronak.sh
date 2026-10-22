@@ -1,13 +1,17 @@
 import { useId, useMemo, useState } from 'react';
 import { advectionEvolution, burgersGodunovFlux, diffusionEvolution, finiteElement1D, formatPdeNumber, materialInterface, neumannBalance, poissonProblem, poissonRefinement, rectangleStencil, triangleElement, twoGridCorrection } from '../../data/numerical-pde-models.js';
 import './numerical-pde-reading.css';
-import { colors, correctionStages, timeMethods, Investigation, Ledger, Plot, ReadingRegion, Stencil, Triangle } from './NumericalPdeReadingPrimitives.jsx';
+import { colors, correctionStages, fraction, timeMethods, tiny, Investigation, Ledger, Plot, ReadingRegion, Stencil, Triangle } from './NumericalPdeReadingPrimitives.jsx';
+import { LogErrorPlot } from './NumericalPdeDrawings.jsx';
+import { AmplificationPlane } from './NumericalPdeEvolutionFigures.jsx';
 import { CellBalance, CellBars, MaterialRod, RectangleMesh, Riemann } from './NumericalPdeGeometry.jsx';
 const gold = '#e8b44a';
 const blue = '#78b9ee';
 const green = '#c6b6f0';
 const pink = '#ed9eba';
-const number = value => formatPdeNumber(value, 4);
+const number = value => formatPdeNumber(value, 4).replace(/^-/, '−');
+const significant = value => value === 0 ? '0' : Math.abs(value) < 1e-12 ? '0 (below 10⁻¹²)' : value.toPrecision(4).replace(/^-/, '−');
+const subscript = n => String(n).replace(/[0-9]/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]);
 const axisTick = value => value !== 0 && (Math.abs(value) < .01 || Math.abs(value) >= 10000) ? value.toExponential(1).replace("e+", "e") : formatPdeNumber(value, 2);
 function Range({
   label,
@@ -60,7 +64,7 @@ export function PoissonBudgetLab() {
       }} options={[4, 8, 16, 32, 64].map(value => [value, value])} /><Choice label="Manufactured target" value={profile} change={setProfile} options={[['quartic', 'Quartic: truncation visible'], ['quadratic', 'Quadratic: exact at nodes'], ['linear', 'Linear: no mesh error']]} /><Choice label="Solve" value={method} change={setMethod} options={[['direct', 'Positive-pivot direct solve'], ['jacobi', 'Bounded Jacobi iteration']]} /><Choice label="Endpoint values" value={boundary} change={setBoundary} options={[['zero', '0 and 0'], ['tilted', '2 and −1']]} /></div>
     {method === 'jacobi' && <Range label="Jacobi updates" value={iterations} change={setIterations} min={0} max={4000} step={25} />}
     <Range label="Interior row j" value={row} change={setSelected} min={1} max={intervals - 1} />
-    <Stencil label={`Actual scaled operator row j=${row}`} positions={result.nodes.slice(row - 1, row + 2)} addresses={[row - 1, row, row + 1]} operands={result.values.slice(row - 1, row + 2)} coefficients={[-1, 2, -1]} />
+    <Stencil label={`Scaled row j=${row} applied to the computed values`} outputLabel={`h²(AÛ)${String(row).replace(/[0-9]/g, d => '₀₁₂₃₄₅₆₇₈₉'[d])}`} positions={result.nodes.slice(row - 1, row + 2)} addresses={[row - 1, row, row + 1]} operands={result.values.slice(row - 1, row + 2)} coefficients={[-1, 2, -1]} />
     <p>Divide that row sum by h²={number(result.h ** 2)} to compare with f(xⱼ)={number(result.source[row - 1])}. Known endpoint terms move to the right-hand side when assembling interior unknowns.</p>
     <Plot label="Calculated nodal solution and its straight-line reconstruction" series={[{
       label: 'Manufactured continuous field',
@@ -71,27 +75,26 @@ export function PoissonBudgetLab() {
       color: gold,
       points: result.nodes.map((x, index) => [x, result.values[index]])
     }]} markers={[[result.nodes[row], result.values[row]]]} />
-    <div className="npde-budget"><p><strong>Algebraic contribution</strong><output>{number(certificate.algebraicBound)}</output></p><p><strong>Nodal discretization bound</strong><output>{number(certificate.nodalDiscretizationBound)}</output></p><p><strong>Between-node bound</strong><output>{number(certificate.interpolationBound)}</output></p><p className="npde-total"><strong>Total field bound</strong><output>{number(certificate.fieldBound)}</output></p></div>
-    <p className="npde-result" aria-live="polite">{certificate.certified ? 'Certified within' : 'Not yet certified within'} the requested .001 field tolerance. A residual-based upper bound can be conservative; failure to certify does not prove the actual error exceeds the tolerance.</p>
-    <p>Physical residual upper bound: {number(certificate.residualUpper)}. Scaled residual diagnostic: {number(Math.max(...result.residuals.map(Math.abs)) * result.h ** 2)}. Weighted nodal L2 error: {number(result.weightedNodalL2)}; sampled field discrepancy: {number(result.sampledFieldError)}.</p>
-    <p className="lesson-note">The certificate uses exact rational arithmetic on the stored floating-point vector and these declared polynomial data, followed by upward rounding of bounds. Displayed decimals are rounded. The curve and sampled discrepancy use 257 positions and are diagnostics, not the certificate. This certifies the declared mathematical field, not the accuracy of a physical model.</p>
+    <div className="npde-budget"><p><strong>Algebraic contribution</strong><output>{tiny(certificate.algebraicBound)}</output></p><p><strong>Nodal discretization bound</strong><output>{number(certificate.nodalDiscretizationBound)}</output></p><p><strong>Between-node bound</strong><output>{number(certificate.interpolationBound)}</output></p><p className="npde-total"><strong>Total field bound</strong><output>{number(certificate.fieldBound)}</output></p></div>
+    <p className="npde-result" aria-live="polite">{certificate.certified ? 'Certified within' : 'Not yet certified within'} the requested .001 field tolerance.</p>
+    <p>Physical residual, exact upper bound: {tiny(certificate.residualUpper)}. Scaled residual in floating point: {tiny(Math.max(...result.residuals.map(Math.abs)) * result.h ** 2)}. Weighted nodal L₂ error: {tiny(result.weightedNodalL2)}; largest discrepancy over 257 plotted positions: {tiny(result.sampledFieldError)}.</p>
   </Investigation>;
 }
 export function RefinementLab() {
   const [profile, setProfile] = useState('quartic');
   const rows = useMemo(() => poissonRefinement(profile), [profile]);
   return <Investigation title="A refinement test can tell the wrong story" prompt="Will an exact-on-grid quadratic show order two in its nodal error?" reset={() => setProfile('quartic')}><Choice label="Refinement target" value={profile} change={setProfile} options={[['quartic', 'Quartic'], ['quadratic', 'Quadratic'], ['linear', 'Linear']]} />
-    {profile === 'quartic' && <Plot label="Actual computed nodal errors on logarithmic coordinates" xLabel="log₂ N" yLabel="log₂ nodal error" zero={false} series={[{
-      label: 'Direct-solve error',
+    {profile === 'quartic' && <LogErrorPlot label="Computed nodal errors of the direct solve; the reference triangle has slope 2" xLabel="Intervals N" yLabel="Maximum nodal error (log scale)" series={[{
+      label: 'Direct-solve nodal error',
       color: gold,
-      points: rows.map(row => [Math.log2(row.intervals), Math.log2(row.error)])
-    }]} />}
-    <ReadingRegion label="Refinement values"><table><thead><tr><th>N</th><th>Computed nodal error</th><th>Observed order</th><th>Exact mesh error</th></tr></thead><tbody>{rows.map(row => <tr key={row.intervals}><th>{row.intervals}</th><td>{number(row.error)}</td><td>{row.observedOrder === null ? 'undefined' : number(row.observedOrder)}</td><td>{number(row.exactNodalDiscretizationError)}</td></tr>)}</tbody></table></ReadingRegion><p>For the quadratic and linear targets, exact nodal discretization error is zero. Small computed discrepancies are arithmetic effects, so this investigation does not assign them a convergence order or put zero on a logarithmic axis.</p></Investigation>;
+      points: rows.map(row => [row.intervals, row.error])
+    }]} markerText={(n, e) => Math.abs(e * Math.round(1 / e) - 1) < 1e-6 ? `1/${Math.round(1 / e)}` : number(e)} slopes={[{ from: [16, rows[1].error], order: 2, offset: 1.6 }]} />}
+    <ReadingRegion label="Refinement values"><table><thead><tr><th>N</th><th>Computed nodal error</th><th>Observed order</th><th>Exact mesh error</th></tr></thead><tbody>{rows.map(row => <tr key={row.intervals}><th>{row.intervals}</th><td>{significant(row.error)}</td><td>{row.observedOrder === null ? '— (no previous nonzero error)' : number(row.observedOrder)}</td><td>{significant(row.exactNodalDiscretizationError)}</td></tr>)}</tbody></table></ReadingRegion><p>For the quadratic and linear targets the exact nodal error is zero, so there is no order to observe and nothing to place on a logarithmic axis.</p></Investigation>;
 }
 export function DiffusionGridLab() {
-  const [timeSteps, setTimeSteps] = useState(8);
-  const [mode, setMode] = useState(1);
-  const [frameIndex, setFrameIndex] = useState(0);
+  const [timeSteps, setTimeSteps] = useState(2);
+  const [mode, setMode] = useState(7);
+  const [frameIndex, setFrameIndex] = useState(1);
   const [intervals, setIntervals] = useState(8);
   const result = useMemo(() => diffusionEvolution({
     intervals,
@@ -107,28 +110,26 @@ export function DiffusionGridLab() {
   }));
   const amplitudes = series.map(item => ({ ...item, maximum: Math.max(...item.points.map(([, value]) => Math.abs(value))) }));
   return <Investigation title="Watch a mode, not just a stability badge" prompt="Choose the near-grid-scale mode and two time steps. Which method alternates sign, and which strongly damps it?" reset={() => {
-    setTimeSteps(8);
-    setMode(1);
-    setFrameIndex(0);
+    setTimeSteps(2);
+    setMode(7);
+    setFrameIndex(1);
     setIntervals(8);
   }}>
     <div className="npde-controls"><Choice label="Diffusion intervals" value={intervals} change={value => {
         setIntervals(Number(value));
-        setMode(1);
-        setFrameIndex(0);
+        setMode(mode === 1 ? 1 : Number(value) - 1);
       }} options={[4, 8, 16].map(value => [value, value])} /><Choice label="Steps to time .1" value={timeSteps} change={value => {
         setTimeSteps(Number(value));
-        setFrameIndex(0);
       }} options={[2, 4, 8, 16, 32, 64].map(value => [value, value])} /><Choice label="Initial sine mode" value={mode} change={value => {
         setMode(Number(value));
-        setFrameIndex(0);
       }} options={[[1, 'k=1: smooth'], [intervals - 1, `k=${intervals - 1}: near grid scale`]]} /></div>
     <Range label="Displayed time step" value={index} change={setFrameIndex} min={0} max={result.frames.length - 1} />
-    <Plot label={`All five fields at the same physical time t=${number(frame.time)}`} series={series} />
+    <Plot label={`All five fields at the same physical time t=${number(frame.time)}`} series={series.map(item => ({ ...item, marks: item.key !== 'continuous' }))} />
+    <AmplificationPlane mu={1 - result.factors.explicit} />
     <ModeShapeDetails amplitudes={amplitudes} />
     <ReadingRegion label="Mode multipliers"><table><thead><tr><th>Update</th><th>One-step factor</th></tr></thead><tbody>{Object.entries(result.factors).map(([name, value]) => <tr key={name}><th>{name}</th><td>{number(value)}</td></tr>)}</tbody></table></ReadingRegion>
-    <p className="npde-result" aria-live="polite">r={number(result.ratio)}. Explicit monotonicity condition r≤.5: {result.explicitMonotone ? 'met' : 'not met'}. This finite grid's spectral threshold is {number(result.finiteGridThreshold)}. State: {result.status}.</p>
-    <p className="lesson-note">Actual stencil updates and factored tridiagonal solves generate the three numerical fields. Continuous and spatial-ODE sine solutions are calculated references; lines join grid samples. Vertical axes rescale to include overshoots. Changing N while selecting k=N−1 changes the initial field, so it is not a fixed-data convergence experiment.</p>
+    <p className="npde-result" aria-live="polite">r={number(result.ratio)} and μ={number(1 - result.factors.explicit)}. Explicit positivity condition r≤1/2: {result.explicitMonotone ? 'met' : 'not met'}. This grid's spectral threshold for r is {number(result.finiteGridThreshold ?? 1 / (2 * Math.cos(Math.PI / (2 * intervals)) ** 2))}.{result.complete ? '' : ' The explicit field grew beyond 10⁸⁰, so later frames are not drawn.'}</p>
+    <p className="lesson-note">Lines join grid samples, and the vertical axis rescales to include overshoots. Changing N while k=N−1 also changes the initial field.</p>
   </Investigation>;
 }
 export function InterfaceFluxLab() {
@@ -141,14 +142,14 @@ export function InterfaceFluxLab() {
   return <Investigation title="Two materials share one steady flux" prompt="Increase the right conductivity. Does a more conductive half develop a steeper or flatter temperature slope?" reset={() => {
     setConductivity(10);
     setPosition(0.5);
-  }}><Range label="Right conductivity k₂" value={conductivity} change={setConductivity} min={0.5} max={20} step={0.5} /><Range label="Interface position" value={position} change={setPosition} min={0.1} max={0.9} step="any" /><div className="npde-controls"><button type="button" onClick={() => setPosition(1 / 3)}>Place interface exactly at 1/3</button></div>
+  }}><Range label="Right conductivity k₂" value={conductivity} change={setConductivity} min={0.5} max={20} step={0.5} /><Range label="Interface position" value={position} change={setPosition} min={0.1} max={0.9} step={1 / 30} />
     <MaterialRod position={position} conductivity={conductivity} flux={result.flux} temperature={result.interfaceTemperature} resistances={result.resistances} />
     <Plot label="Exact piecewise-affine temperature for the declared interface" yLabel="Temperature" series={[{
       label: 'Continuous temperature, common flux',
       color: gold,
       points: result.curve.map(point => [point.x, point.y])
-    }]} markers={[[position, result.interfaceTemperature]]} />
-    <p className="npde-result" aria-live="polite">Total resistance R₁+R₂={number(result.resistances[0] + result.resistances[1])}; q=1/(R₁+R₂)={number(result.flux)}; interface temperature {number(result.interfaceTemperature)}. A length-weighted arithmetic coefficient would predict {number(result.arithmeticFlux)}, generally a different flux.</p><p className="lesson-note">Normalized rod length 1, endpoint temperatures 1 and 0, no internal source. If length is metres and k is W/(m·K), R has units m²K/W and q is W/m². The diagram uses declared inputs, not measured materials.</p></Investigation>;
+    }]} markers={[{ x: position, y: result.interfaceTemperature, text: `u=${fraction(result.interfaceTemperature)}`, place: position > .7 ? 'downleft' : 'upright' }]} yDomain={[-.22, 1.15]} yTicks={[0, .5, 1]} />
+    <p className="npde-result" aria-live="polite">Total resistance R₁+R₂={number(result.resistances[0] + result.resistances[1])}; q=1/(R₁+R₂)={number(result.flux)}; interface temperature {number(result.interfaceTemperature)}. A length-weighted arithmetic coefficient would predict {number(result.arithmeticFlux)}, generally a different flux.</p><p className="lesson-note">Rod length 1, endpoint temperatures 1 and 0, no internal source. With length in metres and k in W/(m·K), R has units m²K/W and q is W/m².</p></Investigation>;
 }
 export function FluxCompatibilityLab() {
   const [right, setRight] = useState(1);
@@ -157,7 +158,7 @@ export function FluxCompatibilityLab() {
   });
   return <Investigation title="A boundary gauge cannot repair missing heat" prompt="The unit rod produces 2 units of heat and loses 1 at its left end. What must leave at its right end?" reset={() => setRight(1)}><Range label="Right outward flux" value={right} change={setRight} min={0} max={2} step={0.25} /><CellBalance loads={result.loads} right={right} values={result.compatible ? result.values : null} fluxes={result.fluxes} />
     <p className="npde-result" aria-live="polite">{result.compatible ? `Compatible. The chosen mean-zero representative is [${result.values.map(number).join(', ')}].` : `Incompatible: source minus outward flux = ${number(result.mismatch)}. No steady solution is returned.`}</p>
-    {result.compatible && <p>Right-oriented face fluxes: [{result.fluxes.map(number).join(', ')}]. Neighboring cells use the same face with opposite signs. Adding any constant to every temperature changes none of these fluxes.</p>}<p>We check the full balance before fixing a zero mean. Pinning a temperature first and dropping an incompatible row would silently solve a different boundary problem.</p></Investigation>;
+    {result.compatible && <p>Right-oriented face fluxes: [{result.fluxes.map(number).join(', ')}]. Neighboring cells use the same face with opposite signs. Adding any constant to every temperature changes none of these fluxes.</p>}</Investigation>;
 }
 export function TransportCellsLab() {
   const [courant, setCourant] = useState(0.75);
@@ -173,7 +174,6 @@ export function TransportCellsLab() {
     steps: 16
   }), [courant, velocity, scheme, profile]);
   const frame = result.frames[index];
-  const x = frame.values.map((_, j) => (j + 0.5) / 16);
   return <Investigation title="Move cell averages through shared faces" prompt="Reverse the velocity. Which neighbor is now upstream? Try c=1, then centered differences." reset={() => {
     setCourant(0.75);
     setVelocity(1);
@@ -191,18 +191,8 @@ export function TransportCellsLab() {
     <Range label="Courant number c" value={courant} change={value => {
       setCourant(value);
     }} min={0} max={1.5} step={0.25} /><Range label="Transport step" value={index} change={setIndex} min={0} max={16} />
-    <p className="npde-note">Edits keep the selected transport step. At step 0 both directions share the same initial cells; move the transport-step slider forward to compare their evolution.</p>
-    <CellBars values={frame.values} exact={frame.exact} label="All sixteen signed periodic cell averages" />
-    <Plot label={`Cell averages at t=${number(frame.time)}; periodic domain [0,1)`} series={[{
-      label: 'Computed averages',
-      color: gold,
-      points: x.map((position, j) => [position, frame.values[j]])
-    }, {
-      label: 'Exactly translated averages',
-      color: blue,
-      points: x.map((position, j) => [position, frame.exact[j]])
-    }]} />
-    <p className="npde-result" aria-live="polite">Mass hΣU={number(frame.mass)}; minimum {number(frame.minimum)}, maximum {number(frame.maximum)}. Weighted cell-average L1 error hΣ|U−Uexact|={number(result.h * frame.values.reduce((sum, value, j) => sum + Math.abs(value - frame.exact[j]), 0))}. Upwind convex-weight condition: {result.monotone ? 'met' : 'not met'}.</p><p className="lesson-note">Bar colour shows sign (amber positive, pink negative); bar height and the common plot scale retain actual magnitudes and overshoots. The weighted L1 readout compares numerical and exact cell averages at the same time; it is not a pointwise or continuous-profile error. Lines join cell-center values and do not represent a continuous pulse profile. Time changes with c at fixed step; the reference always uses that same time. Mass preservation alone does not establish stability.</p></Investigation>;
+    <CellBars values={frame.values} exact={frame.exact} label={`All sixteen periodic cell averages at t=${number(frame.time)} (step ${index})`} />
+    <p className="npde-result" aria-live="polite">Mass hΣU={number(frame.mass)}; minimum {number(frame.minimum)}, maximum {number(frame.maximum)}. Weighted cell-average L1 error hΣ|U−Uexact|={number(result.h * frame.values.reduce((sum, value, j) => sum + Math.abs(value - frame.exact[j]), 0))}. Upwind convex-weight condition: {result.monotone ? 'met' : 'not met'}.</p><p className="lesson-note">At step 0 both velocities show the same initial cells; move the step slider to compare them. The L₁ readout compares cell averages at the same time, and the time at a fixed step changes with c.</p></Investigation>;
 }
 export function GodunovFaceLab() {
   const [left, setLeft] = useState(-1);
@@ -211,7 +201,7 @@ export function GodunovFaceLab() {
   return <Investigation title="Choose a Burgers face flux from the wave" prompt="A rarefaction spreads from −1 to 2. Which value reaches the fixed face x/t=0?" reset={() => {
     setLeft(-1);
     setRight(2);
-  }}><Range label="Left state" value={left} change={setLeft} min={-3} max={3} step={0.5} /><Range label="Right state" value={right} change={setRight} min={-3} max={3} step={0.5} /><Riemann left={left} right={right} result={result} /><p className="npde-result" aria-live="polite">{result.kind}; face flux u²/2 = {number(result.flux)}. {result.faceState === null ? 'Stationary shock: either trace gives the same flux; no unique face value is claimed.' : `Face state ${number(result.faceState)}.`} {result.speed !== undefined && `Shock speed ${number(result.speed)}.`}</p><p>This is an exact scalar Riemann-face calculation, not an animation or a complete nonlinear PDE time solver.</p></Investigation>;
+  }}><Range label="Left state" value={left} change={setLeft} min={-3} max={3} step={0.5} /><Range label="Right state" value={right} change={setRight} min={-3} max={3} step={0.5} /><Riemann left={left} right={right} result={result} /><p className="npde-result" aria-live="polite">{result.kind}; face flux u²/2 = {number(result.flux)}. {result.faceState === null ? 'Stationary shock: either trace gives the same flux; no unique face value is claimed.' : `Face state ${number(result.faceState)}.`} {result.speed !== undefined && `Shock speed ${number(result.speed)}.`}</p></Investigation>;
 }
 const meshes = {
   uniform: [0, 0.25, 0.5, 0.75, 1],
@@ -266,7 +256,7 @@ export function HatAssemblyLab() {
       color: gold,
       points: result.nodes.map((x, j) => [x, result.values[j]])
     }]} markers={result.nodes.map((x, j) => [x, result.values[j]])} />
-    <p className="npde-result" aria-live="polite">Exact discretization errors: field max {number(result.fieldError)}; continuous L2 {number(result.l2Error)}; energy {number(result.energyError)}. Computed nodal discrepancy {number(result.nodalError)}.</p><p className="lesson-note">The three error formulas integrate these specific constant-load or point-load solutions; they exclude floating-point algebraic error. Plot samples are not used to claim these exact errors. The source is fixed at 1/3; “aligned” specifically means aligned to that source.</p></Investigation>;
+    <p className="npde-result" aria-live="polite">Exact discretization errors: field max {number(result.fieldError)}; continuous L2 {number(result.l2Error)}; energy {number(result.energyError)}. Computed nodal discrepancy {tiny(result.nodalError)}.</p><p className="lesson-note">The point source stays at 1/3; “Add a node at 1/3” aligns the mesh with it.</p></Investigation>;
 }
 export function RectangleIndexLab() {
   const [i, setI] = useState(2);
@@ -281,7 +271,7 @@ export function RectangleIndexLab() {
     setJ(2);
   }}><div className="npde-controls"><Range label="Horizontal index i" value={i} change={setI} min={1} max={4} /><Range label="Vertical index j" value={j} change={setJ} min={1} max={3} /></div>
     <RectangleMesh result={result} />
-    <p>Physical rectangle 2×1. hₓ=.4, hᵧ=.25. Selected unknown index {result.selectedIndex}. B denotes a prescribed boundary value, not an unknown.</p><ul>{result.neighbors.map(point => <li key={`${point.i},${point.j}`}>({point.i},{point.j}): coefficient {number(point.coefficient)}; {point.boundary ? 'known boundary → right-hand side' : `vector index ${point.index}`}.</li>)}</ul><p className="npde-result">The 12×12 interior matrix has {result.nonzeros} nonzeros. The map and coefficients are calculated, not a sampled illustration.</p></Investigation>;
+    <p>Physical rectangle 2×1. hₓ=.4, hᵧ=.25. Selected unknown index {result.selectedIndex}. B denotes a prescribed boundary value, not an unknown.</p><ul>{result.neighbors.map(point => <li key={`${point.i},${point.j}`}>({point.i},{point.j}): coefficient {number(point.coefficient)}; {point.boundary ? 'known boundary → right-hand side' : `vector index ${point.index}`}.</li>)}</ul><p className="npde-result">The 12×12 interior matrix has {result.nonzeros} nonzeros.</p></Investigation>;
 }
 export function TriangleElementLab() {
   const [preset, setPreset] = useState('reference');
@@ -304,7 +294,7 @@ export function CoarseCorrectionLab() {
       label: 'After coarse correction',
       color: correctionStages.final, dash: '2 3',
       points: result.final.map((value, j) => [j / 8, value])
-    }]} /><ReadingRegion label="Two-grid error norms"><table><thead><tr><th>Stage</th><th>Weighted L2</th><th>Energy norm</th></tr></thead><tbody>{['initial', 'smooth', 'final'].map(stage => <tr key={stage}><th>{stage}</th><td>{number(result.norms[stage])}</td><td>{number(result.energyNorms[stage])}</td></tr>)}</tbody></table></ReadingRegion><p>Projection decreases the energy norm. It need not decrease every other norm at that same step: the high-mode example can gain a small smooth component and increase L2 after coarse correction. This is a declared two-grid calculation, not a claim about a full multigrid cycle's complexity.</p></Investigation>;
+    }]} /><ReadingRegion label="Two-grid error norms"><table><thead><tr><th>Stage</th><th>Weighted L2</th><th>Energy norm</th></tr></thead><tbody>{['initial', 'smooth', 'final'].map(stage => <tr key={stage}><th>{stage}</th><td>{number(result.norms[stage])}</td><td>{number(result.energyNorms[stage])}</td></tr>)}</tbody></table></ReadingRegion><p>Projection decreases the energy norm. It need not decrease every other norm at that same step: the high-mode example can gain a small smooth component and increase L2 after coarse correction.</p></Investigation>;
 }
 
 Range.npdeRole = 'control';
@@ -331,10 +321,10 @@ function HatSupport({ result, selected, ledgerOnly = false }) {
   };
   const ledger = <><Ledger label={`Both adjacent contributions to global hat row ${selected}`} headers={['Element / global nodes', 'Hat gradient', 'Global stiffness additions', 'Load at selected hat']} rows={[left, selected].map((e, side) => {
     const element = result.elements[e];
-    return [`${e}: ${e}, ${e + 1}`, (side === 0 ? 1 : -1) / element.width, `K(${selected},${e}) += ${number((side === 0 ? -1 : 1) * element.factor)}; K(${selected},${e + 1}) += ${number((side === 0 ? 1 : -1) * element.factor)}`, localLoads(e)[side === 0 ? 1 : 0]];
+    return [`${e}: ${e}, ${e + 1}`, number((side === 0 ? 1 : -1) / element.width), `K(${selected},${e}) += ${number((side === 0 ? -1 : 1) * element.factor)}; K(${selected},${e + 1}) += ${number((side === 0 ? 1 : -1) * element.factor)}`, localLoads(e)[side === 0 ? 1 : 0]];
   })} /><Ledger label="Every element's two source weights and global destinations" headers={['Element', 'Left global node', 'Left load', 'Right global node', 'Right load']} rows={result.elements.map((_, e) => [e, e, localLoads(e)[0], e + 1, localLoads(e)[1]])} /></>;
   if (ledgerOnly) return ledger;
-  return <div className="npde-reading-object"><Plot label={`Complete hat ${selected}: both physical support cells and zero outside`} yLabel={`φ${selected}(x)`} xDomain={[0, 1]} series={[{ label: `Hat ${selected}, centred at x=${number(nodes[selected])}`, color: colors.computed, points: nodes.map((x, j) => [x, j === selected ? 1 : 0]) }]} markers={[[nodes[left], 0], [nodes[selected], 1], [nodes[right], 0]]} />
+  return <div className="npde-reading-object"><Plot label={`Complete hat ${selected}: both physical support cells and zero outside`} yLabel={`φ${subscript(selected)}(x)`} xDomain={[0, 1]} series={[{ label: `Hat ${selected}, centred at x=${number(nodes[selected])}`, color: colors.computed, points: nodes.map((x, j) => [x, j === selected ? 1 : 0]) }]} markers={[[nodes[left], 0], [nodes[selected], 1], [nodes[right], 0]]} />
     <p>Support: [{number(nodes[left])}, {number(nodes[right])}]. The left piece rises with gradient {number(1 / (nodes[selected] - nodes[left]))}; the right piece falls with gradient {number(-1 / (nodes[right] - nodes[selected]))}. Other cells have value and gradient zero.</p>
     <p>{sourceKind === 'constant' ? 'Distributed source 2 integrates each local shape over its cell.' : `The unit point source at 1/3 evaluates the two shapes of cell ${sourceCell}, giving loads ${number(localLoads(sourceCell)[0])} to global node ${sourceCell} and ${number(localLoads(sourceCell)[1])} to global node ${sourceCell + 1}. At an aligned node one weight is zero, so the source is counted once.`} The two selected-hat contributions add to global load {number(result.load[selected])}; the complete addressed additions follow below.</p>
   </div>;

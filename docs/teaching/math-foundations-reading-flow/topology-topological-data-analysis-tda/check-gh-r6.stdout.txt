@@ -1,0 +1,3 @@
+identity + nearest corner: 10.049876 (sqrt(101) = 10.049876) ok
+smallest distortion: 9.213167 (sqrt(145) - 2 sqrt(2) = 9.213167) ok
+EXIT 0

@@ -1,0 +1,106 @@
+{
+ "P2 weather": {
+  "targets": [
+   1.405639,
+   1.875,
+   0.469361,
+   0.603759
+  ],
+  "nearestSourceL1": 0.00995,
+  "nearestModelL1": 0.00995,
+  "bestWorstAnswerError": 0.025068,
+  "bestState": {
+   "P": [
+    0.5051,
+    0.37245,
+    0.11735,
+    0.0051
+   ],
+   "Q": [
+    0.2551,
+    0.25,
+    0.4898,
+    0.0051
+   ]
+  },
+  "leak": false
+ },
+ "P4 sorter (reverse direction)": {
+  "targets": [
+   1.0,
+   1.236966,
+   0.236966,
+   "inf"
+  ],
+  "nearestSourceL1": 0.019802,
+  "nearestModelL1": 0.011976,
+  "bestWorstAnswerError": 0.080136,
+  "bestState": {
+   "P": [
+    0.49505,
+    0.49505,
+    0.00495,
+    0.00495
+   ],
+   "Q": [
+    0.5988,
+    0.2994,
+    0.09581,
+    0.00599
+   ]
+  },
+  "leak": false
+ },
+ "P4 helper pair": {
+  "targets": [
+   0.811278,
+   1.75,
+   0.938722,
+   "inf"
+  ],
+  "nearestSourceL1": 0.029412,
+  "nearestModelL1": 0.00995,
+  "bestWorstAnswerError": 0.082716,
+  "bestState": {
+   "P": [
+    0.22481,
+    0.75969,
+    0.00775,
+    0.00775
+   ],
+   "Q": [
+    0.49751,
+    0.24876,
+    0.24876,
+    0.00498
+   ]
+  },
+  "leak": false
+ },
+ "P12 support bound": {
+  "targets": [
+   1.0,
+   1.5,
+   0.5,
+   "inf"
+  ],
+  "nearestSourceL1": 0.019802,
+  "nearestModelL1": 0.00995,
+  "bestWorstAnswerError": 0.080136,
+  "bestState": {
+   "P": [
+    0.49505,
+    0.49505,
+    0.00495,
+    0.00495
+   ],
+   "Q": [
+    0.49751,
+    0.24876,
+    0.24876,
+    0.00498
+   ]
+  },
+  "leak": false
+ }
+}

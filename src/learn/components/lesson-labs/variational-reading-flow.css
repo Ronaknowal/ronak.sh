@@ -42,3 +42,13 @@
 
 /* Core drawings fit their current width; full tables keep their separate keyboard overflow. */
 .vi-scene-region{overflow:visible;scrollbar-gutter:auto;}
+
+/* Exact-value tables sit behind a disclosure so the drawing stays the explanation. */
+.vi-table-disclosure{margin:.75rem 0;}
+.vi-table-disclosure>summary{cursor:pointer;font-weight:500;color:var(--text-secondary,#aaa);margin:.5rem 0;}
+.vi-table-disclosure[open]>summary{margin-bottom:.65rem;}
+.variational-reading-lesson sub,.variational-reading-lesson sup{font-size:.72em;line-height:0;}
+.vi-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start;}
+.vi-pair>*{min-width:0;}
+@container vi-figure (min-width: 40rem){.vi-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}}
+.vi-panel-title{font-weight:600;margin:.4rem 0;line-height:1.5;}

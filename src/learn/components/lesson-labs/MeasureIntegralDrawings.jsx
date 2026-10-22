@@ -11,7 +11,6 @@ import {
   mc,
 } from './MeasureReadingPrimitives.jsx';
 import {
-  mixedMeasureState,
   cantorCoverState,
   simpleIntegralState,
   limitIntegralState,
@@ -345,12 +344,32 @@ export function LimitPicture({ state, controls = null }) {
   );
 }
 function CantorCover({ cdf = false }) {
+  // cdf: the third-level CDF alone; otherwise the cover drawing with its branch table.
   const state = cantorCoverState(3),
     cdfPoints = [[0, 0]];
   state.intervals.forEach((interval, i) =>
     cdfPoints.push([interval.low, i / 8], [interval.high, (i + 1) / 8]),
   );
   cdfPoints.push([1, 1]);
+  if (cdf)
+    return (
+      <>
+        <MPlot
+          label="Third-level CDF approximation, with plateaus across removed gaps"
+          xDomain={[0, 1]}
+          yDomain={[0, 1]}
+          xLabel="x"
+          yLabel="accumulated cylinder probability"
+          series={[{ name: 'Level-3 cover CDF', colour: mc[1], points: cdfPoints }]}
+        />
+        <p>
+          Each of the eight retained intervals from the cover above carries 1/8, spread along its
+          sloped piece; the flat steps are the removed gaps, which carry no probability. Later
+          refinements replace the slopes by finer steps. The limiting Cantor CDF is continuous and
+          flat on every removed gap: the law has no atoms and no Lebesgue density.
+        </p>
+      </>
+    );
   return (
     <>
       <p>
@@ -386,23 +405,6 @@ function CantorCover({ cdf = false }) {
           </MScene>
         )}
       </MResponsive>
-      {cdf && (
-        <>
-          <MPlot
-            label="Third-level CDF approximation, with plateaus across removed gaps"
-            xDomain={[0, 1]}
-            yDomain={[0, 1]}
-            xLabel="x"
-            yLabel="accumulated cylinder probability"
-            series={[{ name: 'Finite cover CDF approximation', colour: mc[1], points: cdfPoints }]}
-          />
-          <p>
-            Linear portions spread each cylinder's 1/8 across its current cover interval. Later
-            refinements replace those slopes. The limiting Cantor CDF is continuous and flat on
-            removed gaps; the limiting law has no atoms and no Lebesgue density.
-          </p>
-        </>
-      )}
       <MTable
         label="All eight ternary branch intervals and binary probability levels"
         columns={[
@@ -424,8 +426,40 @@ function CantorCover({ cdf = false }) {
       />
       <p>
         Total cover length 8/27; total probability 1. At level n, cover length (2/3)ⁿ→0 while total
-        cylinder probability stays 1. Finite cover heights are approximations, not a PDF of the
-        limiting law.
+        cylinder probability stays 1.
+      </p>
+    </>
+  );
+}
+function SpikeMembers() {
+  const members = [2, 4, 8],
+    dash = ['7 3', undefined, '2 3'],
+    colours = [mc[1], mc[0], '#ded5bf'];
+  return (
+    <>
+      <MPlot
+        label="Three members of the shrinking spike on shared axes with one fixed observation"
+        xDomain={[0, 1]}
+        yDomain={[0, 8]}
+        xLabel="x on [0,1]"
+        yLabel="fₙ(x), same scale for every n"
+        series={members.map((n, i) => ({
+          name: `f${'₂₄₈'[i]}: height ${n} on (0,1/${n}), area 1`,
+          colour: colours[i],
+          dash: dash[i],
+          points: [
+            [0, 0],
+            [0, n],
+            [1 / n, n],
+            [1 / n, 0],
+            [1, 0],
+          ],
+        }))}
+        references={[{ axis: 'x', value: 0.25, name: 'Fixed observation x=.25' }]}
+      />
+      <p>
+        Every rectangle has area n·(1/n)=1. At x=.25 the values are f₂=2, f₄=0 (the excluded
+        endpoint) and f₈=0: the fixed point drops out of the support while the unit area crowds toward x=0.
       </p>
     </>
   );
@@ -572,8 +606,8 @@ function MonotoneApproximations() {
               )}
             </MResponsive>
             <p>
-              Violet thick support: s&gt;0; amber thin segment: already reaches t·s. At n=2 the
-              entire positive support is covered in this fixture.
+              Violet thick support: s&gt;0; amber thin segment: already reaches t·s. By n=2 the
+              entire positive support is covered.
             </p>
           </div>
         );
@@ -632,9 +666,6 @@ export default function IntegralDrawing({ id }) {
         </>
       );
       break;
-    case 'MT20':
-      picture = <MixedPicture state={mixedMeasureState()} />;
-      break;
     case 'MT22':
       picture = <CantorCover />;
       break;
@@ -654,9 +685,8 @@ export default function IntegralDrawing({ id }) {
               ['Cantor law', '0 everywhere', 'None', 'Its singular probability measure'],
             ]}
           />
-          <CantorCover />
           <p>
-            The mixed law .25δ₀+.75λ|[0,1] has density .25 at 0 and .75 on (0,1] relative to
+            The Cantor row is the law whose cover and CDF appear above. The mixed law .25δ₀+.75λ|[0,1] has density .25 at 0 and .75 on (0,1] relative to
             λ|[0,1]+δ₀. It has no full Lebesgue density when the atom has positive mass.
           </p>
         </>
@@ -710,8 +740,8 @@ export default function IntegralDrawing({ id }) {
             ]}
           />
           <p>
-            Amber lies above zero; pink lies below zero. If both sign integrals are infinite,
-            subtraction is undefined. This finite fixture permits the subtraction.
+            Amber lies above zero; pink lies below zero. Both sign integrals are finite here, so
+            their subtraction is allowed; if both were infinite, it would be undefined.
           </p>
         </>
       );
@@ -815,7 +845,7 @@ export default function IntegralDrawing({ id }) {
       picture = <LimitPicture state={limitIntegralState('bounded', 4, 0.25)} />;
       break;
     case 'MT33':
-      picture = <LimitPicture state={limitIntegralState('spike', 4, 0.25)} />;
+      picture = <SpikeMembers />;
       break;
     case 'MT34':
       picture = <LimitPicture state={limitIntegralState('increasing', 4, 0.25)} />;

@@ -1,4 +1,5 @@
 import { Arrow, CtFigure, Dot, ObjectBox, Region, Tag, ink, useMarkers } from './CategoryTheoryDrawingKit.jsx';
+import { structureDrawings } from './CategoryTheoryStructureDrawings.jsx';
 
 // Static drawings for the Category Theory lesson. Interactive drawings live in CategoryTheoryLabs.jsx.
 
@@ -192,8 +193,8 @@ function EquivarianceSquare() {
     <Signal x={14} y={214} values={[1, -1, 5, -1]} label="correlate(x)" tone="amber" below />
     <Signal x={286} y={214} values={[-1, 1, -1, 5]} label="both routes" below />
     <Arrow from={[138, 48]} to={[282, 48]} tone="cyan" style="dashed" label="r" markers={m} />
-    <Arrow from={[346, 66]} to={[346, 192]} tone="cyan" style="dashed" label="correlate" labelOffset={-40} markers={m} />
-    <Arrow from={[74, 66]} to={[74, 192]} tone="amber" label="correlate" labelOffset={40} markers={m} />
+    <Arrow from={[346, 66]} to={[346, 192]} tone="cyan" style="dashed" label="correlate" labelOffset={12} anchor="end" markers={m} />
+    <Arrow from={[74, 66]} to={[74, 192]} tone="amber" label="correlate" labelOffset={-12} anchor="start" markers={m} />
     <Arrow from={[138, 214]} to={[282, 214]} tone="amber" label="r" markers={m} />
   </CtFigure>;
 }
@@ -244,11 +245,39 @@ function Lane({ x, y, wires, boxes, tone = 'pale' }) {
   </g>;
 }
 const LANE_STEP = 84;
+// The grouped parallel lanes of C13: lanes A → B → C and X → Y → Z at y1 and y2, outlined by layers or by lanes.
+function GroupedLanes({ ox, y1, kind }) {
+  const y2 = y1 + 70;
+  return <g>
+    <Lane x={ox} y={y1} wires={['A', 'B', 'C']} boxes={['f', 'h']} />
+    <Lane x={ox} y={y2} wires={['X', 'Y', 'Z']} boxes={['g', 'k']} />
+    {kind === 'layers'
+      ? [0, 1].map(i => <rect key={i} x={ox + 40 + i * LANE_STEP - 8} y={y1 - 24} width={46} height={118} rx="6" fill="none" stroke={ink.amber} strokeWidth="1.3" strokeDasharray="2 5" />)
+      : [y1, y2].map(y => <rect key={y} x={ox + 30} y={y - 30} width={LANE_STEP + 78} height={50} rx="6" fill="none" stroke={ink.amber} strokeWidth="1.3" strokeDasharray="2 5" />)}
+    <Tag x={ox + 40 + (LANE_STEP + 30) / 2} y={y1 + 130} size="small" tone="amber">{kind === 'layers' ? '(h ⊗ k) ∘ (f ⊗ g)' : '(h ∘ f) ⊗ (k ∘ g)'}</Tag>
+  </g>;
+}
 function StringDiagrams() {
   const m = useMarkers();
-  return <CtFigure id="C13" viewBox="0 0 440 330" maxWidth={560}
+  const n = useMarkers();
+  // Narrow composition: the four pictures stacked in one column, each about half the wide drawing's width.
+  const narrow = { viewBox: '0 0 236 566', maxWidth: '16em', children: <>
+    {n.defs}
+    <Arrow from={[26, 34]} to={[106, 34]} r1={13} r2={13} label="f" markers={n} />
+    <Arrow from={[106, 34]} to={[186, 34]} r1={13} r2={13} label="g" markers={n} />
+    <Dot x={26} y={34} label="A" />
+    <Dot x={106} y={34} label="B" />
+    <Dot x={186} y={34} label="C" />
+    <Tag x={118} y={76} tone="muted">=</Tag>
+    <Lane x={18} y={110} wires={['A', 'B', 'C']} boxes={['f', 'g']} />
+    <Tag x={118} y={160} tone="muted" size="small">two parallel lanes</Tag>
+    <GroupedLanes ox={18} y1={206} kind="layers" />
+    <Tag x={118} y={372} tone="muted">=</Tag>
+    <GroupedLanes ox={18} y1={418} kind="lanes" />
+  </> };
+  return <CtFigure id="C13" viewBox="0 0 440 330" maxWidth={560} narrow={narrow}
     label="Top: g after f drawn twice, once as dots A, B, C joined by arrows f and g, once as a string diagram with wires A, B, C and boxes f and g. Bottom: two lanes, f then h above and g then k below, grouped once by vertical layers and once by horizontal lanes, with an equals sign between."
-    caption="Top: the same composite g ∘ f in the two conventions. In the earlier drawings objects are dots and arrows are edges; in a string diagram objects are wires and arrows are boxes, read left to right. Bottom: parallel lanes. Grouped by layers (dotted, left) the picture reads (h ⊗ k) ∘ (f ⊗ g); grouped by lanes (dotted, right) it reads (h ∘ f) ⊗ (k ∘ g). It is one picture, so the interchange law holds by sliding boxes along their wires.">
+    caption="Top: the same composite g ∘ f in the two conventions. In the earlier drawings objects are dots and arrows are edges; in a string diagram objects are wires and arrows are boxes, read left to right. Then parallel lanes, drawn twice. Grouped by layers (the dotted columns) the picture reads (h ⊗ k) ∘ (f ⊗ g); grouped by lanes (the dotted rows) it reads (h ∘ f) ⊗ (k ∘ g). It is one picture, so the interchange law holds by sliding boxes along their wires.">
     {m.defs}
     <Arrow from={[26, 40]} to={[96, 40]} r1={13} r2={13} label="f" markers={m} />
     <Arrow from={[96, 40]} to={[166, 40]} r1={13} r2={13} label="g" markers={m} />
@@ -258,14 +287,8 @@ function StringDiagrams() {
     <Tag x={204} y={45} tone="muted">=</Tag>
     <Lane x={226} y={40} wires={['A', 'B', 'C']} boxes={['f', 'g']} />
     <Tag x={220} y={106} tone="muted" size="small">parallel work: lanes A → B → C and X → Y → Z</Tag>
-    {[[14, 'layers'], [234, 'lanes']].map(([ox, kind]) => <g key={kind}>
-      <Lane x={ox} y={160} wires={['A', 'B', 'C']} boxes={['f', 'h']} />
-      <Lane x={ox} y={230} wires={['X', 'Y', 'Z']} boxes={['g', 'k']} />
-      {kind === 'layers'
-        ? [0, 1].map(i => <rect key={i} x={ox + 40 + i * LANE_STEP - 8} y={136} width={46} height={118} rx="6" fill="none" stroke={ink.amber} strokeWidth="1.3" strokeDasharray="2 5" />)
-        : [160, 230].map(y => <rect key={y} x={ox + 30} y={y - 30} width={LANE_STEP + 78} height={50} rx="6" fill="none" stroke={ink.amber} strokeWidth="1.3" strokeDasharray="2 5" />)}
-      <Tag x={ox + 40 + (LANE_STEP + 30) / 2} y={290} size="small" tone="amber">{kind === 'layers' ? '(h ⊗ k) ∘ (f ⊗ g)' : '(h ∘ f) ⊗ (k ∘ g)'}</Tag>
-    </g>)}
+    <GroupedLanes ox={14} y1={160} kind="layers" />
+    <GroupedLanes ox={234} y1={160} kind="lanes" />
     <Tag x={224} y={200} tone="muted">=</Tag>
   </CtFigure>;
 }
@@ -291,17 +314,34 @@ function OptionPipeline() {
 // C16: the cotangent travels backward through the saved forward points (f = x + 1, g = y², x = 1).
 function CotangentLane() {
   const m = useMarkers();
+  const n = useMarkers();
   const xs = [50, 210, 370];
-  return <CtFigure id="C16" viewBox="0 0 420 176" maxWidth={540}
+  const rows = [64, 170, 276];
+  const stations = ['x', 'f(x)', 'g(f(x))'];
+  // Narrow composition: the stations run top to bottom, points on the left and cotangents on the right.
+  const narrow = { viewBox: '0 0 270 312', maxWidth: '17em', children: <>
+    {n.defs}
+    <Tag x={50} y={22} tone="muted" size="small">points</Tag>
+    <Tag x={150} y={22} tone="muted" size="small">cotangents</Tag>
+    {stations.map((name, i) => <Tag key={name} x={100} y={rows[i] - 8} tone="muted" size="small">{name}</Tag>)}
+    {rows.slice(0, 2).map(y => <line key={y} x1={68} y1={y} x2={132} y2={y} stroke={ink.faint} strokeDasharray="2 5" strokeWidth="1.3" />)}
+    <Arrow from={[50, rows[0]]} to={[50, rows[1]]} r1={16} r2={16} label="f" labelOffset={14} anchor="end" markers={n} />
+    <Arrow from={[50, rows[1]]} to={[50, rows[2]]} r1={16} r2={16} label="g" labelOffset={14} anchor="end" markers={n} />
+    {[1, 2, 4].map((v, i) => <Dot key={i} x={50} y={rows[i]} r={16} label={String(v)} />)}
+    <Arrow from={[150, rows[2]]} to={[150, rows[1]]} r1={16} r2={16} tone="amber" label="× g′(2) = 4" labelOffset={12} anchor="start" markers={n} />
+    <Arrow from={[150, rows[1]]} to={[150, rows[0]]} r1={16} r2={16} tone="amber" label="× f′(1) = 1" labelOffset={12} anchor="start" markers={n} />
+    {[4, 4, 1].map((v, i) => <Dot key={i} x={150} y={rows[i]} r={16} label={String(v)} tone="amber" />)}
+  </> };
+  return <CtFigure id="C16" viewBox="0 0 420 176" maxWidth={540} narrow={narrow}
     label="Upper row: points 1, 2, 4 joined left to right by f and g. Lower row: cotangent values 4, 4, 1 joined right to left, multiplying by f prime at 1, which is 1, and g prime at 2, which is 4."
     caption="Forward (pale): the points 1 → 2 → 4 for f(x) = x + 1 then g(y) = y². Backward (amber): an output cotangent q = 1 is multiplied by g′ at the saved point 2, giving 4, then by f′ at 1, giving 4. Each backward step reads the forward point at the same station; without the saved 2, g′ cannot be evaluated.">
     {m.defs}
-    {['x', 'f(x)', 'g(f(x))'].map((name, i) => <Tag key={name} x={xs[i]} y={22} tone="muted" size="small">{name}</Tag>)}
+    {stations.map((name, i) => <Tag key={name} x={xs[i]} y={22} tone="muted" size="small">{name}</Tag>)}
     <Arrow from={[xs[0], 56]} to={[xs[1], 56]} r1={16} r2={16} label="f" markers={m} />
     <Arrow from={[xs[1], 56]} to={[xs[2], 56]} r1={16} r2={16} label="g" markers={m} />
     {[1, 2, 4].map((v, i) => <Dot key={i} x={xs[i]} y={56} r={16} label={String(v)} />)}
-    <Arrow from={[xs[2], 130]} to={[xs[1], 130]} r1={16} r2={16} tone="amber" label="× g′(2) = 4" labelOffset={-12} markers={m} />
-    <Arrow from={[xs[1], 130]} to={[xs[0], 130]} r1={16} r2={16} tone="amber" label="× f′(1) = 1" labelOffset={-12} markers={m} />
+    <Arrow from={[xs[2], 130]} to={[xs[1], 130]} r1={16} r2={16} tone="amber" label="× g′(2) = 4" labelOffset={-28} markers={m} />
+    <Arrow from={[xs[1], 130]} to={[xs[0], 130]} r1={16} r2={16} tone="amber" label="× f′(1) = 1" labelOffset={-28} markers={m} />
     {[4, 4, 1].map((v, i) => <Dot key={i} x={xs[i]} y={130} r={16} label={String(v)} tone="amber" />)}
     {xs.slice(0, 2).map(x => <line key={x} x1={x} y1={74} x2={x} y2={112} stroke={ink.faint} strokeDasharray="2 5" strokeWidth="1.3" />)}
   </CtFigure>;
@@ -310,6 +350,7 @@ function CotangentLane() {
 // C17: two lenses composed; each backward box reads its saved forward input.
 function LensComposition() {
   const m = useMarkers();
+  const n = useMarkers();
   const box = (x, name, back) => <g>
     <rect x={x} y={34} width={104} height={112} rx="8" fill="none" stroke={ink.faint} strokeWidth="1.3" />
     <Tag x={x + 52} y={26} tone="muted" size="small">{name}</Tag>
@@ -320,7 +361,28 @@ function LensComposition() {
     <line x1={x + 18} y1={60} x2={x + 18} y2={120} stroke={ink.faint} strokeDasharray="2 5" strokeWidth="1.3" />
     <line x1={x + 18} y1={120} x2={x + 30} y2={120} stroke={ink.faint} strokeDasharray="2 5" strokeWidth="1.3" />
   </g>;
-  return <CtFigure id="C17" viewBox="0 0 420 176" maxWidth={540}
+  // Narrow composition: lens f above lens g; values run down the left column and cotangents up the right.
+  const lens = (y, name, back) => <g>
+    <rect x={30} y={y} width={200} height={100} rx="8" fill="none" stroke={ink.faint} strokeWidth="1.3" />
+    <rect x={66} y={y + 18} width={48} height={30} rx="4" fill="#171717" stroke={ink.pale} strokeWidth="1.5" />
+    <Tag x={90} y={y + 38} size="small">fwd</Tag>
+    <rect x={146} y={y + 18} width={48} height={30} rx="4" fill="#171717" stroke={ink.amber} strokeWidth="1.5" />
+    <Tag x={170} y={y + 38} size="small" tone="amber">{back}</Tag>
+    <path d={`M90 ${y + 8}H130V${y + 33}H146`} fill="none" stroke={ink.faint} strokeDasharray="2 5" strokeWidth="1.3" />
+    <Tag x={130} y={y + 86} tone="muted" size="small">{name}</Tag>
+  </g>;
+  const narrow = { viewBox: '0 0 260 376', maxWidth: '17em', children: <>
+    {n.defs}
+    {lens(60, 'f = x²', '×2x')}
+    {lens(214, 'g = y³', '×3y²')}
+    <Arrow from={[90, 8]} to={[90, 78]} label="1" labelOffset={12} anchor="end" markers={n} />
+    <Arrow from={[90, 108]} to={[90, 232]} label="1" labelAt={0.66} labelOffset={12} anchor="end" markers={n} />
+    <Arrow from={[90, 262]} to={[90, 368]} label="1" labelAt={0.72} labelOffset={12} anchor="end" markers={n} />
+    <Arrow from={[170, 368]} to={[170, 262]} tone="amber" label="q = 1" labelAt={0.28} labelOffset={12} anchor="start" markers={n} />
+    <Arrow from={[170, 232]} to={[170, 108]} tone="amber" label="3" labelAt={0.34} labelOffset={12} anchor="start" markers={n} />
+    <Arrow from={[170, 78]} to={[170, 8]} tone="amber" label="6" labelOffset={12} anchor="start" markers={n} />
+  </> };
+  return <CtFigure id="C17" viewBox="0 0 420 176" maxWidth={540} narrow={narrow}
     label="Two boxes side by side, f equals x squared and g equals y cubed. Upper wires run left to right carrying 1, then 1, then 1. Lower wires run right to left carrying 1, then 3, then 6. A dotted line in each box joins the forward input to the backward step."
     caption="Reverse mode as lens composition, for f(x) = x² then g(y) = y³ at x = 1. Upper wires carry values forward: 1 → 1 → 1. Lower wires carry cotangents back: q = 1 becomes 3 after g's backward step (g′(1) = 3) and 6 after f's (f′(1) = 2). The dotted line inside each lens is the forward value its backward step reads. The composite backward value 6 equals the derivative of x⁶ at 1.">
     {m.defs}
@@ -357,7 +419,7 @@ function MigrationPairs() {
   const cell = 46;
   // filled: compatible pair; reached: image of an old pair (null for the old grid).
   const grid = (ox, rows, cols, filled, reached, title) => <g>
-    <Tag x={ox + cell} y={22} tone="muted" size="small">{title}</Tag>
+    <Tag x={reached ? 414 : ox + cell} y={22} tone="muted" size="small" anchor={reached ? 'end' : 'middle'}>{title}</Tag>
     {cols.map((c, j) => <Tag key={c} x={ox + j * cell + cell / 2} y={186} size="small">{c}</Tag>)}
     {rows.map((r, i) => <g key={r}>
       <Tag x={ox - 14} y={88 + i * cell} size="small">{r}</Tag>
@@ -395,7 +457,8 @@ const drawings = {
   C16: CotangentLane,
   C17: LensComposition,
   C19: YonedaProbes,
-  C20: MigrationPairs
+  C20: MigrationPairs,
+  ...structureDrawings
 };
 
 export default function Drawing({ id }) {

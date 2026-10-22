@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { attentionFixtures, attentionRow, basisChange, basisPresets, basisVectors, contractionOrders, contractionPresets, inspectContraction } from '../../data/einsum-models.js';
-import { Figure, Panels, Panel, Scene, Arrow, Matrix, TensorSlabs, ContractionDrawing, ProductJoin, NumericTable, Plane, SignedAreas, DimensionGrid, OrderTree, X, f, pair, dot, mm, transpose, sum } from './EinsumDrawings';
+import { Figure, Panels, Panel, Scene, Arrow, Matrix, TensorSlabs, TensorBlock, ContractionDrawing, ProductJoin, NumericTable, Plane, SignedAreas, ScaleOrder, OrderTree, ValueSpace, placeTags, around, segmentBoxes, X, f, pair, dot, mm, transpose, sum } from './EinsumDrawings';
 function Lab({
   id,
   label,
@@ -38,7 +38,7 @@ export function CoreContractionLab() {
     [cell, setCell] = useState(1);
   const unit = contractionPresets[preset],
     state = safeInspect(unit.expression, unit.operands);
-  return <Lab id="core-contraction" label="Trace one taught contraction"><Figure name="core-contraction-live" caption={`${unit.expression}; the selected output is${pair(state.cells[cell].coordinates)}. Input colours retain operand identity; white grid outlines select the source addresses.`}><ContractionDrawing state={state} operands={unit.operands} cellIndex={cell} /></Figure><div className="ef-controls"><Select label="Taught operation" value={preset} onChange={v => {
+  return <Lab id="core-contraction" label="Trace one taught contraction"><Figure name="core-contraction-live" caption={`${unit.expression}; the selected output is ${pair(state.cells[cell].coordinates)}. Input colours retain operand identity; white grid outlines select the source addresses.`}><ContractionDrawing state={state} operands={unit.operands} cellIndex={cell} /></Figure><div className="ef-controls"><Select label="Taught operation" value={preset} onChange={v => {
         setPreset(v);
         setCell(0);
       }} options={[['product', 'Matrix product'], ['outer', 'Outer product'], ['elementwise', 'Matching-cell product']]} /><Select label="Output address" value={cell} onChange={v => setCell(Number(v))} options={state.cells.map((c, i) => [i, pair(c.coordinates)])} /><Reset name="contraction" onClick={() => {
@@ -85,7 +85,7 @@ export function BatchPairLab() {
     originalY = [[2, 5], [7, 11]],
     Y = order === 'original' ? originalY : [...originalY].reverse(),
     results = operation === 'paired' ? X.map((row, b) => dot(row, Y[b])) : mm(X, transpose(Y));
-  return <Lab id="batch-pairing" label="Compare aligned versus all-pairs batches"><Figure name="batch-pairing-live" caption={`Y's current row identities are${order === 'original' ? 'case0,case1' : 'case1,case0'}. Matching the label b pairs row positions; it cannot restore a swapped case identity.`}><Panels><Matrix values={X} label="X rows; case0,case1" rowLabels={['case0', 'case1']} /><Matrix values={Y} label="Y rows; current case order" kind="right" rowLabels={order === 'original' ? ['case0', 'case1'] : ['case1', 'case0']} /><Matrix values={results} label={operation === 'paired' ? 'bi,bi→b; paired result' : 'bi,ci→bc; all-pairs result'} /></Panels><Scene label="Current row-position pairing edges" width={400} height={270}>{[0, 1].map(b => <g key={b}><circle className="ef-node left" cx={50} cy={70 + 120 * b} r={26} /><text x={50} y={75 + 120 * b} textAnchor="middle">X{b}</text>{(operation === 'paired' ? [b] : [0, 1]).map(c => <Arrow key={c} from={[78, 70 + 120 * b]} to={[322, 70 + 120 * c]} kind={b === c ? 'left' : 'right'} dashed={b !== c} />)}<circle className="ef-node right" cx={350} cy={70 + 120 * b} r={26} /><text x={350} y={75 + 120 * b} textAnchor="middle">Y{order === 'original' ? b : 1 - b}</text></g>)}<text x={18} y={253}>Letters name axes; case identity comes from data.</text></Scene></Figure><div className="ef-controls"><Select label="Batch comparison" value={operation} onChange={setOperation} options={[['paired', 'Matching rows'], ['all', 'All row pairs']]} /><Select label="Y case order" value={order} onChange={setOrder} options={[['original', 'Original'], ['swapped', 'Swapped']]} /><Reset name="batch pairing" onClick={() => {
+  return <Lab id="batch-pairing" label="Compare aligned versus all-pairs batches"><Figure name="batch-pairing-live" caption={`Y's current row identities are ${order === 'original' ? 'case 0, case 1' : 'case 1, case 0'}. Matching the label b pairs row positions; it cannot restore a swapped case identity.`}><Panels><Matrix values={X} label="X rows; case 0,case 1" rowLabels={['case 0', 'case 1']} /><Matrix values={Y} label="Y rows; current case order" kind="right" rowLabels={order === 'original' ? ['case 0', 'case 1'] : ['case 1', 'case 0']} /><Matrix values={results} label={operation === 'paired' ? 'bi,bi→b; paired result' : 'bi,ci→bc; all-pairs result'} /></Panels><Scene label="Current row-position pairing edges" width={400} height={270}>{[0, 1].map(b => <g key={b}><circle className="ef-node left" cx={50} cy={70 + 120 * b} r={26} /><text x={50} y={75 + 120 * b} textAnchor="middle">X{b}</text>{(operation === 'paired' ? [b] : [0, 1]).map(c => <Arrow key={c} from={[78, 70 + 120 * b]} to={[322, 70 + 120 * c]} kind={b === c ? 'left' : 'right'} dashed={b !== c} />)}<circle className="ef-node right" cx={350} cy={70 + 120 * b} r={26} /><text x={350} y={75 + 120 * b} textAnchor="middle">Y{order === 'original' ? b : 1 - b}</text></g>)}<text x={18} y={253}>Letters name axes; case identity comes from data.</text></Scene></Figure><div className="ef-controls"><Select label="Batch comparison" value={operation} onChange={setOperation} options={[['paired', 'Matching rows'], ['all', 'All row pairs']]} /><Select label="Y case order" value={order} onChange={setOrder} options={[['original', 'Original'], ['swapped', 'Swapped']]} /><Reset name="batch pairing" onClick={() => {
         setOperation('paired');
         setOrder('original');
       }} /></div></Lab>;
@@ -109,73 +109,58 @@ export function CovarianceCenterLab() {
   const [operation, setOperation] = useState('centered'),
     [shift, setShift] = useState(0),
     state = covarianceState(shift, operation);
-  return <Lab id="covariance-centering" label="Center observations before a covariance sum"><Figure name="covariance-centering-live" caption={operation === 'centered' ? 'Mean subtraction moves these same three observations to offsets. Products use the centered entries and divisor N−1=2.' : 'This is an uncentered Gram sum with divisor 1. The translated raw frame still spans eight units; the full values remain visible.'}><Panels><Panel title={`Raw observations; y translation${shift}`}><Plane label="Three original observations and their mean" domain={[[-1, 7], [shift - 1, shift + 7]]} points={[...state.rows.map((value, i) => ({
+  return <Lab id="covariance-centering" label="Center observations before a covariance sum"><Figure name="covariance-centering-live" caption={operation === 'centered' ? 'Mean subtraction moves these same three observations to offsets. Products use the centered entries and divisor N−1=2.' : 'This is an uncentered Gram sum with divisor 1. The translated raw frame still spans eight units; the full values remain visible.'}><Panels><Panel title={`Raw observations; y translation ${shift}`}><Plane label="Three original observations and their mean" domain={[[-1, 7], [shift - 1, shift + 7]]} points={[...state.rows.map((value, i) => ({
             value,
-            label: `row${i}`,
+            label: `row ${i}`,
             slot: [322, 45 + 24 * i]
           })), {
             value: state.mean,
             selected: true,
             label: 'mean',
             slot: [322, 124]
-          }]} xLabel="feature0" yLabel={`feature1; raw offset${shift}`} /></Panel><Panel title="Centered observation offsets"><Plane label="Three mean-centered observations" domain={[-4, 4]} points={state.centered.map((value, i) => ({
+          }]} xLabel="feature 0" yLabel={`feature 1; raw offset ${shift}`} /></Panel><Panel title="Centered observation offsets"><Plane label="Three mean-centered observations" domain={[-4, 4]} points={state.centered.map((value, i) => ({
             value,
-            label: `row${i}`,
+            label: `row ${i}`,
             slot: [322, 45 + 24 * i]
           }))} vectors={state.centered.map(value => ({
             to: value,
             kind: 'left'
-          }))} xLabel="feature0 offset" yLabel="feature1 offset" /></Panel></Panels><Matrix values={state.source} label={operation === 'centered' ? 'Centered entries used in products' : 'Raw entries used in products'} /><ProductJoin label="Selected feature0×feature1 contributions" terms={state.source.map((row, n) => ({
+          }))} xLabel="feature 0 offset" yLabel="feature 1 offset" /></Panel></Panels><Matrix values={state.source} label={operation === 'centered' ? 'Centered entries used in products' : 'Raw entries used in products'} /><ProductJoin label="Selected feature 0 × feature 1 contributions" terms={state.source.map((row, n) => ({
         a: row[0],
         b: row[1],
         product: row[0] * row[1],
-        name: `row${n}`
-      }))} sumLabel={`Product-sum numerator (before division by ${state.divisor})`} />{operation === 'centered' && <SignedAreas terms={state.centered.map(row => row)} label="Centered signed cross-products" />}<Matrix values={state.result} label={operation === 'centered' ? 'Sample covariance; divisor 2' : 'Uncentered Gram; divisor 1'} selected={[[0, 1]]} /><NumericTable label="Raw mean and the operation's normalization" headers={['Raw mean', 'Divisor', 'Selected result']} rows={[[pair(state.mean), state.divisor, state.result[0][1]]]} /></Figure><div className="ef-controls"><Select label="Feature relationship operation" value={operation} onChange={setOperation} options={[['centered', 'Centered sample covariance'], ['raw', 'Uncentered Gram sum']]} /><Select label="Feature1 translation" value={shift} onChange={v => setShift(Number(v))} options={[[0, '0'], [100, '+100']]} /><Reset name="covariance" onClick={() => {
+        name: `row ${n}`
+      }))} sumLabel={`Product-sum numerator (before division by ${state.divisor})`} />{operation === 'centered' && <SignedAreas terms={state.centered.map(row => row)} label="Centered signed cross-products" />}<Matrix values={state.result} label={operation === 'centered' ? 'Sample covariance; divisor 2' : 'Uncentered Gram; divisor 1'} selected={[[0, 1]]} /><NumericTable label="Raw mean and the operation's normalization" headers={['Raw mean', 'Divisor', 'Selected result']} rows={[[pair(state.mean), state.divisor, state.result[0][1]]]} /></Figure><div className="ef-controls"><Select label="Feature relationship operation" value={operation} onChange={setOperation} options={[['centered', 'Centered sample covariance'], ['raw', 'Uncentered Gram sum']]} /><Select label="Feature 1 translation" value={shift} onChange={v => setShift(Number(v))} options={[[0, '0'], [100, '+100']]} /><Reset name="covariance" onClick={() => {
         setOperation('centered');
         setShift(0);
       }} /></div></Lab>;
 }
 function WeightBars({
-  rows
+  rows,
+  allowed
 }) {
-  return <Scene label="Attention weights on a fixed0-to1 scale" width={400} height={225}>{rows.map((row, s) => <g key={s}><text x={12} y={29 + 62 * s}>key{s}</text><line className="ef-reference" x1={80} x2={330} y1={40 + 62 * s} y2={40 + 62 * s} /><rect className="ef-area left" x={80} y={26 + 62 * s} width={250 * row.weight} height={28} /><text x={340} y={45 + 62 * s}>{f(row.weight)}</text></g>)}<text x={80} y={221}>0</text><text x={330} y={221}>1</text></Scene>;
+  return <Scene label="Attention weights on a fixed 0-to-1 scale" width={400} height={225}>{rows.map((row, s) => <g key={s}><text x={12} y={45 + 62 * s}>key {s}</text><line className="ef-reference" x1={80} x2={330} y1={40 + 62 * s} y2={40 + 62 * s} /><rect className="ef-area left" x={80} y={26 + 62 * s} width={250 * row.weight} height={28} /><text x={340} y={45 + 62 * s}>{allowed[s] ? f(Number(row.weight.toFixed(3))) : 'blocked'}</text></g>)}<text x={80} y={221} textAnchor="middle">0</text><text x={330} y={221} textAnchor="middle">1</text></Scene>;
 }
+const three = x => f(Number(x.toFixed(3)));
 export function AttentionContractionLab() {
-  const [batch, setBatch] = useState(0),
-    [query, setQuery] = useState(0),
-    [allowed, setAllowed] = useState([true, false, true]),
+  const [allowed, setAllowed] = useState([true, false, true]),
     [scaled, setScaled] = useState(true);
   let state, error;
   try {
-    state = attentionRow(batch, query, allowed, scaled);
+    state = attentionRow(0, 0, allowed, scaled);
   } catch (e) {
     error = e.message;
   }
-  const fixture = attentionFixtures[batch];
-  return <Lab id="attention-contraction" label="Masked query-to-value retrieval"><Figure name="attention-contraction-live" caption="Each allowed score produces a positive shifted mass. The mass total normalizes the weights; each weight multiplies the value belonging to the same key identity."><Panels><Matrix values={fixture.queries} label={`Q; batch${batch}, selected query${query}`} selected={fixture.queries[query].map((_, d) => [query, d])} /><Matrix values={fixture.keys} label="K; three keys, two comparison features" kind="right" /><Matrix values={fixture.values} label="V; same three key identities" /></Panels><NumericTable label="Current key admission" headers={['Key', 'Allowed']} rows={allowed.map((yes, key) => [key, yes ? 'yes' : 'blocked; mass 0'])} />{error ? <p className="ef-error" role="alert">Current mask has no normalized output: {error}</p> : <><Panels>{state.rows.map(row => <Panel key={row.key} title={`Key${row.key}${allowed[row.key] ? '' : ' (blocked)'}`}><ProductJoin label={`Query${query} dot key${row.key}`} terms={row.products.map((product, d) => ({
-              a: state.q[d],
-              b: fixture.keys[row.key][d],
-              product,
-              name: `d=${d}`
-            }))} /></Panel>)}</Panels><NumericTable label="Scores, shifted masses, weights and actual value contributions" headers={['Key', 'Scaled score', 'Shifted', 'Mass', 'Weight', 'Value', 'Contribution']} rows={state.rows.map(row => [row.key, row.score, allowed[row.key] ? row.score - state.maximum : 'blocked', allowed[row.key] ? Math.exp(row.score - state.maximum) : 0, row.weight, pair(row.value), pair(row.contribution)])} /><WeightBars rows={state.rows} /><Plane label="Weighted values join in the shared value-feature plane" domain={[[-1, 11], [-1, 7]]} vectors={state.rows.map((row, i) => {
-          const from = [0, 1].map(d => sum(state.rows.slice(0, i).map(r => r.contribution[d])));
-          return {
-            from,
-            to: from.map((x, d) => x + row.contribution[d]),
-            kind: i % 2 ? 'right' : 'left',
-            label: `key${i}: ${pair(row.contribution)}`
-          };
-        }).concat([{
-          to: state.context,
-          kind: 'result',
-          dashed: true,
-          label: `context=${pair(state.context)}`
-        }])} xLabel="value feature0" yLabel="value feature1" /><p className="ef-readout">Allowed maximum {f(state.maximum)}; mass total {f(state.denominator)}; sum of weights {f(sum(state.rows.map(row => row.weight)))}. Context {pair(state.context)}.</p></>}</Figure><div className="ef-controls"><Select label="Attention batch" value={batch} onChange={v => setBatch(Number(v))} options={[[0, '0'], [1, '1']]} /><Select label="Attention query" value={query} onChange={v => setQuery(Number(v))} options={[[0, '0'], [1, '1']]} />{allowed.map((yes, key) => <label className="ef-checkbox" key={key}><input type="checkbox" aria-label={`Allow key${key}`} checked={yes} onChange={e => setAllowed(allowed.map((x, i) => i === key ? e.target.checked : x))} />Allow key{key}</label>)}<label className="ef-checkbox"><input type="checkbox" aria-label="Divide attention scores by square root D" checked={scaled} onChange={e => setScaled(e.target.checked)} />Divide by√D</label><Reset name="attention" onClick={() => {
-        setBatch(0);
-        setQuery(0);
+  const controls = <div className="ef-controls">{allowed.map((yes, key) => <label className="ef-checkbox" key={key}><input type="checkbox" aria-label={`Allow key ${key}`} checked={yes} onChange={e => setAllowed(allowed.map((x, i) => i === key ? e.target.checked : x))} />Allow key {key}</label>)}<label className="ef-checkbox"><input type="checkbox" aria-label="Divide attention scores by square root D" checked={scaled} onChange={e => setScaled(e.target.checked)} />Divide by √D</label><Reset name="attention" onClick={() => {
         setAllowed([true, false, true]);
         setScaled(true);
-      }} /></div></Lab>;
+      }} /></div>;
+  return <Lab id="attention-contraction" label="Masked query-to-value retrieval"><Figure name="attention-contraction-live" caption="Query q = [1, 0] against keys [1, 0], [0, 1], [1, 1] with values v₀ = [2, 0], v₁ = [0, 4], v₂ = [2, 2]. The bars show the current weights on a fixed 0-to-1 scale; the plane shows the same weights scaling the value vectors, which join head to tail at the context.">{error ? <>{controls}<p className="ef-error" role="alert">Current mask has no normalized output: {error}</p></> : <><WeightBars rows={state.rows} allowed={allowed} /><ValueSpace rows={state.rows.map(row => ({
+        key: row.key,
+        value: row.value,
+        weight: row.weight,
+        allowed: allowed[row.key]
+      }))} context={state.context} />{controls}<p className="ef-readout">Scores {state.rows.map(row => three(row.score)).join(', ')}{scaled ? ' after dividing by √2' : ' without scaling'}. Allowed maximum {three(state.maximum)}; mass total {three(state.denominator)}; weights {state.rows.map(row => three(row.weight)).join(', ')}. Context {pair(state.context.map(x => Number(x.toFixed(3))))}.</p></>}</Figure></Lab>;
 }
 export function ContractionOrderLab() {
   const [drafts, setDrafts] = useState(['5', '40', '2', '30']);
@@ -186,49 +171,75 @@ export function ContractionOrderLab() {
   } catch (e) {
     error = e.message;
   }
-  return <Lab id="contraction-order" label="Choose which matched axis to eliminate first">{error ? <p role="alert" className="ef-error">Current dimensions have no plan output: {error}</p> : <Figure name="contraction-order-live" caption="The same final shape is obtained by two different elimination trees. Exact dense multiplication counts and first-temporary entry counts appear beside their own intermediate shapes; the grid is representative."><Panels><OrderTree dimensions={dimensions} counts={counts.left} /><OrderTree dimensions={dimensions} first="right" counts={counts.right} /></Panels><Panels><DimensionGrid label="A" rows={dimensions[0]} columns={dimensions[1]} /><DimensionGrid label="B" rows={dimensions[1]} columns={dimensions[2]} kind="right" /><DimensionGrid label="C" rows={dimensions[2]} columns={dimensions[3]} /></Panels><p className="ef-readout">{counts.left.total === counts.right.total ? 'The counts tie.' : `${counts.left.total < counts.right.total ? 'Left' : 'Right'} first uses fewer scalar multiplications.`} Final output {dimensions[0]}×{dimensions[3]}. These counts do not measure hardware time or peak resident memory.</p></Figure>}<div className="ef-controls">{['a', 'b', 'c', 'd'].map((name, i) => <label key={name}>Axis length {name}<input aria-label={`Axis length ${name}`} type="number" min={1} max={100} step={1} value={drafts[i]} onChange={e => setDrafts(drafts.map((x, j) => j === i ? e.target.value : x))} /></label>)}<Reset name="order" onClick={() => setDrafts(['5', '40', '2', '30'])} /></div></Lab>;
+  return <Lab id="contraction-order" label="Choose which matched axis to eliminate first">{error ? <p role="alert" className="ef-error">Current dimensions have no plan output: {error}</p> : <Figure name="contraction-order-live" caption="Every rectangle above uses the same cell size, so its area is its number of entries. The two first temporaries, AB and BC, sit side by side. Below, the two elimination trees reach the same final shape, with exact dense multiplication counts beside each tree."><ScaleOrder dimensions={dimensions} counts={counts} /><Panels><OrderTree dimensions={dimensions} counts={counts.left} /><OrderTree dimensions={dimensions} first="right" counts={counts.right} /></Panels><p className="ef-readout">{counts.left.total === counts.right.total ? 'The counts tie.' : `${counts.left.total < counts.right.total ? 'Left' : 'Right'} first uses fewer scalar multiplications.`} Final output {dimensions[0]}×{dimensions[3]}. These counts do not measure hardware time or peak resident memory.</p></Figure>}<div className="ef-controls">{['a', 'b', 'c', 'd'].map((name, i) => <label key={name}>Axis length {name}<input aria-label={`Axis length ${name}`} type="number" min={1} max={100} step={1} value={drafts[i]} onChange={e => setDrafts(drafts.map((x, j) => j === i ? e.target.value : x))} /></label>)}<Reset name="order" onClick={() => setDrafts(['5', '40', '2', '30'])} /></div></Lab>;
 }
-export function levelLines(domain = [-4.5, 4.5]) {
-  const [lo, hi] = domain;
-  return [-6, 0, 6].map(c => {
+export function levelLines(domain = [-4.5, 4.5], tip = null) {
+  // Integer level lines of l(v) = 2v0 - v1: each stripe crossed changes the measurement by 1.
+  const [lo, hi] = domain, span = hi - lo, lines = [];
+  for (let c = -13; c <= 13; c++) {
     const points = [[lo, 2 * lo - c], [hi, 2 * hi - c], [(lo + c) / 2, lo], [(hi + c) / 2, hi]].filter(([x, y]) => x >= lo && x <= hi && y >= lo && y <= hi).filter((p, i, a) => a.findIndex(q => q[0] === p[0] && q[1] === p[1]) === i);
-    return {
+    if (points.length < 2) continue;
+    const named = c === 0 || c === tip, upper = points.reduce((best, p) => p[1] > best[1] || p[1] === best[1] && p[0] > best[0] ? p : best);
+    lines.push({
       points: points.slice(0, 2),
-      label: `ℓ=${c}`,
-      slot: [330, 45 + 25 * (c + 6) / 6]
-    };
-  });
+      kind: c === tip ? 'selected' : c === 0 ? '' : 'faint',
+      label: named ? `ℓ = ${c}` : undefined,
+      at: upper,
+      c,
+      span
+    });
+  }
+  return lines;
 }
+function arrowTag(from, to, text, className, place = 'tip') {
+  const dx = to[0] - from[0], dy = to[1] - from[1], len = Math.hypot(dx, dy);
+  if (len < 1e-9) return null;
+  const ux = dx / len, uy = -dy / len; // screen direction (y down)
+  const side = (x, y) => [x, y + 5, x < -4 ? 'end' : x > 4 ? 'start' : 'middle'];
+  if (place === 'tip') return { at: to, text, className, candidates: [side(ux * 14, uy * 14), ...around] };
+  const nx = -uy, ny = ux, mid = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
+  return { at: mid, text, className, candidates: [side(nx * 14, ny * 14), side(-nx * 14, -ny * 14), side(nx * 14 + ux * 24, ny * 14 + uy * 24), side(-nx * 14 - ux * 24, -ny * 14 - uy * 24), side(nx * 14 - ux * 24, ny * 14 - uy * 24), side(-nx * 14 + ux * 24, -ny * 14 + uy * 24), ...around] };
+}
+const coefficient = c => (Number.isInteger(c) ? String(c) : String(Number(c.toFixed(3)))).replace('-', '−');
 function CoordinatePicture({
   state,
   vector,
   functional = false
 }) {
   const first = state.S.map(row => row[0] * state.coordinates[0]);
-  return <Plane label={functional ? 'Same physical vector with functional level lines' : 'Same physical vector assembled along the selected basis'} domain={[-4.5, 4.5]} lines={functional ? levelLines() : []} vectors={[{
-    to: state.S.map(row => row[0]),
-    kind: 'left',
-    label: `basis0=${pair(state.S.map(row => row[0]))}`
+  const e0 = state.S.map(row => row[0]), e1 = state.S.map(row => row[1]);
+  const tip = vector[0] * 2 - vector[1];
+  const levels = functional ? levelLines([-4.5, 4.5], tip) : [];
+  const tags = [arrowTag([0, 0], vector, 'v', 'result'), arrowTag([0, 0], e0, 'e′₀', 'left'), arrowTag([0, 0], e1, 'e′₁', 'right'), arrowTag([0, 0], first, `${coefficient(state.coordinates[0])}·e′₀`, 'left', 'middle'), arrowTag(first, vector, `${coefficient(state.coordinates[1])}·e′₁`, 'right', 'middle')].filter(Boolean);
+  return <Plane label={functional ? 'Same physical vector with integer level lines of the functional' : 'Same physical vector assembled along the selected basis'} domain={[-4.5, 4.5]} legend={false} lines={[...levels.map(l => ({
+    points: l.points,
+    kind: l.kind
+  })), ...(functional ? [{
+    points: [[0, 0], [vector[0], 0], vector],
+    kind: 'auxiliary'
+  }] : [])]} vectors={[{
+    to: e0,
+    kind: 'left'
   }, {
-    to: state.S.map(row => row[1]),
-    kind: 'right',
-    label: `basis1=${pair(state.S.map(row => row[1]))}`
+    to: e1,
+    kind: 'right'
   }, {
     to: first,
     kind: 'left',
-    dashed: true,
-    label: `component0=${pair(first)}`
+    dashed: true
   }, {
     from: first,
     to: vector,
     kind: 'right',
-    dashed: true,
-    label: `component1=${pair(state.S.map(row => row[1] * state.coordinates[1]))}`
+    dashed: true
   }, {
     to: vector,
-    kind: 'result',
-    label: `physical v=${pair(vector)}`
-  }]} />;
+    kind: 'result'
+  }]} overlay={(px, py, bounds) => {
+    const levelTags = levels.filter(l => l.label).map(l => ({ text: l.label, at: l.at, className: l.kind === 'selected' ? 'left' : 'reference', candidates: l.at[1] >= 4.5 ? [[0, -6, 'middle'], [-14, -6, 'middle'], [14, -6, 'middle']] : [[6, 5, 'start'], [6, -8, 'start'], [6, 18, 'start']] }));
+    const placed = placeTags([...levelTags, ...tags], px, py, { ...bounds, reserved: [...bounds.reserved, [px(0) - 6, py(0) - 6, px(0) + 6, py(0) + 6], ...[[[0, 0], e0], [[0, 0], e1], [[0, 0], first], [first, vector], [[0, 0], vector]].flatMap(([from, to]) => segmentBoxes(from, to, px, py))] });
+    return <g>{placed.map((t, i) => <text key={i} className={'ef-tag ' + t.className} x={t.x} y={t.y} textAnchor={t.anchor}>{t.text}</text>)}</g>;
+  }} />;
 }
 function BasisLab({
   mode
@@ -243,20 +254,23 @@ function BasisLab({
     metric: 'metric coordinates'
   };
   const terms = state.metric.flatMap((row, i) => row.map((value, j) => state.coordinates[i] * value * state.coordinates[j]));
-  return <Lab id={'basis-' + mode} label={names[mode]}><Figure name={'basis-' + mode + '-live'} caption={mode === 'vector' ? 'The physical white vector stays fixed. Its new coordinate weights assemble the same endpoint along the amber and cyan basis directions.' : mode === 'functional' ? 'Each level line has the same scalar measurement in physical space. The new coefficients act on the new coordinates, preserving that measurement.' : 'Each coordinate pair passes through its own metric entry. The signed terms restore the physical squared length even when a naive coordinate-square sum changes.'}><CoordinatePicture state={state} vector={vector} functional={mode === 'functional'} /><Panels><Matrix values={state.S} label="S; new basis columns in old coordinates" /><Matrix values={state.coordinates} label="New coordinates v′" kind="right" /></Panels>{mode === 'functional' && <><Matrix values={state.newFunctional} label="New functional coefficients f′=Sᵀ[2,−1]" /><ProductJoin label="Functional pairing in new coordinates" terms={state.coordinates.map((a, i) => ({
+  const [c0, c1] = state.coordinates, e0 = state.S.map(row => row[0]), e1 = state.S.map(row => row[1]);
+  const [g0, g1] = state.newFunctional, tip = 2 * vector[0] - vector[1], n = coefficient;
+  const controls = <div className="ef-controls"><Select label={`${mode} basis`} value={basis} onChange={setBasis} options={Object.keys(basisPresets).map(key => [key, key])} /><Select label={`${mode} physical vector`} value={index} onChange={v => setIndex(Number(v))} options={basisVectors.map((v, i) => [i, pair(v)])} /><Reset name={names[mode]} onClick={() => {
+      setBasis('shear');
+      setIndex(0);
+    }} /></div>;
+  return <Lab id={'basis-' + mode} label={names[mode]}><Figure name={'basis-' + mode + '-live'} caption={mode === 'vector' ? 'The physical white vector v stays fixed. Its new coordinates weight the amber basis arrow e′₀ and the cyan basis arrow e′₁; the dashed steps assemble the same endpoint.' : mode === 'functional' ? `Faint lines are the integer levels of ℓ, so each stripe crossed changes the measurement by 1. The amber dashed line ℓ = ${tip} passes through the tip of v. The dotted path takes the old steps along the grid axes; the dashed path takes the new steps along e′₀ and e′₁. Both paths end on the same level.` : 'The arrows show v and the new basis. Each coordinate pair below passes through its own metric entry; the signed terms restore the physical squared length even when a naive coordinate-square sum changes.'}><CoordinatePicture state={state} vector={vector} functional={mode === 'functional'} />{controls}<p className="ef-readout">e′₀ = {pair(e0)}, e′₁ = {pair(e1)}; v = {n(c0)}·e′₀ + {n(c1)}·e′₁ = {pair(vector)}.{mode === 'functional' && ` Old steps: ${n(vector[0])} along e₀ change ℓ by ${n(2 * vector[0])}, then ${n(vector[1])} along e₁ change it by ${n(-vector[1])}. New steps: ${n(c0)} along e′₀ change ℓ by ${n(c0 * g0)}, then ${n(c1)} along e′₁ change it by ${n(c1 * g1)}. Both reach ℓ = ${n(tip)}.`}</p></Figure><div className="ef-lab-detail"><Panels><Matrix values={state.S} label="S; new basis columns in old coordinates" /><Matrix values={state.coordinates} label="New coordinates v′" kind="right" /></Panels>{mode === 'functional' && <><Matrix values={state.newFunctional} label="New functional coefficients f′ = Sᵀ[2, −1]" /><ProductJoin label="Functional pairing in new coordinates" terms={state.coordinates.map((a, i) => ({
           a,
           b: state.newFunctional[i],
           product: a * state.newFunctional[i],
           name: `coordinate ${i}`
-        }))} /><p className="ef-readout">Old measurement2v₀−v₁={f(state.measurement)}; new pairing={f(state.newMeasurement)}.</p></>}{mode === 'metric' && <><Matrix values={state.metric} label="G′=SᵀS; one entry per coordinate pair" /><NumericTable label="Every metric pair contribution" headers={['i,j', 'v′i', 'G′ij', 'v′j', 'Product']} rows={state.metric.flatMap((row, i) => row.map((value, j) => [pair([i, j]), state.coordinates[i], value, state.coordinates[j], terms[2 * i + j]]))} /><ProductJoin label="Four metric pair contributions join" terms={terms.map((product, t) => ({
+        }))} /><p className="ef-readout">Old measurement 2v₀ − v₁ = {f(state.measurement)}; new pairing = {f(state.newMeasurement)}.</p></>}{mode === 'metric' && <><Matrix values={state.metric} label="G′ = SᵀS; one entry per coordinate pair" /><NumericTable label="Every metric pair contribution" headers={['i, j', 'v′ᵢ', 'G′ᵢⱼ', 'v′ⱼ', 'Product']} rows={state.metric.flatMap((row, i) => row.map((value, j) => [pair([i, j]), state.coordinates[i], value, state.coordinates[j], terms[2 * i + j]]))} /><ProductJoin label="Four metric pair contributions join" terms={terms.map((product, t) => ({
           a: state.coordinates[Math.floor(t / 2)] * state.metric[Math.floor(t / 2)][t % 2],
           b: state.coordinates[t % 2],
           product,
-          name: `pair${pair([Math.floor(t / 2), t % 2])}`
-        }))} /><p className="ef-readout">Naive new-coordinate squares={f(state.coordinateSquares)}. Metric result={f(state.metricNormSquared)}. Old physical squared length={f(state.normSquared)}.</p></>}</Figure><div className="ef-controls"><Select label={`${mode} basis`} value={basis} onChange={setBasis} options={Object.keys(basisPresets).map(key => [key, key])} /><Select label={`${mode} physical vector`} value={index} onChange={v => setIndex(Number(v))} options={basisVectors.map((v, i) => [i, pair(v)])} /><Reset name={names[mode]} onClick={() => {
-        setBasis('shear');
-        setIndex(0);
-      }} /></div></Lab>;
+          name: `pair ${pair([Math.floor(t / 2), t % 2])}`
+        }))} /><p className="ef-readout">Naive new-coordinate squares = {f(state.coordinateSquares)}. Metric result = {f(state.metricNormSquared)}. Old physical squared length = {f(state.normSquared)}.</p></>}</div></Lab>;
 }
 export function VectorCoordinatesLab() {
   return <BasisLab mode="vector" />;

@@ -22,26 +22,15 @@ export function DataTable({ label, columns, rows, scrollRows = false }) {
   return <div className={`so-table${scrollRows ? " so-table-rows" : ""}`} tabIndex={0} role="region" aria-label={scrollRows ? `${label}; scroll to read all ${rows.length} rows` : label}><table><caption>{label}</caption><thead><tr>{columns.map((v, i) => <th key={i} scope="col">{v}</th>)}</tr></thead><tbody>{rows.map((row, i) => <tr key={i}>{row.map((v, j) => j === 0 ? <th key={j} scope="row">{v}</th> : <td key={j}>{v}</td>)}</tr>)}</tbody></table></div>;
 }
 
-export function Matrix({ label, values, rows, columns, selected, scale, rowColours, columnColours }) {
+export const neutralFill = (v, magnitude) => v === 0 || magnitude === 0 ? 'transparent' : `rgb(222 219 212 / ${.06 + .34 * Math.min(1, Math.abs(v) / magnitude)})`;
+export function Matrix({ label, values, rows, columns, selected, scale, rowColours, columnColours, neutral = true }) {
   const magnitude = scale ?? Math.max(...values.flat().map(Math.abs));
-  return <div className={`so-matrix-block${values[0].length >= 4 ? " so-matrix-wide" : ""}`}><p className="so-object-label">{label} · {values.length} × {values[0].length}</p><div className="so-table" tabIndex={0} role="region" aria-label={`${label} matrix entries`}><table className="so-matrix"><thead><tr><th scope="col">row / column</th>{values[0].map((_, j) => <th scope="col" key={j} style={{ color: columnColours?.[j] }}>{columns?.[j] ?? `c${j + 1}`}</th>)}</tr></thead><tbody>{values.map((row, i) => <tr key={i}><th scope="row" style={{ color: rowColours?.[i] }}>{rows?.[i] ?? `r${i + 1}`}</th>{row.map((v, j) => <td key={j} className={selected?.[0] === i && selected?.[1] === j ? 'so-selected-cell' : undefined} style={{ backgroundColor: v === 0 ? 'transparent' : `rgb(${v > 0 ? '130 205 226' : '238 164 186'} / ${.08 + .25 * Math.min(1, Math.abs(v) / magnitude)})` }}>{fmt(v)}</td>)}</tr>)}</tbody></table></div><p className="so-scale">{magnitude === 0 ? "Every entry is zero; all cells have neutral fill." : <>Signed cell fill: rose −{fmt(magnitude)} · neutral 0 · cyan +{fmt(magnitude)}.</>} Labels identify coordinates.</p></div>;
+  return <div className={`so-matrix-block${values[0].length >= 4 ? " so-matrix-wide" : ""}`}><p className="so-object-label">{label} · {values.length} × {values[0].length}</p><div className="so-table" tabIndex={0} role="region" aria-label={`${label} matrix entries`}><table className="so-matrix"><thead><tr><th scope="col"><span className="so-visually-hidden">row / column</span></th>{values[0].map((_, j) => <th scope="col" key={j} style={{ color: columnColours?.[j] }}>{columns?.[j] ?? `c${j + 1}`}</th>)}</tr></thead><tbody>{values.map((row, i) => <tr key={i}><th scope="row" style={{ color: rowColours?.[i] }}>{rows?.[i] ?? `r${i + 1}`}</th>{row.map((v, j) => <td key={j} className={[selected?.[0] === i && selected?.[1] === j ? 'so-selected-cell' : '', neutral && v < 0 ? 'so-neg-cell' : ''].join(' ').trim() || undefined} style={{ backgroundColor: neutral ? neutralFill(v, magnitude) : v === 0 ? 'transparent' : `rgb(${v > 0 ? '130 205 226' : '238 164 186'} / ${.08 + .25 * Math.min(1, Math.abs(v) / magnitude)})` }}>{fmt(v)}</td>)}</tr>)}</tbody></table></div><p className="so-scale">{magnitude === 0 ? "Every entry is zero; all cells have neutral fill." : neutral ? <>Cell shading grows with size, up to {fmt(magnitude)}; a dashed inner border marks a negative entry. Hues name identities only.</> : <>Signed cell fill: rose −{fmt(magnitude)} · neutral 0 · cyan +{fmt(magnitude)}.</>} Labels identify coordinates.</p></div>;
 }
 
-export function NumericControl({ label, value, onChange, min, max, step = 1, integer = false, resetKey = 0 }) {
+export function NumericControl({ label, value, onChange, min, max, step = 1, integer = false }) {
   const id = useId();
-  const [draft, setDraft] = useState(String(value));
-  const [error, setError] = useState('');
-  useEffect(() => { setDraft(String(value)); setError(''); }, [value, resetKey]);
-  const edit = text => {
-    setDraft(text);
-    const next = Number(text);
-    if (text.trim() === '' || !Number.isFinite(next) || next < min || next > max || (integer && !Number.isInteger(next))) {
-      setError(`Enter ${integer ? 'an integer' : 'a finite number'} from ${min} to ${max}. Showing applied value ${fmt(value)}.`);
-      return;
-    }
-    setError(''); onChange(next);
-  };
-  return <div className="so-field"><label htmlFor={id}>{label}</label><span className="so-applied">Applied: {fmt(value)}</span><input id={id} type="range" min={min} max={max} step={step} value={value} onChange={event => { const next = Number(event.target.value); setDraft(String(next)); setError(''); onChange(next); }} /><label className="so-numeric-label" htmlFor={`${id}-number`}>Enter {label.toLowerCase()}</label><input id={`${id}-number`} type="text" inputMode="decimal" value={draft} onChange={event => edit(event.target.value)} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} />{error && <p id={`${id}-error`} role="status" className="so-error">{error}</p>}</div>;
+  return <div className="so-field"><label htmlFor={id}>{label}: <output htmlFor={id} className="so-applied-value">{fmt(value)}</output></label><input id={id} type="range" min={min} max={max} step={integer ? 1 : step} value={value} onChange={event => onChange(Number(event.target.value))} /></div>;
 }
 
 export function SelectControl({ label, value, options, onChange }) {
@@ -118,6 +107,20 @@ export function VectorView({ label, vectors, domain = [-1.5, 1.5], xLabel, yLabe
   return <div><Plane label={label} domain={domain} xLabel={xLabel} yLabel={yLabel} yDomain={scalar ? [-.3, .3] : undefined} equal={!scalar} compact={scalar}>{map => vectors.map((v, i) => <Arrow key={i} {...v} map={map} />)}</Plane><Key items={vectors.map(v => [`${v.label}: ${vec(v.end)}`, v.colour, v.shape === 'square' ? '■' : v.shape === 'triangle' ? '▲' : v.shape === 'diamond' ? '◆' : v.shape === 'cross' ? '×' : '●'])} /></div>;
 }
 
-export function Masses({ label, p }) {
-  return <div className="so-masses"><p>{label}</p><div className="so-mass-axis" role="img" aria-label={`Success ${probability(p)}, failure ${probability(1 - p)}`}><span style={{ width: `${100 * p}%`, background: ink.amber }} /><span style={{ width: `${100 * (1 - p)}%`, background: ink.cyan }} /></div><Key items={[[`success y=1: ${probability(p)}`, ink.amber, '■'], [`failure y=0: ${probability(1 - p)}`, ink.cyan, '●']]} /></div>;
+export function Masses({ label, p, neutral = false }) {
+  const one = neutral ? ink.neutral : ink.amber, zero = neutral ? 'repeating-linear-gradient(135deg,#55534e 0 4px,#2a2926 4px 8px)' : ink.cyan;
+  return <div className="so-masses"><p>{label}</p><div className="so-mass-axis" role="img" aria-label={`Success ${probability(p)}, failure ${probability(1 - p)}`}><span style={{ width: `${100 * p}%`, background: one }} /><span style={{ width: `${100 * (1 - p)}%`, background: zero }} /></div><Key items={[[`${neutral ? 'solid: ' : ''}success y=1: ${probability(p)}`, one, '■'], [`${neutral ? 'hatched: ' : ''}failure y=0: ${probability(1 - p)}`, neutral ? ink.muted : ink.cyan, neutral ? '▨' : '●']]} /></div>;
+}
+
+/* Exact numbers for a drawing, kept available without repeating the drawing in the reading flow. */
+export function ExactValues({ summary = 'Exact values for this drawing', children }) {
+  return <details className="so-exact"><summary>{summary}</summary>{children}</details>;
+}
+
+const thumbFill = (v, magnitude) => v === 0 || magnitude === 0 ? 'transparent' : `rgb(222 219 212 / ${.12 + .73 * Math.min(1, Math.abs(v) / magnitude)})`;
+
+/* A small heat map of a matrix: neutral shading grows with size; a dashed inner square marks a negative entry. */
+export function HeatThumb({ label, values, scale, outlined = false, dashed = false, selected }) {
+  const n = values.length, m = values[0].length, cell = 10;
+  return <div className={`so-thumb${outlined ? ' so-thumb-traced' : ''}${dashed ? ' so-thumb-cross' : ''}`}><svg viewBox={`-1 -1 ${m * cell + 2} ${n * cell + 2}`} role="img" aria-label={`${label}: ${values.map(row => row.map(fmt).join(', ')).join('; ')}`}>{values.flatMap((row, i) => row.map((v, j) => <rect key={`${i}-${j}`} x={j * cell} y={i * cell} width={cell} height={cell} fill={thumbFill(v, scale)} stroke="#55514a" strokeWidth=".6" />))}{values.flatMap((row, i) => row.map((v, j) => v < 0 ? <rect key={`n${i}-${j}`} x={j * cell + 1.6} y={i * cell + 1.6} width={cell - 3.2} height={cell - 3.2} fill="none" stroke="#121212" strokeWidth="1" strokeDasharray="1.6 1.2" /> : null))}{m === 4 && n === 4 && <path d={`M${2 * cell},0V${4 * cell}M0,${2 * cell}H${4 * cell}`} stroke="#94928d" strokeWidth="1.2" />}{selected && <rect x={selected[1] * cell + .8} y={selected[0] * cell + .8} width={cell - 1.6} height={cell - 1.6} fill="none" stroke={ink.neutral} strokeWidth="1.6" />}</svg><span>{label}</span></div>;
 }

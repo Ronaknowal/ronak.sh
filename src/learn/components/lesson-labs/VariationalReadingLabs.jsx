@@ -3,16 +3,16 @@ import { FlowLab, FlowControls, FlowSlider, FlowChoice, FlowReadout } from './Le
 import { finiteApproximation, gaussianProjection, coordinateAscent, mixtureProjection, variationalGradients } from '../../data/variational-inference-models.js';
 import { hierarchyProposal, sleepUpdates, finiteImportance, batches } from '../../data/variational-reading-models.js';
 import { VFigure, vf } from './VariationalReadingPrimitives.jsx';
-import { FiniteShape, GaussianPlane } from './VariationalFoundationDrawings.jsx';
+import { FiniteShape, GaussianPlane, EvidenceBars, EvidenceAxisNote } from './VariationalFoundationDrawings.jsx';
 import { CaviShape, MixtureShape, GradientShape } from './VariationalGradientDrawings.jsx';
 import { ProposalShape, SleepShape, ImportanceShape } from './VariationalStructuredDrawings.jsx';
 
 export function FiniteLab() {
   const [first,setFirst]=useState(.2),[share,setShare]=useState(.5),[family,setFamily]=useState('restricted');
   const result=finiteApproximation(first,family==='restricted' ? .5 : share);
-  return <FlowLab id="vi-V06" label="Finite target, family and ELBO"><VFigure id="V06"><FiniteShape result={result} controls={<><FlowReadout>ELBO <strong>{vf(result.elbo)}</strong> plus KL <strong>{vf(result.kl)}</strong> equals fixed log evidence <strong>{vf(result.logEvidence)}</strong>. These are exact finite sums.</FlowReadout><FlowControls>
+  return <FlowLab id="vi-V06" label="Finite target, family and ELBO"><VFigure id="V06"><FiniteShape result={result} controls={<><EvidenceBars live rows={[['current q',result]]}/><FlowReadout>ELBO <strong>{vf(result.elbo)}</strong> plus KL <strong>{vf(result.kl)}</strong> equals fixed log evidence <strong>{vf(result.logEvidence)}</strong>. These are exact finite sums.</FlowReadout><FlowControls>
     <FlowChoice label="Family" value={family} onChange={setFamily} options={[[ 'restricted','B=C restricted'],['free','Free B share']]}/>
-    <FlowSlider name="q_A" value={first} onChange={setFirst} min={0} max={1} step={.01}/>
+    <FlowSlider name={<span>q<sub>A</sub></span>} value={first} onChange={setFirst} min={0} max={1} step={.01}/>
     {family==='free' && <FlowSlider name="B share of remaining mass" value={share} onChange={setShare} min={0} max={1} step={.01}/>}
     <button type="button" onClick={()=>{setFirst(.2);setShare(.5);setFamily('restricted');}}>Reset</button>
   </FlowControls></>}/></VFigure></FlowLab>;
@@ -20,7 +20,7 @@ export function FiniteLab() {
 export function CovarianceLab() {
   const [rho,setRho]=useState(.8),[family,setFamily]=useState('mean-field');
   const result=gaussianProjection(rho,family);
-  return <FlowLab id="vi-V15" label="Covariance and consequential uncertainty"><VFigure id="V15"><GaussianPlane target={result.target} covariance={result.covariance} controls={<><FlowReadout>Reverse KL is <strong>{vf(result.kl)}</strong>. Sum variance p/q is <strong>{vf(result.targetSumVariance)} / {vf(result.sumVariance)}</strong>; difference variance p/q is <strong>{vf(result.targetDifferenceVariance)} / {vf(result.differenceVariance)}</strong>. Radius1 encloses39.35% of each two-dimensional Gaussian.</FlowReadout><FlowControls>
+  return <FlowLab id="vi-V15" label="Covariance and consequential uncertainty"><VFigure id="V15"><GaussianPlane target={result.target} covariance={result.covariance} controls={<><FlowReadout>Reverse KL is <strong>{vf(result.kl)}</strong>. Sum variance p/q is <strong>{vf(result.targetSumVariance)} / {vf(result.sumVariance)}</strong>; difference variance p/q is <strong>{vf(result.targetDifferenceVariance)} / {vf(result.differenceVariance)}</strong>. Radius 1 encloses 39.35% of each two-dimensional Gaussian.</FlowReadout><FlowControls>
     <FlowSlider name="Target correlation ρ" value={rho} onChange={setRho} min={-.95} max={.95} step={.05}/>
     <FlowChoice label="Approximation" value={family} onChange={setFamily} options={[[ 'mean-field','Reverse-KL independent'],['marginals','Product of target marginals'],['full','Full target covariance']]}/>
     <button type="button" onClick={()=>{setRho(.8);setFamily('mean-field');}}>Reset</button>
@@ -38,7 +38,7 @@ export function CoordinateLab() {
 export function MixtureLab() {
   const [separation,setSeparation]=useState(3),[mean,setMean]=useState(0),[sd,setSd]=useState(3);
   const result=useMemo(()=>mixtureProjection(mean,sd,separation),[mean,sd,separation]);
-  return <FlowLab id="vi-V25" label="A two-mode target and one Gaussian"><VFigure id="V25"><MixtureShape result={result} controls={<><FlowReadout>Quadrature KL is <strong>{vf(result.kl)}</strong>; q sign probability is <strong>{vf(result.rightProbability)}</strong>, while the symmetric target has <strong>.5</strong>. Curves show θ∈[−8,8]; KL uses the separate ε∈[−9,9] integration window with1440 Simpson subintervals.</FlowReadout><FlowControls>
+  return <FlowLab id="vi-V25" label="A two-mode target and one Gaussian"><VFigure id="V25"><MixtureShape result={result} controls={<><FlowReadout>Quadrature KL is <strong>{vf(result.kl)}</strong>; q sign probability is <strong>{vf(result.rightProbability)}</strong>, while the symmetric target has <strong>.5</strong>.</FlowReadout><FlowControls>
     <FlowSlider name="Mode separation d" value={separation} onChange={setSeparation} min={0} max={4} step={.25}/>
     <FlowSlider name="Approximation mean" value={mean} onChange={setMean} min={-4} max={4} step={.25}/>
     <FlowSlider name="Approximation SD" value={sd} onChange={setSd} min={.3} max={3} step={.1}/>
@@ -51,7 +51,7 @@ export function GradientLab() {
   const editSeed=event=>{
     const text=event.target.value;setDraft(text);
     const value=Number(text);
-    if(!/^\d+$/.test(text)||!Number.isInteger(value)||value<1||value>4294967295){setError('Use an integer seed from1 through4294967295. The last valid calculation stays visible.');return;}
+    if(!/^\d+$/.test(text)||!Number.isInteger(value)||value<1||value>4294967295){setError('Use an integer seed from 1 through 4294967295. The last valid calculation stays visible.');return;}
     setError('');setSeed(value);
   };
   return <FlowLab id="vi-V30" label="Whole actual pathwise and score gradient draws"><VFigure id="V30"><GradientShape result={result} selected={index} estimator={estimator} controls={<><FlowReadout>Valid seed <strong>{seed}</strong>, <strong>{count}</strong> independent draws. Analytic ascent gradients are <strong>{vf(result.exactMean)}</strong> for mean and <strong>{vf(result.exactLogSd)}</strong> for log SD. Sample means and MCSE are computed from the whole visible table, without a universal variance ranking.</FlowReadout><FlowControls>
@@ -71,7 +71,7 @@ export function HierarchyLab() {
   return <FlowLab id="vi-V42" label="Selected structured natural proposal and full-data reference"><VFigure id="V42"><ProposalShape result={result} controls={<><FlowReadout>Selected indices <strong>[{result.batch.join(',')}]</strong> propose h <strong>{vf(result.selectedH)}</strong> and step to mean <strong>{vf(result.steppedMean)}</strong>. The separate full-data weighted reference is <strong>{vf(result.referenceSteppedMean)}</strong>. One prior contribution is counted once.</FlowReadout><FlowControls>
     <FlowSlider name="Current E μ" value={mean} onChange={setMean} min={-2} max={4} step={.25}/>
     <FlowChoice label="Selected batch indices" value={batch} onChange={setBatch} options={batches.map((b,i)=>[i,'['+b.join(',')+']'])}/>
-    <FlowSlider name="Natural step weight ρ" value={rho} onChange={setRho} min={0} max={1} step={.05}/>
+    <FlowSlider name="Natural step weight γ" value={rho} onChange={setRho} min={0} max={1} step={.05}/>
     <button type="button" onClick={()=>{setMean(1);setBatch(1);setRho(.25);}}>Reset</button>
   </FlowControls></>}/></VFigure></FlowLab>;
 }
@@ -88,7 +88,7 @@ export function ImportanceLab() {
   const result=finiteImportance(options[proposal],values[quantity]);
   return <FlowLab id="vi-V55" label="Exact finite importance precision and support"><VFigure id="V55"><ImportanceShape result={result} controls={<><FlowReadout>{result.valid ? <>Exact target expectation <strong>{vf(result.integral)}</strong> has no enumeration error. Raw-IS variance <strong>{vf(result.rawVariance)}</strong> is for one independent draw; SN coefficient <strong>{vf(result.snCoefficient)}</strong> gives asymptotic variance divided by count.</> : <>Proposal lacks target support on <strong>{result.missing.map(i=>'ABC'[i]).join(', ')}</strong>. Full-target importance estimates are invalid; no finite precision result is shown.</>}</FlowReadout><FlowControls>
     <FlowChoice label="Proposal q" value={proposal} onChange={setProposal} options={[[ 'uniform','Uniform'],['exact','Exact target'],['skew','(.1,.8,.1)'],['missingB','Missing B']]}/>
-    <FlowChoice label="Reported quantity" value={quantity} onChange={setQuantity} options={[[ 'indicatorA','Indicator A'],['indicatorB','Indicator B'],['stateValue','State values0,1,2']]}/>
+    <FlowChoice label="Reported quantity" value={quantity} onChange={setQuantity} options={[[ 'indicatorA','Indicator A'],['indicatorB','Indicator B'],['stateValue','State values 0, 1, 2']]}/>
     <button type="button" onClick={()=>{setProposal('uniform');setQuantity('indicatorB');}}>Reset</button>
   </FlowControls></>}/></VFigure></FlowLab>;
 }

@@ -12,8 +12,8 @@ export const ink = {
 };
 export const jobInk = { A: ink.amber, B: ink.cyan, C: ink.rose, D: ink.pale };
 export const format = (value, digits = 4) =>
-  value === null
-    ? 'undefined'
+  value === null || value === undefined || !Number.isFinite(value)
+    ? '—'
     : value === 0
       ? '0'
       : Math.abs(value) < 0.0001

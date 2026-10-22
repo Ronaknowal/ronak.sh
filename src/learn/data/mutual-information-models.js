@@ -225,6 +225,30 @@ export function bottleneckIterations(beta = 3, steps = 12, initialization = 'sig
     current: rows.at(-1)
   });
 }
+// Complete updates from the informative start until no encoder entry moves by
+// more than the tolerance (or the step cap is reached). Used for the
+// information-curve drawing; the stepped lab above keeps its 40-update cap.
+export function bottleneckConverged(beta = 3, labelError = 0.1, maxSteps = 60000, tolerance = 1e-12) {
+  bounded(beta, 0, 12, 'Relevance weight');
+  bounded(labelError, 0.05, 0.45, 'Label flip probability');
+  let encoder = [[0.8, 0.2], [0.6, 0.4], [0.3, 0.7], [0.2, 0.8]], state = encoderState(encoder, labelError, beta), steps = 0;
+  while (steps < maxSteps) {
+    const distortion = state.pYGivenX.map(probabilities => state.decoder.map(decoder => klNats(probabilities, decoder)));
+    const next = distortion.map(costs => {
+      const logWeights = costs.map((cost, z) => state.pZ[z] > 0 ? Math.log(state.pZ[z]) - beta * cost : -Infinity);
+      const maximum = Math.max(...logWeights);
+      const weights = logWeights.map(value => Math.exp(value - maximum));
+      const normalizer = sum(weights);
+      return weights.map(value => value / normalizer);
+    });
+    const change = Math.max(...next.flatMap((row, x) => row.map((value, z) => Math.abs(value - encoder[x][z]))));
+    encoder = next;
+    state = encoderState(encoder, labelError, beta);
+    steps += 1;
+    if (change < tolerance) break;
+  }
+  return readonly({beta, steps, rate: Math.max(0, state.rate), relevance: Math.max(0, state.relevance), objective: state.objective});
+}
 export function variationalInformationBounds(referenceOne = 0.5, decoderError = 0.26, beta = 3) {
   bounded(referenceOne, 0.02, 0.98, 'Reference probability of Z=1');
   bounded(decoderError, 0.02, 0.98, 'Decoder probability of a flipped label');

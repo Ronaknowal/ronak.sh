@@ -40,12 +40,12 @@ def exact_test(x, y, bandwidths=(1,)):
     return observed, tail, len(statistics), tail / len(statistics)
 
 
-x, y = [-1, -0.5, 0], [0.5, 1, 1.5]
+x, y = [-1, -0.5, 0, 0.5, 1], [2, 2.5, 3]
 score, tail, count, p_value = exact_test(x, y, (0.75,))
 print("Statistic:", round(score, 6))
 print("Tail / allocations / p-value:", tail, count, round(p_value, 6))
 print("Reject at level 0.05:", p_value <= 0.05)
-assert count == 20 and tail == 2
+assert count == 56 and tail == 1
 assert exact_test(y, x, (0.75,))[-1] == p_value
 assert exact_test(x, y, (0.75,)) == exact_test(x, y, (0.75,))
 print("Swap invariance and deterministic rerun: passed")

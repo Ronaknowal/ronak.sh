@@ -1,0 +1,203 @@
+{
+  "route": "/learn/topic/decision-theory-risk-cost-sensitive-decisions",
+  "layouts": {
+    "desktop": {
+      "figures": 28,
+      "labStates": 414,
+      "sizes": {
+        "DT03b": {
+          "minLabelPx": 14.5,
+          "maxLabelPx": 16.4,
+          "bodyPx": 16,
+          "minRatio": 0.91
+        },
+        "DT05": {
+          "minLabelPx": 15,
+          "maxLabelPx": 16.9,
+          "bodyPx": 16,
+          "minRatio": 0.93
+        },
+        "DT08b": {
+          "minLabelPx": 15,
+          "maxLabelPx": 16.9,
+          "bodyPx": 16,
+          "minRatio": 0.93
+        },
+        "DT10": {
+          "minLabelPx": 19.4,
+          "maxLabelPx": 21.9,
+          "bodyPx": 16,
+          "minRatio": 1.21
+        },
+        "DT12b": {
+          "minLabelPx": 14.1,
+          "maxLabelPx": 15.9,
+          "bodyPx": 16,
+          "minRatio": 0.88
+        },
+        "DT13": {
+          "minLabelPx": 15,
+          "maxLabelPx": 16.9,
+          "bodyPx": 16,
+          "minRatio": 0.93
+        },
+        "DT16": {
+          "minLabelPx": 19.4,
+          "maxLabelPx": 21.9,
+          "bodyPx": 16,
+          "minRatio": 1.21
+        },
+        "DT19": {
+          "minLabelPx": 12.6,
+          "maxLabelPx": 14.2,
+          "bodyPx": 16,
+          "minRatio": 0.79
+        },
+        "DT20": {
+          "minLabelPx": 13.9,
+          "maxLabelPx": 15.7,
+          "bodyPx": 16,
+          "minRatio": 0.87
+        }
+      },
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "forbidden": [
+        "brace: Fitting sets with positive savings: {1, 4} saves 9, {2, 3} saves 12, {2, 4} and {3, 4} sav"
+      ]
+    },
+    "phone": {
+      "figures": 28,
+      "labStates": 414,
+      "sizes": {
+        "DT03b": {
+          "minLabelPx": 15.4,
+          "maxLabelPx": 17,
+          "bodyPx": 16,
+          "minRatio": 0.96
+        },
+        "DT05": {
+          "minLabelPx": 15.9,
+          "maxLabelPx": 17.5,
+          "bodyPx": 16,
+          "minRatio": 0.99
+        },
+        "DT08b": {
+          "minLabelPx": 15.9,
+          "maxLabelPx": 17.5,
+          "bodyPx": 16,
+          "minRatio": 0.99
+        },
+        "DT10": {
+          "minLabelPx": 13.4,
+          "maxLabelPx": 14.7,
+          "bodyPx": 16,
+          "minRatio": 0.83
+        },
+        "DT12b": {
+          "minLabelPx": 14.9,
+          "maxLabelPx": 16.5,
+          "bodyPx": 16,
+          "minRatio": 0.93
+        },
+        "DT13": {
+          "minLabelPx": 15.9,
+          "maxLabelPx": 17.5,
+          "bodyPx": 16,
+          "minRatio": 0.99
+        },
+        "DT16": {
+          "minLabelPx": 13.4,
+          "maxLabelPx": 14.7,
+          "bodyPx": 16,
+          "minRatio": 0.83
+        },
+        "DT19": {
+          "minLabelPx": 13.4,
+          "maxLabelPx": 14.7,
+          "bodyPx": 16,
+          "minRatio": 0.83
+        },
+        "DT20": {
+          "minLabelPx": 14.7,
+          "maxLabelPx": 16.2,
+          "bodyPx": 16,
+          "minRatio": 0.92
+        }
+      },
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "forbidden": [
+        "brace: Fitting sets with positive savings: {1, 4} saves 9, {2, 3} saves 12, {2, 4} and {3, 4} sav"
+      ]
+    },
+    "tablet200": {
+      "figures": 28,
+      "labStates": 414,
+      "sizes": {
+        "DT03b": {
+          "minLabelPx": 18.1,
+          "maxLabelPx": 19.9,
+          "bodyPx": 32,
+          "minRatio": 0.56
+        },
+        "DT05": {
+          "minLabelPx": 18.6,
+          "maxLabelPx": 20.6,
+          "bodyPx": 32,
+          "minRatio": 0.58
+        },
+        "DT08b": {
+          "minLabelPx": 18.6,
+          "maxLabelPx": 20.6,
+          "bodyPx": 32,
+          "minRatio": 0.58
+        },
+        "DT10": {
+          "minLabelPx": 15.7,
+          "maxLabelPx": 17.3,
+          "bodyPx": 32,
+          "minRatio": 0.49
+        },
+        "DT12b": {
+          "minLabelPx": 17.5,
+          "maxLabelPx": 19.4,
+          "bodyPx": 32,
+          "minRatio": 0.55
+        },
+        "DT13": {
+          "minLabelPx": 18.6,
+          "maxLabelPx": 20.6,
+          "bodyPx": 32,
+          "minRatio": 0.58
+        },
+        "DT16": {
+          "minLabelPx": 15.7,
+          "maxLabelPx": 17.3,
+          "bodyPx": 32,
+          "minRatio": 0.49
+        },
+        "DT19": {
+          "minLabelPx": 15.7,
+          "maxLabelPx": 17.3,
+          "bodyPx": 32,
+          "minRatio": 0.49
+        },
+        "DT20": {
+          "minLabelPx": 17.3,
+          "maxLabelPx": 19.1,
+          "bodyPx": 32,
+          "minRatio": 0.54
+        }
+      },
+      "problems": [],
+      "errors": [],
+      "overflow": 0,
+      "forbidden": [
+        "brace: Fitting sets with positive savings: {1, 4} saves 9, {2, 3} saves 12, {2, 4} and {3, 4} sav"
+      ]
+    }
+  }
+}

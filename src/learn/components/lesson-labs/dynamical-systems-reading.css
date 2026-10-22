@@ -1,13 +1,17 @@
 /* Dynamical Systems reading flow. Figures sit on the page background without frames;
-   drawings keep reader-size labels by holding a minimum width in rem. */
+   drawings scale to the reading column (labels are enlarged in script when text is zoomed). */
 .dyn-lesson { overflow-wrap: anywhere; }
 .dyn-figure { margin: 1.5rem 0 1.9rem; padding: 0; border: 0; background: transparent; min-width: 0; }
 .dyn-figure figcaption { margin-top: .8rem; line-height: 1.7; color: #bdb9b0; font-size: .95rem; }
 .dyn-region { min-width: 0; max-width: 100%; }
 .dyn-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
 .dyn-scroll:focus-visible { outline: 2px solid #efb95f; outline-offset: 3px; }
-.dyn-scroll-hint { margin: .4rem 0; font-size: .85rem; color: #bdb9b0; }
+.dyn-drawing { min-width: 0; max-width: 100%; }
 .dyn-scene { display: block; width: 100%; height: auto; overflow: visible; }
+.dyn-scroll--equation[data-fit='tight'], .dyn-scroll--table[data-fit='tight'] { font-size: .84em; }
+.dyn-scroll--equation[data-fit='tighter'], .dyn-scroll--equation[data-fit='scroll'], .dyn-scroll--table[data-fit='tighter'], .dyn-scroll--table[data-fit='scroll'] { font-size: .7em; }
+.dyn-drawing { position: relative; }
+.dyn-rem-probe { position: absolute; width: 1rem; height: 0; visibility: hidden; pointer-events: none; }
 .dyn-label { font-family: inherit; font-variant-numeric: tabular-nums; }
 .dyn-equation { width: max-content; min-width: 100%; }
 .dyn-stack { display: grid; gap: .6rem; min-width: 0; }
@@ -26,9 +30,9 @@
 .dyn-values { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; list-style: none; padding: 0 !important; margin: .5rem 0 !important; font-size: .93rem; font-variant-numeric: tabular-nums; }
 .dyn-values li { margin: 0 !important; }
 .dyn-table { margin: 1rem 0; }
-.dyn-table table { width: max-content; min-width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.dyn-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .dyn-table caption { text-align: left; font-weight: 600; margin-bottom: .5rem; }
-.dyn-table th, .dyn-table td { padding: .55rem .75rem; border-bottom: 1px solid #333; text-align: left; vertical-align: top; }
+.dyn-table th, .dyn-table td { padding: .45rem .5rem; overflow-wrap: normal; border-bottom: 1px solid #333; text-align: left; vertical-align: top; }
 .dyn-lesson .flow-controls { align-items: end; }
 .dyn-editor { display: grid; gap: .35rem; min-width: 0; flex: 1 1 11rem; }
 .dyn-editor input { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; min-height: 2.25rem; padding: .3rem .6rem; width: 100%; max-width: 12rem; }
@@ -40,3 +44,5 @@
 .dyn-practice { margin-block: 1.6rem; }
 .dyn-practice details { margin-block: .6rem; }
 .dyn-practice summary { cursor: pointer; }
+.dyn-coords { display: grid; }
+.dyn-coords span { white-space: nowrap; }

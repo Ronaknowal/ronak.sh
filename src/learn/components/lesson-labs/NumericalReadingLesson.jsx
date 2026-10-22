@@ -36,6 +36,8 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <Prose>{"Relative error divides by "}<InlineMath>{"|q|"}</InlineMath>{" and is undefined when "}<InlineMath>{"q=0"}</InlineMath>{". Near zero, an absolute tolerance in meaningful units matters. Many libraries combine absolute and relative tolerances, but the combination is API-specific. A sum such as "}<InlineMath>{"\\mathrm{atol}+\\mathrm{rtol}|q|"}</InlineMath>{" and a maximum such as "}<InlineMath>{"\\max(\\mathrm{atol},\\mathrm{rtol}|q|)"}</InlineMath>{" are different contracts. Read the actual one rather than treating all "}<code>{"tol"}</code>{" arguments as interchangeable."}</Prose>
 
+<Prose>{"Where can error enter a single contribution to an integral? Follow one sample of the pump rate into its strip of the sum."}</Prose>
+
 <Drawing id="NM04"/>
 
 <Prose>{"The physical model may omit a process; measured inputs may be uncertain; interpolation replaces an unknown shape; finite arithmetic rounds intermediate results. Increasing the number of panels addresses a particular discretization, not all four issues. We do not add arbitrary error labels and call their sum a bound. Valid propagation needs assumptions connecting those errors to the output."}</Prose>
@@ -94,7 +96,11 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"0=f(x)+f'(x)(r-x)+\\tfrac12 f''(\\xi)(r-x)^2,\n\\quad |x_{\\mathrm{new}}-r|\\le\\frac{M}{2m}|x-r|^2."}</MathBlock></div>
 
-<Prose>{"Squaring a small error can rapidly increase accurate digits. The neighborhood and derivative assumptions matter; this is a local result, not a promise from every start."}</Prose>
+<Prose>{"If the error is about "}<InlineMath>{"10^{-3}"}</InlineMath>{", the next one is at most about "}<InlineMath>{"(M/2m)\\cdot10^{-6}"}</InlineMath>{": squaring a small error roughly doubles the number of correct digits. Plot the distance to the root on a log scale and compare it with bisection's halving radius. The third line uses "}<InlineMath>{"(x-1)^2"}</InlineMath>{", whose root 1 is also a zero of its derivative, so the hypothesis "}<InlineMath>{"f'(r)\\ne0"}</InlineMath>{" fails there."}</Prose>
+
+<Drawing id="NM54"/>
+
+<Prose>{"Bisection's radius falls by the same factor at every step, so its points lie on a straight line. Newton's points on "}<InlineMath>{"x^2-2"}</InlineMath>{" bend steeply downward: 0.0858, then 0.00245, then "}<InlineMath>{"2.1\\times10^{-6}"}</InlineMath>{", then "}<InlineMath>{"1.6\\times10^{-12}"}</InlineMath>{". At the repeated root Newton only halves its error, so its dashed line sits on the bisection line. The neighborhood and derivative assumptions matter; this is a local result, not a promise from every start."}</Prose>
 
 <Drawing id="NM13"/>
 
@@ -120,7 +126,7 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <Prose>{"The initial cubic at 0 makes the plain cycle visible immediately. Switch to the safeguarded route without changing the initial question. Follow the full proposed number, the actually visited number, and the retained bracket separately. Edit the starting point; try the zero-derivative and repeated-root cases. A clipped proposal still has its full numerical value printed beside the picture. Reset restores the plain cubic at 0."}</Prose>
 
-<Prose>{"The preserved small example makes the five-step contrast explicit. The fallback at the fifth safeguarded step is intentional: the tangent proposal is close to the root but too close to the current bracket's endpoint for this particular policy."}</Prose>
+<Prose>{"The small program below makes the five-step contrast explicit. The fallback at the fifth safeguarded step is intentional: the tangent proposal is close to the root but too close to the current bracket's endpoint for this particular policy."}</Prose>
 
 <Payload file="newton.py"/><Prose>Recorded output:</Prose><Payload file="newton.stdout.txt" output/>
 
@@ -187,13 +193,13 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <Drawing id="NM24"/>
 
-<Prose>{"Adding a constant leaves a mathematical derivative unchanged. But for "}<InlineMath>{"f(x)=10^{12}+x"}</InlineMath>{", nearby sampled values can round to the same stored value. The preserved central calculation at "}<InlineMath>{"x=1,h=10^{-5}"}</InlineMath>{" returns 0 even though the derivative is 1. The information was lost when storing the function values; dividing the zero difference by a small number cannot recover it. Rewriting a formula to avoid subtracting large nearly equal quantities can be more useful than shrinking "}<InlineMath>{"h"}</InlineMath>{"."}</Prose>
+<Prose>{"Adding a constant leaves a mathematical derivative unchanged. But for "}<InlineMath>{"f(x)=10^{12}+x"}</InlineMath>{", nearby sampled values can round to the same stored value. The central calculation at "}<InlineMath>{"x=1,h=10^{-5}"}</InlineMath>{" returns 0 even though the derivative is 1. The information was lost when storing the function values; dividing the zero difference by a small number cannot recover it. Rewriting a formula to avoid subtracting large nearly equal quantities can be more useful than shrinking "}<InlineMath>{"h"}</InlineMath>{"."}</Prose>
 
 <Drawing id="NM25"/>
 
 <Prose>{"In binary64 arithmetic, "}<InlineMath>{"1+10^{-20}=1"}</InlineMath>{" as a stored number. Here the algorithm never even asks the function at a distinct right-hand coordinate. This coordinate collapse differs from distinct coordinates producing equal rounded function values. Floating-point spacing depends on magnitude; the drawing is a local rounding neighborhood, not a uniformly spaced real-number grid."}</Prose>
 
-<Prose>{"The next preserved program measures actual absolute error against "}<InlineMath>{"\\cos(1)"}</InlineMath>{" for central differences of sine. Initially the errors decrease approximately by a factor of 100 when "}<InlineMath>{"h"}</InlineMath>{" decreases by 10. Later they fluctuate and grow. Those recorded errors are empirical comparisons for this function and environment, distinct from the conditional envelope above. A displayed zero comparison would mean the computed floating-point values agree, not a proof of an exact real-number derivative."}</Prose>
+<Prose>{"The next program measures actual absolute error against "}<InlineMath>{"\\cos(1)"}</InlineMath>{" for central differences of sine. Initially the errors decrease approximately by a factor of 100 when "}<InlineMath>{"h"}</InlineMath>{" decreases by 10. Later they fluctuate and grow. Those recorded errors are empirical comparisons for this function and environment, distinct from the conditional envelope above. A displayed zero comparison would mean the computed floating-point values agree, not a proof of an exact real-number derivative."}</Prose>
 
 <Payload file="differences.py"/><Prose>Recorded output:</Prose><Payload file="differences.stdout.txt" output/>
 
@@ -248,7 +254,7 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <Drawing id="NM33"/>
 
-<Prose>{"For times "}<InlineMath>{"[0,.5,2]"}</InlineMath>{" and rates "}<InlineMath>{"[0,2,2]"}</InlineMath>{", the contributions are "}<InlineMath>{".5(0+2)/2=.5"}</InlineMath>{" and "}<InlineMath>{"1.5(2+2)/2=3"}</InlineMath>{", totaling 3.5 units. Sample indices cannot replace time coordinates. The complete preserved program compares refinement on a known curve and then handles these unequal widths directly."}</Prose>
+<Prose>{"For times "}<InlineMath>{"[0,.5,2]"}</InlineMath>{" and rates "}<InlineMath>{"[0,2,2]"}</InlineMath>{", the contributions are "}<InlineMath>{".5(0+2)/2=.5"}</InlineMath>{" and "}<InlineMath>{"1.5(2+2)/2=3"}</InlineMath>{", totaling 3.5 units. Sample indices cannot replace time coordinates. The complete program below compares refinement on a known curve and then handles these unequal widths directly."}</Prose>
 
 <Payload file="quadrature.py"/><Prose>Recorded output:</Prose><Payload file="quadrature.stdout.txt" output/>
 
@@ -256,7 +262,7 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <Drawing id="NM34"/>
 
-<Prose>{"Now switch from an evaluable formula to observations. The frozen USGS record is from station USGS-01646500, Potomac River near Washington, DC, Little Falls Pump Station, on 1 January 2024 from 00:00 to 02:00 UTC. The nine instantaneous observations, 15 minutes apart, are 9640,9640,9730,9730,9640,9640,9640,9640,9640 cubic feet per second. Their recorded approval status is Approved. That label is part of the source metadata, not a statement that a line between measurements is exact."}</Prose>
+<Prose>{"Now switch from an evaluable formula to observations. The recorded USGS data come from station USGS-01646500, Potomac River near Washington, DC, Little Falls Pump Station, on 1 January 2024 from 00:00 to 02:00 UTC. The nine instantaneous observations, 15 minutes apart, are 9640,9640,9730,9730,9640,9640,9640,9640,9640 cubic feet per second. Their recorded approval status is Approved. That label is part of the source metadata, not a statement that a line between measurements is exact."}</Prose>
 
 <Prose>{"Each ordinary interval lasts 900 seconds. For example, between 00:15 and 00:30, the area is "}<InlineMath>{"900(9640+9730)/2=8{,}716{,}500"}</InlineMath>{" cubic feet. Summing the eight piecewise-linear panels gives "}<InlineMath>{"69{,}570{,}000"}</InlineMath>{" cubic feet. The full shaded plot starts at zero; a separately labelled inset shows only excess above 9640. Shading from a cropped vertical baseline and calling it the total volume would misrepresent the calculation."}</Prose>
 
@@ -273,15 +279,17 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 <span id="6-refine-where-the-function-needs-attention"/>
 <H2>{"8. Spend evaluations where they help"}</H2>
 
+<Prose>{"Uniform refinement samples every region equally. If a function bends sharply in one narrow region, we would rather spend new evaluations there. That local decision needs an error estimate built from computed values alone, and two estimates with different steps supply one. If an estimate's error behaves like "}<InlineMath>{"ch^p"}</InlineMath>{", estimates plotted against "}<InlineMath>{"h^p"}</InlineMath>{" lie on a straight line, and extending that line to "}<InlineMath>{"h^p=0"}</InlineMath>{" removes the error term. Try it on two Simpson cases, where "}<InlineMath>{"p=4"}</InlineMath>{": the resolved peak "}<InlineMath>{"f(x)=1/[1+400(x-.35)^2]"}</InlineMath>{" on "}<InlineMath>{"[0,1]"}</InlineMath>{", whose analytic integral is "}<InlineMath>{"[\\arctan(13)+\\arctan(7)]/20\\approx0.146146"}</InlineMath>{", and the smooth "}<InlineMath>{"\\sin x"}</InlineMath>{" on "}<InlineMath>{"[0,\\pi]"}</InlineMath>{", whose integral is 2."}</Prose>
+
 <Drawing id="NM36"/>
 
-<Prose>{"Uniform refinement samples every region equally. If a function bends sharply in one narrow region, we would rather spend new evaluations there. To make a local decision, first understand a common estimator. Suppose "}<InlineMath>{"A(h)=I+ch^p+\\text{higher terms}"}</InlineMath>{" and "}<InlineMath>{"A(h/2)=I+ch^p/2^p+\\text{higher terms}"}</InlineMath>{". Their difference estimates the leading fine-grid error. Eliminating "}<InlineMath>{"c"}</InlineMath>{" gives"}</Prose>
+<Prose>{"In the first drawing the coarse peak estimate with 2 subintervals sits where the scaled "}<InlineMath>{"h^4"}</InlineMath>{" is 1, and the estimate with 4 subintervals at 1/16. The dashed line through them lands at 0.0919, far below 0.1461: at these steps the peak is not resolved, the higher terms dominate, and the straight-line model is wrong. The second drawing repeats the construction for "}<InlineMath>{"\\sin x"}</InlineMath>{" with 4 and 8 subintervals. Their errors, "}<InlineMath>{"4.6\\times10^{-3}"}</InlineMath>{" and "}<InlineMath>{"2.7\\times10^{-4}"}</InlineMath>{", shrink by about 17, close to the 16 the "}<InlineMath>{"h^4"}</InlineMath>{" model predicts, and the line lands at 1.999983, an error of only "}<InlineMath>{"1.7\\times10^{-5}"}</InlineMath>{". The correction helps only once the estimates are in that regime. The peak is not there even at 32 and 64 subintervals, whose errors shrink by about 400 and change sign rather than shrinking by 16: the corrected value 0.146107 is then further from the reference than the plain 64-subinterval estimate 0.146145. The third drawing shows where "}<InlineMath>{"p"}</InlineMath>{" comes from: halving "}<InlineMath>{"h"}</InlineMath>{" divides the trapezoid error by 4 and Simpson's by 16, slopes −2 and −4 on log axes. In symbols, suppose "}<InlineMath>{"A(h)=I+ch^p+\\text{higher terms}"}</InlineMath>{" and "}<InlineMath>{"A(h/2)=I+ch^p/2^p+\\text{higher terms}"}</InlineMath>{". Their difference estimates the leading fine-grid error. Eliminating "}<InlineMath>{"c"}</InlineMath>{" gives"}</Prose>
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"I\\approx A(h/2)+\\frac{A(h/2)-A(h)}{2^p-1}."}</MathBlock></div>
 
 <Prose>{"This is "}<strong>{"Richardson extrapolation"}</strong>{". It depends on a useful leading error expansion. Agreement of two estimates alone cannot prove that both are close to the true integral."}</Prose>
 
-<Prose>{"Use the resolved peak "}<InlineMath>{"f(x)=1/[1+400(x-.35)^2]"}</InlineMath>{" on "}<InlineMath>{"[0,1]"}</InlineMath>{". How much does one Simpson panel change when it is split into two? The comparison below follows its endpoints, midpoint and two new quarter points."}</Prose>
+<Prose>{"How much does one Simpson panel on the peak change when it is split into two? The comparison below follows its endpoints, midpoint and two new quarter points."}</Prose>
 
 <Drawing id="NM37"/>
 
@@ -297,11 +305,11 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <Prose>{"The error estimate guides work under a smoothness model. Exceeding a limit returns a failure state. This standalone teaching program is adaptive Simpson, not SciPy QUADPACK."}</Prose>
 
-<Prose>{"On the constructed peak "}<InlineMath>{"1/[1+400(x-.35)^2]"}</InlineMath>{", the preserved run uses 113 evaluations and reports .146146195, estimated error "}<InlineMath>{"3.43\\times10^{-7}"}</InlineMath>{", and actual comparison error "}<InlineMath>{"9.64\\times10^{-9}"}</InlineMath>{". The analytic reference is "}<InlineMath>{"[\\arctan(13)+\\arctan(7)]/20"}</InlineMath>{". The two error numbers have different meanings; an estimate is not expected to equal the realized error. The deliberately small evaluation budget stops as a work limit."}</Prose>
+<Prose>{"On the constructed peak "}<InlineMath>{"1/[1+400(x-.35)^2]"}</InlineMath>{", the run above uses 113 evaluations and reports .146146195, estimated error "}<InlineMath>{"3.43\\times10^{-7}"}</InlineMath>{", and actual comparison error "}<InlineMath>{"9.64\\times10^{-9}"}</InlineMath>{". The analytic reference is "}<InlineMath>{"[\\arctan(13)+\\arctan(7)]/20"}</InlineMath>{". The two error numbers have different meanings; an estimate is not expected to equal the realized error. The deliberately small evaluation budget stops as a work limit."}</Prose>
 
 <Drawing id="NM39"/>
 
-<Prose>{"Begin with the peak, tolerance "}<InlineMath>{"10^{-6}"}</InlineMath>{" and maximum depth 1. The output shows the actual sample cache, leaf intervals and acceptance or exhaustion state. Controls directly beneath it change tolerance and permitted depth. Select a leaf to inspect its actual coarse/fine comparison and local budget. Switching to the blind fixture changes the question substantially: more permitted work does not compel work after an early acceptance. Reset returns to the peak and the shallow budget."}</Prose>
+<Prose>{"Begin with the peak, tolerance "}<InlineMath>{"10^{-6}"}</InlineMath>{" and maximum depth 1. The output shows the actual sample cache, leaf intervals and acceptance or exhaustion state. Controls directly beneath it change tolerance and permitted depth. Select a leaf to inspect its actual coarse/fine comparison and local budget. Switching to the five-zero polynomial described next changes the question: more permitted work does not compel work after an early acceptance. Reset returns to the peak and the shallow budget."}</Prose>
 
 <Drawing id="NM40"/>
 
@@ -356,7 +364,7 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <Prose>{"The roughly "}<InlineMath>{"10^{-16}"}</InlineMath>{" node discrepancy is arithmetic, while the .177777778 degree-four miss is the rule's approximation error. Their very different sizes and causes should not be merged into one generic notion of precision."}</Prose>
 
-<Prose>{"We can now read the original compact synthesis program without guessing its algorithms. Its bisection preserves a positive-root bracket, its central sine difference uses two samples, and its trapezoid integral sums endpoint and interior weights. The complete source and its earlier observed output are retained."}</Prose>
+<Prose>{"We can now read the original compact synthesis program without guessing its algorithms. Its bisection preserves a positive-root bracket, its central sine difference uses two samples, and its trapezoid integral sums endpoint and interior weights. Its complete source and recorded output follow."}</Prose>
 
 <Payload file="original.py"/><Prose>Recorded output:</Prose><Payload file="original.stdout.txt" output/>
 
@@ -390,19 +398,19 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <Prose>{"At target .8, candidate 3 and eight panels, the estimate is .7880480 while its interval still contains the target. Increase panels without moving the candidate. At 128 panels, the estimate .8008014 has a resolved positive sign, but the conditional time bound .014688 remains larger than .01. The actual model-reference time error is about .005691653. Failing to establish a tolerance does not prove the true error exceeds it."}</Prose>
 
-<Prose>{"Edit the target within the established bracket, the candidate from 2 to 4, and the panel count. The changed task .7 litres at 2.44 minutes with 32 panels appears again in practice. These controls change the calculation, with the primary volume interval before them and the detailed panel ledger afterward. Reset returns to target .8, candidate 3 and eight panels."}</Prose>
+<Prose>{"Edit the target within the established bracket, the candidate from 2 to 4, and the panel count. These controls change the calculation, with the volume interval above them and the panel drawing below. Reset returns to target .8, candidate 3 and eight panels."}</Prose>
 
 <Payload file="calibration.py"/><Prose>Recorded output:</Prose><Payload file="calibration.stdout.txt" output/>
 
 <Prose>{"The conditional bound concerns trapezoid discretization plus residual and uses a known positive minimum slope. Ordinary float evaluation adds an un-enclosed rounding contribution. Even an accurate integral cannot compensate for choosing a candidate too far from the target."}</Prose>
 
-<Prose>{"The reference search in this preserved program uses the analytic primitive solely to assess the example. It is not available to justify the numerical sign in a general problem without an analytic primitive."}</Prose>
+<Prose>{"The reference search in this program uses the analytic primitive solely to assess the example. It is not available to justify the numerical sign in a general problem without an analytic primitive."}</Prose>
 
 <Drawing id="NM49"/>
 
 <Prose>{"The complete search begins with outer bracket "}<InlineMath>{"[2,4]"}</InlineMath>{". At its midpoint, start with eight inner panels. Check the conditional time bound, then check whether the interval resolves a sign. If neither succeeds, increase panels, bounded by the work limit. Only a resolved sign changes the outer bracket. A sufficiently small outer radius can independently stop the search; coordinate stagnation and budget exhaustion have separate statuses."}</Prose>
 
-<Prose>{"The default target .8 and maximum 128 panels first use "}<InlineMath>{"8,16,32,64,128"}</InlineMath>{" panels at candidate 3. With only eight permitted panels, the very first sign remains unresolved. With 128, the preserved run eventually returns 2.992188, radius .007812, after 20 inner integral calls. The investigation shows which actions have actually been stepped through and labels any future-trace preview separately."}</Prose>
+<Prose>{"The default target .8 and maximum 128 panels first use "}<InlineMath>{"8,16,32,64,128"}</InlineMath>{" panels at candidate 3. With only eight permitted panels, the very first sign remains unresolved. With 128, the program's run returns 2.992188, radius .007812, after 20 inner integral calls. Step and Back in the investigation above move through the same sequence one inner call at a time."}</Prose>
 
 <Prose>{"A final permitted refinement need not double. With target .79 at candidate 3 and maximum 24, the sequence is "}<strong>{"8→16→24"}</strong>{". The first two estimates .7880480411 and .7976354607 have bounds .0703125 and .017578125, both straddling .79. At 24 panels, .7994210060 with bound .0078125 is wholly above .79, so the upper endpoint may become 3, retaining "}<InlineMath>{"[2,3]"}</InlineMath>{". The original "}<code>{"min(2*panels,max_panels)"}</code>{" matters: stopping at 16 merely because 32 exceeds the budget would miss this valid final action."}</Prose>
 
@@ -423,7 +431,7 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <Prose>{"The matrix compresses the second coordinate by a factor of "}<InlineMath>{"10^{-6}"}</InlineMath>{". The residual norm is only "}<InlineMath>{"10^{-6}"}</InlineMath>{" because the second coordinate is compressed by the matrix, while the solution error is 1. The two numbers live in different spaces. For nonsingular "}<InlineMath>{"A"}</InlineMath>{", "}<InlineMath>{"x-\\widehat x=A^{-1}(b-A\\widehat x)"}</InlineMath>{", so amplification by the inverse connects residual to error."}</Prose>
 
-<Prose>{"The maintained "}<a href={"/learn/topic/matrix-decompositions-svd-qr-cholesky-lu#2-lu-eliminate-store-and-reuse"}>{"LU lesson"}</a>{" supplies complete partial-pivoting, forward/back substitution and reusable-factor programs, plus ordinary library solves. Its "}<a href={"/learn/topic/matrix-decompositions-svd-qr-cholesky-lu#6-numerical-answers-need-more-than-a-small-residual"}>{"sensitivity example"}</a>{" uses "}<InlineMath>{"10^{-8}"}</InlineMath>{"; our preserved illustration uses "}<InlineMath>{"10^{-6}"}</InlineMath>{". The scale changes, while the weak-direction reasoning stays the same. This section does not claim to implement another full linear solver."}</Prose>
+<Prose>{"The "}<a href={"/learn/topic/matrix-decompositions-svd-qr-cholesky-lu#2-lu-eliminate-store-and-reuse"}>{"LU section of the Matrix Decompositions lesson"}</a>{" supplies complete partial-pivoting, forward/back substitution and reusable-factor programs, plus ordinary library solves. Its "}<a href={"/learn/topic/matrix-decompositions-svd-qr-cholesky-lu#6-numerical-answers-need-more-than-a-small-residual"}>{"sensitivity example"}</a>{" uses "}<InlineMath>{"10^{-8}"}</InlineMath>{"; our illustration uses "}<InlineMath>{"10^{-6}"}</InlineMath>{". The scale changes, while the weak-direction reasoning stays the same."}</Prose>
 
 <Drawing id="NM51"/>
 
@@ -445,28 +453,28 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <Prose>{"The tighter tolerances increase observed evaluations from 50 to 374 and reduce the final model-reference error from about "}<InlineMath>{"7.881\\times10^{-6}"}</InlineMath>{" to "}<InlineMath>{"5.398\\times10^{-11}"}</InlineMath>{". The relation is empirical for this smooth scalar problem. It is neither a universal work ratio nor proof of global accuracy for a stiff or discontinuous model. Euler uses one right-hand-side evaluation per step; different adaptive algorithms have different per-step costs."}</Prose>
 
-<Prose>{"For oscillation rather than decay, a method can change the qualitative dynamics. The maintained "}<a href={"/learn/topic/dynamical-systems-theory-chaos#10-check-the-dynamics-of-the-numerical-method"}>{"Dynamics numerical-method section"}</a>{" uses "}<InlineMath>{"q'=p,p'=-q"}</InlineMath>{" with kick-then-drift symplectic Euler. Its preserved modified quantity is "}<InlineMath>{"(q^2+p^2-hqp)/2"}</InlineMath>{", with a positive definite bound only for "}<InlineMath>{"|h|<2"}</InlineMath>{". Do not replace that qualification with a claim that all step sizes conserve physical energy. Its fixed horizon is 20; our cooling comparison ends at 3 seconds."}</Prose>
+<Prose>{"For oscillation rather than decay, a method can change the qualitative dynamics. The "}<a href={"/learn/topic/dynamical-systems-theory-chaos#10-check-the-dynamics-of-the-numerical-method"}>{"numerical-method section of the Dynamical Systems lesson"}</a>{" uses "}<InlineMath>{"q'=p,p'=-q"}</InlineMath>{" with kick-then-drift symplectic Euler. Its modified quantity is "}<InlineMath>{"(q^2+p^2-hqp)/2"}</InlineMath>{", with a positive definite bound only for "}<InlineMath>{"|h|<2"}</InlineMath>{". Do not replace that qualification with a claim that all step sizes conserve physical energy. Its fixed horizon is 20; our cooling comparison ends at 3 seconds."}</Prose>
 
 <Drawing id="NM53"/>
 
 <Prose>{"Automatic differentiation propagates derivatives through implemented arithmetic operations by the chain rule. For "}<InlineMath>{"x^2+3xy+2y^2"}</InlineMath>{", the local contributions to the first coordinate are "}<InlineMath>{"2x+3y"}</InlineMath>{", and to the second "}<InlineMath>{"3x+4y"}</InlineMath>{". At "}<InlineMath>{"(1,2)"}</InlineMath>{", they form "}<InlineMath>{"(8,11)"}</InlineMath>{" and reproduce the directional value 5. AD uses no finite-difference step "}<InlineMath>{"h"}</InlineMath>{", but finite arithmetic, branches and differentiation conventions still matter. It differentiates the implemented computation, not necessarily an ideal physical process."}</Prose>
 
-<Prose>{"The maintained "}<a href={"/learn/topic/multivariate-calculus-gradients#8-use-sensitivity-and-compute-it-reliably"}>{"Multivariate derivative computation"}</a>{" includes a complete small Dual-number implementation for addition, multiplication and sine, on "}<InlineMath>{"x^2y+\\sin x"}</InlineMath>{". That is a different function from our local polynomial and a limited forward-mode implementation, not a promised production reverse-mode engine. Use finite differences as a complementary check with controlled state, not as a proof of correctness for every AD result."}</Prose>
+<Prose>{"The "}<a href={"/learn/topic/multivariate-calculus-gradients#8-use-sensitivity-and-compute-it-reliably"}>{"derivative-computation section of the Multivariate Calculus lesson"}</a>{" includes a complete small Dual-number implementation for addition, multiplication and sine, on "}<InlineMath>{"x^2y+\\sin x"}</InlineMath>{". That is a different function from our local polynomial and a limited forward-mode implementation, not a production reverse-mode engine. Use finite differences as a complementary check with controlled state, not as a proof of correctness for every AD result."}</Prose>
 
 <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><span id="9-practise-with-changed-problems"/>
 <H2>{"12. Practise changed decisions"}</H2>
 
-<Prose>{"Try the questions before opening the hints. The solutions name the assumptions and distinguish a computation from an accuracy claim. The twelve mathematical questions retain their answers; the repair extensions ask you to change the implementation on new inputs."}</Prose>
+<Prose>{"Try the questions before opening the hints. The solutions name the assumptions and distinguish a computation from an accuracy claim. Each implementation repair asks you to change code and test it on new inputs."}</Prose>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. A bracket and its assumptions"}</H3>
 
-<Prose>{"A continuous function has opposite signs on [−1,3]. How many interval halvings ensure the current midpoint is within 0.01 of some root? Does the same argument work for 1/x on [−1,3]?"}</Prose>
+<Prose>{"The function g(t)=cos t − t is continuous on [0,1], with g(0)=1 and g(1)=cos 1 − 1≈−0.4597. Carry out two halvings by hand: which bracket remains, and what are the current midpoint and its radius? How many completed halvings guarantee a midpoint within 10⁻⁴ of a root? A variant evaluates two interior points per round, cuts the bracket into thirds and keeps a third whose endpoints differ in sign; how many rounds and how many new evaluations does it need for the same radius? Finally, tan t also has opposite signs at t=1 and t=2. Does the bracket argument apply there?"}</Prose>
 
-<Prose>{""}<strong>{"Implementation repair."}</strong>{" Repair a loop that reports the full bracket width as its midpoint radius and updates both endpoints after evaluating a midpoint. Implement one sign-preserving update for "}<InlineMath>{"f(x)=x^2-3"}</InlineMath>{" on "}<InlineMath>{"[1,2]"}</InlineMath>{". The repaired first result must be "}<InlineMath>{"[1.5,2]"}</InlineMath>{", with midpoint-radius .25 for that new bracket. State when an endpoint or midpoint is already an exact root."}</Prose>
+<Prose>{""}<strong>{"Implementation repair."}</strong>{" Repair a loop that reports the full bracket width as its midpoint radius and updates both endpoints after evaluating a midpoint. Implement one sign-preserving update for "}<InlineMath>{"f(x)=x^2-3"}</InlineMath>{" on "}<InlineMath>{"[1,2]"}</InlineMath>{". The repaired first result must be "}<InlineMath>{"[1.5,2]"}</InlineMath>{", with midpoint radius .25 for that new bracket. State when an endpoint or midpoint is already an exact root."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"The midpoint radius is the initial width divided by 2^(k+1). Continuity is a separate premise."}</Prose>
+<Prose>{"After k halvings the midpoint radius is the initial width divided by 2ᵏ⁺¹; after k rounds of trisection it is the width divided by 2·3ᵏ. Continuity is a separate premise."}</Prose>
 
 <Prose>{""}<strong>{"Repair hint."}</strong>{" Cache both endpoint values; after checking zeros, replace exactly the endpoint with the midpoint’s sign. Recompute half the retained width."}</Prose>
 
@@ -474,25 +482,25 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <details><summary>Solution</summary>
 
-<Prose>{"The radius is 2/2ᵏ. Seven halvings leave 0.015625, which is too large; eight leave 0.0078125, which meets the target. For 1/x the function is discontinuous and undefined at zero; the opposite signs do not establish a root. If the function were continuous with several roots, the bracket argument would establish proximity to a root in that interval, not a selected root elsewhere."}</Prose>
+<Prose>{"g(0.5)=cos 0.5 − 0.5≈0.3776 is positive, so keep [0.5,1]. g(0.75)≈−0.0183 is negative, so keep [0.5,0.75], whose midpoint 0.625 has radius 0.125. After k halvings the radius is 1/2ᵏ⁺¹: twelve halvings leave 1.22×10⁻⁴, too large, and thirteen leave 6.10×10⁻⁵. Trisection leaves 1/(2·3ᵏ): seven rounds give 2.29×10⁻⁴ and eight give 7.62×10⁻⁵, at two new evaluations per round, so 16 evaluations against bisection’s 13. Two bisection steps also cost two evaluations but shrink the bracket by a factor of four rather than three. For tan t, tan 1≈1.557 and tan 2≈−2.185 differ in sign, but tan has a pole at π/2≈1.571 inside [1,2], so continuity fails; in fact tan has no root in [1,2]."}</Prose>
 
 <Prose>{""}<strong>{"Repair solution."}</strong>{" A corrected single update keeps the two opposite signs and calculates the radius from the retained endpoints:"}</Prose>
 
 <CodeBlock language={"python"}>{"def bracket_step(f, a, b):\n    fa, fb = f(a), f(b)\n    if fa == 0:\n        return a, a, 0.0\n    if fb == 0:\n        return b, b, 0.0\n    if (fa < 0) == (fb < 0):\n        raise ValueError(\"Opposite signs required\")\n    m = a + (b-a)/2\n    fm = f(m)\n    if fm == 0:\n        return m, m, 0.0\n    if (fa < 0) == (fm < 0):\n        a = m\n    else:\n        b = m\n    return a, b, (b-a)/2"}</CodeBlock>
 
-<Prose>{"Here f(1)=−2, f(1.5)=−.75 and f(2)=1. Only the lower endpoint changes. The new candidate is 1.75 with radius .25; do not attach that new radius to the old midpoint1.5."}</Prose>
+<Prose>{"Here f(1)=−2, f(1.5)=−.75 and f(2)=1. Only the lower endpoint changes. The new candidate is 1.75 with radius .25; do not attach that new radius to the old midpoint 1.5."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"2. A repeated root"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"2. A triple root"}</H3>
 
-<Prose>{"For f(x)=(x−2)², start Newton at x=6. Give three updates and the error pattern. Why is a sign bracket [0,4] unavailable?"}</Prose>
+<Prose>{"For f(x)=(x−1)³, start Newton at x=4. Give three updates and the error pattern. Is [0,4] a valid sign bracket for this root? What does the modified step x−3f(x)/f′(x) do?"}</Prose>
 
-<Prose>{""}<strong>{"Implementation repair."}</strong>{" Repair a Newton update that divides before checking its derivative. Apply it to the changed repeated-root function above from x=6, then call it at x=2. The latter call must return the exact root without dividing by zero; a nonroot with zero derivative must remain a distinct refusal."}</Prose>
+<Prose>{""}<strong>{"Implementation repair."}</strong>{" Repair a Newton update that divides before checking its derivative. Apply it to (x−1)³ from x=4, then call it at x=1. The latter call must return the exact root without dividing by zero; a nonroot with zero derivative must remain a distinct refusal."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Simplify x−(x−2)²/[2(x−2)] before substituting values."}</Prose>
+<Prose>{"Simplify x−(x−1)³/[3(x−1)²] before substituting values. For the bracket, compare the signs of f(0) and f(4)."}</Prose>
 
 <Prose>{""}<strong>{"Repair hint."}</strong>{" Evaluate f first. Test exact zero, then test the derivative before computing the quotient."}</Prose>
 
@@ -500,55 +508,55 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <details><summary>Solution</summary>
 
-<Prose>{"The update is (x+2)/2 away from x=2, giving 4, 3, 2.5. Errors 4, 2, 1, 0.5 halve. The root is multiple and f′(2)=0, so the simple-root quadratic result does not apply. Both endpoint values are 4; absence of opposite signs does not rule out the touching root."}</Prose>
+<Prose>{"Away from 1 the update is x−(x−1)/3, so each step multiplies the error by 2/3: the iterates are 4, 3, 7/3≈2.3333 and 17/9≈1.8889, with errors 3, 2, 4/3 and 8/9. The root has multiplicity three and f′(1)=0, so the simple-root quadratic result does not apply, and the convergence is only linear. Unlike a touching root, an odd power changes sign: f(0)=−1 and f(4)=27, so [0,4] is a valid bracket and bisection works. The modified step gives x−(x−1)=1, the root, in a single step; multiplying the Newton step by a known multiplicity restores fast convergence."}</Prose>
 
 <Prose>{""}<strong>{"Repair solution."}</strong>{" A bounded one-step function separates the two zero cases:"}</Prose>
 
 <CodeBlock language={"python"}>{"def tangent_step(f, df, x):\n    value = f(x)\n    if value == 0:\n        return x, \"computed root\"\n    slope = df(x)\n    if slope == 0:\n        return None, \"zero derivative at nonroot\"\n    return x-value/slope, \"tangent step\""}</CodeBlock>
 
-<Prose>{"For (x−2)² from6 this returns4; successive calls return3 and2.5. Calling at2 returns the computed root. For x²−2 at0 it refuses instead of producing a spurious root. A nonzero slope alone does not certify convergence."}</Prose>
+<Prose>{"For (x−1)³ from 4 this returns 3; successive calls return 2.3333… and 1.8888…. Calling at 1 returns the computed root. For x²−2 at 0 it refuses instead of producing a spurious root. A nonzero slope alone does not certify convergence."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"3. Derive boundary weights"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"3. Derive boundary weights at a right edge"}</H3>
 
-<Prose>{"Derive the one-sided first-derivative weights at x, x+h and x+2h. Then check it on f(x)=x³ at x=1 with h=1/2 and h=1/4."}</Prose>
+<Prose>{"At a right boundary only x, x−h and x−2h are available. Derive second-order first-derivative weights at those three points. Then check the rule on f(x)=x⁴ at x=1 with h=1/2 and h=1/4."}</Prose>
 
-<Prose>{""}<strong>{"Implementation repair."}</strong>{" Implement those weights with a callable function. Test the changed polynomial "}<InlineMath>{"f(x)=x^4"}</InlineMath>{" at x=2, h=.25 and h=.125. Preserve the three actual coordinates; reject h=0 or a step that makes them coincide. Success requires estimates30.90625 and31.73828125 against exact derivative32."}</Prose>
+<Prose>{""}<strong>{"Implementation repair."}</strong>{" Implement those weights with a callable function. Test f(x)=x⁵ at x=2 with h=1/4 and h=1/8. Preserve the three actual coordinates; reject h=0 or a step that makes them coincide. Success requires the estimates 75.8828125 and 78.86376953125 against the exact derivative 80."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"For weights a,b,c divided by h, require a+b+c=0, b+2c=1 and b+4c=0."}</Prose>
+<Prose>{"Use offsets k=0, −1, −2. For weights a, b, c divided by h, require a+b+c=0, −b−2c=1 and b+4c=0."}</Prose>
 
-<Prose>{""}<strong>{"Repair hint."}</strong>{" Use (−3f(x)+4f(x+h)−f(x+2h))/(2h). Check coordinates before the weighted arithmetic."}</Prose>
+<Prose>{""}<strong>{"Repair hint."}</strong>{" Use (3f(x)−4f(x−h)+f(x−2h))/(2h). Check coordinates before the weighted arithmetic."}</Prose>
 
 </details>
 
 <details><summary>Solution</summary>
 
-<Prose>{"Subtracting the last two equations gives c=−1/2, then b=2 and a=−3/2. The weighted cubic gives 3−2h², hence 5/2 and 23/8, with signed errors −1/2 and −1/8. Halving h divides this truncation error by four. The complete Fraction program earlier executes this changed-function check exactly; it does not rely on subtracting rounded decimal references."}</Prose>
+<Prose>{"Adding the last two equations gives 2c=1, so c=1/2, then b=−2 and a=3/2. The rule is [3f(x)−4f(x−h)+f(x−2h)]/(2h). The next moment is 0·(3/2)+(−1)³(−2)+(−2)³(1/2)=−2, so the leading error is again −f‴(x)h²/3. For x⁴ the weighted samples give 4x³−8xh²+6h³. At x=1 that is 11/4 for h=1/2 and 115/32 for h=1/4, against the derivative 4: signed errors −5/4 and −13/32. Their ratio is 40/13≈3.1 rather than 4 because the h³ term is still large at these steps; the leading −8xh² term alone shrinks by four."}</Prose>
 
 <Prose>{""}<strong>{"Repair solution."}</strong>{" The implementation exposes both its weighted samples and the unavailable-coordinate condition:"}</Prose>
 
-<CodeBlock language={"python"}>{"def boundary_derivative(f, x, h):\n    nodes = (x, x+h, x+2*h)\n    if h == 0 or len(set(nodes)) != 3:\n        raise ValueError(\"Three distinct samples required\")\n    values = [f(t) for t in nodes]\n    return (-3*values[0]+4*values[1]-values[2])/(2*h)"}</CodeBlock>
+<CodeBlock language={"python"}>{"def backward_derivative(f, x, h):\n    nodes = (x, x-h, x-2*h)\n    if h == 0 or len(set(nodes)) != 3:\n        raise ValueError(\"Three distinct samples required\")\n    values = [f(t) for t in nodes]\n    return (3*values[0]-4*values[1]+values[2])/(2*h)"}</CodeBlock>
 
-<Prose>{"For x⁴ the estimate is 4x³−8xh²−6h³. At x=2 the errors are−1.09375 and−.26171875. Their ratio is not exactly four because the cubic-in-h term also remains; the leading asymptotic error is second order."}</Prose>
+<Prose>{"For x⁵ at x=2 the estimates are 9713/128=75.8828125 and 161513/2048=78.86376953125. The errors −4.1171875 and −1.13623046875 have ratio about 3.6; it approaches four only as h shrinks."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Choose a finite step"}</H3>
 
-<Prose>{"For a central difference, suppose |f'''|≤6 and each sample has error at most 10⁻⁶. Compare the model bounds at h=0.1, 0.01 and 0.001. What does adding a huge constant to f change?"}</Prose>
+<Prose>{"For a central difference, suppose |f‴|≤2 and each sample has error at most η=10⁻⁹. Compare the model bounds at h=10⁻², 10⁻³ and 10⁻⁴. Which step minimises the bound, and what is the bound there? If better evaluation reduces η to 10⁻¹², by what factors do the best step and the best bound change?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"The bound becomes h²+10⁻⁶/h. A constant leaves the derivative unchanged but can change the magnitude of floating-point evaluation error."}</Prose>
+<Prose>{"The bound is M₃h²/6+η/h = h²/3+10⁻⁹/h. Setting its derivative to zero gives h³=3η/M₃."}</Prose>
 
 </details>
 
 <details><summary>Solution</summary>
 
-<Prose>{"The three bounds are 0.01001, 0.0002 and 0.001001. Among these choices, 0.01 has the smallest bound. This is a sample-error model, not a prediction that the actual error equals the bound. A huge constant can enlarge rounding in the sampled values; the fixed η assumption must then be reconsidered. At a true derivative of zero, report absolute error rather than divide by zero to form relative error."}</Prose>
+<Prose>{"The three bounds are about 3.34×10⁻⁵, 1.33×10⁻⁶ and 1.00×10⁻⁵, so 10⁻³ is the best of the three. The minimum is at h=∛(1.5×10⁻⁹)≈1.145×10⁻³, where the bound is about 1.310×10⁻⁶, barely below the value at 10⁻³. The best step is proportional to the cube root of η, so a thousand-fold smaller η makes it ten times smaller (≈1.145×10⁻⁴). The best bound is proportional to η to the power 2/3, so it becomes a hundred times smaller (≈1.310×10⁻⁸). This is a sample-error model, not a prediction that the actual error equals the bound."}</Prose>
 
 </details></div>
 
@@ -556,13 +564,13 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <Prose>{"A sensor records times [0,1,3] seconds and rates [1,3,1] units/second. Estimate the accumulated amount with piecewise-linear interpolation. Why is the equally spaced Simpson formula inappropriate?"}</Prose>
 
-<Prose>{""}<strong>{"Implementation repair."}</strong>{" Repair a sampled trapezoid implementation that replaces every interval width by the first width. Use changed times[0,2,5] and rates[2,6,4]; it must return23. Then repair composite Simpson code that assigns weight4 to every interior node: integrate x³ on[0,2] with n=4 and obtain4."}</Prose>
+<Prose>{""}<strong>{"Implementation repair."}</strong>{" Repair a sampled trapezoid implementation that replaces every interval width by the first width. Use changed times [0,2,5] and rates [2,6,4]; it must return 23. Then repair composite Simpson code that assigns weight 4 to every interior node: integrate x³ on [0,2] with n=4 and obtain 4."}</Prose>
 
 <details><summary>Hint</summary>
 
 <Prose>{"Compute each width separately before averaging its endpoint heights."}</Prose>
 
-<Prose>{""}<strong>{"Repair hint."}</strong>{" Sampled widths come from consecutive coordinates. Simpson interior weights alternate4,2,4; each endpoint has weight1."}</Prose>
+<Prose>{""}<strong>{"Repair hint."}</strong>{" Sampled widths come from consecutive coordinates. Simpson interior weights alternate 4, 2, 4; each endpoint has weight 1."}</Prose>
 
 </details>
 
@@ -574,15 +582,15 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <CodeBlock language={"python"}>{"def sampled_trapezoid(times, rates):\n    if len(times) != len(rates) or len(times) < 2:\n        raise ValueError(\"Matching observations required\")\n    if any(b <= a for a, b in zip(times, times[1:])):\n        raise ValueError(\"Increasing actual times required\")\n    return sum((times[i+1]-times[i])*(rates[i]+rates[i+1])/2\n               for i in range(len(times)-1))\n\ndef composite_simpson(f, a, b, n):\n    if n <= 0 or n % 2:\n        raise ValueError(\"Positive even n required\")\n    h = (b-a)/n\n    total = f(a)+f(b)\n    for i in range(1, n):\n        total += (4 if i % 2 else 2)*f(a+i*h)\n    return h*total/3"}</CodeBlock>
 
-<Prose>{"The unequal panels contribute8 and15. For x³ with h=.5, the weighted sum is24, so Simpson gives4. Reusing equal-spacing weights on the irregular records would answer a different interpolation question."}</Prose>
+<Prose>{"The unequal panels contribute 8 and 15. For x³ with h=.5, the weighted sum is 24, so Simpson gives 4. Reusing equal-spacing weights on the irregular records would answer a different interpolation question."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"6. A scaled blind spot"}</H3>
 
-<Prose>{"An adaptive routine reports zero error on the blind polynomial. Scale that polynomial by 1000: what do its five initial samples and its true integral become? Then explain what increasing only the recursion limit achieves."}</Prose>
+<Prose>{"An adaptive routine reports zero error on the five-zero polynomial g from section 8. Scale that polynomial by 1000: what do its five initial samples and its true integral become? Then explain what increasing only the recursion limit achieves."}</Prose>
 
-<Prose>{""}<strong>{"Implementation repair."}</strong>{" Repair the adaptive split branch that gives each child the full parent tolerance and reevaluates shared nodes. Build the two child work items on[0,1] with budget.004, using a cache already containing0,.5,1. Each child must receive.002, and splitting both once more must leave exactly9 unique coordinates—not15 calls."}</Prose>
+<Prose>{""}<strong>{"Implementation repair."}</strong>{" Repair the adaptive split branch that gives each child the full parent tolerance and reevaluates shared nodes. Build the two child work items on [0,1] with budget .004, using a cache already containing 0, .5 and 1. Each child must receive .002, and splitting both once more must leave exactly 9 unique coordinates, not 15 calls."}</Prose>
 
 <details><summary>Hint</summary>
 
@@ -600,33 +608,33 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <CodeBlock language={"python"}>{"def split_work(f, a, b, budget, cache):\n    def value(x):\n        if x not in cache:\n            cache[x] = f(x)\n        return cache[x]\n    m = a+(b-a)/2\n    children = []\n    for left, right in [(a, m), (m, b)]:\n        centre = left+(right-left)/2\n        samples = tuple(value(x) for x in (left, centre, right))\n        children.append((left, right, budget/2, samples))\n    return children"}</CodeBlock>
 
-<Prose>{"After the first split the cache has five nodes. Splitting both children adds only1/8,3/8,5/8,7/8, giving nine total, and the four grandchildren each receive.001. This repairs accounting and reuse; it does not cure the blind polynomial, whose original acceptance test requests no split at all."}</Prose>
+<Prose>{"After the first split the cache has five nodes. Splitting both children adds only 1/8, 3/8, 5/8 and 7/8, giving nine total, and the four grandchildren each receive .001. This repairs accounting and reuse; it does not cure the five-zero polynomial, whose original acceptance test requests no split at all."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"7. Gaussian exactness has a boundary"}</H3>
 
-<Prose>{"Use the two-node Gauss–Legendre rule on x⁴ over [−1,1]. Compute its signed error. What additional factor appears if you map a rule from [−1,1] to [a,b]?"}</Prose>
+<Prose>{"The three-node Gauss–Legendre rule on [−1,1] uses the nodes 0 and ±√(3/5) with weights 8/9, 5/9 and 5/9. Check that it integrates u² and u⁴ exactly, then compute its signed error on u⁶. Finally map it to [0,4]: which nodes and which multiplying factor appear, and what does the rule give for x³?"}</Prose>
 
-<Prose>{""}<strong>{"Implementation repair."}</strong>{" Repair a two-node Gaussian implementation that moves its nodes but forgets to multiply by the map radius. Test x² on[2,5]: the incorrect sum is26; the repaired value must be39, equal to (5³−2³)/3."}</Prose>
+<Prose>{""}<strong>{"Implementation repair."}</strong>{" Repair a two-node Gaussian implementation that moves its nodes but forgets to multiply by the map radius. Test x² on [2,5]: the incorrect sum is 26; the repaired value must be 39, equal to (5³−2³)/3."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Each fourth power is 1/9. The substitution x=(a+b)/2+(b−a)u/2 also changes dx."}</Prose>
+<Prose>{"Odd powers cancel by symmetry, and the node 0 contributes nothing to any even power. At ±√(3/5), u²=3/5, u⁴=9/25 and u⁶=27/125. For the map use x=m+du with m=(a+b)/2 and d=(b−a)/2."}</Prose>
 
-<Prose>{""}<strong>{"Repair hint."}</strong>{" The radius is(5−2)/2=1.5. It multiplies the entire weighted sum after the two relocated evaluations."}</Prose>
+<Prose>{""}<strong>{"Repair hint."}</strong>{" The radius is (5−2)/2=1.5. It multiplies the entire weighted sum after the two relocated evaluations."}</Prose>
 
 </details>
 
 <details><summary>Solution</summary>
 
-<Prose>{"The estimate is 2/9, the exact integral is 2/5, and estimate minus exact is −8/45. Exactness through degree three does not extend to degree four. The general-interval sum needs the multiplicative factor (b−a)/2 as well as the relocated nodes; moving the nodes alone loses the units and interval length."}</Prose>
+<Prose>{"For u²: 2·(5/9)·(3/5)=2/3, the exact integral. For u⁴: 2·(5/9)·(9/25)=2/5, also exact. For u⁶: 2·(5/9)·(27/125)=6/25 against the exact 2/7, so estimate minus exact is −8/175≈−0.0457. Three nodes are exact through degree 5=2·3−1 and fail first at degree 6. On [0,4], m=2 and d=2, so the nodes are 2 and 2±2√(3/5), about 0.4508, 2 and 3.5492, and the weighted sum is multiplied by d=2. For x³ the weighted sum is 32 and the rule gives 64=4⁴/4, exact because degree 3 is within the rule’s range; forgetting d would report 32."}</Prose>
 
 <Prose>{""}<strong>{"Repair solution."}</strong>{" The map changes both coordinates and integration width:"}</Prose>
 
 <CodeBlock language={"python"}>{"import math\n\ndef gauss_two(f, a, b):\n    centre, radius = (a+b)/2, (b-a)/2\n    offset = radius/math.sqrt(3)\n    return radius*(f(centre-offset)+f(centre+offset))"}</CodeBlock>
 
-<Prose>{"The relocated squared values sum to26. Multiplication by1.5 gives39. This cubic-exact rule integrates the changed quadratic exactly in real arithmetic; the earlier x⁴ counterexample remains outside its degree guarantee."}</Prose>
+<Prose>{"The relocated squared values sum to 26. Multiplication by 1.5 gives 39. This cubic-exact rule integrates the changed quadratic exactly in real arithmetic."}</Prose>
 
 </details></div>
 
@@ -646,15 +654,15 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"9. Change the pump target"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"9. A target outside the bracket"}</H3>
 
-<Prose>{"Write a changed calibration run for target 0.7 litres, candidate 2.44 minutes and 32 trapezoid panels. Compute the signed residual, integral bound and conditional time bound. Then compare with the analytic crossing."}</Prose>
+<Prose>{"The pump must now deliver 0.95 litres. Show that the bracket [2,4] used in the lesson cannot contain the target time, and argue a new bracket. On that bracket, find a lower bound m for V′(T). Then evaluate candidate 4.75 minutes with 64 and with 128 trapezoid panels: give the signed residual, the integral bound E and the conditional time bound, say whether the sign is resolved, and compare with the analytic crossing."}</Prose>
 
-<Prose>{""}<strong>{"Implementation repair."}</strong>{" Repair the inner-refinement branch that doubles n unconditionally and rejects a non-power-of-two maximum. Starting with n=8 and maximum24, produce8→16→24, then report the work limit if the sign remains unresolved. The already taught target.79,T=3 case must retain[2,4] until the third evaluation establishes above-target."}</Prose>
+<Prose>{""}<strong>{"Implementation repair."}</strong>{" Repair the inner-refinement branch that doubles n unconditionally and rejects a non-power-of-two maximum. Starting with n=8 and maximum 20, produce 8→16→20, then report a work-limit stop when the sign is still unresolved. Test it at target 0.95 and candidate 5 on the new bracket."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Reuse the three helper functions in the calibration program. Replace the target/candidate and use the same derivative lower bound on [2,4]."}</Prose>
+<Prose>{"V only increases, so compare V(4) and V(6) with 0.95. V′(T)=Te⁻ᵀ decreases for T>1, so its smallest value on a bracket is at the right end. The bounds |r″|≤2 and E=T³/(6n²) still hold."}</Prose>
 
 <Prose>{""}<strong>{"Repair hint."}</strong>{" Use min(2n, maximum), and distinguish reaching the work limit from resolving the sign."}</Prose>
 
@@ -662,31 +670,31 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <details><summary>Solution</summary>
 
-<Payload file="changedCalibration.py"/><Prose>Recorded output:</Prose><Payload file="changedCalibration.stdout.txt" output/>
+<Prose>{"V(4)=1−5e⁻⁴≈0.9084 is below 0.95 and V only increases, so the crossing lies beyond 4. V(6)=1−7e⁻⁶≈0.9826 is above 0.95, so [4,6] is a valid bracket. There m=6e⁻⁶≈0.014873 L/min, about a fifth of the slope bound on [2,4]. With 64 panels the estimate is 0.9497790: residual −0.000221 and E≈0.004361, so the interval straddles 0.95 and the sign is unresolved; the time bound is (0.000221+0.004361)/0.014873≈0.308 min. With 128 panels the estimate is 0.9501343: residual +0.000134 and E≈0.001090, still unresolved, with time bound ≈0.0823 min. The analytic crossing is 4.743865, so the actual time error is about 0.00614 min. The candidate is good, but the flat volume curve divides every litre of uncertainty by a small slope, so the time bound stays wide. The complete program reproduces these numbers:"}</Prose>
 
-<Prose>{"The residual interval straddles zero, so this bound cannot resolve the sign. The conditional time bound exceeds the actual error, as intended. An inconclusive bound does not mean that the candidate must be poor."}</Prose>
+<Payload file="changedCalibration.py"/><Prose>Recorded output:</Prose><Payload file="changedCalibration.stdout.txt" output/>
 
 <Prose>{""}<strong>{"Repair solution."}</strong>{" The next requested count must increase without exceeding the budget:"}</Prose>
 
 <CodeBlock language={"python"}>{"def next_inner_count(n, maximum):\n    if n >= maximum:\n        return None\n    return min(2*n, maximum)"}</CodeBlock>
 
-<Prose>{"Calls from8 and16 give16 and24; the next call givesNone. The caller may change the outer bracket only after the full conditional interval is on one side of the target. At.79 the24-panel interval permits[2,3]; at an unresolved sign, None means a work-limit stop, not permission to shrink."}</Prose>
+<Prose>{"Calls from 8 and 16 give 16 and 20; the next call gives None. At target 0.95 and candidate 5 the three intervals are 0.92677±0.32552, 0.95125±0.08138 and 0.95424±0.05208. Each contains 0.95, so the search stops at the panel limit with an unresolved sign; None means a work-limit stop, not permission to shrink [4,6]."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"10. Compare the same physical time"}</H3>
 
-<Prose>{"For cooling x'=−2x at a fixed time of three seconds, compare Euler with h=1 and h=1/2. Explain why this does not contradict its local second-order defect."}</Prose>
+<Prose>{"A drug concentration decays as y′=−4y per hour, with y(0)=1. Compare forward Euler at the common time of two hours with h=1, 1/2, 1/4 and 1/8 hours. Which steps satisfy the stability condition? Why does the smallest step still miss the exact value by a large factor, and why does that not contradict the local second-order defect?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"There are three and six steps respectively. Use (1−2h)^n and compare with exp(−6)."}</Prose>
+<Prose>{"Each step multiplies by 1−4h, and there are 2/h steps. Compare each result with e⁻⁸."}</Prose>
 
 </details>
 
 <details><summary>Solution</summary>
 
-<Prose>{"With h=1, the multiplier is −1 and the three-step result is −1. With h=1/2, the first update is zero and the final result remains zero. The exact state is exp(−6) ≈ 0.00247875. A local asymptotic error expansion describes sufficiently small h; it does not promise useful accuracy at every large step. Over a fixed time interval many local errors propagate, so a global first-order result and a local second-order defect are compatible."}</Prose>
+<Prose>{"The multipliers are −3, −1, 0 and 1/2. With h=1, kh=4 violates 0<kh<2 and the result (−3)²=9 grows. With h=1/2, kh=2 sits on the boundary: (−1)⁴=1 alternates in sign without decaying. With h=1/4 the multiplier is 0, so the concentration is zero after the first step. With h=1/8 the step is stable and monotone (kh=1/2), giving (1/2)¹⁶≈1.53×10⁻⁵, still about 22 times smaller than the exact e⁻⁸≈3.35×10⁻⁴. Over sixteen steps the local defects accumulate into a global first-order error, and kh=1/2 is not yet small; that is compatible with each single step having a defect of order h². Halving again, h=1/16 gives (3/4)³²≈1.00×10⁻⁴, closer to e⁻⁸."}</Prose>
 
 </details></div>
 
@@ -741,24 +749,24 @@ export default function NumericalReadingLesson(){return <div className="lesson-p
 
 <Prose>{"You are ready to move on when you can choose a new function or small measured record and explain the target, units, method assumptions, error evidence and failure behavior without copying the example's justification. Construct one bisection update, one derivative stencil and one quadrature panel by hand. Then explain a case where refinement should stop or an accuracy claim should be withheld."}</Prose>
 
-<NeuralTable caption={"13. Report an answer and continue"} headers={[<>{"Input and question"}</>,<>{"Useful starting method"}</>,<>{"What to report with its answer"}</>]} rows={[[<>{"Continuous callable with a reliable sign bracket"}</>,<>{"Bisection or a bracket-preserving hybrid"}</>,<>{"Endpoint assumptions, retained interval/radius, work and status"}</>],[<>{"Callable with a useful derivative near a simple root"}</>,<>{"Newton, with safeguards when appropriate"}</>,<>{"Start, derivative failure behavior, step/residual and sensitivity evidence"}</>],[<>{"Nearby evaluable values and a needed derivative"}</>,<>{"A domain-compatible stencil or adaptive differentiation"}</>,<>{"Sample coordinates, units, step choice, arithmetic limits and diagnostics"}</>],[<>{"Fixed observations"}</>,<>{"Coordinate-aware trapezoids or justified interpolation"}</>,<>{"Times/units, interpolation premise and unsampled uncertainty"}</>],[<>{"Smooth callable integral"}</>,<>{"Adaptive quadrature or an appropriate Gaussian rule"}</>,<>{"Work, estimates, domain/singularity handling and model assumptions"}</>],[<>{"Root of an approximate integral"}</>,<>{"Explicit inner/outer error decisions"}</>,<>{"Unresolved signs, conditional bounds and separate work limits"}</>]]} />
+<NeuralTable caption={"Starting method and what to report, by kind of input"} headers={[<>{"Input and question"}</>,<>{"Useful starting method"}</>,<>{"What to report with its answer"}</>]} rows={[[<>{"Continuous callable with a reliable sign bracket"}</>,<>{"Bisection or a bracket-preserving hybrid"}</>,<>{"Endpoint assumptions, retained interval/radius, work and status"}</>],[<>{"Callable with a useful derivative near a simple root"}</>,<>{"Newton, with safeguards when appropriate"}</>,<>{"Start, derivative failure behavior, step/residual and sensitivity evidence"}</>],[<>{"Nearby evaluable values and a needed derivative"}</>,<>{"A domain-compatible stencil or adaptive differentiation"}</>,<>{"Sample coordinates, units, step choice, arithmetic limits and diagnostics"}</>],[<>{"Fixed observations"}</>,<>{"Coordinate-aware trapezoids or justified interpolation"}</>,<>{"Times/units, interpolation premise and unsampled uncertainty"}</>],[<>{"Smooth callable integral"}</>,<>{"Adaptive quadrature or an appropriate Gaussian rule"}</>,<>{"Work, estimates, domain/singularity handling and model assumptions"}</>],[<>{"Root of an approximate integral"}</>,<>{"Explicit inner/outer error decisions"}</>,<>{"Unresolved signs, conditional bounds and separate work limits"}</>]]} />
 
 <Prose>{"The next topic is "}<a href={"/learn/topic/functional-analysis-rkhs"}>{"Functional Analysis & RKHS"}</a>{". Derivatives and integrals act on functions; function spaces and norms make sensitivity and convergence questions precise. For numerical extensions, "}<a href={"/learn/topic/conditioning-stability-numerical-analysis"}>{"Conditioning, Stability & Numerical Analysis"}</a>{" develops the relation between problem sensitivity and algorithm behavior. Follow the stated prerequisites for ODE and Numerical PDE applications; the scalar examples here do not establish their full stability theories."}</Prose></section>
 
 <section className="lesson-ending lesson-ending--further-learning" data-lesson-ending="further-learning" data-lesson-resource-list=""><H3>{"Learn another way"}</H3>
 
-<ul><li>{""}<a href={"https://fncbook.com/python/newton/"}>{"Driscoll & Braun: Newton's method"}</a>{" gives another written tangent derivation and local convergence discussion. Read it after the root investigations."}</li><li>{""}<a href={"https://fncbook.com/python/fd-converge/"}>{"Finite-difference convergence"}</a>{" develops Taylor cancellation and observed step sweeps. Use it when smaller steps stop helping."}</li><li>{""}<a href={"https://fncbook.com/python/adaptive/"}>{"Adaptive integration"}</a>{" offers another refinement implementation. Compare its estimated-error reasoning with the explicit child budgets here."}</li><li>{""}<a href={"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-12-square-roots-newtons-method/"}>{"MIT OCW, Square Roots and Newton's Method"}</a>{" and its "}<a href={"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/d16678659cb7c98d611f12e7c1f7298d_MIT6_006F11_lec12.pdf"}>{"lecture notes"}</a>{" offer a video/notes route to iterative refinement. The page and notes were reviewed; full video viewing is not claimed. High-precision arithmetic complexity is optional depth."}</li></ul></section>
+<ul><li>{""}<a href={"https://fncbook.com/python/newton/"}>{"Driscoll & Braun: Newton's method"}</a>{" gives another written tangent derivation and local convergence discussion. Read it after the root investigations."}</li><li>{""}<a href={"https://fncbook.com/python/fd-converge/"}>{"Finite-difference convergence"}</a>{" develops Taylor cancellation and observed step sweeps. Use it when smaller steps stop helping."}</li><li>{""}<a href={"https://fncbook.com/python/adaptive/"}>{"Adaptive integration"}</a>{" offers another refinement implementation. Compare its estimated-error reasoning with the explicit child budgets here."}</li><li>{""}<a href={"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-12-square-roots-newtons-method/"}>{"MIT OCW, Square Roots and Newton's Method"}</a>{" and its "}<a href={"https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/d16678659cb7c98d611f12e7c1f7298d_MIT6_006F11_lec12.pdf"}>{"lecture notes"}</a>{" offer a video/notes route to iterative refinement. High-precision arithmetic complexity is optional depth."}</li></ul></section>
 
 <section className="lesson-ending lesson-ending--references" data-lesson-ending="references" data-lesson-resource-list=""><H3>{"Technical references and data"}</H3>
 
-<ul><li>{""}<a href={"https://dlmf.nist.gov/3.4"}>{"NIST DLMF differentiation"}</a>{" and "}<a href={"https://dlmf.nist.gov/3.5"}>{"quadrature"}</a>{" state formulas and their hypotheses, including Newton–Cotes and Gaussian rules."}</li><li>{"SciPy "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html"}>{"brentq"}</a>{" and "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.newton.html"}>{"newton"}</a>{" define root tolerances and result flags; "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.differentiate.derivative.html"}>{"derivative"}</a>{" and "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.differentiate.hessian.html"}>{"hessian"}</a>{" define array shapes, estimated errors and work fields."}</li><li>{"SciPy "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.trapezoid.html"}>{"trapezoid"}</a>{", "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.simpson.html"}>{"simpson"}</a>{", "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html"}>{"quad"}</a>{" and "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.roots_legendre.html"}>{"roots_legendre"}</a>{" distinguish sampled and callable routes. "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html"}>{"solve_ivp"}</a>{" defines local tolerances, output times and status for the ODE example."}</li><li>{"The "}<a href={"https://api.waterdata.usgs.gov/ogcapi/v1/?f=html"}>{"USGS water-data API"}</a>{" supplies the public-domain observations. This lesson distributes a frozen nine-row CSV rather than depending on a live request. The series is 66a4e3fb8abe42fcb0942b5c0fe98f68, statistic 00011, instantaneous Points; the saved metadata identifies units and approval. The response was generated 2026-10-08T22:15:48.082253Z and retrieval had completed by the saved 22:25:15.727007Z checkpoint. An exact client-completion timestamp was not captured. Values were last modified 2025-07-16 according to the saved response."}</li></ul></section>
+<ul><li>{""}<a href={"https://dlmf.nist.gov/3.4"}>{"NIST DLMF differentiation"}</a>{" and "}<a href={"https://dlmf.nist.gov/3.5"}>{"quadrature"}</a>{" state formulas and their hypotheses, including Newton–Cotes and Gaussian rules."}</li><li>{"SciPy "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html"}>{"brentq"}</a>{" and "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.newton.html"}>{"newton"}</a>{" define root tolerances and result flags; "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.differentiate.derivative.html"}>{"derivative"}</a>{" and "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.differentiate.hessian.html"}>{"hessian"}</a>{" define array shapes, estimated errors and work fields."}</li><li>{"SciPy "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.trapezoid.html"}>{"trapezoid"}</a>{", "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.simpson.html"}>{"simpson"}</a>{", "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html"}>{"quad"}</a>{" and "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.roots_legendre.html"}>{"roots_legendre"}</a>{" distinguish sampled and callable routes. "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html"}>{"solve_ivp"}</a>{" defines local tolerances, output times and status for the ODE example."}</li><li>{"The "}<a href={"https://api.waterdata.usgs.gov/ogcapi/v1/?f=html"}>{"USGS water-data API"}</a>{" supplies the public-domain discharge observations used in section 7; the lesson's nine-row CSV keeps the example working offline."}</li></ul></section>
 
 <H3>{"Complete files and execution context"}</H3>
 
-<Prose>{"The thirteen preserved programs retain their prior outputs and qualifications; they were not rerun for this writing revision. The six new ordinary-tool programs and their three changed branches were executed with Python 3.12.14, NumPy 2.3.5 and SciPy 1.18.1. The inspected online SciPy documentation displayed 1.18.0 at research time; use the recorded execution versions when comparing exact diagnostics. Install NumPy/SciPy in an isolated Python environment if needed, save each displayed complete file under its filename and run "}<code>{"python filename.py"}</code>{". Rational and elementary reference examples use the standard library; files importing SciPy need that dependency."}</Prose>
+<Prose>{"Save each complete file under its filename and run "}<code>{"python filename.py"}</code>{". Files whose names start with "}<code>{"library_"}</code>{" need NumPy and SciPy; their recorded outputs come from Python 3.12.14, NumPy 2.3.5 and SciPy 1.18.1, and exact diagnostics can differ in other versions. The other files use only the standard library; their last printed digits can vary with the platform's math library."}</Prose>
 
-<NeuralTable caption={"Complete files and execution context"} headers={[<>{"Complete file"}</>,<>{"Reading location"}</>]} rows={[[<>{"bracket.py"}</>,<>{"Section 3"}</>],[<>{"newton.py"}</>,<>{"Section 4"}</>],[<>{"library_roots.py"}</>,<>{"Section 4"}</>],[<>{"stencil.py"}</>,<>{"Section 5"}</>],[<>{"differences.py"}</>,<>{"Section 6"}</>],[<>{"library_differentiation.py"}</>,<>{"Section 6"}</>],[<>{"quadrature.py"}</>,<>{"Section 7"}</>],[<>{"library_sampled.py"}</>,<>{"Section 7"}</>],[<>{"adaptive.py"}</>,<>{"Section 8"}</>],[<>{"blind.py"}</>,<>{"Section 8"}</>],[<>{"library_adaptive.py"}</>,<>{"Section 8"}</>],[<>{"gaussian.py"}</>,<>{"Section 9"}</>],[<>{"library_gaussian.py"}</>,<>{"Section 9"}</>],[<>{"original.py"}</>,<>{"Section 9"}</>],[<>{"calibration.py"}</>,<>{"Section 10"}</>],[<>{"nestedCalibration.py"}</>,<>{"Section 10"}</>],[<>{"transfer.py"}</>,<>{"Section 11"}</>],[<>{"library_ode.py"}</>,<>{"Section 11"}</>],[<>{"changedCalibration.py"}</>,<>{"Section 12"}</>],[<>{"usgs-discharge.csv"}</>,<>{"Offline supporting observations for section 7 and task 11"}</>]]} />
+<NeuralTable caption={"Programme files by section"} headers={[<>{"Complete file"}</>,<>{"Reading location"}</>]} rows={[[<>{"bracket.py"}</>,<>{"Section 3"}</>],[<>{"newton.py"}</>,<>{"Section 4"}</>],[<>{"library_roots.py"}</>,<>{"Section 4"}</>],[<>{"stencil.py"}</>,<>{"Section 5"}</>],[<>{"differences.py"}</>,<>{"Section 6"}</>],[<>{"library_differentiation.py"}</>,<>{"Section 6"}</>],[<>{"quadrature.py"}</>,<>{"Section 7"}</>],[<>{"library_sampled.py"}</>,<>{"Section 7"}</>],[<>{"adaptive.py"}</>,<>{"Section 8"}</>],[<>{"blind.py"}</>,<>{"Section 8"}</>],[<>{"library_adaptive.py"}</>,<>{"Section 8"}</>],[<>{"gaussian.py"}</>,<>{"Section 9"}</>],[<>{"library_gaussian.py"}</>,<>{"Section 9"}</>],[<>{"original.py"}</>,<>{"Section 9"}</>],[<>{"calibration.py"}</>,<>{"Section 10"}</>],[<>{"nestedCalibration.py"}</>,<>{"Section 10"}</>],[<>{"transfer.py"}</>,<>{"Section 11"}</>],[<>{"library_ode.py"}</>,<>{"Section 11"}</>],[<>{"changedCalibration.py"}</>,<>{"Section 12"}</>],[<>{"usgs-discharge.csv"}</>,<>{"Offline supporting observations for section 7 and task 11"}</>]]} />
 
-<Prose>Supporting observed data: <a href="/learn-assets/numerical-methods/usgs-discharge.csv" download="usgs-discharge.csv">Download observed CSV</a>. Keep this file beside <code>library_sampled.py</code> to reproduce the offline comparison.</Prose>
+<Prose>Supporting observed data: <a href="/learn-assets/numerical-methods/usgs-discharge.csv" download="usgs-discharge.csv">Download observed CSV</a>. Keep this file beside <code>library_sampled.py</code>. It holds nine instantaneous discharge values from USGS station 01646500 (Potomac River near Washington, DC) for 1 January 2024, 00:00–02:00 UTC, retrieved from the USGS water-data API on 8 October 2026; USGS last modified the values on 16 July 2025.</Prose>
 
-<Prose>{"Every source in this index is complete, including its imports and executable entry. Keep the CSV beside "}<code>{"library_sampled.py"}</code>{". Copy and Download provide these complete source files; the recorded outputs are observations and may differ slightly across versions or arithmetic environments. No file, image or success flag alone establishes correctness for all inputs."}</Prose></div>;}
+<Prose>{"Every file in this index is complete, including its imports and an executable entry point."}</Prose></div>;}

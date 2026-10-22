@@ -25,7 +25,8 @@
   height: auto;
   overflow: visible;
 }
-.functional-analysis-lesson .fa-svg--small { width: min(100%, 13rem); }
+.functional-analysis-lesson .fa-svg--small { width: min(100%, 15rem, 300px); }
+.functional-analysis-lesson .fa-svg--grid { width: min(100%, 15rem, 300px); }
 .functional-analysis-lesson .fa-caption,
 .functional-analysis-lesson .fa-moments {
   margin: 0.6rem 0 0;
@@ -35,9 +36,11 @@
   max-width: 44rem;
 }
 
-.functional-analysis-lesson .fa-svg text { font-size: 12.5px; fill: var(--fa-text); font-family: inherit; }
+/* Labels follow the reader's root text size: 12.5 user units at default text, growing with
+   enlarged text up to 18 (16 for axis ticks). Drawings leave room for the largest size. */
+.functional-analysis-lesson .fa-svg text { font-size: clamp(12.5px, 0.78rem, 18px); fill: var(--fa-text); font-family: inherit; }
 .functional-analysis-lesson .fa-axes line { stroke: var(--fa-grid); stroke-width: 1; }
-.functional-analysis-lesson .fa-axes text { fill: var(--fa-muted); font-size: 11.5px; }
+.functional-analysis-lesson .fa-axes text { fill: var(--fa-muted); font-size: clamp(11.5px, 0.72rem, 16px); }
 .functional-analysis-lesson .fa-axes .fa-zero { stroke: #6a665c; stroke-dasharray: 2 3; }
 .functional-analysis-lesson .fa-axis-name { font-style: italic; }
 
@@ -106,7 +109,8 @@
 .functional-analysis-lesson .fa-reset:hover { border-color: var(--fa-amber); color: var(--fa-amber); }
 .functional-analysis-lesson .fa-reset:focus-visible { outline: 2px solid var(--fa-amber); outline-offset: 2px; }
 
-/* Display maths scrolls inside its own box; position keeps KaTeX's hidden MathML inside it. */
+/* Display maths is broken into short rows so it fits the column at 768 px with 200% text;
+   overflow stays as a fallback. Position keeps KaTeX's hidden MathML inside the box. */
 .functional-analysis-lesson .katex-display { position: relative; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.2rem; }
 .functional-analysis-lesson .fa-thin { stroke-width: 1.2; }
 .functional-analysis-lesson .fa-sub { font-size: 75%; }

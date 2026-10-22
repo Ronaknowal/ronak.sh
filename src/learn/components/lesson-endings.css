@@ -138,7 +138,7 @@
   border-block-end: 1px solid #333;
   margin-block-end: 12px;
 }
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   .reader-article .lesson-ending { margin-block: 36px 26px; padding-block-start: 22px; }
   .reader-article .lesson-ending--next { padding: 4px 0 4px 14px; }
   .reader-article .lesson-ending--practice details { padding-inline: 12px; }

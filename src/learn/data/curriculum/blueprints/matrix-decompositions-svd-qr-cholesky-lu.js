@@ -1,7 +1,7 @@
 export default {
   summary: 'Use simpler matrix factors to solve equations, fit inconsistent observations, construct covariance and control low-rank approximation error.',
   outcomes: ['Trace elimination and solve PA=LU through two triangular systems', 'Construct perpendicular directions and justify a QR least-squares solution', 'Derive and validate a small Cholesky factor and its covariance interpretation', 'Follow SVD input/output directions and calculate rank-truncation error', 'Distinguish factor reconstruction, residual, numerical rank and conditioning'],
-  prerequisites: ['Vectors, Matrices & Tensor Operations', 'Eigenvalues & Eigenvectors'],
+  prerequisites: ['Vectors, Matrices & Tensor Operations'],
   sequence: ['Read triangular, orthogonal and diagonal factors as operations', 'Eliminate equations, pivot and reuse LU factors', 'Remove shared column directions and project a noisy target', 'Construct correlated variation and diagnose covariance boundaries', 'Decompose independent stretches, approximate rank and inspect error', 'Diagnose numerical sensitivity and rank-deficient solutions', 'Solve independent calibration, covariance and rank-budget tasks'],
   visual: {
     type: 'linked factor operations with domain-specific geometric investigations',

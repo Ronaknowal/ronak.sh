@@ -46,7 +46,7 @@ export function RewardPenalty() {
     <LawKey />
     {s.rows.map(row => <Bars key={row.label} label={`Outcome ${row.label}, critic score T = ${fmt(row.score, 4)}`} minimum={-axis} maximum={axis} unit="nats" rows={[
       { label: `reward p·T = ${fmt(row.p, 2)} × ${fmt(row.score, 4)}`, value: row.reward, role: 'P' },
-      { label: `penalty q·e^(T−1) = ${fmt(row.q, 2)} × ${fmt(Math.exp(row.score - 1), 4)}`, value: row.penalty, role: 'Q' },
+      { label: `penalty q·exp(T−1) = ${fmt(row.q, 2)} × ${fmt(Math.exp(row.score - 1), 4)}`, value: row.penalty, role: 'Q' },
     ]} />)}
     <Table caption="Row arithmetic for the current critic" headers={['Outcome', 'T', 'Reward', 'Penalty', 'Reward − penalty']} rows={[...s.rows.map(r => [r.label, fmt(r.score, 6), fmt(r.reward, 6), fmt(r.penalty, 6), fmt(r.bound, 6)]), ['Total', '', fmt(s.rows.reduce((a, r) => a + r.reward, 0), 6), fmt(s.rows.reduce((a, r) => a + r.penalty, 0), 6), fmt(s.bound, 6)]]} />
     <p aria-live="polite">Lower bound {fmt(s.bound, 6)} nats; true KL {fmt(s.truth, 6)} nats; gap {fmt(s.gap, 6)} nats.</p>
@@ -68,11 +68,11 @@ export function ShiftGap() {
       {state.scale === 1 && <Dot x={xy(c, gap(c))[0]} y={xy(c, gap(c))[1]} role="neutral" selected />}
     </>}</Plot>
     <ul className="fd-legend">
-      <li><b className="fd-swatch fd-swatch--violet" /> Gap e^c − 1 − c of the shifted optimal critic; zero only at c = 0.</li>
+      <li><b className="fd-swatch fd-swatch--violet" /> Gap e<sup>c</sup> − 1 − c of the shifted optimal critic; zero only at c = 0.</li>
       <li>The small square marks c = .5, where the gap is .148721 nats.</li>
     </ul>
     <p aria-live="polite">{state.scale === 1
-      ? `Current critic above: a = 1, c = ${fmt(c, 2)}. Gap e^c − 1 − c = ${fmt(gap(c), 6)} nats, so the bound is ${fmt(KL - gap(c), 6)} nats (outlined point).`
+      ? <>Current critic above: a = 1, c = {fmt(c, 2)}. Gap e<sup>c</sup> − 1 − c = {fmt(gap(c), 6)} nats, so the bound is {fmt(KL - gap(c), 6)} nats (outlined point).</>
       : `Current critic above has a = ${fmt(state.scale, 2)}, so this shift-only curve is not its gap; the table above gives the actual gap.`}</p>
   </Figure>;
 }
@@ -85,7 +85,7 @@ export function DonskerVaradhanShift() {
     </>}</Plot>
     <ul className="fd-legend">
       <li><b className="fd-swatch fd-swatch--dashed" /> Donsker–Varadhan value: {fmt(KL, 6)} nats for every c.</li>
-      <li><b className="fd-swatch fd-swatch--violet" /> Fenchel value KL + c − e^c + 1; the squares mark c = −.5 and c = .5. The thin grey dashed line is zero.</li>
+      <li><b className="fd-swatch fd-swatch--violet" /> Fenchel value KL + c − e<sup>c</sup> + 1; the squares mark c = −.5 and c = .5. The thin grey dashed line is zero.</li>
     </ul>
     <Table caption="Two variational values for the same critics" headers={['Critic', 'Fenchel value', 'Donsker–Varadhan value']} rows={[[0, 0], [1, 0], [1, .5], [1, -.5], [.5, -1]].map(([a, c]) => {
       const scores = P3.map((p, i) => 1 + a * Math.log(p / Q3[i]) + c);
@@ -106,10 +106,10 @@ export function ThreeObjectives() {
     <Plot label="For t from 1 to 4 the empirical objective t minus 1 rises above zero while the population objective stays at or below zero" xDomain={[1, 4]} yDomain={[-8.5, 3.2]} xLabel="critic value t at A" yLabel="objective in nats" series={[{ points: grid(1, 4, empirical), color: '#f0dfc3' }, { points: grid(1, 4, population), color: COLORS.difference, dashed: true }, { points: [[1, 0], [4, 0]], color: '#777' }]} />
     <ul className="fd-legend">
       <li><b className="fd-swatch fd-swatch--light" /> Empirical objective t − 1 on the two observed points: positive for every t above 1.</li>
-      <li><b className="fd-swatch fd-swatch--violet-dashed" /> Population objective ½t − ½e^(t−1): never above zero.</li>
+      <li><b className="fd-swatch fd-swatch--violet-dashed" /> Population objective ½t − ½e<sup>t−1</sup>: never above zero.</li>
       <li><b className="fd-swatch fd-swatch--grey" /> True KL = 0.</li>
     </ul>
-    <Table caption="Selected values of the two objectives" headers={['t', 'Empirical t − 1', 'Population ½t − ½e^(t−1)']} rows={[1, 2, 3].map(t => [t, fmt(empirical(t), 6), fmt(population(t), 6)])} />
+    <Table caption="Selected values of the two objectives" headers={['t', 'Empirical t − 1', 'Population ½t − ½exp(t−1)']} rows={[1, 2, 3].map(t => [t, fmt(empirical(t), 6), fmt(population(t), 6)])} />
   </Figure>;
 }
 
@@ -153,7 +153,7 @@ export function TvCeilings() {
     </>}</Plot>
     <ul className="fd-legend">
       <li><b className="fd-swatch fd-swatch--violet" /> Pinsker ceiling √(KL/2).</li>
-      <li><b className="fd-swatch fd-swatch--light" /> Bretagnolle–Huber ceiling √(1 − e^(−KL)).</li>
+      <li><b className="fd-swatch fd-swatch--light" /> Bretagnolle–Huber ceiling √(1 − e<sup>−KL</sup>).</li>
       <li><b className="fd-swatch fd-swatch--grey-dashed" /> TV = 1, the largest possible value.</li>
       <li>The outlined point is our laws: KL = .208473 nats and actual TV = .3.</li>
     </ul>

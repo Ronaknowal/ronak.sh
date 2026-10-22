@@ -1,6 +1,9 @@
 .geometry-flow { --geo-gold:#e4b752; --geo-blue:#8dcce8; --geo-rose:#dfb6d1; margin-block:1.75rem; min-width:0; }
 .geometry-flow .geo-scene { display:block; width:min(100%,26rem); height:auto; margin:.8rem auto; overflow:visible; }
-.geometry-flow .geo-label { fill:#e3e3df; font:20px system-ui,sans-serif; }
+/* Labels grow by 10% when the reader doubles root text (22 user units at 32px root), and stay 20 at ordinary sizes. */
+.geometry-flow .geo-label { fill:#e3e3df; font:max(20px, calc(.25rem + 14px)) system-ui,sans-serif; }
+/* A page-colour halo keeps any line that passes behind a label from striking through its glyphs. */
+.geometry-flow .geo-label { paint-order:stroke; stroke:#050505; stroke-width:5px; stroke-linejoin:round; }
 .geometry-flow .geo-grid { stroke:#393939; stroke-width:.65; }
 .geometry-flow .geo-axis { fill:none; stroke:#93938e; stroke-width:1.2; }
 .geometry-flow .geo-line { fill:none; stroke-width:2.5; }
@@ -20,6 +23,9 @@
 .geometry-flow .geo-dot.neutral { fill:#b6b6b0; }
 .geometry-flow .geo-open { fill:#111; stroke:var(--geo-gold); stroke-width:2; }
 .geometry-flow .geo-dash { stroke-dasharray:5 4; }
+.geometry-flow .geo-dot-line { stroke-dasharray:1.5 4; stroke-linecap:round; }
+/* A thin cyan leader joins a u or v label to its own segment when the label cannot sit beside it. */
+.geometry-flow .geo-leader { fill:none; stroke-width:1.2; }
 .geometry-flow .geo-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:1.1rem; }
 .geometry-flow .geo-comparison.geo-three { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .geometry-flow .geo-comparison p { line-height:1.65; color:#c8c8c4; }

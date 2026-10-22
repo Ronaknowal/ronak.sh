@@ -1,0 +1,2274 @@
+The reading route follows nine questions: send an index; define the error budget; derive a binary limit; interpret long-block coding; compute a finite reconstruction rule; allocate Gaussian error; choose what must survive; create a bitstream; and practise the decision. Sections marked Deeper remain visible and supply proofs or extensions after the basic mechanism.
+
+1. Send an index and reconstruct a block
+
+A sensor reports three bits, . Suppose the receiver has agreed to reconstruct only or . Follow the source positions through the choice and the transmitted message.
+
+Source positions 
+0
+0
+1
+1
+2
+1
+
+Compare the agreed codewords
+
+Index	Codeword	Changed positions
+0	
+0
+0
+1
+0
+changed
+2
+0
+changed
+	2
+1	
+0
+1
+changed
+1
+1
+2
+1
+	1
+Send the one-bit index 
+0
+1
+Look up index 1 → 
+0
+1
+changed
+1
+1
+2
+1
+; only position 0 changes.
+
+These two allowed outputs form a codebook. The encoder compares the input with each output: changes two positions, whereas changes one. It sends index , meaning the second entry. The decoder looks up that entry and produces three bits, . The one-bit index and the three reconstructed bits are different objects, even though both contain the character .
+
+The receiver cannot recover the first source bit. That distinction was deliberately lost. Which other inputs become indistinguishable at the receiver?
+
+Two separate colour keys appear here. A flow line's colour names its reconstruction word, and each of the eight words keeps the same colour throughout this section, whichever index slot it occupies. In the bit drawings below, amber marks a single bit 0, blue a single bit 1, and “changed” marks a position the reconstruction gets wrong.
+
+All eight source words, chosen indices and changed positions
+
+Source	Index	Reconstruction
+
+0
+0
+1
+0
+2
+0
+	0	
+0
+0
+1
+0
+2
+0
+
+
+0
+0
+1
+0
+2
+1
+	0	
+0
+0
+1
+0
+2
+0
+changed
+
+
+0
+0
+1
+1
+2
+0
+	0	
+0
+0
+1
+0
+changed
+2
+0
+
+
+0
+0
+1
+1
+2
+1
+	1	
+0
+1
+changed
+1
+1
+2
+1
+
+
+0
+1
+1
+0
+2
+0
+	0	
+0
+0
+changed
+1
+0
+2
+0
+
+
+0
+1
+1
+0
+2
+1
+	1	
+0
+1
+1
+1
+changed
+2
+1
+
+
+0
+1
+1
+1
+2
+0
+	1	
+0
+1
+1
+1
+2
+1
+changed
+
+
+0
+1
+1
+1
+2
+1
+	1	
+0
+1
+1
+1
+2
+1
+
+Inputs , , and choose index 0. Inputs , , and choose index 1. Each group is a preimage of the selected reconstruction: several originals share the same transmitted description. The grouping diagram is a list of assignments, not a distance-preserving map of binary strings. Bit 0 stays amber and bit 1 stays blue; outlined destination markers identify codebook entries independently of bit values. A white outline selects a row. Error ticks identify changed positions without recolouring every 1 as an error.
+
+Now count mistakes using the probability of each source word.
+
+Fair source: source-weighted wrong-position fraction
+
+Source	Probability	Changed / 3	Contribution
+
+0
+0
+1
+0
+2
+0
+	0.125	0/3	0
+
+0
+0
+1
+0
+2
+1
+	0.125	1/3	0.04166667
+
+0
+0
+1
+1
+2
+0
+	0.125	1/3	0.04166667
+
+0
+0
+1
+1
+2
+1
+	0.125	1/3	0.04166667
+
+0
+1
+1
+0
+2
+0
+	0.125	1/3	0.04166667
+
+0
+1
+1
+0
+2
+1
+	0.125	1/3	0.04166667
+
+0
+1
+1
+1
+2
+0
+	0.125	1/3	0.04166667
+
+0
+1
+1
+1
+2
+1
+	0.125	0/3	0
+
+Sum all eight contributions → 0.25
+
+Expected wrong fraction
+0.25
+Worst block error
+0.3333333
+
+For independent fair source bits, all eight words have probability 1/8. Two words have no mistakes and six have one. The expected fraction of wrong source positions is
+
+An individual block has error 0 or 1/3, so the worst block error is 1/3. The average .25 is not a promise about each block. If each bit is 1 with probability p, a word containing k ones instead has probability pᵏ(1−p)³⁻ᵏ. The codebook lab below uses those weights when you edit p. At p=0 or p=1, only one source word has positive probability; impossible words do not determine the worst error under that source.
+
+Codebook size determines the width of a fixed binary index.
+
+Three-entry worked example: fixed binary addresses
+
+Address	Reconstruction
+00	000
+01	001
+10	111
+11	unused address
+
+Three entries: log₂3 / 3 ≈ 0.52832 cardinality bits; ⌈log₂3⌉ / 3 = 2/3 fixed index bits per source bit.
+
+Each flow colour names one reconstruction word, as in the worked figure above; it is not the bit-value colour.
+
+Your codebook and its complete fixed-width address space
+
+Address	Reconstruction
+0	000
+1	111
+M entries
+2
+Index bits per block
+1
+Fixed rate, bits / source bit
+0.3333333
+Cardinality log₂M / 3
+0.3333333
+Expected wrong fraction
+0.25
+Worst positive-probability block
+0.3333333
+Codebook (ascending order breaks ties)
+000 / 111 (worked two-entry code)
+000 / 001 / 111 (three entries, one unused address)
+000 / 001 / 110 / 111 (four entries)
+all eight words (lossless)
+Source bit-one probability p
+Reset investigation
+
+With M allowed reconstructions, a fixed binary index needs ⌈log₂M⌉ bits. Two entries need one bit; three entries need two bits, leaving one of the four binary addresses unused. For a block of n source symbols, the transmitted fixed-width rate is ⌈log₂M⌉/n bits per source symbol. Information-theoretic block-code statements often use log₂M/n as their cardinality rate. These coincide for powers of two; the rounding difference is less than one bit per block.
+
+Our two-entry, three-bit code has rate 1/3 bit per source bit. This count assumes that the codebook and block boundaries are shared. Section 8 adds an explicit file header and shows how it changes the count.
+
+In the lab above, choose a codebook or edit p and watch the assignments, index width and both error measures respond. The four-entry choice adds and ; its two-bit index doubles the rate, so compare how much each error measure falls. The eight-word choice keeps every source word and reaches zero error at one index bit per source bit. Reset restores / and fair bits.
+
+The following complete programme enumerates the eight inputs. compares mismatch counts and resolves a tie by the first index in the fixed order. is a lookup: it does not have access to the original word. The printed rows are the entire fair-source experiment, not a random sample.
+
+Output:
+
+For a known length-n binary source, enumerating all words and M reconstructions costs O(2ⁿMn) comparisons. This tiny exact calculation is easy to inspect, but its exponential source enumeration cannot be the implementation strategy for large blocks. Python's iteration, strings and integers are sufficient tools here; a numerical library would not remove that growth.
+
+2. Define the budget before the bound
+
+The same pair of values can count as a small error under one criterion and a serious error under another. First specify what the reconstruction is supposed to preserve.
+
+Source x=1 and reconstruction x̂=0 identify row 1, column 0.
+Read the declared pair cost at that cell; probabilities are not costs.
+
+Hamming mismatch
+
+source ↓ / x̂ →	0	1
+0	0	1
+1	1	0
+
+Squared error on values 0,1
+
+source ↓ / x̂ →	0	1
+0	0	1
+1	1	0
+
+Alarm cost: missed alarm costs 100
+
+source ↓ / x̂ →	0	1
+0	0	1
+1	100	0
+
+For a numerical residual 2: signed residual → square → 4 cost units.
+
+A source X is the random object being represented; X̂, pronounced “X hat,” is its reconstruction. A distortion function d(x,x̂) assigns a nonnegative cost to that pair. Binary Hamming distortion gives 0 for a match and 1 for a mismatch. Squared error gives (x−x̂)², so an error of 2 costs four times an error of 1. An alarm criterion can give a missed alarm a much larger cost than a false alarm. Such a cost need not be symmetric or satisfy the triangle inequality. Calling it distortion does not make it a mathematical distance.
+
+The probability of a pair determines how much its cost contributes to an average.
+
+Same rare source and constant-zero output; only the missed-alarm cost changes
+
+Source	p	q(output 0)	Joint	Hamming cost	Alarm cost
+0	0.99	1	0.99	0	0
+1	0.01	1	0.01	1	100
+
+Rare pair: .01 × 1 = .01 joint probability
+
+Hamming criterion: .01 × 1 = .01 expected cost.
+
+Alarm criterion: .01 × 100 = 1 expected cost.
+
+Expected cost in each explicitly declared criterion
+
+0
+1
+● Hamming: 0.01
+● Alarm-weighted: 1
+
+Write pᵢ for source probability, qⱼ|ᵢ for the probability of reconstruction j conditional on source i, and dᵢⱼ for their cost. The pair has probability pᵢqⱼ|ᵢ and contributes pᵢqⱼ|ᵢdᵢⱼ to expected distortion. Summing all cells gives D(q). The cost table is not a probability table: its rows need not sum to one.
+
+If alarms occur with probability .01 and the decoder always emits 0, ordinary Hamming distortion is .01. Conditional on an alarm, however, it misses with probability 1. Assigning each missed alarm cost 100 changes expected cost to 1 without changing any reconstruction. The original average criterion did not preserve rare alarms; changing a cost explicitly changes the question.
+
+Check your interpretation: does overall Hamming error below 2% certify that those alarms survive?
+
+Answer
+
+No. The zero-message rule meets the average budget and misses every alarm. An essential conditional or worst-case guarantee needs its own constraint and evaluation.
+
+To search for a limit, allow every possible reconstruction distribution for each source value.
+
+Candidate symmetric forward channel: row height p, width q
+
+source 0: row height 0.8, solid boundary
+source 1: row height 0.2, dashed boundary
+reconstruction 0: amber width
+reconstruction 1: blue width
+
+Row weights produce joint probabilities
+
+Source	p	q₀	q₁	p q₀	p q₁
+0	0.8	0.9	0.1	0.72	0.08
+1	0.2	0.1	0.9	0.02	0.18
+
+Column totals: reconstruction marginal
+
+X̂=0 = 0.74
+X̂=1 = 0.26
+
+Mismatch cells .08 + .02 → D=.1
+
+This row-normalized table q is a test channel. It describes which source distinctions survive; it need not be a physical noisy link. It is also not yet an encoder emitting bytes. For p(X=1)=.2, the symmetric forward-flip rule has rows (.9,.1) and (.1,.9). Multiplying them by source probabilities .8/.2 gives joint rows (.72,.08) and (.02,.18). Column sums are .74/.26 and the off-diagonal distortion is .1. We have constructed one feasible rule, without asserting it is best.
+
+In general,
+
+The previous lesson expressed mutual information as the KL divergence between a joint law and the product of its marginals. Cancelling pᵢ inside that ratio gives
+
+A zero-probability pair contributes zero. Whenever pᵢqⱼ|ᵢ is positive, its column marginal rⱼ is positive too, so that cell does not divide by zero. Source rows with pᵢ=0 have no effect on the objective.
+
+Hold the source and cost fixed, then admit only channels inside the error budget.
+
+Cutoff 0.1; white outline means admitted.
+
+Cutoff 0.3; white outline means admitted.
+
+Colour and shape identify each candidate across both plots; the white ring separately marks admission.
+
+Finite candidate comparison; no exact frontier is asserted
+
+Candidate	D	I bits	.1 budget	.3 budget
+● copy	0	0.7219281	admitted	admitted
+◆ constant 0	0.2	0	excluded	admitted
+■ constant 1	0.8	0	excluded	excluded
+▲ flip .1	0.1	0.3577508	admitted	admitted
+× flip .3	0.3	0.07675112	excluded	admitted
+
+The information rate-distortion function is
+
+For finite alphabets it chooses the least retained information among the feasible reconstruction rules. Read in the other direction, the same frontier gives the distortion-rate function D(R): the least expected distortion reachable with at most R bits per symbol. Raising D moves the budget boundary right and admits more channels. A minimum over that larger set cannot rise. R(D) is also nonnegative. Unlike the fixed-marginal problem in Optimal Transport, the output marginal r is generally chosen here along with the pairing.
+
+The information minimum becomes an operational coding limit under the assumptions in section 4. First identify the easy endpoints: impossible distortion and reconstruction without a message.
+
+Declared asymmetric pair costs with p=(.9,.1)
+
+Source	x̂=0	x̂=1	Row minimum
+0	0	1	0
+1	4	0	0
+
+Separate choice in each source row
+
+.9×0 + .1×0 = Dmin = 0
+
+One constant shared by both source rows
+
+x̂=0: .9×0+.1×4=.4
+x̂=1: .9×1+.1×0=.9
+
+Dzero = min(.4,.9) = .4
+
+Independent output law gives identical conditional rows
+
+Source	q(x̂=0)	q(x̂=1)
+0	0.6	0.4
+1	0.6	0.4
+
+Independent mixture cost .6×.4 + .4×.9=.6 ≥ .4.
+
+Even with complete source knowledge, the least expected cost on the declared reconstruction alphabet is
+
+Below that floor there is no feasible channel. At the other end, no message means that the output law is independent of X: every positive-probability source row uses the same law. An independent mixture of constant outputs has a cost equal to the corresponding mixture of their costs, so it cannot improve on the cheapest constant. Thus
+
+For D≥Dzero, R(D)=0. Fair binary Hamming error has threshold .5; if ones occur with probability .1, always outputting 0 reaches zero rate at distortion .1. This is a result about expected cost, not a promise to retain every event. These two endpoints also show why the source law, reconstruction alphabet and distortion criterion must be stated together.
+
+3. Derive the binary frontier
+
+For a binary source with P(X=1)=p, write binary entropy as H₂(p)=−p log₂p−(1−p)log₂(1−p), with the limit 0 log 0=0, exactly as in the Entropy lesson. Let E=X⊕X̂ identify a mismatch: ⊕ is XOR, which outputs 1 exactly when its two bits differ. Knowing the reconstruction and the error bit recovers the source bit.
+
+Neutral nodes are the two bits the receiver compares; the lavender dashed input is the error bit E. The XOR node ⊕ flips X̂ exactly when E=1.
+
+X̂ and E recover X by XOR
+
+X̂	Error E	X = X̂ ⊕ E
+0	0	0
+0	1	1
+1	0	1
+1	1	0
+H(X|X̂) = H(E|X̂): one-to-one correspondence given X̂
+H(E|X̂) ≤ H(E) = H₂(actual error)
+H₂(actual error) ≤ H₂(D), only while actual error ≤ D ≤ min(p,1−p) ≤ .5
+
+Given X̂, describing X is equivalent to describing E. If the actual mismatch probability is d, then
+
+Consequently I(X;X̂)≥H₂(p)−H₂(d). For a budget 0≤D≤min(p,1−p), every feasible d≤D lies in [0,.5], where H₂ is increasing. Replacing H₂(d) by H₂(D) gives a bound valid for all feasible channels. A bound alone does not establish the minimum; we need a channel attaining it.
+
+Construct the variables in the reverse direction: choose a reconstruction first, add independent binary error, and check that the resulting source has the right probability.
+
+Backward: draw X̂, then flip it with independent probability D
+
+Forward: the same joint masses, conditioned on the source
+
+Amber circles are bit value 0 and blue diamonds bit value 1 on both sides. Solid branches keep the bit; dashed crossed branches change it. In the backward drawing the crossing, marked ⊕, is where the independent error bit E=1 flips X̂. Each branch carries its probability and its joint mass, node mass × branch probability, written beside it or, when the drawing is narrow, listed below it.
+
+Independent factors combine through XOR
+
+X̂	E	Product mass	X=X̂ ⊕ E
+0	0	0.7875	0
+0	1	0.0875	1
+1	0	0.1125	1
+1	1	0.0125	0
+
+Resulting joint law
+
+source X ↓ / reconstruction X̂ →	0	1
+0	0.7875	0.0125
+1	0.0875	0.1125
+
+Paths ending at X=1 sum to 0.2; required source probability is 0.2.
+
+In the backward drawing, the reconstruction is drawn first: X̂=0 with probability .875 and X̂=1 with probability .125. Each solid branch keeps the bit with probability 1−D=.9; each dashed crossed branch flips it with probability D=.1, which is the error bit E=1 passing through ⊕. Multiplying a node mass by a branch probability gives that branch's joint mass, and the masses arriving at X=1 add to .0875+.1125=.2, the required source probability. The forward drawing carries the same four joint masses forward from the source, where the two crossed branches have different probabilities. In general, draw X̂∼Bernoulli(r), independently draw E∼Bernoulli(D), and set X=X̂⊕E. Now H(E|X̂)=H(E), making the uncertainty bound tight. To get P(X=1)=p, solve
+
+For 0≤D<min(p,1−p), the denominator is positive and r lies in [0,1]. At or beyond the zero-rate threshold, use the most-probable constant directly. This avoids the undefined expression at p=D=.5; deterministic p=0 or 1 sources are also handled by their constant. A budget beyond the threshold permits that constant's smaller actual error; the budget need not be spent exactly.
+
+Turn the backward branches into a joint table before reading forward errors.
+
+Joint cell area = source-row mass × conditional width
+
+source 0: row height 0.8, solid boundary
+source 1: row height 0.2, dashed boundary
+reconstruction 0: amber width
+reconstruction 1: blue width
+
+Same joint law, now select a source row
+
+source X ↓ / reconstruction X̂ →	0	1
+0	0.7875	0.0125
+1	0.0875	0.1125
+Joint cell (0,1) = 0.0125
+Source-row denominator p(X=0) = 0.8
+q(1|0) = 0.0125 / 0.8 = 0.015625
+Forward false positive
+0.015625
+Forward false negative
+0.4375
+Actual mismatch
+0.1
+
+Compare with a symmetric forward channel at the same source and actual error
+
+Rule	False positive	False negative	MI bits
+Backward optimum	0.015625	0.4375	0.2529325
+Symmetric forward candidate	0.1	0.1	0.3577508
+Binary source probability p
+p = .1
+p = .2
+p = .5 (fair bits)
+Binary error budget D
+Reset investigation
+
+With p=.2 and D=.1, r=.125. The joint table, with source rows 0/1 and reconstruction columns 0/1, is
+
+Its row sums are .8/.2; its column sums are .875/.125. The mismatch cells add to .1. To condition forward, divide each cell by its source row sum. The false-positive probability is .0125/.8=.015625, while the false-negative probability is .0875/.2=.4375. They are not equal. Section 2's symmetric forward-flip table had the same source and total distortion but a different retained-information cost. “Independent error” must say independent of which variable. These arrows describe probability constructions, not causes.
+
+The live table highlights one branch, joint cell and conditional normalization together. Choose p and edit the budget to compare the fair-source symmetry with a biased source. A zero-mass source row has no defined conditional error under the observed law and is labelled unavailable, rather than displaying 0/0.
+
+The complete programme below deliberately computes the interior fixture p=.2, D=.1. Its divisions are valid for that fixture. It is not a general endpoint-handling API; the preceding construction and investigation supply those cases.
+
+Output:
+
+The bound and attaining construction determine the complete binary frontier.
+
+● Selected budget D
+0.25
+● R at that budget
+0.1887219
+Constant threshold
+0.5
+
+× Actual fair-source 000/111 code: D=.25, fixed rate=1/3. Its point differs from the theoretical frontier.
+
+For fair bits, D=.1 requires approximately .531 bits per source bit; D=.25 gives approximately .189. Our finite three-bit code sits at (.25,1/3), above the asymptotic frontier. The gap concerns that particular code, not a failure of the bound. Both degenerate sources p=0 and p=1 need zero rate at any nonnegative budget.
+
+This small original programme evaluates the fair curved branch only at budgets between 0 and .5. Keep that domain when using it: beyond .5, binary entropy decreases again and would incorrectly rise. The feasible constant still exists, so the true rate stays zero. Practice 2 implements the full piecewise rule.
+
+Output:
+
+An engineer can choose a price λ for distortion instead of choosing a hard budget first. λ has units bits per distortion unit; larger λ makes mistakes more expensive. Geometrically, the objective I+λD fixes a line in the distortion–information plane.
+
+● Selected budget D
+0.25
+● R at that budget
+0.1887219
+Constant threshold
+0.5
+◇ Priced optimum D
+0.2
+◇ Priced optimum I
+0.2780719
+Objective intercept I + λD
+0.6780719
+
+× Actual fair-source 000/111 code: D=.25, fixed rate=1/3. Its point differs from the theoretical frontier.
+
+Dashed support line slope −2 bits per distortion unit. Moving λ preserves the selected budget marker.
+
+Source probability p
+p = .1
+p = .5 (fair bits)
+Selected budget D
+Distortion price λ
+Reset investigation
+
+A line I+λD=c has slope −λ. Slide it down until it supports the convex frontier. For an interior binary point,
+
+Fair bits at λ=2 give D=.2. The selected budget and the optimizing distortion have separate labelled markers: editing a budget does not make that choice automatically optimal for the current λ. At λ=0, every feasible zero-rate point minimizes the objective; the display chooses the smallest distortion reaching zero rate. Corners can have an interval of supporting slopes, and a straight frontier segment can have several minimizing operating points. A derivative alone does not identify one unique channel in those cases.
+
+Changing the distortion unit to Dnew=100D requires λnew=λ/100 to preserve the same objective. This rescaling is separate from converting natural logarithms to bits.
+
+4. Explain what long blocks can achieve
+
+The information minimum describes a limit. To see why its endpoint needs care, consider biased bits with p=.1 and an exact, fixed-width code for ten source bits.
+
+Bernoulli(.1), ten positions: exact complete count by number of ones
+
+Ones k	Number of words	Probability of each word
+0	1	0.3486784
+1	10	0.03874205
+2	45	0.004304672
+3	120	0.0004782969
+4	210	0.0000531441
+5	252	5.905e-6
+6	210	6.561e-7
+7	120	7.290e-8
+8	45	8.100e-9
+9	10	9.000e-10
+10	1	1.000e-10
+All 1,024 words have positive probability.
+Exact zero Hamming error → 1,024 distinct reconstructions → 10 fixed index bits.
+Growing block lengths with permitted distortion tending to zero approach H₂(.1) ≈ .468996 bits per source bit. This is a different order of limits.
+
+All 2¹⁰=1024 strings have positive probability, even though most ones are rare. Exact zero Hamming error requires a distinct reconstruction for each string, so a finite fixed-width description still needs at least ten bits. Yet H₂(.1)<1. There is no contradiction: the limiting boundary R(0)=H₂(.1) can be approached by fixed-rate codes whose permitted error tends to zero as block length grows. It is not the finite exact-zero-error requirement. Variable-length lossless coding instead approaches entropy in expected length by using longer descriptions for rare strings. Rate convention, error criterion and order of limits all matter.
+
+For a general finite block code, trace every route by which source information can reach the receiver.
+
+Solid lines: every source coordinate can influence the receiver only through the single message J. Dashed lines: the deterministic decoder expands J into the whole reconstruction block. Matching colour pairs Xᵢ with X̂ᵢ, and Dᵢ is the expected cost of that pair.
+
+An encoder maps Xⁿ to an index J among M possibilities; a deterministic decoder maps J to X̂ⁿ. Data processing and index entropy give
+
+For independent source symbols, H(Xⁿ)=ΣH(Xᵢ). Conditional entropy satisfies H(Xⁿ|X̂ⁿ)≤ΣH(Xᵢ|X̂ᵢ), because each term can discard some conditioning information to increase entropy. Subtracting yields
+
+Here Dᵢ is the expected distortion at coordinate i. Its actual joint distribution is one feasible candidate in the corresponding minimum. To combine the coordinates' different budgets, we also need convexity.
+
+Mixing channels and time-sharing block codes are related operations with different equalities.
+
+Channel mixing on each source symbol
+
+Fair source; equal mixture of forward flip channels
+
+Source	q₁: flip .1	q₂: flip .3	Half-mixture
+0	(.9,.1)	(.7,.3)	(.8,.2)
+1	(.1,.9)	(.3,.7)	(.2,.8)
+
+Mixed D=.2; I=1−H₂(.2)=0.2780719.
+
+Operational time sharing of block codes
+
+First half: code A
+n/2 symbols, rate RA
+Second half: code B
+n/2 symbols, rate RB
+
+Total bits = (n/2)RA + (n/2)RB; divide by n.
+
+MI comparison for the two declared test channels, bits
+
+0
+0.4
+● Mixed channel MI: 0.2780719
+● Mean original MI: 0.3248568
+
+With a fixed source, mutual information is convex in the conditional table. One proof writes it as KL(PXq ‖ PXrq); joint convexity of KL applies because both the joint and product-reference arrays mix linearly when q mixes. A rowwise mixture q=αq₁+(1−α)q₂ therefore has exactly the weighted average distortion and at most the weighted average information. Minimizing gives convexity of R(D).
+
+Operationally, a known schedule can use code 1 on one fraction of blocks and code 2 on the rest. Their total message lengths and total distortions add; their rates and errors approach the corresponding weighted averages. This is time-sharing. It does not say the mutual information of a randomly mixed single-letter channel equals the average of the two channel informations.
+
+On the fair binary frontier, the convexity needed here can be seen as a chord lying above the curve.
+
+Amber curve: the fair binary frontier 1−H₂(D). Two coordinates have expected distortions D₁=0.02 and D₂=0.3, at rates 0.8586 and 0.1187. The dashed blue chord joins them; its midpoint, the blue diamond, is their average rate 0.4886. Directly below it, the ringed amber point is the frontier at the average distortion D̄=0.16, rate 0.3657. The dotted lavender gap is what convexity guarantees: the average of the rates is at least the rate at the average distortion.
+
+Jensen's inequality for convex R now gives ΣR(Dᵢ)≥nR(D̄), where D̄=ΣDᵢ/n. If D̄≤D, monotonicity gives R(D̄)≥R(D). Combining the steps proves
+
+This is the converse: under the stated iid, additive-cost and block-code assumptions, no code beats the bound. A fixed binary index's ceiling width is at least log₂M. Expected-length coding needs its corresponding entropy argument rather than silently using the same physical-length convention.
+
+Deeper: why a sufficiently large codebook can approach the limit
+
+A converse rules out impossible compression. Achievability must also show that codes can approach the remaining boundary. Draw many candidate reconstruction blocks from the marginal law of a good test channel, then let the encoder find one compatible with the source block.
+
+Dashed boundary: typical source set. ★ is the selected source block xⁿ.
+
+Region 1 excludes ★
+Region 2 includes ★
+Region 3 excludes ★
+
+Each numbered region contains source blocks compatible with one candidate reconstruction. These are conceptual typicality sets; shape and area are not distances or probabilities.
+
+Independent candidate 1
+
+↙ hit: aₙ
+miss: 1−aₙ ↘
+
+Independent candidate 2
+
+↙ hit: aₙ
+miss: 1−aₙ ↘
+
+Independent candidate … M
+
+↙ hit: aₙ
+miss: 1−aₙ ↘
+
+All M miss = miss₁ ∩ miss₂ ∩ … ∩ missM
+
+The independent draws are from the reconstruction marginal, conditional on this fixed typical xⁿ. All misses require every miss branch; a single hit is enough for a compatible codeword.
+
+P(all miss | this typical xⁿ) = (1−aₙ)M ≤ exp(−M aₙ), with aₙ on exponential scale 2⁻ⁿᴵ. No finite numerical guarantee is assigned to these schematic shapes.
+
+For finite iid alphabets, a typical source block and an independently generated reconstruction are jointly typical with a probability whose exponential scale is 2⁻ⁿᴵ. Joint typicality means their empirical pair frequencies are close to the chosen joint law; it controls average distortion as well as frequency. The drawn covering regions are conceptual sets, not Euclidean balls with measured volumes.
+
+If one candidate succeeds with probability aₙ, M independent candidates all fail with probability
+
+Take M about 2ⁿᴿ with R>I and allow small typicality slack. Then Maₙ grows, and the failure probability tends to zero. The encoder sends the index of a compatible candidate. This probability argument shows that some fixed codebooks work, because their average performance is good. It does not provide a computationally cheap search through an exponentially large book.
+
+Rare source blocks and failed searches still contribute to expected error.
+
+Covered mass
+1−ε
+Exceptional mass
+ε
+
+Symbolic partition of total probability 1; widths are schematic. The exceptional part contributes at most ε × dmax.
+
+Covered typical mass
+1−ε
+Mean cost near the test-channel cost
+Exceptional mass ε
+Each cost ≤ dmax
+Contribution ≤ ε dmax
+
+Illustrative joint support and empirical counts in ten pairs
+
+Source / reconstruction	0	1
+0	7 (positive support)	empty: structurally impossible
+1	0 observed; positive support	3 (positive support)
+
+A zero observed count in an allowed cell differs from a structural zero. Strong typicality keeps impossible cells empty. Unbounded costs require additional tail control.
+
+For finite alphabets with bounded distortion dmax, exceptional probability ε contributes at most εdmax. On typical covered blocks, empirical pair frequencies make the mean cost close to the chosen test-channel cost. In strong typicality, zero-probability joint cells must remain empty; allowing arbitrary rare counts in those cells would contradict the specified support. These two controls complete the intuition behind the finite-alphabet achievability proof.
+
+Unbounded distortion needs additional integrability or tail control. Tiny failure probability alone cannot bound the expectation if failures can have arbitrarily large cost. Standard memoryless source-coding statements assume an appropriate finite expected cost for some reconstruction and treat attainable interior budgets before taking limits. With those qualifications, the operational asymptotic rate equals the information minimum: sufficiently long blocks approach the frontier with arbitrarily small slack. Neither the theorem nor the drawings promise that every finite block attains the exact limiting pair.
+
+Everything above controls the expected cost. Section 2 showed that an average can hide failures, and a stricter block-level demand asks that the probability of a block whose average cost exceeds D tends to zero. For finite alphabets and bounded distortion this excess-distortion criterion leads to the same R(D). The covering argument already delivers it: every covered typical block meets the budget up to the chosen slack, and the remaining blocks have vanishing probability. How fast that failure probability falls with n is a separate question about finite blocks.
+
+5. Compute a finite reconstruction rule
+
+The binary answer had a closed form. Most source and distortion choices do not. Start instead with a finite list of source values, a finite reconstruction list, their pair costs and a nonnegative distortion price λ.
+
+Fixed three-level example, A=3 source rows and B=3 output columns
+
+Source	Fixed pᵢ	d to 0	d to 1	d to 3
+0	0.7	0	1	9
+1	0.2	1	0	4
+3	0.1	9	4	0
+
+The unknown is a 3×3 table q, one row per source value, each row nonnegative and summing to 1. It induces the output law r=pq and is scored by I(X;X̂) in bits plus λ times the expected cost Σᵢⱼpᵢqⱼ|ᵢdᵢⱼ. Only q varies in this fixed-cost convex channel problem. The preceding Information Bottleneck’s predictive cost depends on other changing distributions.
+
+The table is this section's running example, which we will call the three-level example. The source takes the values 0, 1 and 3 with probabilities .7, .2 and .1, the decoder may output any of the same three values, and the cost of a pair is its squared difference: reconstructing 3 as 0 costs 9, and reconstructing 1 as 3 costs 4. The question is which reconstructions are worth their information cost once λ prices the error.
+
+The source vector p and cost array d are fixed. We choose each probability row of q; its induced output vector is rq=pq. The objective is J(q)=Ibits(q)+λD(q). With the source, costs and alphabets fixed, this is convex in the full conditional table q. A neural parameterization need not preserve that convex optimization structure. The general information-bottleneck problem also differs: its predictive distortion depends on other changing distributions, rather than this one fixed cost matrix.
+
+A useful iteration begins from an output guess r. A reconstruction should receive more probability when it is already common and when its distortion for the current source value is low. Trace those two factors before normalizing.
+
+One Gibbs row for source 0 from old rᵗ; λ=2
+
+Reconstruction	Old rᵗ	Cost	2−λd	Weight	qᵗ⁺¹
+0	0.5	0	1	0.5	0.8
+1	0.5	1	0.25	0.125	0.2
+
+Sum row weights = 0.625; divide each weight once by this sum.
+
+qᵗ⁺¹( X̂ | X=0 )
+
+X̂=0 = 0.8
+X̂=1 = 0.2
+
+qᵗ⁺¹( X̂ | X=1 )
+
+X̂=0 = 0.2
+X̂=1 = 0.8
+
+For fair bits, Hamming costs and λ=2, start with r=(.5,.5). On source row 0, the unnormalized weights are (.5×2⁰,.5×2⁻²)=(.5,.125). Their sum is .625, giving row (.8,.2). Source row 1 gives (.2,.8). In general,
+
+Each row is a distribution over reconstructions, not a distribution over source values. The source weights enter the second operation: rebuild the output marginal from all rows.
+
+qᵗ⁺¹( X̂ | X=0 )
+
+0 = 0.8
+1 = 0.2
+
+Multiply this row by p(0)=0.5.
+
+qᵗ⁺¹( X̂ | X=1 )
+
+0 = 0.2
+1 = 0.8
+
+Multiply this row by p(1)=0.5.
+
+Weighted cells sum down columns into the new marginal
+
+Source	X̂=0	X̂=1
+0	0.4	0.1
+1	0.1	0.4
+
+Keep old reference and induced marginal distinct
+
+Reconstruction	Old rᵗ used by Gibbs	New rᵗ⁺¹ = p qᵗ⁺¹
+0	0.5	0.5
+1	0.5	0.5
+MI using the new marginal, bits
+0.2780719
+Distortion
+0.2
+
+Multiply row i by pᵢ and sum each column. For the fair example, r¹=(.5,.5) again. Label the timing explicitly: old rᵗ generated qᵗ⁺¹, while new rᵗ⁺¹ is the marginal induced by that q. The current mutual information must use the new induced marginal. Using the old guess in its denominator adds an extra KL term and changes the reported objective.
+
+Repeating row normalization and marginal rebuilding is the rate-distortion form of the Blahut–Arimoto algorithm. The Deeper part below derives these updates, shows how they can stall, and ends with a lab that runs them to convergence. An iteration count alone is not evidence of convergence.
+
+Deeper: derive the updates and the objective decrease
+
+An auxiliary distribution r separates the coupled channel problem into operations that each have an exact minimizer.
+
+Fixed worked example: p=(.5,.5), Hamming pair costs and λ=2, starting from the output guess r=(.8,.2). Amber is output 0 and blue is output 1 in every bar.
+
+Block 1, the q-step: hold r fixed and minimize each source row under its own sum-to-one constraint.
+
+Held output law r
+
+output 0 = 0.8
+output 1 = 0.2
+
+New row q( X̂ | X=0 )
+
+output 0 = 0.9411765
+output 1 = 0.05882353
+
+New row q( X̂ | X=1 )
+
+output 0 = 0.5
+output 1 = 0.5
+
+Block 2, the r-step: hold those rows fixed and rebuild the output law they induce.
+
+Rebuilt r = p q
+
+output 0 = 0.7205882
+output 1 = 0.2794118
+
+This block removes the term KL(pq ‖ r) from the auxiliary objective while q stays fixed, which is the lavender segment below.
+
+Auxiliary objective decomposition, nats (s=λ ln2)
+
+0
+1
+● Actual Iₙₐₜ+sD: 0.5213112
+● Auxiliary with old r: 0.5394048
+
+∂/∂qᵢⱼ: ln(qᵢⱼ/rⱼ) + 1 + s dᵢⱼ + row multiplier = 0 → qᵢⱼ ∝ rⱼ exp(−s dᵢⱼ).
+
+Use natural logarithms inside the calculation, with s=λ ln 2. Define
+
+Insert and subtract ln rq,j inside the ratio. Summing over source rows gives
+
+For fixed q, the best r is its induced marginal, making the last term zero. For fixed positive r, minimize one row with a multiplier enforcing Σⱼqⱼ|ᵢ=1. Differentiating gives ln(qⱼ|ᵢ/rⱼ)+1+sdᵢⱼ+constant=0. Exponentiating and normalizing yields qⱼ|ᵢ=rⱼexp(−sdᵢⱼ)/Zᵢ, with Zᵢ=Σⱼrⱼexp(−sdᵢⱼ). This is the earlier base-2 formula. Each operation minimizes the same auxiliary objective over one argument, explaining descent. At zero source weight a row is irrelevant; the examples use strictly positive source probabilities.
+
+An exact zero in the output guess removes an entire reconstruction from every row.
+
+Positive initial output law
+
+output 0 = 0.5
+output 1 = 0.5
+
+Fair source, λ=2: positive support
+
+Source	q₀	q₁
+0	0.8	0.2
+1	0.2	0.8
+
+D=.2; I=.278071905; J=.678071905.
+
+Locked initial output law
+
+output 0 = 1
+output 1: absent = 0
+
+Multiplication by exact zero preserves the absent column
+
+Source	q₀	q₁
+0	1	0 × finite = 0
+1	1	0 × finite = 0
+
+D=.5; I=0; J=1. This state is still and worse.
+
+A deliberate positive restart changes the support. Neither another identical step nor a silently added epsilon is that same experiment.
+
+If rⱼ=0, the numerator stays zero and marginal rebuilding cannot revive that column. For fair bits and λ=2, a start r=(1,0) gives a constant output: D=.5, I=0 and J=1. The positive start gives D=.2, I≈.278072 and J≈.678072. The zero-supported state is perfectly still and still worse. Use a positive start when all reconstructions are meant to participate. An explicit restart can change support; silently inserting an epsilon changes the experiment.
+
+Finite positive weights can also become numerically tiny. Compute normalization through logarithms so that small scale does not turn all weights into zero.
+
+Actual row: r=(.5,.5), costs=(1000,1001), λ=2
+
+Column	log weight ℓ	ℓ−max ℓ	exp shifted	Normalized q
+0	-1386.988	0	1	0.8
+1	-1388.374	-1.386294	0.25	0.2
+
+Shifted log weights on a common log scale
+
+-2
+0
+● column 0: 0
+● column 1: -1.386294
+
+ln Z = max ℓ + ln(1 + .25) = -1386.764. The very small scale cancels in q=(.8,.2).
+
+An exactly absent output has log mass −∞ and stays absent; it is not a tiny positive probability needing repair.
+
+The row logits are ℓⱼ=ln rⱼ−sdᵢⱼ. If m=maxⱼℓⱼ, then log Σexp ℓ = m+log Σexp(ℓ−m). Subtracting m keeps at least one exponent equal to 1 while preserving ratios. Subtract the log normalizer to get log q, and rebuild marginals using another log-sum-exp. Keep exact absent columns at −∞. A stored log probability and an underflowed display probability can represent different numerical information; calculations should not unnecessarily turn the latter back into a log.
+
+To assess optimality on the whole declared alphabet, examine every reconstruction column, including absent ones. The figure returns to fair bits at λ=2, started once from the positive guess (.5, .5) and once from the locked guess (1, 0).
+
+Positive first guess r=(.5, .5)
+
+Locked first guess r=(1, 0)
+
+Weighted check Σⱼ rⱼgⱼ = 1 for both starts; the locked start hides X̂=1 with g = 2.125 > 1.
+
+Substituting the minimizing q rows into the auxiliary objective gives f(r)=−Σᵢpᵢln Zᵢ. Its derivative with respect to rⱼ is −gⱼ, where
+
+Since Σⱼrⱼgⱼ=1, simplex optimality implies gⱼ=1 on active columns and gⱼ≤1 on inactive columns. An absent column with gⱼ>1 offers a direction that can reduce f. Omitting that column from the diagnostic would hide the initialization trap. These conditions refer to this finite convex problem, not to an arbitrary neural model.
+
+The same scores produce a bound on how far the current objective can lie above the best possible objective. The figure uses the three-level example from the start of this section, with λ=1, after one Gibbs step from the uniform guess.
+
+Objective interval in bits: the unknown optimum J* lies between the endpoints
+
+-0.1
+1.1
+□ Lower bound: 0.3667033
+● Achieved I + λD: 0.8049835
+
+Three-level example, λ=1, after the first Gibbs step from the uniform guess: row normalizers in nats
+
+Source	ln Zᵢ	−pᵢ ln Zᵢ
+0	-0.6918459	0.4842922
+1	-0.6523252	0.130465
+3	-1.036151	0.1036151
+f/ln2 = 1.036392 bits
+max g = 1.59073; lower = (f − ln max g)/ln2 = 0.3667033 bits
+Achieved I+λD = 0.8049835 bits; gap 0.4382803 bits
+
+For any other output law u, Jensen's inequality for the convex function −ln gives
+
+The first average uses source probabilities pᵢ. The sum inside the logarithm becomes Σⱼuⱼgⱼ by swapping the finite sums. Since u is a probability law, that sum cannot exceed max g. Therefore the global optimum J* in bits lies between
+
+The upper endpoint comes from a feasible achieved channel; the lower endpoint covers every output law, even ones using columns absent in r. A negative lower endpoint is allowed and merely loose. The gap brackets the combined objective, not separate uncertainties in I and D. The implementation evaluates this algebra in floating point, so its numerical certificate is not a rigorous interval-arithmetic proof. With finite alphabets, finite costs, λ≥0 and every initial rⱼ>0, the objective decreases monotonically to its minimum and the output laws approach an optimal one; Csiszár proved this convergence in 1974. Convergence can be slow, especially when an optimal output law gives some column zero mass, so a run should report its achieved gap rather than its iteration count.
+
+The complete scratch implementation keeps log marginals and calculates the all-column bound. Each iteration costs O(AB) for A source values and B reconstructions; working arrays use O(AB) space. Saving T full states adds O(TAB), so the lab below keeps a bounded history.
+
+Watch the whole iteration on the three-level example: source values 0, 1 and 3 with probabilities .7, .2 and .1, squared cost and λ=1. The slider moves through the marginal updates. The curve tracks the certificate gap on a log scale, the interval shows both endpoints, and the bars show every column's score.
+
+Neutral marks describe the whole objective: the gap curve, the displayed update and the interval below. Amber, blue and lavender keep naming the columns X̂=0, X̂=1 and X̂=3.
+
+Objective interval in bits: the unknown optimum J* lies between the endpoints
+
+-0.1
+1.1
+□ Lower bound: 0.3667033
+● Achieved I + λD: 0.8049835
+
+Old output law rᵗ that produced this channel
+
+X̂=0 = 0.3333333
+X̂=1 = 0.3333333
+X̂=3 = 0.3333333
+
+After 0 marginal updates: I = 0.442624 bits, D = 0.36236, bracket [0.366703266, 0.804983525], gap 0.438 bits.
+
+First output guess
+Uniform (1/3, 1/3, 1/3)
+Locked to X̂=0: (1, 0, 0)
+Marginal updates shown:
+0
+Reset investigation
+
+From the uniform guess the gap falls from about .438 bit after the first Gibbs step to below 10⁻⁹ bit after 148 updates. The middle column X̂=1 loses its mass as the updates proceed. At the end its score is about .889, below 1, so the optimality conditions leave it inactive: the optimal reconstruction uses only 0 and 3. That slowly dying column is also why the last digits arrive slowly. Now switch the first guess to the locked law (1, 0, 0). Nothing moves, the gap stays near 5.68 bits and the absent columns keep scores 3.95 and 51.2, far above 1.
+
+The complete scratch programme below repeats both kinds of start on the smaller fair-binary case of figures D24 and D26, Hamming cost with λ=2, so that every printed value can be checked by hand. The positive start reaches D=.2 with a zero gap. The locked start r=(1,0) stays at the constant output, D=.5 and I=0, and its certificate gap stays at about 1.087 bits instead of 5.68.
+
+Output:
+
+Now express the same operations as array reductions. The axis is part of the mathematics.
+
+Three source rows i and three reconstruction columns j. Keep each column’s identity during the reduction.
+
+The array keeps its columns aligned. Focus this region and scroll horizontally when needed.
+
+pᵢ
+j: 0
+j: 1
+j: 3
+0.7 ×
+q00
+0.66579974
+q01
+0.33289987
+q02
+0.00130039
+0.2 ×
+q10
+0.32
+q11
+0.64
+q12
+0.04
+0.1 ×
+q20
+0.001834862
+q21
+0.058715596
+q22
+0.939449541
+Σᵢ ↓
+↓ r0
+.530243304
+↓ r1
+.366901469
+↓ r2
+.102855227
+
+axis=0: reduce down source rows
+
+jointᵢⱼ = pᵢqᵢⱼ → rⱼ = Σᵢjointᵢⱼ
+
+axis=1: reduce across a Gibbs row
+
+ℓᵢ₀
+ℓᵢ₁
+ℓᵢ₂
+
+logsumexp → one ln Zᵢ per row
+
+The small row entries are rounded labels from the recorded first iterate. The complete programme uses full-precision arrays.
+
+Array dimensions and the actual reduced axis
+
+Operation	Input shapes	Output shape	Scalar counterpart
+p[:,None] × q	(A,1) × (A,B)	(A,B)	pᵢ qᵢⱼ
+sum(axis=0)	joint (A,B)	(B,)	Σᵢ pᵢqᵢⱼ
+logsumexp(axis=1)	log weights (A,B)	(A,)	ln Σⱼ exp ℓᵢⱼ
+sum(joint × d)	(A,B)	scalar	Σᵢⱼpᵢqᵢⱼdᵢⱼ
+
+Recorded first NumPy Gibbs channel, p=(.7,.2,.1), values 0/1/3, λ=1
+
+Source	q to 0	q to 1	q to 3
+0	0.66579974	0.33289987	0.00130039
+1	0.32	0.64	0.04
+3	0.001834862	0.058715596	0.939449541
+
+Column weighting pᵀq → (.530243304, .366901469, .102855227).
+
+Recorded D after 168 updates
+.225056645858
+Recorded I bits
+.437214546306
+Objective lower / upper
+.662271192075 / .662271192164
+Independent SLSQP outcome
+success, 53 iterations, objective .662271192078
+
+These values are printed by finite_rd_library.py below.
+
+In the library programme, p has shape (A,), costs and q have shape (A,B), and r has shape (B,). forms the joint table; summing axis 0 produces the output marginal. normalizes each source row over reconstructions. The independent constrained-solver objective uses H(r)−ΣᵢpᵢH(qᵢ), with preserving the limit 0 log 0=0.
+
+The library programme uses the three-level example from the lab: source and reconstruction values 0, 1, 3, source probabilities (.7, .2, .1), squared cost, λ=1 and a uniform initial marginal. The scalar reference and array route use the same inputs and update timing. A separate SLSQP call minimizes the same convex objective over nine channel entries with three row-sum constraints. Its success flag is checked together with row feasibility and the objective bracket. We compare objective values, not a claim that every minimizing table must be identical.
+
+Save beside the supplied . That helper contains exactly the three function definitions taught in the scratch programmes, plus ; it has no demonstration loop. Install NumPy and SciPy in your chosen environment, then run . The recorded execution used Python 3.12.14, NumPy 2.3.5 and SciPy 1.18.1.
+
+The complete imported helper is shown first. It defines the same scalar operations without running their original demonstration loops.
+
+Output:
+
+The first source row is approximately (.665799740,.332899870,.001300390). The source-weighted new marginal is (.530243304,.366901469,.102855227), not the unweighted average of the three rows. Stopping at a tighter gap of 10⁻¹⁰ bit than the lab, it needs 168 marginal updates; the achieved D is .225056645858 and I is .437214546306 bits. The objective bracket is [.662271192075,.662271192164], with computed gap about 8.9×10⁻¹¹. SLSQP reports success after 53 iterations, row residual 0 at the displayed precision, and objective .662271192078 inside that bracket. These are results for the stated fixture, rather than universal agreement between solvers.
+
+Varying λ explores supported frontier points. Enlarging the reconstruction alphabet can improve the optimum, but a chosen finite grid does not establish optimality over all possible continuous reconstructions. The quality of the cost function remains an application question after numerical convergence.
+
+6. Allocate error for Gaussian data
+
+Now change the source: X is a Gaussian numerical measurement with mean μ and variance v. Variance is an average squared deviation; the visible width of a normal density scales with its standard deviation √v. Begin with v=9, squared-error budget D=2.25 and mean 0.
+
+Blue: reconstruction X̂. Lavender, dashed arrow: independent error E. Amber: the source X leaving the + node. All three panels use the same value axis from −12 to 12 and the same density scale, from 0 to .3 per source unit. The thick baseline under each curve spans ±1 standard deviation.
+
+Variances 6.75 + 2.25 = 9. Standard deviations √6.75 and 1.5 do not add to 3.
+
+The backward construction has independent X̂∼N(0,6.75) and E∼N(0,2.25), then X=X̂+E: the same picture as the binary ⊕ channel, with addition in place of XOR. Their variances add to 9; their horizontal density widths do not add. The plotted source, reproduction and error have standard deviations 3, √6.75 and 1.5 respectively, and each density has total area one. This is a new numerical source, not the preceding three-level example.
+
+Why does this construction give the best information rate? First bound the uncertainty that remains after reconstruction.
+
+One paired realization: x=3, x̂=2, residual E=1
+
+0
+4
+● Reconstruction: 2
+● Source: 3
+
+Illustrative equal-second-moment comparison: dashed uniform error and lavender Gaussian, each mean 0 and variance 2.25. Gaussian entropy is the larger one; a density height is not a probability.
+
+Translate given X̂: h₂(X|X̂)=h₂(E|X̂).
+Remove conditioning: h₂(E|X̂)≤h₂(E).
+Maximum entropy at a fixed variance: h₂(E)≤½ log₂(2πe Var E)≤½ log₂(2πeD).
+Subtract from Gaussian source entropy: I≥½ log₂(v/D), for 0<D<v.
+
+Endpoint branches use point masses, not fake zero-width densities
+
+Condition	Reconstruction	Rate
+v>0, D=0	identity	∞
+v=0	known constant	0
+D≥v	mean, actual error v	0
+
+Let E=X−X̂. Given X̂, translating X by that known amount preserves conditional differential entropy, so h₂(X|X̂)=h₂(E|X̂)≤h₂(E), where h₂ is differential entropy in bits, as in the Entropy lesson. Among densities with fixed mean and positive variance, the Gaussian maximizes entropy. To check that step, compare an error density with the Gaussian sharing its mean and variance. The Gaussian's negative log density is a constant plus a squared deviation, so its cross-entropy depends only on those moments and equals the Gaussian's entropy. Nonnegative KL then bounds the error density's entropy by that value. Finally Var(E)≤E[E²]≤D.
+
+For 0<D<v, these facts give
+
+The entropy derivation applies when its densities and quantities are well-defined; the KL information formulation supplies the corresponding limit interpretation. The backward construction makes both inequalities tight: independent Gaussian error has variance D, and independent reproduction variance v−D gives the required source law. Thus
+
+The ratio uses matching squared units. If v>0, D=0 has infinite ideal information rate for the non-atomic Gaussian source. A computer file already holding finite-precision measurements is a discrete representation and does not have infinite file size. If v=0, the source is constant and its rate is zero even at zero error.
+
+A decoder acts forward from source information, so convert the attaining backward joint law into a forward conditional law.
+
+Dashed reference: identity. Blue line: μ+(1−D/v)(x−μ) in the interior, with μ=0; edge branches are stated below.
+
+X̂ conditional on selected x=3: mean 2.25, variance 1.6875, standard deviation 1.299038. Thick baseline spans ±1 standard deviation.
+
+This detail view uses offsets from the conditional mean: one axis unit is 1 source unit, so multiply an axis coordinate by 1, then add 2.25. Density height retains its original units.
+
+Branch
+Interior Gaussian
+Rate · bits
+1
+Shrink
+0.75
+Conditional mean
+2.25
+Conditional variance
+1.6875
+Actual distortion
+2.25
+Unused budget
+0
+
+Backward interior law: independent X̂ variance 6.75 plus error variance 2.25 gives source variance 9. The forward noise variance is D(1−D/v), not D.
+
+Gaussian source variance v
+Gaussian error budget D
+Selected source value x
+Reset investigation
+
+The covariance of X̂ and X is v−D. Gaussian conditioning therefore gives
+
+At v=9, D=2.25, the rate is 1 bit per measurement and the conditional-mean slope is .75. Selecting x=3 gives mean 2.25 and conditional variance 1.6875; its standard deviation is √1.6875. In the lab above, edit v, D or x to connect a selected source value with its reconstruction distribution; reset returns to this example.
+
+At D=0 the forward reconstruction equals the source; at D=v it is the constant μ. Variance-zero cases use their constant branch. For budgets beyond v the optimal zero-rate channel uses actual error v rather than manufacturing extra noise to spend the entire budget. Adding arbitrary independent noise to X is not this attaining channel: independent error was defined backward with respect to X̂.
+
+A simple scalar compressor need not attain the Gaussian limit. Try sending only the sign of a centred measurement.
+
+Amber curve: source density. Blue diamonds: reconstruction levels. The neutral dashed threshold separates signs.
+
+Negative half → −2.393654. Positive half → +2.393654. A single fixed index bit distinguishes the two groups.
+
+Squared error: finite sign rule versus one-bit Gaussian limit
+
+0
+4
+● Finite scalar sign rule: 3.270422
+□ Long-block one-bit limit: 2.25
+
+For X∼N(0,v), the best two reconstruction levels for sign groups are their conditional means ±√v√(2/π). The positive conditional mean follows by integrating x times the positive half of the Gaussian density and dividing by probability 1/2. With those levels the remaining MSE is v(1−2/π). At v=9 it is approximately 3.2704, whereas the one-bit Gaussian limit is D=v/4=2.25. The former is an actual scalar rule; the latter is a long-block information limit.
+
+For a finite sample, a related scalar quantizer alternates assignments and means.
+
+Exact two groups and centre movement
+
+Group	Assigned samples	Old centre	Mean centre
+Amber	0,1	0	0.5
+Blue	4,5	4	4.5
+
+Dashed grey boundary 2 → lavender boundary 2.5. Circle outlines are old centres; diamonds are means. See the adjacent exact K-Means implementation links.
+
+For points 0,1,4,5 and centres 0,4, the initial midpoint is 2. Nearest-centre groups are {0,1} and {4,5}; their means are .5 and 4.5. Updating those representatives moves the boundary to 2.5. This is the one-dimensional Lloyd operation already implemented in K-Means and Hierarchical Clustering, including its complete and palette/index example . The method decreases its sample squared-error objective but can stop at a local optimum. Its centroids and payload indices do not establish the Shannon frontier.
+
+Spend a total error budget across components
+
+Suppose one source sample is a vector of independent Gaussian components with variances 9 and 1. We can spend total squared error 3 across both. Visualize the variance of each component as its maximum useful error allowance.
+
+Neutral hatch = allowed error. Unfilled height = retained variance. Amber outline = component 1; blue outline = component 2. Dashed horizontal level θ=2.
+
+Current allocation: rates add per vector
+
+Component	Variance	Error	Retained variance	Rate bits
+Component 1	9	2	7	1.084963
+Component 2	1	1	0	0
+Total allocated error
+3
+Common level θ
+2
+Total bits per vector
+1.084963
+Unused total budget
+0
+Component 1 variance
+Component 2 variance
+Total vector error budget
+Reset investigation
+
+Once a component's allowed error reaches its variance, reconstructing its mean already uses zero rate. Further error buys no reduction. An unconstrained equal split 1.5/1.5 would waste .5 on the second component. Instead use D₁=2, D₂=1, leaving rate .5 log₂(9/2)≈1.084963 bits per vector.
+
+The hatch represents allocated error, the outlined cap is the component variance, and the unfilled remainder is retained variance. These labels matter: “water” here represents tolerated error, not allocated signal power. A common level capped at each variance gives reverse water-filling,
+
+If Dtotal is at least Σvᵢ, every component is capped and the rate is zero; extra budget remains unused. Total distortion here is the sum over a vector, not its average per coordinate. Total rate is in bits per vector.
+
+The common level follows from equal marginal rate savings among uncapped components.
+
+At Dᵢ=0 the positive-variance derivative diverges; the plot begins at .05. Open marks identify capped components, whose allocation cannot increase beyond variance.
+
+Declared 9/1 example across total budgets
+
+Total budget	Error 1	Error 2	Unused
+0.5	0.25	0.25	0
+2	1	1	0
+3	2	1	0
+10	9	1	0
+12	9	1	2
+
+Marks use the variances and total budget currently set in the allocation lab above (component 1 at 2, component 2 at 1); change them there to move both views.
+
+Minimize Σᵢ(.5 log₂(vᵢ/Dᵢ)) over positive-rate components, subject to the sum constraint. The derivative is −1/(2 ln 2 Dᵢ). A multiplier for total error therefore makes all uncapped Dᵢ equal. Low-variance components hit their caps first. Zero-variance components are already known and require no bits. At zero total error, any positive-variance continuous component has infinite rate.
+
+The scratch programme sorts variance caps and solves for the active common level algebraically. Computing log₂v−log₂D avoids an unnecessary overflow in v/D. It also checks that a tiny positive budget is represented accurately; silently returning all-zero errors would change a finite rate into infinity. For variances 9/1, the recorded budgets .5,2,3,10 give allocations .25/.25,1/1,2/1,9/1 respectively.
+
+Output:
+
+Deeper: rotate correlated Gaussian coordinates
+
+Independence was useful for adding component rates. A jointly Gaussian vector can have correlated original coordinates; an orthogonal covariance eigenbasis gives independent transformed Gaussian coordinates.
+
+Paired eigenvectors and variances
+
+Identity	Direction in original coordinates	Variance	Allocated error
+Amber high	(1,1)/√2	9	2
+Blue low	(1,−1)/√2	1	1
+Centred x → Qᵀx → independent Gaussian components.
+Orthogonal rotation preserves squared Euclidean norm (dashed unit circle).
+Allocate errors (2,1), reconstruct components, rotate back with Q.
+
+The ellipses are one-standard-deviation contours, not an empirical cloud. Joint Gaussianity supplies independence; uncorrelated non-Gaussian coordinates need not be independent.
+
+For covariance Σ=[[5,4],[4,5]], the directions (1,1)/√2 and (1,−1)/√2 have variances 9 and 1. Write Σ=Q diag(v)Qᵀ and transform a centred sample to Qᵀx. Orthogonal Q preserves summed squared error, so the total budget is unchanged. Apply scalar allocation in those coordinates, then rotate the reconstruction back. A sign reversal of an eigenvector changes coordinate orientation but not the covariance or rate.
+
+Track the error covariance through the same rotation.
+
+Rotate component error covariance back
+
+Row / column	e₁	e₂
+e₁	1.5	0.5
+e₂	0.5	1.5
+
+Q diag(2,1) Qᵀ = [[1.5,.5],[.5,1.5]]; trace 1.5+1.5=3.
+
+NumPy eigh returns ascending eigenpairs; keep them paired
+
+Eigenvalue	Its error variance	Identity
+1	1	blue low
+9	2	amber high
+
+Reversing an eigenvector’s sign changes its coordinate orientation; its paired outer product and reconstructed covariance remain unchanged.
+
+In the high-variance/low-variance ordering, error variances 2/1 give
+
+returns eigenvalues in ascending order and matching eigenvectors as columns. Its arrays therefore pair values 1/9 with errors 1/2. Keeping those pairs together produces the same matrix. The programme checks orthogonality, the eigenpair equation, back-rotated covariance and trace instead of depending on arbitrary eigenvector signs.
+
+For ordinary scales, solves Σmin(vᵢ,θ)−Dtotal=0 on a bracket where the signs differ. The library helper first rescales by the largest variance and declares absolute and relative tolerances. Very small relative budgets use the scratch active-set algebra: an ordinary absolute root tolerance can be larger than the whole budget. Both routes are compared on explicitly declared inputs, including a zero component and a tiny positive budget.
+
+Run this complete programme beside , using the same Python/NumPy/SciPy environment as above.
+
+Output:
+
+The covariance example has error trace 3 and total rate 1.084962501 bits per vector. The changed variances 4/1 at total budget 1.5 allocate .75/.75 and need 1.415037499 bits per vector. A budget 10⁻³⁰⁰ remains positive and produces the finite rate shown in the output. These computations describe Gaussian model assumptions. For non-Gaussian data, uncorrelated coordinates need not be independent; covariance alone does not determine its exact rate-distortion function. A weighted, non-Euclidean distortion also need not survive this rotation unchanged.
+
+Deeper: how far is a practical scalar quantizer from the limit?
+
+Many real codecs, learned image codecs among them, round each coordinate to a uniform grid and then entropy-code the grid indices. How much does that simple recipe lose against R(D)? Start with the quantizer itself, a staircase.
+
+Dashed diagonal: perfect reconstruction. Each amber step is one cell of width Δ, reconstructed at its midpoint; the dotted lavender segment is the error for x=1.3, which is never larger than Δ/2.
+
+Lavender line: the limit itself, where rate equals R(D). Dashed neutral line: the limit plus ½log₂(πe/6) ≈ 0.2546 bit. Amber points: the quantizer's index entropy at steps 2, 1, .5 and .25, drawn above the limit they would need at the same squared error.
+
+Gaussian source N(0, 9): uniform quantizer with ideal entropy coding of its indices
+
+Step Δ	Index entropy, bits	MSE	Δ²/12	R(MSE), bits	Gap, bits
+2	2.658292	0.333333	0.333333	2.377444	0.280848
+1	3.638706	0.083333	0.083333	3.377444	0.261263
+0.5	4.633726	0.020833	0.020833	4.377444	0.256282
+0.25	5.632475	0.005208	0.005208	5.377444	0.255032
+
+A uniform quantizer with step Δ sends x to the nearest multiple of Δ, so inside one cell the error runs from −Δ/2 to Δ/2. When the density is nearly flat across each cell, the error is close to uniform on that interval and the MSE is about Δ²/12. The cell index K is then entropy-coded, with ideal expected length H(K). Each cell holds probability about f(x)Δ, where f is the source density, so for small Δ the index entropy is about h₂(X) − log₂Δ.
+
+For the running Gaussian source with variance 9, compare that rate with the Gaussian limit at the same squared error, ½log₂(9/(Δ²/12)). Using h₂(X) = ½log₂(2πe·9), the difference is
+
+Equivalently, at the same rate the scalar quantizer's MSE is πe/6≈1.42 times the limit, about 1.53 dB. The second plot and its table compute the gap exactly from Gaussian cell probabilities. It falls from .281 bit at Δ=2 to .255 bit at Δ=.25, and MSE≈Δ²/12 is already accurate to six decimals at these steps because the density is smooth on the scale of a cell.
+
+So at high rate the long-block limit is only about a quarter bit per sample away for this source. Closing that last quarter bit needs vector quantization or other block methods that shape cells in many dimensions; a one-dimensional cell cannot do it. At low rate the Δ²/12 picture stops being accurate and the gap has to be computed directly; the Δ=2 row already drifts above the limit value. The programme computes the table with exact partial moments and checks one step against SciPy's normal distribution and numerical integration. Its second part belongs to the non-Gaussian bounds in the next subsection.
+
+Output:
+
+Deeper: bounds when the source is not Gaussian
+
+The closed form needed a Gaussian source. For any source with a density and finite variance v, under squared error, the same two arguments still bracket R(D).
+
+For the lower bound, reread the Gaussian derivation: the steps h₂(X|X̂) = h₂(E|X̂) ≤ h₂(E) ≤ ½log₂(2πeD) never used Gaussianity of X. Subtracting from h₂(X) gives the Shannon lower bound, valid for every D>0 when h₂(X) is finite and useful where it is positive. For the upper bound, reuse the forward rule from the Gaussian lab: scale the centred source by 1−D/v and add independent Gaussian noise of variance D(1−D/v). Its squared error is exactly D for any source of variance v. Call the centred output Y and the added noise N. Because N is independent of X, I(X;Y)=h₂(Y)−h₂(N). The output variance is (1−D/v)²v+D(1−D/v)=v−D, and the maximum-entropy step of the Gaussian derivation gives h₂(Y)≤½log₂(2πe(v−D)), with equality only for Gaussian Y. The noise is Gaussian, so h₂(N)=½log₂(2πe·D(v−D)/v) exactly. Subtracting, the information is at most ½log₂(v/D).
+
+Among all sources with variance v, the Gaussian is therefore the hardest to compress under squared error. Take a source spread uniformly over [−3, 3]: variance 3 and h₂(X)=log₂6 bits.
+
+Source: uniform on [−3, 3], variance 3, h₂(X)=log₂6 bits. Solid neutral curve: the Gaussian upper bound ½log₂(3/D). Dashed lavender curve: the Shannon lower bound h₂(X)−½log₂(2πeD). The lavender-shaded band between them must contain the true R(D); its height is 0.2546 bit wherever the lower bound is positive. Amber points: aligned uniform quantizers with 6, 10 and 20 cells.
+
+Wherever the lower bound is positive, the two bounds are parallel curves. Their vertical distance is ½log₂(2πe·3) − log₂6 ≈ .2546 bit, and the moment argument used for the Gaussian error shows that this difference is the KL divergence, in bits, from the uniform law to the Gaussian with the same variance. It measures how far the source is from Gaussian. At D=.3 the true rate lies between 1.406 and 1.661 bits per sample.
+
+The amber points are uniform quantizers whose 6, 10 or 20 cells exactly tile [−3, 3]. For this source their error is exactly uniform, so the MSE is Δ²/12 and the index entropy is log₂ of the cell count. Each point sits exactly ½log₂(πe/6) above the Shannon lower bound, the same quarter bit found for the Gaussian, because that number compares uniform error inside one cell with Gaussian error of the same variance. Here the points also land exactly on the Gaussian upper bound, a coincidence of this source. As D shrinks the Shannon lower bound becomes tight for sources like this one (Linder and Zamir, 1994), so the quarter-bit scalar gap at high rate is not special to Gaussian data. The programme above prints these values in its second part.
+
+7. Choose what must survive
+
+An accurate optimizer cannot repair an inappropriate distortion criterion. To understand why MSE can average away a detail, suppose a message Z leaves the receiver uncertain between source values −1 and +1.
+
+Amber −1 and blue +1 are the two source values; both solid arrows end in the same message box. The dotted neutral arrow is the decoder's output, the conditional mean 0, drawn as a diamond because it is not one of the source values.
+
+Fair source signs and their conditional mean
+
+-2
+2
+● source −1: -1
+● mean reconstruction: 0
+● source +1: 1
+X−a = (X−m) + (m−a)
+Cross term 2(m−a) E[X−m | Z] = 0
+Conditional MSE = Var(X|Z) + (m−a)²; minimized at a=m.
+
+Both source values arrive at the same message, so the decoder sees nothing that separates them. Given Z, let m=E[X|Z]. Expand X−a=(X−m)+(m−a). The cross-term has conditional expectation zero because E[X−m|Z]=0. Therefore
+
+Only the second term depends on the decoder's choice, so the conditional mean minimizes MSE. For equally likely −1/+1, it returns 0 with MSE 1, although 0 was never an original value. The same argument applies coordinate by coordinate to summed vector squared error; averaging possible images can remove texture.
+
+A decoder can instead produce plausible-looking values with the correct marginal distribution, while pairing them badly with the actual inputs.
+
+Source-row height and conditional-output width encode the actual joint law
+
+source −1: row height 0.5, solid boundary
+source +1: row height 0.5, dashed boundary
+reconstruction -1: amber width
+reconstruction 1: blue width
+
+Paired probabilities
+
+source sign ↓ / reconstruction →	-1	1
+−1	0.25	0.25
++1	0.25	0.25
+
+Reconstruction marginal
+
+X̂=-1 = 0.5
+X̂=1 = 0.5
+Selected pair: X=-1, X̂=1, probability 0.25
+Residual -2 → squared cost 4
+Weighted contribution 1
+Current MSE
+2
+Current MI bits
+0
+
+Three rules on the same fair-sign source
+
+Rule	MSE	MI bits	Input-dependent message?
+Constant zero	1	0	no
+Independent signs	2	0	no
+Copy source	0	1	yes
+Reconstruction rule
+Constant zero
+Independent signs
+Copy the source sign
+Independent output plus-one probability
+
+Changing the independent output prevalence changes its histogram, but MSE remains 2. At prevalence .5 the histogram matches the source.
+
+Reset investigation
+
+An independent fair-sign reconstruction has four input/output pairs, each with probability 1/4. Two matching pairs cost 0 and two mismatches cost 4, giving MSE 2. Its output histogram exactly matches the source, but its paired error is worse than constant 0. Both schemes have I(X;X̂)=0 because neither uses a source-dependent message. Copying the source gives zero distortion and one bit of information; that is a different communication rule.
+
+The live investigation highlights the joint pair and its marginal contribution together. Changing the prevalence of independently generated output signs does not lower this fair source's MSE below 2. Matching histograms alone cannot tell whether a particular reconstruction preserves its own source.
+
+The next exact calculation enumerates these possibilities rather than estimating them by Monte Carlo. Its independent output law is multiplied by each source probability to form pair weights. Knowing an input-dependent sign would require additional information.
+
+Output:
+
+The rate-distortion-perception literature adds a distribution discrepancy as another criterion. That sharpens one aspect of realism, but distribution equality is not a universal model of human judgment. Operational guarantees depend on the precise formulation and available randomness; the elementary independent-sign example does not establish a general coding theorem for arbitrary perception constraints.
+
+Now hold event frequencies fixed and change the consequence assigned to a rare error.
+
+Source probabilities stay fixed while consequences change
+
+Source	p	cost to 0	cost to 1	cost to 3
+0	0.7	0	1	9
+1	0.2	1	0	4
+3	0.1	9	4	0
+
+Conditional channel after exactly 500 marginal updates
+
+source ↓ / reconstruction →	0	1	3
+0	0.5363933	0.4636067	9.324e-79
+1	0.5018004	0.4981996	1.322e-78
+3	0.4328931	0.5671069	2.620e-78
+
+Induced output law from this channel
+
+X̂=0 = 0.5191247
+X̂=1 = 0.4808753
+X̂=3 = 1.179e-78
+High source 3: conditional row cost Σⱼ qⱼ|ᵢ dᵢⱼ = 6.164465
+Population contribution pᵢ × row cost = 0.1 × 6.164465 = 0.6164465
+Applied marginal updates
+500
+I bits
+0.00292709
+Weighted D
+1.041331
+Actual I + λD
+0.1070602
+All-column lower bound
+0.1070465
+Achieved objective gap
+0.0000136984
+
+Every edit restarts from the uniform output guess and applies exactly 500 marginal updates; the gap readout states how far that result can be from the optimum.
+
+High-source-row cost multiplier
+Distortion price λ
+Reset investigation
+
+Use source values 0,1,3 with probabilities .7,.2,.1. The default cost is squared error. Multiplying the entire high-source row by 10 changes its miss consequences while leaving the source law fixed. Inspect both the conditional cost on that row and its probability-weighted contribution to the overall mean: they answer different questions.
+
+The lab starts from ordinary squared cost at λ=.1. Each edit reruns 500 BA updates from the uniform guess and reports the achieved gap, so a small-looking change is never mistaken for convergence. Raise the multiplier to 10 and compare the high row's conditional cost with its population contribution; then raise λ. Reset restores multiplier 1 and λ=.1.
+
+The chosen weight is an illustration, not a measured recommendation for a sensor. If a rare-event guarantee is essential, impose the actual conditional or worst-case constraint and evaluate it separately. A weighted mean can encourage preservation without proving the guarantee.
+
+Check your evaluation: overall error falls after deployment, but every rare high-category reading is missed. What separates within-category improvement from a changed input mix?
+
+Answer
+
+Report category frequencies and conditional error for each category with the same definitions and held-out protocol. Reweight those conditional errors to one fixed reference mixture, and evaluate the application's actual miss constraint. The aggregate alone cannot identify either change.
+
+8. Turn a representation into a bitstream
+
+So far a codebook index had a declared ideal width. A file also needs enough information for the receiver to parse and reconstruct it. Return to the original / codebook and send all eight three-bit inputs in order.
+
+Source blocks choose codewords before byte framing
+
+Block	Source (padded)	Index bit	Reconstruction
+0	
+0
+0
+1
+0
+2
+0
+	0	
+0
+0
+1
+0
+2
+0
+
+1	
+3
+0
+4
+0
+5
+1
+	0	
+3
+0
+4
+0
+5
+0
+changed
+
+2	
+6
+0
+7
+1
+8
+0
+	0	
+6
+0
+7
+0
+changed
+8
+0
+
+3	
+9
+0
+10
+1
+11
+1
+	1	
+9
+1
+changed
+10
+1
+11
+1
+
+4	
+12
+1
+13
+0
+14
+0
+	0	
+12
+0
+changed
+13
+0
+14
+0
+
+5	
+15
+1
+16
+0
+17
+1
+	1	
+15
+1
+16
+1
+changed
+17
+1
+
+6	
+18
+1
+19
+1
+20
+0
+	1	
+18
+1
+19
+1
+20
+1
+changed
+
+7	
+21
+1
+22
+1
+23
+1
+	1	
+21
+1
+22
+1
+23
+1
+Selected block 0
+0
+0
+1
+0
+2
+0
+One index bit 
+0
+0
+Reconstruction 
+0
+0
+1
+0
+2
+0
+
+Byte 0: count header · 0x00
+
+0
+0
+0
+0
+0
+0
+0
+0
+
+Byte 1: count header · 0x00
+
+0
+0
+0
+0
+0
+0
+0
+0
+
+Byte 2: count header · 0x00
+
+0
+0
+0
+0
+0
+0
+0
+0
+
+Byte 3: count header · 0x18
+
+0
+0
+0
+1
+1
+0
+0
+0
+
+Byte 4: payload · 0x17
+
+0
+0
+0
+1
+0
+1
+1
+1
+
+Header is unsigned 32-bit big-endian count 24. White outline identifies the selected payload bit; neutral hatch identifies unused payload padding. Index bits keep a neutral message identity.
+
+Payload bits
+8
+Complete bytes
+5
+Raw packed source bytes
+3
+Payload bits / source bit
+0.3333333
+Complete bits / source bit
+1.666667
+Wrong original positions
+6
+Binary source, at most 48 positions
+Selected source block
+0: 000
+1: 001
+2: 010
+3: 011
+4: 100
+5: 101
+6: 110
+7: 111
+Reset investigation
+
+The 24 source bits become eight one-bit indices: , hexadecimal . Our protocol stores the original source-bit count in a four-byte unsigned big-endian header: , since hexadecimal 18 means decimal 24. The complete message is , five bytes. Raw packed source bits would occupy three bytes. The payload rate is 8/24=1/3 bit per source bit, while the complete-message rate is 40/24=5/3. This tiny file grows once its declared header is counted.
+
+Follow the receiver's parsing steps for the same message. To see an incomplete last source block, give the encoder lab above a source whose length is not a multiple of 3.
+
+Source blocks choose codewords before byte framing
+
+Block	Source (padded)	Index bit	Reconstruction
+0	
+0
+0
+1
+0
+2
+0
+	0	
+0
+0
+1
+0
+2
+0
+
+1	
+3
+0
+4
+0
+5
+1
+	0	
+3
+0
+4
+0
+5
+0
+changed
+
+2	
+6
+0
+7
+1
+8
+0
+	0	
+6
+0
+7
+0
+changed
+8
+0
+
+3	
+9
+0
+10
+1
+11
+1
+	1	
+9
+1
+changed
+10
+1
+11
+1
+
+4	
+12
+1
+13
+0
+14
+0
+	0	
+12
+0
+changed
+13
+0
+14
+0
+
+5	
+15
+1
+16
+0
+17
+1
+	1	
+15
+1
+16
+1
+changed
+17
+1
+
+6	
+18
+1
+19
+1
+20
+0
+	1	
+18
+1
+19
+1
+20
+1
+changed
+
+7	
+21
+1
+22
+1
+23
+1
+	1	
+21
+1
+22
+1
+23
+1
+Selected block 0
+0
+0
+1
+0
+2
+0
+One index bit 
+0
+0
+Reconstruction 
+0
+0
+1
+0
+2
+0
+
+Byte 0: count header · 0x00
+
+0
+0
+0
+0
+0
+0
+0
+0
+
+Byte 1: count header · 0x00
+
+0
+0
+0
+0
+0
+0
+0
+0
+
+Byte 2: count header · 0x00
+
+0
+0
+0
+0
+0
+0
+0
+0
+
+Byte 3: count header · 0x18
+
+0
+0
+0
+1
+1
+0
+0
+0
+
+Byte 4: payload · 0x17
+
+0
+0
+0
+1
+0
+1
+1
+1
+
+Header is unsigned 32-bit big-endian count 24. White outline identifies the selected payload bit; neutral hatch identifies unused payload padding. Index bits keep a neutral message identity.
+
+Payload bits
+8
+Complete bytes
+5
+Raw packed source bytes
+3
+Payload bits / source bit
+0.3333333
+Complete bits / source bit
+1.666667
+Wrong original positions
+6
+Read count n=24; infer ceil(n/3)=8 indices.
+Require exactly 1 payload bytes and 0 zero unused payload bits.
+Map each used index to 000/111, then truncate to 24 positions.
+
+Two different padding operations
+
+Padding	Added bits	Purpose
+Source block	0	Choose a nearest complete three-bit word
+Final payload byte	0	Store a whole number of bytes
+
+Reconstructed original-length source: 000000000111000111111111.
+
+Accepted: decoded 000000000111000111111111.
+
+Examined message hex: 00 00 00 18 17.
+
+The source text comes from the encoder lab above; edit it there.
+
+Decoder message example
+Current valid message
+Fixed truncated header
+Fixed missing payload
+Extra payload byte
+Fixed nonzero unused padding
+
+Read the count n, infer ⌈n/3⌉ code indices, check the corresponding payload byte count, then expand each index to its three-bit codeword. Remove reconstruction positions beyond n. The encoder zero-pads a partial source block before choosing its nearest codeword and zero-pads the final payload byte. Those are two different padding operations. The decoder checks unused payload bits and rejects malformed lengths. Empty input has a valid four-byte header but no meaningful per-source-symbol rate.
+
+Python's , integers and bytes provide the actual file operations. Save and run this complete programme; the decoder needs only the message and the fixed shared codebook, not the original input. Encoding and decoding are O(n) for the fixed block size and codebook.
+
+Output:
+
+This format has no corruption checksum or high-performance entropy coder. A long stream amortizes its fixed header; changing a codebook would need prior agreement or additional transmitted description. The point is to specify those costs rather than infer a file size from a tensor shape.
+
+Compress an observed measurement sequence
+
+The Palmer penguins dataset contains measured bill lengths in millimetres. We will store the retained numeric sequence, then compare each decoded value with its recorded value. This is a storage experiment, separate from the study's ecological questions. Missing bill lengths are omitted; species, original row numbers and omitted-row positions are not transmitted.
+
+First isolate the only lossy step: choosing a reconstruction grid.
+
+Exact first observed record, step s=20 tenths
+
+Original row	u	Index k	Reconstruction ks	Residual mm
+1	391	floor((782+20)/40)=20	400	−.9
+
+Halfway demonstration: u=5, s=10 → k=1 → reconstructed 10. Ties go upward.
+
+Decimal measurement → exact integer tenths u
+Lossy grid choice → integer index k
+Lossless uint16 and zlib storage preserve k exactly
+Decode k → reconstruct ks → divide by 10 for mm
+
+Parse each decimal measurement into an exact integer u in units of 0.1 mm. For a positive integer step s in those same units, choose index k=⌊(2u+s)/(2s)⌋ and reconstruct ks. For nonnegative values this rounds to the nearest grid point, with exact halfway cases going upward. For example u=5 at step 10 becomes index 1 and reconstruction 10, meaning .5 mm becomes 1.0 mm. Integer arithmetic makes that tie rule explicit; a binary floating-point with a different convention is not interchangeable.
+
+Losslessly compress the indices after quantization. The format's 11-byte header stores four magic bytes , version 1, a four-byte retained count and a two-byte step. Version 1 fixes the unit at 0.1 mm, big-endian unsigned 16-bit indices and a zlib stream. The decoder reads the header, decompresses exactly twice the count in bytes, unpacks the indices and multiplies by the stored step. It has no need for the original CSV or a fitted model. zlib's own header/trailer is included inside the counted payload.
+
+Compare only measured errors and complete message lengths from that declared implementation.
+
+First retained records at step 20; row identifiers are audit labels, not encoded fields
+
+Original data row	Observed mm	Decoded mm	Residual mm
+1	39.1	40	-0.9
+2	39.5	40	-0.5
+3	40.3	40	0.3
+5	36.7	36	0.7
+6	39.3	40	-0.7
+7	38.9	38	0.9
+8	39.2	40	-0.8
+
+Recorded zlib 1.3.2, level 6, wbits 15; 11-byte header included
+
+Scroll horizontally for all columns; focus the table and use the arrow keys.
+
+Step tenths	MSE mm²	Max error mm	Payload bytes	Complete bytes	Bits / retained value
+1	0	0	502	513	12
+5	0.019269006	0.2	357	368	8.608187135
+10	0.092660819	0.5	285	296	6.923976608
+20	0.335350877	1	220	231	5.403508772
+
+344 input records; omit missing bill-length rows 4 and 272 → 342 equally weighted numeric values. Raw uint16 baseline: 684 bytes. Dashed connections only order these four step settings; they are not a theoretical interpolated frontier. Species, row IDs and missingness cannot be recovered from this message.
+
+There are 344 CSV records; bill length is missing at original data rows 4 and 272, leaving 342 measurements. Each observation has equal weight in this empirical storage calculation. The raw unsigned-16-bit baseline for that sequence is 684 bytes before any extra metadata. Using zlib level 6, , and zlib build/runtime 1.3.2, the recorded results are:
+
+Compress an observed measurement sequence
+
+Step in 0.1 mm	MSE in mm²	Maximum absolute error in mm	zlib payload bytes	Complete bytes	Bits per retained value
+1	0	0	502	513	12
+5	.019269006	.2	357	368	8.608187135
+10	.092660819	.5	285	296	6.923976608
+20	.335350877	1	220	231	5.403508772
+
+At step 1 the stored tenth-millimetre values are unchanged. At step 20, the first observation 39.1 mm reconstructs as 40.0 mm. Across these four tested settings, larger steps save bytes while increasing measured error. This is an empirical result for the sequence and codec version, not a theorem that every coarser step compresses better or that the observed source is iid Gaussian. Recorded measurement resolution and quantization error do not establish error relative to true anatomy.
+
+Save the supplied beside the programme. checks the tenth-millimetre representation before conversion. NumPy independently checks the integer quantization, while the actual codec uses standard-library struct and zlib. The decoder rejects truncated, extra and oversized data against its declared count. Header count is bounded to avoid allocating an unrestricted output from an untrusted header; this remains a small teaching format rather than a general archival format.
+
+Output:
+
+Only the retained numeric sequence can be decoded. To reconstruct the original CSV's ordering with missing entries, row identities, species and other fields, a different format would have to transmit or otherwise provide them. The table therefore does not claim to compress the entire dataset. The supplied provenance identifies the original collectors and CC0 dataset release, and the file index includes the exact data used.
+
+Deeper: connect learned representations to coding operations
+
+An autoencoder with eight latent numbers has eight coordinates, not a declared eight-bit message. Trace the operations that turn one latent coefficient into transmitted bits and a reconstruction.
+
+Trace one illustrative latent coefficient y₁=1.3. This example specifies the rounding operation; a bitword needs an agreed mass model and coding syntax.
+
+Actual encoder and decoder
+
+Analysis transform: source x → real latent y₁
+Round: y₁=1.3 → integer q₁=1
+q₁ = 1
+Entropy coder reads q₁ and the agreed Q(1)
+b₁
+b₂
+…
+
+Actual framed bitstream; symbols bᵢ denote bits whose values depend on that coder.
+
+Entropy decoder + agreed model/syntax → exactly q₁=1
+q₁ = 1
+Synthesis transform uses the recovered indices → reconstruction X̂
+
+Separate training-only branch from the same y₁
+
+U is uniform on [−.5,.5]; y₁+U lies in [.8,1.8]. This continuous random variable differs from q₁=1.
+
+Continuous density proxy plus paired reconstruction distortion
+Differentiable expectation used as the training objective
+
+The branch ends at the objective. No noisy sample enters the transmitted bitstream, and no observed bit count is assigned to this density.
+
+An analysis transform maps the source to real-valued latents y. Quantization maps y to discrete indices q. A probability model supplies masses for those indices; a lossless entropy coder converts them to bits. The receiver uses the agreed model and syntax to recover indices, then a synthesis transform produces X̂. Each arrow performs a different job. An entropy model does not itself reconstruct the image, and a synthesis transform does not specify how its inputs were transmitted.
+
+Rounding is locally constant almost everywhere, so its ordinary derivative does not train the transform usefully. Ballé, Laparra and Simoncelli's 2017 formulation used additive uniform noise as a differentiable training relaxation, then evaluated quantized and entropy-coded bitstreams. The separate training branch draws noisy continuous latents; it does not label those samples as the deployed message. That paper is a mechanism example, not a current codec ranking.
+
+Several commonly reported “rates” describe different random objects or costs.
+
+Same exact sequence AAAABBCD, two agreed prefix books
+
+Symbol	Count	Truthful Q₁ / code	Mismatched Q₂ / code
+A	4	.5 / 0	.125 / 110
+B	2	.25 / 10	.125 / 111
+C	1	.125 / 110	.25 / 10
+D	1	.125 / 111	.5 / 0
+
+Ideal average prices for that empirical law · bits/symbol
+
+0
+3
+● Entropy H(P): 1.75
+● Cross-entropy H(P)+KL(P||Q₂): 2.625
+
+Four named quantities have different contracts
+
+Quantity	Value or identity	Object counted
+Entropy	1.75 bits/symbol	discrete empirical P
+Mismatched log price	2.625 bits/symbol	expectation under P of −log₂Q₂
+Variational MI upper bound	EX KL(q(z|X) ‖ r(z))	separately defined encoder/reference joint law
+Actual complete files	Q₁: 6 bytes; Q₂: 7 bytes	count header, payload and zero padding
+
+Actual finite prefix messages with four-byte original-count header
+
+Book	Payload bits	Complete hex	Bytes
+Q₁	14	00 00 00 08 0a dc	6
+Q₂	21	00 00 00 08 db 6f e0	7
+
+Q₁: 14 payload bits; 2 unused padding bits
+
+Byte 0: count header · 0x00
+
+0
+0
+0
+0
+0
+0
+0
+0
+
+Byte 1: count header · 0x00
+
+0
+0
+0
+0
+0
+0
+0
+0
+
+Byte 2: count header · 0x00
+
+0
+0
+0
+0
+0
+0
+0
+0
+
+Byte 3: count header · 0x08
+
+0
+0
+0
+0
+1
+0
+0
+0
+
+Byte 4: payload · 0x0a
+
+0
+0
+0
+0
+1
+0
+1
+0
+
+Byte 5: payload · 0xdc
+
+1
+1
+0
+1
+1
+1
+0
+0
+
+Q₂: 21 payload bits; 3 unused padding bits
+
+Byte 0: count header · 0x00
+
+0
+0
+0
+0
+0
+0
+0
+0
+
+Byte 1: count header · 0x00
+
+0
+0
+0
+0
+0
+0
+0
+0
+
+Byte 2: count header · 0x00
+
+0
+0
+0
+0
+0
+0
+0
+0
+
+Byte 3: count header · 0x08
+
+0
+0
+0
+0
+1
+0
+0
+0
+
+Byte 4: payload · 0xdb
+
+1
+1
+0
+1
+1
+0
+1
+1
+
+Byte 5: payload · 0x6f
+
+0
+1
+1
+0
+1
+1
+1
+1
+
+Byte 6: payload · 0xe0
+
+1
+1
+1
+0
+0
+0
+0
+0
+
+Each neutral hatched bit is unused byte padding. These are the two fixed prefix books above; the earlier three-bit block codec uses a different agreed rule.
+
+The receiver knows the selected fixed book by prior agreement. If that model must be transmitted, its cost must also be counted. For deterministic discrete q=f(X), I(X;q)=H(q); the noisy training law is different.
+
+For discrete indices with actual law P and coding law Q, expected ideal log price is H(P)+KL(P||Q). Model mismatch adds cost even if the representation itself is unchanged. A complete finite file also includes integer coding overhead, framing, metadata and any model description that is not already shared. For deterministic discrete indices q=f(X), I(X;q)=H(q); a continuous noisy training latent is a different variable.
+
+The preceding Mutual Information & Information Bottleneck lesson derived, under the relevant finite-information assumptions,
+
+This is an upper bound on information, not an actual file format. Interpreting it as coding requires a construction and its overheads. A target-preserving bottleneck can also deliberately discard detail that reconstruction distortion would retain. Practice 15 compares two actual prefix-coded payloads with their complete headers before discussing that separate variational objective.
+
+Two refinements show the same bookkeeping in current learned models. Ballé and colleagues' 2018 hyperprior codec sends a second, smaller latent describing the scale of each main latent's distribution. That side information is itself quantized and entropy-coded, and its bits are counted in the rate. In a variational autoencoder, Alemi and colleagues (2018) named the two terms of the negative evidence lower bound rate and distortion. The rate is the encoder-to-prior KL term above; the distortion is the expected negative log-likelihood of the data given the latent. Weighting the rate by β, as β-VAE does, moves along a rate–distortion trade-off, and two models with the same evidence bound can sit at very different (rate, distortion) points. In both cases the rate is an information quantity or an ideal code length; a file still needs the coding construction and overheads counted in section 8.
+
+The planned Sampling, Aliasing and Quantization in Neural Recordings lesson owns instrument sample timing, value resolution, clipping and noise assumptions. Here a practical comparison starts with the source and receiver's task, states the error criterion, counts the complete encoded message, and evaluates paired reconstruction error on held-out representative and rare inputs. Latency must be measured on stated hardware rather than inferred from the rate-distortion curve. A theoretical frontier is a model-dependent comparison for that evaluation.
+
+Further learning
+Cover and Thomas, chapter 13 develops the binary and Gaussian constructions, converse, achievability and finite computation in one canonical treatment. The chapter numbering here is from the 1991 edition; it is chapter 10 in the 2006 second edition. Start with its backward-channel example after tracing the joint table in section 3.
+MIT 6.441, chapter 23 connects scalar and vector quantization with rate-distortion theory. It is useful for seeing why a finite quantizer and an asymptotic information bound are different objects. Chapter 24, especially theorem 24.2, supplies a formal continuation of the random-codebook argument and its assumptions.
+CMU 10-704, lecture 16, sections 16.3–16.4 is a compact supplementary route through the Gaussian result and finite BA calculation. These are course scribe notes; use the explicit source, multiplier and logarithm conventions when comparing equations.
+For a lecture-based second pass, S. N. Merchant's NPTEL lecture 31: Introduction to Rate-Distortion Theory, from IIT Bombay's Information Theory and Coding course, is an older foundational alternative after entropy and mutual information.
+Technical references
+Shannon, Coding Theorems for a Discrete Source With a Fidelity Criterion introduces the fidelity-criterion formulation. Its distinction between error frequency and application consequences is relevant to the alarm example; the local numerical weights are illustrative, not measurements from that paper.
+Blahut's original algorithm paper is the historical computational reference. Pearlman's lecture notes provide an accessible auxiliary-optimization derivation. Multiplier signs and log bases vary between treatments; the complete derivation and all-column bound in section 5 state the conventions used here.
+Ballé, Laparra and Simoncelli, End-to-End Optimized Image Compression, sections 2–3 and the entropy-code appendix, connects transform learning, the continuous training relaxation and actual encoded rates. It is a mechanism reference, not a current performance recommendation.
+Blau and Michaeli, Rethinking Lossy Compression formulates paired distortion and output-distribution discrepancy as different constraints. Read its operational qualifications: an information formulation alone does not establish general coding achievability. Qian and colleagues, Gaussian Vector Rate-Distortion-Perception, section III, reviews classical reverse water-filling before a more advanced extension with additional assumptions.
+Csiszár, On the Computation of Rate-Distortion Functions proves that the alternating updates of section 5 converge from any positive start. Gray and Neuhoff, Quantization surveys scalar and vector quantizers, including the high-resolution Δ²/12 approximation and the ½log₂(πe/6) gap. Linder and Zamir, On the Asymptotic Tightness of the Shannon Lower Bound states when the lower bound becomes exact as distortion shrinks.
+Ballé, Minnen, Singh, Hwang and Johnston, Variational Image Compression with a Scale Hyperprior adds transmitted side information to the learned codec above. Alemi and colleagues, Fixing a Broken ELBO reads the variational autoencoder objective as rate plus distortion and explains why the same bound can hide different trade-offs.
+The ordinary numerical contracts are documented by SciPy logsumexp, SLSQP, brentq and NumPy eigh. The local programmes expose array axes, tolerances, constraints and eigenvector ordering so those tools can be used deliberately.
+Python zlib documents the stream format controls and decompression checks. Palmer penguins documents the CC0 dataset, and Gorman, Williams and Fraser describes the field study. The storage exercise compares recorded measurements with their reconstructions; it does not reproduce the ecological analysis.
+Files and setup
+
+The original small examples use Python's standard library. The array and root-finding comparisons use NumPy 2.3.5 and SciPy 1.18.1; their recorded environment used Python 3.12.14. The measurement codec uses standard-library , and zlib, with NumPy as a separate quantization check. Exact compressed sizes refer to the stated zlib build/runtime 1.3.2.
+
+Files and setup
+
+File	Purpose and required companion
+	Enumerate the complete three-bit code and its errors.
+	Construct the fixed interior binary joint law and forward errors.
+	Evaluate the original fair curved branch within its declared domain.
+	Stable scalar BA calculation and all-column objective bounds.
+	Importable exact scalar function definitions, with no demonstration loop.
+	Same-fixture array comparison and constrained solver; keep the scalar helper beside it.
+	Scalar Gaussian rate and capped active-set allocation.
+	Root finding and covariance rotation; keep the scalar helper beside it.
+	Uniform scalar quantizer versus the Gaussian limit, and the non-Gaussian bounds; the final check needs NumPy and SciPy.
+	Enumerate paired errors for constant and independent reconstructions.
+	The original complete one-bit-index protocol.
+	Quantize and store the retained numeric sequence; requires .
+	Complete new exercise functions and changed cases; requires both guarded numerical/codec helpers and the data.
+and	Exact offline measurements and their attribution/selection rule.
+
+Save the complete sources under their shown filenames and keep companions together. Each main example runs with ; importing the helper files does not execute the original demonstrations. The common file controls provide the whole source, including imports and checks.
+
+Download penguins.csv · Data source and attribution

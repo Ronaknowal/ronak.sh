@@ -31,7 +31,7 @@ export function PrefixTree({
     })}</Drawing>;
 }
 export function Prefix() {
-  return <Figure id="E08" title="Leaves are complete codewords"><Key /><PrefixTree path="110" /><p>C follows 1 → 1 → 0. A leaf ends the word; decoding restarts at the root.</p><Drawing label="Invalid prefix collision: A ends at zero but B would continue along zero then one" minWidth={0} height={150}><circle cx="60" cy="30" r="5" fill="#ddd" /><Arrow x1={65} y1={30} x2={200} y2={30} /><text x="125" y="20">0</text><Mark x={210} y={30} /><text x="210" y="62" textAnchor="middle">A</text><Arrow x1={215} y1={35} x2={365} y2={105} color={COLORS[1]} dash /><text x="292" y="62">1</text><Mark x={375} y={110} index={1} /><text x="400" y="117">B</text></Drawing><p>Collision: A = 0 is already complete when B = 01 still requires another digit.</p></Figure>;
+  return <Figure id="E08" title="Leaves are complete codewords"><Key /><PrefixTree path="110" /><p>C follows 1 → 1 → 0. A leaf ends the word; decoding restarts at the root.</p><Drawing label="Invalid prefix collision: A ends at zero but B would continue along zero then one" minWidth={0} height={150}><circle cx="60" cy="30" r="5" fill="#ddd" /><Arrow x1={65} y1={30} x2={200} y2={30} /><text x="125" y="56">0</text><Mark x={210} y={30} /><text x="210" y="62" textAnchor="middle">A</text><Arrow x1={215} y1={35} x2={365} y2={105} color={COLORS[1]} dash /><text x="292" y="62">1</text><Mark x={375} y={110} index={1} /><text x="400" y="117">B</text></Drawing><p>Collision: A = 0 is already complete when B = 01 still requires another digit.</p></Figure>;
 }
 export function Decoder() {
   const [message, setMessage] = useState('AAAABBCD'),

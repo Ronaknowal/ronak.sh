@@ -1,7 +1,8 @@
 // Drawing primitives for the Itô reading-flow lesson. Figures sit in the text: no frame,
-// banner or visible title. Labels keep the reader's text size; a drawing scrolls
-// horizontally only when that size cannot fit (the figure then prints one hint).
-import { useEffect, useId, useRef, useState } from 'react';
+// banner or visible title. Labels keep the reader's text size; a drawing that cannot fit the column at
+// that size is recomposed (a narrow layout or stacked panels) rather than scrolled.
+import { Fragment, useEffect, useId, useRef, useState } from 'react';
+import { FlowReadout } from './LessonFlow.jsx';
 
 // Colour roles (declared in the lesson where first used; see design-r3 §7 and r4 m3).
 export const C = {
@@ -24,6 +25,59 @@ export const fmt = (value, digits = 4) => {
   return text.replace(/^-/, '−');
 };
 
+// Notation: "^(…)" or "^token" is a superscript and "_{…}" or "_word" a subscript, so learner text
+// shows real raised and lowered characters instead of source notation. Only text passed through
+// these helpers (lesson prose, keys, readouts and drawing labels) is converted.
+const closing = (text, i, open, close) => {
+  let depth = 0;
+  for (let k = i; k < text.length; k += 1) {
+    if (text[k] === open) depth += 1;
+    else if (text[k] === close && (depth -= 1) === 0) return k;
+  }
+  return -1;
+};
+export function scripts(text) {
+  const out = [], push = (k, v) => { if (!v) return; const last = out.at(-1); if (last && last.k === k) last.v += v; else out.push({ k, v }); };
+  let i = 0;
+  while (i < text.length) {
+    const ch = text[i], next = text[i + 1];
+    if ((ch === '^' || ch === '_') && next !== undefined && next !== ' ') {
+      const kind = ch === '^' ? 'sup' : 'sub';
+      const open = next === '(' && ch === '^' ? '(' : next === '{' ? '{' : null;
+      if (open) {
+        const end = closing(text, i + 1, open, open === '(' ? ')' : '}');
+        if (end > 0) { push(kind, text.slice(i + 2, end)); i = end + 1; continue; }
+      }
+      const match = (ch === '^' ? /^[^\s,;:()\]]+/ : /^[A-Za-z0-9]+/).exec(text.slice(i + 1));
+      if (match) {
+        const token = ch === '^' ? match[0].replace(/\.$/, '') : match[0];
+        push(kind, token); i += 1 + token.length; continue;
+      }
+    }
+    push('t', ch); i += 1;
+  }
+  return out;
+}
+const hasScripts = text => /[\^_]\S/.test(text);
+// HTML: strings become text with <sup>/<sub>; elements and other values pass through unchanged.
+export function rich(node) {
+  if (Array.isArray(node)) return node.map((child, i) => <Fragment key={i}>{rich(child)}</Fragment>);
+  if (typeof node !== 'string' || !hasScripts(node)) return node;
+  return scripts(node).map((part, i) => part.k === 'sup' ? <sup key={i}>{part.v}</sup> : part.k === 'sub' ? <sub key={i}>{part.v}</sub> : part.v);
+}
+// SVG: the same parts as tspans, raised or lowered relative to the label's baseline.
+function svgScripts(text) {
+  let base = 0;
+  return scripts(text).map((part, i) => {
+    const target = part.k === 'sup' ? -0.38 : part.k === 'sub' ? 0.22 : 0, size = part.k === 't' ? 1 : 0.72;
+    const dy = (target - base) / size; base = target;
+    return <tspan key={i} dy={dy ? `${dy.toFixed(3)}em` : undefined} fontSize={size === 1 ? undefined : `${size}em`}>{part.v}</tspan>;
+  });
+}
+
+// A lab's live result sentence, with the same notation conversion as the prose.
+export const Readout = ({ children }) => <FlowReadout className="ito-readout">{rich(children)}</FlowReadout>;
+
 // Linear map from a domain to a range.
 export const lin = ([d0, d1], [r0, r1]) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
 
@@ -44,7 +98,7 @@ export function Key({ items }) {
           : shape ? <Mark x={13} y={7} shape={shape} c={c} r={4.5} />
             : <line x1="1" y1="7" x2="25" y2="7" stroke={c} strokeWidth="2.5" strokeDasharray={d} />}
       </svg>}
-      <span style={plain ? { color: c } : undefined}>{label}</span>
+      <span style={plain ? { color: c } : undefined}>{rich(label)}</span>
     </li>)}
   </ul>;
 }
@@ -72,39 +126,68 @@ function Canvas({ label, x0 = 0, w, h, crop = false, children }) {
     observer.observe(element.parentElement);
     return () => observer.disconnect();
   }, [w]);
-  return <>
-    <div className="ito-canvas" tabIndex={scrolls ? 0 : undefined} role={scrolls ? 'region' : undefined}
-      aria-label={scrolls ? `${label}; scroll horizontally to see all of it` : undefined}>
-      <svg ref={ref} viewBox={`${x0} ${-TOP} ${w} ${h + TOP}`} role="img" aria-label={label}
-        style={{ minWidth: `${(MIN_480 * w / 480) / 16}rem`, maxWidth: crop ? `${(MIN_480 * w / 480 * 1.4) / 16}rem` : `${(w * 1.6) / 16}rem`, fontSize: `calc(0.8125rem / ${scale || 1})`, overflow: crop ? 'hidden' : undefined }}>{children}</svg>
-    </div>
-    {scrolls && <p className="ito-scroll-hint">This drawing scrolls sideways at this text size; its labels keep the size you chose.</p>}
-  </>;
+  return <div className="ito-canvas" tabIndex={scrolls ? 0 : undefined} role={scrolls ? 'region' : undefined}
+    aria-label={scrolls ? `${label}; scroll horizontally to see all of it` : undefined}>
+    <svg ref={ref} viewBox={`${x0} ${-TOP} ${w} ${h + TOP}`} role="img" aria-label={label}
+      style={{ minWidth: `${(MIN_480 * w / 480) / 16}rem`, maxWidth: crop ? `${(MIN_480 * w / 480 * 1.4) / 16}rem` : `${(w * 1.6) / 16}rem`, fontSize: `calc(0.8125rem / ${scale || 1})`, overflow: crop ? 'hidden' : undefined }}>{children}</svg>
+  </div>;
 }
 
-// A drawing. `panels` lists the x-ranges of side-by-side parts (a comparison). When the whole drawing
-// would have to scroll, those parts are shown as separate canvases one above the other, so both
-// sides of a comparison stay visible together.
-export function Svg({ label, w = 480, h = 240, panels, children }) {
-  const wrap = useRef(null), [stack, setStack] = useState(false), shape = JSON.stringify(panels || null);
+// Width of the narrow composition: at 768 px with 200% text the reading column is about 411 px,
+// and a 290-unit drawing needs 399 px there with labels at the reader's size.
+export const NARROW = 290;
+
+// A drawing. Its wide composition is used whenever it fits the column with labels at the reader's
+// size. Otherwise, in order of preference:
+// - `narrow` ({ w, h }) gives a second composition of the same drawing, recomposed for the narrow
+//   column (children is then a function of { narrow, W, H } that lays the drawing out for that width);
+// - `panels` lists the x-ranges of side-by-side parts, shown as separate canvases one above the other,
+//   so both sides of a comparison stay visible together.
+export function Svg({ label, w = 480, h = 240, panels, narrow, children }) {
+  const wrap = useRef(null), [mode, setMode] = useState('wide'), shape = JSON.stringify([panels || null, narrow || null]);
   useEffect(() => {
     const element = wrap.current;
-    if (!panels || !element || typeof ResizeObserver === 'undefined') return undefined;
+    if ((!panels && !narrow) || !element || typeof ResizeObserver === 'undefined') return undefined;
     const observer = new ResizeObserver(() => {
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-      setStack(element.clientWidth + 1 < (MIN_480 * w / 480) / 16 * rem);
+      const fits = element.clientWidth + 1 >= (MIN_480 * w / 480) / 16 * rem;
+      setMode(fits ? 'wide' : narrow ? 'narrow' : 'stack');
     });
     observer.observe(element);
     return () => observer.disconnect();
   }, [shape, w]); // eslint-disable-line react-hooks/exhaustive-deps
-  return <div ref={wrap} className={stack ? 'ito-stack' : undefined}>
-    {stack ? panels.map(([a, b], i) => <Canvas key={i} label={`${label} (part ${i + 1} of ${panels.length})`} x0={a} w={b - a} h={h} crop>{children}</Canvas>)
-      : <Canvas label={label} w={w} h={h}>{children}</Canvas>}
+  const small = mode === 'narrow', W = small ? narrow.w || NARROW : w, H = small ? narrow.h || h : h;
+  const body = typeof children === 'function' ? children({ narrow: small, W, H }) : children;
+  return <div ref={wrap} className={mode === 'stack' ? 'ito-stack' : undefined} data-composition={mode}>
+    {mode === 'stack' ? panels.map(([a, b], i) => <Canvas key={i} label={`${label} (part ${i + 1} of ${panels.length})`} x0={a} w={b - a} h={h} crop>{body}</Canvas>)
+      : <Canvas label={label} w={W} h={H}>{body}</Canvas>}
   </div>;
 }
 
-export function T({ x, y, children, a = 'start', c = C.text, s = 1, w, b = 'auto' }) {
-  return <text x={x} y={y} textAnchor={a} fill={c} fontSize={`${s}em`} fontWeight={w} dominantBaseline={b}>{children}</text>;
+// Estimated width of a label in drawing units at the largest label scale a drawing uses (its
+// narrowest width with 200% text): about 18.9 units per em, at most 0.6 em per character.
+export const textWidth = (text, s = 1) => String(text).replace(/[\^_{}]/g, '').length * 0.6 * 18.9 * s;
+
+// A label. `fit` (the drawing's width, or [left, right]) shifts it sideways so it stays inside.
+export function T({ x, y, children, a = 'start', c = C.text, s = 1, w, b = 'auto', fit }) {
+  const parts = [children].flat(), plain = parts.every(v => typeof v === 'string' || typeof v === 'number');
+  const text = plain ? parts.join('') : null;
+  let px = x;
+  if (fit !== undefined && text !== null) {
+    const [lo, hi] = Array.isArray(fit) ? fit : [0, fit], width = textWidth(text, s);
+    const left = a === 'start' ? px : a === 'end' ? px - width : px - width / 2;
+    if (left < lo + 2) px += lo + 2 - left;
+    else if (left + width > hi - 2) px -= left + width - (hi - 2);
+  }
+  return <text x={px} y={y} textAnchor={a} fill={c} fontSize={`${s}em`} fontWeight={w} dominantBaseline={b}>{text !== null && hasScripts(text) ? svgScripts(text) : children}</text>;
+}
+
+// A few round tick values covering [lo, hi].
+export function niceTicks(lo, hi, count = 4) {
+  const raw = (hi - lo) / Math.max(count, 1), mag = 10 ** Math.floor(Math.log10(raw)), unit = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= raw) || 10 * mag;
+  const out = [];
+  for (let v = Math.ceil(lo / unit - 1e-9) * unit; v <= hi + 1e-9; v += unit) out.push(Number(v.toFixed(10)));
+  return out;
 }
 
 export function L({ x1, y1, x2, y2, c = C.axis, d, w = 1.5, o }) {
@@ -145,11 +228,11 @@ export function Axes({ p, xt = [], yt = [], xl, yl, digits = 3 }) {
   return <g>
     <L x1={x} y1={y} x2={x} y2={y + h} />
     <L x1={x} y1={y + h} x2={x + w} y2={y + h} />
-    {xt.map(v => <g key={'x' + v}><L x1={p.X(v)} y1={y + h} x2={p.X(v)} y2={y + h + 5} />
-      <T x={p.X(v)} y={y + h + 18} a="middle" c={C.muted} s={0.85}>{fmt(v, digits)}</T></g>)}
-    {yt.map(v => <g key={'y' + v}><L x1={x - 5} y1={p.Y(v)} x2={x} y2={p.Y(v)} />
+    {[...new Set(xt)].map(v => <g key={'x' + v}><L x1={p.X(v)} y1={y + h} x2={p.X(v)} y2={y + h + 5} />
+      <T x={p.X(v)} y={y + h + 18} a="middle" c={C.muted} s={0.85} fit={[x - 48, x + w + 14]}>{fmt(v, digits)}</T></g>)}
+    {[...new Set(yt)].map(v => <g key={'y' + v}><L x1={x - 5} y1={p.Y(v)} x2={x} y2={p.Y(v)} />
       <T x={x - 8} y={p.Y(v) + 4} a="end" c={C.muted} s={0.85}>{fmt(v, digits)}</T></g>)}
-    {xl && <T x={x + w} y={y + h + 34} a="end" c={C.muted} s={0.85}>{xl}</T>}
+    {xl && <T x={x + w} y={y + h + 40} a="end" c={C.muted} s={0.85}>{xl}</T>}
     {yl && <T x={x} y={y - 6} a="start" c={C.muted} s={0.85}>{yl}</T>}
   </g>;
 }

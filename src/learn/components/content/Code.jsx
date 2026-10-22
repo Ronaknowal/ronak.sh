@@ -8,7 +8,7 @@ export function Code({ children }) {
   return (
     <code style={{
       fontFamily: fonts.mono,
-      fontSize: 12,
+      fontSize: "0.75rem", // 12px at the default 16px; follows the reader's text size
       color: colors.gold,
       background: "rgba(226,181,90,0.08)",
       padding: "1px 5px",

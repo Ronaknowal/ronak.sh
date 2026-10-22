@@ -14,8 +14,8 @@ export function AlgebraPanels({ children }) {
 }
 
 export function AlgebraPlot({
-  label, xRange, yRange, curves = [], points = [], guides = [],
-  xLabel = 'input x', yLabel = 'output y',
+  label, xRange, yRange, curves = [], points = [], guides = [], regions = [], notes = [],
+  xLabel = 'input x', yLabel = 'output y', description,
 }) {
   const clipId = useId().replaceAll(':', '');
   // The physical plotting area is square: equal coordinate spans give equal scales.
@@ -29,12 +29,26 @@ export function AlgebraPlot({
     range[0], (range[0] + range[1]) / 2, range[1],
     ...(range[0] < 0 && range[1] > 0 ? [0] : []),
   ])].sort((a, b) => a - b);
+  const axisNumber = value => String(Number(value.toPrecision(3))).replace('-', '−');
+  // Every x label sits on one row. End labels align inward so they stay clear of
+  // the y labels; the others are centred. Labels are kept in priority order
+  // (origin, ends, middle) and one that would touch a kept label is omitted,
+  // while its grid line remains.
   const xTicks = ticks(xRange);
-  const staggerZero = xTicks.includes(0) && xTicks.some(value => value !== 0 && Math.abs(x(value) - x(0)) < 52);
-  const axisNumber = value => String(Number(value.toPrecision(3)));
+  const anchor = value => value === xRange[0] ? 'start' : value === xRange[1] ? 'end' : 'middle';
+  const extent = value => {
+    const width = axisNumber(value).length * 12, at = x(value);
+    return anchor(value) === 'start' ? [at, at + width] : anchor(value) === 'end' ? [at - width, at] : [at - width / 2, at + width / 2];
+  };
+  const priority = value => value === 0 ? 0 : value === xRange[0] || value === xRange[1] ? 1 : 2;
+  const xLabels = [];
+  [...xTicks].sort((a, b) => priority(a) - priority(b)).forEach(value => {
+    const [low, high] = extent(value);
+    if (xLabels.every(kept => { const [keptLow, keptHigh] = extent(kept); return high + 8 <= keptLow || low >= keptHigh + 8; })) xLabels.push(value);
+  });
   return <div className="algebra-coordinate-view">
     <p className="algebra-axis-label">{yLabel}</p>
-    <svg className="algebra-plot" viewBox={`0 0 350 ${staggerZero ? 338 : 310}`} role="img" aria-label={label}>
+    <svg className="algebra-plot" viewBox="0 0 350 310" role="img" aria-label={description ? `${label}. ${description}` : label}>
       <defs><clipPath id={clipId}><rect x={left} y={top} width={right - left} height={bottom - top} /></clipPath></defs>
       {ticks(yRange).map(value => <g key={value}>
         <line x1={left} x2={right} y1={y(value)} y2={y(value)} className="grid" />
@@ -42,8 +56,10 @@ export function AlgebraPlot({
       </g>)}
       {xTicks.map(value => <g key={value}>
         <line x1={x(value)} x2={x(value)} y1={top} y2={bottom} className="grid" />
-        <text x={x(value)} y={bottom + (value === 0 && staggerZero ? 55 : 29)} textAnchor={value === xRange[0] ? 'start' : value === xRange[1] ? 'end' : 'middle'}>{axisNumber(value)}</text>
+        {xLabels.includes(value) && <text x={x(value)} y={bottom + 29} textAnchor={anchor(value)}>{axisNumber(value)}</text>}
       </g>)}
+      {regions.map((region, index) => <rect key={index} className="region"
+        x={x(region.x[0])} width={x(region.x[1]) - x(region.x[0])} y={top} height={bottom - top} />)}
       {xRange[0] <= 0 && xRange[1] >= 0 && <line x1={x(0)} x2={x(0)} y1={top} y2={bottom} className="axis" />}
       {yRange[0] <= 0 && yRange[1] >= 0 && <line x1={left} x2={right} y1={y(0)} y2={y(0)} className="axis" />}
       <g clipPath={`url(#${clipId})`}>
@@ -53,8 +69,9 @@ export function AlgebraPlot({
         {points.filter(inside).map((point, index) => <circle key={index} cx={x(point.x)} cy={y(point.y)} r={point.hollow ? 6 : 5}
           className={`point ${point.hollow ? 'hollow' : ''} ${point.comparison ? 'second' : ''}`} />)}
       </g>
-      {points.filter(point => inside(point) && point.label).map((point, index) => <text key={index}
+      {points.filter(point => inside(point) && point.label).map((point, index) => <text key={index} className="point-label"
         x={x(point.x) + (point.dx ?? 10)} y={y(point.y) + (point.dy ?? -12)} textAnchor={point.anchor || 'start'}>{point.label}</text>)}
+      {notes.map((note, index) => <text key={index} className="region-label" x={x(note.x)} y={y(note.y)} textAnchor={note.anchor || 'middle'}>{note.text}</text>)}
     </svg>
     <p className="algebra-axis-label algebra-axis-label--x">{xLabel}</p>
   </div>;
@@ -67,18 +84,19 @@ export function sampleAlgebra(fn, start, end, count = 121) {
   });
 }
 
-function NumberRail({ label, low, high, ticks, selected = [], interval, arrows = [], tickLevels = {}, annotations = [] }) {
+function NumberRail({ label, low, high, ticks, selected = [], interval, ray = false, arrows = [], tickOffsets = {}, annotations = [] }) {
   const arrowId = useId().replaceAll(':', '');
   const x = value => 24 + (value - low) / (high - low) * 252;
   return <div className="algebra-rail"><p>{label}</p>
-    <svg viewBox={`0 0 300 ${Object.values(tickLevels).some(Boolean) ? 140 : 112}`} role="img" aria-label={label}>
+    <svg viewBox="0 0 300 112" role="img" aria-label={label}>
       <defs><marker id={arrowId} markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" className="arrowhead" /></marker></defs>
       <line x1="24" x2="276" y1="61" y2="61" className="axis" />
-      {interval && <line x1={x(interval[0])} x2={x(interval[1])} y1="61" y2="61" className="interval" />}
+      {interval && <line x1={x(interval[0])} x2={ray ? 282 : x(interval[1])} y1="61" y2="61" className="interval" />}
+      {ray && <path d="M280 50 L298 61 L280 72 Z" className="ray-head" />}
       {arrows.map(([from, to], index) => <path key={index} d={`M${x(from)} 39 Q${(x(from) + x(to)) / 2} 5 ${x(to)} 39`} fill="none" className="curve" markerEnd={`url(#${arrowId})`} />)}
       {ticks.map(value => <g key={value}>
         <line x1={x(value)} x2={x(value)} y1="56" y2="66" className="axis" />
-        <text x={x(value)} y={94 + 28 * (tickLevels[value] || 0)} textAnchor="middle">{value}</text>
+        <text x={x(value) + (tickOffsets[value]?.[0] ?? 0)} y="94" textAnchor={tickOffsets[value]?.[1] ?? 'middle'}>{value}</text>
       </g>)}
       {selected.map((value, index) => <circle key={index} cx={x(value)} cy="61" r="5" className="point" />)}
       {annotations.map(({ value, label: text }, index) => <g key={index}>
@@ -124,7 +142,7 @@ export function PercentageReferenceFigure() {
     {[[100, 'Start: 100'], [120, '+20% of 100: add 20'], [96, '−20% of 120: remove 24']].map(([value, label]) => <div className="algebra-bar-row" key={value}>
       <span>{label}; amount {value}</span><div className="algebra-bar-track"><i style={{ width: `${value / 120 * 100}%` }} /></div>
     </div>)}
-    <NumberRail label="40% → 50%: +10 percentage points; relative increase 10/40 = 25%" low={0} high={100} ticks={[0, 40, 50, 100]} tickLevels={{ 40: 1 }} selected={[40, 50]} arrows={[[40, 50]]} />
+    <NumberRail label="40% → 50%: +10 percentage points; relative increase 10/40 = 25%" low={0} high={100} ticks={[0, 40, 50, 100]} tickOffsets={{ 40: [-5, 'end'], 50: [5, 'start'] }} selected={[40, 50]} arrows={[[40, 50]]} />
     <figcaption>All three bars use one scale: full track = 120 units.</figcaption>
   </AlgebraFigure>;
 }
@@ -181,16 +199,15 @@ export function InequalityRangeFigure() {
       <NumberRail label="Before reflection: 2 < 4" low={-5} high={5} ticks={[-4, -2, 0, 2, 4]} selected={[2, 4]} />
       <NumberRail label="Multiply by −1: −2 > −4" low={-5} high={5} ticks={[-4, -2, 0, 2, 4]} selected={[-2, -4]} />
     </AlgebraPanels>
-    <NumberRail label="x ≥ −3: include −3 and every value to its right" low={-5} high={5} ticks={[-3, 0, 5]} interval={[-3, 5]} selected={[-3]} />
+    <NumberRail label="x ≥ −3: include −3 and every value to its right" low={-5} high={5} ticks={[-3, 0, 5]} interval={[-3, 5]} ray selected={[-3]} />
     <NumberRail label="|x − 4| ≤ 2: include every point from 2 through 6" low={0} high={8} ticks={[0, 2, 4, 6, 8]} interval={[2, 6]} selected={[2, 6]} />
-    <figcaption>The first solution ray continues beyond the displayed right edge.</figcaption>
   </AlgebraFigure>;
 }
 
 export function EquationSystemsFigure() {
   const common = { xRange: [-1, 5], yRange: [-3, 9], xLabel: 'x', yLabel: 'y' };
   return <AlgebraFigure label="A system asks where both equations hold"><AlgebraPanels>
-    <div><p>2x + y = 7; x − y = 2</p><AlgebraPlot {...common} label="Two lines intersect at x3 y1" curves={[{ values: [[-1, 9], [5, -3]] }, { comparison: true, values: [[-1, -3], [5, 3]] }]} points={[{ x: 3, y: 1, label: '(3,1)', dx: -12, dy: -16, anchor: 'end' }]} /></div>
+    <div><p>2x + y = 7; x − y = 2</p><AlgebraPlot {...common} label="Two lines intersect at (3, 1)" curves={[{ values: [[-1, 9], [5, -3]] }, { comparison: true, values: [[-1, -3], [5, 3]] }]} points={[{ x: 3, y: 1, label: '(3, 1)', dx: -18, dy: 5, anchor: 'end' }]} /></div>
     <div><p>x + y = 4; 2x + 2y = 8</p><AlgebraPlot {...common} label="Two equations give the same line" curves={[{ values: [[-1, 5], [5, -1]] }, { comparison: true, values: [[-1, 5], [5, -1]] }]} /><p>Every point on the line works.</p></div>
     <div><p>x + y = 4; 2x + 2y = 9</p><AlgebraPlot {...common} label="Parallel distinct lines have no intersection" curves={[{ values: [[-1, 5], [5, -1]] }, { comparison: true, values: [[-1, 5.5], [5, -.5]] }]} /><p>No point lies on both lines.</p></div>
   </AlgebraPanels></AlgebraFigure>;
@@ -202,7 +219,7 @@ export function FunctionAnatomyFigure() {
       {[[0, 1], [1, 3], [2, 5]].map(([input, output]) => <div className={input === 2 ? 'current' : ''} key={input}><span>{input}</span><b aria-label="maps to">→</b><span>{output}</span></div>)}
       <div className="algebra-key"><span>Input x</span><span>Output f(x)</span></div>
     </div>
-    <AlgebraPlot label="Input2 output5 locates the point2,5" xRange={[-1, 3]} yRange={[-1, 7]}
+    <AlgebraPlot label="Input 2, output 5 locates the point (2, 5)" xRange={[-1, 3]} yRange={[-1, 7]}
       curves={[{ values: [[-1, -1], [3, 7]] }]} points={[{ x: 2, y: 5, label: '(2,5)', dx: -12, anchor: 'end' }]}
       guides={[{ from: [2, 0], to: [2, 5] }, { from: [0, 5], to: [2, 5] }]} />
   </AlgebraPanels></AlgebraFigure>;
@@ -210,7 +227,7 @@ export function FunctionAnatomyFigure() {
 
 export function PiecewiseFeeFigure() {
   return <AlgebraFigure label="A distance fee changes rule at two kilometres">
-    <AlgebraPlot label="Cost5 up to distance2 then increasing two cost units per kilometre" xRange={[0, 5]} yRange={[0, 12]}
+    <AlgebraPlot label="Cost 5 up to distance 2, then increasing two cost units per kilometre" xRange={[0, 5]} yRange={[0, 12]}
       xLabel="distance d (km)" yLabel="cost C (units)" curves={[{ values: [[0, 5], [2, 5]] }, { values: [[2, 5], [5, 11]] }]}
       points={[{ x: 2, y: 5, label: '(2,5)', dx: 10 }]} />
     <div className="algebra-key"><span>0 ≤ d ≤ 2: C = 5</span><span>d &gt; 2: C = 5 + 2(d − 2)</span></div>
@@ -229,7 +246,7 @@ export function AlgebraPipeline({ label, values, operations, comparison = false 
 export function InverseReflectionFigure() {
   return <AlgebraFigure label="Reverse an affine function and swap graph coordinates">
     <AlgebraPipeline label="Undo multiply by 2, then add 1" values={[5, 4, 2]} operations={['subtract 1', 'divide by 2']} />
-    <AlgebraPlot label="The point2,5 reflects to5,2 about y=x on equal scales" xRange={[-1, 7]} yRange={[-1, 7]}
+    <AlgebraPlot label="The point (2, 5) reflects to (5, 2) about y=x on equal scales" xRange={[-1, 7]} yRange={[-1, 7]}
       curves={[{ values: [[-1, -1], [3, 7]] }, { comparison: true, values: [[-1, -1], [7, 3]] }]}
       guides={[{ from: [-1, -1], to: [7, 7], comparison: true }, { from: [2, 5], to: [5, 2] }]}
       points={[{ x: 2, y: 5, label: '(2,5)', dx: 10 }, { x: 5, y: 2, label: '(5,2)', dx: -10, dy: 30, anchor: 'end', comparison: true }]} />
@@ -246,7 +263,7 @@ export function CompositeDomainFigure() {
 
 export function CompleteSquareFigure() {
   return <AlgebraFigure label="Remove two strips from a square, restore their overlapping corner">
-    <svg className="algebra-area-square" viewBox="0 0 300 300" role="img" aria-label="Illustrative x6 square: two width3 strips overlap in a3 by3 corner; remaining square has side x minus3">
+    <svg className="algebra-area-square" viewBox="0 0 300 300" role="img" aria-label="Illustrative x by x square: two width 3 strips overlap in a 3 by 3 corner; remaining square has side x minus 3">
       <rect x="38" y="38" width="228" height="228" className="area-operand" />
       <rect x="152" y="38" width="114" height="228" className="area-strip" />
       <rect x="38" y="152" width="228" height="114" className="area-strip" />
@@ -263,7 +280,7 @@ export function CompleteSquareFigure() {
 
 export function QuadraticShapeFigure() {
   return <AlgebraFigure label="The vertex lies halfway between the roots">
-    <AlgebraPlot label="Parabola with vertex3 minus4 and roots1 and5" xRange={[-1, 7]} yRange={[-6, 10]}
+    <AlgebraPlot label="Parabola with vertex (3, minus 4) and roots 1 and 5" xRange={[-1, 7]} yRange={[-6, 10]}
       curves={[{ values: sampleAlgebra(x => (x - 3) ** 2 - 4, -1, 7) }]}
       guides={[{ from: [3, -6], to: [3, 10] }]}
       points={[{ x: 1, y: 0, label: '1', dx: -10, anchor: 'end' }, { x: 5, y: 0, label: '5' }, { x: 3, y: -4, label: '(3,−4)', dx: 0, dy: 28, anchor: 'middle' }]} />
@@ -274,10 +291,10 @@ export function QuadraticShapeFigure() {
 export function RationalHoleFigure() {
   const common = { xRange: [-2, 4], yRange: [-1, 5] };
   return <AlgebraFigure label="Simplification preserves the original missing input"><AlgebraPanels>
-    <div><p>Original (x² − 1)/(x − 1)</p><AlgebraPlot {...common} label="Original graph excludes1,2"
+    <div><p>Original (x² − 1)/(x − 1)</p><AlgebraPlot {...common} label="Original graph excludes (1, 2)"
       curves={[{ values: [[-2, -1], [.97, 1.97]] }, { values: [[1.03, 2.03], [4, 5]] }]}
       points={[{ x: 1, y: 2, hollow: true, label: '(1,2)', dx: -12, anchor: 'end' }]} /><p>x = 1 remains excluded.</p></div>
-    <div><p>Separately defined extension x + 1</p><AlgebraPlot {...common} label="The extension includes1,2"
+    <div><p>Separately defined extension x + 1</p><AlgebraPlot {...common} label="The extension includes (1, 2)"
       curves={[{ comparison: true, values: [[-2, -1], [4, 5]] }]}
       points={[{ x: 1, y: 2, label: '(1,2)', dx: -12, anchor: 'end', comparison: true }]} /><p>This new function includes x = 1.</p></div>
   </AlgebraPanels></AlgebraFigure>;
@@ -285,7 +302,7 @@ export function RationalHoleFigure() {
 
 export function CandidateCheckFigure() {
   return <AlgebraFigure label="Squaring can add a candidate that fails the original equation">
-    <AlgebraPlot label="Square root x plus2 meets line y=x only at2,2" xRange={[-2, 4]} yRange={[-2, 4]}
+    <AlgebraPlot label="Square root of (x plus 2) meets line y = x only at (2, 2)" xRange={[-2, 4]} yRange={[-2, 4]}
       curves={[{ values: sampleAlgebra(x => Math.sqrt(x + 2), -2, 4) }, { comparison: true, values: [[-2, -2], [4, 4]] }]}
       points={[{ x: 2, y: 2, label: '(2,2)', dx: -12, anchor: 'end' }]} />
     <div className="algebra-substitution"><span>Candidate −1: √1 = 1 ≠ −1</span><span>Candidate 2: √4 = 2 = 2</span></div>
@@ -332,6 +349,42 @@ export function SubdivisionFigure() {
   </AlgebraFigure>;
 }
 
+function LogGraphPanel({ base, title, points, note, description }) {
+  const exponents = sampleAlgebra(t => t, -4, 9, 261).map(([t]) => t);
+  const sign = base > 1 ? 1 : -1;
+  return <div><p>{title}</p><AlgebraPlot xRange={[-4, 9]} yRange={[-4, 9]} label={title} description={description}
+    regions={[{ x: [-4, 0] }]} notes={[note]}
+    curves={[
+      { values: exponents.map(t => [t, 2 ** (sign * t)]) },
+      { comparison: true, values: exponents.map(t => [2 ** (sign * t), t]) },
+    ]}
+    guides={[{ from: [-4, -4], to: [9, 9] }, ...points.filter(point => !point.comparison).map(point => ({ from: [point.x, point.y], to: [point.y, point.x] }))]}
+    points={points} /></div>;
+}
+
+export function LogFunctionFigure() {
+  return <AlgebraFigure label="The logarithm's graph mirrors the exponential across y = x"><AlgebraPanels>
+    <LogGraphPanel base={2} title="Base 2: both rules increase"
+      description="y = 2 to the x through (0, 1) and (3, 8); its mirror y = log base 2 of x through (1, 0) and (8, 3). The log exists only for x greater than 0."
+      note={{ x: -1.6, y: -3.6, text: 'x ≤ 0' }}
+      points={[
+        { x: 3, y: 8, label: '(3, 8)', dx: -10, dy: 6, anchor: 'end' },
+        { x: 8, y: 3, label: '(8, 3)', dx: -10, dy: -14, anchor: 'end', comparison: true },
+        { x: 0, y: 1, label: '(0, 1)', dx: -10, dy: -8, anchor: 'end' },
+        { x: 1, y: 0, label: '(1, 0)', dx: 10, dy: 26, comparison: true },
+      ]} />
+    <LogGraphPanel base={0.5} title="Base ½: both rules decrease"
+      description="y = one half to the x through (−3, 8) and (0, 1); its mirror y = log base one half of x through (8, −3) and (1, 0). The log exists only for x greater than 0."
+      note={{ x: -1.6, y: -3.6, text: 'x ≤ 0' }}
+      points={[
+        { x: -3, y: 8, label: '(−3, 8)', dx: 4, dy: 6 },
+        { x: 8, y: -3, label: '(8, −3)', dx: -12, dy: 28, anchor: 'end', comparison: true },
+        { x: 0, y: 1 },
+        { x: 1, y: 0, comparison: true },
+      ]} />
+  </AlgebraPanels><div className="algebra-key"><span>Amber: the exponential bˣ</span><span>Dashed cyan: its logarithm log<sub>b</sub> x</span><span>Dotted: y = x and the mirror segments joining matched points</span><span>Shaded x ≤ 0: no real logarithm</span></div></AlgebraFigure>;
+}
+
 export function LogProductFigure() {
   return <AlgebraFigure label="Multiplication adds exponents; addition does not">
     <NumberRail label="2³ × 2² = 2⁵: start at exponent 3 and advance 2" low={0} high={6} ticks={[0, 2, 3, 5, 6]} selected={[3, 5]} arrows={[[3, 5]]} />
@@ -366,7 +419,7 @@ export function ReferenceRulerFigure() {
 export function RetrySumFigure() {
   const waits = [1, 2, 4, 8, 16];
   return <AlgebraFigure label="The total retry delay contains every wait">
-    <div className="algebra-wait-strip" role="img" aria-label="Five wait pieces proportional to durations1,2,4,8,16 seconds total31">
+    <div className="algebra-wait-strip" role="img" aria-label="Five wait pieces proportional to durations 1, 2, 4, 8 and 16 seconds, total 31">
       {waits.map(wait => <span key={wait} style={{ flex: `${wait} 1 0` }} />)}
     </div><div className="algebra-key">{waits.map((wait, index) => <span key={wait}>Wait {index + 1}: {wait} s</span>)}<span>Total: 31 s</span></div>
     <div className="algebra-sum-grid"><span>S</span>{[1, 2, 4, 8, 16, ''].map((value, index) => <span className={index > 0 && index < 5 ? 'cancelled' : ''} key={index}>{value}</span>)}

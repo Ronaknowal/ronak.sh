@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { eigenDirectionPresets, eigenDirectionState, repeatedMapPresets, repeatedMapStarts, repeatedMapTrace, pcaDirectionDatasets, pcaDirectionState } from '../../data/eigenvalue-models.js';
 import { powerIterationTrace } from '../../data/eigenvalue-power-iteration.mjs';
-import { EigenFigure, EigenHistory, EigenMatrix, EigenPlane, EigenTable, eigenFormat as fmt, eigenPair as pair } from './EigenvalueDrawings.jsx';
+import { EigenFigure, EigenHistory, EigenMatrix, EigenPlane, EigenTable, eigenFormat as fmt, eigenPair as pair, eigenSub } from './EigenvalueDrawings.jsx';
 import { EigenbasisDrawing, MixingModesDrawing } from './EigenvalueFigures.jsx';
 import './eigenvalue-labs.css';
 
@@ -34,7 +34,7 @@ export function RepeatedMapLab() {
   const reset = () => { setPreset('decay'); setStart('mixed'); setStep(1); };
   return <section className="ev-lab" id="eigen-repeated-map" aria-label="Repeated raw map investigation">
     <EigenFigure caption="All 13 raw states are calculated immediately. The full trace fixes the coordinate range for this map/start, so selecting an update cannot create apparent growth by changing scale. Connectors guide the eye between discrete states.">
-      <div className="ev-two"><EigenPlane label={`Raw states through update12; selected update${step}`} range={range} trail={trace.states.map(row => row.vector)} vectors={[{ value: previous.vector, label: `x${Math.max(0, step - 1)}`, kind: 'comparison' }, { value: current.vector, label: `x${step}` }]} points={trace.states.map(row => ({ value: row.vector, radius: row.step === step ? 4 : 2 }))} /><EigenHistory label="Raw vector length, without normalization" values={trace.states.map(row => row.norm)} selected={step} unit="‖xₖ‖" /></div>
+      <div className="ev-two"><EigenPlane label={`Raw states through update 12; selected update ${step}`} range={range} trail={trace.states.map(row => row.vector)} vectors={[{ value: previous.vector, label: `x${eigenSub(Math.max(0, step - 1))}`, kind: 'comparison' }, { value: current.vector, label: `x${eigenSub(step)}` }]} points={trace.states.map(row => ({ value: row.vector, radius: row.step === step ? 4 : 2 }))} /><EigenHistory label="Raw vector length, without normalization" values={trace.states.map(row => row.norm)} selected={step} unit="‖xₖ‖" /></div>
       <EigenMatrix values={trace.matrix} label="A: same matrix at every update" /><EigenTable caption="Complete raw trace; selected arrow refers to this same row" headers={['Update', 'First coordinate', 'Second coordinate', 'Raw length']} rows={trace.states.map(row => [row.step, fmt(row.vector[0]), fmt(row.vector[1]), fmt(row.norm)])} />
     </EigenFigure>
     <p aria-live="polite">Selected update {step}: xₖ={pair(current.vector)}, length {fmt(current.norm)}. Eigenvalues: {trace.eigenvalues}. {trace.conclusion}</p>
@@ -56,18 +56,20 @@ export function PcaDirectionLab() {
   </section>;
 }
 
+const powerLines = [{ dir: [1, 1], className: 'ev-line-dominant' }, { dir: [1, -1], className: 'ev-line-minor' }];
+
 export function PowerIterationLab() {
   const [minor, setMinor] = useState(1), [angle, setAngle] = useState(0);
   const trace = powerIterationTrace(minor, angle), first = trace.rows[0], final = trace.rows.at(-1);
   const reset = () => { setMinor(1); setAngle(0); };
-  const outcome = trace.stoppedOnZero ? 'The product is exactly zero. Normalization stops; the existing nonzero direction remains visible. Its eigenvalue is0.' : Math.abs(final.dominantCoefficient) < 1e-12 ? `The exact minor line remains: estimate ${fmt(final.estimate)} with residual ${fmt(final.residual)}. This is a valid pair but the known dominant value is 3.` : `After 12 normalized updates, estimate ${fmt(final.estimate)}, residual ${fmt(final.residual)}. Compare against the known dominant value 3; a small gap can leave substantial error after this fixed budget.`;
+  const outcome = trace.stoppedOnZero ? 'The product is exactly zero. Normalization stops; the existing nonzero direction remains visible. Its eigenvalue is 0.' : Math.abs(final.dominantCoefficient) < 1e-12 ? `The exact minor line remains: estimate ${fmt(final.estimate)} with residual ${fmt(final.residual)}. This is a valid pair but the known dominant value is 3.` : `After 12 normalized updates, estimate ${fmt(final.estimate)}, residual ${fmt(final.residual)}. Compare against the known dominant value 3; a small gap can leave substantial error after this fixed budget.`;
   return <section className="ev-lab" id="eigen-power-iteration" aria-label="Normalized power iteration investigation">
-    <EigenFigure caption="The first input and raw product share range±3; the final normalized direction has length1. A zero product is an origin ring and is never divided by its length. Every available update and estimate appears immediately in the full trace.">
-      <div className="ev-three"><EigenPlane label="First unit input q₀" range={3} vectors={[{ value: first.q, label: 'q₀', kind: 'comparison' }]} /><EigenPlane label="First raw product Aq₀ before normalization" range={3} vectors={[{ value: first.product, label: 'Aq₀' }]} /><EigenPlane label="Final existing unit direction" range={3} vectors={[{ value: final.q, label: `q${final.step}` }]} /></div><EigenMatrix values={trace.matrix} label={`A; known eigenvalues3 and μ=${fmt(minor)}`} />
-      <div className="ev-two"><EigenHistory label="Rayleigh estimate at each available update" values={trace.rows.map(row => row.estimate)} unit="λ̂" max={3} /><EigenHistory label="Residual length at each available update" values={trace.rows.map(row => row.residual)} unit="‖Aq−λ̂q‖" /></div>
+    <EigenFigure caption="The first input and raw product share range ±3; the final normalized direction has length 1. Each plane also draws the two eigenlines: amber for the dominant value 3 along [1,1], dashed cyan for μ along [1,−1]. A zero product is an origin ring and is never divided by its length. Every available update and estimate appears immediately in the full trace.">
+      <div className="ev-three"><EigenPlane label="First unit input q₀" range={3} lines={powerLines} vectors={[{ value: first.q, label: 'q₀', kind: 'comparison' }]} /><EigenPlane label="First raw product Aq₀ before normalization" range={3} lines={powerLines} vectors={[{ value: first.product, label: 'Aq₀' }]} /><EigenPlane label="Final existing unit direction" range={3} lines={powerLines} vectors={[{ value: final.q, label: `q${eigenSub(final.step)}` }]} /></div><EigenMatrix values={trace.matrix} label={`A; known eigenvalues 3 and μ=${fmt(minor)}`} />
+      <div className="ev-two"><EigenHistory label="Rayleigh estimate at each available update" values={trace.rows.map(row => row.estimate)} unit="Rayleigh estimate" max={3} /><EigenHistory label="Residual length at each available update" values={trace.rows.map(row => row.residual)} unit="‖Aq − estimate·q‖" /></div>
       <EigenTable caption="Complete twelve-update trace, or all states before an exact zero product stops normalization" headers={['Update', 'Unit q', 'Raw Aq', 'Product length', 'Estimate', 'Residual', 'Dominant amount', 'Minor amount']} rows={trace.rows.map(row => [row.step, pair(row.q), pair(row.product), fmt(row.length), fmt(row.estimate), fmt(row.residual), fmt(row.dominantCoefficient), fmt(row.minorCoefficient)])} />
     </EigenFigure>
-    <p aria-live="polite">{outcome}</p><p>The named 45° and135° fixtures use one shared 1/√2 constant;135° is exactly[−r,r]. Other angles use sine and cosine. The minor-to-dominant magnitude ratio is μ/3={fmt(minor / 3)}.</p>
+    <p aria-live="polite">{outcome}</p><p>The named 45° and 135° fixtures use one shared 1/√2 constant; 135° is exactly [−r,r]. Other angles use sine and cosine. The minor-to-dominant magnitude ratio is μ/3={fmt(minor / 3)}.</p>
     <div className="flow-controls"><label>Minor eigenvalue μ: <output>{fmt(minor)}</output><input aria-label="Minor eigenvalue" type="range" min="0" max="2.95" step=".05" value={minor} onChange={event => setMinor(Number(event.target.value))} /></label><AngleControl label="Power starting direction" maximum={180} value={angle} onChange={setAngle} /><button onClick={reset}>Reset power iteration</button></div>
   </section>;
 }

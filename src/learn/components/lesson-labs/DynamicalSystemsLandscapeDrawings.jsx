@@ -10,7 +10,7 @@ const markerKind = stability => stability === 'attracting' ? 'filled'
   : stability === 'repelling' ? 'open' : 'half';
 
 // A phase line: equilibria with their markers and arrows showing the sign of the rate.
-function PhaseLine({ label, field, equilibria, xDomain, start, colour = c.first, height = 92, oneSide }) {
+function PhaseLine({ label, field, equilibria, xDomain, start, colour = c.first, height = 112, oneSide }) {
   const width = 440, left = 30, right = 410;
   const x = value => left + (value - xDomain[0]) / (xDomain[1] - xDomain[0]) * (right - left);
   const cuts = [xDomain[0], ...equilibria.map(e => e.value), xDomain[1]];
@@ -31,8 +31,8 @@ function PhaseLine({ label, field, equilibria, xDomain, start, colour = c.first,
       <DynText x={x(e.value)} y={70} anchor="middle" colour="#c8c5bf">{dynNumber(e.value, 3)}</DynText>
     </g>)}
     {start !== undefined && <g><DynPoint x={x(start)} y={40} kind="ring" colour={colour} r={6} />
-      <DynText x={x(start)} y={18} anchor="middle" colour={colour}>x₀</DynText></g>}
-    <DynText x={right} y={height - 4} anchor="end" colour="#c8c5bf">state x</DynText>
+      <DynText x={Math.min(right - 12, Math.max(left + 12, x(start)))} y={22} anchor="middle" colour={colour}>x₀</DynText></g>}
+    <DynText x={right} y={height - 12} anchor="end" colour="#c8c5bf">state x</DynText>
   </DynScene>;
 }
 
@@ -99,7 +99,7 @@ export function PotentialLandscape() {
   return <FlowLab id="D10" label="Potential landscape and time trace for the same rule">
     <DynFigure id="D10" label="Potential V(x) = x⁴/4 − a x²/2 with the selected state and its time trace">
       <DynPlot label={`Potential for a = ${dynNumber(s.a)} with the state at x₀ = ${dynNumber(s.x0)}`} xDomain={[-1.8, 1.8]} yDomain={[-0.4, 1.2]}
-        xTicks={[-1.8, -1, 0, 1, 1.8]} yTicks={[-0.25, 0, 1]} xLabel="state x" yLabel="V(x)" height={250}
+        xTicks={[-1.8, -1, 0, 1, 1.8]} yTicks={[0, 1]} xLabel="state x" yLabel="V(x)" height={250}
         series={[{ points: dynSamples(-1.8, 1.8, V, 180), colour: c.derived }]}>
         {({ x, y, top }) => {
           const yv = v => Math.max(top + 28, y(v));
@@ -116,8 +116,7 @@ export function PotentialLandscape() {
         series={[{ points: trace, colour: c.first }]}
         references={state.equilibria.map(e => ({ axis: 'y', value: e.value }))} />
     </DynFigure>
-    <PitchforkControls />
-    <FlowReadout>At x₀ = <strong>{dynNumber(s.x0)}</strong>: V = {dynNumber(V(s.x0), 4)}, rate x′ = {dynNumber(rate, 4)}, and dV/dt = −(x′)² = <strong>{dynNumber(-(rate ** 2), 4)}</strong>. After t = 8 the computed state is {dynNumber(state.rows[state.rows.length - 1].value, 4)}.</FlowReadout>
+    <FlowReadout>Uses the a and x₀ set under the previous drawing. At x₀ = <strong>{dynNumber(s.x0)}</strong>: V = {dynNumber(V(s.x0), 4)}, rate x′ = {dynNumber(rate, 4)}, and dV/dt = −(x′)² = <strong>{dynNumber(-(rate ** 2), 4)}</strong>. After t = 8 the computed state is {dynNumber(state.rows[state.rows.length - 1].value, 4)}.</FlowReadout>
   </FlowLab>;
 }
 
@@ -136,12 +135,12 @@ export function BasinStarts() {
       <DynPoint x={93} y={40} colour={c.second} /><DynPoint x={220} y={40} kind="open" colour={c.text} /><DynPoint x={347} y={40} colour={c.first} />
       <DynText x={93} y={72} anchor="middle" colour={c.second}>−1</DynText><DynText x={220} y={72} anchor="middle" colour={c.text}>0</DynText>
       <DynText x={347} y={72} anchor="middle" colour={c.first}>1</DynText>
-      <DynText x={40} y={18} colour={c.second}>left basin, to −∞</DynText><DynText x={400} y={18} anchor="end" colour={c.first}>right basin, to +∞</DynText>
+      <DynText x={40} y={22} colour={c.second}>left basin, to −∞</DynText><DynText x={400} y={22} anchor="end" colour={c.first}>right basin, to +∞</DynText>
     </DynScene>
     <DynPlot label="Three time traces: from −0.2 to −1, from 0 staying at 0, from 0.2 to 1" xDomain={[0, 8]} yDomain={[-1.5, 1.5]}
       xTicks={[0, 4, 8]} yTicks={[-1, 0, 1]} xLabel="time t" yLabel="x(t)" height={230}
       series={runs.map(run => ({ points: run.rows.filter((_, i) => i % 4 === 0).map(row => [row.time, row.value]), colour: run.colour, dashed: run.x0 === 0 }))}>
-      {({ x, y }) => runs.map(run => <DynText key={run.x0} x={x(8) - 4} y={y(run.rows[run.rows.length - 1].value) + (run.x0 === 0 ? -8 : run.x0 > 0 ? 18 : -8)} anchor="end" colour={run.colour}>
+      {({ x, y }) => runs.map(run => <DynText key={run.x0} x={x(8) - 4} y={y(run.rows[run.rows.length - 1].value) + (run.x0 === 0 ? -8 : run.x0 > 0 ? -8 : -8)} anchor="end" colour={run.colour}>
         from {dynNumber(run.x0)}</DynText>)}
     </DynPlot>
   </DynFigure>;
@@ -178,7 +177,7 @@ export function PitchforkBranches() {
   const outer = dynSamples(0, 1, a => Math.sqrt(a), 100);
   return <DynFigure id="D13" label="Equilibria of x′ = a x − x³ as the parameter a varies"
     caption="Each vertical slice is a different fixed rule. For a < 0 the single equilibrium 0 attracts (solid). At a = 0 it still attracts, through the cubic term (ring). For a > 0 zero repels (dashed) and ±√a attract (solid). Moving along the horizontal axis changes the rule; it is not a later time.">
-    <DynKey items={[[{ colour: c.first }, 'attracting equilibrium'], [{ colour: c.correction, shape: 'dashed' }, 'repelling equilibrium']]} />
+    <DynKey items={[[{ colour: c.first }, 'attracting equilibrium'], [{ colour: c.correction, shape: 'dashed' }, 'repelling equilibrium'], [{ colour: c.derived, marker: 'ring' }, 'a = 0: still attracts, through the cubic term']]} />
     <DynPlot label="Pitchfork diagram: solid zero branch for negative a, dashed zero branch and solid square-root branches for positive a" xDomain={[-1, 1]} yDomain={[-1.2, 1.2]}
       xTicks={[-1, 0, 1]} yTicks={[-1, 0, 1]} xLabel="parameter a (not time)" yLabel="equilibrium x*" height={280}
       series={[
@@ -188,7 +187,6 @@ export function PitchforkBranches() {
         { points: outer.map(([a, v]) => [a, -v]), colour: c.first, width: 3 },
       ]}>
       {({ x, y }) => <g><DynPoint x={x(0)} y={y(0)} kind="ring" colour={c.derived} r={5} />
-        <DynText x={x(0) - 10} y={y(0) - 14} anchor="end" colour={c.derived}>a = 0: attracts nonlinearly</DynText>
         <DynText x={x(0.95)} y={y(1) - 8} anchor="end" colour={c.first}>+√a</DynText>
         <DynText x={x(0.95)} y={y(-1) + 20} anchor="end" colour={c.first}>−√a</DynText></g>}
     </DynPlot>
@@ -239,7 +237,7 @@ export function Hysteresis() {
     caption="Solid outer branches attract and the dashed middle branch repels. Increasing b slowly along the lower branch, the state stays there until the fold at b = 2/(3√3) ≈ 0.3849 (x = −1/√3), then jumps to x = 2/√3 ≈ 1.1547. Decreasing b, it leaves the upper branch at b = −0.3849 and lands at x = −1.1547. Each branch point solves a fixed rule; no finite sweep speed or noise is simulated.">
     <DynKey items={[[{ colour: c.first }, 'attracting branch'], [{ colour: c.correction, shape: 'dashed' }, 'repelling branch'], [{ colour: c.second }, 'increasing-b sweep'], [{ colour: c.derived }, 'decreasing-b sweep']]} />
     <DynPlot label="S-shaped branch curve with two folds and vertical jump arrows in opposite directions" xDomain={[-0.65, 0.65]} yDomain={[-1.5, 1.5]}
-      xTicks={[-0.6, -0.3849, 0, 0.3849, 0.6]} yTicks={[-1.1547, 0, 1.1547]} xLabel="tilt b (changed slowly)" yLabel="equilibrium x" height={300}
+      xTicks={[-0.6, -0.3849, 0, 0.3849, 0.6]} yTicks={[-1.1547, 0, 1.1547]} margin={{ left: 72 }} xLabel="tilt b (changed slowly)" yLabel="equilibrium x" height={300}
       series={[{ points: lower, colour: c.first, width: 3 }, { points: middle, colour: c.correction, dashed: true }, { points: upper, colour: c.first, width: 3 }]}>
       {({ x, y }) => <g>
         <DynArrow x1={x(fold)} y1={y(-root) - 6} x2={x(fold)} y2={y(jump) + 8} colour={c.second} />

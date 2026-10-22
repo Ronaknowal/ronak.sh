@@ -1,16 +1,16 @@
 export const matrixDecompositionExamples = {
   squareSolve: {
-    title: 'Solve the original two-equation system and inspect the residual',
+    title: 'Solve the running two-equation system and inspect the residual',
     code: `import numpy as np
 
-A = np.array([[3.0, 1.0], [1.0, 2.0]])
-b = np.array([9.0, 8.0])
+A = np.array([[2.0, 1.0], [4.0, 3.0]])
+b = np.array([5.0, 11.0])
 x = np.linalg.solve(A, b)
 print("solution:", x.tolist())
 print("reconstructed target:", (A @ x).tolist())
 print("residual norm:", f"{np.linalg.norm(b - A @ x):.6f}")`,
-    expected: `solution: [2.0, 3.0]
-reconstructed target: [9.0, 8.0]
+    expected: `solution: [2.0, 1.0]
+reconstructed target: [5.0, 11.0]
 residual norm: 0.000000`,
   },
   pivotedLu: {
@@ -74,7 +74,7 @@ solution: [0.5, -0.5, 2.0]
 satisfies original: True`,
   },
   qrFit: {
-    title: 'Fit the original noisy line using an explicit QR solve',
+    title: 'Fit the four-point noisy line using an explicit QR solve',
     code: `import numpy as np
 
 time = np.array([0., 1., 2., 3.])
@@ -165,7 +165,7 @@ indefinite: no strictly positive Cholesky factor
 asymmetric: rejected before Cholesky`,
   },
   ratingsSvd: {
-    title: 'Retain two directions of the original dense ratings fixture',
+    title: 'Retain two directions of a small dense ratings matrix',
     code: `import numpy as np
 
 # Every entry, including 0, is treated as an observed numerical value here.
@@ -229,6 +229,41 @@ relative solution change: 0.707107
 both residuals tiny: True
 condition numbers: 1e+08 1e+16`,
   },
+  backwardStability: {
+    title: 'Compare QR and the normal equations as the residual grows',
+    code: `import numpy as np
+
+u = np.finfo(float).eps / 2          # unit roundoff for float64
+kappa = 1e6                           # condition number of every test matrix
+
+def one_trial(rng, tan_theta):
+    # Build a 6x2 matrix with singular values 1 and 1e-6 and a known answer.
+    U, _ = np.linalg.qr(rng.normal(size=(6, 3)))
+    V, _ = np.linalg.qr(rng.normal(size=(2, 2)))
+    A = U[:, :2] @ np.diag([1.0, 1.0 / kappa]) @ V.T
+    x_true = rng.normal(size=2)
+    fit = A @ x_true
+    # U[:, 2] is perpendicular to both columns, so it is pure residual.
+    b = fit + tan_theta * np.linalg.norm(fit) * U[:, 2]
+    Q, R = np.linalg.qr(A)                        # Householder QR (LAPACK)
+    x_qr = np.linalg.solve(R, Q.T @ b)
+    x_normal = np.linalg.solve(A.T @ A, A.T @ b)  # forms A^T A
+    error = lambda x: np.linalg.norm(x - x_true) / np.linalg.norm(x_true)
+    return error(x_qr), error(x_normal)
+
+print("kappa:", f"{kappa:.0e}", " kappa*u:", f"{kappa * u:.0e}", " kappa^2*u:", f"{kappa**2 * u:.0e}")
+for tan_theta in [0.0, 1e-3, 1.0]:
+    rng = np.random.default_rng(2026)
+    errors = np.array([one_trial(rng, tan_theta) for _ in range(200)])
+    qr_median, normal_median = np.median(errors, axis=0)
+    estimate = kappa * u + kappa**2 * u * tan_theta
+    print(f"tan(theta)={tan_theta:g}: QR median {qr_median:.0e} (estimate {estimate:.0e}),",
+          f"normal equations median {normal_median:.0e} (estimate {kappa**2 * u:.0e})")`,
+    expected: `kappa: 1e+06  kappa*u: 1e-10  kappa^2*u: 1e-04
+tan(theta)=0: QR median 3e-11 (estimate 1e-10), normal equations median 2e-05 (estimate 1e-04)
+tan(theta)=0.001: QR median 7e-09 (estimate 1e-07), normal equations median 2e-05 (estimate 1e-04)
+tan(theta)=1: QR median 7e-06 (estimate 1e-04), normal equations median 2e-05 (estimate 1e-04)`,
+  },
   independentFit: {
     title: 'Independent calibration task: solve and verify a changed dataset',
     code: `import numpy as np
@@ -243,11 +278,20 @@ print("slope, intercept:", np.round(x, 6).tolist())
 print("prediction:", np.round(A @ x, 6).tolist())
 print("residual:", np.round(residual, 6).tolist())
 print("squared error:", f"{residual @ residual:.6f}")
-print("orthogonal residual:", bool(np.allclose(A.T @ residual, 0)))`,
+print("orthogonal residual:", bool(np.allclose(A.T @ residual, 0)))
+
+# The same three inputs recorded in a unit twice as large: -0.5, 0, 0.5.
+half_units = np.column_stack([input_level / 2, np.ones_like(input_level)])
+Q_half, R_half = np.linalg.qr(half_units)
+x_half = np.linalg.solve(R_half, Q_half.T @ output_level)
+print("half-size input units, slope, intercept:", np.round(x_half, 6).tolist())
+print("same predictions:", bool(np.allclose(half_units @ x_half, A @ x)))`,
     expected: `slope, intercept: [1.5, 2.0]
 prediction: [0.5, 2.0, 3.5]
 residual: [0.5, -1.0, 0.5]
 squared error: 1.500000
-orthogonal residual: True`,
+orthogonal residual: True
+half-size input units, slope, intercept: [3.0, 2.0]
+same predictions: True`,
   },
 };

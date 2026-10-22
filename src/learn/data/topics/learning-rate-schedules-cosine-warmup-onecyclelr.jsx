@@ -32,7 +32,7 @@ export default {
 
 <Prose>{"At h=2, e=2 and η=.25, the derivative is 4, displacement −1 and new error 1. Holding h and e fixed while raising η first shortens the remaining error, then crosses the destination. The resulting rule is"}</Prose>
 
-<div className="neural-equation"><MathBlock>{"e_{u+1}=e_u-\\eta_u h e_u=q_u e_u,\\qquad q_u=1-\\eta_u h."}</MathBlock></div>
+<div className="neural-equation"><MathBlock>{"\\begin{aligned}e_{u+1}&=e_u-\\eta_u h e_u=q_u e_u,\\\\ q_u&=1-\\eta_u h.\\end{aligned}"}</MathBlock></div>
 
 <Prose>{"The subscript u labels a completed-update count. q records both the side and size of the next error. Inspect those two properties separately."}</Prose>
 
@@ -46,11 +46,11 @@ export default {
 
 <H2>{"2. Choose what the clock counts"}</H2>
 
-<Prose>{"A schedule changes the multiplier as work proceeds. Before naming a shape, distinguish the value already stored from the value prepared for later. Use a three-update list [.2,.1,.05]."}</Prose>
+<Prose>{"A schedule changes the multiplier as work proceeds. Before naming a shape, distinguish the value already stored from the value prepared for later. Use three updates whose rates halve: .2, .1 and .05, with a constant gradient g=1 so that each displacement equals its rate."}</Prose>
 
 <LearningRateFigure id="L05" />
 
-<Prose>{"Before update 0, .2 is stored. The optimizer consumes .2; only afterward does the scheduler prepare .1. After update 1, it prepares .05. In the PyTorch programmes, read the optimizer group's "}<code>{"lr"}</code>{" immediately before "}<code>{"optimizer.step()"}</code>{" to log the consumed rate. "}<code>{"scheduler.step()"}</code>{" prepares a subsequent value. Some constructors set the initial stored rate themselves, so the optimizer constructor alone does not establish the first used value."}</Prose>
+<Prose>{"Read the drawing from the top. Before update 0, the cell holds .2. The optimizer reads that cell (solid arrow) and moves the parameter by −.2; only afterward does the scheduler write .1 into the same cell (dashed arrow). Update 1 reads .1 and the scheduler then writes .05. After update 2 the scheduler still writes a value, .025, but the three-update budget is over, so that hollow cell is never read. In the PyTorch programmes, read the optimizer group's "}<code>{"lr"}</code>{" immediately before "}<code>{"optimizer.step()"}</code>{" to log the consumed rate. "}<code>{"scheduler.step()"}</code>{" prepares a subsequent value. Some constructors set the initial stored rate themselves, so the optimizer constructor alone does not establish the first used value."}</Prose>
 
 <Prose>{"The word “step” can refer to several different events. Put them on separate lanes before deciding which should advance a schedule."}</Prose>
 
@@ -58,9 +58,9 @@ export default {
 
 <Prose>{"A "}<strong>{"microbatch"}</strong>{" supplies one gradient contribution. Accumulating several contributions can lead to one optimizer attempt. An "}<strong>{"epoch"}</strong>{" is a declared pass through a dataset; streams need not have natural epochs. A validation observation measures the current model. These lanes count events, not elapsed time. Twelve microbatches grouped three at a time provide four attempts; they do not create twelve optimizer transitions. Section 8 adds a rejected attempt."}</Prose>
 
-<NeuralTable caption={"2. Choose what the clock counts"} headers={[<>{"Clock"}</>,<>{"Advances when"}</>,<>{"Meaning of one interval"}</>]} rows={[[<>{"Committed update"}</>,<>{"The chosen optimizer actually updates"}</>,<>{"One parameter/state transition"}</>],[<>{"Epoch"}</>,<>{"A declared data pass ends"}</>,<>{"Potentially many updates"}</>],[<>{"Examples or tokens"}</>,<>{"The chosen exposure count increases"}</>,<>{"A stated amount of data"}</>],[<>{"Validation"}</>,<>{"A comparable metric arrives"}</>,<>{"One opportunity to assess improvement"}</>]]} />
+<NeuralTable caption={"Four clocks and what one interval means"} headers={[<>{"Clock"}</>,<>{"Advances when"}</>,<>{"Meaning of one interval"}</>]} rows={[[<>{"Committed update"}</>,<>{"The chosen optimizer actually updates"}</>,<>{"One parameter/state transition"}</>],[<>{"Epoch"}</>,<>{"A declared data pass ends"}</>,<>{"Potentially many updates"}</>],[<>{"Examples or tokens"}</>,<>{"The chosen exposure count increases"}</>,<>{"A stated amount of data"}</>],[<>{"Validation"}</>,<>{"A comparable metric arrives"}</>,<>{"One opportunity to assess improvement"}</>]]} />
 
-<Prose>{"For the finite schedules here, u counts successful updates already completed and ηᵤ is about to be used. A budget T consumes indices 0,…,T−1 and produces θ₁,…,θ_T. A prepared future value is a separate object."}</Prose>
+<Prose>{"For the finite schedules here, u counts successful updates already completed and ηᵤ is about to be used. A budget T consumes indices 0,…,T−1 and produces θ₁,…,θ"}<sub>{"T"}</sub>{". A prepared future value is a separate object."}</Prose>
 
 <LearningRateFigure id="L07" />
 
@@ -84,7 +84,7 @@ export default {
 
 <Prose>{"The initial T=6, W=2, M=.12, m=.02 sequence is approximately [.06,.12,.105355,.07,.034645,.02]. The first two updates consume M/2 and M. Four later updates cross four decay intervals; counting their preceding peak gives five boundary/sample points. The peak is not consumed twice. The formula is"}</Prose>
 
-<div className="neural-equation"><MathBlock>{"\\eta_u=\\begin{cases}M(u+1)/W,&u<W,\\\\ C((u-W+1)/(T-W)),&u\\ge W,\\end{cases}\\qquad 0<W<T."}</MathBlock></div>
+<div className="neural-equation"><MathBlock>{"\\begin{gathered}\\eta_u=\\begin{cases}M(u+1)/W,&u<W,\\\\ C\\!\\left(\\dfrac{u-W+1}{T-W}\\right),&u\\ge W,\\end{cases}\\\\ 0<W<T.\\end{gathered}"}</MathBlock></div>
 
 <Prose>{"Zero warmup uses the separate no-warmup branch. Changing T adjusts the legal upper bound W≤T−1. Change W and watch which points belong to warmup, which belong to decay, and where the final floor appears. m bounds the decay portion; early warmup rates may be below it."}</Prose>
 
@@ -102,7 +102,7 @@ export default {
 
 <Prose>{""}<code>{"warmup_cosine"}</code>{" validates the finite index and evaluates one rate in constant time. Materializing T values takes O(T) work and storage; a training loop can instead compute one value at a time. "}<code>{"previous_convention"}</code>{" uses "}<code>{"(u−W)/(T−W)"}</code>{" after warmup. Its repeated peak and final .000048 are the consequences of that denominator/index choice, compared with .000010 in the declared endpoint sequence. The zero-warmup branch avoids division by zero, and the completed budget is rejected."}</Prose>
 
-<Prose>{"Other policies distribute the same budget differently. Step decay uses ηᵤ=Mγ^⌊u/K⌋, where K is a positive integer interval and 0<γ<1. Geometric decay uses Mγᵘ; to reach positive m at T−1 choose γ=(m/M)^(1/(T−1)). A positive finite geometric sequence cannot reach exactly zero. Having defined each policy, compare its actual used samples."}</Prose>
+<Prose>{"Other policies distribute the same budget differently. Step decay uses ηᵤ=Mγ"}<sup>{"⌊u/K⌋"}</sup>{", where K is a positive integer interval and 0<γ<1. Geometric decay uses Mγᵘ; to reach positive m at T−1 choose γ=(m/M)"}<sup>{"1/(T−1)"}</sup>{". A positive finite geometric sequence cannot reach exactly zero. Having defined each policy, compare its actual used samples."}</Prose>
 
 <LearningRateFigure id="L11" />
 
@@ -136,7 +136,7 @@ export default {
 
 <Prose>{"The recursion is eᵤ₊₁=qᵤeᵤ−ηᵤεᵤ. Because fresh noise is centered and independent, it adds nothing to the mean and has zero covariance with the old error. Squaring the centered expression gives"}</Prose>
 
-<div className="neural-equation"><MathBlock>{"\\mu_{u+1}=q_u\\mu_u,\\qquad v_{u+1}=q_u^2v_u+\\eta_u^2\\sigma^2,\\qquad \\mathbb E[e_u^2]=\\mu_u^2+v_u."}</MathBlock></div>
+<div className="neural-equation"><MathBlock>{"\\begin{aligned}\\mu_{u+1}&=q_u\\mu_u,\\\\ v_{u+1}&=q_u^2v_u+\\eta_u^2\\sigma^2,\\\\ \\mathbb E[e_u^2]&=\\mu_u^2+v_u.\\end{aligned}"}</MathBlock></div>
 
 <Prose>{"Here μ is signed mean error, v is variance, and the last sum is expected squared error. Expected objective is h/2 times that sum. A metric-adaptive rate can correlate with the state, so it needs an analysis of that dependence rather than automatically inheriting these unconditional recurrences."}</Prose>
 
@@ -154,7 +154,7 @@ export default {
 
 <CodeBlock kind="output" language="output" filename={"scalar_noise_moments.py.stdout.txt"} title={"Output: scalar_noise_moments.py"} downloadUrl={"/learn-code/learning-rate-schedules/scalar_noise_moments.py.stdout.txt"}>{"all equally likely paths 16\nmean 1.016064 variance 0.033675\nexpected squared error 1.066061\nconstant-rate limiting variance 0.0625"}</CodeBlock>
 
-<Prose>{""}<code>{"product((-1,1), repeat=4)"}</code>{" enumerates all sixteen equally likely sign paths. The independently averaged mean 1.016064 and expected squared error 1.066061 agree with the recurrence; variance rounds to .033675. Enumeration needs 2^T paths and is useful as a tiny oracle, whereas the moment recurrence needs O(T) operations."}</Prose>
+<Prose>{""}<code>{"product((-1,1), repeat=4)"}</code>{" enumerates all sixteen equally likely sign paths. The independently averaged mean 1.016064 and expected squared error 1.066061 agree with the recurrence; variance rounds to .033675. Enumeration needs 2"}<sup>{"T"}</sup>{" paths and is useful as a tiny oracle, whereas the moment recurrence needs O(T) operations."}</Prose>
 
 <Prose>{"To attribute the final uncertainty to its age, switch to h=1, σ=.5, e₀=1 and rates [.2,.15,.1,.05]. First inspect all final atoms, with equal mass 1/16."}</Prose>
 
@@ -166,7 +166,7 @@ export default {
 
 <Prose>{"For noise introduced at update j, its final variance contribution is ηⱼ²σ² times the product of qₖ² for k=j+1,…,T−1. The four contributions are approximately [.00528166,.00411202,.00225625,.000625]. They sum to the final variance at displayed precision. Earlier noise has more time to contract, but it may have entered with a larger amplitude. Unrolling gives"}</Prose>
 
-<div className="neural-equation"><MathBlock>{"\\mu_T=\\mu_0\\prod_{k=0}^{T-1}q_k,\\qquad v_T=v_0\\prod_{k=0}^{T-1}q_k^2+\\sigma^2\\sum_{j=0}^{T-1}\\eta_j^2\\prod_{k=j+1}^{T-1}q_k^2."}</MathBlock></div>
+<div className="neural-equation"><MathBlock>{"\\begin{aligned}\\mu_T&=\\mu_0\\prod_{k=0}^{T-1}q_k,\\\\ v_T&=v_0\\prod_{k=0}^{T-1}q_k^2\\\\ &\\quad+\\sigma^2\\sum_{j=0}^{T-1}\\eta_j^2\\prod_{k=j+1}^{T-1}q_k^2.\\end{aligned}"}</MathBlock></div>
 
 <Prose>{"The empty product for the final noise is 1. Computing each suffix from scratch would repeat work. Starting at the right, retain "}<code>{"future_square_product"}</code>{", multiply one new factor per step, and fill all contributions in O(T) time."}</Prose>
 
@@ -190,7 +190,7 @@ export default {
 
 <H3>{"Deeper: why a diminishing sequence can remove both terms"}</H3>
 
-<Prose>{"The finite budget and an infinite-horizon statement are different questions. For ηᵤ=c/(u+1)^r with c>0, the p-series test says Ση diverges if r≤1, while Ση² converges if r>½. Inspect finite partial sums beside that analytic classification."}</Prose>
+<Prose>{"The finite budget and an infinite-horizon statement are different questions. For ηᵤ=c/(u+1)"}<sup>{"r"}</sup>{" with c>0, the p-series test says Ση diverges if r≤1, while Ση² converges if r>½. Inspect finite partial sums beside that analytic classification."}</Prose>
 
 <LearningRateFigure id="L20" />
 
@@ -202,11 +202,11 @@ export default {
 
 <Prose>{"For any fixed starting index N in that stable tail,"}</Prose>
 
-<div className="neural-equation"><MathBlock>{"0\\le\\prod_{k=N}^{T-1}q_k^2\\le\\exp\\left(-2h\\sum_{k=N}^{T-1}\\eta_k\\right)\\longrightarrow0."}</MathBlock></div>
+<div className="neural-equation"><MathBlock>{"\\begin{aligned}0\\le\\prod_{k=N}^{T-1}q_k^2&\\le\\exp\\left(-2h\\sum_{k=N}^{T-1}\\eta_k\\right)\\\\ &\\longrightarrow0.\\end{aligned}"}</MathBlock></div>
 
-<Prose>{"This uses 1−x≤e^(−x) for x≥0 and the divergent rate sum. Expand the second-moment recurrence from N:"}</Prose>
+<Prose>{"This uses 1−x≤e"}<sup>{"−x"}</sup>{" for x≥0 and the divergent rate sum. Expand the second-moment recurrence from N:"}</Prose>
 
-<div className="neural-equation"><MathBlock>{"\\mathbb E[e_T^2]\\le \\mathbb E[e_N^2]\\prod_{k=N}^{T-1}q_k^2+S^2\\sum_{j=N}^{T-1}\\eta_j^2\\prod_{k=j+1}^{T-1}q_k^2."}</MathBlock></div>
+<div className="neural-equation"><MathBlock>{"\\begin{aligned}\\mathbb E[e_T^2]&\\le \\mathbb E[e_N^2]\\prod_{k=N}^{T-1}q_k^2\\\\ &\\quad+S^2\\sum_{j=N}^{T-1}\\eta_j^2\\prod_{k=j+1}^{T-1}q_k^2.\\end{aligned}"}</MathBlock></div>
 
 <Prose>{"Choose a fixed J>N. The initial term and the finitely many terms with j<J each tend to zero, since each contains a later product with divergent rate sum. For all j≥J, the products are at most 1, so the entire remaining tail is bounded by S²Σⱼ≥Jηⱼ². This bound can be made arbitrarily small by increasing J, independently of later T. First let T grow for that fixed J, then increase J. The second moment tends to zero. Thus both initial error and accumulated noise vanish in this stated scalar model. Finite training, correlated sampling, changing curvature and adaptive rates require their own contracts; no source theorem is being silently applied to arbitrary training."}</Prose>
 
@@ -226,13 +226,13 @@ export default {
 
 <CodeBlock kind="output" language="output" filename={"onecycle_runtime.py.stdout.txt"} title={"Output: onecycle_runtime.py"} downloadUrl={"/learn-code/learning-rate-schedules/onecycle_runtime.py.stdout.txt"}>{"0 used=0.020000 momentum=0.950000\n1 used=0.110000 momentum=0.900000\n2 used=0.200000 momentum=0.850000\n3 used=0.193975 momentum=0.853015\n4 used=0.176628 momentum=0.861698\n5 used=0.150050 momentum=0.875000\n6 used=0.117447 momentum=0.891318\n7 used=0.082753 momentum=0.908682\n8 used=0.050150 momentum=0.925000\n9 used=0.023572 momentum=0.938302\n10 used=0.006225 momentum=0.946985\n11 used=0.000200 momentum=0.950000\nprepared after budget 0.006225\n"}</CodeBlock>
 
-<Prose>{"This complete programme optimizes ½(θ−2)² from θ=3 with CPU float64 SGD. It records rate and momentum before each optimizer update. The final scheduler call prepares .006225, but the budget is finished. No thirteenth optimizer update is run. Logging only the post-scheduler rate would misidentify the multiplier that just trained the model."}</Prose>
+<Prose>{"This complete programme optimizes ½(θ−2)² from θ=3 with CPU float64 SGD. It records rate and momentum before each optimizer update. The final scheduler call prepares .006225, but the budget is finished. That value is larger than the final .0002 because the scheduler evaluates the decay phase, which runs from index 2 to 11, at index 12: progress (12−2)/9=10/9 lies past the end of the half cosine, where the curve has already turned back up. No thirteenth optimizer update is run. Logging only the post-scheduler rate would misidentify the multiplier that just trained the model."}</Prose>
 
 <Prose>{"A three-phase variant rises, returns to its initial rate, then takes a separate low-rate tail. Compare actual sampled phase laws under the same budget."}</Prose>
 
 <LearningRateFigure id="L23" />
 
-<Prose>{"The default is twelve updates and .25 rise fraction. Change the fraction to .30 and inspect the relationship between the continuous boundary and the integer samples. Both variants are available only with positive phase widths; the offered budgets 12,24,48 and fractions .25,.30,.50 satisfy that condition."}</Prose>
+<Prose>{"The lab opens on the three-phase variant with the same twelve updates and .25 rise fraction as the plot above; switch the variant to two phases to compare the tails. Then change the fraction to .30 and inspect the relationship between the continuous boundary and the integer samples. Both variants are available only with positive phase widths; the offered budgets 12,24,48 and fractions .25,.30,.50 satisfy that condition."}</Prose>
 
 <LearningRateFigure id="L24" />
 
@@ -266,7 +266,7 @@ export default {
 
 <LearningRateFigure id="L27" />
 
-<Prose>{"The rates [.1,.1] produce factors .98,.98 and final 2.8812. Rates [.2,0] produce .96,1 and final 2.88. In general θ_T=θ₀∏ᵤ(1−ληᵤ). Equal rate sums do not make these products identical. If every λη is small, replacing log(1−λη) by −λη yields the approximation θ₀exp(−λΣη); it discards higher-order terms. This identity assumes actual parameter participation and zero adaptive displacement; missing gradients or skipped updates can have different behavior."}</Prose>
+<Prose>{"The rates [.1,.1] produce factors .98,.98 and final 2.8812. Rates [.2,0] produce .96,1 and final 2.88. In general θ"}<sub>{"T"}</sub>{"=θ₀∏ᵤ(1−ληᵤ). Equal rate sums do not make these products identical. If every λη is small, replacing log(1−λη) by −λη yields the approximation θ₀exp(−λΣη); it discards higher-order terms. This identity assumes actual parameter participation and zero adaptive displacement; missing gradients or skipped updates can have different behavior."}</Prose>
 
 <H3>{"decay_momentum.py"}</H3>
 
@@ -338,7 +338,7 @@ export default {
 
 <Prose>{"With best 1 and δ=.1, .9 ties the cutoff and is not a significant improvement, while .89 is. With best .90 and δ=.02, .89 is lower but not sufficiently lower; the cutoff is .88. Strictness matters, including when δ=0. Decimal floating-point representation can affect boundary comparisons, so a software-boundary test must inspect the actual comparator."}</Prose>
 
-<Prose>{"Follow the four pieces of state through one observation."}</Prose>
+<Prose>{"Follow the four registers through two consecutive observations."}</Prose>
 
 <LearningRateFigure id="L36" />
 
@@ -348,7 +348,7 @@ export default {
 
 <LearningRateFigure id="L37" />
 
-<Prose>{"The initial sequence [1,.9,.9,.89,.88,.88,.9,.87,.87,.87,.87,.87] uses initial rate .2, factor .5, absolute threshold .02, patience 1, cooldown 1 and floor .025. The next programme prints every native state. In particular, .89 after best .90 is bad and triggers .1; the next .88 is inside cooldown. The output is visible while editing; an invalid metric draft retains the last valid sequence with a reason."}</Prose>
+<Prose>{"The initial sequence [1,.9,.9,.89,.88,.88,.9,.87,.87,.87,.87,.87] uses initial rate .2, factor .5, absolute threshold .02, patience 1, cooldown 1 and floor .025. The next programme prints every native state. In particular, .89 after best .90 is bad and triggers .1; the next .88 is inside cooldown. The output is visible while editing; an invalid metric draft retains the last valid sequence with a reason. Select a row of the ledger to trace that observation in both plots."}</Prose>
 
 <H3>{"plateau_runtime.py"}</H3>
 
@@ -364,7 +364,7 @@ export default {
 
 <LearningRateFigure id="L38" />
 
-<Prose>{"The candidate is max(old×factor,min_lr), and it is assigned only if old−candidate>eps. Use exactly representable binary values: old=.125, factor=.5, floor=.03125 and eps=.0625 give candidate .0625 and a tied difference .0625, so no assignment. With eps=.03125, that same candidate is assigned. At old=.03125 and the same floor, candidate equals old and the difference is zero. Native cooldown/count transitions still follow the event path even when epsilon prevents a numeric change."}</Prose>
+<Prose>{"The candidate is max(old×factor, "}<code>{"min_lr"}</code>{"), and it is assigned only if old−candidate>"}<code>{"eps"}</code>{". Use exactly representable binary values: old=.125, factor=.5, floor=.03125 and eps=.0625 give candidate .0625 and a tied difference .0625, so no assignment. With eps=.03125, that same candidate is assigned. At old=.03125 and the same floor, candidate equals old and the difference is zero. Native cooldown/count transitions still follow the event path even when epsilon prevents a numeric change."}</Prose>
 
 <Checkpoint prompt={<>{"With minimization, absolute threshold 0, patience 0 and no cooldown, observations are 1,1,.9,.9. When does the rate reduce?"}</>}><Prose>{"The first 1 establishes best; the second ties and triggers a reduction. The .9 improves; its repeated .9 triggers another reduction, subject to the floor and epsilon rule."}</Prose></Checkpoint>
 
@@ -432,8 +432,6 @@ export default {
 
 <Prose>{"A correct implementation still needs a well-defined experiment. Separate changing one factor from comparing independently tuned configurations."}</Prose>
 
-<LearningRateFigure id="L44" />
-
 <Prose>{"An isolation experiment can hold peak rate, data, initialization and sample stream fixed while changing shape. A configuration comparison gives each optimizer/schedule an explicit tuning budget. Forcing every optimizer to share a numeric peak may handicap one; separately tuning them no longer isolates only the update formula. Count trials×updates×streams, state the selection rule and retain an untouched final evaluation when making a selected-model assessment."}</Prose>
 
 <H3>{"controlled_schedule_experiment.py"}</H3>
@@ -444,7 +442,13 @@ export default {
 
 <CodeBlock kind="output" language="output" filename={"controlled_schedule_experiment.py.stdout.txt"} title={"Output: controlled_schedule_experiment.py"} downloadUrl={"/learn-code/learning-rate-schedules/controlled_schedule_experiment.py.stdout.txt"}>{"constant validation MSE [0.076153, 0.189687, 0.08856] mean 0.118133\nlinear validation MSE [0.075919, 0.066271, 0.076825] mean 0.073005\nwarmup-cosine validation MSE [0.073893, 0.065025, 0.078241] mean 0.072386\n"}</CodeBlock>
 
-<Prose>{"The synthetic calibration experiment creates noisy observations around .7+1.5x. Each configuration uses the same 120 sample-gradient updates, same data and three matched streams. Its scratch update is "}<code>{"weight -= rate * prediction_error * features"}</code>{", the gradient of half squared training error. The validation metric is full mean-squared error. Peak and schedules are fixed, not independently tuned; these results are not a universal ranking. The recorded means are .118133, .073005 and .072386 for constant, linear and warmup/cosine, with every per-stream result retained above. Its cost is O(Td) per stream after loading data, for d=2 coefficients."}</Prose>
+<Prose>{"The synthetic calibration experiment creates noisy observations around .7+1.5x. Each configuration uses the same 120 sample-gradient updates, same data and three matched streams. Its scratch update is "}<code>{"weight -= rate * prediction_error * features"}</code>{", the gradient of half squared training error. The validation metric is full mean-squared error. Peak and schedules are fixed, not independently tuned; these results are not a universal ranking. The recorded means are .118133, .073005 and .072386 for constant, linear and warmup/cosine. Its cost is O(Td) per stream after loading data, for d=2 coefficients."}</Prose>
+
+<Prose>{"Before trusting those means, plot the nine runs stream by stream."}</Prose>
+
+<LearningRateFigure id="L44" />
+
+<Prose>{"Constant's higher mean comes almost entirely from stream 7, at .189687; on streams 2 and 19 it is within about .012 of the other two policies. Linear and warmup/cosine differ by at most about .002 on any stream, and their order flips: warmup/cosine is lower on streams 2 and 7, linear on stream 19. With one shared peak and three streams, the experiment supports only this declared comparison, not a ranking of schedule shapes."}</Prose>
 
 <Prose>{"Now switch from generated calibration values to observed flower measurements. The task here is deliberately regression: predict petal length from two sepal measurements, not species classification."}</Prose>
 
@@ -486,11 +490,11 @@ export default {
 
 <section className="lr-practice"><H3>{"1. Construct a new finite schedule"}</H3>
 
-<Prose>{"Use T=6,W=2,M=.12,m=.02 with the nonduplicated-peak convention. Find all six used rates and explain why there are four decay updates but five points if you include the preceding peak."}</Prose><details><summary>Hint</summary><Prose>{"The first two rates are M/2 and M. The decay progress values are 1/4,2/4,3/4,4/4."}</Prose></details><details><summary>Worked solution</summary><Prose>{"The rates are approximately [.06,.12,.105355,.07,.034645,.02]. The peak at update 1 is the decay's progress-zero boundary, already consumed by warmup. Four later updates move across four intervals to the minimum. Repeating .12 would implement a different join."}</Prose></details></section>
+<Prose>{"A short fine-tuning job has a budget of nine optimizer updates. It warms up over four updates to peak .3, then cosine-decays to floor .03 with the nonduplicated-peak convention. List all nine used rates. Then a colleague's implementation uses progress (u−W)/(T−W) after warmup instead: which value does it consume twice, and what is its last used rate?"}</Prose><details><summary>Hint</summary><Prose>{"Warmup uses M(u+1)/W for u=0,…,3. After the peak, five decay updates take progress 1/5,…,5/5; cos 36°≈.809017 and cos 72°≈.309017. The colleague's progress starts at 0/5 at u=4."}</Prose></details><details><summary>Worked solution</summary><Prose>{"Warmup gives .075, .15, .225 and .3. The five decay updates retain the fractions .904508, .654508, .345492, .095492 and 0 of the gap .27, so the full sequence is approximately [.075,.15,.225,.3,.274217,.206717,.123283,.055783,.03]. The peak at u=3 is the decay's progress-zero boundary and is consumed once. The colleague's version consumes .3 at both u=3 and u=4, shifts every later value one update to the right, and ends at about .055783 instead of reaching the floor .03."}</Prose></details></section>
 
 <section className="lr-practice"><H3>{"2. Separate contraction, crossing and noise"}</H3>
 
-<Prose>{"Use h=4, initial error 2, two rates [.1,.3], and independent noise ε=±.5 with equal probability. Find the final mean, variance and expected squared error. Explain why a single update crossing the target is not evidence of divergence."}</Prose><details><summary>Hint</summary><Prose>{"The multipliers are .6 and −.2. Expand either four noise-sign paths or the two moment recurrences."}</Prose></details><details><summary>Worked solution</summary><Prose>{"After the first update, mean 1.2 and variance .0025. After the second, mean −.24 and variance .04×.0025+.09×.25=.0226. Expected squared error is .0576+.0226=.0802. The second multiplier is negative but has magnitude below 1; it reverses the mean's sign while contracting existing error. Fresh noise still contributes variability."}</Prose></details></section>
+<Prose>{"A sensor's offset error starts at 1 on a quadratic with curvature h=3. Two updates use rates .2 then .5, and each gradient carries independent noise ε=±.4 with equal probability. List the four final errors, then find the final mean, variance and expected squared error. Two of the final errors lie on opposite sides of zero: explain why this crossing is not evidence of divergence."}</Prose><details><summary>Hint</summary><Prose>{"Compute the two multipliers 1−ηh first. The first update gives two possible errors; each branches again on the second noise."}</Prose></details><details><summary>Worked solution</summary><Prose>{"The multipliers are .4 and −.5. The first update gives .4∓.08, that is .32 or .48, with mean .4 and variance .2²×.4²=.0064. The second update gives −.5e₁∓.2, so the four final errors are −.36, .04, −.44 and −.04, each with probability ¼. Their mean is −.5×.4=−.2 and their variance is .25×.0064+.5²×.4²=.0016+.04=.0416. Expected squared error is .04+.0416=.0816. The second multiplier has magnitude .5<1, so it halves existing error while reversing its sign; the spread across zero comes from the fresh noise term ±.2, not from expansion."}</Prose></details></section>
 
 <section className="lr-practice"><H3>{"3. Repair an accumulation clock"}</H3>
 
@@ -502,7 +506,7 @@ export default {
 
 <section className="lr-practice"><H3>{"5. Predict a schedule-dependent regularizer"}</H3>
 
-<Prose>{"A parameter starts at 3, participates in two zero-displacement decay updates and uses λ=.2. Compare rates [.1,.1] with [.2,0]. Both sums are .2. Are the exact final parameters equal?"}</Prose><details><summary>Hint</summary><Prose>{"Multiply the actual 1−ηλ factors. The exponential approximation uses only their sum and hides second-order terms."}</Prose></details><details><summary>Worked solution</summary><Prose>{"The first gives 3×.98²=2.8812; the second gives 3×.96×1=2.88. Equal rate sums do not make the exact products equal. exp(−.04) would give the same approximation for both, which is useful only with its small-factor qualification."}</Prose></details></section>
+<Prose>{"An embedding weight that receives no gradient in two updates starts at 4 and has decoupled decay λ=.25. Three schedules spend the same total rate .2 over those two updates: [.15,.05], [.05,.15] and [.2,0]. Find the exact final weight for each. Does the order of the rates matter here, does the split matter, and what does the exponential approximation predict?"}</Prose><details><summary>Hint</summary><Prose>{"Each update multiplies the weight by 1−λη. Multiplication of the two factors can be done in either order."}</Prose></details><details><summary>Worked solution</summary><Prose>{"[.15,.05] gives 4×.9625×.9875=3.801875, and [.05,.15] gives the same product 3.801875 because pure decay factors commute. [.2,0] gives 4×.95×1=3.8. The order does not matter when no gradient term enters between the factors; the split does, because 1−λη is not exponential in η. The approximation 4e"}<sup>{"−.05"}</sup>{"≈3.804918 depends only on the sum and so predicts the same value for all three. With a nonzero gradient between the two factors, order would also matter."}</Prose></details></section>
 
 <section className="lr-practice"><H3>{"6. Resume and diagnose a changed horizon"}</H3>
 
@@ -518,11 +522,11 @@ export default {
 
 <section className="lr-practice"><H3>{"8. Attribute uncertainty by age"}</H3>
 
-<Prose>{"Use h=1, σ=.5, initial error 1 and rates [.1,.4,.2]. Find each noise's contribution to final variance, their sum and final mean. Explain why the first contribution is smaller than the final one, then set σ=0. Classify the sufficient rate-sum pair for ηᵤ=.2/(u+1)^r at r=.5,.75,1,1.25."}</Prose><details><summary>Hint</summary><Prose>{"Multiply each ηⱼ²σ² by the squared multipliers of later updates only. The final noise has empty suffix product 1."}</Prose></details><details><summary>Worked solution</summary><Prose>{"Multipliers are [.9,.6,.8], so final mean is .432. Contributions are .1²×.25×.6²×.8²=.000576, .4²×.25×.8²=.0256, and .2²×.25=.01. Variance is .036176; expected squared error is .432²+.036176=.2228. The first noise enters weakly and is attenuated twice. More generally, compare both injection size and later contraction, not just time of arrival. At σ=0 all three contributions vanish and the deterministic mean stays .432. The paired sufficient conditions hold for .75 and 1. At .5, the square sum diverges; at 1.25, the rate sum converges. Those failed sufficient tests alone do not establish divergence of every corresponding recursion."}</Prose></details></section>
+<Prose>{"Use h=1, σ=.5, initial error 1 and rates [.1,.4,.2]. Find each noise's contribution to final variance, their sum and final mean. Explain why the first contribution is smaller than the final one, then set σ=0. Finally, classify the sufficient rate-sum pair for ηᵤ=.2/(u+1)"}<sup>{"r"}</sup>{" at r=.4, .6 and 2."}</Prose><details><summary>Hint</summary><Prose>{"Multiply each ηⱼ²σ² by the squared multipliers of later updates only. The final noise has empty suffix product 1."}</Prose></details><details><summary>Worked solution</summary><Prose>{"Multipliers are [.9,.6,.8], so final mean is .432. Contributions are .1²×.25×.6²×.8²=.000576, .4²×.25×.8²=.0256, and .2²×.25=.01. Variance is .036176; expected squared error is .432²+.036176=.2228. The first noise enters weakly and is attenuated twice. More generally, compare both injection size and later contraction, not just time of arrival. At σ=0 all three contributions vanish and the deterministic mean stays .432. For the rate pair, use the p-series test on both Ση and Ση². At r=.4 the rate sum diverges but so does the square sum, because 2r=.8≤1. At r=.6 the rate sum diverges and the square sum converges, because 2r=1.2>1, so the sufficient pair holds. At r=2 even the rate sum converges, so the total movement is bounded and the pair fails. Those failed sufficient tests alone do not establish divergence of every corresponding recursion."}</Prose></details></section>
 
 <section className="lr-practice"><H3>{"9. Diagnose a missed peak"}</H3>
 
-<Prose>{"Use twelve updates, "}<code>{"pct_start=.30"}</code>{", peak .2, divisors 10 and 100. Which integer samples straddle the theoretical peak, why is the two-phase sampled maximum below .2, and what determines whether a post-budget prepared value was used? Compare the roles of the final phase in two- and three-phase policies."}</Prose><details><summary>Hint</summary><Prose>{"Compute "}<code>{"pct_start*T−1"}</code>{"; distinguish a continuous phase boundary from the loop's integer updates. Use the complete interpolation rather than rounding the boundary."}</Prose></details><details><summary>Worked solution</summary><Prose>{"The boundary is 2.6, between indices 2 and 3. Update 2 is still on the rise; update 3 is on the descent. The recorded two-phase maximum is .198884, not .2, because neither update is at progress exactly at the peak. The twelve used indices end at 11 with .0002; any value prepared after the final scheduler call is unconsumed unless a new update actually runs. At the aligned .25 example, the retained unused values are .006225 for two phases and .00118 for three; those values should not be substituted for an unrecorded .30 post-budget value. Two phases go directly from peak to final minimum; three first return to .02 then take a separate low-rate tail with high momentum. Both require their actual phase denominators and discrete samples, not a hand-drawn triangle."}</Prose></details></section>
+<Prose>{"A twenty-update adapter fine-tune uses "}<code>{"OneCycleLR"}</code>{" with peak .2, "}<code>{"div_factor=10"}</code>{", "}<code>{"final_div_factor=100"}</code>{" and "}<code>{"pct_start=.33"}</code>{". Which two integer updates straddle the theoretical peak, which phase is each on, and what is the largest rate the optimizer actually consumes? After the twentieth update the scheduler is called once more: is that prepared value ever used? Compare what the final phase does in the two- and three-phase policies."}</Prose><details><summary>Hint</summary><Prose>{"Compute "}<code>{"pct_start*T−1"}</code>{" for the first phase end; the two-phase decay then runs to T−1=19. Evaluate the cosine interpolation at the two neighbouring integers rather than rounding the boundary."}</Prose></details><details><summary>Worked solution</summary><Prose>{"The rise ends at .33×20−1=5.6. Update 5 is still on the rise, at progress 5/5.6, and consumes about .194949. Update 6 is on the descent, at progress .4/13.4, and consumes about .199561. That is the largest consumed rate, still below .2, because no integer lands exactly on 5.6. The used indices end at 19 with .0002. The extra scheduler call prepares about .002933 for two phases (progress 14.4/13.4>1 turns the cosine back up) and about .000992 for three; neither is consumed unless a twenty-first update actually runs. Two phases go directly from the peak to the final minimum. Three phases first return to .02 at 2×.33×20−2=11.2, then take a separate low-rate tail with high momentum. Both need their actual phase denominators and discrete samples, not a hand-drawn triangle."}</Prose></details></section>
 
 <section className="lr-practice"><H3>{"10. Audit an observed-data probe"}</H3>
 

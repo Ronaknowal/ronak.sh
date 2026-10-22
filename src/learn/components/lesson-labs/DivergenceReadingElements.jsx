@@ -8,7 +8,12 @@ export function fmt(value, digits = 6) {
   if (value === null || !Number.isFinite(value)) return 'undefined';
   // Roundoff below 1e-12 is shown as an exact zero; learner text uses a true minus sign.
   if (Math.abs(value) < 1e-12) return '0';
-  if (Math.abs(value) < 10 ** -digits) return value.toExponential(2).replace('-', '−').replace('e−', '×10^−').replace('e+', '×10^');
+  if (Math.abs(value) < 10 ** -digits) {
+    // Scientific readouts use real superscript characters, never a caret.
+    const [mantissa, exponent] = value.toExponential(2).split('e');
+    const power = String(Number(exponent)).replace('-', '−').replace(/[−\d]/g, c => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['−0123456789'.indexOf(c)]);
+    return `${mantissa.replace('-', '−')}×10${power}`;
+  }
   return String(Number(value.toFixed(digits))).replace('-', '−');
 }
 
@@ -48,16 +53,26 @@ export function Svg({ label, children, width = 480, height = 270 }) {
   return <svg ref={ref} className="fd-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} style={{ fontSize: `calc(1rem / ${scale || 1})` }}>{children}</svg>;
 }
 
-export function Table({ caption, headers, rows }) {
+export function Table({ caption, headers, rows, collapsed = false }) {
   // Say that the table scrolls only when it actually overflows its column.
   const ref = useRef(null);
-  const [scrollable, setScrollable] = useState(false);
+  // A table too wide for its column reflows into labelled rows instead of scrolling sideways.
+  const natural = useRef(0);
+  const [stacked, setStacked] = useState(false);
   useEffect(() => {
-    const observer = new ResizeObserver(() => setScrollable(ref.current.scrollWidth > ref.current.clientWidth + 8));
+    const observer = new ResizeObserver(() => {
+      const box = ref.current;
+      if (!box) return;
+      if (!box.classList.contains('fd-table--stacked')) natural.current = box.scrollWidth;
+      setStacked(box.clientWidth > 0 && natural.current > box.clientWidth + 8);
+    });
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
-  return <><p className="fd-table-caption">{caption}</p><div ref={ref} className="fd-table" role="region" aria-label={caption} tabIndex={0}><table><thead><tr>{headers.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((row, i) => <tr key={i}>{row.map((value, j) => j === 0 ? <th key={j} scope="row">{show(value)}</th> : <td key={j}>{show(value)}</td>)}</tr>)}</tbody></table></div>{scrollable && <p className="fd-scroll-hint">Scroll this table horizontally to read the remaining columns.</p>}</>;
+  const body = <div ref={ref} className={stacked ? 'fd-table fd-table--stacked' : 'fd-table'} role="region" aria-label={caption} tabIndex={0}><table><thead><tr>{headers.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((row, i) => <tr key={i}>{row.map((value, j) => j === 0 ? <th key={j} scope="row" data-label={headers[0]}>{show(value)}</th> : <td key={j} data-label={headers[j]}>{show(value)}</td>)}</tr>)}</tbody></table></div>;
+  // A table that repeats values the drawing already shows stays one click away.
+  if (collapsed) return <details className="fd-table-details"><summary>Exact values: {caption}</summary>{body}</details>;
+  return <><p className="fd-table-caption">{caption}</p>{body}</>;
 }
 
 export function Bars({ rows, maximum, minimum = 0, label = 'Common scale', unit = '' }) {
@@ -79,14 +94,14 @@ export function LawColumns({ p, q, labels = ['A', 'B', 'C', 'D'], table = true }
   })}</Svg>{table && <Table caption="Probabilities in fixed outcome order" headers={['Outcome', 'P', 'Q']} rows={labels.map((name, i) => [show(name), fmt(p[i]), fmt(q[i])])} />}</>;
 }
 
-export function Plot({ label, xDomain, yDomain, xLabel, yLabel, series = [], children, equalUnits = false, ticks = true }) {
+export function Plot({ label, xDomain, yDomain, xLabel, yLabel, series = [], children, equalUnits = false, ticks = true, xTicks = [] }) {
   const innerWidth = 380;
   const innerHeight = equalUnits ? innerWidth * (yDomain[1] - yDomain[0]) / (xDomain[1] - xDomain[0]) : 190;
   const bottom = 35 + innerHeight;
   const xy = (x, y) => [50 + (x - xDomain[0]) / (xDomain[1] - xDomain[0]) * innerWidth, bottom - (y - yDomain[0]) / (yDomain[1] - yDomain[0]) * innerHeight];
   const path = points => points.filter(p => p.every(Number.isFinite)).map(([x, y], i) => `${i ? 'L' : 'M'}${xy(x, y).join(',')}`).join(' ');
   const clipId = useId().replaceAll(':', '');
-  return <><p className="fd-axis-labels"><span>Horizontal: {xLabel}, {fmt(xDomain[0])} to {fmt(xDomain[1])}.</span><span>Vertical: {yLabel}, {fmt(yDomain[0])} to {fmt(yDomain[1])}.</span></p><Svg label={label} height={bottom + 55}><defs><clipPath id={clipId}><rect x="50" y="35" width={innerWidth} height={innerHeight} /></clipPath></defs><path d={`M50 35V${bottom}H430`} fill="none" stroke="#999" />{yDomain[0] < 0 && yDomain[1] > 0 && <line x1="50" x2="430" y1={xy(0, 0)[1]} y2={xy(0, 0)[1]} stroke="#999" strokeDasharray="4 4" />}{series.map((line, i) => <path key={i} d={path(line.points)} fill="none" stroke={line.color ?? COLORS.difference} strokeWidth={line.width ?? 2.5} strokeDasharray={line.dashed ? '6 4' : undefined} clipPath={`url(#${clipId})`} />)}{typeof children === 'function' ? children({ xy, bottom, innerWidth, innerHeight }) : children}{ticks && <><text x="50" y={bottom + 38}>{fmt(xDomain[0], 3)}</text><text x="430" y={bottom + 38} textAnchor="end">{fmt(xDomain[1], 3)}</text></>}</Svg></>;
+  return <><p className="fd-axis-labels"><span>Horizontal: {xLabel}, {fmt(xDomain[0])} to {fmt(xDomain[1])}.</span><span>Vertical: {yLabel}, {fmt(yDomain[0])} to {fmt(yDomain[1])}.</span></p><Svg label={label} height={bottom + 55}><defs><clipPath id={clipId}><rect x="50" y="35" width={innerWidth} height={innerHeight} /></clipPath></defs><path d={`M50 35V${bottom}H430`} fill="none" stroke="#999" />{yDomain[0] < 0 && yDomain[1] > 0 && <line x1="50" x2="430" y1={xy(0, 0)[1]} y2={xy(0, 0)[1]} stroke="#999" strokeDasharray="4 4" />}{series.map((line, i) => <path key={i} d={path(line.points)} fill="none" stroke={line.color ?? COLORS.difference} strokeWidth={line.width ?? 2.5} strokeDasharray={line.dashed ? '6 4' : undefined} clipPath={`url(#${clipId})`} />)}{typeof children === 'function' ? children({ xy, bottom, innerWidth, innerHeight }) : children}{ticks && <><text x="50" y={bottom + 38}>{fmt(xDomain[0], 3)}</text><text x="430" y={bottom + 38} textAnchor="end">{fmt(xDomain[1], 3)}</text></>}{xTicks.map(v => <g key={v}><line x1={xy(v, 0)[0]} x2={xy(v, 0)[0]} y1={bottom} y2={bottom + 8} stroke="#999" /><text x={xy(v, 0)[0]} y={bottom + 38} textAnchor="middle">{fmt(v, 3)}</text></g>)}</Svg></>;
 }
 
 export function Ops({ steps, label = 'Operation' }) {

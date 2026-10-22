@@ -10,6 +10,29 @@ import { VRegion } from './VariationalReadingPrimitives.jsx';
 import Drawing from './VariationalReadingDrawings.jsx';
 import text from '../../data/variational-inference-reading-flow-text.js';
 
+// Model definitions such as θ~N(0,1) use single tildes; they are not strikethrough.
+// Index notation is written as x_{i} or q_{j}^{new} and rendered as real sub/superscripts.
+function remarkScripts() {
+  const split = value => {
+    const out = []; let offset = 0;
+    for (const match of value.matchAll(/([_^])\{([^{}]+)\}/g)) {
+      if (match.index > offset) out.push({ type: 'text', value: value.slice(offset, match.index) });
+      out.push({ type: 'viScript', data: { hName: match[1] === '_' ? 'sub' : 'sup' }, children: [{ type: 'text', value: match[2] }] });
+      offset = match.index + match[0].length;
+    }
+    if (offset < value.length) out.push({ type: 'text', value: value.slice(offset) });
+    return out;
+  };
+  const walk = node => {
+    if (!node.children) return;
+    node.children = node.children.flatMap(child => {
+      if (child.type === 'text' && /[_^]\{/.test(child.value)) return split(child.value);
+      walk(child); return [child];
+    });
+  };
+  return tree => walk(tree);
+}
+const remarkPlugins = [[remarkGfm, { singleTilde: false }], remarkScripts];
 function Programme({ file }) {
   const programme=text.programmes[file];
   if(!programme)throw new Error(`Missing complete VI programme ${file}`);
@@ -24,14 +47,14 @@ function Programme({ file }) {
 function Practice({ added }) {
   const rows=added ? text.practices.slice(8) : text.practices.slice(0,8);
   return rows.map(row=><div className="vi-practice" data-lesson-exercise="" key={row.id}>
-    <Prose><strong>Practice {row.id}.</strong> {row.prompt}</Prose>
+    <Markdown>{`**Practice ${row.id}.** ${row.prompt}`}</Markdown>
     <details><summary>Hint</summary><Markdown>{row.hint}</Markdown></details>
     <details><summary>Show explained solution</summary><Markdown>{row.solution}</Markdown></details>
   </div>);
 }
 function Files() {
   return <><ul>{Object.values(text.programmes).map(p=><li key={p.filename}><a href={`#vi-file-${p.filename.replace(/\.py$/,'')}`}>{p.filename}</a> — {p.title}</li>)}</ul>
-    <Prose>For the four NumPy/SciPy investigations, install <Code>python -m pip install numpy==2.3.5 scipy==1.18.1</Code>. Python3.12.14 produced their recorded numerical outputs. The PyMC programme supplies its separate pinned installation command.</Prose>
+    <Prose>For the four NumPy/SciPy investigations, install <Code>python -m pip install numpy==2.3.5 scipy==1.18.1</Code>. Python 3.12.14 produced their recorded numerical outputs. The PyMC programme supplies its separate pinned installation command.</Prose>
     <ul>{text.assets.map(a=><li key={a.filename}><a href={a.url} download>{a.filename}</a> — {a.role}</li>)}</ul>
   </>;
 }
@@ -58,11 +81,11 @@ function Paragraph({ children }) {
 }
 const components={p:Paragraph,h2:({children})=><H2>{Children.toArray(children).join('')}</H2>,h3:({children})=><H3>{children}</H3>,code:({className,children})=>className ? <code className={className}>{children}</code> : <Code>{children}</Code>,table:({children})=><VRegion label="Complete VI lesson table" kind="table" className="vi-table-region"><table className="vi-manuscript-table">{children}</table></VRegion>};
 function Markdown({children}) {
-  return <ReactMarkdown remarkPlugins={[remarkGfm]} components={{...components,pre:({children:codeChildren})=>{
+  return <ReactMarkdown remarkPlugins={remarkPlugins} components={{...components,pre:({children:codeChildren})=>{
     const code=Children.toArray(codeChildren)[0];
     return <CodeBlock language="python" filename="vi-exact-excerpt.py" title="Exact excerpt; use the complete programme to run">{code.props.children}</CodeBlock>;
   }}}>{children}</ReactMarkdown>;
 }
 export default function VariationalReadingLesson() {
-  return <div className="lesson-pilot lesson-flow variational-inference-lesson variational-reading-lesson"><LessonIntro prerequisites={text.prerequisites}>{text.summary}</LessonIntro><LessonOpeningNote kind="route"><p>For a first pass, follow sections1–5 from the finite objective to covariance, factor updates and the two-mode comparison; change their four labs and run <Code>finite_elbo.py</Code>, <Code>gaussian_decisions.py</Code>, <Code>gaussian_cavi.py</Code> and <Code>mixture_projection.py</Code>. Then use section11 and <Code>finite_vi_importance.py</Code> to check the quantity you will report. Return to sections6–10 for stochastic gradient estimators, structured minibatches, amortized inference, constrained coordinates and the complete paired-data posterior comparison.</p></LessonOpeningNote><Markdown>{text.manuscript}</Markdown></div>;
+  return <div className="lesson-pilot lesson-flow variational-inference-lesson variational-reading-lesson"><LessonIntro prerequisites={text.prerequisites}>{text.summary}</LessonIntro><LessonOpeningNote kind="route"><p>For a first pass, follow sections 1–5 from the finite objective to covariance, factor updates and the two-mode comparison; change their four labs and run <Code>finite_elbo.py</Code>, <Code>gaussian_decisions.py</Code>, <Code>gaussian_cavi.py</Code> and <Code>mixture_projection.py</Code>. Then use section 11 and <Code>finite_vi_importance.py</Code> to check the quantity you will report. Return to sections 6–10 for stochastic gradient estimators, structured minibatches, amortized inference, constrained coordinates and the complete paired-data posterior comparison.</p></LessonOpeningNote><Markdown>{text.manuscript}</Markdown></div>;
 }

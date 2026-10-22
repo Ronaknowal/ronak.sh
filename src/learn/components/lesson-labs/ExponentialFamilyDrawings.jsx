@@ -11,7 +11,7 @@ export function FiniteWorkflow({eta=0,controls=null}) {
       <ELabel x={left} y={87+i*125}>p={ef(s.probabilities[i],4)}</ELabel>
       <ELabel x={left} y={113+i*125} colour={ec[1]}>x·p={ef(x*s.probabilities[i],4)}</ELabel>
     </g>)}</EScene>;
-  }}</EResponsive><p>All probability bar lengths use the common 0…1 scale. Mean={ef(s.mean[0])}; variance={ef(s.covariance[0][0])}; A={ef(s.logPartition)}.</p>{controls}<ETable label="Full weights, normalization and moments" columns={['x','h','log weight','ordinary weight','probability','x × p','p × (x−mean)²']} rows={s.outcomes.map((x,i)=>[x,s.base[i],ef(s.logWeights[i]),ef(Math.exp(s.logWeights[i])),ef(s.probabilities[i]),ef(x*s.probabilities[i]),ef(s.probabilities[i]*(x-s.mean[0])**2)])}/></>;
+  }}</EResponsive>{controls}<p>All probability bar lengths use the common 0…1 scale. Mean={ef(s.mean[0])}; variance={ef(s.covariance[0][0])}; A={ef(s.logPartition)}.</p><ETable label="Full weights, normalization and moments" columns={['x','h','log weight','ordinary weight','probability','x × p','p × (x−mean)²']} rows={s.outcomes.map((x,i)=>[x,s.base[i],ef(s.logWeights[i]),ef(Math.exp(s.logWeights[i])),ef(s.probabilities[i]),ef(x*s.probabilities[i]),ef(s.probabilities[i]*(x-s.mean[0])**2)])}/></>;
 }
 export function FamilyDrawing({id}) {
   const eta=.7,s=finiteExponentialFamily(eta,0,[1,2,1]);let child;

@@ -42,10 +42,13 @@
 .graph-fundamentals-lesson .gf-value-matrix td,.graph-fundamentals-lesson .gf-value-matrix th { text-align:center; white-space:nowrap; padding:.48rem .65rem; border:1px solid #35332e; }
 .graph-fundamentals-lesson .gf-value-matrix td.is-selected { color:var(--gf-gold); background:#edc26712; box-shadow:inset 0 0 0 1px #edc26788; }
 .graph-fundamentals-lesson .gf-value-matrix td.is-block { background:#edc26708; border-color:#71613e; }
-.graph-fundamentals-lesson .gf-trajectory { stroke-width:2px; }
-.graph-fundamentals-lesson .gf-trace-0 { stroke:var(--gf-gold); fill:var(--gf-gold); }
-.graph-fundamentals-lesson .gf-trace-1,.graph-fundamentals-lesson .gf-trace-3 { stroke:var(--gf-neutral); fill:var(--gf-neutral); }
-.graph-fundamentals-lesson .gf-trace-2 { stroke:var(--gf-cyan); fill:var(--gf-cyan); }
+.graph-fundamentals-lesson .gf-trajectory { stroke-width:2px; fill:none; }
+.graph-fundamentals-lesson .gf-trace-0 { stroke:var(--gf-gold); }
+.graph-fundamentals-lesson .gf-trace-1,.graph-fundamentals-lesson .gf-trace-3 { stroke:var(--gf-neutral); }
+.graph-fundamentals-lesson .gf-trace-2 { stroke:var(--gf-cyan); }
+.graph-fundamentals-lesson circle.gf-trace-0 { fill:var(--gf-gold); }
+.graph-fundamentals-lesson circle.gf-trace-1,.graph-fundamentals-lesson circle.gf-trace-3 { fill:var(--gf-neutral); }
+.graph-fundamentals-lesson circle.gf-trace-2 { fill:var(--gf-cyan); }
 .graph-fundamentals-lesson .gf-cursor { stroke:var(--gf-gold); stroke-width:1.3px; stroke-dasharray:3 4; }
 .graph-fundamentals-lesson .gf-array-cell { fill:none; stroke:var(--gf-neutral); stroke-width:1px; }
 .graph-fundamentals-lesson .gf-degree-mark { fill:var(--gf-neutral); fill-opacity:.75; }
@@ -53,17 +56,27 @@
 .graph-fundamentals-lesson .flow-controls label:has(input[type=checkbox]) { display:flex; align-items:center; gap:.5rem; min-height:44px; }
 .graph-fundamentals-lesson .flow-controls input[type=checkbox] { width:18px; height:18px; accent-color:var(--gf-gold); }
 .graph-fundamentals-lesson .gf-practice { margin:1.5rem 0; }
+.graph-fundamentals-lesson .gf-records-scene { max-width:360px; }
+.graph-fundamentals-lesson .gf-network-scene { display:block; width:100%; max-width:560px; height:auto; margin:1rem auto; }
+.graph-fundamentals-lesson .gf-network-tie { stroke-width:1.1px; }
+.graph-fundamentals-lesson .gf-network-tie.is-faint { opacity:.5; }
+.graph-fundamentals-lesson .gf-network-tie.gf-selected-line { stroke-width:1.8px; }
+.graph-fundamentals-lesson .gf-network-node { fill:var(--gf-bg); stroke:var(--gf-neutral); stroke-width:1.4px; }
+.graph-fundamentals-lesson .gf-network-node.is-selected { fill:var(--gf-gold); stroke:var(--gf-gold); }
+.graph-fundamentals-lesson .gf-network-ring { fill:none; stroke-width:1.8px; }
+.graph-fundamentals-lesson .gf-leader { fill:none; stroke:#b7b1a4; stroke-width:1px; stroke-dasharray:1.5 3; }
+.graph-fundamentals-lesson .gf-cyan-label { fill:var(--gf-cyan); }
 @media(max-width:1050px) {
   .graph-fundamentals-lesson .gf-three,.graph-fundamentals-lesson .gf-square-row { grid-template-columns:1fr; }
   .graph-fundamentals-lesson .gf-square-row>div { width:220px; max-width:100%; }
 }
 @media(max-width:700px) {
   .graph-fundamentals-lesson .gf-two { grid-template-columns:1fr; gap:1.25rem; }
-  .graph-fundamentals-lesson .gf-wide-scene { min-width:540px; }
 }
 
 @container(max-width:38rem) {
   .gf-two,.gf-three,.gf-square-row { grid-template-columns:1fr !important; gap:1.25rem; }
   .gf-square-row>div { width:220px; max-width:100%; }
-  .gf-wide-scene { min-width:540px; }
+  .graph-fundamentals-lesson .gf-value-matrix td,.graph-fundamentals-lesson .gf-value-matrix th { padding:.3rem .2rem; }
+  .graph-fundamentals-lesson .gf-value-matrix thead th { white-space:normal; }
 }

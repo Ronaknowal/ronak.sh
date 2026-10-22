@@ -16,12 +16,14 @@ export const C = {
 };
 export { number };
 export const pointText = p => `(${p.map(number).join(', ')})`;
+// The description is the full text equivalent (accessible name); the visible caption is a terse state label.
 export function Figure({
   id,
   description,
+  caption,
   children
 }) {
-  return <figure className="duality-mechanism" data-mechanism={id} aria-label={description}>{children}<figcaption>{description}</figcaption></figure>;
+  return <figure className="duality-mechanism" data-mechanism={id} aria-label={description}>{children}{caption && <figcaption>{caption}</figcaption>}</figure>;
 }
 export function Facts({
   rows
@@ -43,7 +45,8 @@ export function Plot({
   yLabel = 'y',
   description,
   children,
-  ticks = true
+  ticks = true,
+  narrow = false
 }) {
   const ref = useRef(null), fontRef = useRef(null),
     [size, setSize] = useState({
@@ -114,11 +117,11 @@ export function Plot({
   });
   const polygon = (points, fill = `url(#${hatch})`, extra = {}) => <polygon points={points.map(p => [x(p[0]), y(p[1])].join(',')).join(' ')} fill={fill} {...extra} />;
   const circle = (centre, radius, color = C.objective, extra = {}) => <ellipse cx={x(centre[0])} cy={y(centre[1])} rx={radius * plotW / (domain[1] - domain[0])} ry={radius * plotH / (range[1] - range[0])} fill="none" stroke={color} strokeOpacity=".6" {...extra} />;
-  const xticks = [domain[0], ...(domain[0] < 0 && domain[1] > 0 && Math.min(x(0) - x(domain[0]), x(domain[1]) - x(0)) > 2 * f ? [0] : []), domain[1]],
+  const xticks = [domain[0], ...(domain[0] < 0 && domain[1] > 0 && Math.min(x(0) - x(domain[0]), x(domain[1]) - x(0)) > 2.5 * f ? [0] : []), domain[1]],
     yticks = [range[0], ...(range[0] < 0 && range[1] > 0 && Math.min(y(range[0]) - y(0), y(0) - y(range[1])) > 1.4 * f ? [0] : []), range[1]];
-  return <div ref={ref} className="duality-plot"><span ref={fontRef} aria-hidden="true" style={{ position: 'absolute', width: '1rem', height: 0, visibility: 'hidden', pointerEvents: 'none' }} /><svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={description || `${yLabel || 'quantity'} against ${xLabel}`} style={{
+  return <div ref={ref} className={narrow ? 'duality-plot duality-plot--narrow' : 'duality-plot'}><span ref={fontRef} aria-hidden="true" style={{ position: 'absolute', width: '1rem', height: 0, visibility: 'hidden', pointerEvents: 'none' }} /><svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={description || `${yLabel || 'quantity'} against ${xLabel}`} style={{
       fontSize: Math.max(14, f * .875)
-    }}><defs><clipPath id={clip}><rect x={left-.45*f} y={top-.45*f} width={plotW+.9*f} height={plotH+.9*f} /></clipPath><marker id={arrow} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="context-stroke" /></marker><pattern id={hatch} width="9" height="9" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 9L9 0M8 10L10 8" stroke="#888" strokeOpacity=".32" /></pattern></defs><g className="duality-axes"><path d={yLabel === "" ? `M${left} ${top+plotH}H${left+plotW}` : `M${left} ${top}V${top + plotH}H${left + plotW}`} fill="none" stroke="#777" />{domain[0] < 0 && domain[1] > 0 && line([0, range[0]], [0, range[1]], '#444')}{range[0] < 0 && range[1] > 0 && line([domain[0], 0], [domain[1], 0], '#444')}{ticks && xticks.map((n, i) => <text key={'x' + i} x={x(n)} y={top + plotH + 1.2 * f} textAnchor="middle">{tick(n)}</text>)}{ticks && yLabel !== "" && yticks.map((n, i) => <text key={'y' + i} x={left - .5 * f} y={y(n) + .3 * f} textAnchor="end">{tick(n)}</text>)}<text x={left + plotW / 2} y={h - .15 * f} textAnchor="middle">{xLabel}</text><text x={left} y={.9 * f}>{yLabel}</text></g><g clipPath={`url(#${clip})`}>{children({
+    }}><defs><clipPath id={clip}><rect x={left-.45*f} y={top-.45*f} width={plotW+.9*f} height={plotH+.9*f} /></clipPath><marker id={arrow} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="context-stroke" /></marker><pattern id={hatch} width="9" height="9" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 9L9 0M8 10L10 8" stroke="#888" strokeOpacity=".32" /></pattern></defs><g className="duality-axes"><path d={yLabel === "" ? `M${left} ${top+plotH}H${left+plotW}` : `M${left} ${top}V${top + plotH}H${left + plotW}`} fill="none" stroke="#777" />{domain[0] < 0 && domain[1] > 0 && line([0, range[0]], [0, range[1]], '#444')}{range[0] < 0 && range[1] > 0 && line([domain[0], 0], [domain[1], 0], '#444')}{ticks && xticks.map((n, i) => <text key={'x' + i} x={x(n) + (i === 0 ? .15 * f : i === xticks.length - 1 ? -.15 * f : 0)} y={top + plotH + 1.25 * f} textAnchor={i === 0 ? 'start' : i === xticks.length - 1 ? 'end' : 'middle'}>{tick(n)}</text>)}{ticks && yLabel !== "" && yticks.map((n, i) => <text key={'y' + i} x={left - .5 * f} y={y(n) + .3 * f} textAnchor="end">{tick(n)}</text>)}<text x={left + plotW / 2} y={h - .4 * f} textAnchor="middle">{xLabel}</text><text x={left} y={.9 * f}>{yLabel}</text></g><g clipPath={`url(#${clip})`}>{children({
           x,
           y,
           line,
@@ -145,6 +148,7 @@ export function HalfPlane({
   arrows = false,
   extra,
   domain,
+  narrow = false,
   description = 'Coordinate plane with a feasible half-plane and its boundary.'
 }) {
   const points = [target, candidate, foot, centre, comparison].filter(Boolean),
@@ -153,7 +157,7 @@ export function HalfPlane({
   const radius=foot?Math.hypot(foot[0]-target[0],foot[1]-target[1]):0;
   const contourRadii=radius>0?[radius*.5,radius,radius*1.6]:[.6,1.4,2.2];
   const boundary = a => (budget - normal[0] * a) / normal[1];
-  return <Plot domain={[lo, hi]} equal description={description}>{p => <>{p.polygon([[lo, lo], [hi, lo], [hi, boundary(hi)], [lo, boundary(lo)]])}{p.line([lo, boundary(lo)], [hi, boundary(hi)], C.neutral)}{contours && contourRadii.map(r => <g key={r}>{p.circle(target, r)}</g>)}{foot && p.line(target, foot, C.objective, {
+  return <Plot domain={[lo, hi]} equal narrow={narrow} description={description}>{p => <>{p.polygon([[lo, lo], [hi, lo], [hi, boundary(hi)], [lo, boundary(lo)]])}{p.line([lo, boundary(lo)], [hi, boundary(hi)], C.neutral)}{contours && contourRadii.map(r => <g key={r}>{p.circle(target, r)}</g>)}{foot && p.line(target, foot, C.objective, {
         strokeDasharray: '5 4'
       })}{target && p.mark(target, 'objective', 't')}{candidate && p.mark(candidate, 'candidate', 'z')}{foot && p.mark(foot, 'optimum', pointText(foot) === pointText(target) ? '' : 'z*')}{centre && p.mark(centre, 'price', centreLabel)}{comparison && p.mark(comparison,'changed','new')}{arrows && foot && <>{p.vector(foot, [foot[0] + normal[0], foot[1] + normal[1]], C.price, true)}{p.vector(foot, [foot[0] - normal[1], foot[1] + normal[0]], C.neutral)}</>}{extra?.(p)}</>}</Plot>;
 }

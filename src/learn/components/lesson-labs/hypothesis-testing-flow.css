@@ -1,20 +1,22 @@
 .hypothesis-lesson { container-type:inline-size; }
 .hypothesis-lesson .hf-figure,.hypothesis-lesson .hf-lab { margin:2.4rem 0; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
-.hf-figure h3,.hf-lab h3 { margin:0 0 1rem; font-size:1.1rem; line-height:1.5; font-weight:600; }
 .hf-caption { margin:.9rem 0 0; color:var(--muted,#bcb5aa); font-size:.93rem; line-height:1.65; }
-.hf-svg-scroll { overflow-x:auto; overflow-y:hidden; padding:.25rem 0 .4rem; max-width:100%; }
-.hf-svg-scroll svg { display:block; width:100%; max-width:640px; min-width:var(--hf-drawing-width,440px); height:auto; color:#ded5bf; }
-.hf-svg-scroll svg text { fill:#ded5bf; font:15px var(--font-mono,monospace); }
+.hf-svg { padding:.25rem 0 .4rem; max-width:100%; }
+.hf-svg svg { display:block; width:100%; height:auto; color:#ded5bf; }
+.hf-svg svg text { font:15px var(--font-mono,monospace); }
+.hf-svg svg text:not([fill]) { fill:#ded5bf; }
+/* Narrow reading columns (phones, and 768 px with 200% text): larger labels in the same geometry. */
+@container (max-width:34rem) { .hf-svg svg text { font-size:18px; } }
 .hf-axis path { stroke:#918b80; fill:none; }
 .hf-pair { display:grid; grid-template-columns:1fr; gap:1.5rem; align-items:start; }
-.hf-table { margin:1.1rem 0; }
-.hf-table-title { margin:0 0 .5rem; font-weight:600; line-height:1.5; overflow-wrap:anywhere; }
-.hf-table-scroll { overflow:auto; max-width:100%; }
-.hf-table table { border-collapse:collapse; min-width:max-content; width:100%; font-size:.87rem; line-height:1.5; }
-.hf-table th,.hf-table td { padding:.65rem .8rem; border-bottom:1px solid #49453f; text-align:left; white-space:nowrap; }
-.hf-table thead th { position:sticky; top:0; background:#171716; z-index:1; }
-.hf-table tbody th { font-weight:400; }
-.hf-svg-scroll:focus-visible,.hf-table-scroll:focus-visible { outline:2px solid #edc267; outline-offset:4px; }
+.hf-values { margin:1rem 0; }
+.hf-values summary { cursor:pointer; min-height:2.75rem; padding-block:.55rem; color:#bcb5aa; font-size:.93rem; line-height:1.5; }
+.hf-table-scroll { overflow:auto; max-width:100%; margin-top:.4rem; }
+.hf-values table { border-collapse:collapse; min-width:max-content; width:100%; font-size:.87rem; line-height:1.5; }
+.hf-values th,.hf-values td { padding:.55rem .8rem; border-bottom:1px solid #49453f; text-align:left; white-space:nowrap; }
+.hf-values thead th { background:#171716; }
+.hf-values tbody th { font-weight:400; }
+.hf-table-scroll:focus-visible,.hf-values summary:focus-visible { outline:2px solid #edc267; outline-offset:4px; }
 .hf-sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
 .hf-controls { display:flex; flex-wrap:wrap; gap:1rem 1.5rem; margin:1rem 0; align-items:end; }
 .hf-controls label { display:flex; flex-direction:column; gap:.5rem; min-width:11rem; flex:1; line-height:1.45; font-size:.9rem; }
@@ -25,8 +27,6 @@
 .hf-readout div { min-width:0; }
 .hf-readout dt { color:#bcb5aa; font-size:.86rem; }
 .hf-readout dd { margin:.2rem 0 0; font-size:1rem; overflow-wrap:anywhere; }
-.hf-advanced { margin:1rem 0; padding:0; border:0; min-width:0; }
-.hf-advanced legend { padding:0; font-size:.94rem; font-weight:600; }
 @container (min-width:58rem) { .hf-pair { grid-template-columns:1fr 1fr; } }
 @container (max-width:38rem) { .hf-pair { grid-template-columns:1fr; } .hf-readout { grid-template-columns:1fr; } }
 @media (max-width:500px) { .hf-controls label { min-width:100%; } }

@@ -6,18 +6,18 @@ import { OdeFigure, OdeScene, OdePlot, OdeLabel, OdeArrow, OdeTable,
   odeSamples, odeFormat as f, odeColours as colour } from './OrdinaryDifferentialEquationsReadingPrimitives.jsx';
 
 export function ScaledErrorComponents() {
-  return <OdeFigure id="E58" caption="Divide estimated component errors by their own scales before aggregation. Here scale=.001+.009×1=.01 for each component. Scaled errors (1.2,0) have RMS √((1.2²+0²)/2)=.848528, which passes the aggregate threshold although the first component exceeds 1.">
-    <OdeScene label="Actual error-to-scale division and squared-error aggregation" width={760} height={360}>
+  return <OdeFigure id="E58" caption="Divide estimated component errors by their own scales before aggregation. Here scale=0.001+0.009×1=0.01 for each component. The amber bar is component 1 and the violet component 2 (zero length); the rose dashed line is the scaled threshold 1. Scaled errors (1.2, 0) have RMS √((1.2²+0²)/2)=0.848528, which passes the aggregate threshold although the first component exceeds 1.">
+    <OdeScene label="Actual error-to-scale division and squared-error aggregation" width={440} height={320}>
       {[1.2, 0].map((value, index) => <g key={index}>
-        <OdeLabel x={30} y={70 + index * 100}>component {index + 1}</OdeLabel>
-        <line x1={185} y1={82 + index * 100} x2={515} y2={82 + index * 100} stroke="#777" />
-        <rect x={185} y={58 + index * 100} width={value * 200} height={24} fill={index ? colour.second : colour.state} fillOpacity={.4} />
-        <line x1={385} y1={48 + index * 100} x2={385} y2={95 + index * 100} stroke={colour.comparison} strokeDasharray="4 3" />
-        <OdeLabel x={535} y={77 + index * 100}>{value}²={value ** 2}</OdeLabel>
+        <OdeLabel x={10} y={62 + index * 90} colour={index ? colour.second : colour.state}>component {index + 1}</OdeLabel>
+        <line x1={130} y1={86 + index * 90} x2={400} y2={86 + index * 90} stroke="#777" />
+        <rect x={130} y={68 + index * 90} width={value * 150} height={18} fill={index ? colour.second : colour.state} fillOpacity={.4} />
+        <line x1={280} y1={44 + index * 90} x2={280} y2={98 + index * 90} stroke={colour.comparison} strokeDasharray="4 3" />
+        <OdeLabel x={320} y={62 + index * 90}>{value}²={f(value ** 2)}</OdeLabel>
       </g>)}
-      <OdeLabel x={385} y={225} anchor="middle" colour={colour.comparison}>scaled component threshold 1</OdeLabel>
-      <OdeLabel x={50} y={285}>Mean square=(1.44+0)/2=.72</OdeLabel>
-      <OdeLabel x={50} y={325} colour={colour.input}>RMS=√.72={f(Math.sqrt(.72))} &lt; 1</OdeLabel>
+      <OdeLabel x={280} y={222} anchor="middle" colour={colour.comparison}>scaled component threshold 1</OdeLabel>
+      <OdeLabel x={10} y={268}>mean square=(1.44+0)/2=0.72</OdeLabel>
+      <OdeLabel x={10} y={302} colour={colour.input}>RMS=√0.72={f(Math.sqrt(.72))} &lt; 1</OdeLabel>
     </OdeScene>
     <OdeTable label="Actual normalization before the norm" columns={['Component', 'Estimated error', 'Scale', 'Normalized error']}
       rows={[[1, .012, .01, 1.2], [2, 0, .01, 0]]} />
@@ -34,18 +34,18 @@ export function AdaptiveTrialLab() {
         series={[{ points: odeSamples(0, .5, t => Math.exp(-2 * t)), colour: '#bbb' },
           { points: [[0, 1], [width, result.predictor]], colour: colour.input, dashed: true, dots: true },
           { points: [[0, 1], [width, result.corrector]], colour: colour.second, dashed: true, dots: true }]}>
-        {({ x, y }) => <>
+        {({ x, y, right }) => <>
           <line x1={x(width)} y1={y(result.predictor)} x2={x(width)} y2={y(result.corrector)} stroke={colour.comparison} strokeWidth={4} />
           <circle cx={x(result.retainedTime)} cy={y(result.retainedState)} r={7} fill={colour.state} stroke="#eee" />
-          <OdeLabel x={605} y={24} anchor="end" colour={colour.state}>{result.accepted ? 'ACCEPT: retain corrector' : 'REJECT: retain (0,1)'}</OdeLabel>
+          <OdeLabel x={right} y={24} anchor="end" colour={colour.state}>{result.accepted ? 'ACCEPT: retain corrector' : 'REJECT: retain (0,1)'}</OdeLabel>
         </>}
       </OdePlot>
-      <p className="ode-diagram-key">Cyan is Euler; violet is Heun; the pink vertical segment is their estimated difference. The amber point is the accepted time and state after this decision. Grey is the exact reference.</p>
+      <p className="ode-diagram-key">Cyan is Euler; violet is Heun; the rose vertical segment is their estimated difference. The amber point is the accepted time and state after this decision. Grey is the exact reference.</p>
       <OdeTable label="The two-stage trial and its scaled acceptance decision"
         columns={['Operation', 'Actual value']}
         rows={[
           ['first slope', result.first], ['Euler predictor', f(result.predictor)], ['endpoint slope at predictor', f(result.second)],
-          ['Heun corrector', f(result.corrector)], ['estimated difference', f(result.error)], ['scale=.001+rtol×max(1,|corrector|)', f(result.scale)],
+          ['Heun corrector', f(result.corrector)], ['estimated difference', f(result.error)], ['scale=0.001+rtol×max(1, |corrector|)', f(result.scale)],
           ['error / scale', f(result.ratio)], ['ratio ≤ 1?', result.accepted ? 'yes: accept' : 'no: reject'],
           ['retained time and state', `(${f(result.retainedTime)}, ${f(result.retainedState)})`],
           ['recommended next width (bounded factor)', f(result.nextWidth)],
@@ -56,28 +56,28 @@ export function AdaptiveTrialLab() {
       <FlowSlider name="Relative tolerance" value={rtol} min={.001} max={.1} step={.001} onChange={setRtol} />
       <button type="button" onClick={() => { setWidth(.4); setRtol(.01); }}>Reset</button>
     </FlowControls>
-    <FlowReadout>Each trial starts again at (0,1). The proposed width uses factor min(5,max(.2,.9/√ratio)), capped at 1 on rejection. This educational Euler/Heun pair differs from SciPy RK45 and supplies no global-error certificate.</FlowReadout>
+    <FlowReadout>Each trial starts again at (0,1). The proposed width uses factor min(5, max(0.2, 0.9/√ratio)), capped at 1 on rejection. This educational Euler/Heun pair differs from SciPy RK45 and supplies no global-error certificate.</FlowReadout>
   </FlowLab>;
 }
 
 export function AcceptedMeshAndQueries() {
   const record = odeSolverRecord.cooling, selected = record.query_times[13];
   const right = record.accepted_mesh.findIndex(time => time >= selected), left = right - 1;
-  const X = time => 70 + 530 * time / 2;
-  return <OdeFigure id="E60" caption="These are saved actual SciPy RK45 outputs for y₀=12, rate .3, T=2, rtol=10⁻⁸, atol=10⁻¹⁰, t_eval=None and dense_output=True. Nine accepted mesh nodes and 25 dense-output queries have different roles. Querying the interpolation does not create new accepted steps.">
-    <OdeScene label="Actual accepted mesh and separately requested uniform dense-query locations" height={360}>
-      <OdeLabel x={70} y={35} colour={colour.state}>accepted integration mesh</OdeLabel>
-      <line x1={70} y1={100} x2={600} y2={100} stroke="#888" />
+  const X = time => 30 + 190 * time;
+  return <OdeFigure id="E60" caption="These are saved actual SciPy RK45 outputs for y₀=12, rate 0.3, T=2, rtol=10⁻⁸, atol=10⁻¹⁰, t_eval=None and dense_output=True. Nine accepted mesh nodes and 25 dense-output queries have different roles. Amber nodes are the accepted mesh, cyan dots the queries; the violet dashed lines show which accepted interval contains the labelled query. Querying the interpolation does not create new accepted steps.">
+    <OdeScene label="Actual accepted mesh and separately requested uniform dense-query locations" width={440} height={330}>
+      <OdeLabel x={30} y={30} colour={colour.state}>accepted integration mesh</OdeLabel>
+      <line x1={30} y1={100} x2={410} y2={100} stroke="#888" />
       {record.accepted_mesh.map((time, index) => <g key={index}>
         <circle cx={X(time)} cy={100} r={5} fill={colour.state} />
-        <OdeLabel x={X(time)} y={index % 2 ? 70 : 135} anchor="middle">{index}</OdeLabel>
+        <OdeLabel x={X(time)} y={index % 2 ? 72 : 132} anchor="middle">{index}</OdeLabel>
       </g>)}
-      <OdeLabel x={70} y={190} colour={colour.input}>25 uniform interpolation queries</OdeLabel>
-      <line x1={70} y1={235} x2={600} y2={235} stroke="#888" />
-      {record.query_times.map((time, index) => <circle key={index} cx={X(time)} cy={235} r={3} fill={colour.input} />)}
-      {[left, right].map(index => <line key={index} x1={X(record.accepted_mesh[index])} y1={100} x2={X(selected)} y2={235} stroke={colour.second} strokeDasharray="4 3" />)}
-      <OdeLabel x={X(selected)} y={275} anchor="middle">query {f(selected, 4)} lies in this accepted interval</OdeLabel>
-      <OdeLabel x={70} y={330}>time 0</OdeLabel><OdeLabel x={600} y={330} anchor="end">time 2</OdeLabel>
+      <OdeLabel x={30} y={264} colour={colour.input}>25 uniform interpolation queries</OdeLabel>
+      <line x1={30} y1={230} x2={410} y2={230} stroke="#888" />
+      {record.query_times.map((time, index) => <circle key={index} cx={X(time)} cy={230} r={3} fill={colour.input} />)}
+      {[left, right].map(index => <line key={index} x1={X(record.accepted_mesh[index])} y1={100} x2={X(selected)} y2={230} stroke={colour.second} strokeDasharray="4 3" />)}
+      <OdeLabel x={X(selected)} y={290} anchor="middle" colour={colour.second}>query {f(selected, 4)}</OdeLabel>
+      <OdeLabel x={30} y={320}>time 0</OdeLabel><OdeLabel x={410} y={320} anchor="end">time 2</OdeLabel>
     </OdeScene>
     <OdeTable label="Every actual accepted mesh node, not reconstructed from the queries" columns={['Mesh index', 'Time', 'Accepted state']}
       rows={record.accepted_mesh.map((time, index) => [index, f(time, 9), f(record.accepted_states[index], 9)])} />
@@ -98,7 +98,7 @@ export function StiffDifferenceLab() {
         xDomain={[0, 1]} yDomain={[.4, 1.1]} xLabel="physical time" yLabel="slow part cos(t)"
         series={[{ points: odeSamples(0, 1, Math.cos), colour: '#bbb' }]} />
       <OdePlot label="The actual fast difference preserves sign and magnitude through an explicitly transformed vertical coordinate"
-        xDomain={[0, 1]} yDomain={[-extent, extent]} xLabel="physical time" yLabel="asinh(z): nonlinear signed scale"
+        xDomain={[0, 1]} yDomain={[-extent, extent]} xLabel="physical time" yLabel="asinh(z): nonlinear signed scale" margin={{ left: 84 }}
         references={[{ value: 0 }]} series={[
           { points: result.rows.map(row => [row.time, Math.asinh(row.explicit)]), colour: colour.state, dots: true },
           { points: result.rows.map(row => [row.time, Math.asinh(row.implicit)]), colour: colour.second, dots: true },
@@ -145,7 +145,7 @@ export function MissedEventBrackets() {
 
 export function SolverStatusLocations() {
   const eventTime = Math.log(4) / .2, failure = odeSolverRecord.blowup;
-  return <OdeFigure id="E63" caption="A terminal cooling event at 10 stops successfully before the requested 20-minute horizon. The separate recorded x′=x² attempt fails near its finite lifetime at 1. Its final floating-point time slightly beyond 1 is a solver failure observation, not a classical continuation of the initial solution.">
+  return <OdeFigure id="E63" caption="The amber cooling history stops at a terminal event at 10 K (dashed lines mark the threshold, the event time and the requested horizon), successfully before the requested 20-minute horizon. The separate recorded x′=x² attempt fails near its finite lifetime at 1. Its final floating-point time slightly beyond 1 is a solver failure observation, not a classical continuation of the initial solution.">
     <OdePlot label="A successful terminal event and an uncomputed requested continuation"
       xDomain={[0, 20]} yDomain={[0, 44]} xLabel="time (min)" yLabel="cooling excess (K)"
       references={[{ value: 10 }, { axis: 'x', value: eventTime }, { axis: 'x', value: 20 }]}
@@ -160,7 +160,7 @@ export function SolverStatusLocations() {
       columns={['Recorded case', 'Status', 'Success', 'Attained time', 'Interpretation']}
       rows={[
         ['cooling dense-output solve', odeSolverRecord.cooling.status, String(odeSolverRecord.cooling.success), 2, 'requested horizon reached'],
-        ['terminal threshold cooling', 1, 'true', f(eventTime, 9), 'event reached; horizon20 not computed'],
+        ['terminal threshold cooling', 1, 'true', f(eventTime, 9), 'event reached; horizon 20 not computed'],
         ['x′=x², requested T=2', failure.status, String(failure.success), f(failure.attained_time, 12), failure.message],
       ]} />
     <p>The failed attempt’s last finite numerical state was {f(failure.last_state)}, with {failure.nfev} derivative evaluations. These diagnostic outputs cannot repair the equation’s missing finite continuation.</p>

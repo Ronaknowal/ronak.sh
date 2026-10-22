@@ -6,7 +6,7 @@ export const odeProgrammeExplanations = {
     ],
     "after": [
       "The observed tangent estimate is 32.000000 K and the exact state is 32.749230 K. Their difference comes from the decreasing loss rate. log(2)/rate_per_minute gives the half-time 3.465736 minutes; its dimension is time. The heater case returns 21.036383 K at five minutes, above its 10 K equilibrium.",
-      "Change initial to 24 and conductance to 3 with the same capacity. The initial rate becomes −7.2 K/min and the rate constant 0.3/min. Explain which output changes and which time ratio stays independent of the initial value before comparing the changed-system file."
+      "Change initial to 30 and conductance to 2.5 with the same capacity. The rate constant becomes 0.25/min and the initial rate −7.5 K/min. Explain which output changes and which time ratio stays independent of the initial value before running the changed file."
     ]
   },
   "solution_domains.py": {
@@ -26,7 +26,7 @@ export const odeProgrammeExplanations = {
     ],
     "after": [
       "At t=1 the program reports 1.187500, exactly 19/16 from the worked calculation. The sampled residuals round to zero at the displayed precision. The full interval and derivation supply the solution claim; these samples make its implementation correspondence concrete.",
-      "For y′+y=2t,y(0)=3, a particular solution is 2t−2 and the homogeneous correction is 5e⁻ᵗ. The changed practice derives that result and checks what forcing a sum or difference carries."
+      "To reuse the method on a changed forcing, guess a particular solution of the same form as the forcing, add the homogeneous correction and fit it to the initial value; the residual check in this file then confirms the candidate."
     ]
   },
   "spring_motion_scipy.py": {
@@ -36,7 +36,7 @@ export const odeProgrammeExplanations = {
     ],
     "after": [
       "The returned columns are q, v, E and E′, so a negative velocity is motion direction rather than negative energy. Zero damping makes E′ zero. At critical damping, q agrees with (1+2t)e⁻²ᵗ at t=1. Greater damping changes both exponential rates, not merely the amplitude of the underdamped sinusoid.",
-      "Change the initial velocity to −1 and keep m=1,c=2,k=4: the sine coefficient vanishes and q=e⁻ᵗcos(√3t). The changed-system file evaluates that branch, while the independent energy identity still supplies E′=−2v² for these parameters."
+      "Change the initial velocity to −1 and keep m=1, c=2, k=4: the sine coefficient vanishes and q=e⁻ᵗcos(√3t). The independent energy identity still supplies E′=−2v² for these parameters."
     ]
   },
   "matrix_flows_scipy.py": {
@@ -46,7 +46,7 @@ export const odeProgrammeExplanations = {
     ],
     "after": [
       "The shear state at t=1 is [1.103638,0.367879], matching the displayed second column. For transfer, the two amounts change while every printed total remains 9. Reading rows as coordinate-column solutions would swap the intended interpretation.",
-      "Set the transfer rates to a=2,b=1 and start from (0,12). Conservation fixes equilibrium (4,8), and the decaying imbalance has rate 3. The independent task derives x₁=4(1−e⁻³ᵗ), letting you check the matrix output through a scalar route."
+      "To try a changed system, alter both transfer rates and the starting amounts. Conservation fixes the new equilibrium from the total, and the imbalance decays at the sum of the two rates, so a scalar route can check the matrix output."
     ]
   },
   "timed_heating.py": {
@@ -121,12 +121,12 @@ export const odeProgrammeExplanations = {
   },
   "changed_systems.py": {
     "before": [
-      "This complete file gathers the changed tasks after their separate derivations: cooling at rate 0.3; spring initial (1,−1); transfer rates 2 and 1; stable couplings 4 and 8; resonant forcing amplitude 3; and a switched heater schedule. Each reference uses the changed parameters, not the original fixture’s answer.",
+      "This complete file gathers the changed tasks after their separate derivations: cooling at rate 0.3; the spring 2q″+4q′+10q=0 from (1,1); transfer rates 2 and 1; couplings 4 and 8 between modes decaying at rates 1 and 3; resonant forcing amplitude 3; and a switched 25 W heater schedule for an object with rate constant 0.15. Each reference uses the changed parameters, not the original fixture’s answer.",
       "Matrix exponentials independently check the spring and compartments, while DOP853 checks the resonant second-order state. The last schedule is exact constant-input algebra, passing its switch state forward. These are bounded examples with standard-library, NumPy and SciPy routes; larger data or many states require explicit work and storage choices."
     ],
     "after": [
-      "The changed resonance gives q(2)≈−1.135204, agreeing with (3/4)×2 sin4. Coupling 4 under decay −2 never increases this starting norm, while coupling 8 gives √17/e≈1.516806 at time 0.5. The category ‘nonnormal’ did not determine the individual trajectory by itself.",
-      "For heating, the same 3600 J arrives at different times. Read the switch and final states as one chronology. To extend the exercise, alter only one parameter at a time, derive a reference or invariant, and explain the changed result with the mechanism that generated it."
+      "The changed resonance gives q(2)≈−1.135204, agreeing with (3/4)×2 sin 4. With coupling 4 the largest sampled norm after t=0 stays below the initial 1, while coupling 8 gives √(65/27)≈1.551582 where the first coordinate peaks, just under the norm’s own sampled maximum 1.552186. The category ‘nonnormal’ did not determine the individual trajectory by itself.",
+      "For heating, the same 3750 J arrives at different times. Read the switch and final states as one chronology. To extend the exercise, alter only one parameter at a time, derive a reference or invariant, and explain the changed result with the mechanism that generated it."
     ]
   },
   "adaptive_pair_scratch.py": {
@@ -142,7 +142,7 @@ export const odeProgrammeExplanations = {
   "solver_contracts_scipy.py": {
     "before": [
       "The cooling call deliberately omits requested output times and enables dense_output. cooling.t therefore records its accepted mesh, while cooling.sol(queries) evaluates the saved interpolants at 25 separately chosen uniform times. Compare accepted mesh states and interpolated queries with 12e⁻⁰·³ᵗ using their own time arrays. The record writes settings, versions, arrays, work and termination to solver_contracts_record.json in the working directory.",
-      "The second solve attempts x′=x²,x₀=1 up to time 2. The analytical solution ends at time 1, so the programme handles and records the unsuccessful result instead of treating its final sample as the requested answer. Producing the record is a successful diagnostic programme even when that solve has success=false. Adaptive work depends on the equation and requested tolerances; saved mesh storage follows the actual accepted-step count, and dense interpolants add per-interval storage."
+      "The second solve attempts x′=x², x₀=1 up to time 2. The analytical solution ends at time 1, so the programme handles and records the unsuccessful result instead of treating its final sample as the requested answer. Producing the record is a successful diagnostic programme even when that solve has success=false. Adaptive work depends on the equation and requested tolerances; saved mesh storage follows the actual accepted-step count, and dense interpolants add per-interval storage."
     ],
     "after": [
       "With NumPy 2.3.5 and SciPy 1.18.1, cooling uses eight accepted intervals and 50 derivative calls. Its largest observed mesh error is 8.319967826×10⁻⁹, while its largest error at the 25 dense queries is 2.751404260×10⁻⁸. The queries can have a different error from the mesh; neither maximum bounds all unsampled times.",

@@ -48,3 +48,26 @@
   .decomposition-two, .decomposition-three, .decomposition-stage-grid { grid-template-columns: 1fr; }
   .decomposition-shape-row { display: grid; grid-template-columns: 1fr; }
 }
+.decomposition-four { display: grid; gap: 1.4rem; grid-template-columns: repeat(4,minmax(0,1fr)); align-items: start; }
+.decomposition-four > * { min-width: 0; }
+.decomposition-panel-name { margin: 0 0 .3rem; color: #ded5bf; }
+.decomposition-panel-note { margin: .3rem 0 0; font-size: .95rem; color: #bdb7a9; }
+.decomposition-anatomy, .decomposition-tallq { width: 100%; height: auto; display: block; overflow: visible; color: #ded5bf; font-family: inherit; }
+.decomposition-anatomy { max-width: 13rem; margin: .4rem auto; }
+.decomposition-tallq { max-width: 26rem; margin: .6rem auto; }
+.decomposition-anatomy text, .decomposition-tallq text { font-size: 15px; fill: #ded5bf; }
+.decomposition-tallq text.decomposition-label, .decomposition-errors text.decomposition-label { stroke: #171717; }
+.decomposition-cell { fill: none; stroke: #5a5650; stroke-width: 1; }
+.decomposition-cell.is-filled { fill: rgba(222,213,191,.32); stroke: #ded5bf; }
+.decomposition-node { fill: none; stroke: #ded5bf; stroke-width: 1.6; }
+.decomposition-flow { fill: none; stroke: #edc267; stroke-width: 2; }
+.decomposition-shape { fill: none; stroke-width: 2.2; }
+.decomposition-shape.is-reference { stroke: #ded5bf; stroke-dasharray: 4 4; }
+.decomposition-shape.is-current { stroke: #edc267; fill: rgba(237,194,103,.12); }
+.decomposition-plane-tint { fill: rgba(151,191,202,.12); stroke: #5f7880; stroke-width: 1; }
+.decomposition-wiring.decomposition-operands { max-width: 15rem; }
+.decomposition-operands text { font-size: 16px; }
+.decomposition-operands text.decomposition-operand { fill: #edc267; }
+.decomposition-errors { max-width: 30rem; }
+@container (max-width: 52rem) { .decomposition-four { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@container (max-width: 30rem) { .decomposition-four { grid-template-columns: 1fr; } }

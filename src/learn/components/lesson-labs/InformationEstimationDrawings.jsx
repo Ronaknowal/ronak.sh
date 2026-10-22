@@ -9,6 +9,29 @@ const PanelLabel=({children})=><p className="ir-panel-label">{children}</p>;
 const Readout=({children})=><p className="ir-lab-readout" aria-live="polite">{children}</p>;
 const countMosaic=(counts,label,extra={})=><Mosaic joint={counts} cellText={(i,j,mass)=>String(counts[i][j])} rowNames={counts.map((_,i)=>'X'+i)} colNames={counts[0].map((_,j)=>'Y'+j)} product label={label} {...extra}/>;
 
+// Kraskov–Stögbauer–Grassberger counts for one point of a fixed 24-point
+// standardized sample (correlation .8 population, seed 20261020; fixture and
+// scikit-learn comparison in the topic folder's conformance-knn-figure.py).
+const knnPoints=[[-1.683,-1.192],[-.114,-.267],[-1.847,-1.437],[1.341,1.925],[1.222,.436],[-.376,-.581],[.477,.106],[-.314,.618],[1.501,.917],[-1.114,-.214],[-1.818,-1.861],[-.123,1.634],[-.312,.268],[.155,-.293],[.346,.303],[.837,1.605],[.142,.461],[-.325,.185],[.419,.496],[.799,.418],[-1.882,-1.196],[-1.492,-1.473],[-.634,-1.285],[.145,-.28]];
+const digammaInteger=n=>{let s=-.5772156649015329;for(let j=1;j<n;j++)s+=1/j;return s;};
+function neighbourCounts(points,i,k){
+  const sd=[0,1].map(c=>{const m=points.reduce((a,p)=>a+p[c],0)/points.length;return Math.sqrt(points.reduce((a,p)=>a+(p[c]-m)**2,0)/points.length);});
+  const s=points.map(p=>[p[0]/sd[0],p[1]/sd[1]]),d=s.map((p,j)=>j===i?Infinity:Math.max(Math.abs(p[0]-s[i][0]),Math.abs(p[1]-s[i][1])));
+  const order=d.map((v,j)=>j).sort((a,b)=>d[a]-d[b]),eps=d[order[k-1]];
+  const inX=s.map((p,j)=>j!==i&&Math.abs(p[0]-s[i][0])<eps),inY=s.map((p,j)=>j!==i&&Math.abs(p[1]-s[i][1])<eps);
+  const nx=inX.filter(Boolean).length,ny=inY.filter(Boolean).length,N=points.length;
+  return {eps,radius:[eps*sd[0],eps*sd[1]],neighbours:order.slice(0,k),inX,inY,nx,ny,term:digammaInteger(N)+digammaInteger(k)-digammaInteger(nx+1)-digammaInteger(ny+1)};
+}
+export function NeighbourCounts(){const i=14,k=3,c=neighbourCounts(knnPoints,i,k),[px,py]=knnPoints[i],[rx,ry]=c.radius;
+  return <Figure id="M57"><div style={{maxWidth:'34rem'}}><Plot domain={[-.6,1.4]} range={[-.5,.9]} equal xLabel="X, standardized (view around point i)" yLabel="Y, standardized" description={`The part of a 24-point sample around point i; the other points lie outside this view. The amber point at (${short(px)}, ${short(py)}) has its ${k} nearest neighbours inside an amber max-norm square of half-width ${short(c.eps)}; the blue vertical strip of the same half-width holds ${c.nx} other points in X and the lavender horizontal strip ${c.ny} in Y.`}>{({polygon,path,mark})=><>
+    {polygon([[px-rx,-.5],[px+rx,-.5],[px+rx,.9],[px-rx,.9]],'blue',{fillOpacity:.16})}
+    {polygon([[-.6,py-ry],[1.4,py-ry],[1.4,py+ry],[-.6,py+ry]],'lavender',{fillOpacity:.2})}
+    {path([[px-rx,py-ry],[px+rx,py-ry],[px+rx,py+ry],[px-rx,py+ry],[px-rx,py-ry]],'amber',{strokeWidth:2})}
+    {knnPoints.map((p,j)=>j===i||p[0]<-.6||p[0]>1.4||p[1]<-.5||p[1]>.9?null:<g key={j}>{mark(p,{color:c.neighbours.includes(j)?'amber':c.inX[j]?'blue':c.inY[j]?'lavender':'neutral',shape:c.neighbours.includes(j)?'diamond':c.inX[j]?'square':c.inY[j]?'triangle':'circle',hollow:!c.neighbours.includes(j)&&!c.inX[j]&&!c.inY[j]})}</g>)}
+    {mark([px,py],{color:'amber',selected:true,label:'point i',dx:-.6,dy:1.5,anchor:'end'})}
+  </>}</Plot></div>
+  <Key items={[[ink.amber,`amber square: the ${k} nearest neighbours (diamonds) in the larger of the two coordinate distances; half-width ε = ${short(c.eps)}`],[ink.blue,`blue strip: ${c.nx} other points within ε in X alone (squares, and neighbours inside it)`],[ink.lavender,`lavender strip: ${c.ny} other points within ε in Y alone (triangles, and neighbours inside it)`]]}/></Figure>;}
+
 export function SamplingInvestigation({id}){const [s,set,reset]=useInvestigation('sample'),m=useSample();
   if(id==='M45'){const donor=m.donors[s.permutation],counts=Array.from({length:s.categories},()=>Array(s.categories).fill(0));m.pairs.forEach(([x],i)=>counts[x][m.pairs[donor[i]][1]]++);const shuffled=countsInformation(counts),first=Array.from({length:Math.min(6,s.count)},(_,i)=>i);
     return <Figure id="M45"><Table caption={`Shuffle ${s.permutation+1}: the first six rows keep X and receive the Y of another row`} headers={['Row','X (kept)','Old Y','New Y, from row']} rows={first.map(i=>[i,`X${m.pairs[i][0]}`,<span style={{color:yColors[m.pairs[i][1]]}}>Y{m.pairs[i][1]}</span>,<span style={{color:yColors[m.pairs[donor[i]][1]]}}>Y{m.pairs[donor[i]][1]} (row {donor[i]})</span>])}/>

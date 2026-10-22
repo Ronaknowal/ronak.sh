@@ -1,0 +1,196 @@
+{
+ "status": "passed-independent-ui-review",
+ "passed": true,
+ "recordedOn": "2026-10-22",
+ "scope": "Shared reader text-size presentation follow-up; unchanged scientific evidence retained",
+ "policy": "docs/teaching/LESSON-DELIVERY-LEDGER.md (Presentation-only follow-ups)",
+ "reviewedFiles": {
+  "src/learn/learning-base.css": "78c1e8b17f8595cd67dc5c2515b9215de404adbf9b13f84f4b6a90f23e119d34",
+  "src/learn/components/lesson-guide.css": "39ee8bb8a81f4a65517702cafe897c74967af59989cc0a0c64a747be3d0de6d1",
+  "src/learn/components/lesson-endings.css": "62ca8c3249d3e360b0198e60c20ae6e459b5cf519233cb79f8fdc2be247e4f2a",
+  "src/learn/components/topic-content.css": "4826ddca9aa3f0c25afe5b8d0e2271b79d4ba99191fa04089608e991810a0ce6",
+  "src/learn/components/content/lesson-code.css": "427d00c4bf68af965d0841e528d2f2e169dd1350f2b25fdca0c21071a1a570d0",
+  "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+  "src/learn/components/lesson-labs/lessons.css": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+  "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+  "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+  "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+  "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+  "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+  "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+  "src/learn/components/lesson-labs/diagnostics-reading-flow.css": "63ef958993971c721496d51e83a441f24a9e83f4e4aa566db1436d5f5a45f6f6",
+  "src/learn/components/lesson-labs/second-order-reading-flow.css": "d27b7d69dc81e9df4acabe7175f276542b82edfef793fad76709917f668081c7",
+  "src/learn/data/topics/gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars.jsx": "716098dc221154f123c32b81610edd276bb70883c37b5c4d303eddbfab0ac4db"
+ },
+ "sourceChanges": {
+  "src/learn/learning-base.css": {
+   "before": "595f1446ed9d4e5f7d2710b796be26527b58e78796a34d0bcdf4ffffe0717d97",
+   "after": "78c1e8b17f8595cd67dc5c2515b9215de404adbf9b13f84f4b6a90f23e119d34"
+  },
+  "src/learn/components/lesson-guide.css": {
+   "before": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+   "after": "39ee8bb8a81f4a65517702cafe897c74967af59989cc0a0c64a747be3d0de6d1"
+  },
+  "src/learn/components/lesson-endings.css": {
+   "before": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+   "after": "62ca8c3249d3e360b0198e60c20ae6e459b5cf519233cb79f8fdc2be247e4f2a"
+  },
+  "src/learn/components/topic-content.css": {
+   "before": "8ef6856306e028433ad10d8d18cdaf37362ba9db1a17ab8fbe1e1b76d9ce4fb0",
+   "after": "4826ddca9aa3f0c25afe5b8d0e2271b79d4ba99191fa04089608e991810a0ce6"
+  },
+  "src/learn/components/content/lesson-code.css": {
+   "before": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+   "after": "427d00c4bf68af965d0841e528d2f2e169dd1350f2b25fdca0c21071a1a570d0"
+  },
+  "src/learn/components/lesson-labs/lesson-flow.css": {
+   "before": "ebd046da719336c4e3f83ad0073c280ea6da5564de9bb00c80ee60ac9290b2b5",
+   "after": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a"
+  },
+  "src/learn/components/lesson-labs/lessons.css": {
+   "before": "83fec316b8b2c2665fba9ac98e68fbb961d90e7e6570bc416aed9f9f97369764",
+   "after": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab"
+  },
+  "src/learn/components/content/Math.jsx": {
+   "before": "427a466aaa33b2733c7b87cf9c2c8e2ed338a2f234764590b69fafc1b5952459",
+   "after": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c"
+  },
+  "src/learn/components/content/Code.jsx": {
+   "before": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+   "after": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8"
+  },
+  "src/learn/components/content/Callout.jsx": {
+   "before": "810f228309aa7c3e616fcbbb87bc76e768e1ef5c599e57699a9595bee873e758",
+   "after": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092"
+  },
+  "src/learn/components/content/Figure.jsx": {
+   "before": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+   "after": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54"
+  },
+  "src/learn/components/content/Headings.jsx": {
+   "before": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+   "after": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f"
+  },
+  "src/learn/components/content/RemoteCodeBlock.jsx": {
+   "before": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+   "after": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4"
+  },
+  "src/learn/components/lesson-labs/diagnostics-reading-flow.css": {
+   "before": "9aa82609099c3652e0a288af08cbc767ea196332337dfb0921812929c7bdfe6c",
+   "after": "63ef958993971c721496d51e83a441f24a9e83f4e4aa566db1436d5f5a45f6f6"
+  },
+  "src/learn/components/lesson-labs/second-order-reading-flow.css": {
+   "before": "37f6dd99b6fa8a978e8f6eac6c3402702c401b8c0422d99a1e1ba471f3520284",
+   "after": "d27b7d69dc81e9df4acabe7175f276542b82edfef793fad76709917f668081c7"
+  },
+  "src/learn/data/topics/gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars.jsx": {
+   "before": "82fba61bbaf042b4becaa4c5f1a066770632cf09d4e89eac9bf54ac92db1fe3c",
+   "after": "716098dc221154f123c32b81610edd276bb70883c37b5c4d303eddbfab0ac4db"
+  }
+ },
+ "checks": {
+  "ci": "npm run check:repository, check:content, build and check:site-build passed on the final source",
+  "conservation": "docs/teaching/reader-text-size/conservation-checks.json",
+  "browser": "docs/teaching/reader-text-size/browser-checks.json",
+  "independentUiReview": "pending; to be recorded by the coordinator before the ledger update is applied"
+ },
+ "ledger": {
+  "refreshRows": [
+   "advanced-optimizers-lion-sophia-prodigy-schedule-free",
+   "agent-workflow-frameworks-crewai-autogen-langgraph",
+   "anomaly-outlier-detection-isolation-forest-one-class-svm-lof",
+   "backpropagation-automatic-differentiation",
+   "batch-layer-group-rms-normalization",
+   "boltzmann-machines-restricted-boltzmann-machines-rbm",
+   "capsule-networks",
+   "causal-language-modeling-next-token-prediction",
+   "computer-vision-libraries",
+   "convnext-modern-cnn-designs",
+   "convolution-pooling-receptive-fields",
+   "curriculum-learning-data-mixing-strategies",
+   "data-annotation-labeling",
+   "data-annotation-labeling-extended",
+   "data-curation-deduplication-minhash-bloom-filters",
+   "data-curation-pipelines-curator-models-quality-filtering",
+   "data-processing-loading",
+   "dataset-loaders-checkpoints-exact-resume-contracts",
+   "depthwise-separable-dilated-convolutions",
+   "dropout-droppath-stochastic-depth",
+   "dynamic-tokenization-adat-boundlessbpe-litetoken",
+   "experiment-tracking-tools-weights-biases-mlflow-neptune",
+   "fp8-training-low-precision-pre-training",
+   "gpu-accelerated-computing",
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars",
+   "inference-cost-economics-compute-scaling",
+   "jax",
+   "k-nearest-neighbors-knn",
+   "landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet",
+   "linear-logistic-regression",
+   "llm-application-frameworks-langchain-llamaindex-haystack",
+   "llm-fine-tuning-platforms",
+   "llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm",
+   "loss-functions-ce-mse-focal-contrastive-triplet",
+   "masked-language-modeling-bert-style",
+   "mini-batches-training-loops-gradient-accumulation",
+   "mixture-of-experts-transformers-moe",
+   "modern-hopfield-networks",
+   "moe-training-expert-load-balancing",
+   "multi-head-latent-attention-mla",
+   "multimodal-pre-training-vision-encoders-cross-modal-alignment",
+   "neural-ode-continuous-depth-models",
+   "nlp-libraries",
+   "p-tuning-soft-prompt-methods",
+   "perceptrons-neurons-activation-functions",
+   "positional-encodings-sinusoidal-learned-rope-alibi",
+   "pytorch",
+   "residual-connections-skip-connections",
+   "rl-for-reasoning-deepseek-r1-style",
+   "rlaif-ipo-orpo-emerging-alignment-methods",
+   "rnns-lstms-grus",
+   "rwkv-linear-attention-models",
+   "scaling-laws-kaplan-chinchilla-beyond",
+   "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient",
+   "self-attention-multi-head-attention",
+   "spectral-normalization-gradient-penalty",
+   "structured-output-constrained-decoding-outlines-xgrammar",
+   "supervised-fine-tuning-sft",
+   "synthetic-data-generation-for-pre-training",
+   "tensor-shapes-autograd-graphs-device-boundaries",
+   "tensorflow-keras",
+   "test-time-compute-scaling",
+   "titans-multi-memory-architecture",
+   "training-acceleration",
+   "transfer-learning-fine-tuning-strategies",
+   "transformer-block-architecture",
+   "vector-databases",
+   "vision-transformers-vit-deit-swin-dinov2",
+   "visualization",
+   "weight-initialization-xavier-kaiming-p"
+  ],
+  "leaveRowsUnchanged": 75,
+  "apply": "python -B docs/teaching/reader-text-size/update-ledger-bindings.py --apply"
+ },
+ "evidenceHashes": {
+  "docs/teaching/reader-text-size/README.md": "b951195cbe8d63b858c551741d1c5040ea732e5389d90110fab7db51430cd889",
+  "docs/teaching/reader-text-size/source-changes.json": "ce8aac97bbe89e4eb5b3bfcf47b941e1c3654c500f38053c0ea1ca9094b5fbdd",
+  "docs/teaching/reader-text-size/conservation-checks.json": "51a4e46218a7cea7def73d07ed6415af821f567c9788477e13b1703a39281928",
+  "docs/teaching/reader-text-size/browser-checks.json": "a44848d9dfd85c75bea8e0758ad71c3980f014ce7638adbb5a6f3f32da577de5",
+  "docs/teaching/reader-text-size/update-ledger-bindings.py": "689b3a26a87ff54b1f52e27448c736185557c474eea8f082b2bfd55bbd101cb9",
+  "docs/teaching/reader-text-size/ledger-update-plan.json": "5efb078a58b4409de74f67c704638b651e1aa3c5cc4e9fb2548ff6fda5501de6",
+  "docs/teaching/reader-text-size/images/after-callout-real32-768.png": "beb673e024c927fd0b9705dc6534a758c89cc2f29c87bdabb04defa3bb458b25",
+  "docs/teaching/reader-text-size/images/after-optimizer-table-default-1280.png": "21390e9a6aa9635241d1572c49a48b077ad7279b004060b080dcf8fad780adac",
+  "docs/teaching/reader-text-size/images/after-optimizer-table-real32-768.png": "a4e65a9dceed368dbf15498bc6f7697d2a4269d3d5227d4a965066023a63fb93",
+  "docs/teaching/reader-text-size/images/after-pandas-controls-real32-390.png": "c642004e50bab29ce5e7b0c193cfc3acaeff5ea300055714c8d5b1d7bab2301c",
+  "docs/teaching/reader-text-size/images/after-reader-top-real32-768.png": "6eaa44464717c985859fc94bfd25da47e9c654831c63519b1cc9fdb8f06db81c",
+  "docs/teaching/reader-text-size/images/after-rotation-fix-table-real32-768.png": "657b950e2f9791e3a76521cde88747d3bb7083725ea32493e48b95b3b20e3ceb",
+  "docs/teaching/reader-text-size/images/before-optimizer-table-default-1280.png": "aa07d4fa65dc97b7212df372d1da38947f7e9f6d205e28f15d15406fbeedf2a2",
+  "docs/teaching/reader-text-size/images/before-optimizer-table-real32-768.png": "10acd2b3d14276d48a17b89035868c0a164dd96fbe9141d767f1829e9fdadf8c",
+  "docs/teaching/reader-text-size/images/before-reader-top-real32-768.png": "3e528fa72873adcd2fb49f5a23f46a4eb4d9b6d63c4aa0ae43caa072b658339b",
+  "docs/teaching/reader-text-size/images/before-rotation-fix-table-real32-768.png": "970b7aa69d3aac1cfbbb00e76b80346e3c3723c8610d947e8ccbe01763a4ca5c"
+ },
+ "independentUiReview": {
+  "record": "docs/teaching/reader-text-size/independent-ui-review.md",
+  "sha256": "b034963840aba698b4a4e04c1146c682c8b94ea7dc79624d59a52082b8d9c8bb",
+  "verdict": "PASS, no reverts (final re-review 2026-10-22)"
+ }
+}

@@ -1,5 +1,12 @@
 // Constructed exact calculus fixtures. Existing scientific programs remain unchanged.
-export const fmt = n => n === null || n === undefined ? 'undefined' : typeof n === 'string' ? n : Math.abs(n) < 1e-12 ? '0' : Math.abs(n) < 1e-5 || Math.abs(n) > 1e6 ? n.toExponential(4) : String(Number(n.toFixed(6)));
+const superscript = s => s.replace(/[-0-9]/g, c => ({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'})[c]);
+const minus = s => s.replace(/-/g, '−');
+// Scientific values render as a×10ⁿ with a real minus sign, never raw e-notation.
+export const sci = (n, digits = 4) => { const [m, e] = n.toExponential(digits).split('e'); return `${minus(String(Number(m)))}×10${superscript(String(Number(e)))}`; };
+// Ordinary readout: rounding noise below 1e-12 prints as 0.
+export const fmt = n => n === null || n === undefined ? 'undefined' : typeof n === 'string' ? n : Math.abs(n) < 1e-12 ? '0' : Math.abs(n) < 1e-5 || Math.abs(n) > 1e6 ? sci(n) : minus(String(Number(n.toFixed(6))));
+// Significant-digit readout for quantities that are exactly computed and may be tiny but nonzero.
+export const sig = n => n === 0 ? '0' : Math.abs(n) < 1e-5 || Math.abs(n) > 1e6 ? sci(n, 3) : fmt(n);
 export const dot = (a,b) => a.reduce((s,x,i)=>s+x*b[i],0);
 export const bowl = (x,y) => x*x+2*y*y;
 export const mixed = (x,y) => x*x+2*x*y+2*y*y;

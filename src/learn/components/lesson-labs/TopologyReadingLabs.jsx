@@ -211,12 +211,28 @@ export function ReductionLab() {
   </FlowLab>;
 }
 
+// Each preset carries its own window (equal x/y scale, so L∞ cost squares stay square), tick step and
+// label offsets [dx, dy, anchor] chosen to sit clear of every line that can leave that point.
 const PAIRS = {
-  close: { label: 'Nearby bars', first: [[1, 4]], second: [[1.2, 3.8]] },
-  greedy: { label: 'Greedy trap', first: [[2, 10], [4, 10]], second: [[3, 10], [0, 10]] },
-  copies: { label: 'Two copies vs one', first: [[1, 4], [1, 4]], second: [[1, 4]] },
+  close: {
+    label: 'Nearby bars', first: [[1, 4]], second: [[1.2, 3.8]],
+    window: { x: [0.4, 3.2], y: [1.9, 4.7] }, step: 0.5,
+    firstLabels: [[-22, -20, 'end']], secondLabels: [[14, 4, 'start']],
+  },
+  greedy: {
+    label: 'Greedy trap', first: [[2, 6], [4, 7.5]], second: [[3, 6.5], [0, 7.5]],
+    window: { x: [-1, 6.5], y: [3, 9] }, step: 1,
+    firstLabels: [[0, 24, 'middle'], [0, -16, 'middle']], secondLabels: [[-13, -3, 'end'], [-14, 5, 'end']],
+  },
+  copies: {
+    label: 'Two copies vs one', first: [[1, 4], [1, 4]], second: [[1, 4]],
+    window: { x: [0.4, 3.2], y: [1.9, 4.7] }, step: 0.5,
+    firstLabels: [[-48, -14, 'end'], [-20, -14, 'end']], secondLabels: [[16, 5, 'start']],
+  },
 };
 const POWERS = [[Infinity, 'bottleneck (largest cost)'], [1, 'W₁ (sum)'], [2, 'W₂ (root of sum of squares)']];
+const PLOT = { left: 62, top: 14, width: 276, height: 262 };
+const sameSpot = (p, q) => p[0] === q[0] && p[1] === q[1];
 
 // L4 — match diagram points by clicking them.
 export function MatchingLab() {
@@ -228,62 +244,109 @@ export function MatchingLab() {
   const [picked, setPicked] = useState(0);
   const current = evaluateDiagramMatching(fixture.first, fixture.second, assignments, power);
   const optimum = useMemo(() => optimalDiagramMatching(fixture.first, fixture.second, power), [fixture, power]);
-  const top = Math.max(...fixture.first.concat(fixture.second).map(p => p[1])) + 1;
-  const s = v => 50 + v / top * 260;
-  const y = v => 290 - v / top * 260;
+  const { x: [x0, x1], y: [y0, y1] } = fixture.window;
+  const scale = Math.min(PLOT.width / (x1 - x0), PLOT.height / (y1 - y0));
+  const left = PLOT.left + (PLOT.width - (x1 - x0) * scale) / 2;
+  const bottom = PLOT.top + PLOT.height - (PLOT.height - (y1 - y0) * scale) / 2;
+  const s = v => left + (v - x0) * scale;
+  const y = v => bottom - (v - y0) * scale;
+  const ticks = (lo, hi) => {
+    const list = [];
+    for (let t = Math.ceil(lo / fixture.step - 1e-9) * fixture.step; t <= hi + 1e-9; t += fixture.step) list.push(Math.round(t * 100) / 100);
+    return list;
+  };
+  const diagonal = [Math.max(x0, y0), Math.min(x1, y1)];
   const assign = target => setAssignments(previous => previous.map((value, i) => (i === picked ? target
     : target !== null && value === target ? null : value)));
   const change = next => { setKind(next); setAssignments(initial(next)); setPicked(0); };
-  const spread = (point, index, list) => list.slice(0, index).filter(other => other.join() === point.join()).length * 24;
-  const shared = fixture.first.some((point, i) => fixture.first.slice(0, i).some(other => other.join() === point.join()));
+  // Copies of one point are one mark: index of the first copy at the same location.
+  const firstCopy = i => fixture.first.findIndex(other => sameSpot(other, fixture.first[i]));
+  const copies = i => fixture.first.filter(other => sameSpot(other, fixture.first[i])).length;
+  const shared = fixture.first.some((_, i) => copies(i) > 1);
+  const chosen = fixture.first[picked];
+  const chosenTarget = assignments[picked] === null ? null : fixture.second[assignments[picked]];
+  const chosenCost = chosenTarget ? Math.max(Math.abs(chosen[0] - chosenTarget[0]), Math.abs(chosen[1] - chosenTarget[1])) : (chosen[1] - chosen[0]) / 2;
+  const foot = point => (point[0] + point[1]) / 2;
   return <FlowLab id="L4" label="Matching two persistence diagrams">
     <div className="tr-panels">
-      <Canvas label="Diagram A (filled amber triangles) and B (dashed triangles). Select an A point, then a B point or the diagonal." viewBox="0 0 352 330">
-        <line x1={s(0)} y1={y(0)} x2={s(top)} y2={y(0)} stroke={MUTED} />
-        <line x1={s(0)} y1={y(0)} x2={s(0)} y2={y(top)} stroke={MUTED} />
+      <Canvas label="Diagram A (filled amber triangles) and B (dashed triangles) on ticked birth and death axes. Select an A point, then a B point or the diagonal. The dashed amber square around the selected A point has half-width equal to its current cost." viewBox="0 0 352 330">
+        <defs><clipPath id="tr-l4-plot"><rect x={s(x0)} y={y(y1)} width={s(x1) - s(x0)} height={y(y0) - y(y1)} /></clipPath></defs>
+        <line x1={s(x0)} y1={y(y0)} x2={s(x1)} y2={y(y0)} stroke={MUTED} />
+        <line x1={s(x0)} y1={y(y0)} x2={s(x0)} y2={y(y1)} stroke={MUTED} />
+        {ticks(x0, x1).map(t => <g key={`x${t}`}><line x1={s(t)} y1={y(y0)} x2={s(t)} y2={y(y0) + 4} stroke={MUTED} />
+          <Label x={s(t)} y={y(y0) + 17} size={11} tone={MUTED}>{fmt(t, 2)}</Label></g>)}
+        {ticks(y0, y1).map(t => <g key={`y${t}`}><line x1={s(x0) - 4} y1={y(t)} x2={s(x0)} y2={y(t)} stroke={MUTED} />
+          <Label x={s(x0) - 7} y={y(t) + 4} anchor="end" size={11} tone={MUTED}>{fmt(t, 2)}</Label></g>)}
+        <Label x={(s(x0) + s(x1)) / 2} y={y(y0) + 34} size={12} tone={MUTED}>birth b</Label>
+        <Label x={10} y={y((y0 + y1) / 2)} size={12} tone={MUTED} anchor="start" italic>d</Label>
         <g role="button" tabIndex={0} aria-label="The diagonal: send the selected A point here" className="tr-hit"
           onClick={() => assign(null)} onKeyDown={onActivate(() => assign(null))}>
-          <line x1={s(0)} y1={y(0)} x2={s(top)} y2={y(top)} stroke="transparent" strokeWidth={20} />
-          <line x1={s(0)} y1={y(0)} x2={s(top)} y2={y(top)} stroke={MUTED} strokeDasharray="5 4" />
+          <line x1={s(diagonal[0])} y1={y(diagonal[0])} x2={s(diagonal[1])} y2={y(diagonal[1])} stroke="transparent" strokeWidth={20} />
+          <line x1={s(diagonal[0])} y1={y(diagonal[0])} x2={s(diagonal[1])} y2={y(diagonal[1])} stroke={MUTED} strokeDasharray="5 4" />
         </g>
+        <Label x={s(diagonal[0] + 0.75 * (diagonal[1] - diagonal[0])) + 8} y={y(diagonal[0] + 0.75 * (diagonal[1] - diagonal[0])) + 16} anchor="start" size={11} tone={MUTED}>d = b</Label>
+        {chosenCost > 1e-9 && <rect x={s(chosen[0] - chosenCost)} y={y(chosen[1] + chosenCost)} width={2 * chosenCost * scale} height={2 * chosenCost * scale}
+          fill={AMBER} fillOpacity={0.05} stroke={AMBER} strokeOpacity={0.75} strokeDasharray="3 3" clipPath="url(#tr-l4-plot)" pointerEvents="none" />}
         {fixture.first.map((point, i) => {
           const toDiagonal = assignments[i] === null;
-          const target = toDiagonal ? [(point[0] + point[1]) / 2, (point[0] + point[1]) / 2] : fixture.second[assignments[i]];
-          const [x1, y1, x2, y2] = [s(point[0]), y(point[1]) - spread(point, i, fixture.first), s(target[0]), y(target[1])];
-          // Matched pairs are drawn as arcs so pairs that share a death value stay distinguishable.
-          const lift = toDiagonal ? 0 : 26 + 14 * i;
-          return <path key={i} d={`M${x1},${y1} Q${(x1 + x2) / 2},${Math.min(y1, y2) - lift + (toDiagonal ? (y2 - y1) / 2 : 0)} ${x2},${y2}`}
-            fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray={toDiagonal ? '5 4' : undefined} />;
+          const target = toDiagonal ? [foot(point), foot(point)] : fixture.second[assignments[i]];
+          return <line key={i} x1={s(point[0])} y1={y(point[1])} x2={s(target[0])} y2={y(target[1])}
+            stroke={AMBER} strokeWidth={i === picked ? 2.6 : 1.8} strokeDasharray={toDiagonal ? '5 4' : undefined} />;
         })}
         {current.unmatchedSecond.map(j => {
           const point = fixture.second[j];
-          const middle = (point[0] + point[1]) / 2;
-          return <line key={j} x1={s(point[0])} y1={y(point[1])} x2={s(middle)} y2={y(middle)} stroke={CYAN} strokeWidth={2} strokeDasharray="3 3" />;
+          return <line key={j} x1={s(point[0])} y1={y(point[1])} x2={s(foot(point))} y2={y(foot(point))} stroke={CYAN} strokeWidth={2} strokeDasharray="3 3" />;
         })}
-        {fixture.second.map((point, j) => <g key={`b${j}`} role="button" tabIndex={0} className="tr-hit" aria-label={`B${j} at (${point.join(', ')}): match the selected A point to it`}
-          onClick={() => assign(j)} onKeyDown={onActivate(() => assign(j))}>
-          <circle cx={s(point[0])} cy={y(point[1])} r={14} fill="transparent" />
-          <Marker dimension={1} x={s(point[0])} y={y(point[1])} size={7} fill={PAPER} stroke={CYAN} dashed />
-          <Label x={s(point[0]) + 14} y={y(point[1]) + 20} anchor="start" size={11} tone={CYAN}>{`B${j}`}</Label>
-        </g>)}
-        {fixture.first.map((point, i) => {
-          const dy = spread(point, i, fixture.first);
-          return <g key={`a${i}`} role="button" tabIndex={0} className="tr-hit" aria-pressed={picked === i} aria-label={`A${i} at (${point.join(', ')}): select it`}
-            onClick={() => setPicked(i)} onKeyDown={onActivate(() => setPicked(i))}>
-            <circle cx={s(point[0])} cy={y(point[1]) - dy} r={14} fill="transparent" />
-            <Marker dimension={1} x={s(point[0])} y={y(point[1]) - dy} size={picked === i ? 8 : 6} fill={AMBER} stroke={picked === i ? INK : 'none'} />
-            <Label x={shared ? s(point[0]) - 14 : s(point[0])} y={shared ? y(point[1]) - dy + 4 : y(point[1]) - dy - 14} anchor={shared ? 'end' : 'middle'} size={11} tone={AMBER}>{`A${i}`}</Label>
+        {fixture.second.map((point, j) => {
+          const [dx, dy, anchor] = fixture.secondLabels[j];
+          return <g key={`b${j}`} role="button" tabIndex={0} className="tr-hit" aria-label={`B${j} at (${point.join(', ')}): match the selected A point to it`}
+            onClick={() => assign(j)} onKeyDown={onActivate(() => assign(j))}>
+            <circle cx={s(point[0])} cy={y(point[1])} r={14} fill="transparent" />
+            <Marker dimension={1} x={s(point[0])} y={y(point[1])} size={8.5} fill="none" stroke={CYAN} dashed />
+            <Label x={s(point[0]) + dx} y={y(point[1]) + dy} anchor={anchor} size={12} tone={CYAN}>{`B${j}`}</Label>
           </g>;
         })}
-        <Label x={s(top / 2)} y={y(0) + 26} size={12} tone={MUTED}>birth</Label>
-        <Label x={20} y={y(top / 2)} size={12} tone={MUTED} anchor="start">death</Label>
+        {fixture.first.map((point, i) => {
+          const many = copies(i) > 1;
+          const lead = firstCopy(i) === i;
+          const [dx, dy, anchor] = fixture.firstLabels[i];
+          const lit = picked === i || (many && firstCopy(picked) === i);
+          const select = () => setPicked(i);
+          const cx = s(point[0]);
+          const cy = y(point[1]);
+          const lx = cx + dx;
+          const hitX = anchor === 'end' ? lx - 24 : anchor === 'start' ? lx - 2 : lx - 13;
+          const mark = <Marker dimension={1} x={cx} y={cy} size={lit ? 6.5 : 5.5} fill={AMBER} stroke={lit ? INK : 'none'} />;
+          const label = <Label x={lx} y={cy + dy} anchor={anchor} size={12} tone={AMBER} weight={picked === i ? 700 : 400}>{`A${i}`}</Label>;
+          if (!many) {
+            return <g key={`a${i}`} role="button" tabIndex={0} className="tr-hit" aria-pressed={picked === i} aria-label={`A${i} at (${point.join(', ')}): select it`}
+              onClick={select} onKeyDown={onActivate(select)}>
+              <circle cx={cx} cy={cy} r={14} fill="transparent" />
+              <rect x={hitX} y={cy + dy - 14} width={26} height={19} fill="transparent" />
+              {mark}{label}
+            </g>;
+          }
+          // Copies of one point share one mark (with its multiplicity); each copy is chosen by its own label.
+          return <g key={`a${i}`}>
+            {lead && <g onClick={() => setPicked(firstCopy(picked) === i && picked + 1 < fixture.first.length && sameSpot(fixture.first[picked + 1], point) ? picked + 1 : i)}>
+              <circle cx={cx} cy={cy} r={14} fill="transparent" />{mark}
+              <Label x={cx - 18} y={cy + 20} anchor="end" size={12} tone={AMBER}>{`×${copies(i)}`}</Label>
+            </g>}
+            <g role="button" tabIndex={0} className="tr-hit" aria-pressed={picked === i} aria-label={`A${i}, copy ${i - firstCopy(i) + 1} of ${copies(i)} at (${point.join(', ')}): select it`}
+              onClick={select} onKeyDown={onActivate(select)}>
+              <rect x={hitX} y={cy + dy - 14} width={26} height={19} fill="transparent" />
+              {label}
+            </g>
+          </g>;
+        })}
       </Canvas>
     </div>
     <FlowControls>
       <FlowChoice label="Diagrams" value={kind} options={Object.entries(PAIRS).map(([key, item]) => [key, item.label])} onChange={change} />
       <FlowChoice label="Aggregate costs by" value={power} options={POWERS} onChange={setPower} />
     </FlowControls>
-    <FlowReadout>Selected A{picked}.{shared ? ' A0 and A1 are two copies of the same point, drawn one above the other.' : ''} Individual costs: <strong>{current.costs.map(c => fmt(c, 4)).join(', ') || 'none'}</strong>.{' '}
+    <FlowReadout>Selected A{picked} at ({chosen.map(v => fmt(v, 2)).join(', ')}), {chosenTarget ? <>matched to B{assignments[picked]}</> : 'sent to the diagonal'} at cost <strong>{fmt(chosenCost, 4)}</strong>{chosenCost > 1e-9 ? ' (the dashed square’s half-width)' : ''}.
+      {shared ? ' A0 and A1 are two copies of one point, drawn once and marked ×2; click a label to choose a copy.' : ''} Individual costs: <strong>{current.costs.map(c => fmt(c, 4)).join(', ') || 'none'}</strong>.{' '}
       Your matching: <strong>{fmt(current.value, 6)}</strong>; best possible: <strong>{fmt(optimum.value, 6)}</strong>.{' '}
       {Math.abs(current.value - optimum.value) < 1e-9 ? 'Your matching is optimal.' : 'A cheaper matching exists.'}</FlowReadout>
   </FlowLab>;

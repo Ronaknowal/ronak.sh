@@ -6,9 +6,14 @@ function integer(value, name, lower, upper) {
 }
 export function formatRandomMatrix(value, digits = 3) {
   if (!Number.isFinite(value)) return value === Infinity ? 'unbounded' : 'undefined';
-  if (value === 0) return '0';
-  if (Math.abs(value) < 10 ** -digits) return value.toExponential(2);
-  return Number(value.toFixed(digits)).toString();
+  // Rounding noise from exact zeros (for example 1e-32) is shown as 0.
+  if (Math.abs(value) < 1e-12) return '0';
+  if (Math.abs(value) < 10 ** -digits) {
+    const [mantissa, exponent] = value.toExponential(2).split('e');
+    const sup = {'-': '⁻', '+': '', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹'};
+    return mantissa.replace('-', '−') + ' × 10' + [...exponent].map(c => sup[c]).join('');
+  }
+  return Number(value.toFixed(digits)).toString().replace('-', '−');
 }
 export function randomMatrixGenerator(seed) {
   integer(seed, 'Seed', 1, 2147483647);

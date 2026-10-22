@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import './variational-reading-flow.css';
 
-export const vf = (value, digits = 6) => value === null || value === undefined || Number.isNaN(value) ? 'undefined' : !Number.isFinite(value) ? value < 0 ? '−∞' : '∞' : (value === 0 ? '0' : Math.abs(value) < 1e-4 || Math.abs(value) >= 1e6 ? value.toExponential(digits - 1) : String(Number(value.toFixed(digits)))).replace(/-/g, '−');
-export const vc = ['#e7b54a', '#70bdcc', '#d89ca9', '#b2a0d7'];
+export const vf = (value, digits = 6) => value === null || value === undefined || Number.isNaN(value) ? 'undefined' : !Number.isFinite(value) ? value < 0 ? '−∞' : '∞' : (value === 0 || Math.abs(value) < 1e-12 ? '0' : Math.abs(value) < 1e-4 || Math.abs(value) >= 1e6 ? value.toExponential(digits - 1) : String(Number(value.toFixed(digits)))).replace(/-/g, '−');
+// Amber: selected result. Cyan (dashed): target or comparison. Pale neutral: fixed reference. Lavender: a declared extra identity.
+export const vc = ['#e7b54a', '#70bdcc', '#ded5bf', '#b2a0d7'];
 export function VFigure({ id, children, caption }) {
   return <figure className="vi-figure" data-mechanism={id} aria-label={id}>{children}{caption && <figcaption>{caption}</figcaption>}</figure>;
 }
@@ -57,12 +58,18 @@ export function VArrow({ x1, y1, x2, y2, colour = '#aaa', dashed = false }) {
   const points = [[x2,y2],[x2-r*Math.cos(angle-.5),y2-r*Math.sin(angle-.5)],[x2-r*Math.cos(angle+.5),y2-r*Math.sin(angle+.5)]];
   return <g><line x1={x1} y1={y1} x2={x2} y2={y2} stroke={colour} strokeWidth={2} strokeDasharray={dashed ? '5 4' : undefined} /><polygon points={points.map(p => p.join(',')).join(' ')} fill={colour} /></g>;
 }
-export function VTable({ label, columns, rows, tall = false }) {
-  return <div className="vi-table"><p className="vi-table-label">{label}</p><VRegion label={label} kind="table" className={`vi-table-region${tall ? ' vi-table-region--tall' : ''}`}><table><thead><tr>{columns.map((c,i) => <th scope="col" key={i}>{c}</th>)}</tr></thead><tbody>{rows.map((row,i) => <tr key={i}>{row.map((cell,j) => j === 0 ? <th scope="row" key={j}>{cell}</th> : <td key={j}>{cell}</td>)}</tr>)}</tbody></table></VRegion></div>;
+export function VTable({ label, columns, rows, tall = false, open = false }) {
+  const table=<VRegion label={typeof label==='string' ? label : 'Exact values'} kind="table" className={`vi-table-region${tall ? ' vi-table-region--tall' : ''}`}><table><thead><tr>{columns.map((c,i) => <th scope="col" key={i}>{c}</th>)}</tr></thead><tbody>{rows.map((row,i) => <tr key={i}>{row.map((cell,j) => j === 0 ? <th scope="row" key={j}>{cell}</th> : <td key={j}>{cell}</td>)}</tr>)}</tbody></table></VRegion>;
+  if(open)return <div className="vi-table"><p className="vi-table-label">{label}</p>{table}</div>;
+  return <details className="vi-table vi-table-disclosure"><summary className="vi-table-label">Exact values: {label}</summary>{table}</details>;
+}
+export const Sub = ({ children }) => <sub>{children}</sub>;
+export function SvgSub({ children }) {
+  return <tspan baselineShift="sub" fontSize="0.72em">{children}</tspan>;
 }
 export function VPlot({ label, xDomain, yDomain, xLabel, yLabel, series = [], references = [], width = 680, height = 330, equal = false, background, children }) {
   const clip = useId();
-  const named=[...series.map((s,i)=>s.name ? {name:s.name,colour:s.colour || vc[i%4]} : null),...references.map(r=>r.name ? {name:r.name+' (dashed)',colour:r.colour || '#888'} : null)].filter(Boolean);
+  const named=[...series.map((s,i)=>s.name && !s.unlisted ? {name:s.name,colour:s.colour || vc[i%4]} : null),...references.map(r=>r.name ? {name:r.name+' (dashed)',colour:r.colour || '#888'} : null)].filter(Boolean);
   return <VResponsive maximum={width}>{canvas => {
     const left=Math.max(78,...[yDomain[0],yDomain[1]].map(v=>vf(v,3).length*9+20)), right=canvas-22, top=16;
     const drawable=right-left;
@@ -86,7 +93,7 @@ export function VPlot({ label, xDomain, yDomain, xLabel, yLabel, series = [], re
         <g clipPath={`url(#${clip})`}>
           {typeof background==='function' ? background({x,y,left,right,top,bottom}) : background}
           {references.map((r,i)=>r.axis==='x' ? <line key={i} x1={x(r.value)} x2={x(r.value)} y1={y(yDomain[0])} y2={y(yDomain[1])} stroke={r.colour || '#888'} strokeDasharray="5 4" /> : <line key={i} x1={x(xDomain[0])} x2={x(xDomain[1])} y1={y(r.value)} y2={y(r.value)} stroke={r.colour || '#888'} strokeDasharray="5 4" />)}
-          {series.map((s,i)=><g key={i}>{s.area && <polygon points={[`${x(s.points[0][0])},${y(0)}`,...s.points.map(p=>`${x(p[0])},${y(p[1])}`),`${x(s.points.at(-1)[0])},${y(0)}`].join(' ')} fill={s.colour || vc[i%4]} opacity={.22} />}{s.connect!==false && <polyline points={s.points.filter(p=>p.every(Number.isFinite)).map(p=>`${x(p[0])},${y(p[1])}`).join(' ')} fill="none" stroke={s.colour || vc[i%4]} strokeWidth={2} />}{s.dots && s.points.filter(p=>p.every(Number.isFinite)).map((p,j)=><circle key={j} cx={x(p[0])} cy={y(p[1])} r={4} fill={s.colour || vc[i%4]} />)}</g>)}
+          {series.map((s,i)=><g key={i}>{s.area && <polygon points={[`${x(s.points[0][0])},${y(0)}`,...s.points.map(p=>`${x(p[0])},${y(p[1])}`),`${x(s.points.at(-1)[0])},${y(0)}`].join(' ')} fill={s.colour || vc[i%4]} opacity={.22} />}{s.connect!==false && <polyline points={s.points.filter(p=>p.every(Number.isFinite)).map(p=>`${x(p[0])},${y(p[1])}`).join(' ')} fill="none" stroke={s.colour || vc[i%4]} strokeWidth={2} strokeDasharray={(s.dashed ?? (s.colour || vc[i%4])===vc[1]) && !s.area ? '7 4' : undefined} />}{s.dots && s.points.filter(p=>p.every(Number.isFinite)).map((p,j)=><circle key={j} cx={x(p[0])} cy={y(p[1])} r={4} fill={s.colour || vc[i%4]} />)}</g>)}
           {typeof children==='function' ? children({x,y,left,right,top,bottom}) : children}
         </g>
         {xt.map(v=><g key={v}><line x1={x(v)} x2={x(v)} y1={bottom} y2={bottom+6} stroke="#888" /><VLabel x={x(v)} y={bottom+27} anchor="middle" halo>{vf(v,3)}</VLabel></g>)}

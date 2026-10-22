@@ -3,6 +3,7 @@
 import * as gpuExpansion from "./curriculum/gpu-expansion.js";
 import * as neuralExpansion from "./curriculum/neural-expansion.js";
 import * as crossExpansion from "./curriculum/cross-domain-expansion.js";
+import { generativeTopics, graphTopics, generativeGraphBlueprints } from "./curriculum/generative-graph-expansion.js";
 import { authoredBlueprints } from "./curriculum/blueprints/index.js";
 import { buildQuantitativeTradingSections } from "./curriculum/quantitative-trading.js";
 import { systemDesignDefinition } from "./curriculum/system-design.js";
@@ -226,6 +227,9 @@ const baseTrackDefinitions = [
         topics: [
           { title: "Message Passing & Graph Convolutions (GCN, GAT, GraphSAGE)", level: "intermediate" },
           { title: "Graph Transformers & Geometric Deep Learning", level: "advanced" },
+          graphTopics.linkPrediction,
+          graphTopics.temporal,
+          graphTopics.graphGeneration,
         ],
       },
       {
@@ -425,6 +429,7 @@ const baseTrackDefinitions = [
       {
         name: "Variational Autoencoders",
         topics: [
+          generativeTopics.autoencoders,
           { title: "VAE & ELBO", level: "intermediate" },
           { title: "VQ-VAE & Discrete Latent Spaces", level: "advanced" },
           { title: "Hierarchical & Conditional VAEs", level: "advanced" },
@@ -442,6 +447,9 @@ const baseTrackDefinitions = [
           { title: "Consistency Models & Distillation", level: "advanced" },
           { title: "Controllable Generation (ControlNet, IP-Adapter, T2I-Adapter)", level: "advanced" },
           { title: "DiT (Diffusion Transformers)", level: "frontier" },
+          generativeTopics.rae,
+          generativeTopics.discreteDiffusion,
+          generativeTopics.diffusionAlignment,
         ],
       },
       {
@@ -1942,6 +1950,7 @@ const expansionSections = {
 const existingBlueprints = {
   ...(gpuExpansion.gpuExistingBlueprints || {}),
   ...(neuralExpansion.neuralExistingBlueprints || {}),
+  ...generativeGraphBlueprints,
 };
 const prerequisiteOverrides = {
   ...(crossExpansion.crossDomainPrerequisites || {}),

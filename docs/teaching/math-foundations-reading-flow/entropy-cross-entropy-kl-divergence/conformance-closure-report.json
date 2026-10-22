@@ -1,0 +1,156 @@
+{
+  "url": "http://127.0.0.1:5886/learn/topic/entropy-cross-entropy-kl-divergence",
+  "measuredAt": "2026-10-19T23:48:40.502Z",
+  "views": {
+    "zoom": {
+      "missing": [],
+      "audit": [],
+      "text": [
+        "raw markup: … C ◆ D P=(½,½,0,0); support S={A,B} AB A 0.5 B 0.5…",
+        "raw markup: … D P=(½,½,0,0); support S={A,B} AB A 0.5 B 0.5 C 0…",
+        "raw markup: …sity. The same finite event S={−1,0,1} Law Probabi…",
+        "raw markup: …he same finite event S={−1,0,1} Law Probability of…",
+        "raw markup: …rked solution and reasoning S={first, second} and …",
+        "raw markup: …and reasoning S={first, second} and Q(S)=¾, so the…",
+        "raw markup: … set. The same finite event S={−1,0,1} Three proba…",
+        "raw markup: …he same finite event S={−1,0,1} Three probabilitie…"
+      ],
+      "layout": {
+        "viewport": 768,
+        "document": 768,
+        "svgs": 57,
+        "scrollHints": 23,
+        "column": 411
+      },
+      "figures": 49,
+      "shots": [
+        "zoom-E14.png",
+        "zoom-E28.png"
+      ]
+    },
+    "phone": {
+      "missing": [],
+      "audit": [],
+      "text": [
+        "raw markup: … C ◆ D P=(½,½,0,0); support S={A,B} AB A 0.5 B 0.5…",
+        "raw markup: … D P=(½,½,0,0); support S={A,B} AB A 0.5 B 0.5 C 0…",
+        "raw markup: …sity. The same finite event S={−1,0,1} Law Probabi…",
+        "raw markup: …he same finite event S={−1,0,1} Law Probability of…",
+        "raw markup: …rked solution and reasoning S={first, second} and …",
+        "raw markup: …and reasoning S={first, second} and Q(S)=¾, so the…",
+        "raw markup: … set. The same finite event S={−1,0,1} Three proba…",
+        "raw markup: …he same finite event S={−1,0,1} Three probabilitie…"
+      ],
+      "layout": {
+        "viewport": 390,
+        "document": 390,
+        "svgs": 57,
+        "scrollHints": 10,
+        "column": 350
+      },
+      "figures": 49,
+      "shots": [
+        "phone-E14.png",
+        "phone-E28.png"
+      ]
+    },
+    "desk": {
+      "missing": [],
+      "audit": [],
+      "text": [
+        "raw markup: … C ◆ D P=(½,½,0,0); support S={A,B} AB A 0.5 B 0.5…",
+        "raw markup: … D P=(½,½,0,0); support S={A,B} AB A 0.5 B 0.5 C 0…",
+        "raw markup: …sity. The same finite event S={−1,0,1} Law Probabi…",
+        "raw markup: …he same finite event S={−1,0,1} Law Probability of…",
+        "raw markup: …rked solution and reasoning S={first, second} and …",
+        "raw markup: …and reasoning S={first, second} and Q(S)=¾, so the…",
+        "raw markup: … set. The same finite event S={−1,0,1} Three proba…",
+        "raw markup: …he same finite event S={−1,0,1} Three probabilitie…"
+      ],
+      "layout": {
+        "viewport": 1280,
+        "document": 1280,
+        "svgs": 57,
+        "scrollHints": 0,
+        "column": 760
+      },
+      "figures": 49,
+      "shots": [
+        "desk-E14.png",
+        "desk-E28.png"
+      ]
+    }
+  },
+  "sweeps": {},
+  "leaks": {
+    "1800": 0,
+    "2700": 0,
+    "1.405639": 0,
+    ".469361": 0,
+    ".219361": 0,
+    ".603759": 0,
+    ".969361": 0,
+    "(1/2,3/8,1/8)": 0,
+    "(1/4,1/4,1/2)": 0,
+    "weather station": 0,
+    ".236966": 0,
+    "(0.6,0.3,0.1)": 0,
+    ".938722": 0,
+    "(.25,.75,0)": 0,
+    "(.5,.25,.25)": 0,
+    "washer": 0,
+    ".871342": 0,
+    ".846439": 0,
+    ".904381": 0,
+    ".771733": 0,
+    "(.36,.24)": 0,
+    "(.32,.08)": 0,
+    ".033040": 0,
+    "unknown sender": 0,
+    "600,0,−600": 0,
+    ".440190": 0,
+    "an owl": 0,
+    "12.287712": 0,
+    "log₂5000": 0,
+    "[0,5]": 0,
+    "landing": 0,
+    "E[X²]=1": 0,
+    ".759836": 0,
+    "1.461929": 0,
+    ".477745": 0,
+    "(2,1,1)": 0,
+    "3r⁴": 0,
+    "inverted output": 0,
+    "door sensor": 0,
+    ".346574": 0,
+    ".096574": 0,
+    "2.535940": 0,
+    "(½,¼,¼)": 0,
+    "rework": 0,
+    ".503266": 0,
+    ".068202": 0,
+    ".055303": 0,
+    "(4,1,0,−2)": 0,
+    "(3,0,1,0)": 0,
+    "sound tagger": 0,
+    "(38,46,2)": 0,
+    "23/43": 0,
+    ".534884": 0,
+    ".902703": 0,
+    "45.231612": 0,
+    "1.027991": 0,
+    ".376930": 0,
+    ".033961": 0,
+    "Chinstrap record on Dream": 0
+  },
+  "reach": {
+    "e14ZeroSource": 1,
+    "e14ZeroModel": 2,
+    "e14NearZeroSource": 2,
+    "e14NearZeroModel": 2,
+    "e14Fraction": 2,
+    "e30FourScores": 1,
+    "e38WidthMax": "4"
+  },
+  "errors": []
+}

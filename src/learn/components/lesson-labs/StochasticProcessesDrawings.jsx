@@ -1,8 +1,10 @@
 import { Children, useEffect, useId, useRef, useState } from "react";
 import "./stochastic-processes-flow.css";
 function fmt(value, digits = 5) {
-  if (value === null || value === void 0) return "undefined";
-  if (!Number.isFinite(value)) return String(value);
+  if (value === null || value === void 0) return "—";
+  if (typeof value !== "number") return String(value);
+  if (Number.isNaN(value)) return "—";
+  if (!Number.isFinite(value)) return value > 0 ? "∞" : "−∞";
   if (value !== 0 && Math.abs(value) < 10 ** -digits) return value.toExponential(3);
   return String(Number(value.toFixed(digits)));
 }
@@ -35,7 +37,7 @@ function ScrollRegion({ title, kind = "diagram", className = "sp-local-scroll", 
 }
 function Canvas({ title, height = 260, width = 360, children }) {
   const id = useId();
-  return <ScrollRegion title={title}><svg className="sp-svg" style={{ width: `${width / 16}rem`, minWidth: `${width / 16}rem` }} viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={id}>
+  return <ScrollRegion title={title}><svg className="sp-svg" style={{ width: "100%", maxWidth: `${width * 1.25 / 16}rem` }} viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={id}>
     <title id={id}>{title}</title>
     <defs><marker id={`${id}-arrow`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="currentColor" /></marker></defs>
     <g style={{ "--sp-arrow": `url(#${id}-arrow)` }}>{children}</g>
@@ -64,31 +66,34 @@ function Dot({ at, label, below, className = "", onSelect }) {
     }
   }}>{mark}</g> : <g>{mark}</g>;
 }
-function Table({ title, headers, rows }) {
-  return <ScrollRegion title={title} kind="table" className="sp-table">
+function Table({ title, headers, rows, stack = true }) {
+  return <ScrollRegion title={title} kind="table" className={stack ? "sp-table sp-stackable" : "sp-table"}>
     <table><caption>{title}</caption><thead><tr>{headers.map((header) => <th key={header} scope="col">{header}</th>)}</tr></thead>
-      <tbody>{rows.map((row, i) => <tr key={i}>{row.map((value, j) => j === 0 ? <th key={j} scope="row">{value}</th> : <td key={j}>{typeof value === "number" ? fmt(value) : value ?? "undefined"}</td>)}</tr>)}</tbody>
+      <tbody>{rows.map((row, i) => <tr key={i}>{row.map((value, j) => j === 0 ? <th key={j} scope="row">{value}</th> : <td key={j} data-label={headers[j]}>{typeof value === "number" ? fmt(value) : value ?? "—"}</td>)}</tr>)}</tbody>
     </table>
   </ScrollRegion>;
 }
-function Matrix({ title, values, rowNames, columnNames }) {
-  return <div className="sp-matrix"><Table title={title} headers={["Now / next", ...columnNames]} rows={values.map((row, i) => [rowNames[i], ...row])} /></div>;
+function Matrix({ title, values, rowNames, columnNames, corner = "Now / next" }) {
+  return <div className="sp-matrix"><Table stack={false} title={title} headers={[corner, ...columnNames]} rows={values.map((row, i) => [rowNames[i], ...row])} /></div>;
 }
 function Plot({ title, xDomain = [0, 1], yDomain = [0, 1], xLabel = "Time", yLabel = "Value", series = [], children, height = 280 }) {
   const id = useId();
   const x = (value) => 66 + (value - xDomain[0]) / (xDomain[1] - xDomain[0]) * 270;
   const y = (value) => 212 - (value - yDomain[0]) / (yDomain[1] - yDomain[0]) * 170;
   function ticks(domain) {
-    return [.../* @__PURE__ */ new Set([domain[0], (domain[0] + domain[1]) / 2, domain[1], ...domain[0] < 0 && domain[1] > 0 ? [0] : []])];
+    const span = domain[1] - domain[0];
+    const middle = (domain[0] + domain[1]) / 2;
+    const zeroFits = domain[0] < 0 && domain[1] > 0 && [domain[0], middle, domain[1]].every((tick) => Math.abs(tick) / span > 0.12);
+    return [.../* @__PURE__ */ new Set([domain[0], middle, domain[1], ...zeroFits ? [0] : []])];
   }
   return <div className="sp-plot"><Canvas title={title} height={height}>
     <defs><clipPath id={id}><rect x="60" y="36" width="282" height="182" /></clipPath></defs>
     <Label x="66" y="21" anchor="start">{yLabel}</Label>
     {ticks(yDomain).map((value) => <g key={value}><line x1="66" x2="336" y1={y(value)} y2={y(value)} className="sp-grid" /><Label x="56" y={y(value) + 4} anchor="end">{fmt(value, 3)}</Label></g>)}
-    {ticks(xDomain).map((value) => <g key={value}><line x1={x(value)} x2={x(value)} y1="42" y2="212" className="sp-grid" /><Label x={x(value)} y={value === 0 && xDomain[0] < 0 ? 247 : 230}>{fmt(value, 3)}</Label></g>)}
+    {ticks(xDomain).map((value) => <g key={value}><line x1={x(value)} x2={x(value)} y1="42" y2="212" className="sp-grid" /><Label x={x(value)} y={value === 0 && xDomain[0] < 0 ? 252 : 236}>{fmt(value, 3)}</Label></g>)}
     <Label x="200" y="270">{xLabel}</Label>
     <g clipPath={`url(#${id})`}>{series.map(({ points, className = "" }, i) => <polyline key={i} points={points.map(([a, b]) => `${x(a)},${y(b)}`).join(" ")} className={`sp-line ${className}`} />)}{children?.({ x, y })}</g>
-  </Canvas><p className="sp-units">{xLabel}: [{fmt(xDomain[0])}, {fmt(xDomain[1])}]; {yLabel}: [{fmt(yDomain[0])}, {fmt(yDomain[1])}].</p></div>;
+  </Canvas><p className="sp-sr-only">{xLabel} runs from {fmt(xDomain[0])} to {fmt(xDomain[1])}; {yLabel} runs from {fmt(yDomain[0])} to {fmt(yDomain[1])}.</p></div>;
 }
 function Histories({ law, selected = "", onSelect }) {
   const height = 72 + law.paths.length * 40;
@@ -112,7 +117,7 @@ function Histories({ law, selected = "", onSelect }) {
     <Label x="180" y={height - 10}>Solid: first two bits agree</Label>
   </Canvas>;
 }
-function MassFlow({ matrix, source, step = 1, selected = 0, onSelect }) {
+function MassFlow({ matrix, source, step = 1, selected = 0, onSelect, details = true }) {
   const destination = matrix[0].map((_, j) => source.reduce((sum, mass, i) => sum + mass * matrix[i][j], 0));
   return <div><Canvas title={`Conditional mass routes into step ${step}`} height={320}>
     <Label x="62" y="22">Step {step - 1}</Label><Label x="292" y="22">Step {step}</Label>
@@ -120,7 +125,10 @@ function MassFlow({ matrix, source, step = 1, selected = 0, onSelect }) {
       <Arrow from={[83, 82 + 145 * i]} to={[271, 82 + 145 * j]} bend={i === j ? i === 0 ? -20 : 20 : i === 0 ? -35 : 35} className={p * source[i] === 0 ? "sp-zero" : ""} weight={p * source[i]} />
     </g>))}
     {[0, 1].map((i) => <g key={i}><Dot at={[62, 82 + 145 * i]} label={i === 0 ? "S" : "R"} below={fmt(source[i])} /><Dot at={[292, 82 + 145 * i]} label={i === 0 ? "S" : "R"} below={fmt(destination[i])} /></g>)}
-  </Canvas><p>Each flow width is 1 + 8 × arriving mass in drawing units; dashed faint routes have zero mass. The selected route is amber.</p><Table title="Every route has a source mass and conditional transition" headers={["Route", "Source mass", "Transition", "Arriving mass"]} rows={matrix.flatMap((row, i) => row.map((p, j) => [`${i === 0 ? "S" : "R"} \u2192 ${j === 0 ? "S" : "R"}`, source[i], p, source[i] * p]))} /></div>;
+  </Canvas>{details && <MassFlowDetails matrix={matrix} source={source} />}</div>;
+}
+function MassFlowDetails({ matrix, source }) {
+  return <><p>Each flow width is 1 + 8 × arriving mass in drawing units; dashed faint routes have zero mass. The selected route is amber.</p><Table title="Every route has a source mass and conditional transition" headers={["Route", "Source mass", "Transition", "Arriving mass"]} rows={matrix.flatMap((row, i) => row.map((p, j) => [`${i === 0 ? "S" : "R"} \u2192 ${j === 0 ? "S" : "R"}`, source[i], p, source[i] * p]))} /></>;
 }
 function StepPath({ values, title, xmax = values.length - 1, yDomain = [0, 1], yLabel = "State", className = "", points }) {
   const coordinates = points ?? values.flatMap((value, i) => i === values.length - 1 ? [[i, value]] : [[i, value], [i + 1, value]]);
@@ -130,10 +138,31 @@ function Bars({ values, title, xLabel = "State", yLabel = "Probability", ymax = 
   return <Plot title={title} xDomain={[-0.5, values.length - 0.5]} yDomain={[0, ymax * 1.15]} xLabel={xLabel} yLabel={yLabel}>{({ x, y }) => values.map((value, i) => <g key={i} className={selected === i ? "sp-selected" : ""} onClick={() => onSelect?.(i)}><rect x={x(i - 0.34)} y={y(value)} width={x(i + 0.34) - x(i - 0.34)} height={y(0) - y(value)} className="sp-area" /><Label x={x(i)} y={y(value) - 8}>{fmt(value, 3)}</Label></g>)}</Plot>;
 }
 function ReserveGraph({ result, selected = result.start, onSelect }) {
-  const width = Math.max(360, 60 + result.boundary * 80);
-  return <Canvas title="Actual neighbouring reserve states; boundaries absorb" width={width} height={250}>
-    {Array.from({ length: result.boundary }, (_, i) => <g key={i}><Arrow from={[48 + 80 * i, 96]} to={[98 + 80 * i, 96]} bend="-30" className={i === 0 ? "sp-zero" : ""} label={i === 0 ? "0" : fmt(result.upward)} /><Arrow from={[98 + 80 * i, 130]} to={[48 + 80 * i, 130]} bend="-30" className={i + 1 === result.boundary ? "sp-zero" : "sp-secondary"} label={i + 1 === result.boundary ? "0" : fmt(1 - result.upward)} labelAt={[72 + 80 * i, 163]} /></g>)}
-    {Array.from({ length: result.boundary + 1 }, (_, i) => <Dot key={i} at={[32 + 80 * i, 112]} label={i} below={i === 0 || i === result.boundary ? "Target" : ""} className={selected === i ? "sp-selected" : ""} onSelect={onSelect ? () => onSelect(i) : void 0} />)}
+  const perRow = 5;
+  const rows = Math.ceil((result.boundary + 1) / perRow);
+  const position = (i) => {
+    const row = Math.floor(i / perRow);
+    const column = i % perRow;
+    return [40 + 70 * (row % 2 === 0 ? column : perRow - 1 - column), 72 + 150 * row];
+  };
+  const pair = (i, up) => {
+    const [a, b] = up ? [position(i), position(i + 1)] : [position(i + 1), position(i)];
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const length = Math.hypot(dx, dy);
+    const ux = dx / length;
+    const uy = dy / length;
+    const bend = -24;
+    const from = [a[0] + ux * 18, a[1] + uy * 18];
+    const to = [b[0] - ux * 18, b[1] - uy * 18];
+    const side = [uy, -ux];
+    const labelAt = [(from[0] + to[0]) / 2 + side[0] * 25, (from[1] + to[1]) / 2 + side[1] * 25 + 4];
+    const zero = up ? i === 0 : i + 1 === result.boundary;
+    return <Arrow from={from} to={to} bend={bend} className={zero ? "sp-zero" : up ? "" : "sp-secondary"} label={zero ? "0" : fmt(up ? result.upward : 1 - result.upward)} labelAt={labelAt} />;
+  };
+  return <Canvas title="Actual neighbouring reserve states; boundaries absorb" width={360} height={150 * rows}>
+    {Array.from({ length: result.boundary }, (_, i) => <g key={i}>{pair(i, true)}{pair(i, false)}</g>)}
+    {Array.from({ length: result.boundary + 1 }, (_, i) => <Dot key={i} at={position(i)} label={i} below={i === 0 || i === result.boundary ? "Target" : ""} className={selected === i ? "sp-selected" : ""} onSelect={onSelect ? () => onSelect(i) : void 0} />)}
   </Canvas>;
 }
 export {
@@ -146,6 +175,7 @@ export {
   Histories,
   Label,
   MassFlow,
+  MassFlowDetails,
   Matrix,
   Plot,
   ReserveGraph,

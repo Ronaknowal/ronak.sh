@@ -71,11 +71,11 @@ export function InverseComposition() {
     const ends = [affine.intercept, affine.intercept + affine.slope].sort((a, b) => a - b);
     steps.push({ interval: ends, letter, reversed: affine.slope < 0, text: `apply ${letter}⁻¹: [${ends.map(v => fraction(Math.round(v * 2 ** 10), 2 ** 10)).join(', ')}]` });
   }
-  const height = 30 + steps.length * 64;
+  const height = 30 + steps.length * 76;
   return <FlowLab id="D37" label="Inverse branches applied in itinerary order">
     <DynFigure id="D37" label={`Backward construction of the itinerary interval for ${s.word}`}>
       <DynScene label={`Rows from the target [0,1] back to the starting interval for the word ${s.word}`} width={440} height={height}>
-        {steps.map((step, i) => <Ruler key={i} y={44 + i * 64} label={step.text}
+        {steps.map((step, i) => <Ruler key={i} y={44 + i * 76} label={step.text}
           intervals={[{ from: step.interval[0], to: step.interval[1], colour: step.letter ? branchColour(step.letter) : c.exact, reversed: step.letter ? step.reversed : undefined }]} />)}
       </DynScene>
     </DynFigure>
@@ -94,13 +94,13 @@ export function NestedCylinder() {
   const magnification = 1 / (zoom[1] - zoom[0]);
   return <FlowLab id="D38" label="Nested itinerary intervals and the repeating point">
     <DynFigure id="D38" label={`Nested intervals for the prefixes of ${s.word} and the point that repeats it`}>
-      <DynScene label="Full ruler with one interval per prefix, nested inside each other" width={440} height={84 + prefixes.length * 22}>
+      <DynScene label="Full ruler with one interval per prefix, nested inside each other" width={440} height={92 + prefixes.length * 22}>
         <Ruler y={40} />
         {prefixes.map((prefix, i) => {
           const x = v => 40 + v * 360;
           return <g key={i}>
-            <rect x={x(prefix.interval[0])} y={72 + i * 22} width={Math.max(2, x(prefix.interval[1]) - x(prefix.interval[0]))} height={14} fill={branchColour(s.word[i])} fillOpacity={0.5} />
-            <DynText x={prefix.interval[1] > 0.6 ? x(prefix.interval[0]) - 6 : x(prefix.interval[1]) + 6} y={84 + i * 22}
+            <rect x={x(prefix.interval[0])} y={80 + i * 22} width={Math.max(2, x(prefix.interval[1]) - x(prefix.interval[0]))} height={14} fill={branchColour(s.word[i])} fillOpacity={0.5} />
+            <DynText x={prefix.interval[1] > 0.6 ? x(prefix.interval[0]) - 6 : x(prefix.interval[1]) + 6} y={92 + i * 22}
               anchor={prefix.interval[1] > 0.6 ? 'end' : 'start'} colour={branchColour(s.word[i])} size={14}>{s.word.slice(0, i + 1)}</DynText>
           </g>;
         })}
@@ -123,10 +123,10 @@ export function NestedCylinder() {
 export function CylinderCovers() {
   return <DynFigure id="D39" label="The interval [0.25, 0.5] covers [0, 1] after two tent steps"
     caption="Forward check for LR: the whole interval [1/4, 1/2] goes to [1/2, 1] and then onto all of [0, 1]. In general an n-letter interval has width 2⁻ⁿ and Tⁿ maps it onto [0, 1], so any open interval of starts contains a small interval whose image eventually covers the whole space. This is a proof mechanism, not a finite simulation.">
-    <DynScene label="Three rows: [0.25, 0.5], then [0.5, 1], then [0, 1]" width={440} height={220}>
+    <DynScene label="Three rows: [0.25, 0.5], then [0.5, 1], then [0, 1]" width={440} height={240}>
       <Ruler y={44} label="start [1/4, 1/2]" ticks={[0, 0.25, 0.5, 1]} intervals={[{ from: 0.25, to: 0.5, colour: c.derived, reversed: false }]} />
-      <Ruler y={114} label="after one step (L): [1/2, 1]" intervals={[{ from: 0.5, to: 1, colour: c.first, reversed: false }]} />
-      <Ruler y={184} label="after two steps (R): [0, 1], reversed" intervals={[{ from: 0, to: 1, colour: c.second, reversed: true }]} />
+      <Ruler y={124} label="after one step (L): [1/2, 1]" intervals={[{ from: 0.5, to: 1, colour: c.first, reversed: false }]} />
+      <Ruler y={204} label="after two steps (R): [0, 1], reversed" intervals={[{ from: 0, to: 1, colour: c.second, reversed: true }]} />
     </DynScene>
   </DynFigure>;
 }
@@ -138,15 +138,15 @@ export function ConjugateSquare() {
   const viaLogistic = 4 * psi(s.y) * (1 - psi(s.y));
   return <FlowLab id="D40" label="Two paths around the conjugacy square">
     <DynFigure id="D40" label="Commuting square: tent then coordinate change, or coordinate change then logistic map">
-      <DynScene label={`From y = ${dynNumber(s.y, 4)}: T gives ${dynNumber(T(s.y), 6)}, then ψ gives ${dynNumber(viaTent, 6)}; ψ gives ${dynNumber(psi(s.y), 6)}, then the logistic map gives ${dynNumber(viaLogistic, 6)}`} width={440} height={250}>
+      <DynScene label={`From y = ${dynNumber(s.y, 4)}: T gives ${dynNumber(T(s.y), 6)}, then ψ gives ${dynNumber(viaTent, 6)}; ψ gives ${dynNumber(psi(s.y), 6)}, then the logistic map gives ${dynNumber(viaLogistic, 6)}`} width={440} height={264}>
         <DynText x={40} y={40} colour={c.first}>y = {dynNumber(s.y, 4)}</DynText>
         <DynText x={290} y={40} colour={c.first}>T(y) = {dynNumber(T(s.y), 6)}</DynText>
         <DynText x={40} y={210} colour={c.second}>ψ(y) = {dynNumber(psi(s.y), 6)}</DynText>
         <DynText x={290} y={210} colour={c.derived}>x = {dynNumber(viaTent, 6)}</DynText>
         <DynArrow x1={150} y1={35} x2={280} y2={35} colour={c.first} /><DynText x={215} y={25} anchor="middle" colour={c.first}>tent T</DynText>
-        <DynArrow x1={70} y1={52} x2={70} y2={190} colour={c.second} /><DynText x={78} y={125} colour={c.second}>ψ</DynText>
-        <DynArrow x1={330} y1={52} x2={330} y2={190} colour={c.first} /><DynText x={338} y={125} colour={c.first}>ψ</DynText>
-        <DynArrow x1={180} y1={205} x2={280} y2={205} colour={c.second} /><DynText x={230} y={232} anchor="middle" colour={c.second}>x ↦ 4x(1 − x)</DynText>
+        <DynArrow x1={70} y1={52} x2={70} y2={190} colour={c.second} /><DynText x={86} y={126} colour={c.second}>ψ</DynText>
+        <DynArrow x1={330} y1={52} x2={330} y2={190} colour={c.first} /><DynText x={346} y={126} colour={c.first}>ψ</DynText>
+        <DynArrow x1={180} y1={205} x2={280} y2={205} colour={c.second} /><DynText x={230} y={248} anchor="middle" colour={c.second}>x ↦ 4x(1 − x)</DynText>
       </DynScene>
     </DynFigure>
     <FlowControls>
@@ -179,8 +179,9 @@ export function PushForward() {
   const yLo = H(lo), yHi = H(hi);
   const probability = yHi - yLo;
   return <FlowLab id="D42" label="Uniform tent probability carried into logistic coordinates">
-    <DynFigure id="D42" label="Interval carried from y to x = ψ(y), with the CDF and the density">
-      <DynScene label={`Uniform y interval [${dynNumber(yLo, 6)}, ${dynNumber(yHi, 6)}] mapped to x interval [${lo}, ${hi}]`} width={440} height={150}>
+    <DynFigure id="D42" label="Interval carried from y to x = ψ(y), with the CDF and the density"
+      caption="The amber bar beside the CDF is the selected probability H(hi) − H(lo); the shaded area under the density is the same probability. The density rises without bound at 0 and at 1 but stays integrable, so its curve leaves the drawing at both ends.">
+      <DynScene label={`Uniform y interval [${dynNumber(yLo, 6)}, ${dynNumber(yHi, 6)}] mapped to x interval [${lo}, ${hi}]`} width={440} height={162}>
         <Ruler y={44} label="tent coordinate y (uniform)" ticks={[0, 0.5, 1]} intervals={[{ from: yLo, to: yHi, colour: c.first }]} />
         <Ruler y={120} label="logistic coordinate x = ψ(y)" ticks={[0, 0.25, 0.5, 0.75, 1]} intervals={[{ from: lo, to: hi, colour: c.second }]} />
       </DynScene>
@@ -189,15 +190,14 @@ export function PushForward() {
           xTicks={[0, 0.25, 0.75, 1]} yTicks={[0, 1 / 3, 2 / 3, 1]} xLabel="x" yLabel="H(x)" series={[{ points: dynSamples(0, 1, H, 200), colour: c.derived }]}>
           {({ x, y }) => <g>{[lo, hi].map(v => <DynPoint key={v} x={x(v)} y={y(H(v))} colour={c.second} r={5} />)}
             <line x1={x(hi) + 8} x2={x(hi) + 8} y1={y(H(lo))} y2={y(H(hi))} stroke={c.first} strokeWidth={3} />
-            <DynText x={hi > 0.8 ? x(hi) - 4 : x(hi) + 14} y={(y(H(lo)) + y(H(hi))) / 2 + 5} anchor={hi > 0.8 ? 'end' : 'start'} colour={c.first}>probability</DynText></g>}
+            <DynText x={hi > 0.5 ? x(hi) - 8 : x(hi) + 14} y={(y(H(lo)) + y(H(hi))) / 2 + 5} anchor={hi > 0.5 ? 'end' : 'start'} colour={c.first}>probability</DynText></g>}
         </DynPlot>
         <DynPlot label="Density 1/(π√(x(1 − x))) with the selected area shaded; it diverges at both ends" xDomain={[0, 1]} yDomain={[0, 3]} width={330} height={260}
           xTicks={[0, 0.25, 0.75, 1]} yTicks={[0, 1, 3]} xLabel="x" yLabel="density p(x)" series={[{ points: dynSamples(0.004, 0.996, invariantDensity, 200), colour: c.derived }]}>
           {({ x, y }) => {
             const from = Math.max(lo, 0.004), to = Math.min(hi, 0.996);
             const pts = dynSamples(from, to, invariantDensity, 100).map(([u, v]) => [u, Math.min(v, 3)]);
-            return <g><polygon points={[[from, 0], ...pts, [to, 0]].map(([u, v]) => `${x(u)},${y(v)}`).join(' ')} fill={c.second} fillOpacity={0.3} />
-              <DynText x={x(0.5)} y={y(2.6)} anchor="middle" colour="#c8c5bf">rises without bound at 0 and 1</DynText></g>;
+            return <polygon points={[[from, 0], ...pts, [to, 0]].map(([u, v]) => `${x(u)},${y(v)}`).join(' ')} fill={c.second} fillOpacity={0.3} />;
           }}
         </DynPlot>
       </div>
@@ -221,9 +221,8 @@ export function FiniteGrid() {
         const bits = Array.from({ length: 8 }, (_, k) => Math.floor(value * 2 ** (k + 1)) % 2);
         return <g key={i}>
           <DynText x={20} y={34 + i * 30} colour={c.text}>{`n=${i}`}</DynText>
-          <DynText x={80} y={34 + i * 30} colour={c.first}>{d === 1 ? String(n) : `${n}/${d}`}</DynText>
+          <DynText x={80} y={34 + i * 30} colour={c.first}>{d === 1 ? (n === 1 ? '1 (whole)' : String(n)) : `${n}/${d}`}</DynText>
           {bits.map((bit, k) => <rect key={k} x={180 + k * 26} y={18 + i * 30} width={22} height={20} fill={bit ? c.first : 'none'} fillOpacity={bit ? 0.75 : 0} stroke={c.guide} />)}
-          {value === 1 && <DynText x={398} y={34 + i * 30} colour={c.guide}>whole 1</DynText>}
         </g>;
       })}
     </DynScene>

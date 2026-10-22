@@ -1,0 +1,117 @@
+{
+ "G bound": {
+  "value": 0.13608276348795434,
+  "expected": 0.136083,
+  "ok": true
+ },
+ "G squared bound": {
+  "value": 0.018518518518518517,
+  "expected": 0.018519,
+  "ok": true
+ },
+ "G estimate t^2": {
+  "value": 0.25925925925925924,
+  "expected": 0.259259,
+  "ok": true
+ },
+ "G error t^2": {
+  "value": 0.07407407407407407,
+  "expected": 0.074074,
+  "ok": true
+ },
+ "G scaled bound": {
+  "value": 0.15713484026367722,
+  "expected": 0.157135,
+  "ok": true
+ },
+ "G one-node best": {
+  "value": 0.037037037037037035,
+  "expected": 0.037037,
+  "ok": true
+ },
+ "G lab reach": {
+  "ok": true,
+  "note": "one-node lab: min bound 0.192464 > two-node bound 0.136083; weight 1/3 needs x = 4/3"
+ },
+ "I constant error": {
+  "value": 0.25,
+  "expected": 0.25,
+  "ok": true
+ },
+ "I quadratic error": {
+  "value": 0.0625,
+  "expected": 0.0625,
+  "ok": true
+ },
+ "I LP degree 0": {
+  "value": 0.25,
+  "expected": 0.25,
+  "ok": true
+ },
+ "I LP degree 1": {
+  "value": 0.25000000000000006,
+  "expected": 0.25,
+  "ok": true
+ },
+ "I LP degree 2": {
+  "value": 0.06249999999999935,
+  "expected": 0.0625,
+  "ok": true
+ },
+ "I LP degree 3": {
+  "value": 0.06250000000030359,
+  "expected": 0.0625,
+  "ok": true
+ },
+ "J eigenvalue": {
+  "value": 0.6666666666666712,
+  "expected": 0.6666666666666666,
+  "ok": true
+ },
+ "J L2": {
+  "value": 2.3333333333333335,
+  "expected": 2.3333333333333335,
+  "ok": true
+ },
+ "J RKHS": {
+  "value": 3.0,
+  "expected": 3.0,
+  "ok": true
+ },
+ "L stop large": {
+  "value": 1.0,
+  "expected": 1.0,
+  "ok": true
+ },
+ "L stop small": {
+  "value": 0.3934693402873666,
+  "expected": 0.393469,
+  "ok": true
+ },
+ "L ridge large": {
+  "value": 0.9803921568627451,
+  "expected": 0.980392,
+  "ok": true
+ },
+ "L ridge small": {
+  "value": 0.33333333333333337,
+  "expected": 0.3333333333333333,
+  "ok": true
+ },
+ "L stop half tau": {
+  "value": 0.006931471805599453,
+  "expected": 0.006931,
+  "ok": true
+ },
+ "L flow simulated small": {
+  "value": 0.39347009845273706,
+  "expected": 0.3934693402873666,
+  "ok": true
+ },
+ "L ridge simulated small": {
+  "value": 0.3333333333333322,
+  "expected": 0.33333333333333337,
+  "ok": true
+ },
+ "leaks": []
+}

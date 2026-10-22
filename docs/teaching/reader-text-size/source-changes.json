@@ -1,0 +1,240 @@
+{
+ "recordedOn": "2026-10-22",
+ "note": "Exact before/after SHA-256 and zero-context line diff of every changed source file.",
+ "files": {
+  "src/learn/learning-base.css": {
+   "before": "595f1446ed9d4e5f7d2710b796be26527b58e78796a34d0bcdf4ffffe0717d97",
+   "after": "78c1e8b17f8595cd67dc5c2515b9215de404adbf9b13f84f4b6a90f23e119d34",
+   "beforeIdentity": "hash recorded before editing",
+   "diff": [
+    "@@ -779 +779 @@",
+    "-  font-size: 22px;",
+    "+  font-size: 1.375rem; /* 22px at the default 16px */",
+    "@@ -780,0 +781,10 @@",
+    "+  overflow-wrap: break-word;",
+    "+}",
+    "+",
+    "+/* An inline formula wider than the column wraps inside itself instead of widening the page.",
+    "+   A formula that fits keeps its KaTeX layout. */",
+    "+.reader-article :is(p, li) > .lesson-inline-math .katex .base {",
+    "+  width: auto;",
+    "+  max-width: 100%;",
+    "+  white-space: normal;",
+    "+  overflow-wrap: anywhere;",
+    "@@ -898 +908,3 @@",
+    "-@media (max-width: 720px) {",
+    "+/* Breakpoints use em so they follow the reader's default text size: 45em is 720px at the",
+    "+   default 16px, and a larger default font collapses the sidebar sooner. */",
+    "+@media (max-width: 45em) {",
+    "@@ -944 +956 @@",
+    "-@media (max-width: 440px) {",
+    "+@media (max-width: 27.5em) {"
+   ]
+  },
+  "src/learn/components/lesson-guide.css": {
+   "before": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+   "after": "39ee8bb8a81f4a65517702cafe897c74967af59989cc0a0c64a747be3d0de6d1",
+   "beforeIdentity": "git HEAD blob (file was clean)",
+   "diff": [
+    "@@ -38 +38 @@",
+    "-@media (max-width: 700px) {",
+    "+@media (max-width: 43.75em) {"
+   ]
+  },
+  "src/learn/components/lesson-endings.css": {
+   "before": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+   "after": "62ca8c3249d3e360b0198e60c20ae6e459b5cf519233cb79f8fdc2be247e4f2a",
+   "beforeIdentity": "git HEAD blob (file was clean)",
+   "diff": [
+    "@@ -141 +141 @@",
+    "-@media (max-width: 600px) {",
+    "+@media (max-width: 37.5em) {"
+   ]
+  },
+  "src/learn/components/topic-content.css": {
+   "before": "8ef6856306e028433ad10d8d18cdaf37362ba9db1a17ab8fbe1e1b76d9ce4fb0",
+   "after": "4826ddca9aa3f0c25afe5b8d0e2271b79d4ba99191fa04089608e991810a0ce6",
+   "beforeIdentity": "current central-ledger binding",
+   "diff": [
+    "@@ -57 +57 @@",
+    "-.reader-prerequisites { margin: 0 0 24px; color: #aaa89e; font-size: 14px; line-height: 1.7; }",
+    "+.reader-prerequisites { margin: 0 0 24px; color: #aaa89e; font-size: 0.875rem; line-height: 1.7; }"
+   ]
+  },
+  "src/learn/components/content/lesson-code.css": {
+   "before": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+   "after": "427d00c4bf68af965d0841e528d2f2e169dd1350f2b25fdca0c21071a1a570d0",
+   "beforeIdentity": "hash recorded before editing",
+   "diff": [
+    "@@ -16,2 +16,2 @@",
+    "-  min-height: 40px; padding: 8px 12px; margin: 0; border: 1px solid #51432a; border-radius: 3px;",
+    "-  background: #15130f; color: #e2b55a; font: inherit; font-size: .8rem; line-height: 1.4; text-decoration: none; cursor: pointer;",
+    "+  min-height: 40px; max-width: 100%; padding: 8px 12px; margin: 0; border: 1px solid #51432a; border-radius: 3px;",
+    "+  background: #15130f; color: #e2b55a; font: inherit; font-size: .8rem; line-height: 1.4; text-align: center; overflow-wrap: anywhere; text-decoration: none; cursor: pointer;",
+    "@@ -46 +46 @@",
+    "-@media(max-width: 600px) {",
+    "+@media(max-width: 37.5em) {"
+   ]
+  },
+  "src/learn/components/lesson-labs/lesson-flow.css": {
+   "before": "ebd046da719336c4e3f83ad0073c280ea6da5564de9bb00c80ee60ac9290b2b5",
+   "after": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+   "beforeIdentity": "hash recorded before editing",
+   "diff": [
+    "@@ -88,2 +88,4 @@",
+    "-.lesson-flow .flow-slider > span { display: flex; justify-content: space-between; gap: 0.75rem; }",
+    "-.lesson-flow .flow-slider output { color: var(--flow-value); font-variant-numeric: tabular-nums; }",
+    "+.lesson-flow .flow-slider > span { display: flex; justify-content: space-between; gap: 0.75rem; overflow-wrap: anywhere; }",
+    "+/* A number in the value never breaks; on a narrow row the label wraps first, and a",
+    "+   multi-word value wraps only between words. */",
+    "+.lesson-flow .flow-slider output { overflow-wrap: normal; color: var(--flow-value); font-variant-numeric: tabular-nums; }"
+   ]
+  },
+  "src/learn/components/lesson-labs/lessons.css": {
+   "before": "83fec316b8b2c2665fba9ac98e68fbb961d90e7e6570bc416aed9f9f97369764",
+   "after": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+   "beforeIdentity": "hash recorded before editing",
+   "diff": [
+    "@@ -11 +11 @@",
+    "-.lesson-note { color: #b0b0b0; font-size: 13px; line-height: 1.65; }",
+    "+.lesson-note { color: #b0b0b0; font-size: 0.8125rem; line-height: 1.65; }",
+    "@@ -13 +13 @@",
+    "-.lesson-lab h3 { margin: 0; font-size: 20px; color: #efefef; }",
+    "+.lesson-lab h3 { margin: 0; font-size: 1.25rem; color: #efefef; }",
+    "@@ -16 +16 @@",
+    "-.lesson-controls label { flex: 1 1 160px; display: grid; gap: 6px; font-size: 14px; color: #e4e4e4; }",
+    "+.lesson-controls label { flex: 1 1 160px; display: grid; gap: 6px; font-size: 0.875rem; color: #e4e4e4; }",
+    "@@ -18,0 +19,3 @@",
+    "+/* With large text a long option cannot widen the page. A viewport-based limit (not a percentage)",
+    "+   keeps every select that already fits at the default size, and its flex layout, unchanged. */",
+    "+.lesson-controls select { max-width: calc(100vw - 4rem); }",
+    "@@ -23 +26 @@",
+    "-.lesson-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; }",
+    "+.lesson-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.8125rem; }",
+    "@@ -29 +32 @@",
+    "-.lesson-table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.65; }",
+    "+.lesson-table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.65; } /* 14px at the default 16px; follows text size */",
+    "@@ -33 +36 @@",
+    "-.lesson-sources { border-top: 1px solid #333; margin-top: 40px; padding-top: 12px; font-size: 14px; }",
+    "+.lesson-sources { border-top: 1px solid #333; margin-top: 40px; padding-top: 12px; font-size: 0.875rem; }"
+   ]
+  },
+  "src/learn/components/content/Math.jsx": {
+   "before": "427a466aaa33b2733c7b87cf9c2c8e2ed338a2f234764590b69fafc1b5952459",
+   "after": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+   "beforeIdentity": "hash recorded before editing",
+   "diff": [
+    "@@ -9,0 +10 @@",
+    "+  // rem follows the reader's default text size; 0.8125rem is 13px at the default 16px.",
+    "@@ -12 +13,2 @@",
+    "-      style={{ fontSize: 13 }}",
+    "+      className=\"lesson-inline-math\"",
+    "+      style={{ fontSize: \"0.8125rem\" }}",
+    "@@ -29 +31 @@",
+    "-          fontSize: 11,",
+    "+          fontSize: \"0.6875rem\", // 11px at the default 16px"
+   ]
+  },
+  "src/learn/components/content/Code.jsx": {
+   "before": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+   "after": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+   "beforeIdentity": "hash recorded before editing",
+   "diff": [
+    "@@ -11 +11 @@",
+    "-      fontSize: 12,",
+    "+      fontSize: \"0.75rem\", // 12px at the default 16px; follows the reader's text size"
+   ]
+  },
+  "src/learn/components/content/Callout.jsx": {
+   "before": "810f228309aa7c3e616fcbbb87bc76e768e1ef5c599e57699a9595bee873e758",
+   "after": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+   "beforeIdentity": "current central-ledger binding",
+   "diff": [
+    "@@ -14 +14 @@",
+    "-      fontSize: 14,",
+    "+      fontSize: \"0.875rem\", // 14px at the default 16px; follows text size",
+    "@@ -22 +22 @@",
+    "-        fontSize: 9,",
+    "+        fontSize: \"0.5625rem\","
+   ]
+  },
+  "src/learn/components/content/Figure.jsx": {
+   "before": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+   "after": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+   "beforeIdentity": "git HEAD blob (file was clean)",
+   "diff": [
+    "@@ -10 +10 @@",
+    "-          fontSize: 11,",
+    "+          fontSize: \"0.6875rem\", // 11px at the default 16px"
+   ]
+  },
+  "src/learn/components/content/Headings.jsx": {
+   "before": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+   "after": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+   "beforeIdentity": "current central-ledger binding",
+   "diff": [
+    "@@ -24 +24 @@",
+    "-      fontSize: 22,",
+    "+      fontSize: \"1.375rem\", // 22px at the default 16px",
+    "@@ -25,0 +26 @@",
+    "+      overflowWrap: \"break-word\",",
+    "@@ -38 +39 @@",
+    "-      fontSize: 20,",
+    "+      fontSize: \"1.25rem\", // 20px at the default 16px",
+    "@@ -39,0 +41 @@",
+    "+      overflowWrap: \"break-word\","
+   ]
+  },
+  "src/learn/components/content/RemoteCodeBlock.jsx": {
+   "before": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+   "after": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+   "beforeIdentity": "hash recorded before editing",
+   "diff": [
+    "@@ -35 +35 @@",
+    "-          : <p role=\"status\">{near ? 'Loading program…' : 'The program loads here as you reach this part of the lesson.'}</p>}",
+    "+          : <p role=\"status\">Loading program…</p>}"
+   ]
+  },
+  "src/learn/components/lesson-labs/diagnostics-reading-flow.css": {
+   "before": "9aa82609099c3652e0a288af08cbc767ea196332337dfb0921812929c7bdfe6c",
+   "after": "63ef958993971c721496d51e83a441f24a9e83f4e4aa566db1436d5f5a45f6f6",
+   "beforeIdentity": "git HEAD blob (file was clean)",
+   "diff": [
+    "@@ -20 +20 @@",
+    "-.diagnostics-lesson.lesson-flow p > span[style*=\"font-size: 13px\"] { font-size:1em !important; display:inline-block; vertical-align:middle; max-width:100%; overflow-x:auto; padding-block:.08em; }",
+    "+.diagnostics-lesson.lesson-flow p > span.lesson-inline-math { font-size:1em !important; display:inline-block; vertical-align:middle; max-width:100%; overflow-x:auto; padding-block:.08em; }"
+   ]
+  },
+  "src/learn/components/lesson-labs/second-order-reading-flow.css": {
+   "before": "37f6dd99b6fa8a978e8f6eac6c3402702c401b8c0422d99a1e1ba471f3520284",
+   "after": "d27b7d69dc81e9df4acabe7175f276542b82edfef793fad76709917f668081c7",
+   "beforeIdentity": "current central-ledger binding",
+   "diff": [
+    "@@ -20 +20 @@",
+    "-.second-order-reading-flow p > span[style*=\"font-size: 13px\"] { font-size: 1em !important; }",
+    "+.second-order-reading-flow p > span.lesson-inline-math { font-size: 1em !important; }"
+   ]
+  },
+  "src/learn/data/topics/gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars.jsx": {
+   "before": "82fba61bbaf042b4becaa4c5f1a066770632cf09d4e89eac9bf54ac92db1fe3c",
+   "after": "716098dc221154f123c32b81610edd276bb70883c37b5c4d303eddbfab0ac4db",
+   "beforeIdentity": "hash recorded before editing",
+   "diff": [
+    "@@ -385,5 +385,5 @@",
+    "-      ['Momentum → torch.optim.SGD', 'momentum=.9, dampening=0, nesterov=False; coupled decay enters the buffer', 'Parameter and momentum_buffer'],",
+    "-      ['AdaGrad → torch.optim.Adagrad', 'lr_decay=0, initial_accumulator_value=0; accumulate squared coupled gradients', 'Parameter, cumulative sum and per-parameter step'],",
+    "-      ['RMSProp → torch.optim.RMSprop', 'alpha=.95 maps to the square-history beta2; momentum=0, centered=False; no bias correction', 'Parameter, square_avg and per-parameter step'],",
+    "-      ['Adam → torch.optim.Adam', 'betas=(.9,.95), amsgrad=False, decoupled_weight_decay=False; decay enters both moments', 'Parameter, exp_avg, exp_avg_sq and per-parameter step'],",
+    "-      ['AdamW → torch.optim.AdamW', 'Same betas/epsilon; moments use the data gradient; multiply θ by 1−lr×decay separately', 'Parameter, exp_avg, exp_avg_sq and per-parameter step'],",
+    "+      [<>Momentum → <Code>torch.optim.<wbr />SGD</Code></>, <><Code>momentum=.9</Code>, <Code>dampening=0</Code>, <Code>nesterov=False</Code>; coupled decay enters the buffer</>, <>Parameter and <Code>momentum_buffer</Code></>],",
+    "+      [<>AdaGrad → <Code>torch.optim.<wbr />Adagrad</Code></>, <><Code>lr_decay=0</Code>, <Code>initial_accumulator_value=0</Code>; accumulate squared coupled gradients</>, <>Parameter, cumulative <Code>sum</Code> and per-parameter <Code>step</Code></>],",
+    "+      [<>RMSProp → <Code>torch.optim.<wbr />RMSprop</Code></>, <><Code>alpha=.95</Code> maps to the square-history beta2; <Code>momentum=0</Code>, <Code>centered=False</Code>; no bias correction</>, <>Parameter, <Code>square_avg</Code> and per-parameter <Code>step</Code></>],",
+    "+      [<>Adam → <Code>torch.optim.<wbr />Adam</Code></>, <><Code>betas=(.9,.95)</Code>, <Code>amsgrad=False</Code>, <Code>decoupled_weight_decay=False</Code>; decay enters both moments</>, <>Parameter, <Code>exp_avg</Code>, <Code>exp_avg_sq</Code> and per-parameter <Code>step</Code></>],",
+    "+      [<>AdamW → <Code>torch.optim.<wbr />AdamW</Code></>, 'Same betas/epsilon; moments use the data gradient; multiply θ by 1−lr×decay separately', <>Parameter, <Code>exp_avg</Code>, <Code>exp_avg_sq</Code> and per-parameter <Code>step</Code></>],",
+    "@@ -391 +391 @@",
+    "-    <Prose>Here an absent gradient None skips this parameter entirely; a literal zero vector is an active event. The outer event number records supplied observations, while an optimizer’s active parameter count records only non-skipped updates. SGD stores momentum_buffer and has no step key; its active count below is a trace statistic. The other four routes store their step counts.</Prose>",
+    "+    <Prose>Here an absent gradient <Code>None</Code> skips this parameter entirely; a literal zero vector is an active event. The outer event number records supplied observations, while an optimizer’s active parameter count records only non-skipped updates. SGD stores <Code>momentum_buffer</Code> and has no <Code>step</Code> key; its active count below is a trace statistic. The other four routes store their step counts.</Prose>"
+   ]
+  }
+ }
+}

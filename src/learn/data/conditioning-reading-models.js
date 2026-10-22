@@ -43,16 +43,44 @@ export function toyLattice(from = 1, to = 4, bits = 4) {
   return values.filter(v => v >= from && v < to);
 }
 
-// Lab L1 inputs. Practice 1's 17/8 and 19/8 are deliberately absent.
+// Lab L1: the input is n/64 for n = 64..255, i.e. [1, 4) in steps of 1/64. The presets are
+// the inputs section 2's prose discusses. Practice 1 works in the [4, 8) binade, which the
+// slider cannot reach.
+export const roundingRange = Object.freeze({ min: 64, max: 255, denominator: 64 });
 export const roundingInputs = Object.freeze([
-  { label: '17/16', value: 17 / 16 },
-  { label: '19/16', value: 19 / 16 },
-  { label: '1.3', value: 1.3 },
-  { label: '23/16', value: 23 / 16 },
-  { label: '2.6', value: 2.6 },
-  { label: '41/16', value: 41 / 16 },
-  { label: '3.3', value: 3.3 },
+  { label: '17/16', n: 68 },
+  { label: '19/16', n: 76 },
+  { label: '41/32', n: 82 },
+  { label: '23/16', n: 92 },
 ]);
+const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
+// Exact fraction text for a multiple of 1/64 given as its numerator.
+export function sixtyFourths(n) {
+  const g = gcd(Math.abs(n), 64);
+  return 64 / g === 1 ? String(n / g) : `${n / g}/${64 / g}`;
+}
+// Binary significand and exponent of a positive multiple of 1/64 below 8 (four bits kept).
+export function toySignificand(value) {
+  const exponent = Math.floor(Math.log2(value));
+  const m = value / 2 ** exponent;
+  return { exponent, bits: binaryDigits(m, 3), lastBit: binaryDigits(m, 3).slice(-1) };
+}
+// Everything the rounding lab draws for input n/64.
+export function roundingState(n) {
+  if (!Number.isInteger(n) || n < roundingRange.min || n > roundingRange.max) throw new Error('Use n = 64..255');
+  const value = n / 64;
+  const r = roundToy(value);
+  const toN = v => Math.round(v * 64);
+  return {
+    ...r,
+    n,
+    exact: r.lower === value,
+    midpoint: (r.lower + r.upper) / 2,
+    text: { value: sixtyFourths(n), lower: sixtyFourths(toN(r.lower)), upper: sixtyFourths(toN(r.upper)), midpoint: sixtyFourths(toN((r.lower + r.upper) / 2)), gap: sixtyFourths(toN(r.gap)), error: sixtyFourths(toN(Math.abs(r.stored - value))) },
+    lowerBits: toySignificand(r.lower),
+    upperBits: toySignificand(r.upper),
+  };
+}
 
 // The same toy format with a limited exponent range (exponents −2..1): CS03.
 export const limitedToy = Object.freeze({ bits: 4, minExponent: -2, maxExponent: 1, minNormal: 1 / 4, subnormalGap: 1 / 32, max: 15 / 4, u: 1 / 16 });
@@ -313,3 +341,28 @@ export function nonnormalTrace(steps = 8) {
   for (let n = 0; n <= steps; n += 1) points.push({ n, first: n === 0 ? 0 : 10 * n * 0.5 ** (n - 1), second: 0.5 ** n });
   return points;
 }
+
+// ---------- Added drawings: κ of the function, refinement errors, consistency without stability ----------
+
+// Relative condition number of f(x) = √(1 + x) − 1 (its limit 1 at x = 0).
+export function kappaF(x) {
+  if (!(x > -1)) throw new Error('Use x > −1');
+  const s = Math.sqrt(1 + x);
+  return (s + 1) / (2 * s);
+}
+
+// Exact forward errors printed by the refinement programme at separation 2⁻²⁰
+// (src/learn/data/conditioning-stability-examples.js, id "refinement", expected output).
+export const refinementErrors = Object.freeze([
+  { step: 0, error: 4.16667e-2, text: '4.2×10⁻²', label: 'first solve' },
+  { step: 1, error: 1.39698e-9, text: '1.4×10⁻⁹', label: 'after 1' },
+  { step: 2, error: 0, text: 'exact', label: 'after 2' },
+]);
+
+// yₙ₊₂ = 3yₙ₊₁ − 2yₙ − h f on y′ = 0 from y₀ = 1, y₁ = 1 + h², T = 1, h = 1/N: final error
+// (2ᴺ − 1)/N². Forward Euler from the same y₁ keeps the error h² = 1/N². The inset is the
+// N = 8 run: eₙ = (2ⁿ − 1)/64 = 2ⁿ/64 (root 2) − 1/64 (root 1).
+export const consistencySeries = Object.freeze({
+  finals: [2, 4, 8, 16].map(n => ({ n, unstable: (2 ** n - 1) / n ** 2, euler: 1 / n ** 2 })),
+  inset: Array.from({ length: 9 }, (_, n) => ({ n, error: (2 ** n - 1) / 64, growing: 2 ** n / 64, constant: -1 / 64 })),
+});

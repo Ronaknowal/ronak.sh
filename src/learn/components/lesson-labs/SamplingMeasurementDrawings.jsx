@@ -27,7 +27,7 @@ export function Table({
   headers,
   rows
 }) {
-  return <div className="sm-table-block"><p className="sm-table-title">{label}</p><div className="sm-scroll sm-table-scroll" role="region" tabIndex={0} aria-label={`${label}; use arrow keys to scroll`}><table className="sm-table"><caption className="sm-semantic-caption">{label}</caption><thead><tr>{headers.map((h, i) => <th scope="col" key={i}>{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i}>{r.map((v, j) => <td key={j}>{v}</td>)}</tr>)}</tbody></table></div></div>;
+  return <div className="sm-table-block"><p className="sm-table-title">{label}</p><div className="sm-scroll sm-table-scroll" role="region" tabIndex={0} aria-label={`${label}; use arrow keys to scroll`}><table className={`sm-table ${headers.length >= 3 ? "sm-table-wide" : ""}`}><caption className="sm-semantic-caption">{label}</caption><thead><tr>{headers.map((h, i) => <th scope="col" key={i}>{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i}>{r.map((v, j) => <td key={j} data-label={headers[j]}>{v}</td>)}</tr>)}</tbody></table></div></div>;
 }
 export function Scene({
   label,
@@ -35,7 +35,12 @@ export function Scene({
   children
 }) {
   const id = useId();
-  return <div className="sm-scroll" role="region" tabIndex={0} aria-label={`${label}; use arrow keys to scroll`}><svg className="sm-scene" viewBox={`0 0 340 ${height}`} role="img" aria-labelledby={id}><title id={id}>{label}</title>{children}</svg></div>;
+  return <div className="sm-scene-wrap"><svg className="sm-scene" viewBox={`0 0 340 ${height}`} role="img" aria-labelledby={id}><title id={id}>{label}</title>{children}</svg></div>;
+}
+const niceSteps = [0.1, 0.2, 0.25, 0.4, 0.5, 0.6, 0.8, 1];
+export function lawScale(...laws) {
+  const largest = Math.max(...laws.map(([values, probabilities = null]) => Math.max(...probabilityMass(values, probabilities).map(r => r.mass))));
+  return niceSteps.find(step => largest <= step + 1e-12) ?? 1;
 }
 export function Label({
   x,
@@ -51,7 +56,7 @@ export function Arrow({
   y1,
   x2,
   y2,
-  tone = "gold",
+  tone = "pale",
   dashed = false
 }) {
   const l = Math.hypot(x2 - x1, y2 - y1);
@@ -65,24 +70,27 @@ export function Unit({
   y,
   id,
   value,
-  tone = "gold",
+  tone = "pale",
   selected = false,
   missing = false,
+  dashed = false,
+  filled = false,
   r = 20
 }) {
-  return <g><circle cx={x} cy={y} r={r} className={`sm-unit sm-${tone} ${selected ? "sm-selected" : ""} ${missing ? "sm-open" : ""}`} /><Label x={x} y={y + 5} tone={tone}>{id}</Label>{value !== undefined && <Label x={x} y={y + r + 24}>{value}</Label>}</g>;
+  return <g><circle cx={x} cy={y} r={r} className={`sm-unit sm-${tone} ${selected ? "sm-selected" : ""} ${missing ? "sm-open" : ""} ${dashed ? "sm-dashed" : ""} ${filled ? "sm-filled" : ""}`} /><Label x={x} y={y + 5} tone={tone}>{id}</Label>{value !== undefined && <Label x={x} y={y + r + 24}>{value}</Label>}</g>;
 }
 export function UnitArray({
   values,
   selected = [],
   eligible = null,
   label = "Fixed units",
-  height = 220
+  height = 220,
+  filledOf = null
 }) {
   return <Scene label={label} height={height}><Label x={20} y={24} anchor="start">{label}</Label>{values.map((value, i) => {
       const x = 45 + i % 4 * 82,
         y = 62 + Math.floor(i / 4) * 95;
-      return <Unit key={i} x={x} y={y} id={`U${i + 1}`} value={fmt(value)} tone={tones[i % 4]} selected={selected.includes(i)} missing={eligible !== null && !eligible.includes(i)} />;
+      return <Unit key={i} x={x} y={y} id={`U${i + 1}`} value={fmt(value)} selected={selected.includes(i)} missing={eligible !== null && !eligible.includes(i)} filled={filledOf ? filledOf(value) : false} />;
     })}</Scene>;
 }
 export function NumberLine({
@@ -94,7 +102,9 @@ export function NumberLine({
   height = 220,
   units = "score",
   unitsY = 193,
-  ticks = null
+  ticks = null,
+  targetLabel = "target",
+  targetText = null
 }) {
   const X = v => 45 + (v - range[0]) / (range[1] - range[0]) * 260;
   const ts = ticks || [range[0], (range[0] + range[1]) / 2, range[1]];
@@ -106,11 +116,11 @@ export function NumberLine({
     return {
       value,
       row,
-      tone: v.tone || tones[i % 4],
+      tone: v.tone || "pale",
       id: v.id
     };
   });
-  return <Scene label={label} height={height}><Label x={20} y={25} anchor="start">{label}</Label><line x1={45} x2={305} y1={140} y2={140} className="sm-axis" />{ts.map(v => <g key={v}><line x1={X(v)} x2={X(v)} y1={135} y2={145} className="sm-axis" /><Label x={X(v)} y={168}>{fmt(v)}</Label></g>)}{positioned.map((v, i) => <g key={i}><circle cx={X(v.value)} cy={70 + v.row * 22} r={6} className={`sm-${v.tone || tones[i % 4]}`} />{v.id && <Label x={X(v.value)} y={47 + v.row * 22}>{v.id}</Label>}</g>)}{target !== null && <><line x1={X(target)} x2={X(target)} y1={48} y2={145} className="sm-line sm-rose" /><Label x={X(target)} y={193} tone="rose">target {fmt(target)}</Label></>}{mean !== null && <><path d={`M${X(mean) - 7} 130L${X(mean) + 7} 130L${X(mean)} 117Z`} className="sm-cyan" /><Label x={X(mean)} y={height - 5} tone="cyan">mean {fmt(mean)}</Label></>}<Label x={305} y={unitsY} anchor="end">{units}</Label></Scene>;
+  return <Scene label={label} height={height}><Label x={20} y={25} anchor="start">{label}</Label><line x1={45} x2={305} y1={140} y2={140} className="sm-axis" />{ts.map(v => <g key={v}><line x1={X(v)} x2={X(v)} y1={135} y2={145} className="sm-axis" /><Label x={X(v)} y={168}>{fmt(v)}</Label></g>)}{positioned.map((v, i) => <g key={i}><circle cx={X(v.value)} cy={70 + v.row * 22} r={6} className={`sm-${v.tone}`} />{v.id && <Label x={X(v.value)} y={47 + v.row * 22}>{v.id}</Label>}</g>)}{target !== null && <><line x1={X(target)} x2={X(target)} y1={48} y2={145} className="sm-line sm-rose" /><Label x={X(target)} y={193} tone="rose">{targetText ?? `${targetLabel} ${fmt(target)}`}</Label></>}{mean !== null && <><path d={`M${X(mean) - 7} 130L${X(mean) + 7} 130L${X(mean)} 117Z`} className="sm-cyan" /><Label x={X(mean)} y={height - 5} tone="cyan">mean {fmt(mean)}</Label></>}<Label x={305} y={unitsY} anchor="end">{units}</Label></Scene>;
 }
 export function Law({
   label,
@@ -118,13 +128,15 @@ export function Law({
   probabilities = null,
   range = [0, 18],
   target = null,
-  selected = null
+  selected = null,
+  pmax = null
 }) {
   const selectedKey = selected === null ? null : Number(selected.toFixed(10));
   const rows = probabilityMass(values, probabilities),
     X = v => 50 + (v - range[0]) / (range[1] - range[0]) * 255,
-    Y = p => 220 - p * 150;
-  return <Scene label={label} height={290}><Label x={20} y={25} anchor="start">Probability</Label>{[0, .5, 1].map(p => <g key={p}><line x1={50} x2={305} y1={Y(p)} y2={Y(p)} className="sm-grid" /><Label x={39} y={Y(p) + 5} anchor="end">{p}</Label></g>)}<path d="M50 70V220H305" className="sm-axis" />{rows.map((r, i) => <g key={i}><line x1={X(r.value)} x2={X(r.value)} y1={220} y2={Y(r.mass)} className={`sm-line sm-${r.value === selectedKey ? "gold" : "cyan"}`} /><circle cx={X(r.value)} cy={Y(r.mass)} r={4} className={`sm-${r.value === selectedKey ? "gold" : "cyan"}`} /></g>)}{target !== null && <line x1={X(target)} x2={X(target)} y1={62} y2={220} className="sm-line sm-rose" strokeDasharray="4 3" />}{[range[0], (range[0] + range[1]) / 2, range[1]].map(v => <Label key={v} x={X(v)} y={247}>{fmt(v)}</Label>)}<Label x={170} y={280}>{label}</Label></Scene>;
+    top = pmax ?? lawScale([values, probabilities]),
+    Y = p => 220 - p / top * 150;
+  return <Scene label={label} height={290}><Label x={20} y={25} anchor="start">Probability</Label>{[0, top / 2, top].map(p => <g key={p}><line x1={50} x2={305} y1={Y(p)} y2={Y(p)} className="sm-grid" /><Label x={45} y={Y(p) + 5} anchor="end">{fmt(p, 3)}</Label></g>)}<path d="M50 70V220H305" className="sm-axis" />{rows.map((r, i) => <g key={i}><line x1={X(r.value)} x2={X(r.value)} y1={220} y2={Y(r.mass)} className={`sm-line sm-${r.value === selectedKey ? "gold" : "cyan"}`} /><circle cx={X(r.value)} cy={Y(r.mass)} r={4} className={`sm-${r.value === selectedKey ? "gold" : "cyan"}`} /></g>)}{target !== null && <line x1={X(target)} x2={X(target)} y1={62} y2={220} className="sm-line sm-rose" strokeDasharray="4 3" />}{[range[0], (range[0] + range[1]) / 2, range[1]].map(v => <Label key={v} x={X(v)} y={247}>{fmt(v)}</Label>)}<Label x={170} y={280}>{label}</Label></Scene>;
 }
 export function Contributions({
   label,
@@ -165,8 +177,8 @@ export function AssignmentDrawing({
   return <Compare><Scene label="Constructed potential outcomes and observed projection" height={580}><Label x={67} y={25}>Y(0)</Label><Label x={232} y={25}>Y(1)</Label>{state.baseline.map((v, i) => {
         const y = 63 + i * 80,
           on = a.indices.includes(i);
-        return <g key={i}><Unit x={67} y={y} id={`U${i + 1}`} value={fmt(v)} tone="cyan" selected={!on} /><Unit x={232} y={y} id={`U${i + 1}`} value={fmt(state.treated[i])} tone="gold" selected={on} /><Arrow x1={90} y1={y} x2={210} y2={y} tone={tones[i % 4]} /><Label x={149} y={y - 13}>τ {fmt(state.effects[i])}</Label></g>;
-      })}<Label x={170} y={565}>White ring: assigned/observed</Label></Scene><Table label="Actual observed projection" headers={["Unit", "Assigned", "Observed"]} rows={a.observed.map((v, i) => [`U${i + 1}`, a.indices.includes(i) ? "A" : "B", fmt(v)])} /></Compare>;
+        return <g key={i}><Unit x={67} y={y} id={`U${i + 1}`} value={fmt(v)} tone="cyan" dashed selected={!on} /><Unit x={232} y={y} id={`U${i + 1}`} value={fmt(state.treated[i])} tone="gold" selected={on} /><Arrow x1={90} y1={y} x2={210} y2={y} /><Label x={149} y={y - 13}>τ {fmt(state.effects[i])}</Label></g>;
+      })}<Label x={170} y={565}>White ring: assigned/observed</Label></Scene><Table label="Actual observed projection" headers={["Unit", "Assigned", "Observed"]} rows={a.observed.map((v, i) => [`U${i + 1}`, a.indices.includes(i) ? "Treatment" : "Control", fmt(v)])} /></Compare>;
 }
 export function FactorialDrawing({
   state

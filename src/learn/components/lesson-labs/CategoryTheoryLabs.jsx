@@ -210,30 +210,48 @@ function JointGrid({ x, y, joint, title }) {
     <Tag x={x + w + (w - 4) / 2} y={y + 2 * h + 12} size="small" tone="muted">1</Tag>
   </g>;
 }
+// The two wirings of C15, drawn from a left edge x0 and top y0.
+function CopyWiring({ x0 = 0, y0 = 0 }) {
+  return <g transform={`translate(${x0} ${y0})`}>
+    <rect x={30} y={44} width={54} height={34} rx="4" fill="#171717" stroke={ink.pale} strokeWidth="1.6" />
+    <Tag x={57} y={66}>coin</Tag>
+    <line x1={84} y1={61} x2={120} y2={61} stroke={ink.pale} strokeWidth="1.8" />
+    <circle cx={124} cy={61} r={5} fill={ink.pale} />
+    <path d="M124 61C140 61 140 36 172 36" fill="none" stroke={ink.pale} strokeWidth="1.8" />
+    <path d="M124 61C140 61 140 86 172 86" fill="none" stroke={ink.pale} strokeWidth="1.8" />
+    <Tag x={120} y={110} size="small" tone="muted">copy node</Tag>
+    <Tag x={180} y={40} size="small" anchor="start">bit</Tag>
+    <Tag x={180} y={90} size="small" anchor="start">same bit</Tag>
+  </g>;
+}
+function IndependentWiring({ x0 = 0, y0 = 0 }) {
+  return <g transform={`translate(${x0} ${y0})`}>
+    {[36, 86].map(y => <g key={y}>
+      <rect x={0} y={y - 17} width={54} height={34} rx="4" fill="#171717" stroke={ink.pale} strokeWidth="1.6" />
+      <Tag x={27} y={y + 5}>coin</Tag>
+      <line x1={54} y1={y} x2={98} y2={y} stroke={ink.pale} strokeWidth="1.8" />
+    </g>)}
+    <Tag x={106} y={40} size="small" anchor="start">first</Tag>
+    <Tag x={106} y={90} size="small" anchor="start">second</Tag>
+  </g>;
+}
 export function StochasticCopyLab() {
   const [percent, setPercent] = useState(50);
   const result = stochasticCopySnapshot(percent);
   const m = useMarkers();
+  // Narrow composition: each wiring directly above its own joint grid, the copy experiment first.
+  const narrow = { viewBox: '0 0 250 600', maxWidth: '16em', children: <>
+    <CopyWiring x0={-14} />
+    <JointGrid x={60} y={154} joint={result.copied} title="joint after copying" />
+    <IndependentWiring x0={56} y0={300} />
+    <JointGrid x={60} y={454} joint={result.independent} title="two independent draws" />
+  </> };
   return <FlowLab id="L5" label="Copy one random draw, or draw twice">
-    <CtFigure id="C15" viewBox="0 0 440 290" maxWidth={560}
+    <CtFigure id="C15" viewBox="0 0 440 290" maxWidth={560} narrow={narrow}
       label={`Left string diagram: one coin box feeds a copy node whose two output wires carry the same bit. Right: two coin boxes side by side. Under each, a two by two joint grid; with chance ${fmt(result.p)} of 1 the copied grid has diagonal ${fmt(result.copied[0][0])} and ${fmt(result.copied[1][1])}, the independent grid ${result.independent.flat().map(fmt).join(', ')}.`}>
       {m.defs}
-      <rect x={30} y={44} width={54} height={34} rx="4" fill="#171717" stroke={ink.pale} strokeWidth="1.6" />
-      <Tag x={57} y={66}>coin</Tag>
-      <line x1={84} y1={61} x2={120} y2={61} stroke={ink.pale} strokeWidth="1.8" />
-      <circle cx={124} cy={61} r={5} fill={ink.pale} />
-      <path d="M124 61C140 61 140 36 172 36" fill="none" stroke={ink.pale} strokeWidth="1.8" />
-      <path d="M124 61C140 61 140 86 172 86" fill="none" stroke={ink.pale} strokeWidth="1.8" />
-      <Tag x={120} y={110} size="small" tone="muted">copy node</Tag>
-      <Tag x={180} y={40} size="small" anchor="start">bit</Tag>
-      <Tag x={180} y={90} size="small" anchor="start">same bit</Tag>
-      {[36, 86].map(y => <g key={y}>
-        <rect x={262} y={y - 17} width={54} height={34} rx="4" fill="#171717" stroke={ink.pale} strokeWidth="1.6" />
-        <Tag x={289} y={y + 5}>coin</Tag>
-        <line x1={316} y1={y} x2={360} y2={y} stroke={ink.pale} strokeWidth="1.8" />
-      </g>)}
-      <Tag x={392} y={40} size="small">first</Tag>
-      <Tag x={392} y={90} size="small">second</Tag>
+      <CopyWiring />
+      <IndependentWiring x0={262} />
       <JointGrid x={44} y={150} joint={result.copied} title="joint after copying" />
       <JointGrid x={276} y={150} joint={result.independent} title="two independent draws" />
     </CtFigure>

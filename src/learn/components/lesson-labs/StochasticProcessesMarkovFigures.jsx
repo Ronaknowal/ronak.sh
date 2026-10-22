@@ -3,7 +3,7 @@ import { Figure, Canvas, Label, Arrow, Dot, Compare, Histories, Matrix, MassFlow
 function ProcessIndexFigure(props) {
   return <Figure {...props} title="A column is one random state; a row trace is a realization" caption="Dots are observations at integer times. Joining them tracks their order; it does not assert a measured state between observations. Amber realizes 0,1,1,0; the dashed comparison realizes 1,0,0,1.">
     <Plot title="Two discrete four-observation histories on the same axes" xDomain={[0, 3]} yDomain={[-0.25, 1.25]} xLabel="Observation time" yLabel="Binary state" series={[{ points: [[0, 0], [1, 1], [2, 1], [3, 0]] }, { points: [[0, 1], [1, 0], [2, 0], [3, 1]], className: "sp-secondary" }]}>
-      {({ x, y }) => <><rect x={x(2) - 10} y="42" width="20" height="170" className="sp-area" />{[0, 1, 1, 0].map((bit, i) => <circle key={i} cx={x(i)} cy={y(bit)} r="4" className="sp-bit" />)}<Label x={x(2)} y="65">X₂</Label></>}
+      {({ x, y }) => <><rect x={x(2) - 10} y="42" width="20" height="170" className="sp-area" />{[0, 1, 1, 0].map((bit, i) => <circle key={i} cx={x(i)} cy={y(bit)} r="4" className="sp-bit" />)}<Label x={x(2)} y="56">X₂</Label></>}
     </Plot>
   </Figure>;
 }
@@ -113,6 +113,26 @@ function CesaroContractionFigure(props) {
     </Canvas>
   </Figure>;
 }
+function PositivePowerFigure(props) {
+  const powers = [
+    [["0", "1", "0"], ["0", "½", "½"], ["1", "0", "0"]],
+    [["0", "½", "½"], ["½", "¼", "¼"], ["0", "1", "0"]],
+    [["½", "¼", "¼"], ["¼", "⅝", "⅛"], ["0", "½", "½"]],
+    [["¼", "⅝", "⅛"], ["⅛", "9/16", "5/16"], ["½", "¼", "¼"]]
+  ];
+  const names = ["A", "B", "C"];
+  return <Figure {...props} title="Zero entries of P, P², P³ and P⁴ fill in" caption="Dashed cells are zero; amber outlines mark entries that became positive at that power. P³ still has the zero C→A entry; every entry of P⁴ is positive. Its smallest entry is δ=⅛, so with d=3 states each row of P⁴ contains common mass dδ=⅜ spread uniformly.">
+    <div className="sp-power-strip">{powers.map((matrix, k) => <Canvas key={k} title={`P to the power ${k + 1}: rows are current states, columns states ${k + 1} steps later`} width={190} height={200}>
+      <Label x="105" y="22">{["P", "P²", "P³", "P⁴"][k]}</Label>
+      {names.map((name, j) => <Label key={`c${j}`} x={62 + 46 * j} y="48">{name}</Label>)}
+      {matrix.map((row, i) => <g key={i}><Label x="22" y={84 + 46 * i}>{names[i]}</Label>{row.map((value, j) => {
+        const zero = value === "0";
+        const fresh = !zero && k > 0 && powers[k - 1][i][j] === "0";
+        return <g key={j}><rect x={40 + 46 * j} y={57 + 46 * i} width="44" height="44" fill="none" stroke={fresh ? "#edc267" : "#ded5bf"} strokeWidth={fresh ? 2.5 : 1} strokeDasharray={zero ? "3 4" : void 0} opacity={zero ? 0.55 : 1} /><Label x={62 + 46 * j} y={84 + 46 * i} className={zero ? "sp-faint" : ""}>{value}</Label></g>;
+      })}</g>)}
+    </Canvas>)}</div>
+  </Figure>;
+}
 function ReturnRewardFigure(props) {
   const path = ["A", "B", "B", "A", "A", "B", "A"];
   return <Figure {...props} title="Return cycles carry step lengths and visit rewards" caption="Cuts occur at returns to A. The three complete cycles have lengths 3,1,2 and B-visit rewards 2,0,1. This literal prefix has reward/length 3/6; the theorem uses expected cycle reward divided by expected cycle length, under the stated recurrence assumptions.">
@@ -136,7 +156,7 @@ function FirstStepEquationFigure(props) {
 }
 function TransientVisitBlocksFigure(props) {
   const result = absorptionState();
-  return <Figure {...props} title="Transient blocks count visits before absorption" caption="Q wires reserves 1–3 to one another. R wires them to targets 0 and 4. The entry Fᵢⱼ adds visits at time 0,1,2,… before absorption. Directly solving (I−Q) avoids explicitly forming an inverse in the maintained programme.">
+  return <Figure {...props} title="Transient blocks count visits before absorption" caption="Q wires reserves 1–3 to one another. R wires them to targets 0 and 4. The entry Fᵢⱼ adds visits at time 0,1,2,… before absorption. The programmes solve with (I−Q) directly instead of forming its inverse.">
     <Compare><Matrix title="Q: transient → transient" values={result.q} rowNames={["1", "2", "3"]} columnNames={["1", "2", "3"]} /><Matrix title="R: transient → targets" values={[[0.5, 0], [0, 0], [0, 0.5]]} rowNames={["1", "2", "3"]} columnNames={["0", "4"]} /></Compare>
     <Matrix title="F: expected visits including the current state" values={result.visits} rowNames={["1", "2", "3"]} columnNames={["1", "2", "3"]} />
     <Canvas title="Actual transient return routes contribute to F₂₂" height={270}><Label x="43" y="25">Time 0</Label><Label x="172" y="25">Time 1</Label><Label x="310" y="25">Time 2</Label><Dot at={[43, 129]} label="2" below="Mass 1" /><Dot at={[172, 65]} label="1" /><Dot at={[172, 194]} label="3" /><Dot at={[310, 129]} label="2" below="Return .5" /><Arrow from={[60, 122]} to={[154, 71]} label=".5" labelAt={[91, 67]} /><Arrow from={[60, 137]} to={[154, 187]} label=".5" labelAt={[92, 195]} /><Arrow from={[189, 72]} to={[292, 123]} label=".5" labelAt={[269, 65]} /><Arrow from={[189, 187]} to={[292, 137]} label=".5" labelAt={[269, 195]} /><Label x="180" y="252">Visit contributions at 2: 1, 0, .5, 0, .25, …</Label></Canvas>
@@ -163,6 +183,7 @@ export {
   MarkovFactorizationFigure,
   PathSupportFigure,
   PeriodLazyFigure,
+  PositivePowerFigure,
   ProcessIndexFigure,
   ReturnRewardFigure,
   StateCoarseningFigure,

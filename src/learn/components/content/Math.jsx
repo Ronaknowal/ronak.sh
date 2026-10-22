@@ -7,9 +7,11 @@ export function Math({ children }) {
     displayMode: false,
     throwOnError: false,
   });
+  // rem follows the reader's default text size; 0.8125rem is 13px at the default 16px.
   return (
     <span
-      style={{ fontSize: 13 }}
+      className="lesson-inline-math"
+      style={{ fontSize: "0.8125rem" }}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
@@ -26,7 +28,7 @@ export function MathBlock({ children, caption }) {
       {caption && (
         <div style={{
           fontFamily: fonts.mono,
-          fontSize: 11,
+          fontSize: "0.6875rem", // 11px at the default 16px
           color: colors.textDim,
           marginTop: 8,
         }}>

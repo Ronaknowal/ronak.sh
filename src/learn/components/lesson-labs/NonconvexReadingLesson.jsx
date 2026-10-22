@@ -39,7 +39,7 @@ export default function NonconvexReadingLesson() {
 
 <Prose>{"The "}<strong>{"derivative"}</strong>{" is the slope at a candidate. A differentiable interior extremum must have zero slope, since otherwise a sufficiently short move in one direction improves the value. The "}<a href={"/learn/topic/convex-optimization#4-certify-a-constrained-solution"}>{"supporting-plane guarantee from Convex Optimization"}</a>{" supplies a stronger conclusion under its assumptions: for a differentiable convex objective F on all of ℝⁿ, an exactly zero gradient at θ* gives F(θ) ≥ F(θ*) + ∇F(θ*)·(θ−θ*) = F(θ*) for every θ, so θ* is a global minimum. A small numerical gradient is not the same as exact zero and needs an additional quantitative bound to certify a small value error. Our tilted well is nonconvex, so its zero slopes require a fresh local and global comparison. Differentiate once for slope and again for how that slope changes:"}</Prose>
 
-<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"W_\\delta'(x)=x^3-x+\\delta,\\qquad W_\\delta''(x)=3x^2-1."}</MathBlock></div>
+<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\begin{gathered}W_\\delta'(x)=x^3-x+\\delta,\\\\ W_\\delta''(x)=3x^2-1.\\end{gathered}"}</MathBlock></div>
 
 <Drawing id="N03" />
 
@@ -55,7 +55,7 @@ export default function NonconvexReadingLesson() {
 
 <Drawing id="N05" />
 
-<Prose>{"At x=.8 and δ=.15, the slope is .8³−.8+.15=−.138. With learning rate η=.12, gradient descent proposes displacement −ηW′=.01656, giving x_new=.81656. The displacement points toward increasing x because the local slope is negative. Its length is the chosen rate times the actual slope magnitude. Evaluating the new curve point measures what that proposal achieved."}</Prose>
+<Prose>{"At x=.8 and δ=.15, the slope is .8³−.8+.15=−.138. With learning rate η=.12, gradient descent proposes displacement −ηW′=.01656, giving the new parameter .81656. The displacement points toward increasing x because the local slope is negative. Its length is the chosen rate times the actual slope magnitude. Evaluating the new curve point measures what that proposal achieved."}</Prose>
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"x_{k+1}=x_k-\\eta W_\\delta'(x_k)."}</MathBlock></div>
 
@@ -125,7 +125,7 @@ export default function NonconvexReadingLesson() {
 
 <Prose>{"Its two slopes are ∂F/∂x=2x+y=.3 and ∂F/∂y=x+4y=−.2. They form the gradient vector (.3,−.2). Move by (.1,0): the gradient changes by (.2,.1). Move by (0,.1): it changes by (.1,.4). Dividing those gradient changes by .1 gives the two columns of the "}<strong>{"Hessian"}</strong>{", the matrix of second derivatives:"}</Prose>
 
-<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\nabla F=\\begin{pmatrix}2x+y\\\\x+4y\\end{pmatrix},\\qquad\nH=\\begin{pmatrix}2&1\\\\1&4\\end{pmatrix}."}</MathBlock></div>
+<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\begin{gathered}\\nabla F=\\begin{pmatrix}2x+y\\\\x+4y\\end{pmatrix},\\\\H=\\begin{pmatrix}2&1\\\\1&4\\end{pmatrix}.\\end{gathered}"}</MathBlock></div>
 
 <Prose>{"For this quadratic the gradient-change relation is exact, Δ∇F=Hh. For a general smooth objective it is the first-order approximation for a small displacement h. Twice continuously differentiable, or C², objectives have a symmetric Hessian in an open neighborhood."}</Prose>
 
@@ -137,7 +137,7 @@ export default function NonconvexReadingLesson() {
 
 <Prose>{"For a general C² function, the corresponding local statement is"}</Prose>
 
-<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"F(\\theta_*+h)-F(\\theta_*)=\n\\nabla F(\\theta_*)^\\top h+\\frac12h^\\top Hh+r(h),\n\\qquad \\frac{r(h)}{\\|h\\|^2}\\longrightarrow0\\quad(h\\to0)."}</MathBlock></div>
+<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\begin{aligned}&F(\\theta_*+h)-F(\\theta_*)\\\\&\\quad=\\nabla F(\\theta_*)^\\top h\\\\&\\qquad+\\tfrac12h^\\top Hh+r(h),\\\\&\\frac{r(h)}{\\|h\\|^2}\\longrightarrow0\\quad(h\\to0).\\end{aligned}"}</MathBlock></div>
 
 <Prose>{"At a stationary point the linear term vanishes. The quadratic term may then lead the height change, but the remainder still exists. On the saddle x²−y² at the origin, h=(.2,.1) gives change .03 exactly from the quadratic term. Later quartic examples will have a zero quadratic prediction and a nonzero actual change."}</Prose>
 
@@ -153,7 +153,7 @@ export default function NonconvexReadingLesson() {
 
 <Prose>{"Let m>0 be its smallest eigenvalue. Then hᵀHh≥m‖h‖². For sufficiently small nonzero h, the remainder satisfies |r(h)|<m‖h‖²/4. At a stationary point,"}</Prose>
 
-<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"F(\\theta_*+h)-F(\\theta_*)\\ge\n\\frac m2\\|h\\|^2-\\frac m4\\|h\\|^2\n=\\frac m4\\|h\\|^2>0."}</MathBlock></div>
+<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\begin{aligned}&F(\\theta_*+h)-F(\\theta_*)\\\\&\\quad\\ge\\frac m2\\|h\\|^2-\\frac m4\\|h\\|^2\\\\&\\quad=\\frac m4\\|h\\|^2>0.\\end{aligned}"}</MathBlock></div>
 
 <Prose>{"The same neighborhood controls the remainder for all directions; that is the key step that sampled slices alone do not supply. Negative definiteness proves a strict local maximum by reversing signs. When there are both positive and negative eigenvalues, their restrictions produce opposite signs of height change for sufficiently small nonzero t, establishing a saddle."}</Prose>
 
@@ -191,13 +191,13 @@ export default function NonconvexReadingLesson() {
 
 <Prose>{"Coordinate by coordinate, the rule is"}</Prose>
 
-<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\nabla F=(2x,-2y),\\qquad\nx_{k+1}=(1-2\\eta)x_k,\\qquad\ny_{k+1}=(1+2\\eta)y_k."}</MathBlock></div>
+<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\begin{gathered}\\nabla F=(2x,-2y),\\\\x_{k+1}=(1-2\\eta)x_k,\\\\y_{k+1}=(1+2\\eta)y_k.\\end{gathered}"}</MathBlock></div>
 
 <Drawing id="N18" />
 
 <Prose>{"For 0<η<1, |1−2η|<1, so x contracts. The y multiplier exceeds 1. The exact line y=0 is a "}<strong>{"stable subspace"}</strong>{" of this recurrence: a point on it stays there and approaches the saddle. Any nonzero y grows in magnitude, preserving its sign. At η=.1 and x₀=.6,"}</Prose>
 
-<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"x_k=.6(.8)^k,\\qquad y_k=y_0(1.2)^k."}</MathBlock></div>
+<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\begin{gathered}x_k=.6(.8)^k,\\\\y_k=y_0(1.2)^k.\\end{gathered}"}</MathBlock></div>
 
 <Prose>{"After 20 updates x≈.006918. An initial y₀=0 remains exactly zero, while y₀=.001 reaches approximately .038338. Keep the tiny initial displacement visible rather than rounding it into the stable line."}</Prose>
 
@@ -219,7 +219,7 @@ export default function NonconvexReadingLesson() {
 
 <Prose>{"Take two equally weighted example losses. Their gradients have opposite extra arrows, so their midpoint is the full-data gradient. With unit direction v, amplitude a≥0 and sign s∈{−1,+1}, define"}</Prose>
 
-<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\ell_s(x,y)=x^2-y^2+s\\,a\\,v^\\top(x,y),\\qquad\nF=\\tfrac12(\\ell_{-1}+\\ell_{+1})=x^2-y^2."}</MathBlock></div>
+<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\begin{aligned}\\ell_s(x,y)&=x^2-y^2\\\\&\\quad+s\\,a\\,v^\\top(x,y),\\\\F&=\\tfrac12(\\ell_{-1}+\\ell_{+1})\\\\&=x^2-y^2.\\end{aligned}"}</MathBlock></div>
 
 <Prose>{"Selecting either example uniformly gives sample gradient ∇F+sav. Its mean is ∇F: the signs cancel in expectation. At (.6,0), amplitude .2 and y-only direction v=(0,1), the two sample gradients are (1.2,.2) and (1.2,−.2). At rate .1 they propose (.48,−.02) and (.48,.02). Their average update stays on y=0, while either realized sampled update leaves it."}</Prose>
 
@@ -243,7 +243,7 @@ export default function NonconvexReadingLesson() {
 
 <Prose>{"Each sign has mean zero and square one. For i≠j, independence gives E[sᵢsⱼ]=E[sᵢ]E[sⱼ]=0, so the paired cross terms in the square cancel in expectation. The remaining diagonal terms are the squares of the individual weights:"}</Prose>
 
-<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\mathbb E[y_k]=0,\\qquad\n\\mathbb E[y_k^2]=\\eta^2a^2\\sum_{j=0}^{k-1}r^{2j}."}</MathBlock></div>
+<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\begin{gathered}\\mathbb E[y_k]=0,\\\\\\mathbb E[y_k^2]=\\eta^2a^2\\sum_{j=0}^{k-1}r^{2j}.\\end{gathered}"}</MathBlock></div>
 
 <Prose>{"The mean signed position remains zero while its second moment grows. This conclusion belongs to the distribution over signs; it is not a path the individual realizations are expected to follow."}</Prose>
 
@@ -251,7 +251,7 @@ export default function NonconvexReadingLesson() {
 
 <Prose>{"At the reference k=8, there are 2⁸=256 sign sequences, each with probability 1/256. Their complete enumeration gives E[y₈²]≈.015899 for η=.1 and a=.2 under y-only noise, while x-only noise keeps y exactly zero. The distribution and its weighted-square contributions in this panel are explicitly the "}<strong>{"eight-step reference"}</strong>{", fixed at η=.1 and a=.2. If the live path is moved to k=24 or its amplitude is changed, its current-moment readout uses the selected k and amplitude in the formula; the fixed 256-outcome panel retains its stated eight-step reference parameters. One selected path, a current-horizon expectation and an eight-step reference answer different questions."}</Prose>
 
-<Prose>{"Save as "}<code>{"noise.py"}</code>{", then run "}<code>{"python noise.py"}</code>{". The explicit sampled update accepts a declared sign sequence, and "}<code>{"itertools.product"}</code>{" supplies every sequence of eight signs. "}<code>{"endpoints"}</code>{" has shape (256,2); its y column supplies the mean squared coordinate. The independent geometric-weight sum checks that finite distribution exactly up to floating-point arithmetic. This O(k2ᵏ) reference calculation is appropriate for eight steps; the analytic moment is the efficient route for a larger horizon. The programme stores O(k) history for one run and O(2ᵏ) endpoints, rather than a Monte Carlo sample with uncertainty bars."}</Prose>
+<Prose>{"Save as "}<code>{"noise.py"}</code>{", then run "}<code>{"python noise.py"}</code>{". The explicit sampled update accepts a declared sign sequence, and "}<code>{"itertools.product"}</code>{" supplies every sequence of eight signs. "}<code>{"endpoints"}</code>{" has shape (256,2); its y column supplies the mean squared coordinate. The independent geometric-weight sum checks that finite distribution exactly up to floating-point arithmetic. This O(k·2ᵏ) reference calculation is appropriate for eight steps; the analytic moment is the efficient route for a larger horizon. The programme stores O(k) history for one run and O(2ᵏ) endpoints, rather than a Monte Carlo sample with uncertainty bars."}</Prose>
 
 <Payload file="noise.py" /><Prose>Saved stdout:</Prose><Payload file="noise.py.stdout.txt" output />
 
@@ -283,7 +283,7 @@ export default function NonconvexReadingLesson() {
 
 <Prose>{"To see that direction mathematically, differentiate the product before the squared error. With r=ab−1,"}</Prose>
 
-<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\nabla F=r\\begin{bmatrix}b\\\\a\\end{bmatrix},\\qquad\nH=\\begin{bmatrix}b^2&2ab-1\\\\2ab-1&a^2\\end{bmatrix}."}</MathBlock></div>
+<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\begin{gathered}\\nabla F=r\\begin{bmatrix}b\\\\a\\end{bmatrix},\\\\H=\\begin{bmatrix}b^2&2ab-1\\\\2ab-1&a^2\\end{bmatrix}.\\end{gathered}"}</MathBlock></div>
 
 <Prose>{"For example, differentiating rb with respect to b gives a b+r=2ab−1. At the origin the gradient is zero and H has off-diagonal entries −1, giving eigenvalues −1 and 1: a saddle. At a zero-loss point ab=1, the residual terms disappear."}</Prose>
 
@@ -363,7 +363,7 @@ export default function NonconvexReadingLesson() {
 
 <Prose>{"Write the fitted residual rᵢ=Yᵢ−βXᵢ. For another product p=ab, the error is pXᵢ−Yᵢ=(p−β)Xᵢ−rᵢ. Squaring and averaging cancels the cross term because ΣXᵢrᵢ=0:"}</Prose>
 
-<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"F(a,b)=\\frac1{2n}\\sum_i(abX_i-Y_i)^2\n=F_*+\\frac M2(ab-\\beta)^2,\n\\qquad F_*=\\frac1{2n}\\sum_i r_i^2."}</MathBlock></div>
+<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\begin{aligned}F(a,b)&=\\tfrac1{2n}\\textstyle\\sum_i(abX_i-Y_i)^2\\\\&=F_*+\\tfrac M2(ab-\\beta)^2,\\\\F_*&=\\tfrac1{2n}\\textstyle\\sum_i r_i^2.\\end{aligned}"}</MathBlock></div>
 
 <Drawing id="N38" />
 
@@ -501,19 +501,19 @@ export default function NonconvexReadingLesson() {
 
 <Prose>{"Attempt each task before opening its hint. Use an equation, an explicit point or a reproducible calculation as evidence; a label such as “nonconvex” is not a complete explanation. The hints and worked solutions are available independently of the live investigations."}</Prose>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Compare values after the tilt reverses"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Compare wells under a stronger reverse tilt"}</H3>
 
-<Prose>{"Set δ=−0.15 and start at −0.8. Predict both minimum locations and costs from the original example without solving a new cubic. Identify what a gradient-based stopping rule can and cannot certify."}</Prose>
+<Prose>{"A colleague's objective is V(x)=x⁴/4−x²/2−0.3x, the same double-well family with tilt −0.3, which lies outside the range the live comparison offers. Find every stationary point and its value, decide which minimum is global, and predict where gradient descent with rate 0.1 started at x=−0.6 settles. Identify what a gradient-based stopping rule can and cannot certify."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Replace x by −x and δ by −δ in W. Reflect the stationary roots and keep the corresponding costs."}</Prose>
+<Prose>{"First check that V′(x)=x³−x−0.3 still changes sign three times: its turning-point values ±2/(3√3)−0.3 keep opposite signs while the tilt's size stays below 2/(3√3). Then bracket one root on each monotone interval, or use numpy.roots. The sign of V′(−0.6) tells you which well the first update enters."}</Prose>
 
 </details>
 
 <details><summary>Worked solution</summary>
 
-<Prose>{"W₋₀.₁₅(x)=W₀.₁₅(−x). The minima are now at approximately −0.914297 with value 0.143874, and 1.067923 with value −0.155256. The right minimum is global by the same exhaustive-root and coercivity argument. A run started at −0.8 with η=0.12 approaches the worse left minimum. Accept a numerically verified endpoint together with this comparison; a small gradient alone is insufficient."}</Prose>
+<Prose>{"Since 0.3<2/(3√3)≈0.3849, V′ has exactly three roots: approximately −0.786483 (minimum, V≈0.022320), −0.338936 (maximum, V≈0.047541) and 1.125419 (minimum, V≈−0.569861). V is coercive, so a global minimum exists, and the exhaustive list shows it is the right minimum. At x=−0.6 the slope is −0.216+0.6−0.3=0.084, so the first update moves left to −0.6084; the run then approaches the worse left minimum (after 60 updates it is near −0.784680). A small gradient there certifies only an approximate stationary point; the global claim needs the comparison of all candidate values. Reflecting x to −x gives the same picture for tilt +0.3."}</Prose>
 
 </details></div>
 
@@ -583,17 +583,17 @@ export default function NonconvexReadingLesson() {
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"6. Separate a curvature claim from a prediction claim"}</H3>
 
-<Prose>{"Compare factor scales s=1 and s=2, then compare h₂ and h₀ on the two-point training set. Give exact curvature or loss values that distinguish “same function” from “same fit on the observed data.”"}</Prose>
+<Prose>{"Change the two training examples of the factor model to (u,target)=(−1,−2) and (1,2), so the zero-loss set becomes ab=2. Compare the factor pairs (1,2) and (4,0.5). Then return to the interpolation family hₐ(x)=x+a(x²−1) and compare h₁ with h₀ at a newly declared point (x,target)=(2,2). Give exact curvature or loss values that distinguish “same function” from “same fit on the observed data.”"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"At s=2 the curvature is 4+1/4. For the interpolation family, plug x=0 into hₐ."}</Prose>
+<Prose>{"The loss is now ½(ab−2)². Differentiate twice and use ab=2 to write the Hessian as an outer product. For the interpolation family, plug x=2 into hₐ."}</Prose>
 
 </details>
 
 <details><summary>Worked solution</summary>
 
-<Prose>{"The factor pairs (1,1) and (2,1/2) have nonzero Hessian eigenvalues 2 and 4.25 but identical predictions abx=x for every input. Their prediction-based test losses cannot differ on the same test data. In contrast, h₂ and h₀ both have identically zero training loss and curvature on the two training points, while at the declared target (0,0) their half-squared errors are 2 and 0. State which equality is only on training inputs and which holds everywhere; neither raw curvature comparison establishes a universal generalization guarantee."}</Prose>
+<Prose>{"With F(a,b)=½(ab−2)², the Hessian is [[b²,2ab−2],[2ab−2,a²]]; on ab=2 it equals (b,a)(b,a)ᵀ, with eigenvalues 0 and a²+b². The pair (1,2) gives 5 and the pair (4,0.5) gives 16.25, yet both predict 2u for every input, so their prediction-based test losses cannot differ on the same test data. In contrast, h₁ and h₀ both have zero training loss on x=±1, while h₁(2)=2+3=5 and h₀(2)=2: at the declared point (2,2) their half-squared errors are 4.5 and 0. The factor equality holds everywhere; the interpolation equality holds only on the training inputs. Neither raw curvature comparison establishes a universal generalization guarantee."}</Prose>
 
 </details></div>
 

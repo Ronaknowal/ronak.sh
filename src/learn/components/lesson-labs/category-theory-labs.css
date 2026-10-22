@@ -26,7 +26,18 @@
    remaining width (including KaTeX's visually hidden MathML copy) inside the equation. */
 .category-theory-reading .katex-display { position: relative; overflow-x: auto; overflow-y: hidden; padding: 0.3rem 0; max-width: 100%; }
 .category-theory-reading .katex { max-width: 100%; }
-@media (max-width: 520px) {
+/* Label size follows the figure's width measured in text units, not the viewport: a phone column and a
+   768 px column with 200 % text are both narrow here. Figures with a `narrow` composition switch to it. */
+/* Doubled class: outranks the shared rule that turns figures nested in a lab back into non-containers. */
+.lesson-flow.category-theory-reading .ct-figure.ct-figure { container: ct-figure / inline-size; }
+.category-theory-reading .ct-canvas--narrow { display: none; }
+@container ct-figure (max-width: 26em) {
+  .category-theory-reading .ct-canvas--wide { display: none; }
+  .category-theory-reading .ct-canvas--narrow { display: block; }
   .category-theory-reading .ct-label { font-size: 16.5px; }
   .category-theory-reading .ct-label--small { font-size: 15.5px; }
+}
+@container ct-figure (max-width: 16em) {
+  .category-theory-reading .ct-label { font-size: 18px; }
+  .category-theory-reading .ct-label--small { font-size: 17px; }
 }

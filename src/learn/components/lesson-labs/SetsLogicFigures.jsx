@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { BinaryBoard, LogicArrow, LogicFigure, Mark, RegionsDrawing } from './SetsLogicDrawings.jsx';
 import { selectRoster } from '../../data/sets-logic-models.js';
 import './sets-logic-labs.css';
@@ -43,8 +44,15 @@ export function NestedMembershipFigure() {
 export function CartesianPairsFigure() {
   return <figure className="sets-logic-figure"><div className="sets-logic-matrix-scroll" tabIndex={0} role="region" aria-label="All four ordered job-reviewer pairs"><table className="sets-logic-board"><caption>J × R: first role is job, second is reviewer</caption><thead><tr><th>job / reviewer</th><th>Ada</th><th>Bo</th></tr></thead><tbody>{['Scan', 'Label'].map(job => <tr key={job}><th scope="row">{job}</th>{['Ada', 'Bo'].map(person => <td key={person}>({job}, {person})</td>)}</tr>)}</tbody></table></div><figcaption>Every row choice pairs with every column choice: 2 × 2 = 4 pairs. Reversing the roles produces a different ordered product.</figcaption></figure>;
 }
+function SubsetNode({ x, y, text, bits }) {
+  return <g><rect x={x - 50} y={y - 27} width="100" height="54" rx="6" className="sets-person" /><TextAt x={x} y={y - 3}>{text}</TextAt><TextAt x={x} y={y + 19} small>{bits}</TextAt></g>;
+}
 export function PowerSetChoicesFigure() {
-  return <BoardFigure label="Four subsets from two independent membership choices" rows={['∅', '{Ada}', '{Bo}', '{Ada, Bo}']} columns={['include Ada', 'include Bo']} matrix={[[false, false], [true, false], [false, true], [true, true]]} caption="A subset is one complete row of choices. Two elements give four rows; choosing neither is still a subset." />;
+  return <LogicFigure height={312} label="The four subsets of Ada and Bo ordered by inclusion: the empty set at the bottom, Ada alone and Bo alone in the middle, both at the top. Each node also shows its two include bits." caption="Each subset is one pair of include choices, written as bits for Ada then Bo. A line goes up when one more element is included, so the lines show inclusion. Two elements give four subsets; choosing neither (∅, bits 0 0) is still a subset.">
+    <path d="M148 223L100 179M192 223L240 179M100 121L148 77M240 121L192 77" className="sets-edge" />
+    <SubsetNode x={170} y={50} text="{Ada, Bo}" bits="1 1" /><SubsetNode x={80} y={150} text="{Ada}" bits="1 0" /><SubsetNode x={260} y={150} text="{Bo}" bits="0 1" /><SubsetNode x={170} y={250} text="∅" bits="0 0" />
+    <TextAt y={303} small>up a line: include one more</TextAt>
+  </LogicFigure>;
 }
 export function MembershipBitsFigure() {
   return <BoardFigure label="Membership bits on the same four-person universe" rows={['T', 'B', 'T ∩ B', 'T ∪ B', 'T △ B', 'U ∖ T']} columns={['Ada', 'Bo', 'Cam', 'Dee']} matrix={[[true, true, false, false], [false, true, true, false], [false, true, false, false], [true, true, true, false], [true, false, true, false], [false, false, true, true]]} caption="Operations act down each person's column. Complement flips only these four membership bits, within the stated universe." />;
@@ -56,9 +64,18 @@ export function EmptyFamilyFigure() {
     <rect x="168" y="100" width="155" height="100" className="sets-universe" />{['Ada', 'Bo', 'Cam', 'Dee'].map((name, index) => <TextAt key={name} x={207 + index % 2 * 77} y={136 + Math.floor(index / 2) * 43}>{name}</TextAt>)}<TextAt x={246} y={231}>intersection: U</TextAt>
   </LogicFigure>;
 }
+function Person({ x, y, name }) {
+  return <g><rect x={x - 32} y={y - 18} width="64" height="27" rx="3" className="sets-person" /><TextAt x={x} y={y}>{name}</TextAt></g>;
+}
 export function ImplicationFigure() {
-  const values = [[false, false], [false, true], [true, false], [true, true]];
-  return <BoardFigure label="P means trained; Q means badged. One failing world per implication." rows={['P=0, Q=0', 'P=0, Q=1', 'P=1, Q=0', 'P=1, Q=1']} columns={['P → Q', 'Q → P', '¬Q → ¬P', 'P ↔ Q']} matrix={values.map(([p, q]) => [!p || q, !q || p, q || !p, p === q])} highlight={(row, col) => !([!values[row][0] || values[row][1], !values[row][1] || values[row][0], values[row][1] || !values[row][0], values[row][0] === values[row][1]][col])} caption="Amber 0 cells mark failure. The contrapositive has the same failing row as the original; the converse has a different one." />;
+  return <LogicFigure height={276} label="Four squares for the four truth assignments of P, trained, and Q, badged. Bo is P true, Q true; Cam is P false, Q true; Dee is P false, Q false; Ada is P true, Q false. P implies Q breaks only in Ada's square; Q implies P breaks only in Cam's square." caption="P is “trained” and Q is “badged”, so each workshop person sits in one of the four truth assignments. P ⇒ Q, “if trained, then badged”, breaks only in Ada's square (rose dashed): P true and Q false. The reversed arrow Q ⇒ P breaks in Cam's square instead (cyan dashed). Bo and Dee break neither.">
+    <TextAt x={135} y={26}>P false</TextAt><TextAt x={265} y={26}>P true</TextAt>
+    <TextAt x={36} y={101}>Q true</TextAt><TextAt x={36} y={211}>Q false</TextAt>
+    {[[70, 40], [200, 40], [70, 150], [200, 150]].map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="130" height="110" className="sets-universe" />)}
+    <rect x="75" y="45" width="120" height="100" rx="4" className="sets-compare-cell" /><rect x="205" y="155" width="120" height="100" rx="4" className="sets-fail-cell" />
+    <Person x={135} y={88} name="Cam" /><Person x={265} y={88} name="Bo" /><Person x={135} y={198} name="Dee" /><Person x={265} y={198} name="Ada" />
+    <TextAt x={135} y={130} small>Q ⇒ P breaks</TextAt><TextAt x={265} y={240} small>P ⇒ Q breaks</TextAt>
+  </LogicFigure>;
 }
 export function QuantifierWitnessFigure() {
   return <BoardFigure label="Three jobs, three reviewers: each row has a different witness" rows={jobs} columns={reviewers} matrix={diagonal} highlight={(r, c) => r === c} caption="Scan has Ada, Label has Bo, and Audit has Cam. Every row has a 1, while no column consists entirely of 1s." />;
@@ -88,7 +105,14 @@ export function ProductParityFigure() {
   </LogicFigure>;
 }
 export function ContrapositivePathsFigure() {
-  return <BoardFigure label="A claim and its contrapositive have exactly the same potential failing situation" rows={['n² even, n even', 'n² even, n odd', 'n² odd, n even', 'n² odd, n odd']} columns={['n² even → n even', 'n odd → n² odd']} matrix={[[true, true], [false, false], [true, true], [true, true]]} highlight={r => r === 1} caption="This table compares logical forms, not which numerical situations actually occur. The shared failing row would require an odd n with an even square; the direct odd-square proof rules it out." />;
+  return <LogicFigure height={322} label="Integers n grouped as even or odd, each sent to its square: 2 to 4, 4 to 16, 3 to 9, 5 to 25. A dashed crossed arrow from the odd group to the even-square group marks the only situation that would break both the claim and its contrapositive." caption="Each solid arrow sends a sample n to its square. The dashed, crossed arrow is the one situation that would break “n² even ⇒ n even” and, equally, its contrapositive “n odd ⇒ n² odd”: an odd n with an even square. The direct odd-square proof shows that no integer travels it.">{marker => <>
+    <TextAt x={80} y={24}>n</TextAt><TextAt x={260} y={24}>n²</TextAt>
+    {[[30, 40, 'even'], [210, 40, 'even'], [30, 176, 'odd'], [210, 176, 'odd']].map(([x, y, text]) => <g key={`${x}-${y}`}><rect x={x} y={y} width="100" height="112" rx="8" className="sets-region" /><TextAt x={x + 50} y={y + 22} small>{text}</TextAt></g>)}
+    {[[2, 4, 92], [4, 16, 132], [3, 9, 228], [5, 25, 268]].map(([n, square, y]) => <LogicArrow key={n} from={[80, y]} to={[260, y]} marker={marker} />)}
+    {[[2, 4, 92], [4, 16, 132], [3, 9, 228], [5, 25, 268]].map(([n, square, y]) => <g key={n}><Mark x={80} y={y} text={n} radius={17} /><Mark x={260} y={y} text={square} radius={17} /></g>)}
+    <path d="M134 204L203 146" className="sets-edge sets-missing" markerEnd={`url(#${marker})`} /><text x="176" y="190" className="sets-cross">✕</text>
+    <TextAt y={312} small>odd n with even n²: never</TextAt>
+  </>}</LogicFigure>;
 }
 export function DenominatorDescentFigure() {
   return <LogicFigure height={300} label="Under the hypothetical least-positive-denominator representation of square root two, parity forces a and b even and a smaller positive denominator b over two." caption="The drawing is conditional: no numerical rational representation of √2 is being asserted. The forced denominator b/2 contradicts b being least.">
@@ -98,8 +122,37 @@ export function DenominatorDescentFigure() {
     <path d="M291 183H181m8-5l-8 5 8 5" className="sets-edge sets-comparison" /><TextAt y={291}>0 &lt; b/2 &lt; b</TextAt>
   </LogicFigure>;
 }
+function VennPanel({ mode, label }) {
+  const id = useId().replaceAll(':', '');
+  const people = [['Ada', 50, 92], ['Bo', 110, 92], ['Cam', 170, 92], ['Dee', 110, 170]];
+  const selected = mode === 'complements' ? [] : ['Dee'];
+  return <svg className="sets-logic-svg sets-venn-panel" viewBox="0 0 220 196" role="img" aria-label={label}>
+    <defs>
+      <mask id={`${id}-out-t`}><rect width="220" height="196" fill="white" /><circle cx="84" cy="88" r="60" fill="black" /></mask>
+      <mask id={`${id}-out-b`}><rect width="220" height="196" fill="white" /><circle cx="136" cy="88" r="60" fill="black" /></mask>
+      <mask id={`${id}-out-both`}><rect width="220" height="196" fill="white" /><circle cx="84" cy="88" r="60" fill="black" /><circle cx="136" cy="88" r="60" fill="black" /></mask>
+      <pattern id={`${id}-hatch-t`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" className="sets-hatch-reference" /></pattern>
+      <pattern id={`${id}-hatch-b`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="8" className="sets-hatch-comparison" /></pattern>
+    </defs>
+    {mode === 'complements'
+      ? <><rect x="5" y="5" width="210" height="186" fill={`url(#${id}-hatch-t)`} mask={`url(#${id}-out-t)`} /><rect x="5" y="5" width="210" height="186" fill={`url(#${id}-hatch-b)`} mask={`url(#${id}-out-b)`} /></>
+      : <rect x="5" y="5" width="210" height="186" className="sets-shade-result" mask={`url(#${id}-out-both)`} />}
+    <rect x="4" y="4" width="212" height="188" className="sets-universe" />
+    <circle cx="84" cy="88" r="60" className="sets-region" /><circle cx="136" cy="88" r="60" className="sets-region" />
+    <text x="16" y="24">U</text><text x="44" y="34">T</text><text x="168" y="34">B</text>
+    {people.map(([name, x, y]) => <g key={name}><rect x={x - 25} y={y - 17} width="50" height="25" rx="3" className={selected.includes(name) ? 'sets-person sets-selected' : 'sets-person'} /><text x={x} y={y + 1} textAnchor="middle" className="sets-small">{name}</text></g>)}
+  </svg>;
+}
 export function DeMorganFigure() {
-  return <BoardFigure label="Both sides of De Morgan's identity select precisely the neither-membership row" rows={['outside both', 'A only', 'B only', 'both']} columns={['in A', 'in B', 'not in A ∪ B', 'in Aᶜ ∩ Bᶜ']} matrix={[[false, false, true, true], [true, false, false, false], [false, true, false, false], [true, true, false, false]]} highlight={r => r === 0} caption="With one fixed universe U, the last two columns agree in every membership case. Reading an arbitrary element's column equality gives both containments." />;
+  const panels = [
+    ['neither', 'Shaded: everyone outside T and outside B, which is Dee alone.', <>U ∖ (T ∪ B) = {'{Dee}'}</>],
+    ['complements', 'Pale hatching: everyone outside T, Cam and Dee. Cyan hatching: everyone outside B, Ada and Dee. Only Dee lies under both hatchings.', <>U ∖ T = {'{Cam, Dee}'}, pale; U ∖ B = {'{Ada, Dee}'}, cyan</>],
+    ['overlap', 'Shaded: the overlap of the two complements, which is Dee alone.', <>(U ∖ T) ∩ (U ∖ B) = {'{Dee}'}</>]
+  ];
+  return <figure className="sets-logic-figure">
+    <div className="sets-logic-panels">{panels.map(([mode, label, text]) => <div key={mode} className="sets-logic-panel"><VennPanel mode={mode} label={label} /><p>{text}</p></div>)}</div>
+    <figcaption>Three copies of the workshop diagram with A = T, the trained set, and B, the badged set. The first panel shades the people with neither credential. The second hatches each complement separately; their overlap, shaded in the third panel, is the same set. Every region here holds one person, so the panels also check all four membership cases for this roster.</figcaption>
+  </figure>;
 }
 export function FunctionImageFigure() {
   return <Mapping inputs={['−2', '−1', '0', '1', '2']} outputs={['0', '1', '4', '9']} pairs={[[0, 2], [1, 1], [2, 0], [3, 1], [4, 2]]} label="Squaring five integer inputs has image zero, one, four; nine in the declared codomain is unused" caption="Every input has exactly one outgoing arrow. Collisions prevent injectivity; the unused 9 prevents surjectivity onto this declared codomain." />;
@@ -144,9 +197,21 @@ export function ClassOverlapFigure() {
   </>}</LogicFigure>;
 }
 export function RepresentativeAdditionFigure() {
-  return <LogicFigure height={255} label="Modulo three, choosing representatives one and two gives three; choosing four and five gives nine. Both sums are in class zero." caption="Changing either representative by a multiple of 3 changes the sum by a multiple of 3. The result class is independent of those choices.">
-    <TextAt y={28}>[1] + [2] → [0]</TextAt><TextAt y={88}>1 + 2 = 3</TextAt><TextAt y={139}>4 + 5 = 9</TextAt><path d="M110 154L135 187M230 154L205 187" className="sets-edge" /><TextAt y={227}>3 ~ 9 because 3 divides 9 − 3</TextAt>
-  </LogicFigure>;
+  const columns = [[1, 55], [0, 170], [2, 285]];
+  const amber = [1, 2, 3], cyan = [4, 5, 9];
+  return <LogicFigure height={412} label="Classes modulo three drawn as columns of zero through eleven, with class zero in the middle. Amber: 1 from class one plus 2 from class two lands on 3. Cyan dashed: 4 plus 5 lands on 9. Both sums are in class zero. Below, the rule returning a sends 1 and 4, which name the same class, to two different integers." caption="Top: the columns are the classes [1], [0] and [2] for 0 through 11. Adding the amber representatives 1 + 2 lands on 3, and adding the cyan dashed representatives 4 + 5 lands on 9; both answers lie in the same column [0], so [1] + [2] = [0] whatever representatives are chosen. Bottom: the rule “return a from [a]” sends 1 and 4 to different integers even though [1] = [4], so it is not well-defined.">{marker => <>
+    {columns.map(([cls, x]) => <g key={cls}><TextAt x={x} y={26}>[{cls}]</TextAt><rect x={x - 42} y="40" width="84" height="192" rx="8" className="sets-region" /></g>)}
+    {[[1, 2, 3], [4, 5, 9]].map(([a, b, sum], index) => <g key={sum}>
+      <LogicArrow from={[55, 70 + index * 45]} to={[170, 115 + index * 90]} marker={marker} comparison={index === 1} />
+      <LogicArrow from={[285, 70 + index * 45]} to={[170, 115 + index * 90]} marker={marker} comparison={index === 1} />
+    </g>)}
+    {columns.map(([cls, x]) => [0, 1, 2, 3].map(row => { const n = cls + 3 * row; return <Mark key={n} x={x} y={70 + row * 45} text={n} radius={17} selected={amber.includes(n)} comparison={cyan.includes(n)} />; }))}
+    <TextAt y={258} small>3 and 9 both lie in [0]</TextAt>
+    <TextAt y={300} small>rule [a] ↦ a: one class, two answers</TextAt>
+    <TextAt x={22} y={360}>[1]</TextAt><rect x="42" y="312" width="86" height="90" rx="8" className="sets-region" />
+    <LogicArrow from={[85, 334]} to={[265, 334]} marker={marker} missing /><LogicArrow from={[85, 381]} to={[265, 381]} marker={marker} missing />
+    <Mark x={85} y={334} text="1" radius={17} /><Mark x={85} y={381} text="4" radius={17} /><Mark x={265} y={334} text="1" radius={17} /><Mark x={265} y={381} text="4" radius={17} />
+  </>}</LogicFigure>;
 }
 export function DivisibilityPairsFigure() {
   return <BoardFigure label="Full divisibility relation before removing self and transitive pairs for a Hasse diagram" rows={['2', '3', '6']} columns={['2', '3', '6']} matrix={[[true, false, true], [false, true, true], [false, false, true]]} caption="A 1 means the row divides the column. The three self-pairs remain part of the relation, even when a later Hasse picture omits their loops." />;
@@ -159,11 +224,42 @@ export function OrderExtensionsFigure() {
     {['…', '−2', '−1', '0', '1', '…'].map((n, index) => <TextAt key={index} x={35 + index * 54} y={267}>{n}</TextAt>)}<TextAt y={326}>always another predecessor</TextAt>
   </>}</LogicFigure>;
 }
+const chainX = [34, 116, 198, 280];
+function CaseNode({ x, y, text, state = 'plain', width = 50 }) {
+  const className = state === 'proved' ? 'sets-person sets-selected' : state === 'false' ? 'sets-person sets-node-false' : 'sets-person';
+  return <g><rect x={x - width / 2} y={y - 17} width={width} height="34" rx="6" className={className} /><text x={x} y={y + 5} textAnchor="middle" className="sets-small">{text}</text></g>;
+}
+function StepArrow({ from, to, y, marker, kind = 'step' }) {
+  return <path d={`M${from + 27} ${y}H${to - 28}`} className={kind === 'faint' ? 'sets-edge sets-edge-faint' : kind === 'broken' ? 'sets-edge sets-missing' : 'sets-edge'} markerEnd={`url(#${marker})`} />;
+}
+function CaseChain({ y, marker, base, arrows }) {
+  return <>
+    {chainX.map((x, index) => <CaseNode key={x} x={x} y={y} text={`P(${index})`} state={index === 0 ? base : 'plain'} />)}
+    {chainX.map((x, index) => arrows[index] && <StepArrow key={x} from={x} to={index < 3 ? chainX[index + 1] : 345} y={y} marker={marker} kind={arrows[index]} />)}
+    <text x="330" y={y + 5} textAnchor="middle">…</text>
+  </>;
+}
+export function InductionChainFigure() {
+  return <LogicFigure height={250} label="Top: one bracketed argument for an arbitrary n, assuming P(n) and deriving P(n + 1). Bottom: the cases P(0), P(1), P(2), P(3) and onward in a row; P(0) is filled amber as the proved base, and faint copies of the step arrow join each case to the next." caption="The base case P(0) is proved directly (amber). The bracket is one argument for an arbitrary n: assuming P(n), it derives P(n + 1). Because n was arbitrary, that single argument supplies every faint arrow along the row, so each case is reached from the base in finitely many steps.">{marker => <>
+    <TextAt y={22} small>arbitrary n</TextAt>
+    <rect x="60" y="32" width="220" height="68" rx="8" className="sets-bracket" />
+    <CaseNode x={112} y={66} text="P(n)" width={62} /><CaseNode x={222} y={66} text="P(n + 1)" width={86} />
+    <path d="M145 66H177" className="sets-edge" markerEnd={`url(#${marker})`} />
+    <TextAt y={124} small>assume P(n), derive P(n + 1)</TextAt>
+    <CaseChain y={182} marker={marker} base="proved" arrows={['faint', 'faint', 'faint', 'faint']} />
+    <TextAt x={52} y={228} small>base proved</TextAt><TextAt x={235} y={228} small>step reused</TextAt>
+  </>}</LogicFigure>;
+}
 export function BrokenInductionFigure() {
-  return <LogicFigure height={300} label="An induction chain can fail to start because its base is false, or fail to continue because its step does not establish the next case." caption="A valid conditional step cannot repair a false base. A true base cannot repair a missing or false next-case implication.">
-    <TextAt y={31}>claim: 3 divides 2ⁿ</TextAt><TextAt x={65} y={90}>n = 0</TextAt><TextAt x={260} y={90}>next n</TextAt><path d="M110 83H211" className="sets-edge sets-comparison" /><TextAt y={134}>false base: 3 does not divide 1</TextAt>
-    <TextAt y={193}>claim: every n is 0</TextAt><TextAt x={65} y={246}>n = 0 ✓</TextAt><TextAt x={260} y={246}>n = 1 ✕</TextAt><path d="M110 239H211" className="sets-edge sets-missing" /><TextAt y={288}>the next-case obligation fails</TextAt>
-  </LogicFigure>;
+  return <LogicFigure height={276} label="Two broken chains. (a) Claim: 3 divides 2 to the n. Every step arrow is present, but the base P(0) is hollow and false, so nothing starts. (b) Claim: every n is 0. The base P(0) is proved, but the first step arrow is dashed and crossed, so the chain stops before P(1)." caption="(a) For “3 divides 2ⁿ” every step is valid, but the base P(0) is false (rose dashed outline): 2⁰ = 1. The chain never starts. (b) For “every n is 0” the base holds, but the first step fails: assuming n = 0 gives n + 1 = 1, not 0. Nothing beyond P(0) is reached.">{marker => <>
+    <TextAt y={24}>(a) claim: 3 divides 2ⁿ</TextAt>
+    <CaseChain y={64} marker={marker} base="false" arrows={['step', 'step', 'step', 'step']} />
+    <TextAt y={110} small>steps valid, base false: 2⁰ = 1</TextAt>
+    <TextAt y={160}>(b) claim: every n is 0</TextAt>
+    <CaseChain y={200} marker={marker} base="proved" arrows={['broken', null, null, null]} />
+    <text x="75" y="206" textAnchor="middle" className="sets-cross">✕</text>
+    <TextAt y={246} small>base true, step 0 → 1 fails</TextAt>
+  </>}</LogicFigure>;
 }
 export function PrimeFactorInductionFigure() {
   return <LogicFigure height={300} label="Twelve splits into three and four; four splits into two and two. Each recursive factor is smaller than its parent and prime leaves stop." caption="Strong induction can use every already-proved smaller integer ≥ 2. Prime factors are the stopping cases; 1 lies outside this claim's domain.">
@@ -180,16 +276,13 @@ export function BinaryTreeInductionFigure() {
   </LogicFigure>;
 }
 export function FiniteTestingFigure() {
-  return <LogicFigure height={255} label="The product q N of x minus zero through x minus N vanishes at all tested integers zero through N, but is positive at N plus one." caption="One zero factor explains every tested zero. At N + 1 the product is (N + 1)!, so any finite testing boundary can be crossed by this construction.">
-    <TextAt y={30}>q_N(x) = x(x − 1)…(x − N)</TextAt>
+  return <LogicFigure height={255} label="The product q sub N of x minus zero through x minus N vanishes at all tested integers zero through N, but is positive at N plus one." caption="One zero factor explains every tested zero. At N + 1 the product is (N + 1)!, so any finite testing boundary can be crossed by this construction.">
+    <text x="170" y="30" textAnchor="middle">q<tspan className="sets-subscript" dy="5">N</tspan><tspan dy="-5">(x) = x(x − 1)…(x − N)</tspan></text>
     {[['N = 3', '0  0  0  0', 'x = 4: 24'], ['N = 6', '0  0  0  0  0  0  0', 'x = 7: 5040']].map((row, index) => <g key={index}><TextAt x={52} y={90 + index * 90}>{row[0]}</TextAt><TextAt x={215} y={90 + index * 90}>{row[1]}</TextAt><TextAt x={215} y={123 + index * 90}>{row[2]}</TextAt></g>)}
   </LogicFigure>;
 }
 export function NaturalEvenFigure() {
   return <Mapping inputs={['0', '1', '2', '3', '4', '…']} outputs={['0', '2', '4', '6', '8', '…']} pairs={Array.from({ length: 5 }, (_, i) => [i, i])} height={375} label="The general rule n maps to two n pairs all natural numbers with all nonnegative even integers" caption="The visible prefix illustrates the rule n ↦ 2n. Distinct n give distinct outputs; every even output 2k has the input k. The ellipses do not restrict either infinite domain." />;
-}
-export function CantorMembershipFigure() {
-  return <BoardFigure label="For an arbitrary a, the diagonal subset reverses membership of a in the proposed row f of a" rows={['a ∉ f(a)', 'a ∈ f(a)']} columns={['a ∈ f(a)', 'a ∈ D']} matrix={[[false, true], [true, false]]} highlight={(r, c) => c === 1} caption="Define D = {a ∈ A : a ∉ f(a)}. Either membership case forces D and f(a) to differ at a itself. Since a was arbitrary, no proposed row equals D." />;
 }
 export function EmptyPowerSetFigure() {
   return <LogicFigure height={230} label="An empty domain has no inputs, while its power set contains one output, the empty subset." caption="P(∅) = {∅}: one subset exists even though there is no domain element to map to it. Thus no map from ∅ can be onto P(∅).">

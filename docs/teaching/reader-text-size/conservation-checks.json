@@ -1,0 +1,178 @@
+{
+ "recordedOn": "2026-10-22",
+ "passed": true,
+ "scope": "Presentation only: no prose, formula, program, lab model, data or numerical output changed.",
+ "sourceFiles": {
+  "src/learn/learning-base.css": {
+   "linesBefore": 969,
+   "linesAfter": 971,
+   "changedLines": [
+    3,
+    5
+   ],
+   "unchangedLines": 966
+  },
+  "src/learn/components/lesson-guide.css": {
+   "linesBefore": 41,
+   "linesAfter": 41,
+   "changedLines": [
+    1,
+    1
+   ],
+   "unchangedLines": 40
+  },
+  "src/learn/components/lesson-endings.css": {
+   "linesBefore": 145,
+   "linesAfter": 145,
+   "changedLines": [
+    1,
+    1
+   ],
+   "unchangedLines": 144
+  },
+  "src/learn/components/topic-content.css": {
+   "linesBefore": 80,
+   "linesAfter": 80,
+   "changedLines": [
+    1,
+    1
+   ],
+   "unchangedLines": 79
+  },
+  "src/learn/components/content/lesson-code.css": {
+   "linesBefore": 51,
+   "linesAfter": 51,
+   "changedLines": [
+    3,
+    3
+   ],
+   "unchangedLines": 48
+  },
+  "src/learn/components/lesson-labs/lesson-flow.css": {
+   "linesBefore": 133,
+   "linesAfter": 135,
+   "changedLines": [
+    2,
+    4
+   ],
+   "unchangedLines": 131
+  },
+  "src/learn/components/lesson-labs/lessons.css": {
+   "linesBefore": 34,
+   "linesAfter": 34,
+   "changedLines": [
+    6,
+    6
+   ],
+   "unchangedLines": 28
+  },
+  "src/learn/components/content/Math.jsx": {
+   "linesBefore": 38,
+   "linesAfter": 40,
+   "changedLines": [
+    2,
+    4
+   ],
+   "unchangedLines": 36
+  },
+  "src/learn/components/content/Code.jsx": {
+   "linesBefore": 58,
+   "linesAfter": 58,
+   "changedLines": [
+    1,
+    1
+   ],
+   "unchangedLines": 57
+  },
+  "src/learn/components/content/Callout.jsx": {
+   "linesBefore": 31,
+   "linesAfter": 31,
+   "changedLines": [
+    2,
+    2
+   ],
+   "unchangedLines": 29
+  },
+  "src/learn/components/content/Figure.jsx": {
+   "linesBefore": 20,
+   "linesAfter": 20,
+   "changedLines": [
+    1,
+    1
+   ],
+   "unchangedLines": 19
+  },
+  "src/learn/components/content/Headings.jsx": {
+   "linesBefore": 46,
+   "linesAfter": 46,
+   "changedLines": [
+    2,
+    2
+   ],
+   "unchangedLines": 44
+  },
+  "src/learn/components/content/RemoteCodeBlock.jsx": {
+   "linesBefore": 40,
+   "linesAfter": 40,
+   "changedLines": [
+    1,
+    1
+   ],
+   "unchangedLines": 39
+  },
+  "src/learn/components/lesson-labs/diagnostics-reading-flow.css": {
+   "linesBefore": 20,
+   "linesAfter": 20,
+   "changedLines": [
+    1,
+    1
+   ],
+   "unchangedLines": 19
+  },
+  "src/learn/components/lesson-labs/second-order-reading-flow.css": {
+   "linesBefore": 85,
+   "linesAfter": 85,
+   "changedLines": [
+    1,
+    1
+   ],
+   "unchangedLines": 84
+  },
+  "src/learn/data/topics/gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars.jsx": {
+   "linesBefore": 452,
+   "linesAfter": 452,
+   "changedLines": [
+    6,
+    6
+   ],
+   "unchangedLines": 446,
+   "markupOnly": true,
+   "changedSourceLines": [
+    385,
+    386,
+    387,
+    388,
+    389,
+    391
+   ]
+  }
+ },
+ "renderedText": {
+  "lessons": 254,
+  "textHashDifferences": [],
+  "inlineMathCountDifferences": [],
+  "optimizerContractTable": {
+   "textIdentical": true,
+   "codeElements": [
+    0,
+    27
+   ]
+  }
+ },
+ "interpretation": [
+  "CSS changes are media-query units (px to em at 16px per em), rem font sizes equal to the former px at the default 16px, wrap/no-wrap rules, and one selector that now targets the inline-math class instead of its inline style string.",
+  "Math.jsx adds class lesson-inline-math and uses 0.8125rem; Code.jsx uses 0.75rem; KaTeX input and output are unchanged.",
+  "RemoteCodeBlock.jsx replaces a process sentence with the existing Loading program status; the download link and retry path are unchanged.",
+  "The topic file wraps API names, settings and state keys in Code and adds a <wbr /> break opportunity after torch.optim.; removing that markup restores every changed source line, and the rendered text of the lesson is identical."
+ ]
+}

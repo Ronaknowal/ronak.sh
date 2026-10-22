@@ -35,7 +35,7 @@
 .lesson-compass__section-number { color: var(--learn-muted, #aaa); font-variant-numeric: tabular-nums; font-size: .78rem; }
 .reader-article [id] { scroll-margin-top: 90px; }
 .reader-section-heading:focus-visible { outline: 2px solid var(--learn-accent, #eab94e); outline-offset: 5px; }
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .lesson-compass .lesson-compass__sections { grid-template-columns: minmax(0, 1fr); }
   .lesson-compass__heading { gap: .6rem; }
 }

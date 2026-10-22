@@ -61,3 +61,11 @@
 .fd-compact-grid .fd-control input { min-height: 2.6rem; padding: .35rem .45rem; }
 .fd-compact > .fd-error { margin: .45rem 0 0; }
 .fd-table-caption { margin: 1rem 0 .4rem; line-height: 1.6; }
+.fd-table-details { margin-block: 1rem; }
+.fd-table-details > summary { cursor: pointer; color: #d8d3cb; padding: .6rem 0; line-height: 1.5; }
+.fd-table-details > summary:focus-visible { outline: 2px solid var(--fd-p); outline-offset: 3px; }
+.fd-table--stacked table, .fd-table--stacked tbody, .fd-table--stacked tr, .fd-table--stacked th, .fd-table--stacked td { display: block; width: auto; }
+.fd-table--stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fd-table--stacked tr { border-bottom: 1px solid #ffffff30; padding: .4rem 0; }
+.fd-table--stacked th, .fd-table--stacked td { border-bottom: 0; padding: .2rem .3rem; overflow-wrap: anywhere; }
+.fd-table--stacked td::before, .fd-table--stacked th[scope=row]::before { content: attr(data-label) ": "; color: #bdb5aa; font-weight: 400; }

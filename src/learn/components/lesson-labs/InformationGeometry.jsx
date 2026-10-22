@@ -51,12 +51,46 @@ export function Plot({domain = [-1, 3], range = [-1, 3], equal = false, xLabel =
   const path = (points,c='cyan',props={}) => <path d={points.map((p,i)=>`${i?'L':'M'}${x(p[0])},${y(p[1])}`).join(' ')} fill="none" stroke={color(c)} strokeWidth="2.4" {...props}/>;
   const curve = (fn,c='cyan',lo=domain[0],hi=domain[1],props={}) => path(Array.from({length:161},(_,i)=>{const xx=lo+(hi-lo)*i/160;return [xx,fn(xx)];}),c,props);
   const polygon = (points,c='cyan',props={}) => <polygon points={points.map(p=>`${x(p[0])},${y(p[1])}`).join(' ')} fill={color(c)} fillOpacity=".12" {...props}/>;
-  const mark = (p,{color:c='cyan',shape='circle',hollow=false,selected=false,label='',dx=0,dy=-.65,anchor='middle'}={}) => <g><Shape x={x(p[0])} y={y(p[1])} radius={.23*f} color={color(c)} shape={shape} hollow={hollow}/>{selected && <circle cx={x(p[0])} cy={y(p[1])} r={.48*f} fill="none" stroke={ink.neutral} strokeWidth="1.6"/>}{label && <text x={x(p[0])+dx*f} y={y(p[1])+dy*f} textAnchor={anchor} fill={color(c)}>{label}</text>}</g>;
+  // Point labels are collected here and placed after all marks are known, so
+  // they can avoid each other, the marks and the tick/axis-title columns.
+  const labels = [], points = [];
+  const mark = (p,{color:c='cyan',shape='circle',hollow=false,selected=false,label='',dx=0,dy=-.65,anchor='middle'}={}) => {
+    points.push([x(p[0]),y(p[1])]);
+    if(label) labels.push({px:x(p[0]),py:y(p[1]),label,dx,dy,anchor,color:color(c),shape,hollow});
+    return <g><Shape x={x(p[0])} y={y(p[1])} radius={.23*f} color={color(c)} shape={shape} hollow={hollow}/>{selected && <circle cx={x(p[0])} cy={y(p[1])} r={.48*f} fill="none" stroke={ink.neutral} strokeWidth="1.6"/>}</g>;
+  };
   const ticks = values => {
     const axisLength=values===domain?pw:ph, span=values[1]-values[0];
     const zeroFits=values[0]<0 && values[1]>0 && Math.min(-values[0],values[1])/span*axisLength>2.4*f;
     return [...new Set([values[0],...(zeroFits?[0]:[]),values[1]])];
   };
-  return <div ref={ref} className="ir-plot"><span ref={probe} className="ir-rem-probe"/><svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={description || `${yLabel} against ${xLabel}`} style={{fontSize:.875*f}}><defs><marker id={`ir-arrow-${uid}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker><clipPath id={`ir-clip-${uid}`}><rect x={left-.6*f} y={top-.7*f} width={pw+1.2*f} height={ph+1.4*f}/></clipPath></defs><path d={`M${left} ${top}V${top+ph}H${left+pw}`} fill="none" stroke="#666"/>{domain[0]<0 && domain[1]>0 && line([0,range[0]],[0,range[1]],'#494949')}{range[0]<0 && range[1]>0 && line([domain[0],0],[domain[1],0],'#494949')}{ticks(domain).map(v=><text key={v} x={x(v)} y={top+ph+1.3*f} textAnchor={v===domain[0]?'start':v===domain[1]?'end':'middle'}>{xTickFormat(v,3)}</text>)}{ticks(range).map(v=><text key={v} x={left-.35*f} y={y(v)+.3*f} textAnchor="end">{yTickFormat(v,3)}</text>)}{!htmlAxes && <><text x={left} y={1.15*f}>{yLines.map((label,i)=><tspan key={i} x={left} dy={i?f:0}>{label}</tspan>)}</text><text x={left+pw/2} y={top+ph+2.8*f} textAnchor="middle">{xLines.map((label,i)=><tspan key={i} x={left+pw/2} dy={i?f:0}>{label}</tspan>)}</text></>}<g clipPath={`url(#ir-clip-${uid})`}>{children({x,y,f,line,arrow,path,curve,polygon,mark,color})}</g></svg>{htmlAxes && <><div className="ir-html-axis" style={{left,top:.1*f,width:pw}}>{yLines.map((label,i)=><div key={i}>{label}</div>)}</div><div className="ir-html-axis" style={{left,top:top+ph+2.05*f,width:pw,textAlign:"center"}}>{xLines.map((label,i)=><div key={i}>{label}</div>)}</div></>}</div>;
+  const drawn = children({x,y,f,line,arrow,path,curve,polygon,mark,color});
+  const {placed, keyed} = placeLabels(labels, points, {left:left+.15*f, right:left+pw+1*f, top:top-.15*f, bottom:top+ph-.1*f}, f);
+  return <div ref={ref} className="ir-plot"><span ref={probe} className="ir-rem-probe"/><svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={description || `${yLabel} against ${xLabel}`} style={{fontSize:.875*f}}><defs><marker id={`ir-arrow-${uid}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker><clipPath id={`ir-clip-${uid}`}><rect x={left-.6*f} y={top-.7*f} width={pw+1.2*f} height={ph+1.4*f}/></clipPath></defs><path d={`M${left} ${top}V${top+ph}H${left+pw}`} fill="none" stroke="#666"/>{domain[0]<0 && domain[1]>0 && line([0,range[0]],[0,range[1]],'#494949')}{range[0]<0 && range[1]>0 && line([domain[0],0],[domain[1],0],'#494949')}{ticks(domain).map(v=><text key={v} x={x(v)} y={top+ph+1.3*f} textAnchor={v===domain[0]?'start':v===domain[1]?'end':'middle'}>{xTickFormat(v,3)}</text>)}{ticks(range).map(v=><text key={v} x={left-.35*f} y={y(v)+.3*f} textAnchor="end">{yTickFormat(v,3)}</text>)}{!htmlAxes && <><text x={left} y={1.15*f}>{yLines.map((label,i)=><tspan key={i} x={left} dy={i?f:0}>{label}</tspan>)}</text><text x={left+pw/2} y={top+ph+2.8*f} textAnchor="middle">{xLines.map((label,i)=><tspan key={i} x={left+pw/2} dy={i?f:0}>{label}</tspan>)}</text></>}<g clipPath={`url(#ir-clip-${uid})`}>{drawn}</g>{placed.map((l,i)=><text key={'l'+i} x={l.x} y={l.y} textAnchor={l.anchor} fill={l.color} data-ir-label="">{l.label}</text>)}</svg>{htmlAxes && <><div className="ir-html-axis" style={{left,top:.1*f,width:pw}}>{yLines.map((label,i)=><div key={i}>{label}</div>)}</div><div className="ir-html-axis" style={{left,top:top+ph+2.05*f,width:pw,textAlign:"center"}}>{xLines.map((label,i)=><div key={i}>{label}</div>)}</div></>}{keyed.length>0 && <div className="ir-key ir-plot-key">{keyed.map((l,i)=><span key={i} style={{color:l.color}}><svg width={f} height={f} viewBox={`0 0 ${f} ${f}`} aria-hidden="true" style={{display:'inline-block',verticalAlign:'-.2em',marginRight:'.35em'}}><Shape x={f/2} y={f/2} radius={.23*f} color={l.color} shape={l.shape} hollow={l.hollow}/></svg>{l.label}</span>)}</div>}</div>;
 }
 
+
+// Greedy label placement: try the requested offset, then eight neighbours; a label that fits nowhere inside the plot area without
+// touching another label or a mark is listed in a key under the drawing,
+// beside its marker shape.
+function placeLabels(labels, points, area, f){
+  const charWidth=.56*f, placed=[], keyed=[], boxes=points.map(([px,py])=>({x0:px-.3*f,x1:px+.3*f,y0:py-.3*f,y1:py+.3*f}));
+  const hit=(a,b)=>a.x0<b.x1&&b.x0<a.x1&&a.y0<b.y1&&b.y0<a.y1;
+  for(const l of labels){
+    const w=[...l.label].length*charWidth;
+    const tries=[[l.dx,l.dy,l.anchor],[0,-.75,'middle'],[0,1.45,'middle'],[.5,.3,'start'],[-.5,.3,'end'],[.35,-.75,'start'],[-.35,-.75,'end'],[.35,1.45,'start'],[-.35,1.45,'end']];
+    let done=null;
+    for(const [dx,dy,anchor] of tries){
+      const tx=l.px+dx*f, ty=l.py+dy*f, x0=anchor==='start'?tx:anchor==='end'?tx-w:tx-w/2;
+      const box={x0,x1:x0+w,y0:ty-.75*f,y1:ty+.22*f};
+      if(box.x0<area.left||box.x1>area.right||box.y0<area.top||box.y1>area.bottom)continue;
+      if(boxes.some(b=>hit(b,box)))continue;
+      // the nearest mark to the label must be its own, or the label reads as another point's
+      const near=([qx,qy])=>Math.max(0,box.x0-qx,qx-box.x1)**2+Math.max(0,box.y0-qy,qy-box.y1)**2,own=near([l.px,l.py]);
+      if(own>.64*f*f||points.some(q=>(q[0]!==l.px||q[1]!==l.py)&&near(q)<=own+.36*f*f))continue;
+      done={...l,x:tx,y:ty,anchor};boxes.push(box);break;
+    }
+    if(done)placed.push(done);else keyed.push(l);
+  }
+  return {placed,keyed};
+}

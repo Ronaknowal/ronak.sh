@@ -55,6 +55,7 @@ node_modules/
 !/docs/teaching/math-foundations-reading-flow/differential-geometry-riemannian-manifolds/
 !/docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/
 !/docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/
+!/docs/teaching/math-foundations-reading-flow/skill-conformance-review/
 /docs/teaching/deep-learning-beginner/*
 !/docs/teaching/deep-learning-beginner/*.md
 !/docs/teaching/deep-learning-beginner/scope.json

@@ -52,7 +52,7 @@ export function Shape({x, y, radius: r, color, shape = 'circle', hollow = false}
 
 // Actual container pixels and a rem probe determine every mounted drawing.
 // Coordinate geometry and label sizes therefore respond to root-text changes.
-export function Plot({domain = [-1, 3], range = [-1, 3], equal = false, xLabel = 'x₁', yLabel = 'x₂', description, htmlAxes=false, children}) {
+export function Plot({domain = [-1, 3], range = [-1, 3], equal = false, xLabel = 'x₁', yLabel = 'x₂', description, htmlAxes=false, onPoint, onNudge, children}) {
   const ref = useRef(null), probe = useRef(null);
   const [size, setSize] = useState({width: 520, font: 16});
   const uid = useId().replace(/:/g, '');
@@ -94,10 +94,20 @@ export function Plot({domain = [-1, 3], range = [-1, 3], equal = false, xLabel =
   const mark = (p,{color:c='cyan',shape='circle',hollow=false,selected=false,label='',dx=0,dy=-.65,anchor='middle'}={}) => <g><Shape x={x(p[0])} y={y(p[1])} radius={.23*f} color={color(c)} shape={shape} hollow={hollow}/>{selected && <circle cx={x(p[0])} cy={y(p[1])} r={.48*f} fill="none" stroke={ink.neutral} strokeWidth="1.6"/>}{label && <text x={x(p[0])+dx*f} y={y(p[1])+dy*f} textAnchor={anchor} fill={color(c)}>{label}</text>}</g>;
   const ticks = values => {
     const axisLength=values===domain?pw:ph, span=values[1]-values[0];
-    const zeroFits=values[0]<0 && values[1]>0 && Math.min(-values[0],values[1])/span*axisLength>2.4*f;
+    const room=Math.max(2.4,(Math.max(number(values[0],3).length,number(values[1],3).length)*.55+.6)*.875)*f;
+    const zeroFits=values[0]<0 && values[1]>0 && Math.min(-values[0],values[1])/span*axisLength>room;
     return [...new Set([values[0],...(zeroFits?[0]:[]),values[1]])];
   };
-  return <div ref={ref} className="co-plot"><span ref={probe} className="co-rem-probe"/><svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={description || `${yLabel} against ${xLabel}`} style={{fontSize:.875*f}}><defs><marker id={`co-arrow-${uid}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker><clipPath id={`co-clip-${uid}`}><rect x={left-.6*f} y={top-.7*f} width={pw+1.2*f} height={ph+1.4*f}/></clipPath></defs><path d={`M${left} ${top}V${top+ph}H${left+pw}`} fill="none" stroke="#666"/>{domain[0]<0 && domain[1]>0 && line([0,range[0]],[0,range[1]],'#494949')}{range[0]<0 && range[1]>0 && line([domain[0],0],[domain[1],0],'#494949')}{ticks(domain).map(v=><text key={v} x={x(v)} y={top+ph+1.3*f} textAnchor={v===domain[0]?'start':v===domain[1]?'end':'middle'}>{number(v,3)}</text>)}{ticks(range).map(v=><text key={v} x={left-.35*f} y={y(v)+.3*f} textAnchor="end">{number(v,3)}</text>)}{!htmlAxes && <><text x={left} y={1.15*f}>{yLines.map((label,i)=><tspan key={i} x={left} dy={i?f:0}>{label}</tspan>)}</text><text x={left+pw/2} y={top+ph+2.8*f} textAnchor="middle">{xLines.map((label,i)=><tspan key={i} x={left+pw/2} dy={i?f:0}>{label}</tspan>)}</text></>}<g clipPath={`url(#co-clip-${uid})`}>{children({x,y,f,line,arrow,path,curve,polygon,mark,color})}</g></svg>{htmlAxes && <><div className="co-html-axis" style={{left,top:.1*f,width:pw}}>{yLines.map((label,i)=><div key={i}>{label}</div>)}</div><div className="co-html-axis" style={{left,top:top+ph+2.05*f,width:pw,textAlign:"center"}}>{xLines.map((label,i)=><div key={i}>{label}</div>)}</div></>}</div>;
+  // Optional direct manipulation: pointer position maps back to data coordinates;
+  // arrow keys nudge the same point for keyboard users.
+  const pick = event => {
+    const box = event.currentTarget.getBoundingClientRect(), scale = width/box.width;
+    const px = (event.clientX-box.left)*scale, py = (event.clientY-box.top)*scale;
+    onPoint([domain[0]+(px-left)/pw*(domain[1]-domain[0]), range[1]-(py-top)/ph*(range[1]-range[0])]);
+  };
+  const keys = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]};
+  const interactive = onPoint ? {tabIndex:0, className:'co-draggable', onPointerDown:event=>{event.currentTarget.setPointerCapture(event.pointerId);pick(event);}, onPointerMove:event=>{if(event.buttons)pick(event);}, onKeyDown:event=>{const k=keys[event.key];if(k && onNudge){event.preventDefault();onNudge(k);}}} : {};
+  return <div ref={ref} className="co-plot"><span ref={probe} className="co-rem-probe"/><svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={description || `${yLabel} against ${xLabel}`} style={{fontSize:.875*f}} {...interactive}><defs><marker id={`co-arrow-${uid}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker><clipPath id={`co-clip-${uid}`}><rect x={left-.6*f} y={top-.7*f} width={pw+1.2*f} height={ph+1.4*f}/></clipPath></defs><path d={`M${left} ${top}V${top+ph}H${left+pw}`} fill="none" stroke="#666"/>{domain[0]<0 && domain[1]>0 && line([0,range[0]],[0,range[1]],'#494949')}{range[0]<0 && range[1]>0 && line([domain[0],0],[domain[1],0],'#494949')}{ticks(domain).map(v=><text key={v} x={x(v)} y={top+ph+1.3*f} textAnchor={v===domain[0]?'start':v===domain[1]?'end':'middle'}>{number(v,3)}</text>)}{ticks(range).map(v=><text key={v} x={left-.35*f} y={y(v)+.3*f} textAnchor="end">{number(v,3)}</text>)}{!htmlAxes && <><text x={left} y={1.15*f}>{yLines.map((label,i)=><tspan key={i} x={left} dy={i?f:0}>{label}</tspan>)}</text><text x={left+pw/2} y={top+ph+2.8*f} textAnchor="middle">{xLines.map((label,i)=><tspan key={i} x={left+pw/2} dy={i?f:0}>{label}</tspan>)}</text></>}<g clipPath={`url(#co-clip-${uid})`}>{children({x,y,f,line,arrow,path,curve,polygon,mark,color})}</g></svg>{htmlAxes && <><div className="co-html-axis" style={{left,top:.1*f,width:pw}}>{yLines.map((label,i)=><div key={i}>{label}</div>)}</div><div className="co-html-axis" style={{left,top:top+ph+2.05*f,width:pw,textAlign:"center"}}>{xLines.map((label,i)=><div key={i}>{label}</div>)}</div></>}</div>;
 }
 
 export function Bars({rows, low = 0, high, label}) {

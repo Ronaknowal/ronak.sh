@@ -41,3 +41,17 @@
 .sg-lab .flow-controls select { max-width:100%; }
 @container (max-width:40rem) { .sg-projections { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:640px) { .sg-projections { grid-template-columns:minmax(0,1fr); } }
+.sg-band { fill:#ded5bf; fill-opacity:.16; }
+.sg-band-end { stroke:#ded5bf; stroke-width:1.5px; }
+.sg-amber-label { fill:#e4b752; }
+.sg-stem-selected { stroke:#e4b752; stroke-width:3px; }
+.sg-stem-reference { stroke:#ded5bf; stroke-width:2px; opacity:.75; }
+.sg-reference-dot { fill:#ded5bf; }
+.sg-bracket { stroke:#e4b752; stroke-width:1.6px; fill:none; }
+.sg-network-wide { max-width:560px; }
+.sg-edge-faint { stroke-width:1px; opacity:.45; }
+.sg-crossing-tie { stroke:#ded5bf; stroke-width:1.8px; stroke-dasharray:5 3; }
+.sg-node-id { fill:#101010; font:600 11px 'IBM Plex Sans',sans-serif; }
+.sg-lab .flow-controls label:not(.flow-slider) { min-width:0; grid-template-columns:minmax(0,1fr); }
+.sg-lab .flow-controls select { width:100%; min-width:0; }
+.sg-scene-wide { max-width:620px; }

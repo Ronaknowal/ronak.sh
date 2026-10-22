@@ -1,4 +1,4 @@
-import { colors, Ledger, Legend, number, Plot, Scene } from './NumericalPdeReadingPrimitives.jsx';
+import { colors, fraction, Ledger, Legend, number, Plot, Scene, textWidth } from './NumericalPdeReadingPrimitives.jsx';
 
 export function CellBalance({ loads, left = 1, right = 1, values, fluxes, coreOnly = false, ledgerOnly = false }) {
   const solved = Array.isArray(values) && Array.isArray(fluxes);
@@ -20,21 +20,30 @@ export function CellBalance({ loads, left = 1, right = 1, values, fluxes, coreOn
   </div>;
 }
 
-export function CellBars({ values, exact, label = 'Every signed cell average', identities, quantity = 'factor', identityStyles, coreOnly = false, ledgerOnly = false }) {
-  const ledger = <Ledger label={identities ? `Every named ${quantity}` : 'Every stored average'} headers={[identities ? 'Identity' : 'Cell j', ...(!identities ? ['Center'] : []), 'Computed', ...(exact ? ['Exact'] : [])]} rows={values.map((value, j) => [identities?.[j] ?? j, ...(!identities ? [(j + .5) / values.length] : []), value, ...(exact ? [exact[j]] : [])])} />;
-  if (ledgerOnly) return ledger;
+export function CellBars({ values, exact, label = 'Every signed cell average', identities, identityStyles, ledgerOnly = false }) {
+  if (ledgerOnly) return null;
   const low = Math.min(0, ...values, ...(exact ?? []));
   const high = Math.max(0, ...values, ...(exact ?? []));
   const span = high - low || 1;
-  return <div className="npde-reading-object"><p>{label}</p><Scene label={label} height={175}>{width => {
-    const y = value => 151 - (value - low) / span * 130;
-    const step = (width - 24) / values.length;
-    return <><line x1="12" x2={width - 12} y1={y(0)} y2={y(0)} stroke={colors.muted} />
-      {values.map((value, j) => <rect key={j} x={12 + j * step} y={Math.min(y(0), y(value))} width={Math.max(.2, step - 1)} height={Math.abs(y(value) - y(0))} fill={identityStyles?.[j]?.color ?? (value < 0 ? colors.defect : colors.computed)} />)}
-      {exact && <polyline fill="none" stroke={colors.field} strokeWidth="2" points={exact.map((value, j) => `${12 + (j + .5) * step},${y(value)}`).join(' ')} />}
+  const labelled = values.length <= 6;
+  const ticks = [...new Set([low, 0, high].map(v => Number(v.toPrecision(3))))];
+  const left = 10 + Math.max(...ticks.map(v => textWidth(number(v, 3))));
+  return <div className="npde-reading-object"><p>{label}</p><Scene label={`${label}: ${values.map((v, j) => `${identities?.[j] ?? `cell ${j}`} ${fraction(v)}${exact ? `, exact ${fraction(exact[j])}` : ''}`).join('; ')}`} height={labelled ? 196 : 180}>{width => {
+    const top = labelled ? 22 : 12, bottom = labelled ? 174 : 164;
+    const y = value => bottom - (value - low) / span * (bottom - top);
+    const step = (width - left - 8) / values.length;
+    return <>
+      {[0, ...ticks.filter(v => v !== 0)].reduce((kept, v) => kept.every(w => Math.abs(y(w) - y(v)) >= 15) ? [...kept, v] : kept, []).map(v => <g key={v}><line x1={left} x2={width - 8} y1={y(v)} y2={y(v)} stroke={v === 0 ? colors.muted : colors.grid} /><text className="npde-tick" x={left - 6} y={y(v) + 4} textAnchor="end">{number(v, 3).replace(/^-/, '−')}</text></g>)}
+      {values.map((value, j) => <rect key={j} x={left + j * step + .5} y={Math.min(y(0), y(value))} width={Math.max(.2, step - 1.5)} height={Math.max(.5, Math.abs(y(value) - y(0)))} fill={identityStyles?.[j]?.color ?? (value < 0 ? colors.defect : colors.computed)} fillOpacity={exact ? .85 : 1} />)}
+      {exact && <path d={exact.map((value, j) => `M${left + j * step},${y(value)} H${left + (j + 1) * step}`).join(' ')} stroke={colors.field} strokeWidth="2.5" strokeDasharray="5 3" fill="none" />}
+      {labelled && values.map((value, j) => {
+        const text = fraction(value);
+        const cx = left + (j + .5) * step;
+        return <text key={`t${j}`} className="npde-mark-label" x={cx} y={value >= 0 ? y(value) - 6 : y(value) + 16} textAnchor="middle">{text}</text>;
+      })}
     </>;
-  }}</Scene><p>{identities ? `Bars identify the ${quantity === 'factor' ? 'discrete methods' : 'entries'} named below, left to right.` : 'Cells cover [0,1) from left to right with equal widths.'} Common signed {identities ? quantity : 'average'} scale: {number(low)} to {number(high)}. {identityStyles ? 'Method colours match the diffusion curves; position above or below zero carries sign.' : 'Amber: positive value; pink: negative value.'}{exact && ' Cyan: exact translated averages.'}</p>
-    {identityStyles && <Legend series={identityStyles} />}{!coreOnly && ledger}
+  }}</Scene><p>{identities ? `Bars, left to right: ${identities.join(', ')}.` : `Cells cover [0,1) from left to right with equal widths. Amber bars are positive averages, pink bars negative.`}{exact && ' Dashed cyan cell tops are the exactly translated averages.'}{identityStyles && ' Bar colours match the diffusion curves; position above or below zero carries the sign.'}</p>
+    {identityStyles && <Legend series={identityStyles} />}
   </div>;
 }
 

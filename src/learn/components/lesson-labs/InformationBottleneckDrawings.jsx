@@ -1,5 +1,5 @@
 import {Fragment} from 'react';
-import {bottleneckRepresentation,bottleneckIterations,bottleneckCurve} from '../../data/mutual-information-models.js';
+import {bottleneckRepresentation,bottleneckIterations,bottleneckCurve,bottleneckConverged} from '../../data/mutual-information-models.js';
 import {klNats} from '../../data/information-reading-models.js';
 import {useInvestigation,useIteration} from './InformationReadingState.jsx';
 import {Figure,Panels,Table,Strip,Range,Select,Controls,Plot,ink,number} from './InformationReadingPrimitives.jsx';
@@ -19,8 +19,13 @@ export function SignalRecords(){return <Figure id="M22"><div className="ir-input
   {[0,1].map(sv=><Fragment key={sv}><span className="ir-axis-head">S={sv}</span>{[0,1].map(nv=><div key={`${sv}${nv}`} className="ir-input-cell"><strong>X={sv}{nv}</strong><span>p = .25</span><Strip label="label law" values={sv?[.1,.9]:[.9,.1]}/></div>)}</Fragment>)}
 </div></Figure>;}
 
+// Where a panel is narrower than the graph needs (phone, large text), each
+// input's encoder row is drawn as a codeword strip instead, so the four inputs
+// stay in one column and no edge runs behind a node.
+function EncoderMap({mode,m}){const [ref,probe,{w,f}]=useBox(),narrow=w<17*f;
+  return <div ref={ref}><span ref={probe} className="ir-rem-probe" aria-hidden="true"/>{narrow?m.encoder.map((r,x)=><Strip key={x} label={`X=${names[x]} sends to`} values={r} names={r.map((_,z)=>'Z'+z)} colors={r.map((_,z)=>codeColors[z%codeColors.length])}/>):<Graph minColumnRem={6} label={`${modeNames[mode]} encoder from the four inputs to ${m.pZ.length} codeword${m.pZ.length>1?'s':''}`} columns={[inputNodes().map((n,x)=>({...n,sub:mode==='noisy'?m.encoder[x].map((v,z)=>`Z${z} ${short(v)}`).join(' · '):undefined})),codeNodes(m)]} edges={m.encoder.flatMap((r,x)=>r.flatMap((v,z)=>v?[{from:'x'+x,to:'z'+z,color:codeColors[z%codeColors.length],dashed:v<.5}]:[]))}/>}</div>;}
 export function RepresentationMaps(){return <Figure id="M23"><Panels>{modes.map(mode=>{const m=bottleneckRepresentation(mode);return <div key={mode}><PanelLabel>{modeNames[mode]}</PanelLabel>
-  <Graph minColumnRem={6} label={`${modeNames[mode]} encoder from the four inputs to ${m.pZ.length} codeword${m.pZ.length>1?'s':''}`} columns={[inputNodes().map(n=>({...n,sub:undefined})),codeNodes(m)]} edges={m.encoder.flatMap((r,x)=>r.flatMap((v,z)=>v?[{from:'x'+x,to:'z'+z,color:codeColors[z%codeColors.length],label:v<1?short(v):undefined}]:[]))}/>
+  <EncoderMap mode={mode} m={m}/>
   {m.decoder.map((r,z)=><Strip key={z} codeword={z} label={`labels inside Z${z}`} values={r}/>)}</div>;})}</Panels></Figure>;}
 
 export function RateRelevance(){return <Figure id="M24"><Stacks max={2} rows={modes.flatMap(mode=>{const m=bottleneckRepresentation(mode),c=ink[candidates[mode][0]];return [{name:`${modeNames[mode]}: R`,segments:[{value:m.rate,color:c,label:'R'}]},{name:`${modeNames[mode]}: T`,segments:[{value:m.relevance,color:c,label:'T',dashed:true}]}];})} label="Rate R and relevance T for the five encoders on one 0 to 2 bit scale" keyItems={[[ink.neutral,'solid bar: rate R = I(X;Z)'],[ink.neutral,'dashed bar: relevance T = I(Y;Z)',true]]}/></Figure>;}
@@ -39,7 +44,7 @@ export function TrivialRegime(){return <Figure id="M26"><Plot domain={[0,2]} ran
 // codeword totals stay in view instead of sliding off to the side.
 export function AssignedMass(){const m=initial(),[ref,probe,{w,f}]=useBox(),narrow=w<22*f;
   const graph=<Graph label="Each input's probability .25 times its encoder row gives the mass sent to each codeword; Z0 collects .475 and Z1 .525" columns={[inputNodes().map((n,x)=>({...n,sub:[`.25 × (${m.encoder[x].map(v=>short(v)).join(', ')})`,`= (${m.pXZ[x].map(v=>short(v)).join(', ')})`]})),codeNodes(m)]} edges={m.pXZ.flatMap((r,x)=>r.map((mass,z)=>({from:'x'+x,to:'z'+z,color:codeColors[z],weight:mass*4})))}/>;
-  const bars=<Stacks max={.55} unit="probability mass" label="Each input's mass .25 splits between the codewords; summing the lavender parts gives Z0 .475 and the coral parts Z1 .525" rows={[...m.pXZ.map((r,x)=>({name:`X=${names[x]}: .25 × (${m.encoder[x].map(v=>short(v)).join(', ')})`,segments:r.map((mass,z)=>({value:mass,color:codeColors[z],label:`to Z${z}`,text:short(mass)}))})),...m.pZ.map((p,z)=>({name:`Z${z} collects`,segments:[{value:p,color:codeColors[z],label:`Z${z}`,text:short(p)}]}))]} ticks={[0,.25,.5]} keyItems={[[codeColors[0],'mass sent to Z0'],[codeColors[1],'mass sent to Z1']]}/>;
+  const bars=<Stacks max={.55} unit="probability mass" label="Each input's mass .25 splits between the codewords; summing the light parts gives Z0 .475 and the dark parts Z1 .525" rows={[...m.pXZ.map((r,x)=>({name:`X=${names[x]}: .25 × (${m.encoder[x].map(v=>short(v)).join(', ')})`,segments:r.map((mass,z)=>({value:mass,color:codeColors[z],label:`to Z${z}`,text:short(mass)}))})),...m.pZ.map((p,z)=>({name:`Z${z} collects`,segments:[{value:p,color:codeColors[z],label:`Z${z}`,text:short(p)}]}))]} ticks={[0,.25,.5]} keyItems={[[codeColors[0],'mass sent to Z0'],[codeColors[1],'mass sent to Z1']]}/>;
   return <Figure id="M27"><div ref={ref}><span ref={probe} className="ir-rem-probe" aria-hidden="true"/>{narrow?bars:<>{graph}<Key items={[[codeColors[0],'edges into Z0'],[codeColors[1],'edges into Z1'],[ink.neutral,'line width grows with the mass carried']]}/></>}</div></Figure>;}
 
 export function DecoderMixture(){const m=initial();return <Figure id="M28">{[0,1].map(z=><div key={z}><PanelLabel>Codeword Z{z}: collect, regroup by label, then divide by {short(m.pZ[z])}</PanelLabel>
@@ -67,6 +72,20 @@ export function FreeEnergy(){const m=initial(),r=[.2,.8],w=[[.6,.4],[.4,.6]],gr=
 export function UpdateHistories(){const t={informative:bottleneckIterations(3,40,'signal',.1),symmetric:bottleneckIterations(3,40,'symmetric',.1)},all=[...t.informative.rows,...t.symmetric.rows].map(r=>r.objective);
   return <Figure id="M33"><Plot domain={[0,40]} range={[Math.min(...all)-.08,Math.max(...all)+.15]} xLabel="Complete update index" yLabel="Objective J (bits), β = 3" description="Objective after each update: the informative start descends to −.601; the symmetric start stays at 0">{({path,mark})=><>{path(t.informative.rows.map(r=>[r.step,r.objective]),'amber')}{path(t.symmetric.rows.map(r=>[r.step,r.objective]),'lavender',{strokeDasharray:'5 4'})}{mark([40,t.informative.current.objective],{color:'amber',label:'informative start',dy:1.3,anchor:'end'})}{mark([40,0],{color:'lavender',label:'symmetric start',dy:-.8,anchor:'end'})}</>}</Plot>
   <Panels>{['informative','symmetric'].map(k=><EncoderState key={k} m={t[k].current} title={`${k} start after 40 updates`}/>)}</Panels></Figure>;}
+
+// Converged two-codeword bottleneck from the informative start, one run per β.
+// Below β = 1/(1 − 2·.1)² = 1.5625 every run collapses to the constant encoder.
+const curveBetas=[1.6,1.65,1.7,1.8,1.9,2,2.2,2.4,2.6,2.8,3,3.5,4,5,6,8,10,12];
+let curveCache=null;
+const informationCurve=()=>curveCache||(curveCache=curveBetas.map(b=>bottleneckConverged(b)));
+export function InformationCurve(){const runs=informationCurve(),three=runs.find(r=>r.beta===3),points=modes.map(mode=>({mode,...bottleneckRepresentation(mode,.2,.1,3)}));
+  return <Figure id="M56"><Plot domain={[0,2.2]} range={[0,1]} xLabel="Rate R (bits)" yLabel="Relevance T (bits)" description={`Solid amber curve: rate and relevance reached by the converged two-codeword update from the informative start, for β from 1.6 to 12 (every β up to 1.5625 gives the constant encoder at the origin). The β = 3 run is outlined at R ${short(three.rate)}, T ${short(three.relevance)}. The five encoders of section 5 lie on or below the curve.`}>{({path,mark})=><>
+    {path([[0,0],...runs.map(r=>[r.rate,r.relevance])],'amber',{strokeWidth:3})}
+    {path([[1,.531004],[2.2,.531004]],'amber',{strokeDasharray:'2 5',strokeWidth:2})}
+    {points.map(p=><g key={p.mode}>{mark([p.rate,p.relevance],{color:candidates[p.mode][0],shape:candidates[p.mode][1],label:modeNames[p.mode],dy:p.mode==='noisy'?1.5:-.9,dx:p.mode==='constant'?.4:p.mode==='both'?-.4:p.mode==='noisy'?.9:0,anchor:p.mode==='constant'?'start':p.mode==='both'?'end':'middle'})}</g>)}
+    {mark([three.rate,three.relevance],{color:'amber',hollow:true,selected:true,label:'β = 3',dx:-.6,dy:-.8,anchor:'end'})}
+  </>}</Plot>
+  <Key items={[[ink.amber,'solid: converged update, β from 1.6 to 12'],[ink.amber,'dotted: relevance stays at .531004 beyond R = 1',true]]}/></Figure>;}
 
 export function ArrayAxes(){const m=initial(),terms=[0,1].map(y=>m.pYGivenX.map(p=>m.decoder.map(q=>p[y]*Math.log(p[y]/q[y]))));return <Figure id="M34"><Panels>
   <CellGrid name="p(x)" rows={4} cols={1} values={m.pX.map(v=>[v])} rowAxis="A" colAxis="1" highlight={[[0,0]]}/>

@@ -17,17 +17,19 @@
 .probability-two { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 1.5rem; }
 .probability-two > div { min-width: 0; }
 .probability-two p { overflow-wrap: anywhere; }
-.probability-event-regions { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin-block: 1rem; border: 1px solid #89867e; }
-.probability-region { min-height: 7rem; padding: .65rem; border-inline-end: 1px solid #89867e; }
-.probability-region:last-child { border-inline-end: 0; }
-.probability-region > span { display: block; color: #b9b9b9; font-size: .9rem; margin-bottom: .8rem; }
-.probability-region.in-a { border-top: 3px solid #edc267; }
-.probability-region.in-b { border-bottom: 3px dashed #97bfca; }
-.probability-outcomes { display: flex; flex-wrap: wrap; gap: .55rem; }
-.probability-outcome { display: inline-grid; place-items: center; min-width: 2.1rem; min-height: 2.1rem; border: 1px solid #ded5bf; border-radius: 50%; color: #ded5bf; font-variant-numeric: tabular-nums; }
-.probability-retained { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-block: 1.25rem; }
-.probability-outcome.selected { border: 3px solid #edc267; color: #edc267; }
-.probability-outcome.comparison { border: 2px dashed #97bfca; }
+/* Die sample space: Ω frame, A amber solid, B cyan dashed; conditioning dims what lies outside B. */
+.probability-sample-space { fill: none; stroke: #89867e; stroke-width: 1.5; }
+.probability-event-a { fill: #edc26712; stroke: #edc267; stroke-width: 2.5; }
+.probability-event-b { fill: #97bfca10; stroke: #97bfca; stroke-width: 2.5; stroke-dasharray: 7 4; }
+.probability-event-b-whole { fill: #97bfca1c; stroke-width: 3.5; }
+.probability-dimmed { opacity: .3; }
+.probability-drawing text.probability-dimmed-text { fill: #89867e; }
+.probability-drawing text.probability-event-a-label { fill: #edc267; }
+.probability-drawing text.probability-event-b-label { fill: #97bfca; }
+.probability-drawing text.probability-muted-label { fill: #b9b6ad; }
+.probability-strip-frame { fill: none; stroke: #89867e; stroke-width: 1; }
+/* Lab tables follow the reader's text size instead of the shared 14px default. */
+.probability-distributions-lesson .lesson-table-wrap table { font-size: .875rem; }
 .probability-distributions-lesson .flow-controls .flow-choice { min-width: 0; }
 .probability-distributions-lesson .flow-controls button { min-width: 2.5rem; min-height: 2.75rem; }
 .probability-normal-units .lesson-table-wrap { max-width: 100%; overflow-x: auto; }
@@ -37,5 +39,6 @@
 .probability-normal-units th:nth-child(2), .probability-normal-units th:nth-child(3), .probability-normal-units th:nth-child(4) { width: 4rem; }
 .probability-normal-units th:last-child, .probability-normal-units td:last-child { width: 8rem; white-space: normal; }
 .probability-normal-units caption { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@container (max-width: 38rem) { .probability-two { grid-template-columns: minmax(0,1fr); } .probability-event-regions { grid-template-columns: repeat(2,minmax(0,1fr)); } .probability-region:nth-child(2) { border-inline-end: 0; } }
-@container (max-width: 19rem) { .probability-event-regions { grid-template-columns: minmax(0,1fr); } .probability-region { border-inline-end: 0; border-bottom: 1px solid #89867e; } }
+@container (max-width: 38rem) { .probability-two { grid-template-columns: minmax(0,1fr); } }
+/* When the reader enlarges text, the column is narrow in rem: enlarge drawing labels with it. */
+@container (max-width: 22rem) { .probability-drawing text { font-size: 21px; } }

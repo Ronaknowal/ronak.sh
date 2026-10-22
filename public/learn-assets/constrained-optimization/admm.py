@@ -38,4 +38,12 @@ print("First residual norms:", round(first[4], 6), round(first[5], 6))
 print("Both stopping tests:", bool(final[6]))
 print("Approximate x:", np.round(final[1], 3).tolist())
 print("Original x sum residual:", round(float(final[1].sum() - 1), 6))
+
+def rounded(vector):
+    return (np.round(vector, 4) + 0.0).tolist()  # + 0.0 prints -0.0 as 0.0
+
+print("Iteration history: k, x, z, u, primal norm, dual norm, both tests")
+for step, x, z, u, primal, dual, passed in history:
+    print(step, rounded(x), rounded(z), rounded(u),
+          round(float(primal), 6), round(float(dual), 6), bool(passed))
 # A passing numerical test still leaves a small original-constraint residual.

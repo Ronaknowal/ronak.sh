@@ -82,7 +82,8 @@ export function Drawing({
   const horizontal = axis?.props.xDomain ?? curve?.props.xDomain,
     vertical = axis?.props.yDomain ?? curve?.props.yDomain;
   return <>{axis && <p className="en-axis-labels"><span>Vertical: {axis.props.yLabel}{vertical ? ` [${vertical.map(v => number(v)).join(' to ')}]` : ''}.</span> <span>Horizontal: {axis.props.xLabel}{horizontal ? ` [${horizontal.map(v => number(v)).join(' to ')}]` : ''}.</span></p>}<div className="en-canvas-scroll" tabIndex={0} role="region" aria-label={label + '; scroll horizontally if needed'}><svg ref={el} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} style={{
-        minWidth: `${minWidth / 16}rem`,
+        // Never wider than the column: drawings recompose rather than scroll sideways.
+        minWidth: `min(${minWidth / 16}rem, 100%)`,
         fontSize: `calc(1rem / ${scale || 1})`
       }}>{children}</svg></div>{scrollable && !report && <p className="en-scroll-hint">Scroll this drawing horizontally; its labels keep the selected text size.</p>}</>;
 }

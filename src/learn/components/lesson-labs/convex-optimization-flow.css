@@ -4,7 +4,9 @@
 .convex-optimization-lesson .cvx-scroll { overflow:auto; max-width:100%; min-width:0; margin:.7rem 0; scrollbar-gutter:stable; }
 .convex-optimization-lesson .cvx-scroll:focus-visible { outline:2px solid #e5bb69; outline-offset:3px; }
 .convex-optimization-lesson .cvx-scroll svg { display:block; width:var(--cvx-width); min-width:var(--cvx-width); height:auto; overflow:visible; }
-.convex-optimization-lesson .cvx-scroll svg text { font-family:inherit; font-size:14px; fill:#dce1e9; paint-order:stroke; stroke:#080808; stroke-width:3px; stroke-linejoin:round; }
+.convex-optimization-lesson .cvx-fit { overflow:visible; }
+.convex-optimization-lesson .cvx-fit svg { width:100%; min-width:0; max-width:var(--cvx-width); }
+.convex-optimization-lesson .cvx-scroll svg text { font-family:inherit; font-size:15px; fill:#dce1e9; paint-order:stroke; stroke:#080808; stroke-width:3px; stroke-linejoin:round; }
 .convex-optimization-lesson .cvx-axis { stroke:#7a8493; stroke-width:1; fill:none; }
 .convex-optimization-lesson .cvx-grid { stroke:#586375; stroke-width:1; fill:none; opacity:.35; }
 .convex-optimization-lesson .cvx-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,36rem),1fr)); gap:1.3rem; }
@@ -24,3 +26,4 @@
 @media(max-width:1200px) { .convex-optimization-lesson .cvx-pair { grid-template-columns:minmax(0,1fr); } }
 
 .convex-optimization-lesson .cvx-recorded-table { max-height:24rem; }
+.convex-optimization-lesson .cvx-lab-tables { margin-top:1rem; }

@@ -18,3 +18,9 @@
 .ot-reading p{overflow-wrap:anywhere}
 .ot-matrix-scroll{max-width:100%;overflow-x:auto;outline-offset:3px}
 .ot-matrix-scroll .ot-matrix{min-width:max-content}
+
+/* Selectable plan cells keep the matrix-cell geometry rather than the generic button look. */
+.ot-reading button.ot-cell{border:1px solid #555;border-radius:0;min-height:3.5rem;padding:.5rem .2rem;font-variant-numeric:tabular-nums;color:inherit}
+.ot-reading button.ot-cell[aria-pressed=true]{border-color:#555;outline:2px solid white;outline-offset:-3px}
+.ot-price-key{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.95rem;line-height:1.6;margin:.4rem 0 .8rem}
+.ot-prices .ot-geometry{max-width:30rem}

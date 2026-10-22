@@ -1,12 +1,13 @@
-import { ProcessIndexFigure, PathSupportFigure, ConditionalHistoryFigure, StationaryWindowFigure, TransitionWiringFigure, EndpointRoutesFigure, MarkovFactorizationFigure, StateCoarseningFigure, StationaryFluxFigure, ClosedClassesFigure, PeriodLazyFigure, CesaroContractionFigure, ReturnRewardFigure, FirstHitPrefixFigure, FirstStepEquationFigure, TransientVisitBlocksFigure, DurationTailFigure } from "./StochasticProcessesMarkovFigures.jsx";
+import { ProcessIndexFigure, PathSupportFigure, ConditionalHistoryFigure, StationaryWindowFigure, TransitionWiringFigure, EndpointRoutesFigure, MarkovFactorizationFigure, StateCoarseningFigure, StationaryFluxFigure, ClosedClassesFigure, PeriodLazyFigure, PositivePowerFigure, CesaroContractionFigure, ReturnRewardFigure, FirstHitPrefixFigure, FirstStepEquationFigure, TransientVisitBlocksFigure, DurationTailFigure } from "./StochasticProcessesMarkovFigures.jsx";
 import { ArrivalCoordinatesFigure, CountClockLawFigure, KthArrivalFigure, IncrementOverlapFigure, MarkedJointFigure, ConditionalCountFigure, ArrivalAlternativesFigure, OperationalClockFigure, HoldingClockFigure, GeneratorSemigroupFigure, UniformizationFigure, DurationStationarityFigure } from "./StochasticProcessesClockFigures.jsx";
-import { RandomWalkScalingFigure, BrownianIncrementFigure, SharedNoiseCovarianceFigure, CommonGridFigure, ObservationNoiseFigure, ConditionalBridgeFigure, FirstHitReflectionFigure, SquaredIncrementFigure, DriftSquareFigure, LeftRightIntegralFigure, AdaptedInformationFigure, CompensatedProcessFigure, BoundedStoppingFigure, UncertaintyEventsFigure } from "./StochasticProcessesBrownianFigures.jsx";
+import { BrownianFanFigure, RandomWalkScalingFigure, BrownianIncrementFigure, SharedNoiseCovarianceFigure, CommonGridFigure, ObservationNoiseFigure, ConditionalBridgeFigure, FirstHitReflectionFigure, SquaredIncrementFigure, DriftSquareFigure, LeftRightIntegralFigure, AdaptedInformationFigure, CompensatedProcessFigure, BoundedStoppingFigure, UncertaintyEventsFigure } from "./StochasticProcessesBrownianFigures.jsx";
 import { TrajectoryCountFigure, FrozenForecastFigure, CoalCalendarFigure, CoalDispersionFigure, NextMechanismFigure } from "./StochasticProcessesAuditFigures.jsx";
 export {
   AdaptedInformationFigure,
   ArrivalAlternativesFigure,
   ArrivalCoordinatesFigure,
   BoundedStoppingFigure,
+  BrownianFanFigure,
   BrownianIncrementFigure,
   CesaroContractionFigure,
   ClosedClassesFigure,
@@ -38,6 +39,7 @@ export {
   OperationalClockFigure,
   PathSupportFigure,
   PeriodLazyFigure,
+  PositivePowerFigure,
   ProcessIndexFigure,
   RandomWalkScalingFigure,
   ReturnRewardFigure,

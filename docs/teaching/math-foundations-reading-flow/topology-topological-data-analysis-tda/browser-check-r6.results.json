@@ -1,0 +1,2087 @@
+{
+ "route": "/learn/topic/topology-topological-data-analysis-tda",
+ "layouts": {
+  "desktop": {
+   "errors": [],
+   "figures": {
+    "T01": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T02": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T03": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T04": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T05": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T06": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T07": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T08": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T09": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T10": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T11": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T11b": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T12": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T13": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T14": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T15": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T16": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T17": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T17b": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T18": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T18b": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T19": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T20": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T21": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T22": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T23": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T24b": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T25": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T26": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    }
+   },
+   "labs": {
+    "L1:default": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L2:default": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L3:default": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:default": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L5:default": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L6a:default": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L6b:default": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L7:default": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L1:filled": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L1:square-keyboard": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L2:filled": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L2:grid": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L3:xor": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:swapped": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:preset-nearby": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:nearby-A0-diag": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:preset-greedy": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:greedy-A1-diag": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:preset-two": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:two-A1-diag": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L5:basins": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L6b:h1": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L6b:short": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L7:three-intervals": {
+     "visible": true,
+     "width": 760,
+     "scrolls": 0,
+     "issues": []
+    }
+   },
+   "interactions": [
+    {
+     "id": "L1",
+     "label": "triangle default is a nonzero cycle",
+     "pass": true,
+     "text": "Chain: {0,1} + {1,2} + {0,2}. Boundary: 0. It is a cycle that no face fills: a nonzero class. Whole complex: β₀ = 1, β₁ = 1."
+    },
+    {
+     "id": "L1",
+     "label": "filled face makes the cycle a boundary",
+     "pass": true,
+     "text": "Chain: {0,1} + {1,2} + {0,2}. Boundary: 0. It is a cycle and also the boundary of a face, so its class is zero. Whole complex: β₀ = 1, β₁ = 0."
+    },
+    {
+     "id": "L1",
+     "label": "square perimeter is a cycle",
+     "pass": true,
+     "text": "Chain: {0,1} + {1,2} + {2,3} + {0,3}. Boundary: 0. It is a cycle that no face fills: a nonzero class. Whole complex: β₀ = 1, β₁ = 2."
+    },
+    {
+     "id": "L1",
+     "label": "keyboard toggles an edge out of the chain",
+     "pass": true,
+     "text": "Chain: {1,2} + {2,3} + {0,3}. Boundary: {0} + {1}. It is not a cycle. Whole complex: β₀ = 1, β₁ = 2."
+    },
+    {
+     "id": "L2",
+     "label": "loop alive at 2.82",
+     "pass": true,
+     "text": "At ε = 2.82: 4 vertices, 4 edges, 0 triangles; β₀ = 1, β₁ = 1. The H₁ bar [2, 2.8284) is alive (amber)."
+    },
+    {
+     "id": "L2",
+     "label": "loop dead at 2.83",
+     "pass": true,
+     "text": "At ε = 2.83: 4 vertices, 6 edges, 4 triangles; β₀ = 1, β₁ = 0. No H₁ bar is alive."
+    },
+    {
+     "id": "L2",
+     "label": "rectangle loop alive at 3.1",
+     "pass": true,
+     "text": "At ε = 3.1: 4 vertices, 4 edges, 0 triangles; β₀ = 1, β₁ = 1. The H₁ bar [3, 3.1623) is alive (amber)."
+    },
+    {
+     "id": "L3",
+     "label": "reaches an XOR step",
+     "pass": true,
+     "text": "Step 9 of 24. Column 7, {2,3}: added (XOR) reduced column 5. Its lowest 1 is owned by an earlier column, so cancel it next. Chain {0,3} + {2,3} has boundary {0} + {2}."
+    },
+    {
+     "id": "L4",
+     "label": "greedy default is not optimal",
+     "pass": true,
+     "text": "Selected A0 at (2, 6), matched to B0 at cost 1 (the dashed square’s half-width). Individual costs: 1, 4. Your matching: 4; best possible: 2. A cheaper matching exists."
+    },
+    {
+     "id": "L4",
+     "label": "swapped matching is optimal",
+     "pass": true,
+     "text": "Selected A1 at (4, 7.5), matched to B0 at cost 1 (the dashed square’s half-width). Individual costs: 2, 1. Your matching: 2; best possible: 2. Your matching is optimal."
+    },
+    {
+     "id": "L4",
+     "label": "W2 of the swap",
+     "pass": true,
+     "text": "Selected A1 at (4, 7.5), matched to B0 at cost 1 (the dashed square’s half-width). Individual costs: 2, 1. Your matching: 2.236068; best possible: 2.236068. Your matching is optimal."
+    },
+    {
+     "id": "L5",
+     "label": "two basins bars",
+     "pass": true,
+     "text": "9 pixels included: V = 16, E = 24, F = 9, χ = V − E + F = 1; β₀ = 1, β₁ = β₀ − χ = 0. Bars of this image: H₀ [1, ∞), H₀ [2, 3)."
+    },
+    {
+     "id": "L5",
+     "label": "ring at 1",
+     "pass": true,
+     "text": "8 pixels included: V = 16, E = 24, F = 8, χ = V − E + F = 0; β₀ = 1, β₁ = β₀ − χ = 1. Bars of this image: H₀ [1, ∞), H₁ [1, 3)."
+    },
+    {
+     "id": "L5",
+     "label": "keyboard flip of the centre then threshold 3",
+     "pass": true,
+     "text": "9 pixels included: V = 16, E = 24, F = 9, χ = V − E + F = 1; β₀ = 1, β₁ = β₀ − χ = 0. Bars of this image: H₀ [1, ∞)."
+    },
+    {
+     "id": "L6a",
+     "label": "landscape at 2",
+     "pass": true,
+     "text": "At ε = 2 the tents have heights 1 and 1, so λ₁ = 1 and λ₂ = 1."
+    },
+    {
+     "id": "L6b",
+     "label": "default pixel",
+     "pass": true,
+     "text": "Pixel birth [0, 1] × lifetime [2, 3]: 0.227767 + 0.227767 = 0.455535. The window holds 1.443642 of the total weight 2; 0.556358 lies outside it."
+    },
+    {
+     "id": "L7",
+     "label": "4 intervals theta 0.6",
+     "pass": true,
+     "text": "6 nodes, 6 edges. Point 3 lies in nodes 1 and 3, so those nodes share an edge. Members: node 0 (I₁): 4, 5, 6, 7, 8; node 1 (I₂): 3, 4; node 2 (I₂): 8, 9; node 3 (I₃): 2, 3; node 4 (I₃): 9, 10; node 5 (I₄): 0, 1, 2, 10, 1"
+    },
+    {
+     "id": "L7",
+     "label": "4 intervals theta 1.8",
+     "pass": true,
+     "text": "4 nodes, 3 edges. Point 3 lies in nodes 1 and 2, so those nodes share an edge. Members: node 0 (I₁): 4, 5, 6, 7, 8; node 1 (I₂): 3, 4, 8, 9; node 2 (I₃): 2, 3, 9, 10; node 3 (I₄): 0, 1, 2, 10, 11."
+    },
+    {
+     "id": "L7",
+     "label": "5 intervals theta 1.8",
+     "pass": true,
+     "text": "6 nodes, 2 edges. Point 3 lies in node 2, so it creates no edge. Members: node 0 (I₁): 4, 5, 6, 7, 8; node 1 (I₂): 4, 8; node 2 (I₃): 3; node 3 (I₃): 9; node 4 (I₄): 2, 10; node 5 (I₅): 0, 1, 2, 10, 11."
+    },
+    {
+     "id": "L7",
+     "label": "5 intervals theta 0.6",
+     "pass": true,
+     "text": "8 nodes, 4 edges. Point 3 lies in node 3, so it creates no edge. Members: node 0 (I₁): 4, 5, 6, 7, 8; node 1 (I₂): 4; node 2 (I₂): 8; node 3 (I₃): 3; node 4 (I₃): 9; node 5 (I₄): 2; node 6 (I₄): 10; node 7 (I₅): 0, 1, 2,"
+    },
+    {
+     "id": "L7",
+     "label": "3 intervals theta 0.6",
+     "pass": true,
+     "text": "4 nodes, 0 edges. Point 3 lies in node 1, so it creates no edge. Members: node 0 (I₁): 4, 5, 6, 7, 8; node 1 (I₂): 3; node 2 (I₂): 9; node 3 (I₃): 0, 1, 2, 10, 11."
+    }
+   ],
+   "title": "Topology & Topological Data Analysis (TDA)",
+   "contentWidth": 760,
+   "l4Sweep": [
+    {
+     "preset": "Nearby bars",
+     "a": 0,
+     "t": -1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Nearby bars",
+     "a": 0,
+     "t": 0,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 0,
+     "t": -1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 0,
+     "t": 0,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 0,
+     "t": 1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 1,
+     "t": -1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 1,
+     "t": 0,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 1,
+     "t": 1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Two copies vs one",
+     "a": 0,
+     "t": -1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Two copies vs one",
+     "a": 0,
+     "t": 0,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Two copies vs one",
+     "a": 1,
+     "t": -1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Two copies vs one",
+     "a": 1,
+     "t": 0,
+     "issues": [],
+     "bad": false
+    }
+   ],
+   "pageOverflow": 0,
+   "scrolling": [
+    {
+     "cls": "PRE",
+     "scroll": 938,
+     "client": 758,
+     "text": "\"\"\"Small F2 boundary reduction versus GUDHI, with "
+    },
+    {
+     "cls": "PRE",
+     "scroll": 844,
+     "client": 758,
+     "text": "Square, triangles included: H1 [(2.0, 2.828427)] C"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 844,
+     "client": 758,
+     "text": "\"\"\"One far outlier: plain Rips versus a distance-t"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 1024,
+     "client": 758,
+     "text": "Rips, square: H0 [0, 2), [0, 2), [0, 2), [0, inf) "
+    },
+    {
+     "cls": "PRE",
+     "scroll": 801,
+     "client": 758,
+     "text": "\"\"\"Cubical persistence of handwritten digits: a sm"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 779,
+     "client": 758,
+     "text": "delay=0.000000: determinant=0.000000; pairs=[(1.0,"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 1118,
+     "client": 758,
+     "text": "import math def landscape(diagram, time, level=1):"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 808,
+     "client": 758,
+     "text": "import itertools import math def rips_diagram(poin"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 794,
+     "client": 758,
+     "text": "longest/diameter: training threshold=0.363138; val"
+    }
+   ],
+   "newTextRenders": [
+    true,
+    true,
+    true
+   ],
+   "textScan": {
+    "underscore": [],
+    "caret": [],
+    "tex": [],
+    "words": [],
+    "length": 97791
+   }
+  },
+  "phone": {
+   "errors": [],
+   "figures": {
+    "T01": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T02": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T03": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T04": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T05": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T06": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T07": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T08": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T09": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T10": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T11": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T11b": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T12": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T13": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T14": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T15": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T16": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T17": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T17b": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T18": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T18b": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T19": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T20": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T21": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T22": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T23": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T24b": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T25": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T26": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    }
+   },
+   "labs": {
+    "L1:default": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L2:default": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L3:default": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:default": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L5:default": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L6a:default": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L6b:default": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L7:default": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L1:filled": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L1:square-keyboard": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L2:filled": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L2:grid": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L3:xor": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 1,
+     "issues": []
+    },
+    "L4:swapped": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:preset-nearby": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:nearby-A0-diag": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:nearby-A0-B0": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:preset-greedy": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:greedy-A0-diag": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:greedy-A0-B0": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:greedy-A0-B1": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:greedy-A1-diag": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:greedy-A1-B0": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:greedy-A1-B1": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:preset-two": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:two-A0-diag": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:two-A0-B0": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:two-A1-diag": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:two-A1-B0": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L5:basins": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L6b:h1": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L6b:short": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L7:three-intervals": {
+     "visible": true,
+     "width": 350,
+     "scrolls": 0,
+     "issues": []
+    }
+   },
+   "interactions": [
+    {
+     "id": "L1",
+     "label": "triangle default is a nonzero cycle",
+     "pass": true,
+     "text": "Chain: {0,1} + {1,2} + {0,2}. Boundary: 0. It is a cycle that no face fills: a nonzero class. Whole complex: β₀ = 1, β₁ = 1."
+    },
+    {
+     "id": "L1",
+     "label": "filled face makes the cycle a boundary",
+     "pass": true,
+     "text": "Chain: {0,1} + {1,2} + {0,2}. Boundary: 0. It is a cycle and also the boundary of a face, so its class is zero. Whole complex: β₀ = 1, β₁ = 0."
+    },
+    {
+     "id": "L1",
+     "label": "square perimeter is a cycle",
+     "pass": true,
+     "text": "Chain: {0,1} + {1,2} + {2,3} + {0,3}. Boundary: 0. It is a cycle that no face fills: a nonzero class. Whole complex: β₀ = 1, β₁ = 2."
+    },
+    {
+     "id": "L1",
+     "label": "keyboard toggles an edge out of the chain",
+     "pass": true,
+     "text": "Chain: {1,2} + {2,3} + {0,3}. Boundary: {0} + {1}. It is not a cycle. Whole complex: β₀ = 1, β₁ = 2."
+    },
+    {
+     "id": "L2",
+     "label": "loop alive at 2.82",
+     "pass": true,
+     "text": "At ε = 2.82: 4 vertices, 4 edges, 0 triangles; β₀ = 1, β₁ = 1. The H₁ bar [2, 2.8284) is alive (amber)."
+    },
+    {
+     "id": "L2",
+     "label": "loop dead at 2.83",
+     "pass": true,
+     "text": "At ε = 2.83: 4 vertices, 6 edges, 4 triangles; β₀ = 1, β₁ = 0. No H₁ bar is alive."
+    },
+    {
+     "id": "L2",
+     "label": "rectangle loop alive at 3.1",
+     "pass": true,
+     "text": "At ε = 3.1: 4 vertices, 4 edges, 0 triangles; β₀ = 1, β₁ = 1. The H₁ bar [3, 3.1623) is alive (amber)."
+    },
+    {
+     "id": "L3",
+     "label": "reaches an XOR step",
+     "pass": true,
+     "text": "Step 9 of 24. Column 7, {2,3}: added (XOR) reduced column 5. Its lowest 1 is owned by an earlier column, so cancel it next. Chain {0,3} + {2,3} has boundary {0} + {2}."
+    },
+    {
+     "id": "L4",
+     "label": "greedy default is not optimal",
+     "pass": true,
+     "text": "Selected A0 at (2, 6), matched to B0 at cost 1 (the dashed square’s half-width). Individual costs: 1, 4. Your matching: 4; best possible: 2. A cheaper matching exists."
+    },
+    {
+     "id": "L4",
+     "label": "swapped matching is optimal",
+     "pass": true,
+     "text": "Selected A1 at (4, 7.5), matched to B0 at cost 1 (the dashed square’s half-width). Individual costs: 2, 1. Your matching: 2; best possible: 2. Your matching is optimal."
+    },
+    {
+     "id": "L4",
+     "label": "W2 of the swap",
+     "pass": true,
+     "text": "Selected A1 at (4, 7.5), matched to B0 at cost 1 (the dashed square’s half-width). Individual costs: 2, 1. Your matching: 2.236068; best possible: 2.236068. Your matching is optimal."
+    },
+    {
+     "id": "L5",
+     "label": "two basins bars",
+     "pass": true,
+     "text": "9 pixels included: V = 16, E = 24, F = 9, χ = V − E + F = 1; β₀ = 1, β₁ = β₀ − χ = 0. Bars of this image: H₀ [1, ∞), H₀ [2, 3)."
+    },
+    {
+     "id": "L5",
+     "label": "ring at 1",
+     "pass": true,
+     "text": "8 pixels included: V = 16, E = 24, F = 8, χ = V − E + F = 0; β₀ = 1, β₁ = β₀ − χ = 1. Bars of this image: H₀ [1, ∞), H₁ [1, 3)."
+    },
+    {
+     "id": "L5",
+     "label": "keyboard flip of the centre then threshold 3",
+     "pass": true,
+     "text": "9 pixels included: V = 16, E = 24, F = 9, χ = V − E + F = 1; β₀ = 1, β₁ = β₀ − χ = 0. Bars of this image: H₀ [1, ∞)."
+    },
+    {
+     "id": "L6a",
+     "label": "landscape at 2",
+     "pass": true,
+     "text": "At ε = 2 the tents have heights 1 and 1, so λ₁ = 1 and λ₂ = 1."
+    },
+    {
+     "id": "L6b",
+     "label": "default pixel",
+     "pass": true,
+     "text": "Pixel birth [0, 1] × lifetime [2, 3]: 0.227767 + 0.227767 = 0.455535. The window holds 1.443642 of the total weight 2; 0.556358 lies outside it."
+    },
+    {
+     "id": "L7",
+     "label": "4 intervals theta 0.6",
+     "pass": true,
+     "text": "6 nodes, 6 edges. Point 3 lies in nodes 1 and 3, so those nodes share an edge. Members: node 0 (I₁): 4, 5, 6, 7, 8; node 1 (I₂): 3, 4; node 2 (I₂): 8, 9; node 3 (I₃): 2, 3; node 4 (I₃): 9, 10; node 5 (I₄): 0, 1, 2, 10, 1"
+    },
+    {
+     "id": "L7",
+     "label": "4 intervals theta 1.8",
+     "pass": true,
+     "text": "4 nodes, 3 edges. Point 3 lies in nodes 1 and 2, so those nodes share an edge. Members: node 0 (I₁): 4, 5, 6, 7, 8; node 1 (I₂): 3, 4, 8, 9; node 2 (I₃): 2, 3, 9, 10; node 3 (I₄): 0, 1, 2, 10, 11."
+    },
+    {
+     "id": "L7",
+     "label": "5 intervals theta 1.8",
+     "pass": true,
+     "text": "6 nodes, 2 edges. Point 3 lies in node 2, so it creates no edge. Members: node 0 (I₁): 4, 5, 6, 7, 8; node 1 (I₂): 4, 8; node 2 (I₃): 3; node 3 (I₃): 9; node 4 (I₄): 2, 10; node 5 (I₅): 0, 1, 2, 10, 11."
+    },
+    {
+     "id": "L7",
+     "label": "5 intervals theta 0.6",
+     "pass": true,
+     "text": "8 nodes, 4 edges. Point 3 lies in node 3, so it creates no edge. Members: node 0 (I₁): 4, 5, 6, 7, 8; node 1 (I₂): 4; node 2 (I₂): 8; node 3 (I₃): 3; node 4 (I₃): 9; node 5 (I₄): 2; node 6 (I₄): 10; node 7 (I₅): 0, 1, 2,"
+    },
+    {
+     "id": "L7",
+     "label": "3 intervals theta 0.6",
+     "pass": true,
+     "text": "4 nodes, 0 edges. Point 3 lies in node 1, so it creates no edge. Members: node 0 (I₁): 4, 5, 6, 7, 8; node 1 (I₂): 3; node 2 (I₂): 9; node 3 (I₃): 0, 1, 2, 10, 11."
+    }
+   ],
+   "title": "Topology & Topological Data Analysis (TDA)",
+   "contentWidth": 350,
+   "l4Sweep": [
+    {
+     "preset": "Nearby bars",
+     "a": 0,
+     "t": -1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Nearby bars",
+     "a": 0,
+     "t": 0,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 0,
+     "t": -1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 0,
+     "t": 0,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 0,
+     "t": 1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 1,
+     "t": -1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 1,
+     "t": 0,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 1,
+     "t": 1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Two copies vs one",
+     "a": 0,
+     "t": -1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Two copies vs one",
+     "a": 0,
+     "t": 0,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Two copies vs one",
+     "a": 1,
+     "t": -1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Two copies vs one",
+     "a": 1,
+     "t": 0,
+     "issues": [],
+     "bad": false
+    }
+   ],
+   "pageOverflow": 0,
+   "scrolling": [
+    {
+     "cls": "PRE",
+     "scroll": 646,
+     "client": 348,
+     "text": "import itertools def closure(facets): return { fac"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 365,
+     "client": 348,
+     "text": "boundary of two adjacent edges: [(0,), (2,)] bound"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 394,
+     "client": 348,
+     "text": "points = [0.0, 0.6, 2.0, 2.6] def component_count("
+    },
+    {
+     "cls": "tr-matrix-scroll",
+     "scroll": 373,
+     "client": 350,
+     "text": "row 0 1 2 3 4 5 6 7 8 9 10 11 12 13 0 {0} 0 0 0 0 "
+    },
+    {
+     "cls": "PRE",
+     "scroll": 624,
+     "client": 348,
+     "text": "import itertools import math def rips_diagram(poin"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 415,
+     "client": 348,
+     "text": "square H0: [0.000000, 2.000000) H0: [0.000000, 2.0"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 840,
+     "client": 348,
+     "text": "Square, triangles included: H1 [(2.0, 2.828427)] C"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 624,
+     "client": 348,
+     "text": "import math def diagram_distance(first, second, po"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 840,
+     "client": 348,
+     "text": "\"\"\"One far outlier: plain Rips versus a distance-t"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 1020,
+     "client": 348,
+     "text": "Rips, square: H0 [0, 2), [0, 2), [0, 2), [0, inf) "
+    },
+    {
+     "cls": "PRE",
+     "scroll": 646,
+     "client": 348,
+     "text": "def pixel_betti(values, threshold): \"\"\"Closed squa"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 473,
+     "client": 348,
+     "text": "ring 0 ((0, 0, 0), (0, 0)) ring 1 ((16, 24, 8), (1"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 797,
+     "client": 348,
+     "text": "\"\"\"Cubical persistence of handwritten digits: a sm"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 660,
+     "client": 348,
+     "text": "Corner pattern H0, closed pixels (scratch): [1, in"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 746,
+     "client": 348,
+     "text": "import math def delay_pairs(times, delay): return "
+    },
+    {
+     "cls": "PRE",
+     "scroll": 775,
+     "client": 348,
+     "text": "delay=0.000000: determinant=0.000000; pairs=[(1.0,"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 394,
+     "client": 348,
+     "text": "Integrated pixel [0,1] x [2,3]: 0.227767 GUDHI val"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 1114,
+     "client": 348,
+     "text": "import math def landscape(diagram, time, level=1):"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 739,
+     "client": 348,
+     "text": "t=0.5: landscape levels 0.5, 0.0 t=1.5: landscape "
+    },
+    {
+     "cls": "PRE",
+     "scroll": 804,
+     "client": 348,
+     "text": "import itertools import math def rips_diagram(poin"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 790,
+     "client": 348,
+     "text": "longest/diameter: training threshold=0.363138; val"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 725,
+     "client": 348,
+     "text": "import math coordinate = math.sqrt(3) / 2 points ="
+    },
+    {
+     "cls": "PRE",
+     "scroll": 696,
+     "client": 348,
+     "text": "cluster threshold=0.6: 6 nodes, 6 edges node 0, co"
+    }
+   ],
+   "newTextRenders": [
+    true,
+    true,
+    true
+   ],
+   "textScan": {
+    "underscore": [],
+    "caret": [],
+    "tex": [],
+    "words": [],
+    "length": 97791
+   }
+  },
+  "tablet200": {
+   "errors": [],
+   "figures": {
+    "T01": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T02": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T03": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T04": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T05": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T06": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T07": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T08": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T09": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T10": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T11": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T11b": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T12": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T13": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T14": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T15": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T16": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T17": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T17b": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T18": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T18b": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T19": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T20": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T21": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T22": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T23": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T24b": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T25": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "T26": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    }
+   },
+   "labs": {
+    "L1:default": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L2:default": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L3:default": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:default": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L5:default": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L6a:default": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L6b:default": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L7:default": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L1:filled": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L1:square-keyboard": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L2:filled": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L2:grid": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L3:xor": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 1,
+     "issues": []
+    },
+    "L4:swapped": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:preset-nearby": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:nearby-A0-diag": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:nearby-A0-B0": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:preset-greedy": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:greedy-A0-diag": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:greedy-A0-B0": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:greedy-A0-B1": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:greedy-A1-diag": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:greedy-A1-B0": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:greedy-A1-B1": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:preset-two": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:two-A0-diag": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:two-A0-B0": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:two-A1-diag": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L4:two-A1-B0": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L5:basins": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L6b:h1": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L6b:short": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    },
+    "L7:three-intervals": {
+     "visible": true,
+     "width": 411,
+     "scrolls": 0,
+     "issues": []
+    }
+   },
+   "interactions": [
+    {
+     "id": "L1",
+     "label": "triangle default is a nonzero cycle",
+     "pass": true,
+     "text": "Chain: {0,1} + {1,2} + {0,2}. Boundary: 0. It is a cycle that no face fills: a nonzero class. Whole complex: β₀ = 1, β₁ = 1."
+    },
+    {
+     "id": "L1",
+     "label": "filled face makes the cycle a boundary",
+     "pass": true,
+     "text": "Chain: {0,1} + {1,2} + {0,2}. Boundary: 0. It is a cycle and also the boundary of a face, so its class is zero. Whole complex: β₀ = 1, β₁ = 0."
+    },
+    {
+     "id": "L1",
+     "label": "square perimeter is a cycle",
+     "pass": true,
+     "text": "Chain: {0,1} + {1,2} + {2,3} + {0,3}. Boundary: 0. It is a cycle that no face fills: a nonzero class. Whole complex: β₀ = 1, β₁ = 2."
+    },
+    {
+     "id": "L1",
+     "label": "keyboard toggles an edge out of the chain",
+     "pass": true,
+     "text": "Chain: {1,2} + {2,3} + {0,3}. Boundary: {0} + {1}. It is not a cycle. Whole complex: β₀ = 1, β₁ = 2."
+    },
+    {
+     "id": "L2",
+     "label": "loop alive at 2.82",
+     "pass": true,
+     "text": "At ε = 2.82: 4 vertices, 4 edges, 0 triangles; β₀ = 1, β₁ = 1. The H₁ bar [2, 2.8284) is alive (amber)."
+    },
+    {
+     "id": "L2",
+     "label": "loop dead at 2.83",
+     "pass": true,
+     "text": "At ε = 2.83: 4 vertices, 6 edges, 4 triangles; β₀ = 1, β₁ = 0. No H₁ bar is alive."
+    },
+    {
+     "id": "L2",
+     "label": "rectangle loop alive at 3.1",
+     "pass": true,
+     "text": "At ε = 3.1: 4 vertices, 4 edges, 0 triangles; β₀ = 1, β₁ = 1. The H₁ bar [3, 3.1623) is alive (amber)."
+    },
+    {
+     "id": "L3",
+     "label": "reaches an XOR step",
+     "pass": true,
+     "text": "Step 9 of 24. Column 7, {2,3}: added (XOR) reduced column 5. Its lowest 1 is owned by an earlier column, so cancel it next. Chain {0,3} + {2,3} has boundary {0} + {2}."
+    },
+    {
+     "id": "L4",
+     "label": "greedy default is not optimal",
+     "pass": true,
+     "text": "Selected A0 at (2, 6), matched to B0 at cost 1 (the dashed square’s half-width). Individual costs: 1, 4. Your matching: 4; best possible: 2. A cheaper matching exists."
+    },
+    {
+     "id": "L4",
+     "label": "swapped matching is optimal",
+     "pass": true,
+     "text": "Selected A1 at (4, 7.5), matched to B0 at cost 1 (the dashed square’s half-width). Individual costs: 2, 1. Your matching: 2; best possible: 2. Your matching is optimal."
+    },
+    {
+     "id": "L4",
+     "label": "W2 of the swap",
+     "pass": true,
+     "text": "Selected A1 at (4, 7.5), matched to B0 at cost 1 (the dashed square’s half-width). Individual costs: 2, 1. Your matching: 2.236068; best possible: 2.236068. Your matching is optimal."
+    },
+    {
+     "id": "L5",
+     "label": "two basins bars",
+     "pass": true,
+     "text": "9 pixels included: V = 16, E = 24, F = 9, χ = V − E + F = 1; β₀ = 1, β₁ = β₀ − χ = 0. Bars of this image: H₀ [1, ∞), H₀ [2, 3)."
+    },
+    {
+     "id": "L5",
+     "label": "ring at 1",
+     "pass": true,
+     "text": "8 pixels included: V = 16, E = 24, F = 8, χ = V − E + F = 0; β₀ = 1, β₁ = β₀ − χ = 1. Bars of this image: H₀ [1, ∞), H₁ [1, 3)."
+    },
+    {
+     "id": "L5",
+     "label": "keyboard flip of the centre then threshold 3",
+     "pass": true,
+     "text": "9 pixels included: V = 16, E = 24, F = 9, χ = V − E + F = 1; β₀ = 1, β₁ = β₀ − χ = 0. Bars of this image: H₀ [1, ∞)."
+    },
+    {
+     "id": "L6a",
+     "label": "landscape at 2",
+     "pass": true,
+     "text": "At ε = 2 the tents have heights 1 and 1, so λ₁ = 1 and λ₂ = 1."
+    },
+    {
+     "id": "L6b",
+     "label": "default pixel",
+     "pass": true,
+     "text": "Pixel birth [0, 1] × lifetime [2, 3]: 0.227767 + 0.227767 = 0.455535. The window holds 1.443642 of the total weight 2; 0.556358 lies outside it."
+    },
+    {
+     "id": "L7",
+     "label": "4 intervals theta 0.6",
+     "pass": true,
+     "text": "6 nodes, 6 edges. Point 3 lies in nodes 1 and 3, so those nodes share an edge. Members: node 0 (I₁): 4, 5, 6, 7, 8; node 1 (I₂): 3, 4; node 2 (I₂): 8, 9; node 3 (I₃): 2, 3; node 4 (I₃): 9, 10; node 5 (I₄): 0, 1, 2, 10, 1"
+    },
+    {
+     "id": "L7",
+     "label": "4 intervals theta 1.8",
+     "pass": true,
+     "text": "4 nodes, 3 edges. Point 3 lies in nodes 1 and 2, so those nodes share an edge. Members: node 0 (I₁): 4, 5, 6, 7, 8; node 1 (I₂): 3, 4, 8, 9; node 2 (I₃): 2, 3, 9, 10; node 3 (I₄): 0, 1, 2, 10, 11."
+    },
+    {
+     "id": "L7",
+     "label": "5 intervals theta 1.8",
+     "pass": true,
+     "text": "6 nodes, 2 edges. Point 3 lies in node 2, so it creates no edge. Members: node 0 (I₁): 4, 5, 6, 7, 8; node 1 (I₂): 4, 8; node 2 (I₃): 3; node 3 (I₃): 9; node 4 (I₄): 2, 10; node 5 (I₅): 0, 1, 2, 10, 11."
+    },
+    {
+     "id": "L7",
+     "label": "5 intervals theta 0.6",
+     "pass": true,
+     "text": "8 nodes, 4 edges. Point 3 lies in node 3, so it creates no edge. Members: node 0 (I₁): 4, 5, 6, 7, 8; node 1 (I₂): 4; node 2 (I₂): 8; node 3 (I₃): 3; node 4 (I₃): 9; node 5 (I₄): 2; node 6 (I₄): 10; node 7 (I₅): 0, 1, 2,"
+    },
+    {
+     "id": "L7",
+     "label": "3 intervals theta 0.6",
+     "pass": true,
+     "text": "4 nodes, 0 edges. Point 3 lies in node 1, so it creates no edge. Members: node 0 (I₁): 4, 5, 6, 7, 8; node 1 (I₂): 3; node 2 (I₂): 9; node 3 (I₃): 0, 1, 2, 10, 11."
+    }
+   ],
+   "title": "Topology & Topological Data Analysis (TDA)",
+   "contentWidth": 411,
+   "l4Sweep": [
+    {
+     "preset": "Nearby bars",
+     "a": 0,
+     "t": -1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Nearby bars",
+     "a": 0,
+     "t": 0,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 0,
+     "t": -1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 0,
+     "t": 0,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 0,
+     "t": 1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 1,
+     "t": -1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 1,
+     "t": 0,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Greedy trap",
+     "a": 1,
+     "t": 1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Two copies vs one",
+     "a": 0,
+     "t": -1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Two copies vs one",
+     "a": 0,
+     "t": 0,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Two copies vs one",
+     "a": 1,
+     "t": -1,
+     "issues": [],
+     "bad": false
+    },
+    {
+     "preset": "Two copies vs one",
+     "a": 1,
+     "t": 0,
+     "issues": [],
+     "bad": false
+    }
+   ],
+   "pageOverflow": 0,
+   "scrolling": [
+    {
+     "cls": "PRE",
+     "scroll": 650,
+     "client": 409,
+     "text": "import itertools def closure(facets): return { fac"
+    },
+    {
+     "cls": "tr-matrix-scroll",
+     "scroll": 731,
+     "client": 411,
+     "text": "row 0 1 2 3 4 5 6 7 8 9 10 11 12 13 0 {0} 0 0 0 0 "
+    },
+    {
+     "cls": "PRE",
+     "scroll": 628,
+     "client": 409,
+     "text": "import itertools import math def rips_diagram(poin"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 419,
+     "client": 409,
+     "text": "square H0: [0.000000, 2.000000) H0: [0.000000, 2.0"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 844,
+     "client": 409,
+     "text": "Square, triangles included: H1 [(2.0, 2.828427)] C"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 628,
+     "client": 409,
+     "text": "import math def diagram_distance(first, second, po"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 1024,
+     "client": 409,
+     "text": "Rips, square: H0 [0, 2), [0, 2), [0, 2), [0, inf) "
+    },
+    {
+     "cls": "PRE",
+     "scroll": 650,
+     "client": 409,
+     "text": "def pixel_betti(values, threshold): \"\"\"Closed squa"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 477,
+     "client": 409,
+     "text": "ring 0 ((0, 0, 0), (0, 0)) ring 1 ((16, 24, 8), (1"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 801,
+     "client": 409,
+     "text": "\"\"\"Cubical persistence of handwritten digits: a sm"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 664,
+     "client": 409,
+     "text": "Corner pattern H0, closed pixels (scratch): [1, in"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 750,
+     "client": 409,
+     "text": "import math def delay_pairs(times, delay): return "
+    },
+    {
+     "cls": "PRE",
+     "scroll": 779,
+     "client": 409,
+     "text": "delay=0.000000: determinant=0.000000; pairs=[(1.0,"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 1118,
+     "client": 409,
+     "text": "import math def landscape(diagram, time, level=1):"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 743,
+     "client": 409,
+     "text": "t=0.5: landscape levels 0.5, 0.0 t=1.5: landscape "
+    },
+    {
+     "cls": "PRE",
+     "scroll": 808,
+     "client": 409,
+     "text": "import itertools import math def rips_diagram(poin"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 794,
+     "client": 409,
+     "text": "longest/diameter: training threshold=0.363138; val"
+    },
+    {
+     "cls": "PRE",
+     "scroll": 729,
+     "client": 409,
+     "text": "import math coordinate = math.sqrt(3) / 2 points ="
+    },
+    {
+     "cls": "PRE",
+     "scroll": 700,
+     "client": 409,
+     "text": "cluster threshold=0.6: 6 nodes, 6 edges node 0, co"
+    }
+   ],
+   "newTextRenders": [
+    true,
+    true,
+    true
+   ],
+   "textScan": {
+    "underscore": [],
+    "caret": [],
+    "tex": [],
+    "words": [],
+    "length": 97791
+   }
+  }
+ }
+}

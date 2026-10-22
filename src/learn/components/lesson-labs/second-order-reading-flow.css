@@ -17,7 +17,7 @@
 .so-call-tree > div { display: grid; gap: .6rem; }
 .second-order-reading-flow { min-width: 0; }
 .second-order-reading-flow .neural-equation { max-width: 100%; overflow-x: auto; padding: .5rem 0; }
-.second-order-reading-flow p > span[style*="font-size: 13px"] { font-size: 1em !important; }
+.second-order-reading-flow p > span.lesson-inline-math { font-size: 1em !important; }
 
 /* Topic-local Reader typography: preserve native code scrolling and payloads. */
 .second-order-reading-flow h2 { font-size: 1.5rem !important; line-height: 1.35; margin-block: 2rem .875rem !important; }
@@ -45,3 +45,41 @@
 .so-leaf-masses > div { min-width: 0; }
 .so-leaf-masses dt { color: #c4c1bb; }
 .so-leaf-masses dd { margin: .1rem 0 0; }
+
+/* Skill-conformance corrections: compact controls, exact-value disclosures, thumbnails and drawn maps. */
+.so-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.so-matrix td { min-width: 3.2rem; }
+.so-applied-value { font-variant-numeric: tabular-nums; color: #edbd68; }
+.so-exact { margin: 1rem 0 1.4rem; }
+.so-exact > summary { cursor: pointer; color: #c4c1bb; min-height: 44px; display: flex; align-items: center; }
+.so-thumb-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .6rem .5rem; margin: 1rem 0; }
+.so-thumb { display: flex; flex-direction: column; align-items: center; gap: .3rem; width: 6.2rem; min-width: 0; text-align: center; font-size: .8rem; line-height: 1.35; color: #c4c1bb; overflow-wrap: anywhere; }
+.so-thumb svg { display: block; width: 4.4rem; height: 4.4rem; }
+.so-thumb-traced svg { outline: 2px solid #dedbd4; outline-offset: 2px; }
+.so-thumb-cross svg { outline: 2px dashed #94928d; outline-offset: 2px; }
+.so-thumb-op { align-self: flex-start; margin-top: 1.4rem; font-size: 1.2rem; color: #eee9e0; }
+.so-kron { width: 100%; min-width: 0; margin: 1.2rem 0; }
+.so-kron svg { display: block; max-width: 100%; height: auto; margin: 0 auto; overflow: visible; }
+.so-route { list-style: none; margin: 1.2rem 0; padding: 0 0 0 1.4rem; border-left: 3px solid #82cde2; position: relative; }
+.so-route-source { display: flex; align-items: center; gap: .6rem; margin: 0 0 .8rem -1.4rem; font-weight: 650; color: #82cde2; }
+.so-route > li { position: relative; display: grid; grid-template-columns: 6rem minmax(0, 1fr) 3rem; gap: .4rem .9rem; align-items: center; padding: .55rem 0; border-bottom: 1px solid #3a3733; }
+.so-route > li::before { content: ''; position: absolute; left: -1.4rem; top: 50%; width: 1.1rem; border-top: 3px solid #82cde2; }
+.so-route-glyph { width: 6rem; height: 4rem; display: block; }
+.so-route-text { min-width: 0; overflow-wrap: break-word; line-height: 1.45; }
+.so-route-text strong { color: #eee9e0; }
+.so-route-text span { display: block; font-size: .9rem; color: #c4c1bb; }
+.so-route-out { color: #edbd68; font-size: 1.3rem; text-align: center; white-space: nowrap; }
+@container second-order-mechanism (max-width: 26em) {
+  .so-route > li { grid-template-columns: minmax(0, 1fr); }
+  .so-route-out { text-align: left; }
+  .so-route-glyph { grid-column: 1 / -1; }
+}
+.so-calls { display: grid; gap: 1.2rem; margin: 1.2rem 0; }
+.so-calls svg { display: block; width: 100%; height: auto; }
+@container second-order-mechanism (max-width: 30em) {
+  .so-thumb { width: 4.2rem; font-size: .7rem; }
+  .so-thumb svg { width: 3.2rem; height: 3.2rem; }
+  .so-thumb-op { margin-top: 1rem; font-size: 1rem; }
+}
+.so-matrix td.so-neg-cell { outline: 1.5px dashed #c4c1bb; outline-offset: -5px; }
+.so-matrix td.so-neg-cell.so-selected-cell { outline: 2px solid #eee9e0; outline-offset: -3px; box-shadow: inset 0 0 0 6px transparent; }

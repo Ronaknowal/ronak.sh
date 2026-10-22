@@ -16,11 +16,17 @@ export const ink = Object.freeze({
 });
 
 // A figure: the SVG drawing, its caption and an optional text equivalent list.
-export function CtFigure({ id, label, viewBox, children, caption, after, maxWidth = 640, className = '' }) {
+// `narrow` ({ viewBox, children, maxWidth }) is a second composition of the same drawing, stacked into a
+// narrower viewBox. It replaces the wide one when the figure is narrow relative to its text size
+// (a phone, or 768 px with 200 % text), so labels stay large instead of shrinking with a wide viewBox.
+export function CtFigure({ id, label, viewBox, children, caption, after, maxWidth = 640, className = '', narrow }) {
   return <figure className={`ct-figure ${className}`.trim()} data-mechanism={id} data-ct-drawing={id}>
-    <div className="ct-canvas" style={{ maxWidth }}>
+    <div className={narrow ? 'ct-canvas ct-canvas--wide' : 'ct-canvas'} style={{ maxWidth }}>
       <svg viewBox={viewBox} role="img" aria-label={label}>{children}</svg>
     </div>
+    {narrow && <div className="ct-canvas ct-canvas--narrow" style={{ maxWidth: narrow.maxWidth ?? '17em' }}>
+      <svg viewBox={narrow.viewBox} role="img" aria-label={label}>{narrow.children}</svg>
+    </div>}
     {after}
     {caption && <figcaption>{subscripts(caption)}</figcaption>}
   </figure>;
@@ -75,7 +81,7 @@ export function rich(label) {
 export function subscripts(text) {
   if (typeof text !== 'string' || !text.includes('_')) return text;
   const parts = [];
-  const pattern = /(?<=\S)_([A-Za-z0-9ℕ]+)/g;
+  const pattern = /(?<=\S)_([A-Za-z0-9ℕ•∅]+)/g;
   let last = 0;
   let match;
   while ((match = pattern.exec(text))) {

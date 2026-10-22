@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import {
-  algebraNumber as fmt, parseEquationDraft, equationState, functionProbeState,
+  algebraNumber as fmt, functionProbeState,
   compositionState, quadraticState, growthState, logarithmState,
   inverseSquareState, growthCrossingState,
 } from '../../data/algebra-functions-models.js';
-import { LessonTable } from './LessonElements';
 import {
-  AlgebraPlot, AlgebraPipeline, EquationBalance, sampleAlgebra,
+  AlgebraPlot, AlgebraPipeline, sampleAlgebra,
 } from './AlgebraFunctionsFigures';
 import './algebra-functions-labs.css';
 
@@ -31,44 +30,75 @@ function RateSelect({ value, onChange, label }) {
   </label>;
 }
 
+// Each equation is ax + b = c with whole-number tiles; a ≠ 0 cases divide evenly.
+const tileEquations = [
+  { a: 3, b: 6, c: 21 },
+  { a: 2, b: 5, c: 13 },
+  { a: 0, b: 6, c: 6 },
+  { a: 0, b: 6, c: 9 },
+];
+const equationText = ({ a, b, c }) => `${a}x + ${b} = ${c}`;
+
+function TilePan({ groups, caption }) {
+  return <div className="algebra-tile-pan">
+    <div className="algebra-tile-groups">{groups.length ? groups.map((group, index) => <span key={index}
+      className={`algebra-tile-group ${group.marked ? 'marked' : ''}`}>
+      {group.tiles.map((tile, tileIndex) => <span key={tileIndex}
+        className={`algebra-tile algebra-tile--${tile.kind} ${tile.removed ? 'removed' : ''}`}
+        aria-hidden="true">{tile.kind === 'x' ? 'x' : ''}</span>)}
+    </span>) : <span className="algebra-tile-empty">empty</span>}</div>
+    <p>{caption}</p>
+  </div>;
+}
+
+function tileSides({ a, b, c }, step) {
+  const units = (count, removed = 0) => Array.from({ length: count }, (_, index) => ({ kind: 'unit', removed: index >= count - removed }));
+  const xs = count => Array.from({ length: count }, () => ({ kind: 'x' }));
+  const rest = c - b;
+  if (step === 0) return { left: [{ tiles: [...xs(a), ...units(b)] }], right: [{ tiles: units(c) }] };
+  if (step === 1) return { left: [{ tiles: [...xs(a), ...units(b, b)] }], right: [{ tiles: units(c, b) }] };
+  if (a === 0) return { left: [], right: rest ? [{ tiles: units(rest) }] : [] };
+  const share = rest / a;
+  return {
+    left: Array.from({ length: a }, (_, index) => ({ tiles: xs(1), marked: index === 0 })),
+    right: Array.from({ length: a }, (_, index) => ({ tiles: units(share), marked: index === 0 })),
+  };
+}
+
 export function EquationStepsLab() {
-  const initial = { a: '3', b: '6', c: '21' };
-  const [draft, setDraft] = useState(initial);
-  const [state, setState] = useState(equationState(3, 6, 21));
+  const [choice, setChoice] = useState(0);
   const [step, setStep] = useState(0);
-  const [error, setError] = useState('');
-  function update(next) {
-    setDraft(next);
-    try {
-      setState(parseEquationDraft(next));
-      setStep(0);
-      setError('');
-    } catch (failure) {
-      setError(`${failure.message} The drawing still shows the last valid equation.`);
-    }
-  }
-  const frame = state.frames[step];
+  const equation = tileEquations[choice];
+  const { a, b, c } = equation;
+  const rest = c - b;
+  const sides = tileSides(equation, step);
+  const leftText = step === 0 ? `${a}x + ${b}` : step === 1 ? `${a}x` : a === 0 ? '0' : `${a} groups of x`;
+  const rightText = step === 0 ? String(c) : step === 1 || a === 0 ? String(rest) : `${a} groups of ${rest / a}`;
+  const action = step === 0 ? 'The equation as given: both pans hold the same amount.'
+    : step === 1 ? `Remove ${b} unit tiles from each pan (shown faded). Both pans still balance.`
+      : a === 0 ? (rest === 0 ? 'No x-tiles remain and both pans are empty: 0 = 0 is true for every x.' : `No x-tiles remain: 0 = ${rest} is false for every x.`)
+        : `Split each pan into ${a} equal groups. One x-tile balances ${rest / a} unit tiles.`;
+  const verdict = a !== 0 ? `x = ${rest / a}. Check: ${a} × ${rest / a} + ${b} = ${c}.`
+    : rest === 0 ? 'Every real x solves this equation.' : 'No real x solves this equation.';
+  const equal = step < 2 || a !== 0 || rest === 0;
+  const count = groups => groups.reduce((total, group) => total + group.tiles.filter(tile => !tile.removed && tile.kind === 'unit').length, 0);
   return <section className="algebra-lab" aria-label="Equation steps investigation">
-    <EquationBalance left={frame.left} right={frame.right} operation={frame.action} equalityHolds={state.kind !== 'none'} />
-    <p className="algebra-result" aria-live="polite">
-      {state.kind === 'one' ? <>One solution: x = {state.rhs}/{state.a} ≈ {fmt(state.solution)}.</>
-        : state.kind === 'all' ? 'Every real x solves the original equation.' : 'No real x solves the original equation.'}
-    </p>
-    <p>Current equation: {state.a}x + ({state.b}) = {state.c}. Operation {step + 1} of 3.</p>
+    <div className="algebra-tile-balance" role="img" aria-label={`Step ${step + 1} of 3: ${leftText} ${equal ? 'equals' : 'cannot equal'} ${rightText}`}>
+      <TilePan groups={sides.left} caption={leftText} />
+      <b className="algebra-tile-relation">{equal ? '=' : '≠'}</b>
+      <TilePan groups={sides.right} caption={rightText} />
+    </div>
+    <div className="algebra-key"><span><i className="algebra-tile algebra-tile--x">x</i> one x-tile</span><span><i className="algebra-tile algebra-tile--unit" /> one unit</span>
+      {step === 2 && a !== 0 && <span>Amber outline: one matching group</span>}</div>
+    <p aria-live="polite">Step {step + 1} of 3. {action}</p>
+    <p className="algebra-result">{step === 2 ? verdict : `Unit tiles: ${count(sides.left)} on the left, ${count(sides.right)} on the right.`}</p>
     <div className="algebra-controls">
-      {['a', 'b', 'c'].map(key => <label key={key}><span>Coefficient {key}</span>
-        <input aria-label={`Coefficient ${key}`} inputMode="numeric" value={draft[key]}
-          onChange={event => update({ ...draft, [key]: event.target.value })} />
-      </label>)}
-      <Range label="Equation operation" value={step} onChange={setStep} min={0} max={2} />
+      <label><span>Equation</span><select aria-label="Equation" value={choice}
+        onChange={event => { setChoice(Number(event.target.value)); setStep(0); }}>
+        {tileEquations.map((item, index) => <option key={index} value={index}>{equationText(item)}</option>)}
+      </select></label>
+      <Range label="Step" value={step + 1} onChange={value => setStep(value - 1)} min={1} max={3} />
     </div>
-    {error && <p role="alert">{error}</p>}
-    <div className="algebra-buttons">
-      <Reset name="Every x example" onClick={() => update({ a: '0', b: '7', c: '7' })} />
-      <Reset name="No x example" onClick={() => update({ a: '0', b: '7', c: '8' })} />
-      <Reset name="Reset equation" onClick={() => update(initial)} />
-    </div>
-    <p className="lesson-note">Valid integer edits take effect immediately. The exact fraction preserves the answer even when its displayed decimal is rounded.</p>
   </section>;
 }
 
@@ -94,7 +124,7 @@ export function FunctionProbeLab() {
       <Range label="Function input" value={input} onChange={setInput} min={-4} max={4} step={.25} />
       <Reset name="Reset function" onClick={() => { setKind('affine'); setInput(2); }} />
     </div>
-    <p className="lesson-note">All curves use the same viewing window. Its edges are not domain restrictions. The reciprocal's two branches stay separate across zero; the selected nonzero queries all fit the window.</p>
+    <p className="lesson-note">The window's edges are not domain restrictions. The reciprocal's two branches stay separate across zero.</p>
   </section>;
 }
 
@@ -138,6 +168,11 @@ export function InverseProbeLab() {
   </section>;
 }
 
+const signed = value => fmt(value).replace('-', '−');
+const term = (value, text) => value === 0 ? '' : ` ${value < 0 ? '−' : '+'} ${Math.abs(value) === 1 && text ? '' : fmt(Math.abs(value))}${text}`;
+const vertexForm = (h, k) => `${h === 0 ? 'x²' : `(x ${h > 0 ? '−' : '+'} ${fmt(Math.abs(h))})²`}${term(k, '')}`;
+const expandedForm = (b, c) => `x²${term(b, 'x')}${term(c, '')}`;
+
 export function QuadraticLab() {
   const [h, setH] = useState(3);
   const [k, setK] = useState(-4);
@@ -146,15 +181,15 @@ export function QuadraticLab() {
     <AlgebraPlot label="Parabola with vertex and real roots" xRange={[-6, 9]} yRange={[-10, 16]}
       curves={[{ values: sampleAlgebra(x => (x - h) ** 2 + k, -6, 9, 181) }]}
       points={[{ x: h, y: k }, ...state.roots.map(x => ({ x, y: 0 }))]} />
-    <p className="algebra-result">y = (x − ({fmt(h)}))² + ({fmt(k)})<br />Expanded: y = x² + ({fmt(state.b)})x + ({fmt(state.c)})</p>
-    <p aria-live="polite">Vertex ({fmt(h)}, {fmt(k)}). {k > 0 ? 'No real roots: a nonnegative square cannot equal a negative number.'
-      : k === 0 ? `One root x = ${fmt(h)}, repeated twice algebraically.` : `Two roots: h ± √(−k) ≈ ${state.roots.map(fmt).join(' and ')}.`}</p>
+    <p className="algebra-result">y = {vertexForm(h, k)}<br />Expanded: y = {expandedForm(state.b, state.c)}</p>
+    <p aria-live="polite">Vertex ({signed(h)}, {signed(k)}). {k > 0 ? 'No real roots: a nonnegative square cannot equal a negative number.'
+      : k === 0 ? `One root x = ${signed(h)}, repeated twice algebraically.` : `Two roots: h ± √(−k) ≈ ${state.roots.map(signed).join(' and ')}.`}</p>
     <div className="algebra-controls">
       <Range label="Vertex h" value={h} onChange={setH} min={-2} max={4} step={.5} />
       <Range label="Vertex k" value={k} onChange={setK} min={-9} max={4} step={.5} />
       <Reset name="Reset quadratic" onClick={() => { setH(3); setK(-4); }} />
     </div>
-    <p className="lesson-note">The axes stay fixed and contain every supported vertex and root. The upper curve can continue beyond the window; the exact formula still applies there.</p>
+    <p className="lesson-note">The parabola continues above the window; the formula still applies there.</p>
   </section>;
 }
 
@@ -167,15 +202,14 @@ export function GrowthScaleLab() {
     <AlgebraPlot label="Additive and multiplicative quantities on one shared linear scale" xRange={[0, 8]} yRange={[0, high]}
       xLabel="time (periods)" yLabel={`quantity (units); shared scale 0 to ${fmt(high)}`}
       curves={[{ values: sampleAlgebra(t => 100 * state.multiplier ** t, 0, 8) }, { comparison: true, values: [[0, 100], [8, 260]] }]}
-      points={[{ x: step, y: state.active.growth }, { x: step, y: state.active.additive, comparison: true }]} />
+      points={[{ x: step, y: state.active.growth }, { x: step, y: state.active.additive, comparison: true }]}
+      description={`Whole-period values for ×${fmt(state.multiplier)} and +20: ${state.rows.map(row => `period ${row.t}: ${fmt(row.growth)} and ${fmt(row.additive)}`).join('; ')}.`} />
     <p className="algebra-result" aria-live="polite">Period {step}: ×{fmt(state.multiplier)} gives {fmt(state.active.growth)} units; +20 gives {fmt(state.active.additive)} units.</p>
     <div className="algebra-key"><span>Amber: repeated multiplier</span><span>Dashed cyan: fixed addition</span></div>
     <div className="algebra-controls"><RateSelect label="Growth rate" value={rate} onChange={setRate} />
       <Range label="Observation period" value={step} onChange={setStep} min={0} max={8} />
       <Reset name="Reset growth" onClick={() => { setRate(.2); setStep(2); }} /></div>
-    <LessonTable caption="Whole-period observations of the two stated models" headers={['Period', 'Add 20', `Multiply ${fmt(state.multiplier)}`, 'Multiplier change']}
-      rows={state.rows.map(row => [row.t, fmt(row.additive), fmt(row.growth), row.change === null ? 'Initial' : fmt(row.change)])} />
-    <p className="lesson-note">Changing the rate recomputes the named shared scale from all nine observations. Curves between observations are chosen interpolations. These are calculated models.</p>
+    <p className="lesson-note">Both rules share one linear scale. Lines between whole periods are drawn for reading only; the rules count whole periods.</p>
   </section>;
 }
 
@@ -228,6 +262,6 @@ export function GrowthCrossingLab() {
       <label><span>Target / initial amount</span><select aria-label="Growth target factor" value={factor} onChange={event => setFactor(Number(event.target.value))}>
         {[.125, .5, 1, 2, 3, 8].map(value => <option key={value} value={value}>{value}× initial</option>)}
       </select></label><Reset name="Reset crossing" onClick={() => { setRate(.2); setFactor(3); }} /></div>
-    <p className="lesson-note">The whole-period answer substitutes integer times into the model. Plot bounds are named and change with the target; the curve may continue above the visible window. Past equality points are outside this future-time plot.</p>
+    <p className="lesson-note">The whole-period answer substitutes integer times into the model. The curve may continue above the window, and an equality before t = 0 is not drawn.</p>
   </section>;
 }

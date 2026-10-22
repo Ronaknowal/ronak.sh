@@ -21,8 +21,9 @@ export function H2({ children }) {
   return (
     <h2 id={id} style={{
       fontFamily: fonts.sans,
-      fontSize: 22,
+      fontSize: "1.375rem", // 22px at the default 16px
       fontWeight: 600,
+      overflowWrap: "break-word",
       color: colors.textPrimary,
       margin: "32px 0 14px",
     }}>
@@ -35,8 +36,9 @@ export function H3({ children }) {
   return (
     <h3 style={{
       fontFamily: fonts.sans,
-      fontSize: 20,
+      fontSize: "1.25rem", // 20px at the default 16px
       fontWeight: 600,
+      overflowWrap: "break-word",
       color: colors.textPrimary,
       margin: "24px 0 12px",
     }}>

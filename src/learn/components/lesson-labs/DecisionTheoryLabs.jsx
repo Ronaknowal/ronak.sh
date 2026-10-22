@@ -20,16 +20,19 @@ export function RiskLinesLab() {
   return <FlowLab id="dt-lab-risk-lines" label="Expected loss of release and quarantine as the fault probability changes">
     <div className="dt-panels" data-mechanism="DT03">
       <Panel s={s} label={`Release line 80p and quarantine line ${handling}; current p ${fmt(p)}`}>
-        <Axes s={s} xTicks={[0, 0.125, 0.5, 1]} yTicks={[0, 20, 40, 60, 80]} xLabel="fault probability p" yLabel="expected loss" />
+        {/* When the quarantine point sits on the p axis, drop any tick its selection ring would cover. */}
+        <Axes s={s} xTicks={[0.125, 0.5, 1].filter(t => handling > 2 || Math.abs(s.sx(t) - s.sx(p)) > 32)} yTicks={[20, 40, 60, 80]} xLabel="fault probability p" yLabel="expected loss" />
+        {/* The shared origin label sits below-left of the corner, clear of a selection ring at p = 0. */}
+        <text x={s.left - 10} y={s.sy(0) + 18} textAnchor="end" className="dt-small">0</text>
         <path className="dt-envelope" d={path(s, envelope)} />
         <line className="dt-line dt-release" x1={s.sx(0)} y1={s.sy(0)} x2={s.sx(1)} y2={s.sy(80)} />
         <line className="dt-line dt-quarantine" x1={s.sx(0)} y1={s.sy(handling)} x2={s.sx(1)} y2={s.sy(handling)} />
-        <line className="dt-guide" x1={s.sx(p)} x2={s.sx(p)} y1={s.sy(0)} y2={s.sy(80)} />
+        <line className="dt-line dt-result" x1={s.sx(p)} x2={s.sx(p)} y1={s.sy(0) - 6} y2={s.sy(0) + 4} />
         <Marker kind="release" x={s.sx(p)} y={s.sy(80 * p)} r={5} selected={result.actions.includes(0)} />
         <Marker kind="quarantine" x={s.sx(p)} y={s.sy(handling)} r={5} selected={result.actions.includes(1)} />
         {cross > 0 && cross < 1 && <circle className="dt-fill-amber" cx={s.sx(cross)} cy={s.sy(handling)} r="3.5" />}
         <text x={s.sx(0.55)} y={s.sy(56)} textAnchor="end" className="dt-small">release 80p</text>
-        <text x={s.sx(0.62)} y={s.sy(handling) - 8} className="dt-small">quarantine {fmt(handling)}</text>
+        <text x={s.sx(0.62)} y={p > 0.5 ? (handling >= 12 ? s.sy(handling) + 24 : s.sy(handling) - 17) : s.sy(handling) - 8} className="dt-small">quarantine {fmt(handling)}</text>
       </Panel>
     </div>
     <FlowControls>
@@ -50,23 +53,24 @@ export function JointGridLab() {
   const actions = result.rules[rule];
   const conditional = [[0.8, 0.2], [0.2, 0.8]];
   const rowMass = [1 - prior, prior];
-  const W = 300, H = 200, x0 = 70, y0 = 50;
+  // A compact view box keeps the in-cell numbers near reading size at 390 px and at 768 px with 200% text.
+  const W = 190, H = 180, x0 = 44, y0 = 40;
   const rowError = [0, 1].map(theta => [0, 1].reduce((sum, x) => sum + conditional[theta][x] * Number(actions[x] !== theta), 0));
   const signalContribution = [0, 1].map(x => [0, 1].reduce((sum, theta) => sum + rowMass[theta] * conditional[theta][x] * Number(actions[x] !== theta), 0));
+  const bare = value => fmt(value).replace(/^0\./, '.');
   let y = y0;
   return <FlowLab id="dt-lab-joint-grid" label="Joint masses of model state and signal, with the chosen rule's errors">
     <div className="dt-panels" data-mechanism="DT05">
-      <Panel s={{ width: 470, height: 288 }} label={`Mosaic of joint masses at prior ${fmt(prior)} for rule ${names[rule]}`}>
-        <text x={x0} y="15" className="dt-small">width = P(X | θ), height = π(θ)</text>
-        <text x={x0 + W + 6} y="15" className="dt-small">error area</text>
-        <text x={x0 + W + 6} y="37" className="dt-small">π(θ)R(θ, δ)</text>
+      <Panel s={{ width: 320, height: 270 }} label={`Mosaic of joint masses at prior ${fmt(prior)} for rule ${names[rule]}`}>
+        <text x={x0 + W + 10} y="16" className="dt-small">error</text>
+        <text x={x0 + W + 10} y="35" className="dt-small">area</text>
         {[0, 1].map(theta => {
           const h = rowMass[theta] * H;
           const top = y;
           y += h;
           let x = x0;
           return <g key={theta}>
-            <text x={x0 - 8} y={top + h / 2 + 4} textAnchor="end">{theta ? 'high' : 'low'}</text>
+            <text x={x0 - 8} y={top + h / 2 + 5} textAnchor="end">{theta ? 'high' : 'low'}</text>
             {[0, 1].map(signal => {
               const w = conditional[theta][signal] * W;
               const error = actions[signal] !== theta;
@@ -76,13 +80,16 @@ export function JointGridLab() {
                 {error ? <rect className="dt-hatch" x={left} y={top} width={w} height={h} /> : <rect className="dt-cell" x={left} y={top} width={w} height={h} />}
                 <rect className="dt-outline" x={left} y={top} width={w} height={h} />
                 {error && <rect className="dt-selected" x={left + 1.5} y={top + 1.5} width={Math.max(w - 3, 0)} height={Math.max(h - 3, 0)} />}
-                {h > 18 && <text x={left + w / 2} y={top + h / 2 + 4} textAnchor="middle" className="dt-small">{w > 96 ? `X=${signal} · ` : ''}{fmt(rowMass[theta] * conditional[theta][signal])}</text>}
+                {h > 24 && <text x={left + w / 2} y={top + h / 2 + 5} textAnchor="middle">{bare(rowMass[theta] * conditional[theta][signal])}</text>}
+                {/* Signal names sit outside the mosaic: above the top row's pieces, below the bottom row's. */}
+                <text x={left + w / 2} y={theta ? y0 + H + 18 : y0 - 8} textAnchor="middle" className="dt-small">X = {signal}</text>
               </g>;
             })}
-            <text x={x0 + W + 6} y={top + h / 2 + 4} className="dt-small">{fmt(rowMass[theta] * rowError[theta])}</text>
+            {h > 14 && <text x={x0 + W + 10} y={top + h / 2 + 5}>{bare(rowMass[theta] * rowError[theta])}</text>}
           </g>;
         })}
-        <text x={x0 + W + 6} y={y0 + H + 16} className="dt-small">sum {fmt(result.bayesRisks[rule])}</text>
+        <text x={x0 + W + 10} y={y0 + H + 18} className="dt-small">sum</text>
+        <text x={x0 + W + 10} y={y0 + H + 40} className="dt-strong">{bare(result.bayesRisks[rule])}</text>
       </Panel>
     </div>
     <FlowControls>
@@ -115,7 +122,7 @@ export function ProvisioningLab() {
         <Axes s={cdf} xTicks={[0, 2, 10]} yTicks={[0, 0.2, 0.7, 1]} xLabel="order quantity q" yLabel="P(S ≤ q)" />
         <path className="dt-line dt-ref" d={path(cdf, steps)} />
         <line className="dt-line dt-cmp" x1={cdf.sx(0)} x2={cdf.sx(12)} y1={cdf.sy(tau)} y2={cdf.sy(tau)} />
-        <text x={cdf.sx(6)} y={cdf.sy(tau) - 6} textAnchor="middle" className="dt-small">τ = {fmt(tau)}</text>
+        <text x={cdf.sx(6)} y={tau >= 0.55 && tau < 0.7 ? cdf.sy(tau) + 16 : cdf.sy(tau) - 6} textAnchor="middle" className="dt-small">τ = {fmt(tau)}</text>
       </Panel>
       <Panel s={cost} label="Expected cost of each order quantity">
         <Axes s={cost} xTicks={[0, 2, 10]} yTicks={[0, Math.ceil(yMax / 5) * 5]} xLabel="order quantity q" yLabel="expected cost" />
@@ -148,8 +155,8 @@ export function FallbackLab() {
         <line className="dt-line dt-release" x1={s.sx(0)} y1={s.sy(0)} x2={s.sx(0.25)} y2={s.sy(2)} />
         <line className="dt-line dt-quarantine" x1={s.sx(0)} y1={s.sy(2)} x2={s.sx(1)} y2={s.sy(0)} />
         <line className="dt-line dt-fallback" x1={s.sx(0)} x2={s.sx(1)} y1={s.sy(Math.min(fallback, 2))} y2={s.sy(Math.min(fallback, 2))} />
-        <text x={s.sx(0.28)} y={s.sy(1.62)} className="dt-small">predict sound: 8p</text>
-        <text x={s.width - s.right} y={s.sy(1.32)} textAnchor="end" className="dt-small">predict faulty: 2(1 − p)</text>
+        <text x={s.sx(fallback > 1.5 && fallback < 1.8 ? 0.34 : 0.28)} y={s.sy(fallback > 1.5 && fallback < 1.8 ? 1.92 : 1.62)} className="dt-small">predict sound: 8p</text>
+        <text x={s.width - s.right} y={s.sy(fallback > 1.22 && fallback < 1.5 ? 1.08 : 1.32)} textAnchor="end" className="dt-small">predict faulty: 2(1 − p)</text>
         <Marker kind="fallback" x={s.sx(0.93)} y={s.sy(Math.min(fallback, 2))} r={5} />
       </Panel>
     </div>
@@ -169,23 +176,24 @@ export function TestTreeLab() {
   const committed = timing === 'after';
   const after = committed ? result.baseline : result.afterSignal;
   const branches = [result.branches[1], result.branches[0]];
-  const s = { width: 440, height: 220 };
+  // Branches are stacked one above the other; each leaf lists its joint masses, posterior and contribution under it.
+  const s = { width: 320, height: 262 };
   return <FlowLab id="dt-lab-test-tree" label="Value of a test that can change the action">
     <div className="dt-panels" data-mechanism="DT13">
-      <Panel s={s} size="wide" label={`Test tree at prior ${fmt(prior)}`}>
-        <circle className="dt-node" cx="40" cy="110" r="14" />
-        <text x="40" y="146" textAnchor="middle" className="dt-small">test</text>
+      <Panel s={s} label={`Test tree at prior ${fmt(prior)}`}>
+        <circle className="dt-node" cx="26" cy="118" r="13" />
+        <text x="26" y="150" textAnchor="middle" className="dt-small">test</text>
         {branches.map((branch, i) => {
-          const y = i ? 168 : 52;
+          const y = i ? 186 : 46;
           const action = committed ? binaryDecision(prior).actions[0] : branch.actions[0];
           return <g key={i}>
-            <line className="dt-edge" x1="54" y1="110" x2="150" y2={y} />
-            <text x="100" y={y + (i ? 18 : -8)} textAnchor="middle" className="dt-small">{i ? 'negative' : 'positive'} · {fmt(branch.mass)}</text>
-            <text x="160" y={y - 14} className="dt-small">faulty {fmt(branch.joint[1], 4)}, sound {fmt(branch.joint[0], 4)}</text>
-            <text x="160" y={y + 4}>posterior {branch.posterior === null ? '—' : fmt(branch.posterior)}</text>
-            {action !== undefined && <Marker kind={actionName[action]} x={330} y={y} r={6} selected />}
-            <text x="344" y={y + 4}>{action === undefined ? 'no cases' : actionName[action]}</text>
-            <text x="160" y={y + 22} className="dt-small">contributes {fmt(committed ? (action === 0 ? 80 * branch.joint[1] : 10 * branch.mass) : branch.weightedRisks[branch.actions[0]] ?? 0)}</text>
+            <line className="dt-edge" x1="39" y1="118" x2="96" y2={y} />
+            <text x="104" y={y - 20}>{i ? 'negative' : 'positive'}, P = {fmt(branch.mass)}</text>
+            {action !== undefined && <Marker kind={actionName[action]} x={112} y={y} r={6} selected />}
+            <text x="128" y={y + 5} className="dt-strong">{action === undefined ? 'no cases' : actionName[action]}</text>
+            <text x="104" y={y + 28}>posterior {branch.posterior === null ? '—' : fmt(branch.posterior)}</text>
+            <text x="104" y={y + 47} className="dt-small">faulty {fmt(branch.joint[1], 4)}, sound {fmt(branch.joint[0], 4)}</text>
+            <text x="104" y={y + 65} className="dt-small">contributes {fmt(committed ? (action === 0 ? 80 * branch.joint[1] : 10 * branch.mass) : branch.weightedRisks[branch.actions[0]] ?? 0)}</text>
           </g>;
         })}
       </Panel>
@@ -213,7 +221,7 @@ export function MinimaxMixLab() {
         <line className="dt-guide" x1={s.sx(0)} y1={s.sy(0)} x2={s.sx(6.5)} y2={s.sy(6.5)} />
         <line className="dt-line dt-cmp" x1={s.sx(0)} y1={s.sy(6)} x2={s.sx(4)} y2={s.sy(0)} />
         {rules.map(([name, x, y]) => <g key={name}>
-          <text x={s.sx(x) + 8} y={s.sy(y) - 6} className="dt-strong">{name}</text>
+          <text x={name === 'C' ? s.sx(x) : s.sx(x) + 8} y={s.sy(y) - (name === 'C' ? 12 : 6)} textAnchor={name === 'C' ? 'middle' : 'start'} className="dt-strong">{name}</text>
           {name === 'A' ? <circle className="dt-outline" cx={s.sx(x)} cy={s.sy(y)} r="5" />
             : name === 'B' ? <rect className="dt-outline" x={s.sx(x) - 5} y={s.sy(y) - 5} width="10" height="10" />
               : <path className="dt-outline" d={`M${s.sx(x)},${s.sy(y) - 6.5} L${s.sx(x) + 6.5},${s.sy(y)} L${s.sx(x)},${s.sy(y) + 6.5} L${s.sx(x) - 6.5},${s.sy(y)} Z`} />}
@@ -236,22 +244,41 @@ export function UtilityLab() {
   const s = scales({ width: 380, height: 240, x: [0, 210], y: [0, 15] });
   const curve = Array.from({ length: 106 }, (_, i) => [2 * i, Math.sqrt(2 * i)]);
   const low = 100 - spread, high = 100 + spread;
+  const ceX = s.sx(result.certaintyEquivalent), meanX = s.sx(100), euY = s.sy(result.expectedUtility), axisY = s.sy(0);
+  const premium = 100 - result.certaintyEquivalent;
+  // The certainty-equivalent label sits above and to the left of its dot (above the curve there);
+  // when the dot moves far left, the label starts at the axis and rises so it stays clear of the curve.
+  const ceClamped = result.certaintyEquivalent < 68;
+  const ceLabel = ceClamped ? { x: s.left + 6, anchor: 'start', y: euY - 60 } : { x: ceX - 10, anchor: 'end', y: euY - 50 };
   return <FlowLab id="dt-lab-utility" label="Expected utility of a lottery against the utility of its mean">
     <div className="dt-panels" data-mechanism="DT19">
       <Panel s={s} label={`Square-root utility; lottery ${low} or ${high}`}>
         <Axes s={s} xTicks={[0, 50, 100, 150, 200]} yTicks={[0, 5, 10, 15]} xLabel="final outcome w" yLabel="utility √w" />
         <path className="dt-line dt-ref" d={path(s, curve)} />
         <line className="dt-line dt-cmp" x1={s.sx(low)} y1={s.sy(Math.sqrt(low))} x2={s.sx(high)} y2={s.sy(Math.sqrt(high))} />
-        <circle className="dt-fill-cmp" cx={s.sx(100)} cy={s.sy(result.expectedUtility)} r="5" />
-        <circle className="dt-fill-amber" cx={s.sx(result.certaintyEquivalent)} cy={s.sy(result.expectedUtility)} r="5" />
-        <line className="dt-guide" x1={s.sx(result.certaintyEquivalent)} x2={s.sx(100)} y1={s.sy(result.expectedUtility)} y2={s.sy(result.expectedUtility)} />
+        <line className="dt-guide" x1={ceX} x2={meanX} y1={euY} y2={euY} />
+        {premium > 0.05 && <>
+          <line className="dt-guide" x1={ceX} x2={ceX} y1={euY + 6} y2={axisY - 4} />
+          <line className="dt-guide" x1={meanX} x2={meanX} y1={euY + 6} y2={axisY - 4} />
+          <path className="dt-line dt-result" d={`M${ceX.toFixed(1)},${axisY - 13} v6 H${meanX.toFixed(1)} v-6`} />
+        </>}
+        <text x={meanX + 8} y={axisY - 6} className="dt-small">risk premium {fmt(premium, 1)}</text>
+        <text x={meanX + 6} y={s.sy(10) - 22}>u(100)</text>
+        <circle className="dt-fill-cmp" cx={meanX} cy={euY} r="5" />
+        <circle className="dt-ring-ref" cx={meanX} cy={s.sy(10)} r="7.5" />
+        <text x={meanX + 10} y={euY + 18}>E[u(W)] = {fmt(result.expectedUtility, 2)}</text>
+        <text x={meanX + 10} y={euY + 37} className="dt-small">on the chord</text>
+        <circle className="dt-fill-amber" cx={ceX} cy={euY} r="5" />
+        <text x={ceLabel.x} y={ceLabel.y} textAnchor={ceLabel.anchor} className="dt-small">certainty</text>
+        <text x={ceLabel.x} y={ceLabel.y + 18} textAnchor={ceLabel.anchor} className="dt-small">equivalent</text>
+        <text x={ceLabel.x} y={ceLabel.y + 37} textAnchor={ceLabel.anchor} className="dt-strong dt-text-amber">{fmt(result.certaintyEquivalent, 1)}</text>
       </Panel>
     </div>
     <FlowControls>
       <FlowSlider name="Spread around 100" value={spread} onChange={setSpread} min={0} max={100} step={5} format={v => fmt(v)} />
       <Reset onClick={() => setSpread(50)} />
     </FlowControls>
-    <FlowReadout>The lottery pays {fmt(low)} or {fmt(high)} with equal chance: mean <strong>{fmt(result.mean)}</strong>, expected utility <strong>{fmt(result.expectedUtility)}</strong>, certainty equivalent <strong>{fmt(result.certaintyEquivalent)}</strong>. A sure 95 is {result.sureUtility > result.expectedUtility ? 'preferred to' : result.sureUtility === result.expectedUtility ? 'tied with' : 'less attractive than'} the lottery under this utility.</FlowReadout>
+    <FlowReadout>The lottery pays {fmt(low)} or {fmt(high)} with equal chance: mean <strong>{fmt(result.mean)}</strong>, expected utility <strong>{fmt(result.expectedUtility)}</strong>, certainty equivalent <strong>{fmt(result.certaintyEquivalent)}</strong>, so the risk premium is 100 − {fmt(result.certaintyEquivalent)} = <strong>{fmt(premium)}</strong>. A sure 95 is {result.sureUtility > result.expectedUtility ? 'preferred to' : result.sureUtility === result.expectedUtility ? 'tied with' : 'less attractive than'} the lottery under this utility.</FlowReadout>
   </FlowLab>;
 }
 
@@ -277,8 +304,8 @@ export function TailFillLab() {
             <rect className="dt-cell" x={left} y="30" width={w} height="40" />
             {wu > 0 && <rect className="dt-fill-amber" opacity="0.55" x={left} y="30" width={wu} height="40" />}
             <rect className="dt-outline" x={left} y="30" width={w} height="40" />
-            <line className="dt-guide" x1={left + w / 2} x2={left + w / 2} y1="70" y2={84 + rank * 36} />
-            <text x={left + w / 2} y={96 + rank * 36} textAnchor={rank === 2 ? 'middle' : 'start'} dx={rank === 2 ? 0 : -4} className="dt-small">loss {atom.value}, mass {fmt(atom.mass)}</text>
+            <line className="dt-guide" x1={left + w / 2} x2={left + w / 2} y1="70" y2={84 + (2 - rank) * 36} />
+            <text x={left + w / 2} y={96 + (2 - rank) * 36} textAnchor={rank === 2 ? 'middle' : 'start'} dx={rank === 2 ? 0 : -4} className="dt-small">loss {atom.value}, mass {fmt(atom.mass)}</text>
           </g>;
         })}
         <text x={x0} y="20" className="dt-small">worst losses first; amber = the tail mass {fmt(1 - alpha)}</text>
@@ -302,7 +329,7 @@ export function CapstoneLab() {
       <Panel s={s} size="wide" label={`Branches after testing item ${item + 1}`}>
         {result.branches.map((branch, row) => <g key={branch.state}>
           <text x="6" y={44 + row * 84} className="dt-small">item {item + 1} {branch.state ? 'faulty' : 'sound'}</text>
-          <text x="6" y={60 + row * 84} className="dt-small">probability {fmt(branch.mass)}</text>
+          <text x="6" y={63 + row * 84} className="dt-small">probability {fmt(branch.mass)}</text>
           {inspectionProbabilities.map((p, i) => {
             const prob = i === item ? branch.state : p;
             const chosen = branch.selected.includes(i);

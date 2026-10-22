@@ -1,10 +1,10 @@
 // Itô Calculus & Stochastic Differential Equations — reading-flow lesson, sections 1–5.
 // Design: docs/teaching/math-foundations-reading-flow/it-calculus-stochastic-differential-equations/design-r2.md,
 // design-r3.md and design-r4.md. Sections 6–10 and the endings live in ItoReadingLater.jsx.
-import { H2, Prose } from '../content';
+import { H2 } from '../content';
 import './lesson-flow.css';
 import './ito-reading.css';
-import { Eq, Program, Deeper, PATH, SP, ODE } from './ItoReadingShared.jsx';
+import { Eq, Program, Deeper, Prose, PATH, SP, ODE } from './ItoReadingShared.jsx';
 import { L1State, L2State, L4State, D01, D02, D03, D59, D04, D05, D61, D06, D07, D08, D09, D10, D11, D12, D13, D14, D15, D16, D17, D18, D19 } from './ItoFoundationDrawings.jsx';
 import { L5State, L6State, L7State, D20, D21, D22, D23, D24, D25, D26, D27, D28 } from './ItoLawDrawings.jsx';
 import ItoReadingLater from './ItoReadingLater.jsx';
@@ -85,7 +85,7 @@ export default function ItoReadingLesson() {
     <D12 />
     <Prose>{'On the left, each rectangle has height E[Hᵢ²] and width hᵢ. E[H₀²] = 1 gives area 0.5; E[H₁²] = 0.7² + Var(ΔW₀) = 0.49 + 0.5 = 0.99 gives area 0.495; so E I² = 0.995. In general, for a simple integrand H constant at Hᵢ on each interval, with Hᵢ determined by Fₜᵢ and E[ΣHᵢ²hᵢ] finite,'}</Prose>
     <Eq>{String.raw`\mathbb E\Big[\sum_i H_i\Delta W_i\Big]=0,\qquad \mathbb E\Big[\Big(\sum_i H_i\Delta W_i\Big)^2\Big]=\mathbb E\sum_i H_i^2h_i .`}</Eq>
-    <Prose>{'This is the Itô isometry stated above: the mean-square size of the integral equals the expected time-integral of the coefficient’s square. It lets general integrals be defined as mean-square limits of simple ones. A standard sufficient contract is a progressively measurable H (jointly measurable in time and outcome, and adapted) with E∫₀ᵀHₛ²ds &lt; ∞. Adapted continuous processes are progressively measurable, so they qualify whenever that expectation is finite; adaptedness alone, without joint measurability and integrability, is not the whole theorem. Under that contract the integral is a mean-zero square-integrable '}<strong>{'martingale'}</strong>{': its conditional expectation of the future equals its present value.'}</Prose>
+    <Prose>{'This is the Itô isometry stated above: the mean-square size of the integral equals the expected time-integral of the coefficient’s square. It lets general integrals be defined as mean-square limits of simple ones. A standard sufficient contract is a progressively measurable H (jointly measurable in time and outcome, and adapted) with E∫₀ᵀHₛ²ds < ∞. Adapted continuous processes are progressively measurable, so they qualify whenever that expectation is finite; adaptedness alone, without joint measurability and integrability, is not the whole theorem. Under that contract the integral is a mean-zero square-integrable '}<strong>{'martingale'}</strong>{': its conditional expectation of the future equals its present value.'}</Prose>
     <Prose>{'If only ∫H²ds is finite path by path, the construction gives a '}<em>{'local'}</em>{' martingale. The right panel shows the idea: stop the process the first time it reaches a boundary (here ±1, an illustrative path), and the stopped process is a true martingale. The unstopped one need not keep a constant expectation, a distinction that returns when we change probabilities in section 9.'}</Prose>
     <Prose>{'The next programme computes a two-interval isometry exactly with NumPy’s Gauss–Hermite quadrature, on its own example (its durations and coefficient differ from the two-interval drawing above, giving 0.6775 instead of 0.995).'}</Prose>
     <Program file="ito_isometry.py" />
@@ -102,14 +102,14 @@ export default function ItoReadingLesson() {
       <Prose>{'with every derivative and coefficient evaluated at (t, Xₜ). The coral term ½b²fₓₓ is the curvature gap of the parabola drawing turned into a rate. A rigorous proof controls the Taylor remainders, with localization when derivatives are unbounded. Two quick checks: for f(x) = x² and X = W, d(W²) = 2W dW + dt, which is the telescoping identity of section 2; for a linear f, fₓₓ = 0 and nothing changes from ordinary calculus.'}</Prose>
       <Prose>{'Curvature can also lower an average, and some functions have no second derivative at all.'}</Prose>
       <D15 />
-      <Prose>{'The logarithm is concave: its tangent lies above it, so symmetric shocks ±0.25 around 1 average to ½(log 0.75 + log 1.25) = ½log 0.9375 ≈ −0.0323, below log 1 = 0. Itô’s formula for log on x &gt; 0 gives d log X = (a/X − b²/(2X²))dt + (b/X)dW, the negative curvature term in symbols. The absolute value on the right has slopes −1 and +1 meeting at a kink: there is no second derivative at 0, so the formula does not apply there. Ignoring the kink would predict that |W| has mean-zero increments, which is false; the correction is Brownian '}<em>{'local time'}</em>{' at zero, a deeper theorem this lesson only names.'}</Prose>
+      <Prose>{'The logarithm is concave: its tangent lies above it, so symmetric shocks ±0.25 around 1 average to ½(log 0.75 + log 1.25) = ½log 0.9375 ≈ −0.0323, below log 1 = 0. Itô’s formula for log on x > 0 gives d log X = (a/X − b²/(2X²))dt + (b/X)dW, the negative curvature term in symbols. The absolute value on the right has slopes −1 and +1 meeting at a kink: there is no second derivative at 0, so the formula does not apply there. Ignoring the kink would predict that |W| has mean-zero increments, which is false; the correction is Brownian '}<em>{'local time'}</em>{' at zero, a deeper theorem this lesson only names.'}</Prose>
     </L4State>
     <Deeper>{'Deeper: a transformation can depend on the clock'}</Deeper>
     <Prose>{'For f(t, x) = x³ − 3tx and X = W, the derivatives are fₜ = −3x, fₓ = 3x² − 3t and fₓₓ = 6x. Evaluate them at t = 0.5, x = 0.7.'}</Prose>
     <D16 />
     <Prose>{'The pale bar is the clock term fₜ = −2.1; the coral bar is the curvature term ½fₓₓ = 2.1. They cancel, so the amber drift total is zero. The remaining noise coefficient fₓ = 3(0.49) − 1.5 = −0.03 is small but nonzero, and the value itself is 0.343 − 1.05 = −0.707. The cancellation holds at every (t, x), so'}</Prose>
     <Eq>{String.raw`d\big(W_t^3-3tW_t\big)=3\big(W_t^2-t\big)\,dW_t .`}</Eq>
-    <Prose>{'Zero drift is not yet a martingale proof: the integral must satisfy the isometry contract. Here E[(Wₜ² − t)²] = 2t², so the expected coefficient energy is 9∫₀ᵀ2t²dt = 6T³ &lt; ∞, and the centred cubic is a true martingale on every finite horizon. Without the −3tx term the drift would be 3W dt. The programme checks the conditional moment and the energy.'}</Prose>
+    <Prose>{'Zero drift is not yet a martingale proof: the integral must satisfy the isometry contract. Here E[(Wₜ² − t)²] = 2t², so the expected coefficient energy is 9∫₀ᵀ2t²dt = 6T³ < ∞, and the centred cubic is a true martingale on every finite horizon. Without the −3tx term the drift would be 3W dt. The programme checks the conditional moment and the energy.'}</Prose>
     <Program file="time_dependent_ito.py" />
     <Deeper>{'Deeper: products and several noise sources'}</Deeper>
     <Prose>{'Two states can share randomness without sharing a name. Let W₁ and W₂ be independent drivers, X = W₁ and Y = ρW₁ + √(1−ρ²)W₂. Each state is a row of coefficients on the two drivers.'}</Prose>
@@ -127,7 +127,7 @@ export default function ItoReadingLesson() {
     <Program file="shared_noise_covariance.py" />
 
     <H2>{'4. Solve multiplicative growth'}</H2>
-    <Prose>{'With Itô’s formula we can solve equations exactly. A '}<strong>{'solution'}</strong>{' here means an adapted process X that satisfies the integral equation of section 2 almost surely; section 6 sharpens this. When growth and shocks both scale with the current size, use geometric Brownian motion, dX = μX dt + σX dW with X₀ &gt; 0 and σ ≥ 0. Guess an exponential of W and check it with Itô’s formula: the second derivative of eᵘ adds σ²/2 to the drift, so the exponent must subtract it.'}</Prose>
+    <Prose>{'With Itô’s formula we can solve equations exactly. A '}<strong>{'solution'}</strong>{' here means an adapted process X that satisfies the integral equation of section 2 almost surely; section 6 sharpens this. When growth and shocks both scale with the current size, use geometric Brownian motion, dX = μX dt + σX dW with X₀ > 0 and σ ≥ 0. Guess an exponential of W and check it with Itô’s formula: the second derivative of eᵘ adds σ²/2 to the drift, so the exponent must subtract it.'}</Prose>
     <Eq>{String.raw`X_t=X_0\exp\!\Big(\big(\mu-\tfrac12\sigma^2\big)t+\sigma W_t\Big).`}</Eq>
     <Prose>{'Trace it for X₀ = 1, μ = 0.2, σ = 1, T = 2 and a Brownian endpoint W_T = 0.'}</Prose>
     <D20 />
@@ -147,7 +147,7 @@ export default function ItoReadingLesson() {
     <Prose>{'GBM is a tractable benchmark for multiplicative uncertainty, historically central in finance. It does not by itself model jumps, changing volatility or feedback; its value here is an exact answer to test simulations against.'}</Prose>
 
     <H2>{'5. Balance restoring drift and noise'}</H2>
-    <Prose>{'Growth proportional to the state has no target to return to. A temperature or a voltage is pulled back toward a level m. The Ornstein–Uhlenbeck (OU) model is dX = θ(m − X)dt + η dW with restoring rate θ &gt; 0 and noise scale η. Before solving it, look at its two forces.'}</Prose>
+    <Prose>{'Growth proportional to the state has no target to return to. A temperature or a voltage is pulled back toward a level m. The Ornstein–Uhlenbeck (OU) model is dX = θ(m − X)dt + η dW with restoring rate θ > 0 and noise scale η. Before solving it, look at its two forces.'}</Prose>
     <L6State>
       <D24 />
       <Prose>{'On the ruler, every pale arrow points toward the target m = 0 with length proportional to the distance: the drift θ(m − x) is −1.5 per unit time at the amber state x = 1.5. Below, the dashed blue curve is the weight e^(−θ(1−s)) that a shock from time s still carries at time 1: older shocks are forgotten exponentially fast, on the time scale 1/θ. With θ = 0 every shock keeps full weight; with η = 0 there are no shocks but the pull remains.'}</Prose>
@@ -158,7 +158,7 @@ export default function ItoReadingLesson() {
       <D25 />
       <Prose>{'The amber curve is the law at the chosen time; the pale dashed line marks its mean. The bar below splits the variance into the pale part retained from the start, v₀e^(−2θt), and the blue part added by noise. From the default start (m₀ = 1.5, v₀ = 0) at t = 1 the mean is 1.5e^(−1) ≈ 0.5518 and all the variance is new noise, 0.32(1 − e^(−2)) ≈ 0.2767. A non-Gaussian start keeps these mean and variance formulas, but its law is the scaled initial law convolved with Gaussian noise, not a Gaussian. As t grows, the retained part dies away.'}</Prose>
       <D26 />
-      <Prose>{'Three time slices of the law from the edited start (grey dashed at t = 0, pale at t = 1, amber at t = 4) share one axis with the dashed blue stationary law N(0, η²/(2θ)). The variance equation v′ = η² − 2θv shows the balance: noise injects variance at rate η², the pull removes it at rate 2θv, and they match at v = η²/(2θ). Started from that law, independent of future noise, the process is stationary from time zero; a fixed start only approaches it. At θ = 0.05 and η = 1.2 the stationary variance is 14.4 at every time, far wider than the slices. At θ = 0 with η &gt; 0 the variance grows like η²t and there is no stationary probability law; at θ = η = 0 every initial law stays put and none is singled out.'}</Prose>
+      <Prose>{'Three time slices of the law from the edited start (grey dashed at t = 0, pale at t = 1, amber at t = 4) share one axis with the dashed blue stationary law N(0, η²/(2θ)). The variance equation v′ = η² − 2θv shows the balance: noise injects variance at rate η², the pull removes it at rate 2θv, and they match at v = η²/(2θ). Started from that law, independent of future noise, the process is stationary from time zero; a fixed start only approaches it. At θ = 0.05 and η = 1.2 the stationary variance is 14.4 at every time, far wider than the slices. At θ = 0 with η > 0 the variance grows like η²t and there is no stationary probability law; at θ = η = 0 every initial law stays put and none is singled out.'}</Prose>
     </L6State>
     <Deeper>{'Deeper: exact transitions need the right coupling'}</Deeper>
     <Prose>{'Over one step h the exact OU transition needs the weighted noise J = ∫e^(−θ(h−s))dWₛ. Drawing J as a normal with the right variance gives the right transition law. But if a simulation also needs the plain increment ΔW over the same step (for example to compare against Euler–Maruyama on the same path), J must have the right '}<em>{'joint'}</em>{' law with ΔW. Compare the two weightings.'}</Prose>
@@ -166,7 +166,7 @@ export default function ItoReadingLesson() {
       <D27 />
       <Prose>{'The dashed blue line is the constant weight 1 that defines ΔW; the dotted lavender curve is J’s weight e^(−θ(h−s)). The isometry turns overlaps of weights into moments: Var ΔW = h, Cov(ΔW, J) = c = ∫e^(−θ(h−s))ds = (1 − e^(−θh))/θ, and Var J = v_J = (1 − e^(−2θh))/(2θ). The two weights differ unless θ = 0, so ΔW and J are not perfectly correlated.'}</Prose>
       <D28 />
-      <Prose>{'Horizontal is ΔW, vertical is J. The pale line is the conditional mean of J given ΔW, (c/h)ΔW. The correct construction moves off that line by the dotted lavender residual √(v_J − c²/h)·Z₂ with an independent Z₂. The grey dashed line is the tempting shortcut J = √(v_J/h)·ΔW, which matches J’s variance but forces correlation 1: wrong whenever θh &gt; 0.'}</Prose>
+      <Prose>{'Horizontal is ΔW, vertical is J. The pale line is the conditional mean of J given ΔW, (c/h)ΔW. The correct construction moves off that line by the dotted lavender residual √(v_J − c²/h)·Z₂ with an independent Z₂. The grey dashed line is the tempting shortcut J = √(v_J/h)·ΔW, which matches J’s variance but forces correlation 1: wrong whenever θh > 0. The residual is small at the default step, so the magnified inset in the upper left redraws the neighbourhood of the point: there the residual from the conditional-mean line to J, and J’s distance from the shortcut, are large enough to see.'}</Prose>
       <Eq>{String.raw`J=\frac{c}{h}\,\Delta W+\sqrt{v_J-\frac{c^2}{h}}\;Z_2,\qquad Z_2\perp \Delta W .`}</Eq>
       <Prose>{'For small θh the residual variance is of order θ²h³, so subtracting the nearly equal numbers v_J and c²/h in floating point can lose it entirely. The browser model sums a positive series instead, and the programme uses high-precision decimals over an explicit range. At θ = 0 the residual is exactly zero and J = ΔW.'}</Prose>
     </L7State>

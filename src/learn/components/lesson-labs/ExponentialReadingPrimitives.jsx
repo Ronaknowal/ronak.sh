@@ -98,19 +98,53 @@ export function EPlot({ label, xDomain, yDomain, xLabel, yLabel, series = [], re
     </>;
   }}</EResponsive>;
 }
+// Subscripted SVG text: ESub base="p" sub="η" renders p with a lowered, smaller η.
+export function ESub({ base, sub }) {
+  return <>{base}<tspan baselineShift="sub" fontSize="72%">{sub}</tspan></>;
+}
+const glyphs = text => [...String(text)].filter(c => !/\p{M}/u.test(c)).length;
+// One compact bar drawing. Short category names (counts, outcomes, rows) become a vertical bar chart
+// with the category on the horizontal axis; longer names become labelled horizontal bars. Every bar
+// carries its value on the drawing, and the SVG title repeats all values as a text equivalent.
 export function EBars({ label, columns, rows, signed = false, max = null, controls = null }) {
+  const series=columns.slice(1), names=rows.map(r=>typeof r[0]==='number' ? ef(r[0]) : String(r[0]));
   const values=rows.flatMap(r=>r.slice(1).filter(v=>typeof v==='number' && Number.isFinite(v)));
   const extent=max || Math.max(.001,...values.map(Math.abs));
+  const lo=signed && values.some(v=>v<0) ? -extent : 0, hi=!signed || values.some(v=>v>0) ? extent : 0;
+  const text=label+'. '+rows.map((r,i)=>names[i]+': '+r.slice(1).map((v,j)=>series[j]+' '+ef(v)).join(', ')).join('; ')+'.';
+  const valueChars=Math.max(1,...rows.flatMap(r=>r.slice(1).map(v=>glyphs(ef(v)))));
+  const nameChars=Math.max(1,...names.map(glyphs));
   return <EResponsive>{width => {
-    const left=12,right=width-12,zero=signed ? width/2 : left,unit=(right-left)/(signed ? 2 : 1)/extent;
-    return <><p className="ef-series-key">{columns.slice(1).map((column,i)=><span key={i} style={{color:ec[i%4]}}>{column}</span>)}</p>
-      <p className="ef-axis-label">Common quantitative axis: {signed ? ef(-extent)+' through 0 to '+ef(extent) : '0 to '+ef(extent)}. The vertical line marks zero.</p>
-      {rows.map((row,i)=><div className="ef-bar-row" key={i}><p className="ef-bar-name">{row[0]}</p>
-        <EScene label={label+'; '+row[0]} width={width} height={26+row.slice(1).length*30}>
-          <line x1={zero} x2={zero} y1={2} y2={22+row.slice(1).length*30} stroke="#888" />
-          {row.slice(1).map((value,j)=>Number.isFinite(value) ? <rect key={j} x={zero+Math.min(0,value*unit)} y={12+j*30} width={Math.abs(value)*unit} height={12} fill={ec[j%4]} /> : null)}
-        </EScene><p className="ef-bar-values">{row.slice(1).map((value,j)=><span key={j} style={{color:ec[j%4]}}>{columns[j+1]}: {ef(value)}</span>)}</p>
-      </div>)}
-      {controls}<ETable label={label+'; complete numerical values'} columns={columns} rows={rows.map(row=>row.map(v=>typeof v==='number' ? ef(v) : v))} /></>;
+    const groupW=Math.min(130,(width-24)/rows.length), barW=Math.min(40,(groupW-8)/series.length);
+    const vertical=nameChars<=4 && nameChars*9+6<=groupW && barW>=16;
+    const key=<p className="ef-series-key">{series.map((c,i)=><span key={i} style={{color:ec[i%4]}}>■ {c}</span>)}</p>;
+    if(vertical) {
+      const plotH=150, labelLen=valueChars*9+8, top=(hi>0 ? labelLen : 0)+8, bottomPad=lo<0 ? labelLen+4 : 4;
+      const y=v=>top+(hi-v)/(hi-lo || 1)*plotH, chartW=24+groupW*rows.length, offset=Math.max(0,(width-chartW)/2);
+      const height=top+plotH+bottomPad+30;
+      return <>{key}
+        <EScene label={text} width={width} height={height}>
+          <line x1={offset+8} x2={offset+chartW-8} y1={y(0)} y2={y(0)} stroke="#888" />
+          {rows.map((row,i)=>{const gx=offset+12+i*groupW, start=gx+(groupW-barW*series.length)/2;
+            return <g key={i}>{row.slice(1).map((value,j)=>{
+              if(!Number.isFinite(value))return null;
+              const cx=start+(j+.5)*barW, yv=y(Math.max(lo,Math.min(hi,value))), yy=value>=0 ? yv-5 : yv+5;
+              return <g key={j}><rect x={start+j*barW+1} y={Math.min(yv,y(0))} width={barW-2} height={Math.max(value===0 ? 0 : 1,Math.abs(yv-y(0)))} fill={ec[j%4]} />
+                <text className="ef-label" x={cx} y={yy} fill={ec[j%4]} textAnchor={value>=0 ? 'start' : 'end'} dominantBaseline="central" transform={`rotate(-90 ${cx} ${yy})`}>{ef(value)}</text></g>;
+            })}<text className="ef-label" x={gx+groupW/2} y={top+plotH+bottomPad+22} fill="#ddd" textAnchor="middle">{names[i]}</text></g>;})}
+        </EScene>
+        {controls}<p className="ef-axis-label">Horizontal axis: {columns[0]}. Each bar is labelled with its value{lo<0 ? '; bars below the line are negative' : ''}.</p></>;
+    }
+    const left=12, valueCol=valueChars*9+14, barRight=width-valueCol-8, rowH=30+series.length*22;
+    const x=v=>left+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo || 1)*(barRight-left), zero=x(0);
+    return <>{series.length>1 && key}
+      <EScene label={text} width={width} height={rows.length*rowH+6}>
+        {rows.map((row,i)=><g key={i} transform={`translate(0 ${i*rowH})`}>
+          <text className="ef-label" x={left} y={18} fill="#ddd">{names[i]}</text>
+          <line x1={zero} x2={zero} y1={26} y2={rowH-4} stroke="#888" />
+          {row.slice(1).map((value,j)=>Number.isFinite(value) ? <g key={j}><rect x={Math.min(zero,x(value))} y={30+j*22} width={Math.abs(x(value)-zero)} height={14} fill={ec[j%4]} /><text className="ef-label" x={width-6} y={42+j*22} fill={ec[j%4]} textAnchor="end">{ef(value)}</text></g> : null)}
+        </g>)}
+      </EScene>
+      {controls}{series.length===1 && <p className="ef-axis-label">Bar length: {series[0]}{lo<0 ? '; the vertical line marks zero' : ''}.</p>}</>;
   }}</EResponsive>;
 }

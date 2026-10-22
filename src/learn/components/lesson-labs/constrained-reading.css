@@ -59,3 +59,5 @@
 /* Keep complete download labels readable with enlarged text on narrow screens. */
 .reader-content:has(.constrained-reading) .lesson-code-downloads li > :is(a,button) { min-width:0; max-width:100%; overflow-wrap:anywhere; }
 .constrained-reading .lesson-code-source__pending > a { max-width:100%; overflow-wrap:anywhere; }
+.constrained-reading .co-draggable { cursor:crosshair; touch-action:none; }
+.constrained-reading .co-draggable:focus-visible { outline:2px solid #edc267; outline-offset:2px; }

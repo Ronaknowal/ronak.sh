@@ -1,8 +1,8 @@
-import { bridgeState } from "../../data/stochastic-processes-models.js";
+import { bridgeState, brownianState } from "../../data/stochastic-processes-models.js";
 import { stoppedCoinHistories } from "../../data/stochastic-processes-flow-models.js";
 import { Figure, Canvas, Label, Arrow, Dot, Compare, Plot, Table, Matrix, fmt } from "./StochasticProcessesDrawings.jsx";
 const normalDensity = (value, mean, variance) => Math.exp(-((value - mean) ** 2) / (2 * variance)) / Math.sqrt(2 * Math.PI * variance);
-function BridgeDistribution({ result }) {
+function BridgeDistribution({ result, table = true }) {
   const standardDeviation = Math.sqrt(result.variance);
   const extent = Math.max(1, Math.abs(result.left), Math.abs(result.right), Math.abs(result.mean) + 3 * standardDeviation, Math.abs(result.barrier)) + 0.25;
   return <div><Plot title="Known endpoints, conditional mean and a distribution at the selected time" xDomain={[0, result.duration]} yDomain={[-extent, extent]} xLabel="Elapsed time" yLabel="Position" series={[{ points: [[0, result.left], [result.duration, result.right]], className: "sp-secondary" }]}>{({ x, y }) => <>
@@ -15,17 +15,35 @@ function BridgeDistribution({ result }) {
     const value = result.mean + standardDeviation * (i / 15 - 4);
     return [value, normalDensity(value, result.mean, result.variance)];
   }) }]} /> : <p>The selected time is an observed endpoint: a point mass at {fmt(result.mean)}, not a density with zero standard deviation.</p>}
-  <Table title="Endpoint conditioning and barrier event are separate" headers={["Quantity", "Value"]} rows={[["Selected elapsed time", result.duration * result.fraction], ["Conditional mean", result.mean], ["Conditional variance", result.variance], ["Conditional standard deviation", standardDeviation], ["Lower pointwise 95% endpoint", result.mean - 1.95996398454 * standardDeviation], ["Upper pointwise 95% endpoint", result.mean + 1.95996398454 * standardDeviation], ["Barrier", result.barrier], ["Conditional crossing probability", result.crossingProbability], ["Log crossing probability", result.logCrossing]]} /></div>;
+  {table && <BridgeTable result={result} />}</div>;
+}
+function BridgeTable({ result }) {
+  const standardDeviation = Math.sqrt(result.variance);
+  return <Table title="Endpoint conditioning and barrier event are separate" headers={["Quantity", "Value"]} rows={[["Selected elapsed time", result.duration * result.fraction], ["Conditional mean", result.mean], ["Conditional variance", result.variance], ["Conditional standard deviation", standardDeviation], ["Lower pointwise 95% endpoint", result.mean - 1.95996398454 * standardDeviation], ["Upper pointwise 95% endpoint", result.mean + 1.95996398454 * standardDeviation], ["Barrier", result.barrier], ["Conditional crossing probability", result.crossingProbability], ["Log crossing probability", result.logCrossing]]} />;
 }
 function Squares({ values, title, multiplier = 100 }) {
-  const slot = Math.max(140, Math.max(...values.map(Math.abs)) * multiplier + 30);
-  const width = Math.max(360, values.length * slot + 40);
-  return <Canvas title={title} width={width} height={210}>
+  const largest = Math.max(...values.map(Math.abs)) * multiplier;
+  const slot = Math.max(92, largest + 24);
+  const columns = Math.max(1, Math.min(values.length, 4, Math.floor(380 / slot)));
+  const rows = Math.ceil(values.length / columns);
+  const rowHeight = largest + 72;
+  const width = Math.max(360, columns * slot + 16);
+  const left = (width - columns * slot) / 2;
+  return <Canvas title={title} width={width} height={rows * rowHeight + 10}>
     {values.map((value, i) => {
     const side = Math.abs(value) * multiplier;
-    return <g key={i}><rect x={30 + i * slot} y={132 - side} width={side} height={side} className="sp-area" /><Label x={30 + slot / 2 + i * slot} y="159">Δ = {fmt(value, 3)}</Label><Label x={30 + slot / 2 + i * slot} y="188">Area {fmt(value * value, 4)}</Label></g>;
+    const center = left + slot * (i % columns) + slot / 2;
+    const base = 12 + Math.floor(i / columns) * rowHeight + largest;
+    return <g key={i}><rect x={center - side / 2} y={base - side} width={side} height={side} className="sp-area" /><Label x={center} y={base + 24}>Δ = {fmt(value, 3)}</Label><Label x={center} y={base + 46}>Area {fmt(value * value, 4)}</Label></g>;
   })}
   </Canvas>;
+}
+function BrownianFanFigure(props) {
+  const family = brownianState({ seed: 5, level: 7 });
+  const envelope = (sign) => Array.from({ length: 81 }, (_, i) => [i / 80, sign * 1.95996398454 * Math.sqrt(i / 80)]);
+  return <Figure {...props} title="Six Brownian sample paths inside the pointwise ±1.96√t envelope" caption="Six independent standard Brownian paths on [0,1], each built from 128 normal increments of variance 1/128; one path is amber. All start at 0 and spread like √t. The dashed curves ±1.96√t hold the central 95% of W(t) at each single time; a whole path may still leave them somewhere.">
+    <Plot title="Six standard Brownian paths with the pointwise 95% envelope" xDomain={[0, 1]} yDomain={[-2.5, 2.5]} xLabel="Time t" yLabel="Position W(t)" series={[...family.paths.slice(0, 6).map((path, i) => ({ points: path.map((value, j) => [family.times[j], value]), className: i === 0 ? "" : "sp-fan" })), { points: envelope(1), className: "sp-secondary" }, { points: envelope(-1), className: "sp-secondary" }]}>{({ x, y }) => <><Label x={x(1) - 4} y={y(1.96) - 8} anchor="end">+1.96√t</Label><Label x={x(1) - 4} y={y(-1.96) + 18} anchor="end">−1.96√t</Label></>}</Plot>
+  </Figure>;
 }
 function RandomWalkScalingFigure(props) {
   const signs = [1, -1, 1, 1, -1, -1, 1, -1];
@@ -37,7 +55,7 @@ function RandomWalkScalingFigure(props) {
   });
   return <Figure {...props} title="Square-root mesh increments preserve total variance" caption="Eight fair sign increments have squared amplitude 1/8, so their variance sum is 1. Scaling by Δt instead makes the variance sum 1/8. The same signs isolate the scaling change. This finite picture motivates, but does not prove, functional convergence.">
     <Plot title="The same literal signs, two step scalings" xDomain={[0, 1]} yDomain={[-1, 1]} xLabel="Time" yLabel="Position" series={[{ points: values.map((value, i) => [i / 8, value]) }, { points: wrong.map((value, i) => [i / 8, value]), className: "sp-secondary" }]} />
-    <Compare><Squares values={Array(8).fill(1 / Math.sqrt(8))} title="Eight equal variance squares, total 1" /><Squares values={Array(8).fill(1 / 8)} title="Eight smaller variance squares, total 1/8" /></Compare>
+    <Compare><div><p>Amber path, steps ±√Δt: squares total 1</p><Squares values={Array(8).fill(1 / Math.sqrt(8))} title="Eight equal variance squares, total 1" /></div><div><p>Dashed path, steps ±Δt: squares total 1/8</p><Squares values={Array(8).fill(1 / 8)} title="Eight smaller variance squares, total 1/8" /></div></Compare>
   </Figure>;
 }
 function BrownianIncrementFigure(props) {
@@ -65,7 +83,7 @@ function SharedNoiseCovarianceFigure(props) {
       <Label x="20" y="32" anchor="start">W(.25)</Label><rect x="60" y="49" width="68" height="26" className="sp-area" />
       <Label x="20" y="108" anchor="start">W(1)</Label><rect x="60" y="125" width="68" height="26" className="sp-area" /><rect x="128" y="125" width="204" height="26" fill="#97bfca" fillOpacity=".3" stroke="#97bfca" />
       <Arrow from={[94, 77]} to={[94, 121]} /><Label x="60" y="190">0</Label><Label x="128" y="190">.25</Label><Label x="332" y="190">1</Label>
-    </Canvas><Matrix title="Cov(W(s),W(t)); time order 0,.25,.5,1" values={times.map((s) => times.map((t) => Math.min(s, t)))} rowNames={times.map(String)} columnNames={times.map(String)} />
+    </Canvas><Matrix corner="Row s / column t" title="Cov(W(s),W(t)); time order 0,.25,.5,1" values={times.map((s) => times.map((t) => Math.min(s, t)))} rowNames={times.map(String)} columnNames={times.map(String)} />
   </Figure>;
 }
 function CommonGridFigure(props) {
@@ -157,7 +175,9 @@ function UncertaintyEventsFigure(props) {
 export {
   AdaptedInformationFigure,
   BoundedStoppingFigure,
+  BrownianFanFigure,
   BridgeDistribution,
+  BridgeTable,
   BrownianIncrementFigure,
   CommonGridFigure,
   CompensatedProcessFigure,

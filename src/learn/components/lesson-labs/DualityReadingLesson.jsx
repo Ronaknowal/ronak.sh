@@ -225,13 +225,13 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"N_X(x)=\\{n:n^\\mathsf T(y-x)\\le0\\text{ for every }y\\in X\\}."}</MathBlock></div>
 
-<Prose>{"For X=[0,∞) at x=0 this cone is the nonpositive ray. The condition 0∈∇L(x)+N_X(x) holds because −2 is such an outward normal. This is the domain-aware replacement for a zero unconstrained derivative. In the resource example it will explain why a local response clips to zero."}</Prose>
+<Prose>{"For X=[0,∞) at x=0 this cone is the nonpositive ray. The condition 0∈∇L(x)+N"}<sub>{"X"}</sub>{"(x) holds because −2 is such an outward normal. This is the domain-aware replacement for a zero unconstrained derivative. In the resource example it will explain why a local response clips to zero."}</Prose>
 
 <H3>{"Deeper: the same bound written with a conjugate"}</H3>
 
 <Drawing id="D18"/>
 
-<Prose>{"A "}<strong>{"convex conjugate"}</strong>{" collects the greatest excess of a linear function over a given cost: f*(s)=sup_z[sᵀz−f(z)]. For f(z)=‖z−t‖², write z=t+r. The expression becomes sᵀt+sᵀr−‖r‖²=sᵀt+‖s‖²/4−‖r−s/2‖². Its supremum is attained at r=s/2, hence f*(s)=sᵀt+‖s‖²/4. Negating this supremum recovers an infimum, so"}</Prose>
+<Prose>{"A "}<strong>{"convex conjugate"}</strong>{" collects the greatest excess of a linear function over a given cost: f*(s)=sup"}<sub>{"z"}</sub>{"[sᵀz−f(z)]. For f(z)=‖z−t‖², write z=t+r. The expression becomes sᵀt+sᵀr−‖r‖²=sᵀt+‖s‖²/4−‖r−s/2‖². Its supremum is attained at r=s/2, hence f*(s)=sᵀt+‖s‖²/4. Negating this supremum recovers an infimum, so"}</Prose>
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"q(\\lambda)=-\\lambda b-f^*(-\\lambda a)."}</MathBlock></div>
 
@@ -255,9 +255,7 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <Prose>{"Locate candidate (2,3) on the budget line and price 2 beside the lower bound. The point obeys the budget, the price has the permitted sign, the two gradient contributions cancel, and price times slack is zero. The following names organize these four different facts about the same pair."}</Prose>
 
-<Prose>{"Four checks on the same point and multipliers"}</Prose>
-
-<NeuralTable caption={"4. Close the gap with KKT"} headers={[<>{"Condition"}</>,<>{"Equation"}</>,<>{"What it checks"}</>]} rows={[[<>{"Primal feasibility"}</>,<>{"gᵢ(x)≤0; hⱼ(x)=0"}</>,<>{"The proposed answer obeys the problem."}</>],[<>{"Dual sign feasibility"}</>,<>{"λᵢ≥0; νⱼ unrestricted"}</>,<>{"Inequality terms have the lower-bound sign."}</>],[<>{"Stationarity"}</>,<>{"∇f + Σλᵢ∇gᵢ + Σνⱼ∇hⱼ = 0"}</>,<>{"The combined Lagrangian derivative balances."}</>],[<>{"Complementary slackness"}</>,<>{"λᵢgᵢ(x)=0 for every i"}</>,<>{"No positive price is paired with unused slack."}</>]]} />
+<NeuralTable caption={"Four checks on the same point and multipliers"} headers={[<>{"Condition"}</>,<>{"Equation"}</>,<>{"What it checks"}</>]} rows={[[<>{"Primal feasibility"}</>,<>{"gᵢ(x)≤0; hⱼ(x)=0"}</>,<>{"The proposed answer obeys the problem."}</>],[<>{"Dual sign feasibility"}</>,<>{"λᵢ≥0; νⱼ unrestricted"}</>,<>{"Inequality terms have the lower-bound sign."}</>],[<>{"Stationarity"}</>,<>{"∇f + Σλᵢ∇gᵢ + Σνⱼ∇hⱼ = 0"}</>,<>{"The combined Lagrangian derivative balances."}</>],[<>{"Complementary slackness"}</>,<>{"λᵢgᵢ(x)=0 for every i"}</>,<>{"No positive price is paired with unused slack."}</>]]} />
 
 <Drawing id="D20"/>
 
@@ -367,7 +365,7 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <Prose>{"The dual values approach 0 as λ grows, but no finite λ attains 0 and no KKT multiplier exists at the primal optimum. Strong duality is still true as an equality of optimal values. Failure of Slater did not force a positive gap; it removed a sufficient guarantee of the better behavior."}</Prose>
 
-<Prose>{"In the residual/cost plane, the lower branch is v=−√u for u≥0. The price-λ contact is (1/(4λ²),−1/(2λ)) and the line's intercept is −1/(4λ). Price 1 gives contact (1/4,−1/2), with intercept −1/4; prices 4 and 16 raise the intercepts to −1/16 and −1/64. Finite slopes approach the vertical boundary at u=0 without producing an attained finite-price certificate. These plotted prices differ deliberately from the program's 1, 10, 100 illustration of the same limit."}</Prose>
+<Prose>{"In the residual/cost plane, the lower branch is v=−√u for u≥0. The price-λ contact is (1/(4λ²),−1/(2λ)) and the line's intercept is −1/(4λ). Price 1 gives contact (1/4,−1/2), with intercept −1/4; prices 4 and 16 raise the intercepts to −1/16 and −1/64. Finite slopes approach the vertical boundary at u=0 without producing an attained finite-price certificate."}</Prose>
 
 <Drawing id="D30"/>
 
@@ -399,7 +397,7 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <Prose>{"When optimal primal and dual points attain the same finite value, their Lagrangian has a saddle relation: at the selected multipliers it is minimized over x, and at the selected feasible point it is maximized over allowed multipliers. This is a useful connection to minimax methods, but arbitrary nonconvex–nonconcave training games do not inherit these guarantees. "}</Prose>
 
-<Prose>{"For the original quadratic, fix z*=(2,3). Its residual is zero, so L(z*,λ)=2 for every allowed λ. Fix instead λ*=2: L(z,2)=2+‖z−z*‖²≥2. These two perpendicular slices expose the saddle relation L(z*,λ)≤L(z*,λ*)≤L(z,λ*). The earlier unattained-price example has no such finite pair even though its optimal values agree."}</Prose>
+<Prose>{"For the original quadratic, fix z*=(2,3). Its residual is zero, so L(z*,λ)=2 for every allowed λ. Fix instead λ*=2: L(z,2)=2+‖z−z*‖²≥2. Measure the displacement r along the unit normal (1,1)/√2, so z=z*+r(1,1)/√2. Then L=2+r²+√2 r(λ−2), the function mapped in the first panel. Its level set L=2 is the pair of crossing lines r=0 and r=−√2(λ−2), which meet at the saddle (0,2). The vertical line r=0 is the price slice and the horizontal line λ=2 is the decision slice; these two perpendicular cuts expose the saddle relation L(z*,λ)≤L(z*,λ*)≤L(z,λ*). The earlier unattained-price example has no such finite pair even though its optimal values agree."}</Prose>
 
 <details>
 
@@ -437,7 +435,7 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <Drawing id="D35"/>
 
-<Prose>{"Change the base budget and a separate signed budget change. At base 5 and change .5, the actual new cost is 1.125 while the supporting estimate is 1. At base 7, the price is zero; tightening by .5 still costs .125. At base 9, a positive change leaves the already-feasible target unchanged. The value, point movement and change zoom stay linked. Reset restores base 5 and change .5."}</Prose>
+<Prose>{"Change the base budget and a separate signed budget change. At base 5 and change .5, the actual new cost is 1.125 while the supporting estimate is 1. At base 7, the price is zero; tightening by .5 still costs .125. At base 9, a positive change leaves the already-feasible target unchanged. The plane, the value curve and the remainder plot stay linked; the remainder keeps a fixed 0 to 2.1 scale, so its growth with larger changes stays visible. Reset restores base 5 and change .5."}</Prose>
 
 <H3>{"A corner has supporting prices without a unique derivative"}</H3>
 
@@ -487,13 +485,15 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\begin{aligned}\nx_1(\\lambda)&=\\max(0,3-\\lambda/2),\\\\\nx_2(\\lambda)&=\\max(0,4-\\lambda/4),\\\\\nq(\\lambda)&=f(x(\\lambda))\\\\\n&\\quad+\\lambda(x_1(\\lambda)+x_2(\\lambda)-b),\\\\\nq'(\\lambda)&=x_1(\\lambda)+x_2(\\lambda)-b.\n\\end{aligned}"}</MathBlock></div>
 
+<Prose>{"The derivative is excess total demand. You can verify it by substituting the local solutions in each interval λ<6, 6<λ<16 and λ>16; the derivatives match at 6 and 16. A "}<strong>{"projected dual-gradient ascent"}</strong>{" step raises the price by a step size α times the excess demand, lowers it when demand falls short, and clips the result to the allowed nonnegative prices. One round is a message loop: the coordinator broadcasts a price, each task replies with its own request, and the excess sets the next price."}</Prose>
+
+<Drawing id="D54"/>
+
 <Drawing id="D41"/>
 
-<Prose>{"The derivative is excess total demand. You can verify it by substituting the local solutions in each interval λ<6, 6<λ<16 and λ>16; the derivatives match at 6 and 16. A "}<strong>{"projected dual-gradient ascent"}</strong>{" step raises the price when demand exceeds the budget and clips the result to the allowed nonnegative prices."}</Prose>
+<Prose>{"At b=5, λ₀=0 gives local allocations (3,4), demand 7 and violation 2. With α=1, λ₁=2. The next local allocations are (2,3.5), still .5 over budget, so λ₂=2.5. The exact optimal price is 8/3; allocations become (5/3,10/3), and cost 8/3. This differs from section 1 because task 2's penalty now has weight 2."}</Prose>
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"\\begin{aligned}\nr_k&=x_1(\\lambda_k)+x_2(\\lambda_k)-b,\\\\\n\\lambda_{k+1}&=\\max(0,\\lambda_k+\\alpha r_k).\n\\end{aligned}"}</MathBlock></div>
-
-<Prose>{"At b=5, λ₀=0 gives local allocations (3,4), demand 7 and violation 2. With α=1, λ₁=2. The next local allocations are (2,3.5), still .5 over budget, so λ₂=2.5. The exact optimal price is 8/3; allocations become (5/3,10/3), and cost 8/3. This differs from section 1 because task 2's penalty now has weight 2."}</Prose>
 
 <Drawing id="D42"/>
 
@@ -585,7 +585,7 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <Drawing id="D48"/>
 
-<Prose>{"Pass A_ub=−A and b_ub=−b, changing both sides of each inequality. Keep variable bounds explicitly nonnegative. HiGHS returns "}<code>{"ineqlin.marginals"}</code>{" as derivatives with respect to this transformed right-hand side. They are (−2,−1) here. Negating gives our nonnegative multipliers (2,1); taking an absolute value would hide the convention rather than explain it. With respect to the original demand b, the value derivatives are +λ: increasing a required demand raises cost."}</Prose>
+<Prose>{"Pass "}<code>{"A_ub=-A"}</code>{" and "}<code>{"b_ub=-b"}</code>{", changing both sides of each inequality. Keep variable bounds explicitly nonnegative. HiGHS returns "}<code>{"ineqlin.marginals"}</code>{" as derivatives with respect to this transformed right-hand side. They are (−2,−1) here. Negating gives our nonnegative multipliers (2,1); taking an absolute value would hide the convention rather than explain it. With respect to the original demand b, the value derivatives are +λ: increasing a required demand raises cost."}</Prose>
 
 <Prose>{"Move the first demand while holding the second at 6."}</Prose>
 
@@ -657,13 +657,13 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"A new normal vector"}</H3>
 
-<Prose>{"Minimize (x−2)²+(y−1)² subject to x+2y≤2. Derive the point, value and multiplier. Then explain what changes at budget 4. Modify the general half-space program only after calculating the answer."}</Prose>
+<Prose>{"A calibration offset (u,w) should stay as close as possible to the measured offset (1,3), but a safety rule requires 2u+w≤1. Minimize (u−1)²+(w−3)² under that rule. Derive the closest allowed offset, its cost and the rule's multiplier. Then explain what changes if the rule is loosened to 2u+w≤6. Modify the general half-space program only after calculating the answer."}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Project the target onto aᵀz=b with a=(1,2). The excess is aᵀt−b, and the normal correction is excess divided by ‖a‖²."}</Prose>
+<Prose>{"The normal is the coefficient vector of the rule. Compare the measured offset's rule value with the limit, then divide that excess by the squared length of the normal."}</Prose>
 
 </details>
 
@@ -671,21 +671,21 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <summary>Worked solution</summary>
 
-<Prose>{"Here aᵀt=4, so the excess is 2 and ‖a‖²=5. Subtract (2/5)(1,2) from (2,1): z*=(8/5,1/5). Its cost is 4/25+16/25=4/5. With g=x+2y−2, stationarity gives λ*=4/5: 2(z*−t)+(4/5)a=0. The constraint is tight and λ is positive, so all KKT conditions hold for this convex problem. Substitution into q(λ)=λ(aᵀt−b)−λ²‖a‖²/4 gives 4/5."}</Prose>
+<Prose>{"Here a=(2,1) and aᵀt=2+3=5, so the excess is 4 and ‖a‖²=5. Subtract (4/5)(2,1) from (1,3): the closest offset is (−3/5,11/5). Its cost is (4/5)²×5=16/5. With g=2u+w−1, stationarity 2(z−t)+λa=0 reads (−16/5,−8/5)+λ(2,1)=0, so λ*=8/5. The rule is tight and λ is positive, so all KKT conditions hold for this convex problem. Substitution into q(λ)=λ(aᵀt−b)−λ²‖a‖²/4 gives 32/5−16/5=16/5."}</Prose>
 
-<Prose>{"Acceptance checks: point shape (2,), x+2y=2, positive price, objective and global dual bound both .8. Changing the budget to 4 makes the target feasible on the boundary with zero multiplier."}</Prose>
+<Prose>{"Acceptance checks: point shape (2,), 2u+w=1, positive price, objective and global dual bound both 3.2. Loosening the limit to 6 makes the measured offset itself allowed with one unit of slack, so the cost and the multiplier are both 0."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"Repair an invalid certificate"}</H3>
 
-<Prose>{"A report says: “At budget 5, candidate (4,4) has cost 1 and λ=2 gives bound 2, so the error is at most −1.” Diagnose the claim and supply both a nonzero-gap and a zero-gap valid replacement."}</Prose>
+<Prose>{"A planning report minimizes squared distance to the target (5,2) under the budget x+y≤4. It says: “Candidate (2,3) costs 10, and the price λ=−1 gives q=−3.5, so the candidate is within 13.5 of optimal.” Diagnose every step of the claim, then supply a valid certificate with a positive gap and one with zero gap."}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Use f−q only after checking the constraint and the multiplier sign. A number called L is not necessarily q."}</Prose>
+<Prose>{"Check the candidate against the budget and the price against its sign rule before trusting any difference f−q. The target exceeds this budget by 3, so the dual function is q(λ)=3λ−λ²/2, and the priced minimizer is z(λ)=(5−λ/2,2−λ/2)."}</Prose>
 
 </details>
 
@@ -693,9 +693,9 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <summary>Worked solution</summary>
 
-<Prose>{"The point (4,4) violates x+y≤5; its objective 1 cannot be a primal upper bound. With λ=2 the true lower bound is q=2, so the formal difference −1 is not an error estimate. Moving to the feasible point (2,2) gives f=5 and gap 3. Moving instead to (2,3) gives gap 0. Merely replacing q by L((2,2),1)=4 would be wrong: 4 exceeds the actual optimum 2."}</Prose>
+<Prose>{"The candidate (2,3) sums to 5 and violates x+y≤4, so its cost 10 is not an upper bound on p*. The price −1 breaks the inequality-price sign rule, so −3.5 is not a guaranteed lower bound either; the number 13.5 certifies nothing. A valid positive-gap replacement is the feasible boundary point (4,0) with λ=3: f=1+4=5 and q=9−4.5=4.5, so the gap is .5. It splits into squared displacement from z(3)=(3.5,.5), which is .5²+.5²=.5, plus price times slack 3×0=0. The zero-gap certificate is (3.5,.5) with λ=3: f=1.5²+1.5²=4.5=q(3), so p*=4.5."}</Prose>
 
-<Prose>{"If λ is negative, fix the dual sign or justify a different legitimate constraint convention; do not relabel an accidentally small value as a standard inequality-dual certificate."}</Prose>
+<Prose>{"Evaluating L at a convenient point does not repair the claim either: only the global infimum q(λ) at a nonnegative price is a lower bound."}</Prose>
 
 </details></div>
 
@@ -721,13 +721,13 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"Activity, qualification and finite change"}</H3>
 
-<Prose>{"Compare min x² subject to x≥0 with min x subject to x²≤0. Both have the unique optimum x=0. Explain their different multiplier behavior, and calculate the first problem's cost after tightening to x≥.2."}</Prose>
+<Prose>{"Compare min (x−1)² subject to the upper limit x≤1 with min x subject to x⁴≤0. Both have a unique optimum. Explain their different multiplier behavior, and calculate the first problem's cost after tightening the limit to x≤.7."}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Separate the multiplier equation from the value function. For the degenerate example, compute ∂L/∂x at the only feasible point."}</Prose>
+<Prose>{"Write each constraint as g≤0 and solve the stationarity equation at the optimum. For the second problem, also minimize its Lagrangian over x for a fixed λ>0."}</Prose>
 
 </details>
 
@@ -735,19 +735,19 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <summary>Worked solution</summary>
 
-<Prose>{"For min x² with x≥0, x*=0 and λ*=0. The constraint is active; tightening to x≥.2 changes the optimum cost to .04. There is no contradiction with a zero derivative at the original threshold. For min x with x²≤0, the derivative 1+2λx equals 1 at the only feasible point x=0, so no finite multiplier solves stationarity. Nevertheless q=−1/(4λ) approaches p*=0. The second problem exhibits dual nonattainment, not a positive value gap. A supplied KKT pair in a convex problem would still be sufficient without a Slater test."}</Prose>
+<Prose>{"For min (x−1)² with g=x−1≤0, the optimum is x*=1 and stationarity 2(x−1)+λ=0 gives λ*=0. The constraint is active but unpriced; tightening to x≤.7 changes the optimum cost to .3²=.09. A zero derivative at the original threshold does not promise zero finite change. For min x with x⁴≤0, the only feasible point is x=0, so p*=0, but ∂L/∂x=1+4λx³ equals 1 there and no finite multiplier solves stationarity. For λ>0 the Lagrangian x+λx⁴ is minimized at x=−1/∛(4λ), giving q(λ)=−3/(4∛(4λ)), which rises toward 0 without reaching it. The second problem exhibits dual nonattainment, not a positive value gap. A supplied KKT pair in a convex problem would still be sufficient without a Slater test."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"Price a change without promising its outcome"}</H3>
 
-<Prose>{"At the original budget 5, give a supporting estimate and the exact reoptimized cost for changes +.5 and −.5. Repeat the price interpretation after multiplying the constraint expression by 10."}</Prose>
+<Prose>{"A blend must stay close to the recipe point (4,1) in squared distance, and a mixing rule requires x+2y≤3. Find the optimal cost and price. Then give the supporting estimate and the exact reoptimized cost when the limit changes by +.5 and by −.5. Finally, multiply the rule by 4 and restate the price and the same two changes."}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"At b=5 the original optimal price is 2. The supporting line is p(5)−2δ; the exact value uses the changed budget."}</Prose>
+<Prose>{"Use the general half-space formulas: the optimal cost is max(0,aᵀt−b)²/‖a‖², and the price is 2 max(0,aᵀt−b)/‖a‖². The supporting line is p(3)−λ*δ."}</Prose>
 
 </details>
 
@@ -755,19 +755,19 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <summary>Worked solution</summary>
 
-<Prose>{"For δ=.5 the lower estimate is 1; the exact new cost is (7−5.5)²/2=1.125. The linear predicted change is −1, while the actual change is −.875. For δ=−.5 the lower estimate is 3 and the exact cost is 3.125. With the scaled constraint 10(x+y−5)≤u, the original multiplier is .2. The same original relaxation .5 corresponds to u=5, so the supporting change remains −.2×5=−1. Comparing prices 2 and .2 without the expression's units would be misleading."}</Prose>
+<Prose>{"Here aᵀt=6, the excess is 3 and ‖a‖²=5, so p(3)=9/5=1.8 and λ*=6/5=1.2. For δ=+.5 the supporting estimate is 1.8−.6=1.2, while the exact cost is 2.5²/5=1.25. For δ=−.5 the estimate is 2.4 and the exact cost is 3.5²/5=2.45. The remainder δ²/‖a‖²=.05 is the same in both directions. With the scaled rule 4(x+2y−3)≤u, the multiplier becomes 1.2/4=.3, and the same change ±.5 becomes u=±2, so the supporting change is still ∓.3×2=∓.6. Comparing prices 1.2 and .3 without the rule's units would be misleading."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"Audit one distributed price step"}</H3>
 
-<Prose>{"For the weighted two-task problem at b=5 and current price 2, compute the local allocation, violation, q, priority repair, upper bound and next price at α=1. Then explain the α=3 cycle from zero without relying on the animation."}</Prose>
+<Prose>{"Two delivery zones share a fleet of 4 vans. Zone 1 pays (v₁−2)² and zone 2 pays 3(v₂−5)² for missing their preferred fleet sizes, with v₁,v₂≥0 and v₁+v₂≤4. At the current price 3, compute each zone's local request, the excess, q(3), a priority repair that serves zone 1 first, the resulting upper bound and the next price at step size 1. Then find the optimal price and state this model's sufficient constant-step range."}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"At price 2 the local allocations are 3−2/2 and 4−2/4. Evaluate the full objective before adding λ times the violation."}</Prose>
+<Prose>{"Each zone minimizes its own priced penalty over vᵢ≥0: zone 1 requests max(0,2−λ/2) and zone 2 requests max(0,5−λ/6). Evaluate the full objective before adding λ times the excess."}</Prose>
 
 </details>
 
@@ -775,19 +775,19 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <summary>Worked solution</summary>
 
-<Prose>{"The local choices are (2,3.5), demand 5.5 and violation .5. Their objective is 1+2(.5)²=1.5, which is not a primal upper bound because they are infeasible. The dual bound is 1.5+2(.5)=2.5. Priority repair gives (2,3), cost 1+2=3; the valid gap is .5. At rate 1 the next price is 2.5. The true optimum 8/3 lies between 2.5 and 3. At rate 3 from price 0, demand 7 raises the price to 6; demand then becomes 2.5, dropping the projected price back to 0. Valid dual bounds do not force progress under this oversized step."}</Prose>
+<Prose>{"At price 3 the requests are (.5,4.5), total 5 and excess 1. Their objective is 1.5²+3(.5)²=3, which is not an upper bound because the requests are infeasible. The dual bound is q(3)=3+3×1=6. Priority repair keeps .5 for zone 1 and trims zone 2 to 3.5, costing 2.25+3(1.5)²=9, so the valid gap is 3. At step size 1 the next price is 3+1=4. The optimum shuts zone 1 off: at price 6 the requests are (0,4), exactly the fleet, with cost 4+3=7=q(6). The derivative q′ has slopes −2/3 for λ<4, −1/6 for 4<λ<30 and 0 beyond, so its Lipschitz constant is 2/3 and constant steps 0<α<3 are sufficient for this model."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"Move the budget and rebuild the residual picture"}</H3>
 
-<Prose>{"Change the original equal-weight problem's budget to 6. Define u=x+y−6 and v=(x−3)²+(y−4)². Derive the least cost at an exact residual u, the least cost at an allowance u, and a price that certifies the optimum at allowance 0. Explain why the two costs differ at u=2. Modify the exact geometry program only after deriving the changes."}</Prose>
+<Prose>{"A survey drone must stop near the waypoint (5,4), but a fuel rule requires x+y≤8, and a northward miss costs three times as much: v=(x−5)²+3(y−4)². Define u=x+y−8. Derive the least cost at an exact residual u, the least cost at an allowance u, and a price that certifies the optimum at allowance 0. Explain why the two costs differ at u=2. Modify the exact geometry program only after deriving the changes."}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"The sum of coordinate errors is now u−1. Separate its squared sum from its squared contrast. The zero-cost target becomes allowed at residual allowance 1."}</Prose>
+<Prose>{"With e₁=x−5 and e₂=y−4, the residual fixes e₁+e₂. Split the errors into the cheapest division of that sum plus a contrast that adds cost; with weights 1 and 3 the cheapest division is not equal errors. The zero-cost waypoint needs residual 1."}</Prose>
 
 </details>
 
@@ -795,13 +795,13 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <summary>Worked solution</summary>
 
-<Prose>{"Write e₁=x−3, e₂=y−4. Then e₁+e₂=x+y−7=u−1 and"}</Prose>
+<Prose>{"Write e₁=x−5, e₂=y−4. Then e₁+e₂=x+y−9=u−1. Writing s=u−1, the split e₁=3s/4+d, e₂=s/4−d gives"}</Prose>
 
-<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"v=\\frac{(u-1)^2}{2}+\\frac{(e_1-e_2)^2}{2}."}</MathBlock></div>
+<div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally when needed" tabIndex={0}><MathBlock>{"v=e_1^2+3e_2^2=\\frac{3(u-1)^2}{4}+4d^2,\\qquad d=\\frac{e_1-3e_2}{4}."}</MathBlock></div>
 
-<Prose>{"The exact-residual frontier is (u−1)²/2, with equal errors attaining it. With only the inequality residual≤u, the target is available as soon as u≥1; hence the relaxed value is max(0,1−u)²/2. The dual is q(λ)=λ−λ²/2. Its maximum occurs at λ=1, with lower bound 1/2 and global Lagrangian minimizer (2.5,3.5). This point sums to 6 and costs 1/2, so the certificate closes. At u=2, the exact-residual frontier is 1/2 while the relaxed optimum is 0: the latter can use the target with residual 1 instead of being forced to residual 2."}</Prose>
+<Prose>{"The exact-residual frontier is 3(u−1)²/4, attained when e₁=3e₂: the cheaper coordinate absorbs three times the miss. With only the inequality residual≤u, the waypoint is available as soon as u≥1, so the relaxed value is 3max(0,1−u)²/4. The priced minimizer has e₁=−λ/2 and e₂=−λ/6, so q(λ)=λ−λ²/3. Its maximum is at λ=3/2, with lower bound 3/4 and global Lagrangian minimizer (17/4,15/4). This point sums to 8 and costs 9/16+3/16=3/4, so the certificate closes. At u=2 the exact-residual frontier is 3/4 while the relaxed optimum is 0: the latter can use the waypoint with residual 1 instead of being forced to residual 2."}</Prose>
 
-<Prose>{"Acceptance checks: the decision point is feasible at the new budget, price is nonnegative, both values are exactly 1/2, and the contact pair in residual coordinates is (0,1/2). In the program change the residual offset from 5 to 6, the dual coefficient from 2λ to λ, and the frontier/allowance target residual from 2 to 1. Updating only a plot label would leave a different mathematical model underneath."}</Prose>
+<Prose>{"Acceptance checks: the decision point is feasible, the price is nonnegative, both values are exactly 3/4, and the contact pair in residual coordinates is (0,3/4). In the program change the target to (5,4), weight the second squared error by 3, change the residual offset from 5 to 8, and replace the frontier, allowance value and dual formulas with the weighted ones above. Updating only a plot label would leave a different mathematical model underneath."}</Prose>
 
 </details></div>
 
@@ -835,20 +835,20 @@ export default function DualityReadingLesson(){return <div className="lesson-pil
 
 <section className="lesson-ending lesson-ending--references" data-lesson-ending="references" data-lesson-resource-list=""><H2>{"Sources"}</H2>
 
-<ul><li>{""}<a href={"https://www.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"}>{"Boyd and Vandenberghe, "}<em>{"Convex Optimization"}</em>{", chapter 5"}</a>{". Sections 5.1–5.6 develop dual functions, geometric supporting bounds, optimality conditions and sensitivity. Compare the attainable residual/cost set with the perturbation epigraph when revisiting section 5 here; they answer different questions. The reading used these selected chapter sections, not the complete book."}</li><li>{""}<a href={"https://ocw.mit.edu/courses/6-253-convex-analysis-and-optimization-spring-2012/pages/lecture-notes/"}>{"Bertsekas, MIT 6.253 lecture notes"}</a>{". Lecture 10 and the selected duality/qualification and initial sensitivity portions of lectures 11–12 offer a complementary route through minimax, domain geometry and supporting slopes. The relative-interior and conic extensions go beyond the simple whole-space assumptions used in the core argument here."}</li><li>{""}<a href={"https://docs.scipy.org/doc/scipy/reference/optimize.linprog-highs.html"}>{"SciPy "}<code>{"linprog"}</code>{", HiGHS method"}</a>{". Check argument shapes, status and RHS marginal conventions when adapting the ordinary LP route. The complete example explicitly sets bounds and maps returned marginals back to the original demand inequalities."}</li></ul>
+<ul><li>{""}<a href={"https://www.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"}>{"Boyd and Vandenberghe, "}<em>{"Convex Optimization"}</em>{", chapter 5"}</a>{". Sections 5.1–5.6 develop dual functions, geometric supporting bounds, optimality conditions and sensitivity. Compare the attainable residual/cost set with the perturbation epigraph when revisiting section 5 here; they answer different questions. Read sections 5.1–5.3 first; return to 5.5–5.6 after sections 4–6 here."}</li><li>{""}<a href={"https://ocw.mit.edu/courses/6-253-convex-analysis-and-optimization-spring-2012/pages/lecture-notes/"}>{"Bertsekas, MIT 6.253 lecture notes"}</a>{". Lecture 10 and the selected duality/qualification and initial sensitivity portions of lectures 11–12 offer a complementary route through minimax, domain geometry and supporting slopes. The relative-interior and conic extensions go beyond the simple whole-space assumptions used in the core argument here."}</li><li>{""}<a href={"https://docs.scipy.org/doc/scipy/reference/optimize.linprog-highs.html"}>{"SciPy "}<code>{"linprog"}</code>{", HiGHS method"}</a>{". Check argument shapes, status and RHS marginal conventions when adapting the ordinary LP route. The complete example explicitly sets bounds and maps returned marginals back to the original demand inequalities."}</li></ul>
 
-<ul><li>{""}<a href={"https://web.stanford.edu/~boyd/cvxbook/bv_cvxslides.pdf"}>{"Boyd, Vandenberghe and Nobel — Convex Optimization slides, duality chapter"}</a>{". Primary reference for dual domains, weak/strong duality, KKT sufficiency and necessity, Slater refinements and supporting sensitivity estimates. The targeted duality and sensitivity slides were reviewed, not the complete deck."}</li></ul>
+<ul><li>{""}<a href={"https://web.stanford.edu/~boyd/cvxbook/bv_cvxslides.pdf"}>{"Boyd, Vandenberghe and Nobel — Convex Optimization slides, duality chapter"}</a>{". Primary reference for dual domains, weak/strong duality, KKT sufficiency and necessity, Slater refinements and supporting sensitivity estimates. Use the duality chapter's slides as a compact review after sections 2–6."}</li></ul>
 
 <ul><li>{""}<a href={"https://www.cvxpy.org/tutorial/advanced/index.html#dual-variables"}>{"CVXPY — Dual variables"}</a>{". Direct documentation for explicit constraint objects and their returned "}<code>{"dual_value"}</code>{". The lesson's numerical residual and reconstruction checks are additional problem-specific work."}</li></ul>
 
-<ul><li>{""}<a href={"https://scikit-learn.org/stable/modules/svm.html#mathematical-formulation"}>{"scikit-learn — SVM mathematical formulation"}</a>{". The current soft-margin formulation helps compare the derived hard-margin dual with the added upper bounds C and kernel Gram matrix. Its API was not executed here; the example solves the stated primal and dual directly in CVXPY."}</li></ul></section>
+<ul><li>{""}<a href={"https://scikit-learn.org/stable/modules/svm.html#mathematical-formulation"}>{"scikit-learn — SVM mathematical formulation"}</a>{". The current soft-margin formulation helps compare the derived hard-margin dual with the added upper bounds C and kernel Gram matrix. This lesson's example solves the stated primal and dual directly in CVXPY instead of calling scikit-learn."}</li></ul></section>
 
 <section className="lesson-ending lesson-ending--further-learning" data-lesson-ending="further-learning" data-lesson-resource-list=""><H2>{"Another way to learn it"}</H2>
 
 <Prose>{"Choose an explanation that addresses the step you found hardest."}</Prose>
 
-<ul><li>{""}<a href={"https://see.stanford.edu/Course/EE364A/82"}>{"Stephen Boyd, Stanford EE364A Lecture 8 — Lagrangian duality (official video)"}</a>{". Revisit the bound mechanism and why inequality prices have a sign. The official bookmarks place Lagrangians at 01:57 and weak/strong duality at 47:02. Selected companion transcript passages were reviewed; this is not a claim of watching the full recording."}</li></ul>
+<ul><li>{""}<a href={"https://see.stanford.edu/Course/EE364A/82"}>{"Stephen Boyd, Stanford EE364A Lecture 8 — Lagrangian duality (official video)"}</a>{". Revisit the bound mechanism and why inequality prices have a sign. The official bookmarks place Lagrangians at 01:57 and weak/strong duality at 47:02; watch those two stretches after sections 2–3."}</li></ul>
 
-<ul><li>{""}<a href={"https://see.stanford.edu/Course/EE364A/83"}>{"Stanford EE364A Lecture 9 — KKT and sensitivity (official video)"}</a>{". Useful after sections 4–6: KKT starts around 04:28 and sensitivity around 23:55. The course provides a "}<a href={"https://see.stanford.edu/materials/lsocoee364a/transcripts/ConvexOptimizationI-Lecture09.html"}>{"readable transcript alternative"}</a>{"; selected KKT and sensitivity passages, plus the official chapter list, were inspected. Keep this page's explicit differentiability and finite-change distinctions alongside the lecture's intuition."}</li></ul>
+<ul><li>{""}<a href={"https://see.stanford.edu/Course/EE364A/83"}>{"Stanford EE364A Lecture 9 — KKT and sensitivity (official video)"}</a>{". Useful after sections 4–6: KKT starts around 04:28 and sensitivity around 23:55. The course provides a "}<a href={"https://see.stanford.edu/materials/lsocoee364a/transcripts/ConvexOptimizationI-Lecture09.html"}>{"readable transcript alternative"}</a>{". Keep this page's explicit differentiability and finite-change distinctions alongside the lecture's intuition."}</li></ul>
 
-<ul><li>{""}<a href={"https://web.stanford.edu/class/ee364b/lectures/decomposition_notes.pdf"}>{"Boyd and collaborators — Notes on decomposition methods"}</a>{". A more advanced written route from the two-task price mechanism to shared constraints and network flow. Section 3.2 and the network-flow discussion were read; communication, convergence and recovery details extend beyond the small deterministic lab."}</li></ul></section></div>;}
+<ul><li>{""}<a href={"https://web.stanford.edu/class/ee364b/lectures/decomposition_notes.pdf"}>{"Boyd and collaborators — Notes on decomposition methods"}</a>{". A more advanced written route from the two-task price mechanism to shared constraints and network flow. Start with section 3.2 and the network-flow discussion; communication, convergence and recovery details extend beyond the small deterministic lab."}</li></ul></section></div>;}

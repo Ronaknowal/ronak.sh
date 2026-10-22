@@ -1,37 +1,67 @@
-.rv-figure { margin: 2rem 0; min-width: 0; }
+.rv-figure { margin: 2rem 0; min-width: 0; container-type: inline-size; }
 .rv-figure figcaption { margin-top: .8rem; color: var(--learn-muted, #b5b5b5); line-height: 1.65; }
-.rv-scene { display: block; width: 100%; height: auto; overflow: visible; }
-.rv-label { fill: #ddd; font: 15px system-ui, sans-serif; }
+/* Drawings are 340 user units wide. Capping their width keeps labels near prose size on desktop;
+   the cap is in rem, so enlarged text also enlarges the drawing. */
+.rv-scene { display: block; width: 100%; max-width: 25rem; height: auto; overflow: visible; margin-inline: auto; }
+/* Labels grow with the root text size (15 user units at 100%, 19 at 200%) so they stay legible with large text. */
+.rv-label { fill: #ddd; font: 15px system-ui, sans-serif; font-size: clamp(15px, calc(6px + .6rem), 19px); }
+.rv-sub { font-size: 75%; }
+.rv-halo { paint-order: stroke; stroke: #0a0a0a; stroke-width: 5px; stroke-linejoin: round; }
 .rv-gold { color: #f1ba60; }
 .rv-blue { color: #7dccde; }
 .rv-rose { color: #ef9ca5; }
+.rv-pale { color: #ded5bf; }
 .rv-label.rv-gold { fill: #f1ba60; }
 .rv-label.rv-blue { fill: #7dccde; }
 .rv-label.rv-rose { fill: #ef9ca5; }
+.rv-label.rv-pale { fill: #ded5bf; }
 .rv-axis, .rv-arrow, .rv-line { fill: none; stroke: currentColor; stroke-width: 1.8; }
 .rv-axis { color: #a5a5a5; }
+.rv-dashed line, .rv-line.rv-dashed, .rv-area.rv-dashed { stroke-dasharray: 6 4; }
 .rv-grid { stroke: #454545; stroke-width: 1; }
 .rv-reference { stroke: #aaa; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+.rv-connector { stroke: #8a8a8a; stroke-width: 1.2; stroke-dasharray: 2 3; fill: none; }
+.rv-outline { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-dasharray: 7 4; }
+.rv-node { fill: #161616; stroke: currentColor; stroke-width: 2.2; }
+.rv-band { fill: currentColor; fill-opacity: .13; stroke: currentColor; stroke-opacity: .45; stroke-width: 1; }
 .rv-dot { fill: currentColor; stroke: currentColor; stroke-width: 1.7; }
 .rv-dot.open { fill: #181818; }
+.rv-dot.rv-selected-mean { fill: #050505; stroke: #fff; stroke-width: 2.5; }
 .rv-area { fill: currentColor; fill-opacity: .17; stroke: currentColor; stroke-width: 1.5; }
+.rv-area.rv-empty { fill-opacity: 0; stroke-dasharray: 4 3; }
 .rv-selected { stroke: #fff; stroke-width: 3; }
 .rv-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; align-items: start; }
 .rv-compare > div { min-width: 0; }
 .rv-values { display: flex; gap: .6rem 1.4rem; flex-wrap: wrap; margin-top: .65rem; line-height: 1.65; }
 .rv-values span { overflow-wrap: anywhere; }
+.rv-values .rv-current { color: #f1ba60; }
 .rv-controls { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1rem; align-items: end; }
 .rv-controls label { display: grid; gap: .35rem; min-width: min(100%, 11rem); flex: 1 1 11rem; }
 .rv-controls input, .rv-controls select { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: #222; accent-color: #e9b65f; }
 .rv-controls select { padding: .45rem; border: 1px solid #777; }
 .rv-controls button { color: inherit; background: transparent; padding: .5rem .9rem; border: 1px solid #777; font: inherit; }
-.rv-controls :focus-visible, .rv-scroll:focus-visible { outline: 2px solid #f1ba60; outline-offset: 4px; }
-.rv-scroll { max-width: 100%; overflow: auto; scrollbar-gutter: stable; margin: .8rem 0; }
-.rv-scroll table { border-collapse: collapse; width: 100%; white-space: nowrap; }
-.rv-scroll th, .rv-scroll td { padding: .6rem .85rem; text-align: right; border-bottom: 1px solid #454545; font-variant-numeric: tabular-nums; }
-.rv-scroll th:first-child, .rv-scroll td:first-child { text-align: left; }
+.rv-controls :focus-visible, .rv-table:focus-visible { outline: 2px solid #f1ba60; outline-offset: 4px; }
+/* Exact-value tables. Wide containers show an ordinary table; narrow containers (including any width at
+   large text sizes) restack each row as label/value lines so nothing scrolls sideways. */
+.rv-table { max-width: 100%; margin: .8rem 0; overflow-x: auto; }
+.rv-table table { border-collapse: collapse; width: 100%; }
+.rv-table caption { text-align: left; color: var(--learn-muted, #b5b5b5); padding-bottom: .35rem; }
+.rv-table th, .rv-table td { padding: .5rem .7rem; text-align: right; border-bottom: 1px solid #454545; font-variant-numeric: tabular-nums; }
+.rv-table th:first-child, .rv-table td:first-child { text-align: left; }
+.rv-cell-label { display: none; }
+@container (max-width: 40em) {
+  .rv-table table, .rv-table tbody, .rv-table tr, .rv-table td { display: block; }
+  .rv-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .rv-table caption { display: block; }
+  .rv-table tr { border-top: 1px solid #454545; padding: .35rem 0; }
+  .rv-table tr:last-child { border-bottom: 1px solid #454545; }
+  .rv-table td, .rv-table td:first-child { display: flex; justify-content: space-between; align-items: baseline; gap: .4rem 1rem; flex-wrap: wrap; border: 0; padding: .12rem 0; text-align: right; }
+  .rv-cell-label { display: inline; color: var(--learn-muted, #b5b5b5); text-align: left; }
+  .rv-cell-value { margin-left: auto; overflow-wrap: anywhere; }
+}
 .rv-error { color: #ef9ca5; }
 @media (max-width: 850px) { .rv-compare { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; } }
+@container (max-width: 40em) { .rv-compare { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; } }
 @media (prefers-reduced-motion: reduce) { .rv-figure * { transition: none; } }
 
 .rv-equation-region { max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain; }

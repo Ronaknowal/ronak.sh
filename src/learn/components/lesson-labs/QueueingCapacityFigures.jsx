@@ -13,7 +13,7 @@ import {
   format,
   ink,
 } from './QueueingReadingPrimitives.jsx';
-import { ProbabilityBars, StateEdges } from './QueueingProbabilityFigures.jsx';
+import { BirthDeathChain, ProbabilityBars } from './QueueingProbabilityFigures.jsx';
 
 function Architecture({ kind, servers = 2, rate = 5 }) {
   const worker = (i, speed = rate) => <Worker label={`worker ${i + 1}`} job="S" rate={`${speed} jobs/s`} />;
@@ -154,7 +154,7 @@ function AdmissionBranches({ arrival, admitted, rejected }) {
   return (
     <Drawing
       description={`One offered flow splits into admitted ${admitted} and rejected ${rejected} jobs per second. Vertical ribbon widths use one common scale. Accepted flow continues to completion.`}
-      height={305}
+      height={275}
     >
       {({ width, scale }) => {
         const x0 = 12 * scale,
@@ -197,9 +197,6 @@ function AdmissionBranches({ arrival, admitted, rejected }) {
             <text x={end} y={rejectedY + 40 * scale} textAnchor="end">
               × rejected {format(rejected, 3)}
             </text>
-            <text x={x0} y={295 * scale}>
-              Flows in jobs/s; common width scale
-            </text>
           </>
         );
       }}
@@ -223,6 +220,7 @@ function AdmissionLab() {
         description={`Finite count law for K${capacity}; last state is full.`}
       />
       <AdmissionBranches arrival={arrival} admitted={state.admittedRate} rejected={rejected} />
+      <p>Flows are in jobs/s; ribbon widths share one scale.</p>
       <p>
         State {capacity} is full: probability {format(state.dropProbability, 6)}.
       </p>
@@ -269,7 +267,7 @@ function UniformizationMixture() {
     <>
       <Drawing
         height={295}
-        description="First three conditional rows for event counts zero, one and two. Each whole row has mass one, then receives its own Poisson weight. Further event-count rows continue through80."
+        description="First three conditional rows for event counts zero, one and two. Each whole row has mass one, then receives its own Poisson weight. Further event-count rows continue through 80."
       >
         {({ width, scale }) => {
           const left = 12 * scale,
@@ -367,30 +365,21 @@ export function QueueingCapacityFigure({ id }) {
         id={id}
         caption="For c=2, departure rate is min(n,2)μ. An arrival finding both workers busy waits, including at state 2 with no preexisting waiting job."
       >
-        {[0, 1, 2, 3, 4].map((n) => (
-          <div key={n} className="queue-state-row">
-            <strong>n={n}</strong>
-            {[0, 1].map((worker) => (
-              <Worker
-                key={worker}
-                label={`worker ${worker + 1}`}
-                job={worker < Math.min(n, 2) ? String(worker + 1) : undefined}
-              />
-            ))}
-            <div className="queue-waiting">
-              <strong>{Math.max(0, n - 2)} waiting</strong>
-              {Array.from({ length: Math.max(0, n - 2) }, (_, i) => (
-                <Token key={i} label={String(i + 3)} />
-              ))}
-            </div>
-            <span>departure: {n === 0 ? '0' : n === 1 ? 'μ' : '2μ'}</span>
-            {n >= 2 && <span>arrival must wait</span>}
-          </div>
-        ))}
-        <StateEdges states={5} servers={2} />
+        <BirthDeathChain
+          labels={['0', '1', '2', '3', '4']}
+          servers={2}
+          busy={[0, 1, 2, 2, 2]}
+          description="M/M/2 birth–death chain for states 0 to 4 and onward. Upper arrows carry λ to the right. Lower dashed arrows carry μ from 1 to 0 and 2μ from every higher state. Two squares under each state show busy workers: none at 0, one at 1, both from 2 onward."
+        />
         <p>
-          Relative weights: 1 → a → a²/2 → (a²/2)ρ → …<br />
-          Ratios: a, a/2, then ρ=a/2. Prefix n&lt;2; infinite waiting event n≥2.
+          Squares under each state are the two workers, filled when busy: min(n,2) of them. Lower
+          dashed arrows carry the total completion rate min(n,2)μ, so μ leaves state 1 and 2μ
+          leaves every state from 2 on. Jobs waiting: max(0,n−2), that is 0, 0, 0, 1, 2 for n=0 to 4.
+        </p>
+        <p>
+          With a=λ/μ and ρ=a/2, balancing each cut gives relative weights w₀, w₁, w₂, w₃ = 1, a,
+          a²/2, (a²/2)ρ, …: successive ratios a, a/2, then ρ from state 2 on. The finite prefix is
+          n&lt;2; the infinite waiting event is n≥2.
         </p>
       </Figure>
     );
@@ -438,7 +427,16 @@ export function QueueingCapacityFigure({ id }) {
         id={id}
         caption="Rows are departure states, columns destination states. All original balances must still hold after replacing one redundant equation by normalization."
       >
-        <StateEdges states={3} arrival="2" service="3" />
+        <BirthDeathChain
+          labels={['0', '1', '2']}
+          busy={[0, 1, 1]}
+          trailing={false}
+          arrival={() => 'λ=2'}
+          service={() => 'μ=3'}
+          rejectAt={2}
+          rejectLabel="rejected"
+          description="M/M/1/2 chain with states 0, 1 and 2 only. Upper arrows carry rate 2 to the right, lower dashed arrows rate 3 to the left. At the full state 2 a dotted rose loop marks an offered arrival that is rejected and leaves the state unchanged."
+        />
         <div
           className="queue-matrix"
           role="img"
@@ -486,7 +484,7 @@ export function QueueingCapacityFigure({ id }) {
     return (
       <Figure
         id={id}
-        caption="Recorded λ=12, μ=10, K=3. Both distributions share the full probability scale; a one-second law is not a stationarity certificate."
+        caption="λ=12, μ=10, K=3. Both distributions share the full probability scale; a one-second law is not a stationarity certificate."
       >
         <div className="queue-state-row">
           <span className="queue-token">0</span>
@@ -504,7 +502,7 @@ export function QueueingCapacityFigure({ id }) {
           ]}
         />
         <Table
-          caption="Retained printed values"
+          caption="Probabilities printed by queue_stationary_tools.py"
           headers={['State', 'probability at t=1 s', 'stationary probability']}
           rows={transient.map((p, i) => [i, p.toFixed(9), invariant[i].toFixed(9)])}
         />

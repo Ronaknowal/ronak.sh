@@ -10,7 +10,6 @@ import {
   mt,
   mc,
 } from './MeasureReadingPrimitives.jsx';
-import { PatientTimeline } from './MeasureConditionalDrawings.jsx';
 import { reweightState, conditionalMeanState } from '../../data/measure-theory-models.js';
 
 export function TransferPicture({ state, controls = null, showRatio = true }) {
@@ -150,8 +149,9 @@ function IndicatorMatrix({ sampling = 'fair', partition = 'pairs' }) {
       columns={['Face i', 'Row multiplier √pᵢ', 'Nonzero membership entry', 'Resulting A entry']}
       rows={s.rows.map(r => {
         const j = s.cells.findIndex(c => c.faces.includes(r.face)) + 1;
-        return [r.face, r.weight === 0 ? '0' : root, `B${r.face},${j}=1`,
-          r.weight === 0 ? `A${r.face},${j}=0×1=0` : `A${r.face},${j}=${root}×1=${root}`];
+        const B = <>B<sub>{r.face},{j}</sub></>, A = <>A<sub>{r.face},{j}</sub></>;
+        return [r.face, r.weight === 0 ? '0' : root, <>{B}=1</>,
+          r.weight === 0 ? <>{A}=0×1=0</> : <>{A}={root}×1={root}</>];
       })} />
     <p>↓ Weighted matrix A. Each nonzero entry is {root} ≈ {mt(Math.sqrt(s.rows[0].weight))};
       every other entry is 0. The column names and face numbers match B.
@@ -170,9 +170,6 @@ export default function TransferDrawing({ id }) {
   switch (id) {
     case 'MT57':
       picture = <TransferPicture state={reweightState()} showRatio={false} />;
-      break;
-    case 'MT58':
-      picture = <TransferPicture state={reweightState()} />;
       break;
     case 'MT60':
       picture = (
@@ -222,21 +219,35 @@ export default function TransferDrawing({ id }) {
     case 'MT61':
       picture = (
         <>
+          <p>
+            Both panels share the horizontal axis: the source probability ε of the costly event,
+            from .01 to .5. Their vertical scales differ, so each curve stays readable.
+          </p>
           <MPlot
-            label="Exact expectation stays fixed while the weighted second moment grows"
+            label="Weighted expectation of the indicator stays at one half for every epsilon"
             xDomain={[0.01, 0.5]}
-            yDomain={[0, 25]}
-            xLabel="Source rare-event probability ε"
-            yLabel="Contribution"
+            yDomain={[0, 1]}
+            height={240}
+            xLabel="source probability ε"
+            yLabel="weighted expectation, 0 to 1"
             series={[
               {
-                name: 'Exact target expectation 1/2',
+                name: 'Weighted expectation 1/2',
                 colour: mc[0],
                 points: [
                   [0.01, 0.5],
                   [0.5, 0.5],
                 ],
               },
+            ]}
+          />
+          <MPlot
+            label="Weighted second moment grows like one over four epsilon"
+            xDomain={[0.01, 0.5]}
+            yDomain={[0, 25]}
+            xLabel="source probability ε"
+            yLabel="weighted second moment, 0 to 25"
+            series={[
               {
                 name: 'Weighted second moment 1/(4ε)',
                 colour: mc[2],
@@ -258,15 +269,11 @@ export default function TransferDrawing({ id }) {
             ]}
           />
           <p>
-            The graph begins at ε=.01 and does not clip a claimed finite value at ε=0. At zero the
-            target event is unsupported; with positive tiny ε, the identity remains valid but the
-            second moment can be large.
+            Notice that the amber expectation is flat at 1/2 while the pink second moment climbs to
+            25 at ε=.01. At ε=0 the target event has no source support, so neither quantity exists.
           </p>
         </>
       );
-      break;
-    case 'MT62':
-      picture = <PatientTimeline risk />;
       break;
     case 'MT63':
       picture = (
@@ -274,9 +281,10 @@ export default function TransferDrawing({ id }) {
           <IndicatorMatrix />
           <IndicatorMatrix sampling="missing-six" partition="full" />
           <p>
-            The exact event identity leaves a null coefficient free. NumPy's chosen 0 may be
-            replaced by 7 without changing source-weighted risk; that does not repair target
-            support.
+            Notice the dashed sixth row in the second A: a face with probability 0 contributes
+            nothing to the weighted objective, so the event identity leaves its coefficient free and
+            NumPy's 0 is its minimum-norm choice. No choice of that coefficient creates source mass
+            for a target that needs face 6.
           </p>
         </>
       );

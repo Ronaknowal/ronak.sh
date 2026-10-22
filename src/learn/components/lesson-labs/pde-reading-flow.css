@@ -50,3 +50,14 @@
 .pde-equation-region:focus-visible { outline: 2px solid #e8b34b; outline-offset: 3px; }
 .pde-equation-inner { width: max-content; min-width: 100%; }
 .pde-reading-bar > span { min-width: 0; overflow-wrap: normal; word-break: normal; }
+
+/* Long sample tables stay one click away instead of lengthening the reading flow. */
+.pde-reading-values-disclosure > summary { cursor: pointer; color: #edc678; line-height: 1.6; padding: .35rem 0; }
+.pde-reading-values-disclosure > summary:focus-visible { outline: 2px solid #e8b34b; outline-offset: 3px; }
+.pde-reading-values-disclosure[open] > summary { margin-bottom: .6rem; }
+
+/* Value scale for the space–time product map: same amber and opacity range as its cells. */
+.pde-reading-gradient-key { display: flex; align-items: center; gap: .7rem; margin: .4rem 0; line-height: 1.5; }
+.pde-reading-gradient-key > i { display: block; flex: 0 1 12rem; height: .85rem; border: 1px solid #5d626b; background: linear-gradient(to right, rgba(232,179,75,.04), rgba(232,179,75,.84)); }
+
+.pde-reading-gradient-key span { white-space: nowrap; }

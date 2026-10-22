@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { apply2, covarianceGeometry, eliminationPresets, eliminationTrace, qrGeometry, svdGeometry } from '../../data/matrix-decomposition-models.js';
-import { DecompositionMatrix, DecompositionPlane, QrGeometryDrawing, SingularValueBars, SvdStagesDrawing, valueText, vectorText } from './MatrixDecompositionFigures.jsx';
+import { DecompositionMatrix, DecompositionPlane, EquationLinesDrawing, QrGeometryDrawing, SingularValueBars, SvdStagesDrawing, equationText, valueText, vectorText } from './MatrixDecompositionFigures.jsx';
 import './matrix-decomposition-labs.css';
 export { DecompositionMatrix, TriangularDependencyFigure } from './MatrixDecompositionFigures.jsx';
 
@@ -15,20 +15,20 @@ export function EliminationLab() {
   const trace = eliminationTrace(presetName, targetOffset);
   const state = trace.steps[Math.min(stepIndex, trace.steps.length - 1)];
   const conclusion = trace.steps.at(-1);
+  const rows = state.augmented;
   function reset() { setPresetName('coupled'); setTargetOffset(0); setStepIndex(0); }
   function changePreset(event) { setPresetName(event.target.value); setStepIndex(0); }
   return <section className="decomposition-lab" aria-label="Pivoted elimination investigation">
-    <div className="decomposition-two"><DecompositionMatrix label="Original [A | b]" values={trace.matrix.map((row,i)=>[...row,trace.target[i]])} augmented /><DecompositionMatrix label={`Current equations · step${stepIndex+1}`} values={state.augmented} augmented /></div>
-    <div className="decomposition-two"><DecompositionMatrix label="P: same row order for A and b" values={state.permutation} /><DecompositionMatrix label="L: stored multipliers" values={state.lower} /></div>
-    <p className="decomposition-readout" aria-live="polite">{trace.solution ? `Original-system solution x=${vectorText(trace.solution)}; A x=${vectorText(apply2(trace.matrix,trace.solution))}.` : conclusion.message}</p>
-    <p>{state.message}</p>
+    <div className="decomposition-two"><div><EquationLinesDrawing rows={rows} solution={trace.solution} /><p>Pale solid: current row 1, {equationText(rows[0])}. Dashed cyan: current row 2, {equationText(rows[1])}.{rows.some(r => r[0] === 0 && r[1] === 0) ? ' A row 0 = c has no line: it holds everywhere when c = 0 and nowhere otherwise.' : ''}</p></div>
+      <div><DecompositionMatrix label={`Current equations · operation ${stepIndex + 1} of ${trace.steps.length}`} values={state.augmented} augmented /><DecompositionMatrix label="P: same row order for A and b" values={state.permutation} /><DecompositionMatrix label="L: stored multipliers" values={state.lower} /></div></div>
+    <p className="decomposition-readout" aria-live="polite">Original b = {vectorText(trace.target)}. {trace.solution ? `Solution x = ${vectorText(trace.solution)}; A x = ${vectorText(apply2(trace.matrix,trace.solution))}.` : conclusion.message}</p>
+    {(trace.solution || state.message !== conclusion.message) && <p>{state.message}</p>}
     <div className="decomposition-controls">
       <label>System<select aria-label="Elimination system" value={presetName} onChange={changePreset}>{Object.entries(eliminationPresets).map(([name,preset])=><option key={name} value={name}>{preset.title}</option>)}</select></label>
       <Slider label="Second target offset" value={targetOffset} min={-2} max={2} step={.25} setValue={value=>{setTargetOffset(value);setStepIndex(0);}} />
-      <Slider label="Elimination operation" value={stepIndex} min={0} max={trace.steps.length-1} step={1} display={`${stepIndex+1} / ${trace.steps.length}`} setValue={setStepIndex} />
       <button onClick={()=>setStepIndex(i=>Math.max(0,i-1))} disabled={stepIndex===0}>Previous operation</button><button onClick={()=>setStepIndex(i=>Math.min(trace.steps.length-1,i+1))} disabled={stepIndex===trace.steps.length-1}>Next operation</button><button onClick={reset}>Reset elimination</button>
     </div>
-    <p className="decomposition-note">The full solution/status is visible immediately; the operation control traces how it is obtained. A target change keeps the same coefficient matrix and pivots. After elimination the displayed left side is U, its target is y, and PA=LU. These bounded presets do not model roundoff.</p>
+    <p className="decomposition-note">The solution or status is visible immediately; the operation buttons trace how it is obtained, and every operation keeps the lines' meeting point. A target change keeps the same coefficient matrix and pivots. After elimination the displayed left side is U, its target is y, and PA=LU. These bounded presets do not model roundoff.</p>
   </section>;
 }
 
@@ -37,10 +37,10 @@ export function QrProjectionLab() {
   const model=qrGeometry([columnX,columnY]);
   return <section className="decomposition-lab" aria-label="QR column projection investigation">
     <QrGeometryDrawing model={model} live />
-    <div className="decomposition-two">{model.orthogonal ? <DecompositionMatrix label="Q: perpendicular unit columns" values={model.orthogonal} /> : <p className="decomposition-readout">Q's second unit column is undefined: a zero remainder supplies no new direction.</p>}<DecompositionMatrix label="R: coordinates of the original columns" values={model.triangular} /></div>
+    <div className="decomposition-two">{model.orthogonal ? <DecompositionMatrix label="Q: perpendicular unit columns" values={model.orthogonal} columns={['q₁', 'q₂']} /> : <p className="decomposition-readout">Q's second unit column is undefined: a zero remainder supplies no new direction.</p>}<DecompositionMatrix label="R: coordinates of the original columns" values={model.triangular} rows={['along q₁', 'along q₂']} columns={['a₁', 'a₂']} mark={(i, j) => j === 1} /></div>
     <p className="decomposition-readout" aria-live="polite">q₁·a₂={valueText(model.overlap)}; {model.dependent ? 'dependent columns; full-rank triangular solve is unavailable.' : `q₂=${vectorText(model.secondUnit)}; q₁·q₂≈0.`}</p>
     <div className="decomposition-controls"><Slider label="Second column first coordinate" value={columnX} min={-2} max={2} step={.1} setValue={setColumnX} /><Slider label="Second column second coordinate" value={columnY} min={-2} max={2} step={.1} setValue={setColumnY} /><button onClick={()=>{setColumnX(1);setColumnY(0);}}>Reset columns</button></div>
-    <p className="decomposition-note">The first column remains (1,1). Equal or zero second coordinates show dependence on fixed scales; values are rounded only for display. A remainder below 10⁻¹² is treated as zero in this bounded geometry.</p>
+    <p className="decomposition-note">The first column stays a₁ = (1,1). Equal or zero second coordinates make the columns dependent. Axes stay fixed at [−2.2, 2.2]; values are rounded only for display. A remainder below 10⁻¹² is treated as zero in this bounded geometry.</p>
   </section>;
 }
 

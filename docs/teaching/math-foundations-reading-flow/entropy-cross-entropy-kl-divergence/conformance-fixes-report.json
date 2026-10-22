@@ -1,0 +1,412 @@
+{
+  "url": "http://127.0.0.1:5886/learn/topic/entropy-cross-entropy-kl-divergence",
+  "measuredAt": "2026-10-19T21:35:46.466Z",
+  "views": {
+    "zoom": {
+      "missing": [],
+      "audit": [],
+      "text": [
+        "raw markup: … C ◆ D P=(½,½,0,0); support S={A,B} AB A 0.5 B 0.5…",
+        "raw markup: … D P=(½,½,0,0); support S={A,B} AB A 0.5 B 0.5 C 0…",
+        "raw markup: …sity. The same finite event S={−1,0,1} Law Probabi…",
+        "raw markup: …he same finite event S={−1,0,1} Law Probability of…",
+        "raw markup: …rked solution and reasoning S={first, second} and …",
+        "raw markup: …and reasoning S={first, second} and Q(S)=¾, so the…",
+        "raw markup: … set. The same finite event S={−1,0,1} Three proba…",
+        "raw markup: …he same finite event S={−1,0,1} Three probabilitie…"
+      ],
+      "layout": {
+        "viewport": 768,
+        "document": 768,
+        "svgs": 57,
+        "scrollHints": 23,
+        "column": 411
+      },
+      "figures": 49,
+      "shots": [
+        "zoom-E01.png",
+        "zoom-E02.png",
+        "zoom-E03.png",
+        "zoom-E04.png",
+        "zoom-E05.png",
+        "zoom-E06.png",
+        "zoom-E07.png",
+        "zoom-E08.png",
+        "zoom-E09.png",
+        "zoom-E10.png",
+        "zoom-E11.png",
+        "zoom-E12.png",
+        "zoom-E13.png",
+        "zoom-E14.png",
+        "zoom-E15.png",
+        "zoom-E16.png",
+        "zoom-E17.png",
+        "zoom-E18.png",
+        "zoom-E19.png",
+        "zoom-E20.png",
+        "zoom-E21.png",
+        "zoom-E22.png",
+        "zoom-E23.png",
+        "zoom-E24.png",
+        "zoom-E25.png",
+        "zoom-E26.png",
+        "zoom-E27.png",
+        "zoom-E28.png",
+        "zoom-E49.png",
+        "zoom-E29.png",
+        "zoom-E30.png",
+        "zoom-E48.png",
+        "zoom-E31.png",
+        "zoom-E32.png",
+        "zoom-E33.png",
+        "zoom-E34.png",
+        "zoom-E47.png",
+        "zoom-E35.png",
+        "zoom-E36.png",
+        "zoom-E37.png",
+        "zoom-E38.png",
+        "zoom-E39.png",
+        "zoom-E40.png",
+        "zoom-E41.png",
+        "zoom-E42.png",
+        "zoom-E43.png",
+        "zoom-E44.png",
+        "zoom-E45.png",
+        "zoom-E46.png"
+      ]
+    },
+    "phone": {
+      "missing": [],
+      "audit": [],
+      "text": [
+        "raw markup: … C ◆ D P=(½,½,0,0); support S={A,B} AB A 0.5 B 0.5…",
+        "raw markup: … D P=(½,½,0,0); support S={A,B} AB A 0.5 B 0.5 C 0…",
+        "raw markup: …sity. The same finite event S={−1,0,1} Law Probabi…",
+        "raw markup: …he same finite event S={−1,0,1} Law Probability of…",
+        "raw markup: …rked solution and reasoning S={first, second} and …",
+        "raw markup: …and reasoning S={first, second} and Q(S)=¾, so the…",
+        "raw markup: … set. The same finite event S={−1,0,1} Three proba…",
+        "raw markup: …he same finite event S={−1,0,1} Three probabilitie…"
+      ],
+      "layout": {
+        "viewport": 390,
+        "document": 390,
+        "svgs": 57,
+        "scrollHints": 10,
+        "column": 350
+      },
+      "figures": 49,
+      "shots": [
+        "phone-E01.png",
+        "phone-E02.png",
+        "phone-E03.png",
+        "phone-E04.png",
+        "phone-E05.png",
+        "phone-E06.png",
+        "phone-E07.png",
+        "phone-E08.png",
+        "phone-E09.png",
+        "phone-E10.png",
+        "phone-E11.png",
+        "phone-E12.png",
+        "phone-E13.png",
+        "phone-E14.png",
+        "phone-E15.png",
+        "phone-E16.png",
+        "phone-E17.png",
+        "phone-E18.png",
+        "phone-E19.png",
+        "phone-E20.png",
+        "phone-E21.png",
+        "phone-E22.png",
+        "phone-E23.png",
+        "phone-E24.png",
+        "phone-E25.png",
+        "phone-E26.png",
+        "phone-E27.png",
+        "phone-E28.png",
+        "phone-E49.png",
+        "phone-E29.png",
+        "phone-E30.png",
+        "phone-E48.png",
+        "phone-E31.png",
+        "phone-E32.png",
+        "phone-E33.png",
+        "phone-E34.png",
+        "phone-E47.png",
+        "phone-E35.png",
+        "phone-E36.png",
+        "phone-E37.png",
+        "phone-E38.png",
+        "phone-E39.png",
+        "phone-E40.png",
+        "phone-E41.png",
+        "phone-E42.png",
+        "phone-E43.png",
+        "phone-E44.png",
+        "phone-E45.png",
+        "phone-E46.png"
+      ]
+    },
+    "desk": {
+      "missing": [],
+      "audit": [],
+      "text": [
+        "raw markup: … C ◆ D P=(½,½,0,0); support S={A,B} AB A 0.5 B 0.5…",
+        "raw markup: … D P=(½,½,0,0); support S={A,B} AB A 0.5 B 0.5 C 0…",
+        "raw markup: …sity. The same finite event S={−1,0,1} Law Probabi…",
+        "raw markup: …he same finite event S={−1,0,1} Law Probability of…",
+        "raw markup: …rked solution and reasoning S={first, second} and …",
+        "raw markup: …and reasoning S={first, second} and Q(S)=¾, so the…",
+        "raw markup: … set. The same finite event S={−1,0,1} Three proba…",
+        "raw markup: …he same finite event S={−1,0,1} Three probabilitie…"
+      ],
+      "layout": {
+        "viewport": 1280,
+        "document": 1280,
+        "svgs": 57,
+        "scrollHints": 0,
+        "column": 760
+      },
+      "figures": 49,
+      "shots": [
+        "desk-E01.png",
+        "desk-E02.png",
+        "desk-E03.png",
+        "desk-E04.png",
+        "desk-E05.png",
+        "desk-E06.png",
+        "desk-E07.png",
+        "desk-E08.png",
+        "desk-E09.png",
+        "desk-E10.png",
+        "desk-E11.png",
+        "desk-E12.png",
+        "desk-E13.png",
+        "desk-E14.png",
+        "desk-E15.png",
+        "desk-E16.png",
+        "desk-E17.png",
+        "desk-E18.png",
+        "desk-E19.png",
+        "desk-E20.png",
+        "desk-E21.png",
+        "desk-E22.png",
+        "desk-E23.png",
+        "desk-E24.png",
+        "desk-E25.png",
+        "desk-E26.png",
+        "desk-E27.png",
+        "desk-E28.png",
+        "desk-E49.png",
+        "desk-E29.png",
+        "desk-E30.png",
+        "desk-E48.png",
+        "desk-E31.png",
+        "desk-E32.png",
+        "desk-E33.png",
+        "desk-E34.png",
+        "desk-E47.png",
+        "desk-E35.png",
+        "desk-E36.png",
+        "desk-E37.png",
+        "desk-E38.png",
+        "desk-E39.png",
+        "desk-E40.png",
+        "desk-E41.png",
+        "desk-E42.png",
+        "desk-E43.png",
+        "desk-E44.png",
+        "desk-E45.png",
+        "desk-E46.png"
+      ]
+    }
+  },
+  "sweeps": {
+    "zoom:E06": {
+      "states": 6,
+      "problems": []
+    },
+    "zoom:E14": {
+      "states": 4,
+      "problems": []
+    },
+    "zoom:E15": {
+      "states": 12,
+      "problems": []
+    },
+    "zoom:E27": {
+      "states": 15,
+      "problems": []
+    },
+    "zoom:E30": {
+      "states": 8,
+      "problems": []
+    },
+    "zoom:E38": {
+      "states": 4,
+      "problems": []
+    },
+    "zoom:E39": {
+      "states": 8,
+      "problems": []
+    },
+    "zoom:E45": {
+      "states": 10,
+      "problems": []
+    },
+    "zoom:E43-E44 at m=1.999999": {
+      "problems": []
+    },
+    "zoom:E09": {
+      "states": 9,
+      "problems": []
+    },
+    "phone:E06": {
+      "states": 6,
+      "problems": []
+    },
+    "phone:E14": {
+      "states": 4,
+      "problems": []
+    },
+    "phone:E15": {
+      "states": 12,
+      "problems": []
+    },
+    "phone:E27": {
+      "states": 15,
+      "problems": []
+    },
+    "phone:E30": {
+      "states": 8,
+      "problems": []
+    },
+    "phone:E38": {
+      "states": 4,
+      "problems": []
+    },
+    "phone:E39": {
+      "states": 8,
+      "problems": []
+    },
+    "phone:E45": {
+      "states": 10,
+      "problems": []
+    },
+    "phone:E43-E44 at m=1.999999": {
+      "problems": []
+    },
+    "phone:E09": {
+      "states": 9,
+      "problems": []
+    },
+    "desk:E06": {
+      "states": 11,
+      "problems": []
+    },
+    "desk:E14": {
+      "states": 4,
+      "problems": []
+    },
+    "desk:E15": {
+      "states": 12,
+      "problems": []
+    },
+    "desk:E27": {
+      "states": 15,
+      "problems": []
+    },
+    "desk:E30": {
+      "states": 8,
+      "problems": []
+    },
+    "desk:E38": {
+      "states": 4,
+      "problems": []
+    },
+    "desk:E39": {
+      "states": 8,
+      "problems": []
+    },
+    "desk:E45": {
+      "states": 10,
+      "problems": []
+    },
+    "desk:E43-E44 at m=1.999999": {
+      "problems": []
+    },
+    "desk:E09": {
+      "states": 9,
+      "problems": []
+    }
+  },
+  "leaks": {
+    "1800": 0,
+    "2700": 0,
+    "1.405639": 0,
+    ".469361": 0,
+    ".219361": 0,
+    ".603759": 0,
+    ".969361": 0,
+    "(1/2,3/8,1/8)": 0,
+    "(1/4,1/4,1/2)": 0,
+    "weather station": 0,
+    ".236966": 0,
+    "(0.6,0.3,0.1)": 0,
+    ".938722": 0,
+    "(.25,.75,0)": 0,
+    "(.5,.25,.25)": 0,
+    "washer": 0,
+    ".871342": 0,
+    ".846439": 0,
+    ".904381": 0,
+    ".771733": 0,
+    "(.36,.24)": 0,
+    "(.32,.08)": 0,
+    ".033040": 0,
+    "unknown sender": 0,
+    "600,0,−600": 0,
+    ".440190": 0,
+    "an owl": 0,
+    "12.287712": 0,
+    "log₂5000": 0,
+    "[0,5]": 0,
+    "landing": 0,
+    "E[X²]=1": 0,
+    ".759836": 0,
+    "1.461929": 0,
+    ".477745": 0,
+    "(2,1,1)": 0,
+    "3r⁴": 0,
+    "inverted output": 0,
+    "door sensor": 0,
+    ".346574": 0,
+    ".096574": 0,
+    "2.535940": 0,
+    "(½,¼,¼)": 0,
+    "rework": 0,
+    ".503266": 0,
+    ".068202": 0,
+    ".055303": 0,
+    "(4,1,0,−2)": 0,
+    "(3,0,1,0)": 0,
+    "sound tagger": 0,
+    "(38,46,2)": 0,
+    "23/43": 0,
+    ".534884": 0,
+    ".902703": 0,
+    "45.231612": 0,
+    "1.027991": 0,
+    ".376930": 0,
+    ".033961": 0,
+    "Chinstrap record on Dream": 0
+  },
+  "reach": {
+    "e14ZeroSource": 1,
+    "e14ZeroModel": 2,
+    "e30FourScores": 1,
+    "e38WidthMax": "4"
+  },
+  "errors": []
+}

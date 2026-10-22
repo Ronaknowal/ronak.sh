@@ -1,2 +1,5 @@
-residual=-0.000379, integral_bound=0.002364
-time_bound=0.037439, actual_error=0.000784
+V(2)=0.593994  V(4)=0.908422  V(6)=0.982649
+bracket [4, 6], minimum slope m=0.014873 L/min
+n= 64: estimate=0.9497790 residual=-0.000221 E=0.004361 unresolved; time bound=0.3081 min
+n=128: estimate=0.9501343 residual=+0.000134 E=0.001090 unresolved; time bound=0.0823 min
+analytic crossing=4.743865, actual time error=0.006135

@@ -20,7 +20,7 @@
 .gp-axis-title { font-size: .85rem !important; margin: .2rem 0 !important; color: #aabbb5; }
 .gp-x-label { text-align: center; }
 .gp-key { display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .83rem !important; }
-.gp-key span { white-space: nowrap; }
+.gp-key span { white-space: normal; overflow-wrap: break-word; min-width: 0; }
 .gp-vector { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: .6rem; margin: 1rem 0; }
 .gp-vector > div { border-left: 3px solid #77c8d0; padding: .5rem .8rem; background: #141d1e; display: flex; flex-direction: column; gap: .4rem; font-size: .85rem; }
 .gp-vector strong { font-size: 1.1rem; color: #f5ce70; }

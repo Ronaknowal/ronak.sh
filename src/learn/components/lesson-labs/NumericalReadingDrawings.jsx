@@ -1,4 +1,4 @@
-import { PumpSlope, PumpArea, AccuracyObjects, ErrorOperations, ResidualScaling, BracketPremise, BracketReplacements, BracketWidths, BracketFailures, FirstNewton, ReevaluateNewton, NewtonCycle, RepeatedRoot, Safeguard, Secant } from './NumericalRootDrawings.jsx';
+import { PumpSlope, PumpArea, AccuracyObjects, ErrorOperations, ResidualScaling, BracketPremise, BracketReplacements, BracketWidths, BracketFailures, FirstNewton, ReevaluateNewton, NewtonCycle, RepeatedRoot, Safeguard, Secant, ConvergenceRates } from './NumericalRootDrawings.jsx';
 import { CentralStencil, TaylorCancellation, SecondDifference, BoundaryStencil, StencilMoments, ErrorBalance, StoredValues, CoordinateCollapse, DirectionalDifference } from './NumericalDifferenceDrawings.jsx';
 import { TrapezoidGeometry, SharedTrapezoidWeight, SimpsonBasis, CompositeSimpsonWeights, UnequalSamples, DischargeSamples, SampleAccess, RichardsonCancellation, SimpsonRefinement, AdaptiveSplit, BlindPolynomial, EndpointSubstitution, GaussianMoments, GaussianMapping, GaussianBoundary } from './NumericalQuadratureDrawings.jsx';
 import { PumpBound, IntervalDecisions, InverseSensitivity, WeakDirection, EulerDefect, EulerHorizon, DerivativeGraph } from './NumericalTransferDrawings.jsx';
@@ -57,7 +57,8 @@ const drawings = {
   'NM50': WeakDirection,
   'NM51': EulerDefect,
   'NM52': EulerHorizon,
-  'NM53': DerivativeGraph
+  'NM53': DerivativeGraph,
+  'NM54': ConvergenceRates
 };
 export default function Drawing({
   id

@@ -43,7 +43,9 @@ export function Scene({
   children
 }) {
   const id = useId();
-  return <div className="ef-scene-scroll" role="region" aria-label={label + '; drawing scroll region'} tabIndex={0}>
+  // The drawing scales through its viewBox down to the reading width; wide content
+  // is recomposed into stacked panels instead of scrolling sideways.
+  return <div className="ef-scene-wrap">
     <svg className="ef-scene" style={{
       '--ef-scene-width': width
     }} viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={id}>
@@ -155,6 +157,48 @@ export function ContractionDrawing({
     <NumericTable label={`Complete output: axes ${state.output || 'none (scalar)'}, shape ${pair(state.outputShape)}`} headers={['Output address', 'Value']} rows={state.cells.map(c => [pair(c.coordinates), c.value])} />
   </div>;
 }
+// Greedy label placement: each label takes its first candidate offset that stays inside
+// the drawing and clears every label and reserved box already placed.
+export function placeTags(items, px, py, bounds) {
+  // Reserved marks (lines, dots, ticks) cost 1 per touch; another label costs 100.
+  const boxes = (bounds.reserved || []).map(box => box.length > 4 ? box : [...box, 1]);
+  const widthOf = text => [...text].length * 8.4;
+  const boxOf = (x, y, anchor, w) => {
+    const left = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+    return [left - 2, y - 13, left + w + 2, y + 4];
+  };
+  const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  return items.map(item => {
+    const w = widthOf(item.text), X = px(item.at[0]), Y = py(item.at[1]);
+    // First clear candidate wins; otherwise the in-bounds candidate with the fewest collisions.
+    let best = null;
+    for (const [dx, dy, anchor] of [...item.candidates, ...far]) {
+      const box = boxOf(X + dx, Y + dy, anchor, w);
+      if (box[0] < 2 || box[2] > bounds.width - 2 || box[1] < 2 || box[3] > bounds.height) continue;
+      const hits = boxes.filter(other => hit(other, box)).reduce((total, other) => total + other[4], 0);
+      if (!best || hits < best.hits) best = { x: X + dx, y: Y + dy, anchor, box, hits };
+      if (!hits) break;
+    }
+    if (!best) {
+      const [dx, dy, anchor] = item.candidates[0];
+      best = { x: X + dx, y: Y + dy, anchor, box: boxOf(X + dx, Y + dy, anchor, w) };
+    }
+    boxes.push([...best.box, 100]);
+    return { ...item, ...best };
+  });
+}
+const far = [0, 1, 2, 3, 4, 5, 6, 7].flatMap(k => [28, 42].map(r => {
+  const angle = k * Math.PI / 4, x = Math.round(r * Math.cos(angle)), y = Math.round(r * Math.sin(angle)) + 5;
+  return [x, y, x < -4 ? 'end' : x > 4 ? 'start' : 'middle'];
+}));
+export function segmentBoxes(from, to, px, py, pad = 3) {
+  const [x0, y0, x1, y1] = [px(from[0]), py(from[1]), px(to[0]), py(to[1])], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 6));
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n;
+    return [x - pad, y - pad, x + pad, y + pad];
+  });
+}
+export const around = [[10, -8, 'start'], [-10, -8, 'end'], [10, 18, 'start'], [-10, 18, 'end'], [0, -12, 'middle'], [0, 24, 'middle'], [14, 5, 'start'], [-14, 5, 'end'], [22, -20, 'start'], [-22, -20, 'end'], [22, 30, 'start'], [-22, 30, 'end']];
 export function Plane({
   label,
   domain = [-4.5, 4.5],
@@ -163,7 +207,9 @@ export function Plane({
   curves = [],
   lines = [],
   xLabel = 'physical x',
-  yLabel = 'physical y'
+  yLabel = 'physical y',
+  overlay,
+  legend = true
 }) {
   const low = typeof domain[0] === 'number' ? domain : domain[0],
     high = typeof domain[0] === 'number' ? domain : domain[1];
@@ -183,11 +229,17 @@ export function Plane({
         return <g key={t} className="ef-grid"><line x1={px(x)} x2={px(x)} y1={30} y2={base} /><line x1={60} x2={60 + plotWidth} y1={py(y)} y2={py(y)} /><text x={px(x)} y={base + 20} textAnchor="middle">{f(x)}</text><text x={50} y={py(y) + 5} textAnchor="end">{f(y)}</text></g>;
       })}
     {xDomain[0] <= 0 && xDomain[1] >= 0 && <line className="ef-axis" x1={px(0)} x2={px(0)} y1={30} y2={base} />}{yDomain[0] <= 0 && yDomain[1] >= 0 && <line className="ef-axis" x1={60} x2={60 + plotWidth} y1={py(0)} y2={py(0)} />}
-    {lines.map((line, i) => <g key={i} className="ef-level"><path d={path(line.points)} />{line.label && <text x={line.slot?.[0] ?? 325} y={line.slot?.[1] ?? 45 + i * 25}>{line.label}</text>}</g>)}
+    {lines.map((line, i) => <g key={i} className={'ef-level' + (line.kind ? ' ' + line.kind : '')}><path d={path(line.points) + (line.closed ? ' Z' : '')} />{line.label && <text x={line.slot?.[0] ?? 325} y={line.slot?.[1] ?? 45 + i * 25}>{line.label}</text>}</g>)}
     {curves.map((curve, i) => <path key={i} className={'ef-curve ' + (curve.kind || 'left')} d={path(curve.points)} />)}
     {vectors.map((v, i) => <g key={i}><Arrow from={(v.from || [0, 0]).map((x, j) => j ? py(x) : px(x))} to={v.to.map((x, j) => j ? py(x) : px(x))} kind={v.kind || 'left'} dashed={v.dashed} /><title>{v.label || 'vector ' + i}</title></g>)}
-    {points.map((p, i) => <g key={i} className={p.kind || 'left'}><circle className={'ef-point' + (p.selected ? ' selected' : '')} cx={px(p.value[0])} cy={py(p.value[1])} r={p.selected ? 5 : 2.7} />{p.label && <text className="ef-geometry-label" x={p.slot?.[0] ?? px(p.value[0]) + 8} y={p.slot?.[1] ?? py(p.value[1]) - 10}>{p.label}</text>}</g>)}<text x={60 + plotWidth / 2} y={base + 44} textAnchor="middle">{xLabel}</text>
-  </Scene>{vectors.some(v => v.label) && <div className="ef-vector-legend">{vectors.filter(v => v.label).map((v, i) => <p key={i} className={'ef-vector-key ' + (v.kind || 'left') + (v.dashed ? ' dashed' : '')}>{v.label}</p>)}</div>}</div>;
+    {points.map((p, i) => <g key={i} className={p.kind || 'left'}><circle className={'ef-point' + (p.selected ? ' selected' : '') + (p.hollow ? ' hollow' : '') + (p.reference ? ' reference' : '')} cx={px(p.value[0])} cy={py(p.value[1])} r={p.selected || p.hollow || p.reference ? 5 : 2.7} />{p.label && <text className="ef-geometry-label" x={p.slot?.[0] ?? px(p.value[0]) + 8} y={p.slot?.[1] ?? py(p.value[1]) - 10} textAnchor={p.anchor || 'start'}>{p.label}</text>}</g>)}
+    {vectors.filter(v => v.tag).map((v, i) => {
+        // An on-drawing name: placed at a data-coordinate anchor plus a pixel offset.
+        const at = v.tagAt || v.to, [dx, dy] = v.tagOffset || [6, -8];
+        return <text key={'tag' + i} className={'ef-tag ' + (v.kind || 'left')} x={px(at[0]) + dx} y={py(at[1]) + dy} textAnchor={v.tagAnchor || 'start'}>{v.tag}</text>;
+      })}
+    {overlay && overlay(px, py, { width: 390, height: base + 6, reserved: [[56, 2, 60 + [...yLabel].length * 7.6, 22, 100], ...[0, .5, 1].map(t => yDomain[0] + t * (yDomain[1] - yDomain[0])).map(y => [50 - f(y).length * 7.5, py(y) - 8, 54, py(y) + 7, 100])] })}<text x={60 + plotWidth / 2} y={base + 44} textAnchor="middle">{xLabel}</text>
+  </Scene>{legend && vectors.some(v => v.label) && <div className="ef-vector-legend">{vectors.filter(v => v.label).map((v, i) => <p key={i} className={'ef-vector-key ' + (v.kind || 'left') + (v.dashed ? ' dashed' : '')}>{v.label}</p>)}</div>}</div>;
 }
 export function SignedAreas({
   terms,
@@ -201,20 +253,6 @@ export function SignedAreas({
     <text x={55} y={220}>{axisLabels[0]}: {f(a)}</text><text x={55} y={15}>{axisLabels[1]}: {f(b)}</text>
     <text x={55} y={52}>{a * b < 0 ? '− area' : '+ area'} {f(Math.abs(a * b))}</text>
   </Scene></Panel>)}</Panels>;
-}
-export function DimensionGrid({
-  label,
-  rows,
-  columns,
-  kind = 'left'
-}) {
-  const nr = Math.min(rows, 4),
-    nc = Math.min(columns, 4);
-  return <Panel title={`${label}: ${rows}×${columns}`}><Scene label={`${label}; representative grid, ${rows} rows by ${columns} columns`} width={280} height={240}>{Array.from({
-        length: nr
-      }, (_, i) => Array.from({
-        length: nc
-      }, (_, j) => <rect key={`${i},${j}`} className={'ef-dimension-cell ' + kind} x={35 + j * 52} y={24 + i * 42} width={47} height={36} />))}{rows > nr && <text x={20} y={200}>⋮</text>}{columns > nc && <text x={255} y={100}>…</text>}<text x={25} y={227}>Representative cells; exact shape above.</text></Scene></Panel>;
 }
 export function OrderTree({
   dimensions,
@@ -230,4 +268,130 @@ export function OrderTree({
     <rect className="ef-tree-matrix result" x={143} y={140} width={114} height={64} /><text x={200} y={164} textAnchor="middle">{leftFirst ? 'AB' : 'BC'}</text><text x={200} y={187} textAnchor="middle">{temp.join('×')}</text>
     <Arrow from={[leftFirst ? 330 : 66, 84]} to={[200, 237]} kind="right" /><Arrow from={[200, 206]} to={[200, 237]} /><circle className="ef-node result" cx={200} cy={263} r={27} /><text x={200} y={269} textAnchor="middle">{a}×{d}</text>
   </Scene><NumericTable label="Dense multiplication count and first temporary" headers={['First work', 'Last work', 'Total', 'Temporary entries']} rows={[[counts.firstCost, counts.lastCost, counts.total, counts.firstSize]]} /></Panel>;
+}
+export function SplitMatrix({
+  values,
+  label,
+  groups,
+  selected = [],
+  kind = 'left',
+  cellWidth = 44
+}) {
+  // Wide containers show one grid; narrow containers stack its column blocks.
+  return <div className="ef-split-matrix"><div className="ef-wide-only"><Matrix values={values} label={label} selected={selected} kind={kind} cellWidth={cellWidth} /></div><div className="ef-narrow-only"><p className="ef-panel-label">{label}; stacked in column blocks</p>{groups.map(([start, end, title]) => <Matrix key={start} values={values.map(row => row.slice(start, end))} label={title} kind={kind} cellWidth={cellWidth} columnLabels={Array.from({
+        length: end - start
+      }, (_, j) => start + j)} selected={selected.filter(([, c]) => c >= start && c < end).map(([r, c]) => [r, c - start])} />)}</div></div>;
+}
+export function TensorBlock() {
+  // Oblique drawing of X with shape (2,3,4): d to the right, n downward, b into the page.
+  const cw = 50, ch = 34, dx = 34, dy = -26, ox = 104, oy = 104;
+  const P = (b, d) => [ox + d * cw + b * dx, oy + b * dy];
+  const Q = (b, n) => [ox + 4 * cw + b * dx, oy + n * ch + b * dy];
+  const poly = pts => pts.map(p => p.join(',')).join(' ');
+  const centre = pts => [sum(pts.map(p => p[0])) / 4, sum(pts.map(p => p[1])) / 4];
+  const top = (b, d) => [P(b, d), P(b, d + 1), P(b + 1, d + 1), P(b + 1, d)];
+  const side = (b, n) => [Q(b, n), Q(b + 1, n), Q(b + 1, n + 1), Q(b, n + 1)];
+  const rodStart = centre(top(1, 0)), rodEnd = centre(top(1, 3));
+  return <Scene label="Order-three array X of shape (2,3,4) drawn as a block, with slice b = 1 shaded and fiber X[1,0,:] marked" width={420} height={316}>
+    {[0, 1, 2].map(n => [0, 1, 2, 3].map(d => <g key={`f${n}${d}`}><rect className="ef-iso-face" x={ox + d * cw} y={oy + n * ch} width={cw} height={ch} /><text x={ox + (d + .5) * cw} y={oy + n * ch + 22} textAnchor="middle">{4 * n + d}</text></g>))}
+    {[0, 1].map(b => [0, 1, 2, 3].map(d => <polygon key={`t${b}${d}`} className={'ef-iso-face top' + (b === 1 ? ' slab' : '')} points={poly(top(b, d))} />))}
+    {[0, 1].map(b => [0, 1, 2].map(n => <polygon key={`s${b}${n}`} className={'ef-iso-face side' + (b === 1 ? ' slab' : '')} points={poly(side(b, n))} />))}
+    <path className="ef-iso-hidden" d={`M${ox + dx},${oy + dy} V${oy + dy + 3 * ch} H${ox + dx + 4 * cw}`} />
+    <line className="ef-iso-rod" x1={rodStart[0] - 14} y1={rodStart[1]} x2={rodEnd[0] + 14} y2={rodEnd[1]} />
+    {[0, 1, 2, 3].map(d => {
+        const [x, y] = centre(top(1, d));
+        return <text key={`v${d}`} x={x} y={y + 5} textAnchor="middle">{12 + d}</text>;
+      })}
+    <polygon className="ef-iso-cell" points={poly(top(1, 2))} />
+    <text className="ef-tag left" x={ox - 30} y={oy + 2 * dy - 14}>fiber X[1,0,:] = [12, 13, 14, 15]</text>
+    <text className="ef-tag left" x={ox + 4 * cw + 2 * dx + 6} y={oy + 30}>slice</text><text className="ef-tag left" x={ox + 4 * cw + 2 * dx + 6} y={oy + 48}>b = 1</text>
+    <Arrow from={[ox, oy + 3 * ch + 16]} to={[ox + 4 * cw, oy + 3 * ch + 16]} kind="result" /><text x={ox + 2 * cw} y={oy + 3 * ch + 38} textAnchor="middle">d: 4 features</text>
+    <Arrow from={[ox - 16, oy]} to={[ox - 16, oy + 3 * ch]} kind="result" /><text x={ox - 24} y={oy + 1.5 * ch - 4} textAnchor="end">n: 3</text><text x={ox - 24} y={oy + 1.5 * ch + 14} textAnchor="end">obs.</text>
+    <Arrow from={[ox - 8, oy - 6]} to={[ox + 2 * dx - 8, oy + 2 * dy - 6]} kind="result" /><text x={ox + dx - 22} y={oy + dy - 12} textAnchor="end">b: 2</text>
+    <text className="ef-muted" x={ox - 90} y={oy + 3 * ch + 64}>Front face: slice b = 0 (values 0–11).</text>
+    <text className="ef-muted" x={ox - 90} y={oy + 3 * ch + 82}>Shaded, with dashed hidden edges: back slab b = 1 (values 12–23).</text>
+    <text className="ef-muted" x={ox - 90} y={oy + 3 * ch + 100}>White outline: the cell X[1,0,2] = 14.</text>
+  </Scene>;
+}
+export function ScaleOrder({
+  dimensions,
+  counts
+}) {
+  // Every rectangle uses one cell size, so drawn area is proportional to entry count.
+  const [a, b, c, d] = dimensions, gap = 16, n = x => x.toLocaleString('en-US');
+  const row1 = [['A', a, b, 'left'], ['B', b, c, 'right'], ['C', c, d, 'left']];
+  const row2 = [['(AB)C makes AB', a, c, 'result', counts.left.firstCost, 'abc'], ['A(BC) makes BC', b, d, 'result', counts.right.firstCost, 'bcd']];
+  const fits = cell => {
+    const w1 = sum(row1.map(([, , cols]) => Math.max(92, cols * cell))) + 2 * gap;
+    const w2 = sum(row2.map(([, , cols]) => Math.max(188, cols * cell))) + gap;
+    return w1 <= 396 && w2 <= 396 && Math.max(a, b, c) * cell <= 190 && Math.max(a, b) * cell <= 210;
+  };
+  let cell = 14;
+  while (cell > .3 && !fits(cell)) cell = Math.round((cell - .05) * 100) / 100;
+  const layout = (row, slot) => {
+    let x = 12;
+    return row.map(item => {
+      const w = Math.max(item[2] * cell, 1), h = Math.max(item[1] * cell, 1), at = x;
+      x += Math.max(slot, w) + gap;
+      return { item, x: at, w, h };
+    });
+  };
+  const top = layout(row1, 92), bottom = layout(row2, 188);
+  const h1 = Math.max(...top.map(r => r.h)), y2 = 14 + h1 + 58, h2 = Math.max(...bottom.map(r => r.h));
+  const height = y2 + h2 + 70;
+  return <Scene label={`Operands and first temporaries drawn with one cell size for lengths ${dimensions.join(', ')}`} width={420} height={height}>
+    {top.map(({ item: [name, rows, cols, kind], x, w, h }) => <g key={name}><rect className={'ef-scale-rect ' + kind} x={x} y={14} width={w} height={h} /><text x={x} y={14 + h1 + 20}>{name}: {rows}×{cols}</text><text className="ef-muted" x={x} y={14 + h1 + 38}>{n(rows * cols)} entries</text></g>)}
+    {bottom.map(({ item: [name, rows, cols, kind, cost, rule], x, w, h }) => <g key={name}><rect className={'ef-scale-rect ' + kind} x={x} y={y2} width={w} height={h} /><text x={x} y={y2 + h2 + 20}>{name}</text><text className="ef-muted" x={x} y={y2 + h2 + 38}>{rows}×{cols} = {n(rows * cols)} entries</text><text className="ef-muted" x={x} y={y2 + h2 + 56}>first step {rule} = {n(cost)} mult.</text></g>)}
+  </Scene>;
+}
+export function VisitGrid({
+  values,
+  selected,
+  note
+}) {
+  // A 2×2 output grid visited in row-major order, with the traced cell outlined.
+  const cells = values.flatMap((row, i) => row.map((value, j) => ({ i, j, value })));
+  const x = j => 70 + j * 140, y = i => 40 + i * 82;
+  return <Scene label="Output cells visited in order; the traced cell is outlined" width={400} height={226}>
+    {[0, 1].map(j => <text key={'c' + j} x={x(j) + 60} y={26} textAnchor="middle">j = {j}</text>)}{[0, 1].map(i => <text key={'r' + i} x={56} y={y(i) + 40} textAnchor="end">i = {i}</text>)}
+    {cells.map(({ i, j, value }, t) => <g key={t} className={'ef-visit' + (i === selected[0] && j === selected[1] ? ' selected' : '')}><rect x={x(j)} y={y(i)} width={120} height={64} /><text className="ef-visit-order" x={x(j) + 10} y={y(i) + 22}>visit {t + 1}</text><text x={x(j) + 60} y={y(i) + 50} textAnchor="middle">C = {f(value)}</text></g>)}
+    <Arrow from={[x(0) + 122, y(0) + 32]} to={[x(1) - 2, y(0) + 32]} kind="result" /><Arrow from={[x(1) + 10, y(0) + 66]} to={[x(0) + 110, y(1) - 2]} kind="result" dashed /><Arrow from={[x(0) + 122, y(1) + 32]} to={[x(1) - 2, y(1) + 32]} kind="result" />
+    <text className="ef-muted" x={20} y={218}>{note}</text>
+  </Scene>;
+}
+const subscript = k => '₀₁₂₃₄₅₆₇₈₉'[k];
+const weightText = w => w === .5 ? '½' : Number(w.toPrecision(3)) + '·';
+export function ValueSpace({
+  rows,
+  context
+}) {
+  // Value vectors as points, allowed contributions head to tail, context as the endpoint.
+  const allowed = rows.filter(r => r.allowed), corners = rows.map(r => r.value);
+  const hull = allowed.length === 2 ? [{
+    points: allowed.map(r => r.value),
+    kind: 'segment'
+  }] : [];
+  let tail = [0, 0];
+  const vectors = rows.filter(r => r.allowed && r.weight > 0).map((r, i) => {
+    const from = tail, to = from.map((x, d) => x + r.weight * r.value[d]);
+    tail = to;
+    return { from, to, kind: i % 2 ? 'right' : 'left', tag: `${weightText(r.weight)}v${subscript(r.key)}` };
+  });
+  return <Plane label="Value vectors, their weighted head-to-tail contributions and the resulting context in value space" domain={[-.5, 4.5]} lines={[{
+    points: corners,
+    kind: 'hull',
+    closed: true
+  }, ...hull]} vectors={vectors.map(({ from, to, kind }) => ({ from, to, kind }))} legend={false} overlay={(px, py, bounds) => {
+    const dots = [...rows.map(r => r.value), context].map(([x, y]) => [px(x) - 7, py(y) - 7, px(x) + 7, py(y) + 7]);
+    const lines = [...vectors.flatMap(v => segmentBoxes(v.from, v.to, px, py)), ...segmentBoxes([-.5, 0], [4.5, 0], px, py, 2), ...segmentBoxes([0, -.5], [0, 4.5], px, py, 2), ...corners.flatMap((c, i) => segmentBoxes(c, corners[(i + 1) % 3], px, py, 2))];
+    const items = [{ text: 'context', at: context, className: 'result', candidates: [[-12, -10, 'end'], [-12, 20, 'end'], [12, -10, 'start'], [12, 20, 'start'], ...around] },
+      ...rows.map(r => ({ text: r.allowed ? `v${subscript(r.key)} = ${pair(r.value)}` : `v${subscript(r.key)} blocked, weight 0`, at: r.value, className: 'reference', candidates: [[12, 5, 'start'], [-12, 5, 'end'], ...around] })),
+      ...vectors.map(v => ({ text: v.tag, at: v.from.map((x, d) => (x + v.to[d]) / 2), className: v.kind, candidates: [[0, 20, 'middle'], [10, -6, 'start'], [-10, -6, 'end'], [10, 16, 'start'], [-10, 16, 'end'], [0, -10, 'middle'], ...around] }))];
+    const placed = placeTags(items, px, py, { ...bounds, reserved: [...bounds.reserved, ...dots, ...lines] });
+    return <g>
+      {rows.map((r, i) => <circle key={i} className={'ef-point ' + (r.allowed ? 'reference' : 'hollow')} cx={px(r.value[0])} cy={py(r.value[1])} r={5} />)}
+      <circle className="ef-point selected" cx={px(context[0])} cy={py(context[1])} r={6} />
+      {placed.map((t, i) => <text key={i} className={'ef-tag ' + t.className} x={t.x} y={t.y} textAnchor={t.anchor}>{t.text}</text>)}
+    </g>;
+  }} xLabel="value feature 0" yLabel="value feature 1" />;
 }

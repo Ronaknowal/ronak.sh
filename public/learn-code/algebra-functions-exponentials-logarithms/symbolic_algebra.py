@@ -18,7 +18,7 @@ def real_roots(expression, variable, excluded=()):
 
 
 def checked_real_roots(expression, variable, roots):
-    """Substitute the finite answers used in this lesson's fixtures."""
+    """Substitute each finite answer back into the expression."""
     if not isinstance(roots, FiniteSet):
         raise ValueError("This substitution check requires finite answers.")
     for root in roots:

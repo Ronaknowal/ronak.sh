@@ -128,7 +128,7 @@ export function CentreSpiralSaddle() {
         </g>}
       </DynPlot>
       <DynPlot label="Radius against time for the same path" xDomain={[0, mode.duration]} margin={{ right: 44 }} yDomain={[0, mode.extent * 1.1]}
-        xTicks={[0, mode.duration]} yTicks={[0, 1, mode.extent]} xLabel={`time t (horizon ${s.mode === 'saddle' ? '4' : '4π'})`} yLabel="distance from origin" height={210}
+        xTicks={[0, mode.duration]} yTicks={s.mode === 'saddle' ? [0, mode.extent] : [0, 1, mode.extent]} xLabel={`time t (horizon ${s.mode === 'saddle' ? '4' : '4π'})`} yLabel="distance from origin" height={210}
         series={[{ points: trace.rows.map(r => [r.time, r.radius]), colour: c.derived }]}
         references={[{ axis: 'x', value: row.time, colour: c.text }]} />
     </DynFigure>
@@ -178,7 +178,7 @@ export function CoordinateTransfer() {
         <DynArrow x1={330} y1={96} x2={330} y2={116} colour={c.guide} /><DynText x={344} y={114} colour={c.guide}>decay −q</DynText>
       </DynScene>
       <DynPlot label="Over 0 ≤ t ≤ 6: p, the direct part of q, the transferred part of q and the total q" xDomain={[0, 6]} yDomain={[-2, 2]}
-        xTicks={[0, Math.log(2), 3, 6]} yTicks={[-2, 0, 1.5, 2]} xLabel="time t (first tick ln 2)" yLabel="component" height={240}
+        xTicks={[0, Math.log(2), 3, 6]} yTicks={[-2, 0, 1.5]} xLabel="time t (first tick ln 2)" yLabel="component" height={240}
         series={[
           { points: early.map(r => [r.time, r.p]), colour: c.second, dashed: true },
           { points: early.map(r => [r.time, r.direct]), colour: c.exact, dotted: true },
@@ -186,7 +186,7 @@ export function CoordinateTransfer() {
           { points: early.map(r => [r.time, r.q]), colour: c.first, width: 3 },
         ]}
         references={selected.time <= 6 ? [{ axis: 'x', value: selected.time, colour: c.text }] : []} />
-      <DynKey items={[[{ colour: c.second, shape: 'dashed' }, 'p = p₀e^(−2t)'], [{ colour: c.exact, shape: 'dotted' }, 'direct q₀e^(−t)'], [{ colour: c.derived }, 'transferred 6p₀e^(−t)(1 − e^(−t))'], [{ colour: c.first }, 'total q']]} />
+      <DynKey items={[[{ colour: c.second, shape: 'dashed' }, <>p = p₀e<sup>−2t</sup></>], [{ colour: c.exact, shape: 'dotted' }, <>direct q₀e<sup>−t</sup></>], [{ colour: c.derived }, <>transferred 6p₀e<sup>−t</sup>(1 − e<sup>−t</sup>)</>], [{ colour: c.first }, 'total q']]} />
     </DynFigure>
     <TransientControls s={s} />
     <FlowReadout>At t = <strong>{dynNumber(selected.time, 6)}</strong>{s.exact ? ' (exact ln 2)' : ''}: direct {dynNumber(selected.direct, 6)} + transferred {dynNumber(selected.transferred, 6)} = q <strong>{dynNumber(selected.q, 6)}</strong>; p = <strong>{dynNumber(selected.p, 6)}</strong>.</FlowReadout>
@@ -232,10 +232,10 @@ export function RadialTangential() {
           <DynArrow x1={x(0.525)} y1={y(0.7)} x2={x(0.125)} y2={y(1.0)} colour={c.second} />
           <DynArrow x1={x(0.3)} y1={y(0.4)} x2={x(0.125)} y2={y(1.0)} colour={c.first} width={2.6} />
           <DynPoint x={x(0.3)} y={y(0.4)} colour={c.text} />
-          <DynText x={x(0.42)} y={y(0.5)} colour={c.derived}>radial (0.225, 0.3)</DynText>
-          <DynText x={x(0.33)} y={y(0.92)} colour={c.second}>tangential (−0.4, 0.3)</DynText>
-          <DynText x={x(0.17)} y={y(0.7)} anchor="end" colour={c.first}>total (−0.175, 0.6)</DynText>
-          <DynText x={x(0.33)} y={y(0.4) + 24} colour={c.text}>(0.3, 0.4), r = 0.5</DynText>
+          <DynText x={x(0.44)} y={y(0.5)} colour={c.derived}>radial</DynText>
+          <DynText x={x(0.36)} y={y(0.92)} colour={c.second}>tangential</DynText>
+          <DynText x={x(0.17)} y={y(0.7)} anchor="end" colour={c.first}>total</DynText>
+          <DynText x={x(0.27)} y={y(0.4) + 26} anchor="end" colour={c.text}>(0.3, 0.4), r = 0.5</DynText>
         </g>;
       }}
     </DynPlot>
@@ -268,7 +268,7 @@ function HopfControls({ s, mode }) {
 function RadialLine({ a }) {
   const left = 30, right = 410, x = r => left + r / 1.6 * (right - left);
   const target = a > 0 ? Math.sqrt(a) : null;
-  return <DynScene label={`Radial phase line for r′ = a r − r³ with a = ${dynNumber(a)}`} width={440} height={86}>
+  return <DynScene label={`Radial phase line for r′ = a r − r³ with a = ${dynNumber(a)}`} width={440} height={94}>
     <line x1={left} x2={right} y1={40} y2={40} stroke={c.guide} />
     {target ? <>
       <DynArrow x1={x(0) + 10} y1={40} x2={x(target) - 12} y2={40} colour={c.derived} />
@@ -300,7 +300,7 @@ export function AttractingRadius() {
       <RadialLine a={s.a} />
     </DynFigure>
     <HopfControls s={s} mode="radius" />
-    <FlowReadout>a = <strong>{dynNumber(s.a)}</strong>, r₀ = <strong>{dynNumber(s.r0)}</strong>: at t = {dynNumber(row.time, 4)} the radius is <strong>{dynNumber(row.radius, 6)}</strong>. {s.r0 === 0 ? 'Radius 0 is the stationary origin; its angle is undefined.' : s.a > 0 ? `Nonzero radii approach √a = ${dynNumber(Math.sqrt(s.a), 4)}.` : s.a === 0 ? 'Radii decrease to 0 algebraically.' : 'Radii decrease to 0 exponentially.'}</FlowReadout>
+    <FlowReadout>a = <strong>{dynNumber(s.a)}</strong>, r₀ = <strong>{dynNumber(s.r0)}</strong>: at t = {dynNumber(row.time, 4)} the radius is <strong>{dynNumber(row.radius, 6)}</strong>. {s.r0 === 0 ? 'Radius 0 is the stationary origin, which has no angle.' : s.a > 0 ? `Nonzero radii approach √a = ${dynNumber(Math.sqrt(s.a), 4)}.` : s.a === 0 ? 'Radii decrease to 0 algebraically.' : 'Radii decrease to 0 exponentially.'}</FlowReadout>
   </FlowLab>;
 }
 
@@ -362,7 +362,6 @@ export function ReturnSection() {
         xTicks={[-1.6, 0, 1.6]} yTicks={[-1.6, 0, 1.6]} xLabel="q" yLabel="p" series={[{ points: reference.map(r => [r.q, r.p]), colour: c.first, width: 1.6 }]}>
         {({ x, y }) => <g>
           <line x1={x(0)} x2={x(1.6)} y1={y(0)} y2={y(0)} stroke={c.derived} strokeWidth={3} />
-          <DynText x={x(1.55)} y={y(0) + 26} anchor="end" colour={c.derived}>section: p = 0, q &gt; 0, upward</DynText>
           {returns.map((r, i) => r > 0 && <DynPoint key={i} x={x(r)} y={y(0)} kind={i === 0 ? 'ring' : 'filled'} colour={i === 0 ? c.guide : c.derived} r={i === 0 ? 4 : 5} />)}
         </g>}
       </DynPlot>
@@ -374,9 +373,10 @@ export function ReturnSection() {
           {s.a > 0 && <DynPoint x={x(Math.sqrt(s.a))} y={y(Math.sqrt(s.a))} colour={c.derived} />}
         </g>}
       </DynPlot>
+      <DynKey items={[[{ colour: c.derived }, 'section: p = 0, q > 0, crossed upward'], [{ colour: c.guide, marker: 'ring' }, 'starting section point'], [{ colour: c.derived, marker: 'filled' }, 'returns after 2π and 4π']]} />
     </DynFigure>
     <HopfControls s={s} mode="return" />
-    <FlowReadout>{s.r0 === 0 ? 'Radius 0 never leaves the origin, so it has no nontrivial crossing.' : <>Starting section point {dynNumber(returns[0], 6)}; returns after 2π and 4π: <strong>{dynNumber(returns[1], 6)}</strong>, <strong>{dynNumber(returns[2], 6)}</strong>. </>}{multiplier ? <>Fixed radius √a = {dynNumber(Math.sqrt(s.a), 4)} with radial return multiplier e^(−4πa) = <strong>{dynNumber(multiplier, 6)}</strong>.</> : ' For a ≤ 0 there is no positive fixed radius and no attracting cycle.'}</FlowReadout>
+    <FlowReadout>{s.r0 === 0 ? 'Radius 0 never leaves the origin, so it has no nontrivial crossing.' : <>Starting section point {dynNumber(returns[0], 6)}; returns after 2π and 4π: <strong>{dynNumber(returns[1], 6)}</strong>, <strong>{dynNumber(returns[2], 6)}</strong>. </>}{multiplier ? <>Fixed radius √a = {dynNumber(Math.sqrt(s.a), 4)} with radial return multiplier e<sup>−4πa</sup> = <strong>{dynNumber(multiplier, 6)}</strong>.</> : ' For a ≤ 0 there is no positive fixed radius and no attracting cycle.'}</FlowReadout>
   </FlowLab>;
 }
 
@@ -398,7 +398,6 @@ export function TrappingAnnulus() {
               <DynArrow x1={x(0.5 * u)} y1={y(0.5 * v)} x2={x(0.5 * u - 0.12 * v)} y2={y(0.5 * v + 0.12 * u)} colour={c.second} width={1.4} head={5} />
             </g>; })}
           <DynPoint x={x(0)} y={y(0)} kind="open" colour={c.text} r={4} />
-          <DynText x={x(-0.88)} y={y(-0.84)} colour="#c8c5bf">origin in the excluded hole r &lt; 0.25</DynText>
         </g>;
       }}
     </DynPlot>

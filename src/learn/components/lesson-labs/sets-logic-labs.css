@@ -38,3 +38,24 @@
 .sets-logic-practice summary { cursor: pointer; color: #e2be76; padding: .65rem 0; min-height: 44px; }
 .sets-logic-practice summary:focus-visible { outline: 3px solid #99bfdf; }
 @media (max-width: 420px) { .sets-logic-controls { grid-template-columns: 1fr; gap: 0; } .sets-logic-board th, .sets-logic-board td { padding: .4rem; } }
+.sets-logic-svg .sets-edge.sets-comparison { stroke-dasharray: 6 4; }
+.sets-logic-svg .sets-mark.sets-comparison { stroke: #97bfca; stroke-dasharray: 5 3; stroke-width: 2; }
+.sets-logic-svg .sets-edge-faint { opacity: .5; }
+.sets-logic-svg .sets-bracket { fill: none; stroke: #8b9eaf; stroke-width: 1.5; stroke-dasharray: 2 4; }
+.sets-logic-svg .sets-node-false { fill: none; stroke: #e6a3aa; stroke-width: 2; stroke-dasharray: 6 4; }
+.sets-logic-svg .sets-fail-cell { fill: #3c2530; fill-opacity: .6; stroke: #e6a3aa; stroke-width: 2; stroke-dasharray: 6 4; }
+.sets-logic-svg .sets-compare-cell { fill: none; stroke: #97bfca; stroke-width: 2; stroke-dasharray: 6 4; }
+.sets-logic-svg .sets-cross { fill: #e6a3aa; font-size: 17px; }
+.sets-logic-svg .sets-subscript { font-size: 12px; }
+.sets-logic-svg .sets-shade-result { fill: #edc267; fill-opacity: .3; }
+.sets-hatch-reference { stroke: #ded5bf; stroke-width: 2; stroke-opacity: .55; }
+.sets-hatch-comparison { stroke: #97bfca; stroke-width: 2; stroke-opacity: .7; }
+.sets-logic-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: 1rem; align-items: start; }
+.sets-logic-panel { min-width: 0; }
+.sets-logic-panel p { margin: .25rem 0 0; text-align: center; line-height: 1.5; overflow-wrap: anywhere; }
+.sets-logic-svg.sets-venn-panel { max-width: 300px; margin: .5rem auto; }
+.sets-logic-board th { overflow-wrap: break-word; }
+@media (max-width: 900px) { .sets-logic-board th, .sets-logic-board td { padding: .4rem .3rem; } .sets-logic-board thead th { font-size: .85em; } .sets-logic-board button { padding: .4rem .2rem; } }
+/* Six-column relation boards (e.g. same remainder modulo three) must fit a 350 px column and 768 px with 200% text:
+   bit cells keep a 44 px target but drop side padding, and the corner header may wrap. */
+@media (max-width: 900px) { .sets-logic-board td { padding-inline: .1rem; min-width: 0; } .sets-logic-board th { padding-inline: .2rem; min-width: 0; } .sets-logic-board td > button { min-width: 44px; padding-inline: 0; } .sets-logic-board thead th:first-child { font-size: .8em; } }

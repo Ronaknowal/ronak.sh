@@ -18,10 +18,10 @@ export function CompleteState() {
     </DynText>
     <rect x={x(0.25 * velocity) - 18} y={y - 30} width={36} height={20} rx={4} fill="none"
       stroke={colour} strokeDasharray="4 3" />
-    <DynText x={x(0.25 * velocity)} y={y + 44} anchor="middle" colour={colour}>
+    <DynText x={x(0.25 * velocity)} y={y + 52} anchor="middle" colour={colour}>
       after 0.25: {dynNumber(0.25 * velocity)}
     </DynText>
-    <DynText x={12} y={y - 60} colour={colour} weight={600}>{name}</DynText>
+    <DynText x={12} y={y - 68} colour={colour} weight={600}>{name}</DynText>
   </g>;
   return <DynFigure id="D01" label="Two carts at the same position with opposite velocities"
     caption="Both carts sit at position 0. The upper cart has velocity +1 and the dashed outline shows it at +0.25 a quarter time unit later; the lower cart has velocity −1 and reaches −0.25. Position is the same, the state (position, velocity) is not.">
@@ -36,7 +36,7 @@ export function CompleteState() {
 export function RateAndIncrement() {
   const exact = dynSamples(0, 0.5, t => 8 * Math.exp(-2 * t));
   return <DynFigure id="D02" label="Instantaneous slope versus finite increment for cooling"
-    caption="Excess temperature x(t)=8e^(−2t). At t=0 the slope is −16 degrees per minute. Following that slope across the width h=0.25 lowers x by 4 to 4.000; the exact state at t=0.25 is 8e^(−0.5)≈4.852245.">
+    caption={<>Excess temperature x(t) = 8e<sup>−2t</sup>. At t = 0 the slope is −16 degrees per minute. Following that slope across the width h = 0.25 lowers x by 4 to 4.000; the exact state at t = 0.25 is 8e<sup>−0.5</sup> ≈ 4.852245.</>}>
     <DynKey items={[[{ colour: c.exact, shape: 'dashed' }, 'exact cooling curve'], [{ colour: c.correction }, 'tangent line, slope −16'], [{ colour: c.first, shape: 'dot' }, 'start (0, 8)']]} />
     <DynPlot label="Cooling curve from 8 with its tangent at t=0 reaching 4 at t=0.25 while the exact curve is at 4.852" xDomain={[0, 0.5]} yDomain={[0, 9]}
       xTicks={[0, 0.25, 0.5]} yTicks={[0, 4, 8]} xLabel="time t (minutes)" yLabel="excess temperature x (degrees)"
@@ -48,7 +48,7 @@ export function RateAndIncrement() {
         <line x1={x(0)} x2={x(0.25)} y1={y(8)} y2={y(8)} stroke={c.guide} strokeDasharray="3 3" />
         <DynText x={x(0.125)} y={y(8) - 8} anchor="middle" colour="#c8c5bf">width h = 0.25</DynText>
         <DynArrow x1={x(0.25)} y1={y(8)} x2={x(0.25)} y2={y(4) + 6} colour={c.correction} width={1.6} />
-        <DynText x={x(0.25) + 8} y={y(6)} colour={c.correction}>increment h·(−16) = −4</DynText>
+        <DynText x={x(0.25) - 8} y={y(4) + 26} anchor="end" colour={c.correction}>h·(−16) = −4</DynText>
         <DynText x={x(0.25) + 10} y={y(8 * Math.exp(-0.5)) - 8} colour={c.exact}>exact 4.852245</DynText>
       </g>}
     </DynPlot>
@@ -69,18 +69,18 @@ export function ExactAndEulerSamples() {
         {[0.25, 0.5, 0.75].map(t => <DynPoint key={t} x={x(t)} y={y(8 * Math.exp(-2 * t))} kind="open" r={5} colour={c.exact} />)}
       </g>}
     </DynPlot>
-    <DynScene label="Time strip: two exact quarter-minute flows composed equal one half-minute flow" width={440} height={110}>
+    <DynScene label="Time strip: two exact quarter-minute flows composed equal one half-minute flow" width={440} height={124}>
       {[0, 0.25, 0.5].map(t => <g key={t}>
-        <line x1={60 + t * 600} x2={60 + t * 600} y1={30} y2={46} stroke={c.guide} />
-        <DynText x={60 + t * 600} y={66} anchor="middle" colour="#c8c5bf">{dynNumber(t)}</DynText>
+        <line x1={60 + t * 600} x2={60 + t * 600} y1={42} y2={58} stroke={c.guide} />
+        <DynText x={60 + t * 600} y={78} anchor="middle" colour="#c8c5bf">{dynNumber(t)}</DynText>
       </g>)}
-      <line x1={60} x2={360} y1={38} y2={38} stroke={c.guide} />
-      <DynArrow x1={62} y1={24} x2={208} y2={24} colour={c.exact} width={1.6} />
-      <DynArrow x1={212} y1={24} x2={358} y2={24} colour={c.exact} width={1.6} />
-      <DynText x={135} y={16} anchor="middle" colour={c.exact}>Φ₀.₂₅</DynText>
-      <DynText x={285} y={16} anchor="middle" colour={c.exact}>Φ₀.₂₅</DynText>
-      <DynArrow x1={62} y1={86} x2={358} y2={86} colour={c.first} width={1.6} />
-      <DynText x={210} y={104} anchor="middle" colour={c.first}>Φ₀.₅ = Φ₀.₂₅ ∘ Φ₀.₂₅</DynText>
+      <line x1={60} x2={360} y1={50} y2={50} stroke={c.guide} />
+      <DynArrow x1={62} y1={36} x2={208} y2={36} colour={c.exact} width={1.6} />
+      <DynArrow x1={212} y1={36} x2={358} y2={36} colour={c.exact} width={1.6} />
+      <DynText x={135} y={26} anchor="middle" colour={c.exact}>Φ₀.₂₅</DynText>
+      <DynText x={285} y={26} anchor="middle" colour={c.exact}>Φ₀.₂₅</DynText>
+      <DynArrow x1={62} y1={96} x2={358} y2={96} colour={c.first} width={1.6} />
+      <DynText x={210} y={116} anchor="middle" colour={c.first}>Φ₀.₅ = Φ₀.₂₅ ∘ Φ₀.₂₅</DynText>
     </DynScene>
   </DynFigure>;
 }
@@ -100,8 +100,8 @@ export function LocalLifetime() {
         <line x1={x(0)} x2={x(0.3)} y1={y(0) - 10} y2={y(0) - 10} stroke={c.derived} strokeWidth={4} />
         <DynText x={x(0.33)} y={y(0) - 5} colour={c.derived}>locally valid near t = 0</DynText>
         <DynArrow x1={x(0.88)} y1={y(8.3)} x2={x(0.9)} y2={y(9.8)} colour={c.first} />
-        <DynText x={x(1) + 6} y={y(6)} colour={c.correction}>pole t = 1</DynText>
-        <DynText x={x(0.32)} y={y(5)} colour={c.text}>maximal interval [0, 1)</DynText>
+        <DynText x={x(1) + 6} y={y(7.5)} colour={c.correction}>pole</DynText>
+        <DynText x={x(0.02)} y={y(7.5)} colour={c.text}>maximal interval [0, 1)</DynText>
       </g>}
     </DynPlot>
   </DynFigure>;
@@ -125,7 +125,7 @@ export function StabilityTube() {
         <line x1={x(0) + 3} x2={x(0) + 3} y1={y(0.25)} y2={y(-0.25)} stroke={c.derived} strokeWidth={5} />
         <DynPoint x={x(exit)} y={y(0.5)} kind="ring" colour={c.correction} r={4} />
         <DynText x={x(exit) + 10} y={y(0.5) + 18} colour={c.correction}>exits at ln 2.5</DynText>
-        <DynText x={x(1.45)} y={y(0.5) - 6} colour="#c8c5bf">ε = 0.5</DynText>
+        <DynText x={x(0.3)} y={y(0.5) - 6} colour="#c8c5bf">ε = 0.5</DynText>
         <DynText x={x(0) + 12} y={y(-0.25) + 18} colour={c.derived}>δ = 0.25</DynText>
       </g>}
     </DynPlot>
@@ -187,7 +187,7 @@ export function JacobianDisturbance() {
         <DynPoint x={x(-0.1)} y={y(-0.2)} kind="open" colour={c.exact} r={5} /><DynPoint x={x(-0.09)} y={y(-0.2)} colour={c.second} r={5} />
         <DynText x={x(-0.1) - 10} y={y(-0.2) + 5} anchor="end" colour={c.exact}>Jη</DynText>
         <DynText x={x(-0.09) + 10} y={y(-0.2) + 5} colour={c.second}>actual</DynText>
-        <DynText x={x(-0.095)} y={y(-0.2) + 28} anchor="middle" colour={c.correction}>remainder (0.01, 0)</DynText>
+        <DynText x={x(-0.095)} y={y(-0.2) + 38} anchor="middle" colour={c.correction}>remainder (0.01, 0)</DynText>
       </g>}
     </DynPlot>
   </DynFigure>;
@@ -207,7 +207,7 @@ export function StabilityRegions() {
       <DynText x={x(0) + 9} y={y(0) - 9} colour="#c8c5bf">0: inconclusive</DynText>
       <DynPoint x={x(1)} y={y(0)} kind="open" colour={c.correction} />
       <DynText x={x(1)} y={y(0) + 22} anchor="middle" colour={c.correction}>1</DynText>
-      <DynText x={x(-1.45)} y={y(1.3)} colour={c.first}>Re λ &lt; 0</DynText>
+      <DynText x={x(-1.45)} y={y(0.3)} colour={c.first}>Re λ &lt; 0</DynText>
     </g> : <g>
       <circle cx={x(0)} cy={y(0)} r={x(1) - x(0)} fill="#76b9ed1f" stroke={c.text} strokeDasharray="6 4" />
       <DynPoint x={x(0.5)} y={y(0.5)} colour={c.second} /><DynPoint x={x(0.5)} y={y(-0.5)} colour={c.second} />

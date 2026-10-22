@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { outcomeState, meanLossState, jointState, sharedNoiseState, conditionalState, squaredUniformState, sampleMeanState, cdfAt, lossCurve } from '../../data/random-variable-visual-models.js';
-import { Figure, Compare, Values, Table, Plane, Point, MappingDrawing, LawDrawing, CdfDrawing, ResidualSquares, JointGrid, CovarianceDrawing, GroupDrawing, NoiseDrawing, SquaredUniformDrawing, ConditionalRectangles, fmt } from './RandomVariableDrawings.jsx';
+import { Figure, Compare, Values, Table, Plane, Point, MappingDrawing, LawDrawing, CdfDrawing, ResidualSquares, JointGrid, CovarianceDrawing, GroupDrawing, NoiseScatter, SquaredUniformDrawing, ConditionalRectangles, fmt, dec } from './RandomVariableDrawings.jsx';
 function Range({
   label,
   value,
@@ -36,7 +36,7 @@ export function OutcomeMappingLab() {
     setFirst(50);
     setSecond(50);
     setRule('heads');
-  }}><Range label="First coin head chance" value={first} onChange={setFirst} min={0} max={100} units="%" /><Range label="Second coin head chance" value={second} onChange={setSecond} min={0} max={100} units="%" /><Select label="Numerical rule" value={rule} onChange={setRule} options={[['heads', 'Count both heads'], ['first', 'First coin is heads'], ['equal', 'Coins agree']]} /></Controls>}><MappingDrawing rows={state.outcomes} /><Table label="Probability collected at each numerical value" headers={['Value', 'Probability']} rows={state.distribution.map(r => [r.value, fmt(r.mass)])} /></Figure>;
+  }}><Range label="First coin head chance" value={first} onChange={setFirst} min={0} max={100} units="%" /><Range label="Second coin head chance" value={second} onChange={setSecond} min={0} max={100} units="%" /><Select label="Numerical rule" value={rule} onChange={setRule} options={[['heads', 'Count both heads'], ['first', 'First coin is heads'], ['equal', 'Coins agree']]} /></Controls>} after={<Table label="Probability collected at each numerical value" headers={['Value', 'Probability']} rows={state.distribution.map(r => [fmt(r.value), fmt(r.mass)])} />}><MappingDrawing rows={state.outcomes} /></Figure>;
 }
 export function DistributionCdfLab() {
   const [first, setFirst] = useState(50),
@@ -47,7 +47,7 @@ export function DistributionCdfLab() {
     setFirst(50);
     setSecond(50);
     setThreshold(1);
-  }}><Range label="First coin head chance" value={first} onChange={setFirst} min={0} max={100} units="%" /><Range label="Second coin head chance" value={second} onChange={setSecond} min={0} max={100} units="%" /><Range label="CDF threshold" value={threshold} onChange={setThreshold} min={-.5} max={2.5} step={.25} /></Controls>}><Compare><div><LawDrawing law={law} threshold={threshold} /></div><div><CdfDrawing law={law} threshold={threshold} /></div></Compare><Table label="Point masses and attained CDF levels" headers={['Value', 'Mass', 'F(value)']} rows={law.map(r => [r.value, fmt(r.mass), fmt(r.cumulative)])} /></Figure>;
+  }}><Range label="First coin head chance" value={first} onChange={setFirst} min={0} max={100} units="%" /><Range label="Second coin head chance" value={second} onChange={setSecond} min={0} max={100} units="%" /><Range label="CDF threshold" value={threshold} onChange={setThreshold} min={-.5} max={2.5} step={.25} /></Controls>} after={<Table label="Point masses and attained CDF levels" headers={['Value', 'Mass', 'F(value)']} rows={law.map(r => [fmt(r.value), fmt(r.mass), fmt(r.cumulative)])} />}><Compare><div><LawDrawing law={law} threshold={threshold} /></div><div><CdfDrawing law={law} threshold={threshold} /></div></Compare></Figure>;
 }
 export function MeanSquaredLossLab() {
   const [candidate, setCandidate] = useState(0),
@@ -81,7 +81,7 @@ export function CenteredCovarianceLab() {
     [selected, setSelected] = useState(0);
   const state = jointState(preset, scale, shift),
     safeSelected = Math.min(selected, state.rows.length - 1);
-  return <Figure job="C21" caption="The white ring selects one paired outcome. Its centered rectangle uses √p on both sides, so magnitude is the weighted product. Rose plus an explicit negative sign means negative covariance contribution. Collapsing Y gives zero variance and undefined correlation." controls={<Controls reset={() => {
+  return <Figure job="C21" caption="The white ring selects one paired outcome. Its centered rectangle uses √p on both sides, so magnitude is the weighted product. Rose plus an explicit negative sign means negative covariance contribution. Collapsing Y gives zero variance, and correlation is then not defined." controls={<Controls reset={() => {
     setPreset('matching');
     setScale(1);
     setShift(0);
@@ -89,23 +89,25 @@ export function CenteredCovarianceLab() {
   }}><Select label="Paired population" value={preset} onChange={value => {
       setPreset(value);
       setSelected(0);
-    }} options={jointPresets} /><Range label="Y scale" value={scale} onChange={setScale} min={-2} max={2} /><Range label="Y shift" value={shift} onChange={setShift} min={-3} max={3} /><Range label="Selected paired outcome index" value={safeSelected} onChange={setSelected} min={0} max={state.rows.length - 1} /></Controls>}><CovarianceDrawing state={state} selected={safeSelected} /><Table label="Every weighted centered product" headers={['X', 'Y', 'p', 'p(X−μX)(Y−μY)']} rows={state.cells.filter(c => c.mass > 0).map(c => [c.x, c.y, fmt(c.mass), fmt(c.contribution)])} /><Values><span>Cov(X,Y) {fmt(state.covariance)}</span><span>correlation {fmt(state.correlation)}</span><span>Var(X) {fmt(state.x.variance)}</span><span>Var(Y) {fmt(state.y.variance)}</span></Values></Figure>;
+    }} options={jointPresets} /><Range label="Y scale" value={scale} onChange={setScale} min={-2} max={2} /><Range label="Y shift" value={shift} onChange={setShift} min={-3} max={3} /><Range label="Selected paired outcome index" value={safeSelected} onChange={setSelected} min={0} max={state.rows.length - 1} /></Controls>} after={<><Values><span>Cov(X,Y) = {fmt(state.covariance)}</span><span>correlation {state.correlation === null ? <>not defined (σ<sub>Y</sub> = 0)</> : `= ${fmt(state.correlation)}`}</span><span>Var(X) = {fmt(state.x.variance)}</span><span>Var(Y) = {fmt(state.y.variance)}</span></Values><Table label="Every weighted centered product" headers={['X', 'Y', 'p', <>p(X−μ<sub>X</sub>)(Y−μ<sub>Y</sub>)</>]} rows={state.cells.filter(c => c.mass > 0).map(c => [fmt(c.x), fmt(c.y), fmt(c.mass), fmt(c.contribution)])} /></>}><CovarianceDrawing state={state} selected={safeSelected} /></Figure>;
 }
 export function SharedNoiseLab() {
   const [common, setCommon] = useState(2),
     [local, setLocal] = useState(1),
-    [a, setA] = useState(.5),
-    [b, setB] = useState(.5);
-  return <Figure job="C26" caption="All eight sign choices have probability 1/8. The same shared sign feeds both channels; local signs vary independently. The output law keeps a fixed −41..41 mV frame, covering every control combination." controls={<Controls reset={() => {
+    [combination, setCombination] = useState('average');
+  const average = sharedNoiseState(common, local, .5, .5),
+    difference = sharedNoiseState(common, local, -1, 1),
+    chosen = combination === 'average' ? average : difference;
+  const signed = v => v > 0 ? `+${fmt(v)}` : fmt(v);
+  return <Figure job="C26" caption={<>Each dot is one of the eight equally likely sign choices for S, e<sub>A</sub> and e<sub>B</sub>; a larger dot is several outcomes at the same point. The shared S moves both readings together along the amber averaging direction; the local e<sub>A</sub> and e<sub>B</sub> also move them apart along the dashed cyan difference direction. Dotted lines project every outcome onto the selected direction, so the spread of the projected marks is the spread of that combination.</>} controls={<Controls reset={() => {
     setCommon(2);
     setLocal(1);
-    setA(.5);
-    setB(.5);
-  }}><Range label="Common amplitude" value={common} onChange={setCommon} min={0} max={3} step={.5} units=" mV" /><Range label="Local amplitude" value={local} onChange={setLocal} min={0} max={2} step={.5} units=" mV" /><Range label="A coefficient" value={a} onChange={setA} min={-1} max={1} step={.25} /><Range label="B coefficient" value={b} onChange={setB} min={-1} max={1} step={.25} /></Controls>}><NoiseDrawing state={sharedNoiseState(common, local, a, b)} /></Figure>;
+    setCombination('average');
+  }}><Range label="Shared S amplitude" value={common} onChange={setCommon} min={0} max={3} step={.5} units=" mV" /><Range label="Local e amplitude" value={local} onChange={setLocal} min={0} max={2} step={.5} units=" mV" /><Select label="Combination" value={combination} onChange={setCombination} options={[['average', 'Average ½A + ½B'], ['difference', 'Difference B − A']]} /></Controls>} after={<><Values><span>Var(A) = Var(B) = {fmt(average.x.variance)} mV²</span><span>Cov(A,B) = {fmt(average.covariance)} mV²</span><span className={combination === 'average' ? 'rv-current' : ''}>Var(½A+½B) = {fmt(average.combined.variance)} mV²</span><span className={combination === 'difference' ? 'rv-current' : ''}>Var(B−A) = {fmt(difference.combined.variance)} mV²</span></Values><Table label={`All eight equally likely outcomes and the ${combination}`} headers={[<>S, e<sub>A</sub>, e<sub>B</sub> (mV)</>, 'A (mV)', 'B (mV)', combination === 'average' ? '½A+½B (mV)' : 'B−A (mV)']} rows={chosen.rows.map(r => [`${signed(r.s * common)}, ${signed(r.e * local)}, ${signed(r.f * local)}`, fmt(r.x), fmt(r.y), fmt(chosen.a * r.x + chosen.b * r.y)])} /></>}><p>A = 10 + S + e<sub>A</sub> and B = 20 + S + e<sub>B</sub> millivolts, with S = ±{fmt(common)}, e<sub>A</sub> = ±{fmt(local)} and e<sub>B</sub> = ±{fmt(local)}.</p><p>Amber solid line: the averaging direction (½, ½). Cyan dashed line: the difference direction (−1, 1). Both pass through the mean point (10, 20), ringed in white.</p><NoiseScatter state={average} combination={combination} /></Figure>;
 }
 export function GroupPredictionLab() {
   const [percent, setPercent] = useState(50);
-  return <Figure job="C32" caption="Group marks are population conditional means. At a zero-probability group, the mark is absent and its conditional mean is undefined; the hollow outcomes retain the model's identities." controls={<Controls reset={() => setPercent(50)}><Range label="Positive group probability" value={percent} onChange={setPercent} min={0} max={100} units="%" /></Controls>}><GroupDrawing state={conditionalState(percent)} /></Figure>;
+  return <Figure job="C32" caption="Group marks are population conditional means. At a zero-probability group, the mark is absent and its conditional mean is not defined; the hollow outcomes retain the model's identities." controls={<Controls reset={() => setPercent(50)}><Range label="Positive group probability" value={percent} onChange={setPercent} min={0} max={100} units="%" /></Controls>}><GroupDrawing state={conditionalState(percent)} /></Figure>;
 }
 export function ConditionalDecompositionLab() {
   const [percent, setPercent] = useState(50),
@@ -139,5 +141,5 @@ export function SampleMeanLawLab() {
   return <Figure job="C45" caption="These are exact population laws of the statistic, not simulated histograms. Independent readings have n+1 possible averages; one copied bit has only the endpoints. Both panels use the same probability scale." controls={<Controls reset={() => {
     setCount(8);
     setPercent(50);
-  }}><Range label="Number of readings" value={count} onChange={setCount} min={1} max={16} /><Range label="Success probability" value={percent} onChange={setPercent} min={0} max={100} units="%" /></Controls>}><Compare><div><LawDrawing law={state.independent} range={[-.05, 1.05]} ticks={[0, .5, 1]} xLabel="independent sample average" /><p>Mean {fmt(state.mean)}; variance {fmt(state.independentVariance)}.</p></div><div><LawDrawing law={state.copied} range={[-.05, 1.05]} ticks={[0, .5, 1]} tone="blue" xLabel="fully copied sample average" /><p>Mean {fmt(state.mean)}; variance {fmt(state.copiedVariance)}.</p></div></Compare><Table label="Every independent average and its exact-model mass" headers={['Average k/n', 'Probability']} rows={state.independent.map(r => [fmt(r.value), fmt(r.mass, 8)])} /></Figure>;
+  }}><Range label="Number of readings" value={count} onChange={setCount} min={1} max={16} /><Range label="Success probability" value={percent} onChange={setPercent} min={0} max={100} units="%" /></Controls>} after={<Table label="Every independent average and its exact-model mass" headers={['Average k/n', 'Probability']} rows={state.independent.map(r => [fmt(r.value), dec(r.mass, 8)])} />}><Compare><div><LawDrawing law={state.independent} range={[-.05, 1.05]} ticks={[0, .5, 1]} xLabel="independent sample average" /><p>Mean {dec(state.mean)}; variance {dec(state.independentVariance)}.</p></div><div><LawDrawing law={state.copied} range={[-.05, 1.05]} ticks={[0, .5, 1]} tone="blue" xLabel="fully copied sample average" /><p>Mean {dec(state.mean)}; variance {dec(state.copiedVariance)}.</p></div></Compare></Figure>;
 }

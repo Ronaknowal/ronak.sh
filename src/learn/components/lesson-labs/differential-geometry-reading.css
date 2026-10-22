@@ -11,14 +11,30 @@
   height: auto;
   margin-inline: auto;
   overflow: visible;
+  pointer-events: none;
 }
 .differential-geometry-reading .dgr-figure--wide .dgr-svg { max-width: 40rem; }
 .differential-geometry-reading .dgr-label {
   font-family: inherit;
   paint-order: stroke;
   stroke: #141414;
-  stroke-width: 3.5px;
+  /* A halo of about 0.4 em erases lines passing behind a label, including the gaps between letters. */
+  stroke-width: 0.42em;
   stroke-linejoin: round;
+}
+/* A 1rem-wide probe at its static position; the drawing script observes it to follow text-size changes. */
+.differential-geometry-reading .dgr-rem-probe {
+  position: absolute;
+  width: 1rem;
+  height: 1px;
+  visibility: hidden;
+  pointer-events: none;
+}
+.differential-geometry-reading .dgr-lab-key {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--flow-muted);
 }
 .differential-geometry-reading .flow-lab .dgr-figure { margin: 0 0 0.25rem; }
 .differential-geometry-reading .flow-readout { overflow-wrap: anywhere; }
@@ -26,3 +42,8 @@
 @media (max-width: 30rem) {
   .differential-geometry-reading .dgr-svg { max-width: 100%; }
 }
+
+/* FlowEquation: off-screen measuring copies (natural width) and the visible, fitted copy. */
+.differential-geometry-reading .dgr-equation { position: relative; min-width: 0; overflow-x: clip; }
+.differential-geometry-reading .dgr-equation-measure { position: absolute; left: 0; top: 0; width: max-content; visibility: hidden; pointer-events: none; height: 0; overflow: visible; }
+.differential-geometry-reading .dgr-equation-measure > div { width: max-content; }

@@ -23,17 +23,17 @@ export function ValidStateDrawing() {
     <SphereOutline view={view} meridians={[35]} />
     <Arrow from={view.project(x)} to={offScreen} color={COLOR.cyan} dashed />
     <Dot at={offScreen} color={COLOR.cyan} open />
-    <Label x={offScreen[0] + 8} y={offScreen[1] - 6} color={COLOR.cyan}>x + v: length {num(norm(off), 4)}</Label>
+    <Label x={offScreen[0] + 8} y={offScreen[1] - 6} color={COLOR.cyan}>x + v</Label>
     <Dot at={view.project(x)} color={COLOR.neutral} />
     <Label x={view.project(x)[0] - 14} y={view.project(x)[1] + 4} anchor="end">x</Label>
     <Dot at={view.project(valid)} />
-    <Label x={view.project(valid)[0] + 9} y={view.project(valid)[1] + 16} color={COLOR.amber}>valid next point, length 1</Label>
+    <Label x={view.project(valid)[0] + 9} y={view.project(valid)[1] + 16} color={COLOR.amber}>valid next point</Label>
   </Figure>;
 }
 
 // DG02: removing a point from an interval leaves two pieces; from an X-crossing, four.
 export function NeighbourhoodDrawing() {
-  return <Figure id="DG02" label="An interval with one point removed leaves two pieces; an X crossing with its centre removed leaves four arms" width={360} height={170}
+  return <Figure id="DG02" label="An interval with one point removed leaves two pieces; an X crossing with its centre removed leaves four arms" width={360} height={196}
     caption="Left: a small piece of a curve with one point removed falls into 2 pieces, as an open interval does. Right: the centre of an X has no such neighbourhood; removing it leaves 4 arms, so the X is not a one-dimensional manifold at that point.">
     <Line from={[24, 92]} to={[78, 92]} color={COLOR.neutral} width={3} />
     <Line from={[94, 92]} to={[148, 92]} color={COLOR.neutral} width={3} />
@@ -45,14 +45,14 @@ export function NeighbourhoodDrawing() {
       <Label x={262 + sx * 62} y={92 + sy * 62} anchor="middle">{i + 1}</Label>
     </g>)}
     <Dot at={[262, 88]} color={COLOR.amber} open r={6} />
-    <Label x={262} y={160} anchor="middle" size={11.5} color={COLOR.neutral}>X crossing: 4 arms</Label>
+    <Label x={262} y={186} anchor="middle" size={11.5} color={COLOR.neutral}>X crossing: 4 arms</Label>
   </Figure>;
 }
 
 // DG03: the transition map φ₊(φ₋) on the overlap of the two circle charts.
 export function TransitionMapDrawing() {
   const f = plotFrame({ x0: -180, x1: 180, y0: 0, y1: 360, left: 52, right: 330, top: 22, bottom: 196 });
-  return <Figure id="DG03" label="Transition map from the φ-minus chart to the φ-plus chart: two straight pieces" width={360} height={240}
+  return <Figure id="DG03" label="Transition map from the φ-minus chart to the φ-plus chart: two straight pieces" width={360} height={250}
     caption={<>Where both charts apply, φ₊ is a smooth function of φ₋ on each connected piece of the overlap: φ₊ = φ₋ for φ₋ in (0°, 180°), and φ₊ = φ₋ + 360° for φ₋ in (−180°, 0°). The point at 225° has labels (−135°, 225°), on the second piece. Open circles mark the excluded endpoints.</>}>
     <Axes frame={f} xLabel="φ₋ (degrees)" yLabel="φ₊ (degrees)" xTicks={[-180, -90, 0, 90, 180]} yTicks={[180, 360]} xFormat={v => num(v, 0)} yFormat={v => num(v, 0)} />
     <Line from={[f.X(0), f.Y(0)]} to={[f.X(180), f.Y(180)]} color={COLOR.rose} width={2.6} />
@@ -87,7 +87,7 @@ export function PoleSeamDrawing() {
       </g>;
     })}
     <Dot at={view.project(north)} />
-    <Label x={view.project(north)[0] + 10} y={view.project(north)[1] - 8} color={COLOR.amber}>north pole: every φ</Label>
+    <Label x={view.project(north)[0] + 10} y={view.project(north)[1] - 8} color={COLOR.amber}>pole: every φ</Label>
   </Figure>;
 }
 
@@ -115,7 +115,7 @@ export function VelocityDrawing() {
     <Label x={view.vector(p, direction, 62)[0] + 2} y={view.vector(p, direction, 62)[1] - 10} color={COLOR.amber}>c′(0)</Label>
     <Label x={view.project(p)[0] - 40} y={view.project(p)[1] + 52} anchor="end">x = c(0)</Label>
     <Line from={[view.project(p)[0] - 38, view.project(p)[1] + 46]} to={view.project(p)} color={COLOR.faint} width={1} dotted />
-    <Label x={plane[2][0] + 4} y={plane[2][1] + 4} color={COLOR.neutral} size={11.5}>TₓS²</Label>
+    <Label x={plane[3][0] - 4} y={plane[3][1] + 4} anchor="end" color={COLOR.neutral} size={11.5}>TₓS²</Label>
   </Figure>;
 }
 
@@ -136,14 +136,14 @@ export function CoordinateBasisDrawing() {
     return [Math.sin(t) * Math.cos(phi), Math.sin(t) * Math.sin(phi), Math.cos(t)];
   });
   return <Figure id="DG06" label="Coordinate basis vectors at polar angle 60 degrees on a radius-2 sphere: the theta vector has length 2, the phi vector length 1.732" width={360} height={260}
-    caption={<>At polar angle θ = 60° on a sphere of radius R = 2, the coordinate curves through the point are a meridian (lavender, θ changes) and a latitude circle (rose, φ changes). Their velocity vectors are the basis ∂θF, of length R = 2, and ∂φF, of length R sin θ = {num(R * Math.sin(theta), 6)}. Equal coordinate changes do not give equal physical travel.</>}>
+    caption={<>At polar angle θ = 60° on a sphere of radius R = 2, the coordinate curves through the point are a meridian (lavender, θ changes) and a latitude circle (rose, φ changes). Their velocity vectors are the basis ∂<sub>θ</sub>F, of length R = 2, and ∂<sub>φ</sub>F, of length R sin θ = {num(R * Math.sin(theta), 6)}. Equal coordinate changes do not give equal physical travel.</>}>
     <SphereOutline view={view} meridians={[]} />
     <SphereCurve view={view} points={meridian} color={COLOR.lavender} width={1.6} />
     <SphereCurve view={view} points={latitude} color={COLOR.rose} width={1.6} />
     <Arrow from={view.project(p)} to={view.vector(p, eTheta, pxPerUnit * R)} color={COLOR.lavender} />
     <Arrow from={view.project(p)} to={view.vector(p, ePhi, pxPerUnit * R * Math.sin(theta))} color={COLOR.rose} />
-    <Label x={view.vector(p, eTheta, pxPerUnit * R)[0] + 6} y={view.vector(p, eTheta, pxPerUnit * R)[1] + 12} color={COLOR.lavender}>∂θF, length 2</Label>
-    <Label x={view.vector(p, ePhi, pxPerUnit * R * Math.sin(theta))[0] + 6} y={view.vector(p, ePhi, pxPerUnit * R * Math.sin(theta))[1] - 6} color={COLOR.rose}>∂φF, length {num(R * Math.sin(theta), 4)}</Label>
+    <Label x={view.vector(p, eTheta, pxPerUnit * R)[0] + 6} y={view.vector(p, eTheta, pxPerUnit * R)[1] + 12} color={COLOR.lavender}>∂<tspan baselineShift="sub" fontSize="75%">θ</tspan>F</Label>
+    <Label x={view.vector(p, ePhi, pxPerUnit * R * Math.sin(theta))[0] + 6} y={view.vector(p, ePhi, pxPerUnit * R * Math.sin(theta))[1] - 6} color={COLOR.rose}>∂<tspan baselineShift="sub" fontSize="75%">φ</tspan>F</Label>
     <Dot at={view.project(p)} color={COLOR.neutral} />
   </Figure>;
 }
@@ -167,7 +167,7 @@ export function LevelLinesDrawing() {
     })}
     <Label x={f.X((-1 + 3.5) / 2) - 6} y={f.Y(3.5) - 4} anchor="end" size={11} color={COLOR.neutral}>f =</Label>
     <Arrow from={[f.X(start[0]), f.Y(start[1])]} to={[f.X(end[0]), f.Y(end[1])]} />
-    <Label x={f.X(2.2)} y={f.Y(1.2) + 22} color={COLOR.amber}>v = (3, 2): crosses 4 lines</Label>
+    <Label x={f.X(2.35)} y={f.Y(1.3) + 24} color={COLOR.amber}>v = (3, 2)</Label>
   </Figure>;
 }
 
@@ -179,17 +179,17 @@ export function MetricEllipsesDrawing() {
     const t = (2 * Math.PI * i) / 72;
     return [cx + rx * Math.cos(t), cyy + ry * Math.sin(t)];
   });
-  return <Figure id="DG07" label="Ellipses showing which coordinate steps have the same physical length at several polar angles" width={360} height={258}
+  return <Figure id="DG07" label="Ellipses showing which coordinate steps have the same physical length at several polar angles" width={360} height={266}
     caption={<>Each ellipse contains the coordinate steps (dθ, dφ) of physical length 0.16 on the unit sphere, where ds² = dθ² + sin²θ dφ². Its θ semi-axis (lavender) is always 0.16; its φ semi-axis (rose) is 0.16 / sin θ, longer by the factor {thetas.map(t => num(1 / Math.sin(radians(t)), 6)).join(', ')} at θ = {thetas.join('°, ')}°. Near a pole a large φ change is a short trip.</>}>
     <Line from={[left, axisY]} to={[left + Math.PI * S, axisY]} color={COLOR.grid} width={1.2} />
     <Line from={[left, axisY]} to={[left, 30]} color={COLOR.grid} width={1.2} />
-    <Label x={left + (Math.PI * S) / 2} y={250} anchor="middle" color={COLOR.lavender} size={11.5}>polar angle θ</Label>
+    <Label x={left + (Math.PI * S) / 2} y={axisY + 4} dy={2.15} anchor="middle" color={COLOR.lavender} size={11.5}>polar angle θ</Label>
     <Label x={left + 6} y={30} color={COLOR.rose} size={11.5}>φ</Label>
     {thetas.map(t => {
       const cx = left + radians(t) * S;
       const ry = (length / Math.sin(radians(t))) * S;
       return <g key={t}>
-        <Label x={cx} y={axisY + 16} anchor="middle" size={10.5}>{t}°</Label>
+        <Label x={cx} y={axisY + 4} dy={1} anchor="middle" size={10.5}>{t}°</Label>
         <Path points={ellipse(cx, cy, length * S, ry)} color={COLOR.neutral} width={1.3} />
         <Line from={[cx, cy]} to={[cx + length * S, cy]} color={COLOR.lavender} width={1.8} />
         <Line from={[cx, cy]} to={[cx, cy - ry]} color={COLOR.rose} width={1.8} />
@@ -212,7 +212,7 @@ export function PairingDrawing() {
     <Arrow from={P(origin)} to={P(model.world)} />
     <Label x={P(model.world)[0] - 8} y={P(model.world)[1] + 18} anchor="end" color={COLOR.amber}>gradient (2, −1)</Label>
     <Arrow from={P(origin)} to={P([3, 2])} color={COLOR.cyan} dashed />
-    <Label x={P([3, 2])[0] - 4} y={P([3, 2])[1] - 8} anchor="end" color={COLOR.cyan}>v: coordinates (1, 2), physical (3, 2)</Label>
+    <Label x={P([3, 2])[0] - 4} y={P([3, 2])[1] - 8} anchor="end" color={COLOR.cyan}>v = (3, 2)</Label>
     <Label x={P([-0.9, 2.8])[0]} y={P([-0.9, 2.8])[1]} size={10.5} color={COLOR.neutral}>dashed: f = 0, 2, 4, 6</Label>
   </Figure>;
 }
@@ -225,9 +225,9 @@ export function ProjectionDrawing() {
     caption="A cross-section through the unit sphere at x = (1, 0, 0). The ambient gradient (1, 2, 0) (cyan dashed) splits into its radial part (x·∇f̄)x = (1, 0, 0) (pale dotted), which changes nothing along the sphere, and the tangent part (0, 2, 0) (amber), the sphere gradient for the induced metric.">
     <Path points={circlePath(f.X(0), f.Y(0), f.X(1) - f.X(0))} color={COLOR.grid} width={1.3} />
     <Arrow from={P([1, 0])} to={P([2, 2])} color={COLOR.cyan} dashed />
-    <Label x={P([2, 2])[0] + 20} y={P([2, 2])[1] + 20} anchor="end" color={COLOR.cyan}>ambient (1, 2, 0)</Label>
+    <Label x={P([1.75, 1.5])[0] + 12} y={P([1.75, 1.5])[1] + 4} color={COLOR.cyan}>ambient</Label>
     <Line from={P([1, 0])} to={P([2, 0])} color={COLOR.neutral} dotted width={2} />
-    <Label x={P([2, 0])[0] + 4} y={P([2, 0])[1] + 16} color={COLOR.neutral}>radial (1, 0, 0)</Label>
+    <Label x={P([2, 0])[0] + 4} y={P([2, 0])[1] + 16} color={COLOR.neutral}>radial</Label>
     <Arrow from={P([1, 0])} to={P([1, 2])} />
     <Label x={P([1, 2])[0] - 6} y={P([1, 2])[1] - 6} anchor="end" color={COLOR.amber}>tangent (0, 2, 0)</Label>
     <Dot at={P([1, 0])} color={COLOR.neutral} />
@@ -241,15 +241,15 @@ export function AreaCellDrawing() {
   const a = 56 * 1, b = 56 * Math.sin(theta);
   return <Figure id="DG12" label="A coordinate rectangle d-theta by d-phi and the physical patch with sides R d-theta and R sin theta d-phi" width={360} height={200}
     caption={<>Left: a coordinate cell dθ × dφ. Right: the patch it covers on a sphere of radius R, a rectangle because the two basis directions are perpendicular, with sides R dθ (lavender) and R sin θ dφ (rose), drawn in the ratio 1 : sin 60° for equal dθ and dφ. For R = 2 at θ = 60°, the area multiplier is √det G = R² sin θ = {num(R * R * Math.sin(theta), 6)}.</>}>
-    <Path points={[[30, 140], [100, 140], [100, 70], [30, 70], [30, 140]]} color={COLOR.neutral} width={1.6} />
-    <Label x={65} y={158} anchor="middle" color={COLOR.lavender}>dθ</Label>
-    <Label x={22} y={108} anchor="end" color={COLOR.rose}>dφ</Label>
-    <Arrow from={[118, 105]} to={[178, 105]} color={COLOR.neutral} width={1.6} />
-    <Label x={148} y={96} anchor="middle" size={11} color={COLOR.neutral}>F</Label>
+    <Path points={[[44, 140], [114, 140], [114, 70], [44, 70], [44, 140]]} color={COLOR.neutral} width={1.6} />
+    <Label x={79} y={140} dy={1.35} anchor="middle" color={COLOR.lavender}>dθ</Label>
+    <Label x={38} y={108} anchor="end" color={COLOR.rose}>dφ</Label>
+    <Arrow from={[128, 105]} to={[190, 105]} color={COLOR.neutral} width={1.6} />
+    <Label x={159} y={96} anchor="middle" size={11} color={COLOR.neutral}>F</Label>
     <Path points={[[205, 150], [205 + a * 2, 150], [205 + a * 2, 150 - b * 2], [205, 150 - b * 2], [205, 150]]} color={COLOR.neutral} width={1.6} fill="rgba(222,213,191,0.07)" />
     <Line from={[205, 150]} to={[205 + a * 2, 150]} color={COLOR.lavender} width={2.6} />
     <Line from={[205, 150]} to={[205, 150 - b * 2]} color={COLOR.rose} width={2.6} />
-    <Label x={205 + a} y={168} anchor="middle" color={COLOR.lavender}>R dθ</Label>
+    <Label x={205 + a} y={150} dy={1.35} anchor="middle" color={COLOR.lavender}>R dθ</Label>
     <Label x={222} y={150 - b} color={COLOR.rose}>R sin θ dφ</Label>
   </Figure>;
 }
@@ -284,7 +284,8 @@ export function BandsSamplingDrawing() {
         const [x, y] = side(theta, phi);
         return <circle key={i} cx={cx[panel] + r * x} cy={cy - r * y} r="1.4" fill={theta < cap ? COLOR.amber : COLOR.neutral} opacity={0.75} />;
       })}
-      <Label x={cx[panel]} y={cy + r + 22} anchor="middle" size={11.5} color={COLOR.neutral}>{panel === 0 ? 'θ uniform' : 'z uniform'}: {inCap(list)} in cap</Label>
+      <Label x={cx[panel]} y={cy + r + 22} anchor="middle" size={11.5} color={COLOR.neutral}>{panel === 0 ? 'θ uniform' : 'z uniform'}</Label>
+      <Label x={cx[panel]} y={cy + r + 22} dy={1.25} anchor="middle" size={11.5} color={COLOR.neutral}>{inCap(list)} in cap</Label>
     </g>)}
   </Figure>;
 }
@@ -305,7 +306,8 @@ export function ExpMapDrawing() {
     {radii.map(rr => <circle key={rr} cx={92} cy={125} r={rr * tangentScale} fill="none" stroke={COLOR.neutral} strokeWidth="1.2" />)}
     {/* Seen from above x, the ray points toward screen-right, the side its geodesic leaves on in the sphere view. */}
     <Arrow from={[92, 125]} to={[92 + Math.PI * tangentScale, 125]} />
-    <Label x={92} y={125 + Math.PI * tangentScale + 20} anchor="middle" size={11} color={COLOR.neutral}>TₓS², outer circle |v| = π</Label>
+    <Label x={92} y={125 + Math.PI * tangentScale + 20} anchor="middle" size={11} color={COLOR.neutral}>TₓS²</Label>
+    <Label x={92} y={125 + Math.PI * tangentScale + 20} dy={1.25} anchor="middle" size={11} color={COLOR.neutral}>outer |v| = π</Label>
     <Dot at={[92, 125]} color={COLOR.neutral} r={3} />
     <SphereOutline view={view} meridians={[]} equator={false} />
     {radii.map(rr => <SphereCurve key={rr} view={view} color={COLOR.neutral} width={1.2}
@@ -351,12 +353,12 @@ export function LogDomainDrawing() {
 // DG16: the gap between Exp and the normalizing retraction shrinks like t³/3.
 export function RetractionOrderDrawing() {
   const steps = [1, 0.3, 0.1, 0.03, 0.01];
-  const f = plotFrame({ x0: 0.01, x1: 1, y0: 1e-7, y1: 1, left: 58, right: 330, top: 20, bottom: 200, logX: true, logY: true });
+  const f = plotFrame({ x0: 0.01, x1: 1, y0: 1e-7, y1: 1, left: 58, right: 330, top: 28, bottom: 200, logX: true, logY: true });
   const ref = Array.from({ length: 41 }, (_, i) => {
     const t = 10 ** (-2 + (2 * i) / 40);
     return [f.X(t), f.Y(t ** 3 / 3)];
   });
-  return <Figure id="DG16" label="Log-log plot of the angle gap t minus arctan t against step length t, following t cubed over 3" width={360} height={240}
+  return <Figure id="DG16" label="Log-log plot of the angle gap t minus arctan t against step length t, following t cubed over 3" width={360} height={252}
     caption={<>For a tangent step of length t, Exp travels angle t and the normalizing retraction travels arctan t. Their gap t − arctan t (amber points: {steps.map(t => num(retractionGap(t), 6)).join(', ')} at t = {steps.join(', ')}) follows t³/3 (cyan dashed) with slope 3 on these logarithmic axes. A gap of order t³ means the retraction agrees with Exp to second order.</>}>
     <Axes frame={f} xLabel="step length t" yLabel="angle gap" xTicks={[0.01, 0.1, 1]} yTicks={[1e-6, 1e-4, 1e-2, 1]} xFormat={v => String(v)} yFormat={v => (v === 1 ? '1' : v.toExponential(0).replace('-', '−'))} />
     <Path points={ref} color={COLOR.cyan} dashed width={1.6} />

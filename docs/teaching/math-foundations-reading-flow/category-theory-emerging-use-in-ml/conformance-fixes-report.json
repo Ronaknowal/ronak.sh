@@ -1,0 +1,1034 @@
+[
+ {
+  "layout": "desktop",
+  "freshMissing": [],
+  "missing": [],
+  "errors": [],
+  "overflow": 0,
+  "geometry": {
+   "C01": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.4,
+    "prosePx": 16,
+    "ratio": 1.03,
+    "figureWidth": 760
+   },
+   "C02": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.1,
+    "prosePx": 16,
+    "ratio": 1.01,
+    "figureWidth": 760
+   },
+   "C02b": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 13.8,
+    "prosePx": 16,
+    "ratio": 0.86,
+    "figureWidth": 760
+   },
+   "C03": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 17.8,
+    "prosePx": 16,
+    "ratio": 1.12,
+    "figureWidth": 760
+   },
+   "C04": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.6,
+    "prosePx": 16,
+    "ratio": 0.98,
+    "figureWidth": 760
+   },
+   "C05": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.5,
+    "prosePx": 16,
+    "ratio": 0.97,
+    "figureWidth": 760
+   },
+   "C06": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.9,
+    "prosePx": 16,
+    "ratio": 0.99,
+    "figureWidth": 760
+   },
+   "C07": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 17.3,
+    "prosePx": 16,
+    "ratio": 1.08,
+    "figureWidth": 760
+   },
+   "C08": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.9,
+    "prosePx": 16,
+    "ratio": 0.99,
+    "figureWidth": 760
+   },
+   "C09": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 14.4,
+    "prosePx": 16,
+    "ratio": 0.9,
+    "figureWidth": 760
+   },
+   "C10": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.5,
+    "prosePx": 16,
+    "ratio": 0.97,
+    "figureWidth": 760
+   },
+   "C11": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.5,
+    "prosePx": 16,
+    "ratio": 0.97,
+    "figureWidth": 760
+   },
+   "C23": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.4,
+    "prosePx": 16,
+    "ratio": 1.02,
+    "figureWidth": 760
+   },
+   "C12": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.7,
+    "prosePx": 16,
+    "ratio": 0.98,
+    "figureWidth": 760
+   },
+   "C13": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.9,
+    "prosePx": 16,
+    "ratio": 0.99,
+    "figureWidth": 760
+   },
+   "C14": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.1,
+    "prosePx": 16,
+    "ratio": 1,
+    "figureWidth": 760
+   },
+   "C21": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.9,
+    "prosePx": 16,
+    "ratio": 0.99,
+    "figureWidth": 760
+   },
+   "C15": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.9,
+    "prosePx": 16,
+    "ratio": 0.99,
+    "figureWidth": 760
+   },
+   "C16f": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.4,
+    "prosePx": 16,
+    "ratio": 1.02,
+    "figureWidth": 760
+   },
+   "C16": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.1,
+    "prosePx": 16,
+    "ratio": 1,
+    "figureWidth": 760
+   },
+   "C24": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.6,
+    "prosePx": 16,
+    "ratio": 0.98,
+    "figureWidth": 760
+   },
+   "C17": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.1,
+    "prosePx": 16,
+    "ratio": 1,
+    "figureWidth": 760
+   },
+   "C18": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15,
+    "prosePx": 16,
+    "ratio": 0.94,
+    "figureWidth": 760
+   },
+   "C19": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 17.3,
+    "prosePx": 16,
+    "ratio": 1.08,
+    "figureWidth": 760
+   },
+   "C22": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.4,
+    "prosePx": 16,
+    "ratio": 0.97,
+    "figureWidth": 760
+   },
+   "C25": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.4,
+    "prosePx": 16,
+    "ratio": 0.97,
+    "figureWidth": 760
+   },
+   "C20": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.5,
+    "prosePx": 16,
+    "ratio": 0.97,
+    "figureWidth": 760
+   }
+  },
+  "sweeps": {
+   "L5": [],
+   "L6": []
+  },
+  "scan": {
+   "raw": [],
+   "literal": [
+    "gives the reverse channel κ†(x | y) = p(x) κ(y | x) / q(y). It depends on the pr"
+   ]
+  },
+  "leakHits": []
+ },
+ {
+  "layout": "phone",
+  "freshMissing": [],
+  "missing": [],
+  "errors": [],
+  "overflow": 0,
+  "geometry": {
+   "C01": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 14.3,
+    "prosePx": 16,
+    "ratio": 0.89,
+    "figureWidth": 350
+   },
+   "C02": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 14.4,
+    "prosePx": 16,
+    "ratio": 0.9,
+    "figureWidth": 350
+   },
+   "C02b": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 13.6,
+    "prosePx": 16,
+    "ratio": 0.85,
+    "figureWidth": 350
+   },
+   "C03": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 14.2,
+    "prosePx": 16,
+    "ratio": 0.88,
+    "figureWidth": 350
+   },
+   "C04": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 14.1,
+    "prosePx": 16,
+    "ratio": 0.88,
+    "figureWidth": 350
+   },
+   "C05": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 12.9,
+    "prosePx": 16,
+    "ratio": 0.81,
+    "figureWidth": 350
+   },
+   "C06": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 12.3,
+    "prosePx": 16,
+    "ratio": 0.77,
+    "figureWidth": 350
+   },
+   "C07": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 13.8,
+    "prosePx": 16,
+    "ratio": 0.86,
+    "figureWidth": 350
+   },
+   "C08": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 12.3,
+    "prosePx": 16,
+    "ratio": 0.77,
+    "figureWidth": 350
+   },
+   "C09": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 13.6,
+    "prosePx": 16,
+    "ratio": 0.85,
+    "figureWidth": 350
+   },
+   "C10": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 12.9,
+    "prosePx": 16,
+    "ratio": 0.81,
+    "figureWidth": 350
+   },
+   "C11": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 12.9,
+    "prosePx": 16,
+    "ratio": 0.81,
+    "figureWidth": 350
+   },
+   "C23": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 18.7,
+    "prosePx": 16,
+    "ratio": 1.17,
+    "figureWidth": 350
+   },
+   "C12": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 12.6,
+    "prosePx": 16,
+    "ratio": 0.79,
+    "figureWidth": 350
+   },
+   "C13": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "narrow"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.8,
+    "prosePx": 16,
+    "ratio": 1.05,
+    "figureWidth": 350
+   },
+   "C14": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 12.9,
+    "prosePx": 16,
+    "ratio": 0.81,
+    "figureWidth": 350
+   },
+   "C21": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "narrow"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.4,
+    "prosePx": 16,
+    "ratio": 0.96,
+    "figureWidth": 350
+   },
+   "C15": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "narrow"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.9,
+    "prosePx": 16,
+    "ratio": 0.99,
+    "figureWidth": 350
+   },
+   "C16f": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 12.7,
+    "prosePx": 16,
+    "ratio": 0.79,
+    "figureWidth": 350
+   },
+   "C16": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "narrow"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.6,
+    "prosePx": 16,
+    "ratio": 0.98,
+    "figureWidth": 350
+   },
+   "C24": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 17,
+    "prosePx": 16,
+    "ratio": 1.06,
+    "figureWidth": 350
+   },
+   "C17": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "narrow"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.2,
+    "prosePx": 16,
+    "ratio": 1.01,
+    "figureWidth": 350
+   },
+   "C18": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 13.6,
+    "prosePx": 16,
+    "ratio": 0.85,
+    "figureWidth": 350
+   },
+   "C19": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 13.8,
+    "prosePx": 16,
+    "ratio": 0.86,
+    "figureWidth": 350
+   },
+   "C22": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16,
+    "prosePx": 16,
+    "ratio": 1,
+    "figureWidth": 350
+   },
+   "C25": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16,
+    "prosePx": 16,
+    "ratio": 1,
+    "figureWidth": 350
+   },
+   "C20": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 12.9,
+    "prosePx": 16,
+    "ratio": 0.81,
+    "figureWidth": 350
+   }
+  },
+  "sweeps": {
+   "L5": [],
+   "L6": []
+  },
+  "scan": {
+   "raw": [],
+   "literal": [
+    "gives the reverse channel κ†(x | y) = p(x) κ(y | x) / q(y). It depends on the pr"
+   ]
+  },
+  "leakHits": []
+ },
+ {
+  "layout": "tablet200",
+  "freshMissing": [],
+  "missing": [],
+  "errors": [],
+  "overflow": 0,
+  "geometry": {
+   "C01": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 18.4,
+    "prosePx": 32,
+    "ratio": 0.57,
+    "figureWidth": 411
+   },
+   "C02": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 18.5,
+    "prosePx": 32,
+    "ratio": 0.58,
+    "figureWidth": 411
+   },
+   "C02b": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 17.5,
+    "prosePx": 32,
+    "ratio": 0.55,
+    "figureWidth": 411
+   },
+   "C03": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 18.1,
+    "prosePx": 32,
+    "ratio": 0.57,
+    "figureWidth": 411
+   },
+   "C04": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 18.2,
+    "prosePx": 32,
+    "ratio": 0.57,
+    "figureWidth": 411
+   },
+   "C05": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.6,
+    "prosePx": 32,
+    "ratio": 0.52,
+    "figureWidth": 411
+   },
+   "C06": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.9,
+    "prosePx": 32,
+    "ratio": 0.5,
+    "figureWidth": 411
+   },
+   "C07": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 17.6,
+    "prosePx": 32,
+    "ratio": 0.55,
+    "figureWidth": 411
+   },
+   "C08": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 15.9,
+    "prosePx": 32,
+    "ratio": 0.5,
+    "figureWidth": 411
+   },
+   "C09": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 17.5,
+    "prosePx": 32,
+    "ratio": 0.55,
+    "figureWidth": 411
+   },
+   "C10": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.6,
+    "prosePx": 32,
+    "ratio": 0.52,
+    "figureWidth": 411
+   },
+   "C11": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.6,
+    "prosePx": 32,
+    "ratio": 0.52,
+    "figureWidth": 411
+   },
+   "C23": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 22.3,
+    "prosePx": 32,
+    "ratio": 0.7,
+    "figureWidth": 411
+   },
+   "C12": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.3,
+    "prosePx": 32,
+    "ratio": 0.51,
+    "figureWidth": 411
+   },
+   "C13": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "narrow"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 29.6,
+    "prosePx": 32,
+    "ratio": 0.93,
+    "figureWidth": 411
+   },
+   "C14": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.6,
+    "prosePx": 32,
+    "ratio": 0.52,
+    "figureWidth": 411
+   },
+   "C21": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "narrow"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 24.1,
+    "prosePx": 32,
+    "ratio": 0.75,
+    "figureWidth": 411
+   },
+   "C15": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "narrow"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 28,
+    "prosePx": 32,
+    "ratio": 0.87,
+    "figureWidth": 411
+   },
+   "C16f": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.3,
+    "prosePx": 32,
+    "ratio": 0.51,
+    "figureWidth": 411
+   },
+   "C16": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "narrow"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 25.9,
+    "prosePx": 32,
+    "ratio": 0.81,
+    "figureWidth": 411
+   },
+   "C24": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 21.3,
+    "prosePx": 32,
+    "ratio": 0.66,
+    "figureWidth": 411
+   },
+   "C17": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "narrow"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 26.9,
+    "prosePx": 32,
+    "ratio": 0.84,
+    "figureWidth": 411
+   },
+   "C18": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 17.5,
+    "prosePx": 32,
+    "ratio": 0.55,
+    "figureWidth": 411
+   },
+   "C19": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 17.6,
+    "prosePx": 32,
+    "ratio": 0.55,
+    "figureWidth": 411
+   },
+   "C22": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 20.6,
+    "prosePx": 32,
+    "ratio": 0.64,
+    "figureWidth": 411
+   },
+   "C25": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 20.6,
+    "prosePx": 32,
+    "ratio": 0.64,
+    "figureWidth": 411
+   },
+   "C20": {
+    "visibleSvgs": 1,
+    "canvases": [
+     "wide"
+    ],
+    "overlaps": [],
+    "outside": [],
+    "minLabelPx": 16.6,
+    "prosePx": 32,
+    "ratio": 0.52,
+    "figureWidth": 411
+   }
+  },
+  "sweeps": {
+   "L5": [],
+   "L6": []
+  },
+  "scan": {
+   "raw": [],
+   "literal": [
+    "gives the reverse channel κ†(x | y) = p(x) κ(y | x) / q(y). It depends on the pr"
+   ]
+  },
+  "leakHits": []
+ }
+]

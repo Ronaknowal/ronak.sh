@@ -61,9 +61,31 @@ export function SpectralIsolateOperatorFigure() {
   const isolated = graphFromEdges(3, [[0, 1, 1]]);
   return figure('isolate', 'An isolate changes the normalized operator convention', 'The product D⁻½LD⁻½ has an all-zero isolate row. Blindly using I−D⁻½AD⁻½ instead puts one on the isolate diagonal, changing the zero multiplicity.', <><Network graph={isolated} label="A unit pair and one isolate" /><Matrix values={isolated.normalized} label="Product convention: spectrum 0, 0, 2" /><Matrix values={[[1, -1, 0], [-1, 1, 0], [0, 0, 1]]} label="Blind identity convention: spectrum 0, 1, 2" highlight={(i, j) => i === 2 && j === 2} /></>);
 }
+function exhaustiveConductance(g) {
+  const n = g.degree.length;
+  let best = Infinity;
+  for (let mask = 1; mask < 2 ** n - 1; mask++) best = Math.min(best, cutMetrics(g, Array.from({ length: n }, (_, i) => i).filter(i => mask & (1 << i))).conductance);
+  return best;
+}
+function CheegerBand({ nu, phi, label }) {
+  const px = value => 40 + 650 * value, low = nu / 2, high = Math.sqrt(2 * nu);
+  return <Scene height={150} label={label}>
+    <rect x={px(low)} y="52" width={px(high) - px(low)} height="36" className="sg-band" />
+    <line x1="40" y1="70" x2="300" y2="70" className="sg-axis" />
+    <line x1={px(low)} y1="46" x2={px(low)} y2="94" className="sg-band-end" /><line x1={px(high)} y1="46" x2={px(high)} y2="94" className="sg-band-end" />
+    <circle cx={px(phi)} cy="70" r="6" className="sg-dot" /><line x1={px(phi)} y1="62" x2={px(phi)} y2="40" className="sg-threshold" />
+    <Label x={px(phi) + 6} y={30} anchor="start" small className="sg-amber-label">φ* = {sf(phi, 4)}</Label>
+    <Label x={40} y={116} small>0</Label><Label x={300} y={116} small>0.4</Label>
+    <Label x={px(low) + 4} y={116} anchor="start" small>ν₂/2</Label><Label x={px(low) + 4} y={138} anchor="start" small>{sf(low, 4)}</Label>
+    <Label x={px(high) - 4} y={116} anchor="end" small>√(2ν₂)</Label><Label x={px(high) - 4} y={138} anchor="end" small>{sf(high, 3)}</Label>
+  </Scene>;
+}
 export function SpectralCheegerBoundsFigure() {
-  const nu = normalized.values[1], phi = cutMetrics(graph, [0, 1, 2]).conductance, entries = [[nu / 2, 'ν2/2', 57], [phi, 'φ* here', 99], [Math.sqrt(2 * nu), '√(2ν2)', 141]];
-  return figure('cheeger', 'Compare the actual bottleneck with Cheeger bounds', 'For this graph the triangle split is the best conductance cut. The bounds constrain its quality; the close lower markers are labeled on separate rows rather than separated numerically.', <Scene height={210} label="Conductance interval from zero to one"><line x1="45" y1="180" x2="310" y2="180" className="sg-axis" /><Label x={45} y={205} small>0</Label><Label x={310} y={205} small>1</Label>{entries.map(([value, name, y]) => <g key={name}><line x1={45 + 265 * value} y1="180" x2={45 + 265 * value} y2={y + 10} className="sg-stem" /><circle cx={45 + 265 * value} cy="180" r="4" className="sg-dot" /><Label x={165} y={y} small>{name} = {sf(value, 6)}</Label></g>)}</Scene>);
+  const unequal = cutSweep(.2, 'unequal'), rows = [
+    ['Two equal triangles, bridge 0.2', normalized.values[1], exhaustiveConductance(graph), 'A, B, C | D, E, F'],
+    ['Unequal degrees and tail, joining weight 0.2', unequal.spectrum.values[1], exhaustiveConductance(unequal), 'A, B, C | D, E, F']
+  ];
+  return figure('cheeger', 'Cheeger bands for two graphs, with each actual bottleneck', 'The shaded band is every conductance value Cheeger’s inequality permits for φ*, from ν₂/2 to √(2ν₂). The amber dot is the best conductance found by checking all 62 nontrivial subsets. Both bottlenecks sit just above the lower end; the upper end is valid but loose. Both rows share one 0 to 0.4 axis.', <>{rows.map(([name, nu, phi, cut]) => <div key={name}><p>{name}: ν₂ = {sf(nu, 6)}; best cut {cut}.</p><CheegerBand nu={nu} phi={phi} label={`${name}: permitted band from ${sf(nu / 2, 4)} to ${sf(Math.sqrt(2 * nu), 3)} with actual best conductance ${sf(phi, 4)}`} /></div>)}</>);
 }
 export function SpectralWeightedMedianFigure() {
   const y = [-2, -1, 4 / 3], z = [-1, 0, 7 / 3], degrees = [1, 2, 3];
@@ -76,6 +98,24 @@ export function SpectralThresholdDensityFigure() {
 }
 export function RowDrawing({ state = cluster, selected = 2 }) {
   return <><Matrix values={state.raw} columns={['u1', 'u2', 'u3']} label="All three raw spectral columns, one row per node" highlight={i => i === selected} /><SignedBars values={state.raw[selected]} secondary={state.points[selected]} secondaryName="unit row" names={['coord 1', 'coord 2', 'coord 3']} scale={1} label="Selected raw row and its unit-length direction" /><p>{String.fromCharCode(65 + selected)} raw norm = {sf(state.rowNorms[selected], 7)}. Divide every amber coordinate by this same norm to obtain the cyan row; its squared length is {sf(dot(state.points[selected], state.points[selected]), 8)}.</p></>;
+}
+const subscripts = index => String(index).split('').map(digit => '₀₁₂₃₄₅₆₇₈₉'[digit]).join('');
+function EigengapStems({ values, k = 3, label }) {
+  const px = index => 70 + index * 30, py = value => 180 - 80 * value, clean = values.map(value => Math.abs(value) < 1e-10 ? 0 : value);
+  const gap = clean[k] - clean[k - 1], bracketX = (px(k - 1) + px(k)) / 2;
+  return <Scene height={232} label={label}>
+    <line x1="40" y1="180" x2="320" y2="180" className="sg-axis" /><line x1="40" y1="180" x2="40" y2="36" className="sg-axis" />
+    {[0, 1, 1.5].map(value => <g key={value}><line x1="35" y1={py(value)} x2="40" y2={py(value)} className="sg-axis" /><Label x={31} y={py(value) + 5} anchor="end" small>{sf(value)}</Label></g>)}
+    {clean.map((value, i) => <g key={i}><line x1={px(i)} y1="180" x2={px(i)} y2={py(value)} className={i < k ? 'sg-stem-selected' : 'sg-stem-reference'} /><circle cx={px(i)} cy={py(value)} r="5" className={i < k ? 'sg-dot' : 'sg-reference-dot'} /><Label x={px(i)} y={202} small>{i + 1}</Label></g>)}
+    <line x1={bracketX} y1={py(clean[k - 1])} x2={bracketX} y2={py(clean[k])} className="sg-bracket" /><line x1={bracketX - 5} y1={py(clean[k - 1])} x2={bracketX + 5} y2={py(clean[k - 1])} className="sg-bracket" /><line x1={bracketX - 5} y1={py(clean[k])} x2={bracketX + 5} y2={py(clean[k])} className="sg-bracket" />
+    <Label x={bracketX - 9} y={92} anchor="end" small>eigengap</Label><Label x={bracketX - 9} y={114} anchor="end" small>after k = {k}</Label><Label x={bracketX - 9} y={136} anchor="end" small className="sg-amber-label">{sf(gap, 3)}</Label>
+    <Label x={px(k)} y={py(clean[k]) - 12} small>{sf(clean[k], 3)}</Label>
+    <Label x={180} y={226} small>index i of νᵢ, smallest first</Label>
+  </Scene>;
+}
+export function SpectralEigengapFigure() {
+  const states = [.08, 1].map(weight => ({ weight, values: clusteringState(weight).spectrum.values.map(value => Math.abs(value) < 1e-10 ? 0 : value) }));
+  return figure('eigengap', 'Ordered normalized eigenvalues and the eigengap after three', 'Each stem is one eigenvalue of 𝓛 for the nine-node, three-triangle graph; amber stems are the three modes kept for the embedding, pale stems the six left out. At bridge weight 0.08 three values sit near zero and six near 1.5. Raising both bridges to 1 lifts ν₂ and ν₃ and lowers ν₄, so the gap shrinks. A large gap suggests k = 3 for this affinity; it does not certify that three true communities exist.', <>{states.map(({ weight, values }) => <div key={weight}><p>Bridges C–D and F–G at {sf(weight)}: ν₁ to ν₉ = {values.map(value => sf(value, 4)).join(', ')}.</p><EigengapStems values={values} label={`Nine ordered eigenvalues at bridge ${sf(weight)}; gap ν${subscripts(4)} − ν${subscripts(3)} = ${sf(values[3] - values[2], 3)}`} /></div>)}</>);
 }
 export function SpectralEmbeddingRowFigure() {
   return figure('row-embedding', 'Normalize a spectral row across all selected modes', 'The selected C row uses all three columns, not a two-dimensional drawing. Row normalization preserves its direction and changes its radius to one.', <RowDrawing />);
@@ -146,6 +186,17 @@ export function SpectralEmbeddingConventionFigure() {
   const generalized = cluster.raw[2].map(value => value / Math.sqrt(cluster.degree[2]));
   return figure('embedding-convention', 'Two declared spectral embeddings use different row scalings', 'A generalized embedding divides this C row by √dC. A unit-row embedding divides it by its own three-coordinate length. These are different representations even when a particular fixture yields the same memberships.', <><SignedBars values={generalized} secondary={cluster.points[2]} secondaryName="unit row" scale={1} names={['coordinate 1', 'coordinate 2', 'coordinate 3']} label="Generalized coordinates in amber and unit row in cyan" /><Matrix values={[cluster.raw[2], generalized, cluster.points[2]]} rows={['U row C', 'D⁻½U row C', 'unit U row C']} columns={['1', '2', '3']} label="Exact convention comparison" /></>);
 }
+// Fixed Kamada–Kawai positions (networkx 3.3) in a 420 × 340 box; position carries no measured meaning.
+const karatePositions = [[207,207],[141,193],[224,148],[252,190],[267,249],[266,268],[196,270],[300,186],[134,147],[223,98],[335,242],[129,260],[355,215],[166,158],[16,94],[28,74],[255,324],[96,239],[54,55],[97,161],[91,41],[62,225],[140,36],[283,58],[404,97],[396,120],[180,16],[301,98],[265,97],[222,40],[59,133],[269,136],[135,94],[161,89]];
+function RecordedNetworkDrawing() {
+  const item = recorded.result.equal, member = new Set(item.best.members);
+  const crossing = ([a, b]) => member.has(a) !== member.has(b);
+  return <svg className="sg-scene sg-network-wide" viewBox="0 0 420 340" role="img" aria-label="All 34 recorded members and 78 ties; amber and cyan mark the two selected sides; dashed ties cross the cut"><title>Recorded network with the selected two-way cut</title>
+    {recorded.edges.filter(edge => !crossing(edge)).map(([a, b]) => <line key={`${a}-${b}`} x1={karatePositions[a][0]} y1={karatePositions[a][1]} x2={karatePositions[b][0]} y2={karatePositions[b][1]} className="sg-edge sg-edge-faint" />)}
+    {recorded.edges.filter(crossing).map(([a, b]) => <line key={`${a}-${b}`} x1={karatePositions[a][0]} y1={karatePositions[a][1]} x2={karatePositions[b][0]} y2={karatePositions[b][1]} className="sg-crossing-tie" />)}
+    {karatePositions.map(([x, y], node) => <g key={node}><circle cx={x} cy={y} r="9" fill={member.has(node) ? palette[0] : palette[1]} stroke="#101010" strokeWidth="1" /><text x={x} y={y + 3.5} textAnchor="middle" className="sg-node-id">{node}</text></g>)}
+  </svg>;
+}
 export function RecordedCutDrawing({ affinity = 'equal' }) {
   const item = recorded.result[affinity], member = new Set(item.best.members), coordinates = Array(34);
   item.coordinate_order.forEach((node, i) => { coordinates[node] = item.coordinate_values[i]; });
@@ -155,5 +206,5 @@ export function RecordedCutDrawing({ affinity = 'equal' }) {
   return <><Scene height={650} label={`All thirty-four recorded scalar coordinates for ${affinity} affinities`}><line x1="145" y1="35" x2="145" y2="610" className="sg-axis" />{item.coordinate_order.map((node, i) => <g key={node}><circle cx={145} cy={py(coordinates[node])} r="3" fill={member.has(node) ? palette[0] : palette[1]} /><line x1="148" y1={py(coordinates[node])} x2={210} y2={45 + i * 17} className="sg-coordinate-link" /><Label x={217} y={50 + i * 17} anchor="start" small>{node}: {sf(coordinates[node], 3)}</Label></g>)}<line x1="40" y1={py(item.best.threshold)} x2="170" y2={py(item.best.threshold)} className="sg-threshold" /><Label x={30} y={py(item.best.threshold) - 10} anchor="start" small>threshold</Label><Label x={170} y={640} small>Left: real coordinate. Right: ranked labels.</Label></Scene><Matrix values={edges.map(([a, b, weight]) => [a, b, affinity === 'equal' ? 1 : weight])} rows={edges.map((_, i) => i + 1)} columns={['source ID', 'target ID', 'weight']} label="Every crossing edge, with stable source node IDs" /><p>{edges.length} crossing edges; crossing weight {item.best.crossing}; side volumes {item.best.volumes.join(' and ')}; φ = {sf(item.best.conductance, 7)}.</p></>;
 }
 export function SpectralRecordedCutFigure() {
-  return figure('recorded', 'Observed network cut under two declared affinities', 'This offline carrier retains source node IDs and interaction context. Equal versus context affinities select the same membership on this example, while the complete operators and low-subspace projectors differ. Neither partition is presented as historical faction truth.', <><p>Equal affinity</p><RecordedCutDrawing /><p>Context affinity</p><RecordedCutDrawing affinity="context" /><p>Two-mode projector difference ‖Pequal−Pcontext‖F = {sf(recorded.result.low_subspace_projector_difference, 7)}. Node ID 0 is the separately declared singleton baseline.</p></>);
+  return figure('recorded', 'Observed network cut under two declared affinities', 'This offline carrier retains source node IDs and interaction context. Equal versus context affinities select the same membership on this example, while the complete operators and low-subspace projectors differ. Neither partition is presented as historical faction truth.', <><RecordedNetworkDrawing /><p>Node-link view: amber IDs form the side containing 8, 9, 14 and 33 (18 members); cyan IDs form the other side (16 members, including 0). The ten dashed ties are the crossing edges listed in the tables below. Both affinities select this membership.</p><p>Equal affinity</p><RecordedCutDrawing /><p>Context affinity</p><RecordedCutDrawing affinity="context" /><p>Two-mode projector difference ‖Pequal−Pcontext‖F = {sf(recorded.result.low_subspace_projector_difference, 7)}. Node ID 0 is the separately declared singleton baseline.</p></>);
 }

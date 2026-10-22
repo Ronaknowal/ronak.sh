@@ -1,7 +1,7 @@
 export const eigenvalueExamples = {
   symmetricPairs: {
     file: 'eigen_symmetric_pairs.py',
-    title: 'Check the original symmetric transformation without relying on vector signs',
+    title: 'Check the symmetric transformation without relying on vector signs',
     code: `import numpy as np
 
 A = np.array([[2.0, 1.0], [1.0, 2.0]])
@@ -77,7 +77,7 @@ print("pair residuals:", np.linalg.norm(A @ S - S * values, axis=0).tolist())`,
   },
   pcaProjection: {
     file: 'eigen_pca_projection.py',
-    title: 'Complete the original PCA idea with data, projections and an SVD check',
+    title: 'Compute PCA for the four-point dataset, with projections and an SVD check',
     code: `import numpy as np
 
 observations = np.array([[-2.0, -1.0], [-1.0, -2.0], [1.0, 2.0], [2.0, 1.0]])

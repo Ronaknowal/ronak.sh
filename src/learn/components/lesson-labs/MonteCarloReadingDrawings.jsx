@@ -14,17 +14,18 @@ const mechanisms = {
   M18: Estimation.TransitionDrawing, M19: Hamiltonian.BetaIngredients, M20: Hamiltonian.ProposalTest,
   M21: Labs.TraceReadingLab, M22: Hamiltonian.WaitOccupancy, M23: Hamiltonian.StartDependence,
   M24: Hamiltonian.PhaseObject, M25: Hamiltonian.ForceDrawing, M26: Hamiltonian.ExactOrbit,
-  M27: Hamiltonian.LeapfrogSegments, M28: Labs.OneStepReadingLab, M29: Hamiltonian.ShearCell,
+  M27: Labs.OneStepReadingLab, M28: Labs.OneStepReadingLab, M29: Hamiltonian.ShearCell,
   M30: Hamiltonian.ReversiblePath, M31: Hamiltonian.EnergyAcceptance, M32: Labs.PhaseReadingLab,
   M33: Hamiltonian.MetricGeometry, M34: Hamiltonian.FunnelGeometry, M35: Hamiltonian.TransformStrips,
   M36: Hamiltonian.MissingJacobian, M37: Hamiltonian.ObservedPairs, M38: Hamiltonian.JointPosterior,
   M39: Hamiltonian.JointHamiltonian, M40: Nuts.FirstTurnIllustration, M41: Nuts.SliceEligibility,
-  M42: Nuts.DoublingTree, M43: Labs.NutsReadingLab, M44: Nuts.EndpointProjections,
+  M42: Labs.NutsReadingLab, M43: Labs.NutsReadingLab, M44: Nuts.EndpointProjections,
   M45: Nuts.SubtreeExclusion, M46: Nuts.CandidateSelection, M47: Diagnostics.LagBands,
   M48: Labs.CorrelationReadingLab, M49: Diagnostics.ThinningTimeline, M50: Diagnostics.DiagnosticChains,
   M51: Diagnostics.RankMapping, M52: Diagnostics.FoldedSpread, M53: Diagnostics.BatchBlocks,
   M54: Diagnostics.AdaptationWindows, M55: Diagnostics.WarningGeometry,
   M56: Diagnostics.ConditionalAlternation, M57: Diagnostics.MaintainedArrays, M58: Diagnostics.MethodObjects,
+  M59: Hamiltonian.CorrelatedComparison, M60: Diagnostics.MissingMode,
 };
 
 export default function MonteCarloReadingDrawing({ id }) {

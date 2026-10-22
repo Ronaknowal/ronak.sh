@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
+import { createContext, useContext, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 // A staged investigation shared by several figures in reading order. Each family owns its
 // values, drafts and reset; one family never changes another family's model.
@@ -42,7 +42,7 @@ export const dynColours = {
 
 // True minus signs, finite precision only at display, and explicit infinities.
 export function dynNumber(value, digits = 6) {
-  if (value === null || value === undefined || Number.isNaN(value)) return 'undefined';
+  if (value === null || value === undefined || Number.isNaN(value)) return '—';
   if (!Number.isFinite(value)) return value < 0 ? '−∞' : '∞';
   if (value === 0) return '0';
   if (Math.abs(value) < 1e-4 || Math.abs(value) >= 1e6) {
@@ -56,26 +56,32 @@ export function dynNumber(value, digits = 6) {
 // Rotation formulas leave rounding residue such as 1e-16 where the exact value is 0.
 export const dynClean = value => (Math.abs(value) < 1e-12 ? 0 : value);
 
+// Equations and tables keep their own region. A wide equation first shrinks a little; only if it
+// still does not fit does the region scroll (it is then focusable for the arrow keys).
 function ReadingRegion({ label, children, kind = 'drawing' }) {
   const ref = useRef(null);
-  const hintId = useId();
-  const [overflow, setOverflow] = useState(false);
-  useEffect(() => {
+  const [fit, setFit] = useState('fits');
+  useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return undefined;
-    const measure = () => setOverflow(element.scrollWidth > element.clientWidth + 2);
+    const measure = () => {
+      const fits = () => element.scrollWidth <= element.clientWidth + 2;
+      for (const stage of ['fits', 'tight', 'tighter']) {
+        element.dataset.fit = stage;
+        if (fits()) { setFit(stage); return; }
+      }
+      setFit('scroll');
+    };
     measure();
+    // The region's own box does not change when the root text grows; its content does.
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     if (element.firstElementChild) observer.observe(element.firstElementChild);
     return () => observer.disconnect();
   }, [children]);
   return <div className="dyn-region">
-    {overflow && <p id={hintId} className="dyn-scroll-hint">
-      Scroll sideways to see the complete {kind}; focus it and use the arrow keys.
-    </p>}
-    <div ref={ref} className="dyn-scroll" role="region" aria-label={label}
-      aria-describedby={overflow ? hintId : undefined} tabIndex={overflow ? 0 : undefined}>
+    <div ref={ref} className={`dyn-scroll dyn-scroll--${kind}`} data-fit={fit} role="region" aria-label={label}
+      tabIndex={fit === 'scroll' ? 0 : undefined}>
       {children}
     </div>
   </div>;
@@ -95,21 +101,46 @@ export function DynFigure({ id, label, children, caption }) {
   </figure>;
 }
 
-// One SVG drawing. Labels are drawn at reader size: the drawing keeps a minimum width
-// in rem, so enlarging the root text enlarges the drawing rather than shrinking its labels.
-export function DynScene({ label, width = 440, height = 300, minRem = 20, children }) {
+// One SVG drawing. It scales to the reading column and never scrolls. SVG text drawn in
+// viewBox units shrinks with the drawing, so when enlarged root text makes the labels small
+// relative to the prose, the labels are enlarged (at most 1.2 times) to stay legible. `children`
+// may be a function of that factor so a plot can widen its margins to match.
+const LabelScale = createContext(1);
+export function DynScene({ label, width = 440, height = 300, children }) {
   const titleId = useId();
-  return <ReadingRegion label={label}>
-    <svg className="dyn-scene" viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={titleId}
-      style={{ minWidth: `${minRem}rem`, maxWidth: `${width * 1.15 / 16}rem` }}>
+  const ref = useRef(null);
+  const probe = useRef(null);
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    const svg = ref.current;
+    if (!svg) return undefined;
+    const measure = () => {
+      const shown = svg.getBoundingClientRect().width;
+      const root = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      if (!shown) return;
+      const rendered = 16 * shown / width;
+      const next = Math.min(1.2, Math.max(1, 0.62 * root / rendered));
+      setScale(previous => (Math.abs(previous - next) < 0.02 ? previous : Math.round(next * 100) / 100));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(svg);
+    if (probe.current) observer.observe(probe.current);
+    return () => observer.disconnect();
+  }, [width]);
+  return <div className="dyn-drawing">
+    <span ref={probe} className="dyn-rem-probe" aria-hidden="true" />
+    <svg ref={ref} className="dyn-scene" viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={titleId}
+      style={{ maxWidth: `${width * 1.15 / 16}rem` }} data-label-scale={scale}>
       <title id={titleId}>{label}</title>
-      {children}
+      <LabelScale.Provider value={scale}>{typeof children === 'function' ? children(scale) : children}</LabelScale.Provider>
     </svg>
-  </ReadingRegion>;
+  </div>;
 }
 
 export function DynText({ x, y, anchor = 'start', colour = dynColours.text, size = 16, weight, children }) {
-  return <text x={x} y={y} textAnchor={anchor} fill={colour} fontSize={size} fontWeight={weight}
+  const scale = useContext(LabelScale);
+  return <text x={x} y={y} textAnchor={anchor} fill={colour} fontSize={size * scale} fontWeight={weight}
     className="dyn-label">{children}</text>;
 }
 
@@ -159,13 +190,14 @@ const defaultTicks = domain => [...new Set([domain[0], ...(domain[0] < 0 && doma
 // children may be a function receiving the scales, so marks are placed in model coordinates.
 export function DynPlot({
   label, xDomain, yDomain, xLabel, yLabel, width = 440, height = 300, equal = false,
-  xTicks, yTicks, series = [], references = [], clip = true, minRem, margin = {}, children,
+  xTicks, yTicks, series = [], references = [], clip = true, margin = {}, children,
 }) {
   const clipId = useId();
-  const left = margin.left ?? 62;
-  const right = width - (margin.right ?? 22);
-  const top = margin.top ?? 30;
-  let bottom = height - (margin.bottom ?? 52);
+  return <DynScene label={label} width={width} height={height}>{m => {
+  const left = (margin.left ?? 62) * m;
+  const right = width - (margin.right ?? 22) * (m > 1 ? 1.4 : 1);
+  const top = (margin.top ?? 30) * m;
+  let bottom = height - (margin.bottom ?? 52) * m;
   let plotRight = right;
   if (equal) {
     const xSpan = xDomain[1] - xDomain[0];
@@ -181,20 +213,21 @@ export function DynPlot({
   const xs = xTicks ?? defaultTicks(xDomain);
   const ys = yTicks ?? defaultTicks(yDomain);
   const scales = { x, y, left, right: plotRight, top, bottom };
-  return <DynScene label={label} width={width} height={height} minRem={minRem}>
+  return <>
     <defs><clipPath id={clipId}><rect x={left - 1} y={top - 1} width={plotRight - left + 2} height={bottom - top + 2} /></clipPath></defs>
     <line x1={left} y1={axisY} x2={plotRight} y2={axisY} stroke={dynColours.guide} />
     <line x1={axisX} y1={top} x2={axisX} y2={bottom} stroke={dynColours.guide} />
     {xs.map(value => <g key={`x${value}`}>
       <line x1={x(value)} x2={x(value)} y1={bottom} y2={bottom + 5} stroke={dynColours.guide} />
-      <DynText x={x(value)} y={bottom + 21} anchor="middle" colour="#c8c5bf">{dynNumber(value, 3)}</DynText>
+      <DynText x={value === xDomain[0] && value !== 0 ? x(value) - 2 : x(value)} y={bottom + 21 * m}
+        anchor={value === xDomain[0] && value !== 0 ? 'start' : 'middle'} colour="#c8c5bf">{dynNumber(value, 3)}</DynText>
     </g>)}
     {ys.filter(value => !(value !== 0 && value === yDomain[0] && xDomain[0] !== 0 && xs.includes(xDomain[0]))).map(value => <g key={`y${value}`}>
       <line x1={left - 5} x2={left} y1={y(value)} y2={y(value)} stroke={dynColours.guide} />
-      <DynText x={left - 9} y={y(value) + 5} anchor="end" colour="#c8c5bf">{dynNumber(value, 3)}</DynText>
+      <DynText x={left - 9} y={y(value) + 5 * m} anchor="end" colour="#c8c5bf">{dynNumber(value, 3)}</DynText>
     </g>)}
-    {xLabel && <DynText x={(left + plotRight) / 2} y={bottom + 42} anchor="middle" colour="#c8c5bf">{xLabel}</DynText>}
-    {yLabel && <DynText x={left} y={top - 12} colour="#c8c5bf">{yLabel}</DynText>}
+    {xLabel && <DynText x={(left + plotRight) / 2} y={bottom + 45 * m} anchor="middle" colour="#c8c5bf">{xLabel}</DynText>}
+    {yLabel && <DynText x={left} y={top - 12 * m} colour="#c8c5bf">{yLabel}</DynText>}
     <g clipPath={clip ? `url(#${clipId})` : undefined}>
       {references.map((reference, index) => reference.axis === 'x'
         ? <line key={index} x1={x(reference.value)} x2={x(reference.value)} y1={top} y2={bottom}
@@ -211,7 +244,8 @@ export function DynPlot({
       </g>)}
     </g>
     {typeof children === 'function' ? children(scales) : children}
-  </DynScene>;
+  </>;
+  }}</DynScene>;
 }
 
 export function dynSamples(start, end, fn, intervals = 120) {
@@ -230,10 +264,10 @@ export function DynKey({ items }) {
   return <ul className="dyn-key">{items.map(([swatch, text], index) => <li key={index}>
     {swatch.marker
       ? <svg className="dyn-key-marker" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
-        <DynPoint x={9} y={9} kind={swatch.marker} colour={swatch.colour} r={6} />
+        <DynPoint x={9} y={9} kind={swatch.marker} colour={swatch.colour} r={swatch.marker === 'ring' ? 4.5 : 6} />
       </svg>
       : <span className={`dyn-swatch dyn-swatch--${swatch.shape ?? 'line'}`}
-        style={{ '--dyn-swatch': swatch.colour }} aria-hidden="true" />}{text}
+        style={{ '--dyn-swatch': swatch.colour }} aria-hidden="true" />}<span>{text}</span>
   </li>)}</ul>;
 }
 

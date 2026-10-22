@@ -10,7 +10,7 @@
 .stochastic-processes-lesson { overflow-wrap: anywhere; }
 .sp-reading-region, .sp-plot { min-width: 0; max-width: 100%; }
 .sp-scroll-hint { font-size: .83em; line-height: 1.6; margin-block: .5rem; }
-.sp-svg { display: block; max-width: none; height: auto; overflow: visible; color: #ded5bf; }
+.sp-svg { display: block; height: auto; overflow: visible; color: #ded5bf; }
 .sp-label { fill: #ded5bf; font: 12px ui-monospace, monospace; }
 .sp-line { fill: none; stroke: #edc267; stroke-width: 2; }
 .sp-family-muted { opacity: .35; stroke-width: 1; }
@@ -29,9 +29,9 @@
 .sp-panel { min-width: 0; }
 @container sp-mechanism (max-width: 42rem) { .sp-compare { grid-template-columns: minmax(0, 1fr); } }
 .sp-table, .sp-local-scroll, .sp-equation { max-width: 100%; overflow: auto; outline-offset: 4px; }
-.sp-table table { border-collapse: collapse; width: max-content; min-width: 100%; font-size: .86em; }
+.sp-table table { border-collapse: collapse; width: 100%; font-size: .86em; }
 .sp-table caption { text-align: left; padding-block: .65rem; white-space: normal; max-width: 36rem; }
-.sp-table th, .sp-table td { padding: .5rem .7rem; text-align: right; white-space: nowrap; border-bottom: 1px solid #39352d; }
+.sp-table th, .sp-table td { padding: .5rem .7rem; text-align: right; white-space: normal; overflow-wrap: normal; word-break: normal; border-bottom: 1px solid #39352d; }
 .sp-table th:first-child { text-align: left; }
 .sp-matrix :is(th, td) { border: 1px solid #5b574e; }
 .sp-units { font-size: .83em; color: #ded5bf; line-height: 1.6; }
@@ -44,3 +44,24 @@
 .sp-controls output { white-space: nowrap; flex: none; }
 .sp-error { color: #edc267; }
 .stochastic-processes-lesson strong { overflow-wrap: normal; }
+.sp-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sp-power-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1rem 1.4rem; }
+.sp-fan { stroke: #ded5bf; stroke-width: 1; opacity: .6; }
+.sp-label.sp-faint { opacity: .6; }
+@container sp-mechanism (max-width: 26rem) {
+  .sp-stackable table, .sp-stackable tbody, .sp-stackable tr, .sp-stackable th, .sp-stackable td { display: block; width: 100%; }
+  .sp-stackable caption { display: block; }
+  .sp-stackable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .sp-stackable tr { border-bottom: 1px solid #39352d; padding-block: .45rem; }
+  .sp-stackable th, .sp-stackable td { border: 0; text-align: left; padding: .12rem 0; }
+  .sp-stackable td::before { content: attr(data-label) ": "; color: #a9a08c; }
+  .sp-matrix table { font-size: .72em; }
+  .sp-matrix :is(th, td) { padding: .35rem .4rem; }
+}
+@container sp-mechanism (max-width: 18rem) {
+  .sp-label { font-size: 14px; }
+}
+.sp-equation-block { container: sp-equation / inline-size; }
+@container sp-equation (max-width: 18rem) {
+  .sp-equation .katex-display > .katex { font-size: 1em; }
+}

@@ -96,6 +96,18 @@ function sampleIdentities(coordinates, palette = ['a', 'c', 'b']) {
     };
   };
 }
+// The tangent drawn only where it lies inside the plotted rectangle (a steep tangent must not run into the axis labels).
+function tangentSegment(domain, range, x0, y0, slope) {
+  const at = t => y0 + slope * (t - x0);
+  let lo = domain[0], hi = domain[1];
+  if (slope !== 0) {
+    const a = x0 + (range[0] - y0) / slope, b = x0 + (range[1] - y0) / slope;
+    lo = Math.max(lo, Math.min(a, b));
+    hi = Math.min(hi, Math.max(a, b));
+  } else if (y0 < range[0] || y0 > range[1]) return null;
+  if (!(lo < hi) || !Number.isFinite(lo) || !Number.isFinite(hi)) return null;
+  return [[lo, at(lo)], [hi, at(hi)]];
+}
 const fixtureOptions = [['cycle', 'Cubic x³−2x+2'], ['square', 'x²−2'], ['repeated', '(x−1)²']];
 export function BracketLab() {
   const lab = useInvestigation({
@@ -186,20 +198,21 @@ export function NewtonLab() {
     }, (_, i) => f(domain[0] + (domain[1] - domain[0]) * i / 100)),
     range = bounds([...values, 0]),
     sample = sampleIdentities([a.start, ...m.steps.map(r => r.next)], ['a', 'b', 'c']);
-  return <Figure id="NM17" caption="Each visited coordinate keeps its sample ID, colour and shape when it becomes current. The root bracket and central 80% acceptance span are separate. A hollow P marks the proposal, not an evaluated visit. Plot sample IDs match the role-labelled ledger."><Plot domain={domain} range={range} xLabel="input x" yLabel="function and current tangent">{p => <>
-    {p.curve(f)}{p.curve(t => value + slope * (t - x), C.neutral)}
+  return <Figure id="NM17" caption="Each visited coordinate keeps its sample ID, colour and shape when it becomes current. The root bracket and central 80% acceptance span are separate. A hollow P marks the proposal, not an evaluated visit. The table below uses the same sample IDs."><Plot domain={domain} range={range} xLabel="input x" yLabel="function and current tangent">{p => <>
+    {p.curve(f)}{tangentSegment(domain, range, x, value, slope) && p.line(...tangentSegment(domain, range, x, value, slope), C.neutral)}
     {a.method === 'safe' && row && <>{p.line([row.lower, 0], [row.upper, 0], C.neutral, {
             strokeWidth: 5
-          })}{p.line([row.lower + .1 * (row.upper - row.lower), range[0] + .12 * (range[1] - range[0])], [row.upper - .1 * (row.upper - row.lower), range[0] + .12 * (range[1] - range[0])], C.c, {
-            strokeWidth: 5
+          })}{p.line([row.lower + .1 * (row.upper - row.lower), range[0] + .12 * (range[1] - range[0])], [row.upper - .1 * (row.upper - row.lower), range[0] + .12 * (range[1] - range[0])], C.reference, {
+            strokeWidth: 5,
+            strokeDasharray: '6 4'
           })}</>}
     <g data-sample-id={sample(x).id} data-sample-coordinate={x} data-sample-role={sample(x).role}>{p.mark([x,value],sample(x).role,'',true)}<text x={p.x(x)} y={p.y(value)-.9*p.f} fill={C[sample(x).role]} textAnchor="middle">{sample(x).id}</text></g>
-    {row && <><g data-sample-id={sample(row.next).id} data-sample-coordinate={row.next} data-sample-role={sample(row.next).role}>{p.mark([row.next,row.nextValue],sample(row.next).role)}<text x={p.x(row.next)} y={p.y(row.nextValue)+1.5*p.f} fill={C[sample(row.next).role]} textAnchor="middle">{sample(row.next).id}</text>{p.line([row.next, 0], [row.next, row.nextValue], C[sample(row.next).role], {
+    {row && <><g data-sample-id={sample(row.next).id} data-sample-coordinate={row.next} data-sample-role={sample(row.next).role}>{p.mark([row.next,row.nextValue],sample(row.next).role)}{(Math.abs(p.x(row.next)-p.x(x))>2.5*p.f||Math.abs(p.y(row.nextValue)-p.y(value))>2*p.f)&&<text x={p.x(row.next)} y={p.y(row.nextValue)-.9*p.f} fill={C[sample(row.next).role]} textAnchor="middle">{sample(row.next).id}</text>}{p.line([row.next, 0], [row.next, row.nextValue], C[sample(row.next).role], {
               strokeDasharray: '4 4'
             })}</g>
-    {row.proposal !== null && (row.proposal >= domain[0] && row.proposal <= domain[1] ? p.mark([row.proposal,0],'reference','P') : <>{p.arrow([row.proposal < domain[0] ? domain[0] + .1 * (domain[1] - domain[0]) : domain[1] - .1 * (domain[1] - domain[0]), 0], [row.proposal < domain[0] ? domain[0] : domain[1], 0], C.reference)}{p.mark([row.proposal < domain[0] ? domain[0] : domain[1], 0], 'reference', row.proposal < domain[0] ? '← P' : 'P →')}</>)}
+    {row.proposal !== null && (row.proposal >= domain[0] && row.proposal <= domain[1] ? p.mark([row.proposal,0],'reference','P',false,'below') : <>{p.arrow([row.proposal < domain[0] ? domain[0] + .1 * (domain[1] - domain[0]) : domain[1] - .1 * (domain[1] - domain[0]), 0], [row.proposal < domain[0] ? domain[0] : domain[1], 0], C.reference)}{p.mark([row.proposal < domain[0] ? domain[0] : domain[1], 0], 'reference', row.proposal < domain[0] ? '← P' : 'P →')}</>)}
     </>}
-  </>}</Plot>{a.method === 'safe' && row && <Equation>Gray root bracket [{number(row.lower)}, {number(row.upper)}]. Violet lower rail: central 80% acceptance span [{number(row.lower + .1 * (row.upper - row.lower))}, {number(row.upper - .1 * (row.upper - row.lower))}]. Full proposal {row.proposal === null ? 'undefined' : number(row.proposal)}{row.proposal !== null && (row.proposal < domain[0] || row.proposal > domain[1]) ? ' lies beyond the plotted axis; the continuation arrow marks its direction.' : '.'} Actual evaluated visit {sample(row.next).id}: x={number(row.next)}.</Equation>}<p className="nm-status">At x={number(x)}, f={number(value)}, slope={number(slope)}. {row ? `Full proposal ${row.proposal === null ? 'undefined (zero slope)' : number(row.proposal)}; actual next ${number(row.next)}, f(next)=${number(row.nextValue)}: ${row.reason}.` : `${m.status}.`} {row && lab.index === m.steps.length - 1 ? m.status : ''}</p><Controls lab={lab} fields={[{
+  </>}</Plot>{a.method === 'safe' && row && <Equation>Gray root bracket [{number(row.lower)}, {number(row.upper)}]. Dashed pale lower rail: central 80% acceptance span [{number(row.lower + .1 * (row.upper - row.lower))}, {number(row.upper - .1 * (row.upper - row.lower))}]. Full proposal {row.proposal === null ? 'none (zero slope)' : number(row.proposal)}{row.proposal !== null && (row.proposal < domain[0] || row.proposal > domain[1]) ? ' lies beyond the plotted axis; the continuation arrow marks its direction.' : '.'} Actual evaluated visit {sample(row.next).id}: x={number(row.next)}.</Equation>}<p className="nm-status">At x={number(x)}, f={number(value)}, slope={number(slope)}. {row ? `Full proposal ${row.proposal === null ? 'none (zero slope)' : number(row.proposal)}; actual next ${number(row.next)}, f(next)=${number(row.nextValue)}: ${row.reason}.` : `${m.status}.`} {row && lab.index === m.steps.length - 1 ? m.status : ''}</p><Controls lab={lab} fields={[{
       name: 'fixture',
       label: 'Function',
       options: fixtureOptions
@@ -216,9 +229,9 @@ export function NewtonLab() {
     }, {
       name: 'upper',
       label: 'Safeguard upper'
-    }]}><Steps lab={lab} length={m.steps.length} /></Controls><Table caption="Inspected proposals and actual visits" headers={['step', 'current sample', 'proposal', 'actual next sample', 'decision']} rows={m.steps.slice(0, lab.index + 1).map(r => [r.iteration, `${sample(r.current).id}: ${number(r.current)}`, r.proposal === null ? 'undefined' : number(r.proposal), <span style={{
+    }]}><Steps lab={lab} length={m.steps.length} /></Controls><Table caption="Inspected proposals and actual visits" headers={['step', 'current sample', 'proposal', 'actual next sample', 'decision']} rows={m.steps.slice(0, lab.index + 1).map(r => [r.iteration, `${sample(r.current).id}: ${number(r.current)}`, r.proposal === null ? 'none (zero slope)' : number(r.proposal), <span style={{
       color: C[sample(r.next).role]
-    }}>{sample(r.next).label}: {number(r.next)}</span>, r.reason])} /><Equation>The cubic default bracket is [−2,0]. For x²−2, use [0,2] when safeguarding. A touching root cannot supply the required opposite signs. Work limit:20 rows.</Equation></Figure>;
+    }}>{sample(r.next).label}: {number(r.next)}</span>, r.reason])} /><Equation>The cubic default bracket is [−2,0]. For x²−2, use [0,2] when safeguarding. A touching root cannot supply the required opposite signs. Work limit: 20 rows.</Equation></Figure>;
 }
 export function DifferenceLab() {
   const lab = useInvestigation({
@@ -263,8 +276,8 @@ export function DifferenceLab() {
     }]} /><Weighted nodes={m.nodes.map((n, i) => ({
       ...n,
       role: roles[i],
-      label: `sample x=${number(n.x)}`
-    }))} divisor={m.denominator} available={m.estimate !== null} unavailableReason={m.status} /><Equation>{m.estimate === null ? 'The stored numerator remains inspectable. Coincident coordinates do not supply distinct samples, so division stops and the derivative is unavailable.' : a.stencil === 'second' ? 'Second derivative: function units per input².' : 'First derivative: function units per input.'} Actual sampled offset: {number(offset)}.</Equation><ErrorSweep rows={lab.model.sweep} selected={a.exponent} /></Figure>;
+      label: `sample x=${number(n.x, a.exponent > 6 ? 17 : 8)}`
+    }))} precision={a.exponent > 6 ? 17 : 8} divisor={m.denominator} available={m.estimate !== null} unavailableReason={m.status} /><Equation>{m.estimate === null ? 'The stored numerator remains inspectable. Coincident coordinates do not supply distinct samples, so division stops and the derivative is unavailable.' : a.stencil === 'second' ? 'Second derivative: function units per input².' : 'First derivative: function units per input.'} Actual sampled offset: {number(offset)}.</Equation><ErrorSweep rows={lab.model.sweep} selected={a.exponent} /></Figure>;
 }
 function ErrorSweep({
   rows,
@@ -359,25 +372,28 @@ export function AdaptiveLab() {
     }, {
       name: 'fixture',
       label: 'Function',
-      options: [['peak', 'Resolved peak'], ['blind', 'Five-node blind polynomial']]
-    }]}><button disabled={lab.index === 0} type="button" onClick={() => lab.setIndex(i => i - 1)}>Previous leaf</button><button disabled={lab.index >= m.leaves.length - 1} type="button" onClick={() => lab.setIndex(i => i + 1)}>Next leaf</button></Controls>{leaf && <><Facts rows={[["selected leaf", `[${number(leaf.lower)},${number(leaf.upper)}]`], ['coarse', number(detail.coarse)], ['refined', number(detail.refined)], ['|difference|/15', number(detail.error)], ['budget', number(leaf.budget)], ['decision', leaf.accepted ? 'estimated acceptance' : 'depth exhausted; tolerance not met']]} /><Table caption="Selected leaf: actual cached values in both Simpson sums" headers={['x', 'f(x)', 'coarse weight', 'refined weight']} rows={detail.xs.map((x, i) => [number(x), number(detail.values[i]), [1, 0, 4, 0, 1][i], [1, 4, 2, 4, 1][i]])} /></>}<Plot domain={[0, 1]} range={[0, 1]} xLabel="leaf partition x" yLabel="selected leaf outline">{p => <>{m.leaves.map((r, i) => <g key={r.lower}>{p.polygon([[r.lower, .2], [r.upper, .2], [r.upper, .8], [r.lower, .8]], r.accepted ? C.a : C.invalid, {
+      options: [['peak', 'Resolved peak'], ['blind', 'Five-zero polynomial g']]
+    }]}><button disabled={lab.index === 0} type="button" onClick={() => lab.setIndex(i => i - 1)}>Previous leaf</button><button disabled={lab.index >= m.leaves.length - 1} type="button" onClick={() => lab.setIndex(i => i + 1)}>Next leaf</button></Controls>{leaf && <><Facts rows={[["selected leaf", `[${number(leaf.lower)},${number(leaf.upper)}]`], ['coarse', number(detail.coarse)], ['refined', number(detail.refined)], ['|difference|/15', number(detail.error)], ['budget', number(leaf.budget)], ['decision', leaf.accepted ? 'estimated acceptance' : 'depth exhausted; tolerance not met']]} /><Table caption="Selected leaf: actual cached values in both Simpson sums" headers={['x', 'f(x)', 'coarse weight', 'refined weight']} rows={detail.xs.map((x, i) => [number(x), number(detail.values[i]), [1, 0, 4, 0, 1][i], [1, 4, 2, 4, 1][i]])} /></>}<Plot domain={[0, 1]} range={[0, 1]} xLabel="x, leaf intervals (white outline: selected)" lanes={[[.5, "leaves"]]}>{p => <>{m.leaves.map((r, i) => <g key={r.lower}>{p.polygon([[r.lower, .2], [r.upper, .2], [r.upper, .8], [r.lower, .8]], r.accepted ? C.a : C.invalid, {
             fillOpacity: .15,
             stroke: i === lab.index ? C.selection : C.neutral,
             strokeWidth: i === lab.index ? 3 : 1
-          })}</g>)}</>}</Plot><Equation>Rose intervals have exhausted depth while their estimate exceeds their budget. The blind fixture can pass its first estimator regardless of greater depth allowance.</Equation></Figure>;
+          })}</g>)}</>}</Plot><Equation>Rose intervals have exhausted depth while their estimate exceeds their budget. The five-zero polynomial passes its first test however much depth is allowed.</Equation></Figure>;
 }
 function VolumeInterval({
   state,
   target
 }) {
+  // Neutral ticks: the interval's ends are bounds, not sample identities, so they take no identity hue.
   const lo = state.estimate - state.integralBound,
     hi = state.estimate + state.integralBound,
     domain = bounds([lo, hi, target]);
-  return <Plot domain={domain} range={[0, 1]} xLabel="volume (L), local scale" yLabel="conditional volume interval">{p => <>{p.line([lo, .5], [hi, .5], C.a, {
+  return <Plot domain={domain} range={[0, 1]} xLabel="volume (L), local scale" lanes={[[.45, "V̂ ± E"]]}>{p => <>{p.line([lo, .45], [hi, .45], C.neutral, {
         strokeWidth: 5
-      })}{p.mark([lo, .5], 'a')}{p.mark([hi, .5], 'c')}{p.mark([state.estimate, .5], 'b')}{p.line([target, 0], [target, 1], C.reference, {
+      })}{p.line([lo, .3], [lo, .6], C.neutral)}{p.line([hi, .3], [hi, .6], C.neutral)}{p.line([state.estimate, .25], [state.estimate, .65], C.selection, {
+        strokeWidth: 3
+      })}<text x={p.x(state.estimate)} y={p.y(.02)} textAnchor="middle" fill={C.selection}>V̂</text>{p.line([target, 0], [target, 1], C.reference, {
         strokeDasharray: '5 4'
-      })}</>}</Plot>;
+      })}<text x={p.x(target)} y={p.y(.86)} textAnchor={p.x(target) > p.x(domain[0] + .7 * (domain[1] - domain[0])) ? 'end' : 'start'} dx={p.x(target) > p.x(domain[0] + .7 * (domain[1] - domain[0])) ? -6 : 6} fill={C.reference}>target</text></>}</Plot>;
 }
 export function CalibrationLab() {
   const lab = useInvestigation({
@@ -389,7 +405,7 @@ export function CalibrationLab() {
     return pumpCalibration(s.target, s.n, s.candidate);
   });
   const m = lab.model;
-  return <Figure id="NM48" caption="Refining the inner panel count changes the interval and sign evidence, while candidate time stays fixed. This conditional discretization bound does not enclose all floating-point or physical uncertainty."><VolumeInterval state={m} target={lab.active.target} /><p className="nm-status">T={number(m.candidate)} min, V̂={number(m.estimate)} L ± {number(m.integralBound)} L: {m.sign}. Conditional time bound {number(m.timeBound)} min.</p><Controls lab={lab} fields={[{
+  return <Figure id="NM48" caption="The grey bar is the conditional volume interval V̂ ± E with the white estimate V̂ inside it; the dashed line is the target. Refining the panel count narrows the bar while the candidate time stays fixed."><VolumeInterval state={m} target={lab.active.target} /><p className="nm-status">T={number(m.candidate)} min, V̂={number(m.estimate)} L ± {number(m.integralBound)} L: {m.sign}. Conditional time bound {number(m.timeBound)} min.</p><Controls lab={lab} fields={[{
       name: 'target',
       label: 'Target volume (L)'
     }, {
@@ -414,7 +430,7 @@ export function NestedSearchLab() {
     const found = rows.findIndex((r, i) => i > lab.index && r.outer > row.outer);
     lab.setIndex(found < 0 ? rows.length - 1 : found);
   };
-  return <Figure id="NM49" caption="Controls inspect a precomputed bounded trace: the current row alone drives the diagram and readout. Future results are not presented as already performed. A final refinement uses min(2n, maximum), including non-power-of-two budgets."><Plot domain={[2, 4]} range={[0, 1]} xLabel="time (min), retained outer bracket" yLabel="current outer state">{p => <>{p.line([row.lower, .5], [row.upper, .5], C.c, {
+  return <Figure id="NM49" caption="Step moves through the search one inner integral at a time; the drawing and readout show the current row. The grey bar is the retained outer bracket; sample colours and shapes follow each time value. A final refinement uses min(2n, maximum), so a budget that is not a power of two is still used in full."><Plot domain={[2, 4]} range={[0, 1]} xLabel="time (min), retained outer bracket" lanes={[[.5, "bracket"]]}>{p => <>{p.line([row.lower, .5], [row.upper, .5], C.neutral, {
           strokeWidth: 5
         })}{[[row.lower, 'left'], [row.upper, 'right'], [row.candidate, 'candidate']].map(([x, role]) => <g key={role} data-sample-id={sample(x).id} data-sample-coordinate={x} data-sample-role={sample(x).role}>{p.mark([x, .5], sample(x).role, '', role === 'candidate')}</g>)}</>}</Plot><Facts rows={[[`Left · ${sample(row.lower).id}`,`T=${number(row.lower)}`,sample(row.lower).role],[`Candidate · ${sample(row.candidate).id}`,`T=${number(row.candidate)}`,sample(row.candidate).role],[`Right · ${sample(row.upper).id}`,`T=${number(row.upper)}`,sample(row.upper).role]]}/>{row.panels !== null && <VolumeInterval state={row} target={lab.active.target} />}<p className="nm-status">Row {lab.index + 1}: outer updates {row.outer}, inspected integral calls {calls}; candidate {number(row.candidate)}, radius {number(row.radius)}. {row.panels !== null ? `n=${row.panels}; ${row.sign}; next action: ${row.action}; retained after decision [${row.after.map(v => number(v)).join(',')}].` : `${row.status}.`} {row.status !== 'inner evaluation' ? row.status : ''}</p><Controls lab={lab} fields={[{
       name: 'target',
@@ -425,5 +441,5 @@ export function NestedSearchLab() {
     }, {
       name: 'maximum',
       label: 'Maximum inner panels'
-    }]}><button type="button" disabled={lab.index === 0} onClick={() => lab.setIndex(i => i - 1)}>Back</button><button type="button" disabled={lab.index === rows.length - 1} onClick={() => lab.setIndex(i => i + 1)}>Step inner/action</button><button type="button" disabled={lab.index === rows.length - 1} onClick={nextOuter}>Next outer</button></Controls><Table caption="Inspected work only; no future rows" headers={['outer', 'T', 'panels', 'estimate ± E', 'action']} rows={rows.slice(0, lab.index + 1).map(r => [r.outer, `${sample(r.candidate).id}: ${number(r.candidate)}`, r.panels ?? '—', r.panels === null ? 'no inner call' : `${number(r.estimate)} ± ${number(r.integralBound)}`, r.action])} /></Figure>;
+    }]}><button type="button" disabled={lab.index === 0} onClick={() => lab.setIndex(i => i - 1)}>Back</button><button type="button" disabled={lab.index === rows.length - 1} onClick={() => lab.setIndex(i => i + 1)}>Step inner/action</button><button type="button" disabled={lab.index === rows.length - 1} onClick={nextOuter}>Next outer</button></Controls><Table caption="Steps taken so far" headers={['outer', 'T', 'panels', 'estimate ± E', 'action']} rows={rows.slice(0, lab.index + 1).map(r => [r.outer, `${sample(r.candidate).id}: ${number(r.candidate)}`, r.panels ?? '—', r.panels === null ? 'no inner call' : `${number(r.estimate)} ± ${number(r.integralBound)}`, r.action])} /></Figure>;
 }

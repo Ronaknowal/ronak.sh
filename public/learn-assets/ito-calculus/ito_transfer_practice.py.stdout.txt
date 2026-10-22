@@ -1,4 +1,5 @@
 T13 midpoint -0.5500; half-step increments -0.3500 and 1.1500
+T14 a=-6 b=3; E[(4W^3 - 12tW)^2] = 96 t^3; energy on [0, 1] = 24 (24 T^4)
 T15 terminal [0.3, -0.55] | with B transposed [1.3, -0.8]
 T15 second driver zeroed [1.1, -0.95]
 T12 Milstein with dW=0: 1.088750 versus drift-only Euler 1.100000

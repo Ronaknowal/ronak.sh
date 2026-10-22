@@ -32,9 +32,9 @@ export function LogicArrow({ from, to, marker, missing = false, comparison = fal
   return <path d={`M${start.join(' ')}${curve}${end.join(' ')}`} className={`sets-edge${missing ? ' sets-missing' : comparison ? ' sets-comparison' : ''}`} markerEnd={`url(#${marker})`} />;
 }
 
-export function BinaryBoard({ matrix, rowLabels, columnLabels, highlight, onToggle, label }) {
+export function BinaryBoard({ matrix, rowLabels, columnLabels, highlight, onToggle, label, corner = 'row / column' }) {
   return <div className="sets-logic-matrix-scroll" role="region" tabIndex={0} aria-label={`${label}; scroll horizontally if needed`}>
-    <table className="sets-logic-board"><caption>{label}</caption><thead><tr><th scope="col">row / column</th>{columnLabels.map((name, index) => <th scope="col" key={index}>{name}</th>)}</tr></thead>
+    <table className="sets-logic-board"><caption>{label}</caption><thead><tr><th scope="col">{corner}</th>{columnLabels.map((name, index) => <th scope="col" key={index}>{name}</th>)}</tr></thead>
       <tbody>{rowLabels.map((name, row) => <tr key={row}><th scope="row">{name}</th>{columnLabels.map((column, col) => <td key={col} className={highlight?.(row, col) ? 'sets-cell-selected' : ''}>
         {onToggle ? <button type="button" aria-label={`${name}, ${column}`} aria-pressed={matrix[row][col]} onClick={() => onToggle(row, col)}>{matrix[row][col] ? '1' : '0'}</button> : <span>{matrix[row][col] ? '1' : '0'}</span>}
       </td>)}</tr>)}</tbody>

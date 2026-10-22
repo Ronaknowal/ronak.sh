@@ -276,14 +276,14 @@ export function MapperPipelineDrawing() {
     return [30 + node.interval * 36, group.length === 1 ? 64 : 34 + k * 60];
   });
   return <Fig id="T23" label="Mapper pipeline for twelve circle points: lens bands, pulled-back clusters, and the nerve graph, with point 3 traced"
-    caption={<>Four stages, one data set. (1) Twelve points on a circle; point 3 is amber. (2) The lens is the x-coordinate; four overlapping intervals I₁–I₄ cover its range (overlap 0.4). (3) Inside each band, points closer than θ = 0.6 are clustered; point 3 lies in the overlap of I₂ and I₃, so it belongs to one cluster in each. (4) Every cluster becomes a node, and two nodes are joined when they share a point: point 3 alone makes the amber edge. Six nodes and six edges form a cycle.</>}>
-    <Panel size="small" title="1 · points" label="Twelve circle points with point 3 highlighted" viewBox="0 0 168 128">{points()}</Panel>
-    <Panel size="small" title="2 · lens bands I₁–I₄" label="Four overlapping x-coordinate bands" viewBox="0 0 168 128">
+    caption={<>Four stages, one data set. (1) Twelve points on a circle; point 3 is amber. (2) The lens is the x-coordinate; four overlapping intervals I₁–I₄ cover its range (overlap 0.4). (3) Inside each band, points closer than θ = 0.6 are clustered; point 3 lies in the overlap of I₂ and I₃, so it belongs to one cluster in each. (4) Every cluster becomes a node, and two nodes are joined when they share a point: point 3 alone makes the amber edge. Six nodes and six edges form a cycle. Each interval keeps one hue from its band to its clusters and node rims: I₁ blue, I₂ violet, I₃ orchid, I₄ coral. Amber marks only the traced point and what it touches.</>}>
+    <Panel size="small" title="1 · points" label="Twelve circle points with point 3 highlighted" viewBox="0 0 168 140">{points()}</Panel>
+    <Panel size="small" title="2 · lens bands I₁–I₄" label="Four overlapping x-coordinate bands" viewBox="0 0 168 140">
       {points(true)}
-      {result.cover.map((interval, i) => <Label key={i} x={(px(interval.lower) + px(interval.upper)) / 2} y={126} size={10} tone={INTERVAL_HUES[i]}>{`I${'₁₂₃₄'[i]}`}</Label>)}
+      {result.cover.map((interval, i) => <Label key={i} x={(px(interval.lower) + px(interval.upper)) / 2} y={134} size={10} tone={INTERVAL_HUES[i]}>{`I${'₁₂₃₄'[i]}`}</Label>)}
     </Panel>
-    <Panel size="small" title="3 · clusters per band" label="Clusters inside each band" viewBox="0 0 168 128">{points(false, true)}</Panel>
-    <Panel size="small" title="4 · nerve graph" label="Six Mapper nodes and six overlap edges" viewBox="0 0 168 128">
+    <Panel size="small" title="3 · clusters per band" label="Clusters inside each band" viewBox="0 0 168 140">{points(false, true)}</Panel>
+    <Panel size="small" title="4 · nerve graph" label="Six Mapper nodes and six overlap edges" viewBox="0 0 168 140">
       {result.edges.map(edge => {
         const lit = edge.members.includes(traced);
         return <line key={`${edge.first}-${edge.second}`} x1={nodePos[edge.first][0]} y1={nodePos[edge.first][1]}
@@ -308,7 +308,7 @@ export function MapperOverlapDrawing() {
     return [244 + node.interval * 40, group.length === 1 ? 96 : 50 + k * 92];
   });
   return <Fig id="T24b" label={`Three cover intervals with overlap 0.65: ${result.nodes.length} nodes and ${result.edges.length} edges at threshold 0.6`}
-    caption={<>With three intervals the overlap decides everything. At overlap 0.4 (the lab’s setting) the overlapping stretches of the x-axis happen to contain no sample, so no edges form. Widen the overlap to 0.65 and the overlaps capture points: {result.nodes.length} nodes and {result.edges.length} edges at θ = 0.6. Overlap is a modelling choice with visible consequences.</>}>
+    caption={<>With three intervals the overlap decides everything. At overlap 0.4 (the lab’s setting) the overlapping stretches of the x-axis happen to contain no sample, so no edges form. Widen the overlap to 0.65 and the overlaps capture points: {result.nodes.length} nodes and {result.edges.length} edges at θ = 0.6. Overlap is a modelling choice with visible consequences. Band and node hues follow the intervals as in the pipeline above: I₁ blue, I₂ violet, I₃ orchid.</>}>
     <Panel label="Three wide intervals and their nerve" viewBox="0 0 352 196">
       {result.cover.map((interval, i) => <rect key={i} x={px(interval.lower)} y={20 + i * 4} width={px(interval.upper) - px(interval.lower)}
         height={152 - i * 8} fill={INTERVAL_HUES[i]} fillOpacity={0.08} stroke={INTERVAL_HUES[i]} strokeOpacity={0.7} />)}

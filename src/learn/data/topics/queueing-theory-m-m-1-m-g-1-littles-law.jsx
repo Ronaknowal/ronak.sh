@@ -125,7 +125,7 @@ export default {
         <div className="neural-equation">
           <MathBlock>
             {
-              '\\begin{aligned}b_i&=\\max(a_i,d_{i-1}),\\\\ d_i&=b_i+s_i,\\\\ w_{q,i}&=b_i-a_i,\\\\ t_i&=d_i-a_i=w_{q,i}+s_i.\\end{aligned}'
+              '\\begin{aligned}b_i&=\\max(a_i,d_{i-1}),\\\\ d_i&=b_i+s_i,\\\\ w_{q,i}&=b_i-a_i,\\\\ t_i&=d_i-a_i\\\\ &=w_{q,i}+s_i.\\end{aligned}'
             }
           </MathBlock>
         </div>
@@ -213,14 +213,18 @@ export default {
         <div className="neural-equation">
           <MathBlock>
             {
-              '\\begin{aligned}A_H&=\\int_0^H N(t)\\,dt,\\\\ A_H&=\\sum_i\\bigl[\\min(d_i,H)-a_i\\bigr]_+,\\\\ \\overline N_H&=A_H/H.\\end{aligned}'
+              '\\begin{aligned}A_H&=\\int_0^H N(t)\\,dt,\\\\ A_H&=\\sum_i\\bigl[\\min(d_i,H)\\\\ &\\quad-a_i\\bigr]_+,\\\\ \\overline N_H&=A_H/H.\\end{aligned}'
             }
           </MathBlock>
         </div>
 
         <Prose>
           {
-            'Here A_H names the total area. The positive part [x]₊=max(0,x) excludes jobs not yet arrived. This displayed form assumes no jobs were present before time 0. With earlier arrivals, clip the left endpoint to max(aᵢ,0) as well. For a waiting-only boundary, replace departure dᵢ by start bᵢ. This is an exact finite-window identity, including unfinished jobs.'
+            'Here '
+          }
+          <InlineMath>{'A_H'}</InlineMath>
+          {
+            ' names the total area. The positive part [x]₊=max(0,x) excludes jobs not yet arrived. This displayed form assumes no jobs were present before time 0. With earlier arrivals, clip the left endpoint to max(aᵢ,0) as well. For a waiting-only boundary, replace departure dᵢ by start bᵢ. This is an exact finite-window identity, including unfinished jobs.'
           }
         </Prose>
 
@@ -269,7 +273,7 @@ export default {
         <Prose>{'For a general window [u,v), the same accounting is'}</Prose>
 
         <div className="neural-equation">
-          <MathBlock>{'A_{u,v}=\\sum_i[\\min(d_i,v)-\\max(a_i,u)]_+.'}</MathBlock>
+          <MathBlock>{'\\begin{aligned}A_{u,v}&=\\sum_i[x_i]_+,\\\\ x_i&=\\min(d_i,v)\\\\ &\\quad-\\max(a_i,u).\\end{aligned}'}</MathBlock>
         </div>
 
         <Prose>
@@ -295,12 +299,16 @@ export default {
         </Prose>
 
         <div className="neural-equation">
-          <MathBlock>{'L=\\lambda W,\\qquad L_q=\\lambda W_q.'}</MathBlock>
+          <MathBlock>{'\\begin{aligned}L&=\\lambda W,\\\\ L_q&=\\lambda W_q.\\end{aligned}'}</MathBlock>
         </div>
 
         <Prose>
           {
-            'A process completing 50 jobs/minute with mean residence 6 minutes has 300 jobs inside *on average*; its instantaneous population need not equal 300. If a database queue lies outside your API boundary, its duration belongs outside both that boundary’s W and L. Count admitted jobs with admitted throughput, or include abandonment as an exit with its own matched residence population. An empty observation supplies no customer mean to divide by.'
+            'A process completing 50 jobs/minute with mean residence 6 minutes has 300 jobs inside '
+          }
+          <em>{'on average'}</em>
+          {
+            '; its instantaneous population need not equal 300. If a database queue lies outside your API boundary, its duration belongs outside both that boundary’s W and L. Count admitted jobs with admitted throughput, or include abandonment as an exit with its own matched residence population. An empty observation supplies no customer mean to divide by.'
           }
         </Prose>
 
@@ -335,7 +343,7 @@ export default {
           kind="output"
           language="output"
           filename={'trace.py.stdout.txt'}
-          title={'Output: trace.py'}
+          title={'Output'}
           downloadUrl={'/learn-code/queueing-theory/trace.py.stdout.txt'}
         >
           {
@@ -434,7 +442,7 @@ export default {
         <div className="neural-equation">
           <MathBlock>
             {
-              '\\begin{aligned}1&=\\pi_0\\sum_{n=0}^{\\infty}\\rho^n=\\frac{\\pi_0}{1-\\rho},\\\\ \\pi_n&=(1-\\rho)\\rho^n,\\qquad 0<\\lambda<\\mu.\\end{aligned}'
+              '\\begin{aligned}1&=\\pi_0\\sum_{n=0}^{\\infty}\\rho^n\\\\ &=\\frac{\\pi_0}{1-\\rho},\\\\ \\pi_n&=(1-\\rho)\\rho^n,\\\\ &0<\\lambda<\\mu.\\end{aligned}'
             }
           </MathBlock>
         </div>
@@ -456,7 +464,7 @@ export default {
         <div className="neural-equation">
           <MathBlock>
             {
-              '\\begin{aligned}L&=\\frac{\\rho}{1-\\rho},&L_q&=\\frac{\\rho^2}{1-\\rho},\\\\ W&=\\frac{1}{\\mu-\\lambda},&W_q&=\\frac{\\rho}{\\mu-\\lambda}.\\end{aligned}'
+              '\\begin{aligned}L&=\\frac{\\rho}{1-\\rho},\\\\ L_q&=\\frac{\\rho^2}{1-\\rho},\\\\ W&=\\frac{1}{\\mu-\\lambda},\\\\ W_q&=\\frac{\\rho}{\\mu-\\lambda}.\\end{aligned}'
             }
           </MathBlock>
         </div>
@@ -479,25 +487,25 @@ export default {
           {''}
           <strong>
             {'Save as '}
-            <code>{'original-mm1.py'}</code>
+            <code>{'mm1.py'}</code>
             {'.'}
           </strong>
           {''}
         </Prose>
 
         <RemoteCodeBlock
-          source={'/learn-code/queueing-theory/original-mm1.py'}
-          filename={'original-mm1.py'}
+          source={'/learn-code/queueing-theory/mm1.py'}
+          filename={'mm1.py'}
           language="python"
-          title={'original-mm1.py'}
+          title={'mm1.py'}
         />
 
         <CodeBlock
           kind="output"
           language="output"
-          filename={'original-mm1.py.stdout.txt'}
-          title={'Output: original-mm1.py'}
-          downloadUrl={'/learn-code/queueing-theory/original-mm1.py.stdout.txt'}
+          filename={'mm1.py.stdout.txt'}
+          title={'Output'}
+          downloadUrl={'/learn-code/queueing-theory/mm1.py.stdout.txt'}
         >
           {'0.8 0.5 4.0'}
         </CodeBlock>
@@ -571,7 +579,7 @@ export default {
         <div className="neural-equation">
           <MathBlock>
             {
-              '\\begin{aligned}f_{T\\mid N=n}(t)&=\\frac{\\mu^{n+1}t^n e^{-\\mu t}}{n!},\\\\ f_T(t)&=(1-\\rho)\\mu e^{-\\mu t}\\\\ &\\quad\\times\\sum_{n=0}^{\\infty}\\frac{(\\rho\\mu t)^n}{n!}\\\\ &=(\\mu-\\lambda)e^{-(\\mu-\\lambda)t},\\\\ &\\hspace{1em}t>0.\\end{aligned}'
+              '\\begin{aligned}&f_{T\\mid N=n}(t)\\\\ &\\;=\\frac{\\mu^{n+1}t^n}{n!}e^{-\\mu t},\\\\ &f_T(t)\\\\ &\\;=(1-\\rho)\\mu e^{-\\mu t}\\\\ &\\quad\\times\\sum_{n=0}^{\\infty}\\frac{(\\rho\\mu t)^n}{n!}\\\\ &\\;=(\\mu-\\lambda)e^{-(\\mu-\\lambda)t},\\\\ &\\hspace{1em}t>0.\\end{aligned}'
             }
           </MathBlock>
         </div>
@@ -587,7 +595,7 @@ export default {
         <div className="neural-equation">
           <MathBlock>
             {
-              '\\begin{aligned}P(T>t)&=e^{-(\\mu-\\lambda)t},\\\\ P(T_q>t)&=\\rho e^{-(\\mu-\\lambda)t},\\quad t\\ge0,\\\\ P(T_q=0)&=1-\\rho.\\end{aligned}'
+              '\\begin{aligned}P(T>t)&=e^{-(\\mu-\\lambda)t},\\\\ P(T_q>t)&=\\rho e^{-(\\mu-\\lambda)t},\\\\ &t\\ge0,\\\\ P(T_q=0)&=1-\\rho.\\end{aligned}'
             }
           </MathBlock>
         </div>
@@ -601,7 +609,7 @@ export default {
         <div className="neural-equation">
           <MathBlock>
             {
-              '\\begin{aligned}q_p(T)&=\\frac{-\\log(1-p)}{\\mu-\\lambda},\\\\ q_p(T_q)&=0\\quad\\text{if }p\\le1-\\rho,\\\\ q_p(T_q)&=\\frac{\\log\\!\\bigl(\\rho/(1-p)\\bigr)}{\\mu-\\lambda}\\\\ &\\hspace{1em}\\text{if }p>1-\\rho.\\end{aligned}'
+              '\\begin{aligned}q_p(T)&=\\frac{-\\log(1-p)}{\\mu-\\lambda},\\\\ q_p(T_q)&=0\\\\ &\\hspace{1em}\\text{if }p\\le1-\\rho,\\\\ q_p(T_q)&=\\frac{\\log\\!\\bigl(\\rho/(1-p)\\bigr)}{\\mu-\\lambda}\\\\ &\\hspace{1em}\\text{if }p>1-\\rho.\\end{aligned}'
             }
           </MathBlock>
         </div>
@@ -641,7 +649,7 @@ export default {
           kind="output"
           language="output"
           filename={'tails.py.stdout.txt'}
-          title={'Output: tails.py'}
+          title={'Output'}
           downloadUrl={'/learn-code/queueing-theory/tails.py.stdout.txt'}
         >
           {
@@ -683,7 +691,11 @@ export default {
 
         <Prose>
           {
-            'While one service of length s runs, its remaining time decreases linearly from s to zero. The area under that residual curve is a triangle: s×s/2=s²/2. Over a long busy-time record, total triangle area divided by total service time approaches E[S²]/(2E[S]). This is the mean residual *conditional on inspecting a busy worker*. It is not yet the residual seen at an arbitrary instant, which is zero when the worker is idle.'
+            'While one service of length s runs, its remaining time decreases linearly from s to zero. The area under that residual curve is a triangle: s×s/2=s²/2. Over a long busy-time record, total triangle area divided by total service time approaches E[S²]/(2E[S]). This is the mean residual '
+          }
+          <em>{'conditional on inspecting a busy worker'}</em>
+          {
+            '. It is not yet the residual seen at an arbitrary instant, which is zero when the worker is idle.'
           }
         </Prose>
 
@@ -730,7 +742,7 @@ export default {
         <div className="neural-equation">
           <MathBlock>
             {
-              '\\begin{aligned}W_q&=E[R]+L_qE[S]\\\\&=\\frac{\\lambda E[S^2]}{2}+\\lambda W_qE[S],\\\\ (1-\\rho)W_q&=\\frac{\\lambda E[S^2]}{2},\\\\ W_q&=\\frac{\\lambda E[S^2]}{2(1-\\rho)},\\\\ W&=E[S]+W_q.\\end{aligned}'
+              '\\begin{aligned}&W_q=E[R]+L_qE[S]\\\\ &\\;=\\frac{\\lambda E[S^2]}{2}+\\lambda W_qE[S],\\\\ &(1-\\rho)W_q=\\frac{\\lambda E[S^2]}{2},\\\\ &W_q=\\frac{\\lambda E[S^2]}{2(1-\\rho)},\\\\ &W=E[S]+W_q.\\end{aligned}'
             }
           </MathBlock>
         </div>
@@ -747,25 +759,25 @@ export default {
           {''}
           <strong>
             {'Save as '}
-            <code>{'original-mg1.py'}</code>
+            <code>{'mg1.py'}</code>
             {'.'}
           </strong>
           {''}
         </Prose>
 
         <RemoteCodeBlock
-          source={'/learn-code/queueing-theory/original-mg1.py'}
-          filename={'original-mg1.py'}
+          source={'/learn-code/queueing-theory/mg1.py'}
+          filename={'mg1.py'}
           language="python"
-          title={'original-mg1.py'}
+          title={'mg1.py'}
         />
 
         <CodeBlock
           kind="output"
           language="output"
-          filename={'original-mg1.py.stdout.txt'}
-          title={'Output: original-mg1.py'}
-          downloadUrl={'/learn-code/queueing-theory/original-mg1.py.stdout.txt'}
+          filename={'mg1.py.stdout.txt'}
+          title={'Output'}
+          downloadUrl={'/learn-code/queueing-theory/mg1.py.stdout.txt'}
         >
           {'0.25 0.35'}
         </CodeBlock>
@@ -831,7 +843,7 @@ export default {
           kind="output"
           language="output"
           filename={'mixtures.py.stdout.txt'}
-          title={'Output: mixtures.py'}
+          title={'Output'}
           downloadUrl={'/learn-code/queueing-theory/mixtures.py.stdout.txt'}
         >
           {
@@ -864,7 +876,7 @@ export default {
         <div className="neural-equation">
           <MathBlock>
             {
-              'E[S^M]=3x_m-\\frac{2x_m^{3/2}}{\\sqrt M},\\qquad\nE[(S^M)^2]=4x_m^{3/2}\\sqrt M-3x_m^2.'
+              '\\begin{aligned}&E[S^M]\\\\ &\\;=3x_m-\\frac{2x_m^{3/2}}{\\sqrt M},\\\\ &E[(S^M)^2]\\\\ &\\;=4x_m^{3/2}\\sqrt M-3x_m^2.\\end{aligned}'
             }
           </MathBlock>
         </div>
@@ -902,7 +914,7 @@ export default {
           kind="output"
           language="output"
           filename={'heavy-tail.py.stdout.txt'}
-          title={'Output: heavy-tail.py'}
+          title={'Output'}
           downloadUrl={'/learn-code/queueing-theory/heavy-tail.py.stdout.txt'}
         >
           {
@@ -965,7 +977,7 @@ export default {
           kind="output"
           language="output"
           filename={'vacations.py.stdout.txt'}
-          title={'Output: vacations.py'}
+          title={'Output'}
           downloadUrl={'/learn-code/queueing-theory/vacations.py.stdout.txt'}
         >
           {
@@ -1012,14 +1024,22 @@ export default {
         <div className="neural-equation">
           <MathBlock>
             {
-              '\\begin{aligned}Z&=\\sum_{n=0}^{c-1}\\frac{a^n}{n!}+\\frac{a^c}{c!(1-\\rho)},\\\\ C&=\\frac{a^c}{c!(1-\\rho)Z},\\\\ L_q&=\\frac{C\\rho}{1-\\rho},\\\\ W_q&=\\frac{C}{c\\mu-\\lambda},\\\\ W&=W_q+\\frac1\\mu,\\qquad \\rho<1.\\end{aligned}'
+              '\\begin{aligned}Z&=\\sum_{n=0}^{c-1}\\frac{a^n}{n!}\\\\ &\\quad+\\frac{a^c}{c!(1-\\rho)},\\\\ C&=\\frac{a^c}{c!(1-\\rho)Z},\\\\ L_q&=\\frac{C\\rho}{1-\\rho},\\\\ W_q&=\\frac{C}{c\\mu-\\lambda},\\\\ W&=W_q+\\frac1\\mu,\\\\ &\\rho<1.\\end{aligned}'
             }
           </MathBlock>
         </div>
 
         <Prose>
           {
-            'To see the Lq expression, write states above c as c+k with probability (w_c/Z)ρᵏ and queue length k. Sum kρᵏ to obtain (w_c/Z)ρ/(1−ρ)²=Cρ/(1−ρ), then divide by λ. Waiting probability and waiting duration are different: multiplying a dimensionless probability by a duration scale produces the mean.'
+            'To see the Lq expression, write states above c as c+k with probability ('
+          }
+          <InlineMath>{'w_c'}</InlineMath>
+          {
+            '/Z)ρᵏ and queue length k. Sum kρᵏ to obtain ('
+          }
+          <InlineMath>{'w_c'}</InlineMath>
+          {
+            '/Z)ρ/(1−ρ)²=Cρ/(1−ρ), then divide by λ. Waiting probability and waiting duration are different: multiplying a dimensionless probability by a duration scale produces the mean.'
           }
         </Prose>
 
@@ -1052,7 +1072,7 @@ export default {
           kind="output"
           language="output"
           filename={'pooling.py.stdout.txt'}
-          title={'Output: pooling.py'}
+          title={'Output'}
           downloadUrl={'/learn-code/queueing-theory/pooling.py.stdout.txt'}
         >
           {
@@ -1129,7 +1149,7 @@ export default {
           kind="output"
           language="output"
           filename={'finite-capacity.py.stdout.txt'}
-          title={'Output: finite-capacity.py'}
+          title={'Output'}
           downloadUrl={'/learn-code/queueing-theory/finite-capacity.py.stdout.txt'}
         >
           {
@@ -1219,7 +1239,7 @@ export default {
 
         <Prose>
           {
-            'The displayed SciPy run recorded Python 3.12.14 but did not retain its SciPy patch version. This command leaves SciPy unpinned; the linked current documentation is an API reference, not a record of the executed release. Compare the stated residuals and tolerances rather than requiring identical final floating-point digits.'
+            'The output below came from Python 3.12 with NumPy 2.3.5. Compare the stated residuals and tolerances rather than requiring identical final floating-point digits.'
           }
         </Prose>
 
@@ -1272,7 +1292,7 @@ export default {
           kind="output"
           language="output"
           filename={'queue_stationary_tools.py.stdout.txt'}
-          title={'Output: queue_stationary_tools.py'}
+          title={'Output'}
           downloadUrl={'/learn-code/queueing-theory/queue_stationary_tools.py.stdout.txt'}
         >
           {
@@ -1292,8 +1312,7 @@ export default {
           }
         </Prose>
 
-        <Prose>{'<a id="queueing-code-route"></a>'}</Prose>
-
+        <div id="queueing-code-route" className="queue-anchor" />
         <H3>{'Replay the same jobs through an event simulator'}</H3>
 
         <Prose>
@@ -1306,7 +1325,7 @@ export default {
 
         <Prose>
           {
-            'For one FCFS server, start=max(arrival,previous departure) and departure=start+service already solve a finite trace in O(N) time. The complete bridge exposes that recurrence, then sends the same jobs through a SimPy Resource with capacity 1. Input order resolves simultaneous arrivals; zero service is allowed. This finite comparison admits 0–32 jobs, nonnegative nondecreasing arrivals at most 1,000,000 s and services at most 10,000 s, all exact multiples of 1/8 s. It rejects off-grid values rather than rounding them. Internally both routes use integer ticks; every returned column is divided by eight and expressed in seconds. Empty input yields a (0,3) trace and zero occupancy for a positive window; its customer mean is undefined. A generator schedules arrivals, each job requests the resource, and the context manager releases it after service.'
+            'For one FCFS server, start=max(arrival,previous departure) and departure=start+service already solve a finite trace in O(N) time. The complete bridge exposes that recurrence, then sends the same jobs through a SimPy Resource with capacity 1. Input order resolves simultaneous arrivals; zero service is allowed. This finite comparison admits 0–32 jobs, nonnegative nondecreasing arrivals at most 1,000,000 s and services at most 10,000 s, all exact multiples of 1/8 s. It rejects off-grid values rather than rounding them. Internally both routes use integer ticks; every returned column is divided by eight and expressed in seconds. Empty input yields a (0,3) trace and zero occupancy for a positive window; it has no customer mean to report. A generator schedules arrivals, each job requests the resource, and the context manager releases it after service.'
           }
         </Prose>
 
@@ -1341,7 +1360,7 @@ export default {
           kind="output"
           language="output"
           filename={'fcfs-simpy-bridge.py.stdout.txt'}
-          title={'Output: fcfs-simpy-bridge.py'}
+          title={'Output'}
           downloadUrl={'/learn-code/queueing-theory/fcfs-simpy-bridge.py.stdout.txt'}
         >
           {
@@ -1383,6 +1402,12 @@ export default {
             </Prose>
           </details>
         </section>
+
+        <Prose>
+          {
+            'The recurrence and the event simulator now agree on fixed traces. A running system does not hand us a fixed trace, so the last section turns to measuring one and to random simulation reported with an error bar.'
+          }
+        </Prose>
 
         <H2>{'10. Measure, test and practise'}</H2>
 
@@ -1435,7 +1460,7 @@ export default {
           kind="output"
           language="output"
           filename={'simulation.py.stdout.txt'}
-          title={'Output: simulation.py'}
+          title={'Output'}
           downloadUrl={'/learn-code/queueing-theory/simulation.py.stdout.txt'}
         >
           {
@@ -1546,7 +1571,7 @@ export default {
           kind="output"
           language="output"
           filename={'contact_duration_moments.py.stdout.txt'}
-          title={'Output: contact_duration_moments.py'}
+          title={'Output'}
           downloadUrl={'/learn-code/queueing-theory/contact_duration_moments.py.stdout.txt'}
         >
           {
@@ -1658,14 +1683,14 @@ export default {
 
             <Prose>
               {
-                'Let λ=2 and μ=5 jobs/s. What are the queue median, total median and probability that queue wait exceeds 1 second?'
+                'Let λ=2 and μ=3 jobs/s in a stationary FCFS M/M/1 queue. Find the 30th percentile of queue wait, the queue-wait median, the total median and the probability that queue wait exceeds 1 second.'
               }
             </Prose>
             <details>
               <summary>Hint</summary>
               <Prose>
                 {
-                  'First calculate the empty probability. Use strict survival for the last quantity.'
+                  'First calculate the zero-wait probability and compare each p with it. Use strict survival for the last quantity.'
                 }
               </Prose>
             </details>
@@ -1673,7 +1698,7 @@ export default {
               <summary>Worked solution</summary>
               <Prose>
                 {
-                  'ρ=0.4 and P(Tq=0)=0.6, so the queue median is 0. Total median is log(2)/3≈0.231049 s. Queue survival at 1 s is 0.4e⁻³≈0.019915. A logarithm formula blindly applied to the median would produce a negative value, revealing the missed zero atom.'
+                  'ρ=2/3 and μ−λ=1/s, so P(Tq=0)=1/3. Since 0.3<1/3, the 30th percentile lies inside the atom and is exactly 0 s; the logarithm formula would give log((2/3)/0.7)<0, a negative wait that reveals the missed atom. The median has p=0.5>1/3, so it is log((2/3)/0.5)=log(4/3)≈0.287682 s. Total median is log(2)/1≈0.693147 s. Queue survival at 1 s is (2/3)e⁻¹≈0.245253.'
                 }
               </Prose>
             </details>
@@ -1710,14 +1735,14 @@ export default {
 
             <Prose>
               {
-                'A dispatcher sends a job only when it observes an idle worker. Another infinite-buffer FCFS queue has Poisson load 0.8 but a finite service mean and infinite second moment. Can the first use PASTA and can the second claim a finite mean wait?'
+                'At the start of every second, five jobs arrive together at one empty FCFS worker; each needs exactly 0.1 s. A monitor also probes the worker at Poisson instants of rate 2/s, chosen independently of the jobs. Over a long run, what mean job count does the monitor report, and what mean count do arriving jobs see (each sees the batch members listed before it)? Separately, an infinite-buffer FCFS queue has Poisson arrivals at 7 jobs/s and log-normal service with mean 0.1 s whose logarithm has standard deviation 2. Is its mean queue wait finite, and if so how large?'
               }
             </Prose>
             <details>
               <summary>Hint</summary>
               <Prose>
                 {
-                  'Separate arrival sampling from time sampling, and a proper stationary distribution from an integrable duration.'
+                  'Decide which stream is a Poisson stream independent of the state. For a log-normal law, E[S²]=E[S]²exp(σ²), where σ is the standard deviation of log S.'
                 }
               </Prose>
             </details>
@@ -1725,7 +1750,7 @@ export default {
               <summary>Worked solution</summary>
               <Prose>
                 {
-                  'The idle-triggered dispatcher sees idle with probability 1 by design; its input is state-dependent and does not satisfy the independent Poisson condition used here. The second queue can have a proper stationary regime when ρ<1, but an infinite service second moment makes its FCFS mean wait infinite. Stability is not a guarantee that every moment exists. A finite average in a short simulation cannot resolve that infinite-tail question.'
+                  'Each second the count steps down 5, 4, 3, 2, 1 for 0.1 s apiece and is then 0 for 0.5 s. The time-average count is (5+4+3+2+1)×0.1=1.5 jobs, and the worker is busy half the time. The probes are a Poisson stream that does not anticipate the state, so PASTA applies to them: the monitor reports about 1.5 jobs and a busy fraction of 0.5. The arrivals are not Poisson; they see 0, 1, 2, 3 and 4, a mean of 2 jobs, and four of the five find the worker busy. In the second queue ρ=7×0.1=0.7<1, and every moment of a log-normal law is finite: E[S²]=0.01×e⁴≈0.545982 s². P–K gives Wq=7×0.545982/(2×0.3)≈6.369784 s and W≈6.469784 s, about 64 mean services of waiting. The mean is finite, but rare long services dominate E[S²], so a sample estimate of it converges slowly.'
                 }
               </Prose>
             </details>
@@ -1762,14 +1787,14 @@ export default {
 
             <Prose>
               {
-                'An M/M/1/2 queue has offered λ=μ=4 jobs/s. Find rejection probability, admitted throughput, mean population and admitted-customer total time. What happens to queue wait at K=1?'
+                'An M/M/1/4 queue has offered λ=3 jobs/s and μ=4 jobs/s. Find the rejection probability, admitted throughput, mean population and admitted-customer total time. Then shrink the buffer to K=1 and compare its rejection probability and admitted total time.'
               }
             </Prose>
             <details>
               <summary>Hint</summary>
               <Prose>
                 {
-                  'At equal rates the finite stationary weights are equal. K includes the service slot.'
+                  'The finite stationary weights are geometric with ratio λ/μ=3/4. K includes the service slot.'
                 }
               </Prose>
             </details>
@@ -1777,7 +1802,7 @@ export default {
               <summary>Worked solution</summary>
               <Prose>
                 {
-                  'For K=2, each state has probability 1/3. Rejection is 1/3, admitted throughput is 8/3 jobs/s and L=(0+1+2)/3=1. Hence W=3/8 s. At K=1, admitted jobs start immediately, so Wq=0; they still require mean service 1/4 s. Rejection rises to 1/2 at equal rates. Lower latency among admitted jobs does not establish higher completion success.'
+                  'For K=4 the weights 1, 3/4, 9/16, 27/64, 81/256 scale to 256, 192, 144, 108, 81, which total 781. Rejection is π₄=81/781≈0.103713. Admitted throughput is 3×700/781=2100/781≈2.688860 jobs/s, matching the completion rate 4(1−256/781). L=(192+288+324+324)/781=1128/781≈1.444302 jobs, so W=L/λeff=94/175≈0.537143 s. At K=1 the states 0 and 1 have weights 1 and 3/4, so rejection is 3/7≈0.428571, admitted throughput is 12/7 jobs/s, Wq=0 and W=1/4 s. Admitted latency more than halves while rejection rises about fourfold; lower latency among admitted jobs does not establish higher completion success.'
                 }
               </Prose>
             </details>
@@ -1836,14 +1861,14 @@ export default {
 
             <Prose>
               {
-                'For an M/M/1/2 queue with offered λ=2 and service μ=3 jobs/s, construct the row generator, stationary law, admitted rate, L, admitted mean total and mean queue wait. A colleague instead supplies Qᵀ as the row generator. Explain the error before using a solver.'
+                'For an M/M/1/3 queue with offered λ=5 and service μ=3 jobs/s, construct the row generator, stationary law, admitted rate, L, admitted mean total and mean queue wait. The offered rate exceeds the service rate; say why a stationary law still exists. A colleague instead supplies Qᵀ as the row generator. Explain the error before using a solver.'
               }
             </Prose>
             <details>
               <summary>Hint</summary>
               <Prose>
                 {
-                  'At state 2 a new arrival is rejected; it does not move the state. The normalized birth–death weights are 1:(2/3):(2/3)².'
+                  'At state 3 a new arrival is rejected; it does not move the state. The birth–death weights are 1:(5/3):(5/3)²:(5/3)³.'
                 }
               </Prose>
             </details>
@@ -1851,13 +1876,13 @@ export default {
               <summary>Worked solution</summary>
               <Prose>
                 {
-                  "The generator is [[−2,2,0],[3,−5,2],[0,3,−3]]. Its row sums vanish, and off-diagonals are nonnegative. The weights total 19/9, giving π=(9,6,4)/19. The admitted rate is 2(1−4/19)=30/19 jobs/s. Mean count is (6+8)/19=14/19. Little's Law for admitted customers gives W=(14/19)/(30/19)=7/15 s. Subtracting the mean service 1/3 s gives Wq=2/15 s. Independently, completion rate 3(1−9/19)=30/19 matches admissions. Qᵀ has row sums (1,0,−1), so it violates the departure-row generator convention; transposing is appropriate inside the stationary column "
+                  "The generator is [[−5,5,0,0],[3,−8,5,0],[0,3,−8,5],[0,0,3,−3]]. Its row sums vanish, and off-diagonals are nonnegative. Scaling the weights by 27 gives 27, 45, 75, 125, which total 272, so π=(27,45,75,125)/272. Only four states exist, so the finite sum normalizes for any positive rates, including λ>μ; most mass sits at the full state. The admitted rate is 5(1−125/272)=735/272≈2.702206 jobs/s. Mean count is (45+150+375)/272=285/136≈2.095588. Little's Law for admitted customers gives W=(570/272)/(735/272)=38/49≈0.775510 s. Subtracting the mean service 1/3 s gives Wq=65/147≈0.442177 s. Independently, completion rate 3(1−27/272)=735/272 matches admissions. Qᵀ has row sums (−2,0,0,2), so it violates the departure-row generator convention; transposing is appropriate inside the stationary column "
                 }
                 <strong>{'equation'}</strong>
                 {", not when relabelling the Markov model. The finite tool programme's "}
-                <code>{'finite_stationary(2,3,2)'}</code>
+                <code>{'finite_stationary(5,3,3)'}</code>
                 {
-                  ' implements exactly these equations, while the displayed derivation supplies an independent rational result.'
+                  ' solves exactly these equations numerically, while the derivation above supplies an independent rational result.'
                 }
               </Prose>
             </details>

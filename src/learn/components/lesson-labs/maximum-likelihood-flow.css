@@ -20,4 +20,10 @@
 .maximum-likelihood-lesson .mle-table-scroll th,.maximum-likelihood-lesson .mle-table-scroll td { padding:.5rem .7rem; font-size:inherit; white-space:nowrap; text-align:left; font-variant-numeric:tabular-nums; border-bottom:1px solid #35332e; }
 .maximum-likelihood-lesson .mle-semantic-caption { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .maximum-likelihood-lesson .mle-table-scroll:focus-visible { outline:2px solid #edc267; outline-offset:3px; }
+.maximum-likelihood-lesson .mle-drawing text.mle-text-amber { fill:#edc267; }
+.maximum-likelihood-lesson .mle-drawing text.mle-text-cyan { fill:#97bfca; }
+.maximum-likelihood-lesson .mle-drawing text.mle-text-dark { fill:#101010; }
+.maximum-likelihood-lesson .mle-drawing text.mle-halo { paint-order:stroke; stroke:#0b0b0b; stroke-width:4px; stroke-linejoin:round; }
+.maximum-likelihood-lesson .mle-data-details { margin:1rem 0; }
+.maximum-likelihood-lesson .mle-data-details>summary { cursor:pointer; }
 @container(max-width:38rem) { .maximum-likelihood-lesson .mle-two,.maximum-likelihood-lesson .mle-residual-rows { grid-template-columns:minmax(0,1fr); } }

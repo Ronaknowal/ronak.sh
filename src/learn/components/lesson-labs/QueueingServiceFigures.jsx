@@ -132,7 +132,7 @@ function ResidualWaitLab() {
     >
       <Drawing
         height={360}
-        description={`Four service laws at arrival ${arrival}; selected ${kind}. Common scale0 to ${max} seconds.`}
+        description={`Four service laws at arrival rate ${arrival} jobs/s; selected ${serviceLaws.find((row) => row[0] === kind)[1]}. Common scale 0 to ${max} seconds.`}
       >
         {({ width, scale }) => {
           const left = 16 * scale,
@@ -231,7 +231,7 @@ function ResidualWaitLab() {
 function Triangle({ duration, max, color, label }) {
   return (
     <Plot
-      description={`${label}: residual triangle with width and height${duration}seconds; area${(duration * duration) / 2}seconds squared.`}
+      description={`${label}: residual triangle with width and height ${duration} seconds; area ${(duration * duration) / 2} seconds squared.`}
       xDomain={[0, max]}
       yDomain={[0, max]}
       xLabel="elapsed service (s)"
@@ -359,7 +359,7 @@ function CappedTail() {
       caption="The displayed cap M=1 s creates an atom at 1 and survival zero beyond 1. The finite cap results support the separate monotone limiting argument; four points alone are not its proof."
     >
       <Plot
-        description="Capped survival through1 second; first moment is area under this curve."
+        description="Capped survival through 1 second; first moment is area under this curve."
         xDomain={[0, 1.1]}
         yDomain={[0, 1]}
         xLabel="duration s (seconds)"
@@ -405,7 +405,7 @@ function CappedTail() {
         )}
       </Plot>
       <Plot
-        description="The cap creates a point mass at one second; its probability is (1/30) to the power1.5."
+        description="The cap creates a point mass at one second; its probability is (1/30) to the power 1.5."
         xDomain={[0.8, 1.2]}
         yDomain={[0, 0.01]}
         xLabel="duration (s)"
@@ -426,7 +426,7 @@ function CappedTail() {
         integrands.
       </p>
       <Plot
-        description="Recorded capped-law mean waits at caps1,10,100,1000 seconds, logarithmic cap axis."
+        description="Capped-law mean waits at caps 1, 10, 100 and 1000 seconds, logarithmic cap axis."
         xDomain={[0, 3]}
         yDomain={[0, 16]}
         xLabel="cap M (s), log₁₀ spacing"
@@ -458,11 +458,11 @@ export function QueueingServiceFigure({ id }) {
         <div className="queue-panels">
           <div>
             <Triangle duration={0.05} max={0.15} color={ink.cyan} label="short" />
-            <p>Short: .05²/2=.00125 s²</p>
+            <p className="queue-readout">Short: .05²/2=.00125 s²</p>
           </div>
           <div>
             <Triangle duration={0.15} max={0.15} color={ink.amber} label="long" />
-            <p>Long: .15²/2=.01125 s²</p>
+            <p className="queue-readout">Long: .15²/2=.01125 s²</p>
           </div>
         </div>
         <p>Rare-long law, full 0–1.05 s overview:</p>
@@ -480,7 +480,7 @@ export function QueueingServiceFigure({ id }) {
         caption="Idle gaps contribute zero residual. The same 7 s² area is divided by 6 busy seconds or 8 total seconds."
       >
         <Plot
-          description="Service residual triangles on intervals[0,2),[3,4),[4,7); idle elsewhere through8."
+          description="Service residual triangles on intervals [0,2), [3,4), [4,7); idle elsewhere through 8."
           xDomain={[0, 8]}
           yDomain={[0, 3]}
           xLabel="calendar time (s)"
@@ -542,7 +542,7 @@ export function QueueingServiceFigure({ id }) {
         </div>
         <Drawing
           description="Symbolic remaining workload R plus S1 plus S2 assembled head-to-tail; widths schematic."
-          height={100}
+          height={70}
         >
           {({ width, scale }) => {
             const left = 12 * scale,
@@ -565,13 +565,11 @@ export function QueueingServiceFigure({ id }) {
                     </text>
                   </g>
                 ))}
-                <text x={left} y={84 * scale}>
-                  Symbolic work, not scaled seconds
-                </text>
               </>
             );
           }}
         </Drawing>
+        <p>Block widths are symbolic work, not scaled seconds.</p>
         <p>
           PASTA → time-average R and queue count.
           <br />

@@ -113,7 +113,7 @@ export const pdeExamples = {
   "burgers": {
     "title": "Conservation alone does not select a shock",
     "question": "Reverse the two states. Both jumps satisfy the same speed formula, but do they have the same sign of entropy production?",
-    "interpretation": "The expanding jump satisfies Rankine-Hugoniot but has positive quadratic-entropy production. For these convex Burgers Riemann data the admissible alternative is a rarefaction. This calculation is not a general entropy-solution theorem for other fluxes.",
+    "interpretation": "The expanding jump satisfies Rankine-Hugoniot but has positive quadratic-entropy production. For these convex Burgers Riemann data the admissible alternative is a rarefaction.",
     "environment": "Python 3.12 standard library",
     "language": "python",
     "code": "from fractions import Fraction as F\n\ndef jump(left,right):\n    left,right=F(left),F(right)\n    speed=(left+right)/2\n    balance=speed*(right-left)-(right*right-left*left)/2\n    entropy=(right**3-left**3)/3-speed*(right*right-left*left)/2\n    return speed,balance,entropy\n\ndef rarefaction(x,t,left=0,right=2):\n    if t<=0 or left>=right:\n        raise ValueError('Positive time and increasing states required')\n    return min(right,max(left,x/t))\n\nfor states in [(2,0),(0,2)]:\n    print('states:',states,'speed, balance, entropy:',[str(v) for v in jump(*states)])\nprint('rarefaction at t=.5:',[rarefaction(x,.5) for x in [-1,.25,.5,2]])\n",

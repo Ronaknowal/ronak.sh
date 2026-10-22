@@ -436,7 +436,7 @@ function DurationOperation() {
         <div key={gap}>
           <p>Interarrival gap {gap} s</p>
           <Plot
-            description={`Previous total 3 seconds, gap${gap}, unfinished${Math.max(0, 3 - gap)}, new service 1.`}
+            description={`Previous total 3 seconds, gap ${gap}, unfinished ${Math.max(0, 3 - gap)}, new service 1.`}
             xDomain={[0, 4]}
             yDomain={[0, 4]}
             xLabel="duration (s)"
@@ -667,22 +667,24 @@ export function QueueingTimelineFigure({ id }) {
         id={id}
         caption="System population = waiting jobs + the job in service. This drawing shows routes and boundaries, not elapsed time."
       >
-        <div className="queue-topology">
-          <span>arriving job</span>
-          <span className="queue-arrow">→</span>
-          <div className="queue-system">
-            <span className="queue-system-label">System boundary</span>
-            <div className="queue-waiting">
-              <strong>Waiting boundary</strong>
-              <Token label="1" />
-              <Token label="2" />
-              <Token label="3" />
+        <div className="queue-flow-box">
+          <div className="queue-topology queue-topology--flow">
+            <span className="queue-flow-end">arriving job</span>
+            <span className="queue-arrow">→</span>
+            <div className="queue-system">
+              <span className="queue-system-label">System boundary</span>
+              <div className="queue-waiting">
+                <strong>Waiting boundary</strong>
+                <Token label="1" />
+                <Token label="2" />
+                <Token label="3" />
+              </div>
+              <span className="queue-arrow">→</span>
+              <Worker label="one worker" job="S" />
             </div>
             <span className="queue-arrow">→</span>
-            <Worker label="one worker" job="S" />
+            <span className="queue-flow-end">departure</span>
           </div>
-          <span className="queue-arrow">→</span>
-          <span>departure</span>
         </div>
       </Figure>
     );

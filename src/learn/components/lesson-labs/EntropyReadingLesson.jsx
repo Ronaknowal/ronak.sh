@@ -88,7 +88,7 @@ export default function EntropyReadingLesson() {
 
 <Payload file="entropy_coin.py.stdout.txt" output />
 
-<Prose>{"The two terms directly match the two contribution rectangles. This small example uses positive probabilities. At a boundary, the entropy sum uses the limit 0 log 0=0; it does not evaluate log 0 or pretend that the excluded event's surprise is zero. A distribution certain of one outcome has entropy 0. For m equally likely outcomes every price is log_b m, so the weighted average is also log_b m. Section 5 will prove that no finite distribution on those m labels has greater entropy."}</Prose>
+<Prose>{"The two terms directly match the two contribution rectangles. This small example uses positive probabilities. At a boundary, the entropy sum uses the limit 0 log 0=0; it does not evaluate log 0 or pretend that the excluded event's surprise is zero. A distribution certain of one outcome has entropy 0. For m equally likely outcomes every price is "}<InlineMath>{"\\log_b m"}</InlineMath>{", so the weighted average is also "}<InlineMath>{"\\log_b m"}</InlineMath>{". Section 5 will prove that no finite distribution on those m labels has greater entropy."}</Prose>
 
 <H3>{"Deeper: why mixing laws can create uncertainty"}</H3>
 
@@ -138,7 +138,7 @@ export default function EntropyReadingLesson() {
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally if needed" tabIndex={0}><MathBlock>{"H_2(P)\\le L^*<H_2(P)+1,"}</MathBlock></div>
 
-<Prose>{"allowing the empty word for a deterministic single-outcome source. The upper construction rounds each positive outcome's ideal length upward: ℓ_x=⌈−log₂P(x)⌉. These lengths satisfy the prefix-capacity budget Σ2⁻ˡ≤1. Rounding adds less than one bit on average. This is a feasible bound construction; it need not be the optimal Huffman code. We will prove the lower bound after developing KL in section 5."}</Prose>
+<Prose>{"allowing the empty word for a deterministic single-outcome source. The upper construction rounds each positive outcome's ideal length upward: "}<InlineMath>{"\\ell_x=\\lceil -\\log_2P(x)\\rceil"}</InlineMath>{". These lengths satisfy the prefix-capacity budget "}<InlineMath>{"\\sum_x2^{-\\ell_x}\\le1"}</InlineMath>{". Rounding adds less than one bit on average. This is a feasible bound construction; it need not be the optimal Huffman code. We will prove the lower bound after developing KL in section 5."}</Prose>
 
 <H3>{"Deeper: share the rounding overhead across a block"}</H3>
 
@@ -146,7 +146,7 @@ export default function EntropyReadingLesson() {
 
 <Drawing id="E12" />
 
-<Prose>{"The ideal information of an independent block adds to nH(P). Applying the same prefix bound gives nH≤L_n<nH+1, hence H≤L_n/n<H+1/n. The less-than-one-bit overhead belongs to the entire block; dividing by n spreads it across the symbols. This can approach entropy without assigning a fraction of a physical digit to one isolated symbol."}</Prose>
+<Prose>{"The ideal information of an independent block adds to nH(P). Applying the same prefix bound to the optimal block length "}<InlineMath>{"L_n"}</InlineMath>{" gives "}<InlineMath>{"nH\\le L_n<nH+1"}</InlineMath>{", hence "}<InlineMath>{"H\\le L_n/n<H+1/n"}</InlineMath>{". The less-than-one-bit overhead belongs to the entire block; dividing by n spreads it across the symbols. This can approach entropy without assigning a fraction of a physical digit to one isolated symbol."}</Prose>
 
 <Payload file="entropy_blocks.py" />
 
@@ -182,7 +182,7 @@ export default function EntropyReadingLesson() {
 
 <Prose>{"Each row compares two prices for the same outcome. A contributes .5log₂4=1; B contributes .25; C contributes −.125; D contributes −.25. Individual contributions can be negative: Q prices some outcomes more cheaply. The sum is nonnegative, as section 5 proves. The signed ruler shows those terms on opposite sides of zero; they are not another probability distribution or four mistake probabilities."}</Prose>
 
-<Prose>{"The investigation lets you change the source weights and model weights separately. Matching Q to P removes every price difference. Swapping their roles changes which law supplies the frequencies. A unit switch rescales all three totals consistently. For a second finite example, this complete Bernoulli programme uses natural logarithms:"}</Prose>
+<Prose>{"The investigation lets you change the source weights and model weights separately. Its weights are whole numbers from 1 to 100, so both laws give every status at least 1/301 of the mass; a zero model probability comes next. Matching Q to P removes every price difference. Swapping their roles changes which law supplies the frequencies. A unit switch rescales all three totals consistently. For a second finite example, this complete Bernoulli programme uses natural logarithms:"}</Prose>
 
 <Payload file="entropy_bernoulli.py" />
 
@@ -252,7 +252,7 @@ export default function EntropyReadingLesson() {
 
 <Drawing id="E20" />
 
-<Prose>{"For uniform U on m labels, every event costs log_b m. Hence H(P,U)=log_b m and"}</Prose>
+<Prose>{"For uniform U on m labels, every event costs "}<InlineMath>{"\\log_b m"}</InlineMath>{". Hence "}<InlineMath>{"H_b(P,U)=\\log_b m"}</InlineMath>{" and"}</Prose>
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally if needed" tabIndex={0}><MathBlock>{"H_b(P)=\\log_bm-D_{\\rm KL}(P\\Vert U)\\le\\log_bm."}</MathBlock></div>
 
@@ -264,11 +264,11 @@ export default function EntropyReadingLesson() {
 
 <Drawing id="E21" />
 
-<Prose>{"At a common depth d, a word of length ℓ occupies 2^(d−ℓ) descendant slots. Distinct prefix-free words cannot overlap those slots. Dividing their total by 2ᵈ gives the "}<strong>{"Kraft inequality"}</strong>{", K=Σ2⁻ˡ≤1. Choose d at least as large as every finite word length. McMillan later showed that the same inequality holds for every uniquely decodable code, prefix-free or not, so restricting attention to prefix codes loses nothing in expected length."}</Prose>
+<Prose>{"At a common depth d, a word of length ℓ occupies "}<InlineMath>{"2^{d-\\ell}"}</InlineMath>{" descendant slots. Distinct prefix-free words cannot overlap those slots. Dividing their total by 2ᵈ gives the "}<strong>{"Kraft inequality"}</strong>{", "}<InlineMath>{"K=\\sum_x2^{-\\ell_x}\\le1"}</InlineMath>{". Choose d at least as large as every finite word length. McMillan later showed that the same inequality holds for every uniquely decodable code, prefix-free or not, so restricting attention to prefix codes loses nothing in expected length."}</Prose>
 
 <Prose>{"The matched code A=0, B=10, C=110, D=111 fills the entire capacity: K=1. To see unused capacity as well as mismatch, keep the same source P but choose A=0110, B=0111, C=010, D=00. No word prefixes another. Their lengths are (4,4,3,2), with capacities (1/16,1/16,1/8,1/4), summing to K=1/2. The four prefix intervals occupy the left half of the unit interval; the right half is unused. The source-weighted expected length is .5×4+.25×4+.125×3+.125×2=3.625 bits per symbol."}</Prose>
 
-<Prose>{"Normalize those capacities to another distribution R(x)=2⁻ˡˣ/K. Its price is −log₂R(x)=ℓ_x+log₂K. Average using the actual source P, then subtract its entropy."}</Prose>
+<Prose>{"Normalize those capacities to another distribution "}<InlineMath>{"R(x)=2^{-\\ell_x}/K"}</InlineMath>{". Its price is "}<InlineMath>{"-\\log_2R(x)=\\ell_x+\\log_2K"}</InlineMath>{". Average using the actual source P, then subtract its entropy."}</Prose>
 
 <Drawing id="E22" />
 
@@ -310,7 +310,7 @@ export default function EntropyReadingLesson() {
 
 <Drawing id="E25" />
 
-<Prose>{"Normalize p_k proportional to 1/[k(ln k)²], k≥2. The probability series converges by the integral test, while its entropy diverges like Σ1/(k ln k). The drawn partial sums illustrate the two tails; the integral test, not the picture, settles convergence and divergence."}</Prose>
+<Prose>{"Normalize "}<InlineMath>{"p_k\\propto 1/[k(\\ln k)^2]"}</InlineMath>{" for k≥2. The probability series converges by the integral test, while its entropy diverges like "}<InlineMath>{"\\sum_k 1/(k\\ln k)"}</InlineMath>{". The drawn partial sums illustrate the two tails; the integral test, not the picture, settles convergence and divergence."}</Prose>
 
 <Prose>{"For Q=P, every supported ratio P/Q is 1 and KL=0. Yet H(P,Q)−H(P) would be ∞−∞, an undefined subtraction. The ratio definition is primary. On general spaces, KL uses the expected log density ratio when P is absolutely continuous with respect to Q—every Q-null measurable set is also P-null—and is infinite otherwise, with the required integrability conventions. Do not turn two divergent quantities into a claimed finite difference."}</Prose>
 
@@ -330,7 +330,7 @@ export default function EntropyReadingLesson() {
 
 <Prose>{"With label-flip probability .1, each true row has entropy H₂(.1)≈.468996 bits. Each model row costs −.9log₂.8−.1log₂.2≈.521928 bits, an excess .052933. The label histogram is balanced, H(Y)=1 bit; knowing X improves the relevant baseline to H(Y|X). If Y always equalled X, that remaining uncertainty would be zero even though the marginal labels stayed balanced."}</Prose>
 
-<Prose>{"For each positive-probability context, cross-entropy equals entropy plus KL. Weight those identities by P_X(x):"}</Prose>
+<Prose>{"For each positive-probability context, cross-entropy equals entropy plus KL. Weight those identities by the context probabilities "}<InlineMath>{"P_X(x)"}</InlineMath>{":"}</Prose>
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally if needed" tabIndex={0}><MathBlock>{"\\mathbb E_{(X,Y)\\sim P}[-\\log Q(Y|X)]\n=H_P(Y|X)+\\mathbb E_{X\\sim P_X}D_{\\rm KL}(P(\\cdot|X)\\Vert Q(\\cdot|X))."}</MathBlock></div>
 
@@ -356,7 +356,13 @@ export default function EntropyReadingLesson() {
 
 <Prose>{"Let independent fair bits A and B produce Y=A OR B. Before seeing A, Y=1 has probability .75 and H(Y)≈.811278 bits. If A=0, Y=B is a fair bit with entropy 1; if A=1, Y is certain with entropy 0. The contexts occur equally often, giving average .5. The increase in the first slice does not contradict the average reduction. "}<a href={"/learn/path/full-curriculum/mutual-information-information-bottleneck?module=math-foundations"}>{"Mutual Information & Information Bottleneck"}</a>{" develops that reduction as a measure of dependence."}</Prose>
 
-<Prose>{"The same multiplication rule explains the entropy "}<strong>{"chain rule"}</strong>{". Start from P(x,y)=P(x)P(y|x), take negative logs and average over the joint law:"}</Prose>
+<Prose>{"The multiplication rule P(x,y)=P(x)P(y|x) also splits the information needed to identify a pair. Return to the fair-context table from the start of this section and stack the two pieces on one bit scale."}</Prose>
+
+<Drawing id="E49" />
+
+<Prose>{"Identifying X costs 1 bit, because the context is fair. Once X is known, the label is still uncertain only through its .1 flip, so it needs H(Y|X)=H₂(.1)≈.468996 more bits on average. The pair therefore costs 1.468996 bits; summing over its four joint cells .45, .05, .05 and .45 directly gives the same value. Treating Y as though it were separate would charge its full H(Y)=1 bit and total 2 bits, overstating the pair by .531004 bits, the information X already carries about Y."}</Prose>
+
+<Prose>{"This is the entropy "}<strong>{"chain rule"}</strong>{". Start from P(x,y)=P(x)P(y|x), take negative logs and average over the joint law:"}</Prose>
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally if needed" tabIndex={0}><MathBlock>{"H(X,Y)=H(X)+H(Y|X)."}</MathBlock></div>
 
@@ -370,11 +376,11 @@ export default function EntropyReadingLesson() {
 
 <Prose>{"In the first trace, Qθ(0|x₁)=.8 and Qθ(1|x₂)=.25. Under the conditionally independent row model, their joint conditional likelihood is .8×.25=.2. Their negative log prices add to −ln(.2)=1.609437912 nats, with mean .804718956 nats per observed row."}</Prose>
 
-<Prose>{"If observations are modeled as conditionally independent given their inputs and shared parameters θ, their conditional likelihood is ∏ᵢQ_θ(yᵢ|xᵢ). Negative log turns that product into a sum. Dividing by fixed positive n changes the scale but not the minimizing parameter:"}</Prose>
+<Prose>{"If observations are modeled as conditionally independent given their inputs and shared parameters θ, their conditional likelihood is "}<InlineMath>{"\\prod_iQ_\\theta(y_i\\mid x_i)"}</InlineMath>{". Negative log turns that product into a sum. Dividing by fixed positive n changes the scale but not the minimizing parameter:"}</Prose>
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally if needed" tabIndex={0}><MathBlock>{"\\operatorname*{argmax}_{\\theta}\\prod_{i=1}^{n}Q_\\theta(y_i|x_i)\n=\\operatorname*{argmin}_{\\theta}\\frac1n\\sum_{i=1}^{n}-\\log Q_\\theta(y_i|x_i)."}</MathBlock></div>
 
-<Prose>{"This is the connection to "}<a href={"/learn/path/full-curriculum/maximum-likelihood-map-estimation?module=math-foundations"}>{"Maximum Likelihood"}</a>{". In the separately labelled sequence trace, use Q(A|start)=.5, Q(B|A)=.25 and Q(A|A,B)=.8. The probability of that ordered sequence is .5×.25×.8=.1, and its negative log likelihood is −ln(.1)=2.302585093 nats. These are past-context factors, not three independent marginal token probabilities. An autoregressive sequence handles dependence with conditional factors Q(y_t|earlier context); tokens need not be independent. Omitting dependence without modeling it gives the objective a different statistical meaning. A lucky finite observed sample may have lower average loss than population conditional entropy; the entropy-plus-KL inequality concerns the full expected risk."}</Prose>
+<Prose>{"This is the connection to "}<a href={"/learn/path/full-curriculum/maximum-likelihood-map-estimation?module=math-foundations"}>{"Maximum Likelihood"}</a>{". In the separately labelled sequence trace, use Q(A|start)=.5, Q(B|A)=.25 and Q(A|A,B)=.8. The probability of that ordered sequence is .5×.25×.8=.1, and its negative log likelihood is −ln(.1)=2.302585093 nats. These are past-context factors, not three independent marginal token probabilities. An autoregressive sequence handles dependence with conditional factors "}<InlineMath>{"Q(y_t\\mid\\text{earlier context})"}</InlineMath>{"; tokens need not be independent. Omitting dependence without modeling it gives the objective a different statistical meaning. A lucky finite observed sample may have lower average loss than population conditional entropy; the entropy-plus-KL inequality concerns the full expected risk."}</Prose>
 
 <Prose>{"The full library comparison below now joins the two calculations. Its first part compares the four-status H, CE and KL from section 4. Its "}<code>{"conditional"}</code>{" array has two rows, each summing to one; "}<code>{"axis=1"}</code>{" computes one entropy for each row. The context vector then weights those two values. Multiplying "}<code>{"context[:, None]"}</code>{" by the row matrix reconstructs the joint table, so a direct joint-weighted sum checks the same operation through a different arrangement. The three context settings expose the unequal-cost case, the equal-context null and the zero-context limit."}</Prose>
 
@@ -398,13 +404,13 @@ export default function EntropyReadingLesson() {
 
 <Prose>{"For z=(1000,998,996), subtract the largest score 1000 from every entry, producing (0,−2,−4). Exponentiate those shifted scores and add them. The sum is 1+e⁻²+e⁻⁴; its logarithm is about .142932. Each log probability is its shifted score minus that common log sum. The last class therefore has log probability −4.142932 and loss 4.142932 nats."}</Prose>
 
-<Prose>{"Softmax is Q_j=e^(z_j)/Σ_k e^(z_k). A common added constant multiplies numerator and denominator by the same factor and cancels. With m=max_j z_j and s=Σ_j e^(z_j−m), compute"}</Prose>
+<Prose>{"Softmax is "}<InlineMath>{"Q_j=e^{z_j}/\\sum_ke^{z_k}"}</InlineMath>{". A common added constant multiplies numerator and denominator by the same factor and cancels. With "}<InlineMath>{"m=\\max_jz_j"}</InlineMath>{" and "}<InlineMath>{"s=\\sum_je^{z_j-m}"}</InlineMath>{", compute"}</Prose>
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally if needed" tabIndex={0}><MathBlock>{"\\log Q_j=(z_j-m)-\\ln s,\\qquad \\ell(z,y)=(m-z_y)+\\ln s."}</MathBlock></div>
 
 <Prose>{"Keep these grouped subtractions. Computing a huge common log normalizer and subtracting it afterwards can lose precision. The investigation preserves the class identities through logits, exponentials, normalization and target selection. Change a score, add a common shift or change the target; the last operation chooses a price rather than changing the model."}</Prose>
 
-<Prose>{"The same two-term form explains why this loss trains classifiers well. Without the shift the loss is ℓ=−z_y+ln Σ_k e^(z_k); the shift m cancels, so it cannot change a derivative. Differentiating the log-sum gives each class its own softmax probability, ∂/∂z_j ln Σ_k e^(z_k)=e^(z_j)/Σ_k e^(z_k)=Q_j, and the −z_y term subtracts one from the target class:"}</Prose>
+<Prose>{"The same two-term form explains why this loss trains classifiers well. Without the shift the loss is "}<InlineMath>{"\\ell=-z_y+\\ln\\sum_ke^{z_k}"}</InlineMath>{"; the shift m cancels, so it cannot change a derivative. Differentiating the log-sum gives each class its own softmax probability, "}<InlineMath>{"\\partial_{z_j}\\ln\\sum_ke^{z_k}=e^{z_j}/\\sum_ke^{z_k}=Q_j"}</InlineMath>{", and the "}<InlineMath>{"-z_y"}</InlineMath>{" term subtracts one from the target class:"}</Prose>
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally if needed" tabIndex={0}><MathBlock>{"\\frac{\\partial\\ell}{\\partial z_j}=Q_j-\\mathbf 1[j=y],\\qquad\\frac{\\partial\\ell}{\\partial z_j}=Q_j-T_j\\ \\text{for a soft target }T."}</MathBlock></div>
 
@@ -478,7 +484,7 @@ export default function EntropyReadingLesson() {
 
 <Drawing id="E47" />
 
-<Prose>{"Sentence 1 has one scored token with loss 0, so its perplexity is 1. Sentence 2 has nine tokens with loss 1 nat each, so its perplexity is e. Pooled, the mean loss is 9/10=.9 nats and the perplexity e^.9≈2.459603. Averaging the two sentence perplexities gives (1+e)/2≈1.859141 instead. A zero-probability observed event gives infinite perplexity. When tokenizers differ, convert the total loss to a unit the models share, such as UTF-8 bytes of the same text: bits per byte is the total negative log likelihood in nats divided by ln 2 times the number of bytes."}</Prose>
+<Prose>{"Sentence 1 has one scored token with loss 0, so its perplexity is 1. Sentence 2 has nine tokens with loss 1 nat each, so its perplexity is e. Pooled, the mean loss is 9/10=.9 nats and the perplexity e⁰·⁹≈2.459603. Averaging the two sentence perplexities gives (1+e)/2≈1.859141 instead. A zero-probability observed event gives infinite perplexity. When tokenizers differ, convert the total loss to a unit the models share, such as UTF-8 bytes of the same text: bits per byte is the total negative log likelihood in nats divided by ln 2 times the number of bytes."}</Prose>
 
 <H3>{"Score a small observed dataset"}</H3>
 
@@ -538,7 +544,7 @@ export default function EntropyReadingLesson() {
 
 <Drawing id="E37" />
 
-<Prose>{"For specified models P and Q, the log likelihood ratio is Σ_t log[P(event_t|past)/Q(event_t|past)]. In an independent finite source P, its expectation after n draws is n·KL(P∥Q). The expected price gap therefore accumulates between those models. A realized sequence can include negative increments or have a negative total; an expectation is not a guarantee of a monotone trace. Dependence must be represented in the conditional factors rather than ignored."}</Prose>
+<Prose>{"For specified models P and Q, the log likelihood ratio is "}<InlineMath>{"\\sum_t\\log\\bigl[P(e_t\\mid\\text{past})/Q(e_t\\mid\\text{past})\\bigr]"}</InlineMath>{", where "}<InlineMath>{"e_t"}</InlineMath>{" is the event at step t. In an independent finite source P, its expectation after n draws is n·KL(P∥Q). The expected price gap therefore accumulates between those models. A realized sequence can include negative increments or have a negative total; an expectation is not a guarantee of a monotone trace. Dependence must be represented in the conditional factors rather than ignored."}</Prose>
 
 <H2>{"8. Change continuous units without changing the experiment"}</H2>
 
@@ -550,7 +556,7 @@ export default function EntropyReadingLesson() {
 
 <Prose>{"For a density f relative to the chosen Lebesgue coordinate measure, "}<strong>{"differential entropy"}</strong>{" is h(f)=−∫f(x)log f(x)dx when that integral is defined. Lower-case h distinguishes it from discrete H, and its subscript names the logarithm base in the same way: h₂ is differential entropy in bits. It can be negative, infinite or undefined; the finite-alphabet bounds do not transfer unchanged. A uniform interval of width w has h₂=log₂w, so the present coordinate convention gives −2. This is not “negative digits to transmit an exact real number.”"}</Prose>
 
-<Prose>{"In centimetres, the same physical interval is [0,25], with density .04 per centimetre. Let Y=aX,a>0. Since dy=a dx, preservation of interval probability requires f_Y(y)=f_X(y/a)/a. Substituting into the entropy integral gives h(Y)=h(X)+log a under the needed existence and finiteness conditions. At a=100, h₂ changes from −2 to 4.643856 while the same physical event still has probability .5. The live investigation keeps both the coordinate unit and density unit beside their rulers."}</Prose>
+<Prose>{"In centimetres, the same physical interval is [0,25], with density .04 per centimetre. Let Y=aX,a>0. Since dy=a dx, preservation of interval probability requires "}<InlineMath>{"f_Y(y)=f_X(y/a)/a"}</InlineMath>{". Substituting into the entropy integral gives h(Y)=h(X)+log a under the needed existence and finiteness conditions. At a=100, h₂ changes from −2 to 4.643856 while the same physical event still has probability .5. The live investigation keeps both the coordinate unit and density unit beside their rulers."}</Prose>
 
 <Prose>{"Now change what is recorded, rather than just its numerical unit."}</Prose>
 
@@ -582,7 +588,7 @@ export default function EntropyReadingLesson() {
 
 <H3>{"Deeper: derive Normal KL and compare measures honestly"}</H3>
 
-<Prose>{"Expand the two nondegenerate Normal log densities. Under P, E[(X−μ_P)²]=σ_P² and E[(X−μ_Q)²]=σ_P²+(μ_P−μ_Q)². Their normalizing constants give ln(σ_Q/σ_P); the averaged quadratic terms give"}</Prose>
+<Prose>{"Expand the two nondegenerate Normal log densities. Under P, "}<InlineMath>{"\\mathbb E[(X-\\mu_P)^2]=\\sigma_P^2"}</InlineMath>{" and "}<InlineMath>{"\\mathbb E[(X-\\mu_Q)^2]=\\sigma_P^2+(\\mu_P-\\mu_Q)^2"}</InlineMath>{". Their normalizing constants give "}<InlineMath>{"\\ln(\\sigma_Q/\\sigma_P)"}</InlineMath>{"; the averaged quadratic terms give"}</Prose>
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally if needed" tabIndex={0}><MathBlock>{"D_{\\rm KL}(P\\Vert Q)=\\ln\\frac{\\sigma_Q}{\\sigma_P}-\\frac12+\n\\frac{\\sigma_P^2+(\\mu_P-\\mu_Q)^2}{2\\sigma_Q^2}."}</MathBlock></div>
 
@@ -602,13 +608,13 @@ export default function EntropyReadingLesson() {
 
 <Drawing id="E42" />
 
-<Prose>{"A point in the triangle represents (q0,q1,q2), three nonnegative coordinates summing to one. The vertex labelled 0 is the certain count 0 law; the other vertices are certain 1 and certain 2. The interior distributes probability among all three outcomes. The triangle is a map of probability laws, not the physical location of a count."}</Prose>
+<Prose>{"A point in the triangle represents (q₀,q₁,q₂), three nonnegative coordinates summing to one. The vertex labelled 0 is the certain count 0 law; the other vertices are certain 1 and certain 2. The interior distributes probability among all three outcomes. The triangle is a map of probability laws, not the physical location of a count."}</Prose>
 
 <Prose>{"First hold the mean constraint fixed at E[X]=10/7. This first view lets you move among feasible probability laws."}</Prose>
 
 <Drawing id="E43" />
 
-<Prose>{"The admissible laws lie on a line through the triangle. Let t=q2. Solving q0+q1+q2=1 and q1+2q2=10/7 gives q=(t−3/7,10/7−2t,t). Nonnegativity restricts t to [3/7,5/7]. The constraint leaves a real choice; it does not already determine the distribution."}</Prose>
+<Prose>{"The admissible laws lie on a line through the triangle. Let t=q₂. Solving q₀+q₁+q₂=1 and q₁+2q₂=10/7 gives q=(t−3/7,10/7−2t,t). Nonnegativity restricts t to [3/7,5/7]. The constraint leaves a real choice; it does not already determine the distribution."}</Prose>
 
 <Prose>{""}<strong>{"Maximum entropy"}</strong>{" chooses the feasible distribution with the largest Shannon entropy on this specified alphabet. This is a modeling rule relative to stated outcomes and constraints, not proof of the physical process. Try p*=(1,2,4)/7. Its masses sum to one and its mean is (2+8)/7=10/7."}</Prose>
 
@@ -616,7 +622,7 @@ export default function EntropyReadingLesson() {
 
 <Drawing id="E44" />
 
-<Prose>{"The live parameter t means q2, not Euclidean distance along the line. The linked views locate one law and its entropy. At t=3/7, q=(0,4/7,3/7), entropy .985228 bits. At t=5/7, q=(2/7,0,5/7), entropy .863121. The interior candidate p* has 1.378783. A sampled plot suggests a maximum, but a proof must cover every feasible law."}</Prose>
+<Prose>{"The live parameter t means q₂, not Euclidean distance along the line. The linked views locate one law and its entropy. At t=3/7, q=(0,4/7,3/7), entropy .985228 bits. At t=5/7, q=(2/7,0,5/7), entropy .863121. The interior candidate p* has 1.378783. A sampled plot suggests a maximum, but a proof must cover every feasible law."}</Prose>
 
 <Prose>{"Here p*(x)=2ˣ/7, so log₂p*(x)=x−log₂7. Every feasible q has the same expected x, 10/7. Its cross-entropy against p* is therefore fixed at log₂7−10/7. Hence"}</Prose>
 
@@ -624,7 +630,7 @@ export default function EntropyReadingLesson() {
 
 <Prose>{"This certifies the "}<strong>{"global maximum"}</strong>{" and identifies its gap for every feasible q. Equality occurs only at p*. We did not merely find a stationary point or inspect a dense grid."}</Prose>
 
-<Prose>{"The general connection comes from "}<a href={"/learn/path/full-curriculum/exponential-families-sufficient-statistics?module=math-foundations"}>{"Exponential Families"}</a>{". With equal base weights on a finite support, p_η(x)=exp(ηT(x)−A(η)). If a positive member has the desired mean E[T]=m, then E_q log p_η=ηm−A(η) is fixed over every feasible q. The same KL identity certifies that member's entropy maximum. Our three-count example uses T(x)=x and η=ln 2."}</Prose>
+<Prose>{"The general connection comes from "}<a href={"/learn/path/full-curriculum/exponential-families-sufficient-statistics?module=math-foundations"}>{"Exponential Families"}</a>{". With equal base weights on a finite support, "}<InlineMath>{"p_\\eta(x)=\\exp(\\eta T(x)-A(\\eta))"}</InlineMath>{". If a positive member has the desired mean E[T]=m, then "}<InlineMath>{"\\mathbb E_q\\log p_\\eta=\\eta m-A(\\eta)"}</InlineMath>{" is fixed over every feasible q. The same KL identity certifies that member's entropy maximum. Our three-count example uses T(x)=x and η=ln 2."}</Prose>
 
 <H3>{"Deeper: feasible boundaries and reference weights"}</H3>
 
@@ -638,11 +644,11 @@ export default function EntropyReadingLesson() {
 
 <Drawing id="E46" />
 
-<Prose>{"For p_η(x)=h(x)exp(ηT(x)−A(η)) with positive nonuniform h, log p includes log h. With a fixed moment m,"}</Prose>
+<Prose>{"For "}<InlineMath>{"p_\\eta(x)=h(x)\\exp(\\eta T(x)-A(\\eta))"}</InlineMath>{" with positive nonuniform h, log p includes log h. With a fixed moment m,"}</Prose>
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally if needed" tabIndex={0}><MathBlock>{"D_{\\rm KL}(q\\Vert p_\\eta)=A-\\eta m-[H(q)+\\mathbb E_q\\log h]."}</MathBlock></div>
 
-<Prose>{"Thus the certified objective is H(q)+E_q log h. If r=h/Σh, that objective equals −KL(q∥r)+log Σh; it is entropy relative to those base weights, generally not ordinary Shannon entropy."}</Prose>
+<Prose>{"Thus the certified objective is "}<InlineMath>{"H(q)+\\mathbb E_q\\log h"}</InlineMath>{". If "}<InlineMath>{"r=h/\\sum_xh(x)"}</InlineMath>{", that objective equals −KL(q∥r)+log Σh; it is entropy relative to those base weights, generally not ordinary Shannon entropy."}</Prose>
 
 <Prose>{"For count outcomes 0,1,2 and h=(1,2,1), η=0 gives p=(.25,.5,.25), mean 1 and entropy 1.5 bits. The uniform distribution has the same mean and greater ordinary entropy log₂3≈1.584963. But the base-relative objective is 2 for p and log₂3+1/3≈1.918296 for uniform. The programme's final two lines expose the ordinary-entropy counterexample, while the drawn base slots explain the extra weighting."}</Prose>
 
@@ -682,17 +688,17 @@ export default function EntropyReadingLesson() {
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"2. Compute a changed mismatch and diagnose the signed terms"}</H3>
 
-<Prose>{"For P=(3/4,1/4) and Q=(1/2,1/2), compute entropy, cross-entropy, both signed KL contributions and the reverse KL. Explain why taking the absolute value of each contribution would define a different quantity."}</Prose>
+<Prose>{"A weather station records each day as dry, rain or snow. Over many years the frequencies are P=(1/2,3/8,1/8). A forecaster's fixed model reports Q=(1/4,1/4,1/2) every day. Compute the entropy, the cross-entropy, all three signed KL contributions and the reverse KL(Q∥P), in bits. Explain why taking the absolute value of each contribution would define a different quantity."}</Prose>
 
 <details><summary>Optional hint</summary>
 
-<Prose>{"The uniform model charges one bit per outcome. Keep P=(3/4,1/4) as the weighting distribution."}</Prose>
+<Prose>{"Q's prices are 2, 2 and 1 bits. Keep the station's frequencies P as the weights for the forward direction; the reverse direction weights by Q."}</Prose>
 
 </details>
 
 <details><summary>Worked solution and reasoning</summary>
 
-<Prose>{"Compute H₂(P) as −(3/4)log₂(3/4) − (1/4)log₂(1/4), obtaining about 0.811278 bits. H₂(P,Q)=1, so KL≈0.188722 bits. The terms are (3/4)log₂(3/2)≈0.438722 and (1/4)log₂(1/2)=−0.25. The negative term says the rarer outcome is priced more cheaply by Q; it is not a negative divergence on its own. Reversing gives about 0.207519 bits, so the direction matters."}</Prose>
+<Prose>{"H₂(P)=(1/2)(1)+(3/8)log₂(8/3)+(1/8)(3)≈0.5+0.530639+0.375=1.405639 bits. The cross-entropy is (1/2)(2)+(3/8)(2)+(1/8)(1)=1.875 bits, so KL(P∥Q)≈0.469361 bits. The three contributions are (1/2)log₂2=0.5 for dry, (3/8)log₂(3/2)≈0.219361 for rain and (1/8)log₂(1/4)=−0.25 for snow; they sum to 0.469361. The negative snow term says Q prices the rare snow day more cheaply than P's own price; it is not a negative divergence on its own. Absolute values would add 0.25 instead of subtracting it, giving 0.969361, which is no longer the gap between cross-entropy and entropy. Reversing gives KL(Q∥P)=(1/4)log₂(1/2)+(1/4)log₂(2/3)+(1/2)log₂4≈−0.25−0.146241+1=0.603759 bits, so the direction matters."}</Prose>
 
 </details></div>
 
@@ -722,9 +728,9 @@ export default function EntropyReadingLesson() {
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Repair a support and clipping claim"}</H3>
 
-<Prose>{"For P=(0.8,0.2,0) and Q=(1,0,0), classify both KL directions. A colleague replaces log 0 with log 10⁻⁶ and reports “the exact original KL.” Explain the error and give one valid explicitly smoothed model."}</Prose>
+<Prose>{"A parts sorter receives bolts, nuts and washers with frequencies P=(0.6,0.3,0.1). Its vision model was trained before washers were added to the line and reports Q=(0.5,0.5,0). Classify both KL directions. A colleague replaces log 0 with log 10⁻⁶ and reports “the exact original KL.” Explain the error and give one valid explicitly smoothed model."}</Prose>
 
-<Prose>{"Write a finite H/CE/KL helper for already normalized vectors. Repair code that takes every log before checking P=0. Check P=(.5,.5,0),Q=(.25,.75,0), then Q=(1,0,0); reject P=(.5,.5,.1)."}</Prose>
+<Prose>{"Write a finite H/CE/KL helper for already normalized vectors. Repair code that takes every log before checking P=0. Check P=(.25,.75,0) against Q=(.5,.25,.25), then against Q=(0,1,0); reject P=(.3,.6,.2)."}</Prose>
 
 <details><summary>Optional hint</summary>
 
@@ -734,37 +740,37 @@ export default function EntropyReadingLesson() {
 
 <details><summary>Worked solution and reasoning</summary>
 
-<Prose>{"For P=(0.8,0.2,0) and Q=(1,0,0), KL(P∥Q)=∞ because the second outcome occurs under P but is excluded by Q. KL(Q∥P)=−log₂0.8≈0.321928 bits. Reporting a finite clipped loss does not establish finite KL for the original Q. One explicit replacement is Q_ε=(1−2ε,ε,ε), 0<ε<1/2; it is a new normalized distribution, and its score should be identified as such. No contribution is charged for P's zero third coordinate."}</Prose>
+<Prose>{"KL(P∥Q)=∞ because washers occur under P but are excluded by Q. The reverse direction is finite: Q's support, bolts and nuts, lies inside P's, so KL(Q∥P)=0.5log₂(0.5/0.6)+0.5log₂(0.5/0.3)≈−0.131517+0.368483=0.236966 bits. Reporting a finite clipped loss does not establish finite KL for the original Q. One explicit replacement is "}<InlineMath>{"Q_\\varepsilon=\\bigl(\\tfrac{1-\\varepsilon}{2},\\tfrac{1-\\varepsilon}{2},\\varepsilon\\bigr)"}</InlineMath>{" with 0<ε<1; it is a new normalized distribution, and its score should be identified as such. In the reverse direction no contribution is charged for Q's zero washer coordinate."}</Prose>
 
 <Prose>{"Here normalization is a requirement, not a request to rescale input."}</Prose>
 
 <CodeBlock language={"python"}>{"import math\n\n\ndef probability_vector(values):\n    values = tuple(values)\n    if (not values or any(not math.isfinite(x) or x < 0 for x in values)\n            or not math.isclose(math.fsum(values), 1, rel_tol=0, abs_tol=1e-12)):\n        raise ValueError(\"Expected normalized finite probabilities.\")\n    return values\n\n\ndef information_costs(p, q):\n    p, q = probability_vector(p), probability_vector(q)\n    if len(p) != len(q):\n        raise ValueError(\"Outcome alphabets must agree.\")\n    active = [(a, b) for a, b in zip(p, q) if a > 0]\n    h = -math.fsum(a * math.log2(a) for a, _ in active)\n    if any(b == 0 for _, b in active):\n        return h, math.inf, math.inf\n    ce = -math.fsum(a * math.log2(b) for a, b in active)\n    kl = math.fsum(a * (math.log2(a) - math.log2(b)) for a, b in active)\n    return h, ce, kl"}</CodeBlock>
 
-<Prose>{"The first pair gives (1, 1.207518749639422, .207518749639422) bits. The zero-zero third row never reaches a logarithm. The missing-support pair returns (1, infinity, infinity). The malformed P sums to 1.1 and is rejected. Matching certain laws (1,0,0) give all zeros, not NaN. Separate logarithms avoid overflow/underflow in a direct P/Q ratio. Adding epsilon would change Q and needs a separately named, normalized model."}</Prose>
+<Prose>{"The first pair gives approximately (.811278, 1.75, .938722) bits. P's zero third coordinate never reaches a logarithm, although Q puts .25 there. The second pair returns (.811278, infinity, infinity) because P puts .25 on the first outcome and Q excludes it. The malformed P sums to 1.1 and is rejected. Matching certain laws (1,0,0) give all zeros, not NaN. Separate logarithms avoid overflow/underflow in a direct P/Q ratio. Adding epsilon would change Q and needs a separately named, normalized model."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"5. Use unequal context frequencies"}</H3>
 
-<Prose>{"P(X=0)=0.75, P(Y=1|X=0)=0.2 and P(Y=1|X=1)=0.8. Calculate H(Y), H(Y|X), and the ideal expected losses with and without X. Explain which probabilities would need changing if the context frequencies shifted."}</Prose>
+<Prose>{"A mail filter sees whether a sender is unknown (X=0) or known (X=1) before predicting spam (Y=1). The joint table of past mail has rows (.36,.24) for unknown senders and (.32,.08) for known senders, each row listing P(X,Y=0), P(X,Y=1). Calculate H(Y), H(Y|X), and the ideal expected losses with and without X. Explain which probabilities would need changing if the share of unknown senders shifted."}</Prose>
 
-<Prose>{"Now use joint rows (.675,.075) and (.125,.125). Implement conditional entropy from the joint table, and repair an equal-row-average bug. Repeat after changing only the context masses to (.5,.5) and (1,0), keeping the conditional probabilities of Y=1 at (.1,.5)."}</Prose>
+<Prose>{"Implement conditional entropy from the joint table, and repair an equal-row-average bug. Repeat after changing only the context masses to (.2,.8) and then (1,0), keeping the conditional spam probabilities at (.4,.2)."}</Prose>
 
 <details><summary>Optional hint</summary>
 
-<Prose>{"Average the two conditional entropies with 0.75 and 0.25. First calculate the marginal probability of Y=1."}</Prose>
+<Prose>{"The row masses are .6 and .4. Divide each row by its mass to get the conditional laws, and add the second column for the marginal probability of spam."}</Prose>
 
 </details>
 
 <details><summary>Worked solution and reasoning</summary>
 
-<Prose>{"P(Y=1)=0.75×0.2+0.25×0.8=0.35, so H(Y)=H₂(0.35)≈0.934068 bits. Both contexts have entropy H₂(0.2)=H₂(0.8)≈0.721928, hence H(Y|X)=0.721928. A model that uses the true conditional achieves that expected loss. A model using the true marginal in both contexts has expected loss 0.934068. The context's average reduction is about 0.212140 bits. Weighting the contexts equally would generally be wrong, even though this symmetric pair happens to have equal conditional entropies."}</Prose>
+<Prose>{"The conditional laws are (.6,.4) for unknown senders and (.8,.2) for known senders. P(Y=1)=.24+.08=.32, so H(Y)=H₂(.32)≈0.904381 bits. The row entropies are H₂(.4)≈0.970951 and H₂(.2)≈0.721928, hence H(Y|X)=.6×0.970951+.4×0.721928≈0.871342. A model that uses the true conditional achieves that expected loss; a model using the true marginal (.68,.32) in both contexts has expected loss 0.904381. Knowing the sender saves about 0.033040 bits per message on average. If the share of unknown senders shifted while each row's conditional law stayed fixed, the context masses, the joint cells and the marginal P(Y=1) would change; the conditional rows would not."}</Prose>
 
-<Prose>{"The old .2/.8 row pair has identical entropies, so its equal average accidentally agrees. The new rows have costs .4689955935892812 and 1."}</Prose>
+<Prose>{"The two rows have different costs, so an equal average of them is wrong whenever the context masses differ."}</Prose>
 
 <CodeBlock language={"python"}>{"import math\n\n\ndef conditional_entropy(joint):\n    if not joint or not joint[0] or any(len(row) != len(joint[0]) for row in joint):\n        raise ValueError(\"Expected a nonempty rectangular table.\")\n    cells = [x for row in joint for x in row]\n    if (any(not math.isfinite(x) or x < 0 for x in cells)\n            or not math.isclose(math.fsum(cells), 1, rel_tol=0, abs_tol=1e-12)):\n        raise ValueError(\"Expected a normalized joint law.\")\n    result = 0.0\n    for row in joint:\n        mass = math.fsum(row)\n        if mass == 0:\n            continue\n        row_entropy = -math.fsum((x / mass) * math.log2(x / mass)\n                                 for x in row if x > 0)\n        result += mass * row_entropy\n    return result"}</CodeBlock>
 
-<Prose>{"The correct result is .75×.4689955935892812+.25×1=.6017466951919609 bits. Uniform averaging incorrectly gives .7344977967946407. At context masses (.5,.5), the joint becomes (.45,.05) and (.25,.25), so the correct answer really is .7344977967946407. At (1,0), use (.9,.1) and (0,0), giving .4689955935892812. A zero row has no conditional distribution; skipping its zero contribution avoids dividing by zero. Reconstructing each original cell as context mass times its conditional value checks the normalization step."}</Prose>
+<Prose>{"The correct result is .6×.970951+.4×.721928≈.871342 bits. Uniform averaging incorrectly gives (.970951+.721928)/2≈.846439. At context masses (.2,.8), the joint becomes (.12,.08) and (.64,.16), and the correct answer is .2×.970951+.8×.721928≈.771733; the buggy routine still prints .846439 because it ignores the masses. At (1,0), use (.6,.4) and (0,0), giving .970951. A zero row has no conditional distribution; skipping its zero contribution avoids dividing by zero. Reconstructing each original cell as context mass times its conditional value checks the normalization step."}</Prose>
 
 </details></div>
 
@@ -790,9 +796,9 @@ export default function EntropyReadingLesson() {
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"7. Compute an extreme but finite log loss"}</H3>
 
-<Prose>{"Scores are (800,0,−800), and the last class occurs. Calculate the stable loss and explain why adding −700 to every score changes nothing. Give both an ordinary-score acceptance case and an underflow case for an implementation test."}</Prose>
+<Prose>{"A four-way image classifier outputs scores (600,0,−600,−1200) for the classes cat, dog, fox and owl, and the image is an owl, class 3. Calculate the stable loss and explain why adding −450 to every score changes nothing. Give both an ordinary-score acceptance case and an underflow case for an implementation test."}</Prose>
 
-<Prose>{"Write stable_loss(logits,target) without taking log of a separately computed softmax. Check (0,−1000,−2000) with target 2, and a common +1000 shift. Repair wrong class-axis and unnormalized-soft-target use separately."}</Prose>
+<Prose>{"Write "}<code>{"stable_loss(logits, target)"}</code>{" for any number of classes without taking log of a separately computed softmax. Check the owl scores, the same scores after a common +2500 shift, and (0,−900,−1800,−2700) with target 3. Repair wrong class-axis and unnormalized-soft-target use separately."}</Prose>
 
 <details><summary>Optional hint</summary>
 
@@ -802,19 +808,19 @@ export default function EntropyReadingLesson() {
 
 <details><summary>Worked solution and reasoning</summary>
 
-<Prose>{"For scores (800,0,−800), shifted scores are (0,−800,−1600). The observed last-class loss is 1600+ln(1+e⁻⁸⁰⁰+e⁻¹⁶⁰⁰), numerically 1600 nats in the displayed precision. Adding −700 to every score leaves it unchanged. Taking log of a separately underflowed zero probability gives ∞ and destroys a finite-logit result. At ordinary scores (1,0,−1), direct and stable calculations should agree within tolerance; that is a useful independent implementation check."}</Prose>
+<Prose>{"Shifted scores are (0,−600,−1200,−1800). The observed owl loss is 1800+ln(1+e⁻⁶⁰⁰+e⁻¹²⁰⁰+e⁻¹⁸⁰⁰), numerically 1800 nats in double precision. Adding −450 to every score leaves the shifted scores, and so the loss, unchanged. The owl's probability e⁻¹⁸⁰⁰ underflows to zero, so taking log of that separately rounded probability gives ∞ and destroys a finite-logit result. At ordinary scores (2,1,0,−1) with target 0, direct and stable calculations should agree within tolerance, at ln(1+e⁻¹+e⁻²+e⁻³)≈0.440190 nats; that is a useful independent implementation check."}</Prose>
 
 <Prose>{"Compute the loss from shifted logits directly."}</Prose>
 
 <CodeBlock language={"python"}>{"import math\n\n\ndef stable_loss(logits, target):\n    if not logits or any(not math.isfinite(x) for x in logits):\n        raise ValueError(\"Expected finite logits.\")\n    if not isinstance(target, int) or not 0 <= target < len(logits):\n        raise ValueError(\"Invalid class index.\")\n    maximum = max(logits)\n    shifted = [x - maximum for x in logits]\n    log_sum = math.log(math.fsum(math.exp(x) for x in shifted))\n    return log_sum - shifted[target]"}</CodeBlock>
 
-<Prose>{"Both extreme cases give 2000 nats. The ordinary vector (1000,998,996) with target 2 gives 4.142931628499899. The result avoids log of a rounded zero. This compact helper assumes the shifted differences are representable; arbitrary opposing floating extremes need a separately defined numerical range. For a batch (N,C), normalize across classes, not examples. A soft-target row must be finite, nonnegative and sum to one; passing (2,1,0) as though already normalized changes the score. A library that silently accepts it does not validate the intended statistical meaning."}</Prose>
+<Prose>{"The owl scores and their +2500 shift both give 1800 nats, and (0,−900,−1800,−2700) gives 2700. The ordinary vector (2,1,0,−1) with target 0 gives about 0.440190. The result avoids log of a rounded zero. This compact helper assumes the shifted differences are representable; arbitrary opposing floating extremes need a separately defined numerical range. For a batch (N,C), normalize across classes, not examples. A soft-target row must be finite, nonnegative and sum to one; passing (2,1,0) as though already normalized changes the score. A library that silently accepts it does not validate the intended statistical meaning."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"8. Preserve the physical experiment when changing units"}</H3>
 
-<Prose>{"X is uniform on [0,2] metres. Express its differential entropy in metres and millimetres; quantize it into four equal bins and compare bin-label entropy. Then explain why finite negative log density on observed samples does not establish finite KL from their empirical point-mass distribution."}</Prose>
+<Prose>{"A delivery drone's landing error along a 5-metre pad is uniform on [0,5] metres. Express its differential entropy in metres and millimetres; quantize the pad into ten equal bins and compare bin-label entropy. Then explain why finite negative log density on observed samples does not establish finite KL from their empirical point-mass distribution."}</Prose>
 
 <details><summary>Optional hint</summary>
 
@@ -824,47 +830,47 @@ export default function EntropyReadingLesson() {
 
 <details><summary>Worked solution and reasoning</summary>
 
-<Prose>{"For a uniform interval of width 2 metres, h₂=1. In millimetres the numerical width is 2000, so h₂=log₂2000≈10.965784; the change is log₂1000. Four equal bins have H=2 bits in both units. Their widths are 0.5 m and 500 mm, so h−log₂Δ=2 either way. The probability of the first physical metre is 1/2 in both coordinates. For a continuous Q, the empirical finite set remains Q-null despite positive density at observed points; empirical-to-Q measure KL is ∞, while average negative log density can be finite."}</Prose>
+<Prose>{"For a uniform interval of width 5 metres, h₂=log₂5≈2.321928. In millimetres the numerical width is 5000, so h₂=log₂5000≈12.287712; the change is log₂1000≈9.965784. Ten equal bins have H=log₂10≈3.321928 bits in both units. Their widths are 0.5 m and 500 mm, so h₂−log₂Δ equals log₂5−log₂0.5=log₂5000−log₂500=log₂10 either way. The probability of the first physical metre is 1/5 in both coordinates. For a continuous Q, the empirical finite set remains Q-null despite positive density at observed points; empirical-to-Q measure KL is ∞, while average negative log density can be finite."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"9. Certify a new constrained maximum"}</H3>
 
-<Prose>{"On outcomes 0,1,2, replace the required mean with 1/2. Derive the feasible slice, find the positive exponential-family candidate and prove it maximizes entropy. State what changes if the base weights become (1,2,1)."}</Prose>
+<Prose>{"A sensor reports one of three magnitudes, 0, 1 or 2, and its calibration fixes the average squared magnitude rather than the mean: E[X²]=1. Derive the feasible slice of laws on outcomes 0,1,2, find the positive exponential-family candidate with statistic T(x)=x², and prove it maximizes entropy. State what changes if the base weights become (2,1,1)."}</Prose>
 
-<Prose>{"Independently implement the feasible three-count slice for a general mean. Use mean 6/5 and both exact endpoints; reject t=.1 and mean 2.1. Explain why normalizing an arbitrary vector is insufficient."}</Prose>
+<Prose>{"Independently implement the feasible slice for a general required value s of E[X²]. Use s=2 and both exact endpoints; reject t=.1 at s=2, and reject s=4.5. Explain why normalizing an arbitrary vector is insufficient."}</Prose>
 
 <details><summary>Optional hint</summary>
 
-<Prose>{"For mean 1/2, q=(1/2+t,1/2−2t,t), 0≤t≤1/4. Put candidate probabilities proportional to 1,r,r² and solve their mean equation."}</Prose>
+<Prose>{"Let t=q₂. The two equalities are q₀+q₁+q₂=1 and q₁+4q₂=1. For the candidate, put probabilities proportional to 1, r and r⁴, one factor r per unit of x²."}</Prose>
 
 </details>
 
 <details><summary>Worked solution and reasoning</summary>
 
-<Prose>{"The equation (r+2r²)/(1+r+r²)=1/2 gives 3r²+r−1=0, with positive root r=(√13−1)/6. Normalize (1,r,r²) to get approximately (0.616204,0.267592,0.116204). Its mean is 1/2. The candidate's log probability is x ln r−ln(1+r+r²); every feasible q has the same expected log price. Thus KL(q∥p*)=H(p*)−H(q)≥0 and equality requires q=p*. Checking only the derivative or only a sampled plot would not by itself supply this global certificate. A base h=(1,2,1) would add E_q log h to the certified objective."}</Prose>
+<Prose>{"Solving the equalities gives q=(3t,1−4t,t), and nonnegativity restricts t to [0,1/4]. The endpoints are (0,1,0), with entropy 0, and (3/4,0,1/4), with entropy about 0.811278 bits. For the candidate, (r+4r⁴)/(1+r+r⁴)=1 gives 3r⁴=1, so "}<InlineMath>{"r=3^{-1/4}"}</InlineMath>{"≈0.759836. Normalizing (1,r,1/3) gives approximately p*=(0.477745,0.363007,0.159248), and its E[X²] is 0.363007+4×0.159248=1. Its log probability is x²·log₂r−log₂Z with Z=1+r+1/3, so every feasible q has the same expected log price, (log₂3)/4+log₂Z≈1.461929 bits. Thus KL(q∥p*)=H(p*)−H(q)≥0, with H(p*)≈1.461929 bits, and equality requires q=p*. Checking only the derivative or only a sampled plot would not by itself supply this global certificate. Base weights h=(2,1,1) would add the expected log base weight, q₀ bits in base 2, to the certified objective, and the certified maximizer would become proportional to "}<InlineMath>{"h(x)\\,r^{x^2}"}</InlineMath>{" for a new r."}</Prose>
 
 <Prose>{"Solve both linear equalities before choosing t. Exact fractions make boundary checks transparent."}</Prose>
 
-<CodeBlock language={"python"}>{"from fractions import Fraction\n\n\ndef feasible_three_count(mean, t):\n    mean, t = Fraction(str(mean)), Fraction(str(t))\n    if not 0 <= mean <= 2:\n        raise ValueError(\"Mean outside the count alphabet.\")\n    lower, upper = max(Fraction(0), mean - 1), mean / 2\n    if not lower <= t <= upper:\n        raise ValueError(\"Infeasible probability parameter.\")\n    return 1 - mean + t, mean - 2 * t, t"}</CodeBlock>
+<CodeBlock language={"python"}>{"from fractions import Fraction\n\n\ndef feasible_square_slice(s, t):\n    s, t = Fraction(str(s)), Fraction(str(t))\n    if not 0 <= s <= 4:\n        raise ValueError(\"E[X^2] outside what outcomes 0, 1, 2 allow.\")\n    lower, upper = max(Fraction(0), (s - 1) / 3), s / 4\n    if not lower <= t <= upper:\n        raise ValueError(\"Infeasible probability parameter.\")\n    return 1 - s + 3 * t, s - 4 * t, t"}</CodeBlock>
 
-<Prose>{"For mean 6/5, the interval is [1/5,3/5]. Its endpoints are (0,4/5,1/5) and (2/5,0,3/5); both sum to one and have mean 6/5. Use strings or Fraction values for intended rational/decimal input. At mean 0 or 2 the interval collapses to one vertex. At 10/7 it reproduces [3/7,5/7]. Normalization alone enforces only the sum; it can change the mean. Feasibility is still not optimality: the earlier KL certificate establishes the entropy comparison."}</Prose>
+<Prose>{"For s=2, the interval is [1/3,1/2]. Its endpoints are (0,2/3,1/3) and (1/2,0,1/2); both sum to one and have E[X²]=2. Use strings or Fraction values for intended rational/decimal input. At s=0 or s=4 the interval collapses to one vertex. At s=1 it reproduces [0,1/4]. Normalization alone enforces only the sum; it can change E[X²]. Feasibility is still not optimality: the KL certificate establishes the entropy comparison."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"10. Distinguish independent choices from a copied bit"}</H3>
 
-<Prose>{"Let X be a fair bit. In one experiment Y is an independent fair bit; in another Y=X. Find the probability and surprise of the pair (1,1), using the correct conditional factor in each experiment. Is adding the two marginal surprises always correct?"}</Prose>
+<Prose>{"A door sensor reports X=1 (open) with probability 1/4. In one experiment a second, unrelated fair switch Y is read at the same time. In another, Y is the sensor's inverted output, Y=1−X. Find the probability and surprise of the pair (X,Y)=(1,0) in each experiment, using the correct conditional factor. Then add the two marginal surprises of X=1 and Y=0 in each experiment. When does that sum give the pair's surprise?"}</Prose>
 
 <details><summary>Optional hint</summary>
 
-<Prose>{"The first factor P(X=1) is .5 in both experiments; the second factor is P(Y=1|X=1)."}</Prose>
+<Prose>{"The first factor P(X=1)=1/4 is the same in both experiments; the second factor is P(Y=0|X=1). For the marginal of Y in the inverted experiment, ask when Y=0 happens."}</Prose>
 
 </details>
 
 <details><summary>Worked solution and reasoning</summary>
 
-<Prose>{"Independence gives .5×.5=.25 and 2 bits. Copying gives .5×1=.5 and 1 bit. Marginal Y is fair in both cases, but its conditional surprise after observing X changes from 1 to 0. Adding marginal surprises implicitly assumes the independent factorization. The logarithm product identity is unchanged; the probability supplied to it must match the process."}</Prose>
+<Prose>{"Independence gives (1/4)×(1/2)=1/8, a surprise of 3 bits. Inversion gives (1/4)×1=1/4, a surprise of 2 bits: once X=1 is seen, Y=0 is certain and adds nothing. The marginal surprises are 2 bits for X=1 in both experiments, and for Y=0 they are 1 bit (independent switch) and 2 bits (inverted output, since Y=0 exactly when X=1). Their sums are 3 and 4 bits. The first matches the pair; the second overstates it by 2 bits because the inverted output repeats information already in X. Adding marginal surprises implicitly assumes the independent factorization. The logarithm product identity is unchanged; the probability supplied to it must match the process."}</Prose>
 
 </details></div>
 
@@ -890,23 +896,27 @@ export default function EntropyReadingLesson() {
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"12. Decide which KL argument is valid"}</H3>
 
-<Prose>{"Prove the equality condition in the finite KL bound when P has zero entries. Then assess three claims: “uniform entropy is largest even when the alphabet changes”; “a symmetric divergence must use distance between labels”; and “if P=Q has infinite entropy, KL is infinity minus infinity.” Give a correction for each."}</Prose>
+<Prose>{"Take P=(½,½,0) and Q=(½,¼,¼) on three labels. Compute KL(P∥Q) in nats and the lower bound 1−Q(S) that the proof in section 5 produces, where S is P's support. Identify which row of the proof loses the difference, and how large that loss is."}</Prose>
+
+<Prose>{"Then assess two claims and correct each. First: “a quality log lists two outcomes, pass and fail, each with probability ½. Adding a third outcome, rework, that never occurs lowers the log's entropy relative to the new uniform ceiling, so the process became more predictable.” Second: “two laws with the same entropy have zero KL.”"}</Prose>
 
 <details><summary>Optional hint</summary>
 
-<Prose>{"Track both the rowwise log inequality and any Q mass outside P's support. The ratio definition is more fundamental than subtracting separately divergent quantities."}</Prose>
+<Prose>{"Write each supported row's term P ln(P/Q) beside its bound P−Q. For the second claim, try two Bernoulli laws that are mirror images of each other."}</Prose>
 
 </details>
 
 <details><summary>Worked solution and reasoning</summary>
 
-<Prose>{"Equality in every positive-P row requires Q=P there, and equality in 1−Q(S)≥0 requires no Q mass outside S. Hence the entire distributions agree. Uniform maximizes entropy on a fixed finite alphabet; log m changes when m changes. Symmetry concerns exchanging arguments, not geometric distances between category labels: Jensen–Shannon is a counterexample to that inference. For P=Q, the supported log ratio is zero and KL=0 even if both separate entropies diverge. The tail law proportional to 1/[k(ln k)²] shows that finite total mass can coexist with infinite entropy. Neither an undefined subtraction nor a finite truncation proves the general ratio result."}</Prose>
+<Prose>{"S={first, second} and Q(S)=¾, so the bound is 1−¾=¼ nat. The actual KL is ½ln(½/½)+½ln(½/¼)=½ln2≈0.346574 nats. The first row has t=Q/P=1, where ln t=t−1 holds exactly. The second row has t=½, where ln t<t−1: its KL term ½ln2≈0.346574 exceeds its bound term P−Q=¼ by about 0.096574 nats, which is the whole difference. The bound's own value, ¼, is exactly Q's mass outside S; the proof's last step, 1−Q(S)≥0, would discard that as well."}</Prose>
+
+<Prose>{"The zero-probability label leaves the entropy at 1 bit, because its term is 0 by the limit 0 log 0=0. What changed is the ceiling: log₂3≈1.584963 instead of 1, so KL(P∥U) rises from 0 to about 0.584963 bits. The uncertainty about what happens is the same; the comparison changed because the alphabet changed. For the second claim, P=(.9,.1) and Q=(.1,.9) both have entropy about 0.468996 bits, yet KL(P∥Q)=.9log₂9+.1log₂(1/9)=.8log₂9≈2.535940 bits. Equal entropy says nothing about whether the laws put their probability on the same outcomes."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"13. Repair the library boundary"}</H3>
 
-<Prose>{"An array has shape (2,3), with rows (1000,998,996) and (0,−1000,−2000). The observed classes are 0 and 2. A routine applies softmax across the two examples, passes those results into cross_entropy, and uses target array (2,1,0) as a soft row. Identify each change needed. Explain which mean formula would have to be reconsidered if class weights or ignored labels were added."}</Prose>
+<Prose>{"A four-class sound tagger scores a batch of three clips. The logit array has shape (3,4), with rows (4,1,0,−2), (−3,5,2,0) and (0,0,0,0), and the observed classes are 0, 1 and 3. A routine applies softmax across the three clips, passes those results into "}<code>{"cross_entropy"}</code>{", and uses the target array (3,0,1,0) as a soft row. Identify each change needed and compute the correct mean loss. Explain which mean formula would have to be reconsidered if class weights or ignored labels were added."}</Prose>
 
 <details><summary>Optional hint</summary>
 
@@ -916,25 +926,27 @@ export default function EntropyReadingLesson() {
 
 <details><summary>Worked solution and reasoning</summary>
 
-<Prose>{"Supply the original logits directly with class indices of shape (2,) and integer dtype. The correct class-index losses are approximately (.142932, 2000), giving arithmetic mean 1000.071466 for this unweighted example with no ignored labels. To inspect log probabilities separately use log_softmax with class dimension 1. The malformed soft row sums 3; if it was meant as explicit weights, deliberately normalize to (2/3,1/3,0) and state that target, otherwise reject it. Do not normalize examples against one another. Class weights and ignored labels change the loss/reduction contract; derive the denominator from the chosen API rather than retaining the ordinary two-row mean blindly."}</Prose>
+<Prose>{"Supply the original logits directly with class indices [0,1,3] of shape (3,) and integer dtype. The class-index losses are ln(1+e⁻³+e⁻⁴+e⁻⁶)≈.068202, ln(1+e⁻⁸+e⁻³+e⁻⁵)≈.055303 and ln4≈1.386294 nats, giving arithmetic mean ≈.503266 for this unweighted example with no ignored labels. The all-zero row is uniform over four classes, so its loss is ln4 whichever class occurs. To inspect log probabilities separately use "}<code>{"log_softmax"}</code>{" with class dimension 1. The malformed soft row sums to 4; if it was meant as explicit weights, deliberately normalize to (3/4,0,1/4,0) and state that target, otherwise reject it. Do not normalize examples against one another. Class weights and ignored labels change the loss/reduction contract; derive the denominator from the chosen API rather than retaining the ordinary two-row mean blindly."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"14. Trace an observed prediction without refitting on test labels"}</H3>
 
-<Prose>{"Using the supplied penguin counts, find the island model's probability for an Adelie record on Biscoe, trained on 2007–2008 with additive count 1. Explain why its test-island loss uses 60 records and the final mean uses 120. Reconstruct the conditional entropy-plus-KL total. Then consider changing the smoothing strength to .5 after choosing it by the 2009 score: what role does that score now play?"}</Prose>
+<Prose>{"Refit the island model on the 2007–2008 penguin counts with a stronger additive count, 2 per species, fixed before any 2009 label is read. Find its probability for a Chinstrap record on Dream and that record's loss in bits. Then score all 44 held-out Dream records: their total loss, their mean, and the amount Dream contributes to the 120-record mean. Split Dream's mean into the entropy of its own test histogram plus a KL term."}</Prose>
+
+<Prose>{"Finally, a colleague wants to choose the additive count from .5, 1 and 2. Describe a procedure that makes that choice without reading the 2009 labels, and say what the 2009 score then reports."}</Prose>
 
 <details><summary>Optional hint</summary>
 
-<Prose>{"Biscoe training counts are (28,0,80). Its held-out counts are (16,0,44). The other held-out island sizes are 44 and 16."}</Prose>
+<Prose>{"Dream's training counts are (36,44,0) and its held-out counts are (20,24,0). With count 2 the denominator is 80+3×2."}</Prose>
 
 </details>
 
 <details><summary>Worked solution and reasoning</summary>
 
-<Prose>{"The Biscoe model is (29,1,81)/111, so Adelie probability is 29/111 and its bit loss is −log₂(29/111). The mean within Biscoe averages its 16 Adelie and 44 Gentoo rows over 60. That mean then receives weight 60/120, while Dream and Torgersen receive 44/120 and 16/120. With the declared fitted model, the final descriptive empirical H, CE and KL are (.782798115, .805893591, .023095476) bits. These quantities use the same 120 records and sum correctly. A model fitted to the test histograms would answer a different question."}</Prose>
+<Prose>{"The Dream model is (38,46,2)/86, so the Chinstrap probability is 46/86=23/43≈.534884 and that record's loss is −log₂(23/43)≈.902703 bits. The 20 Adelie records each cost −log₂(38/86)≈1.178337 bits, so Dream's total is about 20×1.178337+24×.902703≈45.231612 bits, its mean over 44 records is about 1.027991 bits, and it contributes 45.231612/120≈.376930 bits to the 120-record mean. Dream's test histogram (20/44,24/44) has entropy about .994030 bits, so the KL term is about .033961 bits; the two add to 1.027991. No Gentoo appears in Dream's test rows, so the 2/86 assigned to Gentoo charges nothing here."}</Prose>
 
-<Prose>{"After selecting alpha using 2009 scores, that year is development information; it is no longer an untouched comparison for that selection procedure. Refitting with alpha .5 would change the Biscoe probabilities to (28.5,.5,80.5)/109.5. Its new score should be computed and identified as a new selected model, not called the previous held-out result. The sampling design still does not establish a random Antarctic population or a causal effect of island."}</Prose>
+<Prose>{"To choose the count without 2009, split the training years: fit each candidate on 2007, score it on 2008, and keep the count with the lowest 2008 log loss (or cross-validate within 2007–2008). Then refit that count on all of 2007–2008 and score 2009 once. The 2009 number then reports the whole procedure, selection included, on records it never used. The sampling design still does not establish a random Antarctic population or a causal effect of island."}</Prose>
 
 </details></div></section>
 

@@ -50,3 +50,5 @@
 .random-matrix-lesson .rmt-matrix-cells>div{border:solid;padding:.4rem .25rem;display:grid;justify-items:center;gap:.2rem;text-align:center;font-size:.875rem;min-width:0;font-variant-numeric:tabular-nums}
 .random-matrix-lesson .rmt-object-guide{font-size:.875rem}
 .random-matrix-lesson .rmt-address-cells>div{background:#171820;border-color:var(--rmt-sample)}
+
+.random-matrix-lesson .rmt-matrix-cells strong{overflow-wrap:normal;word-break:keep-all;white-space:nowrap;font-size:clamp(.7rem,2.6cqi,.875rem)}

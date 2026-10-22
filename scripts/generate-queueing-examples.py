@@ -77,9 +77,9 @@ for horizon in [5, 7]:
 print("complete-cohort Little product:", round((4 / 7) * (11 / 4), 6))
 ''', "This is a deterministic trace, not a steady-state estimate. Occupancy uses [arrival, departure); unfinished residence is clipped at the observation horizon.")
 
-add("original-mm1", "Calculate the original 8-per-second example",
+add("original-mm1", "Calculate the 8-per-second M/M/1 example",
     "Why can a job spend 0.5 seconds in a system whose mean service lasts only 0.1 seconds?",
-    original[0], "The preserved program uses stationary M/M/1 means. Its inputs satisfy 0 < arrival rate < service rate.", preserve=True)
+    original[0], "This program uses stationary M/M/1 means. Its inputs satisfy 0 < arrival rate < service rate.", preserve=True)
 
 add("tails", "Keep the waiting atom and total-time tail separate",
     "Can a queue-wait percentile be zero? At load 0.9, how do the queue and total p99 differ?", r'''
@@ -117,9 +117,9 @@ except ValueError as error:
     print(error)
 ''', "These are quantiles of the stationary FCFS model, not worst-case durations. The queue's mass at zero is part of its distribution.")
 
-add("original-mg1", "Retain the original general-service calculation",
+add("original-mg1", "Calculate the general-service P–K example",
     "At the same mean service duration, why does standard deviation 0.05 seconds change mean waiting?",
-    original[1], "The preserved P–K example needs Poisson arrivals, independent iid service, FCFS, utilization below one and a finite second moment.", preserve=True)
+    original[1], "This P–K example needs Poisson arrivals, independent iid service, FCFS, utilization below one and a finite second moment.", preserve=True)
 
 add("mixtures", "Compare job counts with occupied service time",
     "If long jobs are only 5% of requests, can they occupy more than half the busy time?", r'''

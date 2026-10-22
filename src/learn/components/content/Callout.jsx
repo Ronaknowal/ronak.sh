@@ -11,7 +11,7 @@ export function Callout({ children, accent = "gold", label, title, type }) {
       padding: "8px 0 8px 16px",
       margin: "20px 0",
       fontFamily: fonts.sans,
-      fontSize: 14,
+      fontSize: "0.875rem", // 14px at the default 16px; follows text size
       color: "#bdbdbd",
       lineHeight: 1.7,
     }}>
@@ -19,7 +19,7 @@ export function Callout({ children, accent = "gold", label, title, type }) {
         marginBottom: 6,
         color: accentColor,
         fontFamily: fonts.mono,
-        fontSize: 9,
+        fontSize: "0.5625rem",
         letterSpacing: 1,
         textTransform: "uppercase",
       }}>

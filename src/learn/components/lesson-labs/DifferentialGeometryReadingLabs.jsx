@@ -1,29 +1,25 @@
 // Live investigations for the Differential Geometry reading flow. Each lab has at most two
 // controls, sits directly under its drawing, shows its current result and can be reset.
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { circleCharts, degrees, diskDistanceFromCentre, geodesicRings, metricGradient, polarConnection, radians, sphereArc, sphereStep, wedgeLoop } from '../../data/differential-geometry-reading-models.js';
 import { FlowControls, FlowLab, FlowReadout, FlowSlider } from './LessonFlow.jsx';
-import { Arrow, COLOR, Dot, Label, Line, Path, SphereCurve, SphereOutline, greatArc, num, sphereView } from './DifferentialGeometryReadingPrimitives.jsx';
+import { Arrow, COLOR, Dot, DrawingSvg, Label, Line, Path, SphereCurve, SphereOutline, greatArc, labelScale, num, sphereView, useFigureFit } from './DifferentialGeometryReadingPrimitives.jsx';
 
-
-function LabDrawing({ id, label, width = 360, height = 240, children }) {
-  return <figure className="dgr-figure" data-mechanism={id}>
-    <svg className="dgr-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}><title>{label}</title>{children}</svg>
+// A lab's drawing. `keyText` is a short wrapping key under the drawing (sentence-length notes do not
+// belong inside the SVG, where they cannot grow with the reader's text size). Pass `fit` when the
+// drawing recomposes in compact layouts.
+function LabDrawing({ id, label, width = 360, height = 240, keyText, fit, children }) {
+  const own = useFigureFit();
+  const active = fit || own;
+  return <figure className="dgr-figure" data-mechanism={id} ref={active.ref}>
+    <span className="dgr-rem-probe" aria-hidden="true" />
+    <DrawingSvg fit={active} width={width} height={height} label={label}>{children}</DrawingSvg>
+    {keyText && <figcaption className="dgr-lab-key">{keyText}</figcaption>}
   </figure>;
 }
 
 function Reset({ onClick }) {
   return <button type="button" onClick={onClick}>Reset</button>;
-}
-
-// A label placed along the ray from the circle's centre through a point, anchored on the outer side.
-function RadialLabel({ point, radius, cx, cy, color = COLOR.text, inward = false, turn = 0, children }) {
-  const angle = Math.atan2(point[1], point[0]) + radians(turn);
-  const ux = Math.cos(angle), uy = Math.sin(angle);
-  const x = cx + radius * ux, y = cy - radius * uy + 4;
-  const outward = ux > 0.35 ? 'start' : ux < -0.35 ? 'end' : 'middle';
-  const anchor = !inward ? outward : outward === 'start' ? 'end' : outward === 'end' ? 'start' : 'middle';
-  return <Label x={x} y={y} anchor={anchor} color={color} size={11}>{children}</Label>;
 }
 
 const angleText = value => value === null ? 'not available here' : `${num(value, 2)}°`;
@@ -40,7 +36,8 @@ export function CircleChartsLab() {
     return S([Math.cos(t), Math.sin(t)], radius);
   });
   return <FlowLab id="lab-circle-charts" label="Two angle charts on the circle">
-    <LabDrawing id="L1" label={`Circle position ${position} degrees with its two chart labels`} height={262}>
+    <LabDrawing id="L1" label={`Circle position ${position} degrees with its two chart labels`} height={226}
+      keyText={<>Inner ring (solid): chart φ₋, which leaves out 180°. Outer ring (dashed): chart φ₊, which leaves out 0°. Open circles mark the gaps.</>}>
       <circle cx={cx} cy={cy} r={r} fill="none" stroke={COLOR.neutral} strokeWidth="1.6" />
       <Path points={arc(r - 16, -179.5, 179.5)} color={COLOR.rose} width={2.2} />
       <Path points={arc(r + 16, 0.5, 359.5)} color={COLOR.rose} width={2.2} dashed />
@@ -48,8 +45,6 @@ export function CircleChartsLab() {
       <Dot at={S([1, 0], r + 16)} color={COLOR.rose} open r={4} />
       <Label x={cx - r - 28} y={cy + 4} anchor="end" size={10.5} color={COLOR.rose}>φ₋ gap</Label>
       <Label x={cx + r + 26} y={cy + 4} size={10.5} color={COLOR.rose}>φ₊ gap</Label>
-      <Label x={cx} y={238} anchor="middle" size={10.5} color={COLOR.rose}>inner ring (solid): chart φ₋</Label>
-      <Label x={cx} y={254} anchor="middle" size={10.5} color={COLOR.rose}>outer ring (dashed): chart φ₊</Label>
       <Arrow from={S(model.point)} to={[S(model.point)[0] + 34 * model.tangent[0], S(model.point)[1] - 34 * model.tangent[1]]} color={COLOR.amber} width={2} />
       <Dot at={S(model.point)} />
       <Label x={S(model.point, r - 34)[0]} y={S(model.point, r - 34)[1] + 4} anchor="middle" color={COLOR.amber} size={11}>{position}°</Label>
@@ -80,7 +75,8 @@ export function MetricLab() {
   const box = { x: sx(X0), y: sy(Y1), width: unitPx * (X1 - X0), height: unitPx * (Y1 - Y0) };
   const gradientTip = P(model.world);
   return <FlowLab id="lab-metric-gradient" label="Coordinate shear and physical y-cost">
-    <LabDrawing id="L2" label="Sheared coordinate grid, metric unit ellipse, gradient and fixed velocity" height={340}>
+    <LabDrawing id="L2" label="Sheared coordinate grid, metric unit ellipse, gradient and fixed velocity" height={326}
+      keyText={<>Pale grid: the sheared coordinate lines. Dashed pale lines: level lines of f, which do not move. Amber: the metric gradient. Cyan dashed: the fixed velocity (3, 2).</>}>
       <defs><clipPath id="dgr-l2-clip"><rect {...box} /></clipPath></defs>
       <g clipPath="url(#dgr-l2-clip)">
         {uLines.map(([a, b], i) => <Line key={i} from={a} to={b} color={COLOR.grid} width={1} />)}
@@ -92,8 +88,8 @@ export function MetricLab() {
       </g>
       <Label x={gradientTip[0] + 8} y={gradientTip[1] + 4} color={COLOR.amber} size={11}>gradient</Label>
       <Label x={P([3, 2])[0] - 10} y={P([3, 2])[1] + 2} anchor="end" color={COLOR.cyan} size={11}>velocity (3, 2)</Label>
-      <Label x={P([0, 0])[0] - 8} y={P([0, 0])[1] - 32} anchor="end" color={COLOR.neutral} size={10.5}>unit ellipse</Label>
-      <Label x={box.x} y={334} size={10.5} color={COLOR.neutral}>dashed: level lines of f, fixed</Label>
+      {/* Above the ellipse's top, starting at the drawing's left edge, so it stays inside at every cost. */}
+      <Label x={box.x + 4} y={P([0, 0.6 / cost])[1] - 6} color={COLOR.neutral} size={10.5}>unit ellipse</Label>
     </LabDrawing>
     <FlowControls>
       <FlowSlider name="Coordinate shear" value={shear} min={-1.5} max={1.5} step={0.1} onChange={setShear} format={v => num(v, 1)} />
@@ -139,33 +135,127 @@ export function ArcChordLab() {
   </FlowLab>;
 }
 
+// L4 label placement. The three labels are placed from their measured boxes, at the drawing's current
+// label scale, so they never cover a dot, the step arrow, the dashed radius, the circle or each other.
+// Each label tries positions around its preferred direction (outward for "start" and "Exp", inward for
+// "normalized") at growing distances, and keeps the cheapest: any contact costs far more than distance.
+const L4_WIDTH = 360, L4_HEIGHT = 280, L4_PAD = 3;
+
+function segmentPoints(a, b, spacing = 2) {
+  const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / spacing));
+  return Array.from({ length: n + 1 }, (_, k) => [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]);
+}
+
+function boxDistance(box, [x, y]) {
+  const dx = Math.max(box.l - x, 0, x - box.r), dy = Math.max(box.t - y, 0, y - box.b);
+  return Math.hypot(dx, dy);
+}
+
+function placeLabels(labels, obstacles) {
+  const placed = {};
+  for (const label of labels) {
+    const { key, at, direction, size } = label;
+    const base = Math.atan2(direction[1], direction[0]);
+    let best = null;
+    for (const turn of [0, 12, -12, 24, -24, 36, -36, 50, -50, 65, -65, 80, -80, 100, -100, 120, -120, 150, -150, 180]) {
+      const angle = base + (turn * Math.PI) / 180, ux = Math.cos(angle), uy = Math.sin(angle);
+      for (let gap = 4; gap <= 64; gap += 3) {
+        // Box centre at distance `gap` from the dot, measured from the box edge along the direction.
+        const half = Math.abs(ux) * size.w / 2 + Math.abs(uy) * size.h / 2;
+        const centre = [at[0] + (gap + label.clear + half) * ux, at[1] + (gap + label.clear + half) * uy];
+        const box = { l: centre[0] - size.w / 2, r: centre[0] + size.w / 2, t: centre[1] - size.h / 2, b: centre[1] + size.h / 2 };
+        let hits = 0;
+        if (box.l < 2 || box.r > L4_WIDTH - 2 || box.t < 2 || box.b > L4_HEIGHT - 2) hits += 1;
+        for (const dot of obstacles.dots) if (boxDistance(box, dot.at) < dot.r + L4_PAD) hits += 1;
+        for (const line of obstacles.lines) {
+          if (line.except === key) continue;
+          if (line.points.some(point => boxDistance(box, point) < line.width + L4_PAD)) hits += 1;
+        }
+        for (const other of Object.values(placed)) {
+          if (box.l < other.r + L4_PAD && box.r > other.l - L4_PAD && box.t < other.b + L4_PAD && box.b > other.t - L4_PAD) hits += 1;
+        }
+        const cost = hits * 1000 + gap + Math.abs(turn) * 0.35;
+        if (!best || cost < best.cost) best = { cost, box };
+        if (!hits) break;
+      }
+    }
+    placed[key] = best.box;
+  }
+  return placed;
+}
+
+// A label whose box (width, and top and height about its baseline) is measured after each render.
+function MeasuredLabel({ box, size, color = COLOR.text, onRef, children }) {
+  return <text ref={onRef} x={box.l} y={box.t - size.top} fill={color} textAnchor="start" fontSize={LABEL_BASE_L4}
+    style={{ fontSize: `calc(${LABEL_BASE_L4}px * var(--dgr-ls, 1))` }} className="dgr-label">{children}</text>;
+}
+const LABEL_BASE_L4 = 11;
+
 // L4: Exp versus normalization for one gradient step on the equator.
 export function StepLab() {
   const [start, setStart] = useState(0);
   const [step, setStep] = useState(0.4);
   const model = sphereStep(start, step);
+  const fit = useFigureFit();
+  const scale = labelScale(fit.measure, L4_WIDTH);
   const cx = 180, cy = 128, r = 92;
   const S = p => [cx + r * p[0], cy - r * p[1]];
   const rose = model.costs.exponential > model.costs.start || model.costs.retracted > model.costs.start;
   // The tangent step is drawn at the circle's scale but capped at 100 px so it never leaves the drawing;
-  // when capped, its label says so.
+  // when capped, the key says so.
   const stepPx = model.stepLength * r, drawnPx = Math.min(stepPx, 100);
-  const expNearStart = Math.hypot(model.exponential[0] - model.point[0], model.exponential[1] - model.point[1]) * r < 30;
   const stepDirection = model.stepLength > 0 ? [model.tangentStep[0] / model.stepLength, model.tangentStep[1] / model.stepLength] : [0, 0];
-  const stepTip = [S(model.point)[0] + drawnPx * stepDirection[0], S(model.point)[1] - drawnPx * stepDirection[1]];
+  const startAt = S(model.point), expAt = S(model.exponential), normalAt = S(model.retracted);
+  const stepTip = [startAt[0] + drawnPx * stepDirection[0], startAt[1] - drawnPx * stepDirection[1]];
+  // Measured label boxes (drawing units); before the first measurement, estimates from the label size.
+  const font = LABEL_BASE_L4 * scale;
+  const estimate = text => ({ w: text.length * 0.58 * font, top: -0.95 * font, h: 1.25 * font });
+  const refs = useRef({});
+  const [sizes, setSizes] = useState({});
+  const sizeOf = (key, text) => sizes[key] && Math.abs(sizes[key].font - font) < 0.01 ? sizes[key] : estimate(text);
+  useLayoutEffect(() => {
+    const next = {};
+    let changed = false;
+    for (const [key, element] of Object.entries(refs.current)) {
+      if (!element?.getBBox) continue;
+      const bbox = element.getBBox();
+      if (!bbox.width) continue;
+      const measured = { w: bbox.width, top: bbox.y - Number(element.getAttribute('y')), h: bbox.height, font };
+      next[key] = measured;
+      const before = sizes[key];
+      if (!before || Math.abs(before.w - measured.w) > 0.3 || Math.abs(before.h - measured.h) > 0.3 || Math.abs(before.font - font) > 0.01) changed = true;
+    }
+    if (changed) setSizes(next);
+  });
+  const outward = point => [point[0], -point[1]];
+  const labels = [
+    { key: 'exp', text: 'Exp', at: expAt, direction: outward(model.exponential), clear: 4.5 },
+    { key: 'start', text: 'start', at: startAt, direction: outward(model.point), clear: 4.5 },
+    { key: 'normalized', text: 'normalized', at: normalAt, direction: [-model.retracted[0], model.retracted[1]], clear: 6.5 },
+  ].map(label => ({ ...label, size: sizeOf(label.key, label.text) }));
+  const circlePoints = Array.from({ length: 121 }, (_, k) => [cx + r * Math.cos((k * Math.PI) / 60), cy + r * Math.sin((k * Math.PI) / 60)]);
+  const obstacles = {
+    dots: [{ at: startAt, r: 4.5 }, { at: expAt, r: 4.5 }, { at: normalAt, r: 6.5 }],
+    lines: [
+      { points: circlePoints, width: 1 },
+      { points: drawnPx > 0 ? segmentPoints(startAt, stepTip) : [], width: 4 },
+      // The dashed radius runs to the normalized point; its own label may sit across it (the halo erases it).
+      { points: segmentPoints([cx, cy], normalAt), width: 1, except: 'normalized' },
+    ],
+  };
+  const boxes = placeLabels(labels, obstacles);
+  const colors = { exp: COLOR.amber, start: COLOR.text, normalized: COLOR.cyan };
   return <FlowLab id="lab-sphere-step" label="Exponential map and retraction for one step">
-    <LabDrawing id="L4" label="A point on a circle, its tangent step, the exponential endpoint and the normalized endpoint" height={304}>
+    <LabDrawing id="L4" label="A point on a circle, its tangent step, the exponential endpoint and the normalized endpoint" height={L4_HEIGHT} fit={fit}
+      keyText={<>Objective f(x) = (1, 2, 0)·x on the equator. Pale arrow: the tangent step, {stepPx > drawnPx ? <>drawn shortened (true length {num(model.stepLength, 3)})</> : 'to scale'}. Amber: the Exp endpoint; cyan open circle: the normalized endpoint.</>}>
       <circle cx={cx} cy={cy} r={r} fill="none" stroke={COLOR.grid} strokeWidth="1.3" />
-      <Arrow from={S(model.point)} to={stepTip} color={COLOR.neutral} width={1.8} />
-      <Line from={[cx, cy]} to={S(model.retracted)} color={COLOR.cyan} width={1} dashed />
-      <Dot at={S(model.point)} color={COLOR.neutral} />
-      <Dot at={S(model.exponential)} />
-      <Dot at={S(model.retracted)} color={COLOR.cyan} open r={5.5} />
-      <RadialLabel point={model.point} radius={r + 16} cx={cx} cy={cy} turn={expNearStart ? -14 : 0}>start</RadialLabel>
-      <RadialLabel point={model.exponential} radius={r + 16} cx={cx} cy={cy} turn={expNearStart ? 14 : 0} color={COLOR.amber}>Exp</RadialLabel>
-      <RadialLabel point={model.retracted} radius={r - 22} cx={cx} cy={cy} color={COLOR.cyan} inward>normalized</RadialLabel>
-      <Label x={cx} y={282} anchor="middle" size={10.5} color={COLOR.neutral}>objective f(x) = (1, 2, 0)·x on the equator</Label>
-      <Label x={cx} y={298} anchor="middle" size={10.5} color={COLOR.neutral}>{stepPx > drawnPx ? `tangent step (pale, drawn shortened; true length ${num(model.stepLength, 3)})` : 'tangent step: pale arrow, to scale'}</Label>
+      <Arrow from={startAt} to={stepTip} color={COLOR.neutral} width={1.8} />
+      <Line from={[cx, cy]} to={normalAt} color={COLOR.cyan} width={1} dashed />
+      <Dot at={startAt} color={COLOR.neutral} />
+      <Dot at={expAt} />
+      <Dot at={normalAt} color={COLOR.cyan} open r={5.5} />
+      {labels.map(label => <MeasuredLabel key={label.key} box={boxes[label.key]} size={label.size} color={colors[label.key]}
+        onRef={element => { refs.current[label.key] = element; }}>{label.text}</MeasuredLabel>)}
     </LabDrawing>
     <FlowControls>
       <FlowSlider name="Starting direction (degrees)" value={start} min={-180} max={180} step={15} onChange={setStart} format={v => num(v, 0)} />
@@ -176,32 +266,48 @@ export function StepLab() {
   </FlowLab>;
 }
 
-// L5: coordinate accelerations of a straight line in polar coordinates cancel the connection terms.
+// L5: the radial coordinate acceleration of a straight line in polar coordinates, and the connection
+// term that cancels it. Both arrows lie along ∂r (a unit vector, since G_rr = 1) on one shared scale:
+// the pale arrow is r″∂r from the point; the cyan dashed arrow is −r(ψ′)²∂r drawn back from its tip,
+// offset sideways so both stay visible. They close at the point: the radial covariant acceleration is 0.
 export function PolarLab() {
   const [time, setTime] = useState(0);
   const [height, setHeight] = useState(1);
   const model = polarConnection(time, height);
-  const sx = x => 180 + 62 * x, sy = y => 200 - 62 * y;
+  // Drawing: 62 units per unit of length. r″ ranges over a factor of about 500 across the controls
+  // (1/b = 4 at t = 0, b = 0.25 down to 0.0077 at t = ±2), so no linear scale keeps both ends visible.
+  // Both arrows share one length per state, 20 to 60 units and growing with r″; the readout gives the size.
+  const unit = 62, arrowPx = 20 + (40 * model.rDDot) / (model.rDDot + 0.25), accelPx = arrowPx / model.rDDot;
+  const sx = x => 180 + unit * x, sy = y => 200 - unit * y;
   const P = ([x, y]) => [sx(x), sy(y)];
-  const point = [time, height];
+  const point = P([time, height]);
+  const [ux, uy] = model.radialBasis; // ∂r in the plane; screen y points down
+  const screenUnit = [ux, -uy], side = [uy, ux]; // `side` is perpendicular to ∂r on screen
+  const tip = [point[0] + accelPx * model.rDDot * screenUnit[0], point[1] + accelPx * model.rDDot * screenUnit[1]];
+  const offset = 5;
+  const back = [tip[0] + offset * side[0], tip[1] + offset * side[1]];
+  const backEnd = [back[0] + accelPx * model.rCorrection * screenUnit[0], back[1] + accelPx * model.rCorrection * screenUnit[1]];
+  const rayEnd = P([time + 0.55 * ux, height + 0.55 * uy]);
   return <FlowLab id="lab-polar-connection" label="A straight line in polar coordinates">
-    <LabDrawing id="L5" label="The straight line y equals b with the polar basis at the current point" height={268}>
+    <LabDrawing id="L5" label="The straight line y equals b, the radial coordinate acceleration at the current point and the equal and opposite connection term" height={268}
+      keyText={<>Pale arrow: the coordinate acceleration r″ along ∂<sub>r</sub>, which points away from the origin (dotted). Cyan dashed arrow, drawn back from its tip: the connection term −r(ψ′)² along ∂<sub>r</sub>. The two arrows always have equal length (longer for larger r″, not to scale; the readout gives the values) and end where they began, so the radial covariant acceleration is 0.</>}>
       <Line from={P([-2.6, height])} to={P([2.6, height])} color={COLOR.amber} width={2} />
       <Line from={P([-2.6, 0])} to={P([2.6, 0])} color={COLOR.grid} width={1} />
-      <Line from={P([0, 0])} to={P(point)} color={COLOR.faint} dotted />
+      <Line from={P([0, 0])} to={rayEnd} color={COLOR.faint} width={1.2} dotted />
       <Dot at={P([0, 0])} color={COLOR.neutral} r={3} />
-      <Arrow from={P(point)} to={P([time + 0.7 * model.radialBasis[0], height + 0.7 * model.radialBasis[1]])} color={COLOR.neutral} width={1.8} />
-      <Arrow from={P(point)} to={P([time + 0.45 * model.angularBasis[0], height + 0.45 * model.angularBasis[1]])} color={COLOR.neutral} width={1.8} dashed />
-      <Dot at={P(point)} />
-      <Label x={P(point)[0] + 8} y={P(point)[1] + 18} size={11} color={COLOR.amber}>(t, b)</Label>
-      <Label x={12} y={262} size={10.5} color={COLOR.neutral}>basis at the point: ∂r solid, ∂ψ dashed</Label>
+      <Label x={P([0, 0])[0]} y={P([0, 0])[1] + 18} anchor="middle" size={11} color={COLOR.neutral}>origin</Label>
+      <Arrow from={point} to={tip} color={COLOR.neutral} width={2} />
+      <Arrow from={back} to={backEnd} color={COLOR.cyan} width={2} dashed />
+      <Dot at={point} />
+      {/* The label sits beside the point on the side away from the arrows. */}
+      <Label x={point[0] + (ux >= 0 ? -10 : 10)} y={point[1] - 8} anchor={ux >= 0 ? 'end' : 'start'} size={11} color={COLOR.amber}>(t, b)</Label>
     </LabDrawing>
     <FlowControls>
       <FlowSlider name="Position along the line t" value={time} min={-2} max={2} step={0.1} onChange={setTime} format={v => num(v, 1)} />
       <FlowSlider name="Line height b" value={height} min={0.25} max={1.75} step={0.25} onChange={setHeight} format={v => num(v, 2)} />
       <Reset onClick={() => { setTime(0); setHeight(1); }} />
     </FlowControls>
-    <FlowReadout>r = {num(model.r, 4)}. Radial: r″ = <strong>{num(model.rDDot, 6)}</strong> and −r(ψ′)² = <strong>{num(model.rCorrection, 6)}</strong>, total {num(model.rResidual, 9)}. Angular: ψ″ = {num(model.psiDDot, 6)} and 2r′ψ′/r = {num(model.psiCorrection, 6)}, total {num(model.psiResidual, 9)}. The coordinates accelerate; the motion does not.</FlowReadout>
+    <FlowReadout>r = {num(model.r, 4)}. Radial: r″ = <strong>{num(model.rDDot, 6)}</strong> (pale arrow) and −r(ψ′)² = <strong>{num(model.rCorrection, 6)}</strong> (cyan dashed), total {num(model.rResidual, 9)}. Angular: ψ″ = {num(model.psiDDot, 6)} and 2r′ψ′/r = {num(model.psiCorrection, 6)}, total {num(model.psiResidual, 9)}. The coordinates accelerate; the motion does not.</FlowReadout>
   </FlowLab>;
 }
 
@@ -240,7 +346,8 @@ export function RingsLab() {
   const panels = [['flat', model.flat], ['sphere', model.sphere], ['hyperbolic', model.hyperbolic]];
   const color = COLOR.neutral;
   return <FlowLab id="lab-geodesic-rings" label="Circles of the same geodesic radius on three surfaces">
-    <LabDrawing id="L7" label={`Rings of geodesic radius ${radius} on flat, spherical and hyperbolic surfaces`} height={220}>
+    <LabDrawing id="L7" label={`Rings of geodesic radius ${radius} on flat, spherical and hyperbolic surfaces`} height={220}
+      keyText="Under each ring: its surface and its circumference.">
       {panels.map(([name, length], i) => {
         const cx = [60, 170, 290][i], cy = 96;
         const drawn = (length / (2 * Math.PI)) * k;
@@ -250,7 +357,7 @@ export function RingsLab() {
           <Line from={[cx, cy]} to={[cx + radius * k, cy]} color={COLOR.neutral} width={1.4} />
           <Dot at={[cx, cy]} color={COLOR.neutral} r={2.5} />
           <Label x={cx} y={190} anchor="middle" size={11} color={color}>{name}</Label>
-          <Label x={cx} y={206} anchor="middle" size={10.5}>length {num(length, 4)}</Label>
+          <Label x={cx} y={190} dy={1.3} anchor="middle" size={10.5}>{num(length, 4)}</Label>
         </g>;
       })}
     </LabDrawing>
@@ -265,11 +372,12 @@ export function RingsLab() {
 // L8: Euclidean and hyperbolic distance from the centre of the Poincaré disk.
 export function DiskLab() {
   const [r, setR] = useState(0.5);
-  const cx = 180, cy = 120, R = 100;
+  const cx = 180, cy = 116, R = 100;
   const distance = diskDistanceFromCentre(r);
   const ticks = [1, 2, 3, 4, 5].map(rho => Math.tanh(rho / 2));
   return <FlowLab id="lab-poincare-radius" label="Distance from the centre of the Poincaré disk">
-    <LabDrawing id="L8" label="A point on a diameter of the Poincaré disk with ticks at hyperbolic distances one to five" height={240}>
+    <LabDrawing id="L8" label="A point on a diameter of the Poincaré disk with ticks at hyperbolic distances one to five" height={232}
+      keyText="Ticks mark hyperbolic distance 1, 2, 3, 4 and 5 from the centre; the first three are numbered.">
       <circle cx={cx} cy={cy} r={R} fill="none" stroke={COLOR.neutral} strokeWidth="1.6" />
       <Line from={[cx - R, cy]} to={[cx + R, cy]} color={COLOR.grid} width={1} />
       {ticks.map((t, i) => <g key={i}>
@@ -279,7 +387,6 @@ export function DiskLab() {
       <Line from={[cx, cy]} to={[cx + R * r, cy]} color={COLOR.amber} width={3} />
       <Dot at={[cx, cy]} color={COLOR.neutral} r={3} />
       <Dot at={[cx + R * r, cy]} />
-      <Label x={cx} y={cy - R - 8} anchor="middle" size={10.5} color={COLOR.neutral}>ticks: hyperbolic distance 1, 2, 3, 4, 5 from the centre</Label>
     </LabDrawing>
     <FlowControls>
       <FlowSlider name="Euclidean radius r" value={r} min={0} max={0.99} step={0.01} onChange={setR} format={v => num(v, 2)} />

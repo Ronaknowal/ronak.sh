@@ -1,6 +1,6 @@
 """Exact finite importance arithmetic, not a sampled importance estimate.
 
-Python3 and NumPy. p and q are normalized; comparisons require q_i>0
+Python 3 and NumPy. p and q are normalized; comparisons require q_i>0
 wherever p_i>0. Raw-IS variance/n is exact for independent samples;
 SN coefficient/n is asymptotic and does not assert finite-n unbiasedness.
 """

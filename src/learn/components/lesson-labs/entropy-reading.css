@@ -34,3 +34,16 @@
 .en-gap-ruler>i{position:absolute;top:-.15rem;bottom:-.15rem;border-left:2px solid #ddd;z-index:1}
 .en-cost-ruler:has(.en-infinite-cost),.en-gap-ruler:has(.en-infinite-cost){height:auto;min-height:1.6rem}
 .en-infinite-cost{display:block;padding:.4rem .7rem;font-weight:500;overflow-wrap:anywhere;border-top:1px dashed #aaa}
+
+/* Inline formulas follow the reader's text size (the shared inline wrapper fixes 13 px). */
+.entropy-reading span:has(> .katex){font-size:inherit!important}
+
+/* Axis end labels in HTML under the contribution rectangles (inset matches the 45/480 drawing margin). */
+.en-axis-ends{display:flex;justify-content:space-between;gap:1rem;padding-inline:9.375%;margin:-.6rem 0 1.2rem;font-size:.9rem;color:#dfdcd5}
+
+/* Chain-rule stacked bars on one common bit scale. */
+.en-chain{margin-block:1.2rem}.en-chain-row{margin-block:1rem}.en-chain-row>p{margin-bottom:.35rem}
+.en-chain-track{position:relative;height:1.8rem;border-left:1px solid #ddd;border-bottom:1px solid #777;background:#ffffff05}
+.en-chain-track>span{position:absolute;top:.2rem;height:1.4rem;border:1px solid #161616}
+.en-chain-track>span.en-chain-dashed{background:transparent!important;border:2px dashed var(--en-blue)}
+.en-chain-scale{position:relative;height:1.6em;font-size:.88rem;color:#bdb9b0}.en-chain-scale>span{position:absolute;top:0;white-space:nowrap}

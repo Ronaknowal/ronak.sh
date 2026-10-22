@@ -8,15 +8,16 @@ export const transpose = A => A[0].map((_,j)=>A.map(row=>row[j]));
 export const mm = (A,B) => A.map(row=>transpose(B).map(col=>dot(row,col)));
 export const add = (a,b) => a.map((x,i)=>x+b[i]);
 export const f = number;
+export const sub = n => String(n).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[Number(d)]).join('');
 
 export function Figure({name,caption,children}) {
   return <figure className="mc-figure" data-mc-figure={name}>{children}<figcaption>{caption}</figcaption></figure>;
 }
 export function Panels({children}) { return <div className="mc-panels">{children}</div>; }
 export function Panel({title,children}) { return <div className="mc-panel"><p className="mc-panel-title">{title}</p>{children}</div>; }
-export function Scene({label,description,children,width=400,height=300,className=''}) {
+export function Scene({label,description,children,width=400,height=300,className='',style}) {
   const id=useId();
-  return <svg className={'mc-scene '+className} viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={id}><title id={id}>{label}</title>{description&&<desc>{description}</desc>}{children}</svg>;
+  return <svg className={'mc-scene '+className} style={style} viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={id}><title id={id}>{label}</title>{description&&<desc>{description}</desc>}{children}</svg>;
 }
 export function Arrow({x1,y1,x2,y2,kind='actual',label,offset=-9}) {
   const dx=x2-x1,dy=y2-y1,length=Math.hypot(dx,dy),ux=length?dx/length:0,uy=length?dy/length:0;
@@ -25,9 +26,11 @@ export function Arrow({x1,y1,x2,y2,kind='actual',label,offset=-9}) {
 export function NumericTable({label,headers,rows}) {
   return <div className="mc-table-owner"><p>{label}</p><div className="mc-table-scroll" role="region" aria-label={label} tabIndex={0}><table><thead><tr>{headers.map((x,i)=><th key={i} scope="col">{x}</th>)}</tr></thead><tbody>{rows.map((row,i)=><tr key={i}>{row.map((x,j)=><td key={j}>{typeof x==='number'?number(x):x}</td>)}</tr>)}</tbody></table></div></div>;
 }
-export function MatrixDrawing({values,label,selectedRow,selectedColumn,selectedCell,kind='actual'}) {
-  const rows=values.length,cols=values[0].length,w=Math.max(220,cols*74+52),h=rows*52+40;
-  return <Panel title={label}><Scene label={label+'; '+rows+' rows and '+cols+' columns'} width={w} height={h}><path className="mc-reference-line" d={`M25,14 H15 V${h-14} H25 M${w-25},14 H${w-15} V${h-14} H${w-25}`}/>{values.map((row,i)=>row.map((value,j)=><g key={i+','+j} className={selectedRow===i||selectedColumn===j||(selectedCell?.[0]===i&&selectedCell?.[1]===j)?'mc-cell '+kind:'mc-cell reference'}><rect x={31+j*(w-62)/cols} y={18+i*52} width={(w-62)/cols-3} height={45}/><text x={31+(j+.5)*(w-62)/cols} y={47+i*52} textAnchor="middle">{number(value)}</text></g>))}</Scene></Panel>;
+export function MatrixDrawing({values,label,selectedRow,selectedColumn,selectedCell,kind='actual',onSelect,cellName}) {
+  const rows=values.length,cols=values[0].length,w=Math.max(cols===1?150:220,cols*74+52),h=rows*52+40;
+  const selected=(i,j)=>selectedRow===i||selectedColumn===j||(selectedCell?.[0]===i&&selectedCell?.[1]===j);
+  const interactive=(i,j)=>onSelect?{role:'button',tabIndex:0,'aria-pressed':selected(i,j),'aria-label':'Select '+(cellName?cellName(i,j):'row '+(i+1)+', column '+(j+1))+', value '+number(values[i][j]),onClick:()=>onSelect(i,j),onKeyDown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onSelect(i,j);}}}:{};
+  return <Panel title={label}><Scene label={label+'; '+rows+' rows and '+cols+' columns'} width={w} height={h} style={{width:(w/16)+'rem',maxWidth:'100%'}} className={onSelect?'mc-selectable':''}><path className="mc-reference-line" d={`M25,14 H15 V${h-14} H25 M${w-25},14 H${w-15} V${h-14} H${w-25}`}/>{values.map((row,i)=>row.map((value,j)=><g key={i+','+j} className={selected(i,j)?'mc-cell '+kind:'mc-cell reference'} {...interactive(i,j)}><rect x={31+j*(w-62)/cols} y={18+i*52} width={(w-62)/cols-3} height={45}/><text x={31+(j+.5)*(w-62)/cols} y={47+i*52} textAnchor="middle">{number(value)}</text></g>))}</Scene></Panel>;
 }
 export function VectorDiagram({label,vectors,domain=[-4,4],points=[],xLabel='coordinate 1',yLabel='coordinate 2',origin=[0,0]}) {
   const scale=270/(domain[1]-domain[0]),X=x=>60+(x-domain[0])*scale,Y=y=>280-(y-domain[0])*scale;
@@ -45,15 +48,27 @@ export function SignedContributions({label,terms,total,unit='',names}) {
   const row=(value,i,name,kind)=><g key={i}><text x={20} y={24+i*62}>{name}</text><text x={375} y={24+i*62} textAnchor="end">{number(value)}{unit}</text><line className={'mc-bar '+kind} x1={200} x2={200+value*scale} y1={44+i*62} y2={44+i*62}/></g>;
   return <Scene label={label} height={height}><line className="mc-axis" x1={200} x2={200} y1={34} y2={height-22}/>{terms.map((value,i)=>row(value,i,names?.[i]||'term '+(i+1),'actual'))}{row(total,terms.length,'sum','comparison')}</Scene>;
 }
-export function CoefficientProduct({A,B,label,row=0,column=0}) {
+const signed = x => x<0?'('+number(x)+')':number(x);
+export function CoefficientProduct({A,B,label,row=0,column=0,full=false}) {
   const C=mm(A,B),terms=A[row].map((x,j)=>x*B[j][column]);
   const cy=j=>65+j*100,mid=65+(terms.length-1)*50;
-  return <div><Panels><MatrixDrawing values={A} label="Left coefficients" selectedRow={row}/><MatrixDrawing values={B} label="Right coefficients" selectedColumn={column}/><MatrixDrawing values={C} label="Product" selectedCell={[row,column]}/></Panels><Panel title={label+'; the selected row meets the selected column'}><Scene label={label+' index contraction'} height={terms.length*100+35}>
-    {terms.map((value,j)=><g key={j}><text x={20} y={20+j*100}>j={j}: {number(A[row][j])}×{number(B[j][column])}</text><circle className="mc-operation" cx={100} cy={cy(j)} r={34}/><text x={100} y={cy(j)+5} textAnchor="middle">{number(value)}</text><Arrow x1={137} y1={cy(j)} x2={279} y2={mid}/></g>)}
+  if(!full) return <div className="mc-product"><p className="mc-panel-title">{label}</p><div className="mc-product-line"><MatrixDrawing values={A} label="left factor" selectedRow={row}/><span className="mc-operator" aria-hidden="true">×</span><MatrixDrawing values={B} label="right factor" selectedColumn={column} kind="comparison"/><span className="mc-operator" aria-hidden="true">=</span><MatrixDrawing values={C} label="product" selectedCell={[row,column]}/></div><p className="mc-contraction">Amber row {row+1} meets dashed column {column+1}: {A[row].map((x,j)=>signed(x)+'×'+signed(B[j][column])).join(' + ')} = {number(C[row][column])}</p></div>;
+  return <div className="mc-product"><p className="mc-panel-title">{label}</p><Panels><MatrixDrawing values={A} label="Left factor; selected row amber" selectedRow={row}/><MatrixDrawing values={B} label="Right factor; selected column dashed cyan" selectedColumn={column} kind="comparison"/><MatrixDrawing values={C} label="Product" selectedCell={[row,column]}/></Panels><Panel title={'The selected row meets the selected column: '+terms.length+' products, then their sum'}><Scene label={label+' index contraction'} height={terms.length*100+35} style={{maxWidth:'26rem'}}>
+    {terms.map((value,j)=><g key={j}><text x={20} y={20+j*100}>term {j+1}: {number(A[row][j])}×{number(B[j][column])}</text><circle className="mc-operation" cx={100} cy={cy(j)} r={34}/><text x={100} y={cy(j)+5} textAnchor="middle">{number(value)}</text><Arrow x1={137} y1={cy(j)} x2={279} y2={mid}/></g>)}
     <circle className="mc-operation" cx={320} cy={mid} r={38}/><text className="mc-value-label actual" x={320} y={mid+5} textAnchor="middle">{number(C[row][column])}</text><text x={320} y={mid+66} textAnchor="middle">Σ products</text>
   </Scene></Panel></div>;
 }
-export function ChainPaths({state,route='value',focus}) {
+export function ObjectiveJoin({state,route='value',focus,title}) {
+  const reverse=route==='reverse',values=route==='rate'?state.squaredTangent:state.squared;
+  const arrow=(a,b,label,offset)=>reverse?<Arrow x1={b[0]} y1={b[1]} x2={a[0]} y2={a[1]} label={label} offset={offset} kind="comparison"/>:<Arrow x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} label={label} offset={offset}/>;
+  const scene=<Scene label={reverse?'Scalar seed 1 distributes through the two q coefficients':'Two q-weighted contributions join at the scalar objective'} height={220}>
+    {[0,1].map(i=><g key={i} data-edge="scalar" className={focus==='scalar'?'mc-path-focused':''}>{arrow([108,55+i*110],[265,110], 'q'+sub(i+1)+'='+number(state.outputWeights[i]),i===0?-12:18)}<circle className={'mc-node '+(reverse?'comparison':'actual')} cx={80} cy={55+i*110} r={26}/><text x={80} y={61+i*110} textAnchor="middle">{number(reverse?state.outputWeights[i]:values[i])}</text></g>)}
+    <circle className={'mc-node '+(reverse?'comparison':'actual')} cx={300} cy={110} r={32}/><text x={300} y={116} textAnchor="middle">{number(reverse?1:route==='rate'?state.lossTangent:state.value)}</text>
+    <text x={300} y={166} textAnchor="middle">{reverse?'scalar seed':route==='rate'?'rate of L':'L=q·z'}</text><text x={200} y={215} textAnchor="middle">{reverse?'Each returning q coefficient multiplies seed 1.':route==='rate'?'Multiply each z rate by q, then add.':'Multiply each z value by q, then add.'}</text>
+  </Scene>;
+  return title?<Panel title={title}>{scene}</Panel>:scene;
+}
+export function ChainPaths({state,route='value',focus,objective=true}) {
   const reverse=route==='reverse';
   const values=reverse?[state.inputGradient,state.intermediateGradient,state.outputWeights]:route==='rate'?[state.direction,state.intermediateTangent,state.squaredTangent]:[state.input,state.intermediate,state.squared];
   const labels=reverse?['∂L/∂x','∂L/∂y','q=∂L/∂z']:route==='rate'?['input rate','affine rate','square rate']:['input x','affine y','square z'];
@@ -63,15 +78,12 @@ export function ChainPaths({state,route='value',focus}) {
     {[0,1].map(i=><g key={i} data-edge="square" className={focus==='square'?'mc-path-focused':''}>{arrow([219,75+i*125],[321,75+i*125],route==='value'?'square':'×'+number(2*state.intermediate[i]),-10)}</g>)}
     {values.map((column,j)=><g key={j}><text x={45+j*150} y={25} textAnchor="middle">{labels[j]}</text>{column.map((value,i)=><g key={i}><circle className={'mc-node '+(reverse?'comparison':'actual')} cx={45+j*150} cy={75+i*125} r={24}/><text x={45+j*150} y={80+i*125} textAnchor="middle">{number(value)}</text><text x={45+j*150} y={118+i*125} textAnchor="middle">coordinate {i+1}</text></g>)}</g>)}
     <text x={200} y={274} textAnchor="middle">{reverse?'Multiply along each path; add paths at x.':route==='rate'?'Square slopes are evaluated at y, not x.':'Apply A first; then square each y coordinate.'}</text>
-  </Scene><Scene label={reverse?'Scalar seed1 distributes through the two q coefficients':'Two q-weighted contributions join at the scalar objective'} height={220}>
-    {[0,1].map(i=><g key={i} data-edge="scalar" className={focus==='scalar'?'mc-path-focused':''}>{arrow([108,55+i*110],[265,110], 'q'+(i+1)+'='+number(state.outputWeights[i]),i===0?-12:18)}<circle className={'mc-node '+(reverse?'comparison':'actual')} cx={80} cy={55+i*110} r={26}/><text x={80} y={61+i*110} textAnchor="middle">{number(reverse?state.outputWeights[i]:values[2][i])}</text></g>)}
-    <circle className={'mc-node '+(reverse?'comparison':'actual')} cx={300} cy={110} r={32}/><text x={300} y={116} textAnchor="middle">{number(reverse?1:route==='rate'?state.lossTangent:state.value)}</text>
-    <text x={300} y={166} textAnchor="middle">{reverse?'scalar seed':'sum of two products'}</text><text x={200} y={215} textAnchor="middle">{reverse?'Each returning q coefficient multiplies seed1.':'Multiply each coordinate by q, then add.'}</text>
-  </Scene></Panel>;
+  </Scene>{objective&&<ObjectiveJoin state={state} route={route} focus={focus}/>}</Panel>;
 }
-export function ChainDiagram({state,mode='forward',focus='input'}) {
+export function ChainDiagram({state,mode,focus,table=true}) {
+  const forwardKind=mode==='reverse'?'reference':'actual',reverseKind=mode==='forward'?'reference':'comparison';
   const stages=[['x',state.input,state.direction,state.inputGradient],['y',state.intermediate,state.intermediateTangent,state.intermediateGradient],['z',state.squared,state.squaredTangent,state.outputWeights]];
-  return <div><Panels>{stages.map(([name,values,tangents,cotangents],stage)=><Panel key={name} title={name+' values / directional rates / scalar sensitivities'}><Scene label={name+' complete numeric coordinates and derivatives'} height={230}>{values.map((value,i)=><g key={i}><circle className={'mc-node '+(focus===['input','affine','square'][stage]?'actual':'reference')} cx={95+i*175} cy={55} r={29}/><text x={95+i*175} y={61} textAnchor="middle">{number(value)}</text><text x={95+i*175} y={111} textAnchor="middle">{name}{i+1}</text><Arrow x1={95+i*175} y1={126} x2={95+i*175} y2={160} kind={mode==='forward'?'actual':'reference'}/><text className={'mc-value-label '+(mode==='forward'?'actual':'reference')} x={95+i*175} y={181} textAnchor="middle">rate {number(tangents[i])}</text><text className={'mc-value-label '+(mode==='reverse'?'comparison':'reference')} x={95+i*175} y={217} textAnchor="middle">∂L/∂{name}{i+1} {number(cotangents[i])}</text></g>)}</Scene></Panel>)}<Panel title="Scalar L=q·z; both routes remain visible"><Scene label="Scalar objective value and directional rate" height={230}><circle className={'mc-node '+(focus==='scalar'?'actual':'reference')} cx={200} cy={55} r={34}/><text x={200} y={61} textAnchor="middle">{number(state.value)}</text><text x={200} y={111} textAnchor="middle">L</text><Arrow x1={200} y1={126} x2={200} y2={160} kind={mode==='forward'?'actual':'reference'}/><text className="mc-value-label actual" x={200} y={181} textAnchor="middle">directional rate {number(state.lossTangent)}</text><text className="mc-value-label comparison" x={200} y={217} textAnchor="middle">scalar reverse seed 1</text></Scene></Panel></Panels><Panels><ChainPaths state={state} focus={focus}/><ChainPaths state={state} route="rate" focus={focus}/><ChainPaths state={state} route="reverse" focus={focus}/></Panels><NumericTable label="Complete scalar objective and both derivative routes" headers={['L=q·z','q·(Jv)','(Jᵀq)·v']} rows={[[state.value,state.lossTangent,dot(state.inputGradient,state.direction)]]}/></div>;
+  return <div><Panels>{stages.map(([name,values,tangents,cotangents],stage)=><Panel key={name} title={name+' values / directional rates / scalar sensitivities'}><Scene label={name+' complete numeric coordinates and derivatives'} height={230}>{values.map((value,i)=><g key={i}><circle className={'mc-node '+(focus===['input','affine','square'][stage]?'actual':'reference')} cx={95+i*175} cy={55} r={29}/><text x={95+i*175} y={61} textAnchor="middle">{number(value)}</text><text x={95+i*175} y={111} textAnchor="middle">{name+sub(i+1)}</text><Arrow x1={95+i*175} y1={126} x2={95+i*175} y2={160} kind={forwardKind}/><text className={'mc-value-label '+forwardKind} x={95+i*175} y={181} textAnchor="middle">rate {number(tangents[i])}</text><text className={'mc-value-label '+reverseKind} x={95+i*175} y={217} textAnchor="middle">∂L/∂{name+sub(i+1)} {number(cotangents[i])}</text></g>)}</Scene></Panel>)}<Panel title="Scalar L=q·z; both routes remain visible"><Scene label="Scalar objective value and directional rate" height={230}><circle className={'mc-node '+(focus==='scalar'?'actual':'reference')} cx={200} cy={55} r={34}/><text x={200} y={61} textAnchor="middle">{number(state.value)}</text><text x={200} y={111} textAnchor="middle">L</text><Arrow x1={200} y1={126} x2={200} y2={160} kind={forwardKind}/><text className="mc-value-label actual" x={200} y={181} textAnchor="middle">directional rate {number(state.lossTangent)}</text><text className="mc-value-label comparison" x={200} y={217} textAnchor="middle">scalar reverse seed 1</text></Scene></Panel></Panels><Panels><ChainPaths state={state} focus={focus}/><ChainPaths state={state} route="rate" focus={focus}/><ChainPaths state={state} route="reverse" focus={focus}/></Panels>{table&&<NumericTable label="Complete scalar objective and both derivative routes" headers={['L=q·z','q·(Jv)','(Jᵀq)·v']} rows={[[state.value,state.lossTangent,dot(state.inputGradient,state.direction)]]}/>}</div>;
 }
 export function ContributionNetwork({label,inputs,incoming,products,total,inputNames,coefficientNames,productNames,sumLabel="sum returns"}) {
   const n=products.length,h=90+n*90;

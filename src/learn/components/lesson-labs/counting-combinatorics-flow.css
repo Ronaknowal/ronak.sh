@@ -62,6 +62,29 @@
 @container counting (max-width:28rem){.counting-flow .cc-stations{grid-template-columns:1fr}}
 @media(max-width:600px){.counting-flow .cc-stations{gap:.6rem}.counting-flow th,.counting-flow td{padding:.6rem}.counting-flow .cc-person{min-width:1.1em}}
 
-.counting-lesson .cc-equation-region{max-width:100%;overflow-x:auto;overflow-y:hidden;min-width:0;padding:.25rem 0}
+.counting-lesson .cc-equation-region{position:relative;max-width:100%;overflow-x:auto;overflow-y:hidden;min-width:0;padding:.25rem 0}
 .counting-lesson .cc-equation-region .katex-display{display:block;width:max-content;min-width:100%;max-width:none;overflow:visible;text-align:left}
 .counting-lesson .cc-equation-caption{color:var(--text-secondary,#c6c2b9);font-size:.9rem;line-height:1.6}
+
+/* Drawings of the counted objects */
+.counting-flow .cc-sketch{margin:.4rem 0}
+.counting-flow .cc-svg-text{font-family:inherit}
+.counting-flow .cc-path-scene{max-width:24rem}
+.counting-flow .cc-mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(7rem,1fr));gap:.6rem 1rem;align-items:start}
+.counting-flow .cc-mini-grid .cc-scene{max-width:11rem}
+.counting-flow .cc-assign-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.8rem 1.2rem}
+.counting-flow .cc-assign-grid .cc-scene{max-width:12rem}
+.counting-flow .cc-alloc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.6rem 1.2rem}
+.counting-flow .cc-alloc-grid .cc-scene{max-width:13rem}
+.counting-flow .cc-ring-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:.8rem 1.2rem;align-items:start}
+.counting-flow .cc-group-head{margin:.9rem 0 .2rem;color:#c6c2b9}
+.counting-flow .cc-legend{display:grid;gap:.35rem;margin:.6rem 0;padding:0;list-style:none}
+.counting-flow .cc-legend li{display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+.counting-flow .cc-swatch{display:inline-block;width:1.6rem;height:0;border-top:3px solid currentColor;transform:translateY(-.25em)}
+.counting-flow .cc-text-companion{color:#aaa69c;font-size:.9rem}
+.counting-flow .cc-table-fit{max-width:100%;overflow-x:auto;margin:.9rem 0}
+.counting-flow table.cc-compact{width:auto;min-width:0}
+.counting-flow table.cc-compact{font-size:.85rem}
+.counting-flow table.cc-compact th,.counting-flow table.cc-compact td{padding:.35rem .45rem;white-space:normal}
+.counting-flow .cc-wrap-table td,.counting-flow .cc-wrap-table th{white-space:normal}
+.counting-flow .cc-wrap-table{width:100%;min-width:0}

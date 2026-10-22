@@ -22,3 +22,6 @@
 .mt-event-choice .mt-information-cell p{margin:0 0 .35rem;}
 .mt-event-choice .mt-face-line{gap:.2rem;}
 .mt-event-choice .mt-face{min-width:1.75rem;min-height:1.75rem;}
+button.mt-face{min-width:2.75rem;min-height:2.75rem;background:transparent;color:inherit;font:inherit;cursor:pointer;}
+button.mt-face.mt-face--selected{background:#e7b54a18;color:#e7b54a;}
+button.mt-face:focus-visible{outline:2px solid #e7b54a;outline-offset:3px;}

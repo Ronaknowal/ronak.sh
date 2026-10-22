@@ -1,28 +1,50 @@
 .randomized-linear-algebra-lesson{overflow-wrap:anywhere;container-type:inline-size}
-.rla-flow-figure{margin:2rem 0 2.4rem;padding:0;border:0;background:none;min-width:0}
-.rla-flow-title{font-size:1rem;color:var(--text-primary,#e1e4ea);margin:0 0 .8rem;font-weight:600}
+.rla-lead{font-size:clamp(1rem,1.25vw,1.08rem);color:#bdbdbd;line-height:1.82;letter-spacing:-.005em;margin:1.4rem 0 0}
+.rla-flow-figure{margin:.9rem 0 2.2rem;padding:0;border:0;background:none;min-width:0}
 .rla-flow-figure figcaption{color:var(--text-secondary,#aeb7c6);font-size:.9rem;line-height:1.65;margin-top:.8rem}
-.rla-scene-scroll,.rla-table-scroll,.rla-equation-scroll{overflow:auto;max-width:100%;min-width:0;scrollbar-gutter:stable;outline-offset:3px}
-.rla-scene-scroll:focus-visible,.rla-table-scroll:focus-visible,.rla-equation-scroll:focus-visible{outline:2px solid #e5bb69}
-.rla-scene-scroll svg{display:block;max-width:none;height:auto;font-family:inherit;font-size:14px}
-.rla-array-name{display:block;margin:0 0 .3rem;color:#c5cbd6;font-size:.9rem}
-.rla-array-sequence{display:flex;flex-wrap:wrap;gap:1.1rem;align-items:flex-start}
-.rla-array{min-width:0;max-width:100%;flex:1 1 210px}
+.rla-scene{max-width:100%;min-width:0;margin:.4rem 0}
+.rla-scene svg{display:block;width:100%;height:auto;font-family:inherit;font-size:14px;overflow:visible}
+.rla-table-scroll,.rla-equation-scroll{overflow:auto;max-width:100%;min-width:0;scrollbar-gutter:stable;outline-offset:3px}
+.rla-table-scroll:focus-visible,.rla-equation-scroll:focus-visible{outline:2px solid #edc267}
+.rla-array-name{display:block;margin:.6rem 0 .3rem;color:#c5cbd6;font-size:.9rem}
+.rla-array-sequence{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:flex-start;margin:.4rem 0}
+.rla-array{min-width:0;max-width:100%;flex:0 1 auto}
+.rla-array--compact{flex:1 1 14rem}
+.rla-array-empty,.rla-array-note{font-size:.85rem;color:#a9b4c4;margin:.4rem 0}
+.rla-matrix{border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums;font-size:min(.85rem,calc(100cqi / var(--rla-em,1)));max-width:100%}
+.rla-matrix td{padding:.25rem .45rem;text-align:right;color:#ece6d8;white-space:nowrap;border-radius:2px}
+.rla-matrix th{color:#8e97a5;font-weight:400;font-size:.72rem;padding:0 .25rem;text-align:center}
+.rla-matrix td.is-selected{outline:2px solid #edc267;outline-offset:-2px}
+.rla-array--compact .rla-matrix{width:100%;table-layout:fixed;border-spacing:1px}
+.rla-array--compact .rla-matrix td{padding:0;height:.45rem;min-width:0}
+.rla-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .rla-table-scroll table{border-collapse:collapse;min-width:max-content;font-variant-numeric:tabular-nums;font-size:.86rem;width:100%}
 .rla-table-scroll caption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.rla-table-scroll th,.rla-table-scroll td{padding:.55rem .8rem;text-align:right;white-space:nowrap;border-bottom:1px solid #30353e}
+.rla-table-scroll th,.rla-table-scroll td{padding:.5rem .8rem;text-align:right;white-space:nowrap;border-bottom:1px solid #30353e}
 .rla-table-scroll th:first-child,.rla-table-scroll td:first-child{text-align:left}
 .rla-table-scroll--tall{max-height:23rem}
-.rla-window-hint{font-size:.85rem;color:#a9b4c4;margin:.5rem 0}
-.rla-controls{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:flex-end;margin:1rem 0}
+.rla-readout{font-size:.95rem;color:#d9d4c6;line-height:1.7;margin:.6rem 0}
+.rla-readout strong{color:#edc267;font-weight:600}
+.rla-controls{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:flex-end;margin:.6rem 0 1rem}
 .rla-controls label{display:flex;flex-direction:column;gap:.3rem;min-width:0;flex:1 1 150px;color:#cbd0da;font-size:.9rem}
-.rla-controls input,.rla-controls select{max-width:100%;min-width:0;width:100%;accent-color:#e5bb69;background:#171a20;color:#e1e5ec;border:1px solid #515969;border-radius:3px;padding:.35rem}
+.rla-controls input,.rla-controls select{max-width:100%;min-width:0;width:100%;accent-color:#edc267;background:#171a20;color:#e1e5ec;border:1px solid #515969;border-radius:3px;padding:.35rem}
 .rla-controls input[type=range]{padding:0}
-.rla-controls button{background:transparent;color:#e5bb69;border:1px solid #6b5940;padding:.5rem .8rem;cursor:pointer}
-.rla-row-choices{display:flex;flex-wrap:wrap;gap:.8rem;margin:.8rem 0}
+.rla-controls button{background:transparent;color:#edc267;border:1px solid #6b5940;padding:.5rem .8rem;cursor:pointer}
+.rla-row-choices{display:flex;flex-wrap:wrap;gap:.8rem;margin:.6rem 0}
 .rla-row-choices label{display:flex;align-items:center;gap:.4rem;color:#cbd0da;font-size:.9rem}
-.rla-row-choices input{accent-color:#e5bb69}
+.rla-row-choices input{accent-color:#edc267}
+.rla-row-choices button{background:transparent;color:#edc267;border:1px solid #6b5940;padding:.4rem .8rem;cursor:pointer}
 .rla-equation-scroll .katex-display{margin:1rem 0;min-width:max-content}
 .rla-equation-scroll .katex-display>.katex{white-space:nowrap}
-@container(max-width:38rem){.rla-array-sequence{display:block}.rla-array{margin-bottom:1.1rem;flex:none;width:100%}}
-@media(max-width:760px){.rla-array-sequence{display:block}.rla-array{margin-bottom:1.1rem;flex:none;width:100%}}
+.rla-blocks{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.9rem .7rem;margin:.6rem 0 1.2rem}
+.rla-block{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;min-width:0}
+.rla-block svg{display:block;overflow:visible}
+.rla-block-label{font-size:.85rem;color:#e3ddcf;line-height:1.3;max-width:16rem}
+.rla-block-label small{display:block;color:#a9b4c4;font-size:.78rem}
+.rla-block-group{display:flex;flex-wrap:nowrap;align-items:flex-end;gap:.7rem;min-width:0}
+.rla-block-op{align-self:center;font-size:1.3rem;color:#c5cbd6;padding:0 .1rem}
+.rla-block-note{font-size:.88rem;color:#b9c0ca;margin:.2rem 0 1rem;line-height:1.6}
+.rla-sign-panels{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;margin:.6rem 0}
+.rla-sign-panels>div{flex:0 1 auto}
+@container(max-width:38rem){.rla-array-sequence{display:block}.rla-array{margin-bottom:1rem}}
+@media(max-width:760px){.rla-array-sequence{display:block}.rla-array{margin-bottom:1rem}}

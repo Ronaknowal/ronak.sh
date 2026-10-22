@@ -11,7 +11,7 @@ export function BudgetProjectionLab() {
       budget: 5
     }, limits),
     s = projectionCertificateState(input.state.budget);
-  return <Figure id="D06" description={`At budget ${number(s.budget)}, the closest feasible point is ${pointText(s.optimum)} and squared distance is ${number(s.optimalValue)}. Only the budget changes; both coordinates may be negative.`}><HalfPlane budget={s.budget} foot={s.optimum} contours arrows extra={p => <>{p.line(s.target, [s.optimum[0], s.target[1]], C.objective)}{p.line([s.optimum[0], s.target[1]], s.optimum, C.objective)}</>} /><Controls input={input} labels={{
+  return <Figure id="D06" caption={`Budget ${number(s.budget)}: z* = ${pointText(s.optimum)}, cost ${number(s.optimalValue)}`} description={`At budget ${number(s.budget)}, the closest feasible point is ${pointText(s.optimum)} and squared distance is ${number(s.optimalValue)}. Only the budget changes; both coordinates may be negative.`}><HalfPlane budget={s.budget} foot={s.optimum} contours arrows extra={p => <>{p.line(s.target, [s.optimum[0], s.target[1]], C.objective)}{p.line([s.optimum[0], s.target[1]], s.optimum, C.objective)}</>} /><Controls input={input} labels={{
       budget: 'Budget b'
     }} limits={limits}>{[7, 9, 5.3, -2].map(b => <button key={b} type="button" onClick={() => input.setAll({
         budget: b
@@ -34,7 +34,7 @@ export function CertificateLab() {
       price
     } = input.state,
     s = projectionCertificateState(5, [x, y], price);
-  return <Figure id="D12" description={`Candidate ${pointText(s.candidate)}, price ${number(price)}: f=${number(s.objective)}, L=${number(s.lagrangian)}, q=${number(s.dualValue)}. ${s.certifiedGap === null ? 'No certificate: ' + (!s.primalFeasible ? 'the candidate violates the budget. ' : '') + (!s.dualFeasible ? 'The price is negative.' : '') : `Certified gap ${number(s.certifiedGap)}.`}`}><HalfPlane candidate={s.candidate} centre={s.minimizer} foot={s.optimum} extra={p => p.line(s.candidate, s.minimizer, C.candidate)} /><Controls input={input} limits={limits} labels={{
+  return <Figure id="D12" caption={`z = ${pointText(s.candidate)}, λ = ${number(price)}`} description={`Candidate ${pointText(s.candidate)}, price ${number(price)}: f=${number(s.objective)}, L=${number(s.lagrangian)}, q=${number(s.dualValue)}. ${s.certifiedGap === null ? 'No certificate: ' + (!s.primalFeasible ? 'the candidate violates the budget. ' : '') + (!s.dualFeasible ? 'The price is negative.' : '') : `Certified gap ${number(s.certifiedGap)}.`}`}><HalfPlane candidate={s.candidate} centre={s.minimizer} foot={s.optimum} extra={p => p.line(s.candidate, s.minimizer, C.candidate)} /><Controls input={input} limits={limits} labels={{
       x: 'Candidate x',
       y: 'Candidate y',
       price: 'Price λ'
@@ -79,7 +79,7 @@ export function ScalarKktLab() {
   const hi = Math.max(7, s.objective + 2),
     forceLo = Math.min(-7, s.gradient - 1, s.constraintContribution - 1),
     forceHi = Math.max(7, s.gradient + 1, s.constraintContribution + 1);
-  return <Figure id="D23" description={`Centre ${number(s.center)}, candidate ${number(s.candidate)}, price ${number(s.multiplier)}. Primal ${s.conditions.primal ? 'passes' : 'fails'}, sign ${s.conditions.dual ? 'passes' : 'fails'}, balance ${number(s.stationarity)}, complementary product ${number(s.complementaryProduct)}.`}><Plot domain={[-3, 5]} range={[-1, hi]} xLabel="candidate x" yLabel="(x−c)²">{p => <>{p.polygon([[0, -1], [5, -1], [5, hi], [0, hi]])}{p.curve(x => (x - s.center) ** 2)}{p.mark([s.center, 0], 'objective')}{p.mark([s.candidate, s.objective], 'candidate')}{p.mark([s.optimum, s.optimalValue], 'optimum')}</>}</Plot><Controls input={input} labels={{
+  return <Figure id="D23" caption={`c = ${number(s.center)}, x = ${number(s.candidate)}, λ = ${number(s.multiplier)}`} description={`Centre ${number(s.center)}, candidate ${number(s.candidate)}, price ${number(s.multiplier)}. Primal ${s.conditions.primal ? 'passes' : 'fails'}, sign ${s.conditions.dual ? 'passes' : 'fails'}, balance ${number(s.stationarity)}, complementary product ${number(s.complementaryProduct)}.`}><Plot domain={[-3, 5]} range={[-1, hi]} xLabel="candidate x" yLabel="(x−c)²">{p => <>{p.polygon([[0, -1], [5, -1], [5, hi], [0, hi]])}{p.curve(x => (x - s.center) ** 2)}{p.mark([s.center, 0], 'objective')}{p.mark([s.candidate, s.objective], 'candidate')}{p.mark([s.optimum, s.optimalValue], 'optimum')}</>}</Plot><Controls input={input} labels={{
       center: 'Bowl centre c',
       candidate: 'Candidate x',
       price: 'Price λ'
@@ -104,7 +104,7 @@ export function SupportingGeometryLab() {
     q = 2 * l - l * l / 2,
     u = 2 - l,
     v = l * l / 2;
-  return <Figure id="D28" description={`Price ${number(l)} gives supporting slope ${number(-l)}, contact ${pointText([u, v])}, and vertical intercept q=${number(q)}. ${l === 0 ? 'On the allowance epigraph the entire ray u≥2, v=0 is in contact.' : 'Both frontiers have this contact point.'}`}><ResidualCostPlot price={l} /><Controls input={input} labels={{
+  return <Figure id="D28" caption={`λ = ${number(l)}`} description={`Price ${number(l)} gives supporting slope ${number(-l)}, contact ${pointText([u, v])}, and vertical intercept q=${number(q)}. ${l === 0 ? 'On the allowance epigraph the entire ray u≥2, v=0 is in contact.' : 'Both frontiers have this contact point.'}`}><ResidualCostPlot price={l} /><Controls input={input} labels={{
       price: 'Price λ'
     }} limits={limits}>{[0, 2, 4, 1.3].map(price => <button key={price} type="button" onClick={() => input.setAll({
         price
@@ -126,10 +126,11 @@ export function SensitivityLab() {
     },
     a = foot(s.base),
     b = foot(s.base + s.change);
-  const remScale = Math.max(.01, s.supportingGap * 1.3);
-  return <Figure id="D35" description={`Base budget ${number(s.base)}, change ${number(s.change)}: exact new cost ${number(s.changedValue)}, supporting estimate ${number(s.supportingValue)}, difference ${number(s.supportingGap)}. The base price is recomputed as ${number(s.price)}.`}><HalfPlane budget={s.base} foot={a} comparison={b} extra={p => p.line([-3, s.base + s.change + 3], [8, s.base + s.change - 8], C.neutral, {
+  // Fixed remainder scale: for |δ|≤2 the remainder never exceeds 2, so growth is never hidden by rescaling.
+  const remHi = 2.1;
+  return <Figure id="D35" caption={`b = ${number(s.base)}, δ = ${number(s.change)}`} description={`Base budget ${number(s.base)}, change ${number(s.change)}: exact new cost ${number(s.changedValue)}, supporting estimate ${number(s.supportingValue)}, difference ${number(s.supportingGap)}. The base price is recomputed as ${number(s.price)}.`}><HalfPlane budget={s.base} foot={a} comparison={b} extra={p => p.line([p.domain[0], s.base + s.change - p.domain[0]], [p.domain[1], s.base + s.change - p.domain[1]], C.neutral, {
       strokeDasharray: '5 4'
-    })} /><Controls input={input} limits={limits} labels={{
+    })} /><SensitivityPicture base={s.base} change={s.change} zoom={false} controls={<Controls input={input} limits={limits} labels={{
       base: 'Base budget b',
       change: 'Budget change δ'
     }}><button type="button" onClick={() => input.setAll({
@@ -138,10 +139,7 @@ export function SensitivityLab() {
       })}>Zero price, tightening</button><button type="button" onClick={() => input.setAll({
         base: 9,
         change: .5
-      })}>Unused capacity</button>{[-.1, .1].map(change => <button key={change} type="button" onClick={() => input.setAll({
-        base: 5,
-        change
-      })}>δ = {change}</button>)}</Controls><SensitivityPicture base={s.base} change={s.change} /><Plot domain={[-2, 2]} range={[-.05 * remScale, remScale]} xLabel="change δ" yLabel="support remainder">{p => <>{p.curve(d => Math.max(0, 7 - s.base - d) ** 2 / 2 - s.originalValue + s.price * d, C.objective)}{p.mark([s.change, s.supportingGap], 'candidate')}</>}</Plot><Facts rows={[["Original / changed point", `${pointText(a)} → ${pointText(b)}`], ['Actual cost change', number(s.actualChange), 'objective'], ['Linear estimate', number(s.linearChange), 'price'], ['Remainder vertical scale', `0 to ${number(remScale)}; auto-scaled`]]} /></Figure>;
+      })}>Unused capacity</button></Controls>} /><Plot domain={[-2, 2]} range={[-.1, remHi]} xLabel="change δ" yLabel="support remainder">{p => <>{p.curve(d => Math.max(0, 7 - s.base - d) ** 2 / 2 - s.originalValue + s.price * d, C.objective)}{p.mark([s.change, s.supportingGap], 'candidate')}</>}</Plot><Facts rows={[["Original / changed point", `${pointText(a)} → ${pointText(b)}`], ['Actual cost change', number(s.actualChange), 'objective'], ['Linear estimate', number(s.linearChange), 'price']]} /></Figure>;
 }
 export function KinkLab() {
   const limits = {
@@ -153,7 +151,7 @@ export function KinkLab() {
       change: .5
     }, limits),
     s = sensitivityState('kink', 0, input.state.change, input.state.price);
-  return <Figure id="D37" description={`At the fixed corner u=0, chosen price ${number(s.price)} and change ${number(s.change)} give actual value ${number(s.changedValue)}, support ${number(s.supportingValue)}, and gap ${number(s.supportingGap)}. Negative support values remain valid lower estimates.`}><Plot domain={[-2, 2]} range={[-2.5, 3]} xLabel="allowance u" yLabel="value">{p => <>{p.curve(u => Math.max(0, -u), C.objective)}{p.curve(u => -s.price * u, C.price, {
+  return <Figure id="D37" caption={`λ₂ = ${number(s.price)}, δ = ${number(s.change)}`} description={`At the fixed corner u=0, chosen price ${number(s.price)} and change ${number(s.change)} give actual value ${number(s.changedValue)}, support ${number(s.supportingValue)}, and gap ${number(s.supportingGap)}. Negative support values remain valid lower estimates.`}><Plot domain={[-2, 2]} range={[-2.5, 3]} xLabel="allowance u" yLabel="value">{p => <>{p.curve(u => Math.max(0, -u), C.objective)}{p.curve(u => -s.price * u, C.price, {
           strokeDasharray: '6 4'
         })}{p.mark([0, 0], 'optimum')}{p.mark([s.change, s.changedValue], 'candidate')}{p.mark([s.change, s.supportingValue], 'price')}</>}</Plot><Controls input={input} limits={limits} labels={{
       price: 'Supporting price λ₂',
@@ -185,16 +183,10 @@ export function ResourcePriceLab() {
         setStep(0);
       }
     };
-  return <Figure id="D43" description={`After ${step} performed updates at budget ${number(run.budget)}, rate ${number(run.rate)}, price is ${number(s.price)}. Requests ${pointText(s.allocation)} total ${number(s.sum)}. Lower bound ${number(s.dualValue)}, repaired upper ${number(s.repairedObjective)}, stable gap ${number(s.certificateGap)}.`}><AllocationBars allocation={s.allocation} budget={s.budget} repaired={s.repaired} ><Controls input={resetInput} limits={limits} labels={{
+  return <Figure id="D43" caption={`Update ${step}: budget ${number(run.budget)}, step size ${number(run.rate)}`} description={`After ${step} performed updates at budget ${number(run.budget)}, rate ${number(run.rate)}, price is ${number(s.price)}. Requests ${pointText(s.allocation)} total ${number(s.sum)}. Lower bound ${number(s.dualValue)}, repaired upper ${number(s.repairedObjective)}, stable gap ${number(s.certificateGap)}.`}><AllocationBars allocation={s.allocation} budget={s.budget} repaired={s.repaired} facts={false} /><p>Price trajectory for twelve updates. The white diamond outline marks the current performed update; later points show what the same rule will produce.</p><Plot domain={[0, 12]} range={[-1, Math.max(9, ...run.frames.map(f => f.price)) + 1]} xLabel="update index" yLabel="price λ">{p => <>{run.frames.map((f, i) => <g key={i}>{i > 0 && p.line([i - 1, run.frames[i - 1].price], [i, f.price], C.price)}{p.mark([i, f.price], 'price')}{i === step && p.mark([i, f.price], 'selection')}</g>)}</>}</Plot><Controls input={resetInput} limits={limits} labels={{
       budget: 'Shared budget',
       rate: 'Price step size'
-    }}><button type="button" disabled={step === 0} onClick={() => setStep(v => v - 1)}>Back</button><button type="button" disabled={step === 12} onClick={() => setStep(v => v + 1)}>Step</button><button type="button" onClick={() => setStep(12)}>After 12 updates</button><button type="button" onClick={() => input.setAll({
-        budget: 5,
-        rate: 3
-      })}>Rate 3 cycle</button><button type="button" onClick={() => input.setAll({
-        budget: 8,
-        rate: 1
-      })}>Spare capacity</button></Controls></AllocationBars><p>Twelve-update trajectory preview. The white diamond outline marks the current performed step; later points show what the same rule will produce.</p><Plot domain={[0, 12]} range={[-1, Math.max(9, ...run.frames.map(f => f.price)) + 1]} xLabel="update index" yLabel="price λ">{p => <>{run.frames.map((f, i) => <g key={i}>{i > 0 && p.line([i - 1, run.frames[i - 1].price], [i, f.price], C.price)}{p.mark([i, f.price], 'price')}{i === step && p.mark([i, f.price], 'selection')}</g>)}</>}</Plot><Facts rows={[["Performed updates", String(step)], ['Current price', number(s.price), 'price'], ['Total / excess', `${number(s.sum)} / ${number(s.violation)}`], ['Original requests feasible?', s.primalFeasible ? 'yes' : 'no'], ['Repaired feasible requests', pointText(s.repaired), 'witness'], ['Dual lower / repaired upper', `${number(s.dualValue)} / ${number(s.repairedObjective)}`], ['Stable nonnegative gap', number(s.certificateGap)], ['Unperformed next-update preview', `max(0, ${number(s.price)} + ${number(run.rate)}×${number(s.violation)}) = ${number(s.nextPrice)}`, 'price']]} /></Figure>;
+    }}><button type="button" disabled={step === 0} onClick={() => setStep(v => v - 1)}>Back</button><button type="button" disabled={step === 12} onClick={() => setStep(v => v + 1)}>Step</button></Controls><Facts rows={[["Performed updates", String(step)], ['Current price', number(s.price), 'price'], ['Capacity', number(s.budget)], ['Requests (task 1, task 2)', pointText(s.allocation)], ['Total / excess', `${number(s.sum)} / ${number(s.violation)}`], ['Repaired feasible requests', pointText(s.repaired), 'witness'], ['Dual lower / repaired upper', `${number(s.dualValue)} / ${number(s.repairedObjective)}`], ['Stable nonnegative gap', number(s.certificateGap)], ['Unperformed next-update preview', `max(0, ${number(s.price)} + ${number(run.rate)}×${number(s.violation)}) = ${number(s.nextPrice)}`, 'price']]} /></Figure>;
 }
 export function DemandLab() {
   const limits = {
@@ -206,7 +198,7 @@ export function DemandLab() {
     b = input.state.demand,
     z = [(3 * b - 6) / 2, (6 - b) / 2],
     cost = 2 * b + 6;
-  return <Figure id="D49" description={`First demand ${number(b)} moves the intersection to ${pointText(z)}. Cost and dual certificate both equal ${number(cost)} at unchanged prices (2,1). This is the analytic browser model, not a SciPy execution.`}><LpPlane demand={b} /><Controls input={input} labels={{
+  return <Figure id="D49" caption={`b₁ = ${number(b)}`} description={`First demand ${number(b)} moves the intersection to ${pointText(z)}. Cost and dual certificate both equal ${number(cost)} at unchanged prices (2,1). This is the analytic browser model, not a SciPy execution.`}><LpPlane demand={b} /><Controls input={input} labels={{
       demand: 'First demand b₁'
     }} limits={limits}>{[3, 4.2, 5].map(demand => <button type="button" key={demand} onClick={() => input.setAll({
         demand

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FlowLab, FlowControls, FlowSlider, FlowChoice, FlowReadout } from "./LessonFlow.jsx";
 import { targetWeights, calibration, finiteSampleState, inclusionDesignState, stratifiedState, systematicState, groupedMeasurementState, assignmentState, factorialState, budgetState, missingState } from "../../data/sampling-measurement-flow-models.js";
-import { Figure, Compare, Table, Scene, Label, Unit, UnitArray, NumberLine, Law, Contributions, GroupTree, AssignmentDrawing, FactorialDrawing, fmt } from "./SamplingMeasurementDrawings.jsx";
+import { Figure, Compare, Table, Scene, Label, Unit, UnitArray, NumberLine, Law, Contributions, GroupTree, AssignmentDrawing, FactorialDrawing, Arrow, lawScale, fmt } from "./SamplingMeasurementDrawings.jsx";
 function Reset({
   onClick
 }) {
@@ -52,8 +52,9 @@ export function FiniteSamplingLab() {
     [n, N] = useState(2),
     [index, I] = useState(0),
     s = finiteSampleState(undefined, frame === "complete" ? null : [0, 1, 2, 3], n),
-    r = s.samples[index];
-  return <FlowLab id="lab-finite-sampling" label="Enumerate finite sampling"><Figure job="C15" caption="White rings mark the inspected sample; dashed unit outlines mark absence from the frame. All permitted subsets have equal probability; values remain fixed."><UnitArray values={s.population} selected={r.indices} eligible={s.eligible} /><Compare><Law label="Fixed population values" values={s.population} range={[0, 18]} target={s.target} /><Law label="Exact sample-mean law" values={s.samples.map(v => v.mean)} range={[0, 18]} target={s.target} selected={r.mean} /></Compare><FlowControls><FlowChoice label="Available frame" value={frame} options={[["complete", "U1–U8"], ["partial", "U1–U4"]]} onChange={v => {
+    r = s.samples[index],
+    pmax = lawScale([s.population], [s.samples.map(v => v.mean)]);
+  return <FlowLab id="lab-finite-sampling" label="Enumerate finite sampling"><Figure job="C15" caption="White rings mark the inspected sample; dashed unit outlines mark absence from the frame. All permitted subsets have equal probability; values remain fixed. Both probability plots share one vertical scale, which grows only when a single mean carries more mass (a census puts all mass on one value)."><UnitArray values={s.population} selected={r.indices} eligible={s.eligible} /><Compare><Law label="Fixed population values" values={s.population} range={[0, 18]} target={s.target} pmax={pmax} /><Law label="Exact sample-mean law" values={s.samples.map(v => v.mean)} range={[0, 18]} target={s.target} selected={r.mean} pmax={pmax} /></Compare><FlowControls><FlowChoice label="Available frame" value={frame} options={[["complete", "U1–U8"], ["partial", "U1–U4"]]} onChange={v => {
           F(v);
           N(Math.min(n, v === "complete" ? 8 : 4));
           I(0);
@@ -84,8 +85,9 @@ export function StratifiedDesignLab() {
   const [mode, M] = useState("ordered"),
     [a, A] = useState(2),
     [b, B] = useState(2),
-    s = stratifiedState(mode, a, b);
-  return <FlowLab id="lab-stratified-design" label="Compare stratification at matched sample size"><Figure job="C29" caption="The two strata supply independent selections. Their true variance contributions use population weights squared; comparison SRS uses the same total n."><Table label="Fixed partition" headers={["Stratum", "Original IDs", "Population values", "Selected count"]} rows={s.groups.map((g, i) => [i + 1, g.map(j => `U${j + 1}`).join(","), g.map(j => s.srs.population[j]).join(","), i ? b : a])} /><Compare><Law label="Stratified mean" values={s.samples.map(r => r.mean)} range={[0, 18]} target={9} /><Law label="Matched-n SRS mean" values={s.srs.samples.map(r => r.mean)} range={[0, 18]} target={9} /></Compare><FlowControls><FlowChoice label="Fixed population partition" value={mode} options={[["ordered", "Similar within strata"], ["mixed", "Mixed within strata"]]} onChange={M} /><Slider name="Stratum 1 sample size" value={a} onChange={A} min={1} max={4} /><Slider name="Stratum 2 sample size" value={b} onChange={B} min={1} max={4} /><Reset onClick={() => {
+    s = stratifiedState(mode, a, b),
+    pmax = lawScale([s.samples.map(r => r.mean)], [s.srs.samples.map(r => r.mean)]);
+  return <FlowLab id="lab-stratified-design" label="Compare stratification at matched sample size"><Figure job="C29" caption="The two strata supply independent selections. Their true variance contributions use population weights squared; comparison SRS uses the same total n."><Table label="Fixed partition" headers={["Stratum", "Original IDs", "Population values", "Selected count"]} rows={s.groups.map((g, i) => [i + 1, g.map(j => `U${j + 1}`).join(","), g.map(j => s.srs.population[j]).join(","), i ? b : a])} /><Compare><Law label="Stratified mean" values={s.samples.map(r => r.mean)} range={[0, 18]} target={9} pmax={pmax} /><Law label="Matched-n SRS mean" values={s.srs.samples.map(r => r.mean)} range={[0, 18]} target={9} pmax={pmax} /></Compare><FlowControls><FlowChoice label="Fixed population partition" value={mode} options={[["ordered", "Similar within strata"], ["mixed", "Mixed within strata"]]} onChange={M} /><Slider name="Stratum 1 sample size" value={a} onChange={A} min={1} max={4} /><Slider name="Stratum 2 sample size" value={b} onChange={B} min={1} max={4} /><Reset onClick={() => {
           M("ordered");
           A(2);
           B(2);
@@ -95,8 +97,12 @@ export function SystematicDesignLab() {
   const [mode, M] = useState("alternating"),
     [start, S] = useState(0),
     s = systematicState(mode, start),
-    r = s.samples[start];
-  return <FlowLab id="lab-systematic-design" label="Compare random-start systematic samples"><Figure job="C31" caption="Only the first or second start is randomized; every second position then follows deterministically. Both designs share n=4 and inclusion 1/2."><UnitArray values={s.population} selected={r.indices} /><Compare><Law label="Random-start systematic mean" values={s.samples.map(x => x.mean)} range={[0, 10]} target={5} selected={r.mean} /><Law label="SRS mean" values={s.srs.samples.map(x => x.mean)} range={[0, 10]} target={5} /></Compare><FlowControls><FlowChoice label="Fixed order" value={mode} options={[["alternating", "Alternating 0/10"], ["grouped", "Grouped 0 then 10"]]} onChange={v => {
+    r = s.samples[start],
+    pmax = lawScale(...["alternating", "grouped"].flatMap(m => {
+      const d = systematicState(m, 0);
+      return [[d.samples.map(x => x.mean)], [d.srs.samples.map(x => x.mean)]];
+    }));
+  return <FlowLab id="lab-systematic-design" label="Compare random-start systematic samples"><Figure job="C31" caption="Filled circles hold value 10 and hollow circles value 0, so the period of the fixed order is visible; white rings mark the inspected systematic sample. Only the first or second start is randomized; every second position then follows deterministically. Both designs share n=4 and inclusion 1/2."><UnitArray values={s.population} selected={r.indices} filledOf={v => v === 10} /><Compare><Law label="Random-start systematic mean" values={s.samples.map(x => x.mean)} range={[0, 10]} target={5} selected={r.mean} pmax={pmax} /><Law label="SRS mean" values={s.srs.samples.map(x => x.mean)} range={[0, 10]} target={5} pmax={pmax} /></Compare><FlowControls><FlowChoice label="Fixed order" value={mode} options={[["alternating", "Alternating 0/10"], ["grouped", "Grouped 0 then 10"]]} onChange={v => {
           M(v);
           S(0);
         }} /><FlowChoice label="Inspected start" value={start} options={[[0, "First position"], [1, "Second position"]]} onChange={S} /><Reset onClick={() => {
@@ -132,7 +138,7 @@ export function BiasPrecisionLab() {
   const [g, G] = useState(4),
     [b, B] = useState(0),
     s = groupedMeasurementState(g, 4, 4, 1, b);
-  return <FlowLab id="lab-bias-precision" label="Change precision without erasing fixed bias"><Figure job="C37" caption="The declared variance model fixes m=4, σU²=4, σe²=1. The mean is θ+b; no bell-curve distribution is assumed."><Compare><NumberLine label="Mean displacement from θ" values={[b]} range={[-3, 3]} target={0} mean={b} height={250} units="Relative score" unitsY={220} /><Contributions label="MSE components" rows={[{
+  return <FlowLab id="lab-bias-precision" label="Change precision without erasing fixed bias"><Figure job="C37" caption="The declared variance model fixes m=4, σU²=4, σe²=1. The mean is θ+b; no bell-curve distribution is assumed."><Compare><NumberLine label="Mean displacement from θ" values={[b]} range={[-3, 3]} target={0} targetText="θ" mean={b} height={250} units="Relative score" unitsY={220} /><Contributions label="MSE components" rows={[{
           label: "Variance",
           value: s.variance
         }, {
@@ -153,7 +159,7 @@ export function CompleteAssignmentLab() {
     [index, I] = useState(0),
     s = assignmentState("complete", effect),
     r = s.states[index];
-  return <FlowLab id="lab-complete-assignment" label="Change assignment while outcomes remain stipulated"><Figure job="C43" caption="Every 3-of 6 allocation has probability 1/20. The full constructed science columns remain visible, separately from the observed projection; no reveal gate."><AssignmentDrawing state={s} index={index} /><Law label="Exact assigned contrast" values={s.states.map(x => x.difference)} range={[-14, 18]} target={s.target} selected={r.difference} /><FlowControls><FlowChoice label="Constructed individual effects" value={effect} options={[["constant", "All effects 2"], ["heterogeneous", "Effects 0, 2, 4, 0, 2, 4"]]} onChange={v => {
+  return <FlowLab id="lab-complete-assignment" label="Change assignment while outcomes remain stipulated"><Figure job="C43" caption="Every 3-of-6 allocation has probability 1/20. Amber circles are the treatment column Y(1) and dashed cyan circles the control column Y(0); a white ring marks the entry the inspected allocation observes. The full constructed science columns stay visible beside the observed projection."><AssignmentDrawing state={s} index={index} /><Law label="Exact assigned contrast" values={s.states.map(x => x.difference)} range={[-14, 18]} target={s.target} selected={r.difference} /><FlowControls><FlowChoice label="Constructed individual effects" value={effect} options={[["constant", "All effects 2"], ["heterogeneous", "Effects 0, 2, 4, 0, 2, 4"]]} onChange={v => {
           E(v);
           I(0);
         }} /><Slider name="Inspected allocation" value={index + 1} onChange={v => I(v - 1)} min={1} max={20} /><Reset onClick={() => {
@@ -166,12 +172,13 @@ export function BlockAssignmentLab() {
     [index, I] = useState(0),
     s = assignmentState(mode),
     r = s.states[index],
-    complete = assignmentState();
-  return <FlowLab id="lab-block-assignment" label="Compare useful and harmful pairs"><Figure job="C49" caption="The three fixed pairs independently choose one treated member each, giving eight equally likely allocations. Both contrast laws keep the −14..18/0..1 axes."><Table label="Actual within-pair comparisons" headers={["Pair", "Treated ID", "Control ID", "Treated value", "Control value", "Difference"]} rows={s.blocks.map((pair, i) => {
+    complete = assignmentState(),
+    pmax = lawScale([assignmentState("prognostic").states.map(x => x.difference)], [assignmentState("mixed").states.map(x => x.difference)], [complete.states.map(x => x.difference)]);
+  return <FlowLab id="lab-block-assignment" label="Compare useful and harmful pairs"><Figure job="C49" caption="The three fixed pairs independently choose one treated member each, giving eight equally likely allocations. Both contrast laws keep the −14..18 contrast axis and share one probability scale."><Table label="Actual within-pair comparisons" headers={["Pair", "Treated ID", "Control ID", "Treated value", "Control value", "Difference"]} rows={s.blocks.map((pair, i) => {
         const t = pair.find(j => r.indices.includes(j)),
           c = pair.find(j => !r.indices.includes(j));
         return [i + 1, `U${t + 1}`, `U${c + 1}`, s.treated[t], s.baseline[c], s.treated[t] - s.baseline[c]];
-      })} /><Compare><Law label="Blocked contrast" values={s.states.map(x => x.difference)} range={[-14, 18]} target={2} selected={r.difference} /><Law label="Complete-randomization contrast" values={complete.states.map(x => x.difference)} range={[-14, 18]} target={2} /></Compare><FlowControls><FlowChoice label="Pretreatment fixed pairs" value={mode} options={[["prognostic", "Similar baselines"], ["mixed", "Unlike baselines"]]} onChange={v => {
+      })} /><Compare><Law label="Blocked contrast" values={s.states.map(x => x.difference)} range={[-14, 18]} target={2} selected={r.difference} pmax={pmax} /><Law label="Complete-randomization contrast" values={complete.states.map(x => x.difference)} range={[-14, 18]} target={2} pmax={pmax} /></Compare><FlowControls><FlowChoice label="Pretreatment fixed pairs" value={mode} options={[["prognostic", "Similar baselines"], ["mixed", "Unlike baselines"]]} onChange={v => {
           M(v);
           I(0);
         }} /><Slider name="Inspected allocation" value={index + 1} onChange={v => I(v - 1)} min={1} max={8} /><Reset onClick={() => {
@@ -206,11 +213,20 @@ export function BudgetAllocationLab() {
           C(4);
         }} /></FlowControls><FlowReadout>Best declared plan G {s.best.units}, m {s.best.repeats}; cost {s.best.cost}; variance <strong>{fmt(s.best.variance)}</strong>. {s.plans.length} feasible plans. Changing the assumed costs/model can change the answer.</FlowReadout><Table label="Every feasible plan, ranked by the declared tie rule" headers={["G", "m", "Cost", "Variance"]} rows={s.plans.map(r => [r.units, r.repeats, r.cost, fmt(r.variance)])} /></Figure></FlowLab>;
 }
+function ContrastBounds({
+  state
+}) {
+  const X = v => 45 + (v + 2) / 6 * 260,
+    side = v => X(v) <= 175 ? ["start", X(v) + 9] : ["end", X(v) - 9],
+    [anchor, lx] = side(state.contrast),
+    [oAnchor, ox] = side(state.observedOnly);
+  return <Scene label="Full assigned-group contrast: bounds, observed-only value and the current completion" height={236}><Label x={20} y={24} anchor="start">Full assigned-group contrast</Label><circle cx={X(state.contrast)} cy={70} r={7} className="sm-gold" /><Label x={lx} y={75} anchor={anchor} tone="gold">completion {fmt(state.contrast)}</Label><path d={`M${X(state.observedOnly)} 102l7 8-7 8-7-8Z`} className="sm-unit sm-cyan" /><Label x={ox} y={115} anchor={oAnchor} tone="cyan">observed-only {fmt(state.observedOnly)}</Label><line x1={X(-2)} x2={X(4)} y1={150} y2={150} className="sm-axis" />{[-2, -1, 0, 1, 2, 3, 4].map(v => <g key={v}><line x1={X(v)} x2={X(v)} y1={145} y2={155} className="sm-axis" /><Label x={X(v)} y={174}>{fmt(v)}</Label></g>)}<path d={`M${X(state.lower)} 192v10H${X(state.upper)}v-10`} className="sm-line sm-pale" /><Label x={(X(state.lower) + X(state.upper)) / 2} y={224}>bounds {fmt(state.lower)} to {fmt(state.upper)}</Label><Label x={X(0)} y={137}>zero contrast</Label><line x1={X(0)} x2={X(0)} y1={141} y2={160} className="sm-line sm-pale" strokeDasharray="3 2" /></Scene>;
+}
 export function MissingOutcomeLab() {
   const [a, A] = useState(0),
     [b, B] = useState(10),
     s = missingState(a, b);
-  return <FlowLab id="lab-missing-outcome" label="Inspect possible completions without imputing observations"><Figure job="C57" caption="Hollow entries are hypothetical completions for two missing assigned A outcomes. Full denominators remain 4; the complete contrast bounds stay −1.25..3.75."><Compare><Scene label="Known and hypothetical assigned outcomes" height={290}>{[s.completion, [4, 5, 6, 7]].map((r, g) => <g key={g}><Label x={20} y={25 + g * 137} anchor="start">Assigned {g ? "B" : "A"}</Label>{r.map((v, i) => <Unit key={i} x={43 + i * 82} y={65 + g * 137} id={`${g ? "B" : "A"}${i + 1}`} value={fmt(v)} tone={g ? "cyan" : "gold"} missing={!g && i >= 2} r={18} />)}</g>)}</Scene><NumberLine label="Full contrast completion" values={[s.contrast]} range={[-2, 4]} ticks={[-2, 0, 2, 4]} target={0} mean={s.contrast} height={250} units="Score" /></Compare><FlowControls><Slider name="Hypothetical A3 score" value={a} onChange={A} min={0} max={10} /><Slider name="Hypothetical A4 score" value={b} onChange={B} min={0} max={10} /><Reset onClick={() => {
+  return <FlowLab id="lab-missing-outcome" label="Inspect possible completions without imputing observations"><Figure job="C57" caption="Hollow entries are hypothetical completions for the two missing assigned A outcomes. Full denominators remain 4. On the contrast scale, the bracket spans every possible full contrast (−1.25 to 3.75), the amber dot is the current completion, the cyan diamond is the observed-only contrast 3, and the dashed tick marks zero contrast."><Compare><Scene label="Known and hypothetical assigned outcomes" height={290}>{[s.completion, [4, 5, 6, 7]].map((r, g) => <g key={g}><Label x={20} y={25 + g * 137} anchor="start">Assigned {g ? "B" : "A"}</Label>{r.map((v, i) => <Unit key={i} x={43 + i * 82} y={65 + g * 137} id={`${g ? "B" : "A"}${i + 1}`} value={fmt(v)} tone={g ? "cyan" : "gold"} missing={!g && i >= 2} r={18} />)}</g>)}</Scene><ContrastBounds state={s} /></Compare><FlowControls><Slider name="Hypothetical A3 score" value={a} onChange={A} min={0} max={10} /><Slider name="Hypothetical A4 score" value={b} onChange={B} min={0} max={10} /><Reset onClick={() => {
           A(0);
           B(10);
         }} /></FlowControls><FlowReadout>This possible completion gives contrast <strong>{fmt(s.contrast)}</strong>. Full bounds {fmt(s.lower)}..{fmt(s.upper)}; observed-only contrast {s.observedOnly}. These values do not discover the missing outcomes.</FlowReadout></Figure></FlowLab>;

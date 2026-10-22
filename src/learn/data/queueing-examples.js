@@ -11,12 +11,12 @@ export const queueingExamples = [
   },
   {
     "id": "original-mm1",
-    "title": "Calculate the original 8-per-second example",
+    "title": "Calculate the 8-per-second M/M/1 example",
     "question": "Why can a job spend 0.5 seconds in a system whose mean service lasts only 0.1 seconds?",
     "language": "python",
     "code": "arrival_rate = 8.0   # requests per second\nservice_rate = 10.0  # requests per second\n\nutilisation = arrival_rate / service_rate\nmean_time_in_system = 1 / (service_rate - arrival_rate)\nmean_jobs_in_system = arrival_rate * mean_time_in_system  # Little's Law\n\nprint(round(utilisation, 2), round(mean_time_in_system, 2), round(mean_jobs_in_system, 1))",
     "expected": "0.8 0.5 4.0",
-    "note": "The preserved program uses stationary M/M/1 means. Its inputs satisfy 0 < arrival rate < service rate."
+    "note": "This program uses stationary M/M/1 means. Its inputs satisfy 0 < arrival rate < service rate."
   },
   {
     "id": "tails",
@@ -29,12 +29,12 @@ export const queueingExamples = [
   },
   {
     "id": "original-mg1",
-    "title": "Retain the original general-service calculation",
+    "title": "Calculate the general-service P–K example",
     "question": "At the same mean service duration, why does standard deviation 0.05 seconds change mean waiting?",
     "language": "python",
     "code": "arrival_rate = 8.0\nmean_service_time = 0.1\nservice_time_std = 0.05\nutilisation = arrival_rate * mean_service_time\nsecond_moment = mean_service_time**2 + service_time_std**2\n\nmean_queue_wait = arrival_rate * second_moment / (2 * (1 - utilisation))\nmean_total_time = mean_service_time + mean_queue_wait\nprint(round(mean_queue_wait, 2), round(mean_total_time, 2))",
     "expected": "0.25 0.35",
-    "note": "The preserved P–K example needs Poisson arrivals, independent iid service, FCFS, utilization below one and a finite second moment."
+    "note": "This P–K example needs Poisson arrivals, independent iid service, FCFS, utilization below one and a finite second moment."
   },
   {
     "id": "mixtures",

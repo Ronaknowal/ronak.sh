@@ -85,8 +85,10 @@
   font-size: 0.9rem;
   color: var(--flow-muted);
 }
-.lesson-flow .flow-slider > span { display: flex; justify-content: space-between; gap: 0.75rem; }
-.lesson-flow .flow-slider output { color: var(--flow-value); font-variant-numeric: tabular-nums; }
+.lesson-flow .flow-slider > span { display: flex; justify-content: space-between; gap: 0.75rem; overflow-wrap: anywhere; }
+/* A number in the value never breaks; on a narrow row the label wraps first, and a
+   multi-word value wraps only between words. */
+.lesson-flow .flow-slider output { overflow-wrap: normal; color: var(--flow-value); font-variant-numeric: tabular-nums; }
 .lesson-flow .flow-controls .flow-slider input[type='range'] {
   width: 100%;
   padding: 0;

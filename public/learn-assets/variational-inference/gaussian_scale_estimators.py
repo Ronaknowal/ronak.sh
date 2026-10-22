@@ -1,7 +1,7 @@
 """Pathwise and Price scale gradients for a separate quadratic target N(0,1).
 
 Requires NumPy. rho=log(s); gradients minimize KL (negative ELBO).
-Seed51 supplies10,000 independent standard-Normal diagnostic draws per case.
+Seed 51 supplies 10,000 independent standard-Normal diagnostic draws per case.
 """
 from fractions import Fraction as F
 import numpy as np

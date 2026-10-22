@@ -4,6 +4,13 @@ const literalArrivals = [0.2, 0.4, 1.1, 1.5, 2.2, 2.8];
 function EventStream({ events = literalArrivals.map((time, i) => ({ time, index: i + 1, mark: i % 2 })), horizon = 3, marked = false, selected, onSelect }) {
   const x = (time) => 52 + time / horizon * 280;
   const height = marked ? 305 : 195;
+  const rowEnds = [-Infinity, -Infinity, -Infinity];
+  const labelRows = events.map((event) => {
+    const left = x(event.time) - 5 * String(event.index).length;
+    const row = rowEnds.findIndex((end) => left > end + 3);
+    if (row >= 0) rowEnds[row] = x(event.time) + 5 * String(event.index).length;
+    return row;
+  });
   return <Canvas title={marked ? "The same identified events routed to A or B at their original times" : "Event times on a common exposure clock"} height={height}>
     <line x1="52" x2="332" y1="72" y2="72" className="sp-grid" />
     {marked && [151, 232].map((y) => <line key={y} x1="52" x2="332" y1={y} y2={y} className="sp-grid" />)}
@@ -16,7 +23,7 @@ function EventStream({ events = literalArrivals.map((time, i) => ({ time, index:
   }}>
       <circle cx={x(event.time)} cy="72" r="4" className="sp-bit" />
       {marked && <><Arrow from={[x(event.time), 79]} to={[x(event.time), event.mark === 0 ? 145 : 226]} className={event.mark === 0 ? "" : "sp-secondary"} /><circle cx={x(event.time)} cy={event.mark === 0 ? 151 : 232} r="4" className="sp-bit" /></>}
-      <Label x={x(event.time)} y={i % 2 === 0 ? 42 : 25}>{event.index}</Label>
+      {labelRows[i] >= 0 && <Label x={x(event.time)} y={[58, 41, 24][labelRows[i]]}>{event.index}</Label>}
     </g>)}
     {[0, horizon / 2, horizon].map((t) => <Label key={t} x={x(t)} y={height - 45}>{fmt(t)}</Label>)}
     <Label x="192" y={height - 12}>Elapsed minutes</Label>

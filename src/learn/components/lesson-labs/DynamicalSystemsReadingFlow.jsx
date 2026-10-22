@@ -26,7 +26,7 @@ export const dynamicsMechanisms = {
   D44: numerics.LorenzProjections, D45: numerics.LorenzEquilibria, D46: numerics.RungeKuttaProbes, D47: numerics.SolverClocks,
   D48: numerics.NumericalCooling, D49: numerics.EulerIncrements, D50: numerics.KickDrift, D51: numerics.UpdateArea,
   D52: numerics.LevelSets, D53: numerics.EnergyComparison, D54: numerics.GradientMultiplier, D55: numerics.OrderedTransfer,
-  D56: numerics.RolloutDefect,
+  D56: numerics.RolloutDefect, D57: numerics.LorenzSeparation,
 };
 
 export function DynMechanism({ id }) {

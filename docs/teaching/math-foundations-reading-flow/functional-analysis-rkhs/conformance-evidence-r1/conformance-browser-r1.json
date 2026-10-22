@@ -1,0 +1,462 @@
+{
+ "base": "http://127.0.0.1:5908",
+ "route": "/learn/topic/functional-analysis-rkhs",
+ "layouts": {
+  "desktop-1280": {
+   "prosePx": 16,
+   "equations": [],
+   "raw": [],
+   "words": [],
+   "outsideCode": 2210,
+   "pageOverflow": 0,
+   "svgOverflow": 0,
+   "labelMinPx": 12.288,
+   "labelMedianPx": 12.288,
+   "labelMinRatio": 0.768,
+   "labelMedianRatio": 0.768,
+   "overlaps": [],
+   "textOutside": [],
+   "marksOutside": [
+    {
+     "svg": 16,
+     "tag": "path",
+     "cls": null
+    },
+    {
+     "svg": 27,
+     "tag": "path",
+     "cls": null
+    }
+   ],
+   "errors": [],
+   "figures": {
+    "FA-F01": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F02": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F02a": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F03": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L1": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F04": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F05": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F06": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F07": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L2": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F08": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L3": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L4": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F09": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L5": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F10": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L6": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L7": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L8": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F11": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    }
+   },
+   "sweep": [],
+   "errorsAfterSweep": []
+  },
+  "phone-390": {
+   "prosePx": 16,
+   "equations": [],
+   "raw": [],
+   "words": [],
+   "outsideCode": 2210,
+   "pageOverflow": 0,
+   "svgOverflow": 0,
+   "labelMinPx": 11.2,
+   "labelMedianPx": 11.2,
+   "labelMinRatio": 0.7,
+   "labelMedianRatio": 0.7,
+   "overlaps": [],
+   "textOutside": [],
+   "marksOutside": [
+    {
+     "svg": 16,
+     "tag": "path",
+     "cls": null
+    },
+    {
+     "svg": 27,
+     "tag": "path",
+     "cls": null
+    }
+   ],
+   "errors": [],
+   "figures": {
+    "FA-F01": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F02": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F02a": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F03": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L1": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F04": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F05": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F06": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F07": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L2": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F08": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L3": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L4": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F09": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L5": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F10": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L6": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L7": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L8": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F11": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    }
+   },
+   "sweep": [],
+   "errorsAfterSweep": []
+  },
+  "tablet-768-200pct": {
+   "prosePx": 32,
+   "equations": [],
+   "raw": [],
+   "words": [],
+   "outsideCode": 2210,
+   "pageOverflow": 0,
+   "svgOverflow": 0,
+   "labelMinPx": 18.27638888888889,
+   "labelMedianPx": 18.27638888888889,
+   "labelMinRatio": 0.5711371527777778,
+   "labelMedianRatio": 0.5711371527777778,
+   "overlaps": [],
+   "textOutside": [],
+   "marksOutside": [
+    {
+     "svg": 16,
+     "tag": "path",
+     "cls": null
+    },
+    {
+     "svg": 27,
+     "tag": "path",
+     "cls": null
+    }
+   ],
+   "errors": [],
+   "figures": {
+    "FA-F01": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F02": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F02a": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F03": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L1": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F04": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F05": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F06": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F07": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L2": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F08": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L3": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L4": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F09": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L5": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F10": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L6": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L7": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-L8": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    },
+    "FA-F11": {
+     "overlaps": 0,
+     "textOutside": 0,
+     "marksOutside": 0,
+     "detail": []
+    }
+   },
+   "sweep": [],
+   "errorsAfterSweep": []
+  }
+ }
+}

@@ -32,7 +32,7 @@ For a first example, use f(t)=t ln t−t+1. It is zero at t=1 and rises as a pos
 
 [[D03]]
 
-At A, f(1.75)≈.22932763. Multiplication by q_A=.4 gives contribution .09173105 nats. The height f(t) alone is not the row's cost: Q determines how strongly that height is weighted. The total is
+At A, f(1.75)≈.22932763. Multiplication by q<sub>A</sub>=.4 gives contribution .09173105 nats. The height f(t) alone is not the row's cost: Q determines how strongly that height is weighted. The total is
 
 $$D_f(P\Vert Q)=\sum_i q_i f(p_i/q_i).$$
 
@@ -73,7 +73,7 @@ Now inspect their shapes using their own labelled vertical scales.
 
 [[D06]]
 
-Every generator vanishes at one. TV has a corner there; Pearson's penalty is quadratic. Reverse KL grows without bound as t approaches zero. The midpoint M in JS gives both laws a reference covering their supports. Some sources omit the half in JS or H², so a familiar name does not ensure matching numbers. Several of these are members of one family, the **α-divergences**, with f_α(t)=(t^α−αt−(1−α))/(α(α−1)): α→1 gives forward KL, α→0 reverse KL, and α=½ gives four times our squared Hellinger. This lesson keeps to the six named members. Comparing the vertical heights of plots with different scales would not rank their usefulness.
+Every generator vanishes at one. TV has a corner there; Pearson's penalty is quadratic. Reverse KL grows without bound as t approaches zero. The midpoint M in JS gives both laws a reference covering their supports. Some sources omit the half in JS or H², so a familiar name does not ensure matching numbers. Several of these are members of one family, the **α-divergences**, with f<sub>α</sub>(t)=(t<sup>α</sup>−αt−(1−α))/(α(α−1)): α→1 gives forward KL, α→0 reverse KL, and α=½ gives four times our squared Hellinger. This lesson keeps to the six named members. Comparing the vertical heights of plots with different scales would not rank their usefulness.
 
 ### Zero probability is a boundary case
 
@@ -101,7 +101,7 @@ The definition need not assume an ordinary density with respect to length. Choos
 
 [[D08]]
 
-For A–C, μ has masses (1.1,.7,.2). At A the two density values are .7/1.1 and .4/1.1; their sum is one. These density values do not themselves have to sum to one across atoms. The integral weights them by μ: μ_A q_A f(p_A/q_A)=.4 f(.7/.4), recovering the original row. Rescaling the common reference changes the density values and integration weights together, leaving the divergence unchanged.
+For A–C, μ has masses (1.1,.7,.2). At A the two density values are .7/1.1 and .4/1.1; their sum is one. These density values do not themselves have to sum to one across atoms. The integral weights them by μ: μ<sub>A</sub> q<sub>A</sub> f(p<sub>A</sub>/q<sub>A</sub>)=.4 f(.7/.4), recovering the original row. Rescaling the common reference changes the density values and integration weights together, leaving the divergence unchanged.
 
 In general, write p=dP/dμ and q=dQ/dμ, integrate qf(p/q) over q>0, then add f∞P(q=0). If the singular mass is zero, that additional term is zero even when f∞ is infinite. If P is **absolutely continuous with respect to Q**, every Q-null event is also P-null, and the singular term vanishes. This is a relation between laws, not a claim that their observations are continuously valued. [Measure Theory](/learn/path/full-curriculum/measure-theory-probability-spaces?module=math-foundations) develops these derivatives and null sets.
 
@@ -122,7 +122,7 @@ Its table K has rows (1,0),(1,0),(0,1),(0,1). Each row gives output probabilitie
 $$p'_z=\sum_i p_iK_{iz},\quad q'_z=\sum_iq_iK_{iz},\quad
 \frac{p'_z}{q'_z}=\sum_i\frac{q_iK_{iz}}{q'_z}\frac{p_i}{q_i}.$$
 
-For positive reference masses and q′_z>0, the last weights sum to one. Apply Jensen, multiply by q′_z and sum over outputs. Every original penalty is counted with total weight Σ_zK_iz=1. Therefore
+For positive reference masses and q′<sub>z</sub>>0, the last weights sum to one. Apply Jensen, multiply by q′<sub>z</sub> and sum over outputs. Every original penalty is counted with total weight Σ<sub>z</sub>K<sub>iz</sub>=1. Therefore
 
 $$D_f(PK\Vert QK)\le D_f(P\Vert Q).$$
 
@@ -140,9 +140,9 @@ Another form of information loss is forgetting which experiment supplied an obse
 
 [[D12]]
 
-Write δ_A for a law placing all its mass on A, and similarly for B. With probability one half choose pair 0, P₀=δ_A and Q₀=δ_B; otherwise choose pair 1, P₁=δ_B and Q₁=δ_A. Each pair has JS=ln 2. If the pair index J is retained, its two branches remain distinguishable. Forget J and both mixtures become (.5,.5), giving JS=0. The same mixing weights are used on both sides.
+Write δ<sub>A</sub> for a law placing all its mass on A, and similarly for B. With probability one half choose pair 0, P₀=δ<sub>A</sub> and Q₀=δ<sub>B</sub>; otherwise choose pair 1, P₁=δ<sub>B</sub> and Q₁=δ<sub>A</sub>. Each pair has JS=ln 2. If the pair index J is retained, its two branches remain distinguishable. Forget J and both mixtures become (.5,.5), giving JS=0. The same mixing weights are used on both sides.
 
-In the joint laws (J,X), the divergence is Σ_jα_jD_f(P_j∥Q_j), since the common α_j cancels from each ratio. Dropping J is a shared channel, so
+In the joint laws (J,X), the divergence is Σ<sub>j</sub>α<sub>j</sub>D<sub>f</sub>(P<sub>j</sub>∥Q<sub>j</sub>), since the common α<sub>j</sub> cancels from each ratio. Dropping J is a shared channel, so
 
 $$D_f\!\left(\sum_j\alpha_jP_j\middle\Vert\sum_j\alpha_jQ_j\right)
 \le\sum_j\alpha_jD_f(P_j\Vert Q_j).$$
@@ -160,7 +160,7 @@ The vector Δ=p−q is (.3,−.3,0,0). Positive differences sum to .3; negative 
 $$\operatorname{TV}(P,Q)=\sum_{i:p_i>q_i}(p_i-q_i)
 =\tfrac12\sum_i|p_i-q_i|=\sup_E|P(E)-Q(E)|.$$
 
-The maximizing event is A, with gap .3. Its complement has signed gap −.3; the empty and full events have gap zero. For a score ℓ in [0,1], each positive difference receives at most weight one and each negative difference at least zero, so |E_Pℓ−E_Qℓ|≤TV. Rescale a loss in [a,b] to obtain the bound (b−a)TV. The loss range is part of the application statement.
+The maximizing event is A, with gap .3. Its complement has signed gap −.3; the empty and full events have gap zero. For a score ℓ in [0,1], each positive difference receives at most weight one and each negative difference at least zero, so |E<sub>P</sub>ℓ−E<sub>Q</sub>ℓ|≤TV. Rescale a loss in [a,b] to obtain the bound (b−a)TV. The loss range is part of the application statement.
 
 ### Guess the source of one observation
 
@@ -192,7 +192,7 @@ Read in the second form, Pinsker turns a KL value into a ceiling on every event 
 
 [[D55]]
 
-For our laws the Pinsker ceiling is TV≤√(.208473/2)≈.322857; the outlined point marks the true TV, .3. The ceiling becomes useless for large KL, since √(KL/2)≥1 once KL≥2 nats while TV never exceeds one. The **Bretagnolle–Huber inequality**, TV≤√(1−e^(−KL)), always stays below one; at KL=2 it gives about .929873. For our small KL it gives about .433794, so Pinsker is the sharper of the two here. Neither bound converts a small TV back into a small KL: the rare-event example in section 9 has TV=.01 and infinite KL.
+For our laws the Pinsker ceiling is TV≤√(.208473/2)≈.322857; the outlined point marks the true TV, .3. The ceiling becomes useless for large KL, since √(KL/2)≥1 once KL≥2 nats while TV never exceeds one. The **Bretagnolle–Huber inequality**, TV≤√(1−e<sup>−KL</sup>), always stays below one; at KL=2 it gives about .929873. For our small KL it gives about .433794, so Pinsker is the sharper of the two here. Neither bound converts a small TV back into a small KL: the rare-event example in section 9 has TV=.01 and infinite KL.
 
 The finite programmes in this lesson share one small helper module. `validate` checks a common alphabet of finite, nonnegative masses that sum to one. `kl` tests for missing Q support before taking logarithms, so positive P mass on a Q-zero outcome returns infinity, and common zeros contribute nothing. `comparisons` returns the six comparisons of section 2 under those support rules; Hellinger uses root-mass differences, avoiding a ratio altogether. Each calculation takes O(k) time and storage for k outcomes. The later programmes import it rather than repeating it.
 
@@ -236,7 +236,7 @@ def comparisons(p, q):
     }
 ```
 
-The complete small event programme enumerates all sixteen masks, checks the optimal classifier and calculates the two merged representations. The loops deliberately enumerate a tiny alphabet: O(2^k k) event work is not the efficient general method; selecting positive differences is O(k).
+The complete small event programme enumerates all sixteen masks, checks the optimal classifier and calculates the two merged representations. The loops deliberately enumerate a tiny alphabet: O(2<sup>k</sup>k) event work is not the efficient general method; selecting positive differences is O(k).
 
 File: `fdiv_events.py`
 
@@ -376,7 +376,7 @@ Table: Score classes and the comparison each one gives
 | --- | --- | --- |
 | All measurable g in [0,1] | TV | Bounded event/loss scores. |
 | All measurable g in [−1,1] | 2TV | A doubled score range. |
-| g(x)=ax, ∣a∣≤1 | ∣E_PX−E_QX∣ | A single slope. |
+| g(x)=ax, ∣a∣≤1 | ∣E<sub>P</sub>X−E<sub>Q</sub>X∣ | A single slope. |
 | All 1-Lipschitz g | W₁ on the stated spaces with finite first moments | Change in score per unit ground distance. |
 | Unit ball of a chosen RKHS | MMD, developed in section 6 | Feature-space norm. |
 
@@ -388,7 +388,7 @@ Next allow a single slope a and ask whether changing it can reveal the same diff
 
 [[D20]]
 
-Both laws have mean zero: the negative and positive lever arms cancel separately. Therefore E_P[aX]−E_Q[aX]=a×0 for every permitted a. The event score still gives .6. A linear rule can distinguish other laws: point masses at −1 and +1 have absolute mean gap two, attained with slope −1 for the P-minus-Q sign convention. A zero result can mean that the observer is blind to the particular change.
+Both laws have mean zero: the negative and positive lever arms cancel separately. Therefore E<sub>P</sub>[aX]−E<sub>Q</sub>[aX]=a×0 for every permitted a. The event score still gives .6. A linear rule can distinguish other laws: point masses at −1 and +1 have absolute mean gap two, attained with slope −1 for the P-minus-Q sign convention. A zero result can mean that the observer is blind to the particular change.
 
 For a fixed function class with finite expectations and supremum, symmetry and the triangle inequality follow from absolute values and the supremum. But distinct laws may give the same expectations for all permitted rules. Then the result is a **pseudometric**. A metric requires that the class separate every pair of laws under consideration. If the class is closed under negation, the absolute value can be omitted in the supremum because −g reverses the sign.
 
@@ -404,7 +404,7 @@ The sum of interval imbalance times interval width is the one-dimensional W₁ d
 
 [[D22]]
 
-For ordered x₁<⋯<xₙ, define Δᵢ=pᵢ−qᵢ and Sᵢ=Σ_{j≤i}Δⱼ. Since Sₙ=0, writing Δᵢ=Sᵢ−Sᵢ₋₁ makes adjacent terms cancel:
+For ordered x₁<⋯<xₙ, define Δᵢ=pᵢ−qᵢ and Sᵢ=Σ<sub>j≤i</sub>Δⱼ. Since Sₙ=0, writing Δᵢ=Sᵢ−Sᵢ₋₁ makes adjacent terms cancel:
 
 $$\sum_{i=1}^n\Delta_i g_i=\sum_{i=1}^{n-1}S_i(g_i-g_{i+1}),
 \qquad\left|\sum_i\Delta_i g_i\right|\le\sum_{i=1}^{n-1}|S_i|(x_{i+1}-x_i).$$
@@ -480,13 +480,13 @@ Linear scores missed changes that leave the raw mean fixed. Change what is avera
 
 [[D26]]
 
-The two P points map to (−1,1) and (1,1); their mean is (0,1). Q maps to (0,0). A point feature and a distribution's feature mean are distinct objects. The line segment between P's mapped points shows their averaging operation in this two-dimensional feature space. Write these feature averages as μ_P=E_Pφ(X) and μ_Q=E_Qφ(X).
+The two P points map to (−1,1) and (1,1); their mean is (0,1). Q maps to (0,0). A point feature and a distribution's feature mean are distinct objects. The line segment between P's mapped points shows their averaging operation in this two-dimensional feature space. Write these feature averages as μ<sub>P</sub>=E<sub>P</sub>φ(X) and μ<sub>Q</sub>=E<sub>Q</sub>φ(X).
 
 Now score each feature vector using a coefficient vector v, with norm at most one.
 
 [[D27]]
 
-The function g_v(x)=v·φ(x) has expectation gap v·Δ, where Δ=μ_P−μ_Q=(0,1). Cauchy–Schwarz bounds that gap by ‖v‖‖Δ‖≤‖Δ‖. Choosing v along Δ attains it. A horizontal coefficient is blind to this vertical difference; v=(0,1) attains one. Generally,
+The function g<sub>v</sub>(x)=v·φ(x) has expectation gap v·Δ, where Δ=μ<sub>P</sub>−μ<sub>Q</sub>=(0,1). Cauchy–Schwarz bounds that gap by ‖v‖‖Δ‖≤‖Δ‖. Choosing v along Δ attains it. A horizontal coefficient is blind to this vertical difference; v=(0,1) attains one. Generally,
 
 $$\sup_{\|v\|\le1}v^\top(\mu_P-\mu_Q)=\|\mu_P-\mu_Q\|.$$
 
@@ -520,11 +520,11 @@ First use the finite feature model, where all vectors can be drawn exactly.
 
 [[D30]]
 
-The function g_v has coefficient vector v. The function k(x,·) has coefficient vector φ(x). Their coefficient inner product is v·φ(x)=g_v(x): taking an inner product with the feature of x evaluates the function at x. With v=(0,1) and x=−1 this gives one.
+The function g<sub>v</sub> has coefficient vector v. The function k(x,·) has coefficient vector φ(x). Their coefficient inner product is v·φ(x)=g<sub>v</sub>(x): taking an inner product with the feature of x evaluates the function at x. With v=(0,1) and x=−1 this gives one.
 
-A **reproducing-kernel Hilbert space**, or RKHS, preserves this operation: g(x)=⟨g,k(x,·)⟩_H. Its vectors are functions with an inner product and norm. The exact finite picture motivates the identity; an infinite-dimensional Gaussian feature space is not literally a plane. [Functional Analysis & RKHS](/learn/path/full-curriculum/functional-analysis-rkhs?module=math-foundations) develops construction and completeness.
+A **reproducing-kernel Hilbert space**, or RKHS, preserves this operation: g(x)=⟨g,k(x,·)⟩<sub>H</sub>. Its vectors are functions with an inner product and norm. The exact finite picture motivates the identity; an infinite-dimensional Gaussian feature space is not literally a plane. [Functional Analysis & RKHS](/learn/path/full-curriculum/functional-analysis-rkhs?module=math-foundations) develops construction and completeness.
 
-**Maximum mean discrepancy**, MMD, uses the unit ball of the chosen RKHS as its observer class. The same norm argument gives MMD(P,Q)=‖μ_P−μ_Q‖_H when the means exist. For the measurable finite-feature and Gaussian settings here, E_P√k(X,X)<∞ and the corresponding condition under Q suffice. A bounded Gaussian kernel satisfies them for every probability law. Existence of a mean is separate from whether the mean uniquely identifies the law.
+**Maximum mean discrepancy**, MMD, uses the unit ball of the chosen RKHS as its observer class. The same norm argument gives MMD(P,Q)=‖μ<sub>P</sub>−μ<sub>Q</sub>‖<sub>H</sub> when the means exist. For the measurable finite-feature and Gaussian settings here, E<sub>P</sub>√k(X,X)<∞ and the corresponding condition under Q suffice. A bounded Gaussian kernel satisfies them for every probability law. Existence of a mean is separate from whether the mean uniquely identifies the law.
 
 ### Expand the norm into pairs
 
@@ -559,7 +559,7 @@ $$w(t)=\frac1n\sum_i k(x_i,t)-\frac1m\sum_j k(y_j,t).$$
 
 At t=0 the inner points in Y have greater average Gaussian similarity than the outer points in X, so w(0) is negative. Each change of the query updates all pair contributions, both averages and their signed difference. The curve plots this function on the declared query interval; it is a witness, not a probability density. Multiplicity markers retain each point's actual horizontal coordinate.
 
-The reproducing identity gives w(t)=⟨μ_P−μ_Q,k(t,·)⟩. Its RKHS norm is MMD, and E_Pw−E_Qw=MMD². Therefore w/MMD is a unit-norm maximizing critic when MMD>0. At equality the witness is zero and normalization is undefined; display zero without dividing. The finite empirical expectation gap likewise equals B. This is the same calculation through two connected representations.
+The reproducing identity gives w(t)=⟨μ<sub>P</sub>−μ<sub>Q</sub>,k(t,·)⟩. Its RKHS norm is MMD, and E<sub>P</sub>w−E<sub>Q</sub>w=MMD². Therefore w/MMD is a unit-norm maximizing critic when MMD>0. At equality the witness is zero and normalization is undefined; display zero without dividing. The finite empirical expectation gap likewise equals B. This is the same calculation through two connected representations.
 
 Here is a complete early implementation for the smaller finite laws X=(−1,1), Y=(0). It computes all pair means and one query with explicit loops. There is no sampling correction: Y may have a single atom because the target is a finite-law norm.
 
@@ -681,7 +681,7 @@ Separate a reused draw from an independent replica before expanding its expectat
 
 [[D39]]
 
-Among n² X pairs, n have expectation E‖φ(X)‖² and n(n−1) have expectation ‖μ_P‖². Their normalized difference from the population within term is
+Among n² X pairs, n have expectation E‖φ(X)‖² and n(n−1) have expectation ‖μ<sub>P</sub>‖². Their normalized difference from the population within term is
 
 $$\frac{\mathbb E\|\phi(X)\|^2-\|\mu_P\|^2}{n}
 =\frac{\mathbb E\|\phi(X)-\mu_P\|^2}{n}.$$
@@ -691,7 +691,7 @@ The cross term has the intended expectation already. Including Y gives
 $$\mathbb E B=\operatorname{MMD}^2(P,Q)
 +\frac{\operatorname{Var}_H\phi(X)}n+\frac{\operatorname{Var}_H\phi(Y)}m,$$
 
-where Hilbert variance means E‖φ(X)−μ_P‖². The finite second-moment condition is stronger than merely naming a mean; bounded Gaussian kernels satisfy it. Both added terms are nonnegative. The pair counts establish this expectation algebraically.
+where Hilbert variance means E‖φ(X)−μ<sub>P</sub>‖². The finite second-moment condition is stronger than merely naming a mean; bounded Gaussian kernels satisfy it. Both added terms are nonnegative. The pair counts establish this expectation algebraically.
 
 The complete kernel programme follows with every reported quantity defined. It accumulates all Gaussian pair sums, computes B and U, evaluates the witness, and checks the identical-list contrast. For this Gaussian kernel, subtracting n and m removes exactly the diagonal ones. A general kernel requires subtracting its actual diagonals instead.
 
@@ -966,7 +966,7 @@ $$D_f(P\Vert Q)\ge\mathbb E_PT-\mathbb E_Q f^*(T).$$
 
 For finite positive laws, choosing Tᵢ=f′(pᵢ/qᵢ) makes each tangent touch at its own ratio and attains equality in the cases here. Support boundaries may require limiting slopes rather than a finite maximizer. Restricting the allowed critic can leave an approximation gap.
 
-For KL this is often called the **NWJ bound**, after Nguyen, Wainwright and Jordan. The critic must also take values where f* is finite. For TV, f(t)=½|t−1| on ratios t≥0 has f*(s)=max(s,−½) when s≤½ and +∞ when s>½. A critic value below −½ costs the same as −½ but scores less under P, so nothing is lost by restricting the critic to [−½,½], where f*(s)=s, and the bound becomes E_PT−E_QT: exactly the bounded-score IPM of section 4. f-GAN networks build this restriction into their final output activation.
+For KL this is often called the **NWJ bound**, after Nguyen, Wainwright and Jordan. The critic must also take values where f* is finite. For TV, f(t)=½|t−1| on ratios t≥0 has f*(s)=max(s,−½) when s≤½ and +∞ when s>½. A critic value below −½ costs the same as −½ but scores less under P, so nothing is lost by restricting the critic to [−½,½], where f*(s)=s, and the bound becomes E<sub>P</sub>T−E<sub>Q</sub>T: exactly the bounded-score IPM of section 4. f-GAN networks build this restriction into their final output activation.
 
 ### Derive the KL reward and penalty
 
@@ -984,7 +984,7 @@ At a=1, adding c changes the bound to KL+c−exp(c)+1. Its gap is exp(c)−1−c
 
 ### Deeper: a KL critic that ignores constant shifts
 
-The penalty E_Q exp(T−1) charges a critic for its overall level. KL also has a second variational form, the **Donsker–Varadhan representation**, which replaces that penalty by a logarithm:
+The penalty E<sub>Q</sub> exp(T−1) charges a critic for its overall level. KL also has a second variational form, the **Donsker–Varadhan representation**, which replaces that penalty by a logarithm:
 
 $$\operatorname{KL}(P\Vert Q)=\sup_T\Big\{\mathbb E_PT-\ln\mathbb E_Qe^{T}\Big\}.$$
 
@@ -992,7 +992,7 @@ Compare NWJ (the Fenchel form) and Donsker–Varadhan on the same shifted critic
 
 [[D54]]
 
-Add c to T and both terms increase by c, so the shift cancels. With the same row arithmetic as above, the shifted optimum T*+.5 now gives exactly .208473 nats instead of .059752; the scaled critic a=.5 gives about .160407 for every offset. For every critic the Donsker–Varadhan value is at least the Fenchel value used above, because ln y≤y/e for every positive y. It is still only a lower bound for a restricted critic. Mutual-information estimators such as MINE maximize this form with a neural critic; estimating ln E_Qe^T from a mini-batch biases the estimate and its gradient; MINE reduces the gradient bias with a moving-average denominator, while the plug-in estimate stays biased. Mutual information is itself a KL divergence between a joint law and the product of its marginals (see [Mutual Information & Information Bottleneck](/learn/path/full-curriculum/mutual-information-information-bottleneck?module=math-foundations)), which is why these critic bounds reappear in dependence estimation.
+Add c to T and both terms increase by c, so the shift cancels. With the same row arithmetic as above, the shifted optimum T*+.5 now gives exactly .208473 nats instead of .059752; the scaled critic a=.5 gives about .160407 for every offset. For every critic the Donsker–Varadhan value is at least the Fenchel value used above, because ln y≤y/e for every positive y. It is still only a lower bound for a restricted critic. Mutual-information estimators such as MINE maximize this form with a neural critic; estimating ln E<sub>Q</sub>e<sup>T</sup> from a mini-batch biases the estimate and its gradient; MINE reduces the gradient bias with a moving-average denominator, while the plug-in estimate stays biased. Mutual information is itself a KL divergence between a joint law and the product of its marginals (see [Mutual Information & Information Bottleneck](/learn/path/full-curriculum/mutual-information-information-bottleneck?module=math-foundations)), which is why these critic bounds reappear in dependence estimation.
 
 ### A sample objective is a different object
 
@@ -1008,7 +1008,7 @@ True KL is zero. Increasing t can make the observed objective positive without v
 
 ### The precise GAN connection
 
-In the original equal-mixture GAN discrimination problem, D(x) predicts whether an observation came from P rather than Q. The population log objective is E_P ln D+E_Q ln(1−D).
+In the original equal-mixture GAN discrimination problem, D(x) predicts whether an observation came from P rather than Q. The population log objective is E<sub>P</sub> ln D+E<sub>Q</sub> ln(1−D).
 
 [[D48]]
 
@@ -1019,7 +1019,7 @@ Put M=(P+Q)/2. Each optimal log term splits into a log ratio to M and −ln 2, y
 $$\max_D[\mathbb E_P\ln D+\mathbb E_Q\ln(1-D)]
 =-\ln4+2\operatorname{JS}(P,Q).$$
 
-For this example the result is about −1.278448. The identity assumes an unrestricted optimal population discriminator. The common non-saturating generator objective −E_Qln D differs from it. Training an actual generator and discriminator by alternating updates belongs to [GAN Fundamentals](/learn/path/full-curriculum/generative-adversarial-networks-gan-fundamentals), a later lesson.
+For this example the result is about −1.278448. The identity assumes an unrestricted optimal population discriminator. The common non-saturating generator objective −E<sub>Q</sub> ln D differs from it. Training an actual generator and discriminator by alternating updates belongs to [GAN Fundamentals](/learn/path/full-curriculum/generative-adversarial-networks-gan-fundamentals), a later lesson.
 
 File: `fdiv_variational.py`
 
@@ -1062,13 +1062,13 @@ A comparison is useful when its meaning connects to a decision. Ratios, observer
 
 ### Diagnose a sampling proposal
 
-Suppose observations come from proposal Q but the desired expectation is under P. If P≪Q, meaning every outcome P can produce has positive Q probability (section 2's absolute continuity), use the weight w=p/q; then E_Q[wh]=E_P[h] whenever the expectation is well-defined.
+Suppose observations come from proposal Q but the desired expectation is under P. If P≪Q, meaning every outcome P can produce has positive Q probability (section 2's absolute continuity), use the weight w=p/q; then E<sub>Q</sub>[wh]=E<sub>P</sub>[h] whenever the expectation is well-defined.
 
 [[D49]]
 
 For P=(.9,.1), proposal Q=(.99,.01) gives the rare outcome weight ten. Reducing its proposal probability to .001 raises the weight to one hundred. These are proposal probabilities, not invented sample counts. The mean weight remains one, while its variance rises from about .818182 to 9.810811.
 
-Indeed E_Qw=1 and
+Indeed E<sub>Q</sub>w=1 and
 
 $$\operatorname{Var}_Q(w)=\mathbb E_Q[(w-1)^2]=\chi^2(P\Vert Q),$$
 
@@ -1347,59 +1347,59 @@ State the alphabet or geometry, units, root convention, and whether the target i
 
 ### T2. Repair two normalization claims
 
-**Prompt.** Repair the claim that every convex f with f(1)=0 separates unequal laws. Use f(t)=t−1. Then explain why TV's score supremum doubles when scores range over [−1,1] instead of [0,1].
+**Prompt.** A colleague claims that every convex generator with f(1)=0 separates unequal laws. Test the claim with f(t)=max(0,t−2) on P=(.5,.5) and Q=(.4,.6). Then a quality score may take any value in [−2,3]; find the largest possible expectation gap between these two laws.
 
-**Hint.** Sum the affine generator. Write a signed bounded score as 2h−1.
+**Hint.** Compute both ratios before applying the generator. For the score range, write g=−2+5h with h in [0,1].
 
-**Solution.** With its correct support extension, Σq(p/q−1)=Σ(p−q)=0 for every pair. Convexity gives nonnegativity, not separation for every generator; appropriate strict convexity at one is sufficient. For g=2h−1, constants cancel from the expectation gap and the factor two remains. Thus the signed bounded class gives 2TV, not TV.
+**Solution.** The ratios are 1.25 and about .833333, both below two, so every row penalty is zero and D<sub>f</sub>=0 although P≠Q. This generator is convex and zero at one, which gives nonnegativity, but it is flat on [0,2], so it cannot see ratios near one; appropriate strict convexity at one is a sufficient repair. For the scores, the constant −2 cancels from E<sub>P</sub>g−E<sub>Q</sub>g and the factor five remains, so the supremum is 5TV. Here TV=.1, giving .5.
 
 ### T3. Trace a directional support failure
 
-**Prompt.** Compare P=(1,0), Q=(.5,.5). Which KL direction is infinite? Calculate TV and H². Apply a shared constant observation map.
+**Prompt.** Compare P=(.8,.2,0) with Q=(.5,.25,.25). Which KL direction is infinite? Calculate TV and H². Then apply the shared map that merges the second and third outcomes, and recompute both KL directions and TV.
 
-**Hint.** Identify the event that one source can emit and the other excludes. H² uses root masses.
+**Hint.** Find the outcome that Q can produce and P excludes. H² uses root masses. After merging, check whether any outcome still has zero mass under one law only.
 
-**Solution.** KL(P∥Q)=ln 2 is finite. KL(Q∥P)=∞ because Q can produce the second event. TV=.5 and H²=1−1/√2≈.292893. The constant map produces equal point masses, so every divergence is zero after that map. It has removed the differing event's identity.
+**Solution.** KL(P∥Q)=.8 ln 1.6+.2 ln .8≈.331374 nats is finite. KL(Q∥P)=∞ because Q gives the third outcome probability .25 and P gives it zero. TV=½(.3+.05+.25)=.3 and H²=1−(√.4+√.05)≈.143938. Merging gives P′=(.8,.2) and Q′=(.5,.5). Now KL(P′∥Q′)≈.192745 and KL(Q′∥P′)≈.223144 are both finite: the map has hidden the event that P excludes. TV stays .3 because the first outcome, the maximizing event, is kept separate.
 
 ### T4. Construct a changed geometric witness
 
-**Prompt.** On locations (−2,0,4), compare P=(.5,0,.5) with Q=(0,1,0). Find the best linear gap, TV and W₁. Construct an attaining 1-Lipschitz rule. Then multiply all location units by ten.
+**Prompt.** On locations (−2,0,4), compare P=(.5,0,.5) with Q=(0,1,0). Find the best linear gap, TV and W₁. Construct an attaining 1-Lipschitz rule. Then move every location by +5 and multiply the result by three.
 
 **Hint.** Cumulative imbalances are .5 and −.5 over intervals of lengths two and four.
 
-**Solution.** P's mean is one and Q's is zero, so the best linear gap is one. Disjoint supports give TV=1. W₁=.5×2+.5×4=3. Scores (0,−2,2) satisfy every pairwise Lipschitz bound and attain gap three. Scaling coordinates scales these scores, the linear optimum and W₁ by ten. TV remains one. An arbitrary current legal rule may attain less than the class optimum.
+**Solution.** P's mean is one and Q's is zero, so the best linear gap is one. Disjoint supports give TV=1. W₁=.5×2+.5×4=3. Scores (0,−2,2) satisfy every pairwise Lipschitz bound and attain gap three. The new locations are (9,15,27). The shift changes no difference between locations or means; the factor three multiplies the linear optimum to 3 and W₁ to 9, attained by scores (0,−6,6). TV remains one. An arbitrary current legal rule may attain less than the class optimum.
 
 ### T5. Find a feature collision
 
-**Prompt.** P assigns equal mass to ±1. Q assigns (.25,.5,.25) to (−√2,0,√2). Does φ(x)=(x,x²) separate them? What does a fixed positive-bandwidth Gaussian kernel imply?
+**Prompt.** P assigns equal mass to ±2. Q assigns (1/8,3/4,1/8) to (−4,0,4). Does φ(x)=(x,x²) separate them? What does a fixed positive-bandwidth Gaussian kernel imply?
 
 **Hint.** Calculate both mean features; then separate kernel validity from characteristic separation.
 
-**Solution.** Both mean vectors are (0,1), so this finite-feature MMD is zero despite the differing probability at zero. A Gaussian kernel is characteristic on the real line, so population MMD is positive. This is a statement about those laws, not guaranteed finite-sample test power. The duplicated lists (−1,−1,1,1) and (−√2,0,0,√2) encode the required weights for an empirical investigation; state any decimal approximation used for √2.
+**Solution.** P has mean 0 and second moment 4; Q has mean 0 and second moment 2×(1/8)×16=4. Both mean vectors are (0,4), so this finite-feature MMD is zero although Q puts mass at 0 and ±4 where P has none. A Gaussian kernel is characteristic on the real line, so population MMD is positive; at σ=1 the squared value is about .857207. This is a statement about those laws, not guaranteed finite-sample test power. The equal-weight lists (−2,−2,−2,−2,2,2,2,2) and (−4,0,0,0,0,0,0,4) encode the required weights exactly for an empirical investigation.
 
 ### T6. Interpret a negative estimate
 
-**Prompt.** Why does replacing a negative unbiased squared MMD estimate by its absolute value lose unbiasedness? Interpret X=Y=(−1,1) at σ=1.
+**Prompt.** Two thermometer logs record X=(18,21) °C and Y=(18,21) °C. A monitoring script computes the unbiased squared MMD with a Gaussian kernel at σ=2 °C and reports max(U,0), so that its dashboard never shows a negative number. Compute B and U. If the two thermometers truly share one law, what happens to the long-run average of the reported value, and what should the dashboard show instead?
 
-**Hint.** Unbiasedness is an expectation over repeated sampling, not a sign restriction on every realization.
+**Hint.** Unbiasedness is an expectation over repeated samples. When P=Q, U averages zero; ask what clipping does to its negative realizations.
 
-**Solution.** Absolute value pushes negative realizations upward without compensating elsewhere, changing the expectation. Here the empirical laws match, so B=0, but U=e⁻²−1≈−.864665. Report U with its sign and definition; do not take a real square root. The empirical-law distance √B=0 is valid for a different target.
+**Solution.** The empirical laws match, so B=0. The off-diagonal within-sample similarity is exp(−3²/(2×2²))=e<sup>−9/8</sup>≈.324652 in both logs, and the cross mean is (2+2e<sup>−9/8</sup>)/4, so U=e<sup>−9/8</sup>−1≈−.675348. When P=Q, E[U]=0 and U is negative with positive probability, so max(U,0)≥U with strict inequality on those samples; its long-run average is positive. The clipped dashboard therefore reports an average difference between identical laws. Show U with its sign and definition, or √B=0 as the empirical-law distance, which answers a different question.
 
 ### T7. Repair selection before testing
 
-**Prompt.** A researcher tries ten bandwidths on the same labelled test samples and reports the smallest permutation p-value as if it were prespecified. Give two defensible redesigns.
+**Prompt.** An engineer records three-versus-three units on four sensor channels, computes an exact permutation p-value for each channel separately, and reports the channel with the smallest p-value as if it were the only planned comparison. Give two defensible redesigns, and say what each permutation reference must contain.
 
-**Hint.** Locate where labels influenced the complete procedure.
+**Hint.** Locate where the labels influenced the complete procedure, and decide what one permuted object is.
 
-**Solution.** One design fixes the bandwidth using prior knowledge or separate training data, then evaluates one untouched held-out test. Another declares a combined statistic or selection rule and repeats the entire rule in every permutation with suitable calibration. A prespecified family with multiplicity adjustment is another possibility. Freezing the choice only after seeing test labels ignores selection. These redesigns still require a valid sampling/exchangeability model.
+**Solution.** One design chooses the channel from prior knowledge or a separate pilot dataset, then runs one exact test on fresh units; its reference permutes only that channel's statistic. Another declares the whole rule in advance, for example the maximum per-channel MMD or one kernel on all four channels together, and recomputes that rule for every allocation. Each allocation moves a unit with all four of its readings, so the dependence between channels is kept. A prespecified multiplicity adjustment, such as multiplying the smallest p-value by four, is a further option. Choosing the channel after seeing these labels and then freezing it does not remove the selection. Every redesign still needs a valid sampling and exchangeability model for the units.
 
 ### T8. Shift a critic in the opposite direction
 
-**Prompt.** Add c=−.5 to the optimal KL critic with the original P/Q fixed. Calculate the loss of tightness. Compare an IPM shift.
+**Prompt.** For P=(.25,.75) and Q=(.5,.5), take the optimal KL critic T*=1+ln(p/q) and add c=−1. Calculate the Fenchel lower bound and its loss of tightness. What do the Donsker–Varadhan value and an IPM do under the same shift?
 
 **Hint.** The shifted-optimum gap is exp(c)−1−c.
 
-**Solution.** The gap is e⁻·⁵−1+.5≈.106531 nats. The bound falls from .208473 to about .101942 while true KL is unchanged. IPM shifts cancel because both expectations are linear and both laws have total mass one. The KL Fenchel penalty is exponential under Q, so that cancellation does not apply.
+**Solution.** KL=.25 ln .5+.75 ln 1.5≈.130812 nats. The gap is e<sup>−1</sup>−1+1=e<sup>−1</sup>≈.367879 nats, so the bound is about −.237067: a valid lower bound, but weaker than the trivial bound zero. The Donsker–Varadhan value is unchanged at .130812 because the shift cancels inside its logarithm. IPM shifts cancel because both expectations are linear and both laws have total mass one. The Fenchel penalty is exponential under Q, so that cancellation does not apply.
 
 ### T9. Report a costly rare omission
 
@@ -1411,11 +1411,11 @@ State the alphabet or geometry, units, root convention, and whether the target i
 
 ### T10. Build the complete changed exact test
 
-**Prompt.** Build an exact Gaussian-kernel permutation test for X=(−1,−.5,0), Y=(.5,1,1.5), bandwidth .75. Include every three-versus-three allocation and ties; check swap invariance and repeatability. Can this symmetric exact test reject at level .05?
+**Prompt.** Five control readings X=(−1,−.5,0,.5,1) and three treated readings Y=(2,2.5,3) are compared with an exact Gaussian-kernel permutation test at bandwidth .75. Include every five-versus-three allocation and ties; check swap invariance and repeatability. The exact three-versus-three test in section 7 could never give p below 2/20. Does that floor apply here, and can this test reject at level .05?
 
-**Hint.** There are twenty allocations, and each has a label-swap complement with the same MMD.
+**Hint.** Count the allocations. Then ask whether the label-swap complement of an allocation is itself an allocation of the same sizes.
 
-**Solution.** The observed statistic is about 1.096713. Two allocations are at least as extreme, giving p=.1. It cannot reject at .05. With equal group sizes and a symmetric statistic, the inclusive tail contains at least the observed allocation and its complement, so the reference resolution is at least 2/20. More visibly separated points do not eliminate that limit.
+**Solution.** There are C(8,5)=56 allocations. Swapping labels turns a five-versus-three split into a three-versus-five split, which is not in the reference, so the observed allocation can be alone in its tail. The observed statistic is about 1.255401, and no other allocation reaches it: p=1/56≈.017857, so the test rejects at .05. The smallest attainable p-value for these sizes is 1/56. With equal group sizes the complement has the same statistic and the floor is 2/C(2n,n); unequal sizes remove that pairing.
 
 File: `fdiv_project.py`
 
@@ -1462,12 +1462,12 @@ def exact_test(x, y, bandwidths=(1,)):
     return observed, tail, len(statistics), tail / len(statistics)
 
 
-x, y = [-1, -0.5, 0], [0.5, 1, 1.5]
+x, y = [-1, -0.5, 0, 0.5, 1], [2, 2.5, 3]
 score, tail, count, p_value = exact_test(x, y, (0.75,))
 print("Statistic:", round(score, 6))
 print("Tail / allocations / p-value:", tail, count, round(p_value, 6))
 print("Reject at level 0.05:", p_value <= 0.05)
-assert count == 20 and tail == 2
+assert count == 56 and tail == 1
 assert exact_test(y, x, (0.75,))[-1] == p_value
 assert exact_test(x, y, (0.75,)) == exact_test(x, y, (0.75,))
 print("Swap invariance and deterministic rerun: passed")
@@ -1476,13 +1476,13 @@ print("Swap invariance and deterministic rerun: passed")
 Recorded output:
 
 ```text
-Statistic: 1.096713
-Tail / allocations / p-value: 2 20 0.1
-Reject at level 0.05: False
+Statistic: 1.255401
+Tail / allocations / p-value: 1 56 0.017857
+Reject at level 0.05: True
 Swap invariance and deterministic rerun: passed
 ```
 
-The complete function validates at least two per group, a bounded total for exact enumeration and a nonempty bandwidth rule. It uses actual group/pool sizes, recalculates the whole statistic for each index subset, counts ties and includes the observed allocation. Changing data or bandwidth changes the reference, not just the observed numerator. The swap and rerun checks are part of the printed output; p=.1 is not a posterior probability of equal laws.
+The complete function validates at least two per group, a bounded total for exact enumeration and a nonempty bandwidth rule. It uses actual group/pool sizes, recalculates the whole statistic for each index subset, counts ties and includes the observed allocation. Changing data or bandwidth changes the reference, not just the observed numerator. The swap and rerun checks are part of the printed output; a p-value of 1/56 is not a posterior probability of equal laws.
 
 ### T11. Implement one support-aware KL contribution
 
@@ -1496,11 +1496,11 @@ Raw rows are approximately (.415888308,−.089257421,0); centered rows are (.115
 
 ### T12. Repair diagonal exclusion and unequal denominators
 
-**Prompt.** A proposed U implementation deletes every pair with equal coordinate values and divides both within terms by n². Repair it for X=Y=(−1,1), σ=1. Then use X=(−1,1), Y=(−1,0,1), and compare against the blockwise route.
+**Prompt.** A proposed U implementation deletes every pair with equal coordinate values and divides both within terms by n². Repair it for X=Y=(4,6) at σ=1.5. Then use X=(4,6), Y=(4,5,6) at the same σ, and compare against the blockwise route.
 
 **Hint.** A diagonal is a repeated index, not a repeated value. The two groups may have different lengths.
 
-**Solution.** `corrected_pair_estimators` removes only i=j within X and within Y. It divides the remaining sums by n(n−1) and m(m−1), and leaves every one of the nm cross pairs intact. Equal coordinate values in different observations remain valid terms. The matched two-point case gives B=0, U≈−.864664717. The two-versus-three case gives B≈.039400702, U≈−.576443145. The independent blockwise comparison in the exercise agrees within 10⁻¹⁴. Deleting equal cross values would change the target as well as its normalization.
+**Solution.** `corrected_pair_estimators` removes only i=j within X and within Y. It divides the remaining sums by n(n−1) and m(m−1), and leaves every one of the nm cross pairs intact. Equal coordinate values in different observations remain valid terms. The matched two-point case gives B=0 and U=e<sup>−4/4.5</sup>−1≈−.588887709. The two-versus-three case gives B≈.011564593, U≈−.392591806. The independent blockwise comparison in the exercise agrees within 10⁻¹⁴. Deleting equal cross values would change the target as well as its normalization.
 
 ### T13. Diagnose units and gamma
 
@@ -1517,6 +1517,8 @@ Raw rows are approximately (.415888308,−.089257421,0); centered rows are (.115
 **Hint.** Reuse guarded loading/selection functions, not the application's demonstration main. Coordinates, bandwidth and role labels must describe the same experiment.
 
 **Solution.** Select rows 51–100 for versicolor and 101–150 for virginica. Both arrays have fifty rows and two petal coordinates in centimetres. The complete exercise's scalar, blockwise and ordinary Gaussian calculations all give B=.8220855200 to the shown precision, agreeing within 10⁻¹². This is a new finite empirical-law comparison. The species labels identify these selected groups; they do not supply a randomized sampling design or a population p-value.
+
+Disclosure: Show the complete practice programme for T11–T14
 
 The complete file below supplies all four changed implementations and their focused checks. Keep `fdiv_blockwise.py`, `iris_mmd.py` and the pinned CSV beside it. Importing those guarded modules does not run their demonstration mains. Run `python fdiv_practice.py` after attempting the tasks.
 
@@ -1592,9 +1594,9 @@ def main():
     assert 0 < near < 2e-20
     print("T11 raw / centered rows",[round(v,9) for v in raw],[round(v,9) for v in centered])
     print("T11 totals / near-equality centered",round(math.fsum(raw),9),format(near,".9g"))
-    for x,y in (([-1.,1.],[-1.,1.]),([-1.,1.],[-1.,0.,1.])):
-        values=corrected_pair_estimators(x,y,1.)
-        oracle=[mmd2(np.array(x)[:,None],np.array(y)[:,None],1.,block_size=2,unbiased=u)
+    for x,y in (([4.,6.],[4.,6.]),([4.,6.],[4.,5.,6.])):
+        values=corrected_pair_estimators(x,y,1.5)
+        oracle=[mmd2(np.array(x)[:,None],np.array(y)[:,None],1.5,block_size=2,unbiased=u)
                 for u in (False,True)]
         assert all(abs(a-b)<1e-14 for a,b in zip(values,oracle))
         print("T12 sizes / B / U",len(x),len(y),[round(v,9) for v in values])
@@ -1625,8 +1627,8 @@ Recorded output:
 ```text
 T11 raw / centered rows [0.415888308, -0.089257421, 0.0] [0.115888308, 0.010742579, 0.2]
 T11 totals / near-equality centered 0.326630888 1.00000017e-20
-T12 sizes / B / U 2 2 [0.0, -0.864664717]
-T12 sizes / B / U 2 3 [0.039400702, -0.576443145]
+T12 sizes / B / U 2 2 [0.0, -0.588887709]
+T12 sizes / B / U 2 3 [0.011564593, -0.392591806]
 T13 correct cm / declared mm / wrong unit / gamma=sigma [0.740704814, 0.740704814, 1.000003727, 1.134954421]
 T14 petal / sigma cm / row spans 0.75 [51, 100] [101, 150]
 T14 scalar / blocked / ordinary [0.82208552, 0.82208552, 0.82208552]
@@ -1642,7 +1644,7 @@ T14 scalar / blocked / ordinary [0.82208552, 0.82208552, 0.82208552]
 ## Technical references
 
 - [Nowozin, Cseke and Tomioka, f-GAN](https://arxiv.org/pdf/1606.00709), section 2, supports the conjugate bound and critic-domain restrictions. [Goodfellow and colleagues, Generative Adversarial Nets](https://arxiv.org/pdf/1406.2661), section 4.1, derives the optimal population discriminator and JS identity. [Arjovsky, Chintala and Bottou, Wasserstein GAN](https://proceedings.mlr.press/v70/arjovsky17a/arjovsky17a.pdf), section 2, motivates geometric convergence with singular supports.
-- [SciPy permutation_test](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html) specifies independent allocations, exact versus randomized references and tails. [SciPy Jensen–Shannon distance](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.jensenshannon.html) specifies the root and input normalization. [scikit-learn rbf_kernel](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.rbf_kernel.html) specifies row-array shapes and gamma; set it explicitly for a chosen physical bandwidth.
+- [SciPy `permutation_test`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html) specifies independent allocations, exact versus randomized references and tails. [SciPy Jensen–Shannon distance](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.jensenshannon.html) specifies the root and input normalization. [scikit-learn `rbf_kernel`](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.rbf_kernel.html) specifies row-array shapes and gamma; set it explicitly for a chosen physical bandwidth.
 - [UCI Iris](https://archive.ics.uci.edu/dataset/53/iris), DOI 10.24432/C56C76, supplies the corrected observed measurements under CC BY 4.0. The accompanying provenance file identifies the exact rows and units used here. The descriptive calculations here use its corrected observations, not a regenerated or synthetic flower dataset.
 - [Nguyen, Wainwright and Jordan, Estimating Divergence Functionals and the Likelihood Ratio by Convex Risk Minimization](https://arxiv.org/abs/0809.0853) develops the conjugate lower bound used in section 8. [Belghazi and colleagues, MINE](https://arxiv.org/abs/1801.04062) uses the Donsker–Varadhan form with a neural critic and discusses its mini-batch bias. [Canonne, A short note on an inequality between KL and TV](https://arxiv.org/abs/2202.07198) compares Pinsker with Bretagnolle–Huber.
 - [Bińkowski, Sutherland, Arbel and Gretton, Demystifying MMD GANs](https://arxiv.org/abs/1801.01401) defines the Kernel Inception Distance, its cubic kernel and unbiased estimator, and explains why the FID estimator is biased. [Sejdinovic and colleagues, Equivalence of distance-based and RKHS-based statistics in hypothesis testing](https://arxiv.org/abs/1207.6076) proves the energy-distance/MMD correspondence.

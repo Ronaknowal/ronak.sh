@@ -70,9 +70,48 @@ const components = {
     </MRegion>
   ),
 };
+// The manuscript writes subscripts as ⌄{…} and superscripts as ⌃{…} (nesting allowed),
+// so notation never depends on Markdown's underscore rules. They render as <sub>/<sup>.
+const SCRIPT = { '⌄': 'sub', '⌃': 'sup' };
+function scriptNodes(value) {
+  const nodes = [];
+  let text = '',
+    i = 0;
+  while (i < value.length) {
+    const tag = SCRIPT[value[i]];
+    if (tag && value[i + 1] === '{') {
+      let depth = 1,
+        j = i + 2;
+      for (; j < value.length && depth; j++) depth += value[j] === '{' ? 1 : value[j] === '}' ? -1 : 0;
+      if (depth) throw new Error('Unclosed script marker in measure manuscript: ' + value.slice(i, i + 40));
+      if (text) nodes.push({ type: 'text', value: text });
+      text = '';
+      nodes.push({
+        type: 'mtScript',
+        data: { hName: tag },
+        children: scriptNodes(value.slice(i + 2, j - 1)),
+      });
+      i = j;
+    } else text += value[i++];
+  }
+  if (text) nodes.push({ type: 'text', value: text });
+  return nodes;
+}
+function remarkScripts() {
+  const walk = (node) => {
+    if (!node.children) return;
+    node.children = node.children.flatMap((child) => {
+      if (child.type === 'text' && /[⌄⌃]\{/.test(child.value)) return scriptNodes(child.value);
+      walk(child);
+      return [child];
+    });
+  };
+  return walk;
+}
+const plugins = [[remarkGfm, { singleTilde: false }], remarkScripts];
 function Markdown({ children }) {
   return (
-    <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+    <ReactMarkdown remarkPlugins={plugins} components={components}>
       {children}
     </ReactMarkdown>
   );
@@ -80,6 +119,7 @@ function Markdown({ children }) {
 function Inline({ children }) {
   return (
     <ReactMarkdown
+      remarkPlugins={[remarkScripts]}
       components={{
         p: ({ children: p }) => <Fragment>{p}</Fragment>,
         code: ({ children: p }) => <Code>{p}</Code>,

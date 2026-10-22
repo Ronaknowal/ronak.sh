@@ -140,3 +140,10 @@
 .lr-field-events p { font-size: .9rem; }.lr-field-events strong { font-weight: 500; }
 
 .lr-figure[data-learning-rate-figure="L41"] .lr-input { flex-basis: 16rem; }
+
+/* Selectable ledger rows (plateau lab) and drawn mechanism figures. */
+.lr-row-select { background: transparent; color: #eee; border: 1px solid #646464; border-radius: 3px; font: inherit; min-width: 2.2rem; min-height: 2.2rem; cursor: pointer; }
+.lr-row-select[aria-pressed=true] { border-color: var(--lr-amber); color: var(--lr-amber); }
+.lr-ledger tr.lr-row-selected td { color: #eee; }
+.lr-stream-panel { margin: 1.2rem 0; }
+.lr-figure figcaption { overflow-wrap: anywhere; }

@@ -13,24 +13,38 @@ import { informationState, preimageState } from '../../data/measure-theory-model
 import './measure-foundation.css';
 
 const set = (faces) => (faces.length ? '{' + faces.join(', ') + '}' : '∅');
-export function InformationPicture({ state, mass = true }) {
+export function InformationPicture({ state, mass = true, onToggle = null }) {
   return (
     <>
       <p>
         Information: {state.label}. Outline = one indivisible report cell; amber = included outcome.
+        {onToggle && ' Click a face to add it to the event or remove it.'}
       </p>
       <div className="mt-information-cells">
         {state.cells.map((cell, i) => (
           <div className="mt-information-cell" key={i}>
             <div className="mt-face-line">
-              {cell.faces.map((face) => (
-                <span
-                  className={'mt-face' + (state.event.includes(face) ? ' mt-face--selected' : '')}
-                  key={face}
-                >
-                  {face}
-                </span>
-              ))}
+              {cell.faces.map((face) =>
+                onToggle ? (
+                  <button
+                    type="button"
+                    className={'mt-face' + (state.event.includes(face) ? ' mt-face--selected' : '')}
+                    key={face}
+                    aria-pressed={state.event.includes(face)}
+                    aria-label={'Face ' + face}
+                    onClick={() => onToggle(face)}
+                  >
+                    {face}
+                  </button>
+                ) : (
+                  <span
+                    className={'mt-face' + (state.event.includes(face) ? ' mt-face--selected' : '')}
+                    key={face}
+                  >
+                    {face}
+                  </span>
+                ),
+              )}
             </div>
             <p>
               Report {set(cell.faces)}
@@ -218,8 +232,8 @@ function CompletionPicture() {
       {levels.map((cover, n) => (
         <div key={n}>
           <p>
-            Closed cover C{n}: {2 ** n} {n === 0 ? 'interval' : 'intervals'}, total length (2/3)^{n}{' '}
-            = {mt((2 / 3) ** n)}.
+            Closed cover C{n}: {2 ** n} {n === 0 ? 'interval' : 'intervals'}, total length (2/3)
+            {'⁰¹²³'[n]} = {mt((2 / 3) ** n)}.
           </p>
           <MResponsive>
             {(width) => (
@@ -251,14 +265,12 @@ function CompletionPicture() {
       ))}
       <p>
         The intersection N=∩Cₙ is a closed Borel set. It contains 0 and 1, yet its length is at most
-        (2/3)ⁿ for every n, so λ(N)=0. The displayed covers have positive length; they are not N
-        itself.
+        (2/3)ⁿ for every n, so λ(N)=0. Notice that the covers shrink to total length (2/3)ⁿ→0
+        while every one of them still contains N.
       </p>
       <p>
         For any subset S⊆N, each same cover also covers S. Completion declares S measurable and
-        assigns λ̄(S)=0, even when S was not Borel. It does not add ordinary interval area. These
-        interval covers depict the null-set argument; no finite drawing pretends to decide an
-        arbitrary subset's Borel status.
+        assigns λ̄(S)=0, even when S was not Borel. It does not add ordinary interval area.
       </p>
       <MTable
         label="What completion adds to the event family"
@@ -278,8 +290,8 @@ function RationalTranslates() {
     <>
       <p>
         Choice selects one representative from every class x∼y ⇔ x−y is rational, giving V⊆[0,1].
-        The three labelled marks below are only a finite illustration: 0, √2/4 and √3/4 have
-        irrational pairwise differences and belong to different classes.
+        The three labelled marks below are three such representatives: 0, √2/4 and √3/4 have
+        irrational pairwise differences, so they belong to different classes.
       </p>
       {[-0.5, 0, 0.5].map((q) => (
         <div key={q}>
@@ -329,8 +341,7 @@ function RationalTranslates() {
       <p>
         The coloured class identities a, b, c persist through each translation; their labels remain
         distinct. The three vertical lanes separate identities; only horizontal position represents
-        the number. The finite sample does not cover an interval. The full countable family uses
-        every rational q∈[−1,1].
+        the number. The full countable family uses every rational q∈[−1,1].
       </p>
       <p>
         If v+q=w+r, then v−w=r−q is rational. Representatives from the same class are identical, so
@@ -391,42 +402,192 @@ function Operation({ name, faces }) {
   );
 }
 function Cylinders() {
-  const word = ['H', 'T', 'H', 'H'];
+  const word = ['H', 'T', 'H', 'H'],
+    depth = 4,
+    masses = ['1', '1/2', '1/4', '1/8', '1/16'];
+  // Selected node index at each depth: H is the upper child (2k), T the lower (2k+1).
+  const path = [0];
+  word.forEach((s) => path.push(2 * path.at(-1) + (s === 'T' ? 1 : 0)));
   return (
     <>
       <p>
-        Target prefix H,T,H,H. Each next independent fair toss splits a cylinder into two equal-mass
-        children. Cyan is the selected child; the other branch remains part of the model.
+        Every node is a cylinder: the sequences that begin with that prefix. Each toss splits a
+        node into an upper H child and a lower T child of equal mass. The column header gives the
+        mass of every node in that column, for n = 0, 1, 2, 3, 4 tosses from left to right. Amber traces the prefix H,T,H,H; grey nodes are the
+        unselected sibling cylinders, which keep the rest of the probability.
       </p>
-      {[0, 1, 2, 3, 4].map((n) => (
-        <div className="mt-cylinder" key={n}>
-          <p>
-            {n === 0 ? 'No observed toss' : word.slice(0, n).join(', ')}: probability{' '}
-            {n === 0 ? '1' : '1/' + 2 ** n}. Future tosses remain unrestricted.
-          </p>
-          <MResponsive>
-            {(width) => (
-              <MScene label={'Cylinder mass after ' + n + ' tosses'} width={width} height={42}>
-                <rect x={8} y={8} width={(width - 16) / 2 ** n} height={16} fill={mc[1]} />
-                <line x1={8} x2={width - 8} y1={29} y2={29} stroke="#777" />
-              </MScene>
-            )}
-          </MResponsive>
-          {n < 4 && (
-            <div className="mt-branch-pair">
-              <span className={word[n] === 'H' ? 'mt-selected-child' : ''}>
-                Next H → 1/{2 ** (n + 1)}
-              </span>
-              <span className={word[n] === 'T' ? 'mt-selected-child' : ''}>
-                Next T → 1/{2 ** (n + 1)}
-              </span>
-            </div>
-          )}
-        </div>
-      ))}
+      <MResponsive>
+        {(width) => {
+          const left = 20,
+            right = width - 58,
+            top = 62,
+            gap = 22,
+            col = (right - left) / depth,
+            x = (n) => left + n * col,
+            y = (n, k) => top + (k + 0.5) * (2 ** (depth - n)) * gap,
+            nodes = [];
+          for (let n = 0; n <= depth; n++)
+            for (let k = 0; k < 2 ** n; k++) nodes.push({ n, k, on: path[n] === k });
+          return (
+            <MScene
+              label="Binary tree of coin-toss prefixes to depth four with the prefix H, T, H, H selected"
+              width={width}
+              height={top + 16 * gap + 12}
+            >
+              {masses.map((m, n) => (
+                <MLabel
+                  key={n}
+                  x={x(n)}
+                  y={n % 2 ? 42 : 20}
+                  anchor={n ? 'middle' : 'start'}
+                  colour="#ded5bf"
+                >
+                  {m}
+                </MLabel>
+              ))}
+              {nodes
+                .filter((d) => d.n > 0)
+                .map((d) => {
+                  const on = d.on && path[d.n - 1] === d.k >> 1;
+                  return (
+                    <line
+                      key={'e' + d.n + '-' + d.k}
+                      x1={x(d.n - 1)}
+                      y1={y(d.n - 1, d.k >> 1)}
+                      x2={x(d.n)}
+                      y2={y(d.n, d.k)}
+                      stroke={on ? mc[0] : '#666'}
+                      strokeWidth={on ? 3 : 1}
+                    />
+                  );
+                })}
+              {nodes.map((d) => (
+                <circle
+                  key={'n' + d.n + '-' + d.k}
+                  cx={x(d.n)}
+                  cy={y(d.n, d.k)}
+                  r={d.on ? 6 : 3.5}
+                  fill={d.on ? mc[0] : '#888'}
+                />
+              ))}
+              <MLabel x={x(0) + col * 0.5 - 14} y={(y(0, 0) + y(1, 0)) / 2} anchor="middle" halo>
+                H
+              </MLabel>
+              <MLabel x={x(0) + col * 0.5 - 14} y={(y(0, 0) + y(1, 1)) / 2 + 12} anchor="middle" halo>
+                T
+              </MLabel>
+              {path.slice(1).map((k, i) => (
+                <MLabel
+                  key={i}
+                  x={i + 1 === depth ? x(depth) + 12 : x(i + 1)}
+                  y={i + 1 === depth ? y(depth, k) + 5 : y(i + 1, k) - 12}
+                  anchor={i + 1 === depth ? 'start' : 'middle'}
+                  colour={mc[0]}
+                  halo
+                >
+                  {word.slice(0, i + 1).join('')}
+                </MLabel>
+              ))}
+              <MLabel x={x(depth) + 12} y={y(depth, path[depth]) + 27} colour={mc[0]} halo>
+                → …
+              </MLabel>
+            </MScene>
+          );
+        }}
+      </MResponsive>
       <p>
-        At n observations the selected cylinder has mass 2⁻ⁿ. Their intersection is one infinite
-        sequence; continuity from above gives mass 0 after the infinite model is established.
+        At n tosses the selected cylinder has mass 2⁻ⁿ: 1, 1/2, 1/4, 1/8, 1/16 along the amber path.
+        Continuing the path forever narrows the cylinders to one infinite sequence; continuity from
+        above gives it mass 0 once the infinite model is established.
+      </p>
+    </>
+  );
+}
+function PreimageCut() {
+  const z = [0, 0, 0, 1, 2, 3];
+  return (
+    <>
+      <p>
+        Pale outlines are the pair screen's three report cells. Under each face is its output
+        Z=max(face−3,0). The amber outline is the preimage Z⁻¹({'{0}'}).
+      </p>
+      <MResponsive>
+        {(width) => {
+          const g = 16,
+            pad = 8,
+            cellW = (width - 24 - 2 * g) / 3,
+            s = Math.min(56, (cellW - 3 * pad) / 2),
+            cellX = (c) => 12 + c * (cellW + g),
+            faceX = (f) => cellX(Math.floor(f / 2)) + (cellW - 2 * s - pad) / 2 + (f % 2) * (s + pad),
+            top = 34;
+          return (
+            <MScene
+              label="Six die faces in three pair cells with the preimage of zero outlined across them"
+              width={width}
+              height={top + s + 104}
+            >
+              {[0, 1, 2].map((c) => (
+                <g key={c}>
+                  <rect
+                    x={cellX(c)}
+                    y={top}
+                    width={cellW}
+                    height={s + 58}
+                    fill="none"
+                    stroke="#ded5bf"
+                    strokeWidth={1.5}
+                  />
+                  <MLabel x={cellX(c) + cellW / 2} y={top - 12} anchor="middle" colour="#ded5bf">
+                    {'{' + (2 * c + 1) + ',' + (2 * c + 2) + '}'}
+                  </MLabel>
+                </g>
+              ))}
+              {z.map((v, f) => (
+                <g key={f}>
+                  <rect
+                    x={faceX(f)}
+                    y={top + 10}
+                    width={s}
+                    height={s}
+                    rx={4}
+                    fill={v === 0 ? '#edc26722' : 'none'}
+                    stroke={v === 0 ? mc[0] : '#aaa'}
+                  />
+                  <MLabel
+                    x={faceX(f) + s / 2}
+                    y={top + 15 + s / 2}
+                    anchor="middle"
+                    colour={v === 0 ? mc[0] : '#ddd'}
+                  >
+                    {f + 1}
+                  </MLabel>
+                  <MLabel x={faceX(f) + s / 2} y={top + s + 40} anchor="middle" colour={v === 0 ? mc[0] : '#ddd'}>
+                    {v}
+                  </MLabel>
+                </g>
+              ))}
+              <rect
+                x={faceX(0) - 4}
+                y={top + 5}
+                width={faceX(2) + s + 4 - (faceX(0) - 4)}
+                height={s + 46}
+                fill="none"
+                stroke={mc[0]}
+                strokeWidth={2.5}
+                strokeDasharray="7 4"
+              />
+              <MLabel x={12} y={top + s + 88} colour={mc[0]}>
+                Z⁻¹({'{0}'}) = {'{1,2,3}'}
+              </MLabel>
+            </MScene>
+          );
+        }}
+      </MResponsive>
+      <p>
+        The amber outline contains the whole cell {'{1,2}'} but cuts cell {'{3,4}'} in half: faces 3
+        and 4 share one report, yet only face 3 gives Z=0. So the pair report cannot decide whether
+        Z=0, and Z is not measurable from the pair information. With the exact face reported, every
+        cell is a single face and no preimage can cut one.
       </p>
     </>
   );
@@ -516,21 +677,11 @@ export default function FoundationDrawing({ id }) {
       );
       break;
     case 'MT10':
-      picture = (
-        <>
-          <MapPicture state={preimageState(0)} showLaw={false} />
-          <InformationPicture state={informationState('pairs', 7)} />
-          <p>
-            Z⁻¹({'{0}'}) splits report {'{3,4}'}. The same map is measurable for full information;
-            its source and range event families matter.
-          </p>
-        </>
-      );
+      picture = <PreimageCut />;
       break;
     case 'MT11':
       picture = (
         <>
-          <MapPicture state={preimageState(1)} />
           <MTable
             label="Source and law expectation agree"
             columns={['z', 'Source fibre', 'Law mass', 'z×mass', '1{z≤1}×mass']}
@@ -594,8 +745,8 @@ export default function FoundationDrawing({ id }) {
             </div>
           ))}
           <p>
-            For the general increasing sequence, B₁=A₁ and Bₙ=Aₙ∖Aₙ₋₁. Countable additivity makes
-            P(∪Aₙ)=ΣP(Bₙ)=lim P(Aₙ). These three finite rows illustrate the decomposition.
+            For the general increasing sequence, D₁=A₁ and Dₙ=Aₙ∖Aₙ₋₁. Countable additivity makes
+            P(∪Aₙ)=ΣP(Dₙ)=lim P(Aₙ).
           </p>
         </>
       );

@@ -24,7 +24,7 @@ function EmpiricalAtoms({ maximum }) {
   const maxMass = Math.ceil(Math.max(...observed.atoms.map((a) => a.mass)) * 1000) / 1000;
   return (
     <Plot
-      description={`Empirical duration atoms through${maximum}seconds. Each record carries mass 1/4521; repeated durations aggregate.`}
+      description={`Empirical duration atoms through ${maximum} seconds. Each record carries mass 1/4521; repeated durations aggregate.`}
       xDomain={[0, maximum]}
       yDomain={[0, maxMass]}
       xLabel="last-contact duration (s)"
@@ -58,11 +58,11 @@ export function QueueingEvidenceFigure({ id }) {
     return (
       <Figure
         id={id}
-        caption="All eight points and the mean/MCSE interval use the retained rounded printed summaries. The interval is ±one estimated MCSE, not a 95% interval."
+        caption="The eight points and the mean/MCSE interval are the run summaries printed by simulation.py (six decimals). The interval is ±one estimated MCSE, not a 95% interval."
       >
         <Drawing
           height={400}
-          description="Eight independent run means, seeds101 through108, with mean .50058 and one MCSE .005147 seconds."
+          description="Eight independent run means, seeds 101 through 108, with mean .50058 and one MCSE .005147 seconds."
         >
           {({ width, scale }) => {
             const left = 65 * scale,
@@ -134,7 +134,7 @@ export function QueueingEvidenceFigure({ id }) {
           ]}
         />
         <Table
-          caption="Retained printed independent run means"
+          caption="Independent run means printed by simulation.py"
           headers={['Seed', 'Total mean (s)']}
           rows={retainedRunMeans.map((value, i) => [101 + i, value.toFixed(6)])}
         />
@@ -224,7 +224,7 @@ export function QueueingEvidenceFigure({ id }) {
           Choose λ=.5/m₁={format(observed.arrivalRate, 9)} /s, so load=.5.
         </p>
         <Drawing
-          description="Busy residual multiplied by load .5 gives full-time residual; amplification by1/(1-.5) returns the same numerical mean wait."
+          description="Busy residual multiplied by load .5 gives full-time residual; amplification by 1/(1−.5) returns the same numerical mean wait."
           height={200}
         >
           {({ width, scale }) => {

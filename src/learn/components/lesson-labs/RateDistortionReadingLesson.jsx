@@ -44,7 +44,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <Prose>{"Our two-entry, three-bit code has rate 1/3 bit per source bit. This count assumes that the codebook and block boundaries are shared. Section 8 adds an explicit file header and shows how it changes the count."}</Prose>
 
-<Prose>{"In the lab above, tick codebook entries or edit p and watch the assignments, index width and both error measures respond. Adding "}<code>{"001"}</code>{" and "}<code>{"110"}</code>{" gives a four-entry code whose two-bit index doubles the rate; compare how much each error measure falls. Emptying the codebook is invalid, because a decoder needs an allowed reconstruction, so the last valid codebook stays. Reset restores "}<code>{"000"}</code>{"/"}<code>{"111"}</code>{" and fair bits."}</Prose>
+<Prose>{"In the lab above, choose a codebook or edit p and watch the assignments, index width and both error measures respond. The four-entry choice adds "}<code>{"001"}</code>{" and "}<code>{"110"}</code>{"; its two-bit index doubles the rate, so compare how much each error measure falls. The eight-word choice keeps every source word and reaches zero error at one index bit per source bit. Reset restores "}<code>{"000"}</code>{"/"}<code>{"111"}</code>{" and fair bits."}</Prose>
 
 <Prose>{"The following complete programme enumerates the eight inputs. "}<code>{"min"}</code>{" compares mismatch counts and resolves a tie by the first index in the fixed order. "}<code>{"decode"}</code>{" is a lookup: it does not have access to the original word. The printed rows are the entire fair-source experiment, not a random sample."}</Prose>
 
@@ -114,11 +114,11 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"D_{\\rm zero}=\\min_j\\sum_i p_i d_{ij}."}</MathBlock></div>
 
-<Prose>{"For D≥D_zero, R(D)=0. Fair binary Hamming error has threshold .5; if ones occur with probability .1, always outputting 0 reaches zero rate at distortion .1. This is a result about expected cost, not a promise to retain every event. These two endpoints also show why the source law, reconstruction alphabet and distortion criterion must be stated together."}</Prose>
+<Prose>{"For D≥D"}<sub>{"zero"}</sub>{", R(D)=0. Fair binary Hamming error has threshold .5; if ones occur with probability .1, always outputting 0 reaches zero rate at distortion .1. This is a result about expected cost, not a promise to retain every event. These two endpoints also show why the source law, reconstruction alphabet and distortion criterion must be stated together."}</Prose>
 
 <H2>{"3. Derive the binary frontier"}</H2>
 
-<Prose>{"For a binary source with P(X=1)=p, write "}<a href={"/learn/path/full-curriculum/entropy-cross-entropy-kl-divergence?module=math-foundations#2-average-over-what-actually-happens"}>{"binary entropy"}</a>{" as H₂(p)=−p "}{"log₂p−(1−p)log₂(1−p),"}{" with the limit 0 log 0=0, exactly as in the Entropy lesson. Let E=X xor X̂ identify a mismatch. Knowing the reconstruction and the error bit recovers the source bit."}</Prose>
+<Prose>{"For a binary source with P(X=1)=p, write "}<a href={"/learn/path/full-curriculum/entropy-cross-entropy-kl-divergence?module=math-foundations#2-average-over-what-actually-happens"}>{"binary entropy"}</a>{" as H₂(p)=−p "}{"log₂p−(1−p)log₂(1−p),"}{" with the limit 0 log 0=0, exactly as in the Entropy lesson. Let E=X⊕X̂ identify a mismatch: ⊕ is XOR, which outputs 1 exactly when its two bits differ. Knowing the reconstruction and the error bit recovers the source bit."}</Prose>
 
 <Drawing id="D10"/>
 
@@ -132,7 +132,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <Drawing id="D11"/>
 
-<Prose>{"Draw X̂∼Bernoulli(r), independently draw E∼Bernoulli(D), and set X=X̂ xor E. Now H(E|X̂)=H(E), making the uncertainty bound tight. To get P(X=1)=p, solve"}</Prose>
+<Prose>{"In the backward drawing, the reconstruction is drawn first: X̂=0 with probability .875 and X̂=1 with probability .125. Each solid branch keeps the bit with probability 1−D=.9; each dashed crossed branch flips it with probability D=.1, which is the error bit E=1 passing through ⊕. Multiplying a node mass by a branch probability gives that branch's joint mass, and the masses arriving at X=1 add to .0875+.1125=.2, the required source probability. The forward drawing carries the same four joint masses forward from the source, where the two crossed branches have different probabilities. In general, draw X̂∼Bernoulli(r), independently draw E∼Bernoulli(D), and set X=X̂⊕E. Now H(E|X̂)=H(E), making the uncertainty bound tight. To get P(X=1)=p, solve"}</Prose>
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"p=r(1-D)+(1-r)D,\\qquad r=\\frac{p-D}{1-2D}."}</MathBlock></div>
 
@@ -148,7 +148,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <Prose>{"Its row sums are .8/.2; its column sums are .875/.125. The mismatch cells add to .1. To condition forward, divide each cell by its source row sum. The false-positive probability is .0125/.8=.015625, while the false-negative probability is .0875/.2=.4375. They are not equal. Section 2's symmetric forward-flip table had the same source and total distortion but a different retained-information cost. “Independent error” must say independent of which variable. These arrows describe probability constructions, not causes."}</Prose>
 
-<Prose>{"The live table highlights one branch, joint cell and conditional normalization together. Edit p and the budget to compare the fair-source symmetry with a biased source. A zero-mass source row has no defined conditional error under the observed law and is labelled unavailable, rather than displaying 0/0."}</Prose>
+<Prose>{"The live table highlights one branch, joint cell and conditional normalization together. Choose p and edit the budget to compare the fair-source symmetry with a biased source. A zero-mass source row has no defined conditional error under the observed law and is labelled unavailable, rather than displaying 0/0."}</Prose>
 
 <Prose>{"The complete programme below deliberately computes the interior fixture p=.2, D=.1. Its divisions are valid for that fixture. It is not a general endpoint-handling API; the preceding construction and investigation supply those cases."}</Prose>
 
@@ -184,7 +184,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <Prose>{"Fair bits at λ=2 give D=.2. The selected budget and the optimizing distortion have separate labelled markers: editing a budget does not make that choice automatically optimal for the current λ. At λ=0, every feasible zero-rate point minimizes the objective; the display chooses the smallest distortion reaching zero rate. Corners can have an interval of supporting slopes, and a straight frontier segment can have several minimizing operating points. A derivative alone does not identify one unique channel in those cases."}</Prose>
 
-<Prose>{"Changing the distortion unit to D_new=100D requires λ_new=λ/100 to preserve the same objective. This rescaling is separate from converting natural logarithms to bits."}</Prose>
+<Prose>{"Changing the distortion unit to D"}<sub>{"new"}</sub>{"=100D requires λ"}<sub>{"new"}</sub>{"=λ/100 to preserve the same objective. This rescaling is separate from converting natural logarithms to bits."}</Prose>
 
 <H2>{"4. Explain what long blocks can achieve"}</H2>
 
@@ -212,9 +212,13 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <Drawing id="D17"/>
 
-<Prose>{"With a fixed source, mutual information is convex in the conditional table. One proof writes it as KL(P_Xq || P_Xr_q); joint convexity of KL applies because both the joint and product-reference arrays mix linearly when q mixes. A rowwise mixture q=αq₁+(1−α)q₂ therefore has exactly the weighted average distortion and at most the weighted average information. Minimizing gives convexity of R(D)."}</Prose>
+<Prose>{"With a fixed source, mutual information is convex in the conditional table. One proof writes it as KL(P"}<sub>{"X"}</sub>{"q ‖ P"}<sub>{"X"}</sub>{"r"}<sub>{"q"}</sub>{"); joint convexity of KL applies because both the joint and product-reference arrays mix linearly when q mixes. A rowwise mixture q=αq₁+(1−α)q₂ therefore has exactly the weighted average distortion and at most the weighted average information. Minimizing gives convexity of R(D)."}</Prose>
 
 <Prose>{"Operationally, a known schedule can use code 1 on one fraction of blocks and code 2 on the rest. Their total message lengths and total distortions add; their rates and errors approach the corresponding weighted averages. This is "}<strong>{"time-sharing"}</strong>{". It does not say the mutual information of a randomly mixed single-letter channel equals the average of the two channel informations."}</Prose>
+
+<Prose>{"On the fair binary frontier, the convexity needed here can be seen as a chord lying above the curve."}</Prose>
+
+<Drawing id="D50"/>
 
 <Prose>{"Jensen's inequality for convex R now gives ΣR(Dᵢ)≥nR(D̄), where D̄=ΣDᵢ/n. If D̄≤D, monotonicity gives R(D̄)≥R(D). Combining the steps proves"}</Prose>
 
@@ -240,7 +244,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <Drawing id="D19"/>
 
-<Prose>{"For finite alphabets with bounded distortion d_max, exceptional probability ε contributes at most εd_max. On typical covered blocks, empirical pair frequencies make the mean cost close to the chosen test-channel cost. In "}<strong>{"strong typicality"}</strong>{", zero-probability joint cells must remain empty; allowing arbitrary rare counts in those cells would contradict the specified support. These two controls complete the intuition behind the finite-alphabet achievability proof."}</Prose>
+<Prose>{"For finite alphabets with bounded distortion d"}<sub>{"max"}</sub>{", exceptional probability ε contributes at most εd"}<sub>{"max"}</sub>{". On typical covered blocks, empirical pair frequencies make the mean cost close to the chosen test-channel cost. In "}<strong>{"strong typicality"}</strong>{", zero-probability joint cells must remain empty; allowing arbitrary rare counts in those cells would contradict the specified support. These two controls complete the intuition behind the finite-alphabet achievability proof."}</Prose>
 
 <Prose>{"Unbounded distortion needs additional integrability or tail control. Tiny failure probability alone cannot bound the expectation if failures can have arbitrarily large cost. Standard memoryless source-coding statements assume an appropriate finite expected cost for some reconstruction and treat attainable interior budgets before taking limits. With those qualifications, the operational asymptotic rate equals the information minimum: sufficiently long blocks approach the frontier with arbitrarily small slack. Neither the theorem nor the drawings promise that every finite block attains the exact limiting pair."}</Prose>
 
@@ -254,7 +258,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <Prose>{"The table is this section's running example, which we will call the three-level example. The source takes the values 0, 1 and 3 with probabilities .7, .2 and .1, the decoder may output any of the same three values, and the cost of a pair is its squared difference: reconstructing 3 as 0 costs 9, and reconstructing 1 as 3 costs 4. The question is which reconstructions are worth their information cost once λ prices the error."}</Prose>
 
-<Prose>{"The source vector p and cost array d are fixed. We choose each probability row of q; its induced output vector is r_q=pq. The objective is "}{"J(q)="}<wbr/>{"I_"}<wbr/>{"bits(q)+"}<wbr/>{"λD(q)."}{" With the source, costs and alphabets fixed, this is convex in the full conditional table q. A neural parameterization need not preserve that convex optimization structure. The general "}{"information-bottleneck"}{" problem also differs: its predictive distortion depends on other changing distributions, rather than this one fixed cost matrix."}</Prose>
+<Prose>{"The source vector p and cost array d are fixed. We choose each probability row of q; its induced output vector is r"}<sub>{"q"}</sub>{"=pq. The objective is "}{"J(q)="}<wbr/>{"I"}<sub>{"bits"}</sub>{"(q)+"}<wbr/>{"λD(q)."}{" With the source, costs and alphabets fixed, this is convex in the full conditional table q. A neural parameterization need not preserve that convex optimization structure. The general "}{"information-bottleneck"}{" problem also differs: its predictive distortion depends on other changing distributions, rather than this one fixed cost matrix."}</Prose>
 
 <Prose>{"A useful iteration begins from an output guess r. A reconstruction should receive more probability when it is already common and when its distortion for the current source value is low. Trace those two factors before normalizing."}</Prose>
 
@@ -282,7 +286,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"\\mathcal J(q,r)=\\sum_{i,j}p_iq_{j|i}\\left(\\ln\\frac{q_{j|i}}{r_j}+s d_{ij}\\right)."}</MathBlock></div>
 
-<Prose>{"Insert and subtract ln r_q,j inside the ratio. Summing over source rows gives"}</Prose>
+<Prose>{"Insert and subtract ln r"}<sub>{"q,j"}</sub>{" inside the ratio. Summing over source rows gives"}</Prose>
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"\\mathcal J(q,r)=I_{\\rm nats}(q)+sD(q)+D_{\\rm KL}(r_q\\Vert r)."}</MathBlock></div>
 
@@ -370,7 +374,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <Drawing id="D29"/>
 
-<Prose>{"The backward construction has independent X̂∼N(0,6.75) and E∼N(0,2.25), then X=X̂+E. Their variances add to 9; their horizontal density widths do not add. The plotted source, reproduction and error have standard deviations 3, √6.75 and 1.5 respectively, and each density has total area one. This is a new numerical source, not the preceding three-level example."}</Prose>
+<Prose>{"The backward construction has independent X̂∼N(0,6.75) and E∼N(0,2.25), then X=X̂+E: the same picture as the binary ⊕ channel, with addition in place of XOR. Their variances add to 9; their horizontal density widths do not add. The plotted source, reproduction and error have standard deviations 3, √6.75 and 1.5 respectively, and each density has total area one. This is a new numerical source, not the preceding three-level example."}</Prose>
 
 <Prose>{"Why does this construction give the best information rate? First bound the uncertainty that remains after reconstruction."}</Prose>
 
@@ -424,7 +428,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"D_i=\\min(v_i,\\theta),\\qquad \\sum_iD_i=D_{\\rm total}."}</MathBlock></div>
 
-<Prose>{"If D_total is at least Σvᵢ, every component is capped and the rate is zero; extra budget remains unused. Total distortion here is the sum over a vector, not its average per coordinate. Total rate is in bits per vector."}</Prose>
+<Prose>{"If D"}<sub>{"total"}</sub>{" is at least Σvᵢ, every component is capped and the rate is zero; extra budget remains unused. Total distortion here is the sum over a vector, not its average per coordinate. Total rate is in bits per vector."}</Prose>
 
 <Prose>{"The common level follows from equal marginal rate savings among uncapped components."}</Prose>
 
@@ -458,7 +462,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <Prose>{""}<code>{"numpy.linalg.eigh"}</code>{" returns eigenvalues in ascending order and matching eigenvectors as columns. Its arrays therefore pair values 1/9 with errors 1/2. Keeping those pairs together produces the same matrix. The programme checks orthogonality, the eigenpair equation, back-rotated covariance and trace instead of depending on arbitrary eigenvector signs."}</Prose>
 
-<Prose>{"For ordinary scales, "}<code>{"brentq"}</code>{" solves "}{"Σmin(vᵢ,"}<wbr/>{"θ)−D_"}<wbr/>{"total="}<wbr/>{"0"}{" on a bracket where the signs differ. The library helper first rescales by the largest variance and declares absolute and relative tolerances. Very small relative budgets use the scratch active-set algebra: an ordinary absolute root tolerance can be larger than the whole budget. Both routes are compared on explicitly declared inputs, including a zero component and a tiny positive budget."}</Prose>
+<Prose>{"For ordinary scales, "}<code>{"brentq"}</code>{" solves "}{"Σmin(vᵢ,"}<wbr/>{"θ)−D"}<sub>{"total"}</sub>{"=0"}{" on a bracket where the signs differ. The library helper first rescales by the largest variance and declares absolute and relative tolerances. Very small relative budgets use the scratch active-set algebra: an ordinary absolute root tolerance can be larger than the whole budget. Both routes are compared on explicitly declared inputs, including a zero component and a tiny positive budget."}</Prose>
 
 <Prose>{"Run this complete programme beside "}<code>{""}{"rd_"}<wbr/>{"scalar_"}<wbr/>{"helpers.py"}{""}</code>{", using the same Python/NumPy/SciPy environment as above."}</Prose>
 
@@ -514,7 +518,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <Drawing id="D38"/>
 
-<Prose>{"Given Z, let m=E[X|Z]. Expand X−a=(X−m)+(m−a). The cross-term has conditional expectation zero because E[X−m|Z]=0. Therefore"}</Prose>
+<Prose>{"Both source values arrive at the same message, so the decoder sees nothing that separates them. Given Z, let m=E[X|Z]. Expand X−a=(X−m)+(m−a). The cross-term has conditional expectation zero because E[X−m|Z]=0. Therefore"}</Prose>
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression; scroll horizontally when needed"><MathBlock>{"\\mathbb E[(X-a)^2\\mid Z]=\\operatorname{Var}(X\\mid Z)+(m-a)^2."}</MathBlock></div>
 
@@ -638,9 +642,9 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <Prose>{"Attempt each prompt before opening its hint or solution. A satisfactory answer identifies the source law, transmitted representation, distortion units and applicable limit. The final repair file collects all new small implementations and their focused changed examples; it imports only the already supplied guarded helpers."}</Prose>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. A parity code on a biased source"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. A three-entry code on a biased source"}</H3>
 
-<Prose>{"Each source bit is 1 with probability .3, independently. Use the four-word codebook 000,011,101,110, whose codewords all contain an even number of ones. Choose a nearest reconstruction, breaking ties by codebook order. Find the fixed rate, the expected fraction of wrong source bits and the worst block error."}</Prose>
+<Prose>{"A soil-moisture logger sends three-bit blocks; each bit is 1 (wet) with probability .35, independently. The receiver accepts only the three reconstructions 000, 011 and 110. Choose a nearest reconstruction, breaking ties in that order. Find the fixed index rate, the cardinality rate, the expected fraction of wrong source bits and the worst block error."}</Prose>
 
 <Prose>{"Implement the nearest-index calculation for all eight words, preserving the declared tie order. Report each assignment and each word's probability, not only the final average."}</Prose>
 
@@ -648,7 +652,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <summary>Hint</summary>
 
-<Prose>{"Words with an even number of ones are codewords. Every word with an odd number of ones is one changed bit from some codeword. A word with k ones has probability .3ᵏ·.7³⁻ᵏ."}</Prose>
+<Prose>{"Three entries need a two-bit index with one unused address. Check 101 carefully: count its distance to each entry. A word with k ones has probability .35ᵏ·.65³⁻ᵏ."}</Prose>
 
 </details>
 
@@ -656,15 +660,15 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <summary>Explained solution</summary>
 
-<Prose>{"Each index uses 2 bits, so the fixed rate is 2/3 bit per source bit. The four even-weight words have no error and each odd-weight word has error one bit. The odd-weight words are the three with one 1 (probability .3·.7²=.147 each) and 111 (probability .027), so the probability of a one-bit error is 3·.147+.027=.468. The expected fraction of wrong source bits is .468/3=.156, and the worst block error is 1/3. This is a finite operating point, not proof that its rate equals R(.156)."}</Prose>
+<Prose>{"Each index uses 2 bits, so the fixed rate is 2/3 bit per source bit; the cardinality rate is log₂3/3≈.528321. The three entries have no error. The words 001, 010 and 100 (probability .35·.65²=.147875 each) and 111 (probability .35³=.042875) are one bit from an entry. The word 101 (probability .35²·.65=.079625) is two bits from every entry, so it takes 000 and loses two bits. The expected number of wrong bits per block is 3·.147875+.042875+2·.079625=.64575, so the expected fraction of wrong source bits is .64575/3=.21525, and the worst block error is 2/3. This is a finite operating point, not proof that its rate equals R(.21525)."}</Prose>
 
-<Prose>{""}<code>{"nearest_index"}</code>{" in the complete repair file below accepts the codebook as its second argument and selects the first minimizing index. In ascending source-word order the indices are "}{"[0,"}<wbr/>{"0,"}<wbr/>{"0,"}<wbr/>{"1,"}<wbr/>{"0,"}<wbr/>{"2,"}<wbr/>{"3,"}<wbr/>{"1]"}{" and changed-position counts "}{"[0,"}<wbr/>{"1,"}<wbr/>{"1,"}<wbr/>{"0,"}<wbr/>{"1,"}<wbr/>{"0,"}<wbr/>{"0,"}<wbr/>{"1]."}{" The three one-1 words tie among three codewords and take the first, 000; 111 ties among 011, 101 and 110 and takes 011. You can confirm the averages by ticking the same four codewords and setting p=.3 in the codebook lab of section 1."}</Prose>
+<Prose>{""}<code>{"nearest_index"}</code>{" in the complete repair file below accepts the codebook as its second argument and selects the first minimizing index. In ascending source-word order the indices are "}{"[0,"}<wbr/>{"0,"}<wbr/>{"0,"}<wbr/>{"1,"}<wbr/>{"0,"}<wbr/>{"0,"}<wbr/>{"2,"}<wbr/>{"1]"}{" and changed-position counts "}{"[0,"}<wbr/>{"1,"}<wbr/>{"1,"}<wbr/>{"0,"}<wbr/>{"1,"}<wbr/>{"2,"}<wbr/>{"0,"}<wbr/>{"1]."}{" The words 001 and 010 tie between 000 and 011, and 100 ties between 000 and 110; all three take 000. 111 ties between 011 and 110 and takes 011, and 101 ties among all three entries and takes 000."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"2. Repair a curve that rises again"}</H3>
 
-<Prose>{"Someone evaluates 1−H₂(D) for a fair source all the way to D=.9 and reports a positive required rate there. Identify the violated principle and supply the correct value."}</Prose>
+<Prose>{"A monitoring source emits 1 with probability .3. A colleague's helper returns max(0, H₂(.3)−H₂(D)) and reports rates at budgets D=.2, .4 and .8. Which reported values are wrong, which are right for the wrong reason, and what are the correct rates?"}</Prose>
 
 <Prose>{"Implement a validated general binary-rate helper. Include p=0 or 1, a budget beyond the zero-rate threshold and rejection of a negative or nonfinite budget."}</Prose>
 
@@ -672,7 +676,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <summary>Hint</summary>
 
-<Prose>{"Which reconstruction was already feasible at D=.5?"}</Prose>
+<Prose>{"Find this source's zero-rate threshold: which constant output is feasible, and with what error? Then compare H₂(.8) with H₂(.2)."}</Prose>
 
 </details>
 
@@ -680,7 +684,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <summary>Explained solution</summary>
 
-<Prose>{"The feasible set only expands when D increases. A constant reconstruction with actual error .5 remains feasible at D=.9, so the minimum is 0. The entropy formula's curved branch ends at .5; applying it beyond that point violates monotonicity and ignores the constant-output feasible choice."}</Prose>
+<Prose>{"The threshold is min(.3,.7)=.3: always reconstructing 0 has error .3. At D=.2 the curved branch applies, and H₂(.3)−H₂(.2)≈.159363 bit is correct. At D=.4, H₂(.4) exceeds H₂(.3), so the formula is negative and the positive part returns 0: the right value, reached by clipping rather than by the constant-output argument. At D=.8, H₂(.8)=H₂(.2), so the helper reports .159363 again, but the constant output is feasible and the true rate is 0. The feasible set only expands when D increases, so the rate cannot rise again; the curved branch is valid only for D below the threshold."}</Prose>
 
 <Prose>{"Test the branch before subtracting entropies. A deterministic source has threshold zero and therefore always returns zero at valid nonnegative budgets. Do not use a positive part of the curved branch beyond its domain."}</Prose>
 
@@ -688,9 +692,9 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"3. Change the biased source"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"3. A camera flag with a mismatch budget"}</H3>
 
-<Prose>{"Use p=.3 and budget D=.1. Construct the attaining joint table, find both forward conditional error probabilities and calculate the information rate."}</Prose>
+<Prose>{"A wildlife camera sets its flag to 1 (animal present) in 40% of frames, independently. Store the flags with expected mismatch budget D=.1. Construct the attaining joint table, find both forward conditional error probabilities and calculate the information rate."}</Prose>
 
 <Prose>{"Verify the entire joint table before calculating its forward errors: both source marginals, both reconstruction marginals and total mismatch probability."}</Prose>
 
@@ -706,15 +710,15 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <summary>Explained solution</summary>
 
-<Prose>{"r=.25. The joint table, with input rows and output columns, is "}{"[[.675,"}<wbr/>{".025],"}<wbr/>{"[.075,"}<wbr/>{".225]]."}{" Its rows sum to .7/.3 and its off-diagonal mass is .1. False-positive probability is .025/.7≈.035714; false-negative probability is .075/.3=.25. The rate is "}{"H₂(.3)−H₂(.1)≈.412295"}{" bits. A forward channel that flips each source bit with probability .1 would be a different joint law."}</Prose>
+<Prose>{"r=(.4−.1)/(1−.2)=.375. The joint table, with input rows and output columns, is "}{"[[.5625,"}<wbr/>{".0375],"}<wbr/>{"[.0625,"}<wbr/>{".3375]]."}{" Its rows sum to .6/.4 and its off-diagonal mass is .1. False-positive probability is .0375/.6=.0625; false-negative probability is .0625/.4=.15625. The rate is "}{"H₂(.4)−H₂(.1)≈.501955"}{" bits. A forward channel that flips each source bit with probability .1 would be a different joint law."}</Prose>
 
-<Prose>{"The output marginal is (.75, .25). Multiplying the backward output probabilities by independent error probabilities produces the four joint entries. Dividing by (.7, .3) is a separate conditioning operation. Substituting symmetric forward errors .1/.1 would preserve total error but construct a different information cost."}</Prose>
+<Prose>{"The output marginal is (.625, .375). Multiplying the backward output probabilities by independent error probabilities produces the four joint entries. Dividing by (.6, .4) is a separate conditioning operation. Substituting symmetric forward errors .1/.1 would preserve total error but construct a different information cost."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Diagnose the exact-zero-error claim"}</H3>
 
-<Prose>{"For p=.1 and a fixed block length n=10, a designer says source entropy below 1 bit proves that a fixed-width exact zero-error code can use fewer than 10 bits per block. What went wrong?"}</Prose>
+<Prose>{"A door sensor records open (1) with probability .2 in each of 12 independent readings. A vendor says that because H₂(.2)≈.722 bit, every 12-reading block can be stored exactly, with a fixed-width code, in 9 bits. What went wrong?"}</Prose>
 
 <Prose>{"State whether the error requirement is exact at this finite block length or only tends to zero over a sequence of increasing lengths."}</Prose>
 
@@ -722,7 +726,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <summary>Hint</summary>
 
-<Prose>{"How many length-ten strings have positive probability?"}</Prose>
+<Prose>{"How many length-12 strings have positive probability, and how many distinct fixed-width indices do 9 bits provide?"}</Prose>
 
 </details>
 
@@ -730,21 +734,21 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <summary>Explained solution</summary>
 
-<Prose>{"All 1024 strings have positive probability. Exact zero error requires 1024 distinct reconstructions, so a fixed-width index needs 10 bits. Source entropy constrains expected-length lossless coding and the asymptotic vanishing-error boundary, not this finite exact fixed-width requirement. Rare strings can be long in a variable-length code; a fixed-width code cannot hide their length in an average."}</Prose>
+<Prose>{"All 2¹²=4096 strings have positive probability. Exact zero error requires 4096 distinct reconstructions, but 9 bits give only 512 indices, so a fixed-width index needs 12 bits. The vendor's 9 bits round up 12H₂(.2)≈8.663. Source entropy constrains expected-length lossless coding and the asymptotic vanishing-error boundary, not this finite exact fixed-width requirement. Rare strings can be long in a variable-length code; a fixed-width code cannot hide their length in an average."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"5. Convert the distortion units"}</H3>
 
-<Prose>{"A solver minimizes I+2D, with D in squared metres. You change the reported error to Dnew=100D but want exactly the same objective and optimizer. What weight should the new solver use?"}</Prose>
+<Prose>{"A calibration solver minimizes I+.5D, where D is the expected absolute reading error in millimetres under the asymmetric cost table [[0,2],[5,0]] mm: reconstructing a true 1 as 0 costs 5 mm, the reverse 2 mm. The report must now give errors in micrometres. What weight keeps exactly the same objective and optimizer?"}</Prose>
 
-<Prose>{"Check the objective numerically on any one declared feasible channel, after changing the whole cost matrix to 100 times its old values."}</Prose>
+<Prose>{"Check numerically with source probabilities (.6,.4) and the channel q=[[.9,.1],[.2,.8]]: compute I, D in both units and both objectives."}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Set the new weighted distortion term equal to 2D."}</Prose>
+<Prose>{"One millimetre is 1000 micrometres, so every cost and D grow by 1000. Set the new weighted term equal to the old one."}</Prose>
 
 </details>
 
@@ -752,9 +756,9 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <summary>Explained solution</summary>
 
-<Prose>{"Use λnew=.02, because .02×100D=2D. The multiplier has inverse distortion units. Keeping it at 2 would make the same physical error 100 times as expensive and generally select a different operating point."}</Prose>
+<Prose>{"Use λ"}<sub>{"new"}</sub>{"=.5/1000=.0005 bit per micrometre, because .0005×1000D=.5D. The multiplier has inverse distortion units. Keeping it at .5 would make the same physical error 1000 times as expensive and generally select a different operating point."}</Prose>
 
-<Prose>{"The information term and channel remain unchanged. The changed distortion is 100D and the inverse weight preserves λD. In the new weighted exercise below, .1 becomes .001 when costs are multiplied by 100. Bit-to-nat conversion is another rescaling: λ in bits becomes s=λ ln 2 inside natural-log Gibbs calculations."}</Prose>
+<Prose>{"For the check, the joint table is [[.54,.06],[.08,.32]] with output law (.62,.38), so I≈.387873 bit. D=.06×2+.08×5=.52 mm=520 µm, and .5×.52=.0005×520=.26, so both objectives equal about .647873. The information term and channel are unchanged; only the distortion number and its price change together. Bit-to-nat conversion is another rescaling: λ in bits becomes s=λ ln 2 inside natural-log Gibbs calculations."}</Prose>
 
 </details></div>
 
@@ -762,13 +766,13 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <Prose>{"A binary source has P(X=1)=.2. Hamming distortion is used with multiplier λ=3, and the solver starts with r=(0,1): every source symbol is reconstructed as 1. After 100 iterations its conditional table is unchanged. Is it optimal? Give a feasible rule that improves its objective I+λD, and find the best objective available at this λ."}</Prose>
 
-<Prose>{"Compute the score g_j of both reconstruction columns at the locked start, including the absent one. Explain why the bound gap need not equal the difference from one chosen comparison encoder."}</Prose>
+<Prose>{"Compute the score g"}<sub>{"j"}</sub>{" of both reconstruction columns at the locked start, including the absent one. Explain why the bound gap need not equal the difference from one chosen comparison encoder."}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"The zero column cannot reappear. A constant output carries no information, so its objective is λ times its error. For the best objective, the support line of section 3 touches the curve at D_λ=1/(1+2^λ); check that this lies below min(p,1−p)."}</Prose>
+<Prose>{"The zero column cannot reappear. A constant output carries no information, so its objective is λ times its error. For the best objective, the support line of section 3 touches the curve at D"}<sub>{"λ"}</sub>{"=1/(1+2"}<sup>{"λ"}</sup>{"); check that this lies below min(p,1−p)."}</Prose>
 
 </details>
 
@@ -776,15 +780,15 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <summary>Explained solution</summary>
 
-<Prose>{"Reconstructing every symbol as 1 has I=0 and D=P(X=0)=.8, so its objective is 3×.8=2.4. Reconstructing every symbol as 0 is also feasible, with D=.2 and objective .6, an improvement of 1.8. The best objective uses D_λ=1/9≈.111111, which is below .2, so it lies on the curved branch: "}{"I="}<wbr/>{"H₂(.2)−H₂(1/9)≈.218670"}{" and "}{"objective≈.552003."}{" Positive initialization admits that channel; an unchanged support-limited table is insufficient evidence."}</Prose>
+<Prose>{"Reconstructing every symbol as 1 has I=0 and D=P(X=0)=.8, so its objective is 3×.8=2.4. Reconstructing every symbol as 0 is also feasible, with D=.2 and objective .6, an improvement of 1.8. The best objective uses D"}<sub>{"λ"}</sub>{"=1/9≈.111111, which is below .2, so it lies on the curved branch: "}{"I="}<wbr/>{"H₂(.2)−H₂(1/9)≈.218670"}{" and "}{"objective≈.552003."}{" Positive initialization admits that channel; an unchanged support-limited table is insufficient evidence."}</Prose>
 
-<Prose>{"At the locked start each source symbol has normalizer Z_x=r_1·2^(−λd(x,1)), which is 1/8 for x=0 and 1 for x=1. The scores are g_j=Σ_x p(x)2^(−λd(x,j))/Z_x, so g_1=.8·(1/8)/(1/8)+.2·1/1=1 and g_0=.8·1/(1/8)+.2·(1/8)/1=6.425. The absent column's score exceeds 1, which exposes a profitable direction that the update can never take from r_0=0. Upper minus lower is a certificate gap for the combined objective; it need not equal the improvement of one comparison encoder, because a lower bound can be loose, and it is not an uncertainty bound for I and D separately. A larger iteration count cannot revive an exactly excluded column."}</Prose>
+<Prose>{"At the locked start each source symbol has normalizer Z"}<sub>{"x"}</sub>{"=r"}<sub>{"1"}</sub>{"·2"}<sup>{"−λd(x,1)"}</sup>{", which is 1/8 for x=0 and 1 for x=1. The scores are g"}<sub>{"j"}</sub>{"=Σ"}<sub>{"x"}</sub>{" p(x)2"}<sup>{"−λd(x,j)"}</sup>{"/Z"}<sub>{"x"}</sub>{", so g"}<sub>{"1"}</sub>{"=.8·(1/8)/(1/8)+.2·1/1=1 and g"}<sub>{"0"}</sub>{"=.8·1/(1/8)+.2·(1/8)/1=6.425. The absent column's score exceeds 1, which exposes a profitable direction that the update can never take from r"}<sub>{"0"}</sub>{"=0. Upper minus lower is a certificate gap for the combined objective; it need not equal the improvement of one comparison encoder, because a lower bound can be loose, and it is not an uncertainty bound for I and D separately. A larger iteration count cannot revive an exactly excluded column."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"7. Allocate a new Gaussian budget"}</H3>
 
-<Prose>{"Two independent Gaussian components have variances 9 and 2. Allocate total squared error 2.5 and calculate the total rate. Then repeat with budget 6 and describe what changes."}</Prose>
+<Prose>{"Three independent Gaussian sensor channels have variances 9, 4 and 2. Allocate total squared error 2.4 and calculate the total rate. Then repeat with budget 7.5 and describe what changes."}</Prose>
 
 <Prose>{"Return component errors and component rates separately, and label the total as bits per vector."}</Prose>
 
@@ -800,7 +804,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <summary>Explained solution</summary>
 
-<Prose>{"At total 2.5, θ=1.25 lies below both variances, so the errors are (1.25,1.25). The component rates are ½log₂(9/1.25)≈1.423998 and ½log₂(2/1.25)≈.339036 bits, adding to about 1.763034 bits per vector. At budget 6 a common level of 3 would exceed the second variance, so that component caps at its variance 2 and receives no bits; the first component takes the remaining error 4, at rate ½log₂(9/4)≈.584963 bit per vector. Dividing a total by 2 gives average rate per component, not either component's individual rate."}</Prose>
+<Prose>{"At total 2.4, θ=.8 lies below all three variances, so the errors are (.8,.8,.8). The component rates are ½log₂(9/.8)≈1.745927, ½log₂(4/.8)≈1.160964 and ½log₂(2/.8)≈.660964 bits, adding to about 3.567855 bits per vector. At budget 7.5 a common level of 2.5 would exceed the third variance, so that component caps at its variance 2 and receives no bits. The other two share the remaining error 5.5 as 2.75 each, below both of their variances, at rates ½log₂(9/2.75)≈.855247 and ½log₂(4/2.75)≈.270284; the total is about 1.125531 bits per vector. Dividing a total by 2 gives average rate per component, not either component's individual rate."}</Prose>
 
 <Prose>{"Reuse the complete "}<code>{"allocate"}</code>{" helper supplied above; importing it does not execute a demonstration. Zero variance requires no bits, whereas zero error on a positive-variance Gaussian requires infinite ideal rate."}</Prose>
 
@@ -832,7 +836,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"9. Build and validate a changed byte format"}</H3>
 
-<Prose>{"Adapt the complete serializer to the four-word codebook from task 1, using two index bits per block and the same four-byte source-length header. Encode 001011101111. Define tests for partial blocks and malformed data."}</Prose>
+<Prose>{"Adapt the complete serializer to the four-word even-parity codebook 000, 011, 101, 110, using two index bits per block and the same four-byte source-length header. Encode 001011101111. Define tests for partial blocks and malformed data."}</Prose>
 
 <Prose>{"Implement the whole revised encoder and decoder, including count header, two-bit indices, source padding, payload padding and truncation. Add focused empty, partial and malformed cases before any larger campaign."}</Prose>
 
@@ -884,7 +888,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"11. Distinguish channel mixing from time-sharing"}</H3>
 
-<Prose>{"Mix two fair-binary channels with flip probabilities .05 and .25, choosing either with probability 1/2 independently for each source symbol. Calculate the mixed distortion and MI, and compare with the average of the two original MIs. Explain how a known schedule of finite block codes differs. Finish the converse’s Jensen step and bound exceptional error mass ε for bounded distortion d_max."}</Prose>
+<Prose>{"Mix two fair-binary channels with flip probabilities .05 and .25, choosing either with probability 1/2 independently for each source symbol. Calculate the mixed distortion and MI, and compare with the average of the two original MIs. Explain how a known schedule of finite block codes differs. Finish the converse’s Jensen step and bound exceptional error mass ε for bounded distortion d"}<sub>{"max"}</sub>{"."}</Prose>
 
 <details>
 
@@ -898,7 +902,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <summary>Explained solution</summary>
 
-<Prose>{"The mixed channel has D=.15 and "}{"I="}<wbr/>{"1−H₂(.15)="}<wbr/>{".390159695"}{" bits. The mean of the two channel informations is .451162459 bits, strictly larger. Distortion mixes linearly, while MI is convex in the channel. Time-sharing actual block codes adds their actual transmitted lengths and distortions, giving their weighted rates rather than assigning that rate to the mixed channel’s MI. In the converse, convexity gives (1/n)ΣR(Dᵢ)≥R((1/n)ΣDᵢ); monotonicity then gives R(D̄)≥R(D) if D̄≤D. Exceptional source mass ε contributes at most εd_max. Without bounded cost or suitable tail control, small failure probability alone does not control expected distortion."}</Prose>
+<Prose>{"The mixed channel has D=.15 and "}{"I="}<wbr/>{"1−H₂(.15)="}<wbr/>{".390159695"}{" bits. The mean of the two channel informations is .451162459 bits, strictly larger. Distortion mixes linearly, while MI is convex in the channel. Time-sharing actual block codes adds their actual transmitted lengths and distortions, giving their weighted rates rather than assigning that rate to the mixed channel’s MI. In the converse, convexity gives (1/n)ΣR(Dᵢ)≥R((1/n)ΣDᵢ); monotonicity then gives R(D̄)≥R(D) if D̄≤D. Exceptional source mass ε contributes at most εd"}<sub>{"max"}</sub>{". Without bounded cost or suitable tail control, small failure probability alone does not control expected distortion."}</Prose>
 
 </details></div>
 
@@ -926,13 +930,13 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"13. Rotate, allocate and rotate back"}</H3>
 
-<Prose>{"For a jointly Gaussian source with covariance "}{"[[5,"}<wbr/>{"2],"}<wbr/>{"[2,"}<wbr/>{"2]],"}{" allocate total squared error 3. Implement the "}{"eigendecomposition,"}{" match eigenvalues and error variances, reconstruct the "}{"original-coordinate"}{" error covariance and check its trace. Separately compare a scalar sign quantizer at variance 6 with the one-bit Gaussian limit."}</Prose>
+<Prose>{"For a jointly Gaussian source with covariance "}{"[[5,"}<wbr/>{"2],"}<wbr/>{"[2,"}<wbr/>{"2]],"}{" allocate total squared error 3. Implement the "}{"eigendecomposition,"}{" match eigenvalues and error variances, reconstruct the "}{"original-coordinate"}{" error covariance and check its trace. Separately, a sign quantizer designed for variance 9 keeps its levels ±2.393654 but is deployed on a variance-4 source. Compare its MSE with a retuned sign quantizer and with the one-bit Gaussian limit."}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"The covariance has trace 7 and determinant 6, so its eigenvalues are 1 and 6. A common error level of 1.5 would exceed the smaller eigenvalue. Orthogonal rotation preserves summed squared error; Gaussianity is what turns uncorrelated transformed coordinates into independent ones."}</Prose>
+<Prose>{"The covariance has trace 7 and determinant 6, so its eigenvalues are 1 and 6. A common error level of 1.5 would exceed the smaller eigenvalue. Orthogonal rotation preserves summed squared error; Gaussianity is what turns uncorrelated transformed coordinates into independent ones. For levels ±a, E[(X−a·sign X)²]=v−2aE|X|+a², with E|X|=√(2v/π)."}</Prose>
 
 </details>
 
@@ -940,7 +944,7 @@ export default function RateDistortionReadingLesson(){return <RateDistortionProv
 
 <summary>Explained solution</summary>
 
-<Prose>{"The eigen-coordinate with variance 1 caps at error 1 and receives no bits; the other receives error 2, at rate ½log₂(6/2)≈.792481 bit per vector. Unlike an equal split, the rotated-back error covariance is not a multiple of the identity: it is "}{"[[1.8,"}<wbr/>{".4],"}<wbr/>{"[.4,"}<wbr/>{"1.2]],"}{" and its trace is 3, the budget. The scalar sign quantizer at variance 6 has MSE "}{"6(1−2/π)="}<wbr/>{"2.180281366,"}{" above the one-bit long-block limit 6/4=1.5. The covariance calculation assumes a jointly Gaussian vector and ordinary summed squared error. The finite sign rule is a specified scalar codec, not the asymptotic optimizer. The complete implementation reuses the supplied active-set helper and validates the covariance before eigh."}</Prose>
+<Prose>{"The eigen-coordinate with variance 1 caps at error 1 and receives no bits; the other receives error 2, at rate ½log₂(6/2)≈.792481 bit per vector. Unlike an equal split, the rotated-back error covariance is not a multiple of the identity: it is "}{"[[1.8,"}<wbr/>{".4],"}<wbr/>{"[.4,"}<wbr/>{"1.2]],"}{" and its trace is 3, the budget. On the variance-4 source, E|X|≈1.595769, so the old levels give MSE "}{"4−2(2.393654)(1.595769)+2.393654²≈"}<wbr/>{"2.090141."}{" Retuning the levels to ±1.595769 gives "}{"4(1−2/π)≈"}<wbr/>{"1.453521,"}{" still above the one-bit long-block limit 4/4=1. The covariance calculation assumes a jointly Gaussian vector and ordinary summed squared error. The finite sign rule is a specified scalar codec, not the asymptotic optimizer. The complete implementation reuses the supplied active-set helper and validates the covariance before eigh."}</Prose>
 
 <CodeBlock language={"python"}>{"import math\nimport numpy as np\nfrom rd_scalar_helpers import allocate\n\ndef rotated_error(covariance,budget):\n    covariance=np.asarray(covariance,dtype=np.float64)\n    if covariance.ndim!=2 or covariance.shape[0]!=covariance.shape[1]:\n        raise ValueError('square covariance required')\n    if not np.all(np.isfinite(covariance)) or not np.allclose(covariance,covariance.T,atol=1e-12,rtol=0):\n        raise ValueError('finite symmetric covariance required')\n    values,basis=np.linalg.eigh(covariance)\n    if np.any(values<0):\n        raise ValueError('nonnegative eigenvalues required')\n    errors,rates=allocate(values.tolist(),budget)\n    return values,errors,basis@np.diag(errors)@basis.T,sum(rates)"}</CodeBlock>
 

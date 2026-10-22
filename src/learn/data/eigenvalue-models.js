@@ -98,7 +98,7 @@ export const repeatedMapPresets = {
     title: 'Temporary growth, eventual decay',
     matrix: [[0.6, 2], [0, 0.6]],
     eigenvalues: '0.6, 0.6',
-    conclusion: 'The off-diagonal coupling can amplify the state first. The factor k·0.6^(k−1) eventually decays: long-run stability is not a bound on every intermediate step.'
+    conclusion: 'The off-diagonal coupling can amplify the state first. The factor k·0.6ᵏ⁻¹ eventually decays: long-run stability is not a bound on every intermediate step.'
   }
 };
 export const repeatedMapStarts = {

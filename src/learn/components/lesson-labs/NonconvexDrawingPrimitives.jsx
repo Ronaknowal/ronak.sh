@@ -84,9 +84,13 @@ export function Plot({
       window.removeEventListener('resize', update);
     };
   }, []);
+  const ticks = values => values.map(v => Math.abs(v) >= 1e4 || v !== 0 && Math.abs(v) < .001 ? v.toExponential(2) : String(Number(v.toPrecision(3))).replace('-', '−'));
+  const rangeTicks = ticks(range),
+    domainTicks = ticks(domain);
   const f = size.font,
     w = Math.max(200, size.width),
-    left = 4.3 * f,
+    // The left margin grows with the longest vertical tick so it never leaves the drawing.
+    left = Math.max(4.3, .62 * Math.max(...rangeTicks.map(t => t.length)) + .9) * f,
     right = 1.7 * f,
     top = 1 * f,
     bottom = 2 * f;
@@ -115,16 +119,11 @@ export function Plot({
       yy = y(point[1]),
       r = .25 * f,
       color = C[role] || role;
-    return <g>{role === 'b' || role === 'x' ? <rect x={xx - r} y={yy - r} width={2 * r} height={2 * r} fill={color} /> : role === 'c' || role === 'z' ? <path d={`M${xx} ${yy - r * 1.4}l${r * 1.4} ${r * 1.4}l${-r * 1.4} ${r * 1.4}l${-r * 1.4} ${-r * 1.4}Z`} fill={color} /> : role === 'y' ? <path d={`M${xx} ${yy - r * 1.4}L${xx + r * 1.3} ${yy + r}L${xx - r * 1.3} ${yy + r}Z`} fill={color} /> : role === 'invalid' ? <path d={`M${xx - r} ${yy - r}l${2 * r} ${2 * r}m0 ${-2 * r}l${-2 * r} ${2 * r}`} fill="none" stroke={color} strokeWidth="2.5" /> : <circle cx={xx} cy={yy} r={r} fill={role === 'reference' ? '#0d0d0d' : color} stroke={color} strokeWidth="2" />}{selected && <circle cx={xx} cy={yy} r={r * 2} fill="none" stroke={C.selection} strokeWidth="2" />}{label && <text x={xx} y={labelOffset !== null ? yy + labelOffset * f : yy < top + 1.5 * f ? yy + 1.5 * f : yy - .7 * f} textAnchor={xx < left + 2 * f ? "start" : xx > left + plotWidth - 2 * f ? "end" : "middle"} fill={color}>{label}</text>}</g>;
+    return <g>{role === 'b' || role === 'x' ? <rect x={xx - r} y={yy - r} width={2 * r} height={2 * r} fill={color} /> : role === 'c' || role === 'z' ? <path d={`M${xx} ${yy - r * 1.4}l${r * 1.4} ${r * 1.4}l${-r * 1.4} ${r * 1.4}l${-r * 1.4} ${-r * 1.4}Z`} fill={color} /> : role === 'y' ? <path d={`M${xx} ${yy - r * 1.4}L${xx + r * 1.3} ${yy + r}L${xx - r * 1.3} ${yy + r}Z`} fill={color} /> : role === 'invalid' ? <path d={`M${xx - r} ${yy - r}l${2 * r} ${2 * r}m0 ${-2 * r}l${-2 * r} ${2 * r}`} fill="none" stroke={color} strokeWidth="2.5" /> : <circle cx={xx} cy={yy} r={r} fill={role === 'reference' ? '#0d0d0d' : color} stroke={color} strokeWidth="2" />}{selected && <circle cx={xx} cy={yy} r={r * 2} fill="none" stroke={C.selection} strokeWidth="2" />}{label && (labelOffset !== null && typeof labelOffset === 'object' ? <text x={xx + labelOffset.dx * f} y={yy + labelOffset.dy * f} textAnchor={labelOffset.dx > 0 ? "start" : labelOffset.dx < 0 ? "end" : "middle"} fill={color}>{label}</text> : <text x={xx} y={labelOffset !== null ? yy + labelOffset * f : yy < top + 1.5 * f ? yy + 1.5 * f : yy - .7 * f} textAnchor={xx < left + 2 * f ? "start" : xx > left + plotWidth - 2 * f ? "end" : "middle"} fill={color}>{label}</text>)}</g>;
   };
   const arrow = (a, b, color = C.neutral) => line(a, b, color, {
     markerEnd: `url(#nc-arrow-${uid})`
   });
-  const ticks = values => {
-    const span = Math.abs(values[1] - values[0]);
-    const digits = 3;
-    return values.map(v => Math.abs(v) >= 1e4 || v !== 0 && Math.abs(v) < .001 ? v.toExponential(2) : String(Number(v.toPrecision(digits))));
-  };
   return <div ref={ref} className="nc-plot"><span ref={fontRef} aria-hidden="true" style={{
       position: 'absolute',
       width: '1rem',
@@ -132,7 +131,7 @@ export function Plot({
       visibility: 'hidden'
     }} /><p className="nc-axis-label">Vertical: {yLabel}</p><svg width="100%" height={height} viewBox={`0 0 ${w} ${height}`} role="img" aria-label={description || `${yLabel} against ${xLabel}`} style={{
       fontSize: f
-    }}><defs><clipPath id={'nc-clip-' + uid}><rect x={left - .5 * f} y={top - .5 * f} width={plotWidth + f} height={plotHeight + f} /></clipPath><marker id={'nc-arrow-' + uid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="context-stroke" /></marker><pattern id={'nc-hatch-' + uid} width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke={C.invalid} strokeWidth="1" /></pattern></defs><path d={`M${left} ${top}V${top + plotHeight}H${left + plotWidth}`} stroke="#666" fill="none" />{range[0] < 0 && range[1] > 0 && line([domain[0], 0], [domain[1], 0], '#555')}{domain.map((v, i) => <text key={i} x={x(v)} y={top + plotHeight + 1.25 * f} textAnchor={i === 0 ? "start" : "end"}>{ticks(domain)[i]}</text>)}{range.map((v, i) => <text key={i} x={left - .4 * f} y={y(v) + .3 * f} textAnchor="end">{ticks(range)[i]}</text>)}<g clipPath={`url(#nc-clip-${uid})`}>{children({
+    }}><defs><clipPath id={'nc-clip-' + uid}><rect x={left - .5 * f} y={top - .5 * f} width={plotWidth + f} height={plotHeight + f} /></clipPath><marker id={'nc-arrow-' + uid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="context-stroke" /></marker><pattern id={'nc-hatch-' + uid} width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke={C.invalid} strokeWidth="1" /></pattern></defs><path d={`M${left} ${top}V${top + plotHeight}H${left + plotWidth}`} stroke="#666" fill="none" />{range[0] < 0 && range[1] > 0 && line([domain[0], 0], [domain[1], 0], '#555')}{domain.map((v, i) => <text key={i} x={x(v)} y={top + plotHeight + 1.25 * f} textAnchor={i === 0 ? "start" : "end"}>{domainTicks[i]}</text>)}{range.map((v, i) => <text key={i} x={left - .4 * f} y={y(v) + .3 * f} textAnchor="end">{rangeTicks[i]}</text>)}<g clipPath={`url(#nc-clip-${uid})`}>{children({
           x,
           y,
           f,

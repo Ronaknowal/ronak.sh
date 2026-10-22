@@ -10,7 +10,6 @@ import {
   Plot,
   Range,
   Table,
-  Worker,
   format,
   ink,
 } from './QueueingReadingPrimitives.jsx';
@@ -68,25 +67,242 @@ export function ProbabilityBars({
   );
 }
 
-export function StateEdges({ states = 4, servers = 1, arrival = 'λ', service = 'μ' }) {
+/*
+ * Birth–death chain drawn as state circles joined by curved rate arrows:
+ * upper solid arrows carry arrivals to the right, lower dashed cyan arrows
+ * carry completions to the left. Optional parts: busy-worker squares under
+ * each state, a dashed balance cut, a rejected-arrival loop at a full state
+ * and ellipses for unbounded continuation.
+ */
+export function BirthDeathChain({
+  labels,
+  servers = 1,
+  busy,
+  arrival = () => 'λ',
+  service,
+  cut,
+  cutLabels,
+  leading = false,
+  trailing = true,
+  rejectAt,
+  rejectLabel,
+  minimum = 3,
+  description,
+}) {
+  const showWorkers = Array.isArray(busy);
+  const rejecting = rejectAt !== undefined;
   return (
-    <div className="queue-state-edges">
-      {Array.from({ length: states - 1 }, (_, n) => (
-        <div key={n} className="queue-state-row">
-          <span className="queue-token">{n}</span>
-          <div>
-            <div>{arrival} →</div>
-            <div>
-              ← {Math.min(n + 1, servers) === 1 ? service : `${Math.min(n + 1, servers)}${service}`}
-            </div>
-          </div>
-          <span className="queue-token">{n + 1}</span>
-          <span>
-            {Math.min(n + 1, servers)} active worker{Math.min(n + 1, servers) > 1 ? 's' : ''}
-          </span>
-        </div>
-      ))}
-    </div>
+    <Drawing
+      description={description}
+      height={(showWorkers ? 150 : 132) + (rejecting ? 14 : 0)}
+      className="queue-chain"
+    >
+      {({ width, scale, id }) => {
+        // Keep every state circle full size; drop outer states (never the cut
+        // pair or a finite chain's states) when the width cannot hold them.
+        const margin = 22 * scale;
+        const rightMargin = rejecting ? 34 * scale : margin;
+        const minimumGap = 64 * scale;
+        let first = 0;
+        let last = labels.length - 1;
+        const slotCount = () => last - first + 1 + (leading ? 1 : 0) + (trailing ? 1 : 0);
+        const fits = () => (slotCount() - 1) * minimumGap <= width - margin - rightMargin;
+        let trimEnd = true;
+        while (!fits() && trailing && last - first + 1 > minimum) {
+          const canTrimStart = leading && (cut === undefined || first < cut);
+          const canTrimEnd = cut === undefined || last > cut + 1;
+          if (trimEnd && canTrimEnd) last -= 1;
+          else if (canTrimStart) first += 1;
+          else if (canTrimEnd) last -= 1;
+          else break;
+          trimEnd = !trimEnd;
+        }
+        const shown = labels.slice(first, last + 1);
+        const local = (n) => n - first;
+        const count = shown.length;
+        const slots = slotCount();
+        const usable = Math.max(width - margin - rightMargin, 1);
+        const dx = Math.min(usable / Math.max(slots - 1, 1), 118 * scale);
+        const start = margin + (usable - dx * (slots - 1)) / 2;
+        const r = 16 * scale;
+        const cy = (rejecting ? 84 : 70) * scale;
+        const lift = Math.min(dx * 0.3, 24 * scale);
+        const position = (slot) => start + slot * dx;
+        const nodeX = (n) => position(n + (leading ? 1 : 0));
+        const diagonal = r * 0.72;
+        const lowerPeak = cy + (diagonal + r + 2 * lift) / 2;
+        const departure =
+          service ||
+          ((n) => {
+            const active = busy?.[n + 1] ?? Math.min(n + 1, servers);
+            return active === 1 ? 'μ' : `${active}μ`;
+          });
+        const arc = (x1, x2, upper) => {
+          const sign = upper ? -1 : 1;
+          const y0 = cy + sign * diagonal;
+          const control = cy + sign * (r + 2 * lift);
+          const from = upper ? x1 + diagonal : x2 - diagonal;
+          const to = upper ? x2 - diagonal : x1 + diagonal;
+          return {
+            d: `M${from},${y0}Q${(x1 + x2) / 2},${control} ${to},${y0}`,
+            peak: 0.5 * y0 + 0.5 * control,
+          };
+        };
+        const marker = (name) => `url(#${id}-${name})`;
+        const edge = (x1, x2, n, kind) => {
+          const upper = kind === 'up';
+          const shape = arc(x1, x2, upper);
+          const highlighted = cut === n;
+          const color = highlighted ? ink.amber : upper ? ink.pale : ink.cyan;
+          const text = highlighted && cutLabels
+            ? cutLabels[upper ? 0 : 1]
+            : upper
+              ? arrival(n)
+              : departure(n);
+          return (
+            <g key={`${kind}-${n}`}>
+              <path
+                d={shape.d}
+                fill="none"
+                stroke={color}
+                strokeWidth={(highlighted ? 2.4 : 1.7) * scale}
+                strokeDasharray={upper ? undefined : `${5 * scale} ${3.5 * scale}`}
+                markerEnd={marker(highlighted ? 'amber' : upper ? 'pale' : 'cyan')}
+              />
+              <text
+                x={(x1 + x2) / 2}
+                y={upper ? shape.peak - 6 * scale : shape.peak + 15 * scale}
+                textAnchor="middle"
+                style={{ fill: color }}
+                stroke="#111"
+                strokeWidth={4 * scale}
+                paintOrder="stroke"
+              >
+                {text}
+              </text>
+            </g>
+          );
+        };
+        const edges = [];
+        const stub = 10 * scale;
+        if (leading) {
+          edges.push(edge(position(0) + stub, nodeX(0), first === 0 ? 'lead' : first - 1, 'up'));
+          edges.push(edge(position(0) + stub, nodeX(0), first === 0 ? 'lead' : first - 1, 'down'));
+        }
+        for (let n = 0; n < count - 1; n += 1) {
+          edges.push(edge(nodeX(n), nodeX(n + 1), n + first, 'up'));
+          edges.push(edge(nodeX(n), nodeX(n + 1), n + first, 'down'));
+        }
+        if (trailing) {
+          edges.push(edge(nodeX(count - 1), position(slots - 1) - stub, last, 'up'));
+          edges.push(edge(nodeX(count - 1), position(slots - 1) - stub, last, 'down'));
+        }
+        const markerDef = (name, color) => (
+          <marker
+            key={name}
+            id={`${id}-${name}`}
+            viewBox="0 0 10 10"
+            refX="8.5"
+            refY="5"
+            markerWidth={7 * scale}
+            markerHeight={7 * scale}
+            markerUnits="userSpaceOnUse"
+            orient="auto-start-reverse"
+          >
+            <path d="M0,0L10,5L0,10Z" fill={color} />
+          </marker>
+        );
+        const cutX =
+          cut !== undefined ? (nodeX(local(cut)) + nodeX(local(cut + 1))) / 2 : null;
+        const rejectX = rejecting ? nodeX(local(rejectAt)) : null;
+        return (
+          <>
+            <defs>
+              {markerDef('pale', ink.pale)}
+              {markerDef('cyan', ink.cyan)}
+              {markerDef('amber', ink.amber)}
+              {markerDef('rose', ink.rose)}
+            </defs>
+            {cutX !== null && (
+              <line
+                x1={cutX}
+                x2={cutX}
+                y1={8 * scale}
+                y2={lowerPeak + 4 * scale}
+                stroke={ink.amber}
+                strokeDasharray={`${3 * scale} ${3 * scale}`}
+                opacity=".85"
+              />
+            )}
+            {edges}
+            {leading && (
+              <text x={position(0)} y={cy + 5 * scale} textAnchor="middle">
+                …
+              </text>
+            )}
+            {trailing && (
+              <text x={position(slots - 1)} y={cy + 5 * scale} textAnchor="middle">
+                …
+              </text>
+            )}
+            {shown.map((label, i) => {
+              const n = i + first;
+              const side = Math.min(9 * scale, (dx * 0.6) / servers);
+              const gap = 3 * scale;
+              const total = servers * side + (servers - 1) * gap;
+              return (
+                <g key={label}>
+                  <circle
+                    cx={nodeX(i)}
+                    cy={cy}
+                    r={r}
+                    fill="#1d1d1b"
+                    stroke={cut !== undefined && (n === cut || n === cut + 1) ? ink.amber : ink.pale}
+                    strokeWidth={1.8 * scale}
+                  />
+                  <text x={nodeX(i)} y={cy + 4.2 * scale} textAnchor="middle">
+                    {label}
+                  </text>
+                  {showWorkers &&
+                    Array.from({ length: servers }, (_, worker) => (
+                      <rect
+                        key={worker}
+                        x={nodeX(i) - total / 2 + worker * (side + gap)}
+                        y={lowerPeak + 26 * scale}
+                        width={side}
+                        height={side}
+                        fill={worker < busy[n] ? ink.pale : 'none'}
+                        stroke={ink.pale}
+                        strokeWidth={1.2 * scale}
+                      />
+                    ))}
+                </g>
+              );
+            })}
+            {rejectX !== null && (
+              <g>
+                <path
+                  d={`M${rejectX - diagonal},${cy - diagonal}C${rejectX - r * 1.9},${cy - r * 3.3} ${rejectX + r * 1.9},${cy - r * 3.3} ${rejectX + diagonal},${cy - diagonal}`}
+                  fill="none"
+                  stroke={ink.rose}
+                  strokeWidth={1.7 * scale}
+                  strokeDasharray={`${1.5 * scale} ${3 * scale}`}
+                  markerEnd={marker('rose')}
+                />
+                <text
+                  x={Math.min(rejectX, width - 4 * scale - 3.4 * scale * (rejectLabel || 'λ rejected').length)}
+                  y={cy - r * 3.3 - 4 * scale}
+                  textAnchor="middle"
+                  style={{ fill: ink.rose }}
+                >
+                  {rejectLabel || `${arrival(rejectAt)} rejected`}
+                </text>
+              </g>
+            )}
+          </>
+        );
+      }}
+    </Drawing>
   );
 }
 
@@ -186,7 +402,7 @@ function TailLab() {
         <div key={max}>
           <p>{max === 100 ? 'Full overview: 0–100 s' : 'Magnified detail: 0–10 s'}</p>
           <Plot
-            description={`Survival curves through ${max} seconds; total quantile${state.totalQuantile}, queue quantile${state.waitQuantile}.`}
+            description={`Survival curves through ${max} seconds; total quantile ${state.totalQuantile} s, queue quantile ${state.waitQuantile} s.`}
             xDomain={[0, max]}
             yDomain={[0, 1]}
             xLabel="duration (s)"
@@ -298,7 +514,7 @@ function TailSum() {
       caption="Each number and colour identifies the same n-column pieces before and after rearrangement. Row k contains one piece from every displayed n≥k column; its neutral hatch continues through all n≥5."
     >
       <Plot
-        description="Columns n1 through4 have widths πn and heights n. Undisplayed columns contribute2.94912 jobs to the expectation."
+        description="Columns n=1 through 4 have widths πₙ and heights n. Undisplayed columns contribute 2.94912 jobs to the expectation."
         xDomain={[0, 1]}
         yDomain={[0, 4]}
         xLabel="cumulative probability width"
@@ -480,12 +696,17 @@ export function QueueingProbabilityFigure({ id }) {
         id={id}
         caption="State n counts jobs. Every nonempty state has one busy worker and departure rate μ, even when jobs are waiting."
       >
-        <StateEdges />
+        <BirthDeathChain
+          labels={['0', '1', '2', '3']}
+          busy={[0, 1, 1, 1]}
+          description="M/M/1 birth–death chain. States 0, 1, 2, 3 and onward are circles. Upper arrows to the right carry arrival rate λ; lower dashed arrows to the left carry service rate μ. The square under each state is filled when the one worker is busy: empty at 0, filled from 1 onward."
+        />
         <p>
-          … larger populations continue with the same λ up and μ down. State 0 has no service
-          departure.
+          Upper arrows: an arrival moves n to n+1 at rate λ. Lower dashed arrows: the one busy
+          worker moves n to n−1 at rate μ. The square under each state is the worker, filled when
+          busy. State 0 has no lower arrow out of it, and larger populations continue with the same
+          λ and μ.
         </p>
-        <Worker label="one service clock" job="S" rate="μ jobs/s" />
       </Figure>
     );
   if (id === 'Q13') {
@@ -495,15 +716,15 @@ export function QueueingProbabilityFigure({ id }) {
         id={id}
         caption="The last bucket aggregates all n≥12; it is not the probability of state 12 alone."
       >
-        <div className="queue-state-row">
-          <span className="queue-token">n</span>
-          <div>
-            <div>πₙ λ →</div>
-            <div>← πₙ₊₁ μ</div>
-          </div>
-          <span className="queue-token">n+1</span>
-        </div>
-        <p>Equal flow at the cut: πₙ₊₁=.8πₙ. Normalization gives π₀=.2.</p>
+        <BirthDeathChain
+          labels={['n−1', 'n', 'n+1', 'n+2']}
+          leading
+          service={() => 'μ'}
+          cut={1}
+          cutLabels={['λπₙ', 'μπₙ₊₁']}
+          description="Part of the M/M/1 chain around states n and n+1. A dashed amber vertical cut separates n from n+1. The only arrow crossing it to the right carries probability flow λπₙ; the only arrow crossing it to the left carries μπₙ₊₁."
+        />
+        <p>Exactly one arrow crosses the dashed cut in each direction, so stationary balance is λπₙ=μπₙ₊₁. At λ=8, μ=10 this gives πₙ₊₁=.8πₙ. Normalization gives π₀=.2.</p>
         <ProbabilityBars probabilities={s.probabilities} tail={s.tail} />
         <p>
           π₀=.2, π₁=.16, π₂=.128; tail mass .8¹²={format(s.tail, 6)}. Displayed masses and tail sum
@@ -585,7 +806,7 @@ export function QueueingProbabilityFigure({ id }) {
             [0, 0.1, 1],
             [1, 0.09, 2],
             [2, 0.081, 3],
-            ['3…80', 'retained remaining weights', 'n+1'],
+            ['3…80', '(1−ρ)ρⁿ=.1×.9ⁿ', 'n+1'],
             ['≥81', '.9⁸¹ omitted', 'unbounded'],
           ]}
         />
@@ -595,7 +816,7 @@ export function QueueingProbabilityFigure({ id }) {
           <span>e⁻ˣ(1 + x + x²/2)</span>
         </div>
         <Table
-          caption="Recorded retained mixture, strict survival"
+          caption="Mixture truncated after n=80: strict survival P(·>t)"
           headers={['t (s)', 'queue', 'total']}
           rows={[
             [0, '.899803373', '.999803373'],

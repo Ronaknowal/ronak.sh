@@ -1,0 +1,8568 @@
+{
+ "recordedOn": "2026-10-22",
+ "environment": {
+  "browser": "Microsoft Edge via Playwright persistent context (channel msedge)",
+  "before": "dist-shared-presentation-before (built from the working tree before any edit)",
+  "after": "dist-shared-presentation (final source), both served by vite preview on 127.0.0.1:5930",
+  "realLargeText": "Profile Default/Preferences webkit.webprefs.default_font_size = 32 (default_fixed_font_size 26); confirmed by computed html font-size 32px on every measured page",
+  "injectedLargeText": "default 16px profile plus html{font-size:200%} injected after load",
+  "reducedMotion": "reduce"
+ },
+ "defaultSize": {
+  "widths": [
+   1280,
+   1024,
+   768,
+   721,
+   720,
+   390
+  ],
+  "method": "Each page walked to mount lazy content, then every element box in .reader-layout recorded; viewport screenshots at the top and at the first slider, code block, lesson table and inline formula.",
+  "summary": {
+   "pages": 84,
+   "screenshots": 468,
+   "screenshotsWithAnyPixelDifference": 3,
+   "pagesWithBoxChanges": [
+    "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@1024",
+    "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@1280",
+    "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@390",
+    "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@720",
+    "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@721",
+    "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@768"
+   ]
+  },
+  "pages": {
+   "algebra-functions-exponentials-logarithms@1024": {
+    "elements": [
+     4259,
+     4259
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 4
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "algebra-functions-exponentials-logarithms@1280": {
+    "elements": [
+     4259,
+     4259
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 4
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "algebra-functions-exponentials-logarithms@390": {
+    "elements": [
+     4259,
+     4259
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 4
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "algebra-functions-exponentials-logarithms@720": {
+    "elements": [
+     4259,
+     4259
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 4
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "algebra-functions-exponentials-logarithms@721": {
+    "elements": [
+     4259,
+     4259
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 4
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "algebra-functions-exponentials-logarithms@768": {
+    "elements": [
+     4259,
+     4259
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 4
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "anomaly-outlier-detection-isolation-forest-one-class-svm-lof@1024": {
+    "elements": [
+     16219,
+     16219
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "anomaly-outlier-detection-isolation-forest-one-class-svm-lof@1280": {
+    "elements": [
+     16219,
+     16219
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "anomaly-outlier-detection-isolation-forest-one-class-svm-lof@390": {
+    "elements": [
+     16219,
+     16219
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "anomaly-outlier-detection-isolation-forest-one-class-svm-lof@720": {
+    "elements": [
+     16219,
+     16219
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "anomaly-outlier-detection-isolation-forest-one-class-svm-lof@721": {
+    "elements": [
+     16219,
+     16219
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "anomaly-outlier-detection-isolation-forest-one-class-svm-lof@768": {
+    "elements": [
+     16219,
+     16219
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "attention-mechanism-bahdanau-luong@1024": {
+    "elements": [
+     12032,
+     12032
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 132
+    },
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "attention-mechanism-bahdanau-luong@1280": {
+    "elements": [
+     12032,
+     12032
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 132
+    },
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "attention-mechanism-bahdanau-luong@390": {
+    "elements": [
+     12032,
+     12032
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 132
+    },
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "attention-mechanism-bahdanau-luong@720": {
+    "elements": [
+     12032,
+     12032
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 132
+    },
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "attention-mechanism-bahdanau-luong@721": {
+    "elements": [
+     12032,
+     12032
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 132
+    },
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 30,
+     "heading": 40
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "attention-mechanism-bahdanau-luong@768": {
+    "elements": [
+     12032,
+     12032
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 132
+    },
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "backpropagation-automatic-differentiation@1024": {
+    "elements": [
+     12182,
+     12182
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 305
+    },
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "backpropagation-automatic-differentiation@1280": {
+    "elements": [
+     12182,
+     12182
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 305
+    },
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "backpropagation-automatic-differentiation@390": {
+    "elements": [
+     12194,
+     12194
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 305
+    },
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "backpropagation-automatic-differentiation@720": {
+    "elements": [
+     12182,
+     12182
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 305
+    },
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "backpropagation-automatic-differentiation@721": {
+    "elements": [
+     12182,
+     12182
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 305
+    },
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "backpropagation-automatic-differentiation@768": {
+    "elements": [
+     12182,
+     12182
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 305
+    },
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "counting-combinatorics-mathematical-induction@1024": {
+    "elements": [
+     8417,
+     8417
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "counting-combinatorics-mathematical-induction@1280": {
+    "elements": [
+     8417,
+     8417
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "counting-combinatorics-mathematical-induction@390": {
+    "elements": [
+     8417,
+     8417
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "counting-combinatorics-mathematical-induction@720": {
+    "elements": [
+     8417,
+     8417
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "counting-combinatorics-mathematical-induction@721": {
+    "elements": [
+     8417,
+     8417
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "slider": 4,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "counting-combinatorics-mathematical-induction@768": {
+    "elements": [
+     8417,
+     8417
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "differential-geometry-riemannian-manifolds@1024": {
+    "elements": [
+     13512,
+     13512
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "differential-geometry-riemannian-manifolds@1280": {
+    "elements": [
+     13512,
+     13512
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "differential-geometry-riemannian-manifolds@390": {
+    "elements": [
+     13726,
+     13726
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "differential-geometry-riemannian-manifolds@720": {
+    "elements": [
+     13512,
+     13512
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "differential-geometry-riemannian-manifolds@721": {
+    "elements": [
+     13676,
+     13676
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "differential-geometry-riemannian-manifolds@768": {
+    "elements": [
+     13644,
+     13644
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "end-to-end-supervised-learning-error-analysis@1024": {
+    "elements": [
+     3112,
+     3112
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 14
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "end-to-end-supervised-learning-error-analysis@1280": {
+    "elements": [
+     3112,
+     3112
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 14
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "end-to-end-supervised-learning-error-analysis@390": {
+    "elements": [
+     3012,
+     3012
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 14
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "end-to-end-supervised-learning-error-analysis@720": {
+    "elements": [
+     3112,
+     3112
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 14
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "end-to-end-supervised-learning-error-analysis@721": {
+    "elements": [
+     3112,
+     3112
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 14
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "end-to-end-supervised-learning-error-analysis@768": {
+    "elements": [
+     3112,
+     3112
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 14
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@1024": {
+    "elements": [
+     12209,
+     12239
+    ],
+    "note": "intended: inline code elements added to the optimizer contract table and the following sentence",
+    "changedRegionY": [
+     83905.5,
+     84451.5
+    ],
+    "addedCodeElements": 30,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@1280": {
+    "elements": [
+     12301,
+     12331
+    ],
+    "note": "intended: inline code elements added to the optimizer contract table and the following sentence",
+    "changedRegionY": [
+     79645,
+     80167.5
+    ],
+    "addedCodeElements": 30,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@390": {
+    "elements": [
+     12123,
+     12153
+    ],
+    "note": "intended: inline code elements added to the optimizer contract table and the following sentence",
+    "changedRegionY": [
+     435,
+     123530.5
+    ],
+    "addedCodeElements": 30,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@720": {
+    "elements": [
+     12211,
+     12241
+    ],
+    "note": "intended: inline code elements added to the optimizer contract table and the following sentence",
+    "changedRegionY": [
+     88063,
+     88608.5
+    ],
+    "addedCodeElements": 30,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@721": {
+    "elements": [
+     12132,
+     12162
+    ],
+    "note": "intended: inline code elements added to the optimizer contract table and the following sentence",
+    "changedRegionY": [
+     57,
+     120557.5
+    ],
+    "addedCodeElements": 30,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@768": {
+    "elements": [
+     12147,
+     12177
+    ],
+    "note": "intended: inline code elements added to the optimizer contract table and the following sentence",
+    "changedRegionY": [
+     57,
+     107192
+    ],
+    "addedCodeElements": 30,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "neural-training-diagnostics-reproducible-experiments@1024": {
+    "elements": [
+     9049,
+     9049
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 48
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "neural-training-diagnostics-reproducible-experiments@1280": {
+    "elements": [
+     9049,
+     9049
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 48
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "neural-training-diagnostics-reproducible-experiments@390": {
+    "elements": [
+     9061,
+     9061
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 48
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "neural-training-diagnostics-reproducible-experiments@720": {
+    "elements": [
+     9049,
+     9049
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 48
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "neural-training-diagnostics-reproducible-experiments@721": {
+    "elements": [
+     9061,
+     9061
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 48
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "neural-training-diagnostics-reproducible-experiments@768": {
+    "elements": [
+     9061,
+     9061
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 48
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "pytorch@1024": {
+    "elements": [
+     1583,
+     1583
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "pytorch@1280": {
+    "elements": [
+     1583,
+     1583
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "pytorch@390": {
+    "elements": [
+     1583,
+     1583
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "pytorch@720": {
+    "elements": [
+     1583,
+     1583
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "pytorch@721": {
+    "elements": [
+     1583,
+     1583
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "pytorch@768": {
+    "elements": [
+     1583,
+     1583
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "rademacher-complexity-generalization-bounds@1024": {
+    "elements": [
+     13282,
+     13282
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 250
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "rademacher-complexity-generalization-bounds@1280": {
+    "elements": [
+     13282,
+     13282
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 250
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "rademacher-complexity-generalization-bounds@390": {
+    "elements": [
+     13282,
+     13282
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 250
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "rademacher-complexity-generalization-bounds@720": {
+    "elements": [
+     13282,
+     13282
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 250
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "rademacher-complexity-generalization-bounds@721": {
+    "elements": [
+     13282,
+     13282
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 250
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "rademacher-complexity-generalization-bounds@768": {
+    "elements": [
+     13282,
+     13282
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {
+     "span -> span.lesson-inline-math": 250
+    },
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient@1024": {
+    "elements": [
+     14922,
+     14922
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient@1280": {
+    "elements": [
+     14922,
+     14922
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient@390": {
+    "elements": [
+     14922,
+     14922
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient@720": {
+    "elements": [
+     14922,
+     14922
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient@721": {
+    "elements": [
+     14922,
+     14922
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient@768": {
+    "elements": [
+     14922,
+     14922
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "sets-logic-relations-proof-techniques@1024": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "sets-logic-relations-proof-techniques@1280": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "sets-logic-relations-proof-techniques@390": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "sets-logic-relations-proof-techniques@720": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "sets-logic-relations-proof-techniques@721": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "sets-logic-relations-proof-techniques@768": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "single-variable-calculus-limits-derivatives-integrals@1024": {
+    "elements": [
+     8810,
+     8810
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "single-variable-calculus-limits-derivatives-integrals@1280": {
+    "elements": [
+     8810,
+     8810
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "single-variable-calculus-limits-derivatives-integrals@390": {
+    "elements": [
+     8810,
+     8810
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "single-variable-calculus-limits-derivatives-integrals@720": {
+    "elements": [
+     8810,
+     8810
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     true,
+     true
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "single-variable-calculus-limits-derivatives-integrals@721": {
+    "elements": [
+     8810,
+     8810
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "single-variable-calculus-limits-derivatives-integrals@768": {
+    "elements": [
+     8810,
+     8810
+    ],
+    "rectChanges": 0,
+    "classOnlyChanges": {},
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    },
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "consoleErrors": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "pixelNote": "Three of 468 screenshots differ by 4, 30 and 40 pixels in 1-2 px wide strips inside SVG drawings (counting at 721 px, attention at 721 px); every element box on those pages is identical and enlarged crops are indistinguishable, so this is rasterization noise rather than layout. The optimizer table is the one intended visual change at default size: it gains 30 inline code elements (27 in the table, 3 in the next sentence) and the lesson height changes by 0, +69 and -23 px at 1280, 768 and 390 px, shifting later boxes (see images/after-optimizer-table-default-1280.png).",
+ "realDefaultFont32At768": {
+  "rootFontSize": [
+   "32px"
+  ],
+  "lessons": 57,
+  "totals": {
+   "displayEquations": 850,
+   "scrollingEquations": [
+    586,
+    171
+   ],
+   "scrollingEquationsOwnBox": [
+    507,
+    141
+   ],
+   "sidebarCollapsed": [
+    0,
+    57
+   ],
+   "pageOverflowLessons": [
+    0,
+    0
+   ],
+   "minSvgLabelToProse": {
+    "minimum": [
+     0.208,
+     0.349
+    ],
+    "median": [
+     0.546,
+     0.75
+    ]
+   },
+   "consoleErrors": [
+    0,
+    0
+   ]
+  },
+  "byLesson": {
+   "vectors-matrices-tensor-operations": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     12,
+     12
+    ],
+    "scrollingEquations": [
+     6,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     6,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.371,
+      "px": 11.9,
+      "text": "4"
+     },
+     {
+      "ratio": 0.375,
+      "px": 12,
+      "text": "−2"
+     }
+    ]
+   },
+   "matrix-decompositions-svd-qr-cholesky-lu": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     6,
+     6
+    ],
+    "scrollingEquations": [
+     5,
+     2
+    ],
+    "scrollingEquationsOwnBox": [
+     5,
+     2
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.45,
+      "px": 14.4,
+      "text": "×1"
+     },
+     {
+      "ratio": 0.756,
+      "px": 24.2,
+      "text": "z₁"
+     }
+    ]
+   },
+   "eigenvalues-eigenvectors": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     6,
+     6
+    ],
+    "scrollingEquations": [
+     4,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     4,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.5,
+      "px": 16,
+      "text": "λ−1 · enlarged root coordinate"
+     },
+     {
+      "ratio": 0.84,
+      "px": 26.9,
+      "text": "x"
+     }
+    ]
+   },
+   "matrix-calculus-jacobians": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     11,
+     11
+    ],
+    "scrollingEquations": [
+     7,
+     1
+    ],
+    "scrollingEquationsOwnBox": [
+     1,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.386,
+      "px": 12.3,
+      "text": "2.6"
+     },
+     {
+      "ratio": 0.648,
+      "px": 20.7,
+      "text": "0"
+     }
+    ]
+   },
+   "tensor-algebra-einsum-notation": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     8,
+     8
+    ],
+    "scrollingEquations": [
+     7,
+     5
+    ],
+    "scrollingEquationsOwnBox": [
+     0,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.367,
+      "px": 11.7,
+      "text": "Front face: slice b = 0 (value"
+     },
+     {
+      "ratio": 0.617,
+      "px": 19.7,
+      "text": "Front face: slice b = 0 (value"
+     }
+    ]
+   },
+   "randomized-linear-algebra": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     9,
+     9
+    ],
+    "scrollingEquations": [
+     6,
+     1
+    ],
+    "scrollingEquationsOwnBox": [
+     4,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.208,
+      "px": 6.6,
+      "text": "σ₆²: 4.0×10⁻⁴"
+     },
+     {
+      "ratio": 0.349,
+      "px": 11.2,
+      "text": "σ₆²: 4.0×10⁻⁴"
+     }
+    ]
+   },
+   "multivariate-calculus-gradients": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     10,
+     10
+    ],
+    "scrollingEquations": [
+     0,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     0,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.45,
+      "px": 14.4,
+      "text": "Input plane z = 0"
+     },
+     {
+      "ratio": 0.45,
+      "px": 14.4,
+      "text": "x"
+     }
+    ]
+   },
+   "convex-optimization": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     13,
+     13
+    ],
+    "scrollingEquations": [
+     9,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     9,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.254,
+      "px": 8.1,
+      "text": "norm: CONVEX; is_dcp True"
+     },
+     {
+      "ratio": 0.426,
+      "px": 13.6,
+      "text": "x−1"
+     }
+    ]
+   },
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     11,
+     11
+    ],
+    "scrollingEquations": [
+     6,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     6,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.597,
+      "px": 19.1,
+      "text": "1"
+     },
+     {
+      "ratio": 0.813,
+      "px": 26,
+      "text": "24"
+     }
+    ]
+   },
+   "learning-rate-schedules-cosine-warmup-onecyclelr": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     7,
+     7
+    ],
+    "scrollingEquations": [
+     6,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     6,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.36,
+      "px": 11.5,
+      "text": "u=2"
+     },
+     {
+      "ratio": 0.606,
+      "px": 19.4,
+      "text": "if that update runs; initial/m"
+     }
+    ]
+   },
+   "convex-duality-lagrangian-methods-kkt-conditions": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     24,
+     24
+    ],
+    "scrollingEquations": [
+     22,
+     5
+    ],
+    "scrollingEquationsOwnBox": [
+     14,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.535,
+      "px": 17.1,
+      "text": "coordinator"
+     },
+     {
+      "ratio": 0.875,
+      "px": 28,
+      "text": "-1"
+     }
+    ]
+   },
+   "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     16,
+     16
+    ],
+    "scrollingEquations": [
+     14,
+     9
+    ],
+    "scrollingEquationsOwnBox": [
+     14,
+     9
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.59,
+      "px": 18.9,
+      "text": "a₂"
+     },
+     {
+      "ratio": 0.9,
+      "px": 28.8,
+      "text": "a₂"
+     }
+    ]
+   },
+   "non-convex-optimization-landscape": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     14,
+     14
+    ],
+    "scrollingEquations": [
+     3,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     2,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 1,
+      "px": 32,
+      "text": "−1.5"
+     },
+     {
+      "ratio": 1,
+      "px": 32,
+      "text": "−1.5"
+     }
+    ]
+   },
+   "constrained-multi-objective-optimization": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     25,
+     25
+    ],
+    "scrollingEquations": [
+     23,
+     9
+    ],
+    "scrollingEquationsOwnBox": [
+     23,
+     9
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.875,
+      "px": 28,
+      "text": "0"
+     },
+     {
+      "ratio": 0.875,
+      "px": 28,
+      "text": "0"
+     }
+    ]
+   },
+   "probability-distributions-bayes-theorem": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     17,
+     17
+    ],
+    "scrollingEquations": [
+     13,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     13,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.75,
+      "px": 24,
+      "text": "1"
+     },
+     {
+      "ratio": 1.26,
+      "px": 40.3,
+      "text": "Ω"
+     }
+    ]
+   },
+   "maximum-likelihood-map-estimation": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     11,
+     11
+    ],
+    "scrollingEquations": [
+     10,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     10,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.5,
+      "px": 16,
+      "text": "sepal length · cm"
+     },
+     {
+      "ratio": 0.84,
+      "px": 26.9,
+      "text": "Candidate p=0.5"
+     }
+    ]
+   },
+   "hypothesis-testing-confidence-intervals": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     19,
+     19
+    ],
+    "scrollingEquations": [
+     18,
+     4
+    ],
+    "scrollingEquationsOwnBox": [
+     18,
+     4
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.526,
+      "px": 16.8,
+      "text": "Mean saving (ms)"
+     },
+     {
+      "ratio": 0.703,
+      "px": 22.5,
+      "text": "old"
+     }
+    ]
+   },
+   "bayesian-inference-conjugate-priors": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     23,
+     23
+    ],
+    "scrollingEquations": [
+     20,
+     3
+    ],
+    "scrollingEquationsOwnBox": [
+     20,
+     3
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.535,
+      "px": 17.1,
+      "text": "S"
+     },
+     {
+      "ratio": 0.9,
+      "px": 28.8,
+      "text": "S"
+     }
+    ]
+   },
+   "concentration-inequalities-hoeffding-bernstein-chernoff": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     20,
+     20
+    ],
+    "scrollingEquations": [
+     16,
+     9
+    ],
+    "scrollingEquationsOwnBox": [
+     16,
+     9
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.526,
+      "px": 16.8,
+      "text": "Success count; amber = event"
+     },
+     {
+      "ratio": 0.884,
+      "px": 28.3,
+      "text": "Success count; amber = event"
+     }
+    ]
+   },
+   "monte-carlo-methods-mcmc-metropolis-hastings-hmc-nuts": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     0,
+     0
+    ],
+    "scrollingEquations": [
+     0,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     0,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.49,
+      "px": 15.7,
+      "text": "w=.25"
+     },
+     {
+      "ratio": 0.823,
+      "px": 26.3,
+      "text": "w=.25"
+     }
+    ]
+   },
+   "variational-inference": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     0,
+     0
+    ],
+    "scrollingEquations": [
+     0,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     0,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.741,
+      "px": 23.7,
+      "text": "−log p(D) = .916"
+     },
+     {
+      "ratio": 0.938,
+      "px": 30,
+      "text": "0.5"
+     }
+    ]
+   },
+   "exponential-families-sufficient-statistics": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     0,
+     0
+    ],
+    "scrollingEquations": [
+     0,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     0,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.938,
+      "px": 30,
+      "text": "1.2"
+     },
+     {
+      "ratio": 0.938,
+      "px": 30,
+      "text": "1.2"
+     }
+    ]
+   },
+   "measure-theory-probability-spaces": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     0,
+     0
+    ],
+    "scrollingEquations": [
+     0,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     0,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.938,
+      "px": 30,
+      "text": "16"
+     },
+     {
+      "ratio": 0.938,
+      "px": 30,
+      "text": "16"
+     }
+    ]
+   },
+   "optimal-transport-wasserstein-distance-sinkhorn": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     21,
+     21
+    ],
+    "scrollingEquations": [
+     19,
+     13
+    ],
+    "scrollingEquationsOwnBox": [
+     0,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.6,
+      "px": 19.2,
+      "text": "shape B"
+     },
+     {
+      "ratio": 1.008,
+      "px": 32.3,
+      "text": "0"
+     }
+    ]
+   },
+   "causal-inference-do-calculus": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     13.7,
+     23
+    ],
+    "displayEquations": [
+     32,
+     32
+    ],
+    "scrollingEquations": [
+     31,
+     18
+    ],
+    "scrollingEquationsOwnBox": [
+     31,
+     18
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.798,
+      "px": 24,
+      "text": "200"
+     },
+     {
+      "ratio": 0.798,
+      "px": 24,
+      "text": "200"
+     }
+    ]
+   },
+   "entropy-cross-entropy-kl-divergence": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     20,
+     20
+    ],
+    "scrollingEquations": [
+     20,
+     13
+    ],
+    "scrollingEquationsOwnBox": [
+     20,
+     13
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.82,
+      "px": 26.2,
+      "text": "0"
+     },
+     {
+      "ratio": 0.82,
+      "px": 26.2,
+      "text": "count 2"
+     }
+    ]
+   },
+   "mutual-information-information-bottleneck": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     21,
+     21
+    ],
+    "scrollingEquations": [
+     21,
+     14
+    ],
+    "scrollingEquationsOwnBox": [
+     21,
+     14
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.72,
+      "px": 23,
+      "text": ".5"
+     },
+     {
+      "ratio": 0.72,
+      "px": 23,
+      "text": ".5"
+     }
+    ]
+   },
+   "rate-distortion-theory": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     30,
+     30
+    ],
+    "scrollingEquations": [
+     22,
+     11
+    ],
+    "scrollingEquationsOwnBox": [
+     22,
+     11
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.82,
+      "px": 26.2,
+      "text": "X̂ (drawn first)"
+     },
+     {
+      "ratio": 0.82,
+      "px": 26.2,
+      "text": "X̂ (drawn first)"
+     }
+    ]
+   },
+   "f-divergences-integral-probability-metrics": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     28,
+     28
+    ],
+    "scrollingEquations": [
+     28,
+     13
+    ],
+    "scrollingEquationsOwnBox": [
+     28,
+     13
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.82,
+      "px": 26.2,
+      "text": "X margin: .5, .5"
+     },
+     {
+      "ratio": 0.82,
+      "px": 26.2,
+      "text": "7.5"
+     }
+    ]
+   },
+   "graph-fundamentals-adjacency-laplacian-connectivity": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     17,
+     17
+    ],
+    "scrollingEquations": [
+     8,
+     1
+    ],
+    "scrollingEquationsOwnBox": [
+     8,
+     1
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.438,
+      "px": 14,
+      "text": "33"
+     },
+     {
+      "ratio": 0.438,
+      "px": 14,
+      "text": "33"
+     }
+    ]
+   },
+   "spectral-graph-theory": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     11,
+     11
+    ],
+    "scrollingEquations": [
+     8,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     8,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.337,
+      "px": 10.8,
+      "text": "33"
+     },
+     {
+      "ratio": 0.458,
+      "px": 14.7,
+      "text": "0"
+     }
+    ]
+   },
+   "combinatorial-optimization-approximation-algorithms": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     14,
+     14
+    ],
+    "scrollingEquations": [
+     11,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     11,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.468,
+      "px": 15,
+      "text": "2"
+     },
+     {
+      "ratio": 0.469,
+      "px": 15,
+      "text": "Σ"
+     }
+    ]
+   },
+   "stochastic-processes-markov-chains-brownian-motion-poisson": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     19,
+     19
+    ],
+    "scrollingEquations": [
+     0,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     0,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.469,
+      "px": 15,
+      "text": "Area 0.16"
+     },
+     {
+      "ratio": 0.675,
+      "px": 21.6,
+      "text": "Δ = 0.354"
+     }
+    ]
+   },
+   "random-matrix-theory": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     18,
+     18
+    ],
+    "scrollingEquations": [
+     11,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     8,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.813,
+      "px": 26,
+      "text": "2"
+     },
+     {
+      "ratio": 0.813,
+      "px": 26,
+      "text": "2"
+     }
+    ]
+   },
+   "queueing-theory-m-m-1-m-g-1-little-s-law": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     16,
+     16
+    ],
+    "scrollingEquations": [
+     0,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     0,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.75,
+      "px": 24,
+      "text": "B"
+     },
+     {
+      "ratio": 0.75,
+      "px": 24,
+      "text": "B"
+     }
+    ]
+   },
+   "dynamical-systems-theory-chaos": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     13,
+     13
+    ],
+    "scrollingEquations": [
+     0,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     0,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.491,
+      "px": 15.7,
+      "text": "LR"
+     },
+     {
+      "ratio": 0.687,
+      "px": 22,
+      "text": "L"
+     }
+    ]
+   },
+   "it-calculus-stochastic-differential-equations": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     21,
+     21
+    ],
+    "scrollingEquations": [
+     21,
+     14
+    ],
+    "scrollingEquationsOwnBox": [
+     21,
+     14
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.609,
+      "px": 19.5,
+      "text": "1"
+     },
+     {
+      "ratio": 0.609,
+      "px": 19.5,
+      "text": "1"
+     }
+    ]
+   },
+   "numerical-methods-finite-differences-quadrature-root-finding": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     11,
+     11
+    ],
+    "scrollingEquations": [
+     11,
+     5
+    ],
+    "scrollingEquationsOwnBox": [
+     0,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.875,
+      "px": 28,
+      "text": "0"
+     },
+     {
+      "ratio": 0.875,
+      "px": 28,
+      "text": "0"
+     }
+    ]
+   },
+   "functional-analysis-rkhs": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     15,
+     15
+    ],
+    "scrollingEquations": [
+     0,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     0,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.571,
+      "px": 18.3,
+      "text": "0"
+     },
+     {
+      "ratio": 0.703,
+      "px": 22.5,
+      "text": "W"
+     }
+    ]
+   },
+   "topology-topological-data-analysis-tda": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     10,
+     10
+    ],
+    "scrollingEquations": [
+     0,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     0,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.438,
+      "px": 14,
+      "text": "radius 1"
+     },
+     {
+      "ratio": 0.736,
+      "px": 23.6,
+      "text": "radius 1"
+     }
+    ]
+   },
+   "category-theory-emerging-use-in-ml": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     12,
+     12
+    ],
+    "scrollingEquations": [
+     9,
+     1
+    ],
+    "scrollingEquationsOwnBox": [
+     9,
+     1
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.496,
+      "px": 15.9,
+      "text": "schema category"
+     },
+     {
+      "ratio": 0.533,
+      "px": 17.1,
+      "text": "composite: r³ ∘ r² = r¹ (shift"
+     }
+    ]
+   },
+   "differential-geometry-riemannian-manifolds": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     45,
+     45
+    ],
+    "scrollingEquations": [
+     19,
+     19
+    ],
+    "scrollingEquationsOwnBox": [
+     19,
+     19
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.62,
+      "px": 19.8,
+      "text": "φ₋ gap"
+     },
+     {
+      "ratio": 0.66,
+      "px": 21.1,
+      "text": "φ₋ gap"
+     }
+    ]
+   },
+   "algebra-functions-exponentials-logarithms": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     7,
+     7
+    ],
+    "scrollingEquations": [
+     4,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     4,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.546,
+      "px": 17.5,
+      "text": "x ≤ 0"
+     },
+     {
+      "ratio": 0.546,
+      "px": 17.5,
+      "text": "x ≤ 0"
+     }
+    ]
+   },
+   "sets-logic-relations-proof-techniques": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     4,
+     4
+    ],
+    "scrollingEquations": [
+     2,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     2,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.567,
+      "px": 18.1,
+      "text": "base true, step 0 → 1 fails"
+     },
+     {
+      "ratio": 0.579,
+      "px": 18.5,
+      "text": "outside both"
+     }
+    ],
+    "mod3Board": [
+     {
+      "scrolling": [],
+      "labWidth": 411,
+      "boardWidth": 406
+     },
+     {
+      "scrolling": [],
+      "labWidth": 691,
+      "boardWidth": 683
+     }
+    ]
+   },
+   "geometry-trigonometry-coordinate-reasoning": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     8,
+     8
+    ],
+    "scrollingEquations": [
+     6,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     6,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.643,
+      "px": 20.6,
+      "text": "One grid step = 1 unit"
+     },
+     {
+      "ratio": 1.08,
+      "px": 34.6,
+      "text": "x"
+     }
+    ]
+   },
+   "counting-combinatorics-mathematical-induction": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     14,
+     14
+    ],
+    "scrollingEquations": [
+     9,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     6,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.428,
+      "px": 13.7,
+      "text": "⇅ complement"
+     },
+     {
+      "ratio": 0.72,
+      "px": 23,
+      "text": "⇅ complement"
+     }
+    ],
+    "fixTable": [
+     {
+      "scrolling": [
+       {
+        "cls": "cc-table-fit",
+        "scrollWidth": 568,
+        "clientWidth": 411
+       }
+      ],
+      "tableWidth": 568,
+      "figureWidth": 411
+     },
+     {
+      "scrolling": [],
+      "tableWidth": 620,
+      "figureWidth": 691
+     }
+    ]
+   },
+   "single-variable-calculus-limits-derivatives-integrals": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     24,
+     24
+    ],
+    "scrollingEquations": [
+     18,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     12,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.718,
+      "px": 23,
+      "text": "0s"
+     },
+     {
+      "ratio": 1.207,
+      "px": 38.6,
+      "text": "0s"
+     }
+    ]
+   },
+   "random-variables-expectation-covariance": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     18,
+     18
+    ],
+    "scrollingEquations": [
+     16,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     12,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.718,
+      "px": 23,
+      "text": "outcome ω"
+     },
+     {
+      "ratio": 1.207,
+      "px": 38.6,
+      "text": "outcome ω"
+     }
+    ]
+   },
+   "sampling-measurement-experimental-design": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     11,
+     11
+    ],
+    "scrollingEquations": [
+     11,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     11,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.567,
+      "px": 18.1,
+      "text": "Same declared outcome protocol"
+     },
+     {
+      "ratio": 0.953,
+      "px": 30.5,
+      "text": "Same declared outcome protocol"
+     }
+    ]
+   },
+   "ordinary-differential-equations-linear-systems": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     23,
+     23
+    ],
+    "scrollingEquations": [
+     18,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     12,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.402,
+      "px": 12.9,
+      "text": "q=0.196 m from the rest marks"
+     },
+     {
+      "ratio": 0.563,
+      "px": 18,
+      "text": "test the endpoint map’s rank"
+     }
+    ]
+   },
+   "complex-numbers-fourier-laplace-transforms": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     13,
+     13
+    ],
+    "scrollingEquations": [
+     12,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     12,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.482,
+      "px": 15.4,
+      "text": "z"
+     },
+     {
+      "ratio": 0.61,
+      "px": 19.5,
+      "text": "total"
+     }
+    ]
+   },
+   "conditioning-stability-numerical-analysis": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     17,
+     17
+    ],
+    "scrollingEquations": [
+     9,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     9,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.435,
+      "px": 13.9,
+      "text": "2.775558×10⁻¹⁷"
+     },
+     {
+      "ratio": 0.731,
+      "px": 23.4,
+      "text": "2.775558×10⁻¹⁷"
+     }
+    ]
+   },
+   "decision-theory-risk-cost-sensitive-decisions": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     7,
+     7
+    ],
+    "scrollingEquations": [
+     6,
+     1
+    ],
+    "scrollingEquationsOwnBox": [
+     6,
+     1
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.405,
+      "px": 13,
+      "text": "fit"
+     },
+     {
+      "ratio": 0.54,
+      "px": 17.3,
+      "text": "fit"
+     }
+    ]
+   },
+   "real-analysis-sequences-modes-of-convergence": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     18,
+     18
+    ],
+    "scrollingEquations": [
+     13,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     13,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.514,
+      "px": 16.4,
+      "text": "1/2"
+     },
+     {
+      "ratio": 0.75,
+      "px": 24,
+      "text": "1/2"
+     }
+    ]
+   },
+   "abstract-algebra-groups-symmetry-actions": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     10,
+     10
+    ],
+    "scrollingEquations": [
+     0,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     0,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.625,
+      "px": 20,
+      "text": "e"
+     },
+     {
+      "ratio": 0.625,
+      "px": 20,
+      "text": "e"
+     }
+    ]
+   },
+   "partial-differential-equations-conservation-boundary-conditions": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     23,
+     23
+    ],
+    "scrollingEquations": [
+     18,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     18,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 1,
+      "px": 32,
+      "text": "0"
+     },
+     {
+      "ratio": 1,
+      "px": 32,
+      "text": "0"
+     }
+    ]
+   },
+   "numerical-pdes-grids-finite-elements-stability": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     17,
+     17
+    ],
+    "scrollingEquations": [
+     10,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     7,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.75,
+      "px": 24,
+      "text": "0"
+     },
+     {
+      "ratio": 0.75,
+      "px": 24,
+      "text": "0"
+     }
+    ]
+   }
+  }
+ },
+ "injectedHtml200PercentAt768": {
+  "rootFontSize": [
+   "32px"
+  ],
+  "lessons": 7,
+  "totals": {
+   "displayEquations": 118,
+   "scrollingEquations": [
+    67,
+    67
+   ],
+   "scrollingEquationsOwnBox": [
+    58,
+    58
+   ],
+   "sidebarCollapsed": [
+    0,
+    0
+   ],
+   "pageOverflowLessons": [
+    0,
+    0
+   ],
+   "minSvgLabelToProse": {
+    "minimum": [
+     0.254,
+     0.254
+    ],
+    "median": [
+     0.567,
+     0.567
+    ]
+   },
+   "consoleErrors": [
+    0,
+    0
+   ]
+  },
+  "byLesson": {
+   "single-variable-calculus-limits-derivatives-integrals": {
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "articleWidth": [
+     411,
+     411
+    ],
+    "proseEm": [
+     12.8,
+     12.8
+    ],
+    "displayEquations": [
+     24,
+     24
+    ],
+    "scrollingEquations": [
+     18,
+     18
+    ],
+    "scrollingEquationsOwnBox": [
+     12,
+     12
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.718,
+      "px": 23,
+      "text": "0s"
+     },
+     {
+      "ratio": 0.718,
+      "px": 23,
+      "text": "0s"
+     }
+    ]
+   },
+   "counting-combinatorics-mathematical-induction": {
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "articleWidth": [
+     411,
+     411
+    ],
+    "proseEm": [
+     12.8,
+     12.8
+    ],
+    "displayEquations": [
+     14,
+     14
+    ],
+    "scrollingEquations": [
+     9,
+     9
+    ],
+    "scrollingEquationsOwnBox": [
+     6,
+     6
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.428,
+      "px": 13.7,
+      "text": "⇅ complement"
+     },
+     {
+      "ratio": 0.428,
+      "px": 13.7,
+      "text": "⇅ complement"
+     }
+    ],
+    "fixTable": [
+     {
+      "scrolling": [
+       {
+        "cls": "cc-table-fit",
+        "scrollWidth": 568,
+        "clientWidth": 411
+       }
+      ],
+      "tableWidth": 568,
+      "figureWidth": 411
+     },
+     {
+      "scrolling": [
+       {
+        "cls": "cc-table-fit",
+        "scrollWidth": 568,
+        "clientWidth": 411
+       }
+      ],
+      "tableWidth": 568,
+      "figureWidth": 411
+     }
+    ]
+   },
+   "algebra-functions-exponentials-logarithms": {
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "articleWidth": [
+     411,
+     411
+    ],
+    "proseEm": [
+     12.8,
+     12.8
+    ],
+    "displayEquations": [
+     7,
+     7
+    ],
+    "scrollingEquations": [
+     4,
+     4
+    ],
+    "scrollingEquationsOwnBox": [
+     4,
+     4
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.546,
+      "px": 17.5,
+      "text": "x ≤ 0"
+     },
+     {
+      "ratio": 0.546,
+      "px": 17.5,
+      "text": "x ≤ 0"
+     }
+    ]
+   },
+   "differential-geometry-riemannian-manifolds": {
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "articleWidth": [
+     411,
+     411
+    ],
+    "proseEm": [
+     12.8,
+     12.8
+    ],
+    "displayEquations": [
+     45,
+     45
+    ],
+    "scrollingEquations": [
+     19,
+     19
+    ],
+    "scrollingEquationsOwnBox": [
+     19,
+     19
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.62,
+      "px": 19.8,
+      "text": "φ₋ gap"
+     },
+     {
+      "ratio": 0.62,
+      "px": 19.8,
+      "text": "φ₋ gap"
+     }
+    ]
+   },
+   "sets-logic-relations-proof-techniques": {
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "articleWidth": [
+     411,
+     411
+    ],
+    "proseEm": [
+     12.8,
+     12.8
+    ],
+    "displayEquations": [
+     4,
+     4
+    ],
+    "scrollingEquations": [
+     2,
+     2
+    ],
+    "scrollingEquationsOwnBox": [
+     2,
+     2
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.567,
+      "px": 18.1,
+      "text": "base true, step 0 → 1 fails"
+     },
+     {
+      "ratio": 0.567,
+      "px": 18.1,
+      "text": "base true, step 0 → 1 fails"
+     }
+    ],
+    "mod3Board": [
+     {
+      "scrolling": [],
+      "labWidth": 411,
+      "boardWidth": 406
+     },
+     {
+      "scrolling": [],
+      "labWidth": 411,
+      "boardWidth": 406
+     }
+    ]
+   },
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars": {
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "articleWidth": [
+     411,
+     411
+    ],
+    "proseEm": [
+     12.8,
+     12.8
+    ],
+    "displayEquations": [
+     11,
+     11
+    ],
+    "scrollingEquations": [
+     6,
+     6
+    ],
+    "scrollingEquationsOwnBox": [
+     6,
+     6
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.597,
+      "px": 19.1,
+      "text": "1"
+     },
+     {
+      "ratio": 0.597,
+      "px": 19.1,
+      "text": "1"
+     }
+    ]
+   },
+   "convex-optimization": {
+    "sidebarCollapsed": [
+     false,
+     false
+    ],
+    "articleWidth": [
+     411,
+     411
+    ],
+    "proseEm": [
+     12.8,
+     12.8
+    ],
+    "displayEquations": [
+     13,
+     13
+    ],
+    "scrollingEquations": [
+     9,
+     9
+    ],
+    "scrollingEquationsOwnBox": [
+     9,
+     9
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.254,
+      "px": 8.1,
+      "text": "norm: CONVEX; is_dcp True"
+     },
+     {
+      "ratio": 0.254,
+      "px": 8.1,
+      "text": "norm: CONVEX; is_dcp True"
+     }
+    ]
+   }
+  }
+ },
+ "inlineTextRatioReal32At768": {
+  "rootFontSize": [
+   "32px"
+  ],
+  "lessons": 9,
+  "totals": {
+   "displayEquations": 148,
+   "scrollingEquations": [
+    79,
+    19
+   ],
+   "scrollingEquationsOwnBox": [
+    70,
+    19
+   ],
+   "sidebarCollapsed": [
+    0,
+    9
+   ],
+   "pageOverflowLessons": [
+    1,
+    0
+   ],
+   "minSvgLabelToProse": {
+    "minimum": [
+     0.254,
+     0.281
+    ],
+    "median": [
+     0.546,
+     0.579
+    ]
+   },
+   "consoleErrors": [
+    0,
+    0
+   ]
+  },
+  "byLesson": {
+   "single-variable-calculus-limits-derivatives-integrals": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     24,
+     24
+    ],
+    "scrollingEquations": [
+     18,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     12,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "inlineChecked": [
+     29,
+     29
+    ],
+    "inlineLargerThanSurroundingText": [
+     0,
+     0
+    ],
+    "worstInlineToText": [
+     null,
+     null
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.718,
+      "px": 23,
+      "text": "0s"
+     },
+     {
+      "ratio": 1.207,
+      "px": 38.6,
+      "text": "0s"
+     }
+    ]
+   },
+   "counting-combinatorics-mathematical-induction": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     14,
+     14
+    ],
+    "scrollingEquations": [
+     9,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     6,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "inlineChecked": [
+     73,
+     73
+    ],
+    "inlineLargerThanSurroundingText": [
+     0,
+     0
+    ],
+    "worstInlineToText": [
+     null,
+     null
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.428,
+      "px": 13.7,
+      "text": "⇅ complement"
+     },
+     {
+      "ratio": 0.72,
+      "px": 23,
+      "text": "⇅ complement"
+     }
+    ],
+    "fixTable": [
+     {
+      "scrolling": [
+       {
+        "cls": "cc-table-fit",
+        "scrollWidth": 568,
+        "clientWidth": 411
+       }
+      ],
+      "tableWidth": 568,
+      "figureWidth": 411
+     },
+     {
+      "scrolling": [],
+      "tableWidth": 620,
+      "figureWidth": 691
+     }
+    ]
+   },
+   "algebra-functions-exponentials-logarithms": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     7,
+     7
+    ],
+    "scrollingEquations": [
+     4,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     4,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "inlineChecked": [
+     49,
+     49
+    ],
+    "inlineLargerThanSurroundingText": [
+     0,
+     0
+    ],
+    "worstInlineToText": [
+     null,
+     null
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.546,
+      "px": 17.5,
+      "text": "x ≤ 0"
+     },
+     {
+      "ratio": 0.546,
+      "px": 17.5,
+      "text": "x ≤ 0"
+     }
+    ]
+   },
+   "differential-geometry-riemannian-manifolds": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     45,
+     45
+    ],
+    "scrollingEquations": [
+     19,
+     19
+    ],
+    "scrollingEquationsOwnBox": [
+     19,
+     19
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "inlineChecked": [
+     23,
+     23
+    ],
+    "inlineLargerThanSurroundingText": [
+     0,
+     0
+    ],
+    "worstInlineToText": [
+     null,
+     null
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.62,
+      "px": 19.8,
+      "text": "φ₋ gap"
+     },
+     {
+      "ratio": 0.66,
+      "px": 21.1,
+      "text": "φ₋ gap"
+     }
+    ]
+   },
+   "sets-logic-relations-proof-techniques": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     4,
+     4
+    ],
+    "scrollingEquations": [
+     2,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     2,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "inlineChecked": [
+     42,
+     42
+    ],
+    "inlineLargerThanSurroundingText": [
+     0,
+     0
+    ],
+    "worstInlineToText": [
+     null,
+     null
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.567,
+      "px": 18.1,
+      "text": "base true, step 0 → 1 fails"
+     },
+     {
+      "ratio": 0.579,
+      "px": 18.5,
+      "text": "outside both"
+     }
+    ],
+    "mod3Board": [
+     {
+      "scrolling": [],
+      "labWidth": 411,
+      "boardWidth": 406
+     },
+     {
+      "scrolling": [],
+      "labWidth": 691,
+      "boardWidth": 683
+     }
+    ]
+   },
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     11,
+     11
+    ],
+    "scrollingEquations": [
+     6,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     6,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "inlineChecked": [
+     22,
+     52
+    ],
+    "inlineLargerThanSurroundingText": [
+     0,
+     0
+    ],
+    "worstInlineToText": [
+     null,
+     null
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.597,
+      "px": 19.1,
+      "text": "1"
+     },
+     {
+      "ratio": 0.813,
+      "px": 26,
+      "text": "24"
+     }
+    ]
+   },
+   "convex-optimization": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     13,
+     13
+    ],
+    "scrollingEquations": [
+     9,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     9,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "inlineChecked": [
+     28,
+     28
+    ],
+    "inlineLargerThanSurroundingText": [
+     0,
+     0
+    ],
+    "worstInlineToText": [
+     null,
+     null
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.254,
+      "px": 8.1,
+      "text": "norm: CONVEX; is_dcp True"
+     },
+     {
+      "ratio": 0.426,
+      "px": 13.6,
+      "text": "x−1"
+     }
+    ]
+   },
+   "rademacher-complexity-generalization-bounds": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     26,
+     26
+    ],
+    "scrollingEquations": [
+     11,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     11,
+     0
+    ],
+    "pageOverflow": [
+     88,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "inlineChecked": [
+     257,
+     257
+    ],
+    "inlineLargerThanSurroundingText": [
+     0,
+     0
+    ],
+    "worstInlineToText": [
+     null,
+     null
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.281,
+      "px": 9,
+      "text": "cutoff t = 0.4"
+     },
+     {
+      "ratio": 0.281,
+      "px": 9,
+      "text": "cutoff t = 0.4"
+     }
+    ]
+   },
+   "end-to-end-supervised-learning-error-analysis": {
+    "sidebarCollapsed": [
+     false,
+     true
+    ],
+    "articleWidth": [
+     411,
+     691
+    ],
+    "proseEm": [
+     12.8,
+     21.6
+    ],
+    "displayEquations": [
+     4,
+     4
+    ],
+    "scrollingEquations": [
+     1,
+     0
+    ],
+    "scrollingEquationsOwnBox": [
+     1,
+     0
+    ],
+    "pageOverflow": [
+     0,
+     0
+    ],
+    "errors": [
+     0,
+     0
+    ],
+    "inlineChecked": [
+     20,
+     20
+    ],
+    "inlineLargerThanSurroundingText": [
+     0,
+     0
+    ],
+    "worstInlineToText": [
+     null,
+     null
+    ],
+    "minSvgLabelToProse": [
+     {
+      "ratio": 0.281,
+      "px": 9,
+      "text": "0"
+     },
+     {
+      "ratio": 0.281,
+      "px": 9,
+      "text": "0"
+     }
+    ]
+   }
+  }
+ },
+ "inlineTextRatioNote": "Counts inline formulas (KaTeX wrapper) and inline code whose font size exceeds the text around them by more than 5%. The original build kept both fixed and smaller; the reviewed intermediate build (inline rem, Callout fixed 14px) made code 24px inside 14px callouts; the final build keeps every inline element at or below its surrounding text.",
+ "injectedVersusRealNote": "Media-query em is the browser default font size, not the html font-size. Injected html{font-size:200%} therefore enlarges rem text but leaves the 280px sidebar at 768px (column 411px, 12.8em), exactly as before; the real 32px default collapses it (column 691px, 21.6em). The injected check still shows the code-link fix.",
+ "differentialGeometryNote": "All 19 equations flagged in differential geometry overflow their own box by exactly 2px before and after, at both column widths: a sub-pixel artifact of that lesson's own fit-to-width equation sizing, not visible sideways scrolling. Earlier reviews counted 15.",
+ "flowSliders": {
+  "default-390": {
+   "before": {
+    "sliders": 306,
+    "readoutOverrunsLabelOrColumn": 0,
+    "readoutWrapsInternally": 0
+   },
+   "after": {
+    "sliders": 306,
+    "readoutOverrunsLabelOrColumn": 0,
+    "readoutWrapsInternally": 0
+   }
+  },
+  "real32-390": {
+   "before": {
+    "sliders": 306,
+    "readoutOverrunsLabelOrColumn": 0,
+    "readoutWrapsInternally": 0
+   },
+   "after": {
+    "sliders": 306,
+    "readoutOverrunsLabelOrColumn": 0,
+    "readoutWrapsInternally": 0
+   }
+  },
+  "real32-768": {
+   "before": {
+    "sliders": 306,
+    "readoutOverrunsLabelOrColumn": 0,
+    "readoutWrapsInternally": 0
+   },
+   "after": {
+    "sliders": 306,
+    "readoutOverrunsLabelOrColumn": 0,
+    "readoutWrapsInternally": 0
+   }
+  }
+ },
+ "flowSliderNote": "No readout overran in the 57 math lessons before the change either; the shared rule now gives every readout the nowrap/no-shrink treatment that four topics had added locally, so a long value cannot be squeezed or broken at the right edge.",
+ "remoteProgramPlaceholders": {
+  "lesson": "anomaly-outlier-detection-isolation-forest-one-class-svm-lof (20 placeholders before scrolling)",
+  "results": {
+   "before default 390": {
+    "pendingBlocks": 20,
+    "linksOverflowingColumn": 0,
+    "pageOverflowPx": 0,
+    "statusText": [
+     "The program loads here as you reach this part of the lesson."
+    ]
+   },
+   "before inject200 768": {
+    "pendingBlocks": 20,
+    "linksOverflowingColumn": 4,
+    "pageOverflowPx": 26,
+    "statusText": [
+     "The program loads here as you reach this part of the lesson."
+    ]
+   },
+   "before real32 768": {
+    "pendingBlocks": 20,
+    "linksOverflowingColumn": 4,
+    "pageOverflowPx": 26,
+    "statusText": [
+     "The program loads here as you reach this part of the lesson."
+    ]
+   },
+   "after default 390": {
+    "pendingBlocks": 20,
+    "linksOverflowingColumn": 0,
+    "pageOverflowPx": 0,
+    "statusText": [
+     "Loading program…"
+    ]
+   },
+   "after inject200 768": {
+    "pendingBlocks": 20,
+    "linksOverflowingColumn": 0,
+    "pageOverflowPx": 0,
+    "statusText": [
+     "Loading program…"
+    ]
+   },
+   "after real32 768": {
+    "pendingBlocks": 20,
+    "linksOverflowingColumn": 0,
+    "pageOverflowPx": 0,
+    "statusText": [
+     "Loading program…"
+    ]
+   }
+  }
+ },
+ "renderedTextConservation": {
+  "lessons": 254,
+  "method": "textContent of .reader-article on first render at 1280px default, remote program blocks excluded; inline KaTeX count",
+  "textHashDifferences": [],
+  "inlineMathCountDifferences": [],
+  "optimizerContractTable": {
+   "textIdentical": true,
+   "codeElements": [
+    0,
+    27
+   ]
+  }
+ },
+ "images": [
+  "after-callout-real32-768.png",
+  "after-optimizer-table-default-1280.png",
+  "after-optimizer-table-real32-768.png",
+  "after-pandas-controls-real32-390.png",
+  "after-reader-top-real32-768.png",
+  "after-rotation-fix-table-real32-768.png",
+  "before-optimizer-table-default-1280.png",
+  "before-optimizer-table-real32-768.png",
+  "before-reader-top-real32-768.png",
+  "before-rotation-fix-table-real32-768.png"
+ ],
+ "limits": [
+  "Default-size comparison covers 14 representative lessons at six widths (84 pages, 468 screenshots), not every lesson; rendered text covers all 254. Slider scans were run on the first reviewed build; the later callout and heading changes do not touch FlowSlider.",
+  "Screenshots were compared pixel by pixel; the independent visual UI review is pending.",
+  "Large-text measurements cover the 57 math lessons at 768px; the lab-control sweep covers those 57 plus the 6 non-math lessons with .lesson-controls at 390 and 768px. Other non-math lessons were checked for text conservation and default layout only.",
+  "At 390px with a 32px default the limited select is 262px wide, so long option labels such as pandas \"Left: preserve orders\" are truncated inside the closed select; the opened list shows them in full."
+ ],
+ "labControlsRule": ".lesson-controls select { max-width: calc(100vw - 4rem); } (lessons.css). The label font became 0.875rem; without a limit a select (font: inherit, min-width: auto) grows with its longest option and, with a 32px default font at 390px, widened pandas-data-wrangling by 47px and pushed two dynamic-programming selects 57 and 113px past the column.",
+ "labControlsReal32Sweep": {
+  "method": "Real 32px default font (profile preference, computed html font-size 32px on every page), Edge, before build on 5931 and final build on 5930. All 57 math lessons plus the 6 non-math lessons that render .lesson-controls (found by sweeping all 254 lessons at 390px). Per page: document overflow, article elements whose right edge passes the column outside their own scroll region, .lesson-controls selects/buttons/inputs/labels past their row, lab box or column, and any select past its parent box.",
+  "nonMathLessonsWithLessonControls": [
+   "numpy-arrays-broadcasting-vectorization",
+   "pandas-data-wrangling-joins-grouping",
+   "linux-basics-filesystems-processes",
+   "complexity-analysis-recursion",
+   "binary-search-sorting-two-pointer-patterns",
+   "dynamic-programming-states-transitions-optimization"
+  ],
+  "widths": {
+   "390": {
+    "before": {
+     "lessons": 63,
+     "rootFontSize": [
+      "32px"
+     ],
+     "loadErrors": 0,
+     "pagesWithPageOverflow": 21,
+     "pagesWithElementsPastColumn": 8,
+     "elementsPastColumn": 913,
+     "labControlsPastTheirRowOrLab": 0,
+     "selectsPastTheirParent": 1
+    },
+    "after": {
+     "lessons": 63,
+     "rootFontSize": [
+      "32px"
+     ],
+     "loadErrors": 0,
+     "pagesWithPageOverflow": 21,
+     "pagesWithElementsPastColumn": 8,
+     "elementsPastColumn": 913,
+     "labControlsPastTheirRowOrLab": 0,
+     "selectsPastTheirParent": 1
+    },
+    "lessonsWorseAfter": [],
+    "lessonsBetterAfter": [],
+    "byLesson [before, after]": {
+     "randomized-linear-algebra": {
+      "pageOverflow": [
+       6,
+       6
+      ],
+      "stickingOut": [
+       8,
+       8
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "multivariate-calculus-gradients": {
+      "pageOverflow": [
+       44,
+       44
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "convex-duality-lagrangian-methods-kkt-conditions": {
+      "pageOverflow": [
+       19,
+       19
+      ],
+      "stickingOut": [
+       6,
+       6
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient": {
+      "pageOverflow": [
+       44,
+       44
+      ],
+      "stickingOut": [
+       2,
+       2
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "hypothesis-testing-confidence-intervals": {
+      "pageOverflow": [
+       16,
+       16
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "causal-inference-do-calculus": {
+      "pageOverflow": [
+       26,
+       26
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "mutual-information-information-bottleneck": {
+      "pageOverflow": [
+       38,
+       38
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "f-divergences-integral-probability-metrics": {
+      "pageOverflow": [
+       65,
+       65
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "graph-fundamentals-adjacency-laplacian-connectivity": {
+      "pageOverflow": [
+       76,
+       76
+      ],
+      "stickingOut": [
+       6,
+       6
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "spectral-graph-theory": {
+      "pageOverflow": [
+       67,
+       67
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "functional-analysis-rkhs": {
+      "pageOverflow": [
+       43,
+       43
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "category-theory-emerging-use-in-ml": {
+      "pageOverflow": [
+       0,
+       0
+      ],
+      "stickingOut": [
+       3,
+       3
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "algebra-functions-exponentials-logarithms": {
+      "pageOverflow": [
+       8,
+       8
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "geometry-trigonometry-coordinate-reasoning": {
+      "pageOverflow": [
+       53,
+       53
+      ],
+      "stickingOut": [
+       1,
+       1
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       1,
+       1
+      ]
+     },
+     "counting-combinatorics-mathematical-induction": {
+      "pageOverflow": [
+       46,
+       46
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "single-variable-calculus-limits-derivatives-integrals": {
+      "pageOverflow": [
+       40,
+       40
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "sampling-measurement-experimental-design": {
+      "pageOverflow": [
+       3,
+       3
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "ordinary-differential-equations-linear-systems": {
+      "pageOverflow": [
+       0,
+       0
+      ],
+      "stickingOut": [
+       886,
+       886
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "partial-differential-equations-conservation-boundary-conditions": {
+      "pageOverflow": [
+       4,
+       4
+      ],
+      "stickingOut": [
+       1,
+       1
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "numpy-arrays-broadcasting-vectorization": {
+      "pageOverflow": [
+       33,
+       33
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "complexity-analysis-recursion": {
+      "pageOverflow": [
+       7,
+       7
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "binary-search-sorting-two-pointer-patterns": {
+      "pageOverflow": [
+       76,
+       76
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "dynamic-programming-states-transitions-optimization": {
+      "pageOverflow": [
+       92,
+       92
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "768": {
+    "before": {
+     "lessons": 63,
+     "rootFontSize": [
+      "32px"
+     ],
+     "loadErrors": 0,
+     "pagesWithPageOverflow": 1,
+     "pagesWithElementsPastColumn": 2,
+     "elementsPastColumn": 838,
+     "labControlsPastTheirRowOrLab": 0,
+     "selectsPastTheirParent": 0
+    },
+    "after": {
+     "lessons": 63,
+     "rootFontSize": [
+      "32px"
+     ],
+     "loadErrors": 0,
+     "pagesWithPageOverflow": 0,
+     "pagesWithElementsPastColumn": 1,
+     "elementsPastColumn": 489,
+     "labControlsPastTheirRowOrLab": 0,
+     "selectsPastTheirParent": 0
+    },
+    "lessonsWorseAfter": [],
+    "lessonsBetterAfter": [
+     "graph-fundamentals-adjacency-laplacian-connectivity",
+     "ordinary-differential-equations-linear-systems",
+     "dynamic-programming-states-transitions-optimization"
+    ],
+    "byLesson [before, after]": {
+     "graph-fundamentals-adjacency-laplacian-connectivity": {
+      "pageOverflow": [
+       0,
+       0
+      ],
+      "stickingOut": [
+       2,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "ordinary-differential-equations-linear-systems": {
+      "pageOverflow": [
+       0,
+       0
+      ],
+      "stickingOut": [
+       836,
+       489
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     },
+     "dynamic-programming-states-transitions-optimization": {
+      "pageOverflow": [
+       13,
+       0
+      ],
+      "stickingOut": [
+       0,
+       0
+      ],
+      "controlsPastColumn": [
+       0,
+       0
+      ],
+      "selectsPastParent": [
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "selectsAfterAt390": {
+   "pandas-data-wrangling-joins-grouping": {
+    "selects": [
+     {
+      "label": "Join type",
+      "width": 262,
+      "rightPastArticle": -75
+     }
+    ],
+    "pageOverflow": 0,
+    "rootFont": "32px"
+   },
+   "dynamic-programming-states-transitions-optimization": {
+    "selects": [
+     {
+      "label": "Evaluation order",
+      "width": 262,
+      "rightPastArticle": -60
+     },
+     {
+      "label": "Capacity",
+      "width": 262,
+      "rightPastArticle": -60
+     },
+     {
+      "label": "Capacity order",
+      "width": 262,
+      "rightPastArticle": -60
+     },
+     {
+      "label": "Endpoint",
+      "width": 262,
+      "rightPastArticle": -60
+     }
+    ],
+    "pageOverflow": 92,
+    "rootFont": "32px"
+   }
+  },
+  "note": "Page overflow at 390px in 21 lessons comes from topic drawings, tables and equations and is identical before and after (dynamic-programming keeps its pre-existing 92px). At 768px the after build is equal or better everywhere: dynamic-programming 13px page overflow becomes 0, and elements past the column fall in ordinary-differential-equations (836 to 489, a wide topic table that already overflowed) and graph-fundamentals (2 to 0)."
+ },
+ "labControlsDefaultSize": {
+  "method": "Default 16px font, before vs final build, every element box in .reader-layout and viewport screenshots at the top, first code block, table, heading, figcaption, callout, slider, first and last .lesson-controls, lab H3, .lesson-note and first select.",
+  "widths": [
+   1280,
+   1024,
+   768,
+   721,
+   720,
+   390
+  ],
+  "summary": {
+   "pages": 48,
+   "pagesWithBoxChanges": 0,
+   "screenshots": 450,
+   "screenshotsWithPixelDifference": 0
+  },
+  "pages": {
+   "pandas-data-wrangling-joins-grouping@1280": {
+    "elements": [
+     1479,
+     1479
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "pandas-data-wrangling-joins-grouping@1024": {
+    "elements": [
+     1479,
+     1479
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "pandas-data-wrangling-joins-grouping@768": {
+    "elements": [
+     1479,
+     1479
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "pandas-data-wrangling-joins-grouping@721": {
+    "elements": [
+     1479,
+     1479
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "pandas-data-wrangling-joins-grouping@720": {
+    "elements": [
+     1479,
+     1479
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "pandas-data-wrangling-joins-grouping@390": {
+    "elements": [
+     1479,
+     1479
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "dynamic-programming-states-transitions-optimization@1280": {
+    "elements": [
+     2737,
+     2737
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "dynamic-programming-states-transitions-optimization@1024": {
+    "elements": [
+     2737,
+     2737
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "dynamic-programming-states-transitions-optimization@768": {
+    "elements": [
+     2737,
+     2737
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "dynamic-programming-states-transitions-optimization@721": {
+    "elements": [
+     2737,
+     2737
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "dynamic-programming-states-transitions-optimization@720": {
+    "elements": [
+     2737,
+     2737
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "dynamic-programming-states-transitions-optimization@390": {
+    "elements": [
+     2737,
+     2737
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "numpy-arrays-broadcasting-vectorization@1280": {
+    "elements": [
+     1681,
+     1681
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "numpy-arrays-broadcasting-vectorization@1024": {
+    "elements": [
+     1681,
+     1681
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "numpy-arrays-broadcasting-vectorization@768": {
+    "elements": [
+     1681,
+     1681
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "numpy-arrays-broadcasting-vectorization@721": {
+    "elements": [
+     1681,
+     1681
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "numpy-arrays-broadcasting-vectorization@720": {
+    "elements": [
+     1681,
+     1681
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "numpy-arrays-broadcasting-vectorization@390": {
+    "elements": [
+     1681,
+     1681
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "complexity-analysis-recursion@1280": {
+    "elements": [
+     1297,
+     1297
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "complexity-analysis-recursion@1024": {
+    "elements": [
+     1297,
+     1297
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "complexity-analysis-recursion@768": {
+    "elements": [
+     1297,
+     1297
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "complexity-analysis-recursion@721": {
+    "elements": [
+     1297,
+     1297
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "complexity-analysis-recursion@720": {
+    "elements": [
+     1297,
+     1297
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "complexity-analysis-recursion@390": {
+    "elements": [
+     1297,
+     1297
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "binary-search-sorting-two-pointer-patterns@1280": {
+    "elements": [
+     1884,
+     1884
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "binary-search-sorting-two-pointer-patterns@1024": {
+    "elements": [
+     1884,
+     1884
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "binary-search-sorting-two-pointer-patterns@768": {
+    "elements": [
+     1884,
+     1884
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "binary-search-sorting-two-pointer-patterns@721": {
+    "elements": [
+     1884,
+     1884
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "binary-search-sorting-two-pointer-patterns@720": {
+    "elements": [
+     1884,
+     1884
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "binary-search-sorting-two-pointer-patterns@390": {
+    "elements": [
+     1884,
+     1884
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "linux-basics-filesystems-processes@1280": {
+    "elements": [
+     1566,
+     1566
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "linux-basics-filesystems-processes@1024": {
+    "elements": [
+     1566,
+     1566
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "linux-basics-filesystems-processes@768": {
+    "elements": [
+     1566,
+     1566
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "linux-basics-filesystems-processes@721": {
+    "elements": [
+     1566,
+     1566
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "linux-basics-filesystems-processes@720": {
+    "elements": [
+     1566,
+     1566
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "linux-basics-filesystems-processes@390": {
+    "elements": [
+     1566,
+     1566
+    ],
+    "changedBoxes": 0,
+    "screenshots": 10,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "geometry-trigonometry-coordinate-reasoning@1280": {
+    "elements": [
+     4921,
+     4921
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "geometry-trigonometry-coordinate-reasoning@1024": {
+    "elements": [
+     4921,
+     4921
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "geometry-trigonometry-coordinate-reasoning@768": {
+    "elements": [
+     4921,
+     4921
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "geometry-trigonometry-coordinate-reasoning@721": {
+    "elements": [
+     4921,
+     4921
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "geometry-trigonometry-coordinate-reasoning@720": {
+    "elements": [
+     4921,
+     4921
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "geometry-trigonometry-coordinate-reasoning@390": {
+    "elements": [
+     4921,
+     4921
+    ],
+    "changedBoxes": 0,
+    "screenshots": 9,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "sets-logic-relations-proof-techniques@1280": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "changedBoxes": 0,
+    "screenshots": 8,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "sets-logic-relations-proof-techniques@1024": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "changedBoxes": 0,
+    "screenshots": 8,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "sets-logic-relations-proof-techniques@768": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "changedBoxes": 0,
+    "screenshots": 8,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "sets-logic-relations-proof-techniques@721": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "changedBoxes": 0,
+    "screenshots": 8,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "sets-logic-relations-proof-techniques@720": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "changedBoxes": 0,
+    "screenshots": 8,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   },
+   "sets-logic-relations-proof-techniques@390": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "changedBoxes": 0,
+    "screenshots": 8,
+    "screenshotsWithPixelDifference": 0,
+    "consoleErrors": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "defaultSizeCurrentSource": {
+  "method": "Same method as defaultSize, rerun on the build of the current source (including the unreviewed later edits to learning-base.css, lesson-flow.css and Headings.jsx) for 16 lessons: the 14 above plus pandas-data-wrangling and dynamic-programming. Captured from dist-shared-presentation-fix, which is file-for-file identical (diff -r) to the final dist-shared-presentation build. Before side: before2 capture of dist-shared-presentation-before. The three screenshots that differ (3, 7 and 10 pixels) do so in pages whose boxes are all identical.",
+  "summary": {
+   "pages": 96,
+   "pagesWithRectChanges": [
+    "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@1024",
+    "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@1280",
+    "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@390",
+    "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@720",
+    "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@721",
+    "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@768"
+   ],
+   "screenshots": 522,
+   "screenshotsWithPixelDifference": {
+    "backpropagation-automatic-differentiation@721": {
+     "heading": 7
+    },
+    "attention-mechanism-bahdanau-luong@768": {
+     "figcaption": 3
+    },
+    "attention-mechanism-bahdanau-luong@721": {
+     "figcaption": 10
+    }
+   }
+  },
+  "pages": {
+   "single-variable-calculus-limits-derivatives-integrals@1280": {
+    "elements": [
+     8810,
+     8810
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "single-variable-calculus-limits-derivatives-integrals@1024": {
+    "elements": [
+     8810,
+     8810
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "single-variable-calculus-limits-derivatives-integrals@768": {
+    "elements": [
+     8810,
+     8810
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "single-variable-calculus-limits-derivatives-integrals@721": {
+    "elements": [
+     8810,
+     8810
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "single-variable-calculus-limits-derivatives-integrals@720": {
+    "elements": [
+     8810,
+     8810
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "single-variable-calculus-limits-derivatives-integrals@390": {
+    "elements": [
+     8810,
+     8810
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "counting-combinatorics-mathematical-induction@1280": {
+    "elements": [
+     8417,
+     8417
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "counting-combinatorics-mathematical-induction@1024": {
+    "elements": [
+     8417,
+     8417
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "counting-combinatorics-mathematical-induction@768": {
+    "elements": [
+     8417,
+     8417
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "counting-combinatorics-mathematical-induction@721": {
+    "elements": [
+     8417,
+     8417
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "counting-combinatorics-mathematical-induction@720": {
+    "elements": [
+     8417,
+     8417
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "counting-combinatorics-mathematical-induction@390": {
+    "elements": [
+     8417,
+     8417
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "algebra-functions-exponentials-logarithms@1280": {
+    "elements": [
+     4259,
+     4259
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "algebra-functions-exponentials-logarithms@1024": {
+    "elements": [
+     4259,
+     4259
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "algebra-functions-exponentials-logarithms@768": {
+    "elements": [
+     4259,
+     4259
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "algebra-functions-exponentials-logarithms@721": {
+    "elements": [
+     4259,
+     4259
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "algebra-functions-exponentials-logarithms@720": {
+    "elements": [
+     4259,
+     4259
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "algebra-functions-exponentials-logarithms@390": {
+    "elements": [
+     4259,
+     4259
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "differential-geometry-riemannian-manifolds@1280": {
+    "elements": [
+     13512,
+     13512
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "differential-geometry-riemannian-manifolds@1024": {
+    "elements": [
+     13512,
+     13512
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "differential-geometry-riemannian-manifolds@768": {
+    "elements": [
+     13644,
+     13644
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "differential-geometry-riemannian-manifolds@721": {
+    "elements": [
+     13676,
+     13676
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "differential-geometry-riemannian-manifolds@720": {
+    "elements": [
+     13512,
+     13512
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "differential-geometry-riemannian-manifolds@390": {
+    "elements": [
+     13726,
+     13726
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "sets-logic-relations-proof-techniques@1280": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "sets-logic-relations-proof-techniques@1024": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "sets-logic-relations-proof-techniques@768": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "sets-logic-relations-proof-techniques@721": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "sets-logic-relations-proof-techniques@720": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "sets-logic-relations-proof-techniques@390": {
+    "elements": [
+     3422,
+     3422
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@1280": {
+    "elements": [
+     12301,
+     12331
+    ],
+    "rectChanges": "element count differs (optimizer table code elements)",
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    }
+   },
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@1024": {
+    "elements": [
+     12209,
+     12239
+    ],
+    "rectChanges": "element count differs (optimizer table code elements)",
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    }
+   },
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@768": {
+    "elements": [
+     12147,
+     12177
+    ],
+    "rectChanges": "element count differs (optimizer table code elements)",
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    }
+   },
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@721": {
+    "elements": [
+     12132,
+     12162
+    ],
+    "rectChanges": "element count differs (optimizer table code elements)",
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    }
+   },
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@720": {
+    "elements": [
+     12211,
+     12241
+    ],
+    "rectChanges": "element count differs (optimizer table code elements)",
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    }
+   },
+   "gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars@390": {
+    "elements": [
+     12123,
+     12153
+    ],
+    "rectChanges": "element count differs (optimizer table code elements)",
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    }
+   },
+   "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient@1280": {
+    "elements": [
+     14922,
+     14922
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient@1024": {
+    "elements": [
+     14922,
+     14922
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient@768": {
+    "elements": [
+     14922,
+     14922
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient@721": {
+    "elements": [
+     14922,
+     14922
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient@720": {
+    "elements": [
+     14922,
+     14922
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient@390": {
+    "elements": [
+     14922,
+     14922
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "neural-training-diagnostics-reproducible-experiments@1280": {
+    "elements": [
+     9049,
+     9049
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "heading": 0
+    }
+   },
+   "neural-training-diagnostics-reproducible-experiments@1024": {
+    "elements": [
+     9049,
+     9049
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "heading": 0
+    }
+   },
+   "neural-training-diagnostics-reproducible-experiments@768": {
+    "elements": [
+     9061,
+     9061
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "heading": 0
+    }
+   },
+   "neural-training-diagnostics-reproducible-experiments@721": {
+    "elements": [
+     9061,
+     9061
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "heading": 0
+    }
+   },
+   "neural-training-diagnostics-reproducible-experiments@720": {
+    "elements": [
+     9049,
+     9049
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "heading": 0
+    }
+   },
+   "neural-training-diagnostics-reproducible-experiments@390": {
+    "elements": [
+     9061,
+     9061
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "heading": 0
+    }
+   },
+   "anomaly-outlier-detection-isolation-forest-one-class-svm-lof@1280": {
+    "elements": [
+     16219,
+     16219
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "anomaly-outlier-detection-isolation-forest-one-class-svm-lof@1024": {
+    "elements": [
+     16219,
+     16219
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "anomaly-outlier-detection-isolation-forest-one-class-svm-lof@768": {
+    "elements": [
+     16219,
+     16219
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "anomaly-outlier-detection-isolation-forest-one-class-svm-lof@721": {
+    "elements": [
+     16219,
+     16219
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "anomaly-outlier-detection-isolation-forest-one-class-svm-lof@720": {
+    "elements": [
+     16219,
+     16219
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "anomaly-outlier-detection-isolation-forest-one-class-svm-lof@390": {
+    "elements": [
+     16219,
+     16219
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "backpropagation-automatic-differentiation@1280": {
+    "elements": [
+     12182,
+     12182
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "backpropagation-automatic-differentiation@1024": {
+    "elements": [
+     12182,
+     12182
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "backpropagation-automatic-differentiation@768": {
+    "elements": [
+     12182,
+     12182
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "backpropagation-automatic-differentiation@721": {
+    "elements": [
+     12182,
+     12182
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 7
+    }
+   },
+   "backpropagation-automatic-differentiation@720": {
+    "elements": [
+     12182,
+     12182
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "backpropagation-automatic-differentiation@390": {
+    "elements": [
+     12194,
+     12194
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "pytorch@1280": {
+    "elements": [
+     1583,
+     1583
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "pytorch@1024": {
+    "elements": [
+     1583,
+     1583
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "pytorch@768": {
+    "elements": [
+     1583,
+     1583
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "pytorch@721": {
+    "elements": [
+     1583,
+     1583
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "pytorch@720": {
+    "elements": [
+     1583,
+     1583
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "pytorch@390": {
+    "elements": [
+     1583,
+     1583
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "attention-mechanism-bahdanau-luong@1280": {
+    "elements": [
+     12032,
+     12032
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "attention-mechanism-bahdanau-luong@1024": {
+    "elements": [
+     12032,
+     12032
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "attention-mechanism-bahdanau-luong@768": {
+    "elements": [
+     12032,
+     12032
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 3,
+     "heading": 0
+    }
+   },
+   "attention-mechanism-bahdanau-luong@721": {
+    "elements": [
+     12032,
+     12032
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 10,
+     "heading": 0
+    }
+   },
+   "attention-mechanism-bahdanau-luong@720": {
+    "elements": [
+     12032,
+     12032
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "attention-mechanism-bahdanau-luong@390": {
+    "elements": [
+     12032,
+     12032
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "slider": 0,
+     "code": 0,
+     "inline-math": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "rademacher-complexity-generalization-bounds@1280": {
+    "elements": [
+     13282,
+     13282
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "rademacher-complexity-generalization-bounds@1024": {
+    "elements": [
+     13282,
+     13282
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "rademacher-complexity-generalization-bounds@768": {
+    "elements": [
+     13282,
+     13282
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "rademacher-complexity-generalization-bounds@721": {
+    "elements": [
+     13282,
+     13282
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "rademacher-complexity-generalization-bounds@720": {
+    "elements": [
+     13282,
+     13282
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "rademacher-complexity-generalization-bounds@390": {
+    "elements": [
+     13282,
+     13282
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "end-to-end-supervised-learning-error-analysis@1280": {
+    "elements": [
+     3112,
+     3112
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "end-to-end-supervised-learning-error-analysis@1024": {
+    "elements": [
+     3112,
+     3112
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "end-to-end-supervised-learning-error-analysis@768": {
+    "elements": [
+     3112,
+     3112
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "end-to-end-supervised-learning-error-analysis@721": {
+    "elements": [
+     3112,
+     3112
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "end-to-end-supervised-learning-error-analysis@720": {
+    "elements": [
+     3112,
+     3112
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "end-to-end-supervised-learning-error-analysis@390": {
+    "elements": [
+     3012,
+     3012
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "inline-math": 0,
+     "callout": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "pandas-data-wrangling-joins-grouping@1280": {
+    "elements": [
+     1479,
+     1479
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    }
+   },
+   "pandas-data-wrangling-joins-grouping@1024": {
+    "elements": [
+     1479,
+     1479
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    }
+   },
+   "pandas-data-wrangling-joins-grouping@768": {
+    "elements": [
+     1479,
+     1479
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    }
+   },
+   "pandas-data-wrangling-joins-grouping@721": {
+    "elements": [
+     1479,
+     1479
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    }
+   },
+   "pandas-data-wrangling-joins-grouping@720": {
+    "elements": [
+     1479,
+     1479
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    }
+   },
+   "pandas-data-wrangling-joins-grouping@390": {
+    "elements": [
+     1479,
+     1479
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "heading": 0
+    }
+   },
+   "dynamic-programming-states-transitions-optimization@1280": {
+    "elements": [
+     2737,
+     2737
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "dynamic-programming-states-transitions-optimization@1024": {
+    "elements": [
+     2737,
+     2737
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "dynamic-programming-states-transitions-optimization@768": {
+    "elements": [
+     2737,
+     2737
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "dynamic-programming-states-transitions-optimization@721": {
+    "elements": [
+     2737,
+     2737
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "dynamic-programming-states-transitions-optimization@720": {
+    "elements": [
+     2737,
+     2737
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   },
+   "dynamic-programming-states-transitions-optimization@390": {
+    "elements": [
+     2737,
+     2737
+    ],
+    "rectChanges": 0,
+    "screenshots": {
+     "top": 0,
+     "code": 0,
+     "table": 0,
+     "figcaption": 0,
+     "heading": 0
+    }
+   }
+  }
+ }
+}

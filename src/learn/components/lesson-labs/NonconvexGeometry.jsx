@@ -200,26 +200,39 @@ export function OperationGraph({
       w,
       f,
       tip
-    }) => <>{stages.map((s, i) => {
+    }) => {
+      // A side label that would reach the central node wraps: its last word moves below the arrow.
+      const sideLabel = (label, x, y, anchor, colour) => {
+        const words = label.split(' '),
+          wrap = words.length > 1 && .6 * label.length * f > w / 2 - 1.6 * f;
+        const lines = wrap ? [words.slice(0, -1).join(' '), words.at(-1)] : [label];
+        return lines.map((line, k) => <text key={k} x={x} y={y + (k ? 1.25 : -.6) * f} textAnchor={anchor} fill={colour || C.reference}>{line}</text>);
+      };
+      return <>{stages.map((s, i) => {
         const y = (i * 5.2 + 2) * f;
-        return <g key={i}>{i > 0 && <line x1={w / 2} y1={y - 3.2 * f} x2={w / 2} y2={y - .65 * f} stroke={s.colour || C.reference} strokeWidth="2" markerEnd={tip} />}{s.shape === 'square' ? <rect x={w / 2 - .6 * f} y={y - .6 * f} width={1.2 * f} height={1.2 * f} fill={s.active ? s.colour : '#151515'} stroke={s.colour || C.reference} strokeWidth="2" /> : <circle cx={w / 2} cy={y} r={.6 * f} fill={s.active ? s.colour : '#151515'} stroke={s.colour || C.reference} strokeWidth="2" />}<text x={w / 2} y={y + .3 * f} textAnchor="middle" fill={s.active ? '#151515' : s.colour || C.reference}>{s.symbol}</text><text x={w / 2} y={y + 1.6 * f} textAnchor="middle" fill={s.colour || C.reference}>{s.value}</text>{s.bias && <><line x1={w - f} y1={y} x2={w / 2 + .7 * f} y2={y} stroke={s.colour || C.reference} markerEnd={tip} /><text x={w - f} y={y - .6 * f} textAnchor="end" fill={s.colour || C.reference}>{s.bias}</text></>}{s.parameter && <><line x1={f} y1={y} x2={w / 2 - .7 * f} y2={y} stroke={s.colour || C.reference} markerEnd={tip} /><text x={f} y={y - .6 * f} fill={s.colour || C.reference}>{s.parameter}</text></>}</g>;
-      })}</>}</Canvas>;
+        return <g key={i}>{i > 0 && <line x1={w / 2} y1={y - 3.2 * f} x2={w / 2} y2={y - .65 * f} stroke={s.colour || C.reference} strokeWidth="2" markerEnd={tip} />}{s.shape === 'square' ? <rect x={w / 2 - .6 * f} y={y - .6 * f} width={1.2 * f} height={1.2 * f} fill={s.active ? s.colour : '#151515'} stroke={s.colour || C.reference} strokeWidth="2" /> : <circle cx={w / 2} cy={y} r={.6 * f} fill={s.active ? s.colour : '#151515'} stroke={s.colour || C.reference} strokeWidth="2" />}<text x={w / 2} y={y + .3 * f} textAnchor="middle" fill={s.active ? '#151515' : s.colour || C.reference}>{s.symbol}</text><text x={w / 2} y={y + 1.6 * f} textAnchor="middle" fill={s.colour || C.reference}>{s.value}</text>{s.bias && <><line x1={w - f} y1={y} x2={w / 2 + .7 * f} y2={y} stroke={s.colour || C.reference} markerEnd={tip} />{sideLabel(s.bias, w - f, y, 'end', s.colour)}</>}{s.parameter && <><line x1={f} y1={y} x2={w / 2 - .7 * f} y2={y} stroke={s.colour || C.reference} markerEnd={tip} />{sideLabel(s.parameter, f, y, 'start', s.colour)}</>}</g>;
+      })}</>;
+    }}</Canvas>;
 }
 export function UnitNetwork({
   state = networkState(),
-  name = 'Current network'
+  name = 'Current network',
+  children = null
 }) {
-  return <div className="nc-network" aria-label={name}><p>{name}. Input u={number(state.input)}; filled unit nodes mean active, open nodes mean inactive or the explicitly labelled kink.</p><Canvas label={name + ': shared input splits through two complete hidden-unit branches, then contributions join the output sum'} height={30}>{({
+  // Compact signed values for drawn labels; the table below keeps every digit.
+  const short = v => number(v, 3).replace('-', '−');
+  return <div className="nc-network" aria-label={name}><p>{name}. Input u={number(state.input)}; filled unit nodes mean active, open nodes mean inactive or the explicitly labelled kink.</p><Canvas label={name + ': shared input splits through two complete hidden-unit branches, then contributions join the output sum'} height={31}>{({
         w,
         f,
         tip
       }) => {
         const text = (x, y, value, colour = C.reference) => <text x={x} y={y * f} textAnchor="middle" fill={colour}>{value}</text>;
         const edge = (x1, y1, x2, y2, c = C.reference) => <line x1={x1} y1={y1 * f} x2={x2} y2={y2 * f} stroke={c} strokeWidth="2" markerEnd={tip} />;
-        return <>{text(w / 2, 4, 'u = ' + number(state.input))}<circle cx={w / 2} cy={5 * f} r={.35 * f} fill={C.reference} />{state.units.map((u, i) => {
+        return <>{text(w / 2, 4, 'u = ' + short(state.input))}<circle cx={w / 2} cy={5 * f} r={.35 * f} fill={C.reference} />{state.units.map((u, i) => {
             const x = w * (i === 0 ? .25 : .75),
               c = u.id === 1 ? C.a : C.c,
-              outside = x + (i === 0 ? -1 : 1) * 2.4 * f;
+              side = i === 0 ? -1 : 1,
+              outside = side < 0 ? Math.max(.6 * f, x - 2.2 * f) : Math.min(w - .6 * f, x + 2.2 * f);
             const node = (y, symbol) => {
               const props = {
                 fill: u.state === 'active' ? c : '#111',
@@ -228,7 +241,7 @@ export function UnitNetwork({
               };
               return <g>{u.id === 1 ? <circle cx={x} cy={y * f} r={.65 * f} {...props} /> : <rect x={x - .65 * f} y={(y - .65) * f} width={1.3 * f} height={1.3 * f} {...props} />}<text x={x} y={(y + .32) * f} textAnchor="middle" fill={u.state === 'active' ? '#111' : c}>{symbol}</text></g>;
             };
-            return <g key={u.id}>{text(x, 1, 'unit ' + u.id, c)}{text(x, 2.4, 'w=' + number(u.w), c)}{edge(w / 2, 5.4, x, 8.25, c)}{node(9, '+')}{edge(outside, 9, x + (i === 0 ? -1 : 1) * .75 * f, 9, c)}{text(outside, 8.3, 'b=' + number(u.b), c)}{text(x, 10.8, 'z=' + number(u.z), c)}{edge(x, 11.5, x, 13.25, c)}{node(14, 'R')}{text(x, 15.8, 'h=' + number(u.h), c)}{text(x, 17, u.state, c)}{edge(x, 17.5, x, 19.25, c)}{node(20, '×')}{edge(outside, 20, x + (i === 0 ? -1 : 1) * .75 * f, 20, c)}{text(outside, 19.3, 'v=' + number(u.v), c)}{text(x, 22, number(u.contribution), c)}{edge(x, 22.7, w / 2, 25.25, c)}</g>;
-          })}<circle cx={w / 2} cy={26 * f} r={.65 * f} fill="#111" stroke={C.reference} />{text(w / 2, 26.32, 'Σ')}{text(w / 2, 28, 'output ' + number(state.output))}</>;
-      }}</Canvas><Table caption="Complete unit bundles; identity travels when positions swap" headers={['unit', 'incoming w', 'bias b', 'outgoing v', 'z', 'ReLU(z)', 'contribution']} rows={state.units.map(u => [u.id, ...[u.w, u.b, u.v, u.z, u.h, u.contribution].map(v => number(v))])} /></div>;
+            return <g key={u.id}>{text(x, 1, 'unit ' + u.id, c)}{text(x, 2.4, 'w=' + short(u.w), c)}{edge(w / 2, 5.4, x, 8.25, c)}{node(9, '+')}{edge(outside, 9, x + side * .75 * f, 9, c)}{text(outside, 8.4, 'b', c)}{text(x, 10.8, 'b=' + short(u.b), c)}{text(x, 12, 'z=' + short(u.z), c)}{edge(x, 12.6, x, 14.25, c)}{node(15, 'R')}{text(x, 16.8, 'h=' + short(u.h), c)}{text(x, 18, u.state, c)}{edge(x, 18.5, x, 20.25, c)}{node(21, '×')}{edge(outside, 21, x + side * .75 * f, 21, c)}{text(outside, 20.4, 'v', c)}{text(x, 22.8, 'v=' + short(u.v), c)}{text(x, 24, 'v·h=' + short(u.contribution), c)}{edge(x, 24.6, w / 2, 27.25, c)}</g>;
+          })}<circle cx={w / 2} cy={28 * f} r={.65 * f} fill="#111" stroke={C.reference} />{text(w / 2, 28.32, 'Σ')}{text(w / 2, 30, 'output ' + short(state.output))}</>;
+      }}</Canvas>{children}<Table caption="Complete unit bundles; identity travels when positions swap" headers={['unit', 'incoming w', 'bias b', 'outgoing v', 'z', 'ReLU(z)', 'contribution']} rows={state.units.map(u => [u.id, ...[u.w, u.b, u.v, u.z, u.h, u.contribution].map(v => number(v))])} /></div>;
 }

@@ -4,7 +4,17 @@
 .queue-drawing { width: 100%; min-width: 0; }
 .queue-drawing svg { display: block; overflow: visible; max-width: 100%; }
 .queue-drawing text { fill: #e8e5df; font-family: inherit; font-size: inherit; }
-.queue-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.queue-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; align-items: start; }
+.queue-readout { white-space: nowrap; }
+.queue-topology.queue-topology--flow { flex-wrap: nowrap; }
+.queue-topology.queue-topology--flow > .queue-system { flex: 1 1 auto; min-width: 0; }
+.queue-flow-box { container-type: inline-size; }
+.queue-flow-end { flex: 0 0 auto; }
+@container (max-width: 34rem) {
+  .queue-topology.queue-topology--flow { flex-direction: column; align-items: flex-start; }
+  .queue-topology.queue-topology--flow > .queue-system { align-self: stretch; }
+  .queue-topology.queue-topology--flow > .queue-arrow { transform: rotate(90deg); margin-left: 1rem; }
+}
 .queue-panels > * { min-width: 0; }
 .queue-legend { list-style: none; padding: 0; margin: .6rem 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .875rem; }
 .queue-legend li { display: flex; align-items: baseline; gap: .5rem; }
@@ -69,3 +79,4 @@
 .queue-split-path .queue-waiting { width: 100%; box-sizing: border-box; }
 .queue-down-arrow { font-size: 1.5rem; color: #92b6c2; }
 .queue-fast-path { display: flex; align-items: center; gap: .5rem; }
+.queue-anchor { scroll-margin-top: 6rem; }

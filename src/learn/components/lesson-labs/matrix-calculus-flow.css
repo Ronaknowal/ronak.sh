@@ -3,7 +3,7 @@
 .mc-figure *, .mc-investigation * { box-sizing: border-box; }
 .mc-panels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; align-items: start; }
 .mc-panel { min-width: 0; }
-.mc-panel-title { font-size: .94rem; font-weight: 600; margin: 0 0 .7rem; color: #eee; }
+.mc-panel-title { font-size: .875rem; font-weight: 400; margin: 0 0 .4rem; color: #bdbdbd; }
 .mc-scene { display: block; width: 100%; height: auto; max-width: 30rem; margin: 0 auto; overflow: visible; }
 .mc-scene text { font-family: inherit; font-size: 14px; fill: #d5d5d5; }
 .mc-scene .mc-edge-label { font-size: 13px; fill: #ddd; paint-order: stroke; stroke: #151515; stroke-width: 4px; stroke-linejoin: round; }
@@ -50,7 +50,6 @@
 .mc-investigation button { cursor: pointer; }
 .mc-investigation button[aria-pressed=true] { border-color: #e2b660; color: #edc77f; }
 .mc-cell-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0; }
-.mc-investigation h3 { margin: 0 0 .7rem; color: #eee; font-size: 1.15rem; font-weight: 600; }
 .mc-result { margin: 1rem 0; padding: 0; }
 .mc-result strong { color: #edc77f; }
 .mc-additional-controls { margin: 1rem 0; }
@@ -60,3 +59,15 @@
 
 .mc-residual line { stroke: #dedede; stroke-width: 2; }
 .mc-path-focused .mc-arrow line,.mc-path-focused .mc-arrow path { stroke-width: 3.5; }
+.mc-selectable .mc-cell[role=button] { cursor: pointer; }
+.mc-selectable .mc-cell[role=button]:hover rect { stroke: #e2b660; }
+.mc-selectable .mc-cell[role=button]:focus { outline: none; }
+.mc-selectable .mc-cell[role=button]:focus-visible rect { stroke: #edc77f; stroke-width: 3; }
+.mc-product { margin: 1rem 0; min-width: 0; }
+.mc-product-line { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
+.mc-product-line .mc-panel { flex: 0 1 auto; min-width: 0; }
+.mc-operator { font-size: 1.4rem; color: #ccc; }
+.mc-contraction { margin: .4rem 0 0; color: #ddd; font-size: .94rem; font-variant-numeric: tabular-nums; }
+.mc-patch-linear { fill: none; stroke: #ded5bf; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.mc-patch-gap { stroke: #dedede; stroke-width: 1.5; stroke-dasharray: 1.5 3; }
+.mc-patch text { font-size: 17px; }

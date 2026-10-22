@@ -1,0 +1,7 @@
+C21 routes [Fraction(9, 16), Fraction(1, 16)] composite rows [[Fraction(5, 8), Fraction(3, 8)], [Fraction(3, 8), Fraction(5, 8)]]
+C24 forward 6 7 14 8 backward 4 28 8 24 dL/dw 52 dL/db 8
+C22 families 1024 theta at {•}: {(0,): (1,), (1,): (0,)} theta at A: {(0, 0): (1, 1), (0, 1): (1, 0), (1, 0): (0, 1), (1, 1): (0, 0)}
+practice 6 pairs 16 restrictions of a function on the union 8 coproduct maps 16
+practice 12 theta(v) = (0, 0, 2) natural transformations 9
+C25 amber vs cyan routes {'s0': ('Region', 'Region'), 's1': ('Wrong', 'Region')}
+all corrections numbers check

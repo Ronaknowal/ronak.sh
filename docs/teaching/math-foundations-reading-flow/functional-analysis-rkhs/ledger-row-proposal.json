@@ -1,140 +1,182 @@
 {
-  "topic": "functional-analysis-rkhs",
-  "row": {
-    "revision": 4,
-    "deliveryMode": "full",
-    "record": "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/reading-flow-revision.md",
-    "content": {
-      "status": "complete",
-      "completedAt": "2026-10-17T16:41:39.158500+00:00",
-      "manuscript": "src/learn/data/topics/functional-analysis-rkhs.jsx",
-      "visualSpecifications": "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/design-r2.md",
-      "files": {
-        "src/learn/data/topics/functional-analysis-rkhs.jsx": "f914e38bae89498642d9dbf528f8e268bc1841e9672d2cc228a831c28a7f0336",
-        "src/learn/components/lesson-labs/FunctionalAnalysisDrawings.jsx": "9b7a27b959345866df0e2efedc34d23fb1d4808d0293de9047eb79a3e164bd49",
-        "src/learn/components/lesson-labs/FunctionalAnalysisLabs.jsx": "d86e599b9b6743892709916e87d56bbd320e576ea09e7a5dd697f4b506c5b7f0",
-        "src/learn/components/lesson-labs/functional-analysis-labs.css": "740e001f9cc0d84ff76b3b26f0db686f0299deebf5daa916afd662e77216e824",
-        "src/learn/data/functional-analysis-models.js": "103027230508c8849a03ebc75d561bbb6a70fbd287cdd2319eb97685bf68d5ed",
-        "src/learn/data/functional-analysis-examples.js": "8503337528c8a49a90b6b500018c897abef58d63d0642cc989725419349e256e",
-        "src/learn/data/functional-analysis-capstone-data.js": "f0b8709919182cc952dd0a0c1fc8ed975c517c7085e92e6d52cb9ab7e0628938",
-        "src/learn/data/functional-analysis-library-output.js": "7e133a621fdf662e2177a7bca6e76b4cf3c8e03517a009ff80925a4d8ece3ec3",
-        "public/learn-assets/functional-analysis/kernel_ridge_library.py": "c40d762f61b3a5e96d94bd00936ca4ef7215ba7fc672a209ceb9d66c6322cae7",
-        "src/learn/data/curriculum/blueprints/functional-analysis-rkhs.js": "cd05da6d3f33a38bb81c54953a0a89e9cee01032f5c5b92e76804b876256faa3",
-        "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/design-r1.md": "c62f8b6047f51cac5a282d30202fe6ff64eb566777e952f9d0742e56d918c606",
-        "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/design-r2.md": "67885fdf5837a67ae4bd5bf74d15c8dc2e5c92a8773ddee48d4b965ee333b1e8",
-        "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/reading-flow-revision.md": "7ae5cc633bdc989822033df9ab6a22085f42eb45984d1a26ab5ed88e5cf33413"
-      }
-    },
-    "implementation": {
-      "status": "in-progress"
-    },
-    "nextAction": "Independent runtime review of revision 4 (record: reading-flow-revision.md), corrections and closure, then coordinator integration.",
-    "previousRevisions": [
-      {
-        "revision": 1,
-        "deliveryMode": "full",
-        "content": {
-          "status": "complete"
-        },
-        "implementation": {
-          "status": "complete",
-          "evidence": [
-            "docs/teaching/LESSON-VISUAL-LAYOUT-REVIEW.md",
-            "docs/teaching/evidence/lesson-visual-layout-review.json"
-          ]
-        },
-        "record": "docs/teaching/FUNCTIONAL-ANALYSIS-RKHS-VERIFICATION.md",
-        "legacyReview": true,
-        "nextAction": "Both phases have recorded completion; use the current user request for the next scope. Visual-layout follow-up reviewed on 14 September 2026; see docs/teaching/LESSON-VISUAL-LAYOUT-REVIEW.md for the current presentation evidence and its limits."
+  "revision": 5,
+  "deliveryMode": "full",
+  "record": "docs/teaching/math-foundations-reading-flow/skill-conformance-review/functional-analysis-rkhs.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-10-20T05:22:51.702233+00:00",
+    "manuscript": "src/learn/data/topics/functional-analysis-rkhs.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/FunctionalAnalysisDrawings.jsx",
+    "files": {
+      "src/learn/data/topics/functional-analysis-rkhs.jsx": "29da15169b173711724f51b9e954447fb0e4475bf1e4125af9bd1adc3f4469a8",
+      "src/learn/components/lesson-labs/FunctionalAnalysisDrawings.jsx": "1c19f0716469168bc9461b4eb428388b7c75bf49c55d876f0d71dd9d9f77f560",
+      "src/learn/components/lesson-labs/FunctionalAnalysisLabs.jsx": "a96bb5b62d8dfc6bc4a9ed688e5844cf6e54bc8d0fde800514a738490358c8ff",
+      "src/learn/components/lesson-labs/functional-analysis-labs.css": "ef77d421170095c286aca2d9d84e4a91f224659c3df4505a708d9db5028afae1",
+      "src/learn/data/functional-analysis-models.js": "103027230508c8849a03ebc75d561bbb6a70fbd287cdd2319eb97685bf68d5ed",
+      "src/learn/data/functional-analysis-examples.js": "8503337528c8a49a90b6b500018c897abef58d63d0642cc989725419349e256e",
+      "src/learn/data/functional-analysis-capstone-data.js": "f0b8709919182cc952dd0a0c1fc8ed975c517c7085e92e6d52cb9ab7e0628938",
+      "src/learn/data/functional-analysis-library-output.js": "7e133a621fdf662e2177a7bca6e76b4cf3c8e03517a009ff80925a4d8ece3ec3",
+      "public/learn-assets/functional-analysis/kernel_ridge_library.py": "c40d762f61b3a5e96d94bd00936ca4ef7215ba7fc672a209ceb9d66c6322cae7",
+      "src/learn/data/curriculum/blueprints/functional-analysis-rkhs.js": "cd05da6d3f33a38bb81c54953a0a89e9cee01032f5c5b92e76804b876256faa3"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "nextAction": "Reviewer confirms skill-conformance corrections; coordinator integration.",
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+        "status": "complete"
       },
-      {
-        "revision": 2,
-        "deliveryMode": "full",
-        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
-        "content": {
-          "status": "complete",
-          "completedAt": "2026-09-21T15:16:47.188Z",
-          "manuscript": "src/learn/data/topics/functional-analysis-rkhs.jsx",
-          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
-          "files": {
-            "src/learn/data/topics/functional-analysis-rkhs.jsx": "3765cacb0054566b3a929d240b186a60a5e42e8185272054336a2ce862d48e01",
-            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
-            "src/learn/data/curriculum/blueprints/functional-analysis-rkhs.js": "83bb2e9a5063d661e9855c8477a79f178efd2129b2098e1463b7b09944316587",
-            "src/learn/data/functional-analysis-examples.js": "d0b1768f86359681fcb729bc711bbdb03e441b5fc09865439dc1f16327572998"
-          }
-        },
-        "implementation": {
-          "status": "complete",
-          "completedAt": "2026-09-21T15:16:47.190Z",
-          "reviewedFiles": {
-            "src/learn/data/topics/functional-analysis-rkhs.jsx": "3765cacb0054566b3a929d240b186a60a5e42e8185272054336a2ce862d48e01",
-            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
-            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
-            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
-            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
-            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
-            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
-            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
-            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
-            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
-            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
-            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
-            "src/learn/components/lesson-labs/FunctionalAnalysisLabs.jsx": "f2d8b4df97b8464e7411973febd1a732910f76b481341f8708093689a51deff0",
-            "src/learn/data/functional-analysis-models.js": "d4606e42993e5fd512b9006100d91a67b4da7ca78ba777477e2004622e65265c",
-            "src/learn/components/lesson-labs/functional-analysis-labs.css": "db898850eaf1b4d0f1e6e8f4d961e9d687292b30ad234b87208fb2686bfa7938",
-            "src/learn/data/functional-analysis-examples.js": "d0b1768f86359681fcb729bc711bbdb03e441b5fc09865439dc1f16327572998",
-            "src/learn/data/curriculum/blueprints/functional-analysis-rkhs.js": "83bb2e9a5063d661e9855c8477a79f178efd2129b2098e1463b7b09944316587"
-          }
-        },
-        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      "implementation": {
+        "status": "complete",
+        "evidence": [
+          "docs/teaching/LESSON-VISUAL-LAYOUT-REVIEW.md",
+          "docs/teaching/evidence/lesson-visual-layout-review.json"
+        ]
       },
-      {
-        "revision": 3,
-        "deliveryMode": "full",
-        "record": "docs/teaching/implementation-depth/MATH-LIBRARY-REMEDIATION.md",
-        "content": {
-          "status": "complete",
-          "completedAt": "2026-09-21T20:08:19.143Z",
-          "manuscript": "src/learn/data/topics/functional-analysis-rkhs.jsx",
-          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
-          "files": {
-            "src/learn/data/topics/functional-analysis-rkhs.jsx": "63c997a0cc9186f76072397a353161efd7395d84f457ed67a45eff89e8deb037",
-            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
-            "src/learn/data/curriculum/blueprints/functional-analysis-rkhs.js": "83bb2e9a5063d661e9855c8477a79f178efd2129b2098e1463b7b09944316587",
-            "src/learn/data/functional-analysis-examples.js": "d0b1768f86359681fcb729bc711bbdb03e441b5fc09865439dc1f16327572998",
-            "src/learn/data/functional-analysis-library-output.js": "7e133a621fdf662e2177a7bca6e76b4cf3c8e03517a009ff80925a4d8ece3ec3",
-            "public/learn-assets/functional-analysis/kernel_ridge_library.py": "f064ca3e2f0b481311393be1c5c9fb957e7bd04b8c1c349ae4b17fcc1d450d89"
-          }
+      "record": "docs/teaching/FUNCTIONAL-ANALYSIS-RKHS-VERIFICATION.md",
+      "legacyReview": true,
+      "nextAction": "Both phases have recorded completion; use the current user request for the next scope. Visual-layout follow-up reviewed on 14 September 2026; see docs/teaching/LESSON-VISUAL-LAYOUT-REVIEW.md for the current presentation evidence and its limits."
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:47.188Z",
+        "manuscript": "src/learn/data/topics/functional-analysis-rkhs.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/functional-analysis-rkhs.jsx": "3765cacb0054566b3a929d240b186a60a5e42e8185272054336a2ce862d48e01",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/functional-analysis-rkhs.js": "83bb2e9a5063d661e9855c8477a79f178efd2129b2098e1463b7b09944316587",
+          "src/learn/data/functional-analysis-examples.js": "d0b1768f86359681fcb729bc711bbdb03e441b5fc09865439dc1f16327572998"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:47.190Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/functional-analysis-rkhs.jsx": "3765cacb0054566b3a929d240b186a60a5e42e8185272054336a2ce862d48e01",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/FunctionalAnalysisLabs.jsx": "f2d8b4df97b8464e7411973febd1a732910f76b481341f8708093689a51deff0",
+          "src/learn/data/functional-analysis-models.js": "d4606e42993e5fd512b9006100d91a67b4da7ca78ba777477e2004622e65265c",
+          "src/learn/components/lesson-labs/functional-analysis-labs.css": "db898850eaf1b4d0f1e6e8f4d961e9d687292b30ad234b87208fb2686bfa7938",
+          "src/learn/data/functional-analysis-examples.js": "d0b1768f86359681fcb729bc711bbdb03e441b5fc09865439dc1f16327572998",
+          "src/learn/data/curriculum/blueprints/functional-analysis-rkhs.js": "83bb2e9a5063d661e9855c8477a79f178efd2129b2098e1463b7b09944316587"
+        }
+      },
+      "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+    },
+    {
+      "revision": 3,
+      "deliveryMode": "full",
+      "record": "docs/teaching/implementation-depth/MATH-LIBRARY-REMEDIATION.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:19.143Z",
+        "manuscript": "src/learn/data/topics/functional-analysis-rkhs.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/functional-analysis-rkhs.jsx": "63c997a0cc9186f76072397a353161efd7395d84f457ed67a45eff89e8deb037",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/functional-analysis-rkhs.js": "83bb2e9a5063d661e9855c8477a79f178efd2129b2098e1463b7b09944316587",
+          "src/learn/data/functional-analysis-examples.js": "d0b1768f86359681fcb729bc711bbdb03e441b5fc09865439dc1f16327572998",
+          "src/learn/data/functional-analysis-library-output.js": "7e133a621fdf662e2177a7bca6e76b4cf3c8e03517a009ff80925a4d8ece3ec3",
+          "public/learn-assets/functional-analysis/kernel_ridge_library.py": "f064ca3e2f0b481311393be1c5c9fb957e7bd04b8c1c349ae4b17fcc1d450d89"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:19.175Z",
+        "reviewedFiles": {
+          "public/learn-assets/functional-analysis/kernel_ridge_library.py": "f064ca3e2f0b481311393be1c5c9fb957e7bd04b8c1c349ae4b17fcc1d450d89",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/lesson-labs/FunctionalAnalysisLabs.jsx": "f2d8b4df97b8464e7411973febd1a732910f76b481341f8708093689a51deff0",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/MechanismProgram.jsx": "347fde8eefd4ce624c0db36597d4a421412a7c70a60e4a553a708f30f4b9d920",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/functional-analysis-labs.css": "db898850eaf1b4d0f1e6e8f4d961e9d687292b30ad234b87208fb2686bfa7938",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/mechanism-program.css": "a2758dfc67cd54052aebf4f753b08fa66a054766da862bdb9aa6fa0c54e83316",
+          "src/learn/data/curriculum/blueprints/functional-analysis-rkhs.js": "83bb2e9a5063d661e9855c8477a79f178efd2129b2098e1463b7b09944316587",
+          "src/learn/data/functional-analysis-examples.js": "d0b1768f86359681fcb729bc711bbdb03e441b5fc09865439dc1f16327572998",
+          "src/learn/data/functional-analysis-library-output.js": "7e133a621fdf662e2177a7bca6e76b4cf3c8e03517a009ff80925a4d8ece3ec3",
+          "src/learn/data/functional-analysis-models.js": "d4606e42993e5fd512b9006100d91a67b4da7ca78ba777477e2004622e65265c",
+          "src/learn/data/topics/functional-analysis-rkhs.jsx": "63c997a0cc9186f76072397a353161efd7395d84f457ed67a45eff89e8deb037",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+        }
+      },
+      "nextAction": "Scoped implementation-depth revision complete; retain source-bound evidence. User acceptance remains separate."
+    },
+    {
+      "revision": 4,
+      "deliveryMode": "full",
+      "record": "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/reading-flow-revision.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-10-17T16:41:39.158500+00:00",
+        "manuscript": "src/learn/data/topics/functional-analysis-rkhs.jsx",
+        "visualSpecifications": "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/design-r2.md",
+        "files": {
+          "src/learn/data/topics/functional-analysis-rkhs.jsx": "f914e38bae89498642d9dbf528f8e268bc1841e9672d2cc228a831c28a7f0336",
+          "src/learn/components/lesson-labs/FunctionalAnalysisDrawings.jsx": "9b7a27b959345866df0e2efedc34d23fb1d4808d0293de9047eb79a3e164bd49",
+          "src/learn/components/lesson-labs/FunctionalAnalysisLabs.jsx": "d86e599b9b6743892709916e87d56bbd320e576ea09e7a5dd697f4b506c5b7f0",
+          "src/learn/components/lesson-labs/functional-analysis-labs.css": "740e001f9cc0d84ff76b3b26f0db686f0299deebf5daa916afd662e77216e824",
+          "src/learn/data/functional-analysis-models.js": "103027230508c8849a03ebc75d561bbb6a70fbd287cdd2319eb97685bf68d5ed",
+          "src/learn/data/functional-analysis-examples.js": "8503337528c8a49a90b6b500018c897abef58d63d0642cc989725419349e256e",
+          "src/learn/data/functional-analysis-capstone-data.js": "f0b8709919182cc952dd0a0c1fc8ed975c517c7085e92e6d52cb9ab7e0628938",
+          "src/learn/data/functional-analysis-library-output.js": "7e133a621fdf662e2177a7bca6e76b4cf3c8e03517a009ff80925a4d8ece3ec3",
+          "public/learn-assets/functional-analysis/kernel_ridge_library.py": "c40d762f61b3a5e96d94bd00936ca4ef7215ba7fc672a209ceb9d66c6322cae7",
+          "src/learn/data/curriculum/blueprints/functional-analysis-rkhs.js": "cd05da6d3f33a38bb81c54953a0a89e9cee01032f5c5b92e76804b876256faa3",
+          "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/design-r1.md": "c62f8b6047f51cac5a282d30202fe6ff64eb566777e952f9d0742e56d918c606",
+          "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/design-r2.md": "67885fdf5837a67ae4bd5bf74d15c8dc2e5c92a8773ddee48d4b965ee333b1e8",
+          "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/reading-flow-revision.md": "7ae5cc633bdc989822033df9ab6a22085f42eb45984d1a26ab5ed88e5cf33413"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-10-17T16:47:03.182348+00:00",
+        "reviewedFiles": {
+          "src/learn/data/topics/functional-analysis-rkhs.jsx": "f914e38bae89498642d9dbf528f8e268bc1841e9672d2cc228a831c28a7f0336",
+          "src/learn/components/lesson-labs/FunctionalAnalysisDrawings.jsx": "9b7a27b959345866df0e2efedc34d23fb1d4808d0293de9047eb79a3e164bd49",
+          "src/learn/components/lesson-labs/FunctionalAnalysisLabs.jsx": "d86e599b9b6743892709916e87d56bbd320e576ea09e7a5dd697f4b506c5b7f0",
+          "src/learn/components/lesson-labs/functional-analysis-labs.css": "740e001f9cc0d84ff76b3b26f0db686f0299deebf5daa916afd662e77216e824",
+          "src/learn/data/functional-analysis-models.js": "103027230508c8849a03ebc75d561bbb6a70fbd287cdd2319eb97685bf68d5ed",
+          "src/learn/data/functional-analysis-examples.js": "8503337528c8a49a90b6b500018c897abef58d63d0642cc989725419349e256e",
+          "src/learn/data/functional-analysis-capstone-data.js": "f0b8709919182cc952dd0a0c1fc8ed975c517c7085e92e6d52cb9ab7e0628938",
+          "src/learn/data/functional-analysis-library-output.js": "7e133a621fdf662e2177a7bca6e76b4cf3c8e03517a009ff80925a4d8ece3ec3",
+          "public/learn-assets/functional-analysis/kernel_ridge_library.py": "c40d762f61b3a5e96d94bd00936ca4ef7215ba7fc672a209ceb9d66c6322cae7",
+          "src/learn/data/curriculum/blueprints/functional-analysis-rkhs.js": "cd05da6d3f33a38bb81c54953a0a89e9cee01032f5c5b92e76804b876256faa3",
+          "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/design-r1.md": "c62f8b6047f51cac5a282d30202fe6ff64eb566777e952f9d0742e56d918c606",
+          "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/design-r2.md": "67885fdf5837a67ae4bd5bf74d15c8dc2e5c92a8773ddee48d4b965ee333b1e8",
+          "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/reading-flow-revision.md": "7ae5cc633bdc989822033df9ab6a22085f42eb45984d1a26ab5ed88e5cf33413",
+          "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/independent-review-r4.md": "bb6a46020caa2f4d683f890309fc481b2cd4b9674936393d86cf8341a525cdd4"
         },
-        "implementation": {
-          "status": "complete",
-          "completedAt": "2026-09-21T20:08:19.175Z",
-          "reviewedFiles": {
-            "public/learn-assets/functional-analysis/kernel_ridge_library.py": "f064ca3e2f0b481311393be1c5c9fb957e7bd04b8c1c349ae4b17fcc1d450d89",
-            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
-            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
-            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
-            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
-            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
-            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
-            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
-            "src/learn/components/lesson-labs/FunctionalAnalysisLabs.jsx": "f2d8b4df97b8464e7411973febd1a732910f76b481341f8708093689a51deff0",
-            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
-            "src/learn/components/lesson-labs/MechanismProgram.jsx": "347fde8eefd4ce624c0db36597d4a421412a7c70a60e4a553a708f30f4b9d920",
-            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
-            "src/learn/components/lesson-labs/functional-analysis-labs.css": "db898850eaf1b4d0f1e6e8f4d961e9d687292b30ad234b87208fb2686bfa7938",
-            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
-            "src/learn/components/lesson-labs/mechanism-program.css": "a2758dfc67cd54052aebf4f753b08fa66a054766da862bdb9aa6fa0c54e83316",
-            "src/learn/data/curriculum/blueprints/functional-analysis-rkhs.js": "83bb2e9a5063d661e9855c8477a79f178efd2129b2098e1463b7b09944316587",
-            "src/learn/data/functional-analysis-examples.js": "d0b1768f86359681fcb729bc711bbdb03e441b5fc09865439dc1f16327572998",
-            "src/learn/data/functional-analysis-library-output.js": "7e133a621fdf662e2177a7bca6e76b4cf3c8e03517a009ff80925a4d8ece3ec3",
-            "src/learn/data/functional-analysis-models.js": "d4606e42993e5fd512b9006100d91a67b4da7ca78ba777477e2004622e65265c",
-            "src/learn/data/topics/functional-analysis-rkhs.jsx": "63c997a0cc9186f76072397a353161efd7395d84f457ed67a45eff89e8deb037",
-            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
-          }
-        },
-        "nextAction": "Scoped implementation-depth revision complete; retain source-bound evidence. User acceptance remains separate."
-      }
-    ]
-  }
+        "independentReview": "docs/teaching/math-foundations-reading-flow/functional-analysis-rkhs/independent-review-r4.md"
+      },
+      "nextAction": "None in this scope. User acceptance pending."
+    }
+  ]
 }

@@ -7,7 +7,7 @@ import './functional-analysis-labs.css';
 // comparison operand, dotted = residual. Lavender and rose identify the two readings in F09.
 export const fmt = (value, digits = 6) => flowNumber(value, digits);
 
-export function scales({ width = 360, height = 220, left = 40, right = 14, top = 14, bottom = 40, x = [0, 1], y = [0, 1] }) {
+export function scales({ width = 360, height = 220, left = 40, right = 14, top = 14, bottom = 44, x = [0, 1], y = [0, 1] }) {
   const sx = value => left + (value - x[0]) * (width - left - right) / (x[1] - x[0]);
   const sy = value => height - bottom - (value - y[0]) * (height - top - bottom) / (y[1] - y[0]);
   return { sx, sy, width, height, left, right, top, bottom, x, y };
@@ -30,7 +30,7 @@ export function Axes({ s, xTicks = [s.x[0], s.x[1]], yTicks = [s.y[0], s.y[1]], 
     <line x1={s.left} x2={s.left} y1={s.top} y2={s.height - s.bottom} />
     {xTicks.map(t => <g key={`x${t}`}><line x1={s.sx(t)} x2={s.sx(t)} y1={s.height - s.bottom} y2={s.height - s.bottom + 4} /><text x={s.sx(t)} y={s.height - s.bottom + 17} textAnchor="middle">{fmt(t, 3)}</text></g>)}
     {yTicks.map(t => <g key={`y${t}`}><line x1={s.left - 4} x2={s.left} y1={s.sy(t)} y2={s.sy(t)} /><text x={s.left - 7} y={s.sy(t) + 4} textAnchor="end">{fmt(t, 3)}</text></g>)}
-    {xLabel && <text className="fa-axis-name" x={(s.left + s.width - s.right) / 2} y={s.height - 3} textAnchor="middle">{xLabel}</text>}
+    {xLabel && <text className="fa-axis-name" x={(s.left + s.width - s.right) / 2} y={s.height - 6} textAnchor="middle">{xLabel}</text>}
     {yLabel && <text className="fa-axis-name" x={s.left - 2} y={s.top - 8} textAnchor="start">{yLabel}</text>}
   </g>;
 }
@@ -43,8 +43,8 @@ export function Drawing({ id, label, children, caption, wide = false }) {
   </figure>;
 }
 
-export function Panel({ s, label, children, small = false }) {
-  return <svg className={small ? 'fa-svg fa-svg--small' : 'fa-svg'} viewBox={`0 0 ${s.width} ${s.height}`} role="img" aria-label={label}><title>{label}</title>{children}</svg>;
+export function Panel({ s, label, children, small = false, grid = false }) {
+  return <svg className={`fa-svg${small ? ' fa-svg--small' : ''}${grid ? ' fa-svg--grid' : ''}`} viewBox={`0 0 ${s.width} ${s.height}`} role="img" aria-label={label}><title>{label}</title>{children}</svg>;
 }
 
 // F01: two curves and their sum, with the heights added at three marked inputs.
@@ -98,6 +98,36 @@ export function ThreeNormsDrawing() {
   </Drawing>;
 }
 
+// F02a: the ℓ¹ and ℓ² unit balls with u, v and the diagonals u ± v, drawn at equal scale.
+export function UnitBallsDrawing() {
+  const s = scales({ x: [-1.45, 1.45], y: [-1.45, 1.45], width: 230, height: 230, left: 10, right: 10, top: 10, bottom: 10 });
+  const P = ([a, b]) => [s.sx(a), s.sy(b)];
+  const origin = P([0, 0]);
+  const panel = (kind, title, length) => <Panel s={s} grid label={`The ${title} with u, v, u + v and u − v`} key={kind}>
+    <ArrowMarker />
+    <line className="fa-level" x1={s.sx(-1.45)} x2={s.sx(1.45)} y1={origin[1]} y2={origin[1]} />
+    <line className="fa-level" x1={origin[0]} x2={origin[0]} y1={s.sy(-1.45)} y2={s.sy(1.45)} />
+    {kind === 'l1'
+      ? <path className="fa-line fa-ref fa-thin" d={`M${P([1, 0])} L${P([0, 1])} L${P([-1, 0])} L${P([0, -1])} Z`} />
+      : <circle className="fa-line fa-ref fa-thin" cx={origin[0]} cy={origin[1]} r={s.sx(1) - s.sx(0)} />}
+    <text className="fa-label fa-muted" x={s.sx(-1.4)} y={s.sy(1.2)}>{title}</text>
+    <Arrow from={origin} to={P([1, 0])} className="fa-ref" />
+    <Arrow from={origin} to={P([0, 1])} className="fa-cmp" />
+    <Arrow from={origin} to={P([1, 1])} className="fa-result" />
+    <Arrow from={origin} to={P([1, -1])} className="fa-result" />
+    <text className="fa-label fa-ref" x={s.sx(1.04)} y={s.sy(0.1)}>u</text>
+    <text className="fa-label fa-cmp" x={s.sx(0.1)} y={s.sy(1.1)}>v</text>
+    <text className="fa-label fa-result" x={s.sx(0.98)} y={s.sy(1.18)} textAnchor="end">u + v</text>
+    <text className="fa-label fa-result" x={s.sx(0.98)} y={s.sy(-1.3)} textAnchor="end">u − v</text>
+    <text className="fa-label fa-result" x={s.sx(0.5)} y={s.sy(0.18)}>{length}</text>
+    <text className="fa-label fa-result" x={s.sx(0.5)} y={s.sy(-0.32)}>{length}</text>
+  </Panel>;
+  return <Drawing id="FA-F02a" label="Unit balls of the ℓ¹ and ℓ² norms with the parallelogram test" caption={<>First panel: the ℓ¹ unit ball |a| + |b| ≤ 1 is a diamond. u = (1, 0) (pale) and v = (0, 1) (dashed) lie on it, and both diagonals u + v and u − v (amber) have ℓ¹ length 2, so ‖u + v‖₁² + ‖u − v‖₁² = 4 + 4 = 8, against 2‖u‖₁² + 2‖v‖₁² = 4. Second panel: the Euclidean unit ball is a circle; the same diagonals have length √2, so the squared diagonals add to 2 + 2 = 4, equal to 2‖u‖² + 2‖v‖² = 4, as the parallelogram identity requires. Both panels use equal horizontal and vertical scales.</>}>
+    {panel('l1', 'ℓ¹ ball', '2')}
+    {panel('l2', 'ℓ² ball', '√2')}
+  </Drawing>;
+}
+
 // F03: truncations of (1, 1/2, 1/4, ...) as bars; the missing tail is drawn faint.
 export function CompletionDrawing() {
   const s = scales({ x: [0, 8], y: [0, 1.1], height: 230, left: 64 });
@@ -139,7 +169,7 @@ export function ProjectionDrawing() {
     <Panel s={s} label="Vector f, its projection p on the line of constants, and the perpendicular residual">
       <ArrowMarker />
       <line className="fa-subspace" x1={s.sx(-0.1)} x2={s.sx(0.75)} y1={s.sy(0)} y2={s.sy(0)} />
-      <text className="fa-label fa-muted" x={s.sx(0.72)} y={s.sy(0) + 16} textAnchor="end">W: constants</text>
+      <text className="fa-label fa-muted" x={s.sx(0.75) - 2} y={s.sy(0) + 18} textAnchor="end">W</text>
       <Arrow from={origin} to={f} className="fa-ref" />
       <Arrow from={origin} to={p} className="fa-result" />
       <line className="fa-resid" x1={p[0]} y1={p[1]} x2={f[0]} y2={f[1]} />
@@ -163,7 +193,7 @@ export function RieszDrawing() {
   return <Drawing id="FA-F05" label="Level lines of a bounded functional and its representer" caption={<>The functional ℓ(v) = v₁ + v₂/2 is constant along each slanted line: ℓ = 0 (its nullspace), ℓ = 1 and ℓ = −1/2. Start from u = (1, 0), which has ℓ(u) = 1, and remove its projection onto the nullspace: z = (0.8, 0.4) (amber) is perpendicular to the nullspace and still has ℓ(z) = 1. Scaling it to r = z/‖z‖² = (1, 0.5) gives ℓ(v) = ⟨v, r⟩ for every v.</>}>
     <Panel s={s} label="Parallel level lines, the vector u, its corrected version z and the representer r">
       <ArrowMarker />
-      {[-0.5, 0, 1].map(c => { const [a, b] = line(c); return <g key={c}><line className={c === 0 ? 'fa-subspace' : 'fa-level'} x1={P(a)[0]} y1={P(a)[1]} x2={P(b)[0]} y2={P(b)[1]} /><text className="fa-label fa-muted" x={P(b)[0] + 4} y={P(b)[1] + 14}>ℓ = {c === -0.5 ? '−1/2' : c}</text></g>; })}
+      {[-0.5, 0, 1].map(c => { const [a, b] = line(c); return <g key={c}><line className={c === 0 ? 'fa-subspace' : 'fa-level'} x1={P(a)[0]} y1={P(a)[1]} x2={P(b)[0]} y2={P(b)[1]} />{c === -0.5 ? <text className="fa-label fa-muted" x={P(a)[0] - 12} y={P(a)[1] - 2} textAnchor="end">ℓ = −1/2</text> : <text className="fa-label fa-muted" x={P(b)[0] + 10} y={P(b)[1] + 14}>ℓ = {c}</text>}</g>; })}
       <path className="fa-right-angle" d={`M${P([-0.045, 0.09])[0]},${P([-0.045, 0.09])[1]} L${P([0.0444, 0.1347])[0]},${P([0.0444, 0.1347])[1]} L${P([0.0894, 0.0447])[0]},${P([0.0894, 0.0447])[1]}`} />
       <Arrow from={origin} to={P([1, 0])} className="fa-ref" />
       <Arrow from={origin} to={P([0.8, 0.4])} className="fa-result" />
@@ -190,7 +220,7 @@ export function ModeExpansionDrawing() {
       <Axes s={b} xTicks={[0, .5, 1]} yTicks={[0, .5, 1]} />
       <path className="fa-line fa-ref fa-thick" d={curvePath(t => t, b)} />
       {[1, 3, 10].map((n, i) => <path key={n} className={`fa-line fa-result fa-step-${i}`} d={curvePath(t => identityPartialSum(n, t), b)} />)}
-      <text className="fa-label fa-result fa-step-0" x={b.sx(0.99)} y={b.sy(identityPartialSum(1, 0.99)) + 16} textAnchor="end">1 mode</text>
+      <text className="fa-label fa-result fa-step-0" x={b.sx(0.42)} y={b.sy(identityPartialSum(1, 0.42)) - 7} textAnchor="end">1 mode</text>
       <text className="fa-label" x={b.sx(0.97)} y={b.sy(1.04)} textAnchor="end">t, 3 and 10 modes</text>
     </Panel>
   </Drawing>;
@@ -200,8 +230,8 @@ export function ModeExpansionDrawing() {
 export function SlopeAccumulationDrawing() {
   const slopes = [2, -1, 1, 0];
   const value = t => slopes.reduce((sum, g, i) => sum + g * Math.max(0, Math.min(t, (i + 1) / 4) - i / 4), 0);
-  const a = scales({ y: [-1.5, 2.5], height: 182, top: 26 });
-  const b = scales({ y: [-0.1, 0.8], height: 202, top: 26 });
+  const a = scales({ y: [-1.5, 3], height: 216, top: 40 });
+  const b = scales({ y: [-0.1, 0.8], height: 206, top: 26 });
   return <Drawing id="FA-F07" label="Slopes on four intervals and the curve they accumulate" caption="First panel: the slope g on each quarter, 2, −1, 1, 0. Second panel: f(t) = ∫₀ᵗ g, starting at f(0) = 0. Each quarter adds slope × width: +0.5, −0.25, +0.25, 0. The curve rises, falls and rises again, then stays flat where the slope is 0.">
     <Panel s={a} label="Slope bars on the four quarters">
       <Axes s={a} xTicks={[0, .25, .5, .75, 1]} yTicks={[-1, 0, 2]} yLabel="g = f′" />
@@ -225,7 +255,7 @@ function Hatch({ x, y, size, width = size }) {
 // Signed cell grid. Sign is carried by hatching and the printed value, magnitude by opacity.
 export function SignedGrid({ s, matrix, labels, maxAbs, x0, y0, cell, title }) {
   return <g>
-    {title && <text className="fa-label" x={x0} y={y0 - 26}>{title}</text>}
+    {title && <text className="fa-label" x={x0} y={y0 - 34}>{title}</text>}
     {labels.map((label, j) => <text key={`c${j}`} className="fa-label fa-muted" x={x0 + cell * (j + .5)} y={y0 - 8} textAnchor="middle">{label}</text>)}
     {matrix.map((row, i) => <g key={i}>
       <text className="fa-label fa-muted" x={x0 - 6} y={y0 + cell * (i + .5) + 4} textAnchor="end">{labels[i]}</text>
@@ -238,13 +268,13 @@ export function SignedGrid({ s, matrix, labels, maxAbs, x0, y0, cell, title }) {
   </g>;
 }
 
-export function SignKey({ x, y, maxAbs }) {
+export function SignKey({ x, y }) {
   return <g className="fa-key">
     <rect className="fa-cell" x={x} y={y} width={18} height={14} style={{ fillOpacity: .5 }} />
     <Hatch x={x} y={y} size={14} width={18} />
-    <text className="fa-label fa-muted" x={x + 24} y={y + 11}>negative (hatched) −{fmt(maxAbs, 2)}</text>
-    <rect className="fa-cell" x={x} y={y + 20} width={18} height={14} style={{ fillOpacity: .5 }} />
-    <text className="fa-label fa-muted" x={x + 24} y={y + 31}>positive +{fmt(maxAbs, 2)}; paler = nearer 0</text>
+    <text className="fa-label fa-muted" x={x + 24} y={y + 12}>hatched: negative</text>
+    <rect className="fa-cell" x={x} y={y + 24} width={18} height={14} style={{ fillOpacity: .5 }} />
+    <text className="fa-label fa-muted" x={x + 24} y={y + 36}>solid: positive</text>
   </g>;
 }
 
@@ -266,7 +296,7 @@ export function FeatureLiftDrawing() {
         <circle className="fa-dot fa-ref" cx={from[0]} cy={from[1]} r={3.5} />
         <line className="fa-lift" x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1] + 4} />
         <circle className="fa-dot fa-result" cx={to[0]} cy={to[1]} r={4} />
-        <text className="fa-label fa-muted" x={from[0]} y={from[1] + 16} textAnchor="middle">{fmt(x)}</text>
+        <text className="fa-label fa-muted" x={from[0]} y={from[1] + 22} textAnchor="middle">{fmt(x)}</text>
       </g>; })}
       <text className="fa-label fa-muted" x={a.sx(-1.5)} y={a.sy(1.15)}>feature plane (√2x, x²)</text>
     </Panel>
@@ -305,7 +335,7 @@ export function DuplicateReadingsDrawing() {
       <path className="fa-line fa-result" d={curvePath(state.predict, s)} />
       {state.xs.map((x, i) => <g key={i}><circle className="fa-dot fa-ref" cx={s.sx(x)} cy={s.sy(state.ys[i])} r={4.5} /><line className="fa-resid" x1={s.sx(x)} x2={s.sx(x)} y1={s.sy(state.ys[i])} y2={s.sy(state.predict(x))} /></g>)}
       <text className="fa-label" x={s.sx(.5) + 8} y={s.sy(1.5) + 4}>target 1.5</text>
-      <text className="fa-label" x={s.sx(.5) + 8} y={s.sy(.5) + 12}>target 0.5</text>
+      <text className="fa-label" x={s.sx(.5)} y={s.sy(.5) + 24} textAnchor="middle">target 0.5</text>
     </Panel>
   </Drawing>;
 }
@@ -327,7 +357,7 @@ export function OperatorModesDrawing() {
   const bridge = gramOperatorBridge(50);
   // Log-log axes: x = log10 n, y = log10 gap.
   const a = scales({ x: [0.9, 2.4], y: [-6.2, -2.8], height: 220, left: 50 });
-  const b = scales({ y: [-1.6, 1.6], height: 220 });
+  const b = scales({ y: [-1.6, 1.6], height: 236, top: 30 });
   const hues = ['fa-lav', 'fa-rose', 'fa-cmp'];
   const shift = [-0.025, 0, 0.025];
   return <Drawing id="FA-F11" label="The gap between Gram-matrix and operator eigenvalues shrinks like 1/(12n²), and Gram eigenvectors trace the operator's modes" caption={<>First panel, both axes logarithmic: the gap between each of the three largest eigenvalues of K/n and its operator limit τⱼ, for n = 10, 50 and 200 readings at the midpoints (i − ½)/n. Lavender, rose and cyan mark j = 1, 2, 3, as in the second panel; the three gaps nearly coincide and follow the pale reference line 1/(12n²). For j = 1 the gaps are {sci(gaps[0][0])}, {sci(gaps[1][0])} and {sci(gaps[2][0])}. Second panel: the modes e₁ (lavender), e₂ (rose) and e₃ (cyan, dashed) as curves, and √50 times the n = 50 eigenvectors as dots at their reading locations. On this midpoint grid the sampled sines are exact eigenvectors, so the dots sit on the curves up to rounding error.</>}>
@@ -337,7 +367,7 @@ export function OperatorModesDrawing() {
         <line x1={a.left} x2={a.left} y1={a.top} y2={a.height - a.bottom} />
         {sizes.map(n => <g key={n}><line x1={a.sx(Math.log10(n))} x2={a.sx(Math.log10(n))} y1={a.height - a.bottom} y2={a.height - a.bottom + 4} /><text x={a.sx(Math.log10(n))} y={a.height - a.bottom + 17} textAnchor="middle">{n}</text></g>)}
         {[-6, -5, -4, -3].map(e => <g key={e}><line x1={a.left - 4} x2={a.left} y1={a.sy(e)} y2={a.sy(e)} /><text x={a.left - 7} y={a.sy(e) + 4} textAnchor="end">10{['⁻⁶', '⁻⁵', '⁻⁴', '⁻³'][e + 6]}</text></g>)}
-        <text className="fa-axis-name" x={(a.left + a.width - a.right) / 2} y={a.height - 3} textAnchor="middle">readings n</text>
+        <text className="fa-axis-name" x={(a.left + a.width - a.right) / 2} y={a.height - 6} textAnchor="middle">readings n</text>
         <text className="fa-axis-name" x={a.left + 4} y={a.top + 2} textAnchor="start">gap: eigenvalue of K/n − τⱼ</text>
       </g>
       <path className="fa-line fa-ref fa-thin" d={`M${a.sx(0.95)},${a.sy(-Math.log10(12 * 10 ** 1.9))} L${a.sx(2.38)},${a.sy(-Math.log10(12 * 10 ** 4.76))}`} />

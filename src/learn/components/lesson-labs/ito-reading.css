@@ -7,7 +7,6 @@
 .ito-reading .ito-canvas:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
 .ito-reading .ito-canvas svg { display: block; width: 100%; height: auto; overflow: visible; }
 .ito-reading .ito-canvas svg text { font-family: inherit; }
-.ito-reading .ito-scroll-hint { color: #a9a9a9; font-size: 0.85rem; margin: 0.35rem 0 0; }
 .ito-reading .ito-panels { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 .ito-reading .ito-equation { overflow-x: auto; max-width: 100%; }
 .ito-reading .ito-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }

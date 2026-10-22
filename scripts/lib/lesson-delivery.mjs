@@ -50,8 +50,17 @@ export function validateDeliveryLedger(ledger, knownIds) {
   }
 }
 
+// Instruction files (the versioned skill and AGENTS.md) record which guidance an
+// author followed; editing them does not change a lesson, so they never make a
+// checkpoint stale. Lesson source, manuscripts and evidence remain hash-bound.
+export function isInstructionFile(filename) {
+  const normalized = filename.replace(/\\/g, '/');
+  return normalized === 'AGENTS.md' || normalized.startsWith('skills/');
+}
+
 export function filesMatch(root, files) {
   return Boolean(files && Object.keys(files).length && Object.entries(files).every(([filename, expected]) => {
+    if (isInstructionFile(filename)) return true;
     const absolute = path.resolve(root, filename);
     const relative = path.relative(root, absolute);
     if (relative.startsWith('..') || path.isAbsolute(relative) || !fs.existsSync(absolute)) return false;

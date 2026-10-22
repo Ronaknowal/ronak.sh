@@ -273,3 +273,35 @@ export function arrivalWindowState(rate = 2, window = 1.5, quantile = 0.5) {
     realizationTruncated: arrivals.at(-1).time <= window
   };
 }
+// Venn layout for the die drawing (viewBox 360 wide). A spans x 20–226 and B spans
+// x 134–340 over y 44–180, so A only, A∩B and B only are the three vertical zones;
+// "neither" is a strip below both regions inside Ω. Tokens are laid out per zone
+// from the current membership, at most three per row, so they never overlap.
+export const eventVennGeometry = {
+  radius: 12,
+  zones: {
+    aOnly: { x0: 20, x1: 134, y0: 44, y1: 180 },
+    both: { x0: 134, x1: 226, y0: 44, y1: 180 },
+    bOnly: { x0: 226, x1: 340, y0: 44, y1: 180 },
+    neither: { x0: 112, x1: 348, y0: 190, y1: 244 }
+  }
+};
+export function eventVennLayout(outcomes) {
+  const zoneOf = o => o.inEvent && o.inCondition ? 'both' : o.inEvent ? 'aOnly' : o.inCondition ? 'bOnly' : 'neither';
+  const groups = { aOnly: [], both: [], bOnly: [], neither: [] };
+  outcomes.forEach(o => groups[zoneOf(o)].push(o.value));
+  const positions = {};
+  for (const [zone, values] of Object.entries(groups)) {
+    const box = eventVennGeometry.zones[zone], cx = (box.x0 + box.x1) / 2;
+    if (zone === 'neither') {
+      values.forEach((value, i) => { positions[value] = { x: 228 + 28 * (i - (values.length - 1) / 2), y: 216, zone }; });
+      continue;
+    }
+    const rows = values.length > 3 ? [106, 144] : [124];
+    values.forEach((value, i) => {
+      const row = Math.floor(i / 3), inRow = Math.min(3, values.length - row * 3);
+      positions[value] = { x: cx + 28 * (i % 3 - (inRow - 1) / 2), y: rows[row], zone };
+    });
+  }
+  return positions;
+}

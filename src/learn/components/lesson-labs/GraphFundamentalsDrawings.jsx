@@ -98,7 +98,7 @@ export function AnchorEnergyDrawing({ left = 6, right = 0 }) {
   const E=x=>2*(left-x)**2+(right-x)**2;
   const X=x=>45+x*30, Y=y=>202-y*168/192;
   const points=Array.from({length:81},(_,i)=>i/10);
-  return <svg className="gf-scene" viewBox="0 0 320 264" role="img" aria-label={`Boundary energy 2(${left}−B)²+(${right}−B)², minimized at B=${graphNumber(minimum)}. Fixed axes B0–8, energy0–192.`}>
+  return <svg className="gf-scene" viewBox="0 0 320 264" role="img" aria-label={`Boundary energy 2(${left}−B)²+(${right}−B)², minimized at B=${graphNumber(minimum)}. Fixed axes B 0–8, energy 0–192.`}>
     <path className="gf-axis" d="M45 28V202H292"/>
     {[0,96,192].map(y=><g key={y}><line className="gf-grid" x1="45" x2="285" y1={Y(y)} y2={Y(y)}/><text className="gf-tick" x="36" y={Y(y)+5} textAnchor="end">{y}</text></g>)}
     <path className="gf-selected-line" fill="none" d={points.map((x,i)=>`${i ? 'L':'M'}${X(x)} ${Y(E(x))}`).join(' ')}/>
@@ -112,7 +112,7 @@ export function AnchorEnergyDrawing({ left = 6, right = 0 }) {
 export function SignalTrajectories({ states, domain, totalSteps = 24, selectedStep = states.length-1 }) {
   const [low,high]=domain, X=s=>52+s*230/totalSteps, Y=v=>194-(v-low)*148/(high-low);
   const dashes=['','7 4','2 4','10 4 2 4'];
-  return <svg className="gf-scene" viewBox="0 0 320 263" role="img" aria-label={`Node signals through update ${states.length-1}; fixed step axis0–${totalSteps}, value axis ${graphNumber(low)}–${graphNumber(high)}. A solid amber, B dashed neutral, C dotted cyan, D dash-dot neutral.`}>
+  return <svg className="gf-scene" viewBox="0 0 320 263" role="img" aria-label={`Node signals through update ${states.length-1}; fixed step axis 0–${totalSteps}, value axis ${graphNumber(low)}–${graphNumber(high)}. A solid amber, B dashed neutral, C dotted cyan, D dash-dot neutral.`}>
     <path className="gf-axis" d="M52 30V194H287"/>
     {[low,(low+high)/2,high].map((v,i)=><g key={i}><line className="gf-grid" x1="52" x2="282" y1={Y(v)} y2={Y(v)}/><text className="gf-tick" x="45" y={Y(v)+5} textAnchor="end">{graphNumber(v,1)}</text></g>)}
     {states[0].map((_,v)=><g key={v}><polyline className={`gf-trajectory gf-trace-${v}`} strokeDasharray={dashes[v]} fill="none" points={states.map((row,s)=>`${X(s)},${Y(row[v])}`).join(' ')}/>{states.map((row,s)=><circle className={`gf-trace-point gf-trace-${v}`} key={s} cx={X(s)} cy={Y(row[v])} r="2.5"/>)}</g>)}

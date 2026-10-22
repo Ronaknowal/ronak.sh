@@ -8,7 +8,9 @@ import {ink,number,Shape} from './InformationGeometry.jsx';
 const PAGE='#050505';
 export const labelInk={Y0:ink.amber,Y1:ink.blue,Y2:ink.lavender};
 export const yColors=[ink.amber,ink.blue,ink.lavender,ink.coral,ink.neutral,'#eda579','#939deb','#ddc1d8'];
-export const codeColors=[ink.lavender,ink.coral,ink.neutral,'#a3a39d'];
+// Codewords are identities, not gaps: light and dark warm greys, always paired with
+// their shapes (circle for even, diamond for odd index) and their written names.
+export const codeColors=['#e2dccd','#9c968a','#c4bfb2','#78746c'];
 const short=v=>{if(v===Infinity)return '∞';if(!Number.isFinite(v))return 'unavailable';const s=String(Number(v.toFixed(6)));return s.startsWith('0.')?s.slice(1):s.startsWith('-0.')?'−'+s.slice(2):s.replace('-','−');};
 export {short};
 const cellNumber=v=>{const t=String(Number(v.toFixed(3)));return t.startsWith('0.')?t.slice(1):t.startsWith('-0.')?'−'+t.slice(2):t.replace('-','−');};
@@ -189,17 +191,25 @@ export function Graph({columns,edges,label,minColumnRem=8.5,arrows=true}){
     const r=routeEdge(flow(a),flow(b),others,forward,f,vertical?layout.w:layout.h,lanes),s=forward?1:-1;
     let d=r.d;if(r.pts){d='M'+r.pts.map(p=>toXY(p).join(' ')).join('L');}
     else if(vertical){const [[x1,y1],[x2,y2]]=[toXY([forward?a.b+.35*f:a.t-.35*f,a.cx]),toXY(r.end)],mm=(y1+y2)/2;d=`M${x1} ${y1}C${x1} ${mm} ${x2} ${mm} ${x2} ${y2}`;}
-    const mid=r.pts?toXY(r.mid):(()=>{const t=e.t??.5,p0=toXY([forward?(vertical?a.b:a.r)+.35*f:(vertical?a.t:a.l)-.35*f,flow(a).vc]),p1=toXY(r.end);return [p0[0]+(p1[0]-p0[0])*t,p0[1]+(p1[1]-p0[1])*t];})();
-    return {d,end:toXY(r.end),dir:r.dir?toXY(r.dir):vertical?[0,s]:[s,0],mid};};
+    const p0=r.pts?null:toXY([forward?(vertical?a.b:a.r)+.35*f:(vertical?a.t:a.l)-.35*f,flow(a).vc]),p1=r.pts?null:toXY(r.end);
+    const at=t=>r.pts?toXY(r.mid):[p0[0]+(p1[0]-p0[0])*t,p0[1]+(p1[1]-p0[1])*t];
+    return {d,end:toXY(r.end),dir:r.dir?toXY(r.dir):vertical?[0,s]:[s,0],mid:at(e.t??.5),at,fixed:!!r.pts||e.t!==undefined};};
+  // Edge labels: start at the midpoint and slide along the edge until the
+  // label clears every label already placed (fans of edges cross mid-way).
+  const paths=edges.map(path),labelAt=[],labelBoxes=[];
+  edges.forEach((e,i)=>{const p=paths[i];if(!p||e.label===undefined)return;const w=chars(e.label)*.45*f+.3*f,h=.9*f;
+    const options=p.fixed?[p.mid]:[.5,.32,.68,.2,.8,.4,.6].map(p.at);
+    let best=options[0];for(const q of options){const box={x0:q[0]-w/2,x1:q[0]+w/2,y0:q[1]-h/2,y1:q[1]+h/2};if(!labelBoxes.some(b=>b.x0<box.x1&&box.x0<b.x1&&b.y0<box.y1&&box.y0<b.y1)){best=q;break;}}
+    labelBoxes.push({x0:best[0]-w/2,x1:best[0]+w/2,y0:best[1]-h/2,y1:best[1]+h/2});labelAt[i]=best;});
   return <div ref={outer} className={'ir-graph-scroll'+(overflow?' ir-graph-overflow':'')} role={overflow?'region':undefined} tabIndex={overflow?0:undefined} aria-label={overflow?`${label}; scroll horizontally to see the whole graph`:undefined}>
     {overflow&&<p className="ir-scroll-cue">Scroll sideways to see the whole graph.</p>}
     <div ref={ref} className={'ir-graph'+(vertical?' ir-graph-vertical':'')} style={{'--ir-columns':columns.length,minWidth:overflow?'max-content':undefined}} role="group" aria-label={label}>
     <Probe probe={probe}/>
     <svg className="ir-graph-edges" width={layout.w} height={layout.h} aria-hidden="true" style={{fontSize:.78*f}}>
-      {edges.map((e,i)=>{const p=path(e);if(!p)return null;const c=e.color||ink.neutral,[x,y]=p.end,[dx,dy]=p.dir,s=.38*f;return <g key={i}>
+      {edges.map((e,i)=>{const p=paths[i];if(!p)return null;const c=e.color||ink.neutral,[x,y]=p.end,[dx,dy]=p.dir,s=.38*f;return <g key={i}>
         <path d={p.d} data-from={e.from} data-to={e.to} fill="none" stroke={c} strokeWidth={e.weight?1.2+3*e.weight:2} strokeDasharray={e.dashed?'5 4':undefined} strokeOpacity=".9"/>
         {arrows&&<path d={`M${x-dx*s-dy*s*.6} ${y-dy*s-dx*s*.6}L${x} ${y}L${x-dx*s+dy*s*.6} ${y-dy*s+dx*s*.6}`} fill="none" stroke={c} strokeWidth="1.8"/>}
-        {e.label!==undefined&&<text x={p.mid[0]} y={p.mid[1]+.3*f} textAnchor="middle" fill={c} stroke={PAGE} strokeWidth={.35*f} paintOrder="stroke" fontWeight="600">{e.label}</text>}
+        {e.label!==undefined&&<text x={labelAt[i][0]} y={labelAt[i][1]+.3*f} textAnchor="middle" fill={c} stroke={PAGE} strokeWidth={.35*f} paintOrder="stroke" fontWeight="600">{e.label}</text>}
       </g>;})}
     </svg>
     {columns.map((c,k)=><div key={k} className="ir-graph-column">{c.map(n=><div key={n.id} data-node={n.id} ref={el=>{nodes.current[n.id]=el;}} className={'ir-node'+(n.selected?' ir-node-selected':'')} style={{borderColor:n.color||'#666'}}>

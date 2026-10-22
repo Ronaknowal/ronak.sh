@@ -3,9 +3,9 @@
 .einsum-lesson .ef-panels { display: flex; flex-wrap: wrap; align-items: start; gap: 1.5rem; }
 .einsum-lesson .ef-panels > * { flex: 1 1 26rem; min-width: 0; max-width: 100%; }
 .einsum-lesson .ef-panel-label { margin: .6rem 0; color: #d6d6d6; font-size: .9rem; line-height: 1.55; }
-.einsum-lesson .ef-scene-scroll { max-width: 100%; min-width: 0; overflow: auto; scrollbar-color: #b48b37 #191919; }
-.einsum-lesson .ef-scene-scroll:focus-visible, .einsum-lesson .ef-table-scroll:focus-visible { outline: 2px solid #e5b85c; outline-offset: 3px; }
-.einsum-lesson .ef-scene { display: block; width: calc(var(--ef-scene-width) / 16 * 1rem); max-width: none; height: auto; font: 14px system-ui, sans-serif; overflow: visible; }
+.einsum-lesson .ef-scene-wrap { max-width: 100%; min-width: 0; }
+.einsum-lesson .ef-table-scroll:focus-visible { outline: 2px solid #e5b85c; outline-offset: 3px; }
+.einsum-lesson .ef-scene { display: block; width: calc(var(--ef-scene-width) / 16 * 1rem); max-width: 100%; height: auto; font: 14px system-ui, sans-serif; overflow: visible; }
 .einsum-lesson .ef-scene text { fill: #dedede; }
 .einsum-lesson .ef-cell rect { fill: #1b1b1b; stroke: #666; }
 .einsum-lesson .ef-cell.left rect { stroke: #d8af57; }
@@ -34,6 +34,34 @@
 .einsum-lesson .ef-vector-key.dashed { border-left-style: dashed; }
 .einsum-lesson .ef-level path { stroke: #7c7c7c; stroke-dasharray: 4 4; fill: none; }
 .einsum-lesson .ef-level text { font-size: 12px; }
+.einsum-lesson .ef-level.faint path { stroke: #383838; stroke-dasharray: none; }
+.einsum-lesson .ef-level.selected path { stroke: #edc267; stroke-width: 2; stroke-dasharray: 6 4; }
+.einsum-lesson .ef-level.selected text { fill: #edc267; }
+.einsum-lesson .ef-level.auxiliary path { stroke: #ded5bf; stroke-dasharray: 1.5 4; stroke-width: 1.6; }
+.einsum-lesson .ef-level.hull path { stroke: #8a8a8a; stroke-dasharray: 2 4; fill: rgba(222, 213, 191, .05); }
+.einsum-lesson .ef-level.segment path { stroke: #ded5bf; stroke-width: 1.6; stroke-dasharray: none; }
+.einsum-lesson .ef-point.hollow { fill: #121212; fill-opacity: 1; stroke: #ded5bf; stroke-width: 1.8; stroke-dasharray: 3 2; }
+.einsum-lesson .ef-point.reference { fill: #ded5bf; fill-opacity: 1; }
+.einsum-lesson .ef-scene .ef-tag { font-size: 14px; font-weight: 600; paint-order: stroke; stroke: #121212; stroke-width: 4px; stroke-linejoin: round; }
+.einsum-lesson .ef-scene .ef-tag.left { fill: #edc267; }
+.einsum-lesson .ef-scene .ef-tag.right { fill: #97bfca; }
+.einsum-lesson .ef-scene .ef-tag.result, .einsum-lesson .ef-scene .ef-tag.reference { fill: #f0ece2; }
+.einsum-lesson .ef-scene .ef-muted { fill: #a9a9a9; font-size: 12px; }
+.einsum-lesson .ef-iso-face { fill: #1a1a1a; stroke: #8f8a7e; stroke-width: 1; }
+.einsum-lesson .ef-iso-face.top { fill: #222; }
+.einsum-lesson .ef-iso-face.side { fill: #171717; }
+.einsum-lesson .ef-iso-face.slab { fill: rgba(237, 194, 103, .16); stroke: #c9a457; }
+.einsum-lesson .ef-iso-hidden { fill: none; stroke: #c9a457; stroke-dasharray: 4 4; stroke-width: 1.2; }
+.einsum-lesson .ef-iso-rod { stroke: #edc267; stroke-width: 7; stroke-linecap: round; opacity: .55; }
+.einsum-lesson .ef-iso-cell { fill: none; stroke: #fff; stroke-width: 2.5; }
+.einsum-lesson .ef-scale-rect { fill: rgba(237, 194, 103, .14); stroke: #edc267; stroke-width: 1; }
+.einsum-lesson .ef-scale-rect.right { fill: rgba(151, 191, 202, .14); stroke: #97bfca; }
+.einsum-lesson .ef-scale-rect.result { fill: rgba(240, 236, 226, .1); stroke: #f0ece2; }
+.einsum-lesson .ef-visit rect { fill: #1b1b1b; stroke: #8f8a7e; }
+.einsum-lesson .ef-visit.selected rect { fill: #2b2b2b; stroke: #fff; stroke-width: 2.5; }
+.einsum-lesson .ef-visit-order { fill: #edc267; font-weight: 600; }
+.einsum-lesson .ef-narrow-only { display: none; }
+@container (max-width: 40rem) { .einsum-lesson .ef-wide-only { display: none; } .einsum-lesson .ef-narrow-only { display: block; } }
 .einsum-lesson .ef-area { fill: #d9ae57; fill-opacity: .22; stroke: #d9ae57; }
 .einsum-lesson .ef-area.negative { fill: #68bdd0; stroke: #68bdd0; }
 .einsum-lesson .ef-dimension-cell, .einsum-lesson .ef-tree-matrix { fill: #211d16; stroke: #d9ae57; }

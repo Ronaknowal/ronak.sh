@@ -67,9 +67,9 @@ def main():
     assert 0 < near < 2e-20
     print("T11 raw / centered rows",[round(v,9) for v in raw],[round(v,9) for v in centered])
     print("T11 totals / near-equality centered",round(math.fsum(raw),9),format(near,".9g"))
-    for x,y in (([-1.,1.],[-1.,1.]),([-1.,1.],[-1.,0.,1.])):
-        values=corrected_pair_estimators(x,y,1.)
-        oracle=[mmd2(np.array(x)[:,None],np.array(y)[:,None],1.,block_size=2,unbiased=u)
+    for x,y in (([4.,6.],[4.,6.]),([4.,6.],[4.,5.,6.])):
+        values=corrected_pair_estimators(x,y,1.5)
+        oracle=[mmd2(np.array(x)[:,None],np.array(y)[:,None],1.5,block_size=2,unbiased=u)
                 for u in (False,True)]
         assert all(abs(a-b)<1e-14 for a,b in zip(values,oracle))
         print("T12 sizes / B / U",len(x),len(y),[round(v,9) for v in values])
