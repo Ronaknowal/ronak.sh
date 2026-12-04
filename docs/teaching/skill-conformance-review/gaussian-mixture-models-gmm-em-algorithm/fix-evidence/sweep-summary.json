@@ -1,0 +1,36 @@
+{
+ "390": {
+  "labs": 33,
+  "states": 194,
+  "issues": [],
+  "errors": []
+ },
+ "1280": {
+  "labs": 33,
+  "states": 186,
+  "issues": [],
+  "errors": []
+ },
+ "closure_records_with_hits": {
+  "arrowtext": 0,
+  "boxedge": 0,
+  "wordbreak": 36
+ },
+ "wordbreak_remaining": [
+  "word-broken:100-row",
+  "word-broken:Expected-log",
+  "word-broken:First-position",
+  "word-broken:Near-discriminant",
+  "word-broken:Normal–Wishart",
+  "word-broken:d/β",
+  "word-broken:equal-height",
+  "word-broken:fixed-allocation",
+  "word-broken:log|Λ|",
+  "word-broken:one-dimensional",
+  "word-broken:share-column",
+  "word-broken:two-dimensional",
+  "word-broken:used-share",
+  "word-broken:weighted-curve",
+  "word-broken:zero-correlation"
+ ]
+}

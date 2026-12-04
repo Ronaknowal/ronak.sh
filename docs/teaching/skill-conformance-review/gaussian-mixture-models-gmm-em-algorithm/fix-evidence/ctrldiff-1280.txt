@@ -1,0 +1,61 @@
+gmm-d03 | INPUT:range: | changed 1 | above 1.17 / 0.03 A centre, a spread and one query | below 0
+gmm-d03 | INPUT:range: | changed 1 | above 1.17 / 0.03 A centre, a spread and one query | below 0
+gmm-d03 | INPUT:range: | changed 1 | above 1.17 / 0.03 A centre, a spread and one query | below 0
+gmm-d05 | INPUT:range: | changed 0 | above NONE | below 0
+gmm-d05 | INPUT:range: | changed 1 | above 1.04 / 0.03 Height is different from shaded area | below 0
+gmm-d06 | SELECT:select-one:Centimetres (cm)Mill | changed 1 | above 1.63 / 0.03 The same physical interval in two unit s | below 0
+gmm-d08 | INPUT:range: | changed 2 | above 0.77 / 0.03 A column times the matching row produces | below 0
+gmm-d08 | INPUT:range: | changed 2 | above 0.77 / 0.03 A column times the matching row produces | below 0
+gmm-d11 | INPUT:range: | changed 1 | above 1.32 / 0.33 Changed correlation with the same query  | below 0
+gmm-d11 | INPUT:range: | changed 2 | above 1.32 / 0.33 Changed correlation with the same query  | below 1
+gmm-d11 | INPUT:range: | changed 2 | above 1.32 / 0.33 Changed correlation with the same query  | below 1
+gmm-d12 | INPUT:range: | changed 2 | above 1.03 / 0.03 Radius stretches the Gaussian ellipse | below 1
+gmm-d13 | INPUT:range: | changed 1 | above 1.17 / 0.03 The first solved coordinate feeds the se | below 0
+gmm-d13 | INPUT:range: | changed 1 | above 1.17 / 0.03 The first solved coordinate feeds the se | below 0
+gmm-d17 | INPUT:range: | changed 1 | above 1.45 / 0.03 Weighted density contributions add at th | below 0
+gmm-d17 | INPUT:range: | changed 1 | above 1.45 / 0.03 Weighted density contributions add at th | below 0
+gmm-d20 | INPUT:range: | changed 1 | above 2.19 / 0.03 A decisive conditional share can accompa | below 0
+gmm-d21 | INPUT:range: | changed 1 | above 1.36 / 0.03 Spread changes a source's conditional sh | below 0
+gmm-d21 | INPUT:range: | changed 1 | above 1.36 / 0.03 Spread changes a source's conditional sh | below 0
+gmm-d22 | INPUT:range: | changed 2 | above 0.98 / 0.03 Weighted source heights on one coordinat | below 1
+gmm-d22 | INPUT:range: | changed 2 | above 0.98 / 0.03 Weighted source heights on one coordinat | below 1
+gmm-d22 | INPUT:range: | changed 1 | above 0.98 / 0.03 Weighted source heights on one coordinat | below 0
+gmm-d29 | BUTTON:button:E: evaluate allocati | changed 1 | above 0.96 / 0.03 Current component bells over the fixed r | below 0
+gmm-d30-observation | SELECT:select-one:ABCD | changed 0 | above NONE | below 0
+gmm-d30-observation | INPUT:range: | changed 2 | above 0.96 / 0.03 Current component bells over the fixed r | below 1
+gmm-d30-observation | BUTTON:button:E: evaluate allocati | changed 1 | above 0.96 / 0.03 Current component bells over the fixed r | below 0
+gmm-d30-component | SELECT:select-one:LeftRight | changed 0 | above NONE | below 0
+gmm-d30-component | INPUT:range: | changed 2 | above 0.96 / 0.03 Current component bells over the fixed r | below 1
+gmm-d30-component | BUTTON:button:E: evaluate allocati | changed 1 | above 0.96 / 0.03 Current component bells over the fixed r | below 0
+gmm-d31 | INPUT:range: | changed 2 | above 0.98 / 0.03 Weighted source heights on one coordinat | below 1
+gmm-d32 | INPUT:range: | changed 1 | above 1.36 / 0.03 Clipping acts on variance before taking  | below 0
+gmm-d33 | INPUT:range: | changed 3 | above 0.89 / 0.03 Every computed parameter-state log likel | below 2
+gmm-d34 | INPUT:range: | changed 2 | above 1.09 / 0.03 A shrinking component keeps half the ful | below 1
+gmm-d36 | INPUT:range: | changed 1 | above 2.02 / 0.03 Clipping at a positive minimum maximizes | below 0
+gmm-d36 | INPUT:range: | changed 1 | above 2.02 / 0.03 Clipping at a positive minimum maximizes | below 0
+gmm-component-permutation | BUTTON:button:Left, Right | changed 0 | above NONE | below 0
+gmm-component-permutation | BUTTON:button:Right, Left | changed 1 | above 0.84 / 0.03 Physical component curves stay fixed whi | below 0
+gmm-scatter-restrictions | BUTTON:button:Full | changed 0 | above NONE | below 0
+gmm-scatter-restrictions | BUTTON:button:Tied | changed 1 | above 1.67 / 0.03 Tied restriction, then the 0.05 addition | below 0
+gmm-scatter-restrictions | BUTTON:button:Diagonal | changed 1 | above 1.67 / 0.03 Diagonal restriction, then the 0.05 addi | below 0
+gmm-scatter-restrictions | BUTTON:button:Spherical | changed 1 | above 1.67 / 0.03 Spherical restriction, then the 0.05 add | below 0
+gmm-parameter-counts | INPUT:range: | changed 1 | above 3.13 / 0.03 Weights, mean coordinates and independen | below 0
+gmm-parameter-counts | INPUT:range: | changed 1 | above 6.16 / 0.03 Weights, mean coordinates and independen | below 0
+gmm-parameter-counts | BUTTON:button:Full | changed 0 | above NONE | below 0
+gmm-parameter-counts | BUTTON:button:Tied | changed 1 | above 2.56 / 0.03 Weights, mean coordinates and independen | below 0
+gmm-parameter-counts | BUTTON:button:Diagonal | changed 1 | above 3.44 / 0.03 Weights, mean coordinates and independen | below 0
+gmm-parameter-counts | BUTTON:button:Spherical | changed 1 | above 3.44 / 0.03 Weights, mean coordinates and independen | below 0
+gmm-two-pass-buffers | INPUT:range: | changed 1 | above 4.82 / 0.03 Input rows and two working responsibilit | below 0
+gmm-d44 | SELECT:select-one:Centimetres (factor  | changed 2 | above 1.73 / 0.04 Coordinate scaling changes density and l | below 1
+gmm-d45 | INPUT:number: | changed 2 | above 1.93 / 0.04 Measured ID 150 in raw centimetres and a | below 1
+gmm-d50 | INPUT:range: | changed 1 | above 1.45 / 0.03 An unlabelled query under the fixed trai | below 0
+gmm-d50 | INPUT:range: | changed 1 | above 1.45 / 0.03 An unlabelled query under the fixed trai | below 0
+gmm-d52 | INPUT:range: | changed 1 | above 1.4 / 0.03 Trial shares multiply fixed log joints a | below 0
+gmm-d55 | INPUT:range: | changed 2 | above 1.27 / 0.03 Squared distance penalties and fixed equ | below 1
+gmm-d55 | INPUT:range: | changed 1 | above 1.27 / 0.03 Squared distance penalties and fixed equ | below 0
+gmm-d58 | INPUT:number: | changed 3 | above 1.27 / 0.04 The observed coordinate reweights the so | below 2
+gmm-d59 | INPUT:number: | changed 2 | above 1.4 / 0.04 Updated conditional bells and a mean±SD  | below 1
+gmm-dirichlet-evidence | INPUT:range: | changed 2 | above 1.83 / 0.03 Add prior and evidence once, then branch | below 1
+gmm-variational-assignment-bound | INPUT:range: | changed 2 | above 1.23 / 0.03 A query diamond among the six toy rows a | below 1
+gmm-variational-assignment-bound | INPUT:range: | changed 2 | above 1.23 / 0.03 A query diamond among the six toy rows a | below 1
+gmm-finite-stick-weights | INPUT:range: | changed 1 | above 1 / 0.03 Three saved Iris weight vectors and the  | below 0

@@ -1,4 +1,16 @@
 export const threadExamples = {
+ lifecycle:{title:'Start a thread, wait for it, and see where run() executes',code:`import threading
+
+def work():
+    print("work runs in", threading.current_thread().name)
+
+direct = threading.Thread(target=work, name="worker-A")
+direct.run()    # An ordinary call: it runs in the current thread.
+
+worker = threading.Thread(target=work, name="worker-B")
+worker.start()  # A new thread runs work().
+worker.join()   # Wait until that thread has finished.
+print("worker-B alive after join:", worker.is_alive())`,expected:'work runs in MainThread\nwork runs in worker-B\nworker-B alive after join: False'},
  race:{title:'Force a lost update, then protect the invariant',code:`from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier, Lock
 

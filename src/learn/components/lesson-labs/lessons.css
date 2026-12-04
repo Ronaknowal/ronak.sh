@@ -35,3 +35,53 @@
 .lesson-table-wrap th { color: #e0e0e0; }
 .lesson-sources { border-top: 1px solid #333; margin-top: 40px; padding-top: 12px; font-size: 0.875rem; }
 @media (max-width: 480px) { .lesson-intro { padding-left: 14px; } .lesson-table-wrap th,.lesson-table-wrap td { padding: 8px; } .lesson-lab svg text { font-size: 22px; } }
+/* LessonTable (LessonElements.jsx). The wrapper is a size container, so the layout follows the table's
+   own column and the reader's text size, not the viewport. A table with three or more columns
+   (data-stack) shows one block per row when its column is narrower than 40rem (640px at the default
+   16px), and each cell shows its column header (data-label) before its value. A compact table, whose
+   estimated width is at most 20rem or 30rem (data-stack="compact" or "medium"), stays a table until
+   its column is narrower than that; two-column tables are compact and otherwise keep their columns
+   and wrap. Text in a stacked cell wraps between words, even where a lesson sets nowrap, and a single
+   token breaks only if it is wider than the cell; a stacked table takes its column's width even where
+   a lesson sets a fixed table width. The label has empty alternative text (content: ... / ""), so
+   assistive technology reads the cell from the table's own header association, not twice. */
+.lesson-table-wrap--reflow { container-type: inline-size; }
+.lesson-table-wrap--reflow tbody tr > :is(th, td) { --lesson-table-label: min(12em, 38cqi); }
+@container (max-width: 40rem) {
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""]) :is(table, caption, tbody, tr) { display: block; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""]) table { width: auto; min-width: 0; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""]) thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""]) tbody tr { padding: 0.5em 0; border-bottom: 1px solid #333; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""]) tbody tr > :is(th, td) { display: flow-root; width: auto; padding: 0.2em 0 0.2em var(--lesson-table-label); border: 0; white-space: normal; overflow-wrap: break-word; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""]) tbody tr > :is(th, td)::before { content: attr(data-label); content: attr(data-label) / ""; float: left; box-sizing: border-box; width: var(--lesson-table-label); margin-left: calc(-1 * var(--lesson-table-label)); padding-right: 0.75em; color: #a3a3a3; font-weight: 400; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""]) :is(th, td) code { overflow-wrap: break-word; }
+}
+@container (max-width: 30rem) {
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""], [data-stack="medium"]) :is(table, caption, tbody, tr) { display: block; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""], [data-stack="medium"]) table { width: auto; min-width: 0; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""], [data-stack="medium"]) thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""], [data-stack="medium"]) tbody tr { padding: 0.5em 0; border-bottom: 1px solid #333; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""], [data-stack="medium"]) tbody tr > :is(th, td) { display: flow-root; width: auto; padding: 0.2em 0 0.2em var(--lesson-table-label); border: 0; white-space: normal; overflow-wrap: break-word; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""], [data-stack="medium"]) tbody tr > :is(th, td)::before { content: attr(data-label); content: attr(data-label) / ""; float: left; box-sizing: border-box; width: var(--lesson-table-label); margin-left: calc(-1 * var(--lesson-table-label)); padding-right: 0.75em; color: #a3a3a3; font-weight: 400; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""], [data-stack="medium"]) :is(th, td) code { overflow-wrap: break-word; }
+}
+@container (max-width: 20rem) {
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) :is(table, caption, tbody, tr) { display: block; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) table { width: auto; min-width: 0; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) tbody tr { padding: 0.5em 0; border-bottom: 1px solid #333; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) tbody tr > :is(th, td) { display: flow-root; width: auto; padding: 0.2em 0 0.2em var(--lesson-table-label); border: 0; white-space: normal; overflow-wrap: break-word; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) tbody tr > :is(th, td)::before { content: attr(data-label); content: attr(data-label) / ""; float: left; box-sizing: border-box; width: var(--lesson-table-label); margin-left: calc(-1 * var(--lesson-table-label)); padding-right: 0.75em; color: #a3a3a3; font-weight: 400; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) :is(th, td) code { overflow-wrap: break-word; }
+}
+/* Too narrow for a label column: the label sits above its value. Size, letter-spacing and a trailing
+   colon mark it as a label (not colour alone), and each label/value pair has more space around it
+   than between its label and value, so a column of short numeric pairs still reads as pairs. */
+@container (max-width: 18rem) {
+  .lesson-table-wrap.lesson-table-wrap--reflow[data-stack] tbody tr > :is(th, td) { padding: 0.45em 0; }
+  .lesson-table-wrap.lesson-table-wrap--reflow[data-stack] tbody tr > :is(th, td)::before {
+    content: attr(data-label) ":"; content: attr(data-label) ":" / "";
+    float: none; display: block; width: auto; margin: 0 0 0.1em; padding-right: 0;
+    font-size: 0.8em; letter-spacing: 0.04em; line-height: 1.4;
+  }
+}

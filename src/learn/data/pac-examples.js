@@ -107,7 +107,7 @@ export const pacExamples = {
       "pandas": "3.0.1"
     },
     "reproduces": "checked-results.json",
-    "sourceSha256": "33bad8e470ef16a5e5052620d0b747d1b880e734c9e440eff9a39d3db26ea51e"
+    "sourceSha256": "9b4a55774627eeb1b0100bfb5a91508850d971651d8cacc72df5aee33286e48e"
   },
   "curves": {
     "title": "The measured development curves",

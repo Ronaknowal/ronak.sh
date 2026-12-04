@@ -1,0 +1,271 @@
+{
+  "base": "http://localhost:5969",
+  "when": "2026-11-27T08:31:52.720Z",
+  "runs": {
+    "real32-1280": {
+      "errors": [],
+      "problems": [],
+      "states": [
+        "bash-arguments:spaces/quoted",
+        "bash-arguments:spaces/unquoted",
+        "bash-arguments:wildcard/quoted",
+        "bash-arguments:wildcard/unquoted",
+        "bash-arguments:empty/quoted",
+        "bash-arguments:empty/unquoted",
+        "bash-status:0,0,default",
+        "bash-status:0,0,pipefail",
+        "bash-status:0,2,default",
+        "bash-status:0,2,pipefail",
+        "bash-status:4,0,default",
+        "bash-status:4,0,pipefail",
+        "bash-status:4,2,default",
+        "bash-status:4,2,pipefail",
+        "bash-publication:failure/1",
+        "bash-publication:failure/2",
+        "bash-publication:failure/3",
+        "bash-publication:failure/4",
+        "bash-publication:success/1",
+        "bash-publication:success/2",
+        "bash-publication:success/3",
+        "bash-publication:success/4",
+        "bash-publication:direct/1",
+        "bash-publication:direct/2",
+        "bash-publication:direct/3",
+        "bash-publication:direct/4"
+      ],
+      "opening": {
+        "bash-arguments": "Double quotes keep the expansion as one field and switch off globbing: show_args receives 1 argument, <run alpha.csv>.",
+        "bash-status": "The pipeline's status is 0: the consumer's exit status. Both rows reached the consumer either way.",
+        "bash-publication": "The wrapper skips mv and exits 4; the EXIT trap deletes the staging directory and its empty file."
+      },
+      "fonts": {
+        "html": "32px",
+        "prose": "32px",
+        "columnEm": 23.75
+      },
+      "figureMinLabel": 25.6,
+      "overflow": 0,
+      "tablesScrolling": [],
+      "codeScrolling": 2,
+      "labMinLabel": 25.6,
+      "answerLeaks": [],
+      "disclosureText": [
+        "Try it first. A variable holds f='-n', and the script prints it with Bash's echo. What do echo \"$f\" and echo -- \"$f\" print, and how do you print the value reliably?Show explanation prints nothing at all, not even a newline: echo receives the single argument  and treats it as its own option meaning “no trailing newline”. Quoting kept the argument whole, but the receiving program decides what an argument means. Bash's echo does not recognize  as the end of options, so  prints . A fixed format string avoids the problem:  prints , because every argument after the format string is data, the way show_args prints each received argument.",
+        "Try it first. You need the number of .log files under logs/ in a parent variable. You write: count=0; find logs -name '*.log' | while IFS= read -r p; do count=$((count + 1)); done. Afterwards count is still 0. The names come from a running command, so a here-document cannot supply them. Give two ways to get the count into the parent.Show explanationThe loop is in a pipeline subshell, as in the upper panel, so its count is discarded. Either let the subshell report its result through stdout and capture it, or run the loop in the parent and feed it with a redirection.bashbash-scripting-command-line-automation-example-12.shCopyDownloadIn the first, the braces group the loop and the final printf in the same subshell, so the printf sees the subshell's n. In the second,  is process substitution: Bash runs find in the background and gives the loop a path to read its output from, and the leading  redirects the loop's stdin from that path, as a here-document did. With logs/a.log, logs/b c.log and logs/old/d.log, both give 3. If a filename could contain a newline, use  with , which splits records at NUL bytes instead.",
+        "Try it first. Two cases the specification does not name. (a) Another program writes a report whose count is 2.0 and whose mean is 3.5. (b) Someone runs the collector with outputs/report.json and ./outputs/report.json as its two inputs. What does the solution do in each case, and is that a reasonable policy?Show explanation(a) Python's json module reads  as a float, not an int, so the strict type check rejects it: the collector prints “collection failed: count must be a nonnegative integer”, exits 4 and publishes nothing. JSON itself has one number type, so a producer in another language may legitimately write a whole count as 2.0. Rejecting it is defensible for a contract you control. To accept it, test  and convert with , still rejecting 2.5 and true.(b) It succeeds with two identical entries whose sources are spelled differently, because it never compares paths. Whether a repeated input is an error is a policy choice. To reject it, comparing the strings is not enough here; compare the files instead, for example with , which reports that these two spellings name one file."
+      ]
+    },
+    "real32-768": {
+      "errors": [],
+      "problems": [],
+      "states": [
+        "bash-arguments:spaces/quoted",
+        "bash-arguments:spaces/unquoted",
+        "bash-arguments:wildcard/quoted",
+        "bash-arguments:wildcard/unquoted",
+        "bash-arguments:empty/quoted",
+        "bash-arguments:empty/unquoted",
+        "bash-status:0,0,default",
+        "bash-status:0,0,pipefail",
+        "bash-status:0,2,default",
+        "bash-status:0,2,pipefail",
+        "bash-status:4,0,default",
+        "bash-status:4,0,pipefail",
+        "bash-status:4,2,default",
+        "bash-status:4,2,pipefail",
+        "bash-publication:failure/1",
+        "bash-publication:failure/2",
+        "bash-publication:failure/3",
+        "bash-publication:failure/4",
+        "bash-publication:success/1",
+        "bash-publication:success/2",
+        "bash-publication:success/3",
+        "bash-publication:success/4",
+        "bash-publication:direct/1",
+        "bash-publication:direct/2",
+        "bash-publication:direct/3",
+        "bash-publication:direct/4"
+      ],
+      "opening": {
+        "bash-arguments": "Double quotes keep the expansion as one field and switch off globbing: show_args receives 1 argument, <run alpha.csv>.",
+        "bash-status": "The pipeline's status is 0: the consumer's exit status. Both rows reached the consumer either way.",
+        "bash-publication": "The wrapper skips mv and exits 4; the EXIT trap deletes the staging directory and its empty file."
+      },
+      "fonts": {
+        "html": "32px",
+        "prose": "32px",
+        "columnEm": 21.6
+      },
+      "figureMinLabel": 25.6,
+      "overflow": 0,
+      "tablesScrolling": [],
+      "codeScrolling": 2,
+      "labMinLabel": 25.6,
+      "answerLeaks": [],
+      "disclosureText": [
+        "Try it first. A variable holds f='-n', and the script prints it with Bash's echo. What do echo \"$f\" and echo -- \"$f\" print, and how do you print the value reliably?Show explanation prints nothing at all, not even a newline: echo receives the single argument  and treats it as its own option meaning “no trailing newline”. Quoting kept the argument whole, but the receiving program decides what an argument means. Bash's echo does not recognize  as the end of options, so  prints . A fixed format string avoids the problem:  prints , because every argument after the format string is data, the way show_args prints each received argument.",
+        "Try it first. You need the number of .log files under logs/ in a parent variable. You write: count=0; find logs -name '*.log' | while IFS= read -r p; do count=$((count + 1)); done. Afterwards count is still 0. The names come from a running command, so a here-document cannot supply them. Give two ways to get the count into the parent.Show explanationThe loop is in a pipeline subshell, as in the upper panel, so its count is discarded. Either let the subshell report its result through stdout and capture it, or run the loop in the parent and feed it with a redirection.bashbash-scripting-command-line-automation-example-12.shCopyDownloadIn the first, the braces group the loop and the final printf in the same subshell, so the printf sees the subshell's n. In the second,  is process substitution: Bash runs find in the background and gives the loop a path to read its output from, and the leading  redirects the loop's stdin from that path, as a here-document did. With logs/a.log, logs/b c.log and logs/old/d.log, both give 3. If a filename could contain a newline, use  with , which splits records at NUL bytes instead.",
+        "Try it first. Two cases the specification does not name. (a) Another program writes a report whose count is 2.0 and whose mean is 3.5. (b) Someone runs the collector with outputs/report.json and ./outputs/report.json as its two inputs. What does the solution do in each case, and is that a reasonable policy?Show explanation(a) Python's json module reads  as a float, not an int, so the strict type check rejects it: the collector prints “collection failed: count must be a nonnegative integer”, exits 4 and publishes nothing. JSON itself has one number type, so a producer in another language may legitimately write a whole count as 2.0. Rejecting it is defensible for a contract you control. To accept it, test  and convert with , still rejecting 2.5 and true.(b) It succeeds with two identical entries whose sources are spelled differently, because it never compares paths. Whether a repeated input is an error is a policy choice. To reject it, comparing the strings is not enough here; compare the files instead, for example with , which reports that these two spellings name one file."
+      ]
+    },
+    "real32-390": {
+      "errors": [],
+      "problems": [],
+      "states": [
+        "bash-arguments:spaces/quoted",
+        "bash-arguments:spaces/unquoted",
+        "bash-arguments:wildcard/quoted",
+        "bash-arguments:wildcard/unquoted",
+        "bash-arguments:empty/quoted",
+        "bash-arguments:empty/unquoted",
+        "bash-status:0,0,default",
+        "bash-status:0,0,pipefail",
+        "bash-status:0,2,default",
+        "bash-status:0,2,pipefail",
+        "bash-status:4,0,default",
+        "bash-status:4,0,pipefail",
+        "bash-status:4,2,default",
+        "bash-status:4,2,pipefail",
+        "bash-publication:failure/1",
+        "bash-publication:failure/2",
+        "bash-publication:failure/3",
+        "bash-publication:failure/4",
+        "bash-publication:success/1",
+        "bash-publication:success/2",
+        "bash-publication:success/3",
+        "bash-publication:success/4",
+        "bash-publication:direct/1",
+        "bash-publication:direct/2",
+        "bash-publication:direct/3",
+        "bash-publication:direct/4"
+      ],
+      "opening": {
+        "bash-arguments": "Double quotes keep the expansion as one field and switch off globbing: show_args receives 1 argument, <run alpha.csv>.",
+        "bash-status": "The pipeline's status is 0: the consumer's exit status. Both rows reached the consumer either way.",
+        "bash-publication": "The wrapper skips mv and exits 4; the EXIT trap deletes the staging directory and its empty file."
+      },
+      "fonts": {
+        "html": "32px",
+        "prose": "32px",
+        "columnEm": 10.94
+      },
+      "figureMinLabel": 14,
+      "overflow": 0,
+      "tablesScrolling": [],
+      "codeScrolling": 14,
+      "labMinLabel": 14,
+      "answerLeaks": [],
+      "disclosureText": [
+        "Try it first. A variable holds f='-n', and the script prints it with Bash's echo. What do echo \"$f\" and echo -- \"$f\" print, and how do you print the value reliably?Show explanation prints nothing at all, not even a newline: echo receives the single argument  and treats it as its own option meaning “no trailing newline”. Quoting kept the argument whole, but the receiving program decides what an argument means. Bash's echo does not recognize  as the end of options, so  prints . A fixed format string avoids the problem:  prints , because every argument after the format string is data, the way show_args prints each received argument.",
+        "Try it first. You need the number of .log files under logs/ in a parent variable. You write: count=0; find logs -name '*.log' | while IFS= read -r p; do count=$((count + 1)); done. Afterwards count is still 0. The names come from a running command, so a here-document cannot supply them. Give two ways to get the count into the parent.Show explanationThe loop is in a pipeline subshell, as in the upper panel, so its count is discarded. Either let the subshell report its result through stdout and capture it, or run the loop in the parent and feed it with a redirection.bashbash-scripting-command-line-automation-example-12.shCopyDownloadIn the first, the braces group the loop and the final printf in the same subshell, so the printf sees the subshell's n. In the second,  is process substitution: Bash runs find in the background and gives the loop a path to read its output from, and the leading  redirects the loop's stdin from that path, as a here-document did. With logs/a.log, logs/b c.log and logs/old/d.log, both give 3. If a filename could contain a newline, use  with , which splits records at NUL bytes instead.",
+        "Try it first. Two cases the specification does not name. (a) Another program writes a report whose count is 2.0 and whose mean is 3.5. (b) Someone runs the collector with outputs/report.json and ./outputs/report.json as its two inputs. What does the solution do in each case, and is that a reasonable policy?Show explanation(a) Python's json module reads  as a float, not an int, so the strict type check rejects it: the collector prints “collection failed: count must be a nonnegative integer”, exits 4 and publishes nothing. JSON itself has one number type, so a producer in another language may legitimately write a whole count as 2.0. Rejecting it is defensible for a contract you control. To accept it, test  and convert with , still rejecting 2.5 and true.(b) It succeeds with two identical entries whose sources are spelled differently, because it never compares paths. Whether a repeated input is an error is a policy choice. To reject it, comparing the strings is not enough here; compare the files instead, for example with , which reports that these two spellings name one file."
+      ]
+    },
+    "default-1280": {
+      "errors": [],
+      "problems": [],
+      "states": [
+        "bash-arguments:spaces/quoted",
+        "bash-arguments:spaces/unquoted",
+        "bash-arguments:wildcard/quoted",
+        "bash-arguments:wildcard/unquoted",
+        "bash-arguments:empty/quoted",
+        "bash-arguments:empty/unquoted",
+        "bash-status:0,0,default",
+        "bash-status:0,0,pipefail",
+        "bash-status:0,2,default",
+        "bash-status:0,2,pipefail",
+        "bash-status:4,0,default",
+        "bash-status:4,0,pipefail",
+        "bash-status:4,2,default",
+        "bash-status:4,2,pipefail",
+        "bash-publication:failure/1",
+        "bash-publication:failure/2",
+        "bash-publication:failure/3",
+        "bash-publication:failure/4",
+        "bash-publication:success/1",
+        "bash-publication:success/2",
+        "bash-publication:success/3",
+        "bash-publication:success/4",
+        "bash-publication:direct/1",
+        "bash-publication:direct/2",
+        "bash-publication:direct/3",
+        "bash-publication:direct/4"
+      ],
+      "opening": {
+        "bash-arguments": "Double quotes keep the expansion as one field and switch off globbing: show_args receives 1 argument, <run alpha.csv>.",
+        "bash-status": "The pipeline's status is 0: the consumer's exit status. Both rows reached the consumer either way.",
+        "bash-publication": "The wrapper skips mv and exits 4; the EXIT trap deletes the staging directory and its empty file."
+      },
+      "fonts": {
+        "html": "16px",
+        "prose": "16px",
+        "columnEm": 47.5
+      },
+      "figureMinLabel": 12.8,
+      "overflow": 0,
+      "tablesScrolling": [],
+      "codeScrolling": 2,
+      "labMinLabel": 12.8,
+      "answerLeaks": [],
+      "disclosureText": [
+        "Try it first. A variable holds f='-n', and the script prints it with Bash's echo. What do echo \"$f\" and echo -- \"$f\" print, and how do you print the value reliably?Show explanation prints nothing at all, not even a newline: echo receives the single argument  and treats it as its own option meaning “no trailing newline”. Quoting kept the argument whole, but the receiving program decides what an argument means. Bash's echo does not recognize  as the end of options, so  prints . A fixed format string avoids the problem:  prints , because every argument after the format string is data, the way show_args prints each received argument.",
+        "Try it first. You need the number of .log files under logs/ in a parent variable. You write: count=0; find logs -name '*.log' | while IFS= read -r p; do count=$((count + 1)); done. Afterwards count is still 0. The names come from a running command, so a here-document cannot supply them. Give two ways to get the count into the parent.Show explanationThe loop is in a pipeline subshell, as in the upper panel, so its count is discarded. Either let the subshell report its result through stdout and capture it, or run the loop in the parent and feed it with a redirection.bashbash-scripting-command-line-automation-example-12.shCopyDownloadIn the first, the braces group the loop and the final printf in the same subshell, so the printf sees the subshell's n. In the second,  is process substitution: Bash runs find in the background and gives the loop a path to read its output from, and the leading  redirects the loop's stdin from that path, as a here-document did. With logs/a.log, logs/b c.log and logs/old/d.log, both give 3. If a filename could contain a newline, use  with , which splits records at NUL bytes instead.",
+        "Try it first. Two cases the specification does not name. (a) Another program writes a report whose count is 2.0 and whose mean is 3.5. (b) Someone runs the collector with outputs/report.json and ./outputs/report.json as its two inputs. What does the solution do in each case, and is that a reasonable policy?Show explanation(a) Python's json module reads  as a float, not an int, so the strict type check rejects it: the collector prints “collection failed: count must be a nonnegative integer”, exits 4 and publishes nothing. JSON itself has one number type, so a producer in another language may legitimately write a whole count as 2.0. Rejecting it is defensible for a contract you control. To accept it, test  and convert with , still rejecting 2.5 and true.(b) It succeeds with two identical entries whose sources are spelled differently, because it never compares paths. Whether a repeated input is an error is a policy choice. To reject it, comparing the strings is not enough here; compare the files instead, for example with , which reports that these two spellings name one file."
+      ]
+    },
+    "default-390": {
+      "errors": [],
+      "problems": [],
+      "states": [
+        "bash-arguments:spaces/quoted",
+        "bash-arguments:spaces/unquoted",
+        "bash-arguments:wildcard/quoted",
+        "bash-arguments:wildcard/unquoted",
+        "bash-arguments:empty/quoted",
+        "bash-arguments:empty/unquoted",
+        "bash-status:0,0,default",
+        "bash-status:0,0,pipefail",
+        "bash-status:0,2,default",
+        "bash-status:0,2,pipefail",
+        "bash-status:4,0,default",
+        "bash-status:4,0,pipefail",
+        "bash-status:4,2,default",
+        "bash-status:4,2,pipefail",
+        "bash-publication:failure/1",
+        "bash-publication:failure/2",
+        "bash-publication:failure/3",
+        "bash-publication:failure/4",
+        "bash-publication:success/1",
+        "bash-publication:success/2",
+        "bash-publication:success/3",
+        "bash-publication:success/4",
+        "bash-publication:direct/1",
+        "bash-publication:direct/2",
+        "bash-publication:direct/3",
+        "bash-publication:direct/4"
+      ],
+      "opening": {
+        "bash-arguments": "Double quotes keep the expansion as one field and switch off globbing: show_args receives 1 argument, <run alpha.csv>.",
+        "bash-status": "The pipeline's status is 0: the consumer's exit status. Both rows reached the consumer either way.",
+        "bash-publication": "The wrapper skips mv and exits 4; the EXIT trap deletes the staging directory and its empty file."
+      },
+      "fonts": {
+        "html": "16px",
+        "prose": "16px",
+        "columnEm": 21.88
+      },
+      "figureMinLabel": 12.8,
+      "overflow": 0,
+      "tablesScrolling": [],
+      "codeScrolling": 14,
+      "labMinLabel": 12.8,
+      "answerLeaks": [],
+      "disclosureText": [
+        "Try it first. A variable holds f='-n', and the script prints it with Bash's echo. What do echo \"$f\" and echo -- \"$f\" print, and how do you print the value reliably?Show explanation prints nothing at all, not even a newline: echo receives the single argument  and treats it as its own option meaning “no trailing newline”. Quoting kept the argument whole, but the receiving program decides what an argument means. Bash's echo does not recognize  as the end of options, so  prints . A fixed format string avoids the problem:  prints , because every argument after the format string is data, the way show_args prints each received argument.",
+        "Try it first. You need the number of .log files under logs/ in a parent variable. You write: count=0; find logs -name '*.log' | while IFS= read -r p; do count=$((count + 1)); done. Afterwards count is still 0. The names come from a running command, so a here-document cannot supply them. Give two ways to get the count into the parent.Show explanationThe loop is in a pipeline subshell, as in the upper panel, so its count is discarded. Either let the subshell report its result through stdout and capture it, or run the loop in the parent and feed it with a redirection.bashbash-scripting-command-line-automation-example-12.shCopyDownloadIn the first, the braces group the loop and the final printf in the same subshell, so the printf sees the subshell's n. In the second,  is process substitution: Bash runs find in the background and gives the loop a path to read its output from, and the leading  redirects the loop's stdin from that path, as a here-document did. With logs/a.log, logs/b c.log and logs/old/d.log, both give 3. If a filename could contain a newline, use  with , which splits records at NUL bytes instead.",
+        "Try it first. Two cases the specification does not name. (a) Another program writes a report whose count is 2.0 and whose mean is 3.5. (b) Someone runs the collector with outputs/report.json and ./outputs/report.json as its two inputs. What does the solution do in each case, and is that a reasonable policy?Show explanation(a) Python's json module reads  as a float, not an int, so the strict type check rejects it: the collector prints “collection failed: count must be a nonnegative integer”, exits 4 and publishes nothing. JSON itself has one number type, so a producer in another language may legitimately write a whole count as 2.0. Rejecting it is defensible for a contract you control. To accept it, test  and convert with , still rejecting 2.5 and true.(b) It succeeds with two identical entries whose sources are spelled differently, because it never compares paths. Whether a repeated input is an error is a policy choice. To reject it, comparing the strings is not enough here; compare the files instead, for example with , which reports that these two spellings name one file."
+      ]
+    }
+  }
+}

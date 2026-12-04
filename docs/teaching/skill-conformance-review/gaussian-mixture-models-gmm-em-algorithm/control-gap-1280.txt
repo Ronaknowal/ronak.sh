@@ -1,0 +1,32 @@
+4.11 gap 80 firstSvgTop->ctrl 4.11 above 1 below 0 | Change an unlabelled raw query under a f | INPUT: | For the separate query 5.5 / 4.2 cm, standardized log densit
+4.01 gap 80 firstSvgTop->ctrl 4.01 above 1 below 0 | Move a query and change a fixed shared v | INPUT: | At query 1 and shared variance 1, First receives 0.817574476
+3.27 gap 80 firstSvgTop->ctrl 7.25 above 7 below 1 | D63 supplied toy, expected logs and comp | INPUT: | These six points and their hard allocation rows are the decl
+3.05 gap 80 firstSvgTop->ctrl 3.05 above 1 below 0 | D42 frozen old state, two passes, bounde | INPUT: | 8 blocks in each pass. Old θ₀ stays fixed while both passes 
+2.96 gap 80 firstSvgTop->ctrl 2.96 above 1 below 0 | Compare a changed source spread with sou | INPUT: | At the shared x = 0, upper Left share is 0.691438454, compar
+2.95 gap 116 firstSvgTop->ctrl 2.95 above 1 below 0 | Change one minimum variance after the re | INPUT: | The allocations and raw variance 0.005363803 stay fixed. Min
+2.82 gap 80 firstSvgTop->ctrl 2.82 above 1 below 0 | Narrow one source on a fixed coordinate  | INPUT: | Left's standard deviation is 0.1 and its peak is 1.994711402
+2.58 gap 80 firstSvgTop->ctrl 2.58 above 1 below 0 | Change auxiliary trial membership while  | INPUT: | Trial membership 0.5 gives bound −1.060131768 and gap 0.1438
+2.11 gap 80 firstSvgTop->ctrl 2.11 above 1 below 0 | Compare how common an observation is wit | INPUT: | The selected query's log density is −1.611750307, compared w
+1.96 gap 80 firstSvgTop->ctrl 1.96 above 1 below 0 | Compare an exact minimum-variance constr | INPUT: | The raw scatter is 0.02. The exact constrained variance is 0
+1.96 gap 80 firstSvgTop->ctrl 1.96 above 1 below 0 | D40 independent parameter cells | INPUT: | 2 + 6 + 9 = 17 independent values. Mirrored cross cells repe
+1.94 gap 80 firstSvgTop->ctrl 1.94 above 1 below 0 | Distinguish density height from interval | INPUT: | The interval probability is 0.682689492. The density at zero
+1.93 gap 1078 firstSvgTop->ctrl 1.93 above 1 below 1 | D37 complete component permutation and p | BUTTON:Left, Right | Untied labels: 0, 0, 1, 1. Exact-tie labels: 0, 0, 1. Densit
+1.85 gap 1046 firstSvgTop->ctrl 1.85 above 1 below 3 | D30 mechanism | SELECT:ABCD | Edit one observed coordinate; all component starting paramet
+1.78 gap 80 firstSvgTop->ctrl 1.78 above 1 below 1 | D61 prior and fractional counts | INPUT: | Counts (N₁,N₂)=(2,2) give concentrations (α₁,α₂)=(3, 3), mea
+1.76 gap 581 firstSvgTop->ctrl 10.25 above 7 below 0 | D29 mechanism | BUTTON:E: evaluate allocations | Across DIFFERENT observed IDs, conditional independent sampl
+1.67 gap 32 firstSvgTop->ctrl 3.29 above 2 below 0 | Convert the same physical observations u | SELECT:cm · identity factor 1mm · factor | Per-row log density shifts by −4.605170186; the 100-row tota
+1.56 gap 975 firstSvgTop->ctrl 7.52 above 6 below 3 | D22 mechanism | INPUT: | Equal variances: one crossing
+1.56 gap 28 firstSvgTop->ctrl 4.78 above 3 below 0 | D39 one supplied allocation restricted f | BUTTON:Full | The means and masses remain fixed. Restriction changes covar
+1.53 gap 28 firstSvgTop->ctrl 1.53 above 1 below 0 | Convert the same physical Gaussian from  | SELECT:Coordinate unit | The coordinate scale multiplies by 1, variance by 1, and den
+1.47 gap 80 firstSvgTop->ctrl 3.14 above 3 below 0 | Choose a stored scalar parameter state a | INPUT: | Parameter state θ0 has total log likelihood −7.158186977 nat
+1.42 gap 80 firstSvgTop->ctrl 1.42 above 1 below 0 | Change a mixing weight and the coordinat | INPUT: | At x = 2, Left contributes 0.000066915113 and Right contribu
+1.36 gap 387 firstSvgTop->ctrl 2.39 above 2 below 0 | Change the radius of a two-dimensional G | INPUT: | Both regions represent two-dimensional probability 0.3934693
+1.35 gap 32 firstSvgTop->ctrl 4.31 above 3 below 0 | Solve within components then normalize t | INPUT: | At u=1, Left/Right conditional means are 0.5 / 3.5; their re
+1.32 gap 349 firstSvgTop->ctrl 2.57 above 2 below 0 | Change correlation beside the fixed inde | INPUT: | Σ = [1, 0; 0, 1]. White P: D² 2, density 0.058549832. Rose Q
+1.22 gap 32 firstSvgTop->ctrl 2.54 above 2 below 0 | Conditional total spread includes within | INPUT: | At u=1, the conditional average is 2. Within 0.75 plus betwe
+1.16 gap 80 firstSvgTop->ctrl 1.16 above 1 below 0 | Move one Gaussian's mean, standard devia | INPUT: | The query is 1 coordinate units from the mean, or 1 standard
+1.16 gap 80 firstSvgTop->ctrl 1.9 above 2 below 0 | Solve through a fixed Cholesky factor fo | INPUT: | The displayed lower diagonal is rounded to 0.6614; the solve
+0.99 gap 271 firstSvgTop->ctrl 1.97 above 2 below 0 | Build one covariance contribution from a | INPUT: | Matrix operands and products are shown to four decimal place
+0.89 gap 80 firstSvgTop->ctrl 4.85 above 3 below 0 | D31 mechanism | INPUT: | Current initial total log likelihood −7.570921505; after one
+0.86 gap 32 firstSvgTop->ctrl 2.75 above 3 below 0 | Follow one measured ID through the saved | INPUT: | Observed ID 34 · test; length 5.5 cm · width 4.2 cm
+0.5 gap 124 firstSvgTop->ctrl 7.79 above 7 below 0 | D64 finite prior and three six-break con | INPUT: | Stored position colour key:  1  2  3  4  5  6 . Colours trac

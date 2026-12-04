@@ -1,0 +1,77 @@
+{
+  "ranAt": "2026-11-27T08:06:34.649Z",
+  "results": [
+    {
+      "id": "paths",
+      "pass": true,
+      "status": 0,
+      "expected": ".note\ndata\noutputs\nLAB/data/raw\nlatency_ms\n10\ndata/raw/run 1.csv",
+      "actual": ".note\ndata\noutputs\nLAB/data/raw\nlatency_ms\n10\ndata/raw/run 1.csv",
+      "stderr": ""
+    },
+    {
+      "id": "files",
+      "pass": true,
+      "status": 0,
+      "expected": "original\nchanged copy\nsource retained\ncopy removed",
+      "actual": "original\nchanged copy\nsource retained\ncopy removed",
+      "stderr": ""
+    },
+    {
+      "id": "search",
+      "pass": true,
+      "status": 0,
+      "expected": "2:WARN slow\n4:WARN retry\n2\ngrep status: 1\nlogs/run.log",
+      "actual": "2:WARN slow\n4:WARN retry\n2\ngrep status: 1\nlogs/run.log",
+      "stderr": ""
+    },
+    {
+      "id": "streams",
+      "pass": true,
+      "status": 0,
+      "expected": "metric=18\nwarning: tiny sample\n2\nout\nerr",
+      "actual": "metric=18\nwarning: tiny sample\n2\nout\nerr",
+      "stderr": ""
+    },
+    {
+      "id": "permissions",
+      "pass": true,
+      "status": 0,
+      "expected": "640 -rw-r-----\ndirectory traversal denied\ninside\n600 new.txt\n700 new-dir",
+      "actual": "640 -rw-r-----\ndirectory traversal denied\ninside\n600 new.txt\n700 new-dir",
+      "stderr": ""
+    },
+    {
+      "id": "links",
+      "pass": true,
+      "status": 0,
+      "expected": "2 regular file record.txt\n2 regular file hard.txt\n1 symbolic link shortcut.txt\nhard links share one file\nrecord.txt\nrecord\nsymbolic link is now dangling",
+      "actual": "2 regular file record.txt\n2 regular file hard.txt\n1 symbolic link shortcut.txt\nhard links share one file\nrecord.txt\nrecord\nsymbolic link is now dangling",
+      "stderr": ""
+    },
+    {
+      "id": "environment",
+      "pass": true,
+      "status": 0,
+      "expected": "child before export: unset\nchild after export: local\nparent still: local\none command: once\nparent afterwards: local",
+      "actual": "child before export: unset\nchild after export: local\nparent still: local\none command: once\nparent afterwards: local",
+      "stderr": ""
+    },
+    {
+      "id": "process",
+      "pass": true,
+      "status": 0,
+      "expected": "sleep\nwait status: 143\nowned child has been reaped",
+      "actual": "sleep\nwait status: 143\nowned child has been reaped",
+      "stderr": ""
+    },
+    {
+      "id": "investigation",
+      "pass": true,
+      "status": 0,
+      "expected": "../data/raw/run 1.csv\nlatency_ms\n10\n2:WARN slow\n4:WARN retry\nwarning lines: 2\nsuccess search status: 1",
+      "actual": "../data/raw/run 1.csv\nlatency_ms\n10\n2:WARN slow\n4:WARN retry\nwarning lines: 2\nsuccess search status: 1",
+      "stderr": ""
+    }
+  ]
+}

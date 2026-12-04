@@ -1,51 +1,82 @@
-import './evaluation-metrics-intuition.css';
+import { Axes, Canvas, Label, ink, placeLabels, round, textWidth } from './EvaluationMetricsShared.jsx';
+import './evaluation-metrics.css';
 
 const durations = [1, 2, 3, 4, 10];
 const objectives = [
-  { name: 'Absolute error', unit: 'minutes', minimum: 3, maximum: 9, loss: (actual, forecast) => Math.abs(actual - forecast) },
-  { name: 'Squared error', unit: 'minutes²', minimum: 4, maximum: 80, loss: (actual, forecast) => (actual - forecast) ** 2 },
-  { name: '90% pinball loss', unit: 'minutes', minimum: 10, maximum: 4, loss: (actual, forecast) => actual >= forecast ? 0.9 * (actual - forecast) : 0.1 * (forecast - actual) },
+  { name: 'absolute error', unit: 'minutes', minimum: 3, top: 10, loss: (actual, forecast) => Math.abs(actual - forecast) },
+  { name: 'squared error', unit: 'minutes²', minimum: 4, top: 80, loss: (actual, forecast) => (actual - forecast) ** 2 },
+  { name: '90% pinball loss', unit: 'minutes', minimum: 10, top: 4, loss: (actual, forecast) => (actual >= forecast ? 0.9 * (actual - forecast) : 0.1 * (forecast - actual)) },
 ];
 
+function ObjectivePanel({ objective }) {
+  const meanLoss = forecast => durations.reduce((sum, value) => sum + objective.loss(value, forecast), 0) / durations.length;
+  const best = meanLoss(objective.minimum);
+  const describe = `Mean ${objective.name} over the outcomes 1, 2, 3, 4 and 10 for forecasts from 0 to 12 minutes; lowest at ${objective.minimum} with mean loss ${round(best, 2)} ${objective.unit}.`;
+  return <Canvas label={describe} maxWidth={420} height={(W, fs) => 2.8 * fs + 14 + Math.min(220, W * 0.62) + 14 + 2.3 * fs + 12}>{({ width: W, fs }) => {
+    const left = textWidth(String(objective.top), fs) + 14, right = W - 12;
+    const top = 2.8 * fs + 14, bottom = top + Math.min(220, W * 0.62);
+    const sx = v => left + (right - left) * v / 12;
+    const sy = v => bottom - (bottom - top) * v / objective.top;
+    const curve = Array.from({ length: 121 }, (_, i) => [sx(i / 10), sy(meanLoss(i / 10))]);
+    const segments = [[left, bottom, right, bottom], [left, top, left, bottom]];
+    for (let i = 1; i < curve.length; i += 1) segments.push([...curve[i - 1], ...curve[i]]);
+    const text = `best ${objective.minimum}`;
+    const [spot] = placeLabels([{ x: sx(objective.minimum), y: sy(best), text, distance: 10 }], { segments, dots: [[sx(objective.minimum), sy(best), 6]] }, { x0: left + 2, x1: W - 1, y0: top - 0.5 * fs, y1: bottom - 3 }, fs);
+    return <>
+      <Label x={2} y={fs} fill={ink.light}>{objective.name}</Label>
+      <text className="em-tick" x={2} y={2.2 * fs + 4}>mean loss, {objective.unit}</text>
+      <Axes box={{ left, right, top, bottom }} sx={sx} sy={sy} xTicks={[0, 4, 8, 12]} yTicks={[0, objective.top]} fs={fs} width={W} />
+      <text className="em-tick" x={right} y={bottom + 14 + 2.2 * fs} textAnchor="end">forecast c, minutes</text>
+      <polyline points={curve.map(p => p.join(',')).join(' ')} fill="none" stroke={ink.light} strokeWidth="2" />
+      <circle cx={sx(objective.minimum)} cy={sy(best)} r="6" fill={ink.focus} stroke={ink.ground} />
+      {spot.leader && <line x1={spot.leader[0]} y1={spot.leader[1]} x2={spot.leader[2]} y2={spot.leader[3]} stroke={ink.focus} strokeWidth="1" />}
+      <Label x={spot.x} y={spot.y} anchor={spot.anchor} fill={ink.focus}>{text}</Label>
+    </>;
+  }}</Canvas>;
+}
+
 export function ForecastTargetFigure() {
-  return <figure className="metric-intuition">
-    <h4>The best single number depends on what errors cost</h4>
-    <p>Treat the five durations [1, 2, 3, 4, 10] as equally likely possible outcomes for one forecast context. Each curve averages the stated loss over all five outcomes.</p>
-    <div className="metric-intuition-panels">{objectives.map(objective => {
-      const meanLoss = forecast => durations.reduce((sum, value) => sum + objective.loss(value, forecast), 0) / durations.length;
-      const path = Array.from({ length: 121 }, (_, index) => { const forecast = index / 10; return `${35 + forecast * 19},${180 - meanLoss(forecast) / objective.maximum * 145}`; }).join(' ');
-      return <section key={objective.name}><h5>{objective.name}</h5>
-        <svg viewBox="0 0 300 245" role="img" aria-label={`${objective.name}, mean loss minimized at forecast ${objective.minimum} minutes with value ${meanLoss(objective.minimum).toFixed(2)} ${objective.unit}.`}>
-          <line x1="35" y1="20" x2="35" y2="180" stroke="currentColor" /><line x1="35" y1="180" x2="270" y2="180" stroke="currentColor" />
-          <text x="28" y="38" textAnchor="end">{objective.maximum}</text><text x="28" y="185" textAnchor="end">0</text>
-          <polyline points={path} fill="none" stroke="#e9b949" strokeWidth="2.5" />
-          <circle cx={35 + objective.minimum * 19} cy={180 - meanLoss(objective.minimum) / objective.maximum * 145} r="5" fill="#e9b949" />
-          {[0, 3, 4, 10, 12].map(value => <g key={value}><line x1={35 + value * 19} y1="180" x2={35 + value * 19} y2="187" stroke="currentColor" /><text x={35 + value * 19} y={value === 4 ? 216 : 202} textAnchor="middle">{value}</text></g>)}
-          <text x="150" y="238" textAnchor="middle">One forecast, minutes</text>
-        </svg>
-        <p>Vertical: mean loss, {objective.unit}.<br /><strong>Best forecast: {objective.minimum}</strong><br />Loss there: {meanLoss(objective.minimum).toFixed(2)}</p>
-      </section>;
-    })}</div>
-    <figcaption>The different vertical scales are labeled; compare each curve's minimizer, not their heights across panels. These exact empirical objectives explain median, mean and upper-quantile targets. They are not fitted-model performance curves.</figcaption>
+  return <figure className="em-figure">
+    <div className="em-triple">{objectives.map(objective => <ObjectivePanel key={objective.name} objective={objective} />)}</div>
+    <figcaption>Each curve averages one loss over the five equally likely durations 1, 2, 3, 4 and 10 minutes, for every single forecast c from 0 to 12. The amber dot is the lowest point: the median 3 for absolute error, the mean 4 for squared error and the upper value 10 for the 90% pinball loss. The vertical scales differ, so compare where each curve bottoms out, not how high the curves are.</figcaption>
   </figure>;
 }
 
+const classes = [
+  { name: 'class 0', support: 10, f1: 16 / 21, colour: ink.cyan },
+  { name: 'class 1', support: 4, f1: 0.5, colour: ink.rose },
+  { name: 'class 2', support: 2, f1: 0, colour: ink.violet },
+];
+const schemes = [
+  { name: 'macro: each class weight 1/3', weight: () => 1 / 3 },
+  { name: 'support-weighted: weight n/16', weight: row => row.support / 16 },
+];
+
 export function AggregationWeightFigure() {
-  const rows = [
-    { name: 'Class 0', count: 10, f1: 16 / 21 },
-    { name: 'Class 1', count: 4, f1: 0.5 },
-    { name: 'Class 2', count: 2, f1: 0 },
-  ];
-  return <figure className="metric-intuition">
-    <h4>Choose what receives one vote before averaging</h4>
-    <div className="metric-intuition-panels">{['macro', 'support'].map(mode => <section key={mode}>
-      <h5>{mode === 'macro' ? 'Each class gets the same weight' : 'Each class gets its support weight'}</h5>
-      {rows.map(row => {
-        const weight = mode === 'macro' ? 1 / 3 : row.count / 16;
-        return <div className="metric-intuition-weight" key={row.name}><p>{row.name}: weight {weight.toFixed(4)} × F1 {row.f1.toFixed(4)}</p><div className="metric-intuition-track"><span style={{ width: `${weight * 100}%` }} /></div><p>Contribution: {(weight * row.f1).toFixed(6)}</p></div>;
+  const describe = schemes.map(scheme => `${scheme.name}: ${classes.map(row => `${row.name} weight ${round(scheme.weight(row), 4)} times F1 ${round(row.f1, 4)}`).join(', ')}; sum ${round(classes.reduce((sum, row) => sum + scheme.weight(row) * row.f1, 0), 6)}.`).join(' ');
+  const rowH = fs => 2.4 * fs + 10;
+  const blockH = fs => 1.6 * fs + 3 * rowH(fs) + 1.6 * fs + 14;
+  return <figure className="em-figure">
+    <Canvas label={describe} maxWidth={620} height={(W, fs) => 2 * blockH(fs) + 8}>{({ width: W, fs }) => <>
+      {schemes.map((scheme, s) => {
+        const top = s * (blockH(fs) + 8);
+        const total = classes.reduce((sum, row) => sum + scheme.weight(row) * row.f1, 0);
+        const barW = W - 8;
+        return <g key={scheme.name}>
+          <Label x={2} y={top + fs} fill={ink.light} weight="600">{scheme.name}</Label>
+          {classes.map((row, k) => {
+            const y = top + 1.6 * fs + 6 + k * rowH(fs);
+            const weight = scheme.weight(row);
+            return <g key={row.name}>
+              <Label x={2} y={y + fs} fill={row.colour}>{row.name}: {round(weight, 3)} × {round(row.f1, 3)} = {round(weight * row.f1, 3)}</Label>
+              <rect x={2} y={y + 1.45 * fs} width={barW} height={0.7 * fs} fill="none" stroke={ink.axis} />
+              <rect x={2} y={y + 1.45 * fs} width={barW * weight} height={0.7 * fs} fill={row.colour} />
+            </g>;
+          })}
+          <Label x={2} y={top + 1.6 * fs + 6 + 3 * rowH(fs) + fs} fill={ink.focus}>sum = {round(total, 6)}</Label>
+        </g>;
       })}
-      <strong>Sum: {rows.reduce((sum, row) => sum + (mode === 'macro' ? 1 / 3 : row.count / 16) * row.f1, 0).toFixed(6)}</strong>
-    </section>)}</div>
-    <figcaption>Every weight bar has a fixed 0–1 scale. Class 2 contributes zero in both averages because its F1 is zero; its missing performance receives more weight under macro averaging. Micro averaging follows a different route: pool the individual decision counts first, then form the ratio.</figcaption>
+    </>}</Canvas>
+    <figcaption>Each bar is a class's weight on a 0–1 scale; the text beside the class name multiplies that weight by the class's F1. Class 2 adds nothing to either sum because its F1 is 0, but under macro averaging it holds a third of the weight, so its failure pulls the average down much further. Micro averaging takes a different route: pool the individual decisions first, then form one ratio.</figcaption>
   </figure>;
 }

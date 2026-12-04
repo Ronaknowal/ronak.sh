@@ -1,0 +1,54 @@
+0.8 678 above 2 below 6 | D43 | Actual paired metadata rows build a ridge map into the item-
+0.49 411 above 6 below 2 | D27 | Exact current quadratic contour levels and gradient in facto
+0.43 366 above 1 below 0 | D04 | 31 event occurrences, request and item-release boundary
+0.43 366 above 1 below 0 | D13a | Rating grid approximated by user-factor and item-factor bloc
+0.43 366 above 1 below 1 | D48 | Two-action probability tree with actual conditional rewards
+0.42 350 above 4 below 3 | D51 | Recorded synthetic comparisons and their event permissions
+0.37 312 above 1 below 5 | D14 | Genuine factor arrays, transpose, all pairwise products and 
+0.37 312 above 1 below 1 | D18 | Old-buffer gradient operands and simultaneous parameter upda
+0.35 299 above 5 below 1 | D16 | Actual anonymous coordinate plane and orthogonal change of c
+0.35 299 above 4 below 1 | D22 | Actual fixed-factor scalar bowl and its component terms
+0.34 290 above 6 below 3 | D07a | Users and items as a graph: shared raters, item similarity a
+0.34 290 above 3 below 11 | D36 | Complete occurrence comparison population, conditioning weig
+0.28 238 above 3 below 1 | D19 | Same fixed-state objective at each actual repeated local ste
+0.28 238 above 3 below 5 | D32 | Selected event reads old h/p/q/y buffers and incidence-distr
+0.28 238 above 3 below 4 | D34 | Three actual factor arrays feed two scores, gap and stable p
+0.27 229 above 3 below 3 | D17 | Inverse-transpose transformation preserves score but changes
+0.26 218 above 1 below 0 | D02 | Explicit rating matrix and independent observation mask
+0.26 218 above 1 below 0 | D21 | Masked Gaussian likelihood and once-entity Gaussian factor p
+0.26 218 above 1 below 1 | D40 | Paired whole user-request rows retain method, baseline and n
+0.26 218 above 1 below 1 | D49 | Finite logged actions, weighting, second moment and variance
+0.26 218 above 1 below 2 | D52 | Actual Retail disjoint filters, monthly occurrences and comp
+0.26 218 above 1 below 0 | Filter the already computed saved-query scores | Filter the already computed saved-query scores
+0.21 178 above 4 below 2 | D45 | Real retrieval vectors distinguish dot, cosine and the augme
+0.07 59 above 1 below 1 | D07 | Observed item columns and common-row intersection
+0.07 59 above 1 below 1 | D08 | Raw and centered coordinate operations with named centering 
+0.07 59 above 1 below 0 | D09 | Support gate, shrinkage and actual accepted-neighbor orderin
+0.07 59 above 1 below 3 | D11 | Distinct user and item collaborative filtering routes
+0.07 59 above 1 below 4 | D12 | Pair-Pearson positive-only library convention and actual clu
+0.07 59 above 1 below 3 | D15 | Same observed diagonal permits different rank-one completion
+0.07 59 above 1 below 0 | D23 | Residual excluding one coordinate feeds its exact quadratic 
+0.07 59 above 1 below 13 | D24 | Observed item outer products, ridge diagonal and actual Chol
+0.07 59 above 1 below 7 | D26 | Once Gram, sparse positive corrections and ridge assemble ac
+0.07 59 above 1 below 2 | D28 | Actual cached Gram versus sparse user work and storage count
+0.07 59 above 1 below 8 | D30 | Package signed CSR confidence and omitted-zero baseline vers
+0.07 59 above 1 below 3 | D31 | Separate history and output embedding arrays, unique prefix 
+0.07 59 above 1 below 11 | D33 | Excluded EASE target input, direct ridge solve and constrain
+0.07 59 above 1 below 2 | D38 | Actual hit, AP and graded-gain operands retain full eligible
+0.07 59 above 1 below 2 | D55 | Actual array-index lineage and fail-closed saved-bundle sche
+0.05 40 above 1 below 2 | D10 | Signed products and absolute denominator feed a rating score
+0.05 40 above 1 below 1 | D25 | Counts become separate target and confidence operands
+0.05 40 above 1 below 1 | D29 | Target inverse action exposes signed positive-history score 
+0.05 40 above 1 below 7 | D47 | Actual binary interaction graph sends normalized old-buffer 
+0.05 40 above 1 below 4 | D53 | Complete recorded selection, both prospective locks and test
+-1.37 -1154 above 0 below 1 | D20 | Occurrence incidence changes the global penalty coefficient
+-1.48 -1249 above 0 below 8 | D46 | Permitted occurrence features feed the user tower; versioned
+-1.6 -1352 above 0 below 5 | D41 | Actual saved Surprise raw identities select bias/factor/hist
+-2.14 -1807 above 0 below 9 | D42 | Actual CSR row selects confidence before stored-versus-final
+-2.41 -2038 above 0 below 1 | D37 | Actual ranked identity sequence passes candidate/eligibility
+-2.49 -2099 above 0 below 2 | D50 | Observation-weighted risk on all four matrix entries
+-2.72 -2299 above 0 below 1 | D13 | Selected user/item lookup, paired products and additive scor
+-2.83 -2386 above 0 below 1 | D03 | Observed mask chooses residual terms; shape resizing
+-3.01 -2536 above 0 below 3 | D44 | Actual item identities pass release/history gates, fixed fac
+-3.38 -2855 above 0 below 2 | D35 | Old-buffer branches produce simultaneous p/positive/negative
+-3.64 -3068 above 0 below 9 | D54 | Actual fixed final-Q Retail request, solve, products and eli

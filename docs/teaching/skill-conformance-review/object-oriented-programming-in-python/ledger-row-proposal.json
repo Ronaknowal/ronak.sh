@@ -1,0 +1,98 @@
+{
+  "topicId": "object-oriented-programming-in-python",
+  "row": {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T06:43:02.992Z",
+      "manuscript": "src/learn/data/topics/object-oriented-programming-in-python.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/oop-foundations-labs.jsx",
+      "files": {
+        "src/learn/data/topics/object-oriented-programming-in-python.jsx": "e6202629e0de6c7c891ee17860c6009b9da26b10300cbdfe4ef3fad810c9a8c6",
+        "src/learn/components/lesson-labs/oop-foundations-labs.jsx": "75556734bdd2e0650ed6af87bfc568408e4fcf52767762f51f985deca35c51bb",
+        "src/learn/components/lesson-labs/oop-foundations.css": "b03902816149031fc4e2e92d7421ec9acde65eb869c48b44720c0f875d94c6be",
+        "src/learn/components/lesson-labs/oop-drawing.jsx": "17196fc1e9948c68d0b05ae0354a74ec96139e4f52df093bdb6b5761db946ecb",
+        "src/learn/components/lesson-labs/oop-drawing.css": "f3efce426f530bf64ed1e60e7659990bf3eba41c0f2a6648fafb1d1f7d4fb46b",
+        "src/learn/components/lesson-labs/BoundMethodFigure.jsx": "60c1c005bd6c7c6efb4b3e32d4a8361f686187e52c2e6aed438b34bb0b9589cc",
+        "src/learn/data/oop-foundations-model.js": "7f5e04cc1fcbdcaa20f75496964cb13c872cf66b36940703ac6700b5c9f895af",
+        "src/learn/data/oop-foundations-examples.js": "cf1c00b3686f0408bb9b6f61cc9058625f90487ab42a9b5d09ed960877460810"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "FIRST-FIVE-REIMPLEMENTATION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.635Z",
+          "manuscript": "src/learn/data/topics/object-oriented-programming-in-python.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/object-oriented-programming-in-python.jsx": "901588414f27fa003cae7674955df46f64a52852b6b736b0ba66bc2cde682c56",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/object-oriented-programming-in-python.js": "85169cfec47325183bd416904ac90b1c34c1562114dd85ea191d670dd989e436",
+            "src/learn/data/oop-foundations-examples.js": "ad25f523f447063ca8f695a9a21c80b073c2dd2ca4ab69647e44923b1f2561ec"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.637Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/object-oriented-programming-in-python.jsx": "901588414f27fa003cae7674955df46f64a52852b6b736b0ba66bc2cde682c56",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+            "src/learn/components/lesson-labs/oop-foundations-labs.jsx": "dcd5eb5ca56845ca510debb97118ca5ced6994c7bc03a710d9dfc1d34087c080",
+            "src/learn/data/oop-foundations-model.js": "1da9818d0f9f5da3b1af2fe3b79ec2a38dbc0037af061727d6ca743c462e4ed5",
+            "src/learn/components/lesson-labs/oop-foundations.css": "33a2d3fadf732504fa80afaee4704cbcf88cbb01e6f8ef4db1d7b290254027f2",
+            "src/learn/data/oop-foundations-examples.js": "ad25f523f447063ca8f695a9a21c80b073c2dd2ca4ab69647e44923b1f2561ec",
+            "src/learn/components/lesson-labs/BoundMethodFigure.jsx": "2bebab260c4a7d9944bc65af3445f0de555e11b961c07f80e4b52b4968bd16c7",
+            "src/learn/components/lesson-labs/python-mechanism-figures.css": "86cdc9aa290bf50e8095d8c62949d5fed064cdda54284d7d345aad1614d97e13",
+            "src/learn/data/curriculum/blueprints/object-oriented-programming-in-python.js": "85169cfec47325183bd416904ac90b1c34c1562114dd85ea191d670dd989e436"
+          }
+        },
+        "previousRevisions": [
+          {
+            "revision": 1,
+            "deliveryMode": "full",
+            "content": {
+              "status": "complete"
+            },
+            "implementation": {
+              "status": "complete"
+            },
+            "record": "FIRST-FIVE-REIMPLEMENTATION.md",
+            "legacyReview": true
+          }
+        ],
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      }
+    ],
+    "nextAction": "Closure review of the skill-conformance corrections (docs/teaching/skill-conformance-review/object-oriented-programming-in-python/review.md), then coordinator CI and Reader check."
+  }
+}

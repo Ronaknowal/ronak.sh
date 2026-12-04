@@ -1,0 +1,66 @@
+/* LLM Application Frameworks lesson: inline drawings, investigations and tables.
+   Neutral charcoal ground with the site's amber for the query and focus. Colour
+   roles are declared in AppShared.jsx; every colour also has a label or shape. */
+
+.afw-lesson { min-width: 0; }
+.afw-lesson > * { min-width: 0; max-width: 100%; }
+.afw-lesson p, .afw-lesson li, .afw-lesson figcaption { overflow-wrap: break-word; }
+/* Links and inline code break between words or at their <wbr> points; only a single token
+   wider than the column breaks inside itself. */
+.afw-lesson a, .afw-lesson code { overflow-wrap: break-word; }
+
+/* Drawings: laid out in CSS pixels at their measured width. */
+.afw-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .6rem 0; contain: inline-size; overflow: hidden; }
+.afw-lesson .afw-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; overflow: visible; }
+.afw-lesson .afw-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; fill: #d6d6d6; }
+.afw-label { paint-order: stroke; stroke: #050505; stroke-width: 4px; stroke-linejoin: round; }
+
+/* Figures sit in the reading flow: no frame, no fill. */
+.afw-figure { margin: 2rem 0 1.6rem; padding: 0; border: 0; min-width: 0; max-width: 100%; }
+.afw-figure figcaption { margin: .8rem 0 1rem; line-height: 1.7; }
+
+/* Controls directly under the drawing they change. */
+.afw-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem 1.2rem; margin: .6rem 0 .9rem; max-width: 100%; }
+.afw-field { display: flex; flex-direction: column; gap: .2rem; flex: 1 1 13rem; max-width: 26rem; min-width: 0; line-height: 1.5; }
+.afw-field output { color: #f0ce82; font-variant-numeric: tabular-nums; }
+.afw-field input[type="range"] { width: 100%; min-width: 0; accent-color: #e0b16c; min-height: 1.6rem; padding: 0; border: 0; background: none; }
+.afw-choice-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+.afw-lesson :is(.afw-controls, .afw-excerpt) button {
+  font: inherit; color: #e5ddce; background: #151515; border: 1px solid #5a5f65; border-radius: 3px;
+  min-height: 2.2rem; padding: .2rem .6rem; max-width: 100%; box-sizing: border-box; cursor: pointer;
+  white-space: normal; text-align: left;
+}
+.afw-lesson .afw-controls button[aria-pressed="true"] { border-color: #e0b16c; background: #2b2415; color: #f6e3bd; }
+.afw-lesson :is(.afw-controls, .afw-excerpt) :is(button, input):focus-visible { outline: 3px solid #e0b16c; outline-offset: 3px; }
+.afw-readout { border-left: 2px solid #e0b16c; padding-left: .85rem; line-height: 1.75; margin: .6rem 0 1rem; }
+
+/* Tables: wrap first, then cards; long tables show a bounded excerpt. */
+.afw-table-wrap { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.afw-table { border-collapse: collapse; width: 100%; line-height: 1.55; }
+.afw-table caption, .afw-table-caption { text-align: left; font-weight: 500; padding: .4rem 0 .6rem; margin: 0; line-height: 1.55; }
+.afw-table :is(th, td) { border-bottom: 1px solid #3a3e43; padding: .5rem .6rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.afw-table th { font-weight: 500; }
+.afw-table thead th { color: #c9ccd0; }
+.afw-cards ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.afw-cards li { border-left: 2px solid #4a4f55; padding: .3rem 0 .3rem .8rem; }
+.afw-cards dl { margin: 0; display: grid; gap: .25rem; }
+.afw-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; }
+.afw-cards dt { color: #aeb3b8; }
+.afw-cards dt::after { content: ':'; }
+.afw-cards dd { margin: 0; overflow-wrap: break-word; min-width: 0; }
+.afw-excerpt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; line-height: 1.6; }
+
+/* Practice keeps its disclosures. */
+.afw-practice details { border-left: 2px solid #77623b; padding: .7rem 1rem; }
+.afw-practice summary { color: #e2b55a; cursor: pointer; line-height: 1.6; }
+.afw-practice details + details { margin-top: .65rem; }
+
+.afw-key { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .3rem 0 .6rem; font-size: .85rem; line-height: 1.6; color: #c9ccd0; }
+.afw-key > span { display: inline-flex; align-items: center; gap: .4rem; }
+.afw-lesson .afw-key svg { flex: none; width: 30px; height: 14px; max-width: none; margin: 0; display: inline-block; }
+.afw-lesson .afw-controls .afw-reset { flex: none; }
+
+/* Keep a sum or an inequality on one line; links in a table break only between words,
+   so a table that cannot fit becomes labelled cards instead of splitting words. */
+.afw-nowrap { white-space: nowrap; }
+.afw-lesson .afw-table a { overflow-wrap: normal; word-break: normal; }

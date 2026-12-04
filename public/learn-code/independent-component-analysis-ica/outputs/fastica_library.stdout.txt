@@ -9,6 +9,6 @@ external_W [[ 0.99990895 -0.01349418]
 direct_roundtrip_max 8.881784197001252e-16
 external_roundtrip_max 8.881784197001252e-16
 raw_composition_equal True
-retained_projectors_equal True
+kept_projectors_equal True
 direct calibration_columns (1, 0) unique True test {'signed_correlation': [0.9999930832478476, 0.9999643146130363], 'mse_source_units_squared': [1.2073175820902235e-05, 6.569536854710803e-05]}
 external calibration_columns (1, 0) unique True test {'signed_correlation': [0.9999930832478476, 0.9999643146130361], 'mse_source_units_squared': [1.2073175820900752e-05, 6.569536854711285e-05]}

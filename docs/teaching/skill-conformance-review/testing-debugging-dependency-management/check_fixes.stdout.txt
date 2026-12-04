@@ -1,0 +1,69 @@
+{
+ "line_trace": {
+  "[18, 24] early=True": {
+   "lines": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "result": 9.0
+  },
+  "[18] early=True": {
+   "lines": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "result": 18.0
+  },
+  "[0, 24] early=True": {
+   "lines": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "result": 0.0
+  },
+  "[18, 24] early=False": {
+   "lines": [
+    2,
+    3,
+    4,
+    3,
+    4,
+    3,
+    5
+   ],
+   "result": 21.0
+  },
+  "[18] early=False": {
+   "lines": [
+    2,
+    3,
+    4,
+    3,
+    5
+   ],
+   "result": 18.0
+  },
+  "[0, 24] early=False": {
+   "lines": [
+    2,
+    3,
+    4,
+    3,
+    4,
+    3,
+    5
+   ],
+   "result": 12.0
+  }
+ },
+ "traceback": "matches drawn text; pdb post-mortem u -> report, p kept -> []",
+ "practice": "count_above 3/1 and 1/1; kelvin (a) pass (b) pass (c) fail; header ValueError message matches",
+ "pytest": "pytest 7.4.3: 2 passed alone, 6 passed with test_metrics.py",
+ "leak_scan": "none of 12 phrases before section 8"
+}

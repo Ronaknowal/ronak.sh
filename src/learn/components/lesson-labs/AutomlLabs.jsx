@@ -1,1244 +1,601 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import {
-  acquisitionDomain, acquisitionTable, activeRecipe, addOption, commitOperation, countConfigurations,
-  declaredCurves, declaredOperations, declaredPareto, declaredResource, declaredSpace, describeOption,
-  dimensionLabels, enumerateConfigurations, familyLabels, familyOrder, fixedDimensions, halvingSchedule,
-  hyperbandBrackets, improvementDensity, limits, mixtureCurve, mixtureState, paretoAnalysis,
-  controlSteps, removeOption, replayComparison, replayPrefix, samplingMeasure,
+  acquisitionTable, addOption, countConfigurations, declaredCurves, declaredPareto, declaredResource,
+  declaredSpace, dimensionLabels, familyLabels, familyOrder, halvingSchedule, improvementDensity,
+  mixtureState, paretoAnalysis, removeOption, replayPrefix,
 } from '../../data/automl-models.js';
-import { candidates as recordedCandidates, replayOrder, sourceRows } from '../../data/automl-data.js';
+import { candidates as recordedCandidates } from '../../data/automl-data.js';
+import { Investigation } from './LessonInvestigation.jsx';
 import {
-  Attempts, Investigation, Legend, NumberField, Plot, LiveResult, Stage, Table, TextField,
-  exactly, fixed, polyline, round, signed, useInvestigation,
+  Axes, Canvas, Choice, Key, Label, Slider, Table, clampX, fixed, ink, round, signed, textWidth, wrapWords,
 } from './AutomlShared.jsx';
+import { candidateNames } from './AutomlFigures.jsx';
 import './automl-labs.css';
 
+const familyInk = { logistic: ink.blue, tree: ink.cyan, neighbors: ink.violet, mlp: ink.peach };
 
+/* ======================================================== §2 · the grammar tree */
 
-const clone = value => JSON.parse(JSON.stringify(value));
-
-/* ======================================================== §2 · I1 · grammar */
-
-const initialChoices = { logistic: { scaling: 0, penalty: 1 }, tree: { depth: 0 }, neighbors: { scaling: 0, count: 0 }, mlp: { scaling: 0, activation: 0, widths: 0 } };
-const spaceBaseline = { space: clone(declaredSpace), family: 'logistic', choices: clone(initialChoices) };
-const spaceSetups = [
-  {
-    key: 'depth8', label: 'Add tree depth 8',
-    build: state => ({ ...state, space: { ...state.space, tree: { depth: [...state.space.tree.depth, 8] } } }),
-  },
-  {
-    key: 'penalty10', label: 'Add logistic C = 10',
-    build: state => ({ ...state, space: { ...state.space, logistic: { ...state.space.logistic, penalty: [...state.space.logistic.penalty, 10] } } }),
-  },
-  {
-    key: 'inactive', label: 'Null: retune the inactive tree depth while logistic is selected',
-    build: state => ({ ...state, family: 'logistic', choices: { ...state.choices, tree: { depth: 1 } } }),
-  },
-  {
-    key: 'widths', label: 'Add a (16, 8) width pattern',
-    build: state => ({ ...state, space: { ...state.space, mlp: { ...state.space.mlp, widths: [...state.space.mlp.widths, [16, 8]] } } }),
-  },
-  {
-    key: 'dropScaling', label: 'Remove raw preprocessing from the logistic branch',
-    build: state => ({ ...state, space: { ...state.space, logistic: { ...state.space.logistic, scaling: ['standard'] } } }),
-  },
-  {
-    key: 'switch', label: 'Null: switch the selected family to the network',
-    build: state => ({ ...state, family: 'mlp' }),
-  },
+const EDITS = [
+  { key: 'addC', label: 'Add C = 10 to logistic regression', short: '+ C = 10', family: 'logistic', dimension: 'penalty', add: 10 },
+  { key: 'addDepth', label: 'Add depth 8 to the tree', short: '+ depth 8', family: 'tree', dimension: 'depth', add: 8 },
+  { key: 'addK', label: 'Add k = 15 to nearest neighbors', short: '+ k = 15', family: 'neighbors', dimension: 'count', add: 15 },
+  { key: 'addWidths', label: 'Add widths (16, 8) to the network', short: '+ (16, 8)', family: 'mlp', dimension: 'widths', add: [16, 8] },
+  { key: 'dropRaw', label: 'Remove raw scaling from logistic regression', short: '− raw', family: 'logistic', dimension: 'scaling', remove: 'raw' },
 ];
+const optionText = (dimension, value) => {
+  if (dimension === 'widths') return `(${value.join(', ')})`;
+  if (dimension === 'scaling') return value === 'raw' ? 'raw' : 'standard';
+  return String(value);
+};
+const sameOption = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function buildSpace(applied) {
+  let space = JSON.parse(JSON.stringify(declaredSpace));
+  EDITS.forEach(edit => {
+    if (!applied.includes(edit.key)) return;
+    if (edit.add !== undefined) space = addOption(space, edit.family, edit.dimension, edit.add).space;
+    else space = removeOption(space, edit.family, edit.dimension, space[edit.family][edit.dimension].indexOf(edit.remove)).space;
+  });
+  return space;
+}
+const branchText = branch => (branch.dimensions.length > 1 ? `${branch.expression} = ${branch.count}` : String(branch.count));
+const everyOptionProduct = space => familyOrder.reduce((product, family) => product
+  * Object.values(space[family]).reduce((inner, values) => inner * values.length, 1), 1);
+const everyOptionExpression = space => familyOrder.flatMap(family => Object.values(space[family]).map(values => values.length)).join(' × ');
 
-function OptionEditor({ family, dimension, values, onAdd, onRemove, disabled }) {
-  const [draft, setDraft] = useState('');
-  const fixedHere = (fixedDimensions[family] ?? []).includes(dimension);
-  const parse = text => {
-    const trimmed = text.trim();
-    if (trimmed === '') return { error: 'Type a value.' };
-    if (dimension === 'widths') {
-      const parts = trimmed.split(',').map(part => Number(part.trim()));
-      if (parts.some(part => !Number.isInteger(part))) return { error: 'Use whole widths, such as 12 or 16,8.' };
-      return { value: parts };
-    }
-    if (dimension === 'scaling') {
-      if (!['raw', 'standard'].includes(trimmed)) return { error: 'Type raw or standard.' };
-      return { value: trimmed };
-    }
-    const number = Number(trimmed);
-    if (!Number.isFinite(number)) return { error: 'That is not a number.' };
-    return { value: number };
-  };
-  const [problem, setProblem] = useState(null);
-  return <div className="am-option-row">
-    <span>{dimensionLabels[dimension]}{fixedHere ? ' (fixed by the grammar)' : ''}:</span>
-    {values.map((value, index) => (
-      <span className={`am-chip${fixedHere ? ' is-inactive' : ''}`} key={describeOption(dimension, value)}>
-        {describeOption(dimension, value)}
-        {values.length > 1 && !fixedHere && (
-          <button type="button" className="is-quiet" disabled={disabled}
-            aria-label={`Remove ${dimensionLabels[dimension]} ${describeOption(dimension, value)} from ${familyLabels[family]}`}
-            onClick={() => onRemove(index)}> ×</button>
-        )}
-      </span>
-    ))}
-    {!fixedHere && <>
-      <TextField label={`Add a ${dimensionLabels[dimension]} to ${familyLabels[family]}`}
-        value={draft} onChange={setDraft} disabled={disabled}
-        placeholder={dimension === 'widths' ? '16,8' : dimension === 'scaling' ? 'standard' : '10'}
-        validate={text => (text.trim() === '' ? null : parse(text).error ?? null)} />
-      {/* Six of these rows are on screen at once, so the accessible name has to
-          say which branch it extends rather than repeating "Add" six times. */}
-      <button type="button" disabled={disabled}
-        aria-label={`Add the typed ${dimensionLabels[dimension]} to ${familyLabels[family]}`}
-        onClick={() => {
-          const parsed = parse(draft);
-          if (parsed.error) { setProblem(parsed.error); return; }
-          try { onAdd(parsed.value); setDraft(''); setProblem(null); } catch (error) { setProblem(error.message); }
-        }}>Add</button>
-      {problem && <span className="am-field-error">{problem}</span>}
-    </>}
-  </div>;
+function treeLayout(space, counted, W, fs) {
+  const L = 1.6 * fs;
+  const chipH = 1.35 * fs;
+  const x0 = 0.5 * fs + 2;
+  const x1 = x0 + 1.5 * fs;
+  const x2 = x1 + 1.5 * fs;
+  const items = [];
+  let y = 1.1 * fs;
+  const rootLines = wrapWords(`choose one family: ${counted.expression}`, W - x0 - 1.2 * fs, fs);
+  items.push({ kind: 'root', x: x0, y, lines: rootLines });
+  y += rootLines.length * L + 0.3 * fs;
+  const families = familyOrder.map(family => {
+    const branch = counted.branches.find(entry => entry.family === family);
+    const head = `${familyLabels[family]}`;
+    const product = branchText(branch);
+    const together = textWidth(`${head}   ${product}`, fs) + x1 + 1.2 * fs <= W;
+    const node = { kind: 'family', family, x: x1, y, head, product, together, dims: [] };
+    y += (together ? 1 : 2) * L;
+    Object.entries(space[family]).forEach(([dimension, values]) => {
+      const label = `${dimensionLabels[dimension]}:`;
+      const dim = { kind: 'dim', family, dimension, x: x2, y, label, chips: [] };
+      let cx = x2 + 0.9 * fs + textWidth(label, fs) + 0.5 * fs;
+      let cy = y;
+      values.forEach(value => {
+        const text = optionText(dimension, value);
+        const w = textWidth(text, fs) + 0.9 * fs;
+        if (cx + w > W - 2) { cy += chipH + 0.35 * fs; cx = x2 + 0.9 * fs; }
+        dim.chips.push({ text, value, x: cx, y: cy, w });
+        cx += w + 0.45 * fs;
+      });
+      dim.bottom = cy;
+      node.dims.push(dim);
+      y = cy + L;
+    });
+    y += 0.25 * fs;
+    return node;
+  });
+  return { items, families, root: items[0], height: y + 0.2 * fs, chipH, x0, x1, x2 };
+}
+
+function GrammarTree({ space, counted, highlight, target }) {
+  const describe = `A tree. The root, choose one family, totals ${counted.expression}. ${familyOrder.map(family => {
+    const branch = counted.branches.find(entry => entry.family === family);
+    return `${familyLabels[family]}: ${Object.entries(space[family]).map(([dimension, values]) => `${dimensionLabels[dimension]} ${values.map(value => optionText(dimension, value)).join(' or ')}`).join('; ')}; ${branch.expression} = ${branch.count}`;
+  }).join('. ')}.`;
+  return <Canvas label={describe} maxWidth={720} height={(W, fs) => treeLayout(space, counted, W, fs).height}>{({ width: W, fs }) => {
+    const t = treeLayout(space, counted, W, fs);
+    const dotR = Math.max(3.5, 0.28 * fs);
+    const mid = y => y - 0.35 * fs;
+    const lastFamily = t.families[t.families.length - 1];
+    return <>
+      <line x1={t.x0} x2={t.x0} y1={mid(t.root.y)} y2={mid(lastFamily.y)} stroke={ink.muted} strokeWidth="1.4" />
+      <circle cx={t.x0} cy={mid(t.root.y)} r={dotR + 1} fill={highlight ? ink.amber : ink.text} />
+      {t.root.lines.map((line, index) => <Label key={index} x={t.x0 + 0.9 * fs} y={t.root.y + index * 1.6 * fs}
+        fill={highlight ? ink.amber : ink.text} weight="600">{line}</Label>)}
+      {t.families.map(node => {
+        const colour = familyInk[node.family];
+        const changed = highlight && highlight.family === node.family;
+        const lastDim = node.dims[node.dims.length - 1];
+        return <g key={node.family}>
+          <line x1={t.x0} x2={node.x} y1={mid(node.y)} y2={mid(node.y)} stroke={ink.muted} strokeWidth="1.4" />
+          <line x1={node.x} x2={node.x} y1={mid(node.y)} y2={mid(lastDim.y)} stroke={colour} strokeWidth="1.4" />
+          <circle cx={node.x} cy={mid(node.y)} r={dotR} fill={colour} />
+          <Label x={node.x + 0.9 * fs} y={node.y} fill={colour} weight="600">{node.head}</Label>
+          <Label x={node.together ? node.x + 0.9 * fs + textWidth(`${node.head}   `, fs) : node.x + 0.9 * fs}
+            y={node.together ? node.y : node.y + 1.6 * fs} fill={changed ? ink.amber : ink.neutral}>{node.product}</Label>
+          {node.dims.map(dim => <g key={dim.dimension}>
+            <line x1={node.x} x2={dim.x} y1={mid(dim.y)} y2={mid(dim.y)} stroke={colour} strokeWidth="1.2" />
+            <circle cx={dim.x} cy={mid(dim.y)} r={dotR * 0.8} fill={colour} />
+            <Label x={dim.x + 0.9 * fs} y={dim.y} fill={target && target.family === dim.family && target.dimension === dim.dimension ? ink.amber : ink.neutral}
+              weight={target && target.family === dim.family && target.dimension === dim.dimension ? '600' : undefined}>{dim.label}</Label>
+            {dim.chips.map(chip => {
+              const added = highlight && highlight.family === dim.family && highlight.dimension === dim.dimension
+                && highlight.add !== undefined && sameOption(highlight.add, chip.value);
+              return <g key={chip.text}>
+                <rect x={chip.x} y={chip.y - 1.02 * fs} width={chip.w} height={t.chipH} rx="3" fill="none"
+                  stroke={added ? ink.amber : colour} strokeWidth={added ? 2.2 : 1.3} />
+                <Label x={chip.x + chip.w / 2} y={chip.y} anchor="middle" fill={added ? ink.amber : ink.text}>{chip.text}</Label>
+              </g>;
+            })}
+          </g>)}
+        </g>;
+      })}
+    </>;
+  }}</Canvas>;
 }
 
 export function SearchSpaceLab() {
-  const state = useInvestigation(spaceBaseline);
-  const draft = state.draft;
-  const appliedCount = countConfigurations(state.active.space);
-  const draftCount = (() => {
-    try { return countConfigurations(draft.space); } catch { return null; }
-  })();
-  const appliedRecipe = activeRecipe(state.active.space, state.active);
-  const draftRecipe = activeRecipe(draft.space, draft);
-  const calculateInputs = (proposed, current) => {
-    const before = countConfigurations(current.space).total;
-    const after = countConfigurations(proposed.space).total;
-    return {
-      outcome: after > before ? 'grows' : after < before ? 'shrinks' : 'unchanged',
-      value: after, before, after,
-    };
+  const [applied, setApplied] = useState([]);
+  const [choice, setChoice] = useState(EDITS[0].key);
+  const [last, setLast] = useState(null);
+  const space = buildSpace(applied);
+  const counted = countConfigurations(space);
+  const isApplied = applied.includes(choice);
+  const toggle = () => {
+    const before = countConfigurations(space);
+    const next = isApplied ? applied.filter(key => key !== choice) : [...applied, choice];
+    const after = countConfigurations(buildSpace(next));
+    setApplied(next);
+    setLast({ key: choice, undone: isApplied, before, after });
   };
-  const comparison = state.result ? {
-    before: countConfigurations(state.previous.space),
-    after: appliedCount,
-    beforeRecipe: activeRecipe(state.previous.space, state.previous),
-    afterRecipe: appliedRecipe,
-  } : null;
-  const editSpace = update => state.edit(current => ({ space: update(current.space) }));
-  return <Investigation
-    title="Assemble a valid experiment, then count it"
-    question="The grammar below is this lesson's declared search space. Edit it — add a permitted value, remove one, switch the family you are currently describing, or retune a setting on a family you are not describing — then record whether the number of valid configurations will grow, shrink or stay exactly where it is."
-    evidence="Constructed search space. Editing it changes a grammar; it does not fit anything and it never attaches an observed score to a new configuration."
-    onReset={state.reset}>
-
-    <Stage title="The permitted registry">
-      <p className="am-caption">
-        Edit the permitted values and inspect each branch count, product and total together. Follow how the
-        conditional branches combine to form the search space.
-      </p>
-      <ul className="am-tree">
-        {familyOrder.map(family => {
-          const branch = draftCount?.branches.find(entry => entry.family === family);
-          return <li key={family} className={draft.family === family ? 'is-current' : undefined}>
-            <div className="am-branch-head">
-              <b>{familyLabels[family]}</b>
-              {}
-              <span className="am-branch-count">
-                {!branch ? 'invalid'
-                  : state.result ? `${branch.expression} = ${branch.count}`
-                    : `${Object.keys(draft.space[family]).length} dimension${Object.keys(draft.space[family]).length === 1 ? '' : 's'}`}
-              </span>
-              {/* One of these per family, so the accessible name has to name
-                  the family rather than repeating "describe this family". */}
-              <button type="button" className={draft.family === family ? 'is-primary' : 'is-quiet'}
-                aria-pressed={draft.family === family}
-                aria-label={`Describe a ${familyLabels[family]} configuration`}
-                onClick={() => state.edit({ family })}>describe this family</button>
-            </div>
-            <ul>
-              {Object.entries(draft.space[family]).map(([dimension, values]) => (
-                <li key={dimension}>
-                  <OptionEditor family={family} dimension={dimension} values={values}
-                    onAdd={value => editSpace(space => addOption(space, family, dimension, value).space)}
-                    onRemove={index => editSpace(space => removeOption(space, family, dimension, index).space)} />
-                </li>
-              ))}
-            </ul>
-          </li>;
-        })}
-      </ul>
-    </Stage>
-
-    <Stage title="The configuration you are currently describing">
-      <div className="am-controls is-wide">
-        {draftRecipe.settings.map(setting => (
-          <label className="am-field" key={setting.dimension}>
-            <span>{setting.label}{setting.fixed && <output>fixed</output>}</span>
-            <select value={String(draft.choices[draft.family][setting.dimension] ?? 0)}
-              disabled={setting.fixed || draft.space[draft.family][setting.dimension].length < 2}
-              onChange={event => state.edit(current => ({
-                choices: {
-                  ...current.choices,
-                  [current.family]: { ...current.choices[current.family], [setting.dimension]: Number(event.target.value) },
-                },
-              }))}>
-              {draft.space[draft.family][setting.dimension].map((value, index) => (
-                <option key={describeOption(setting.dimension, value)} value={index}>
-                  {describeOption(setting.dimension, value)}
-                </option>
-              ))}
-            </select>
-          </label>
-        ))}
-      </div>
-      <p className="am-state-strip">
-        <span>applied recipe: <b>{appliedRecipe.serialized}</b></span>
-        <span className={state.pending ? 'is-draft' : undefined}>draft recipe: <b>{draftRecipe.serialized}</b></span>
-      </p>
-      <ul className="am-chips">
-        {familyOrder.map(family => (
-          <li key={family} className={`am-chip ${family === draft.family ? 'is-active' : 'is-inactive'}`}>
-            {familyLabels[family]}: {family === draft.family
-              ? draftRecipe.settings.map(setting => setting.shown).join(' · ')
-              : `retained draft, inactive — ${Object.entries(draft.space[family]).map(([dimension, values]) => describeOption(dimension, values[Math.min(draft.choices[family][dimension] ?? 0, values.length - 1)])).join(' · ')}`}
-          </li>
-        ))}
-      </ul>
-      <p className="am-caption">
-        Only the highlighted family&rsquo;s settings appear in the active recipe. The others are retained drafts: they
-        describe nothing that would be fitted, and moving one of them changes neither the recipe nor the count. Adding a
-        value to a branch is a different operation, and it does change the space.
-      </p>
-    </Stage>
-
-    <div className="am-buttons">
-      {spaceSetups.map(setup => (
-        <button key={setup.key} type="button"
-          onClick={() => state.suggest(setup.build(clone(draft)))}>{setup.label}</button>
-      ))}
+  const lastEdit = last ? EDITS.find(entry => entry.key === last.key) : null;
+  const highlight = last && !last.undone ? lastEdit : null;
+  const sentence = (() => {
+    if (!last) return `The declared space holds ${counted.expression} configurations. Choose an edit and apply it.`;
+    const family = lastEdit.family;
+    const beforeBranch = last.before.branches.find(entry => entry.family === family);
+    const afterBranch = last.after.branches.find(entry => entry.family === family);
+    const change = last.after.total - last.before.total;
+    const verb = last.undone ? `Undoing “${lastEdit.label}”` : lastEdit.label.replace(/^Add/, 'Adding').replace(/^Remove/, 'Removing');
+    const beforeSize = beforeBranch.dimensions.find(entry => entry.dimension === lastEdit.dimension).size;
+    const others = beforeBranch.count / beforeSize;
+    const why = others === 1 ? 'every other setting in its branch has a single value, so the value is one configuration' : `the value pairs with each of the ${round(others, 0)} combinations of the other settings in its own branch`;
+    return `${verb} changes the count by ${signed(change, 0)}: ${why}. ${familyLabels[family]} goes from ${branchText(beforeBranch)} to ${branchText(afterBranch)}, and the total from ${last.before.total} to ${last.after.total}. No other branch changes.`;
+  })();
+  return <Investigation id="grammar-tree" kicker="Investigation" title="Edit the grammar tree and count it">
+    <GrammarTree space={space} counted={counted} highlight={highlight} target={EDITS.find(entry => entry.key === choice)} />
+    <div className="am-controls">
+      <Choice label="Edit to the grammar" value={choice} onChange={setChoice} options={EDITS.map(entry => [entry.key, entry.short])} />
+      <button type="button" onClick={toggle}>{isApplied ? 'Undo this edit' : 'Apply this edit'}</button>
+      <button type="button" className="am-reset" onClick={() => { setApplied([]); setLast(null); }}>Reset</button>
     </div>
-
-    <LiveResult
-      
-      
-      state={state} calculateInputs={calculateInputs}
-      
-      blocked={draftCount ? null : 'The draft grammar is not valid yet; fix the field error above before applying.'}
-      
-      describe={comparison
-        ? `The active recipe ${comparison.beforeRecipe.serialized === comparison.afterRecipe.serialized ? 'did not move' : `moved from ${comparison.beforeRecipe.serialized} to ${comparison.afterRecipe.serialized}`}.`
-        : undefined} />
-
-    {state.result && comparison && <>
-      <Table caption={`Where the ${comparison.after.total} configurations come from. Alternatives add across branches; settings that are simultaneously active inside a branch multiply.`}
-        headings={['branch', 'active dimensions', 'expression', 'before', 'now']}
-        rows={comparison.after.branches.map((branch, index) => [
-          branch.label,
-          branch.dimensions.map(entry => `${entry.label} (${entry.size})${entry.fixed ? ' fixed' : ''}`).join(', '),
-          branch.expression,
-          String(comparison.before.branches[index].count),
-          String(branch.count),
-        ])}
-        rowClass={index => (comparison.before.branches[index].count !== comparison.after.branches[index].count ? 'is-selected' : undefined)} />
-      <p className="am-readout" role="status">
-        {comparison.after.expression}.{' '}
-        {comparison.after.total === comparison.before.total
-          ? 'The registry has the same number of permitted configurations. Replacing values can change its recipes without changing that count.'
-          : `The change is ${signed(comparison.after.total - comparison.before.total, 0)}, because the edited value pairs with every other simultaneously active setting inside its own branch.`}
-        {' '}Multiplying every option in the whole form together instead would give
-        {' '}{familyOrder.reduce((product, family) => product * Object.values(comparison.after.branches.find(branch => branch.family === family).dimensions).reduce((inner, entry) => inner * entry.size, 1), 1) === comparison.after.total ? 'the same number here only by coincidence' : `${familyOrder.map(family => comparison.after.branches.find(branch => branch.family === family)).reduce((product, branch) => product * branch.dimensions.reduce((inner, entry) => inner * entry.size, 1), 1)}, counting configurations that do not exist`}.
-      </p>
-      <section data-lesson-teaching="" className="lesson-teaching-section">
-        <h4 className="lesson-teaching-section__title">Enumerate every valid configuration</h4>
-        <Table scroll caption={`All ${comparison.after.total} configurations of the applied space, written out.`}
-          headings={['#', 'family', 'settings']}
-          rows={enumerateConfigurations(state.active.space).map((row, index) => [
-            String(index + 1), familyLabels[row.family],
-            Object.entries(row.settings).map(([dimension, value]) => `${dimensionLabels[dimension]} ${describeOption(dimension, value)}`).join(', '),
-          ])} />
-      </section>
-      <section data-lesson-teaching="" className="lesson-teaching-section">
-        <h4 className="lesson-teaching-section__title">Two sampling rules over the same space</h4>
-        <p>
-          Random search still needs a distribution, and the two obvious rules disagree. Choosing a family uniformly and
-          then a configuration inside it is not the same as choosing uniformly among all configurations.
-        </p>
-        <svg viewBox="0 0 340 92" role="img"
-          aria-label={['family-uniform', 'configuration-uniform'].map(rule => `${rule}: ${samplingMeasure(state.active.space, rule).bands.map(band => `${band.label} ${band.fraction}`).join(', ')}`).join('. ')}>
-          {['family-uniform', 'configuration-uniform'].map((rule, row) => {
-            const measure = samplingMeasure(state.active.space, rule);
-            let cursor = 6;
-            return <g key={rule}>
-              <text className="is-small" x="6" y={16 + row * 44}>{rule === 'family-uniform' ? 'choose a family, then a configuration' : 'choose a configuration'}</text>
-              {measure.bands.map(band => {
-                const bandWidth = band.probability * 328;
-                const x = cursor;
-                cursor += bandWidth;
-                return <g key={band.family}>
-                  <rect className={`am-node ${band.family === state.active.family ? 'is-commitment' : 'is-selection'}`}
-                    x={x} y={22 + row * 44} width={Math.max(bandWidth, 1)} height="20" />
-                  {bandWidth > 40 && <text className="is-small" x={x + bandWidth / 2} y={36 + row * 44} textAnchor="middle">{band.fraction}</text>}
-                </g>;
-              })}
-            </g>;
-          })}
-        </svg>
-        <Table caption="Exact sampling probabilities under each rule. Neither is unbiased without naming the reference measure."
-          headings={['family', 'configurations', 'family-uniform', 'configuration-uniform']}
-          rows={samplingMeasure(state.active.space, 'family-uniform').bands.map((band, index) => [
-            band.label, String(band.count), band.fraction,
-            samplingMeasure(state.active.space, 'configuration-uniform').bands[index].fraction,
-          ])} />
-      </section>
-      <Attempts entries={state.history} />
-    </>}
+    <Key items={[
+      ...familyOrder.map(family => ({ name: familyLabels[family].toLowerCase(), colour: familyInk[family], line: false, mark: 'dot' })),
+      { name: 'setting the chosen edit changes; value just added', colour: ink.amber, line: false, mark: 'square' },
+    ]} />
+    <p className="am-readout" aria-live="polite">
+      {sentence} Multiplying every option count in the whole form instead would give {everyOptionExpression(space)} = {everyOptionProduct(space)}, counting combinations such as a tree depth for a logistic model, which do not exist.
+    </p>
+    <Table caption={`Where the ${counted.total} configurations come from: alternatives add across branches, and settings active together inside a branch multiply.`}
+      headings={['branch', 'active settings', 'count']}
+      rows={counted.branches.map(branch => [
+        branch.label,
+        branch.dimensions.map(entry => `${entry.label} (${entry.size})`).join(', '),
+        branchText(branch),
+      ])}
+      rowClass={index => (highlight && counted.branches[index].family === highlight.family ? 'is-selected' : undefined)} />
   </Investigation>;
 }
 
-/* ============================================================ §2 · I2 · EI */
+/* ======================================================== §2 · expected improvement */
 
-const acquisitionBaseline = {
-  best: 0.4,
-  A: { mean: 0.35, deviation: 0.02 },
-  B: { mean: 0.40, deviation: 0.20 },
-  C: { mean: 0.50, deviation: 0.00 },
-};
-const acquisitionSetups = [
-  { key: 'default', label: 'Baseline: A(0.35, 0.02), B(0.40, 0.20), C(0.50, 0)', ...acquisitionBaseline },
-  { key: 'certainB', label: "Contrast: collapse B's uncertainty to 0", ...acquisitionBaseline, B: { mean: 0.40, deviation: 0 } },
-  {
-    key: 'offset', label: 'Null: add 0.3 to the incumbent and every mean',
-    best: 0.7, A: { mean: 0.65, deviation: 0.02 }, B: { mean: 0.70, deviation: 0.20 }, C: { mean: 0.80, deviation: 0 },
-  },
-  { key: 'worseB', label: "Contrast: move B's mean up to 0.55", ...acquisitionBaseline, B: { mean: 0.55, deviation: 0.20 } },
-  { key: 'tie', label: 'Near tie: give A a deviation of 0.128', ...acquisitionBaseline, A: { mean: 0.35, deviation: 0.128 } },
-  { key: 'promisingC', label: 'Make C deterministic and better: mean 0.3', ...acquisitionBaseline, C: { mean: 0.30, deviation: 0 } },
-];
-const ACQUISITION_IDS = ['A', 'B', 'C'];
+const ACQ = { best: 0.4, A: { mean: 0.35, deviation: 0.02 }, C: { mean: 0.5, deviation: 0 } };
+const B_START = { mean: 0.4, deviation: 0.2 };
+const ACQ_DOMAIN = [-0.4, 1.4];
+const candidateInk = { A: ink.blue, B: ink.amber, C: ink.cyan };
 
 export function AcquisitionLab() {
-  const state = useInvestigation(acquisitionBaseline);
-  const draft = state.draft;
-  const asList = record => ACQUISITION_IDS.map(id => ({ id, ...record[id] }));
-  const calculateInputs = proposed => {
-    const table = acquisitionTable(proposed.best, asList(proposed));
-    return { outcome: table.winner ?? 'tie', value: table.highest };
-  };
-  const applied = state.result ? acquisitionTable(state.active.best, asList(state.active)) : null;
-  const domain = applied ? acquisitionDomain(state.active.best, asList(state.active)) : null;
-  const densities = applied ? applied.rows.map(row => improvementDensity(state.active.best, row.mean, row.deviation, domain)) : null;
-  const peak = densities ? Math.max(...densities.flatMap(entry => entry.points.map(point => point.density)), 1) : 1;
-  const weightPeak = densities ? Math.max(...densities.flatMap(entry => entry.points.map(point => point.weighted)), 1e-9) : 1;
-  return <Investigation
-    title="Shade the improvement worth buying"
-    question="Three constructed surrogate predictions about an unknown loss, and an incumbent best. Compare the expected improvements as the surrogate means and uncertainties change."
-    evidence="Constructed Gaussian surrogate predictions in surrogate loss coordinates. These are not fitted classifier probabilities, and they are not observed candidate losses."
-    note="Expected improvement is E[max(b − F, 0)]: the average size of the improvement, not the probability that there is one. Those are different quantities and the panels below label them separately."
-    onReset={state.reset}>
-
-    <div className="am-controls is-narrow">
-      <NumberField label="Incumbent best loss b" value={draft.best} min={limits.incumbent.minimum} max={limits.incumbent.maximum}
-        step={String(controlSteps.incumbent)} decimals={3} onChange={best => state.edit({ best })} />
-      {ACQUISITION_IDS.map(id => <NumberField key={`${id}-mean`} label={`${id}: predicted mean μ`} value={draft[id].mean}
-        min={limits.surrogateMean.minimum} max={limits.surrogateMean.maximum} step={String(controlSteps.surrogateMean)} decimals={3}
-        onChange={mean => state.edit({ [id]: { ...draft[id], mean } })} />)}
-      {ACQUISITION_IDS.map(id => <NumberField key={`${id}-sd`} label={`${id}: predicted deviation σ`} value={draft[id].deviation}
-        min={limits.surrogateDeviation.minimum} max={limits.surrogateDeviation.maximum} step={String(controlSteps.surrogateDeviation)} decimals={3}
-        onChange={deviation => state.edit({ [id]: { ...draft[id], deviation } })} />)}
-    </div>
-    <div className="am-buttons">
-      {acquisitionSetups.map(setup => (
-        <button key={setup.key} type="button" onClick={() => state.suggest({
-          best: setup.best, A: setup.A, B: setup.B, C: setup.C,
-        })}>{setup.label}</button>
-      ))}
-    </div>
-    <Table caption="The raw surrogate inputs; the curves and expected improvements update with them."
-      headings={['candidate', 'predicted mean μ', 'predicted deviation σ']}
-      rows={ACQUISITION_IDS.map(id => [id, round(draft[id].mean, 3), draft[id].deviation === 0 ? 'exactly 0' : round(draft[id].deviation, 3)])} />
-
-    <LiveResult
-      
-      
-      state={state} calculateInputs={calculateInputs}
-      
-       />
-
-    {applied && <>
-      <div className="am-panels is-stacked">
-        {applied.rows.map((row, index) => {
+  const [b, setB] = useState(B_START);
+  const list = [{ id: 'A', ...ACQ.A }, { id: 'B', ...b }, { id: 'C', ...ACQ.C }];
+  const table = acquisitionTable(ACQ.best, list);
+  const densities = table.rows.map(row => (row.deterministic ? null : improvementDensity(ACQ.best, row.mean, row.deviation, ACQ_DOMAIN)));
+  const weightPeak = Math.max(1e-9, ...densities.filter(Boolean).flatMap(entry => entry.points.map(point => point.weighted)));
+  const describe = `Three rows share one loss axis from ${ACQ_DOMAIN[0]} to ${ACQ_DOMAIN[1]}, with the incumbent b = ${ACQ.best}. ${table.rows.map(row => (row.deterministic
+    ? `${row.id}: a point mass at ${round(row.mean, 2)}, expected improvement ${fixed(row.value, 4)}`
+    : `${row.id}: a Gaussian with mean ${round(row.mean, 2)} and deviation ${round(row.deviation, 2)}; the shaded region left of b is its density weighted by b − f, expected improvement ${fixed(row.value, 4)}`)).join('. ')}.`;
+  return <Investigation id="expected-improvement" kicker="Investigation" title="Shade the improvement worth buying">
+    <Canvas label={describe} maxWidth={720} height={(W, fs) => 1.6 * fs + 3 * (1.5 * fs + Math.max(3.4 * fs, 0.12 * W)) + 2.6 * fs}>{({ width: W, fs }) => {
+      const top = 1.6 * fs;
+      const bandH = 1.5 * fs;
+      const ph = Math.max(3.4 * fs, 0.12 * W);
+      const rowTop = index => top + index * (bandH + ph);
+      const left = 6;
+      const right = W - 6;
+      const sx = value => left + (right - left) * (value - ACQ_DOMAIN[0]) / (ACQ_DOMAIN[1] - ACQ_DOMAIN[0]);
+      const bx = sx(ACQ.best);
+      const bottom = rowTop(3);
+      return <>
+        <Label x={clampX(bx, textWidth(`b = ${ACQ.best}`, fs), W)} y={1.05 * fs} anchor="middle" fill={ink.text}>{`b = ${ACQ.best}`}</Label>
+        {table.rows.map((row, index) => {
+          const y0 = rowTop(index) + bandH;
+          const base = y0 + ph;
+          const colour = candidateInk[row.id];
           const density = densities[index];
-          const area = density.points.filter(point => point.loss <= state.active.best);
-          return <div className="am-panel" key={row.id}>
-            <h4>{row.id}: μ = {round(row.mean, 3)}, σ = {row.deviation === 0 ? 'exactly 0' : round(row.deviation, 3)} → EI {fixed(row.value, 8)}</h4>
-            <Plot caption={null} width={340} height={116}
-              padding={{ left: 40, right: 14, top: 12, bottom: 30 }}
-              domain={domain} range={[0, 1]}
-              ticks={[domain[0], state.active.best, domain[1]]}
-              valueTicks={[0, 1]}
-              formatTick={value => round(value, 2)} formatValue={value => (value === 0 ? '0' : 'max')}
-              describe={`Candidate ${row.id}. ${row.deterministic ? `A point mass at ${row.mean}` : `A density centred at ${row.mean} with deviation ${row.deviation}`}. The incumbent line sits at ${state.active.best}. The shaded region shows improvement-weighted density, normalized consistently across candidates. Its screen area is proportional to the expected improvement ${row.value}, not numerically equal to it.`}>
-              {(scaleX, scaleY) => <>
-                {area.length > 1 && (
-                  <polygon className="am-area"
-                    points={`${scaleX(area[0].loss).toFixed(2)},${scaleY(0).toFixed(2)} ${area.map(point => `${scaleX(point.loss).toFixed(2)},${scaleY(point.weighted / weightPeak).toFixed(2)}`).join(' ')} ${scaleX(area.at(-1).loss).toFixed(2)},${scaleY(0).toFixed(2)}`} />
-                )}
-                {!row.deterministic && (
-                  <polyline className="am-curve is-density"
-                    points={polyline(density.points.map(point => [point.loss, point.density / peak]), scaleX, scaleY)} />
-                )}
-                {!row.deterministic && (
-                  <polyline className="am-curve is-weighted"
-                    points={polyline(density.points.map(point => [point.loss, point.weighted / weightPeak]), scaleX, scaleY)} />
-                )}
-                {row.deterministic && (() => {
-                  // Beside the marker, on the side away from the incumbent: a
-                  // deterministic candidate near or exactly on b is the
-                  // informative state, and there a centred or wrong-side label
-                  // is crossed by the incumbent's own dashed rule. The side
-                  // flips again near either edge so the text cannot leave the
-                  // drawing.
-                  const markX = scaleX(row.mean);
-                  const incumbentX = scaleX(state.active.best);
-                  const room = 66;
-                  let toRight = markX >= incumbentX;
-                  if (toRight && markX + 8 + room > 332) toRight = false;
-                  if (!toRight && markX - 8 - room < 8) toRight = true;
-                  return <>
-                    <line className="am-rule" x1={markX} x2={markX} y1={scaleY(0)} y2={scaleY(0.9)} />
-                    <circle className="am-mark" cx={markX} cy={scaleY(0.9)} r="4.5" />
-                    <text className="is-small am-halo" y={scaleY(0.9) + 4}
-                      x={markX + (toRight ? 8 : -8)}
-                      textAnchor={toRight ? 'start' : 'end'}>point mass</text>
-                  </>;
-                })()}
-                <line className="am-rule is-incumbent" x1={scaleX(state.active.best)} x2={scaleX(state.active.best)}
-                  y1={scaleY(0)} y2={scaleY(1)} />
-                <text className="is-small am-halo" x={scaleX(state.active.best)} y={scaleY(1) - 2} textAnchor="middle">b</text>
-              </>}
-            </Plot>
-            <p>
-              {row.deterministic
-                ? `A zero deviation is a point mass, not a narrow bell curve. Its improvement is simply max(b − μ, 0) = ${fixed(row.value, 8)}.`
-                : `Solid line: the predictive density. Dashed line and shading: that density weighted by (b − f), which is the quantity EI integrates. Shading probability alone would draw the probability of improvement instead, which here is ${fixed(row.probabilityOfImprovement, 6)}.`}
-            </p>
-          </div>;
+          const text = `${row.id}: μ ${round(row.mean, 2)}, σ ${round(row.deviation, 2)}, EI ${fixed(row.value, 4)}`;
+          let shape = null;
+          if (density) {
+            const peak = Math.max(...density.points.map(point => point.density));
+            const curve = density.points.map(point => `${sx(point.loss).toFixed(2)},${(base - (ph - 4) * point.density / peak).toFixed(2)}`).join(' ');
+            const shaded = density.points.filter(point => point.loss <= ACQ.best);
+            const area = shaded.length > 1
+              ? `${sx(shaded[0].loss).toFixed(2)},${base} ${shaded.map(point => `${sx(point.loss).toFixed(2)},${(base - (ph - 4) * point.weighted / weightPeak).toFixed(2)}`).join(' ')} ${sx(shaded.at(-1).loss).toFixed(2)},${base}`
+              : null;
+            shape = <>
+              {area && <polygon points={area} fill={ink.amber} fillOpacity="0.35" stroke="none" />}
+              <polyline points={curve} fill="none" stroke={colour} strokeWidth="2" />
+            </>;
+          } else {
+            const mx = sx(row.mean);
+            shape = <>
+              {row.mean < ACQ.best && <rect x={mx} y={base - 0.55 * ph} width={bx - mx} height={0.3 * ph} fill={ink.amber} fillOpacity="0.35" />}
+              <line x1={mx} x2={mx} y1={base} y2={y0 + 4} stroke={colour} strokeWidth="2.4" />
+              <circle cx={mx} cy={y0 + 4} r="4" fill={colour} />
+            </>;
+          }
+          return <g key={row.id}>
+            <Label x={2} y={rowTop(index) + 1.05 * fs} fill={colour}>{text}</Label>
+            <line x1={left} x2={right} y1={base} y2={base} stroke={ink.axis} strokeWidth="1" />
+            {shape}
+            <line x1={bx} x2={bx} y1={y0} y2={base} stroke={ink.text} strokeWidth="1.4" strokeDasharray="3 3" />
+          </g>;
         })}
-      </div>
-      <Legend items={[
-        { label: 'predictive density', className: 'am-curve is-density' },
-        { label: 'density × improvement', className: 'am-curve is-weighted' },
-        { label: 'incumbent best loss b', className: 'am-rule is-incumbent' },
-      ]} />
-      <p className="am-caption">
-        All three panels share one loss axis. Solid densities share one peak normalization across candidates; weighted densities share a separate peak normalization. Compare solid heights with solid heights, or weighted heights with weighted heights, not one kind with the other. The shaded screen area is therefore proportional to EI, not numerically equal to it. The density is not itself a probability.
-      </p>
-      <Table caption="Expected improvement, and the separate probability of improvement. The acquisition comparison uses unrounded values."
-        headings={['candidate', 'μ', 'σ', 'expected improvement', 'probability of improvement']}
-        rows={applied.rows.map(row => [
-          row.id, round(row.mean, 3), row.deviation === 0 ? 'exactly 0' : round(row.deviation, 3),
-          fixed(row.value, 8), fixed(row.probabilityOfImprovement, 6),
-        ])}
-        rowClass={index => (applied.rows[index].id === applied.winner ? 'is-selected' : undefined)} />
-      <p className="am-readout" role="status">
-        {applied.winner
-          ? <>The acquisition rule picks <b>{applied.winner}</b> at {fixed(applied.highest, 8)}. The lowest predicted mean
-            belongs to <b>{applied.lowestMean}</b>{applied.lowestMean === applied.winner ? ', which agrees here.' : ' — a worse predicted mean can still buy the larger expected improvement, because its uncertain lower-loss possibilities are worth something under this model.'}</>
-          : <>Candidates {applied.tied.join(' and ')} tie at {fixed(applied.highest, 8)} within {limits.tolerance}. A tie is
-            reported as a tie rather than resolved by display rounding.</>}
-        {' '}Whichever is chosen, only an actual evaluation determines its real loss.
-        {densities.some(entry => entry.truncated) && ' One panel is clipped at the plotted bounds; the tabulated values remain the exact analytic integrals.'}
-      </p>
-      <Attempts entries={state.history} />
-    </>}
+        <Axes box={{ left, right, top: bottom, bottom }} sx={sx} sy={() => bottom} xTicks={[-0.4, 0, 0.4, 0.8, 1.2]} fs={fs} width={W}
+          formatX={value => round(value, 1)} />
+      </>;
+    }}</Canvas>
+    <div className="am-controls">
+      <Slider label="B’s predicted mean μ" value={b.mean} min={0.4} max={0.55} step={0.01} decimals={2} onChange={mean => setB({ ...b, mean })} />
+      <Slider label="B’s predicted deviation σ" value={b.deviation} min={0} max={0.3} step={0.01} decimals={2} onChange={deviation => setB({ ...b, deviation })} />
+      <button type="button" className="am-reset" onClick={() => setB(B_START)}>Reset</button>
+    </div>
+    <Key items={[
+      { name: 'predictive density, each row scaled to its own peak', colour: ink.neutral },
+      { name: 'density × (b − f), on one scale for every row', colour: ink.amber, line: false, mark: 'block' },
+      { name: 'point mass: a known loss', colour: ink.cyan, line: false, mark: 'dot' },
+      { name: 'incumbent b', colour: ink.text, dash: '3 3' },
+    ]} />
+    <p className="am-readout" aria-live="polite">
+      {table.winner
+        ? <>Expected improvement picks <b>{table.winner}</b> at {fixed(table.highest, 4)}. </>
+        : <>{table.tied.join(' and ')} tie at {fixed(table.highest, 4)}. </>}
+      B&rsquo;s mean {round(b.mean, 2)} is {b.mean > ACQ.best ? 'worse than' : 'equal to'} the incumbent, so all of B&rsquo;s value comes from the
+      {' '}{b.deviation === 0 ? 'chance of a lower loss, and with σ = 0 there is none: EI is 0' : `chance of a lower loss: probability ${fixed(table.rows[1].probabilityOfImprovement, 4)} of any improvement, expected size ${fixed(table.rows[1].value, 4)}`}.
+      {' '}A&rsquo;s mean is better by 0.05 but its narrow spread caps what it can buy.
+    </p>
+    <Table caption="Expected improvement, and the separate probability of improvement, for the current surrogate predictions."
+      headings={['candidate', 'μ', 'σ', 'expected improvement', 'probability of improvement']}
+      rows={table.rows.map(row => [row.id, round(row.mean, 2), round(row.deviation, 2), fixed(row.value, 6), fixed(row.probabilityOfImprovement, 6)])}
+      rowClass={index => (table.rows[index].id === table.winner ? 'is-selected' : undefined)} />
   </Investigation>;
 }
 
-/* ================================================== §3 · I3 · successive halving */
+/* ======================================================== §3 · successive halving */
 
-const curveBaseline = { curves: declaredCurves.map(curve => ({ id: curve.id, losses: [...curve.losses] })), accounting: 'restart' };
-const curveSetups = [
-  { key: 'default', label: 'Baseline: the nine declared curves', build: () => clone(curveBaseline) },
-  {
-    key: 'rescue', label: "Contrast: read D's first rung as 0.09",
-    build: () => {
-      const next = clone(curveBaseline);
-      next.curves[3].losses[0] = 0.09;
-      return next;
-    },
-  },
-  {
-    key: 'offset', label: 'Null: add 0.05 to every value',
-    build: () => {
-      const next = clone(curveBaseline);
-      next.curves.forEach(curve => { curve.losses = curve.losses.map(loss => Number((loss + 0.05).toFixed(4))); });
-      return next;
-    },
-  },
-  {
-    key: 'nonmonotone', label: 'A curve that gets worse: E rises to 0.3 at nine units',
-    build: () => {
-      const next = clone(curveBaseline);
-      next.curves[4].losses[2] = 0.3;
-      return next;
-    },
-  },
-  {
-    key: 'tie', label: 'A tie at the first rung: give B the same 0.10 as A',
-    build: () => {
-      const next = clone(curveBaseline);
-      next.curves[1].losses[0] = 0.10;
-      return next;
-    },
-  },
-];
+const D_START = declaredCurves[3].losses[0];
 
 export function HalvingLab() {
-  const state = useInvestigation(curveBaseline);
-  const [showCounterfactual, setShowCounterfactual] = useState(false);
-  const draft = state.draft;
-  const calculateInputs = proposed => {
-    const schedule = halvingSchedule(proposed.curves);
-    return { outcome: schedule.selectedId, value: schedule.work[proposed.accounting] };
+  const [dFirst, setDFirst] = useState(D_START);
+  const [accounting, setAccounting] = useState('restart');
+  const curves = declaredCurves.map(curve => (curve.id === 'D' ? { ...curve, losses: [dFirst, ...curve.losses.slice(1)] } : curve));
+  const schedule = halvingSchedule(curves);
+  const work = schedule.work[accounting];
+  const range = [0, 0.42];
+  const describe = `Loss against resource for nine candidates at 1, 3 and 9 units. ${schedule.rungs.map(rung => `At ${rung.resource} unit${rung.resource === 1 ? '' : 's'}, ${rung.survivors.join(', ')} ${rung.survivors.length === 1 ? 'is kept' : 'are kept'}`).join('; ')}. The schedule selects ${schedule.selectedId} at ${schedule.selectedFinalLoss}. ${schedule.missedBetter ? `D, removed early, would have reached ${schedule.counterfactualFinalLoss}; its dashed continuation was never bought.` : ''} Work ${work} units, against ${schedule.work.allFull} for fitting all nine at 9 units.`;
+  const geometry = (W, fs) => {
+    const ph = Math.max(13 * fs, 0.55 * W);
+    const plotBottom = 0.8 * fs + ph;
+    const workTop = plotBottom + 3.6 * fs;
+    return { ph, plotBottom, workTop, height: workTop + 2 * (1.5 * fs + 1.1 * fs + 0.5 * fs) };
   };
-  const applied = state.result ? halvingSchedule(state.active.curves) : null;
-  const brackets = hyperbandBrackets(9, 3);
-  return <Investigation
-    title="Follow the survivors, then inspect the evidence you never bought"
-    question="Nine candidates, a resource ladder of 1, 3 and 9 units, and a rule that keeps the best third at each rung. Change the curves and follow which candidates survive each rung and how much work it costs."
-    evidence="Constructed loss curves in constructed resource units. Not seconds, not GPU hours, and not a measured training run."
-    note="The scheduler only ever ranks the column it has purchased. A value further along a row cannot influence the cut that removed its candidate — which is exactly how a slow starter is lost."
-    onReset={() => { state.reset(); setShowCounterfactual(false); }}>
-
-    <div className="am-buttons">
-      {curveSetups.map(setup => (
-        <button key={setup.key} type="button"
-          onClick={() => state.suggest({ ...setup.build(), accounting: draft.accounting })}>{setup.label}</button>
-      ))}
-    </div>
-    <figure className="am-table">
-      <figcaption className="am-table-caption">
-        The declared curves. Every value is editable in [0, 1]; monotone improvement is not imposed, because a real
-        training curve need not improve at every measurement.
-      </figcaption>
-      <div className="am-table-scroll" role="region" aria-label="Editable loss curves" tabIndex={0}>
-        <table role="table">
-          <thead role="rowgroup"><tr role="row">
-            <th role="columnheader" scope="col">candidate</th>
-            {declaredResource.map(unit => <th key={unit} role="columnheader" scope="col">{unit} unit{unit === 1 ? '' : 's'}</th>)}
-          </tr></thead>
-          <tbody role="rowgroup">
-            {draft.curves.map((curve, row) => <tr role="row" key={curve.id}>
-              <th role="rowheader" scope="row" data-label="candidate">{curve.id}</th>
-              {curve.losses.map((loss, column) => <td role="cell" key={column} data-label={`${declaredResource[column]} units`}>
-              <NumberField labelHidden
-                label={`${curve.id} at ${declaredResource[column]} unit${declaredResource[column] === 1 ? '' : 's'}`}
-                value={loss} min={limits.loss.minimum} max={limits.loss.maximum} step={String(controlSteps.loss)} decimals={4}
-                onChange={value => state.edit(current => ({
-                  curves: current.curves.map((entry, index) => (index === row
-                    ? { ...entry, losses: entry.losses.map((old, position) => (position === column ? value : old)) }
-                    : entry)),
-                }))} />
-              </td>)}
-            </tr>)}
-          </tbody>
-        </table>
-      </div>
-    </figure>
+  return <Investigation id="successive-halving" kicker="Investigation" title="Follow the survivors and the evidence never bought">
+    <Canvas label={describe} maxWidth={720} height={(W, fs) => geometry(W, fs).height}>{({ width: W, fs }) => {
+      const g = geometry(W, fs);
+      const left = textWidth('0.4', fs) + 12;
+      const gutter = textWidth('D 0.02', fs) + 1.4 * fs;
+      const right = W - gutter;
+      const box = { left, right, top: 0.8 * fs, bottom: g.plotBottom };
+      const xs = [left + 0.06 * (right - left), (left + right) / 2, right - 0.04 * (right - left)];
+      const sx = resource => xs[declaredResource.indexOf(resource)];
+      const sy = value => box.bottom - (box.bottom - box.top) * (value - range[0]) / (range[1] - range[0]);
+      const colourOf = id => (id === schedule.selectedId ? ink.amber : id === 'D' ? ink.rose : ink.neutral);
+      const ends = [{ id: schedule.selectedId, value: schedule.selectedFinalLoss }];
+      if (schedule.missedBetter) ends.push({ id: schedule.counterfactualId, value: schedule.counterfactualFinalLoss });
+      const placed = ends.map(end => ({ ...end, y: sy(end.value) })).sort((a, c) => a.y - c.y);
+      for (let i = 1; i < placed.length; i += 1) placed[i].ly = Math.max(placed[i].y, (placed[i - 1].ly ?? placed[i - 1].y) + 1.25 * fs);
+      placed.forEach(entry => { entry.ly = Math.min(entry.ly ?? entry.y, box.bottom); });
+      const cuts = schedule.rungs.slice(0, -1).map(rung => {
+        const kept = rung.ranked[rung.survivors.length - 1].loss;
+        const out = rung.ranked[rung.survivors.length]?.loss ?? kept;
+        return { x: sx(rung.resource), y: sy((kept + out) / 2) };
+      });
+      const allFull = schedule.work.allFull;
+      const barW = right - left;
+      return <>
+        {schedule.traces.map(trace => {
+          const colour = colourOf(trace.id);
+          const strong = trace.id === schedule.selectedId || trace.id === 'D';
+          return <g key={trace.id}>
+            {trace.unpurchased.length > 1 && <polyline fill="none" stroke={trace.id === 'D' ? ink.rose : ink.faint} strokeWidth={trace.id === 'D' ? 1.8 : 1.1}
+              strokeDasharray="5 4" points={trace.unpurchased.map(([r, v]) => `${sx(r).toFixed(2)},${sy(v).toFixed(2)}`).join(' ')} />}
+            {trace.purchased.length > 1 && <polyline fill="none" stroke={colour} strokeWidth={strong ? 2.6 : 1.5}
+              points={trace.purchased.map(([r, v]) => `${sx(r).toFixed(2)},${sy(v).toFixed(2)}`).join(' ')} />}
+            {trace.purchased.map(([r, v]) => <circle key={r} cx={sx(r)} cy={sy(v)} r={strong ? 4 : 3} fill={colour} />)}
+          </g>;
+        })}
+        {cuts.map((cut, index) => <line key={index} x1={cut.x - 0.9 * fs} x2={cut.x + 0.9 * fs} y1={cut.y} y2={cut.y} stroke={ink.amber} strokeWidth="2" strokeDasharray="4 3" />)}
+        {placed.map(entry => <g key={entry.id}>
+          {Math.abs(entry.ly - entry.y) > 1 && <line x1={xs[2] + 5} y1={entry.y} x2={right + 0.5 * fs} y2={entry.ly - 0.35 * fs} stroke={colourOf(entry.id)} strokeWidth="1" />}
+          <Label x={right + 0.7 * fs} y={entry.ly} fill={colourOf(entry.id)}>{`${entry.id} ${round(entry.value, 2)}`}</Label>
+        </g>)}
+        <Axes box={box} sx={sx} sy={sy} xTicks={declaredResource} yTicks={[0, 0.1, 0.2, 0.3, 0.4]} fs={fs} width={W}
+          formatX={value => `${value} u`} formatY={value => round(value, 1)} />
+        {[
+          { text: `this schedule: ${work} units`, value: work, colour: ink.amber },
+          { text: `all nine at full: ${allFull} units`, value: allFull, colour: ink.neutral },
+        ].map((bar, index) => {
+          const y = g.workTop + index * 3.1 * fs;
+          return <g key={index}>
+            <Label x={left} y={y} fill={bar.colour}>{textWidth(bar.text, fs) + left < W ? bar.text : `${bar.value} units`}</Label>
+            <rect x={left} y={y + 0.5 * fs} width={barW * bar.value / allFull} height={1.1 * fs} fill="none" stroke={bar.colour} strokeWidth="2" />
+          </g>;
+        })}
+      </>;
+    }}</Canvas>
     <div className="am-controls">
-      <label className="am-field">
-        <span>Work accounting</span>
-        <select value={draft.accounting} onChange={event => state.edit({ accounting: event.target.value })}>
-          <option value="restart">each rung restarts training</option>
-          <option value="resume">training genuinely resumes from retained state</option>
-        </select>
-      </label>
+      <Slider label="D’s loss at 1 unit" value={dFirst} min={0.05} max={0.2} step={0.01} decimals={2} onChange={setDFirst} />
+      <Choice label="Each rung’s training" value={accounting} onChange={setAccounting}
+        options={[['restart', 'restart'], ['resume', 'resume']]} />
+      <button type="button" className="am-reset" onClick={() => { setDFirst(D_START); setAccounting('restart'); }}>Reset</button>
     </div>
-    <p className="am-caption">
-      Ties at a rung take the earlier candidate letter, and that rule is fixed before the task. Switching the accounting
-      changes how the work is counted, not which candidate survives.
+    <Key items={[
+      { name: 'bought measurements', colour: ink.neutral },
+      { name: 'never bought', colour: ink.faint, dash: '5 4' },
+      { name: 'selected', colour: ink.amber },
+      { name: 'candidate D', colour: ink.rose },
+      { name: 'cut between kept and removed', colour: ink.amber, dash: '4 3' },
+    ]} />
+    <p className="am-readout" aria-live="polite">
+      At 1 unit {schedule.rungs[0].survivors.join(', ')} are kept{schedule.rungs[0].eliminated.some(entry => entry.id === 'D') ? ` and D, at ${round(dFirst, 2)}, is removed` : `, D among them at ${round(dFirst, 2)}`}.
+      {' '}At 3 units {schedule.rungs[1].survivors.join(', ')} is kept, and the schedule selects <b>{schedule.selectedId}</b> at {round(schedule.selectedFinalLoss, 2)}.
+      {' '}{schedule.missedBetter
+        ? `D would have reached ${round(schedule.counterfactualFinalLoss, 2)} at 9 units, but that value was never bought.`
+        : 'No candidate would have finished lower, so nothing better was missed.'}
+      {' '}Work: {accounting === 'restart' ? schedule.work.restartExpression : schedule.work.resumeExpression} = {work} units, against {schedule.work.allFull} for all nine at full resource.
     </p>
-
-    <LiveResult
-      
-      
-      state={state} calculateInputs={calculateInputs}
-      
-       />
-
-    {applied && <>
-      <div className="am-rungs">
-        {applied.rungs.map(rung => (
-          <div className="am-rung" key={rung.rung}>
-            <h5>Rung {rung.rung + 1}: {rung.started.length} candidate{rung.started.length === 1 ? '' : 's'} at {rung.resource} unit{rung.resource === 1 ? '' : 's'} each</h5>
-            <ul className="am-cards">
-              {rung.survivors.map(id => <li className="am-card is-survivor" key={id}>
-                {id} · {round(state.active.curves.find(curve => curve.id === id).losses[rung.rung], 4)} · advances
-              </li>)}
-              {rung.eliminated.map(entry => <li className="am-card is-eliminated" key={entry.id}>
-                {entry.id} · {round(entry.loss, 4)} · out
-              </li>)}
-            </ul>
-            {rung.eliminated.length > 0 && <p className="am-caption">
-              {rung.eliminated.map(entry => `${entry.id}: ${entry.reason}`).join('; ')}.
-              Only this column was purchased.
-            </p>}
-          </div>
-        ))}
-      </div>
-      <Plot caption="Purchased evidence, and the evidence that was never bought"
-        width={340} height={240} domain={[0, 10]}
-        range={[0, Math.max(...state.active.curves.flatMap(curve => curve.losses), 0.1) * 1.06]}
-        /* Room on the right for the two end labels to carry their own losses:
-           the whole point of the figure is that 0.07 and 0.02 differ, and at
-           this scale two bare letters do not make that legible. */
-        padding={{ left: 48, right: 56, top: 16, bottom: 36 }}
-        ticks={declaredResource} formatTick={value => `${value}u`}
-        describe={`Loss against resource. ${applied.traces.map(trace => `${trace.id} purchased ${trace.purchased.map(point => point.join(' at ')).join(', ')}${trace.unpurchased.length > 1 ? `, unpurchased ${trace.unpurchased.slice(1).map(point => point.join(' at ')).join(', ')}` : ''}`).join('. ')}`}>
-        {(scaleX, scaleY) => {
-          // Six candidates are eliminated at the same rung within a hundredth of
-          // each other, so nine end labels cannot be placed without landing on a
-          // neighbour or on the dashed continuation that starts at that very
-          // point. The rung cards below name all nine with their losses, so the
-          // drawing labels only the two the contrast is about — the candidate
-          // the schedule selected and the one it never bought — at the far right
-          // end of their curves, where nothing continues.
-          const marked = [
-            { id: applied.selectedId, point: applied.traces.find(trace => trace.id === applied.selectedId).purchased.at(-1) },
-            ...(applied.missedBetter
-              ? [{ id: applied.counterfactualId, point: applied.traces.find(trace => trace.id === applied.counterfactualId).unpurchased.at(-1) }]
-              : []),
-          ];
-          return <>
-            {applied.traces.map(trace => <g key={trace.id}>
-              {showCounterfactual && trace.unpurchased.length > 1 && (
-                <polyline className="am-curve is-unpurchased" points={polyline(trace.unpurchased, scaleX, scaleY)} />
-              )}
-              <polyline className={`am-curve ${trace.survived ? 'is-selected' : 'is-purchased'}`}
-                points={polyline(trace.purchased, scaleX, scaleY)} />
-              {trace.purchased.length === 1 && (
-                <circle className="am-mark is-fold" cx={scaleX(trace.purchased[0][0])} cy={scaleY(trace.purchased[0][1])} r="2.6" />
-              )}
-            </g>)}
-            {marked.filter(entry => showCounterfactual || entry.id === applied.selectedId).map(entry => (
-              <text key={entry.id} className="is-small am-halo" x={scaleX(entry.point[0]) + 7}
-                y={scaleY(entry.point[1]) + 4}>{entry.id} {round(entry.point[1], 4)}</text>
-            ))}
-          </>;
-        }}
-      </Plot>
-      <div className="am-buttons">
-        <button type="button" className={showCounterfactual ? 'is-primary' : 'is-quiet'}
-          aria-pressed={showCounterfactual}
-          onClick={() => setShowCounterfactual(!showCounterfactual)}>
-          {showCounterfactual ? 'Hide the curves that were never bought' : 'Show the curves that were never bought'}
-        </button>
-      </div>
-      <Legend items={[
-        { label: 'purchased measurements', className: 'am-curve is-purchased' },
-        { label: 'a candidate cut after one measurement', shape: 'dot', className: 'am-mark is-fold' },
-        { label: 'the selected candidate', className: 'am-curve is-selected' },
-        ...(showCounterfactual
-          ? [{ label: 'never bought — counterfactual', className: 'am-curve is-unpurchased' }]
-          : []),
-      ]} />
-      <p className="am-caption">
-        {showCounterfactual
-          ? `The dashed traces are values the schedule never purchased. They are shown here only so the cost of an early cut is visible; no rung decision could ever consult them.`
-          : `The plot shows only the evidence the schedule actually bought, which is all it ever had to decide with. Reveal the rest when you want to see what the early cuts cost.`}
-        {' '}Only the selected candidate{showCounterfactual ? ' and the one it never bought are' : ' is'} lettered;
-        the rung panels above name all {applied.traces.length} with the loss each was judged on.
-      </p>
-      <Table caption="Work under each accounting, in constructed resource units."
-        headings={['accounting', 'expression', 'units']}
-        rows={[
-          ['each rung restarts training', applied.work.restartExpression, String(applied.work.restart)],
-          ['training genuinely resumes', applied.work.resumeExpression, String(applied.work.resume)],
-          ['fit everything at full resource', applied.work.allFullExpression, String(applied.work.allFull)],
-        ]}
-        rowClass={index => ((index === 0 && state.active.accounting === 'restart') || (index === 1 && state.active.accounting === 'resume') ? 'is-selected' : undefined)} />
-      <p className="am-readout" role="status">
-        The schedule selects <b>{applied.selectedId}</b>, finishing at {round(applied.selectedFinalLoss, 4)}.
-        {applied.missedBetter
-          ? <> At full resource <b>{applied.counterfactualId}</b> would have reached {round(applied.counterfactualFinalLoss, 4)} —
-            better — but it was eliminated before that evidence was ever purchased. Its dashed trace above is a
-            counterfactual, not a measurement the scheduler had.</>
-          : <> The selected candidate attains the full-resource minimum here, possibly tied with another candidate, so no strictly better final loss was missed.</>}
-        {' '}Continuation is a property of the actual training procedure and its retained state; an estimator option with
-        a similar name does not establish it.
-      </p>
-      <section data-lesson-teaching="" className="lesson-teaching-section">
-        <h4 className="lesson-teaching-section__title">Hyperband&rsquo;s second loop: several brackets, not one</h4>
-        <p>
-          Successive halving fixes one breadth/depth choice. Hyperband runs several brackets that start different numbers
-          of candidates at different initial resources, hedging that choice. With R = {brackets.maximumResource} and
-          η = {brackets.eta}, the allocation uses floor and ceiling rounding, so the budgets are approximate.
-        </p>
-        <Table caption={`The three brackets. Their total of ${brackets.totalRestartWork} restart units is not comparable with fitting one fixed set of nine candidates at full resource, because each bracket starts a different set.`}
-          headings={['bracket', 'starts', 'ladder (candidates at resource)', 'restart work']}
-          rows={brackets.brackets.map(bracket => [
-            `s = ${bracket.bracket}`,
-            `${bracket.startCount} at ${bracket.startResource}`,
-            bracket.stages.map(stage => `${stage.candidates}@${stage.resource}`).join(' → '),
-            String(bracket.restartWork),
-          ])} />
-      </section>
-      <Attempts entries={state.history} />
-    </>}
+    <Table caption="The nine constructed curves. Values in brackets were never bought."
+      headings={['candidate', '1 unit', '3 units', '9 units', 'outcome']}
+      rows={schedule.traces.map(trace => {
+        const curve = curves.find(entry => entry.id === trace.id);
+        const bought = trace.purchased.length;
+        return [
+          trace.id,
+          ...curve.losses.map((loss, rung) => (rung < bought ? round(loss, 2) : `(${round(loss, 2)})`)),
+          trace.id === schedule.selectedId ? 'selected' : `removed at ${declaredResource[bought - 1]} unit${bought === 1 ? '' : 's'}`,
+        ];
+      })}
+      rowClass={index => (schedule.traces[index].id === schedule.selectedId ? 'is-selected' : undefined)} />
   </Investigation>;
 }
 
-/* ============================================= §5 · I5 · replay a finite search */
-
-/** Two candidates already revealed, three proposed: the comparison section 5
- * walks through, so the investigation's first question is the real one. */
-const replayBaseline = { enabled: recordedCandidates.map((_, index) => index), order: [...replayOrder], budget: 2 };
-const replayProposed = { ...replayBaseline, budget: 3 };
-const replaySetups = [
-  { key: 'default', label: 'Baseline: budget 2 → 3', build: () => ({ ...clone(replayBaseline), budget: 3 }) },
-  { key: 'four', label: 'Budget 4: the width-16 network arrives', build: () => ({ ...clone(replayBaseline), budget: 4 }) },
-  {
-    /** A null by construction: it reverses only the candidates the applied
-     * budget has not revealed, and leaves the budget itself alone. Changing the
-     * budget as well would change the evidence, which is the opposite of the
-     * point being made. */
-    key: 'reorderTail', label: 'Null: reorder only the candidates still unrevealed',
-    build: current => {
-      const next = clone(current);
-      const sequence = next.order.filter(index => next.enabled.includes(index));
-      const revealed = sequence.slice(0, Math.min(Math.max(next.budget, 1), sequence.length));
-      const cut = next.order.indexOf(revealed.at(-1)) + 1;
-      next.order = [...next.order.slice(0, cut), ...next.order.slice(cut).reverse()];
-      return next;
-    },
-  },
-  {
-    key: 'withoutNeighbors', label: 'Disable the k = 3 neighbors candidate',
-    build: () => ({ ...clone(replayBaseline), budget: 3, enabled: replayBaseline.enabled.filter(index => index !== 6) }),
-  },
-  {
-    key: 'networksOnly', label: 'Enable only the three networks',
-    build: () => ({ ...clone(replayBaseline), budget: 2, enabled: [8, 9, 10] }),
-  },
-];
+/* ======================================================== §5 · replay a finite search */
 
 export function SearchReplayLab() {
-  const state = useInvestigation(replayBaseline, JSON.stringify, replayProposed);
-  const draft = state.draft;
-  const sequence = draft.order.filter(index => draft.enabled.includes(index));
-  const safeBudget = Math.min(Math.max(draft.budget, 1), Math.max(sequence.length, 1));
-  const calculateInputs = (proposed, current) => {
-    const currentSequence = current.order.filter(index => current.enabled.includes(index));
-    const before = replayPrefix({
-      order: current.order, enabled: current.enabled,
-      budget: Math.min(Math.max(current.budget, 1), currentSequence.length),
-    });
-    const after = replayPrefix({
-      order: proposed.order, enabled: proposed.enabled,
-      budget: Math.min(Math.max(proposed.budget, 1), sequence.length),
-    });
-    const comparison = replayComparison(before, after);
-    return { outcome: comparison.outcome, value: after.fits, comparison };
-  };
-  const applied = state.result ? replayPrefix({
-    order: state.active.order, enabled: state.active.enabled,
-    budget: Math.min(Math.max(state.active.budget, 1), state.active.order.filter(index => state.active.enabled.includes(index)).length),
-  }) : null;
-  const move = (position, direction) => state.edit(current => {
-    const order = [...current.order];
-    const target = position + direction;
-    if (target < 0 || target >= order.length) return {};
-    [order[position], order[target]] = [order[target], order[position]];
-    return { order };
-  });
-  return <Investigation
-    title="Replay a finite search without borrowing evidence you never bought"
-    question="The eleven candidates of section 5 are revealed in a fixed random order. Choose a budget, then record two things at once: whether the best observed score will improve, and whether the recommended configuration will change."
-    evidence="Observed data. Every score below was fitted natively and is immutable here. This is a replay of a finished table, not a measured comparison of random search against Bayesian optimization."
-    note="Selection takes the greatest mean fold accuracy among the revealed candidates; an exact tie takes the lowest original registry index, whatever order the candidates arrived in. That rule is fixed before the task."
-    onReset={state.reset}>
-
-    <div className="am-controls is-narrow">
-      <NumberField label="Budget: candidates revealed" value={safeBudget} min={1} max={Math.max(sequence.length, 1)}
-        step={String(controlSteps.budget)} decimals={0} onChange={budget => state.edit({ budget })} />
+  const [budget, setBudget] = useState(3);
+  const replay = replayPrefix({ budget });
+  const order = replayPrefix({ budget: recordedCandidates.length }).order;
+  const floor = 0.99;
+  const last = replay.steps.at(-1);
+  const name = index => candidateNames[index];
+  const describe = `Candidates in their fixed reveal order, positions 1 to ${order.length}; the first ${budget} are revealed. ${replay.steps.map(step => `${step.position}: ${name(step.index)}, ${fixed(step.score, 6)}`).join('; ')}. The amber step line is the best score so far, ${fixed(replay.best, 6)}; the ringed point is the recommendation, ${name(replay.recommended)}. Scores below ${floor} sit on the floor row.`;
+  return <Investigation id="search-replay" kicker="Investigation" title="Replay the finite search one candidate at a time">
+    <Canvas label={describe} maxWidth={720} height={(W, fs) => Math.max(12 * fs, 0.42 * W) + 3.8 * fs}>{({ width: W, height: H, fs }) => {
+      const left = textWidth('< 0.99', fs) + 12;
+      const right = W - 0.8 * fs;
+      const floorY = H - 3.4 * fs - 0.9 * fs;
+      const box = { left, right, top: 0.8 * fs, bottom: floorY - 2.4 * fs };
+      const sx = position => left + (right - left) * (position - 0.5) / order.length;
+      const sy = value => (value < floor ? floorY : box.bottom - (box.bottom - box.top) * (value - floor) / (1 - floor));
+      // Best so far: flat until the next reveal, then a vertical rise if it improved.
+      const stepPoints = replay.steps.flatMap((step, index) => {
+        const next = replay.steps[index + 1];
+        return next ? [[sx(step.position), sy(step.best)], [sx(next.position), sy(step.best)]] : [[sx(step.position), sy(step.best)]];
+      });
+      return <>
+        <line x1={left} x2={right} y1={floorY} y2={floorY} stroke={ink.guide} strokeWidth="1" strokeDasharray="2 4" />
+        <polyline fill="none" stroke={ink.amber} strokeWidth="2.2" points={stepPoints.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ')} />
+        {replay.steps.map(step => <circle key={step.position} cx={sx(step.position)} cy={sy(step.score)} r={Math.max(4, 0.3 * fs)} fill={ink.blue} />)}
+        <circle cx={sx(replay.steps.find(step => step.index === replay.recommended).position)} cy={sy(replay.best)} r={Math.max(8, 0.6 * fs)}
+          fill="none" stroke={ink.amber} strokeWidth="2.2" />
+        <Axes box={{ ...box, bottom: floorY }} sx={sx} sy={() => floorY} xTicks={order.map((_, index) => index + 1)} fs={fs} width={W}
+          formatX={value => String(value)} />
+        <line className="am-axis" x1={left} x2={left} y1={box.top} y2={floorY} />
+        {[0.99, 0.995, 1].map(value => <g key={value}>
+          <line className="am-axis" x1={left - 5} x2={left} y1={sy(value)} y2={sy(value)} />
+          <text className="am-tick" x={left - 8} y={sy(value) + 0.35 * fs} textAnchor="end">{round(value, 3)}</text>
+        </g>)}
+        <text className="am-tick" x={left - 8} y={floorY + 0.35 * fs} textAnchor="end">{'< 0.99'}</text>
+        <Label x={right} y={H - 0.45 * fs} anchor="end" fill={ink.neutral}>reveal position</Label>
+      </>;
+    }}</Canvas>
+    <div className="am-controls">
+      <Slider label="Candidates revealed" value={budget} min={1} max={order.length} step={1} decimals={0} onChange={setBudget} />
+      <button type="button" className="am-reset" onClick={() => setBudget(3)}>Reset</button>
     </div>
-    <div className="am-buttons">
-      {replaySetups.map(setup => (
-        <button key={setup.key} type="button" onClick={() => state.suggest(setup.build(state.active))}>{setup.label}</button>
-      ))}
-    </div>
-    <Table caption={`The reveal order. Candidates beyond the budget are not revealed, so no score of theirs is available. ${sequence.length} candidate${sequence.length === 1 ? ' is' : 's are'} enabled.`}
-      headings={['position', 'configuration', 'enabled', 'reorder']}
-      rows={draft.order.map((index, position) => [
-        String(position + 1),
-        recordedCandidates[index].label,
-        <label className="am-choice" key="enable">
-          <input type="checkbox" checked={draft.enabled.includes(index)}
-            aria-label={`Include ${recordedCandidates[index].label} in the replay`}
-            onChange={() => state.edit(current => ({
-              enabled: current.enabled.includes(index)
-                ? (current.enabled.length > 1 ? current.enabled.filter(entry => entry !== index) : current.enabled)
-                : [...current.enabled, index],
-            }))} />
-          <span>{draft.enabled.includes(index) ? 'in' : 'out'}</span>
-        </label>,
-        <span key="move">
-          <button type="button" className="is-quiet" disabled={position === 0}
-            aria-label={`Move ${recordedCandidates[index].label} earlier`} onClick={() => move(position, -1)}>↑</button>
-          {' '}
-          <button type="button" className="is-quiet" disabled={position === draft.order.length - 1}
-            aria-label={`Move ${recordedCandidates[index].label} later`} onClick={() => move(position, 1)}>↓</button>
-        </span>,
-      ])}
-      rowClass={index => {
-        const position = sequence.indexOf(draft.order[index]);
-        if (!draft.enabled.includes(draft.order[index])) return 'is-out';
-        return position >= 0 && position < safeBudget ? 'is-selected' : 'is-muted';
-      }} />
-
-    <LiveResult
-      
-      
-      state={state} calculateInputs={calculateInputs}
-      
-      
-      describe={state.result ? `Best score ${fixed(state.result.calculation.comparison.before.best, 6)} → ${fixed(state.result.calculation.comparison.after.best, 6)}; recommendation ${state.result.calculation.comparison.before.recommendedId} → ${state.result.calculation.comparison.after.recommendedId}.` : undefined} />
-
-    {applied && <>
-      <Plot caption="Best mean fold accuracy so far, against candidates fully evaluated"
-        width={340} height={170} domain={[0, Math.max(applied.steps.length, 2)]}
-        range={[Math.min(...applied.steps.map(step => step.best)) - 0.004, 1.002]}
-        ticks={applied.steps.map(step => step.position)} formatTick={value => String(value)}
-        formatValue={value => round(value, 4)}
-        describe={`A step chart. ${applied.steps.map(step => `After ${step.position} candidates the best mean fold accuracy is ${step.best.toFixed(6)} and the recommendation is ${step.recommendedId}`).join('. ')}.`}>
-        {(scaleX, scaleY) => <>
-          <polyline className="am-curve is-step"
-            points={applied.steps.flatMap((step, index) => {
-              const previous = index === 0 ? step.best : applied.steps[index - 1].best;
-              return [
-                `${scaleX(step.position - 1).toFixed(2)},${scaleY(previous).toFixed(2)}`,
-                `${scaleX(step.position).toFixed(2)},${scaleY(previous).toFixed(2)}`,
-                `${scaleX(step.position).toFixed(2)},${scaleY(step.best).toFixed(2)}`,
-              ];
-            }).join(' ')} />
-          {applied.steps.map(step => <g key={step.position}>
-            <circle className={`am-mark ${step.recommendationChanged ? '' : 'is-mean'}`}
-              cx={scaleX(step.position)} cy={scaleY(step.best)} r="4" />
-            {step.tieDecided && (
-              <text className="is-small am-halo" y={scaleY(step.best) - 9}
-                x={step.position === applied.steps.length ? scaleX(step.position) - 7 : scaleX(step.position)}
-                textAnchor={step.position === applied.steps.length ? 'end' : 'middle'}>tie</text>
-            )}
-          </g>)}
-        </>}
-      </Plot>
-      <Legend items={[
-        { label: 'the recommendation changed here', shape: 'dot', className: 'am-mark' },
-        { label: 'the recommendation stayed', shape: 'dot', className: 'am-mark is-mean' },
-      ]} />
-      <Table caption={`The trial ledger. Each revealed candidate costs three estimator fits under this replay protocol, so ${applied.revealed.length} revealed candidates account for ${applied.fits} fits. Building the complete evidence packet actually cost 35, including the two final refits.`}
-        headings={['#', 'candidate revealed', 'its mean fold accuracy', 'best so far', 'recommended', 'why']}
-        rows={applied.steps.map(step => [
-          String(step.position), step.label, fixed(step.score, 6), fixed(step.best, 6), step.recommendedId,
-          step.position === 1 ? 'first candidate available'
-            : step.scoreImproved && step.recommendationChanged ? 'a better score arrived'
-              : step.tieDecided ? 'the score is unchanged, but this candidate ties it and wins the registry tie rule'
-                : step.recommendationChanged ? 'the recommendation moved without a better score'
-                  : 'no improvement on the incumbent',
-        ])}
-        rowClass={index => (applied.steps[index].recommendationChanged ? 'is-selected' : undefined)} />
-      <p className="am-readout" role="status">
-        At budget {applied.revealed.length} the recommendation is <b>{applied.recommendedId}</b> with
-        {' '}{fixed(applied.best, 6)}. {applied.steps.some(step => step.tieDecided)
-          ? 'Notice a step where the best score is flat and the recommendation still moves: a tie was broken by the registry rule, so a flat maximum does not mean the selected model is unchanged.'
-          : 'No tie was broken at this budget.'}
-      </p>
-      <section data-lesson-teaching="" className="lesson-teaching-section">
-        <h4 className="lesson-teaching-section__title">Out-of-fold mistakes of the revealed candidates</h4>
-        <Table caption="Which revealed candidates miss which development rows. Aligning error sets is a comparison of stored class predictions; no candidate probability was retained, so nothing here supports a measured ensemble claim."
-          headings={['candidate', 'out-of-fold mistakes', 'file lines']}
-          rows={applied.revealed.map(index => [
-            recordedCandidates[index].label,
-            String(recordedCandidates[index].outOfFoldErrorRows.length),
-            recordedCandidates[index].outOfFoldErrorRows.length === 0
-              ? 'none'
-              : recordedCandidates[index].outOfFoldErrorRows.slice(0, 12).map(row => sourceRows[String(row)].line).join(', ')
-              + (recordedCandidates[index].outOfFoldErrorRows.length > 12 ? ', …' : ''),
-          ])} />
-      </section>
-      <p className="am-caption">
-        The replay owns no inspection outcome. The width-16 network&rsquo;s 205-of-205 result belongs to the procedure
-        that was actually selected by the whole search and then refitted; it cannot be attached to a prefix that
-        recommends a different configuration, because those predictions were never made.
-      </p>
-      <Attempts entries={state.history} />
-    </>}
+    <Key items={[
+      { name: 'a revealed candidate’s mean fold accuracy', colour: ink.blue, line: false, mark: 'dot' },
+      { name: 'best so far', colour: ink.amber },
+      { name: 'the recommendation', colour: ink.amber, line: false, mark: 'ring' },
+    ]} />
+    <p className="am-readout" aria-live="polite">
+      After {budget} candidate{budget === 1 ? '' : 's'} ({budget * 3} fits) the best mean fold accuracy is {fixed(replay.best, 6)} and the recommendation is <b>{name(replay.recommended)}</b>.
+      {' '}The last reveal, {name(last.index)} at {fixed(last.score, 6)}, {last.position === 1 ? 'is the first evidence.'
+        : last.tieDecided ? 'ties the best score and wins the registry-order tie rule: the score is flat but the recommendation moves.'
+          : last.scoreImproved ? 'raises the best score and becomes the recommendation.'
+            : last.score === last.best ? 'ties the best score but comes later in the registry, so the recommendation stays.'
+              : 'is worse than the incumbent and changes nothing.'}
+    </p>
+    <Table caption="The revealed candidates, in reveal order."
+      headings={['#', 'candidate', 'mean fold accuracy', 'best so far', 'recommended']}
+      rows={replay.steps.map(step => [String(step.position), name(step.index), fixed(step.score, 6), fixed(step.best, 6), name(step.recommended)])}
+      rowClass={index => (replay.steps[index].recommendationChanged ? 'is-selected' : undefined)} />
   </Investigation>;
 }
 
-/* ================================================== §6 · I6 · frontier and cap */
-
-const paretoBaseline = { points: declaredPareto.map(point => ({ ...point })), cap: 5 };
-const paretoSetups = [
-  { key: 'default', label: 'Baseline: five candidates, 5 ms cap', build: () => clone(paretoBaseline) },
-  { key: 'tight', label: 'Contrast: tighten the cap to 3 ms', build: () => ({ ...clone(paretoBaseline), cap: 3 }) },
-  { key: 'impossible', label: 'Contrast: a 1 ms cap', build: () => ({ ...clone(paretoBaseline), cap: 1 }) },
-  {
-    key: 'nullEdit', label: "Null: lower dominated E's accuracy to 0.88",
-    build: () => {
-      const next = clone(paretoBaseline);
-      next.points[4].accuracy = 0.88;
-      return next;
-    },
-  },
-  {
-    key: 'raiseD', label: "Contrast: raise D's accuracy to 0.97",
-    build: () => {
-      const next = clone(paretoBaseline);
-      next.points[3].accuracy = 0.97;
-      return next;
-    },
-  },
-  {
-    key: 'identical', label: 'Two identical candidates: make E match A exactly',
-    build: () => {
-      const next = clone(paretoBaseline);
-      next.points[4] = { id: 'E', latency: 2, accuracy: 0.90 };
-      return next;
-    },
-  },
-];
+/* ======================================================== §6 · frontier and cap */
 
 export function DeploymentLab() {
-  const state = useInvestigation(paretoBaseline);
-  const draft = state.draft;
-  const calculateInputs = proposed => {
-    const analysis = paretoAnalysis(proposed.points, proposed.cap);
-    return { outcome: analysis.selectedId ?? 'none', value: analysis.frontierIds.length };
-  };
-  const applied = state.result ? paretoAnalysis(state.active.points, state.active.cap) : null;
-  const latencies = draft.points.map(point => point.latency);
-  return <Investigation
-    title="Choose under a hard constraint, not a soft preference"
-    question="Five candidates described by inference latency and accuracy, and a latency cap the deployment actually has. Move the cap or measurements and compare the feasible frontier and deployment choice."
-    evidence="Hypothetical deployment measurements. These latencies are invented for this task. They carry no product name, no device, and no benchmark: a real latency figure needs hardware, software, input shape, batch size, precision, warm-up and a stated timing boundary."
-    note={`A candidate is dominated when another is no worse in both objectives and strictly better in at least one. Two identical pairs therefore do not dominate each other. The shipped candidate is chosen by a rule fixed before the task: ${paretoAnalysis(declaredPareto, 5).selectionRule}.`}
-    onReset={state.reset}>
-
-    <div className="am-controls is-narrow">
-      <NumberField label="Latency cap (ms)" value={draft.cap} min={limits.cap.minimum} max={limits.cap.maximum}
-        step={String(controlSteps.cap)} decimals={2} onChange={cap => state.edit({ cap })} />
-      {draft.points.map((point, index) => <NumberField key={`${point.id}-latency`} label={`${point.id}: latency (ms)`}
-        value={point.latency} min={limits.latency.minimum} max={limits.latency.maximum} step={String(controlSteps.latency)} decimals={2}
-        onChange={latency => state.edit(current => ({
-          points: current.points.map((entry, position) => (position === index ? { ...entry, latency } : entry)),
-        }))} />)}
-      {draft.points.map((point, index) => <NumberField key={`${point.id}-accuracy`} label={`${point.id}: accuracy`}
-        value={point.accuracy} min={limits.accuracy.minimum} max={limits.accuracy.maximum} step={String(controlSteps.accuracy)} decimals={4}
-        onChange={accuracy => state.edit(current => ({
-          points: current.points.map((entry, position) => (position === index ? { ...entry, accuracy } : entry)),
-        }))} />)}
+  const [cap, setCap] = useState(5);
+  const analysis = paretoAnalysis(declaredPareto, cap);
+  const xDomain = [0, 10];
+  const yDomain = [0.88, 0.97];
+  const describe = `Latency in milliseconds against accuracy for five hypothetical candidates: ${analysis.rows.map(row => `${row.id} at ${row.latency} ms and ${row.accuracy}, ${row.dominated ? `dominated by ${row.dominatedBy}` : 'on the frontier'}, ${row.feasible ? 'within the cap' : 'over the cap'}`).join('; ')}. The cap is a vertical line at ${cap} ms. ${analysis.selectedId ? `${analysis.selectedId} is shipped.` : 'No candidate meets the cap.'}`;
+  return <Investigation id="deployment-cap" kicker="Investigation" title="Choose under a hard latency cap">
+    <Canvas label={describe} maxWidth={720} height={(W, fs) => Math.max(11 * fs, 0.5 * W) + 3.2 * fs}>{({ width: W, height: H, fs }) => {
+      const left = textWidth('0.96', fs) + 12;
+      const right = W - 0.8 * fs;
+      const box = { left, right, top: 2 * fs, bottom: H - 3.4 * fs };
+      const sx = value => left + (right - left) * (value - xDomain[0]) / (xDomain[1] - xDomain[0]);
+      const sy = value => box.bottom - (box.bottom - box.top) * (value - yDomain[0]) / (yDomain[1] - yDomain[0]);
+      const capX = sx(cap);
+      const capText = `cap ${round(cap, 1)} ms`;
+      const r = Math.max(5, 0.36 * fs);
+      return <>
+        <line x1={capX} x2={capX} y1={box.top - 0.4 * fs} y2={box.bottom} stroke={ink.rose} strokeWidth="2" strokeDasharray="6 4" />
+        <Label x={clampX(capX, textWidth(capText, fs), W)} y={1.2 * fs} anchor="middle" fill={ink.rose}>{capText}</Label>
+        {analysis.rows.map(row => {
+          const x = sx(row.latency);
+          const y = sy(row.accuracy);
+          const colour = row.feasible ? ink.blue : ink.rose;
+          const w = textWidth(row.id, fs);
+          const rightSide = { x0: x + r + 4, x1: x + r + 9 + w };
+          const crossesCap = capX >= rightSide.x0 - 2 && capX <= rightSide.x1 + 2;
+          const lx = x + r + 4;
+          return <g key={row.id}>
+            {row.dominated
+              ? <rect x={x - r} y={y - r} width={2 * r} height={2 * r} fill="none" stroke={colour} strokeWidth="2" />
+              : <circle cx={x} cy={y} r={r} fill={colour} />}
+            {row.id === analysis.selectedId && <circle cx={x} cy={y} r={r + 5} fill="none" stroke={ink.amber} strokeWidth="2.2" />}
+            {crossesCap
+              ? <Label x={x} y={y - r - 0.35 * fs - (row.id === analysis.selectedId ? 6 : 2)} anchor="middle" fill={colour}>{row.id}</Label>
+              : <Label x={row.id === analysis.selectedId ? lx + 5 : lx} y={y + 0.35 * fs} fill={colour}>{row.id}</Label>}
+          </g>;
+        })}
+        <Axes box={box} sx={sx} sy={sy} xTicks={[0, 2, 4, 6, 8, 10]} yTicks={[0.88, 0.92, 0.96]} fs={fs} width={W}
+          formatX={value => String(value)} formatY={value => round(value, 2)} />
+        <Label x={right} y={H - 0.45 * fs} anchor="end" fill={ink.neutral}>latency, ms</Label>
+      </>;
+    }}</Canvas>
+    <div className="am-controls">
+      <Slider label="Latency cap (ms)" value={cap} min={1} max={10} step={0.5} decimals={1} onChange={setCap} />
+      <button type="button" className="am-reset" onClick={() => setCap(5)}>Reset</button>
     </div>
-    <div className="am-buttons">
-      {paretoSetups.map(setup => (
-        <button key={setup.key} type="button" onClick={() => state.suggest(setup.build())}>{setup.label}</button>
-      ))}
-      <button type="button" className="is-quiet" disabled={draft.points.length >= limits.points.maximum}
-        onClick={() => state.edit(current => ({
-          points: [...current.points, {
-            id: String.fromCharCode(65 + current.points.length), latency: 6, accuracy: 0.92,
-          }],
-        }))}>Add a candidate</button>
-      <button type="button" className="is-quiet" disabled={draft.points.length <= limits.points.minimum}
-        onClick={() => state.edit(current => ({ points: current.points.slice(0, -1) }))}>Remove the last</button>
-    </div>
-    <Table caption="The raw pairs; the plot and table show feasibility, dominance and the selected candidate."
-      headings={['candidate', 'latency (ms)', 'accuracy']}
-      rows={draft.points.map(point => [point.id, round(point.latency, 2), round(point.accuracy, 4)])} />
-
-    <LiveResult
-      
-      
-      state={state} calculateInputs={calculateInputs}
-      
-      
-      describe={state.result && applied && applied.selectionTied
-        ? `${applied.tiedOnAccuracyIds.join(' and ')} tie exactly on accuracy, so accuracy does not settle this one: the rule declared above takes ${applied.tieBrokenBy}.`
-        : undefined} />
-
-    {applied && <>
-      <Plot caption="Latency against accuracy, with the cap drawn as a boundary rather than a preference"
-        width={340} height={210}
-        domain={[0, Math.max(...state.active.points.map(point => point.latency), state.active.cap) * 1.15]}
-        range={[Math.min(...state.active.points.map(point => point.accuracy)) - 0.02, Math.max(...state.active.points.map(point => point.accuracy)) + 0.02]}
-        ticks={(() => {
-          const top = Math.max(...state.active.points.map(point => point.latency), state.active.cap) * 1.15;
-          const step = [1, 2, 5, 10].find(candidate => top / candidate <= 5) ?? 10;
-          const marks = [];
-          for (let value = 0; value <= top; value += step) marks.push(value);
-          return marks;
-        })()}
-        formatTick={value => `${round(value, 1)}`}
-        formatValue={value => round(value, 3)}
-        describe={`A scatter of ${applied.rows.length} candidates. ${applied.rows.map(row => `${row.id} at ${row.latency} milliseconds and accuracy ${row.accuracy}, ${row.dominated ? `dominated by ${row.dominatedBy}` : 'on the frontier'}, ${row.feasible ? 'feasible' : 'over the cap'}`).join('. ')}. The cap is at ${applied.cap} milliseconds. ${applied.reason}.`}>
-        {(scaleX, scaleY) => <>
-          {/* The cap is inclusive: a candidate at exactly the cap is feasible,
-              and the table and the model both say so. The infeasible band
-              therefore starts strictly to the RIGHT of the cap line, and the
-              line is drawn over it, so a marker sitting on the boundary is not
-              visually swallowed by the region that means "rejected". A learner
-              reasoning from the drawing must reach the same verdict as the rule. */}
-          <rect className="am-node is-untouched" x={scaleX(applied.cap) + 1.5} y="16"
-            width={Math.max(scaleX(Math.max(...state.active.points.map(point => point.latency), applied.cap) * 1.15) - scaleX(applied.cap) - 1.5, 0)}
-            height={210 - 36 - 16} fillOpacity="0.35" strokeDasharray="4 3" />
-          <line className="am-rule" x1={scaleX(applied.cap)} x2={scaleX(applied.cap)} y1="16" y2={210 - 36} />
-          {/* One short label, on whichever side has room. What the boundary
-              means in words — that the cap itself is feasible — is in the
-              legend and the readout, where it reflows. */}
-          <text className="is-small am-halo" y="28"
-            x={scaleX(applied.cap) + (scaleX(applied.cap) > 250 ? -5 : 5)}
-            textAnchor={scaleX(applied.cap) > 250 ? 'end' : 'start'}>cap {round(applied.cap, 2)} ms</text>
-          {(() => {
-            // Two candidates may hold exactly the same pair — the lab offers a
-            // setup that makes them so, and that is when the tie rule matters
-            // most. Their marks must stay coincident, because that is the fact;
-            // their labels get their own rows instead of printing on top of
-            // each other.
-            const placed = [];
-            applied.rows.forEach(row => {
-              const x = scaleX(row.latency);
-              const y = scaleY(row.accuracy);
-              const key = `${x.toFixed(1)},${y.toFixed(1)}`;
-              const already = placed.filter(entry => entry.key === key).length;
-              placed.push({ row, x, y, key, labelY: y + 4 + already * 13 });
-            });
-            return placed.map(entry => <g key={entry.row.id}>
-              {entry.row.dominated
-                ? <rect className={`am-mark ${entry.row.feasible ? 'is-dominated' : 'is-infeasible'}`}
-                  x={entry.x - 4.5} y={entry.y - 4.5} width="9" height="9" />
-                : <circle className={`am-mark ${entry.row.feasible ? 'is-frontier' : 'is-infeasible'}`}
-                  cx={entry.x} cy={entry.y} r="5" />}
-              <text className="is-small am-halo" x={entry.x + 7} y={entry.labelY}>
-                {entry.row.id}{entry.row.id === applied.selectedId ? ' ✓' : ''}
-              </text>
-            </g>);
-          })()}
-        </>}
-      </Plot>
-      <Legend items={[
-        { label: 'on the frontier, feasible', shape: 'dot', className: 'am-mark is-frontier' },
-        { label: 'dominated', shape: 'square', className: 'am-mark is-dominated' },
-        { label: 'over the cap', shape: 'dot', className: 'am-mark is-infeasible' },
-        { label: 'the infeasible region — it begins past the cap, not at it', shape: 'square', className: 'am-node is-untouched' },
-      ]} />
-      <p className="am-caption">
-        The cap is inclusive: a candidate whose latency is <em>exactly</em> the cap is feasible, which is why the shaded
-        region begins to the right of the line rather than at it. A marker sitting on the line is a candidate you may
-        ship.
-      </p>
-      <Table caption="Dominance, feasibility and the choice. These are three separate decisions."
-        headings={['candidate', 'latency (ms)', 'accuracy', 'dominated by', 'within the cap', 'shipped']}
-        rows={applied.rows.map(row => [
-          row.id, round(row.latency, 2), round(row.accuracy, 4),
-          row.dominatedBy ?? 'nothing — on the frontier',
-          row.feasible ? 'yes' : 'no',
-          row.id === applied.selectedId ? 'yes' : 'no',
-        ])}
-        rowClass={index => (applied.rows[index].id === applied.selectedId ? 'is-selected'
-          : applied.rows[index].feasible ? undefined : 'is-out')} />
-      <p className="am-readout" role="status">
-        The frontier is {applied.frontierIds.join(', ') || 'empty'}.{' '}
-        {applied.infeasible
-          ? <>No candidate meets the {round(applied.cap, 2)} ms cap. That is the answer: the nearest miss is not a
-            permitted choice, and a finite latency penalty added to accuracy would have let one through anyway.</>
-          : <>Under the cap the choice is <b>{applied.selectedId}</b> — {applied.reason}.
-            {applied.selectionTied
-              ? ' Accuracy alone does not settle it here, which is exactly when a declared tie rule earns its keep.'
-              : ''} A soft score that subtracts a multiple of latency from accuracy can still prefer an over-budget
-            model; filtering encodes the hard bound directly, provided the latency measurement matches the
-            requirement.</>}
-      </p>
-      <Attempts entries={state.history} />
-    </>}
+    <Key items={[
+      { name: 'on the frontier', colour: ink.blue, line: false, mark: 'dot' },
+      { name: 'dominated', colour: ink.blue, line: false, mark: 'square' },
+      { name: 'over the cap', colour: ink.rose, line: false, mark: 'dot' },
+      { name: 'shipped', colour: ink.amber, line: false, mark: 'ring' },
+    ]} />
+    <p className="am-readout" aria-live="polite">
+      The frontier is {analysis.frontierIds.join(', ')}, whatever the cap. {analysis.infeasible
+        ? <>No candidate meets a {round(cap, 1)} ms cap, and that is the answer: the nearest miss is not a permitted choice.</>
+        : <>At or under {round(cap, 1)} ms the feasible candidates are {analysis.feasibleIds.join(', ')}, and the rule ships <b>{analysis.selectedId}</b>, the most accurate of them.</>}
+    </p>
+    <Table caption="Dominance and feasibility are separate decisions."
+      headings={['candidate', 'latency (ms)', 'accuracy', 'dominated by', 'within the cap', 'shipped']}
+      rows={analysis.rows.map(row => [row.id, round(row.latency, 1), round(row.accuracy, 2), row.dominatedBy ?? 'nothing', row.feasible ? 'yes' : 'no', row.id === analysis.selectedId ? 'yes' : 'no'])}
+      rowClass={index => (analysis.rows[index].id === analysis.selectedId ? 'is-selected' : undefined)} />
   </Investigation>;
 }
 
-/* =========================================== §7 · I4 · mix, then commit */
+/* ======================================================== §7 · the operation mixture */
 
-const mixtureBaseline = {
-  active: ['zero', 'identity', 'negation'],
-  logits: [Math.log(2), 0, 0],
-  x: 2, target: 1, step: 0.4,
-};
-const mixtureSetups = [
-  { key: 'default', label: 'Baseline: x = 2, target 1, logits (ln 2, 0, 0)', build: () => clone(mixtureBaseline) },
-  { key: 'flip', label: 'Contrast: flip the input to x = −2', build: () => ({ ...clone(mixtureBaseline), x: -2 }) },
-  {
-    key: 'offset', label: 'Null: add 5 to every active logit',
-    build: () => ({ ...clone(mixtureBaseline), logits: mixtureBaseline.logits.map(value => value + 5) }),
-  },
-  {
-    key: 'commit', label: 'The commitment case: identity and negation only, equal logits, target 0',
-    build: () => ({ active: ['identity', 'negation'], logits: [Math.log(2), 0, 0], x: 2, target: 0, step: 0.4 }),
-  },
-  {
-    key: 'degenerate', label: 'Every operation outputs zero: x = 0',
-    build: () => ({ ...clone(mixtureBaseline), x: 0 }),
-  },
-];
-
-
-function CommitStage({ applied }) {
-  const [operationId, setOperationId] = useState(applied.operations[0].id);
-  const committed = commitOperation(applied, operationId);
-  return <Stage title="Compare a discrete operation with the mixture">
-    <p>Choose an operation to see the output and loss change immediately. Discretization changes the function before retraining.</p>
-    <label>Deployed operation<select value={operationId} onChange={event => setOperationId(event.target.value)}>{applied.operations.map(operation => <option key={operation.id} value={operation.id}>{operation.label}</option>)}</select></label>
-    <p role="status">Output {round(committed.output, 6)}; loss {round(committed.loss, 6)}; mixture loss {round(committed.mixtureLoss, 6)}; difference {signed(committed.difference, 6)}.</p>
-    <Table caption="Every discrete choice against the mixture" headings={['operation', 'output', 'loss', 'softmax weight']} rows={committed.alternatives.map(entry => [entry.id, round(entry.output, 6), round(entry.loss, 6), round(applied.operations.find(operation => operation.id === entry.id).probability, 6)])} />
-    <p>The largest weight belongs to {committed.argmaxId}; the lowest discrete loss belongs to {committed.bestDiscreteId}. No operation is retrained in this comparison.</p>
-  </Stage>;
-}
-
-function StepStage({ applied }) {
-  return <Stage title="Preview one architecture step">
-    <p>Changing the step-size control updates this calculation immediately. It previews one gradient step from the current logits.</p>
-    <p role="status">Updated logits ({applied.updatedLogits.map(value => round(value, 6)).join(', ')}), output {round(applied.updatedOutput, 12)}, loss {round(applied.updatedLoss, 6)} against the starting loss {round(applied.loss, 6)}.</p>
-    <p>{applied.stepMoved ? 'The logit update changes the mixture. Compare direction and loss; a large step need not improve the objective.' : applied.stepUnchangedReason}</p>
-  </Stage>;
-}
+const MIX_START = { identity: 0, x: 2 };
+const opInk = { zero: ink.neutral, identity: ink.blue, negation: ink.violet };
 
 export function MixtureLab() {
-  const state = useInvestigation(mixtureBaseline);
-  const draft = state.draft;
-  const calculateInputs = proposed => {
-    const result = mixtureState(proposed);
-    return { outcome: result.zeroGradient ? 'none' : result.descendId, value: result.mixed };
+  const [settings, setSettings] = useState(MIX_START);
+  const logits = [Math.log(2), settings.identity, 0];
+  const state = mixtureState({ active: ['zero', 'identity', 'negation'], logits, x: settings.x, target: 1, step: 0.4 });
+  const ops = state.operations;
+  const gradPeak = Math.max(...ops.map(op => Math.abs(op.gradient)));
+  const describe = `Input x = ${settings.x}. Three operations: ${ops.map(op => `${op.label} outputs ${round(op.output, 2)} with weight ${round(op.probability, 3)} and gradient ${round(op.gradient, 3)}`).join('; ')}. The mixture ō = ${round(state.mixed, 4)}; the target is 1; one step of size 0.4 moves ō to ${round(state.updatedOutput, 4)}.`;
+  const geometry = (W, fs) => {
+    const rowH = 1.9 * fs;
+    const header = 1.5 * fs;
+    const rowsBottom = header + 3 * rowH;
+    const lineTop = rowsBottom + 2.2 * fs;
+    return { rowH, header, rowsBottom, lineTop, height: lineTop + 3.6 * fs };
   };
-  const applied = state.result ? mixtureState(state.active) : null;
-  const curve = applied ? mixtureCurve({ active: state.active.active, logits: state.active.logits, target: state.active.target }) : null;
-  const appliedKey = applied ? JSON.stringify(state.active) : '';
-  return <Investigation
-    title="Mix the operations, then commit to one"
-    question="One edge could apply any of three shape-compatible operations. Architecture logits turn into softmax weights, and the edge evaluates their mixture. Change the logits and step size to see the mixed output, gradient and discrete alternatives update together."
-    evidence="Constructed scalar operations with no trainable parameters, so the mixture calculus is isolated. The logits are architecture variables; they are not class probabilities and the widths below do not encode confidence."
-    onReset={state.reset}>
-
-    <div className="am-controls is-narrow">
-      <NumberField label="Input x" value={draft.x} min={limits.input.minimum} max={limits.input.maximum}
-        step={String(controlSteps.input)} decimals={3} onChange={x => state.edit({ x })} />
-      <NumberField label="Target" value={draft.target} min={limits.target.minimum} max={limits.target.maximum}
-        step={String(controlSteps.target)} decimals={3} onChange={target => state.edit({ target })} />
-      <NumberField label="Step size" value={draft.step} min={limits.stepSize.minimum} max={limits.stepSize.maximum}
-        step={String(controlSteps.stepSize)} decimals={3} onChange={step => state.edit({ step })} />
-      {declaredOperations.map((operation, index) => (
-        <NumberField key={operation.id} label={`logit for ${operation.label}`} value={draft.logits[index]}
-          min={limits.logit.minimum} max={limits.logit.maximum} step={String(controlSteps.logit)} decimals={6}
-          disabled={!draft.active.includes(operation.id)}
-          onChange={value => state.edit(current => ({
-            logits: current.logits.map((old, position) => (position === index ? value : old)),
-          }))} />
-      ))}
+  return <Investigation id="operation-mixture" kicker="Investigation" title="Mix three operations on one edge">
+    <Canvas label={describe} maxWidth={720} height={(W, fs) => geometry(W, fs).height}>{({ width: W, fs }) => {
+      const g = geometry(W, fs);
+      const nameW = textWidth('negation', fs) + 10;
+      const outW = textWidth('o = −2.5', fs) + 10;
+      const rest = W - nameW - outW - 4;
+      const pX = nameW + outW;
+      const pW = rest * 0.5 - 0.6 * fs;
+      const gX = pX + rest * 0.5 + 0.6 * fs;
+      const gW = rest * 0.5 - 0.6 * fs;
+      const gMid = gX + gW / 2;
+      const domain = [-3.2, 3.2];
+      const nx = value => 0.8 * fs + (W - 1.6 * fs) * (value - domain[0]) / (domain[1] - domain[0]);
+      const ly = g.lineTop + 0.8 * fs;
+      return <>
+        <Label x={pX} y={1.05 * fs} fill={ink.neutral}>weight p</Label>
+        <Label x={gX} y={1.05 * fs} fill={ink.neutral}>{textWidth('gradient', fs) <= gW ? 'gradient' : '∂L/∂α'}</Label>
+        <line x1={gMid} x2={gMid} y1={g.header + 0.2 * fs} y2={g.rowsBottom} stroke={ink.axis} strokeWidth="1" />
+        {ops.map((op, index) => {
+          const y = g.header + index * g.rowH + g.rowH / 2;
+          const colour = opInk[op.id];
+          const gw = gradPeak > 1e-12 ? (gW / 2 - 2) * op.gradient / gradPeak : 0;
+          return <g key={op.id}>
+            <Label x={2} y={y + 0.35 * fs} fill={colour}>{op.label}</Label>
+            <Label x={nameW} y={y + 0.35 * fs} fill={ink.text}>{`o = ${round(op.output, 2)}`}</Label>
+            <rect x={pX} y={y - 0.45 * fs} width={Math.max(1, pW * op.probability)} height={0.9 * fs} fill={colour} fillOpacity="0.85" />
+            <rect x={pX} y={y - 0.45 * fs} width={pW} height={0.9 * fs} fill="none" stroke={ink.faint} strokeWidth="1" />
+            {Math.abs(gw) > 0.5 && <rect x={gw < 0 ? gMid + gw : gMid} y={y - 0.35 * fs} width={Math.abs(gw)} height={0.7 * fs}
+              fill={op.gradient < 0 ? ink.amber : ink.muted} />}
+          </g>;
+        })}
+        <line x1={nx(domain[0])} x2={nx(domain[1])} y1={ly} y2={ly} stroke={ink.axis} strokeWidth="1.2" />
+        {[-3, -2, -1, 0, 1, 2, 3].map(value => <g key={value}>
+          <line x1={nx(value)} x2={nx(value)} y1={ly} y2={ly + 5} stroke={ink.axis} />
+          <text className="am-tick" x={nx(value)} y={ly + 5 + 1.1 * fs} textAnchor="middle">{signed(value, 0).replace('+', '')}</text>
+        </g>)}
+        <path d={`M${nx(1)},${ly - 1.1 * fs} l${0.45 * fs},${0.45 * fs} l${-0.45 * fs},${0.45 * fs} l${-0.45 * fs},${-0.45 * fs} Z`} fill={ink.violet} />
+        {Math.abs(state.updatedOutput - state.mixed) > 0.02 && <line x1={nx(state.mixed)} x2={nx(state.updatedOutput)} y1={ly - 0.65 * fs} y2={ly - 0.65 * fs}
+          stroke={ink.amber} strokeWidth="2" />}
+        <circle cx={nx(state.updatedOutput)} cy={ly - 0.65 * fs} r={Math.max(4, 0.3 * fs)} fill="none" stroke={ink.amber} strokeWidth="2" />
+        <circle cx={nx(state.mixed)} cy={ly - 0.65 * fs} r={Math.max(4, 0.3 * fs)} fill={ink.text} />
+        <Label x={2} y={g.lineTop - 0.6 * fs} fill={ink.neutral}>{textWidth('mixture output ō on a number line', fs) < W ? 'mixture output ō on a number line' : 'output ō'}</Label>
+      </>;
+    }}</Canvas>
+    <div className="am-controls">
+      <Slider label="Identity logit α" value={settings.identity} min={-3} max={3} step={0.1} decimals={1} onChange={identity => setSettings({ ...settings, identity })} />
+      <Slider label="Input x" value={settings.x} min={-3} max={3} step={0.5} decimals={1} onChange={x => setSettings({ ...settings, x })} />
+      <button type="button" className="am-reset" onClick={() => setSettings(MIX_START)}>Reset</button>
     </div>
-    <div className="am-buttons" role="group" aria-label="Active operations">
-      {declaredOperations.map(operation => (
-        <label className="am-choice" key={operation.id}>
-          <input type="checkbox" checked={draft.active.includes(operation.id)}
-            aria-label={`Keep the ${operation.label} operation active`}
-            onChange={() => state.edit(current => {
-              const next = current.active.includes(operation.id)
-                ? current.active.filter(id => id !== operation.id)
-                : [...current.active, operation.id];
-              return next.length >= 2 ? { active: next } : {};
-            })} />
-          <span>{operation.label} — <code>{operation.formula}</code></span>
-        </label>
-      ))}
-    </div>
-    <div className="am-buttons">
-      {mixtureSetups.map(setup => (
-        <button key={setup.key} type="button" onClick={() => state.suggest(setup.build())}>{setup.label}</button>
-      ))}
-    </div>
-    <p className="am-caption">
-      An inactive operation leaves the softmax denominator entirely; it is not given a weight of zero while still
-      contributing to the normalization. At least two operations stay active.
+    <Key items={[
+      { name: 'softmax weight of each operation', colour: ink.blue, line: false, mark: 'block' },
+      { name: 'negative gradient: a step raises this logit', colour: ink.amber, line: false, mark: 'block' },
+      { name: 'ō now', colour: ink.text, line: false, mark: 'dot' },
+      { name: 'ō after one step of 0.4', colour: ink.amber, line: false, mark: 'ring' },
+      { name: 'target 1', colour: ink.violet, line: false, mark: 'diamond' },
+    ]} />
+    <p className="am-readout" aria-live="polite">
+      The weights are {ops.map(op => `${op.label} ${fixed(op.probability, 3)}`).join(', ')}, so ō = {round(state.mixed, 4)} and the loss ½(ō − 1)² is {round(state.loss, 4)}.{' '}
+      {state.zeroGradient
+        ? `Every architecture gradient is exactly zero because ${state.zeroGradientReason}; no step can move the mixture.`
+        : `The most negative gradient belongs to ${state.descendId}, so one step of size 0.4 raises its logit and moves ō to ${round(state.updatedOutput, 4)}${state.movesTowardTarget ? ', closer to the target' : ', which is not closer to the target'}.`}
     </p>
-
-    <LiveResult
-      
-      
-      state={state} calculateInputs={calculateInputs}
-      
-       />
-
-    {applied && <>
-      <div className="am-stage">
-        <svg viewBox="0 0 340 168" role="img"
-          aria-label={`Input ${applied.x} enters ${applied.operations.length} operations. ${applied.operations.map(operation => `${operation.label} outputs ${operation.output} with weight ${operation.probability}`).join('; ')}. Their weighted sum is ${applied.mixed}, the target is ${applied.target}, and the residual is ${applied.residual}.`}>
-          <rect className="am-node" x="6" y="62" width="52" height="34" rx="4" />
-          <text className="is-small" x="32" y="83" textAnchor="middle">x = {round(applied.x, 3)}</text>
-          {applied.operations.map((operation, index) => {
-            const y = 16 + index * (136 / applied.operations.length);
-            // One encoding, one dimension: the bar's *width* is the softmax
-            // weight. Letting its height vary too would put a second, undeclared
-            // quantity on screen.
-            const height = 18;
-            return <g key={operation.id}>
-              <line className="am-flow" x1="60" y1="79" x2="96" y2={y + 16} />
-              <rect className="am-node is-selection" x="98" y={y} width="92" height="32" rx="4" />
-              <text className="is-small" x="144" y={y + 14} textAnchor="middle">{operation.label}</text>
-              <text className="is-small" x="144" y={y + 27} textAnchor="middle">→ {round(operation.output, 4)}</text>
-              <rect className="am-block" x="196" y={y + 16 - height / 2} width={operation.probability * 58} height={height} />
-              <text className="is-small am-halo" x="258" y={y + 20}>p ≈ {operation.probability < 1e-4 ? operation.probability.toExponential(1) : Number(operation.probability.toPrecision(3))}</text>
-            </g>;
-          })}
-          <line className="am-flow is-feedback" x1="196" y1="152" x2="248" y2="152" />
-          <text className="is-small" x="196" y="144">weighted sum</text>
-          <text className="is-small am-halo" x="254" y="156">ō = {round(applied.mixed, 6)}</text>
-        </svg>
-        <p className="am-caption">
-          Bar width, and only bar width, is the operation&rsquo;s softmax weight in the mixture; every bar has the same
-          height. Diagram labels are rounded; the table below retains more precision. It is not a parameter count and it is not a classifier confidence. The target
-          is {round(applied.target, 3)} and the residual ō − target is {round(applied.residual, 6)}.
-        </p>
-      </div>
-      <Table caption={`The exact state. Loss is ½(ō − target)² = ${round(applied.loss, 6)}.`}
-        headings={['operation', 'logit', 'softmax weight', 'output', '∂L/∂α']}
-        rows={applied.operations.map(operation => [
-          operation.label, round(operation.logit, 6), round(operation.probability, 6),
-          round(operation.output, 6), exactly(operation.gradient, 6),
-        ])}
-        rowClass={index => (applied.operations[index].id === applied.descendId ? 'is-selected' : undefined)} />
-      <p className="am-readout" role="status">
-        {applied.zeroGradient
-          ? <>The architecture gradient is <b>exactly zero</b> on every active operation, because {applied.zeroGradientReason}.
-            No logit is favoured and no architecture step can move the mixture from here.</>
-          : <>The most negative gradient belongs to <b>{applied.descendId}</b>, so a descending step raises its logit and
-            its weight. Adding the same constant to every active logit leaves the weights, output, loss and gradient
-            unchanged — the logits carry one redundant coordinate.</>}
-      </p>
-      <StepStage key={`step-${appliedKey}`} applied={applied} />
-      <CommitStage key={`commit-${appliedKey}`} applied={applied} />
-      <section data-lesson-teaching="" className="lesson-teaching-section">
-        <h4 className="lesson-teaching-section__title">The exact mixed function over the input range</h4>
-        <Plot caption="The constructed mixed function, with the current input marked"
-          width={340} height={170} domain={curve.domain}
-          range={[Math.min(...curve.points.map(point => point.mixed), applied.target) - 0.5,
-            Math.max(...curve.points.map(point => point.mixed), applied.target) + 0.5]}
-          describe={`The mixture evaluated across inputs from ${curve.domain[0]} to ${curve.domain[1]}, with the current input ${applied.x} and target ${applied.target} marked.`}>
-          {(scaleX, scaleY) => <>
-            <polyline className="am-curve is-mixture" points={polyline(curve.points.map(point => [point.x, point.mixed]), scaleX, scaleY)} />
-            <line className="am-rule is-incumbent" x1={scaleX(curve.domain[0])} x2={scaleX(curve.domain[1])}
-              y1={scaleY(applied.target)} y2={scaleY(applied.target)} />
-            <text className="is-small am-halo" x={scaleX(curve.domain[1]) - 4} y={scaleY(applied.target) - 5} textAnchor="end">target</text>
-            <circle className="am-mark" cx={scaleX(applied.x)} cy={scaleY(applied.mixed)} r="4.5" />
-          </>}
-        </Plot>
-        <p className="am-caption">
-          A constructed function of one scalar input. It is not a fitted banknote decision boundary, and no data from
-          section 5 enters it.
-        </p>
-      </section>
-      <Attempts entries={state.history} />
-    </>}
+    <Table caption={`Each operation at x = ${settings.x}. The zero and negation logits stay at ln 2 and 0.`}
+      headings={['operation', 'logit', 'weight p', 'output o', '∂L/∂α']}
+      rows={ops.map(op => [op.label, op.id === 'zero' ? 'ln 2' : round(op.logit, 1), fixed(op.probability, 4), round(op.output, 2), round(op.gradient, 4)])} />
   </Investigation>;
 }

@@ -1,0 +1,33 @@
+390 prose 23.04
+   0 git-commit-objects | min 12.2 (parent) median 13.3 | <12px: 0/22
+   1 git-three-areas | min 21.6 (2nd status letter: tree ) median 25.3 | <12px: 0/19
+   2 lesson-lab nt-lab | min 21.6 (2nd status letter: tree ) median 25.3 | <12px: 0/22
+   3 git-undo-layers | min 23.6 (Working tree: unchanged) median 23.6 | <12px: 0/60
+   4 git-revert-reset | min 12.5 (unreachable: reflog only) median 14.7 | <12px: 0/12
+   5 lesson-lab nt-lab | min 12.5 (arrows point to each com) median 17.5 | <12px: 0/7
+   6 lesson-lab nt-lab | min 12.5 (no branch commits yet) median 24.5 | <12px: 0/19
+   7 lesson-lab nt-lab | min 12.4 (git fetch) median 14.6 | <12px: 0/13
+   9 git-fork-pr | min 12.3 (fork) median 13.4 | <12px: 0/17
+   10 git-bisect | min 12.5 (round 1 tests 12: good) median 17.5 | <12px: 0/12
+768 prose 23.04
+   0 git-commit-objects | min 21.8 (parent) median 23.7 | <12px: 0/22
+   1 git-three-areas | min 21.6 (2nd status letter: tree ) median 25.3 | <12px: 0/19
+   2 lesson-lab nt-lab | min 21.6 (2nd status letter: tree ) median 25.3 | <12px: 0/22
+   3 git-undo-layers | min 23.6 (Working tree: unchanged) median 23.6 | <12px: 0/60
+   4 git-revert-reset | min 21.8 (unreachable: reflog only) median 25.6 | <12px: 0/12
+   5 lesson-lab nt-lab | min 21.8 (arrows point to each com) median 28.2 | <12px: 0/7
+   6 lesson-lab nt-lab | min 21.8 (no branch commits yet) median 25.3 | <12px: 0/19
+   7 lesson-lab nt-lab | min 21.8 (git fetch) median 25.6 | <12px: 0/13
+   9 git-fork-pr | min 21.8 (fork) median 23.7 | <12px: 0/17
+   10 git-bisect | min 21.8 (round 1 tests 12: good) median 30.4 | <12px: 0/12
+1280 prose 23.04
+   0 git-commit-objects | min 21.8 (parent) median 23.7 | <12px: 0/22
+   1 git-three-areas | min 21.6 (2nd status letter: tree ) median 25.3 | <12px: 0/19
+   2 lesson-lab nt-lab | min 21.6 (2nd status letter: tree ) median 25.3 | <12px: 0/22
+   3 git-undo-layers | min 23.6 (Working tree: unchanged) median 23.6 | <12px: 0/60
+   4 git-revert-reset | min 21.8 (unreachable: reflog only) median 25.6 | <12px: 0/12
+   5 lesson-lab nt-lab | min 21.8 (arrows point to each com) median 28.2 | <12px: 0/7
+   6 lesson-lab nt-lab | min 21.8 (no branch commits yet) median 25.3 | <12px: 0/19
+   7 lesson-lab nt-lab | min 21.8 (git fetch) median 25.6 | <12px: 0/13
+   9 git-fork-pr | min 21.8 (fork) median 23.7 | <12px: 0/17
+   10 git-bisect | min 21.8 (round 1 tests 12: good) median 30.4 | <12px: 0/12

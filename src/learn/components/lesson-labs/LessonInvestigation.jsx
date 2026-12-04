@@ -1,9 +1,12 @@
 import { useId } from 'react';
 import "./lesson-investigations.css";
 
+/** An investigation sits inline in the reading flow: no frame and no visible banner.
+ * The kicker and title stay in the document, visually hidden, so the section keeps its
+ * accessible name and heading; the lesson's prose states the question before the lab. */
 export function Investigation({id,kicker,title,children}) {
   const uid=useId();
-  return <section className="lesson-lab nt-lab" data-live-exploration data-investigation={id} aria-labelledby={uid}><p className="lesson-eyebrow">{kicker}</p><h3 id={uid}>{title}</h3>{children}</section>;
+  return <section className="lesson-lab nt-lab" data-live-exploration data-investigation={id} aria-labelledby={uid}><p className="lesson-eyebrow nt-lab-label">{kicker}</p><h3 id={uid} className="nt-lab-label">{title}</h3>{children}</section>;
 }
 export function Stepper({step,count,setStep,onReset}) {
   return <div className="nt-stepper"><button type="button" disabled={!step} onClick={()=>setStep(step-1)}>Back</button><span>Step {step+1} of {count}</span><button type="button" disabled={step===count-1} onClick={()=>setStep(step+1)}>Next step</button><button type="button" onClick={onReset||(()=>setStep(0))}>Reset</button></div>;

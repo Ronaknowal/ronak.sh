@@ -1,12 +1,12 @@
 {
   "residual-corrections": {
-    "title": "Fit three actual correction stumps",
+    "title": "Fit three correction stumps",
     "question": "Starting from the mean of six targets, what does each half-strength correction change, and how is a new row predicted?",
     "expected": "baseline=5.000; MSE=7.333333\nround=1; cut=3.5; leaves=(-2.666667,2.666667); MSE=2.000000\nround=2; cut=3.5; leaves=(-1.333333,1.333333); MSE=0.666667\nround=3; cut=2.5; leaves=(-1.000000,0.500000); MSE=0.291667\nnew x=4.5; prediction=7.250000"
   },
   "recursive-regression": {
     "title": "A complete deeper-tree ensemble",
-    "question": "Can the original 100-row regression example be reproduced with a depth-2 tree, and what predictions does its actual implementation produce?",
+    "question": "Does a depth-2 recursive regression tree fit the 100-row synthetic example, and which predictions does it produce?",
     "expected": "=== Gradient Boosting from Scratch (MSE loss) ===\nRound        MSE    Mean pseudo-residual\n--------------------------------------------\n    0    11.1778                0.000000\n    1     7.0542                0.000000\n    2     4.8519                0.000000\n    3     3.4488                0.000000\n    4     2.4556                0.000000\n done     1.7821\n\nPredictions: [ 2.869  0.668 -3.851]\nTrue values:  [ 5.  0. -5.]"
   },
   "loss-derivatives": {

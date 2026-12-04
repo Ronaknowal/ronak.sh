@@ -1,16 +1,15 @@
-/* Adaptive-pooling bins and BatchNorm folding: part of the reading flow (no card). */
-.conv-bin-scroll { max-width: 100%; overflow-x: auto; padding: 2px; }
-.conv-bin-grid { display: grid; grid-template-columns: 4.2rem repeat(5, minmax(3rem, 1fr)) 4rem; gap: 0.3rem; min-width: 26rem; align-items: center; }
-.conv-bin-corner { color: #a9a9a9; font-size: 0.82rem; }
-.conv-bin-input { display: grid; place-items: center; padding: 0.3rem; border: 1.5px solid #7dd5e9; border-radius: 3px; color: #e9f7fb; font-variant-numeric: tabular-nums; }
-.conv-bin-input small { color: #a9a9a9; font-size: 0.72rem; }
-.conv-bin-row { display: contents; }
-.conv-bin-name { color: #c7a5ee; font-size: 0.85rem; }
-.conv-bin-row span[aria-hidden] { min-height: 2rem; display: grid; place-items: center; border-radius: 3px; font-size: 0.82rem; }
+/* Adaptive-pooling bins: five equal columns, one per input, so the drawing fits any column. */
+.conv-bins { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.3rem; max-width: 24em; margin: 0.5rem 0; }
+.conv-bin-input { display: grid; place-items: center; padding: 0.3rem 0; border: 1.5px solid #7dd5e9; border-radius: 3px; color: #e9f7fb; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.conv-bin-input small { color: #a9a9a9; font-size: max(12px, 0.72rem); }
+.conv-bin-head { grid-column: 1 / -1; margin: 0.35rem 0 0; color: #c7a5ee; font-size: 0.85rem; }
+.conv-bin-head strong { color: #e6daf7; font-variant-numeric: tabular-nums; }
+.conv-bins > span[aria-hidden] { min-height: 1.9em; display: grid; place-items: center; border-radius: 3px; font-size: max(12px, 0.8rem); }
 .conv-bin-active { border: 1px solid #8b74ad; background: rgba(199, 165, 238, 0.16); color: #e6daf7; }
 .conv-bin-off { border: 1px dashed #333; }
-.conv-bin-row strong { color: #c7a5ee; font-variant-numeric: tabular-nums; text-align: center; }
 
 .conv-fold p { line-height: 1.75; margin: 0.4rem 0; font-variant-numeric: tabular-nums; }
 .conv-fold strong { color: #f3d48f; }
 .conv-fold-label { color: #d8d8d8; font-weight: 600; font-size: 0.92rem; }
+.conv-fold-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+@container (max-width: 620px) { .conv-fold-pair { grid-template-columns: minmax(0, 1fr); } }

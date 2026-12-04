@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
-import { Local, Plot, Table, Numeric, Select, ArrayRow, Arrow, Scalar, Members, Axis, Bars, vector, number } from './Drawing.jsx';
+import { Local, Plot, Table, Numeric, Select, ArrayRow, Arrow, Scalar, Members, Axis, Bars, vector, number, palette } from './Drawing.jsx';
 import { clusteringPoints, faithfulPoints, hierarchyTrace, cutHierarchy, featureGeometry, squared, sum, mean, scatter } from './models.js';
 
 export function Observation() {
   const [row,setRow]=useState(0), point=faithfulPoints[row];
   return <Local id="D01" question="Which cells belong to one observation?" controls={<Numeric label="Observed row ID" value={row} onChange={setRow} min={0} max={271}/>} reset={()=>setRow(0)}
     readout={<>Row {row} supplies duration {number(point[0])} and later wait {point[1]} minutes. Its ID is outside the feature vector; a future wait is not available at query time.</>}>
-    <ArrayRow label={`Observation ID ${row}`} values={[`duration ${point[0]} min`,`wait ${point[1]} min`]}/>
-    <Arrow label="two measurement cells → one plotted point"/>
     <Plot points={faithfulPoints} selected={row} projectionLines showRows={false} independentAxes title="272 observed geyser records" units={['duration (min)','later wait (min)']}/>
+    <Arrow label="the selected point comes from these two measurement cells"/>
+    <ArrayRow label={`Observation ID ${row}`} values={[`duration ${point[0]} min`,`wait ${point[1]} min`]}/>
   </Local>;
 }
 export function PartitionAndTree() {
@@ -16,7 +16,7 @@ export function PartitionAndTree() {
   return <Local id="D02" question="What does a flat partition keep that a tree also organizes?" controls={<Numeric label="Leaf-group count" value={count} onChange={setCount} min={1} max={6}/>} reset={()=>setCount(2)}
     readout={<>The tree's same six IDs form {count} current groups after {6-count} joins. The flat comparison keeps its two groups and their representatives fixed; the tree also records nested join history.</>}>
     <div className="km-lanes"><div><Plot points={clusteringPoints} centers={flat.groups.map(group=>mean(group.map(i=>clusteringPoints[i])))} labels={flat.labels} title="Fixed two-group representatives"/><Members groups={flat.groups}/></div>
-      <div><TreePreview tree={tree} prefix={6-count}/><Members groups={cut.groups}/></div></div>
+      <div><TreePreview tree={tree} prefix={6-count} leafColors={cut.labels.map(group=>palette[group%palette.length])}/><Members groups={cut.groups}/></div></div>
     <Table caption="The same literal identities in both grouping objects" headers={['Source row','flat membership','tree leaf','current tree group']} rows={clusteringPoints.map((_,id)=>[`P${id}`,`C${flat.labels[id]}`,`leaf P${id}`,cut.labels[id]])}/>
   </Local>;
 }
@@ -25,7 +25,7 @@ export function CoordinateLength() {
   const [x,setX]=useState(3),[y,setY]=useState(4), distance=Math.hypot(x,y), origin=[0,0], q=[x,y], corner=[x,0];
   return <Local id="D03" question="How do two coordinate differences become one length?" controls={<><Numeric label="Query x" value={x} onChange={setX} min={-5} max={5} step={.25}/><Numeric label="Query y" value={y} onChange={setY} min={-5} max={5} step={.25}/></>} reset={()=>{setX(3);setY(4);}}
     readout={<>The coordinate legs contribute {number(x*x)}+{number(y*y)}={number(x*x+y*y)} squared units; their ordinary length is {number(distance)}. Zero differences remain zero.</>}>
-    <Plot points={[origin]} query={q} edges={[{a:origin,b:corner,color:'#8ab6ee',strong:true},{a:corner,b:q,color:'#efa0b4',strong:true},{a:origin,b:q,color:'#e2b55a',strong:true}]} polygons={[[[0,0],[x,0],[x,-Math.abs(x)],[0,-Math.abs(x)]],[[x,0],[x,y],[x+Math.abs(y),y],[x+Math.abs(y),0]]]} polygonLabels={[{at:[x/2,-Math.abs(x)/2],area:x*x,color:'#8ab6ee'},{at:[x+Math.abs(y)/2,y/2],area:y*y,color:'#efa0b4'}]} title="Coordinate legs, attached square areas and the direct segment"/>
+    <Plot points={[origin]} query={q} edges={[{a:origin,b:corner,color:'#8ab6ee',strong:true},{a:corner,b:q,color:'#efa0b4',strong:true},{a:origin,b:q,color:'#e2b55a',strong:true}]} polygons={[[[0,0],[x,0],[x,-(y<0?-1:1)*Math.abs(x)],[0,-(y<0?-1:1)*Math.abs(x)]],[[x,0],[x,y],[x+(x<0?-1:1)*Math.abs(y),y],[x+(x<0?-1:1)*Math.abs(y),0]]]} polygonLabels={[{at:[x/2,-(y<0?-1:1)*Math.abs(x)/2],area:x*x,color:'#8ab6ee'},{at:[x+(x<0?-1:1)*Math.abs(y)/2,y/2],area:y*y,color:'#efa0b4'}]} title="Coordinate legs, attached square areas and the direct segment"/>
     <p>Blue and rose numerals label the corresponding square areas. A zero leg has zero area and its square collapses; the numerical contribution remains visible below.</p>
     <Bars maximum={50} title="Component square areas, common squared-unit scale" rows={[{label:'x square',value:x*x,color:'#8ab6ee'},{label:'y square',value:y*y,color:'#efa0b4'}]}/>
     <Arrow label="add squares → square root"/><Scalar label="Squared length" value={x*x+y*y}/><Scalar label="Ordinary length" value={distance}/>
@@ -53,10 +53,10 @@ export function TrainingScale() {
   const rows=[[2,10],[4,20],[9,31]], average=[5,61/3], variance=[26/3,662/9], scale=variance.map(Math.sqrt), query=[x,y], z=query.map((value,i)=>(value-average[i])/scale[i]);
   return <Local id="D06" question="Which values may a held-out row change?" controls={<><Numeric label="Held-out x" value={x} onChange={setX} min={-10} max={50} step={.5}/><Numeric label="Held-out y" value={y} onChange={setY} min={-50} max={100} step={.5}/></>} reset={()=>{setX(5);setY(20);}}
     readout={<>The held-out row becomes {vector(z)}. Mean {vector(average)} and population scale {vector(scale)} stay fixed because only the three training rows fit them.</>}>
+    <Plot points={rows.map(row=>row.map((value,j)=>(value-average[j])/scale[j]))} query={z} ids={['T0','T1','T2']} title="Training-owned standardized rows and transformed held-out Q" units={['standardized x','standardized y']}/>
     <Table caption="Training-owned feature cells" headers={['ID','x','y']} rows={rows.map((row,i)=>[`T${i}`,...row])}/>
     <Arrow label="training columns → population mean and scale"/><ArrayRow label="mean" values={average}/><ArrayRow label="variance" values={variance}/><ArrayRow label="scale" values={scale}/>
     <ArrayRow label="Held-out Q" values={query}/><Arrow label="subtract fixed mean; divide by fixed scale"/><ArrayRow label="z(Q)" values={z}/>
-    <Plot points={rows.map(row=>row.map((value,j)=>(value-average[j])/scale[j]))} query={z} ids={['T0','T1','T2']} title="Training-owned standardized rows and transformed held-out Q" units={['standardized x','standardized y']}/>
     <Table caption="Constant measurement versus unavailable measurement" headers={['Column state','training mean','stored scale','query meaning']} rows={[
       ['all observed values 7',7,1,'q−7; no division by zero'],['missing measurement','unavailable','unavailable','requires a declared missing-data policy'],
     ]}/>

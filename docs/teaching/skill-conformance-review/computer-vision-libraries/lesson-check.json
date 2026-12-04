@@ -1,0 +1,460 @@
+{
+ "url": "http://localhost:7048/learn/topic/computer-vision-libraries",
+ "widths": {
+  "390": {
+   "htmlFont": "32px",
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "column": 350,
+   "cut": {
+    "words": [],
+    "wordsInScrollers": 2
+   },
+   "drawings": [
+    {
+     "name": "The 4 by 6 RGB image as an HWC array with row and ",
+     "width": 350,
+     "minLabel": 14.5833
+    },
+    {
+     "name": "One pixel through four steps: OpenCV decodes it as",
+     "width": 350,
+     "minLabel": 14.5833
+    },
+    {
+     "name": "Input 4 by 4 grid with the 3 by 3 window of output",
+     "width": 350,
+     "minLabel": 14.5833
+    },
+    {
+     "name": "The 6 by 4 image with column edges numbered 0 to 6",
+     "width": 350,
+     "minLabel": 14.2316
+    },
+    {
+     "name": "Source image 6 by 4 with the crop from x 2 to 5 da",
+     "width": 350,
+     "minLabel": 14.5833
+    },
+    {
+     "name": "A class mask row 0, 0, 2, 2 resized to eight pixel",
+     "width": 350,
+     "minLabel": 14.5833
+    }
+   ],
+   "defaultIssues": [],
+   "minLabel": 14.2316,
+   "labs": [
+    {
+     "lab": 0,
+     "states": 128,
+     "minLabel": 14.5833,
+     "issues": [],
+     "issueCount": 0,
+     "controls": [
+      {
+       "control": "Mean",
+       "changedDrawings": 1,
+       "distance": 282
+      },
+      {
+       "control": "Difference",
+       "changedDrawings": 1,
+       "distance": 382
+      },
+      {
+       "control": "(0, 0)",
+       "changedDrawings": 1,
+       "distance": 603
+      },
+      {
+       "control": "(0, 1)",
+       "changedDrawings": 1,
+       "distance": 603
+      },
+      {
+       "control": "(1, 0)",
+       "changedDrawings": 1,
+       "distance": 704
+      },
+      {
+       "control": "(1, 1)",
+       "changedDrawings": 1,
+       "distance": 704
+      },
+      {
+       "control": "Pixel at row 1, column 1: 5",
+       "changedDrawings": 1,
+       "distance": 126
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 906,
+      "screen": 844
+     }
+    },
+    {
+     "lab": 1,
+     "states": 42,
+     "minLabel": 14.5833,
+     "issues": [],
+     "issueCount": 0,
+     "controls": [
+      {
+       "control": "Keep",
+       "changedDrawings": 1,
+       "distance": 389
+      },
+      {
+       "control": "Flip",
+       "changedDrawings": 1,
+       "distance": 389
+      },
+      {
+       "control": "Crop left edge: 2",
+       "changedDrawings": 1,
+       "distance": 78
+      },
+      {
+       "control": "Crop width: 3",
+       "changedDrawings": 1,
+       "distance": 234
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 590,
+      "screen": 844
+     }
+    }
+   ],
+   "errors": []
+  },
+  "768": {
+   "htmlFont": "32px",
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "column": 691,
+   "cut": {
+    "words": [],
+    "wordsInScrollers": 2
+   },
+   "drawings": [
+    {
+     "name": "The 4 by 6 RGB image as an HWC array with row and ",
+     "width": 691,
+     "minLabel": 24
+    },
+    {
+     "name": "One pixel through four steps: OpenCV decodes it as",
+     "width": 691,
+     "minLabel": 24
+    },
+    {
+     "name": "Input 4 by 4 grid with the 3 by 3 window of output",
+     "width": 691,
+     "minLabel": 24
+    },
+    {
+     "name": "The 6 by 4 image with column edges numbered 0 to 6",
+     "width": 691,
+     "minLabel": 24
+    },
+    {
+     "name": "Source image 6 by 4 with the crop from x 2 to 5 da",
+     "width": 691,
+     "minLabel": 24
+    },
+    {
+     "name": "A class mask row 0, 0, 2, 2 resized to eight pixel",
+     "width": 691,
+     "minLabel": 24
+    }
+   ],
+   "defaultIssues": [],
+   "minLabel": 24,
+   "labs": [
+    {
+     "lab": 0,
+     "states": 128,
+     "minLabel": 24,
+     "issues": [],
+     "issueCount": 0,
+     "controls": [
+      {
+       "control": "Mean",
+       "changedDrawings": 1,
+       "distance": 234
+      },
+      {
+       "control": "Difference",
+       "changedDrawings": 1,
+       "distance": 234
+      },
+      {
+       "control": "(0, 0)",
+       "changedDrawings": 1,
+       "distance": 406
+      },
+      {
+       "control": "(0, 1)",
+       "changedDrawings": 1,
+       "distance": 406
+      },
+      {
+       "control": "(1, 0)",
+       "changedDrawings": 1,
+       "distance": 406
+      },
+      {
+       "control": "(1, 1)",
+       "changedDrawings": 1,
+       "distance": 507
+      },
+      {
+       "control": "Pixel at row 1, column 1: 5",
+       "changedDrawings": 1,
+       "distance": 78
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 595,
+      "screen": 1024
+     }
+    },
+    {
+     "lab": 1,
+     "states": 42,
+     "minLabel": 24,
+     "issues": [],
+     "issueCount": 0,
+     "controls": [
+      {
+       "control": "Keep",
+       "changedDrawings": 1,
+       "distance": 389
+      },
+      {
+       "control": "Flip",
+       "changedDrawings": 1,
+       "distance": 389
+      },
+      {
+       "control": "Crop left edge: 2",
+       "changedDrawings": 1,
+       "distance": 78
+      },
+      {
+       "control": "Crop width: 3",
+       "changedDrawings": 1,
+       "distance": 234
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 477,
+      "screen": 1024
+     }
+    }
+   ],
+   "errors": []
+  },
+  "1280": {
+   "htmlFont": "32px",
+   "scrollWidth": 1280,
+   "clientWidth": 1280,
+   "column": 760,
+   "cut": {
+    "words": [],
+    "wordsInScrollers": 2
+   },
+   "drawings": [
+    {
+     "name": "The 4 by 6 RGB image as an HWC array with row and ",
+     "width": 760,
+     "minLabel": 24
+    },
+    {
+     "name": "One pixel through four steps: OpenCV decodes it as",
+     "width": 760,
+     "minLabel": 24
+    },
+    {
+     "name": "Input 4 by 4 grid with the 3 by 3 window of output",
+     "width": 760,
+     "minLabel": 24
+    },
+    {
+     "name": "The 6 by 4 image with column edges numbered 0 to 6",
+     "width": 760,
+     "minLabel": 24
+    },
+    {
+     "name": "Source image 6 by 4 with the crop from x 2 to 5 da",
+     "width": 760,
+     "minLabel": 24
+    },
+    {
+     "name": "A class mask row 0, 0, 2, 2 resized to eight pixel",
+     "width": 760,
+     "minLabel": 24
+    }
+   ],
+   "defaultIssues": [],
+   "minLabel": 24,
+   "labs": [
+    {
+     "lab": 0,
+     "states": 128,
+     "minLabel": 24,
+     "issues": [],
+     "issueCount": 0,
+     "controls": [
+      {
+       "control": "Mean",
+       "changedDrawings": 1,
+       "distance": 234
+      },
+      {
+       "control": "Difference",
+       "changedDrawings": 1,
+       "distance": 234
+      },
+      {
+       "control": "(0, 0)",
+       "changedDrawings": 1,
+       "distance": 406
+      },
+      {
+       "control": "(0, 1)",
+       "changedDrawings": 1,
+       "distance": 406
+      },
+      {
+       "control": "(1, 0)",
+       "changedDrawings": 1,
+       "distance": 406
+      },
+      {
+       "control": "(1, 1)",
+       "changedDrawings": 1,
+       "distance": 406
+      },
+      {
+       "control": "Pixel at row 1, column 1: 5",
+       "changedDrawings": 1,
+       "distance": 78
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 494,
+      "screen": 900
+     }
+    },
+    {
+     "lab": 1,
+     "states": 42,
+     "minLabel": 24,
+     "issues": [],
+     "issueCount": 0,
+     "controls": [
+      {
+       "control": "Keep",
+       "changedDrawings": 1,
+       "distance": 389
+      },
+      {
+       "control": "Flip",
+       "changedDrawings": 1,
+       "distance": 389
+      },
+      {
+       "control": "Crop left edge: 2",
+       "changedDrawings": 1,
+       "distance": 78
+      },
+      {
+       "control": "Crop width: 3",
+       "changedDrawings": 1,
+       "distance": 234
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 477,
+      "screen": 900
+     }
+    }
+   ],
+   "errors": []
+  }
+ },
+ "text": {
+  "rawNotation": [
+   "ixel and keeps every value in {0, 2}. Use it for ordinary di",
+   "and keeps every value in {0, 2}. Use it for ordinary discret",
+   "oading program…Download vision_pipeline.py exposes all valid",
+   "low 10.2.0 prints:Outputvision_pipeline-output.txtCopyDownlo",
+   "weights on first usepretrained_vision_inference.pyCopyDownlo",
+   " on first usepretrained_vision_inference.pyCopyDownloadThis ",
+   "orrect. Mask values remain in {0, 7} after nearest-neighbor ",
+   "t. Mask values remain in {0, 7} after nearest-neighbor geome",
+   "it a standalone program.vision_pipeline.pyDownload vision_pi",
+   "ion_pipeline.pyDownload vision_pipeline.pyDownloadpretrained",
+   "_pipeline.pyDownloadpretrained_vision_inference.pyPretrained",
+   "ne.pyDownloadpretrained_vision_inference.pyPretrained infere"
+  ],
+  "processWords": [
+   ". Python examples run in your own environment.Change the ava",
+   "wnloadThis pattern needs your own photograph and the named I",
+   "tever the image.4. Audit your own image pipelineModify the c",
+   "form checks; it downloads its own dataset and weights, unlik"
+  ],
+  "runOns": [
+   "cs on this routeLearning compass11 sectionsTrace the same pi",
+   " xH = 4 rows, index y0123450123image[1, 1] = [255, 64, 0]RGB",
+   "]= 255[1, 1, 1]= 64[2, 1, 1]= 0unsqueeze(0)NCHW, shape [1, 3",
+   "aps B and R: RGBRGB255640→ float32, ÷ 255RGB10.2510→ normali",
+   " place.Converting uint8 to float32 changes the storage type ",
+   "xel the slider editsinput 4 × 4kernel 3 × 301230123012345678",
+   "415⊙1/91/91/91/91/91/91/91/91/9products00.110.220.440.560.67",
+   "0.220.440.560.670.8911.11Σ56910outputconvolution flips the k",
+   "ct boxsource, 6 × 4012345601234box [1, 1, 4, 3]crop: 3 × 401",
+   "1, 1, 4, 3]crop: 3 × 4012301234box [0, 1, 2, 3]Crop left edg",
+   "ues appear?source mask, 4 pixels0022bilinear, float320000.51",
+   "ask, 4 pixels0022bilinear, float320000.51.5222bilinear, stor",
+   "22bilinear, float320000.51.5222bilinear, stored as uint80001",
+   ".51.5222bilinear, stored as uint800012222nearest neighbor000",
+   "as uint800012222nearest neighbor00002222Values from OpenCV 5"
+  ],
+  "leftRight": [
+   "ros except for a 1 in its top-left entry. Compute both valid",
+   " multiplies each window’s top-left pixel by 1, giving [4, 9]",
+   "ich moves the 1 to the bottom-right entry, so it picks each ",
+   "it picks each window’s bottom-right pixel: [6, 2]. An all-ze"
+  ]
+ },
+ "leaks": [
+  {
+   "task": 1,
+   "hits": []
+  },
+  {
+   "task": 2,
+   "hits": []
+  },
+  {
+   "task": 3,
+   "hits": []
+  },
+  {
+   "task": 4,
+   "hits": []
+  }
+ ],
+ "practiceText": "8. Practice: diagnose a legal but wrong tensor\n\nSolve these on paper or in a local program; the investigations above do not contain their inputs.\n\n1. Follow a channel through normalization\n\nAn RGB pixel is [0, 128, 255]. Convert it to BGR, then to an RGB float vector in [0, 1], then normalize with mean 0.5 and standard deviation 0.5 per channel.\n\nHint\n\nDo channel order before assigning semantic channel means.\n\nSolution\n\nBGR is [255, 128, 0]. RGB float is [0, 128/255, 1]. Normalized RGB is [−1, 1/255, 1] ≈ [−1, 0.003922, 1]. A cast without scaling would make green about 255 after that normalization instead of about 0.003922.\n\n2. Change the coordinate frame\n\nA width-10 image has box [2, 1, 7, 5]. Crop left = 4, top = 0, width = 4, height = 6, then horizontally flip. Find the final box and its area.\n\nHint\n\nSubtract, clip, then flip within the cropped width.\n\nSolution\n\nAfter translation and clipping the box is [0, 1, 3, 5]. The flip gives [1, 1, 4, 5], area 3 × 4 = 12. Flipping with the full width 10 would use the wrong coordinate frame.\n\n3. Tell correlation from convolution\n\nA 3 × 4 patch from a thermal camera holds the rows [4, 9, 2, 6], [3, 5, 7, 1] and [8, 0, 6, 2]. A 3 × 3 kernel is all zeros except for a 1 in its top-left entry. Compute both valid outputs with cross-correlation and with convolution. Then explain why an all-zero patch, or any kernel that looks the same after a half turn, could never tell the two conventions apart.\n\nHint\n\nFind which pixel of each window meets the single 1, first with the kernel as written and then with the kernel reversed in both axes.\n\nSolution\n\nThe patch has two valid windows, starting at columns 0 and 1. Correlation multiplies each window’s top-left pixel by 1, giving [4, 9]. Convolution reverses the kernel in both axes, which moves the 1 to the bottom-right entry, so it picks each window’s bottom-right pixel: [6, 2]. An all-zero patch makes every product zero under both conventions. A kernel that the half-turn reversal leaves the same, such as a mean or a centered Gaussian blur, is identical in both computations, so the outputs match whatever the image.\n\n4. Audit your own image pipeline\n\nModify the complete program with a second object and a crop that removes exactly one object. Keep the surviving label, compare the scratch and library geometry, and add a discrete mask whose values are 0 and 7. Write a short report explaining all intermediate shapes and ranges.\n\nHint\n\nUse one shared geometry event and test object-label association, not just lengths.\n\nAcceptance criteria\n\nThe removed object and its label disappear together; the survivor’s source identity remains correct. Mask values remain in {0, 7} after nearest-neighbor geometry. A known color keeps the intended channel order; normalized values follow the stated formula. The report includes the coordinate convention, interpolation, library versions, a passing same-input comparison and one deliberately failing mismatch.",
+ "errors": []
+}

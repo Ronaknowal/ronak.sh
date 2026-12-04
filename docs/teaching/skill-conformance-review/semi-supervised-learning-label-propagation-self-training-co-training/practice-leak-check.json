@@ -1,0 +1,27 @@
+{
+ "textHits": {
+  "A": [],
+  "B": [],
+  "C": [],
+  "D": [],
+  "E": [],
+  "F": [],
+  "G": []
+ },
+ "graphStates": 512,
+ "graphReach": [],
+ "selfStates": 53,
+ "selfReach": [],
+ "coRows": [
+  "red/round",
+  "blue/square",
+  "red/triangle",
+  "green/triangle",
+  "orange/square",
+  "orange/hexagon",
+  "red/square"
+ ],
+ "coRounds": 4,
+ "coReach": [],
+ "pass": true
+}

@@ -1,0 +1,107 @@
+{
+ "width": 1280,
+ "page": {
+  "svgs": 281,
+  "texts": 1596,
+  "issues": []
+ },
+ "labs": [
+  {
+   "li": 0,
+   "label": "012012ABCDEFGEdges drawn at their measur",
+   "states": 21,
+   "issues": [],
+   "lastText": "0\n1\n2\n0\n1\n2\nA\nB\nC\nD\nE\nF\nG\n\nEdges drawn at their measured lengths · equal axis scales\n\nRadius 1: amber route A → B → C → D → E → F → G.\nRadius ε\n0 to 2.5\nStep relaxation\nReset\n\nFrom A to G: 6; components {A, B, C, D, E, F, G}. Changing the radius restarts the relaxation trace.\n\nAll admitted edges and",
+   "errors": []
+  },
+  {
+   "li": 1,
+   "label": "012012ABCDEFGEdges drawn at their measur",
+   "states": 26,
+   "issues": [],
+   "lastText": "0\n1\n2\n0\n1\n2\nA\nB\nC\nD\nE\nF\nG\n\nEdges drawn at their measured lengths · equal axis scales\n\nRadius 1: amber route A → B → D → F → G.\nD x\n-1 to 3\nD y\n-1 to 3\nReset\n\nFrom A to G: 4; components {A, B, C, D, F, E, G}. D is at (1, 1); the radius stays 1 and every other vertex stays fixed. A disconnected route ",
+   "errors": []
+  },
+  {
+   "li": 2,
+   "label": "012012ABCDEFGEdges drawn at their measur",
+   "states": 18,
+   "issues": [],
+   "lastText": "0\n1\n2\n0\n1\n2\nA\nB\nC\nD\nE\nF\nG\n\nEdges drawn at their measured lengths · equal axis scales\n\nRadius 1: amber route A → B → C → D → E → F → G.\nStart \nA\nB\nC\nD\nE\nF\nG\nEnd \nA\nB\nC\nD\nE\nF\nG\nStep relaxation\nReset\n\nFrom A to G: 6; components {A, B, C, D, E, F, G}.\n\nAll admitted edges and lengths\nedge\tlength\nA–B\t1\nB–",
+   "errors": []
+  },
+  {
+   "li": 3,
+   "label": "−0.51.53.5ABCDInput distance ruler from ",
+   "states": 15,
+   "issues": [],
+   "lastText": "−0.5\n1.5\n3.5\nA\nB\nC\nD\n\nInput distance ruler from A\n\nA: 0\nB: 1\nC: 2\nD: 3\nA\nB · distance 1\np(B|A) = 0.805512412\nA\nC · distance 2\np(C|A) = 0.179734114\nA\nD · distance 3\np(D|A) = 0.014753474\nSelf A→A excluded · p(A|A) = 0\nArrow width = selection probability.\nWidth σ\n0.1 to 3\nReset\n\nEntropy 0.786112605 bit",
+   "errors": []
+  },
+  {
+   "li": 4,
+   "label": "−0.51.53.5ABCDInput distance ruler from ",
+   "states": 29,
+   "issues": [],
+   "lastText": "−0.5\n1.5\n3.5\nA\nB\nC\nD\n\nInput distance ruler from A\n\nA: 0\nB: 1\nC: 2\nD: 3\nA\nB · distance 1\np(B|A) = 0.805512412\nA\nC · distance 2\np(C|A) = 0.179734114\nA\nD · distance 3\np(D|A) = 0.014753474\nSelf A→A excluded · p(A|A) = 0\nArrow width = selection probability.\nCandidate\nB\nC\nD\nCandidate distance\n0 to 6\nWidth",
+   "errors": []
+  },
+  {
+   "li": 5,
+   "label": "−0.51.53.5ABCMap rulerA: 0B: 1C: 3Both o",
+   "states": 15,
+   "issues": [],
+   "lastText": "−0.5\n0.5\n1.5\nA\nB\nC\n\nMap ruler\n\nA: 0\nB: 1\nC: 1\nBoth orientations of every off-diagonal pair contribute to Z.\nC coordinate\n-2 to 5\nReset\n\nThe AB numerator stays .5; ordered total Z is 4, so QAB is 0.125.\n\nAll Student kernels, self zero\nrow / column\tA\tB\tC\nA\t0\t0.5\t0.5\nB\t0.5\t0\t1\nC\t0.5\t1\t0\nOrdered joint Q",
+   "errors": []
+  },
+  {
+   "li": 6,
+   "label": "−404ABCDOne shared ruler, ±4; ringed: se",
+   "states": 36,
+   "issues": [],
+   "lastText": "−4\n0\n4\nA\nB\nC\nD\n\nOne shared ruler, ±4; ringed: selected D\n\nA: −1.5\nB: −0.5\nC: 0.5\nD: 1\nHollow: before the last step; filled: now.\nStep\nReset\nSelected point\nA\nB\nC\nD\nCurrent x\n-4 to 4\nLearning rate\n0 to 100\n\nSelected D has current coordinate 1. Current KL is 0.135114463; negative-gradient vector [0.130",
+   "errors": []
+  },
+  {
+   "li": 7,
+   "label": "−0.512.5iji→j 0.5j→i 0.25Same physical p",
+   "states": 26,
+   "issues": [],
+   "lastText": "−0.5\n1\n2.5\ni\nj\ni→j 1\nj→i 1\n\nSame physical pair, distance 2 · equal axis scales\n\nOne pair, two directed strengths.\nv i→j\n0 to 1\nv j→i\n0 to 1\nReset\n\nUnion 1 + 1 − 1 = 1; arithmetic mean 1. The union is a membership, not a normalized class probability.\n\nCommon membership ruler · common scale 0–1\n\nv(i→j",
+   "errors": []
+  },
+  {
+   "li": 8,
+   "label": "−0.50.51.5ijMap pair separationi: 0j: 1F",
+   "states": 15,
+   "issues": [],
+   "lastText": "−0.5\n0.5\n1.5\ni\nj\n\nMap pair separation\n\ni: 0\nj: 1\nFixed graph strength .625 and the teaching curve a = b = 1; all terms are ideal pair costs in nats.\nPair radius\n0.05 to 4\nReset\n\nν = 0.5; total 0.693147181. Isolated optimum r = 0.774597. The r = 0 limit is infinite for this intermediate strength.\n\nCo",
+   "errors": []
+  },
+  {
+   "li": 9,
+   "label": "−19.81−1.4616.9ID 0 · commonID 10 · newI",
+   "states": 23,
+   "issues": [],
+   "lastText": "−19.81\n−1.46\n16.9\n1\n\nt-SNE, perplexity 30, seed 7. Amber: source 1; rings: C common, M missing (pink, dashed), N new (blue diamond) · equal axis scales, no pixel units\n\nSource ID\nk\n5\n10\n20\nSaved map\nPCA\nt-SNE, perplexity 5, seed 7\nt-SNE, perplexity 5, seed 19\nt-SNE, perplexity 30, seed 7\nt-SNE, perp",
+   "errors": []
+  },
+  {
+   "li": 10,
+   "label": "−0.536.5LiRMap coordinatesL: 0i: 2R: 6Th",
+   "states": 15,
+   "issues": [],
+   "lastText": "−0.5\n3\n6.5\nL\ni\nR\n\nMap coordinates\n\nL: 0\ni: 1\nR: 6\nThe recipe (2/3, 1/3) stays fixed; only the mapped query i moves.\nMapped query\n-2 to 8\nReset\n\nThe recipe target is 2; the current query 1 gives residual −1 and squared error 1.\n\nWeighted map contributions · common scale 0–6\n\nL: (2/3)·0: 0\nR: (1/3)·6:",
+   "errors": []
+  },
+  {
+   "li": 11,
+   "label": "−0.51.53.5ABCUnit chain A–B–C; each edge",
+   "states": 15,
+   "issues": [],
+   "lastText": "−0.5\n1.5\n3.5\nA\nB\nC\n\nUnit chain A–B–C; each edge counts once\n\nA: 0\nB: 1\nC: 3\n\nEdge energy · common scale 0–9\n\nAB difference²: 1\nBC difference²: 4\nMiddle coordinate\n-2 to 5\nReset\n\nDifferences −1 and −2; energy 5 = yᵀLy, ordered sum 10.",
+   "errors": []
+  }
+ ],
+ "errors": []
+}

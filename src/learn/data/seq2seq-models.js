@@ -32,7 +32,7 @@ export function scalarBridge(inputs = [-.3, .6], weight = .7, rate = .1, detache
   return { encoder, context, decoder, probabilityA, losses, loss: (losses[0] + losses[1]) / 2, contextGradient, sensitivity, gradient, nextWeight, nextLoss: (-Math.log(nextProbabilities[0]) - Math.log1p(-nextProbabilities[1])) / 2 };
 }
 
-export function probabilityTree(firstA = .55, afterAEnd = .6, afterBEnd = .85, width = 2) {
+export function probabilityTree(firstA = .6, afterAEnd = .51, afterBEnd = .9, width = 2) {
   let candidates = [{ path: '', probability: 1 }];
   const history = [];
   for (let step = 0; step < 3; step++) {

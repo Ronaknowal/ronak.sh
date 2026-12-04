@@ -5,7 +5,7 @@ export default {
   groups: [{
     id: 'foundation',
     title: 'Foundation · define the choices and their identity',
-    introduction: 'Decide whether positions or values identify a choice, whether order matters, and whether an item may be reused.',
+    introduction: 'Decide whether positions or values identify a choice, whether order matters, and whether an item may be reused. These three rebuild the lesson programmes, so write each from a blank file after closing the lesson code.',
     problems: [{
       number: 78,
       title: 'Subsets',

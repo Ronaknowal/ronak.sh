@@ -1,4 +1,4 @@
-"""N10: density Jacobian, stable chosen logistic likelihood and local curvature.
+"""Density Jacobian, stable chosen logistic likelihood and local curvature.
 
 This is neither a general likelihood ICA optimizer nor Picard reimplementation.
 """

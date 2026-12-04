@@ -5,25 +5,17 @@
   margin: 1.25rem 0;
 }
 .tree-lesson .decision-tree-surface {
-  overflow-x: auto;
-  padding: .5rem .25rem;
-  scrollbar-color: var(--accent, #efbb53) #111;
+  padding: .5rem 0;
 }
 .tree-lesson .decision-tree-surface svg {
   display: block;
-  max-width: none;
   height: auto;
 }
 .tree-lesson .decision-tree-surface svg text {
   font-family: inherit;
   font-size: 16px;
 }
-.tree-lesson .decision-tree-surface:focus-visible {
-  outline: 2px solid var(--accent, #efbb53);
-  outline-offset: 3px;
-}
-.tree-lesson .decision-tree-drawing figcaption,
-.tree-lesson .decision-tree-pan-cue {
+.tree-lesson .decision-tree-drawing figcaption {
   font-size: 1rem;
   line-height: 1.7;
   color: var(--text-secondary, #bbb);
@@ -38,9 +30,9 @@
 .tree-lesson .tree-math { max-width: 100%; min-width: 0; overflow-x: auto; }
 .tree-lesson .tree-math .katex-display { text-align: left; }
 .tree-lesson .tree-math:focus-visible { outline: 2px solid var(--accent, #efbb53); outline-offset: 3px; }
-.tree-lesson p { overflow-wrap: anywhere; }
+.tree-lesson p { overflow-wrap: break-word; }
 .tree-lesson .decision-tree-select { display: flex; flex-direction: column; gap: .5rem; min-width: 0; width: 100%; }
-.tree-lesson .decision-tree-select span { overflow-wrap: anywhere; }
+.tree-lesson .decision-tree-select span { overflow-wrap: break-word; }
 .tree-lesson .decision-tree-select select { width: 100%; min-width: 0; }
 .tree-lesson .decision-tree-select select,
 .tree-lesson .decision-tree-actions button {
@@ -60,4 +52,7 @@
 .tree-lesson .decision-tree-select select:focus-visible {
   outline: 2px solid var(--accent, #efbb53);
   outline-offset: 3px;
+}
+@media (max-width: 30em) {
+  .tree-lesson .tree-math .katex-display > .katex { font-size: 1em; }
 }

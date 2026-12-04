@@ -1,0 +1,168 @@
+{
+ "build": "dist-fix-dp on http://localhost:7045, Edge persistent profile, 32 px default font",
+ "sweep": {
+  "390": {
+   "states": 551,
+   "issues": 0,
+   "errors": 0,
+   "minLabelPx": {
+    "0": 14.6,
+    "1": 14.6,
+    "2": 14.6,
+    "3": 14.6,
+    "4": 14.6
+   }
+  },
+  "768": {
+   "states": 551,
+   "issues": 0,
+   "errors": 0,
+   "minLabelPx": {
+    "0": 24.0,
+    "1": 24.0,
+    "2": 25.9,
+    "3": 24.0,
+    "4": 26.8
+   }
+  },
+  "1280": {
+   "states": 551,
+   "issues": 0,
+   "errors": 0,
+   "minLabelPx": {
+    "0": 24,
+    "1": 25.3,
+    "2": 28.5,
+    "3": 25.3,
+    "4": 29.4
+   }
+  }
+ },
+ "ctrldiff": {
+  "390": {
+   "screen": 844,
+   "controls": [
+    [
+     "ID 1 length",
+     176
+    ],
+    [
+     "ID 2 length",
+     176
+    ],
+    [
+     "ID 3 length",
+     342
+    ],
+    [
+     "ID 4 length",
+     342
+    ],
+    [
+     "Adjacent IDs",
+     null
+    ],
+    [
+     "Nearby lengths",
+     616
+    ],
+    [
+     "Reset",
+     730
+    ],
+    [
+     "Source rows",
+     78
+    ],
+    [
+     "Ranks R",
+     245
+    ],
+    [
+     "Workers K",
+     245
+    ],
+    [
+     "Keeps IDs it owns",
+     null
+    ],
+    [
+     "Reads every row (bug)",
+     518
+    ],
+    [
+     "Reset",
+     668
+    ]
+   ]
+  },
+  "1280": {
+   "screen": 900,
+   "controls": [
+    [
+     "ID 1 length",
+     176
+    ],
+    [
+     "ID 2 length",
+     176
+    ],
+    [
+     "ID 3 length",
+     176
+    ],
+    [
+     "ID 4 length",
+     176
+    ],
+    [
+     "Adjacent IDs",
+     null
+    ],
+    [
+     "Nearby lengths",
+     349
+    ],
+    [
+     "Reset",
+     349
+    ],
+    [
+     "Source rows",
+     78
+    ],
+    [
+     "Ranks R",
+     78
+    ],
+    [
+     "Workers K",
+     78
+    ],
+    [
+     "Keeps IDs it owns",
+     null
+    ],
+    [
+     "Reads every row (bug)",
+     352
+    ],
+    [
+     "Reset",
+     352
+    ]
+   ]
+  }
+ },
+ "other": {
+  "labelcheck.cjs 390/1280": "0 issues",
+  "labelcheck-fill.cjs 390/1280": "0 issues",
+  "b2-wordbreak/boxedge/arrowtext 390/768/1280": "clean",
+  "textclip 390/768/1280": "only the screen-reader-only lab titles",
+  "selects": "no <select> in the lesson",
+  "minfont 768/1280": "smallest drawing label 24 px",
+  "console errors": 0,
+  "page overflow": "none (scrollWidth = clientWidth at 390/768/1280)",
+  "find-jsx-comma-text": "no hits"
+ }
+}

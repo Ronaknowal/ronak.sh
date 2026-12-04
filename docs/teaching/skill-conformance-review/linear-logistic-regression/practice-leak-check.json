@@ -1,0 +1,230 @@
+{
+ "passed": true,
+ "checks": [
+  {
+   "check": "task 1 answer recomputes to b=0.6, w=1.2",
+   "passed": true,
+   "detail": "b=0.600000000000, w=1.200000000000"
+  },
+  {
+   "check": "task 1 solution states w=1.2 and b=0.6",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 1: \"shipment E\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 1: \"400 km away (x=4)\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 1: \"w=12/10\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 1 coefficients not reachable in the D-edit or leverage labs",
+   "passed": true,
+   "detail": "177 lab states"
+  },
+  {
+   "check": "task 2 answers recompute to 42.5 and 6.5",
+   "passed": true,
+   "detail": "42.5, 6.5"
+  },
+  {
+   "check": "task 2 solution states 42.5 and 6.5",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 2: \"3, 5, 6 and 10\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 2: \"42.5\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 2: \"(9 + 1 + 0 + 16)\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 4 updates recompute to (0.675,1.35) then (0.54,0.97875)",
+   "passed": true,
+   "detail": "[[0.6749999999999999, 1.3499999999999999], [0.54, 0.97875]]"
+  },
+  {
+   "check": "task 4 MSE and multipliers recompute",
+   "passed": true,
+   "detail": "MSE=0.241255, multipliers=[0.910769, -0.260769]"
+  },
+  {
+   "check": "task 4 solution states both updates, MSE and multipliers",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 4: \"0.675\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 4: \"0.97875\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 4: \"0.241255\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 4: \"−0.261\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 4: \"rate 0.15\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 4: \"η=0.15\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 4: \"η = 0.15\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 4 rate 0.15 is not a gradient-lab option",
+   "passed": true,
+   "detail": "[.05, '0.05'], [.2, '0.2'], [.3, '0.3']"
+  },
+  {
+   "check": "task 6 stable loss is 800 and the naive route overflows to infinity",
+   "passed": true,
+   "detail": "stable=800.0, naive=inf"
+  },
+  {
+   "check": "task 6 clipped value is about 34.5",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 6: \"−800\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 6: \"-800\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 6 score lies outside the loss lab range",
+   "passed": true,
+   "detail": "('-6', '6')"
+  },
+  {
+   "check": "task 7 costs recompute to 4 at 0.5 and 1 at 0.25",
+   "passed": true,
+   "detail": "{0.5: 4, 0.25: 1}"
+  },
+  {
+   "check": "task 7 solution states both costs",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 7: \"W1–W5\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 7: \"0.15, 0.3, 0.55\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 7: \"missed warning costs 3\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 7 rows and cost are not the threshold lab rows or options",
+   "passed": true,
+   "detail": "lab p=[0.1, 0.2, 0.35, 0.45, 0.65, 0.8]; costs=[1, '1'], [4, '4'], [10, '10']"
+  },
+  {
+   "check": "task 8 solution answers no and names the diverging intercept",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 8: \"all-one-label\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 8: \"all labels are 0\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "task 8: \"all-zero\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "section 8 keeps the intercept condition without the worked example",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repeated-data C recomputes to 0.416667",
+   "passed": true,
+   "detail": "0.416666667"
+  },
+  {
+   "check": "repeated-data solution states C≈0.416667",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repeated-data practice: \"0.416667\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repeated-data practice: \"three times\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repeated-data practice: \"C must halve\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repeated-data practice: \"Duplicate rows\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "repeated-data practice: \"Duplicating every row\" not outside its practice",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}

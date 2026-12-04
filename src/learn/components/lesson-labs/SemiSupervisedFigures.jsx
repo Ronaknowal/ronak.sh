@@ -1,116 +1,335 @@
 import { graphDefault, propagateGraph } from '../../data/semi-supervised-models.js';
+import { Arrow, Canvas, Key, Label, Mark, Table, ink, round, textWidth } from './SemiSupervisedShared.jsx';
 import './semi-supervised.css';
 
-export const formatScore = value => value === null || value === undefined ? 'unavailable' : Number(value.toFixed(6)).toString();
-export function DataTable({ caption, headers, rows }) {
-  return <div className="ssl-table" tabIndex={0} role="region" aria-label={caption}>
-    <table><caption>{caption}</caption><thead><tr>{headers.map((header, index) => <th key={index} scope="col">{header}</th>)}</tr></thead>
-      <tbody>{rows.map((row, i) => <tr key={i}>{row.map((cell, j) => j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>)}</tr>)}</tbody>
-    </table>
-  </div>;
+/* ============================================================ §1 · who sees which labels */
+
+const seedIndex = [0, 1, 2, 4, 6, 7];
+const seedClass = [0, 0, 0, 1, 1, 1];
+
+function Grid({ x, y, columns, rows, cell, fill }) {
+  const out = [];
+  for (let r = 0; r < rows; r += 1) for (let c = 0; c < columns; c += 1) {
+    const index = r * columns + c;
+    const look = fill(index);
+    out.push(<rect key={index} x={x + c * cell} y={y + r * cell} width={cell - 2} height={cell - 2} rx="1.5" {...look} />);
+  }
+  return <g>{out}</g>;
 }
 
-export function GraphPicture({ graph, scores, title = 'Authored weighted graph' }) {
-  const count = graph.nodes.length;
-  const positions = graph.nodes.map((_, i) => count <= 4
-    ? [35 + i * 270 / (count - 1), 75]
-    : [170 + 120 * Math.cos(-Math.PI / 2 + i * 2 * Math.PI / count), 150 + 115 * Math.sin(-Math.PI / 2 + i * 2 * Math.PI / count)]);
-  return <div className="ssl-graph-picture">
-    <svg viewBox={`0 0 340 ${count <= 4 ? 150 : 300}`} role="img" aria-label={`${title}. Weights and scores are listed below.`}>
-      {graph.edges.map(([a, b, weight]) => count <= 4 && Math.abs(a - b) > 1
-        ? <path key={`${a}-${b}`} d={`M ${positions[a][0]} ${positions[a][1]} Q ${(positions[a][0] + positions[b][0]) / 2} 0 ${positions[b][0]} ${positions[b][1]}`} fill="none" stroke="#83929c" strokeWidth={1 + weight} />
-        : <line key={`${a}-${b}`} x1={positions[a][0]} y1={positions[a][1]} x2={positions[b][0]} y2={positions[b][1]} stroke="#83929c" strokeWidth={1 + weight} />)}
-      {graph.nodes.map((node, i) => <g key={node.name}>
-        <circle cx={positions[i][0]} cy={positions[i][1]} r={18} fill={node.label === null ? '#10171c' : node.label === 0 ? '#287763' : '#b98d36'} stroke="#dce4e9" strokeWidth={node.label === null ? 1 : 3} strokeDasharray={scores?.[i] === null ? '3 3' : undefined} />
-        <text x={positions[i][0]} y={positions[i][1] + 6} textAnchor="middle" fill="#fff" fontSize={18}>{node.name.length <= 2 ? node.name : i + 1}</text>
-      </g>)}
-    </svg>
-    <p className="ssl-caption">Thick outline = observed label; thin outline = inferred node; dashed outline = no evidence. Node position is layout only. Edge thickness follows weight.</p>
-    {graph.nodes.some(node => node.name.length > 2) && <p className="ssl-caption">Node key: {graph.nodes.map((node, i) => `${node.name.length <= 2 ? node.name : i + 1} = ${node.name}`).join('; ')}.</p>}
-    <div className="ssl-edge-key">{graph.edges.length ? graph.edges.map(([a, b, weight]) => <span key={`${a}-${b}`}>{graph.nodes[a].name} ↔ {graph.nodes[b].name}: {weight}</span>) : <span>No edges</span>}</div>
-  </div>;
-}
-
-export function LabelLedgerFigure() {
-  return <figure className="ssl-figure" data-ssl-figure="ledger">
-    <div className="ssl-split-ledger">
-      <section><h4>Fit · 320 training inputs</h4><p><strong className="ssl-observed">6 observed labels</strong></p><p>314 targets sealed during fitting</p><p className="ssl-pseudo">Model guesses stay guesses<br />Origin: donor + round</p></section>
-      <section><h4>Select · 80 development rows</h4><p>80 observed labels compare the predefined candidates.</p><p>Candidate choice ↓</p></section>
-      <section><h4>Report · 80 locked test rows</h4><p>80 observed labels assess only the selected model.</p><p>No return arrow into fitting.</p></section>
-    </div>
-    <figcaption>Six fitting labels + 160 evaluation labels. Predictions never acquire the status of an observed label.</figcaption>
+/** The banknote protocol: which rows and labels each stage may read. */
+export function DataAccessFigure() {
+  const label = 'A vertical flow. The 320-row training pool is a grid of cells: six cells carry visible labels (three class 0, three class 1) and 314 are hidden. An arrow labelled fit leads to 7 candidate models. They score the 80 development rows, whose labels are all visible; a fixed rule keeps one model. That model scores the 80 locked test rows once and reports 72 of 80 correct. No arrow returns from the test rows to fitting or selection.';
+  const layout = (W, fs) => {
+    const cell = Math.max(9, Math.min(1.05 * fs, (W - 4) / 20));
+    const line = 1.45 * fs;
+    const arrow = 2.6 * fs;
+    const box = 2.2 * fs;
+    return { cell, line, arrow, box };
+  };
+  return <figure className="ssl-figure">
+    <Key items={[
+      { name: 'observed label, class 0', mark: 'class0' },
+      { name: 'observed label, class 1', mark: 'class1' },
+      { name: 'label hidden from fitting', mark: 'unlabeled' },
+      { name: 'label used only for evaluation', mark: 'block', colour: '#5d6268' },
+    ]} />
+    <Canvas label={label} maxWidth={560} height={(W, fs) => {
+      const { cell, line, arrow, box } = layout(W, fs);
+      return 2 * line + 16 * cell + arrow + box + arrow + line + 4 * cell + arrow + box + arrow + line + 4 * cell + arrow + box + 8;
+    }}>{({ width: W, fs }) => {
+      const { cell, line, arrow, box } = layout(W, fs);
+      const items = [];
+      let y = 0;
+      const title = (text, fill = ink.light) => { items.push(<Label key={`t${y}`} x={2} y={y + fs} fill={fill}>{text}</Label>); y += line; };
+      const down = (text) => {
+        const ax = 1.2 * fs;
+        items.push(<Arrow key={`a${y}`} x1={ax} y1={y + 4} x2={ax} y2={y + arrow - 4} colour={ink.neutral} />);
+        items.push(<Label key={`al${y}`} x={ax + 0.9 * fs} y={y + arrow / 2 + 0.35 * fs}>{text}</Label>);
+        y += arrow;
+      };
+      const boxed = (text, colour = ink.light) => {
+        const w = textWidth(text, fs) + 1.2 * fs;
+        items.push(<rect key={`b${y}`} x={1} y={y} width={Math.min(W - 2, w)} height={box - 4} fill="none" stroke={colour} strokeWidth="1.6" rx="4" />);
+        items.push(<Label key={`bl${y}`} x={0.6 * fs + 1} y={y + (box - 4) / 2 + 0.35 * fs} fill={colour}>{text}</Label>);
+        y += box;
+      };
+      title('Training pool: 320 rows');
+      title('6 labels visible, 314 hidden', ink.neutral);
+      items.push(<Grid key="pool" x={1} y={y} columns={20} rows={16} cell={cell} fill={index => {
+        const at = seedIndex.indexOf(index);
+        if (at < 0) return { fill: '#0b0c0d', stroke: '#6b7076', strokeWidth: 1 };
+        return { fill: seedClass[at] === 0 ? ink.class0 : ink.class1, stroke: ink.light, strokeWidth: 1 };
+      }} />);
+      y += 16 * cell;
+      down('fit on 320 inputs + 6 labels');
+      boxed('7 candidate models');
+      down('score each candidate');
+      title('Development: 80 labelled rows');
+      items.push(<Grid key="dev" x={1} y={y} columns={20} rows={4} cell={cell} fill={() => ({ fill: '#5d6268' })} />);
+      y += 4 * cell;
+      down('keep one, by a rule fixed in advance');
+      boxed('1 selected model');
+      down('score once, never refit');
+      title('Test: 80 labelled rows, locked');
+      items.push(<Grid key="test" x={1} y={y} columns={20} rows={4} cell={cell} fill={() => ({ fill: '#5d6268' })} />);
+      y += 4 * cell;
+      down('report');
+      boxed('72 of 80 test rows correct', ink.focus);
+      return <>{items}</>;
+    }}</Canvas>
   </figure>;
+}
+
+/* ============================================================ §1 · same inputs, two targets */
+
+const sameX = [-2.2, -2, -1.8, 1.8, 2, 2.2];
+const sameY = [0, 0.2, -0.2, -0.1, 0.1, 0];
+const sameTargets = [[0, 0, 0, 1, 1, 1], [0, 1, 0, 1, 0, 1]];
+
+function SamePanel({ labels, name }) {
+  return <Canvas label={`${name}. Six points: three near x = −2 and three near x = 2. Target labels in order: ${labels.join(', ')}.`} maxWidth={420}
+    height={(W, fs) => 0.42 * W + 2.2 * fs}>{({ width: W, height: H, fs }) => {
+      const sx = x => W / 2 + x * (W / 2 - 14) / 2.6;
+      const mid = (H - 2.2 * fs) / 2;
+      const sy = y => mid - y * (H - 2.2 * fs) * 0.9;
+      const axisY = H - 1.9 * fs;
+      return <>
+        <line x1="4" x2={W - 4} y1={axisY} y2={axisY} stroke={ink.axis} strokeWidth="1.2" />
+        {[-2, 0, 2].map(v => <g key={v}>
+          <line x1={sx(v)} x2={sx(v)} y1={axisY} y2={axisY + 5} stroke={ink.axis} />
+          <Label x={sx(v)} y={axisY + 6 + fs} anchor="middle">{round(v)}</Label>
+        </g>)}
+        {sameX.map((x, i) => <Mark key={i} x={sx(x)} y={sy(sameY[i])} label={labels[i]} r={7} />)}
+      </>;
+    }}</Canvas>;
 }
 
 export function SameInputsFigure() {
-  const coordinates = [-2.2, -2, -1.8, 1.8, 2, 2.2];
-  const heights = [0, 0.2, -0.2, -0.1, 0.1, 0];
-  const targets = [[0, 0, 0, 1, 1, 1], [0, 1, 0, 1, 0, 1]];
-  return <figure className="ssl-figure" data-ssl-figure="same-inputs">
-    <div className="ssl-two-panels">{targets.map((labels, panel) => <section key={panel}><h4>{panel === 0 ? 'A target aligned with groups' : 'A different realized target'}</h4>
-      <svg viewBox="0 0 300 150" role="img" aria-label={`Same six input coordinates, target rule ${panel + 1}; table below lists all values.`}>
-        <line x1="15" y1="118" x2="285" y2="118" stroke="#60727d" />
-        {coordinates.map((x, i) => labels[i] === 0
-          ? <circle key={i} cx={150 + x * 48} cy={65 - heights[i] * 130} r="7" fill="#72cbb0" />
-          : <rect key={i} x={143 + x * 48} y={58 - heights[i] * 130} width="14" height="14" fill="#e2b55a" />)}
-      </svg></section>)}</div>
-    <figcaption>Authored counterexample. Circles = class 0; squares = class 1. The inputs and display coordinates are identical in both panels. Density alone cannot choose the target rule.</figcaption>
-    <section data-lesson-teaching="" className="lesson-teaching-section"><h4 className="lesson-teaching-section__title">Exact authored coordinates and labels</h4><DataTable caption="Same inputs, changed targets" headers={['x', 'Display y', 'Target 1', 'Target 2']} rows={coordinates.map((x, i) => [x, heights[i], targets[0][i], targets[1][i]])} /></section>
+  return <figure className="ssl-figure">
+    <Key items={[{ name: 'class 0', mark: 'class0' }, { name: 'class 1', mark: 'class1' }]} />
+    <div className="ssl-panels">
+      <div><p className="ssl-panel-name">Target rule 1: labels follow the groups</p><SamePanel labels={sameTargets[0]} name="Target rule 1" /></div>
+      <div><p className="ssl-panel-name">Target rule 2: labels ignore the groups</p><SamePanel labels={sameTargets[1]} name="Target rule 2" /></div>
+    </div>
+    <figcaption>The six inputs sit at the same places in both panels, so their density is identical. Only the labels differ, and nothing in the inputs alone says which rule is true.</figcaption>
+    <Table caption="The six constructed inputs and both target rules" headings={['x', 'Display height', 'Rule 1', 'Rule 2']}
+      rows={sameX.map((x, i) => [round(x), round(sameY[i]), sameTargets[0][i], sameTargets[1][i]])} />
   </figure>;
 }
 
-export function HardFlowFigure() {
-  const result = propagateGraph(graphDefault);
-  return <figure className="ssl-figure" data-ssl-figure="harmonic">
-    <GraphPicture graph={graphDefault} scores={result.scores} title="Hard-clamped chain with A = 0 and D = 1" />
-    <DataTable caption="Synchronous averaging; endpoints stay fixed" headers={['State', 'A', 'B', 'C', 'D']} rows={[
-      ['Initial', 0, 0.5, 0.5, 1], ['First update', 0, 0.25, 0.75, 1], ['Equilibrium', 0, '1/3', '2/3', 1],
+/* ============================================================ §1 · three assumptions */
+
+function pseudoRandom(seed) {
+  let state = seed;
+  return () => { state = (state * 1664525 + 1013904223) % 4294967296; return state / 4294967296; };
+}
+function gaussianCloud(seed, centre, spread, count) {
+  const next = pseudoRandom(seed);
+  return Array.from({ length: count }, () => {
+    const u = Math.max(1e-9, next());
+    const v = next();
+    const radius = Math.sqrt(-2 * Math.log(u)) * spread;
+    return [centre[0] + Math.min(2.2 * spread, radius) * Math.cos(2 * Math.PI * v), centre[1] + Math.min(2.2 * spread, radius) * Math.sin(2 * Math.PI * v)];
+  });
+}
+const clouds = [...gaussianCloud(7, [-1.8, 0], 0.55, 26), ...gaussianCloud(19, [1.8, 0], 0.55, 26)];
+const cloudSeeds = [[-2.1, 0.3, 0], [-1.4, -0.4, 0], [1.5, 0.4, 1], [2.2, -0.3, 1]];
+const moonNext = pseudoRandom(31);
+const moons = Array.from({ length: 48 }, (_, i) => {
+  const upper = i < 24;
+  const t = Math.PI * ((i % 24) + 0.5) / 24;
+  const jitter = () => (moonNext() - 0.5) * 0.22;
+  return upper ? [Math.cos(t) * 1.6 - 0.8 + jitter(), Math.sin(t) * 1.1 - 0.35 + jitter()] : [0.8 - Math.cos(t) * 1.6 + jitter(), 0.35 - Math.sin(t) * 1.1 + jitter()];
+});
+const moonSeeds = [[-2.4, -0.35, 0], [2.4, 0.35, 1]];
+
+function AssumptionPanel({ W, H, fs, x0, y0, title, kind }) {
+  const titleH = 1.6 * fs;
+  const plotH = H - titleH;
+  const sx = x => x0 + 8 + (x + 3.4) / 6.8 * (W - 16);
+  const sy = y => y0 + titleH + plotH / 2 - y / 2.2 * (plotH / 2 - 8);
+  const points = kind === 'manifold' ? moons : clouds;
+  const seeds = kind === 'manifold' ? moonSeeds : cloudSeeds;
+  const cut = kind === 'gap' ? 0 : -1.8;
+  return <g>
+    <Label x={x0 + 2} y={y0 + fs} fill={ink.light}>{title}</Label>
+    {kind !== 'manifold' && <line x1={sx(cut)} x2={sx(cut)} y1={y0 + titleH + 4} y2={y0 + H - 2} stroke={ink.focus} strokeWidth="2" strokeDasharray="6 4" />}
+    {points.map(([x, y], i) => <Mark key={i} x={sx(x)} y={sy(y)} kind="unlabeled" r={4.5} />)}
+    {seeds.map(([x, y, c], i) => <Mark key={`s${i}`} x={sx(x)} y={sy(y)} label={c} r={6.5} />)}
+  </g>;
+}
+
+export function AssumptionsFigure() {
+  const label = 'Three panels of constructed points. First: two dense groups, two labelled points in each, and a boundary through the empty gap between them. Second: the same points with a boundary through the middle of the left group. Third: two interleaved curved bands, each with one labelled point at its far end.';
+  const columnsFor = (W, fs) => Math.max(1, Math.min(3, Math.floor((W + fs) / Math.max(12 * fs, 260))));
+  const panelHeight = (panelW, fs) => Math.min(0.62 * panelW, 15 * fs) + 1.6 * fs;
+  return <figure className="ssl-figure">
+    <Key items={[
+      { name: 'labelled, class 0', mark: 'class0' }, { name: 'labelled, class 1', mark: 'class1' },
+      { name: 'unlabelled input', mark: 'unlabeled' }, { name: 'decision boundary', mark: 'line', colour: ink.focus, dash: '6 4' },
     ]} />
-    <figcaption>Read the same drawing as a circuit: A/D are fixed voltages, edges have conductance 1, and each interior node has zero net current. The values are exact solutions of this authored graph.</figcaption>
+    <Canvas label={label} maxWidth={900} height={(W, fs) => {
+      const columns = columnsFor(W, fs);
+      const panelW = (W - (columns - 1) * fs) / columns;
+      return Math.ceil(3 / columns) * (panelHeight(panelW, fs) + fs);
+    }}>{({ width: W, fs }) => {
+      const columns = columnsFor(W, fs);
+      const panelW = (W - (columns - 1) * fs) / columns;
+      const panelH = panelHeight(panelW, fs);
+      const panels = [['1. In the gap', 'gap'], ['2. Through a group', 'cut'], ['3. Along the curves', 'manifold']];
+      return <>{panels.map(([title, kind], i) => <AssumptionPanel key={kind} W={panelW} H={panelH} fs={fs}
+        x0={(i % columns) * (panelW + fs)} y0={Math.floor(i / columns) * (panelH + fs)} title={title} kind={kind} />)}</>;
+    }}</Canvas>
   </figure>;
 }
+
+/* ============================================================ §2 · the chain, drawn */
+
+const chainNames = ['A', 'B', 'C', 'D'];
+const fmt4 = value => (value === null || value === undefined ? '—' : round(value, 4));
+
+/** Height needed for one chain row. */
+export const chainRowHeight = (fs, shortcut, title = true) => (shortcut ? 3.3 * fs : 0) + (title ? 2.1 * fs : 0) + 2.1 * fs + 1.7 * fs;
+
+/** One drawing of the four-node chain at a given state.
+ * weights = { AB, BC, CD, BD }; scores = class-1 scores per node (null = no evidence). */
+export function ChainRow({ W, fs, y0, title, weights, scores, observed = [true, false, false, true], showShortcut, selected, onSelect, valueFormat = fmt4 }) {
+  const valueW = textWidth('B 0.6875', fs);
+  const box = 1.8 * fs;
+  const pad = Math.max(valueW / 2, box / 2) + 2;
+  const xs = chainNames.map((_, i) => pad + i * (W - 2 * pad) / 3);
+  const top = y0 + (title ? 2.1 * fs : 0) + (showShortcut ? 3.3 * fs : 0);
+  const cy = top + box / 2;
+  const edge = (key, a, b) => {
+    const weight = weights[key];
+    const isSelected = selected === key;
+    const colour = isSelected ? ink.focus : weight > 0 ? ink.neutral : ink.axis;
+    const mx = (xs[a] + xs[b]) / 2;
+    const text = `${round(weight)}`;
+    const handlers = onSelect ? { onClick: () => onSelect(key), style: { cursor: 'pointer' } } : {};
+    if (key === 'BD') {
+      const peak = top - 2.1 * fs;
+      const path = `M ${xs[a]} ${top} C ${xs[a]} ${peak}, ${xs[b]} ${peak}, ${xs[b]} ${top}`;
+      const apex = top - 0.75 * (top - peak);
+      return <g key={key} {...handlers}>
+        <path d={path} fill="none" stroke={ink.ground} strokeOpacity="0" strokeWidth="14" />
+        <path d={path} fill="none" stroke={colour} strokeWidth={weight > 0 ? 1 + 1.3 * weight : 1.2} strokeDasharray={weight > 0 ? undefined : '3 4'} />
+        <Label x={mx} y={apex - 0.6 * fs} anchor="middle" fill={isSelected ? ink.focus : ink.neutral}>{text}</Label>
+      </g>;
+    }
+    return <g key={key} {...handlers}>
+      <line x1={xs[a] + box / 2} x2={xs[b] - box / 2} y1={cy} y2={cy} stroke={ink.ground} strokeOpacity="0" strokeWidth="14" />
+      <line x1={xs[a] + box / 2} x2={xs[b] - box / 2} y1={cy} y2={cy} stroke={colour} strokeWidth={weight > 0 ? 1 + 1.3 * weight : 1.2} strokeDasharray={weight > 0 ? undefined : '3 4'} />
+      <Label x={mx} y={cy - 0.25 * fs - 4 - 0.65 * Math.max(weight, 1)} anchor="middle" fill={isSelected ? ink.focus : ink.neutral}>{text}</Label>
+    </g>;
+  };
+  return <g>
+    {title && <Label x={2} y={y0 + fs} fill={ink.light}>{title}</Label>}
+    {edge('AB', 0, 1)}{edge('BC', 1, 2)}{edge('CD', 2, 3)}{showShortcut && edge('BD', 1, 3)}
+    {chainNames.map((name, i) => {
+      const score = scores[i];
+      const x = xs[i] - box / 2;
+      const missing = score === null || score === undefined;
+      return <g key={name}>
+        {!missing && <rect x={x} y={top} width={box} height={box * (1 - score)} fill={ink.class0} />}
+        {!missing && <rect x={x} y={top + box * (1 - score)} width={box} height={box * score} fill={ink.class1} />}
+        <rect x={x} y={top} width={box} height={box} fill="none" stroke={observed[i] ? ink.light : ink.muted} strokeWidth={observed[i] ? 3 : 1.4} strokeDasharray={missing ? '4 3' : undefined} />
+        <Label x={xs[i]} y={top + box + 1.25 * fs} anchor="middle" fill={ink.light}>{name} {valueFormat(score)}</Label>
+      </g>;
+    })}
+  </g>;
+}
+
+const chainWeights = { AB: 1, BC: 1, CD: 1, BD: 0 };
+const chainStates = [
+  ['Start: B and C at 0.5', [0, 0.5, 0.5, 1]],
+  ['After update 1', [0, 0.25, 0.75, 1]],
+  ['After update 2', [0, 0.375, 0.625, 1]],
+  ['Equilibrium: B = 1/3, C = 2/3', [0, 1 / 3, 2 / 3, 1]],
+];
+
+/** §2: the chain at four update states, then with the B–D shortcut. */
+export function ChainStatesFigure() {
+  const shortcut = [0, 5 / 7, 6 / 7, 1];
+  const label = 'Five drawings of the chain A–B–C–D. Each node is a square whose peach share is its class-1 score; A is observed 0 and D observed 1 with thick outlines. Every edge has weight 1. Start: B 0.5, C 0.5. After update 1: B 0.25, C 0.75. After update 2: B 0.375, C 0.625. Equilibrium: B 1/3, C 2/3. With an added B–D edge of weight 2: B 5/7 ≈ 0.7143, C 6/7 ≈ 0.8571.';
+  return <figure className="ssl-figure">
+    <Key items={[
+      { name: 'blue share: class 0', mark: 'block', colour: ink.class0 },
+      { name: 'peach share: class-1 score', mark: 'block', colour: ink.class1 },
+    ]} />
+    <Canvas label={label} maxWidth={560} height={(W, fs) => 4 * (chainRowHeight(fs, false) + 0.6 * fs) + chainRowHeight(fs, true) + 1.5 * fs + 6}>{({ width: W, fs }) => {
+      const rows = [];
+      let y = 0;
+      chainStates.forEach(([title, scores]) => {
+        rows.push(<ChainRow key={title} W={W} fs={fs} y0={y} title={title} weights={chainWeights} scores={scores} />);
+        y += chainRowHeight(fs, false) + 0.6 * fs;
+      });
+      rows.push(<ChainRow key="shortcut" W={W} fs={fs} y0={y} title="Add a B–D edge of weight 2" weights={{ ...chainWeights, BD: 2 }} scores={shortcut} showShortcut />);
+      return <>{rows}</>;
+    }}</Canvas>
+    <figcaption>Thick outlines are the observed endpoints; their values never change. Numbers on the lines are edge weights. The first four drawings are successive synchronous updates of the same chain; the last one is the equilibrium after the B–D edge is added.</figcaption>
+  </figure>;
+}
+
+/* ============================================================ §3 · raw evidence and readout */
 
 export function EvidenceFigure() {
   const result = propagateGraph(graphDefault, 'soft', 0.8);
-  return <figure className="ssl-figure" data-ssl-figure="evidence">
-    <h4>Raw evidence → normalize each supported row</h4>
-    <div className="ssl-evidence-rows">{result.equilibrium.map((row, i) => <div key={i} className="ssl-evidence-row">
-      <strong>{graphDefault.nodes[i].name}</strong>
-      <div><span>Raw · scale 0–0.5</span><div className="ssl-bar-frame">{row.map((value, c) => <div key={c} className={`ssl-segment ssl-class-${c}`} style={{ width: `${value / 0.5 * 100}%` }} />)}</div><small>{row.map(formatScore).join(' + ')}</small></div>
-      <div><span>Readout · scale 0–1</span><div className="ssl-bar-frame"><div className="ssl-segment ssl-class-0" style={{ width: `${(1 - result.scores[i]) * 100}%` }} /><div className="ssl-segment ssl-class-1" style={{ width: `${result.scores[i] * 100}%` }} /></div><small>class 1: {formatScore(result.scores[i])}</small></div>
-    </div>)}</div>
-    <p>Class 0 = green left segment; class 1 = gold right segment. B has total evidence {formatScore(result.equilibrium[1].reduce((a, b) => a + b, 0))}.</p>
-    <p>S row sums: {result.symmetric.map(row => formatScore(row.reduce((a, b) => a + b, 0))).join(', ')}. They are not all one.</p>
-    <figcaption>Exact calculation, α = 0.8. S is symmetric adjacency, P is the random-walk matrix, and F holds propagated evidence. At α = 0, unknown rows have zero mass and no normalized readout.</figcaption>
+  const rows = result.equilibrium.map((row, i) => ({ name: graphDefault.nodes[i].name, raw: row, readout: result.scores[i], observed: graphDefault.nodes[i].label }));
+  const label = `Label spreading on the chain with alpha 0.8. For each node, an upper bar shows raw evidence for class 0 and class 1 on a 0 to 0.5 scale, and a lower bar shows the class-1 readout on a 0 to 1 scale. ${rows.map(r => `${r.name}: raw ${round(r.raw[0])} and ${round(r.raw[1])}, readout ${round(r.readout)}`).join('; ')}.`;
+  const rowH = fs => 7 * fs;
+  return <figure className="ssl-figure">
+    <Key items={[{ name: 'class 0 evidence', mark: 'block', colour: ink.class0 }, { name: 'class 1 evidence', mark: 'block', colour: ink.class1 }]} />
+    <Canvas label={label} maxWidth={560} height={(W, fs) => 4 * rowH(fs) + 4}>{({ width: W, fs }) => {
+      const barH = 0.8 * fs;
+      const x0 = 2;
+      const span = W - 4;
+      return <>{rows.map((r, i) => {
+        const y = i * rowH(fs);
+        const total = r.raw[0] + r.raw[1];
+        return <g key={r.name}>
+          <Label x={x0} y={y + fs} fill={ink.light}>{r.name}{r.observed === null ? ', unlabelled' : `, observed class ${r.observed}`}</Label>
+          <rect x={x0} y={y + 1.4 * fs} width={span} height={barH} fill="#16181b" />
+          <rect x={x0} y={y + 1.4 * fs} width={span * r.raw[0] / 0.5} height={barH} fill={ink.class0} />
+          <rect x={x0 + span * r.raw[0] / 0.5} y={y + 1.4 * fs} width={span * r.raw[1] / 0.5} height={barH} fill={ink.class1} />
+          <Label x={x0} y={y + 1.4 * fs + barH + 1.05 * fs}>raw {round(r.raw[0])} + {round(r.raw[1])} = {round(total)}</Label>
+          <rect x={x0} y={y + 3.6 * fs} width={span} height={barH} fill="#16181b" />
+          <rect x={x0} y={y + 3.6 * fs} width={span * (1 - r.readout)} height={barH} fill={ink.class0} />
+          <rect x={x0 + span * (1 - r.readout)} y={y + 3.6 * fs} width={span * r.readout} height={barH} fill={ink.class1} />
+          <Label x={x0} y={y + 3.6 * fs + barH + 1.05 * fs}>class-1 readout {round(r.readout)}</Label>
+        </g>;
+      })}</>;
+    }}</Canvas>
+    <figcaption>Upper bars: raw evidence on a 0 to 0.5 scale; their lengths differ from node to node. Lower bars: each row divided by its own total, on a 0 to 1 scale. α = 0.8, exact solve.</figcaption>
   </figure>;
 }
 
-export function PrototypeFlowFigure() {
-  return <figure className="ssl-figure" data-ssl-figure="provenance">
-    <div className="ssl-flow"><section><h4>Observe</h4><p className="ssl-observed">−2 → 0<br />2 → 1</p></section><span aria-hidden="true">→</span><section><h4>Propose · round 1</h4><p className="ssl-pseudo">−1 → 0<br />1, 3 → 1</p></section><span aria-hidden="true">→</span><section><h4>Refit</h4><p>Means: −1.5 and 2<br />Boundary: 0.25</p></section></div>
-    <p>Still unlabeled: x = 0. Its new class-0 score is about 0.852. Round 2 accepts it; refitting then moves the boundary to 0.5.</p>
-    <figcaption>Authored prototype model, threshold 0.8. Solid badges are observed; dashed badges are model guesses. Each accepted batch changes the next model.</figcaption>
-  </figure>;
-}
+/* ============================================================ §6 · the promotion audit */
 
-export function PairedViewsFigure() {
-  return <figure className="ssl-figure" data-ssl-figure="paired-views">
-    <div className="ssl-flow"><section><h4>Donor: view 1</h4><p>Observed rule<br /><strong>red → 0</strong></p></section><span aria-hidden="true">→</span><section><h4>Same row 2</h4><p>red | triangle<br /><span className="ssl-pseudo">Offer class 0</span></p></section><span aria-hidden="true">→</span><section><h4>Recipient: view 2</h4><p>Use its own feature<br /><strong>triangle → 0</strong></p></section></div>
-    <p>Next round, triangle on row 3 can teach view 1 <strong>green → 0</strong>. On row 6, red → 0 disagrees with square → 1; both offers are deferred.</p>
-    <figcaption>Authored category rules. A label crosses views through the shared row. A feature value is never passed to a model trained on the other representation.</figcaption>
-  </figure>;
-}
+export const auditAccepted = [48, 106, 60, 18, 11, 6, 3, 0];
+export const auditWrong = [0, 12, 28, 14, 10, 6, 3, 0];
 
 export function PromotionAuditFigure() {
-  const accepted = [48, 106, 60, 18, 11, 6, 3, 0];
-  const wrong = [0, 12, 28, 14, 10, 6, 3, 0];
-  let cumulative = 0;
-  const rows = accepted.map((count, i) => { cumulative += count; return [i + 1, count - wrong[i], wrong[i], cumulative]; });
-  return <figure className="ssl-figure" data-ssl-figure="promotion-audit">
-    <h4>The first batch succeeds; later guesses deteriorate</h4>
-    <div className="ssl-audit-panels"><section><h5>Newly accepted · axis 0–110 specimens</h5>{rows.map(([round, correct, incorrect]) => <div className="ssl-count-row" key={round}><span>R{round}</span><div className="ssl-count-track"><span className="ssl-class-0" style={{ width: `${correct / 110 * 100}%` }} /><span className="ssl-error" style={{ width: `${incorrect / 110 * 100}%` }} /></div><span>{correct + incorrect}</span></div>)}<p>Green: correct. Rose: wrong.</p></section>
-      <section><h5>Cumulative accepted · axis 0–320 specimens</h5>{rows.map(([round, , , total]) => <div className="ssl-count-row" key={round}><span>R{round}</span><div className="ssl-count-track"><span className="ssl-class-1" style={{ width: `${total / 320 * 100}%` }} /></div><span>{total}</span></div>)}<p>252 accepted; 73 wrong; 62 still unlabeled.</p></section></div>
-    <figcaption>Executed Banknote Authentication experiment, threshold 0.8. Hidden benchmark targets were opened after fitting for explanation. No unmeasured performance curve is implied between these rounds.</figcaption>
-    <section data-lesson-teaching="" className="lesson-teaching-section"><h4 className="lesson-teaching-section__title">Exact counts behind the bars</h4><DataTable caption="Retrospective promotion audit" headers={['Round', 'Correct', 'Wrong', 'Cumulative accepted']} rows={rows} /></section>
+  const label = `Bars for promotion rounds 1 to 8 of the threshold-0.8 run. Each bar is the number of newly accepted pseudo-labels, split into correct and wrong by the offline audit: ${auditAccepted.map((a, i) => `round ${i + 1}: ${a} accepted, ${auditWrong[i]} wrong`).join('; ')}.`;
+  return <figure className="ssl-figure">
+    <Key items={[{ name: 'correct guess', mark: 'block', colour: '#9aa0a6' }, { name: 'wrong guess', mark: 'block', colour: ink.wrong }]} />
+    <Canvas label={label} maxWidth={620} height={(W, fs) => 8 * 1.9 * fs + 4}>{({ width: W, fs }) => {
+      const gutter = textWidth('round 8', fs) + 6;
+      const tail = textWidth('106 · 12 wrong', fs) + 6;
+      const scale = (W - gutter - tail) / 110;
+      return <>{auditAccepted.map((accepted, i) => {
+        const y = i * 1.9 * fs;
+        const correct = accepted - auditWrong[i];
+        const end = gutter + accepted * scale;
+        return <g key={i}>
+          <Label x={2} y={y + 1.05 * fs}>round {i + 1}</Label>
+          <rect x={gutter} y={y + 0.25 * fs} width={correct * scale} height={1.05 * fs} fill="#9aa0a6" />
+          <rect x={gutter + correct * scale} y={y + 0.25 * fs} width={auditWrong[i] * scale} height={1.05 * fs} fill={ink.wrong} />
+          <Label x={end + 6} y={y + 1.05 * fs} fill={ink.light}>{accepted} · {auditWrong[i]} wrong</Label>
+        </g>;
+      })}</>;
+    }}</Canvas>
   </figure>;
 }
+

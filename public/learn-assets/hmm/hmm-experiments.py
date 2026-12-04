@@ -133,7 +133,7 @@ def fit_em(sequences, states, symbols, seed, steps=40, uniform=False):
         model = em_step(model, sequences)
         history.append(expected_counts(model, sequences)[-1])
     if np.min(np.diff(history)) < -1e-8:
-        raise ArithmeticError("The executed exact-EM likelihood decreased.")
+        raise ArithmeticError("The exact-EM likelihood decreased.")
     return {"start": model[0], "transition": model[1], "emission": model[2],
             "log_likelihood": history}
 
@@ -232,7 +232,7 @@ def mechanism_examples():
 
 def real_tagging(directory):
     records = json.loads((directory / "ewt-sequences.json").read_text(encoding="utf-8"))
-    # The retained extract is a flat list; split membership is preserved from EWT.
+    # The extract is a flat list; each row keeps the split EWT assigns it.
     train = [row for row in records if row["split"] == "train"]
     development = [row for row in records if row["split"] == "dev"]
     labels = ["NOUN", "VERB", "OTHER"]
@@ -324,7 +324,7 @@ def main():
     (directory / "calculated-inputs.json").write_text(
         json.dumps(result, default=serializable, indent=2, allow_nan=False) + "\n",
         encoding="utf-8")
-    print("Recorded exact mechanisms, four EM fits, and four supervised tagging configurations.")
+    print("Wrote exact mechanisms, four EM fits, and four supervised tagging configurations to calculated-inputs.json.")
 
 
 if __name__ == "__main__":

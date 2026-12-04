@@ -1,0 +1,1 @@
+{"weighted":{"kept":["B","C"],"value":7,"best":9},"swapCheckpoint":"before A 7/−3, B 9/+3; after B 4/−2, A 9/−1","staysAhead":[2,4,6,8],"huffman":{"merges":[5,12,21],"swap":"52 → 38","contraction":"33 + 5 = 38"},"leakScan":{"phrases":["(1,4),(3,6)","[1,2] and [2,3]","[1, 2]","[4,2,5]","[3,5]","due at 100","1,2,4,8","1+2=3","3+7+15","−90","−88"],"leaks":[]}}

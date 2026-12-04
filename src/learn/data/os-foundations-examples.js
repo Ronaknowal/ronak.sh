@@ -24,8 +24,8 @@ parent value: 7
 exit status: 0`},
   translation:{code:`PAGE_SIZE = 16
 tables = {
-    "A": {0: (0, "r"), 1: (3, "rw"), 2: (None, "rw")},
-    "B": {0: (0, "r"), 1: (5, "rw"), 2: (None, "rw")},
+    "A": {0: (0, "rx"), 1: (3, "rw"), 2: (None, "rw")},
+    "B": {0: (0, "rx"), 1: (5, "rw"), 2: (None, "rw")},
 }
 
 def translate(process, address, write=False):

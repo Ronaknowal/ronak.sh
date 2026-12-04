@@ -1,0 +1,116 @@
+{
+ "exercise4": {
+  "max_size": 4,
+  "every_max_uses_C3": true,
+  "example_is_maximum": true,
+  "search_witnesses": [
+   [
+    "B",
+    "D",
+    "E"
+   ]
+  ],
+  "search_covers": [
+   [
+    "A",
+    "C",
+    "2",
+    "4"
+   ]
+  ],
+  "min_cover_size": 4,
+  "whole_left_neighbourhood": 5
+ },
+ "exercise4_after_D5": {
+  "max_size": 5,
+  "perfect_example_valid": true
+ },
+ "exercise2": {
+  "e0": [
+   4,
+   2
+  ],
+  "e1": [
+   0,
+   5
+  ],
+  "e1_after_cancel_3": [
+   3,
+   2
+  ],
+  "e1_flow_after": 2
+ },
+ "label_cut_figure": {
+  "energy_lambda2": 8,
+  "minimum_lambda2": 8,
+  "counted_edges": [
+   [
+    "S->1",
+    1
+   ],
+   [
+    "4->T",
+    1
+   ],
+   [
+    "1-2",
+    2
+   ],
+   [
+    "3-4",
+    2
+   ],
+   [
+    "1-4",
+    2
+   ]
+  ],
+  "zero_capacity_edges": [
+   "S->0",
+   "S->3",
+   "2->T",
+   "5->T"
+  ],
+  "minima_by_lambda": {
+   "0": 2,
+   "1": 5,
+   "2": 8,
+   "3": 11,
+   "4": 13,
+   "5": 15
+  }
+ },
+ "residual_figure": {
+  "first_reachable": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "final_reachable": [
+   0
+  ],
+  "path_amounts": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "final_cut_capacity": 2
+ },
+ "lower_bound_figure": {
+  "b": [
+   -2,
+   1,
+   1
+  ]
+ },
+ "leak_hits": {
+  "2, 4}": [
+   "src/learn/components/lesson-labs/FlowLibraryBridge.jsx"
+  ]
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "build": "dist-fix-e2e, vite preview on port 7038, Edge with a 32 px default font",
+ "checks": {
+  "390": {
+   "rootFont": "32px",
+   "drawings": 11,
+   "smallestDrawingLabelPx": 14.5833,
+   "labelStrokeFillOverlapIssues": [],
+   "labs": [
+    {
+     "id": "selection",
+     "statesSwept": 3,
+     "maxDrawingToControlsGapPx": 38.4,
+     "issues": []
+    },
+    {
+     "id": "slice",
+     "statesSwept": 15,
+     "maxDrawingToControlsGapPx": 38.4,
+     "issues": []
+    },
+    {
+     "id": "acceptance",
+     "statesSwept": 33,
+     "maxDrawingToControlsGapPx": 38.4,
+     "issues": []
+    }
+   ],
+   "pageFindings": [
+    "clipped text \")\"",
+    "clipped text \",\"",
+    "clipped text \"z\"",
+    "clipped text \"2\"",
+    "clipped text \"/\"",
+    "clipped text \"(\"",
+    "clipped text \"4\"",
+    "clipped text \"n\"",
+    "clipped text \"2\"",
+    "clipped text \")\"",
+    "clipped text \",\"",
+    "text /[a-z][0-9]|[0-9][a-z]{2,}/g y1 | y3 | y0 | s1 | s0 | n1 | r2 | n2 | r0 | r1 | p0 | t1"
+   ],
+   "clippedButtons": [],
+   "consoleErrors": []
+  },
+  "768": {
+   "rootFont": "32px",
+   "drawings": 11,
+   "smallestDrawingLabelPx": 24,
+   "labelStrokeFillOverlapIssues": [],
+   "labs": [
+    {
+     "id": "selection",
+     "statesSwept": 3,
+     "maxDrawingToControlsGapPx": 38.4,
+     "issues": []
+    },
+    {
+     "id": "slice",
+     "statesSwept": 15,
+     "maxDrawingToControlsGapPx": 38.4,
+     "issues": []
+    },
+    {
+     "id": "acceptance",
+     "statesSwept": 33,
+     "maxDrawingToControlsGapPx": 38.4,
+     "issues": []
+    }
+   ],
+   "pageFindings": [
+    "text /[a-z][0-9]|[0-9][a-z]{2,}/g y0 | s1 | s0 | n1 | r2 | n2 | r0 | r1 | p0 | t1 | 2two | 4two"
+   ],
+   "clippedButtons": [],
+   "consoleErrors": []
+  },
+  "1280": {
+   "rootFont": "32px",
+   "drawings": 11,
+   "smallestDrawingLabelPx": 24,
+   "labelStrokeFillOverlapIssues": [],
+   "labs": [
+    {
+     "id": "selection",
+     "statesSwept": 3,
+     "maxDrawingToControlsGapPx": 38.4,
+     "issues": []
+    },
+    {
+     "id": "slice",
+     "statesSwept": 15,
+     "maxDrawingToControlsGapPx": 38.4,
+     "issues": []
+    },
+    {
+     "id": "acceptance",
+     "statesSwept": 33,
+     "maxDrawingToControlsGapPx": 38.4,
+     "issues": []
+    }
+   ],
+   "pageFindings": [
+    "text /[a-z][0-9]|[0-9][a-z]{2,}/g n1 | r2 | n2 | r0 | r1 | y0 | p0 | t1 | s1 | 2two | 4two | 0two"
+   ],
+   "clippedButtons": [],
+   "consoleErrors": []
+  }
+ },
+ "notes": [
+  "390 px clipped single characters are KaTeX glyphs inside the Wilson display formula's own horizontal scroller (shared MathBlock panning follow-up); clipped lab titles are the shared wrapper's visually hidden headings.",
+  "The [a-z][0-9] pattern hits are card-mode dt/dd text concatenated by textContent; an innerText run-on scan (block boundaries as newlines) found only thousands separators (12,000; 5,995; 2,000).",
+  "Lab sweep: every measure/side button x the slider at 0, 1/4, 1/2, 3/4, 1 (two-slider lab: 5 x 5 grid), typed values '', 99999, -1, 1.234, then Reset."
+ ],
+ "practiceLeakCheck": {
+  "states": 39,
+  "hits": []
+ }
+}

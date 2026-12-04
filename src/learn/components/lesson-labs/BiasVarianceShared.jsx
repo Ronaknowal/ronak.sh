@@ -1,8 +1,35 @@
-import { useLiveInvestigation, useLiveResult, useLiveStages } from './LiveInvestigationState.js';
-import { cloneElement, isValidElement, useId, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import './bias-variance-labs.css';
 
+/* Shared drawing and table primitives for the bias–variance lesson.
+ *
+ * Every drawing is laid out in CSS pixels at its measured width, so labels keep a
+ * readable size at every width and text size instead of shrinking with the SVG.
+ * Colour roles, used the same way in every view of the lesson:
+ *   truth f                    light neutral, solid
+ *   average prediction f̄ (m)   blue, dashed
+ *   individual fitted models   violet
+ *   fresh outcomes Y           rose
+ *   probe / focus              amber
+ * The three error terms take the colour of the object that causes them:
+ *   squared bias = blue, prediction variance = violet, target noise = rose. */
 
+export const ink = {
+  truth: '#ece6da',
+  average: '#83abe0',
+  world: '#b0a0df',
+  worldFaint: '#6c6390',
+  outcome: '#d398b5',
+  focus: '#e0b16c',
+  neutral: '#b0b4b8',
+  muted: '#8d9196',
+  axis: '#666b70',
+  grid: '#33373b',
+  cyan: '#7cc4d0',
+  peach: '#e3a983',
+  ground: '#050505',
+};
+export const termInk = { bias: ink.average, variance: ink.world, noise: ink.outcome };
 
 /** Every printed number uses a typographic minus sign, matching the prose. */
 const sign = text => text.replace('-', '−');
@@ -19,182 +46,210 @@ export const round = (value, digits = 6) => {
   const text = value.toFixed(digits).replace(/0+$/, '').replace(/\.$/, '');
   return text === '-0' ? '0' : sign(text);
 };
-/** Keep every decimal place, for a column whose rows must line up and for a
- * value the prose quotes exactly. */
+/** Keep every decimal place, for a column whose rows must line up. */
 export const fixed = (value, digits = 6) => (Number.isFinite(value) ? sign(value.toFixed(digits)) : round(value));
-/** A sign is information about a direction, so an exact zero carries none: it is
- * printed as 0 rather than as a signed zero. */
+/** An exact zero carries no direction, so it is printed as 0. */
 export const signed = (value, digits = 6) => {
-  if (value === 0) return '0';
+  if (Math.abs(value) < 1e-12) return '0';
   return value > 0 ? `+${round(value, digits)}` : round(value, digits);
 };
-/** An exact zero is said, not shaded. A tiny nonzero value is never printed as 0. */
-export const exactly = (value, digits = 6) => (value === 0 ? 'exactly 0' : round(value, digits));
 
-export function Investigation({ title, question, note, children, onReset }) {
-  const id = useId();
-  return <section className="bv-investigation" aria-labelledby={id}>
-    <header><h3 id={id}>{title}</h3><button type="button" onClick={onReset}>Reset</button></header>
-    {question && <p className="bv-question">{question}</p>}
-    {note && <p className="bv-note">{note}</p>}
-    {children}
-  </section>;
+/* ------------------------------------------------------------ geometry */
+
+export function useGeometry(maxWidth = Infinity) {
+  const ref = useRef(null);
+  const [size, setSize] = useState({ width: 600, rem: 16 });
+  useEffect(() => {
+    const update = () => {
+      if (!ref.current) return;
+      const width = Math.max(200, Math.min(maxWidth, ref.current.clientWidth));
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      setSize(previous => (previous.width === width && previous.rem === rem ? previous : { width, rem }));
+    };
+    const observer = new ResizeObserver(update);
+    if (ref.current) observer.observe(ref.current);
+    observer.observe(document.documentElement);
+    window.addEventListener('resize', update);
+    update();
+    return () => { observer.disconnect(); window.removeEventListener('resize', update); };
+  }, [maxWidth]);
+  return { ref, ...size };
 }
 
-/** A labelled control. The id is explicit so the label describes the control
- * rather than the output that echoes its value. */
-export function Field({ label, value, error, children }) {
+/** Label size in CSS pixels: never below 13 px, up to three quarters of the
+ * reader's text size when the drawing is wide enough to hold it. */
+export const labelSize = (width, rem) => Math.max(13, Math.min(0.75 * rem, width / 24));
+/** Approximate advance of a monospace label. */
+export const textWidth = (text, px) => String(text).length * 0.62 * px + 2;
+export const clampX = (x, w, width, anchor = 'middle') => {
+  if (anchor === 'start') return Math.max(1, Math.min(width - w - 1, x));
+  if (anchor === 'end') return Math.min(width - 1, Math.max(w + 1, x));
+  return Math.min(width - w / 2 - 1, Math.max(w / 2 + 1, x));
+};
+
+/** A drawing at its measured width. `height(width, fs)` and `children({width,
+ * height, fs})` lay out in CSS pixels; nothing is scaled. */
+export function Canvas({ label, height, children, maxWidth = Infinity, className = '' }) {
+  const { ref, width, rem } = useGeometry(maxWidth);
+  const fs = labelSize(width, rem);
+  const h = Math.max(1, Math.round(typeof height === 'function' ? height(width, fs) : height));
+  return <div ref={ref} className={`bv-canvas ${className}`}>
+    <svg width={width} height={h} viewBox={`0 0 ${width} ${h}`} role="img" aria-label={label} style={{ fontSize: `${fs}px` }}>
+      {children({ width, height: h, fs })}
+    </svg>
+  </div>;
+}
+
+/** A label with a dark halo, so a nearby line never runs through its glyphs. */
+export function Label({ x, y, anchor = 'start', fill = ink.neutral, children, weight }) {
+  return <text className="bv-label" x={x} y={y} textAnchor={anchor} style={{ fill, fontWeight: weight }}>{children}</text>;
+}
+
+/** f̂ with a real subscript D, sized so the subscript stays at 12 px or more. */
+export function FHatD({ fs, children = 'f̂' }) {
+  return <>{children}<tspan baselineShift="sub" fontSize={Math.max(12, 0.8 * fs)}>D</tspan></>;
+}
+
+/** f̄ drawn with a real overline: the combining macron sits off the letter in most fonts. */
+export const Bar = ({ children = 'f' }) => <span className="bv-overline">{children}</span>;
+export const SvgBar = ({ children = 'f' }) => <tspan style={{ textDecoration: 'overline' }}>{children}</tspan>;
+
+/** Round tick values covering [low, high]. */
+export function niceTicks(low, high, count = 4) {
+  const span = Math.max(1e-9, high - low);
+  const raw = span / count;
+  const power = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * power).find(m => m >= raw) ?? 10 * power;
+  const first = Math.ceil(low / step - 1e-9) * step;
+  const ticks = [];
+  for (let value = first; value <= high + 1e-9; value += step) ticks.push(Number(value.toFixed(10)));
+  return ticks;
+}
+
+/** Linear or logarithmic scales for a plot box. */
+export function scales({ left, right, top, bottom, domain, range, logY = false }) {
+  const f = value => (logY ? Math.log10(value) : value);
+  const x = value => left + (right - left) * (value - domain[0]) / (domain[1] - domain[0]);
+  const y = value => bottom - (bottom - top) * (f(value) - f(range[0])) / (f(range[1]) - f(range[0]));
+  return { x, y };
+}
+
+/** Axes with tick marks and labels outside the plot box; no gridlines cross the
+ * plot, so nothing inside it competes with an annotation. */
+export function Axes({ box, sx, sy, xTicks, yTicks, fs, formatX = v => round(v, 2), formatY = v => round(v, 2), width, xTitle, yTitle }) {
+  return <g>
+    <line className="bv-axis" x1={box.left} x2={box.right} y1={box.bottom} y2={box.bottom} />
+    <line className="bv-axis" x1={box.left} x2={box.left} y1={box.top} y2={box.bottom} />
+    {xTicks.map(value => {
+      const text = formatX(value);
+      return <g key={`x${value}`}>
+        <line className="bv-axis" x1={sx(value)} x2={sx(value)} y1={box.bottom} y2={box.bottom + 5} />
+        <text className="bv-tick" x={clampX(sx(value), textWidth(text, fs), width)} y={box.bottom + 9 + fs} textAnchor="middle">{text}</text>
+      </g>;
+    })}
+    {yTicks.map(value => {
+      const text = formatY(value);
+      return <g key={`y${value}`}>
+        <line className="bv-axis" x1={box.left - 5} x2={box.left} y1={sy(value)} y2={sy(value)} />
+        <text className="bv-tick" x={box.left - 8} y={Math.min(sy(value) + fs * 0.35, box.bottom - 0.1 * fs)} textAnchor="end">{text}</text>
+      </g>;
+    })}
+    {xTitle && <text className="bv-tick" x={box.right} y={box.bottom + 2.3 * fs + 16} textAnchor="end">{xTitle}</text>}
+    {yTitle && <text className="bv-tick" x={2} y={box.top - 1.1 * fs}>{yTitle}</text>}
+  </g>;
+}
+
+/** A polyline through [x, y] pairs on the given scales. */
+export const points = (pairs, sx, sy) => pairs.map(([a, b]) => `${sx(a).toFixed(2)},${sy(b).toFixed(2)}`).join(' ');
+
+/* ------------------------------------------------------------ tables */
+
+const signature = rows => rows.map(row => row.map(cell => (typeof cell === 'object' ? '·' : String(cell))).join('|')).join('/');
+const isEmpty = cell => cell === '' || cell === null || cell === undefined;
+
+/** Topic table: cells wrap first; if the table still does not fit, every row
+ * becomes a labelled card. Tables longer than `limit + 2` rows show the first
+ * `limit` rows, a row count and a show-all button. */
+export function Table({ caption, headings, rows, limit = 12, rowClass = () => undefined }) {
+  const ref = useRef(null);
+  const [mode, setMode] = useState('table');
+  const [width, setWidth] = useState(0);
+  const [open, setOpen] = useState(false);
+  const long = rows.length > limit + 2;
+  const shown = long && !open ? rows.slice(0, limit) : rows;
+  const key = signature(shown);
+  useLayoutEffect(() => {
+    if (!ref.current) return undefined;
+    const observer = new ResizeObserver(() => setWidth(ref.current ? ref.current.clientWidth : 0));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  useLayoutEffect(() => { setMode('table'); }, [width, key]);
+  useLayoutEffect(() => {
+    if (mode !== 'table' || !ref.current) return;
+    const table = ref.current.querySelector('table');
+    if (table && table.scrollWidth > ref.current.clientWidth + 1) setMode('cards');
+  }, [mode, width, key]);
+  return <div ref={ref} className="bv-table-wrap">
+    {mode === 'table'
+      ? <table className="bv-table"><caption>{caption}</caption>
+        <thead><tr>{headings.map((heading, index) => <th key={index} scope="col">{heading}</th>)}</tr></thead>
+        <tbody>{shown.map((row, index) => <tr key={index} className={rowClass(index)}>
+          {row.map((cell, column) => (column === 0
+            ? <th key={column} scope="row">{isEmpty(cell) ? '—' : cell}</th>
+            : <td key={column}>{isEmpty(cell) ? '—' : cell}</td>))}
+        </tr>)}</tbody></table>
+      : <div className="bv-cards"><p className="bv-table-caption">{caption}</p>
+        <ul>{shown.map((row, index) => <li key={index} className={rowClass(index)}><dl>
+          {row.map((cell, column) => <div key={column}><dt>{headings[column]}</dt><dd>{isEmpty(cell) ? '—' : cell}</dd></div>)}
+        </dl></li>)}</ul></div>}
+    {long && <p className="bv-excerpt">
+      <span>{open ? `All ${rows.length} rows shown.` : `Showing ${limit} of ${rows.length} rows.`}</span>{' '}
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? `Show the first ${limit}` : `Show all ${rows.length}`}</button>
+    </p>}
+  </div>;
+}
+
+/* ------------------------------------------------------------ controls */
+
+/** A slider with a typed twin. Only valid values reach the drawing; an invalid
+ * draft stays visible with its reason and the last valid drawing remains. */
+export function NumberSlider({ label, value, onChange, min, max, step, decimals = 2 }) {
   const id = useId();
-  const control = isValidElement(children) && typeof children.type === 'string'
-    ? cloneElement(children, { id, 'aria-describedby': error ? `${id}-error` : undefined })
-    : children;
-  return <label className={`bv-field${error ? ' is-invalid' : ''}`} htmlFor={id}>
-    <span>{label}{value !== undefined && <output htmlFor={id}>{value}</output>}</span>
-    {control}
-    {error && <span className="bv-field-error" id={`${id}-error`}>{error}</span>}
+  const [draft, setDraft] = useState(String(value));
+  const [error, setError] = useState('');
+  useEffect(() => { setDraft(String(value)); setError(''); }, [value]);
+  const apply = raw => {
+    setDraft(raw);
+    const text = raw.trim().replace('−', '-');
+    const parsed = text === '' ? NaN : Number(text);
+    const scaled = parsed * 10 ** decimals;
+    if (!Number.isFinite(parsed)) setError(`Type a number from ${round(min)} to ${round(max)}.`);
+    else if (parsed < min || parsed > max) setError(`Keep it from ${round(min)} to ${round(max)}.`);
+    else if (Math.abs(scaled - Math.round(scaled)) > 1e-9) setError(`Use at most ${decimals} decimal places.`);
+    else { setError(''); onChange(Number(parsed.toFixed(decimals))); }
+  };
+  return <label className="bv-field" htmlFor={id}>
+    <span>{label}</span>
+    <span className="bv-field-pair">
+      <input aria-label={`${label} slider`} type="range" min={min} max={max} step={step} value={value}
+        onChange={event => apply(event.target.value)} />
+      <input id={id} type="number" inputMode="decimal" min={min} max={max} step={step} value={draft}
+        aria-invalid={Boolean(error)} onChange={event => apply(event.target.value)} />
+    </span>
+    {error && <span className="bv-field-error" role="alert">{error}</span>}
   </label>;
 }
 
-/** A number field that publishes only a valid value. An unparsable or
- * out-of-range draft stays on screen with an explanation, and the model keeps
- * its last good state instead of being handed a silent substitute. */
-export function NumberField({ label, value, onChange, min, max, step = 'any', decimals = 2, suffix, disabled = false }) {
-  const [draft, setDraft] = useState(null);
-  const shown = draft === null ? String(value) : draft;
-  const problem = (() => {
-    if (draft === null) return null;
-    const trimmed = draft.trim();
-    if (trimmed === '' || trimmed === '-' || trimmed === '−') return 'Type a number.';
-    const parsed = Number(trimmed);
-    if (!Number.isFinite(parsed)) return 'That is not a number.';
-    if (parsed < min || parsed > max) return `Keep it between ${min} and ${max}.`;
-    if (Math.abs(parsed * 10 ** decimals - Math.round(parsed * 10 ** decimals)) > 1e-9) {
-      return `Use at most ${decimals} decimal place${decimals === 1 ? '' : 's'}.`;
-    }
-    return null;
-  })();
-  return <Field label={label} error={problem} value={suffix}>
-    <input type="number" inputMode="decimal" min={min} max={max} step={step} value={shown} disabled={disabled}
-      onChange={event => {
-        setDraft(event.target.value);
-        const parsed = Number(event.target.value);
-        if (event.target.value.trim() !== '' && Number.isFinite(parsed) && parsed >= min && parsed <= max
-          && Math.abs(parsed * 10 ** decimals - Math.round(parsed * 10 ** decimals)) <= 1e-9) {
-          onChange(Number(parsed.toFixed(decimals)));
-        }
-      }}
-      onBlur={() => setDraft(null)} aria-invalid={Boolean(problem)} />
-  </Field>;
-}
-
-export function Table({ caption, headings, rows, rowClass = () => undefined, scroll = false }) {
-  // Below the narrow breakpoint every cell becomes its own labelled row, which
-  // needs `display: block`; that drops the implicit table roles, so they are
-  // restored explicitly here rather than left to the layout.
-  return <div className={`bv-table-scroll${scroll ? ' bv-rows' : ''}`} role="region" aria-label={caption} tabIndex={0}>
-    <table role="table">
-      <caption>{caption}</caption>
-      <thead role="rowgroup"><tr role="row">
-        {headings.map(heading => <th key={heading} role="columnheader" scope="col">{heading}</th>)}
-      </tr></thead>
-      <tbody role="rowgroup">{rows.map((row, index) => <tr key={index} role="row" className={rowClass(index)}>
-        {row.map((cell, column) => (column === 0
-          ? <th key={column} role="rowheader" scope="row" data-label={headings[column]}>{cell}</th>
-          : <td key={column} role="cell" data-label={headings[column]}>{cell}</td>))}
-      </tr>)}</tbody>
-    </table>
-  </div>;
-}
-
-
-export const useInvestigation = useLiveInvestigation;
-
-
-
-
-
-export function LiveResult({ state, calculateInputs, blocked, describe }) {
-  const problem = useLiveResult(state, calculateInputs, blocked);
-  return <div data-live-exploration="result">
-    {problem ? <p role="status">{problem} The plots retain the last valid calculation; correct the inputs to update them.</p>
-      : <p role="status">Live calculation for the current controls. {describe}</p>}
-    <button type="button" disabled={Boolean(problem) || !state.result} onClick={state.snapshot}>Use current values as comparison baseline</button>
-  </div>;
-}
-
-/** A framed plot with one shared scale for everything drawn on it.
- *
- * `valueScale: 'log'` is available because one figure in this lesson spans two
- * orders of magnitude; the transform is always named in the caption. */
-export function Plot({
-  caption, describe, width = 340, height = 200,
-  padding = { left: 46, right: 14, top: 16, bottom: 34 },
-  domain, range, ticks, valueTicks, scale = 'linear', valueScale = 'linear',
-  formatTick = value => round(value, 2), formatValue = value => round(value, 3), children,
-}) {
-  const forward = (value, kind) => (kind === 'log' ? Math.log10(value) : value);
-  const scaleX = value => padding.left + (width - padding.left - padding.right)
-    * (forward(value, scale) - forward(domain[0], scale)) / (forward(domain[1], scale) - forward(domain[0], scale));
-  const scaleY = value => height - padding.bottom - (height - padding.top - padding.bottom)
-    * (forward(value, valueScale) - forward(range[0], valueScale)) / (forward(range[1], valueScale) - forward(range[0], valueScale));
-  const marks = ticks ?? Array.from({ length: 5 }, (_, index) => domain[0] + (domain[1] - domain[0]) * index / 4);
-  const sideMarks = valueTicks ?? [range[0], (range[0] + range[1]) / 2, range[1]];
-  return <figure className="bv-plot">
-    {caption && <figcaption>{caption}</figcaption>}
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={describe}>
-      {marks.map(value => <g key={`x${value}`}>
-        <line className="bv-grid" x1={scaleX(value)} x2={scaleX(value)} y1={padding.top} y2={height - padding.bottom} />
-        <text x={scaleX(value)} y={height - padding.bottom + 18} textAnchor="middle">{formatTick(value)}</text>
-      </g>)}
-      {/* Clamped inside the drawn box, so the lowest value label never lands on
-          the row of horizontal tick labels beneath the axis. */}
-      {sideMarks.map(value => <text key={`y${value}`} x={padding.left - 6} textAnchor="end"
-        y={Math.min(Math.max(scaleY(value) + 4, padding.top + 9), height - padding.bottom - 2)}>{formatValue(value)}</text>)}
-      <line className="bv-axis" x1={padding.left} x2={width - padding.right} y1={height - padding.bottom} y2={height - padding.bottom} />
-      <line className="bv-axis" x1={padding.left} x2={padding.left} y1={padding.top} y2={height - padding.bottom} />
-      {children(scaleX, scaleY)}
-    </svg>
-  </figure>;
-}
-
-/** A polyline through a function on the plot's own scale. */
-export function curve(scaleX, scaleY, domain, evaluate, samples = 121) {
-  return Array.from({ length: samples }, (_, index) => {
-    const x = domain[0] + (domain[1] - domain[0]) * index / (samples - 1);
-    return `${scaleX(x).toFixed(2)},${scaleY(evaluate(x)).toFixed(2)}`;
-  }).join(' ');
-}
-
-/** A polyline through recorded points. */
-export function polyline(points, scaleX, scaleY) {
-  return points.map(([x, y]) => `${scaleX(x).toFixed(2)},${scaleY(y).toFixed(2)}`).join(' ');
-}
-
-/** Three nonnegative quantities adding to one total, drawn as one track.
- *
- * Every part carries its own fill pattern and its own printed value, so the
- * three are distinguishable without colour and a part that is exactly zero says
- * so instead of becoming an invisible sliver. */
-export function Waterfall({ caption, describe, parts, totalLabel = 'total', digits = 6, unit = '' }) {
-  const total = parts.reduce((sum, part) => sum + part.value, 0);
-  const extent = Math.max(total, 1e-12);
-  return <div className="bv-waterfall" role="img" aria-label={describe}>
-    <p className="bv-caption">{caption}</p>
-    <div className="bv-waterfall-track">
-      {parts.map(part => (part.value > 0
-        ? <span key={part.name} className={`bv-waterfall-part ${part.className}`}
-          style={{ width: `${100 * part.value / extent}%` }} />
-        : null))}
-    </div>
-    <dl className="bv-waterfall-key">
-      {parts.map(part => <div key={part.name} className="bv-waterfall-row">
-        <dt><span className={`bv-swatch ${part.className}`} aria-hidden="true" />{part.name}</dt>
-        <dd>{part.value === 0 ? 'exactly 0' : `${round(part.value, digits)}${unit}`}</dd>
-      </div>)}
-      <div className="bv-waterfall-row is-total">
-        <dt>{totalLabel}</dt>
-        <dd>{round(total, digits)}{unit}</dd>
-      </div>
-    </dl>
-  </div>;
+/** A coloured key in HTML beside a drawing: line pattern, mark and name. */
+export function Key({ items }) {
+  return <p className="bv-key">{items.map((item, index) => <span key={index}>
+    <svg viewBox="0 0 30 12" width="30" height="12" aria-hidden="true">
+      {item.line !== false && <line x1="1" x2="29" y1="6" y2="6" stroke={item.colour} strokeWidth="2.4" strokeDasharray={item.dash || undefined} />}
+      {item.mark === 'dot' && <circle cx="15" cy="6" r="4" fill={item.colour} />}
+      {item.mark === 'square' && <rect x="11" y="2" width="8" height="8" fill={item.colour} />}
+      {item.mark === 'ring' && <circle cx="15" cy="6" r="4.5" fill="none" stroke={item.colour} strokeWidth="1.8" />}
+      {item.mark === 'block' && <rect x="2" y="1" width="26" height="10" fill={item.colour} />}
+      {item.mark === 'triangle' && <path d="M15,1 L20,11 L10,11 Z" fill={item.colour} />}
+    </svg>{item.name}</span>)}</p>;
 }

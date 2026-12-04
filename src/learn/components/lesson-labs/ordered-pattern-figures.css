@@ -1,0 +1,91 @@
+/* Drawings and labs for Binary Search, Sorting & Two-Pointer Patterns.
+   Vocabulary (follows the Linked Lists drawings): an array cell is a charcoal box with a sand outline,
+   its value in bold. A gap between cells is a thin tick; gaps that can still hold the answer are amber.
+   Pointer names (L, H, scan, read, left ...) are outlined tags whose line drops to the boundary or cell
+   they name: amber for the first pointer, blue for the second. The cell being inspected has an amber
+   outline and tint. Proved or finished cells are dashed and dimmed; brackets under cells name a region.
+   Record identity (A, B, ...) keeps one hue in every row: tied keys get blue, violet or rose, the rest
+   stay sand. A moved or copied value is a dashed amber arrow. No green or olive.
+   Text sizes are explicit classes, set in viewBox units; drawings are at most 340 units wide so labels
+   stay at 12 CSS px or more in the narrowest reading column. */
+.op-figure { margin: 1.6em 0 1.4em; min-width: 0; max-width: 100%; color: #ddd5c6; }
+.op-figure figcaption, .op-caption { margin: .4em 0 .8em; color: #cfc6b6; line-height: 1.65; }
+.op-panel-title { margin: .8em 0 0; color: #e6dccb; font-weight: 600; line-height: 1.5; }
+.op-svg { display: block; width: 100%; height: auto; margin: .5em 0; overflow: visible; }
+.op-svg text { font-family: inherit; fill: #e6dccb; }
+.op-svg .t13 { font-size: 13px; }
+.op-svg .t14 { font-size: 14px; }
+.op-svg .t15 { font-size: 15px; }
+.op-svg .t16 { font-size: 16px; }
+.op-svg .t17 { font-size: 17px; }
+.op-svg .is-dim { fill: #bfb39c; }
+.op-svg .is-faint { fill: #8f8574; }
+.op-svg .is-bold { font-weight: 700; }
+.op-svg .is-amber { fill: #eec06a; }
+.op-svg .is-blue { fill: #8dbcf0; }
+.op-svg .is-rose { fill: #ee9f8d; }
+.op-svg .is-violet { fill: #c6b0f0; }
+.op-svg .is-sand { fill: #d4c6a6; }
+.op-svg .op-cell { fill: #1d1a15; stroke: #b8a988; stroke-width: 1.6; }
+.op-svg .op-cell.hue-blue { stroke: #8dbcf0; stroke-width: 2.2; }
+.op-svg .op-cell.hue-violet { stroke: #c6b0f0; stroke-width: 2.2; }
+.op-svg .op-cell.hue-rose { stroke: #ee9f8d; stroke-width: 2.2; }
+.op-svg .op-cell.is-active { fill: #3b2e16; stroke: #eec06a; stroke-width: 3; }
+.op-svg .op-cell.is-window { fill: #2c2416; stroke: #eec06a; stroke-width: 2; }
+.op-svg .op-cell.is-proved { fill: none; stroke: #6f6552; stroke-dasharray: 4 3; }
+.op-svg .op-cell.is-empty { fill: none; stroke: #8f8574; stroke-dasharray: 5 4; }
+.op-svg .op-cell.is-saved { fill: #2a2112; stroke: #eec06a; stroke-width: 2; stroke-dasharray: 6 3; }
+.op-svg .op-cell.is-leaving { fill: none; stroke: #ee9f8d; stroke-width: 2; stroke-dasharray: 5 3; }
+.op-svg .op-cell.is-entering { fill: #14202c; stroke: #8dbcf0; stroke-width: 2.4; }
+.op-svg .is-lost { opacity: .5; }
+.op-svg .is-lost .op-cell { stroke-dasharray: 5 4; }
+.op-svg .op-run { fill: none; stroke: #8f8064; stroke-width: 1.2; }
+.op-svg .op-link { fill: none; stroke: #6f6552; stroke-width: 1.4; }
+.op-svg .op-tick { stroke: #6f6552; stroke-width: 1.2; }
+.op-svg .op-tick.is-open { stroke: #eec06a; stroke-width: 2.4; }
+.op-svg .op-tick.is-blue { stroke: #8dbcf0; stroke-width: 2.4; }
+.op-svg .op-arrow { fill: none; stroke: #b8a988; stroke-width: 1.8; }
+.op-svg .op-arrow.is-amber { stroke: #eec06a; stroke-width: 2.2; }
+.op-svg .op-arrow.is-blue { stroke: #8dbcf0; stroke-width: 2.2; }
+.op-svg .op-arrow.is-rose { stroke: #ee9f8d; stroke-width: 2; }
+.op-svg .op-arrow.is-faint { stroke: #8f8574; }
+.op-svg .op-arrow.is-dashed { stroke-dasharray: 7 4; }
+.op-svg .op-arc { fill: none; stroke-width: 2; }
+.op-svg .op-arc.is-sand { stroke: #b8a988; }
+.op-svg .op-arc.is-blue { stroke: #8dbcf0; }
+.op-svg .op-arc.is-amber { stroke: #eec06a; }
+.op-svg .op-bracket { fill: none; stroke: #b8a988; stroke-width: 1.6; }
+.op-svg .op-bracket.is-amber { stroke: #eec06a; }
+.op-svg .op-bracket.is-blue { stroke: #8dbcf0; }
+.op-svg .op-bracket.is-faint { stroke: #8f8574; stroke-dasharray: 4 3; }
+.op-svg .op-strike { fill: none; stroke: #ee9f8d; stroke-width: 2.2; stroke-linecap: round; }
+.op-svg .op-tag rect { fill: #2a2112; stroke: #eec06a; stroke-width: 1.6; }
+.op-svg .op-tag text { fill: #eec06a; }
+.op-svg .op-tag line { stroke: #eec06a; stroke-width: 1.6; }
+.op-svg .op-tag.is-blue rect { fill: #14202c; stroke: #8dbcf0; }
+.op-svg .op-tag.is-blue text { fill: #8dbcf0; }
+.op-svg .op-tag.is-blue line { stroke: #8dbcf0; }
+.op-svg .op-grid { stroke: #3a352c; stroke-width: 1; }
+.op-svg .op-input { stroke: #b8a988; stroke-width: 3.5; stroke-linecap: round; }
+.op-svg .op-union { stroke: #eec06a; stroke-width: 6; stroke-linecap: round; }
+.op-svg .op-dot { fill: #d4c6a6; }
+.op-svg .op-dot.is-amber { fill: #eec06a; }
+.op-svg .op-used { fill: #3b2e16; }
+.op-svg .op-slot { fill: none; stroke: #b8a988; stroke-width: 1.6; }
+.op-svg .op-idle { stroke: #6f6552; stroke-width: 1; stroke-dasharray: 3 3; }
+.op-steps { margin: .3em 0 .8em; padding-left: 1.2em; color: #cfc6b6; line-height: 1.65; }
+.op-steps li { margin: .2em 0; }
+
+/* Labs sit inline in the reading flow: no frame or banner, controls directly under the drawing. */
+.op-lab { margin: 1.4em 0 1.8em; min-width: 0; color: #ddd5c6; }
+.op-controls { display: flex; flex-wrap: wrap; gap: .6em 1em; align-items: end; margin: .3em 0 .7em; }
+.op-controls label { display: grid; gap: .3em; flex: 1 1 10em; min-width: 0; font-size: .9em; }
+.op-controls input[type=range] { width: 100%; padding: 0; accent-color: #e9b84d; }
+.op-controls select { width: 100%; }
+.op-readout { margin: .5em 0; color: #eec06a; font-weight: 600; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.op-note { color: #cfc6b6; line-height: 1.65; margin: .5em 0; }
+.op-rates { display: flex; flex-wrap: wrap; gap: .4em; margin: .3em 0 .5em; }
+.op-rates button { display: grid; gap: .1em; min-width: 4.2em; text-align: center; line-height: 1.3; }
+.op-rates button span { font-size: .8em; color: #cfc6b6; }
+.op-lab .nt-stepper { margin-top: .4em; padding-top: .6em; }
+.op-lab :is(button, input, select):focus-visible { outline: 2px solid #f0c86a; outline-offset: 3px; }

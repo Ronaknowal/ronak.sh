@@ -40,6 +40,18 @@ const measurementFixture = `sample_id,temperature,unit,site
 `;
 
 export const fileExamples = {
+  encoding: {
+    filename: 'decode_bytes.py',
+    code: String.raw`data = "°C".encode("utf-8")
+print(data)
+print(data.decode("utf-8"))
+print(data.decode("latin-1"))
+try:
+    "°C".encode("latin-1").decode("utf-8")
+except UnicodeDecodeError as error:
+    print(type(error).__name__ + ":", error.reason)`,
+    output: "b'\\xc2\\xb0C'\n°C\nÂ°C\nUnicodeDecodeError: invalid start byte",
+  },
   parse: {
     filename: 'parse_fields.py',
     code: String.raw`import csv
@@ -149,24 +161,58 @@ with TemporaryDirectory() as folder:
     output: 'before: 1\nafter: 2\nstaging name exists: False',
   },
   practice: {
-    filename: 'check_new_batch.py',
-    code: String.raw`from pathlib import Path
+    filename: 'check_rain_batch.py',
+    code: String.raw`import csv
+import math
+import re
+from pathlib import Path
 from tempfile import TemporaryDirectory
-from measurement_io import read_measurements
 
-source = "sample_id,temperature,unit,site\n004,0,C,lab\n005,,C,lab\n006,24,C,lab\n"
+FIELDS = ["sample_id", "rainfall", "unit", "site"]
+
+def read_rainfall(path):
+    records = []
+    seen = set()
+    with open(path, encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle, strict=True)
+        if reader.fieldnames != FIELDS:
+            raise ValueError("unexpected header or field order")
+        for record_number, row in enumerate(reader, start=1):
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f"record {record_number}: wrong field count")
+            sample_id = row["sample_id"]
+            if not re.fullmatch(r"[0-9]{3}", sample_id) or sample_id in seen:
+                raise ValueError(f"record {record_number}: invalid or duplicate ID")
+            seen.add(sample_id)
+            raw = row["rainfall"]
+            try:
+                value = None if raw == "" else float(raw)
+            except ValueError as error:
+                raise ValueError(f"record {record_number}: invalid numeric text {raw!r}") from error
+            if value is not None and (not math.isfinite(value) or not 0 <= value <= 500):
+                raise ValueError(f"record {record_number}: invalid rainfall")
+            if row["unit"] != "mm" or not row["site"].strip():
+                raise ValueError(f"record {record_number}: invalid unit or site")
+            records.append({"sample_id": sample_id, "rainfall": value,
+                            "unit": "mm", "site": row["site"]})
+    if not records:
+        raise ValueError("empty batch")
+    return records
+
+source = "sample_id,rainfall,unit,site\n210,0,mm,roof\n211,,mm,roof\n212,3.5,mm,roof\n"
 with TemporaryDirectory() as folder:
-    path = Path(folder) / "new.csv"
+    path = Path(folder) / "rain.csv"
     path.write_text(source, encoding="utf-8")
-    rows = read_measurements(path)
-    values = [r["temperature"] for r in rows if r["temperature"] is not None]
-    print("rows:", len(rows), "missing:", len(rows) - len(values))
-    print("mean:", sum(values) / len(values))
-    path.write_text(source.replace("006,24,C", "004,24,C"), encoding="utf-8")
+    rows = read_rainfall(path)
+    values = [r["rainfall"] for r in rows if r["rainfall"] is not None]
+    print([r["sample_id"] for r in rows])
+    print("rows:", len(rows), "measured:", len(values), "missing:", len(rows) - len(values))
+    print("mean:", sum(values) / len(values), "mm")
+    path.write_text(source.replace("212,3.5,mm", "212,3,5,mm"), encoding="utf-8")
     try:
-        read_measurements(path)
-    except ValueError:
-        print("duplicate rejected")`,
-    output: 'rows: 3 missing: 1\nmean: 12.0\nduplicate rejected',
+        read_rainfall(path)
+    except ValueError as error:
+        print("rejected:", error)`,
+    output: "['210', '211', '212']\nrows: 3 measured: 2 missing: 1\nmean: 1.75 mm\nrejected: record 3: wrong field count",
   },
 };

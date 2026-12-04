@@ -1,0 +1,443 @@
+{
+ "url": "http://localhost:7056/learn/topic/tensor-shapes-autograd-graphs-device-boundaries",
+ "widths": {
+  "390": {
+   "htmlFont": "16px",
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "column": 350,
+   "cut": {
+    "words": [],
+    "midWordBreaks": [
+     "tensor_shape_gradients_output.",
+     "tensor_boundary_audit_output.t"
+    ],
+    "wordsInScrollers": 3
+   },
+   "tables": [
+    {
+     "mode": "table",
+     "overflow": 0
+    },
+    {
+     "mode": "table",
+     "overflow": 0
+    },
+    {
+     "mode": "table",
+     "overflow": 0
+    },
+    {
+     "mode": "cards",
+     "overflow": 0
+    }
+   ],
+   "drawings": [
+    {
+     "name": "The affine layer drawn as grids to scale, with B =",
+     "width": 350,
+     "height": 295,
+     "minLabel": 13
+    },
+    {
+     "name": "Predictions p = [1, 3] with shape [2, 1] and targe",
+     "width": 350,
+     "height": 609,
+     "minLabel": 13
+    },
+    {
+     "name": "Three pullbacks from the incoming derivative G, a ",
+     "width": 350,
+     "height": 320,
+     "minLabel": 13
+    },
+    {
+     "name": "The computation graph for L = ½(w × x + b − target",
+     "width": 350,
+     "height": 344,
+     "minLabel": 13
+    },
+    {
+     "name": "Four tensor objects made from the product p = w × ",
+     "width": 350,
+     "height": 298,
+     "minLabel": 13
+    },
+    {
+     "name": "Top: a CPU leaf a = [2, −3], float32, requires gra",
+     "width": 350,
+     "height": 523,
+     "minLabel": 13
+    }
+   ],
+   "defaultIssues": [],
+   "minLabel": 13,
+   "labs": [
+    {
+     "lab": 0,
+     "states": 107,
+     "minLabel": 13,
+     "heights": [
+      609,
+      609
+     ],
+     "issueCount": 0,
+     "issues": [],
+     "controls": [
+      {
+       "control": "Target y0 2",
+       "changedDrawings": 1,
+       "distance": 37
+      },
+      {
+       "control": "Target y1 4",
+       "changedDrawings": 1,
+       "distance": 112
+      },
+      {
+       "control": "Reset targets",
+       "changedDrawings": 1,
+       "distance": 160
+      }
+     ],
+     "gap": {
+      "drawingToControls": 10,
+      "drawingBottomToLastControl": 204,
+      "drawingHeight": 609,
+      "screen": 844
+     },
+     "buttonsClipped": []
+    },
+    {
+     "lab": 1,
+     "states": 524,
+     "minLabel": 13,
+     "heights": [
+      344,
+      390
+     ],
+     "issueCount": 0,
+     "issues": [],
+     "controls": [
+      {
+       "control": "p",
+       "changedDrawings": 1,
+       "distance": 37
+      },
+      {
+       "control": "p.clone()",
+       "changedDrawings": 1,
+       "distance": 37
+      },
+      {
+       "control": "p.detach()",
+       "changedDrawings": 1,
+       "distance": 37
+      },
+      {
+       "control": "p.detach().clone()",
+       "changedDrawings": 1,
+       "distance": 83
+      },
+      {
+       "control": "Weight w 2",
+       "changedDrawings": 1,
+       "distance": 163
+      },
+      {
+       "control": "Target 0",
+       "changedDrawings": 1,
+       "distance": 238
+      },
+      {
+       "control": "Reset",
+       "changedDrawings": 1,
+       "distance": 230
+      }
+     ],
+     "gap": {
+      "drawingToControls": 10,
+      "drawingBottomToLastControl": 274,
+      "drawingHeight": 344,
+      "screen": 844
+     },
+     "buttonsClipped": []
+    }
+   ],
+   "errors": []
+  },
+  "1280": {
+   "htmlFont": "16px",
+   "scrollWidth": 1280,
+   "clientWidth": 1280,
+   "column": 760,
+   "cut": {
+    "words": [],
+    "midWordBreaks": [],
+    "wordsInScrollers": 3
+   },
+   "tables": [
+    {
+     "mode": "table",
+     "overflow": 0
+    },
+    {
+     "mode": "table",
+     "overflow": 0
+    },
+    {
+     "mode": "table",
+     "overflow": 0
+    },
+    {
+     "mode": "table",
+     "overflow": 0
+    }
+   ],
+   "drawings": [
+    {
+     "name": "The affine layer drawn as grids to scale, with B =",
+     "width": 760,
+     "height": 221,
+     "minLabel": 13
+    },
+    {
+     "name": "Predictions p = [1, 3] with shape [2, 1] and targe",
+     "width": 760,
+     "height": 542,
+     "minLabel": 13
+    },
+    {
+     "name": "Three pullbacks from the incoming derivative G, a ",
+     "width": 760,
+     "height": 338,
+     "minLabel": 13
+    },
+    {
+     "name": "The computation graph for L = ½(w × x + b − target",
+     "width": 760,
+     "height": 388,
+     "minLabel": 13
+    },
+    {
+     "name": "Four tensor objects made from the product p = w × ",
+     "width": 760,
+     "height": 365,
+     "minLabel": 13
+    },
+    {
+     "name": "Top: a CPU leaf a = [2, −3], float32, requires gra",
+     "width": 760,
+     "height": 641,
+     "minLabel": 13
+    }
+   ],
+   "defaultIssues": [],
+   "minLabel": 13,
+   "labs": [
+    {
+     "lab": 0,
+     "states": 107,
+     "minLabel": 13,
+     "heights": [
+      542,
+      542
+     ],
+     "issueCount": 0,
+     "issues": [],
+     "controls": [
+      {
+       "control": "Target y0 2",
+       "changedDrawings": 1,
+       "distance": 37
+      },
+      {
+       "control": "Target y1 4",
+       "changedDrawings": 1,
+       "distance": 37
+      },
+      {
+       "control": "Reset targets",
+       "changedDrawings": 1,
+       "distance": 28
+      }
+     ],
+     "gap": {
+      "drawingToControls": 10,
+      "drawingBottomToLastControl": 72,
+      "drawingHeight": 542,
+      "screen": 900
+     },
+     "buttonsClipped": []
+    },
+    {
+     "lab": 1,
+     "states": 524,
+     "minLabel": 13,
+     "heights": [
+      388,
+      388
+     ],
+     "issueCount": 0,
+     "issues": [],
+     "controls": [
+      {
+       "control": "p",
+       "changedDrawings": 1,
+       "distance": 37
+      },
+      {
+       "control": "p.clone()",
+       "changedDrawings": 1,
+       "distance": 37
+      },
+      {
+       "control": "p.detach()",
+       "changedDrawings": 1,
+       "distance": 83
+      },
+      {
+       "control": "p.detach().clone()",
+       "changedDrawings": 1,
+       "distance": 130
+      },
+      {
+       "control": "Weight w 2",
+       "changedDrawings": 1,
+       "distance": 134
+      },
+      {
+       "control": "Target 0",
+       "changedDrawings": 1,
+       "distance": 134
+      },
+      {
+       "control": "Reset",
+       "changedDrawings": 1,
+       "distance": 126
+      }
+     ],
+     "gap": {
+      "drawingToControls": 10,
+      "drawingBottomToLastControl": 170,
+      "drawingHeight": 388,
+      "screen": 900
+     },
+     "buttonsClipped": []
+    }
+   ],
+   "errors": []
+  }
+ },
+ "text": {
+  "rawNotation": [
+   "nd matched training looptensor_shape_gradients.pyCopyDownloa",
+   "ched training looptensor_shape_gradients.pyCopyDownload appl",
+   "and evaluation pattern.bashrun_tensor_contracts.shCopyDownlo",
+   "luation pattern.bashrun_tensor_contracts.shCopyDownloadRun w",
+   "oading program…Download tensor_shape_gradients_output.txt re",
+   " program…Download tensor_shape_gradients_output.txt repeats ",
+   "ownload tensor_shape_gradients_output.txt repeats the invest",
+   "oading program…Download tensor_boundary_audit.pyThe audit ch",
+   "ogram…Download tensor_boundary_audit.pyThe audit checks the ",
+   "oading program…Download tensor_boundary_audit_output.txtRead",
+   "ogram…Download tensor_boundary_audit_output.txtRead against",
+   "Download tensor_boundary_audit_output.txtRead against the g",
+   "ram.teaching-autodiff.pyreduce_to_shapeDownloadtensor_shape_",
+   ".teaching-autodiff.pyreduce_to_shapeDownloadtensor_shape_gra",
+   "yreduce_to_shapeDownloadtensor_shape_gradients.pyDownload te",
+   "e_to_shapeDownloadtensor_shape_gradients.pyDownload tensor_s",
+   "pe_gradients.pyDownload tensor_shape_gradients.pyDownloadten",
+   "dients.pyDownload tensor_shape_gradients.pyDownloadtensor_sh",
+   "ape_gradients.pyDownloadtensor_shape_gradients_output.txtDow",
+   "adients.pyDownloadtensor_shape_gradients_output.txtDownload ",
+   "Downloadtensor_shape_gradients_output.txtDownload tensor_sha",
+   "ents_output.txtDownload tensor_shape_gradients_output.txtDow",
+   "utput.txtDownload tensor_shape_gradients_output.txtDownloadp",
+   "ownload tensor_shape_gradients_output.txtDownloadpytorch_sta",
+   "ents_output.txtDownloadpytorch_state_and_gradients.pygradien",
+   "utput.txtDownloadpytorch_state_and_gradients.pygradient prog",
+   "t.txtDownloadpytorch_state_and_gradients.pygradient programD",
+   "gradient programDownloadtensor_boundary_audit.pyDownload ten",
+   "programDownloadtensor_boundary_audit.pyDownload tensor_bound",
+   "undary_audit.pyDownload tensor_boundary_audit.pyDownloadtens",
+   "dit.pyDownload tensor_boundary_audit.pyDownloadtensor_bounda",
+   "oundary_audit.pyDownloadtensor_boundary_audit_output.txtDown",
+   "udit.pyDownloadtensor_boundary_audit_output.txtDownload tens",
+   "yDownloadtensor_boundary_audit_output.txtDownload tensor_bou",
+   "udit_output.txtDownload tensor_boundary_audit_output.txtDown",
+   "ut.txtDownload tensor_boundary_audit_output.txtDownloadrun_t",
+   "Download tensor_boundary_audit_output.txtDownloadrun_tensor_",
+   "ry_audit_output.txtDownloadrun_tensor_contracts.shbash examp",
+   "t_output.txtDownloadrun_tensor_contracts.shbash exampleDownl"
+  ],
+  "processWords": [
+   " PyTorch examples run in your own environment.Change the ava",
+   "rds dependencies, not storage ownership5.Explain a missing g",
+   "t in the batch instead of its own target. The array operatio",
+   "tive at every residual is its own value divided by B × O. Na",
+   "sions, so your run shows your own.Output of one run (NumPy 2",
+   "rds dependencies, not storage ownershipNow isolate a scalar ",
+   "t computed from the network’s own estimate may need to stay ",
+   ") and p.detach().clone() each own a buffer. Only p and p.clo"
+  ],
+  "runOns": [
+   "cs on this routeLearning compass11 sectionsFollow a batch fr",
+   "ision. Two arrays of shape [32,32] can represent observation",
+   ". It also makes predictions [B,1] subtract legally from targ",
+   "eeps the predictions at p = [1,3] with shape [2,1] and lets ",
+   "ons at p = [1,3] with shape [2,1] and lets you move the two ",
+   " shape alignment that turns [2,1] and [2] into [2,2], and th",
+   "at turns [2,1] and [2] into [2,2], and the stretched cross s",
+   "tives move.With predictions [1,3] and paired targets [2,4], ",
+   "ns [1,3] and paired targets [2,4], the correct residual colu",
+   "the cross-comparison it is [−1,0]: prediction 3 is already a",
+   " one hides this bug because [1,1] and [1] broadcast to the i",
+   "n (NumPy 2.4.4, PyTorch 2.6.0+cu124)Loading program…Download",
+   "eaf lives. Converting a to float64 keeps a edge back to a; ",
+   " back to a; converting it to int64 cuts the edge.Converting ",
+   " edge.Converting a tracked float32 value to float64, squarin",
+   "a tracked float32 value to float64, squaring it and taking a",
+   "ends gradients back to the float32 leaf. The converted value",
+   "e is a non-leaf, while the float32 tensor remains the starti",
+   "e CPU. Run with PyTorch 2.6.0+cu124 on an NVIDIA GPU, that b",
+   "put of one run (PyTorch 2.6.0+cu124, CUDA available)Loading ",
+   "that must be rejected. Use float64 for small finite-differen",
+   " batch of three predictions [2,1,5] is shaped [3,1]; its tar",
+   "atch of three predictions [2,1,5] is shaped [3,1]; its targe",
+   "edictions [2,1,5] is shaped [3,1]; its targets [1,2,3] are s",
+   "s shaped [3,1]; its targets [1,2,3] are shaped [3]. With hal",
+   "shaped [3,1]; its targets [1,2,3] are shaped [3]. With half ",
+   " and 2. The cross matrix is [3,3], one column per target, so",
+   "umn.SolutionSum rows to get [9,12]. An extra mean gives [3,4",
+   "[9,12]. An extra mean gives [3,4], reducing the derivative b",
+   "tance criteriaThe output is [B,3], W is [F,3], bias is [3], ",
+   "iaThe output is [B,3], W is [F,3], bias is [3], and library "
+  ],
+  "leftRight": [
+   "ng aligns dimensions from the right. Equal lengths align; a ",
+   " 3 and F = 2, the sizes drawn above.The ordinary route uses ",
+   "shape program prints the JSON below. Its first two keys repo",
+   "undary explicitly.The drawing below separates the two questi",
+   "ce to [9, 4], while the clone left it at [2, 4]. Transfer ti",
+   "informative.The shape program above already follows that pat",
+   "ion, labs, code and exercises above are self-contained.Code "
+  ],
+  "hyphenMinus": [],
+  "literals": []
+ },
+ "leaks": [
+  {
+   "task": 1,
+   "hits": []
+  },
+  {
+   "task": 3,
+   "hits": [
+    "same device … perations usually need compatible operands on the same device; constants created accidenta"
+   ]
+  }
+ ],
+ "practiceText": "8. Practice: keep the meaning across a boundary\n1. A valid shape, the wrong pairs\n\nA batch of three predictions [2,1,5] is shaped [3,1]; its targets [1,2,3] are shaped [3]. With half mean squared error, compute the paired loss and its gradient with respect to the predictions, then the accidental cross-comparison loss and gradient that pred - target produces.\n\nHint\n\nThe paired residuals are 1, −1 and 2. The cross matrix is [3,3], one column per target, so the mean divides by nine.\n\nSolution\n\nPaired: the squared residuals sum to 6, so the loss is 6 ÷ (2 × 3) = 1, and the gradient is the residuals divided by 3: [1/3, −1/3, 2/3]. Cross: the rows are [1, 0, −1], [0, −1, −2] and [4, 3, 2]. Their squares sum to 36, so the loss is 36 ÷ (2 × 9) = 2. Each prediction’s gradient is its row sum divided by 9: [0, −1/3, 1]. The first prediction, 2, equals the mean of the three targets, so the wrong objective gives it no push at all, while the paired objective says it is 1 too high.\n\n2. Reverse a reused bias\n\nA bias [2] is broadcast over three rows. The incoming derivative after all loss scaling is [[1, 2], [3, 4], [5, 6]]. What is the bias derivative? What would an extra mean incorrectly produce?\n\nHint\n\nOne bias element contributed to every row of its output column.\n\nSolution\n\nSum rows to get [9,12]. An extra mean gives [3,4], reducing the derivative by three even though the incoming matrix already contains the loss reduction’s scaling.\n\n3. A fixed target on the GPU\n\nA frozen teacher network and a student both live on cuda:0. The training step computes t = teacher(x) and loss = ((student(x) - t) ** 2).mean(), and the teacher’s parameters still have requires_grad=True. (a) Which parameters receive gradients from loss.backward()? (b) One colleague proposes t = teacher(x).detach(), another t = teacher(x).detach().cpu(). What does each do? (c) What does wrapping the teacher call in torch.no_grad() change compared with detaching afterwards?\n\nHint\n\nAsk the graph question and the device question separately, then ask what the teacher’s forward pass records.\n\nSolution\n\n(a) Both. t is the output of tracked operations, so backward reaches the teacher’s weights too: they accumulate gradients, and an optimizer that holds them would change the teacher. (b) detach() cuts the edge and leaves t on cuda:0, so only the student receives gradients. Adding .cpu() moves t to the CPU, and subtracting it from the student’s GPU output raises an error about tensors on two devices (PyTorch 2.6.0: “Expected all tensors to be on the same device”). (c) Under no_grad() the teacher’s operations are not recorded at all: t has no grad_fn and the activations backward would need are never saved, which also saves memory. The student’s gradients are the same as with detach().\n\n4. Change the output dimension\n\nExtend the shape program to three outputs with distinct targets. Verify all manual and library gradients, B = 1, a wrong target shape, and at least one finite-difference weight derivative. Explain the denominator and the nn.Linear weight orientation.\n\nHint\n\nG uses B × 3 for a mean over every output entry. Perturb exactly one W entry by ±h while keeping the others fixed.\n\nAcceptance criteria\n\nThe output is [B,3], W is [F,3], bias is [3], and library weight is [3,F]. The finite difference agrees within a stated tolerance; invalid targets are rejected instead of broadcasting. Matched initial values and updates keep manual and library trajectories aligned.",
+ "errors": []
+}

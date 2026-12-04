@@ -1,6 +1,6 @@
 """Small executable calibration/conformal mechanisms. Run with Python 3.12+.
 
-Dependencies: numpy, scipy, scikit-learn. All fixtures are constructed; no
+Dependencies: numpy, scipy, scikit-learn. All examples are constructed; no
 numbers are represented as model benchmarks. Output: checked-results.json.
 """
 from fractions import Fraction
@@ -172,7 +172,7 @@ def main():
             "brier_before": float(np.mean((np.array(p)-y)**2)),
             "brier_repaired": float(np.mean((np.array(repaired)-y)**2)),
             "auc_before": float(roc_auc_score(y,p)), "auc_repaired": float(roc_auc_score(y,repaired)),
-            "boundary_fixture": reliability([0,.5,1],[0,1,1],[0,.5,1])},
+            "boundary_example": reliability([0,.5,1],[0,1,1],[0,.5,1])},
         "sigmoid": fit_sigmoid(score, labels), "pav": fit_pav(score, labels),
         "pav_ties": fit_pav([-2,-2,0,1],[1,0,0,1]),
         "pav_ties_changed": fit_pav([-2,-2,0,1],[1,0,1,1]),
@@ -192,7 +192,7 @@ def main():
             "coarse_brier": .16,"full_brier": .15,"coarse_cost":16,"full_cost":14},
         "label_shift": {"sensitivity": .8,"false_positive_rate":.2,
             "ppv_at_prior_half": .8,"ppv_at_prior_tenth": (.8*.1)/(.8*.1+.2*.9)},
-        "practice": {"rank_n14_alpha_point2": conformal_rank(14,.2),
+        "further_checks": {"rank_n14_alpha_point2": conformal_rank(14,.2),
             "pav": fit_pav([1,2,3,4,5,6],[0,1,0,1,0,1]),
             "cqr_scores": [-2,-1,0,1,3],"cqr_q": conformal_threshold([-2,-1,0,1,3],.4),
             "cqr_negative_q": conformal_threshold([-5,-4,-3,-2,-1],.4)}

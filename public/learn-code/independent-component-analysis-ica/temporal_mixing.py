@@ -1,4 +1,4 @@
-"""N11: an analytic lag mechanism and a separate new empirical single-lag route."""
+"""An analytic lag mechanism and a separate empirical single-lag route."""
 import numpy as np
 from centered_pca import real_table
 from population_whitening import PopulationWhitening

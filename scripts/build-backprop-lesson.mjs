@@ -17,7 +17,7 @@ for (const name of ['teaching-autodiff.py', 'digits-400.csv', 'author-calculatio
 const provenance = fs.readFileSync(`${packet}/data-provenance.md`, 'utf8').replace('[fixture and full provenance](../perceptrons-neurons-activation-functions/data-provenance.md)', 'fixture and full provenance (reproduced below)') + '\n\n' + fs.readFileSync('docs/teaching/drafts/perceptrons-neurons-activation-functions/data-provenance.md', 'utf8').replace('Exact source IDs are retained in calculated-inputs.json.', 'Every source ID is retained in digits-400.csv; the program reproduces the instructional split.');
 fs.writeFileSync(`${assetRoot}/data-provenance.md`, provenance);
 const recorded = JSON.parse(fs.readFileSync(`${packet}/calculated-inputs.json`, 'utf8'));
-fs.writeFileSync('src/learn/data/backprop-training.js', `// Source: retained calculated-inputs.json; complete CPU teaching-engine runs.\nexport const backpropTraining = ${JSON.stringify({ versions: recorded.versions, xorTraining: recorded.xorTraining, digitTraining: recorded.digitTraining }, null, 2)};\n`);
+fs.writeFileSync('src/learn/data/backprop-training.js', `// Source: gradient-checks-output.json (xorTraining, digitTraining), written by CPU runs of teaching-autodiff.py.\nexport const backpropTraining = ${JSON.stringify({ versions: recorded.versions, xorTraining: recorded.xorTraining, digitTraining: recorded.digitTraining }, null, 2)};\n`);
 
 const json = JSON.stringify;
 function readableProse(value) {
@@ -117,7 +117,7 @@ while (index < lines.length) {
     const sections = lines.filter(line => line.startsWith('## ')).map(line => line.slice(3));
     output.push(`<nav className="backprop-section-route" aria-label="Backpropagation section route"><p>Jump within this lesson</p><ol>${sections.map(section => `<li><a href="#${section.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}">${inline(section)}</a></li>`).join('')}</ol></nav>`);
   }
-  if (prose.startsWith('The author checks compared every parameter')) output.push('<Prose>Replay the <a href="/learn-assets/backpropagation/author-calculations.py">complete same-state checking program</a> beside the engine and CSV; compare its output with the <a href="/learn-assets/backpropagation/calculated-inputs.json">recorded calculations</a>. It needs the NumPy/scikit-learn environment above plus PyTorch 2.14.0 (CPU is sufficient).</Prose>');
+  if (prose.startsWith('The author checks compared every parameter')) output.push('<Prose>Run <a href="/learn-assets/backpropagation/gradient-checks.py">gradient-checks.py</a> beside the engine and CSV. It writes every value it checks to gradient-checks-output.json; compare yours with <a href="/learn-assets/backpropagation/gradient-checks-output.json">the output of a CPU run in the environment above</a>. It needs the NumPy/scikit-learn environment above plus PyTorch 2.14.0 (CPU is sufficient).</Prose>');
   if (prose.startsWith('**Investigation A')) output.push('<BackpropFitLab />');
   if (prose.startsWith('**Investigation F')) output.push('<BackpropDifferenceLab />');
 }

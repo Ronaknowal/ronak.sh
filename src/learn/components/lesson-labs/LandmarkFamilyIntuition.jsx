@@ -5,8 +5,8 @@ import './landmark-family-intuition.css';
 
 export function DenseFeatureReuseFigure() {
   return <figure className="landmark-family-intuition" data-figure="landmark-dense-reuse" aria-label="A dense block appends new channels; earlier channels remain available">
-    {[0, 1, 2, 3, 4].map(step => <section className="landmark-dense-row" key={step}><h5>{step === 0 ? 'Initial state' : `After layer ${step}`}: {8 + 3 * step} channels</h5><div><span>Original 8</span>{Array.from({ length: step }, (_, i) => <span key={i} className={i === step - 1 ? 'landmark-new-features' : ''}>L{i + 1}: 3</span>)}</div></section>)}
-    <figcaption>Violet marks the three channels each layer adds; every layer reads all groups to its left. For a simplified 3×3 dense layer that directly emits 3 channels, layer 1 has 9 × 8 × 3 = 216 weights; layer 4 has 9 × 17 × 3 = 459. Constant output growth does not imply constant per-layer cost. Actual DenseNet bottlenecks and transition compression add their own contracts.</figcaption>
+    {[0, 1, 2, 3, 4].map(step => <section className="landmark-dense-row" key={step}><h5>{step === 0 ? 'Initial state' : `After layer ${step}`}: {8 + 3 * step} channels</h5><div><span>Input 8</span>{Array.from({ length: step }, (_, i) => <span key={i} className={i === step - 1 ? 'landmark-new-features' : ''}>L{i + 1}: 3</span>)}</div></section>)}
+    <figcaption>Violet marks the three channels each layer adds; every layer reads all the groups that come before it in its row. For a simplified 3×3 dense layer that directly emits 3 channels, layer 1 has 9 × 8 × 3 = 216 weights; layer 4 has 9 × 17 × 3 = 459. Constant output growth does not imply constant per-layer cost. Actual DenseNet bottlenecks and transition compression add their own contracts.</figcaption>
   </figure>;
 }
 

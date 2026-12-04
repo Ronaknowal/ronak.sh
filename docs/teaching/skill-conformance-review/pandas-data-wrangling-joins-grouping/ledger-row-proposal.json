@@ -1,0 +1,108 @@
+{
+  "pandas-data-wrangling-joins-grouping": {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T11:39:59.199Z",
+      "manuscript": "src/learn/data/topics/pandas-data-wrangling-joins-grouping.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/PandasDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/pandas-data-wrangling-joins-grouping.jsx": "f114166c24ab171c6ad9526a4f97eda7cf834b7514f35dcd9182b8b699db5852",
+        "src/learn/components/lesson-labs/PandasDrawings.jsx": "8dc4812fa299a6ea887cd5fab86a7ea6e9346133025812454936e73eb79d6d6a",
+        "src/learn/components/lesson-labs/pandas-drawing.css": "da50a0a622c987e9a422da63165d0e1c973622a7baed7ad8b55265a9717c3232",
+        "src/learn/components/lesson-labs/PandasFoundationsLabs.jsx": "ab45261e87de74a347d4cd73164b199c3b60c8b03160e239caa9627f0ddd717e",
+        "src/learn/components/lesson-labs/PandasJoinLab.jsx": "6e4d9d298b4c773a4c98f729789ed76576a8d2a096fb90e29c0a63874ab72b5b",
+        "src/learn/components/lesson-labs/PandasPivotLab.jsx": "02e118e5515d581be07ecfb527bf6f9e4c07b3e33aa993732cbcdd7d798bf218",
+        "src/learn/data/pandas-examples.js": "60df1a0d72cd57b66cfa626c0591747ed9ecb3302d9cba8b9f2c66f866bb84db",
+        "src/learn/data/pandas-practice-examples.js": "25bd6f0e3a94128c22f8da7886b301b5b3b56d714ad8784b78d646da25c04570",
+        "src/learn/data/pandas-foundations-model.js": "3023cf9da4922ed9f62de31adaf7cc02feedd1a5d812ff21d81430f5a53fb2fe",
+        "src/learn/data/pandas-join-model.js": "4861e15a3aed0208d03d70595cf6d09921173fbcc2d1ecd0d00adbf251de68a6",
+        "src/learn/data/pandas-pivot-model.js": "21955f4ef52fc60d194ebca746ca2144ef3b0ebe2480f5a09edfdebcb5a2be84",
+        "src/learn/data/curriculum/blueprints/pandas-data-wrangling-joins-grouping.js": "55240648059a777342923944fc1e5e16bc09546f8e6225d79b66c56bdf08bbc8"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Skill-conformance corrections applied (drawn DataFrame, traced join, split-apply-combine, new practice cases); awaiting independent closure review.",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "NEXT-THREE-REIMPLEMENTATION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.814Z",
+          "manuscript": "src/learn/data/topics/pandas-data-wrangling-joins-grouping.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/pandas-data-wrangling-joins-grouping.jsx": "c93291d9183ac4eceb6c89b0828ddb239dc16583de48ff298192b796018cd870",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/pandas-data-wrangling-joins-grouping.js": "79fb1b3af42abc82af21d9987be51546eab7a65168ab62c1873f778095c35035",
+            "src/learn/data/pandas-examples.js": "a6bc1462a92b5ee48a2da5c496dfad60285a0209da9ba0fa56fec26463c56550",
+            "src/learn/data/pandas-practice-examples.js": "70dd5f9cd6ac55aa1b464d92cce4bea0e27152ff472f61fa7495b87c3f00d8be"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.816Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/pandas-data-wrangling-joins-grouping.jsx": "c93291d9183ac4eceb6c89b0828ddb239dc16583de48ff298192b796018cd870",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+            "src/learn/components/lesson-labs/PandasJoinLab.jsx": "f65d323d1bd52c02d7a515b8e10674d5dd8529a400984d4021c62f259d695748",
+            "src/learn/data/pandas-join-model.js": "416f0a9bfb15bc3e2ed691a23ce32051cd5a0dfe4146863e52af4911ddab5c24",
+            "src/learn/components/lesson-labs/python-trace.css": "821f6009cba3a2b9e9e897890f51895b00070132e650fe6f074e494164a28d33",
+            "src/learn/data/pandas-examples.js": "a6bc1462a92b5ee48a2da5c496dfad60285a0209da9ba0fa56fec26463c56550",
+            "src/learn/data/pandas-practice-examples.js": "70dd5f9cd6ac55aa1b464d92cce4bea0e27152ff472f61fa7495b87c3f00d8be",
+            "src/learn/components/lesson-labs/PandasFoundationsLabs.jsx": "61b668b9d76ecd2ecf421e953299f0d6959370d0778e8c71b790ccf3b0a3d50a",
+            "src/learn/components/lesson-labs/LessonInvestigation.jsx": "0ade79e700801808e8b2de48818a5c9895ab04bdbf73251c0e13124ef0363bd5",
+            "src/learn/components/lesson-labs/lesson-investigations.css": "ea2d4645ec0cbaa96aa1833f9ff38d6f6b8c2f0d8882db8b6d76571bf7614c69",
+            "src/learn/data/pandas-foundations-model.js": "2070d2c7e926cd6710ea60824b44429e009592a9d88dbbc23211e8054879bb0d",
+            "src/learn/components/lesson-labs/PandasPivotLab.jsx": "facfb6b9136c93b920e3b613e595384daba0deec5d28199ce2abc2a82b2b7dc9",
+            "src/learn/data/pandas-pivot-model.js": "6fa575651b64bd8ebc62eb22ad637c88c1d00e38bcf30892034b6fb2fe10e9f8",
+            "src/learn/components/lesson-labs/scientific-concept-visuals.css": "6ee7e1cee6f26992fa7cc4457573d982661478a156a1d3fd1fd38299499f45ea",
+            "src/learn/data/curriculum/blueprints/pandas-data-wrangling-joins-grouping.js": "79fb1b3af42abc82af21d9987be51546eab7a65168ab62c1873f778095c35035"
+          }
+        },
+        "previousRevisions": [
+          {
+            "revision": 1,
+            "deliveryMode": "full",
+            "content": {
+              "status": "complete"
+            },
+            "implementation": {
+              "status": "complete"
+            },
+            "record": "NEXT-THREE-REIMPLEMENTATION.md",
+            "legacyReview": true
+          }
+        ],
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      }
+    ]
+  }
+}

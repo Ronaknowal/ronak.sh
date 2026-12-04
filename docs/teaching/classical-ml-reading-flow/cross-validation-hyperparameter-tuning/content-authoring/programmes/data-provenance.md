@@ -1,20 +1,16 @@
-# Cross-validation: input and quantitative provenance
+# The Penguins data
 
-The included `penguins.csv` is byte-identical to the preceding Feature Scaling packet's public Palmer Penguins input. Source https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv; project https://allisonhorst.github.io/palmerpenguins/ declares CC0. Credit Allison Horst, Alison Hill and Kristen Gorman, and the original Palmer Station measurements by Gorman and colleagues. The original measurement context differs from our instructional species-classification task.
+`penguins.csv` is the Palmer Penguins dataset from the [palmerpenguins project](https://allisonhorst.github.io/palmerpenguins/) by Allison Horst, Alison Hill and Kristen Gorman, released under CC0. The measurements were collected at Palmer Station, Antarctica, by Dr Kristen Gorman and colleagues. The file was downloaded from <https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv> and has all 344 rows in their original order.
 
-SHA-256 `f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93`; 15,241 bytes; all344 original rows in original order. Four numeric measurement features (bill length/depth and flipper length inmm, body mass ing) plus recorded sex. Species is the target; island,year and zero-based source-row position are excluded from X. Numeric missing cells and eleven missing sex entries remain in the source and are imputed only within the relevant training fold.
+The researchers collected these measurements to study the birds, not to build a species classifier; the classification task is our teaching use of their data.
 
-Three outer stratified folds use random_state41, sizes115/115/114; inner stratified folds use random_state73 inside each outer training subset. Candidate enumeration is neighbor count3,5,11 crossed with StandardScaler,RobustScaler, as shown in calculated-inputs.json. Exact ties take first enumerated candidate. The entire imputer/scaler/encoder/KNN pipeline is fitted in every inner fold. Outer training sizes are229/229/230. All original-row inner/outer indices, candidate scores, outer predictions/truth and selected settings are retained.
+## How the lesson uses it
 
-Recorded outer selections:11/Standard,3/Standard,3/Robust; correct114/115,114/115,112/114. Majority baselines51/115,51/115,50/114. Pooled340/344=.9883720930; unweighted fold mean.9883549453. Final all-data search selects3/Standard, inner selection score.9913043478. This familiar-data example demonstrates a reproducible protocol; it is not new independent evidence validating the preceding lesson's chosen scaler. The random-row split does not certify future-season or unseen-site deployment.
+- **Inputs:** bill length and depth (mm), flipper length (mm), body mass (g) and recorded sex.
+- **Target:** species (Adelie, Chinstrap or Gentoo).
+- **Not used as inputs:** island, year and the row's position in the file.
+- **Missing values:** each numeric measurement is missing in two rows and sex in eleven. These rows stay in the data; each training fold fills its own gaps.
 
-`author-calculations.py` performed this bounded calculation with read-only shared Python3.12.14, NumPy2.3.5, pandas3.0.1 and scikit-learn1.9.1. All actual fits were small and serial, with error_score='raise'; no warnings/failures appeared. The retained result contains no timing benchmark. Main manuscript program is a complete equivalent extraction, not claimed independently executed verbatim. Formal native/browser validation is deferred.
+The experiment uses three outer stratified folds (shuffled, seed 41) of 115, 115 and 114 rows, and three inner stratified folds (shuffled, seed 73) inside each outer training set. The six candidates cross k = 3, 5, 11 with StandardScaler and RobustScaler; equal scores go to the first candidate in that order. The outer folds choose 11/Standard, 3/Standard and 3/Robust and score 114/115, 114/115 and 112/114, so 340/344 = 0.9883720930 pooled and 0.9883549453 as an equal-fold mean. Training-majority baselines score 51, 51 and 50. Selection on all 344 rows chooses 3/Standard with inner score 0.9913043478.
 
-Constructed evidence in the same result file:
-
-- Seven-row remainder-safe3-fold1NN trace, each exact held-out prediction and correct count.
-- Exhaustive16-label-pattern selection calculation: two constant candidates average selected score.6875; all16 candidates score1; true independent fair-label future accuracy.5.
-- Analytic random-hit probabilities for stated masses/trial counts.
-- Sixteen-row two-by-two nested1NN/3NN example and actual recomputed label-edit traces for row7 and row3. The row3 case was selected after enumerating single-label edits to locate a clear instructional change in selected count; it is a constructed mechanism example, not a favorable empirical model comparison. Base and full changed states are preserved.
-
-The tiny nested calculations were added in a bounded separate call using the same saved Python function; the expensive real pipeline calculation was not repeated for those changes. The author script recreates both sections in one execution if needed later. A transient Python import cache was removed after preserving these results. No downloaded PDFs, screenshots, disposable logs or new environment is retained. Keep the CSV/result/calculation pair as required inputs to the pending implementation.
+Shuffled row folds assess species prediction for birds like those in this file. They say nothing about a new island or a later season.

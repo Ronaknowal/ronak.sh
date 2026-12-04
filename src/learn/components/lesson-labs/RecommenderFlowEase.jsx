@@ -26,7 +26,7 @@ export function EaseReconstructionFigure(){
     result={result.available?`U${state.user}/I${state.target} score ${n(result.scores[state.user][state.target])}; prohibited self coefficient 0. Direct excluded solve and P-column normalization agree. Full B stores ${items**2} weights; dense work terms UI²=${users*items**2}, I³=${items**3}.`:`Current λ ${n(state.lambda)}: ${result.reason} No hidden ridge or pseudoinverse is inserted.`}>
     <RecMatrix
       columnHues={Array.from({ length: items }, (_, k) => itemHue(k))} label="X: actual binary user×item data; selected editable cell" rows={state.X} columns={itemNames} rowNames={userNames} selected={state.cell} onSelect={(user,item)=>patch({cell:[user,item]})} />
-    <div className="rec-flow-values"><Port hue={state.target}>Target column y = X_I{state.target}</Port><span>Prohibit B_{state.target},{state.target}=0 before solving</span><Wire /><strong>Z excludes I{state.target}</strong></div>
+    <div className="rec-flow-values"><Port hue={state.target}>Target column y = X<sub>I{state.target}</sub></Port><span>Prohibit B<sub>{state.target}{state.target}</sub> = 0 before solving</span><Wire /><strong>Z excludes I{state.target}</strong></div>
     {result.available?<><div className="rec-flow-parallel"><RecMatrix
       columnHues={result.others.map(itemHue)} label={`Z: allowed inputs ${result.others.map(item=>`I${item}`).join(', ')||'none'}`}
       rows={result.Z} columns={result.others.map(item=>`I${item}`)} rowNames={userNames} />
@@ -50,15 +50,15 @@ export function EaseReconstructionFigure(){
       <div className="rec-flow-values"><span>G P = identity: solve each column action</span><Wire /><strong>P</strong></div>
       <RecMatrix
       columnHues={Array.from({ length: items }, (_, k) => itemHue(k))} rowHues={Array.from({ length: items }, (_, k) => itemHue(k))} label="P: full solved identity-column actions" rows={result.P} columns={itemNames} rowNames={itemNames} />
-      <div className="rec-flow-array-operation"><div className="rec-flow-values"><Port hue={state.target}>Constraint e_jᵀB_j = 0</Port><span>Added term 2γ_j e_jᵀB_j</span><Wire /><span>G B_j = XᵀX_j − γ_j e_j</span></div>
-        <div className="rec-flow-values"><span>X_j = X e_j</span><Wire /><span>B_j = e_j − (λ+γ_j) P_j</span><Wire /><span>Self entry: 0 = 1 − (λ+γ_j) P_jj</span></div>
-        <div className="rec-flow-values"><Port hue={state.target}>P_jj {n(result.P[state.target][state.target])}</Port><Wire /><span>λ+γ = 1/P_jj {n(1/result.P[state.target][state.target])}</span><Wire /><strong>γ {n(result.gamma)}</strong></div>
+      <div className="rec-flow-array-operation"><div className="rec-flow-values"><Port hue={state.target}>Constraint e<sub>j</sub>ᵀB<sub>j</sub> = 0</Port><span>Added term 2γ<sub>j</sub> e<sub>j</sub>ᵀB<sub>j</sub></span><Wire /><span>G B<sub>j</sub> = XᵀX<sub>j</sub> − γ<sub>j</sub> e<sub>j</sub></span></div>
+        <div className="rec-flow-values"><span>X<sub>j</sub> = X e<sub>j</sub></span><Wire /><span>B<sub>j</sub> = e<sub>j</sub> − (λ+γ<sub>j</sub>) P<sub>j</sub></span><Wire /><span>Self entry: 0 = 1 − (λ+γ<sub>j</sub>) P<sub>jj</sub></span></div>
+        <div className="rec-flow-values"><Port hue={state.target}>P<sub>jj</sub> {n(result.P[state.target][state.target])}</Port><Wire /><span>λ+γ = 1/P<sub>jj</sub> {n(1/result.P[state.target][state.target])}</span><Wire /><strong>γ {n(result.gamma)}</strong></div>
       </div>
       <RecOperands
-      rowHues={result.constraintResidual.map((_, item) => itemHue(item))} label="Multiplier enforces each gradient equation without a new tunable parameter" headers={['Coordinate','G B_j − XᵀX_j + γ e_j residual']}
+      rowHues={result.constraintResidual.map((_, item) => itemHue(item))} label="Multiplier enforces each gradient equation without a new tunable parameter" headers={['Coordinate',<>G B<sub>j</sub> − XᵀX<sub>j</sub> + γ e<sub>j</sub> residual</>]}
         rows={result.constraintResidual.map((value,item)=>[`I${item}`,value])} />
       <RecMatrix
-      columnHues={Array.from({ length: items }, (_, k) => itemHue(k))} rowHues={Array.from({ length: items }, (_, k) => itemHue(k))} label="B: each off-diagonal −P_ij/P_jj; crossed diagonal is prohibited self input 0" rows={result.B} columns={itemNames} rowNames={itemNames} zeroDiagonal />
+      columnHues={Array.from({ length: items }, (_, k) => itemHue(k))} rowHues={Array.from({ length: items }, (_, k) => itemHue(k))} label={<>B: each off-diagonal entry is −P<sub>ij</sub>/P<sub>jj</sub>; the crossed diagonal is the prohibited self input 0</>} rows={result.B} columns={itemNames} rowNames={itemNames} zeroDiagonal />
       <RecMatrix
       columnHues={Array.from({ length: items }, (_, k) => itemHue(k))} label="All actual X B reconstruction scores; signed/asymmetric weights allowed" rows={result.scores} columns={itemNames} rowNames={userNames} selected={[state.user,state.target]} />
     </>:<><RecMatrix

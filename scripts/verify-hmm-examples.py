@@ -73,8 +73,8 @@ EVIDENCE = ROOT / "docs/teaching/evidence/hmm-native.json"
 ISOLATED = ROOT / "scratch/hmm-optional/Scripts/python.exe"
 
 MANUSCRIPT_SHA = "f811fd57331134727c91bef4386b13bcb8b4097a11024619d177415611cdd295"
-EXPERIMENTS_SHA = "25e7e4016c5420b7aae33a21e869275564d6951bc22865fd173f566c1d7b2f77"
-OPTIONAL_SHA = "991ccca13385eb983d1364fb736bc4a5ac2640a05ef375bab5dae257fb8f033e"
+EXPERIMENTS_SHA = "23850036fa173b202888ce1a1f08e21af2e533ffa5bdaaa7a105187f0c2642f4"
+OPTIONAL_SHA = "7ca83e413518ffa8622db1861f53699e34eb31eaf8c35aa881b5b134ec656059"
 
 NL = chr(10)
 #: The manuscript uses tilde fences, so a backtick pattern would silently find
@@ -345,7 +345,7 @@ def main() -> None:
     printed, oracle = run_experiments(source)
     expect(len(source.splitlines()) == source.count(NL),
            "the frozen program ends with a newline, so its line count is its newline count")
-    expect(printed.strip() == "Recorded exact mechanisms, four EM fits, and four supervised tagging configurations.",
+    expect(printed.strip() == "Wrote exact mechanisms, four EM fits, and four supervised tagging configurations to calculated-inputs.json.",
            f"the complete program's printed line ({printed.strip()!r})")
 
     recorded = json.loads(PACKET_INPUTS.read_text(encoding="utf-8"))
@@ -379,7 +379,8 @@ def main() -> None:
             "file": "hmmlearn-examples.py",
             # Authored in phase two: the frozen program carries its instruction in
             # prose rather than as a command, and this is the command that was run.
-            "setup": 'python -m venv hmm-optional' + NL
+            "setup": '# On macOS or Linux, use hmm-optional/bin/python in place of hmm-optional/Scripts/python.' + NL
+                     + 'python -m venv hmm-optional' + NL
                      + 'hmm-optional/Scripts/python -m pip install "hmmlearn==0.3.3"' + NL
                      + 'hmm-optional/Scripts/python hmmlearn-examples.py',
             "language": "python",

@@ -276,7 +276,7 @@ print("rotation:", tree.key, inorder(tree) == before, tree.right.left.key)
     expected: "same order: True\nheights: 6 2\nrotation: 20 True 25",
   },
   ceilingPractice: {
-    title: "Solution: the smallest available key at least as large as a request",
+    title: "Solution: the shortest offcut at least as long as a job needs",
     code: `${treeSetup}
 def ceiling_key(root, target):
     candidate = None
@@ -289,13 +289,13 @@ def ceiling_key(root, target):
             root = root.right
     return candidate
 
-root = build(KEYS)
-for target in [0, 5, 6, 15]:
-    print(target, ceiling_key(root, target))
+offcuts = build([45, 20, 70, 10, 30, 60, 90, 25, 80])  # lengths in cm
+for need in [22, 30, 61, 95]:
+    print(need, ceiling_key(offcuts, need))
 assert ceiling_key(None, 5) is None
 assert ceiling_key(build([2]), 2) == 2
 `,
-    expected: "0 1\n5 6\n6 6\n15 None",
+    expected: "22 25\n30 30\n61 70\n95 None",
   },
   serialization: {
     title: "Record missing children so a binary tree can be rebuilt",

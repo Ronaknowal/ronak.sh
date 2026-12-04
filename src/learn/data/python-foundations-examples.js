@@ -155,11 +155,15 @@ print(summarize(["0", "24"]))`, output: `Imported without printing a report
   projectChange: { filename: "changed_report.py", code: `from readings import summarize
 
 print(summarize(["-6", "0", " ", "12"]))
-try:
-    summarize(["", " "])
-except ValueError as error:
-    print(error)`, output: `{'count': 3, 'mean': 2.0}
-no readings` },
+for sample in [["", " "], ["1e400"], ["-inf"], ["twenty one"]]:
+    try:
+        summarize(sample)
+    except ValueError as error:
+        print(error)`, output: `{'count': 3, 'mean': 2.0}
+no readings
+reading must be finite: '1e400'
+reading must be finite: '-inf'
+invalid reading: 'twenty one'` },
   mutateParameter: { code: `def add_marker(values):
     values.append(99)
     values = [0]

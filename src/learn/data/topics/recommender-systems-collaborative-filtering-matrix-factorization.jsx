@@ -4,8 +4,8 @@ import { NeuralTable } from "../../components/lesson-labs/NeuralLessonElements.j
 import { CodeBlock } from "../../components/content/Code.jsx";
 import { Math as InlineMath, MathBlock } from "../../components/content/Math.jsx";
 import { RecommenderEvidenceProvider } from "../../components/lesson-labs/RecommenderFlowControls.jsx";
-import { RequestEvidenceFigure, ObservedMatrixFigure, MaskLossFigure, EventTimelineFigure, BaselineShrinkFigure, ArtifactPermissionFigure, CoRaterFigure, CenteringOperandsFigure, NeighborSupportFigure, NeighborPredictionFigure, UserItemDualFigure, NeighborhoodConventionFigure } from "../../components/lesson-labs/RecommenderFlowEvidence.jsx";
-import { RecommenderFactorProvider, FactorScoreFigure, FactorMatrixFigure, AmbiguousCompletionFigure, FactorRotationFigure, FactorRescaleFigure, FactorUpdateFigure, FactorTrajectoryFigure, PenaltyIncidenceFigure, GaussianPriorFigure, FixedFactorBowlFigure, CoordinateMinimizerFigure, ObservedBlockFigure } from "../../components/lesson-labs/RecommenderFlowFactors.jsx";
+import { NeighborGraphFigure, RequestEvidenceFigure, ObservedMatrixFigure, MaskLossFigure, EventTimelineFigure, BaselineShrinkFigure, ArtifactPermissionFigure, CoRaterFigure, CenteringOperandsFigure, NeighborSupportFigure, NeighborPredictionFigure, UserItemDualFigure, NeighborhoodConventionFigure } from "../../components/lesson-labs/RecommenderFlowEvidence.jsx";
+import { RecommenderFactorProvider, FactorBlocksFigure, FactorScoreFigure, FactorMatrixFigure, AmbiguousCompletionFigure, FactorRotationFigure, FactorRescaleFigure, FactorUpdateFigure, FactorTrajectoryFigure, PenaltyIncidenceFigure, GaussianPriorFigure, FixedFactorBowlFigure, CoordinateMinimizerFigure, ObservedBlockFigure } from "../../components/lesson-labs/RecommenderFlowFactors.jsx";
 import { RecommenderImplicitProvider, ImplicitConfidenceFigure, ImplicitGramFigure, ImplicitGeometryFigure, ImplicitCostFigure, ImplicitContributionFigure, SignedConfidenceFigure } from "../../components/lesson-labs/RecommenderFlowImplicit.jsx";
 import { RecommenderHistoryProvider, HistoryRepresentationFigure, HistoryGradientFigure } from "../../components/lesson-labs/RecommenderFlowHistory.jsx";
 import { EaseReconstructionFigure } from "../../components/lesson-labs/RecommenderFlowEase.jsx";
@@ -42,7 +42,7 @@ function RecommenderContent() {
 
 <Prose>{"There are 20 observed ratings and 15 missing cells. The observed ratings sum to 62, so their mean is 62/20=3.1. U0 has four ratings, summing to 13; their mean is 3.25. U0 has no rating for I2, I4 or I6. A recommendation may target one of these items, but the missing cells do not tell us what U0 would have rated them."}</Prose>
 
-<Prose>{"An "}<strong>{"observation mask"}</strong>{" stores whether a rating exists separately from the rating's value. Let Ω denote the set of observed user–item pairs. A pair belongs to Ω when its rating is finite and present; it does not belong merely because someone filled a blank with a number. Our original catalogue uses ratings 1–5, but the more general editor permits a legitimate observed zero. For the row [0, missing, 4], the mask is [true, false, true] and the observed mean is 2. A test such as "}<code>{"rating != 0"}</code>{" would discard the observed zero and change that mean to 4."}</Prose>
+<Prose>{"An "}<strong>{"observation mask"}</strong>{" stores whether a rating exists separately from the rating's value. Let Ω denote the set of observed user–item pairs. A pair belongs to Ω when its rating is finite and present; it does not belong merely because someone filled a blank with a number. Our first catalogue uses ratings 1–5, but the more general editor permits a legitimate observed zero. For the row [0, missing, 4], the mask is [true, false, true] and the observed mean is 2. A test such as "}<code>{"rating != 0"}</code>{" would discard the observed zero and change that mean to 4."}</Prose>
 
 <MaskLossFigure />
 
@@ -58,7 +58,7 @@ function RecommenderContent() {
 
 <Prose>{""}<strong>{"Hint."}</strong>{" Compare the error terms before and after filling."}</Prose>
 
-<Prose>{""}<strong>{"Explained solution."}</strong>{" The calculation now evaluates against an invented zero rating for that pair. The original explicit-rating question concerns observed ratings. An implicit-feedback method can deliberately assign weak zero targets to unobserved pairs, but must declare that different objective and its weights. Filling a blank does not discover a true dislike."}</Prose>
+<Prose>{""}<strong>{"Explained solution."}</strong>{" The calculation now evaluates against an invented zero rating for that pair. The explicit-rating question concerns observed ratings. An implicit-feedback method can deliberately assign weak zero targets to unobserved pairs, but must declare that different objective and its weights. Filling a blank does not discover a true dislike."}</Prose>
 
 <Prose>{"The mask identifies recorded ratings. It does not establish that those ratings are a representative sample of all preferences. People choose what to inspect and rate, and the previous service chose what to show. The optional policy and observation-risk section later distinguishes these sampling mechanisms. First we will keep the more immediate request-time permissions explicit."}</Prose>
 
@@ -67,9 +67,9 @@ function RecommenderContent() {
 <Prose>{""}<code>{"np.isfinite"}</code>{" produces the independent observation mask. Axis counts retain user/item populations, while "}<code>{"R[seen]"}</code>{" forms the observed-only denominator. The zero-inclusive example shows why value zero cannot encode absence. NumPy supplies array operations; no model is fitted."}</Prose>
 
 <RecCanonicalProgram language="python" filename="evidence.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/evidence.py" decodedSHA256="94ab5cc3a31e0cfa88a699d4ec223846bcbf73f9d205ad57f9d889cfbcf84c0b" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/evidence.stdout.txt" download="evidence.stdout.txt">Download the complete recorded output for evidence.py</a>. This file contains the original example’s stored output.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/evidence.stdout.txt" download="evidence.stdout.txt">Download the complete recorded output for evidence.py</a>.</Prose>
 
-<Prose>{"Recorded output for this exact original program and its original execution context:"}</Prose>
+<Prose>{"Recorded output of this program:"}</Prose>
 
 <CodeBlock language={"text"}>{"users, items: (5, 7)\nobserved, missing: 20 15\nobserved mean: 3.1\nuser means: [3.25, 2.8, 3.333, 3.0, 3.25]\nuser 0 unseen: [2, 4, 6]\nzero is observed: [True, False, True]\nzero-inclusive mean: 2.0\nconstant-3 observed SSE: 36.0"}</CodeBlock>
 
@@ -83,7 +83,7 @@ function RecommenderContent() {
 
 <Prose>{"At request time 20, the first twenty events lie in the permitted prefix. A recording released at tick 23 lies on the future side of the same axis. Knowing its title does not make it eligible at tick 20. By time 23 its release gate can open, but that does not retroactively put it in a previously issued list."}</Prose>
 
-<Prose>{""}<strong>{"Training"}</strong>{" fits parameters. "}<strong>{"Validation"}</strong>{" compares choices such as rank, neighbor support or regularization. "}<strong>{"Test"}</strong>{" assesses the frozen choice under a declared new-data boundary. Choosing a setting because it looked best on test converts those observations into more validation. The original test can no longer assess that updated choice as untouched evidence."}</Prose>
+<Prose>{""}<strong>{"Training"}</strong>{" fits parameters. "}<strong>{"Validation"}</strong>{" compares choices such as rank, neighbor support or regularization. "}<strong>{"Test"}</strong>{" assesses the frozen choice under a declared new-data boundary. Choosing a setting because it looked best on test converts those observations into more validation. That test set can no longer assess the updated choice as untouched evidence."}</Prose>
 
 <Prose>{"Every learned quantity follows the boundary: means, popularity counts, co-rating similarities, factor vectors, metadata transforms and calibration. Calculating popularity from the full event stream before splitting already uses future behavior. Splitting each user's events independently can also introduce other users' future interactions into an earlier model unless the allowed information policy explicitly permits them."}</Prose>
 
@@ -95,7 +95,7 @@ function RecommenderContent() {
 
 <Prose>{"Work a separate two-rating shrinkage illustration: ratings 5 and 1 have sum 6 and count 2; the prior mean is 3.1 and its pseudo-count s is 3. The prior contribution is 3×3.1=9.3. Add 6+9.3=15.3 and divide by 2+3=5, giving 3.06. Those three prior tokens are a modeling weight, not three observed ratings. The two-rating illustration resets this operand list; it does not claim that one column of the earlier matrix contains exactly those two observations."}</Prose>
 
-<Prose>{"For n>0 and s≥0, the same expression is the weighted mean of the observed item mean and the prior, with weights n/(n+s) and s/(n+s). It reduces an unsupported one-rating extreme toward the prior. In the original matrix I2 instead has ratings 4 and 5, so its sum is 9 and the same prior/shrinkage gives (9+9.3)/5=3.66. Changing the selected item must change those actual operands. With n=0 and s>0, the answer is the declared prior 3.1; with n=s=0 the quotient is undefined. A separately named global-mean fallback may still apply if training observations exist. A fully empty dataset needs an explicit external prior rather than an invented observed mean. If s is tuned, that choice also needs the permitted validation boundary."}</Prose>
+<Prose>{"For n>0 and s≥0, the same expression is the weighted mean of the observed item mean and the prior, with weights n/(n+s) and s/(n+s). It reduces an unsupported one-rating extreme toward the prior. In the 5×7 matrix I2 instead has ratings 4 and 5, so its sum is 9 and the same prior/shrinkage gives (9+9.3)/5=3.66. Changing the selected item must change those actual operands. With n=0 and s>0, the answer is the declared prior 3.1; with n=s=0 the quotient is undefined. A separately named global-mean fallback may still apply if training observations exist. A fully empty dataset needs an explicit external prior rather than an invented observed mean. If s is tuned, that choice also needs the permitted validation boundary."}</Prose>
 
 <ArtifactPermissionFigure />
 
@@ -109,17 +109,19 @@ function RecommenderContent() {
 
 <Prose>{"The common file index below groups complete source by its main teaching home. Keep the named dependency files in the same directory. A code block shows the whole file, with imports, data/configuration and its entry point; it is not a fragment to splice into an unrelated interpreter state. The local arrays and NumPy/SciPy solves open the model algorithm; the array libraries supply the numerical linear algebra kernels."}</Prose>
 
-<Prose>{"Python 3.12.14 with NumPy 2.3.5, SciPy 1.18.1, pandas 3.0.1, scikit-surprise 1.1.5 and implicit 0.7.3 is the declared new-program environment. openpyxl reads the official workbook during the offline data derivation. Historical outputs remain attached to their original execution context; sharing a filename does not imply a new execution with these versions. On a Windows machine with Python 3.12 available, a separate environment can be created as follows:"}</Prose>
+<Prose>{"The ten "}<code>{"recommender-*.py"}</code>{" programs and the two practice solutions declare Python 3.12.14 with NumPy 2.3.5, SciPy 1.18.1, pandas 3.0.1, scikit-surprise 1.1.5 and implicit 0.7.3, and their recorded outputs come from that environment. openpyxl reads the official workbook during the offline data derivation. Each of the fourteen shorter programs prints the package versions it relies on where they matter, and its recorded output belongs to the run that produced it; running it under these versions is a new execution. On a Windows machine with Python 3.12 available, a separate environment can be created as follows:"}</Prose>
 
 <CodeBlock language={"powershell"}>{"py -3.12 -m venv .venv\n.venv/Scripts/python.exe -m pip install numpy==2.3.5 scipy==1.18.1 pandas==3.0.1 scikit-surprise==1.1.5 implicit==0.7.3 openpyxl"}</CodeBlock>
 
-<Prose>{"The fourteen original "}<code>{".py"}</code>{" downloads retain their physical Windows CRLF line endings; displayed and copied code uses the corresponding LF characters. The ten additional files use UTF-8 with LF. The common index supplies complete output files as well as source: short recorded selections on the page do not replace the full JSON state and trace. The Retail bundle includes attributed calendar-role data, the full report, ordered local IDs, typed arrays and both decision locks. It excludes the private original customer-ID map."}</Prose>
+<Prose>{"The common index supplies complete output files as well as source: short recorded selections on the page do not replace the full JSON state and trace. The Retail bundle includes attributed calendar-role data, the full report, ordered local IDs, typed arrays and both decision locks. It excludes the private original customer-ID map."}</Prose>
 
 <Prose>{"Standard-library-only Fraction calculations need none of the scientific packages. Native packages may require a compatible wheel or compiler for the platform. The data and study files accept explicit paths rather than searching the network or the working directory for an unspecified dataset."}</Prose>
 
-<NeuralTable caption={"Complete files and a local environment"} headers={[<>{"Complete source"}</>,<>{"Main home"}</>,<>{"Computational role"}</>]} rows={[[<>{""}<code>{"evidence.py"}</code>{""}</>,<>{"§1"}</>,<>{"retained complete program"}</>],[<>{""}<code>{"neighbors.py"}</code>{""}</>,<>{"§3"}</>,<>{"retained complete program"}</>],[<>{""}<code>{"recommender-neighborhood-contracts.py"}</code>{""}</>,<>{"§3"}</>,<>{"new complete program"}</>],[<>{""}<code>{"gradient.py"}</code>{""}</>,<>{"§5"}</>,<>{"retained complete program"}</>],[<>{""}<code>{"explicitFit.py"}</code>{""}</>,<>{"§5"}</>,<>{"retained complete program"}</>],[<>{""}<code>{"recommender-factor-structure.py"}</code>{""}</>,<>{"§6"}</>,<>{"new complete program"}</>],[<>{""}<code>{"observedAls.py"}</code>{""}</>,<>{"§6"}</>,<>{"retained complete program"}</>],[<>{""}<code>{"implicitBlock.py"}</code>{""}</>,<>{"§7"}</>,<>{"retained complete program"}</>],[<>{""}<code>{"implicitFit.py"}</code>{""}</>,<>{"§7"}</>,<>{"retained complete program"}</>],[<>{""}<code>{"recommender-history-core.py"}</code>{""}</>,<>{"§7"}</>,<>{"new complete program"}</>],[<>{""}<code>{"recommender-ease-contracts.py"}</code>{""}</>,<>{"§7"}</>,<>{"new complete program"}</>],[<>{""}<code>{"bpr.py"}</code>{""}</>,<>{"§8"}</>,<>{"retained complete program"}</>],[<>{""}<code>{"recommender-bpr-training.py"}</code>{""}</>,<>{"§8"}</>,<>{"new complete program"}</>],[<>{""}<code>{"ranking.py"}</code>{""}</>,<>{"§9"}</>,<>{"retained complete program"}</>],[<>{""}<code>{"surpriseLibrary.py"}</code>{""}</>,<>{"§10"}</>,<>{"retained complete program"}</>],[<>{""}<code>{"recommender-history-library.py"}</code>{""}</>,<>{"§10"}</>,<>{"new complete program"}</>],[<>{""}<code>{"implicitLibrary.py"}</code>{""}</>,<>{"§10"}</>,<>{"retained complete program"}</>],[<>{""}<code>{"coldItem.py"}</code>{""}</>,<>{"§11"}</>,<>{"retained complete program"}</>],[<>{""}<code>{"recommender-forward-boundaries.py"}</code>{""}</>,<>{"§11"}</>,<>{"new complete program"}</>],[<>{""}<code>{"policy.py"}</code>{""}</>,<>{"§12"}</>,<>{"retained complete program"}</>],[<>{""}<code>{"recommender-propensity-risk.py"}</code>{""}</>,<>{"§12"}</>,<>{"new complete program"}</>],[<>{""}<code>{"evaluation.py"}</code>{""}</>,<>{"§13"}</>,<>{"retained complete program"}</>],[<>{""}<code>{"recommender-retail-data.py"}</code>{""}</>,<>{"§13"}</>,<>{"new complete program"}</>],[<>{""}<code>{"recommender-retail-study.py"}</code>{""}</>,<>{"§13"}</>,<>{"new complete program"}</>]]} />
+<NeuralTable caption={"Complete files and a local environment"} headers={[<>{"Complete source"}</>,<>{"Main home"}</>,<>{"Computational role"}</>]} rows={[[<>{""}<code>{"evidence.py"}</code>{""}</>,<>{"§1"}</>,<>{"Observation mask, counts and observed-only loss"}</>],[<>{""}<code>{"neighbors.py"}</code>{""}</>,<>{"§3"}</>,<>{"Item neighbors: shared raters, support and the signed score"}</>],[<>{""}<code>{"recommender-neighborhood-contracts.py"}</code>{""}</>,<>{"§3"}</>,<>{"User and item neighbors under raw, adjusted and pair-Pearson rules; Surprise KNN"}</>],[<>{""}<code>{"gradient.py"}</code>{""}</>,<>{"§5"}</>,<>{"One simultaneous SGD step with a finite-difference check"}</>],[<>{""}<code>{"explicitFit.py"}</code>{""}</>,<>{"§5"}</>,<>{"SGD over observed ratings, epoch by epoch"}</>],[<>{""}<code>{"recommender-factor-structure.py"}</code>{""}</>,<>{"§6"}</>,<>{"Factor shapes, non-unique completions, rotation, rescaling and exact block solves"}</>],[<>{""}<code>{"observedAls.py"}</code>{""}</>,<>{"§6"}</>,<>{"Alternating exact user and item solves"}</>],[<>{""}<code>{"implicitBlock.py"}</code>{""}</>,<>{"§7"}</>,<>{"One implicit user block, dense and Gram routes"}</>],[<>{""}<code>{"implicitFit.py"}</code>{""}</>,<>{"§7"}</>,<>{"Alternating implicit-feedback solves"}</>],[<>{""}<code>{"recommender-history-core.py"}</code>{""}</>,<>{"§7"}</>,<>{"SVD++ history representation, gradients and training"}</>],[<>{""}<code>{"recommender-ease-contracts.py"}</code>{""}</>,<>{"§7"}</>,<>{"EASE item weights by two routes"}</>],[<>{""}<code>{"bpr.py"}</code>{""}</>,<>{"§8"}</>,<>{"One BPR pair update"}</>],[<>{""}<code>{"recommender-bpr-training.py"}</code>{""}</>,<>{"§8"}</>,<>{"BPR triple population, samplers and training"}</>],[<>{""}<code>{"ranking.py"}</code>{""}</>,<>{"§9"}</>,<>{"List metrics and candidate ceilings"}</>],[<>{""}<code>{"surpriseLibrary.py"}</code>{""}</>,<>{"§10"}</>,<>{"Surprise SVD queries by raw ID"}</>],[<>{""}<code>{"recommender-history-library.py"}</code>{""}</>,<>{"§10"}</>,<>{"Scratch SVD++ trainer beside Surprise SVDpp"}</>],[<>{""}<code>{"implicitLibrary.py"}</code>{""}</>,<>{"§10"}</>,<>{"implicit ALS: CSR confidence, filtering and recalculation"}</>],[<>{""}<code>{"coldItem.py"}</code>{""}</>,<>{"§11"}</>,<>{"Metadata-to-factor projection for a new item"}</>],[<>{""}<code>{"recommender-forward-boundaries.py"}</code>{""}</>,<>{"§11"}</>,<>{"Metadata, serving, two-tower and graph forwards"}</>],[<>{""}<code>{"policy.py"}</code>{""}</>,<>{"§12"}</>,<>{"Exact policy-value enumeration"}</>],[<>{""}<code>{"recommender-propensity-risk.py"}</code>{""}</>,<>{"§12"}</>,<>{"Entry-risk masks, IPS and self-normalization"}</>],[<>{""}<code>{"evaluation.py"}</code>{""}</>,<>{"§13"}</>,<>{"Synthetic select-then-assess experiment"}</>],[<>{""}<code>{"recommender-retail-data.py"}</code>{""}</>,<>{"§13"}</>,<>{"Retail invoice subset derivation"}</>],[<>{""}<code>{"recommender-retail-study.py"}</code>{""}</>,<>{"§13"}</>,<>{"Locked Retail selection and assessment"}</>]]} />
 
-<Prose>{""}<code>{"recommender-history-library.py"}</code>{" loads "}<code>{"recommender-history-core.py"}</code>{" from its own directory. "}<code>{"recommender-retail-study.py"}</code>{" loads "}<code>{"recommender-retail-data.py"}</code>{" there too; its readiness manifest binds all ten new filenames and data inputs. Use the supplied derived-data route to run the complete study locally. Create a directory named "}<code>{"retail-data"}</code>{" beside the ten "}<code>{"recommender-*.py"}</code>{" source files and download these four files from the common file index into it:"}</Prose>
+<Prose>{"Technical note on line endings: the fourteen shorter "}<code>{".py"}</code>{" downloads use Windows CRLF line endings, while displayed and copied code uses LF; the ten "}<code>{"recommender-*.py"}</code>{" files and the practice solutions use UTF-8 with LF."}</Prose>
+
+<Prose>{""}<code>{"recommender-history-library.py"}</code>{" loads "}<code>{"recommender-history-core.py"}</code>{" from its own directory. "}<code>{"recommender-retail-study.py"}</code>{" loads "}<code>{"recommender-retail-data.py"}</code>{" there too; its readiness manifest binds all ten recommender-*.py filenames and data inputs. Use the supplied derived-data route to run the complete study locally. Create a directory named "}<code>{"retail-data"}</code>{" beside the ten "}<code>{"recommender-*.py"}</code>{" source files and download these four files from the common file index into it:"}</Prose>
 
 <NeuralTable caption={"Complete files and a local environment"} headers={[<>{"Required file in "}<code>{"retail-data"}</code>{""}</>,<>{"Role"}</>]} rows={[[<>{""}<code>{"retail-manifest.json"}</code>{""}</>,<>{"Attribution, ordered user/item IDs, calendar roles and exact CSV hashes"}</>],[<>{""}<code>{"retail-train.csv"}</code>{""}</>,<>{"December training occurrences, including outside-catalogue items"}</>],[<>{""}<code>{"retail-validation.csv"}</code>{""}</>,<>{"January selection occurrences"}</>],[<>{""}<code>{"retail-test.csv"}</code>{""}</>,<>{"February assessment occurrences"}</>]]} />
 
@@ -137,9 +139,19 @@ function RecommenderContent() {
 
 <Prose>{""}<strong>{"Collaborative filtering"}</strong>{" uses interaction patterns across users and items. It does not require item descriptions. User-based filtering asks which people have behaved similarly on shared items and what they rated the target item. Item-based filtering asks which items have similar co-rater patterns and what the target user rated those items. Neither is a synonym for content similarity."}</Prose>
 
+<Prose>{"Picture the evidence before computing anything: users on one side, items on the other, and one line for every recorded rating."}</Prose>
+
+<NeighborGraphFigure />
+
+<Prose>{"The upper drawing is the 5×7 rating matrix as a graph. Each line joins a user to an item they rated, and U0's dashed amber line to I2 is the missing rating we want to predict. Item-based filtering compares I2 with each item U0 did rate. For the pair I2/I3, the amber-ringed users U1 and U4 rated both items, so they are the only evidence the two items share; the arc between I2 and I3 carries their similarity, about −0.205 under the rule named below the drawings."}</Prose>
+
+<Prose>{"The lower drawing combines that evidence. Each of U0's accepted neighbor items sends its residual, U0's rating minus U0's mean 3.25, along an arrow weighted by its similarity to I2. I0's residual +1.75 arrives with weight 1, I1's −0.25 with weight −1, and I3's −2.25 with weight about −0.205, so the two negative weights turn below-average ratings into upward evidence. The prediction is 3.25+(1.75+0.25+0.461)/(1+1+0.205)≈4.366. The rest of this section opens each step: the shared-rater intersection, centering, the support rule and the signed sum. A stricter support rule later in the section rejects all three neighbors."}</Prose>
+
+<Prose>{"Start with the intersection. Choose two item columns and see which rows enter their comparison."}</Prose>
+
 <CoRaterFigure />
 
-<Prose>{"For two items i and j, first intersect their observed user IDs. Call this set Sᵢⱼ. Each retained user supplies an aligned pair of observations; a private observation of only one item does not enter the other's missing position. The dot product adds matching-coordinate products. Each vector length is the square root of the corresponding squared values, using that same intersection."}</Prose>
+<Prose>{"For two items i and j, first intersect their observed user IDs. Call this set Sᵢⱼ. Each user in Sᵢⱼ supplies an aligned pair of observations; a private observation of only one item does not enter the other's missing position. The dot product adds matching-coordinate products. Each vector length is the square root of the corresponding squared values, using that same intersection."}</Prose>
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression: scroll locally when needed"><MathBlock>{"C_{ij}=\\sum_{v\\in S_{ij}}a_{vi}a_{vj},\\quad\nN_i=\\sqrt{\\sum_{v\\in S_{ij}}a_{vi}^2},\\quad\nN_j=\\sqrt{\\sum_{v\\in S_{ij}}a_{vj}^2},\\quad\n\\operatorname{cos}(i,j)=C_{ij}/(N_iN_j)."}</MathBlock></div>
 
@@ -165,9 +177,9 @@ function RecommenderContent() {
 
 <Prose>{"Nᵤᵢ contains only accepted neighbors the target user actually rated. Without an accepted nonzero weight, fall back to their training mean, then the training global mean, then a declared prior if all training data are empty. Do not divide by an empty denominator or call that fallback a personalized estimate. The raw variant averages ratings without the residual baseline. Positive normalized weights keep that raw average within its contributing rating range; signed residual combinations can leave the declared rating scale. Clipping is an additional prediction rule and must be stated separately."}</Prose>
 
-<Prose>{"In our original 5×7 matrix, U0/I2 has raw neighbors I0, I1 and I3 under minimum support 1, no shrinkage and positive weights. The first two weights are 1 from one co-rater each; I3's two-co-rater raw weight is approximately .909065. Their ratings 5,3,1 produce about 3.062518. The adjusted-cosine default instead needs two co-raters, shrinkage 2 and positive weights; it accepts no neighbor for this target, so returns U0's mean 3.25. A more conservative rule need not produce a more elaborate-looking answer."}</Prose>
+<Prose>{"In our 5×7 matrix, U0/I2 has raw neighbors I0, I1 and I3 under minimum support 1, no shrinkage and positive weights. The first two weights are 1 from one co-rater each; I3's two-co-rater raw weight is approximately .909065. Their ratings 5,3,1 produce about 3.062518. The adjusted-cosine default instead needs two co-raters, shrinkage 2 and positive weights; it accepts no neighbor for this target, so returns U0's mean 3.25. A more conservative rule need not produce a more elaborate-looking answer."}</Prose>
 
-<Prose>{"The complete retained "}<code>{"neighbors"}</code>{" program constructs shared masks, computes full-row means for adjusted centering, gates support/sign, sorts by absolute weight and ID, then adds the weighted residual or returns its named fallback. Its three printed configurations expose both successful aggregation and empty accepted sets. The algorithm's inputs are the permitted training matrix and settings, not the unknown target rating."}</Prose>
+<Prose>{"The complete "}<code>{"neighbors"}</code>{" program constructs shared masks, computes full-row means for adjusted centering, gates support/sign, sorts by absolute weight and ID, then adds the weighted residual or returns its named fallback. Its three printed configurations expose both successful aggregation and empty accepted sets. The algorithm's inputs are the permitted training matrix and settings, not the unknown target rating."}</Prose>
 
 <UserItemDualFigure />
 
@@ -177,7 +189,7 @@ function RecommenderContent() {
 
 <NeighborhoodConventionFigure />
 
-<Prose>{"The ordinary Surprise 1.1.5 Pearson similarity centers over each pair's overlap. Its KNNWithMeans prediction uses each full training row's mean and keeps positive neighbors. In item mode those rows/means represent items. Insufficient actual neighbor count returns the target row's mean. These semantics cannot be inferred from the label “centered CF”; they differ from our signed user-mean-adjusted item route. The new complete neighborhood program shows both populations and each actual ordinary output under its own rule rather than asserting false numerical parity. "}<a href={"https://surprise.readthedocs.io/en/stable/similarities.html"}>{"Surprise's similarity definitions"}</a>{" and "}<a href={"https://surprise.readthedocs.io/en/stable/knn_inspired.html"}>{"KNN contracts"}</a>{" make those roles explicit."}</Prose>
+<Prose>{"The ordinary Surprise 1.1.5 Pearson similarity centers over each pair's overlap. Its KNNWithMeans prediction uses each full training row's mean and keeps positive neighbors. In item mode those rows/means represent items. Insufficient actual neighbor count returns the target row's mean. These semantics cannot be inferred from the label “centered CF”; they differ from our signed user-mean-adjusted item route. The complete neighborhood-contracts program shows both populations and each actual ordinary output under its own rule rather than asserting false numerical parity. "}<a href={"https://surprise.readthedocs.io/en/stable/similarities.html"}>{"Surprise's similarity definitions"}</a>{" and "}<a href={"https://surprise.readthedocs.io/en/stable/knn_inspired.html"}>{"KNN contracts"}</a>{" make those roles explicit."}</Prose>
 
 <Prose>{"Grouping users is another way to change the evidence. A cluster aggregate must retain its member IDs and each item's observed sum/count. For members U0/U1 in the separate matrix, item sums are [9,3,3] and observed counts [2,2,1], giving cluster means [4.5,1.5,3]. The missing U0/I2 is not counted as zero. An item with no observed cluster member remains missing. Similarity between these aggregate rows asks a group-level question and can discard individual variation; it is not the same estimator made faster by a different name. Full clustering engines belong to their own model lessons."}</Prose>
 
@@ -188,9 +200,9 @@ function RecommenderContent() {
 <Prose>{"The pair mask intersects two item columns before products and norms are formed. Full user means supply adjusted-cosine residuals; support/shrinkage are applied before the stable neighbor selection. The selected signals and absolute-weight denominator expose the signed rule. No accepted neighbor invokes the declared target-user baseline; zero is not fabricated as a rating."}</Prose>
 
 <RecCanonicalProgram language="python" filename="neighbors.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/neighbors.py" decodedSHA256="ef193cabdf0eac37e9454d3753a445f1d96666deb74ce6012e828ea371c8c3e8" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/neighbors.stdout.txt" download="neighbors.stdout.txt">Download the complete recorded output for neighbors.py</a>. This file contains the original example’s stored output.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/neighbors.stdout.txt" download="neighbors.stdout.txt">Download the complete recorded output for neighbors.py</a>.</Prose>
 
-<Prose>{"Recorded output for this exact original program and its original execution context:"}</Prose>
+<Prose>{"Recorded output of this program:"}</Prose>
 
 <CodeBlock language={"text"}>{"centered=False, minimum=1, score=3.062518\n  selected (item, overlap, weight, signal): [(0, 1, 1.0, 5.0), (1, 1, 1.0, 3.0), (3, 2, 0.909065, 1.0)]\ncentered=True, minimum=2, score=3.250000\n  selected (item, overlap, weight, signal): []\ncentered=True, minimum=4, score=3.250000\n  selected (item, overlap, weight, signal): []"}</CodeBlock>
 
@@ -199,7 +211,7 @@ function RecommenderContent() {
 <Prose>{""}<code>{"ratings_matrix"}</code>{" retains a finite-zero/null distinction. "}<code>{"means"}</code>{" forms full-training means; "}<code>{"similarity"}</code>{" first isolates common entities, then applies the named raw, full-mean or pair-mean convention. "}<code>{"predict"}</code>{" keeps signed and positive-only policies separate for user/item orientations. "}<code>{"cluster_aggregate"}</code>{" exposes sums/counts/null columns. Four ordinary KNN fits use the same triplets and print their actual ID/similarity/mean populations; pair-overlap Pearson and full-row prediction means are not silently equated."}</Prose>
 
 <RecCanonicalProgram language="python" filename="recommender-neighborhood-contracts.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-neighborhood-contracts.py" decodedSHA256="0079fa76053fa147f988ac815d601e7e63e42eada0e05098e1c2da1161790570" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-neighborhood-contracts.stdout.txt" download="recommender-neighborhood-contracts.stdout.txt">Download the complete recorded output for recommender-neighborhood-contracts.py</a>. This file contains the recorded process output for the example.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-neighborhood-contracts.stdout.txt" download="recommender-neighborhood-contracts.stdout.txt">Download the complete recorded output for recommender-neighborhood-contracts.py</a>.</Prose>
 
 <Prose>{"Recorded output selection (the complete JSON output is in the common file index):"}</Prose>
 
@@ -210,6 +222,14 @@ function RecommenderContent() {
 <H2>{"4. Replace a huge score table with shared factors"}</H2>
 
 <Prose>{"A separate score for every user–item pair requires U×I numbers and cannot by itself share evidence across missing cells. "}<strong>{"Matrix factorization"}</strong>{" gives each user a short vector pᵤ and each item a vector qᵢ of the same dimension d. A coordinate of these vectors is a "}<strong>{"factor"}</strong>{": a learned numerical direction used by many scores, rather than a separately fitted parameter for one pair."}</Prose>
+
+<Prose>{"Draw the whole approximation once before computing a single score."}</Prose>
+
+<FactorBlocksFigure />
+
+<Prose>{"The top grid is the rating matrix R from section 1, five users by seven items, with dashed cells where no rating exists. Below it, the same grid is rebuilt from two thin blocks drawn at the same cell size: P holds one row of d=2 numbers per user, and Qᵀ holds one column of d=2 numbers per item. Their product P × Qᵀ fills every cell, including the dashed ones, and the strips bᵤ and bᵢ add one offset per user row and per item column. The amber outlines follow one score: row U0 of P, (.4, −.2), meets column I2 of Qᵀ, (.5, .3), at the cell U0/I2, which R leaves empty. Thirty-five scores come from 5×2+7×2=24 factor numbers plus the twelve biases. These factor values are declared for teaching; section 5 shows how observed ratings fit them."}</Prose>
+
+<Prose>{"Now trace that one cell's arithmetic, and edit the selected rows to see which products change."}</Prose>
 
 <FactorScoreFigure />
 
@@ -237,7 +257,7 @@ function RecommenderContent() {
 
 <Prose>{"An invertible change of coordinates can preserve the dot without preserving its penalty. Treat vectors as columns and set p′=A p, q′=A⁻ᵀq. Then p′ᵀq′=pᵀq. With A=diag(2,1) and p=q=(1,0), the new vectors are (2,0) and (.5,0). The dot stays 1, while their squared-norm sum changes from 2 to 4+.25=17/4. Orthogonal rotations preserve an isotropic L2 penalty; arbitrary invertible scalings generally do not. A singular A cannot supply the inverse action and must be reported as unavailable, not repaired with a hidden epsilon."}</Prose>
 
-<Prose>{"The new factor-structure program checks actual score/matrix dimensions, ambiguous completions, rotations and changed penalties on small states. NumPy owns array operations; the loops and transformations define the mechanism. Fitting these vectors from sparse observations requires an objective and an update rule, which we now open one observed record at a time."}</Prose>
+<Prose>{"The factor-structure program checks actual score/matrix dimensions, ambiguous completions, rotations and changed penalties on small states. NumPy owns array operations; the loops and transformations define the mechanism. Fitting these vectors from sparse observations requires an objective and an update rule, which we now open one observed record at a time."}</Prose>
 
 <H2>{"5. Learn factors one observed rating at a time"}</H2>
 
@@ -255,17 +275,17 @@ function RecommenderContent() {
 
 <FactorTrajectoryFigure />
 
-<Prose>{"The local objective is initially 1.7578 and becomes about 1.350450 after that step. The retained gradient program independently checks derivatives with central differences, then prints changed-step outcomes. η=.5 gives .330686 in this state, while η=1 gives 5.698610: the larger step increases the loss. A finite-difference calculation is a local derivative check, not a proof that training converges or generalizes. Repeated local steps need their actual current objective plotted on named step/loss axes. If a requested step leaves the supported finite range, report the first unavailable stage and last valid state instead of clipping it and claiming convergence."}</Prose>
+<Prose>{"The local objective is initially 1.7578 and becomes about 1.350450 after that step. The gradient program independently checks derivatives with central differences, then prints changed-step outcomes. η=.5 gives .330686 in this state, while η=1 gives 5.698610: the larger step increases the loss. A finite-difference calculation is a local derivative check, not a proof that training converges or generalizes. Repeated local steps need their actual current objective plotted on named step/loss axes. If a requested step leaves the supported finite range, report the first unavailable stage and last valid state instead of clipping it and claiming convergence."}</Prose>
 
 <Prose>{""}<strong>{"Stochastic gradient descent"}</strong>{", or SGD, visits records and performs these local updates, often in shuffled order. Seeded nonzero initial factors break a special dead point: with p=q=0, the product's derivatives in both vectors are zero. Biases can still move, and a nonzero history branch later changes this case, but an all-zero pure dot model cannot invent a factor direction through that same first-order product gradient."}</Prose>
 
-<Prose>{"The complete retained "}<code>{"explicitFit"}</code>{" program visits only observed records, uses old buffers for each local step, and recomputes a fixed-state training objective after every epoch. An "}<strong>{"epoch"}</strong>{" is one pass over the record list. Its rolling error uses parameters at different moments during that pass; it is not the error of the single final saved rule. At epoch 160 its recorded rolling RMSE is .191520, fixed-state training RMSE .186150 and objective 2.839368. No held-out score is computed by this mechanism demonstration. We retain that result and its complete program without treating training fit as new-data performance."}</Prose>
+<Prose>{"The complete "}<code>{"explicitFit"}</code>{" program visits only observed records, uses old buffers for each local step, and recomputes a fixed-state training objective after every epoch. An "}<strong>{"epoch"}</strong>{" is one pass over the record list. Its rolling error uses parameters at different moments during that pass; it is not the error of the single final saved rule. At epoch 160 its recorded rolling RMSE is .191520, fixed-state training RMSE .186150 and objective 2.839368. No held-out score is computed by this mechanism demonstration. Training fit is not new-data performance."}</Prose>
 
 <H3>{"Deeper: how often was the penalty counted?"}</H3>
 
 <PenaltyIncidenceFigure />
 
-<Prose>{"Summing the displayed local objective once for each rating record charges pᵤ and bᵤ once for every record involving user u. If that user has nᵤ records, the global sum contains nᵤ λ‖pᵤ‖²/2. Likewise item i's factor and bias penalties are counted nᵢ times. The original complete SGD loop uses this per-record convention. Changing to a once-per-entity penalty changes the objective even if the variable is still called λ."}</Prose>
+<Prose>{"Summing the displayed local objective once for each rating record charges pᵤ and bᵤ once for every record involving user u. If that user has nᵤ records, the global sum contains nᵤ λ‖pᵤ‖²/2. Likewise item i's factor and bias penalties are counted nᵢ times. The complete explicitFit loop uses this per-record convention. Changing to a once-per-entity penalty changes the objective even if the variable is still called λ."}</Prose>
 
 <Prose>{"To distribute one entity penalty over its nᵤ positive-incidence updates, use λ/nᵤ in each corresponding local update; the summed coefficients then equal λ. The same accounting applies to item parameters with nᵢ. For an entity with no records, there is no local event through which to distribute a prior: a positive once-entity quadratic penalty minimizes its otherwise unused vector at zero, whereas an unpenalized no-record vector is unconstrained. Sum versus mean loss also rescales the relative penalty. Match the complete objective before comparing solvers or a library's setting name."}</Prose>
 
@@ -275,16 +295,16 @@ function RecommenderContent() {
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression: scroll locally when needed"><MathBlock>{"\\frac{1}{2\\sigma^2}\\sum_{(u,i)\\in\\Omega}(r_{ui}-p_u^Tq_i)^2+\n\\frac{1}{2\\tau^2}(\\|P\\|_F^2+\\|Q\\|_F^2)."}</MathBlock></div>
 
-<Prose>{"Multiplying by the positive σ² gives λ=σ²/τ² for the once-entity objective. The Frobenius norm ‖P‖²_F adds every squared factor entry once. More observation noise relative to the prior increases this ratio. σ² and τ² must be positive for these densities; zero is a degenerate limiting assumption, not an ordinary finite division. Bias/mean priors, when added, need their own declared terms. "}<a href={"https://papers.nips.cc/paper/2007/file/d7322ed717dedf1eb4e6e52a37ea7bcd-Paper.pdf"}>{"Probabilistic Matrix Factorization, §§1–2"}</a>{" derives this likelihood/prior route. Its "}<strong>{"maximum a posteriori (MAP)"}</strong>{" fit is a point estimate; it does not itself provide a posterior uncertainty interval around every missing score. Joint factor fitting remains nonconvex even though each fixed-side subproblem is much simpler."}</Prose>
+<Prose>{"Multiplying by the positive σ² gives λ=σ²/τ² for the once-entity objective. The Frobenius norm "}‖P‖<sup>{"2"}</sup><sub>{"F"}</sub>{" adds every squared factor entry once. More observation noise relative to the prior increases this ratio. σ² and τ² must be positive for these densities; zero is a degenerate limiting assumption, not an ordinary finite division. Bias/mean priors, when added, need their own declared terms. "}<a href={"https://papers.nips.cc/paper/2007/file/d7322ed717dedf1eb4e6e52a37ea7bcd-Paper.pdf"}>{"Probabilistic Matrix Factorization, §§1–2"}</a>{" derives this likelihood/prior route. Its "}<strong>{"maximum a posteriori (MAP)"}</strong>{" fit is a point estimate; it does not itself provide a posterior uncertainty interval around every missing score. Joint factor fitting remains nonconvex even though each fixed-side subproblem is much simpler."}</Prose>
 
 <H3>{"Complete program: Check one simultaneous update"}</H3>
 
 <Prose>{"The local loss and its finite difference use the same mean, biases, old factors and record penalty. Copying the old parameter vector makes every coordinate derivative describe one common state. Comparing several step sizes illustrates that a gradient direction does not make an arbitrary finite step safe."}</Prose>
 
 <RecCanonicalProgram language="python" filename="gradient.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/gradient.py" decodedSHA256="55174d62f8e215a259eab3eff4041af1b29ed8c1fee367f59f8bd874e813c3e3" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/gradient.stdout.txt" download="gradient.stdout.txt">Download the complete recorded output for gradient.py</a>. This file contains the original example’s stored output.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/gradient.stdout.txt" download="gradient.stdout.txt">Download the complete recorded output for gradient.py</a>.</Prose>
 
-<Prose>{"Recorded output for this exact original program and its original execution context:"}</Prose>
+<Prose>{"Recorded output of this program:"}</Prose>
 
 <CodeBlock language={"text"}>{"gradient: [-0.89, -0.578, -0.694, 0.402, -1.85, -1.87]\nnew state: [0.4445, -0.1711, 0.5347, 0.2799, 0.1925, -0.0065]\nlocal objective: 1.757800 -> 1.350450\nrate=0.05: objective=1.350450\nrate=0.5: objective=0.330686\nrate=1.0: objective=5.698610"}</CodeBlock>
 
@@ -293,9 +313,9 @@ function RecommenderContent() {
 <Prose>{"The observed coordinate list excludes missing pairs before the loop. Each record reads old vectors, updates both biases and factors, and contributes its degree-counted regularization. The rolling loss mixes states visited during the epoch; the later fixed training RMSE and complete objective recompute one saved state. Stable unseen-item ordering is a forward result, not held-out performance."}</Prose>
 
 <RecCanonicalProgram language="python" filename="explicitFit.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/explicitFit.py" decodedSHA256="c0c8375c96ffc26b81b6a33daa2cf0a5279cd5674084eb319a157d6839fd422e" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/explicitFit.stdout.txt" download="explicitFit.stdout.txt">Download the complete recorded output for explicitFit.py</a>. This file contains the original example’s stored output.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/explicitFit.stdout.txt" download="explicitFit.stdout.txt">Download the complete recorded output for explicitFit.py</a>.</Prose>
 
-<Prose>{"Recorded output for this exact original program and its original execution context:"}</Prose>
+<Prose>{"Recorded output of this program:"}</Prose>
 
 <CodeBlock language={"text"}>{"epoch=1: rolling=1.359578, fixed training=1.323825, objective=17.554161\nepoch=40: rolling=0.752409, fixed training=0.710386, objective=6.294669\nepoch=80: rolling=0.283893, fixed training=0.275043, objective=3.093511\nepoch=160: rolling=0.191520, fixed training=0.186150, objective=2.839368\nuser 0 unseen, descending: [(2, 4.356817), (6, 3.69603), (4, 2.488535)]\nNo held-out score was computed in this mechanism demonstration."}</CodeBlock>
 
@@ -309,11 +329,11 @@ function RecommenderContent() {
 
 <CoordinateMinimizerFigure />
 
-<Prose>{"For several user coordinates, hold every coordinate except k fixed. Write the residual without coordinate k as rᵢ−Σ_{l≠k}p_l qᵢl. Expand the squared terms as a quadratic in p_k and set its derivative to zero:"}</Prose>
+<Prose>{"For several user coordinates, hold every coordinate except k fixed. Write the residual without coordinate k as "}r<sub>{"ui"}</sub>{" − "}Σ<sub>{"l≠k"}</sub>{" "}p<sub>{"l"}</sub>{" "}q<sub>{"il"}</sub>{". Expand the squared terms as a quadratic in "}p<sub>{"k"}</sub>{" and set its derivative to zero:"}</Prose>
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Mathematical expression: scroll locally when needed"><MathBlock>{"p_k=\\frac{\\sum_{i\\in\\Omega_u}q_{ik}\n\\left(r_{ui}-\\sum_{l\\ne k}p_lq_{il}\\right)}\n{\\sum_{i\\in\\Omega_u}q_{ik}^2+\\lambda}."}</MathBlock></div>
 
-<Prose>{"The numerator aligns the selected coordinate's item values with residuals left by the others. The denominator supplies that coordinate's curvature plus its penalty. With λ=0 and every selected qᵢk zero, the denominator and numerator are zero: the objective is flat in that coordinate and does not select a unique value. Report nonuniqueness rather than dividing by zero or inserting a hidden regularizer. For a per-record objective, this block's penalty coefficient is λnᵤ instead of λ."}</Prose>
+<Prose>{"The numerator aligns the selected coordinate's item values with residuals left by the others. The denominator supplies that coordinate's curvature plus its penalty. With λ=0 and every selected qᵢₖ zero, the denominator and numerator are zero: the objective is flat in that coordinate and does not select a unique value. Report nonuniqueness rather than dividing by zero or inserting a hidden regularizer. For a per-record objective, this block's penalty coefficient is λnᵤ instead of λ."}</Prose>
 
 <ObservedBlockFigure />
 
@@ -329,7 +349,7 @@ function RecommenderContent() {
 
 <Prose>{"For symmetric A, an "}<strong>{"eigenvector"}</strong>{" is a direction z with Az=κz; κ is its "}<strong>{"eigenvalue"}</strong>{". Along a unit-length such direction, the quadratic increase zᵀAz equals κ. Positive definiteness therefore requires every eigenvalue positive. A very small positive curvature relative to the largest one makes a solve sensitive to rounding. The block helper reports these eigenvalues and compares the smallest with a scale-dependent floating-point tolerance before calling the direct solver. A numerically unavailable result describes that finite-precision solve; it does not add a hidden penalty or assert that every exact positive-λ quadratic is mathematically singular."}</Prose>
 
-<Prose>{"The complete retained "}<code>{"observedAls"}</code>{" program solves every user and then every item under its biasless once-entity objective, saving the full objective after each half-sweep. Its recorded first values are 227.378139, 206.009527, 50.961019 and 38.733608; the final value is 15.752924. Exact block minimization cannot increase that same full objective in exact arithmetic, but monotone training loss proves neither a global joint optimum nor better held-out performance. Initial factors and alternative local minima still matter."}</Prose>
+<Prose>{"The complete "}<code>{"observedAls"}</code>{" program solves every user and then every item under its biasless once-entity objective, saving the full objective after each half-sweep. Its recorded first values are 227.378139, 206.009527, 50.961019 and 38.733608; the final value is 15.752924. Exact block minimization cannot increase that same full objective in exact arithmetic, but monotone training loss proves neither a global joint optimum nor better held-out performance. Initial factors and alternative local minima still matter."}</Prose>
 
 <Prose>{"One observed user block costs roughly O(nᵤd²+d³) for assembly and a dense solve; its temporary matrix has d² entries. Sparse indexing, reusable Gram matrices and iterative solvers can change the workload and accuracy tradeoff. Next we change the objective itself: purchase counts teach a weak all-pair target and confidence, rather than an observed numerical rating."}</Prose>
 
@@ -338,7 +358,7 @@ function RecommenderContent() {
 <Prose>{""}<code>{"score"}</code>{" separates broadcast biases from latent products. "}<code>{"local_gradient"}</code>{", "}<code>{"central_difference"}</code>{" and "}<code>{"simultaneous_step"}</code>{" operate on one old state, while "}<code>{"degree_penalties"}</code>{" counts the record population. "}<code>{"quadratic_coordinate"}</code>{" opens the residual-with-one-coordinate-removed quotient. "}<code>{"observed_block"}</code>{" assembles the complete ridge system and reports its condition/residual before interpreting a solution. The construction compares score invariance under rotation/rescaling with norm-penalty invariance, and reports singular or flat cases explicitly rather than hiding them with epsilon."}</Prose>
 
 <RecCanonicalProgram language="python" filename="recommender-factor-structure.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-factor-structure.py" decodedSHA256="ad81d2edad1b93080a228078fd0c0ef04d5a6bb34d96e01f6842cee52a3c018d" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-factor-structure.stdout.txt" download="recommender-factor-structure.stdout.txt">Download the complete recorded output for recommender-factor-structure.py</a>. This file contains the recorded process output for the example.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-factor-structure.stdout.txt" download="recommender-factor-structure.stdout.txt">Download the complete recorded output for recommender-factor-structure.py</a>.</Prose>
 
 <Prose>{"Recorded output selection (the complete JSON output is in the common file index):"}</Prose>
 
@@ -351,9 +371,9 @@ function RecommenderContent() {
 <Prose>{"For a user, select only observed item rows before assembling the normal system and right-hand side. Solve users with Q fixed, then items with the resulting P fixed. The once-entity positive ridge identifies an empty block at zero. The printed objective is evaluated after complete updates. "}<code>{"np.linalg.solve"}</code>{" owns the linear algebra kernel; the loop writes the masked factor algorithm."}</Prose>
 
 <RecCanonicalProgram language="python" filename="observedAls.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/observedAls.py" decodedSHA256="bba58745fe28dccb4f4de3e4a452983151cb9daf12b77a593823286b1d168d86" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/observedAls.stdout.txt" download="observedAls.stdout.txt">Download the complete recorded output for observedAls.py</a>. This file contains the original example’s stored output.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/observedAls.stdout.txt" download="observedAls.stdout.txt">Download the complete recorded output for observedAls.py</a>.</Prose>
 
-<Prose>{"Recorded output for this exact original program and its original execution context:"}</Prose>
+<Prose>{"Recorded output of this program:"}</Prose>
 
 <CodeBlock language={"text"}>{"first four objective values: [227.378139, 206.009527, 50.961019, 38.733608]\nfinal objective: 15.752924\nuser 0 unseen scores: [4.688194, 2.421797, 3.592824]\nsame observations, different completions: [[1.0, 0.5], [2.0, 1.0]] [[1.0, 2.0], [0.5, 1.0]]"}</CodeBlock>
 
@@ -383,13 +403,13 @@ function RecommenderContent() {
 
 <Prose>{"Compute QᵀQ once for a fixed item state. Each user's sparse positive history adds weighted outer products, then solves a d×d system. The dense Gram costs O(Id²); a user with nᵤ positive item cells needs O(nᵤd²+d³) for corrections and the direct solve. Store Q's Id values, the d² Gram/work matrix and sparse history. This reuses baseline curvature without constructing every confidence matrix as a dense I×I array. A repeated invoice occurrence changes its cell's count; it is not another item row or another independent user."}</Prose>
 
-<Prose>{"The retained "}<code>{"implicitBlock"}</code>{" program compares dense all-pair assembly with these Gram corrections and prints both p and the omitted-missing-pair answer. The complete "}<code>{"implicitFit"}</code>{" program alternates all user and item solves under its once-entity objective. Its recorded full objective moves from 1365.048941 initially to 69.937084 after its first sweep and 25.213882 finally. Its unseen scores include negative values. That is consistent with unconstrained factors, not a failed probability normalizer or a held-out ranking result."}</Prose>
+<Prose>{"The "}<code>{"implicitBlock"}</code>{" program compares dense all-pair assembly with these Gram corrections and prints both p and the omitted-missing-pair answer. The complete "}<code>{"implicitFit"}</code>{" program alternates all user and item solves under its once-entity objective. Its recorded full objective moves from 1365.048941 initially to 69.937084 after its first sweep and 25.213882 finally. Its unseen scores include negative values. That is consistent with unconstrained factors, not a failed probability normalizer or a held-out ranking result."}</Prose>
 
 <H3>{"Deeper: an exact score decomposition"}</H3>
 
 <ImplicitContributionFigure />
 
-<Prose>{"For a selected item factor q*, solve A v=q* with the same current user's A. Since A is symmetric, q*ᵀp=q*ᵀA⁻¹b=vᵀb. Substitute the positive-history right side: the score is Σ_{i:nᵢ>0} cᵢ(qᵢᵀv). This is an inverse "}<strong>{"action"}</strong>{" obtained by a solve, not a reason to materialize a full inverse for each query."}</Prose>
+<Prose>{"For a selected item factor q*, solve A v=q* with the same current user's A. Since A is symmetric, q*ᵀp=q*ᵀA⁻¹b=vᵀb. Substitute the positive-history right side: the score is "}Σ<sub>{"i: nᵢ > 0"}</sub>{" cᵢ(qᵢᵀv). This is an inverse "}<strong>{"action"}</strong>{" obtained by a solve, not a reason to materialize a full inverse for each query."}</Prose>
 
 <Prose>{"Select I2 in the three-item fixture. Its q*=(1,1) gives v=(1/18,1/6). The I0 history contribution is 5×1/18=5/18; I2 contributes 3×(1/18+1/6)=2/3. Their sum is 17/18, matching the direct dot. Selecting I1 instead gives contributions −5/12 and 1/2, totaling 1/12. Individual contributions can be negative even though all recorded events are positive. They explain this fitted computation under its fixed history and curvature; they do not identify why someone purchased or the causal effect of altering one event. "}<a href={"https://yifanhu.net/PUB/cf.pdf"}>{"Hu, Koren and Volinsky, §§4–5"}</a>{" develop the sparse solve and this decomposition."}</Prose>
 
@@ -419,9 +439,9 @@ function RecommenderContent() {
 
 <Prose>{"For one observed event, snapshot old h, p, q and every history y. Write e=r−s. The loss derivatives contribute −e q to p, −e h to q and −e q/√|N(u)| to each participating y; the two bias derivatives contribute −e. With target 5 in the worked state, e=2−1/√2. At η=.1 and λ=0, p′=(.1e,0), q′=(1+.1e/√2,.1e/√2), y0′=(1+.1e/√2,0), and y1′=(.1e/√2,1). All four updates use the same old q and h. Using the new q in a history update adds terms that belong to a different, sequential algorithm."}</Prose>
 
-<Prose>{"The new scratch trainer declares a once-entity global penalty. Divide its user penalty by that user's event count nᵤ, its item penalty by nᵢ, and each history yⱼ penalty by tⱼ: the number of event updates whose user's history contains j. These incidence counts are different objects. The sum of distributed penalties then charges each active entity once. A zero-incidence parameter with a positive prior is set to its minimizing zero state; no division by zero is invented. Evaluate the full objective at each saved epoch's complete parameter state, separately from rolling event errors."}</Prose>
+<Prose>{"The scratch history trainer declares a once-entity global penalty. Divide its user penalty by that user's event count nᵤ, its item penalty by nᵢ, and each history yⱼ penalty by tⱼ: the number of event updates whose user's history contains j. These incidence counts are different objects. The sum of distributed penalties then charges each active entity once. A zero-incidence parameter with a positive prior is set to its minimizing zero state; no division by zero is invented. Evaluate the full objective at each saved epoch's complete parameter state, separately from rolling event errors."}</Prose>
 
-<Prose>{"The complete core program exposes history construction, counts, old-buffer gradients, training and query operations. Its library companion uses the declared eight unique rating pairs and reads Surprise's fitted p/q/y/bias arrays to recompute an ordinary forward. Local penalties and initialization differ, so different trained scores are not automatically a parity failure. A direct event update costs O(d|N(u)|); a straightforward epoch costs O(d Σ_events |N(user)|). Faster caching needs correct dependency/update accounting, not an unexplained claim that the history sum is free."}</Prose>
+<Prose>{"The complete core program exposes history construction, counts, old-buffer gradients, training and query operations. Its library companion uses the declared eight unique rating pairs and reads Surprise's fitted p/q/y/bias arrays to recompute an ordinary forward. Local penalties and initialization differ, so different trained scores are not automatically a parity failure. A direct event update costs O(d|N(u)|); a straightforward epoch costs O(d "}Σ<sub>{"events"}</sub>{" |N(user)|). Faster caching needs correct dependency/update accounting, not an unexplained claim that the history sum is free."}</Prose>
 
 <H3>{"Learn item-to-item weights with a zero self route"}</H3>
 
@@ -433,22 +453,22 @@ function RecommenderContent() {
 
 <Prose>{"Insert the missing self coordinate as zero: B[:,2]=[−1/8,3/8,0]ᵀ. For user row [1,1,0], I0 contributes −1/8 and I1 contributes 3/8, so the I2 score is 1/4. The negative coefficient subtracts evidence; it is allowed. Crossing out an output score after an unconstrained fit would not solve this problem: the prohibited self input never entered Z. Repeating this excluded-column ridge solve for every target constructs B."}</Prose>
 
-<Prose>{"We can compute the same constrained columns using one full Gram matrix. Write X_j for target column j of X, B_j for column j of B, and e_j for the item-length vector with a single 1 at position j and zeros elsewhere. Thus X_j=Xe_j and e_jᵀB_j selects the prohibited self coefficient. Set G=XᵀX+λI and solve GP=I; column P_j is the solution to GP_j=e_j. For this example, G=[[3,1,0],[1,3,1],[0,1,2]] and P=(1/13)[[5,−2,1],[−2,6,−3],[1,−3,8]]."}</Prose>
+<Prose>{"We can compute the same constrained columns using one full Gram matrix. Write "}X<sub>{"j"}</sub>{" for target column j of X, "}B<sub>{"j"}</sub>{" for column j of B, and "}e<sub>{"j"}</sub>{" for the item-length vector with a single 1 at position j and zeros elsewhere. Thus "}X<sub>{"j"}</sub>{"=X"}e<sub>{"j"}</sub>{" and "}e<sub>{"j"}</sub>{"ᵀ"}B<sub>{"j"}</sub>{" selects the prohibited self coefficient. Set G=XᵀX+λI and solve GP=I; column "}P<sub>{"j"}</sub>{" is the solution to G"}P<sub>{"j"}</sub>{"="}e<sub>{"j"}</sub>{". For this example, G=[[3,1,0],[1,3,1],[0,1,2]] and P=(1/13)[[5,−2,1],[−2,6,−3],[1,−3,8]]."}</Prose>
 
-<Prose>{"To see why the shortcut imposes the same constraint, introduce an auxiliary number γ_j that balances the self-coordinate gradient. It is a constraint multiplier, not another parameter to tune. The augmented objective is L(B_j,γ_j)=‖X_j−XB_j‖²+λ‖B_j‖²+2γ_j(e_jᵀB_j). Differentiating with respect to γ_j enforces e_jᵀB_j=0; differentiating with respect to B_j gives 2GB_j−2XᵀX_j+2γ_j e_j=0. The factor 2 in the added term keeps γ_j's convention consistent with the unhalved squared loss. Hence GB_j=XᵀX_j−γ_j e_j=Ge_j−(λ+γ_j)e_j, and B_j=e_j−(λ+γ_j)P_j. Its self coordinate is 0=1−(λ+γ_j)P_jj, so λ+γ_j=1/P_jj. Therefore B_ij=−P_ij/P_jj for i≠j, with B_jj=0."}</Prose>
+<Prose>{"To see why the shortcut imposes the same constraint, introduce an auxiliary number "}γ<sub>{"j"}</sub>{" that balances the self-coordinate gradient. It is a constraint multiplier, not another parameter to tune. The augmented objective is L("}B<sub>{"j"}</sub>{","}γ<sub>{"j"}</sub>{")=‖"}X<sub>{"j"}</sub>{"−X"}B<sub>{"j"}</sub>{"‖²+λ‖"}B<sub>{"j"}</sub>{"‖²+2"}γ<sub>{"j"}</sub>{"("}e<sub>{"j"}</sub>{"ᵀ"}B<sub>{"j"}</sub>{"). Differentiating with respect to "}γ<sub>{"j"}</sub>{" enforces "}e<sub>{"j"}</sub>{"ᵀ"}B<sub>{"j"}</sub>{"=0; differentiating with respect to "}B<sub>{"j"}</sub>{" gives 2G"}B<sub>{"j"}</sub>{"−2Xᵀ"}X<sub>{"j"}</sub>{"+2"}γ<sub>{"j"}</sub>{" "}e<sub>{"j"}</sub>{"=0. The factor 2 in the added term keeps "}γ<sub>{"j"}</sub>{"'s convention consistent with the unhalved squared loss. Hence G"}B<sub>{"j"}</sub>{"=Xᵀ"}X<sub>{"j"}</sub>{"−"}γ<sub>{"j"}</sub>{" "}e<sub>{"j"}</sub>{"=G"}e<sub>{"j"}</sub>{"−(λ+"}γ<sub>{"j"}</sub>{")"}e<sub>{"j"}</sub>{", and "}B<sub>{"j"}</sub>{"="}e<sub>{"j"}</sub>{"−(λ+"}γ<sub>{"j"}</sub>{")"}P<sub>{"j"}</sub>{". Its self coordinate is 0=1−(λ+"}γ<sub>{"j"}</sub>{")"}P<sub>{"jj"}</sub>{", so λ+"}γ<sub>{"j"}</sub>{"=1/"}P<sub>{"jj"}</sub>{". Therefore "}B<sub>{"ij"}</sub>{"=−"}P<sub>{"ij"}</sub>{"/"}P<sub>{"jj"}</sub>{" for i≠j, with "}B<sub>{"jj"}</sub>{"=0."}</Prose>
 
 <Prose>{"Here B=[[0,1/3,−1/8],[2/5,0,3/8],[−1/5,1/2,0]], and [1,1,0]B=[2/5,1/3,1/4]. In the I2 column, P₂₂=8/13 gives −(1/13)/(8/13)=−1/8 and −(−3/13)/(8/13)=3/8, exactly the excluded solve. As a changed two-item case, X=[[1,1],[1,0]], λ=2 gives G=[[4,1],[1,3]], P=(1/11)[[3,−1],[−1,4]] and B=[[0,1/4],[1/3,0]]. Predicting I0 uses the remaining I1 column, whose squared norm is 1, hence coefficient 1/(1+2)=1/3. Predicting I1 uses I0's squared norm 2, hence 1/(2+2)=1/4. The asymmetry already follows from these different ridge denominators."}</Prose>
 
-<Prose>{"P is symmetric, while its column-normalized B need not be. Signed item weights are allowed. With λ>0 and all-zero X, B is zero. At λ=0 a singular Gram cannot provide this unique solve; report that state instead of introducing a hidden ridge epsilon or pseudoinverse. Full B requires dense I² storage and roughly O(UI²+I³) work, so a closed-form solution is not a universal scalability or accuracy advantage. "}<a href={"https://arxiv.org/pdf/1905.03375"}>{"Steck's EASE paper, §§2–3"}</a>{" derives the constrained model. The complete new program checks it against an independent excluded-column ridge solve. Short factors, confidence-weighted targets, unique histories and full item weights share some linear algebra but define different representations and objectives. A pairwise ranking objective next asks a different question again: which of two items should come first?"}</Prose>
+<Prose>{"P is symmetric, while its column-normalized B need not be. Signed item weights are allowed. With λ>0 and all-zero X, B is zero. At λ=0 a singular Gram cannot provide this unique solve; report that state instead of introducing a hidden ridge epsilon or pseudoinverse. Full B requires dense I² storage and roughly O(UI²+I³) work, so a closed-form solution is not a universal scalability or accuracy advantage. "}<a href={"https://arxiv.org/pdf/1905.03375"}>{"Steck's EASE paper, §§2–3"}</a>{" derives the constrained model. The complete EASE program checks it against an independent excluded-column ridge solve. Short factors, confidence-weighted targets, unique histories and full item weights share some linear algebra but define different representations and objectives. A pairwise ranking objective next asks a different question again: which of two items should come first?"}</Prose>
 
 <H3>{"Complete program: Compare dense and Gram forms of the same user solve"}</H3>
 
 <Prose>{"The dense route includes every item with its target and confidence. The sparse route starts from QᵀQ, adds only confidence-minus-one outer products and the ridge, and forms b only from positive targets. Augmented least squares is a separate representation of that quadratic. The deliberately omitted-missing route supplies a counterexample, not a second valid implementation of the same objective."}</Prose>
 
 <RecCanonicalProgram language="python" filename="implicitBlock.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/implicitBlock.py" decodedSHA256="d3f9f2ba2b5fc4118ca885a49ae3f18e80e2b0312d76b254e3f1e89a601ec5f3" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/implicitBlock.stdout.txt" download="implicitBlock.stdout.txt">Download the complete recorded output for implicitBlock.py</a>. This file contains the original example’s stored output.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/implicitBlock.stdout.txt" download="implicitBlock.stdout.txt">Download the complete recorded output for implicitBlock.py</a>.</Prose>
 
-<Prose>{"Recorded output for this exact original program and its original execution context:"}</Prose>
+<Prose>{"Recorded output of this program:"}</Prose>
 
 <CodeBlock language={"text"}>{"normal: [[9.0, 3.0], [3.0, 5.0]] right: [8.0, 3.0]\nuser factors: [0.861111, 0.083333]\nall item scores: [0.861111, 0.083333, 0.944444]\nif missing terms are removed: [0.851852, 0.111111]\nempty-user factors: [0.0, 0.0]"}</CodeBlock>
 
@@ -457,9 +477,9 @@ function RecommenderContent() {
 <Prose>{"Each fixed-side Gram matrix is computed once and reused across that side’s entity blocks. Nonzero counts add sparse confidence corrections; the baseline includes all unstored pairs. Full objective values include both all-pair residuals and once-entity norms. The final unseen scores can be negative and do not acquire probability units from being sortable."}</Prose>
 
 <RecCanonicalProgram language="python" filename="implicitFit.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/implicitFit.py" decodedSHA256="4c54b202dd8127533f6762c7ec65062ad4e1b8c9e0cd192d60f0836326adaebd" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/implicitFit.stdout.txt" download="implicitFit.stdout.txt">Download the complete recorded output for implicitFit.py</a>. This file contains the original example’s stored output.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/implicitFit.stdout.txt" download="implicitFit.stdout.txt">Download the complete recorded output for implicitFit.py</a>.</Prose>
 
-<Prose>{"Recorded output for this exact original program and its original execution context:"}</Prose>
+<Prose>{"Recorded output of this program:"}</Prose>
 
 <CodeBlock language={"text"}>{"objective initially / after first sweep / finally: [1365.048941, 69.937084, 25.213882]\nunseen scores: [(2, -0.024653), (4, -0.113959), (6, 0.061573)]\nScores are unconstrained factor products, not calibrated probabilities."}</CodeBlock>
 
@@ -468,7 +488,7 @@ function RecommenderContent() {
 <Prose>{""}<code>{"event_structure"}</code>{" preserves rating occurrences and separately constructs unique history sets. "}<code>{"representation"}</code>{" sums their y rows with inverse-square-root normalization. The gradient differentiates through that actual sum, reading old p/q/y and biases. "}<code>{"event_step"}</code>{" distributes the once-entity penalty using derived participation counts, then "}<code>{"train"}</code>{" measures the full global objective at complete epoch states. The guarded local main checks changed arithmetic; the companion library program owns the declared ten-epoch fit comparison."}</Prose>
 
 <RecCanonicalProgram language="python" filename="recommender-history-core.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-history-core.py" decodedSHA256="52e56793be1648d7bee361482992e2192dea5ba1afc3e5eb38e3e265855a3bdc" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-history-core.stdout.txt" download="recommender-history-core.stdout.txt">Download the complete recorded output for recommender-history-core.py</a>. This file contains the recorded process output for the example.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-history-core.stdout.txt" download="recommender-history-core.stdout.txt">Download the complete recorded output for recommender-history-core.py</a>.</Prose>
 
 <Prose>{"Recorded output selection (the complete JSON output is in the common file index):"}</Prose>
 
@@ -481,7 +501,7 @@ function RecommenderContent() {
 <Prose>{""}<code>{"constrained_item_weights"}</code>{" forms XᵀX+λI, solves for its inverse action and normalizes each off-diagonal column by its own diagonal. "}<code>{"excluded_column_solution"}</code>{" instead removes the target input column and solves ordinary ridge for that target. These routes agree on predictions while making the zero self-route explicit. "}<code>{"score_history"}</code>{" keeps binary history typed. Zero/duplicate columns and a singular λ=0 system are explicit; no hidden pseudoinverse changes the requested rule."}</Prose>
 
 <RecCanonicalProgram language="python" filename="recommender-ease-contracts.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-ease-contracts.py" decodedSHA256="680eda2ef63a9b356897aa9f1368fdf6d9e3bb6ceb0304f1e3fbee6d07ef6a46" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-ease-contracts.stdout.txt" download="recommender-ease-contracts.stdout.txt">Download the complete recorded output for recommender-ease-contracts.py</a>. This file contains the recorded process output for the example.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-ease-contracts.stdout.txt" download="recommender-ease-contracts.stdout.txt">Download the complete recorded output for recommender-ease-contracts.py</a>.</Prose>
 
 <Prose>{"Recorded output selection (the complete JSON output is in the common file index):"}</Prose>
 
@@ -505,13 +525,13 @@ function RecommenderContent() {
 
 <Prose>{"Let g=σ(−Δ). The loss derivative with respect to the gap is −g. Its three parameter derivatives are −g(qᵢ−qⱼ)+λp, −gp+λqᵢ and +gp+λqⱼ. Thus the positive item's data term moves toward old p, and the negative item's moves away. For the worked Δ=0, g=.5. With λ=.1, η=.1, the simultaneous new vectors are p′=(.965,.545), qᵢ′=(.545,1.015), qⱼ′=(.94,−.025). Their new gap is .185625. Every derivative uses the old three vectors and old gap. A larger step can raise the local regularized loss; zero p/q vectors can again leave the pure dot data gradients stuck."}</Prose>
 
-<Prose>{"The complete retained "}<code>{"bpr"}</code>{" program checks the derivatives and repeats this one selected comparison for six printed states. That is a useful local trace, but it is not a complete recommender trainer over all users and items. A full trainer must define which valid triples exist, how they are sampled, what objective the sampling represents and how later lists will be assessed."}</Prose>
+<Prose>{"The complete "}<code>{"bpr"}</code>{" program checks the derivatives and repeats this one selected comparison for six printed states. That is a useful local trace, but it is not a complete recommender trainer over all users and items. A full trainer must define which valid triples exist, how they are sampled, what objective the sampling represents and how later lists will be assessed."}</Prose>
 
 <PairPopulationFigure />
 
 <Prose>{"Take the separate positive-pair matrix [[1,0,1,0],[0,1,0,0],[1,1,0,0]]. U0 has positives I0/I2 and unobserved eligible items I1/I3, giving four triples. U1 has positive I1 and three possible comparisons, giving three triples. U2 has positives I0/I1 and comparisons I2/I3, giving four. There are eleven valid unique triples in all. Uniform sampling from these eleven gives user weights 4/11,3/11,4/11. Uniformly choosing an eligible user first gives weights 1/3 each, then divides their share among their valid comparisons. These optimize differently weighted empirical populations."}</Prose>
 
-<Prose>{"The new complete scratch trainer enumerates admissible triples for this small fixture, seeds its generator, performs the declared 200 updates, and records the actual sampled IDs/counts and fixed-state objective. Its reported full objective is the mean of the local regularized losses over the declared valid triple population. Under uniform-triple sampling its stochastic data and local penalty gradients correspond to that mean. Changing to uniform-user sampling changes the expected population, including how often each participating parameter receives a local penalty; do not relabel it the same once-entity Gaussian-prior objective. Optional repeated positive occurrences define another explicitly weighted source population rather than being silently deduplicated."}</Prose>
+<Prose>{"The complete scratch BPR trainer enumerates admissible triples for this small fixture, seeds its generator, performs the declared 200 updates, and records the actual sampled IDs/counts and fixed-state objective. Its reported full objective is the mean of the local regularized losses over the declared valid triple population. Under uniform-triple sampling its stochastic data and local penalty gradients correspond to that mean. Changing to uniform-user sampling changes the expected population, including how often each participating parameter receives a local penalty; do not relabel it the same once-entity Gaussian-prior objective. Optional repeated positive occurrences define another explicitly weighted source population rather than being silently deduplicated."}</Prose>
 
 <Prose>{"The optional "}<code>{"positive_occurrences"}</code>{" input makes the weighting concrete. Each record has a unique occurrence ID plus user and positive-item IDs; two records may name the same positive pair. The binary matrix still defines the complete positive history, so hiding an observed item through eligibility cannot turn it into an unobserved negative. "}<code>{"eligible_items"}</code>{" declares either a catalogue vector or a per-user mask and applies to both compared items."}</Prose>
 
@@ -526,9 +546,9 @@ function RecommenderContent() {
 <Prose>{"The stable softplus loss reads the user, positive and sampled item together. Finite differences verify derivative signs; the update keeps old values until all three new vectors are available. Repetition of this one pair demonstrates its local gap/loss change. The next program supplies the missing complete triple population and sampler."}</Prose>
 
 <RecCanonicalProgram language="python" filename="bpr.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/bpr.py" decodedSHA256="fd225043d53b02096a294a57fa79c1f6d2ca456dba0ac87636417e3a42761191" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/bpr.stdout.txt" download="bpr.stdout.txt">Download the complete recorded output for bpr.py</a>. This file contains the original example’s stored output.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/bpr.stdout.txt" download="bpr.stdout.txt">Download the complete recorded output for bpr.py</a>.</Prose>
 
-<Prose>{"Recorded output for this exact original program and its original execution context:"}</Prose>
+<Prose>{"Recorded output of this program:"}</Prose>
 
 <CodeBlock language={"text"}>{"step=0: gap=0.000000, local loss=0.868147\nstep=1: gap=0.185625, local loss=0.776622\nstep=2: gap=0.348631, local loss=0.704560\nstep=3: gap=0.494534, local loss=0.646533\nstep=4: gap=0.626967, local loss=0.598992\nstep=5: gap=0.748388, local loss=0.559519"}</CodeBlock>
 
@@ -537,7 +557,7 @@ function RecommenderContent() {
 <Prose>{""}<code>{"valid_triples"}</code>{" enumerates the unique-pair default. "}<code>{"occurrence_population"}</code>{" retains repeated positive record IDs and filters both items through the declared eligibility before forming comparisons. "}<code>{"sampler_distribution"}</code>{" distinguishes uniform triples from uniform eligible users or an explicitly counted occurrence population. "}<code>{"old_buffer_step"}</code>{" applies the stable local gradient; "}<code>{"train"}</code>{" uses the seeded samples and evaluates the complete declared objective. The ordinary BPR fit uses a global-frequency negative draw and a learned item-bias coordinate; its accepted/skipped attempt statistics and zero-frequency item support explain why this is a correspondence comparison rather than numerical equality."}</Prose>
 
 <RecCanonicalProgram language="python" filename="recommender-bpr-training.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-bpr-training.py" decodedSHA256="2e30f9a107c138d8924d871d91bfa3d60f5854b23cab2c380a3c3144d6b4a91b" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-bpr-training.stdout.txt" download="recommender-bpr-training.stdout.txt">Download the complete recorded output for recommender-bpr-training.py</a>. This file contains the recorded process output for the example.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-bpr-training.stdout.txt" download="recommender-bpr-training.stdout.txt">Download the complete recorded output for recommender-bpr-training.py</a>.</Prose>
 
 <Prose>{"Recorded output selection (the complete JSON output is in the common file index):"}</Prose>
 
@@ -557,9 +577,9 @@ function RecommenderContent() {
 
 <Prose>{""}<strong>{"Precision@K"}</strong>{" is hits divided by requested slots: 1/3. "}<strong>{"Recall@K"}</strong>{" is hits divided by eligible relevant truth: 1/2. "}<strong>{"Reciprocal rank"}</strong>{" uses the first hit's one-based position: 1/2. "}<strong>{"Average precision@K"}</strong>{" adds precision at each hit position and divides by min(K,R), where R is eligible relevant count. Here the only hit contributes 1/2 and the denominator is 2, giving AP=.25. These are declared cutoff/denominator conventions; some libraries use different AP or no-relevance rules."}</Prose>
 
-<Prose>{"For graded truth gᵢ, "}<strong>{"discounted cumulative gain"}</strong>{" gives an item gain 2^{gᵢ}−1 and divides it by log₂(rank+1). The first slot has divisor 1, the second log₂3. The worked binary list has DCG=1/log₂3. Its ideal eligible list puts both relevant items first, with ideal gain 1+1/log₂3. "}<strong>{"NDCG"}</strong>{" is their ratio, approximately .386853. The ideal belongs to the entire eligible truth, not only the candidates retrieved by a faulty earlier stage."}</Prose>
+<Prose>{"For graded truth gᵢ, "}<strong>{"discounted cumulative gain"}</strong>{" gives an item gain "}2<sup>{"gᵢ"}</sup>{" − 1 and divides it by log₂(rank+1). The first slot has divisor 1, the second log₂3. The worked binary list has DCG=1/log₂3. Its ideal eligible list puts both relevant items first, with ideal gain 1+1/log₂3. "}<strong>{"NDCG"}</strong>{" is their ratio, approximately .386853. The ideal belongs to the entire eligible truth, not only the candidates retrieved by a faulty earlier stage."}</Prose>
 
-<Prose>{"If the issued list has fewer than K items, fixed-slot precision still divides by K; "}<strong>{"fill rate"}</strong>{" is issued count/K. With no eligible relevant truth, recall, AP, RR and NDCG are undefined under our convention. Precision and fill still describe the issued slots. Do not convert an undefined relevance metric into a fabricated zero observation. The complete retained "}<code>{"ranking"}</code>{" program handles these cases, a graded example and a candidate subset with explicit unique-ID checks and full expected output."}</Prose>
+<Prose>{"If the issued list has fewer than K items, fixed-slot precision still divides by K; "}<strong>{"fill rate"}</strong>{" is issued count/K. With no eligible relevant truth, recall, AP, RR and NDCG are undefined under our convention. Precision and fill still describe the issued slots. Do not convert an undefined relevance metric into a fabricated zero observation. The complete "}<code>{"ranking"}</code>{" program handles these cases, a graded example and a candidate subset with explicit unique-ID checks and full expected output."}</Prose>
 
 <CandidateCeilingFigure />
 
@@ -580,9 +600,9 @@ function RecommenderContent() {
 <Prose>{"Validate unique item IDs, filter eligibility and retain the declared truth before taking the first K results. Cumulative hit precision contributes to AP, and logarithmic discounts contribute to DCG. The ideal and candidate ceiling depend on eligible truth, not only the retrieved hits. Zero qualifying truth returns undefined relevance metrics while precision and fill remain defined for positive K."}</Prose>
 
 <RecCanonicalProgram language="python" filename="ranking.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/ranking.py" decodedSHA256="70749e1294269afc1f5b1009aa3149c62fde256fa3984b68da459f8888905dd1" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/ranking.stdout.txt" download="ranking.stdout.txt">Download the complete recorded output for ranking.py</a>. This file contains the original example’s stored output.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/ranking.stdout.txt" download="ranking.stdout.txt">Download the complete recorded output for ranking.py</a>.</Prose>
 
-<Prose>{"Recorded output for this exact original program and its original execution context:"}</Prose>
+<Prose>{"Recorded output of this program:"}</Prose>
 
 <CodeBlock language={"text"}>{"order [2, 0, 4, 1, 3] K 3 {'precision': 0.333333, 'recall': 0.5, 'ndcg': 0.386853, 'reciprocal_rank': 0.5, 'average_precision': 0.25, 'fill_rate': 1.0, 'candidate_recall_ceiling': 1.0}\norder [2, 0, 4] K 3 {'precision': 0.333333, 'recall': 0.5, 'ndcg': 0.386853, 'reciprocal_rank': 0.5, 'average_precision': 0.25, 'fill_rate': 1.0, 'candidate_recall_ceiling': 0.5}\norder [0, 1] K 3 {'precision': 0.0, 'recall': None, 'ndcg': None, 'reciprocal_rank': None, 'average_precision': None, 'fill_rate': 0.666667, 'candidate_recall_ceiling': None}\norder [2, 0, 1] K 2 {'precision': 1.0, 'recall': 0.666667, 'ndcg': 1.0, 'reciprocal_rank': 1.0, 'average_precision': 1.0, 'fill_rate': 1.0, 'candidate_recall_ceiling': 0.666667}"}</CodeBlock>
 
@@ -594,9 +614,9 @@ function RecommenderContent() {
 
 <Prose>{"Surprise accepts explicit-rating triplets (raw user ID, raw item ID, rating), with a declared rating range. Its training set creates internal ID maps. The string \"0\" is a raw identity, not automatically the same object as an internal row index 0. Map the requested identity before selecting the saved p/q/bias rows. For a known biased SVD pair, its raw score is μ+bᵤ+bᵢ+pᵤᵀqᵢ. A default prediction may clip to the declared rating scale; use "}<code>{"clip=False"}</code>{" when inspecting that raw formula, and state clipping when evaluating a clipped rule."}</Prose>
 
-<Prose>{"For an unknown user and known item, the ordinary biased route retains μ and the known item bias but lacks a user bias/factor. Both unknown returns the training mean. This is a fallback convention, not learned personalization for an unseen identity. The retained "}<code>{"surpriseLibrary"}</code>{" program fits the original explicit matrix under Surprise 1.1.5 and prints these actual raw-ID cases, including both-unknown mean 3.1. Its local penalties and initialization are not claimed identical to the earlier scratch trainer, and its full-matrix fitting is API inspection rather than held-out performance."}</Prose>
+<Prose>{"For an unknown user and known item, the ordinary biased route retains μ and the known item bias but lacks a user bias/factor. Both unknown returns the training mean. This is a fallback convention, not learned personalization for an unseen identity. The "}<code>{"surpriseLibrary"}</code>{" program fits the 5×7 explicit matrix under Surprise 1.1.5 and prints these actual raw-ID cases, including both-unknown mean 3.1. Its local penalties and initialization are not claimed identical to the earlier scratch trainer, and its full-matrix fitting is API inspection rather than held-out performance."}</Prose>
 
-<Prose>{"The new SVD++ library companion additionally exposes actual fitted p/q/y arrays, biases and identity maps. Its eight-pair fixture has mean 3 and a history contribution; its forward must use that h rather than quietly applying the old pure-SVD formula. Saved states and raw-ID queries belong to their named model and fixture. The older program's recorded outputs remain observations of that older fit, not numbers recomputed from the new history model."}</Prose>
+<Prose>{"The SVD++ library companion additionally exposes actual fitted p/q/y arrays, biases and identity maps. Its eight-pair fixture has mean 3 and a history contribution; its forward must use that h rather than quietly applying the old pure-SVD formula. Saved states and raw-ID queries belong to their named model and fixture. The surpriseLibrary outputs belong to its biased SVD fit; they are not recomputed from the history model."}</Prose>
 
 <ImplicitLibraryStateFigure />
 
@@ -606,7 +626,7 @@ function RecommenderContent() {
 
 <Prose>{"See the difference in a constructed two-coordinate witness. Confidence is [3,1,1], target [1,0,0], λ=1. Old item rows [(1,0),(1,0),(0,1)] give stored p=(.6,0). Final rows [(0,1),(0,1),(1,0)] instead give request p=(0,.6). Using stored p with final Q scores eligible I1/I2 as [0,.6]; solving against final Q scores them [.6,0]. The ordering reverses. Both calculations are well-defined, but they are different rules. A query must preserve the convention used by its validation and later assessment."}</Prose>
 
-<Prose>{"The complete retained "}<code>{"implicitLibrary"}</code>{" program calls "}<code>{"recalculate_user"}</code>{", compares it with the declared dense normal equations and requests filtered recommendations with recalculation enabled. Its recorded unseen scores are I4:1.069473, I6:.255863, I2:.151264—again not probability values. Its shape is five user rows by three factors and seven item rows by three factors. Later Retail state has different identities/shapes and its own measured arrays. The new real-data method consistently uses final-Q fixed-history recalculation for all four validation fits, the chosen prefix refit, ordinary comparison and saved request. The training P/Q/objective records remain separate."}</Prose>
+<Prose>{"The complete "}<code>{"implicitLibrary"}</code>{" program calls "}<code>{"recalculate_user"}</code>{", compares it with the declared dense normal equations and requests filtered recommendations with recalculation enabled. Its recorded unseen scores are I4:1.069473, I6:.255863, I2:.151264—again not probability values. Its shape is five user rows by three factors and seven item rows by three factors. Later Retail state has different identities/shapes and its own measured arrays. The Retail study in §13 consistently uses final-Q fixed-history recalculation for all four validation fits, the chosen prefix refit, ordinary comparison and saved request. The training P/Q/objective records remain separate."}</Prose>
 
 <Prose>{"The ordinary source version fixes these behaviors. "}<a href={"https://surprise.readthedocs.io/en/stable/matrix_factorization.html"}>{"Surprise 1.1.5's matrix-factorization contracts"}</a>{" and "}<a href={"https://github.com/benfred/implicit/blob/v0.7.3/implicit/cpu/als.py"}>{"implicit 0.7.3's ALS implementation"}</a>{" support the routes explained here; a future package version may change details. Save complete learned state, mappings, source/configuration and package version, not a filename saying “MF” with no way to identify its actual rule."}</Prose>
 
@@ -615,9 +635,9 @@ function RecommenderContent() {
 <Prose>{"Raw triplets enter "}<code>{"Dataset"}</code>{" and become inner user/item IDs in its trainset. The configured SVD model learns a biased rating score using its own initialization and record penalties. "}<code>{"predict(..., clip=False)"}</code>{" exposes the raw model score; default clipping is a separate output rule. Unknown identities invoke the library’s declared fallback rather than a fabricated learned row."}</Prose>
 
 <RecCanonicalProgram language="python" filename="surpriseLibrary.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/surpriseLibrary.py" decodedSHA256="219b7e40674976fb45f1e4de72743f8251dbe78bc0a678e970e80e3961394f50" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/surpriseLibrary.stdout.txt" download="surpriseLibrary.stdout.txt">Download the complete recorded output for surpriseLibrary.py</a>. This file contains the original example’s stored output.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/surpriseLibrary.stdout.txt" download="surpriseLibrary.stdout.txt">Download the complete recorded output for surpriseLibrary.py</a>.</Prose>
 
-<Prose>{"Recorded output for this exact original program and its original execution context:"}</Prose>
+<Prose>{"Recorded output of this program:"}</Prose>
 
 <CodeBlock language={"text"}>{"Surprise version: 1.1.5\nuser 0, item 2: 4.381337\nuser 0, item 4: 2.511042\nuser 0, item 6: 3.705655\nunknown user, known item 0: 3.240102\nboth unknown: 3.100000\nThis fits the full toy matrix for API inspection; it is not a test evaluation."}</CodeBlock>
 
@@ -626,7 +646,7 @@ function RecommenderContent() {
 <Prose>{""}<code>{"load_core"}</code>{" loads the local dependency without running its main. The eight unique rating pairs are passed once through the scratch ten-epoch trainer and once through the configured Surprise SVDpp fit. "}<code>{"ordinary_forward"}</code>{" reconstructs the library’s score from its actual raw-to-inner IDs, biases, pu/qi and occurrence-list yj history. Unknown identities and a duplicate-only forward expose the boundary. Different initialization and penalties mean different fitted scores are expected; equal shapes alone are not parity."}</Prose>
 
 <RecCanonicalProgram language="python" filename="recommender-history-library.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-history-library.py" decodedSHA256="bb152a7ca06f8dc39a81ba9dd12f42305a2144649e97e43b88951fd20bdec343" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-history-library.stdout.txt" download="recommender-history-library.stdout.txt">Download the complete recorded output for recommender-history-library.py</a>. This file contains the recorded process output for the example.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-history-library.stdout.txt" download="recommender-history-library.stdout.txt">Download the complete recorded output for recommender-history-library.py</a>.</Prose>
 
 <Prose>{"Recorded output selection (the complete JSON output is in the common file index):"}</Prose>
 
@@ -639,9 +659,9 @@ function RecommenderContent() {
 <Prose>{"Construct user×item CSR with positive entries already containing confidence, and leave alpha=1 to avoid multiplication twice. Fitting owns a training P/Q; "}<code>{"recalculate_user"}</code>{" solves a fresh user against current Q. Filtering already-liked items is a candidate operation after scores exist. The complete output includes both the stored/recalculated distinction and an unbounded score."}</Prose>
 
 <RecCanonicalProgram language="python" filename="implicitLibrary.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/implicitLibrary.py" decodedSHA256="24419618e82a01e1bc4c660c0c8d4a2fe9b32065972c36553e8b7003f3d3f61e" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/implicitLibrary.stdout.txt" download="implicitLibrary.stdout.txt">Download the complete recorded output for implicitLibrary.py</a>. This file contains the original example’s stored output.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/implicitLibrary.stdout.txt" download="implicitLibrary.stdout.txt">Download the complete recorded output for implicitLibrary.py</a>.</Prose>
 
-<Prose>{"Recorded output for this exact original program and its original execution context:"}</Prose>
+<Prose>{"Recorded output of this program:"}</Prose>
 
 <CodeBlock language={"text"}>{"implicit version: 0.7.3\nuser factors, item factors: (5, 3) (7, 3)\nunseen recommendations: [(4, 1.069473), (6, 0.255863), (2, 0.151264)]\nrecalculated user matches the declared dense confidence objective: True"}</CodeBlock>
 
@@ -651,9 +671,9 @@ function RecommenderContent() {
 
 <ColdItemProjectionFigure />
 
-<Prose>{"In a separate synthetic metadata fixture, let X have one row per training item and one column per known feature. The corresponding learned item factors form Q. Ridge regression fits W so XW approximates Q: solve (XᵀX+λI)W=XᵀQ, with shape feature-count×factor-count. A new item's feature row x_new gives q_new=x_new W, then a known user can score pᵤᵀq_new. Every matrix axis and ID mapping matters; a feature column cannot silently switch meaning between training and serving."}</Prose>
+<Prose>{"In a separate synthetic metadata fixture, let X have one row per training item and one column per known feature. The corresponding learned item factors form Q. Ridge regression fits W so XW approximates Q: solve (XᵀX+λI)W=XᵀQ, with shape feature-count×factor-count. A new item's feature row "}x<sub>{"new"}</sub>{" gives "}q<sub>{"new"}</sub>{" = "}x<sub>{"new"}</sub>{"W, then a known user can score pᵤᵀ"}q<sub>{"new"}</sub>{". Every matrix axis and ID mapping matters; a feature column cannot silently switch meaning between training and serving."}</Prose>
 
-<Prose>{"The retained "}<code>{"coldItem"}</code>{" program compares this direct ridge solve with an independent augmented least-squares construction, applies its actual new feature row and checks joint-rotation score invariance. This is a declared four-item/two-feature example, not measured recommendations for real recordings. The new fixed-forward program opens a separate changed metadata construction. Its changed three-item fixture uses feature rows (1,0), (0,1), (1,1) and corresponding factor rows (1,0), (0,1), (2,1), with λ=.5. Multiplying gives A=[[2.5,1],[1,2.5]] and b=XᵀQ=[[3,1],[2,2]]. Solve each column against that same A to obtain W=[[22/21,2/21],[8/21,16/21]]. The new feature row (1,.5) then selects matching products and sums to q_new=(26/21,10/21). A known user p=(1,0) would score it 26/21. These are declared metadata/factor rows, separate from the earlier rating matrix."}</Prose>
+<Prose>{"The "}<code>{"coldItem"}</code>{" program compares this direct ridge solve with an independent augmented least-squares construction, applies its actual new feature row and checks joint-rotation score invariance. This is a declared four-item/two-feature example, not measured recommendations for real recordings. The forward-boundaries program opens a separate metadata construction. Its three-item fixture uses feature rows (1,0), (0,1), (1,1) and corresponding factor rows (1,0), (0,1), (2,1), with λ=.5. Multiplying gives A=[[2.5,1],[1,2.5]] and b=XᵀQ=[[3,1],[2,2]]. Solve each column against that same A to obtain W=[[22/21,2/21],[8/21,16/21]]. The new feature row (1,.5) then selects matching products and sums to "}q<sub>{"new"}</sub>{" = (26/21,10/21). A known user p=(1,0) would score it 26/21. These are declared metadata/factor rows, separate from the earlier rating matrix."}</Prose>
 
 <Prose>{"Unknown feature categories, no usable user evidence and singular λ=0 solves need named outcomes. A linear projection is not a complete image/text feature engine, and it cannot recover meaningful unseen attributes merely from an ID."}</Prose>
 
@@ -683,7 +703,7 @@ function RecommenderContent() {
 
 <Prose>{"Mix layers 0 through K equally, then take the selected user/item mixed-vector dot. K=0 preserves the original vectors. An isolated node receives zero at later layers while its layer 0 contribution still remains in the mixture; no self loop is invented to keep it alive. Zero values have no directional heads. This is fixed graph-forward arithmetic, not a new fitted graph experiment or an assertion that arbitrary differently normalized self-loop operators have the same polynomial. "}<a href={"https://arxiv.org/pdf/2002.02126"}>{"LightGCN, §3"}</a>{" defines the aggregation and mixture. "}<a href={"https://ronak.sh/learn/topic/message-passing-graph-convolutions-gcn-gat-graphsage"}>{"Message Passing"}</a>{" is optional further learning for full graph learning. The local calculation remains complete without requiring that lesson first."}</Prose>
 
-<Prose>{"The edge propagation kernel visits E user–item edges at each of K layers, doing O(K E d) coordinate work for width d. An edge-list implementation also needs O(N+E) graph storage and O(Nd) current/next/mixture buffers, where N=U+I; clearing or mixing these dense node buffers adds O(K N d) work. The complete small-graph diagnostic below deliberately does more: it accepts dense U×I input, discovers its edges in O(UI), allocates dense N×N adjacency and normalized operator, and multiplies that operator by every old layer to check the edge result. That verification adds O(N²) storage and O(K N² d) work. It retains every layer, O((K+1)Nd), and every directed edge-product record, O(K E d), then materializes all user–item scores in O(UI d) work and O(UI) storage. Those retained outputs support tracing this tiny example; they are not the storage plan for a large sparse production service. The full recorded numerical trace uses this same arithmetic; its original "}<code>{"costs"}</code>{" field described only the edge kernel, so include the dense diagnostic and returned-state costs when scaling the complete program."}</Prose>
+<Prose>{"The edge propagation kernel visits E user–item edges at each of K layers, doing O(K E d) coordinate work for width d. An edge-list implementation also needs O(N+E) graph storage and O(Nd) current/next/mixture buffers, where N=U+I; clearing or mixing these dense node buffers adds O(K N d) work. The complete small-graph diagnostic below deliberately does more: it accepts dense U×I input, discovers its edges in O(UI), allocates dense N×N adjacency and normalized operator, and multiplies that operator by every old layer to check the edge result. That verification adds O(N²) storage and O(K N² d) work. It retains every layer, O((K+1)Nd), and every directed edge-product record, O(K E d), then materializes all user–item scores in O(UI d) work and O(UI) storage. Those retained outputs support tracing this tiny example; they are not the storage plan for a large sparse production service. The full recorded numerical trace uses this same arithmetic; its "}<code>{"costs"}</code>{" field describes only the edge kernel, so include the dense diagnostic and returned-state costs when scaling the complete program."}</Prose>
 
 <Prose>{"The deeper candidate/"}<wbr />{"index/"}<wbr />{"cache/"}<wbr />{"version/"}<wbr />{"slate/"}<wbr />{"logging service belongs to Recommendation System Design. Here we can already diagnose a missing item, wrong metric, future token or stale array from the actual local objects. The next optional section asks what a logged outcome can identify about a changed decision policy."}</Prose>
 
@@ -692,9 +712,9 @@ function RecommenderContent() {
 <Prose>{"Form XᵀX+λI and XᵀQ from the declared paired feature/item rows, solve for W, then multiply the new metadata row by W. This maps an item port into the existing latent width; a known user can score it with a dot product. It does not invent evidence for a cold user. NumPy’s solve is compared with an augmented least-squares formulation."}</Prose>
 
 <RecCanonicalProgram language="python" filename="coldItem.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/coldItem.py" decodedSHA256="ff66c9df77be6255af3b962b20e392ecd9601d6376030141cf4d5d04dfe40778" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/coldItem.stdout.txt" download="coldItem.stdout.txt">Download the complete recorded output for coldItem.py</a>. This file contains the original example’s stored output.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/coldItem.stdout.txt" download="coldItem.stdout.txt">Download the complete recorded output for coldItem.py</a>.</Prose>
 
-<Prose>{"Recorded output for this exact original program and its original execution context:"}</Prose>
+<Prose>{"Recorded output of this program:"}</Prose>
 
 <CodeBlock language={"text"}>{"mapping: [[0.758303, 0.046125], [0.132841, 0.738007]]\nnew item factor: [0.824723, 0.415129]\npersonalized dot score: 0.62048\njoint factor rotation preserves the score; factor axes are not unique."}</CodeBlock>
 
@@ -703,7 +723,7 @@ function RecommenderContent() {
 <Prose>{""}<code>{"metadata_projection"}</code>{" solves a declared feature-to-factor ridge map. "}<code>{"serving_slate"}</code>{" applies time, history and quota rules to named IDs. "}<code>{"metric_scores"}</code>{" contrasts dot and cosine, including zero norm; "}<code>{"two_tower_prefix"}</code>{" excludes future tokens before fixed encoding. "}<code>{"graph_forward"}</code>{" computes bipartite degree-adjusted layers and the layer-zero mixture, comparing node-loop and block-array routes. "}<code>{"state_identity"}</code>{" keeps names/version with rows. These are fixed forward and analytical solves, not a trained neural or graph recommender or an ANN service."}</Prose>
 
 <RecCanonicalProgram language="python" filename="recommender-forward-boundaries.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-forward-boundaries.py" decodedSHA256="103bdcc756ddea1543dce4bb34b18ce3b2aeb1e5c2d8bd22f39b6b029a390e5f" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-forward-boundaries.stdout.txt" download="recommender-forward-boundaries.stdout.txt">Download the complete recorded output for recommender-forward-boundaries.py</a>. This file contains the recorded process output for the example.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-forward-boundaries.stdout.txt" download="recommender-forward-boundaries.stdout.txt">Download the complete recorded output for recommender-forward-boundaries.py</a>.</Prose>
 
 <Prose>{"Recorded output selection (the complete JSON output is in the common file index):"}</Prose>
 
@@ -727,7 +747,7 @@ function RecommenderContent() {
 
 <FinitePolicyLogFigure />
 
-<Prose>{"The complete retained "}<code>{"policy"}</code>{" program enumerates all four paths with exact fractions. The weighted second moment is .32×.625²+.16×2.5²=1.125; subtract the squared mean .6² to get one-request variance .765. Under independent requests, the mean's variance is .765/N. Dependence or a different request population changes that interpretation."}</Prose>
+<Prose>{"The complete "}<code>{"policy"}</code>{" program enumerates all four paths with exact fractions. The weighted second moment is .32×.625²+.16×2.5²=1.125; subtract the squared mean .6² to get one-request variance .765. Under independent requests, the mean's variance is .765/N. Dependence or a different request population changes that interpretation."}</Prose>
 
 <Prose>{"A declared twenty-request realization has sixteen A actions and four B actions, with six A rewards and three B rewards. Its ordinary average is 9/20=.45; its IPS estimate is (.625×6+2.5×3)/20=9/16=.5625. Neither equals the known expectation merely because it is correctly computed. Small propensities can produce large weights and an estimate above the reward's usual range. Clipping weights changes expectation. Self-normalized IPS divides the weighted reward sum by the weight sum instead of N; it is a separate finite-sample estimator with possible bias, not the same unbiased expectation identity."}</Prose>
 
@@ -739,7 +759,7 @@ function RecommenderContent() {
 
 <Prose>{"The first and last entries are always observed. The two optional entries give four nonzero-probability masks with masses 3/8,3/8,1/8,1/8. Their naive observed means are respectively 2,8/3,2,5/2, whose expectation is 37/16 rather than 5/2. Their full-population IPS means are 1,3,3,5, whose expectation is 5/2. One realized IPS value 5 exceeds even the largest individual loss 4; forcing it back into that range would change the estimator."}</Prose>
 
-<Prose>{"The new exact-fraction program enumerates all sixteen masks, including the zero-probability ones, and evaluates these expectations and finite normalized alternatives. Positive target weight with zero observation probability is unidentified. In a generic empty observed mask, naive observed mean is undefined even though the full-population weighted sum with positive known propensities can be zero. "}<a href={"https://proceedings.mlr.press/v48/schnabel16.pdf"}>{"Schnabel et al., §§3–4"}</a>{" distinguish the population risk and observation mechanism."}</Prose>
+<Prose>{"The exact-fraction propensity-risk program enumerates all sixteen masks, including the zero-probability ones, and evaluates these expectations and finite normalized alternatives. Positive target weight with zero observation probability is unidentified. In a generic empty observed mask, naive observed mean is undefined even though the full-population weighted sum with positive known propensities can be zero. "}<a href={"https://proceedings.mlr.press/v48/schnabel16.pdf"}>{"Schnabel et al., §§3–4"}</a>{" distinguish the population risk and observation mechanism."}</Prose>
 
 <Prose>{"Neither the earlier missing rating cells nor later Retail invoices supply known action/exposure probabilities. No propensity fit, causal improvement or stock availability is inferred from those absences. Randomized logs or justified identification assumptions would be new evidence and a separately declared task. We return to a more limited, directly observable question: how do complete fixed workflows score their declared future outcomes?"}</Prose>
 
@@ -748,9 +768,9 @@ function RecommenderContent() {
 <Prose>{"Each branch combines an action probability with a Bernoulli reward probability. "}<code>{"Fraction"}</code>{" keeps their mass and IPS moments exact. The target-to-logging ratio multiplies observed rewards; the second moment minus the squared expectation gives variance. Positive target mass with zero logging support is an identification failure, not a numerical divide-by-zero fix."}</Prose>
 
 <RecCanonicalProgram language="python" filename="policy.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/policy.py" decodedSHA256="09d361f9dbc501daf0758aad8de8df940a20c543cb5eef670f2a7cde500d16a2" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/policy.stdout.txt" download="policy.stdout.txt">Download the complete recorded output for policy.py</a>. This file contains the original example’s stored output.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/policy.stdout.txt" download="policy.stdout.txt">Download the complete recorded output for policy.py</a>.</Prose>
 
-<Prose>{"Recorded output for this exact original program and its original execution context:"}</Prose>
+<Prose>{"Recorded output of this program:"}</Prose>
 
 <CodeBlock language={"text"}>{"action 0 reward 0 mass 12/25 weighted reward 0\naction 0 reward 1 mass 8/25 weighted reward 5/8\naction 1 reward 0 mass 1/25 weighted reward 0\naction 1 reward 1 mass 4/25 weighted reward 5/2\nlogged mean: 12/25 target mean: 3/5 IPS expectation: 3/5\none-request IPS variance: 153/200\none declared 20-request sample: raw 9/20 IPS 9/16\nIf B has zero logging probability and positive target mass, its mean is not identified from those logs."}</CodeBlock>
 
@@ -759,7 +779,7 @@ function RecommenderContent() {
 <Prose>{""}<code>{"observation_problem"}</code>{" declares losses, observation propensities and fixed target weights. "}<code>{"enumerate_independent_masks"}</code>{" visits all sixteen masks, including zero-probability ones, while "}<code>{"estimates"}</code>{" keeps naive, IPS and self-normalized denominators separate. Exact expectations explain which quantities are unbiased and which have finite-sample normalization bias. "}<code>{"policy_paths"}</code>{" retains the different request-action unit. A zero-supported target is unidentified; the computation does not estimate Retail exposure from absence."}</Prose>
 
 <RecCanonicalProgram language="python" filename="recommender-propensity-risk.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-propensity-risk.py" decodedSHA256="0031a56fdafbc1f2d68d62975c1ece3c39395da9f937b3318a5c50d4128b8511" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-propensity-risk.stdout.txt" download="recommender-propensity-risk.stdout.txt">Download the complete recorded output for recommender-propensity-risk.py</a>. This file contains the recorded process output for the example.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-propensity-risk.stdout.txt" download="recommender-propensity-risk.stdout.txt">Download the complete recorded output for recommender-propensity-risk.py</a>.</Prose>
 
 <Prose>{"Recorded output selection (the complete JSON output is in the common file index):"}</Prose>
 
@@ -773,7 +793,7 @@ function RecommenderContent() {
 
 <RecordedSyntheticComparisonFigure />
 
-<Prose>{"The original synthetic comparison turns the twenty observed ratings into events at ticks 1–20, adds five validation ratings at 21–25 and six test ratings at 26–31. All seven items are declared released at tick 0. The final test event belongs to user 5, who has no earlier observations. This construction tests the implemented workflow and its fallbacks; the integer ticks are invented information boundaries, not a real-world collection history."}</Prose>
+<Prose>{"The synthetic comparison turns the twenty observed ratings into events at ticks 1–20, adds five validation ratings at 21–25 and six test ratings at 26–31. All seven items are declared released at tick 0. The final test event belongs to user 5, who has no earlier observations. This construction tests the implemented workflow and its fallbacks; the integer ticks are invented information boundaries, not a real-world collection history."}</Prose>
 
 <Prose>{"The complete "}<code>{"evaluation"}</code>{" program compares ranks 1,2,3 and penalties .05,.2 using validation RMSE. It refits the chosen setting on the twenty-five permitted events, computes the shrunk-item baseline from the same prefix and assesses both on the six test events. It chooses rank 2, penalty .05, validation RMSE 1.337272. Test RMSE is 1.111143 for the item baseline and 1.229386 for MF: the factor method loses."}</Prose>
 
@@ -809,17 +829,17 @@ function RecommenderContent() {
 
 <Prose>{"The four factor settings are, in order, (rank 4,λ.1),(rank 4,λ1),(rank 8,λ.1),(rank 8,λ1). All use target 1[count>0], confidence 1+2count and the same once-entity penalty. Initialize training P at zero and Q from "}<code>{"default_rng(19).normal(0,.01,(100,rank))"}</code>{". Each setting receives ten complete user-then-item exact-solve sweeps on December. Every full training objective uses the actual stored P/Q after its recorded sweep. The final user array was solved before the tenth item update; it is retained as training state, separately from the request vectors described in section 10."}</Prose>
 
-<Prose>{"Every validation score instead solves the customer's December history against that setting's own final Q. A=QᵀQ+Σ positive(c−1)qqᵀ+λI, b=Σ positive cq; solve Ap_query=b and score every item qᵀp_query. The absent-pair curvature remains in QᵀQ. This is the same "}<code>{"retail-final-q-fixed-history-v1"}</code>{" request calculation later used for test and saved queries, not an extra training sweep. Eligibility is applied after all 100 scores have been computed; it does not change A."}</Prose>
+<Prose>{"Every validation score instead solves the customer's December history against that setting's own final Q. A=QᵀQ+Σ positive(c−1)qqᵀ+λI, b=Σ positive cq; solve A"}p<sub>{"query"}</sub>{"=b and score every item qᵀ"}p<sub>{"query"}</sub>{". The absent-pair curvature remains in QᵀQ. This is the same "}<code>{"retail-final-q-fixed-history-v1"}</code>{" request calculation later used for test and saved queries, not an extra training sweep. Eligibility is applied after all 100 scores have been computed; it does not change A."}</Prose>
 
 <Prose>{"The two baselines use exactly the same history and eligible catalogue. Popularity adds occurrence counts over customers. Item cosine uses binary purchased-item columns, their common full column norms and a sum of similarities over this customer's unique purchased products; an empty history falls back to popularity. These are binary implicit conventions, distinct from signed centered explicit rating neighbors. Stable descending score then original stock-code lexical order settles every list tie."}</Prose>
 
 <Prose>{"Select on January macro NDCG@10 over its 68 qualified requests. Lock both the best ALS setting and the overall rule among all four settings and both baselines. An exact metric tie prefers popularity, then item cosine, then lower factor rank and stronger λ. This choice rule is declared before the numbers exist. Save all six validation score arrays, masks, complete eligible orders, per-user metrics, null masks, configurations and their final Q identities with that selection."}</Prose>
 
-<Prose>{"Only the chosen ALS configuration is refitted on December+January, once, with the same initialization and ten sweeps. January adds 533 occurrences; the prefix has 2463 occurrences. Its distinct nonzero count is the actual matrix union, not 1725+497: the same pair can appear in both months. Recompute both baseline states on this prefix without choosing any new settings. Before parsing February events, lock the complete three score arrays/orders/masks, final Q, p_query array, counts, confidences, IDs, selected setting and first lock. These two prospective locks separate model choice and the final fixed predictions from their later truth."}</Prose>
+<Prose>{"Only the chosen ALS configuration is refitted on December+January, once, with the same initialization and ten sweeps. January adds 533 occurrences; the prefix has 2463 occurrences. Its distinct nonzero count is the actual matrix union, not 1725+497: the same pair can appear in both months. Recompute both baseline states on this prefix without choosing any new settings. Before parsing February events, lock the complete three score arrays/orders/masks, final Q, "}p<sub>{"query"}</sub>{" array, counts, confidences, IDs, selected setting and first lock. These two prospective locks separate model choice and the final fixed predictions from their later truth."}</Prose>
 
 <Prose>{"The ordinary CPU "}<code>{"implicit 0.7.3"}</code>{" comparison is the sixth model fit. Its user×item CSR stores 1+2n only for positive count cells; package alpha=1 avoids multiplying confidence twice. It uses rank/λ from validation, ten iterations, float64 factors, one thread, "}<code>{"use_cg=False"}</code>{", "}<code>{"use_native=False"}</code>{", and supplied exact initial P/Q. The package converts confidence storage to float32; these small integer weights are exactly representable. Its own final Q is scored by the same direct query equations. Compare "}<code>{"recalculate_user"}</code>{" on that Q separately without replacing the library's stored training users. The declared tolerances are absolute 1e−8 and relative 1e−7; any differences or warnings are reported rather than erased by another fit. This is a tool correspondence, not a fourth selected test method."}</Prose>
 
-<Prose>{"The complete "}<code>{"recommender-retail-study.py"}</code>{" makes the boundary visible in code. "}<code>{"fit_scratch"}</code>{" saves each full objective and old/current buffer arrays; "}<code>{"fixed_history_query"}</code>{" returns separate A,b,p_query and all scores; "}<code>{"ranked_orders"}</code>{" retains full eligible ID lists; "}<code>{"metrics"}</code>{" reports each named denominator and null cohort. The main sequence writes the selection lock before its single prefix refit and the prediction lock before its only February event import. It records every matrix in typed NPZ and portable JSON. A new output directory is mandatory, even after failure; another run is a new declared campaign rather than an invisible retry. The companion data program provides the full filtering/cohort/ID recipe and separate month files. Neither imports the original unguarded demonstrations."}</Prose>
+<Prose>{"The complete "}<code>{"recommender-retail-study.py"}</code>{" makes the boundary visible in code. "}<code>{"fit_scratch"}</code>{" saves each full objective and old/current buffer arrays; "}<code>{"fixed_history_query"}</code>{" returns separate A,b,"}p<sub>{"query"}</sub>{" and all scores; "}<code>{"ranked_orders"}</code>{" retains full eligible ID lists; "}<code>{"metrics"}</code>{" reports each named denominator and null cohort. The main sequence writes the selection lock before its single prefix refit and the prediction lock before its only February event import. It records every matrix in typed NPZ and portable JSON. A new output directory is mandatory, even after failure; another run is a new declared campaign rather than an invisible retry. The companion data program provides the full filtering/cohort/ID recipe and separate month files. Neither imports the shorter demonstration programs."}</Prose>
 
 <H3>{"Read performance and uncertainty on their declared population"}</H3>
 
@@ -853,13 +873,13 @@ function RecommenderContent() {
 
 <SavedRetailQueryFigure />
 
-<Prose>{"Select a saved customer and inspect its prefix occurrences. Each selected item contributes a target, a confidence and its fixed final item vector. The picture adds the shared Gram, that history's outer-product corrections and λI, forms b, solves p_query and exposes a selected candidate's coordinate products and sum. The same all-item scores feed its stable eligible top-ten list. With no edits, this route must reproduce the saved prefix prediction array; it is the calculation that was assessed. If a baseline won validation, show that actual baseline forward as the selected rule; the ALS inspector remains a measured comparison method."}</Prose>
+<Prose>{"Select a saved customer and inspect its prefix occurrences. Each selected item contributes a target, a confidence and its fixed final item vector. The picture adds the shared Gram, that history's outer-product corrections and λI, forms b, solves "}p<sub>{"query"}</sub>{" and exposes a selected candidate's coordinate products and sum. The same all-item scores feed its stable eligible top-ten list. With no edits, this route must reproduce the saved prefix prediction array; it is the calculation that was assessed. If a baseline won validation, show that actual baseline forward as the selected rule; the ALS inspector remains a measured comparison method."}</Prose>
 
-<Prose>{"Editing a count produces a hypothetical fixed-factor request, not a newly fitted or measured Retail outcome. Its domain is every finite decimal from 0 to max(20,maximum saved count), preserving every actual occurrence count. Copy the row before editing; Q, λ, item identities and saved data stay fixed. An empty row has b=0 and positive λ makes p_query=0, so all factors tie and original stock-code lexical order becomes visible. Changing the eligible mask changes the list, not the already formed full-catalogue score vector."}</Prose>
+<Prose>{"Editing a count produces a hypothetical fixed-factor request, not a newly fitted or measured Retail outcome. Its domain is every finite decimal from 0 to max(20,maximum saved count), preserving every actual occurrence count. Copy the row before editing; Q, λ, item identities and saved data stay fixed. An empty row has b=0 and positive λ makes "}p<sub>{"query"}</sub>{"=0, so all factors tie and original stock-code lexical order becomes visible. Changing the eligible mask changes the list, not the already formed full-catalogue score vector."}</Prose>
 
 <SavedBundleReloadFigure />
 
-<Prose>{"A complete saved bundle connects ordered user/item IDs, source/prefix identity, count conversion, final Q, λ/rank, scorer version, both locks and the arrays' roles. It keeps stored training P separate from request P_query. Swapping I0/I1 labels without their factor rows or count columns can produce a numerically plausible but incorrectly named score. A checksum can bind that wrong bundle too; it does not establish the intended row mapping. Reject a mismatch against the declared reference schema, or intentionally permute every corresponding object together. Invalid factor width, stale prefix or changed scorer cannot leave an earlier result displayed as a valid current forecast."}</Prose>
+<Prose>{"A complete saved bundle connects ordered user/item IDs, source/prefix identity, count conversion, final Q, λ/rank, scorer version, both locks and the arrays' roles. It keeps stored training P separate from request "}P<sub>{"query"}</sub>{". Swapping I0/I1 labels without their factor rows or count columns can produce a numerically plausible but incorrectly named score. A checksum can bind that wrong bundle too; it does not establish the intended row mapping. Reject a mismatch against the declared reference schema, or intentionally permute every corresponding object together. Invalid factor width, stale prefix or changed scorer cannot leave an earlier result displayed as a valid current forecast."}</Prose>
 
 <Prose>{"One chronological warm-customer comparison cannot establish universal superiority, causal conversion lift, cold-item performance or repeat replenishment. The value of this report is the observable question, actual stronger and weaker outcomes, complete information lineage and visible limits. A larger or different task needs its own labels, workflow and fresh assessment."}</Prose>
 
@@ -868,9 +888,9 @@ function RecommenderContent() {
 <Prose>{"Construct the full timestamped invented data and split before tuning. Fit each declared rank/penalty on the prefix, select using validation, and refit the selected setting on the allowed expanded prefix before later test. The shrunk-item baseline obeys the same time boundary; warm/cold cohorts remain explicit. Both predeclared cutoffs and the factor method’s weaker test outcomes are retained."}</Prose>
 
 <RecCanonicalProgram language="python" filename="evaluation.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/evaluation.py" decodedSHA256="0e6fe4902122fffe0b881bc0b4683ad7218c3abeb5b9a816779144aff3b69ab2" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/evaluation.stdout.txt" download="evaluation.stdout.txt">Download the complete recorded output for evaluation.py</a>. This file contains the original example’s stored output.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/evaluation.stdout.txt" download="evaluation.stdout.txt">Download the complete recorded output for evaluation.py</a>.</Prose>
 
-<Prose>{"Recorded output for this exact original program and its original execution context:"}</Prose>
+<Prose>{"Recorded output of this program:"}</Prose>
 
 <CodeBlock language={"text"}>{"split sizes=20/5/6; selected rank=2, penalty=0.05, validation RMSE=1.337272\nall: n=6, shrunk item RMSE=1.111143, MF RMSE=1.229386\nwarm users: n=5, shrunk item RMSE=1.176590, MF RMSE=1.321735\ncold users: n=1, shrunk item RMSE=0.697143, MF RMSE=0.577423\nuser 0 eligible unseen: [4, 6]\npopularity order: [4, 6]\nMF order: [6, 4]\nRelease times are 0 for these seven items; changing that assumption requires request-time eligibility.\nChanged cutoff, same untouched test period:\nsplit sizes=18/7/6; selected rank=2, penalty=0.2, validation RMSE=1.180979\nall: n=6, shrunk item RMSE=1.111143, MF RMSE=1.128322\nwarm users: n=5, shrunk item RMSE=1.176590, MF RMSE=1.198989\ncold users: n=1, shrunk item RMSE=0.697143, MF RMSE=0.671405\nuser 0 eligible unseen: [4, 6]\npopularity order: [4, 6]\nMF order: [6, 4]\nRelease times are 0 for these seven items; changing that assumption requires request-time eligibility."}</CodeBlock>
 
@@ -879,7 +899,7 @@ function RecommenderContent() {
 <Prose>{""}<code>{"original_occurrences"}</code>{" verifies the official archive/member and applies ordered filters before deduplicating the four-key invoice/time occurrence. "}<code>{"select_cohort"}</code>{" uses December only to select fixed products/customers and lexical tie ranks. "}<code>{"prepare"}</code>{" writes separate calendar roles, the private original-ID map, attribution and digests into a new output directory. "}<code>{"load_period"}</code>{" validates one explicitly requested role at a time. Price/quantity are filters rather than confidence magnitude, and future purchases do not reselect the cohort."}</Prose>
 
 <RecCanonicalProgram language="python" filename="recommender-retail-data.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-retail-data.py" decodedSHA256="daf866b6d3086a7c695837291de84d6c8f634c335ad856d1bf740abb8fa03449" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-retail-data.stdout.txt" download="recommender-retail-data.stdout.txt">Download the complete recorded output for recommender-retail-data.py</a>. This file contains the recorded process output for the example.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-retail-data.stdout.txt" download="recommender-retail-data.stdout.txt">Download the complete recorded output for recommender-retail-data.py</a>.</Prose>
 
 <Prose>{"Recorded output selection (the complete JSON output is in the common file index):"}</Prose>
 
@@ -887,12 +907,12 @@ function RecommenderContent() {
 
 <Prose>{"These filter counts belong to the sequential recipe above; each excluded row is counted at its first failing stage. The three-month distinct occurrences are counted before selecting the fixed catalogue/customer cohort. Separate role files and their ordered ID arrays supply the study inputs. The complete manifest records attribution and file digests; the private original-ID map is not a learner download."}</Prose>
 
-<H3>{"Complete program: Run one locked selection/assessment campaign"}</H3>
+<H3>{"Complete program: Run one locked selection/​assessment campaign"}</H3>
 
-<Prose>{""}<code>{"fit_scratch"}</code>{" alternates exact user then item systems for ten sweeps and saves full objectives and training buffers. "}<code>{"fixed_history_query"}</code>{" separately solves fresh users against each fit’s own final Q. "}<code>{"baselines"}</code>{", "}<code>{"ranked_orders"}</code>{" and "}<code>{"metrics"}</code>{" preserve populations and the null denominator. "}<code>{"run"}</code>{" writes the validation selection lock before prefix refitting and the prediction lock before February labels, then assesses only the three already fixed rules. The sixth ordinary fit compares its own final-Q direct and library-recalculated forwards; it is not another test-selected candidate. "}<code>{"prepare_readiness"}</code>{" binds all local code/data/package/installed-ALS inputs without fitting, and "}<code>{"validate_readiness"}</code>{" rejects an identity change before the six-fit start guard."}</Prose>
+<Prose>{""}<code>{"fit_scratch"}</code>{" alternates exact user then item systems for ten sweeps and saves full objectives and training buffers. "}<code>{"fixed_history_query"}</code>{" separately solves fresh users against each fit’s own final Q. "}<code>{"baselines"}</code>{", "}<code>{"ranked_orders"}</code>{" and "}<code>{"metrics"}</code>{" preserve populations and the null denominator. "}<code>{"run"}</code>{" writes the validation selection lock before prefix refitting and the prediction lock before February labels, then assesses only the three already fixed rules. The sixth ordinary fit compares its own final-Q direct and library-recalculated forwards; it is not another test-selected candidate. "}<code>{"prepare_readiness"}</code>{" binds all local code/​data/​package/​installed-ALS inputs without fitting, and "}<code>{"validate_readiness"}</code>{" rejects an identity change before the six-fit start guard."}</Prose>
 
 <RecCanonicalProgram language="python" filename="recommender-retail-study.py" source="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-retail-study.py" decodedSHA256="6b00e75c39aa91bfbc6b4bd5ac34ae5b9456c89ec4abfc4e977ed6bd0fa4f3ab" />
-<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-retail-study.stdout.txt" download="recommender-retail-study.stdout.txt">Download the complete recorded output for recommender-retail-study.py</a>. This file contains the recorded process output for the example.</Prose>
+<Prose><a href="/learn-code/recommender-systems-collaborative-filtering-matrix-factorization/recommender-retail-study.stdout.txt" download="recommender-retail-study.stdout.txt">Download the complete recorded output for recommender-retail-study.py</a>.</Prose>
 
 <Prose>{"Recorded output selection (the complete JSON output is in the common file index):"}</Prose>
 
@@ -916,17 +936,13 @@ function RecommenderContent() {
 
 <details><summary>Show explained solution</summary>
 
-<Prose>{"The unreleased candidate is ineligible. Similarities through 30 include future interactions. The setting chosen using events 21–25 was also unavailable at 20 unless a separate earlier experiment had already fixed it. Use configuration decisions and fitted artifacts available by 20, and filter releases at or before"}</Prose>
-
-<ol start={20}><li>{"Alternatively move the request after validation, refit that allowed prefix"}</li></ol>
-
-<Prose>{"and assess on later untouched outcomes. That is a different experiment, so its report must name the changed request and information boundary."}</Prose>
+<Prose>{"The unreleased candidate is ineligible. Similarities through 30 include future interactions. The setting chosen using events 21–25 was also unavailable at 20 unless a separate earlier experiment had already fixed it. Use configuration decisions and fitted artifacts available by 20, and filter releases at or before 20. Alternatively move the request after validation, refit that allowed prefix and assess on later untouched outcomes. That is a different experiment, so its report must name the changed request and information boundary."}</Prose>
 
 </details>
 
 <H3>{"B. Explain a signed neighbor prediction"}</H3>
 
-<Prose>{"A user's baseline is 3. Two usable neighbors have ratings 1 and 5, with signed weights −.5 and .25. Calculate the centered prediction. What happens if both neighbors fail the support rule?"}</Prose>
+<Prose>{"A user's baseline is 4. Two usable neighbors have ratings 2 and 5, with signed weights .5 and −.3. Calculate the centered prediction. What happens if both neighbors fail the support rule?"}</Prose>
 
 <details><summary>Get a hint</summary>
 
@@ -936,7 +952,7 @@ function RecommenderContent() {
 
 <details><summary>Show explained solution</summary>
 
-<Prose>{"The residuals are −2 and 2. Contributions are (−.5)(−2)=1 and .25×2=.5. Their sum 1.5 divided by |−.5|+|.25|=.75 gives a residual prediction of 2. Add the baseline to obtain 5. If neither neighbor is accepted, the denominator is zero and the declared fallback is 3. A negative similarity reverses a residual's direction; it is neither a negative purchase count nor the library's positive-neighbor policy."}</Prose>
+<Prose>{"The residuals are 2−4=−2 and 5−4=1. Contributions are .5×(−2)=−1 and (−.3)×1=−.3. Their sum −1.3 divided by |.5|+|−.3|=.8 gives a residual correction of −1.625. Add the baseline to obtain 2.375. The negative weight turns an above-baseline rating into downward evidence; it is neither a negative purchase count nor the library's positive-neighbor policy. If neither neighbor is accepted, the denominator is zero and the declared fallback is the baseline 4."}</Prose>
 
 </details>
 
@@ -958,17 +974,17 @@ function RecommenderContent() {
 
 <H3>{"D. Recompute a simultaneous gradient step"}</H3>
 
-<Prose>{"Use p=(.2,.4), q=(−.3,.5), user bias .05, item bias .1, rating 2, mean 3, λ=.2 and η=.1 in the local gradient objective. Determine the error's sign and all updated values. Explain which buffers a finite-difference comparison needs."}</Prose>
+<Prose>{"Use p=(.3,−.1), q=(.2,.4), user bias −.1, item bias .2, rating 4, mean 3.5 and η=.2. In this variant the penalty covers only the factors: ℓ=½e²+(λ/2)(‖p‖²+‖q‖²) with λ=.1, and the biases are unpenalized. Determine the error's sign and all updated values. Explain which buffers a finite-difference comparison needs."}</Prose>
 
 <details><summary>Get a hint</summary>
 
-<Prose>{"The old score is 3.29. Use its single old error for every gradient before recomputing any score."}</Prose>
+<Prose>{"The old score is 3.62. Use its single old error for every gradient before recomputing any score; the bias derivatives have no λ term in this variant."}</Prose>
 
 </details>
 
 <details><summary>Show explained solution</summary>
 
-<Prose>{"The error r−s is −1.29. Loss gradients for (p₁,p₂,q₁,q₂,bᵤ,bᵢ) are (−.347,.725,.198,.616,1.3,1.31). Subtracting η times these gradients gives p′=(.2347,.3275), q′=(−.3198,.4384), bᵤ′=−.08 and bᵢ′=−.031. The new score is about 2.957519; the declared local objective falls from .8873 to .504838. The complete changed loss, including its local penalty, is the finite-difference target. Using p′ inside q's update would instead calculate another operation and would not equal these simultaneous gradients. The retained changed-program output demonstrates that comparison without requiring another historical fit."}</Prose>
+<Prose>{"The error r−s is +.38. Loss gradients for (p₁,p₂,q₁,q₂,bᵤ,bᵢ) are (−.046,−.162,−.094,.078,−.38,−.38). Subtracting η times these gradients gives p′=(.3092,−.0676), q′=(.2188,.3844), bᵤ′=−.024 and bᵢ′=.276. The new score is about 3.793668, and the local objective falls from .0872 to about .036077. A finite-difference check perturbs one coordinate of the old state at a time and evaluates this same objective, factor penalty included. Using p′ inside q's update would compute a different, sequential operation. Section 5's objective also penalizes the biases, so its bias derivatives would add λbᵤ and λbᵢ."}</Prose>
 
 </details>
 
@@ -990,17 +1006,17 @@ function RecommenderContent() {
 
 <H3>{"F. Solve a changed implicit block"}</H3>
 
-<Prose>{"Keep item vectors (1,0), (0,1), (1,1), but use counts (0,3,1), α=1 and λ=2. Form targets, confidence, A and b; solve for p and calculate the block objective. What happens if all counts become zero?"}</Prose>
+<Prose>{"Use item vectors q₀=(2,0), q₁=(1,1), q₂=(0,1), counts (1,0,2), α=1 and λ=1. Form targets, confidence, A and b; solve for p and calculate the block objective. What happens if all counts become zero?"}</Prose>
 
 <details><summary>Get a hint</summary>
 
-<Prose>{"The first pair still contributes confidence 1 to curvature. Only positive-target pairs enter the right-hand side."}</Prose>
+<Prose>{"The unobserved I1 still contributes confidence 1 to curvature. Only positive-target pairs enter the right-hand side."}</Prose>
 
 </details>
 
 <details><summary>Show explained solution</summary>
 
-<Prose>{"Targets are (0,1,1) and confidence is (1,4,2). The outer products plus 2I give A=[[5,2],[2,8]], while b=(2,6). With determinant 36, solving yields p=(1/9,13/18). Its scores are (1/9,13/18,5/6), approximately (.111111,.722222,.833333). The full weighted squared residual plus penalty is 13/9, including the unobserved first pair. The augmented least-squares route agrees with this normal system. With all counts zero, b=0 and positive λ gives p=0; dropping every unobserved pair would describe a different objective."}</Prose>
+<Prose>{"Targets are (1,0,1) and confidence is (2,1,3). The weighted outer products plus I give A=[[10,1],[1,5]], while b=2q₀+3q₂=(4,3). With determinant 49, solving yields p=(17/49,26/49). Its scores are (34/49,43/49,26/49), approximately (.693878,.877551,.530612). The full weighted squared residual plus penalty is 99/49≈2.020408, including the unobserved I1 pair. With all counts zero, b=0 and positive λ gives p=0; dropping every unobserved pair would describe a different objective."}</Prose>
 
 </details>
 
@@ -1049,17 +1065,17 @@ function RecommenderContent() {
 
 <H3>{"H. Keep the evaluator's denominator fixed"}</H3>
 
-<Prose>{"With relevant items {0,1}, list [4,1,2,0,3] and K=2, calculate precision, recall, reciprocal rank, AP and NDCG. Move item 1 to the first slot. If retrieval entirely omits item 0, can reranking reach recall 1?"}</Prose>
+<Prose>{"With relevant items {I1,I2,I4}, ranked list [I3,I5,I1,I0,I2] and K=4, calculate precision, recall, reciprocal rank, AP and NDCG. Move I1 to the first slot. If retrieval also drops I2, leaving only I3, I5, I1 and I0 as candidates, what is the best recall any reordering can reach?"}</Prose>
 
 <details><summary>Get a hint</summary>
 
-<Prose>{"Use the lesson's AP denominator min(K,R). The ideal contains both eligible relevant items even if the candidate generator misses one."}</Prose>
+<Prose>{"Use the lesson's AP denominator min(K,R). The ideal contains all three eligible relevant items even though I4 was never retrieved."}</Prose>
 
 </details>
 
 <details><summary>Show explained solution</summary>
 
-<Prose>{"Initially one of two returned items is relevant: precision=recall=.5. Its first hit is at rank 2, so RR=.5. AP=(1/2)/2=.25. DCG=1/log₂3 and IDCG=1+1/log₂3, giving NDCG≈.386853. With item 1 first, precision and recall remain .5, RR=1, AP=.5 and NDCG≈.613147. If item 0 is absent from candidates, only one of the two relevant items can be returned, giving a recall ceiling of .5. Reducing R to the retrieved relevant set conceals that candidate failure."}</Prose>
+<Prose>{"Among the first four, only I1 at rank 3 is relevant: precision 1/4, recall 1/3 and RR 1/3. AP=(1/3)/min(4,3)=1/9. DCG=1/log₂4=1/2, and the ideal places the three relevant items first, IDCG=1+1/log₂3+1/2≈2.130930, so NDCG≈.234639. With I1 first, precision and recall stay 1/4 and 1/3, RR=1, AP=1/3 and NDCG=1/2.130930≈.469279. Without I2 and I4 among the candidates, only I1 can be returned, so no ordering exceeds recall 1/3. Reducing R to the retrieved relevant set would conceal that candidate failure."}</Prose>
 
 </details>
 
@@ -1097,7 +1113,7 @@ function RecommenderContent() {
 
 <H3>{"K. Interpret the changed experiment report"}</H3>
 
-<Prose>{"The retained complete experiment includes a predeclared cutoff-18 comparison with test_start=26. Read its saved output. Report split sizes, selected settings, baseline and factor errors and cold-user count. Then propose a fresh assessment for a newly released item."}</Prose>
+<Prose>{"The complete experiment program includes a predeclared cutoff-18 comparison with "}<code>{"test_start=26"}</code>{". Read its saved output. Report split sizes, selected settings, baseline and factor errors and cold-user count. Then propose a fresh assessment for a newly released item."}</Prose>
 
 <details><summary>Get a hint</summary>
 
@@ -1115,7 +1131,7 @@ function RecommenderContent() {
 
 <H3>{"L. Calculate the user-centered alternative"}</H3>
 
-<Prose>{"Use ratings [[5,1,missing],[4,2,3],[1,5,5]]. Predict U0's missing I2 rating using full-training user means, cosine of user-mean-centered values on common items, minimum common support 2 and all signed eligible neighbors. Compare a positive-neighbor-only policy."}</Prose>
+<Prose>{"Use ratings [[4,2,missing],[5,1,4],[2,5,3]]. Predict U0's missing I2 rating using full-training user means, cosine of user-mean-centered values on common items, minimum common support 2 and all signed eligible neighbors. Compare a positive-neighbor-only policy."}</Prose>
 
 <details><summary>Get a hint</summary>
 
@@ -1125,71 +1141,71 @@ function RecommenderContent() {
 
 <details><summary>Show explained solution</summary>
 
-<Prose>{"Means are 3, 3 and 11/3. U0's overlap residuals are [2,−2]; U1's are [1,−1], so their similarity is 1. U2's overlap residuals are [−8/3,4/3], giving similarity −3/√10. Their I2 residuals are 0 and 5−11/3=4/3. The prediction is therefore 3+[1×0+(−3/√10)×(4/3)]/[1+3/√10] =3−4/(√10+3)≈2.350889. Positive-only selection retains U1 and gives 3. Centering each pair by its overlap means changes the similarity definition; silently switching to that Pearson convention is not evidence of parity."}</Prose>
+<Prose>{"Means are 3, 10/3 and 10/3. U0's overlap residuals are [1,−1]; U1's are [5/3,−7/3], so their similarity is 4/(√2·√74/3)=6/√37≈.986394. U2's are [−4/3,5/3], giving −3/(√2·√41/3)=−9/√82≈−.993884. Their I2 residuals are 4−10/3=2/3 and 3−10/3=−1/3. The signed prediction is 3+[(6/√37)(2/3)+(−9/√82)(−1/3)]/[6/√37+9/√82]≈3.499370. Both neighbors push upward: U2's negative similarity reverses its below-average I2 rating. Positive-only selection retains U1 and gives 3+2/3≈3.666667. Centering each pair by its overlap means changes the similarity definition; silently switching to that Pearson convention is not evidence of parity."}</Prose>
 
 </details>
 
 <H3>{"M. Distinguish score invariance from penalty invariance"}</H3>
 
-<Prose>{"Let p=q=(1,0) and A=diag(2,1). Use p′=Ap and q′=A⁻ᵀq. If the dot product stays unchanged, must a positive once-entity L2 objective stay unchanged?"}</Prose>
+<Prose>{"Let p=(1,2), q=(1,1) and the shear A=[[1,1],[0,1]]. Use p′=Ap and q′=A⁻ᵀq. If the dot product stays unchanged, must a positive once-entity L2 objective stay unchanged?"}</Prose>
 
 <details><summary>Get a hint</summary>
 
-<Prose>{"Calculate the two new vectors and their squared norms separately. Compare with an orthogonal rotation."}</Prose>
+<Prose>{"Invert A first, A⁻¹=[[1,−1],[0,1]], then transpose it. Calculate the two new vectors and their squared norms separately, and compare with an orthogonal rotation."}</Prose>
 
 </details>
 
 <details><summary>Show explained solution</summary>
 
-<Prose>{"p′=(2,0) and q′=(.5,0) still have dot product 1. The squared-norm sum changes from 1+1=2 to 4+.25=17/4. Thus unchanged predictions do not preserve a positive isotropic L2 penalty under every invertible coordinate transformation. An orthogonal rotation preserves both dot products and norms, leaving that objective unchanged. Anonymous factor coordinates therefore lack a unique semantic axis even though regularization limits some rescaling freedoms."}</Prose>
+<Prose>{"p′=(3,2) and q′=A⁻ᵀq=(1,0). The dot product is 1+2=3 before and 3+0=3 after. The squared-norm sum changes from 5+2=7 to 13+1=14, so the L2 penalty doubles while every prediction is unchanged. An orthogonal rotation preserves both dot products and norms, leaving that objective unchanged. Anonymous factor coordinates therefore lack a unique semantic axis even though regularization limits some invertible reparameterizations."}</Prose>
 
 </details>
 
 <H3>{"N. Keep the history step simultaneous"}</H3>
 
-<Prose>{"Take p=(0,0), q=(1,0), two unique history vectors y₀=(1,0), y₁=(0,1), mean 3, rating 5, η=.1 and λ=0. Hold the biases fixed at zero for this factor-only calculation. Compute one simultaneous factor/history update and diagnose using the new q inside y's update. What does a duplicated rating occurrence change?"}</Prose>
+<Prose>{"Take p=(.5,0), q=(0,1), three unique history vectors y₀=(1,0), y₁=(0,1), y₂=(1,1), mean 3, rating 4, η=.1 and λ=0. Hold the biases fixed at zero for this factor-only calculation. Compute one simultaneous factor/history update and diagnose using the new q inside y's update. What does a duplicated rating occurrence change?"}</Prose>
 
 <details><summary>Get a hint</summary>
 
-<Prose>{"h=(1,1)/√2 and e=2−1/√2. Every derivative reads the old h and old q."}</Prose>
+<Prose>{"h=p+(y₀+y₁+y₂)/√3=(.5+2/√3, 2/√3), and the error e=1−2/√3 is negative. Every derivative reads the old h and old q."}</Prose>
 
 </details>
 
 <details><summary>Show explained solution</summary>
 
-<Prose>{"The old score is 3+1/√2. With e=2−1/√2, p′=(.1e,0), q′=(1+.1e/√2,.1e/√2), y₀′=(1+.1e/√2,0) and y₁′=(.1e/√2,1). Using q′ in the two history updates adds artificial terms of order η² and does not implement the gradient of the original old-buffer loss. In the canonical scratch convention a duplicate rating occurrence repeats a loss term but does not duplicate the unique history set or its √2 denominator. Counted HKV confidence is another rule. Surprise's occurrence-list history can instead repeat that item and normalize by the larger list length, so the scratch deduplication must not be generalized to the library."}</Prose>
+<Prose>{"The old score is 3+2/√3≈4.154701, so e≈−.154701. Then p′=p+ηe·q≈(.5,−.015470), q′=q+ηe·h≈(−.025598,.982137), and every history vector moves by ηe·q/√3≈(0,−.008932): y₀′≈(1,−.008932), y₁′≈(0,.991068) and y₂′≈(1,.991068). Using q′ in the history updates adds artificial terms of order η² and does not implement the gradient of the old-buffer loss. In the canonical scratch convention a duplicate rating occurrence repeats a loss term but does not duplicate the unique history set or its √3 denominator. Counted HKV confidence is another rule. Surprise's occurrence-list history can instead repeat that item and normalize by the larger list length, so the scratch deduplication must not be generalized to the library."}</Prose>
 
 </details>
 
 <H3>{"O. Solve one constrained item-weight column"}</H3>
 
-<Prose>{"For X=[[1,1,0],[0,1,1],[1,0,0]] and λ=1, predict I2 with learned item weights whose self-weight is zero. Solve the excluded-column ridge system and score the row [1,1,0]. Why is setting only the final predicted value to zero a different operation?"}</Prose>
+<Prose>{"For X=[[1,0,1],[1,1,0],[0,1,1],[1,1,1]] and λ=2, predict I1 with learned item weights whose self-weight is zero. Solve the excluded-column ridge system and score U0's row [1,0,1]. Why is setting only the final predicted value to zero a different operation?"}</Prose>
 
 <details><summary>Get a hint</summary>
 
-<Prose>{"The remaining I0/I1 design has normal system A=[[3,1],[1,3]] and b=[0,1]. The constraint belongs to the coefficient column during fitting."}</Prose>
+<Prose>{"Remove the I1 column from the inputs: the remaining I0/I2 design has normal system A=[[5,2],[2,5]] and b=[2,2]. The constraint belongs to the coefficient column during fitting."}</Prose>
 
 </details>
 
 <details><summary>Show explained solution</summary>
 
-<Prose>{"The determinant is 8, giving weights −1/8 and 3/8 on I0 and I1 and zero on I2. The row's score is −1/8+3/8=1/4. In the full inverse-Gram route, P₂₂=8/13 and the off-diagonal ratios −P₀₂/P₂₂, −P₁₂/P₂₂ yield the same coefficients. P is symmetric, but division by each column's own diagonal does not generally make B symmetric. The zero self-coefficient prevents direct copying of an observed input item; erasing a final prediction after fitting does not impose that fitting constraint or repair the other coefficients."}</Prose>
+<Prose>{"By symmetry both weights equal 2/(5+2)=2/7, and the I1 self-weight is 0. U0's row scores 2/7+2/7=4/7. In the full inverse-Gram route, G=XᵀX+2I=[[5,2,2],[2,5,2],[2,2,5]], whose inverse has diagonal 7/27 and off-diagonal −2/27; the ratios −P₀₁/P₁₁ and −P₂₁/P₁₁ give the same 2/7. P is symmetric, but division by each column's own diagonal does not generally make B symmetric. The zero self-coefficient prevents direct copying of an observed input item; erasing a final prediction after fitting does not impose that fitting constraint or repair the other coefficients."}</Prose>
 
 </details>
 
 <H3>{"P. Separate entry risk from observed-entry averages"}</H3>
 
-<Prose>{"Use losses [1,4;2,3] and propensities [1,.5;.25,1]. Compute the expected observed-entry mean and the fixed-four-entry IPS risk. Diagnose replacing a positive-target cell's propensity with zero."}</Prose>
+<Prose>{"Use losses [3,1;2,4] and observation propensities [1,.25;.5,1]. Compute the expected observed-entry mean and the fixed-four-entry IPS risk. Diagnose replacing a positive-target cell's propensity with zero."}</Prose>
 
 <details><summary>Get a hint</summary>
 
-<Prose>{"Losses 1 and 3 are always observed. Optional-cell states none, only loss 4, only loss 2 and both have probabilities 3/8,3/8,1/8,1/8."}</Prose>
+<Prose>{"Losses 3 and 4 are always observed. The optional cells give the states none, only loss 2, only loss 1 and both, with probabilities 3/8, 3/8, 1/8 and 1/8."}</Prose>
 
 </details>
 
 <details><summary>Show explained solution</summary>
 
-<Prose>{"Those four states have observed means 2,8/3,2,5/2. Their expectation is (3/8)2+(3/8)(8/3)+(1/8)2+(1/8)(5/2)=37/16. Using the fixed denominator 4 and inverse propensities instead gives state risks 1,3,3,5, whose expectation is 5/2, the complete-grid mean. An individual IPS value 5 can exceed the range of the original four losses; unbiased expectation does not mean each sample equals truth. Positive target weight with zero observation propensity is unidentified. An absent Retail purchase does not provide a known exposure propensity, and this entry-risk unit is different from the request-action policy tree in J."}</Prose>
+<Prose>{"Those four states have observed means 7/2, 3, 8/3 and 5/2. Their expectation is (3/8)(7/2)+(3/8)(3)+(1/8)(8/3)+(1/8)(5/2)=37/12≈3.083333, above the complete-grid mean 5/2 because the low loss 1 is rarely observed. Using the fixed denominator 4 and inverse propensities gives state risks 7/4, 11/4, 11/4 and 15/4, whose expectation is 5/2. Unbiased expectation does not mean each sample equals the truth: the individual IPS values range from 7/4 to 15/4. Positive target weight with zero observation propensity is unidentified. An absent Retail purchase does not provide a known exposure propensity, and this entry-risk unit is different from the request-action policy tree in J."}</Prose>
 
 </details>
 
@@ -1262,7 +1278,7 @@ function RecommenderContent() {
 
 <Prose>{"These are alternate explanations and activities, rather than required links for completing the core worked examples."}</Prose>
 
-<ul><li>{""}<strong>{"Leskovec, Rajaraman and Ullman — "}<a href={"http://infolab.stanford.edu/~ullman/mmds/ch9.pdf"}>{"Mining of Massive Datasets, chapter 9"}</a>{"."}</strong>{" Freely available book chapter; begin after the evidence and neighborhood sections. Its utility matrices, co-rating/normalization, factor nonuniqueness and exercises offer a longer beginner-to-intermediate route. The historical Netflix setting explains motivations, not current universal performance."}</li><li>{""}<strong>{"Zhang et al. — Dive into Deep Learning, "}<a href={"https://d2l.ai/chapter_recommender-systems/recsys-intro.html"}>{"overview"}</a>{", "}<a href={"https://d2l.ai/chapter_recommender-systems/movielens.html"}>{"data"}</a>{", "}<a href={"https://d2l.ai/chapter_recommender-systems/mf.html"}>{"matrix factors"}</a>{" and "}<a href={"https://d2l.ai/chapter_recommender-systems/ranking.html"}>{"ranking"}</a>{"."}</strong>{" Interactive book and code, intermediate after the local factor/gradient walkthrough. Selected version-1.0.3 sections were read. Its strictly positive rating-scale zero shortcut and data split differ from this lesson's explicit finite-zero mask and global train/choice/test replay; API and dataset-license requirements need separate attention."}</li><li>{""}<strong>{"Google Developers — "}<a href={"https://developers.google.com/machine-learning/recommendation/collaborative/matrix"}>{"matrix-factorization lesson"}</a>{"."}</strong>{" Short introductory visual explanation of shared user/item representations. Compare its weighting discussion with the distinction between observed ratings and all-pair confidence here; it does not establish equality of every library objective."}</li><li>{""}<strong>{"Stanford CS246 — "}<a href={"https://snap.stanford.edu/class/cs246-videos-2019/"}>{"public 2019 lecture archive"}</a>{" and "}<a href={"https://snap.stanford.edu/class/cs246-2025/WWW/slides/07-recsys1.pdf"}>{"recommendation slides"}</a>{"."}</strong>{" Recommender Systems I (January 29) and II (January 31) are a spoken companion for the intermediate neighborhood/factor material. The public listing and selected companion slides' co-rating/centering content were inspected; no full-video viewing is claimed. These are conceptual resources, not current package installation instructions."}</li></ul>
+<ul><li>{""}<strong>{"Leskovec, Rajaraman and Ullman — "}<a href={"http://infolab.stanford.edu/~ullman/mmds/ch9.pdf"}>{"Mining of Massive Datasets, chapter 9"}</a>{"."}</strong>{" Freely available book chapter; begin after the evidence and neighborhood sections. Its utility matrices, co-rating/​normalization, factor nonuniqueness and exercises offer a longer beginner-to-intermediate route. The historical Netflix setting explains motivations, not current universal performance."}</li><li>{""}<strong>{"Zhang et al. — Dive into Deep Learning, "}<a href={"https://d2l.ai/chapter_recommender-systems/recsys-intro.html"}>{"overview"}</a>{", "}<a href={"https://d2l.ai/chapter_recommender-systems/movielens.html"}>{"data"}</a>{", "}<a href={"https://d2l.ai/chapter_recommender-systems/mf.html"}>{"matrix factors"}</a>{" and "}<a href={"https://d2l.ai/chapter_recommender-systems/ranking.html"}>{"ranking"}</a>{"."}</strong>{" Interactive book and code, intermediate after the local factor/gradient walkthrough. Selected version-1.0.3 sections were read. Its strictly positive rating-scale zero shortcut and data split differ from this lesson's explicit finite-zero mask and global train/choice/test replay; API and dataset-license requirements need separate attention."}</li><li>{""}<strong>{"Google Developers — "}<a href={"https://developers.google.com/machine-learning/recommendation/collaborative/matrix"}>{"matrix-factorization lesson"}</a>{"."}</strong>{" Short introductory visual explanation of shared user/item representations. Compare its weighting discussion with the distinction between observed ratings and all-pair confidence here; it does not establish equality of every library objective."}</li><li>{""}<strong>{"Stanford CS246 — "}<a href={"https://snap.stanford.edu/class/cs246-videos-2019/"}>{"public 2019 lecture archive"}</a>{" and "}<a href={"https://snap.stanford.edu/class/cs246-2025/WWW/slides/07-recsys1.pdf"}>{"recommendation slides"}</a>{"."}</strong>{" Recommender Systems I (January 29) and II (January 31) are a spoken companion for the intermediate neighborhood/factor material. The public listing and selected companion slides' co-rating/centering content were inspected; no full-video viewing is claimed. These are conceptual resources, not current package installation instructions."}</li></ul>
 
 <H3>{"Technical references"}</H3>
 

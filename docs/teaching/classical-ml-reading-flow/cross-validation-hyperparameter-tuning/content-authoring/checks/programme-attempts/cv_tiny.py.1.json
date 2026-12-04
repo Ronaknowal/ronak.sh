@@ -1,0 +1,35 @@
+{
+  "schema": "classical21-new-programme-execution/v1",
+  "at": "2026-12-01T17:55:59.755489+00:00",
+  "source": {
+    "file": "cv_tiny.py",
+    "bytes": 1070,
+    "sha256": "fc3e23ffcf7ff5601e64657073ab4a14d64fc2e6989f6b7587d1f54d1be77e5d"
+  },
+  "python": "C:\\Users\\ronak\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "command": [
+    "C:\\Users\\ronak\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "C:\\Personal Projects and files\\Portfolio\\Portfolio\\docs\\teaching\\classical-ml-reading-flow\\cross-validation-hyperparameter-tuning\\content-authoring\\programmes\\cv_tiny.py"
+  ],
+  "dependencies": [],
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.4.4",
+    "scipy": "1.16.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "returncode": 0,
+  "stdout": {
+    "file": "cv_tiny.py.1.stdout.txt",
+    "bytes": 112,
+    "sha256": "26e21d30245a103116e2456926790d0dfb91a8aa67958ad4c216705f4f448e51"
+  },
+  "stderr": {
+    "file": "cv_tiny.py.1.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": "One new constructed educational programme; no retained science or checker execution"
+}

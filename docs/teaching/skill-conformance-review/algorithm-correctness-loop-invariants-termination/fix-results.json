@@ -1,0 +1,71 @@
+{
+ "date": "2026-11-27",
+ "server": "vite preview of dist-fix-proof on :5985, Edge persistent profile default_font_size 32",
+ "page": [
+  {
+   "w": 390,
+   "html": "32px",
+   "prose": "23.04px",
+   "overflow": 0,
+   "bad": [],
+   "figures": 9,
+   "labs": 5,
+   "errors": []
+  },
+  {
+   "w": 768,
+   "html": "32px",
+   "prose": "23.04px",
+   "overflow": 0,
+   "bad": [],
+   "figures": 9,
+   "labs": 5,
+   "errors": []
+  },
+  {
+   "w": 1280,
+   "html": "32px",
+   "prose": "23.04px",
+   "overflow": 0,
+   "bad": [],
+   "figures": 9,
+   "labs": 5,
+   "errors": []
+  }
+ ],
+ "minfont390": [
+  "0 The search invariant drawn as an array split at th | min 13.0 (0) median 13.0 | <12px: 0/37",
+  "1 Control flow of the search loop with its proof obl | min 13.4 (Initialize) median 13.4 | <12px: 0/19",
+  "2 lesson-lab nt-lab | min 13.0 (0) median 16.0 | <12px: 0/12",
+  "3 lesson-lab nt-lab | min 13.0 (0) median 16.0 | <12px: 0/20",
+  "4 Old-value dependency in a swap | min 13.4 (left) median 16.5 | <12px: 0/34",
+  "5 Stable compaction after three reads | min 13.0 (A₀, the original (proof ) median 13.0 | <12px: 0/37",
+  "6 lesson-lab nt-lab | min 13.0 (A₀, the original (proof ) median 13.0 | <12px: 0/36",
+  "7 Four regions of the partition separated by low, mi | min 13.0 (#0) median 13.0 | <12px: 0/26",
+  "8 The three partition updates as before and after pa | min 13.0 (#0) median 13.0 | <12px: 0/153",
+  "9 lesson-lab nt-lab | min 13.0 (#0) median 13.0 | <12px: 0/15",
+  "10 Strict real decrease versus lexicographic natural- | min 13.4 (1) median 13.4 | <12px: 0/25",
+  "11 lesson-lab nt-lab | min 13.0 (84 = 2 × 30 + 24) median 23.0 | <12px: 0/11",
+  "12 Iterative power invariant drawn as tiles | min 13.4 (result 1, factor 3, rema) median 14.4 | <12px: 0/40",
+  "13 Sorted output alone does not establish a sorting c | min 13.4 (original) median 16.5 | <12px: 0/17"
+ ],
+ "arrowtext": {
+  "hits": 20,
+  "note": "every hit is the visually hidden (1px clipped) lab title of the shared Investigation wrapper; no visible text is crossed"
+ },
+ "boxedge": "no text crossing box edges",
+ "wordbreak": "no broken words",
+ "leakAndText": {
+  "statesChecked": 40,
+  "leaksInBody": [
+   "/isqrt|integer square root/i",
+   "/\\bbreak\\b/"
+  ],
+  "leaksInLabStates": [],
+  "rawNotationInBody": [],
+  "badWordsInLabStates": [],
+  "badWordsInPage": []
+ },
+ "leakNote": "body hits are pre-existing: the Sources link \"Python — gcd and isqrt\" and the English phrase \"does not break the proof\"; no lab state contains a practice answer or setup",
+ "jsxCommaText": "no findings on the three changed .jsx files"
+}

@@ -1,0 +1,49 @@
+{
+  "A": {
+    "sizeCase": "[3, 0, 2, 2], size[2] = 2 for 4 members",
+    "loopCase": "[1, 0]"
+  },
+  "C": {
+    "parent": [
+      4,
+      0,
+      0,
+      2,
+      4,
+      4,
+      4,
+      6,
+      4,
+      8
+    ],
+    "changed": [
+      [
+        2,
+        0,
+        4
+      ],
+      [
+        3,
+        2,
+        4
+      ]
+    ]
+  },
+  "D": {
+    "counts": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      4,
+      4,
+      3,
+      2
+    ],
+    "perNeighbour": 1,
+    "allocated": 17
+  },
+  "reach": "Exercise C uses elements 8 and 9 and exercise D uses columns 5 to 7, outside every lab state."
+}

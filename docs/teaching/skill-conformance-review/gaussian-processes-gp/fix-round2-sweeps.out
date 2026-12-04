@@ -1,0 +1,37 @@
+w 390 root 32px overflow {"sw":390,"cw":390,"height":182781} errors 0
+page svgs 40 issues 0
+minfont 12 []
+textclip 0 [] open 0 []
+scrollers [] []
+LAB gp-one-reading states 27 minLabel 14.6 gap {"lastToControls":19,"firstDrawingTopToControls":693} issues 0
+LAB gp-drag-readings states 19 minLabel 14.6 gap {"lastToControls":19,"firstDrawingTopToControls":296} issues 0
+LAB gp-forecast-origin states 6 minLabel 14.6 gap {"lastToControls":19,"firstDrawingTopToControls":296} issues 0
+LAB gp-next-measurement states 10 minLabel 14.6 gap {"lastToControls":19,"firstDrawingTopToControls":489} issues 0
+w 768 root 32px overflow {"sw":768,"cw":768,"height":109170} errors 0
+page svgs 40 issues 0
+minfont 20.9 []
+textclip 0 [] open 0 []
+scrollers [] []
+LAB gp-one-reading states 27 minLabel 24 gap {"lastToControls":19,"firstDrawingTopToControls":1054} issues 0
+LAB gp-drag-readings states 19 minLabel 24 gap {"lastToControls":19,"firstDrawingTopToControls":453} issues 0
+LAB gp-forecast-origin states 6 minLabel 24 gap {"lastToControls":19,"firstDrawingTopToControls":463} issues 0
+LAB gp-next-measurement states 10 minLabel 24 gap {"lastToControls":19,"firstDrawingTopToControls":729} issues 0
+w 1280 root 32px overflow {"sw":1280,"cw":1280,"height":101645} errors 0
+page svgs 40 issues 0
+minfont 22.9 []
+textclip 0 [] open 0 []
+scrollers [] []
+LAB gp-one-reading states 27 minLabel 24 gap {"lastToControls":19,"firstDrawingTopToControls":1112} issues 0
+LAB gp-drag-readings states 19 minLabel 24 gap {"lastToControls":19,"firstDrawingTopToControls":453} issues 0
+LAB gp-forecast-origin states 6 minLabel 24 gap {"lastToControls":19,"firstDrawingTopToControls":463} issues 0
+LAB gp-next-measurement states 10 minLabel 24 gap {"lastToControls":19,"firstDrawingTopToControls":728} issues 0
+# after the narrow-table change (390):
+w 390 root 32px overflow {"sw":390,"cw":390,"height":182781} errors 0
+page svgs 40 issues 0
+minfont 12 []
+textclip 0 [] open 0 []
+scrollers [] []
+LAB gp-one-reading states 27 minLabel 14.6 gap {"lastToControls":19,"firstDrawingTopToControls":693} issues 0
+LAB gp-drag-readings states 19 minLabel 14.6 gap {"lastToControls":19,"firstDrawingTopToControls":296} issues 0
+LAB gp-forecast-origin states 6 minLabel 14.6 gap {"lastToControls":19,"firstDrawingTopToControls":296} issues 0
+LAB gp-next-measurement states 10 minLabel 14.6 gap {"lastToControls":19,"firstDrawingTopToControls":489} issues 0

@@ -1,27 +1,44 @@
-.ica-lesson { min-width: 0; overflow-wrap: anywhere; }
+.ica-lesson { min-width: 0; overflow-wrap: break-word; }
 .ica-lesson figure { margin-block: 1.75rem; }
 .ica-lesson .ica-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem),1fr)); gap: 1.25rem; align-items: start; }
 .ica-lesson .ica-panels > *, .ica-lesson .ica-aligned-traces > * { min-width: 0; }
 .ica-lesson figure svg { display: block; width: 100%; max-width: 400px; height: auto; margin-inline: auto; overflow: visible; }
 .ica-lesson figure svg text { font: 15px Arial, sans-serif; }
 .ica-lesson figure svg text:not([fill]) { fill: #d5d5d5; }
-.ica-lesson .ica-wide-drawing, .ica-lesson .ica-envelope { max-width: 720px; }
+.ica-lesson .ica-timeline { max-width: 420px; }
+.ica-lesson .ica-envelope { max-width: 480px; }
+.ica-lesson .ica-lanes { max-width: 460px; }
 .ica-lesson .ica-product { max-width: 328px; }
 .ica-lesson .ica-aligned-traces { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; }
 .ica-lesson .ica-aligned-traces .ica-trace { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.5fr); align-items: center; }
 .ica-lesson .ica-aligned-traces .ica-axis { grid-column: 2; }
 .ica-lesson .ica-aligned-traces svg { max-width: 620px; }
 .ica-lesson .ica-key { list-style: none; margin: .5rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .9rem; }
-.ica-lesson .ica-key li { display: flex; gap: .45rem; align-items: baseline; }
+.ica-lesson .ica-key li { display: flex; gap: .45rem; align-items: baseline; min-width: 0; }
 .ica-lesson .ica-key li span { display: inline-block; width: 1rem; border-top: 3px solid; flex: 0 0 1rem; }
 .ica-lesson .ica-exact, .ica-lesson .ica-axis { color: #b9b9b9; font-size: .9rem; line-height: 1.65; margin: .5rem 0; }
-.ica-lesson .ica-table-scroll { overflow-x: auto; max-width: 100%; padding-bottom: .6rem; scrollbar-color: #9c8755 #202020; }
+
+/* Tables wrap at word boundaries; a table that still does not fit becomes labelled cards. */
+.ica-lesson .ica-table-wrap { max-width: 100%; min-width: 0; position: relative; }
 .ica-lesson table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums; line-height: 1.55; }
-.ica-lesson th, .ica-lesson td { padding: .5rem .65rem; border-bottom: 1px solid #373737; text-align: left; vertical-align: top; min-width: 4rem; }
+.ica-lesson caption { text-align: left; padding: .4rem 0 .6rem; color: #d5d5d5; }
+.ica-lesson th, .ica-lesson td { padding: .5rem .65rem; border-bottom: 1px solid #373737; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: break-word; word-break: normal; hyphens: manual; }
 .ica-lesson thead th { color: #d8c393; font-weight: 500; }
+.ica-lesson .ica-table-wrap[data-measure=true] th, .ica-lesson .ica-table-wrap[data-measure=true] td { overflow-wrap: normal; }
+.ica-lesson .ica-table-wrap[data-cards=true] :is(table, caption, tbody, tr, th, td) { display: block; width: 100%; box-sizing: border-box; }
+.ica-lesson .ica-table-wrap[data-cards=true] thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ica-lesson .ica-table-wrap[data-cards=true] tr { border-top: 1px solid #373737; padding: .45rem 0; }
+.ica-lesson .ica-table-wrap[data-cards=true] :is(th, td) { border: 0; padding: .2rem 0; }
+.ica-lesson .ica-table-wrap[data-cards=true] th[scope=row] { color: #d8c393; font-weight: 500; }
+.ica-lesson .ica-table-wrap[data-cards=true] td[data-label]:not([data-label=''])::before { content: attr(data-label); display: block; color: #a8a8a8; font-size: .85rem; }
+.ica-lesson .ica-table-wrap[data-cards=true] .ica-probability-cell { display: flex; }
+.ica-lesson .ica-table-toggle { margin-top: .5rem; }
 .ica-lesson .ica-selected td, .ica-lesson .ica-selected th { outline: 1px solid #b9b9b9; outline-offset: -1px; }
-.ica-lesson .ica-probability td { min-width: 4rem; text-align: center; }
-.ica-lesson .ica-probability td svg { width: 3.5rem; height: 3.5rem; margin-inline: auto; }
+.ica-lesson .ica-probability td { text-align: center; }
+.ica-lesson .ica-probability td svg { width: 2.4rem; height: 2.4rem; margin-inline: auto; }
+.ica-lesson .ica-probability .ica-table-wrap[data-cards=true] td { text-align: left; }
+.ica-lesson .ica-probability .ica-table-wrap[data-cards=true] td svg { display: inline-block; vertical-align: middle; margin: 0 .5rem 0 0; }
+
 .ica-lesson .ica-control-fields { display: flex; flex-wrap: wrap; align-items: end; gap: .7rem 1rem; flex: 1 1 auto; min-width: 0; }
 .ica-lesson .ica-control-fields > * { flex: 0 1 auto; max-width: 100%; }
 .ica-lesson .neural-number { min-width: 0; max-width: 100%; display: grid; gap: .35rem; }
@@ -29,24 +46,14 @@
 .ica-lesson .neural-number small { max-width: 26rem; }
 .ica-lesson .neural-select { display: grid; gap: .35rem; max-width: 100%; }
 .ica-lesson .neural-select select { min-width: 0; width: 100%; }
-.ica-lesson .ica-table-scroll:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
 .ica-lesson .neural-equation { overflow-x: auto; max-width: 100%; padding: .5rem 0; }
-.ica-lesson .neural-table-scroll { max-width: 100%; }
 .ica-lesson .ica-record-slot:has([data-ica-pending]) { min-height: 12rem; }
 @media (max-width: 650px) {
   .ica-lesson .ica-aligned-traces .ica-trace { grid-template-columns: minmax(0,1fr); }
   .ica-lesson .ica-aligned-traces .ica-axis { grid-column: 1; }
-  .ica-lesson .ica-envelope, .ica-lesson .ica-wide-drawing { min-width: 540px; }
-
-
 }
 @media (prefers-reduced-motion: reduce) { .ica-lesson * { animation: none !important; transition: none !important; } }
 
-.ica-lesson .ica-diagram-scroll { overflow-x: auto; max-width: 100%; }
-.ica-lesson .ica-diagram-scroll:focus-visible { outline: 2px solid #e4b752; }
-
-.ica-lesson .ica-table-scroll td { white-space: nowrap; overflow-wrap: normal; }
-.ica-lesson .ica-table-scroll table { min-width: 100%; width: max-content; }
-
 /* Keep the complete program and output readers usable with an enlarged root font. */
 .ica-lesson .lesson-code pre, .ica-lesson .lesson-code pre code { font-size: .85rem; line-height: 1.6; }
+.ica-lesson .ica-table-wrap td a { overflow-wrap: normal; }

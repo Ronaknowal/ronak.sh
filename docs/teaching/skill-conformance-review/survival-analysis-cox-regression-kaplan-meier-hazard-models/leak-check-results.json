@@ -1,0 +1,28 @@
+{
+ "practice_C": {
+  "per_day": 0.011428571428571429,
+  "probability_10_days": 0.10799693854690562,
+  "unconverted_wrong": 0.5506710358827784,
+  "mle_per_week": "5/64"
+ },
+ "practice_D": {
+  "full": [
+   "8/13",
+   "11/13",
+   "204/169"
+  ],
+  "without_x0": [
+   "2/3",
+   "2/3",
+   "8/9"
+  ]
+ },
+ "cox_lab_feature_values": [
+  -1,
+  0,
+  1
+ ],
+ "cox_lab_can_reach_x3": false,
+ "hits": [],
+ "continuous_calculator_note": "The section 5 window lab (rate fixed at 0.2/day, width 0.01-10 days, typed input) and the accumulated-rate lab (rate 0-2/day over 3 days) are continuous calculators: a typed width of 4/7 day reproduces practice C's accumulated rate. Their default and preset states do not."
+}

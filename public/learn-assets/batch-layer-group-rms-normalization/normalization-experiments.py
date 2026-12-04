@@ -1,4 +1,7 @@
-"""Run beside digits-400.csv. CPU; Python3.12, torch2.14, numpy2.3.5, sklearn1.9.1."""
+"""Normalization formulas, library checks and twelve digit-classification runs.
+
+Run beside digits-400.csv on the CPU with one thread.
+"""
 import json
 from pathlib import Path
 import numpy as np
@@ -49,7 +52,7 @@ def batch_norm(values, scale, shift, running_mean, running_variance,
     return scale.reshape(shape) * (values - mean) / (variance + epsilon).sqrt() + shift.reshape(shape)
 
 
-def fixtures():
+def mechanism_checks():
     dtype = torch.float64
     values = torch.arange(1., 17., dtype=dtype).reshape(2, 4, 1, 2)
     ones, zeros = torch.ones(4, dtype=dtype), torch.zeros(4, dtype=dtype)
@@ -180,7 +183,7 @@ def digit_runs():
 
 if __name__=="__main__":
     result=dict(environment=dict(torch=torch.__version__,numpy=np.__version__),
-                mechanisms=fixtures(),digits=digit_runs())
+                mechanisms=mechanism_checks(),digits=digit_runs())
     Path(__file__).with_name("calculated-inputs.json").write_text(json.dumps(result,indent=2),
                                                                encoding="utf-8")
     print(json.dumps(result["mechanisms"],indent=2))

@@ -27,7 +27,7 @@ export default {
       title: 'Reverse String',
       slug: 'reverse-string',
       difficulty: 'Easy',
-      focus: 'Meet the actual in-place, constant-extra-memory requirement while counting swaps and live state.',
+      focus: 'Reconstruct the two-end swap without looking at the reverse programme in §6: meet the actual in-place, constant-extra-memory requirement while counting swaps and live state.',
       hint: 'Which positions become final after exchanging the two ends? Store only the two moving indices and the temporary values needed for one swap.',
       transfer: 'Compare a recursive two-end swap and a slice-based copy. Both may reverse correctly, but account for frames and copied output before claiming they satisfy the stated memory bound.'
     }]
@@ -40,7 +40,7 @@ export default {
       title: 'Fibonacci Number',
       slug: 'fibonacci-number',
       difficulty: 'Easy',
-      focus: 'Compare the definition-shaped recursion with memoized and iterative computations of the same value.',
+      focus: 'Reconstruct the three routes without looking at the Fibonacci programme in §7: compare the definition-shaped recursion with memoized and iterative computations of the same value.',
       hint: 'Write down which arguments appear repeatedly in a small call tree. How many distinct indices need answers?',
       transfer: 'Report calls, additions and maximum live depth separately. Explain why constant-count integer variables do not mean constant bit storage for arbitrarily large n.'
     }, {

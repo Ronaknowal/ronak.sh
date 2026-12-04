@@ -1,85 +1,234 @@
-import { useState } from 'react';
-import { NeuralLab, NeuralNumber, NeuralSelect, NeuralTable, formatNeural as format } from './NeuralLessonElements.jsx';
-import { calibrationState, traceOutput, traceSignature } from '../../data/jax-models.js';
-import './neural-lesson-neutral.css';
-import './functional-framework-lessons.css';
+import { useReducer, useState } from 'react';
+import { calibrationRows, calibrationState, cacheCall, dtypeChoices } from '../../data/jax-models.js';
+import { Investigation } from './LessonInvestigation.jsx';
+import { Canvas, Choice, Key, Label, NumberSlider, Table, boxSize, ink, round, textWidth } from './jax-reading-flow/JaxShared.jsx';
+import { PytreeStateFigure } from './jax-reading-flow/JaxFigures.jsx';
 
-const flowStyle = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: 16, margin: '20px 0' };
+/* The JAX lesson's two investigations. Each reads: drawing, controls, live readout,
+ * then any table. Colour roles are declared in jax-reading-flow/JaxShared.jsx. */
 
-export function JaxStateFigure() {
-  return <figure aria-label="A pure step receives parameters, velocity and key and returns all three updated values.">
-    <figcaption>Follow the state through one call</figcaption>
-    <div style={flowStyle}>
-      <div><strong>Inputs</strong><p>parameters p<br/>velocity v<br/>random key k</p></div>
-      <div><strong>→ step(p, v, k, data) →</strong><p>forward → loss → gradient → update</p></div>
-      <div><strong>Returned state</strong><p>parameters p′<br/>velocity v′<br/>continuation key k′</p></div>
-    </div>
-    <p>The caller uses the returned state for the next call. Arrows show dependencies; positions do not encode numbers.</p>
-  </figure>;
+/** Kept for the §2 import: the pytree passing through one update call. */
+export const JaxStateFigure = PytreeStateFigure;
+
+/* ============================================================ §3 gradient contributions */
+
+const plotX = [-2.6, 2.6];
+const plotY = [-6, 10];
+const barDomain = [-24, 24];
+
+/** Clip the segment (x1, y1)–(x2, y2) to the y range [yLow, yHigh] of a plot (screen y grows down). */
+function clipY(x1, y1, x2, y2, top, bottom) {
+  let t0 = 0, t1 = 1;
+  const dy = y2 - y1;
+  for (const [p, q] of [[-dy, y1 - top], [dy, bottom - y1]]) {
+    if (Math.abs(p) < 1e-12) { if (q < 0) return null; continue; }
+    const t = q / p;
+    if (p < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
+  }
+  if (t0 > t1) return null;
+  return { x1: x1 + t0 * (x2 - x1), y1: y1 + t0 * dy, x2: x1 + t1 * (x2 - x1), y2: y1 + t1 * dy };
+}
+
+function CalibrationPlot({ s, weight, bias }) {
+  const describe = `The four measurements (−2, −3), (−1, −1), (1, 3) and (2, 5) with the current line ŷ = ${round(weight, 2)}x + ${round(bias, 2)}. Residual segments join each measurement to the line: ${s.contributions.map(row => round(row.residual, 2)).join(', ')}. The dashed line after one step has w = ${round(s.next.weight, 4)} and b = ${round(s.next.bias, 4)}.`;
+  return <Canvas label={describe} maxWidth={620} layout={(W, fs) => {
+    const left = textWidth('−5', fs) + 0.9 * fs;
+    const top = 0.6 * fs;
+    const plotH = Math.max(12 * fs, Math.min(0.62 * (W - left), 20 * fs));
+    const bottom = top + plotH;
+    return { left, top, bottom, height: bottom + 6 + 2.7 * fs };
+  }}>{({ width: W, fs, left, top, bottom }) => {
+    const right = W - 0.6 * fs;
+    const sx = value => left + (right - left) * (value - plotX[0]) / (plotX[1] - plotX[0]);
+    const sy = value => bottom - (bottom - top) * (value - plotY[0]) / (plotY[1] - plotY[0]);
+    const line = (w, b) => clipY(sx(plotX[0]), sy(w * plotX[0] + b), sx(plotX[1]), sy(w * plotX[1] + b), top, bottom);
+    const current = line(weight, bias);
+    const next = line(s.next.weight, s.next.bias);
+    const clampY = value => Math.min(bottom, Math.max(top, value));
+    return <>
+      <line className="jx-guide" x1={left} x2={right} y1={sy(0)} y2={sy(0)} />
+      <line className="jx-guide" x1={sx(0)} x2={sx(0)} y1={top} y2={bottom} />
+      <line className="jx-axis" x1={left} x2={right} y1={bottom} y2={bottom} />
+      <line className="jx-axis" x1={left} x2={left} y1={top} y2={bottom} />
+      {[-2, -1, 0, 1, 2].map(value => <g key={`x${value}`}>
+        <line className="jx-axis" x1={sx(value)} x2={sx(value)} y1={bottom} y2={bottom + 5} />
+        <Label x={sx(value)} y={bottom + 6 + fs} anchor="middle">{round(value)}</Label>
+      </g>)}
+      {[-5, 0, 5, 10].map(value => <g key={`y${value}`}>
+        <line className="jx-axis" x1={left - 5} x2={left} y1={sy(value)} y2={sy(value)} />
+        <Label x={left - 8} y={Math.max(top + 0.7 * fs, sy(value) + 0.35 * fs)} anchor="end">{round(value)}</Label>
+      </g>)}
+      <Label x={right} y={bottom + 6 + 2.2 * fs} anchor="end" fill={ink.muted}>x</Label>
+      {next && <line {...next} stroke={ink.focus} strokeWidth="2.2" strokeDasharray="7 5" />}
+      {current && <line {...current} stroke={ink.data} strokeWidth="2.4" />}
+      {s.contributions.map(row => <line key={`r${row.x}`} x1={sx(row.x)} x2={sx(row.x)} y1={sy(row.y)} y2={clampY(sy(row.prediction))} stroke={ink.residual} strokeWidth="2.6" />)}
+      {calibrationRows.map(row => <circle key={`p${row.x}`} cx={sx(row.x)} cy={sy(row.y)} r={0.32 * fs} fill={ink.data} stroke={ink.ground} strokeWidth="1.5" />)}
+    </>;
+  }}</Canvas>;
+}
+
+function ContributionBars({ s }) {
+  const rows = [
+    ...s.contributions.map(row => ({ name: `x = ${round(row.x)}`, w: row.weightGradient, b: row.biasGradient })),
+    { name: 'mean', w: s.gradient.weight, b: s.gradient.bias, mean: true },
+  ];
+  const describe = `Signed contributions on one axis from −24 to 24. For each measurement, a blue bar r × x for the weight and a peach bar r for the bias: ${rows.slice(0, 4).map(row => `${row.name}: ${round(row.w, 2)} and ${round(row.b, 2)}`).join('; ')}. Their means are the gradient: ∂L/∂w = ${round(s.gradient.weight, 4)}, ∂L/∂b = ${round(s.gradient.bias, 4)}.`;
+  return <Canvas label={describe} maxWidth={620} layout={(W, fs) => {
+    const leftG = textWidth('x = −2', fs) + 0.8 * fs;
+    const rightG = textWidth('−10.35', fs) + 0.6 * fs;
+    const pitch = 1.3 * fs;
+    const rowH = 2 * pitch + 0.7 * fs;
+    const top = 0.3 * fs;
+    const axisY = top + rows.length * rowH + 0.2 * fs;
+    return { leftG, rightG, pitch, rowH, top, axisY, height: axisY + 2.6 * fs };
+  }}>{({ width: W, fs, leftG, rightG, pitch, rowH, top, axisY }) => {
+    const x0 = leftG;
+    const x1 = W - rightG;
+    const sx = value => x0 + (x1 - x0) * (value - barDomain[0]) / (barDomain[1] - barDomain[0]);
+    const barH = 0.8 * fs;
+    return <>
+      <line className="jx-guide" x1={0} x2={W} y1={top + 4 * rowH - 0.35 * fs} y2={top + 4 * rowH - 0.35 * fs} />
+      <line stroke={ink.axis} strokeWidth="1.2" x1={sx(0)} x2={sx(0)} y1={top} y2={axisY} />
+      {rows.map((row, index) => {
+        const y = top + index * rowH;
+        const yW = y + pitch / 2;
+        const yB = y + pitch * 1.5;
+        const bar = (value, cy, colour) => <rect x={Math.min(sx(0), sx(value))} y={cy - barH / 2} width={Math.abs(sx(value) - sx(0))} height={barH} fill={colour} />;
+        return <g key={row.name}>
+          <Label x={0} y={y + pitch + 0.35 * fs} fill={row.mean ? ink.focus : ink.data} weight={row.mean ? 600 : undefined}>{row.name}</Label>
+          {bar(row.w, yW, ink.w)}
+          {bar(row.b, yB, ink.b)}
+          <Label x={W} y={yW + 0.35 * fs} anchor="end" fill={ink.w} weight={row.mean ? 600 : undefined}>{round(row.w, 2)}</Label>
+          <Label x={W} y={yB + 0.35 * fs} anchor="end" fill={ink.b} weight={row.mean ? 600 : undefined}>{round(row.b, 2)}</Label>
+        </g>;
+      })}
+      <line className="jx-axis" x1={x0} x2={x1} y1={axisY} y2={axisY} />
+      {[-20, -10, 0, 10, 20].map(value => <g key={value}>
+        <line className="jx-axis" x1={sx(value)} x2={sx(value)} y1={axisY} y2={axisY + 5} />
+        <Label x={sx(value)} y={axisY + 6 + fs} anchor="middle">{round(value)}</Label>
+      </g>)}
+    </>;
+  }}</Canvas>;
 }
 
 export function JaxGradientLab() {
   const [weight, setWeight] = useState(0);
   const [bias, setBias] = useState(0);
   const [rate, setRate] = useState(0.1);
-  const state = calibrationState(weight, bias, rate);
-  return <NeuralLab title="Which examples move which parameter?" id="jax-gradient">
-    <p>Four fixed calibration measurements. Edit the current parameters or step size; every row and the one-step preview update immediately.</p>
-    <div className="neural-controls">
-      <NeuralNumber label="Current weight w" value={weight} onChange={setWeight} min={-2} max={4} step={0.05}/>
-      <NeuralNumber label="Current bias b" value={bias} onChange={setBias} min={-2} max={4} step={0.05}/>
-      <NeuralNumber label="Learning rate" value={rate} onChange={setRate} min={0} max={1} step={0.01}/>
+  const s = calibrationState(weight, bias, rate);
+  const exact = s.loss < 1e-12;
+  const note = exact
+    ? 'Every residual is zero, so both gradient entries are 0 and no step moves the line.'
+    : rate === 0
+      ? 'The gradient is not zero, but a zero learning rate makes no move: the dashed line sits on the solid one.'
+      : s.nextLoss > s.loss
+        ? 'This step increases the loss: the move overshoots the useful local progress. A smaller rate gives a smaller move.'
+        : 'Both parameters move from the same gradient, taken before the update; a negative entry asks for an increase.';
+  return <Investigation id="jax-gradient" kicker="Investigation" title="Which measurements push w and b, and in which direction?">
+    <Key items={[
+      { name: 'r × x, the weight contribution', colour: ink.w, mark: 'block' },
+      { name: 'r, the bias contribution', colour: ink.b, mark: 'block' },
+    ]} />
+    <ContributionBars s={s} />
+    <Key items={[
+      { name: 'measurement (x, y)', colour: ink.data, mark: 'dot' },
+      { name: 'current line ŷ = wx + b', colour: ink.data, mark: 'line' },
+      { name: 'residual r = ŷ − y', colour: ink.residual, mark: 'tick' },
+      { name: 'line after one step', colour: ink.focus, mark: 'line', dash: '7 5' },
+    ]} />
+    <CalibrationPlot s={s} weight={weight} bias={bias} />
+    <div className="jx-controls">
+      <NumberSlider label="Weight w" value={weight} onChange={setWeight} min={-2} max={4} step={0.05} decimals={2} />
+      <NumberSlider label="Bias b" value={bias} onChange={setBias} min={-2} max={4} step={0.05} decimals={2} />
+      <NumberSlider label="Learning rate η" value={rate} onChange={setRate} min={0} max={1} step={0.01} decimals={2} />
+      <button type="button" className="jx-reset" onClick={() => { setWeight(0); setBias(0); setRate(0.1); }}>Reset</button>
     </div>
-    <p><strong>Current loss {format(state.loss)}</strong> → gradient ({format(state.gradient.weight)}, {format(state.gradient.bias)}) → next parameters ({format(state.next.weight)}, {format(state.next.bias)}) → <strong>next loss {format(state.nextLoss)}</strong>.</p>
-    <figure><figcaption>Signed contributions r × x to the weight gradient; common fixed scale −32 to +32</figcaption>
-      {state.contributions.map((row, index) => <div key={row.x} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
-        <span style={{ minWidth: 150 }}>Row {index + 1}: {format(row.weightGradient)}</span>
-        <svg viewBox="0 0 280 28" role="img" aria-label={`Row ${index + 1} weight-gradient contribution ${format(row.weightGradient)}`} style={{ width: 280, maxWidth: '100%', height: 28 }}>
-          <line x1="12" x2="268" y1="14" y2="14" stroke="#555"/>
-          <line x1="140" x2="140" y1="2" y2="26" stroke="#aaa"/>
-          <rect x={Math.min(140, 140 + row.weightGradient * 4)} y="7" width={Math.abs(row.weightGradient) * 4} height="14" fill="#e4b752"/>
-        </svg>
-      </div>)}
-    </figure>
-    <NeuralTable caption="Exact calculation behind each contribution" headers={['x → y', 'Prediction', 'Residual r', 'r × x', 'r (bias)']} rows={state.contributions.map(row => [`${row.x} → ${row.y}`, format(row.prediction), format(row.residual), format(row.weightGradient), format(row.biasGradient)])}/>
-    <p>{state.loss < 1e-12 ? 'Every residual is zero: neither parameter has an error signal.' : rate === 0 ? 'The derivatives remain visible, but a zero learning rate makes no parameter move.' : state.nextLoss > state.loss ? 'This step increased loss: the chosen move overshot useful local progress. Reduce the rate and compare.' : 'The preview uses the same pre-update gradient for both parameters. A negative derivative asks for an increase under gradient descent.'}</p>
-    <button type="button" onClick={() => { setWeight(0); setBias(0); setRate(0.1); }}>Reset</button>{' '}
-    <button type="button" onClick={() => { setWeight(2); setBias(1); }}>Inspect exact fit</button>
-  </NeuralLab>;
+    <p className="jx-readout" aria-live="polite">
+      Loss L = {round(s.loss, 4)}. Gradient <span className="jx-nowrap">(∂L/∂w, ∂L/∂b)</span> = <span className="jx-nowrap">({round(s.gradient.weight, 4)}, {round(s.gradient.bias, 4)})</span>.
+      {' '}One step with η = {round(rate, 2)} moves to w = {round(s.next.weight, 4)} and b = {round(s.next.bias, 4)}, where the loss is {round(s.nextLoss, 4)}. {note}
+    </p>
+    <Table caption="Each measurement's prediction, residual and weight contribution at the current w and b"
+      headings={['x', 'y', 'prediction wx + b', 'residual r', 'r × x']}
+      rows={s.contributions.map(row => [round(row.x), round(row.y), round(row.prediction, 2), round(row.residual, 2), round(row.weightGradient, 2)])} />
+  </Investigation>;
+}
+
+/* ============================================================ §5 compilation cache */
+
+const firstCall = cacheCall({ cache: [], calls: 0, traces: 0 }, 4, 0, 'float32');
+const maxSignatures = 14;
+
+function cacheReducer(state, action) {
+  if (action.type === 'reset') return firstCall;
+  const next = { length: state.length, offset: state.offset, choice: state.choice, ...action.patch };
+  return cacheCall(state, next.length, next.offset, next.choice);
+}
+
+function CacheDrawing({ state }) {
+  const describe = `Call ${state.calls}: x holds ${state.values.join(', ')}. The tracer sees only ${state.signature}. The cache holds ${state.cache.join(', ')}; ${state.signature} is ${state.hit ? 'reused' : 'traced and added now'}. ${state.traces} traces in ${state.calls} calls.`;
+  return <Canvas label={describe} maxWidth={620} layout={(W, fs) => {
+    const gutter = textWidth('tracer', fs) + 0.8 * fs;
+    const cell = Math.min(2.4 * fs, (W - gutter) / 8);
+    const box = boxSize(['f64[8]'], fs, 0.5, 0.35);
+    const gap = 0.5 * fs;
+    const perRow = Math.max(1, Math.floor((W - gutter + gap) / (box.w + gap)));
+    const shelfRows = Math.ceil(maxSignatures / perRow);
+    const yX = 0.3 * fs;
+    const yT = yX + cell + 2.2 * fs;
+    const yS = yT + cell + 3.4 * fs;
+    return { gutter, cell, box, gap, perRow, yX, yT, yS, height: yS + shelfRows * (box.h + gap) + 0.2 * fs };
+  }}>{({ fs, gutter, cell, box, gap, perRow, yX, yT, yS }) => {
+    const cellsCx = gutter + (state.length * cell) / 2;
+    return <>
+      <Label x={0} y={yX + cell / 2 + 0.35 * fs} fill={ink.data}>x</Label>
+      {state.values.map((value, index) => <g key={`v${index}`}>
+        <rect x={gutter + index * cell} y={yX} width={cell} height={cell} fill={ink.fill} stroke={ink.box} strokeWidth="1.3" />
+        <Label x={gutter + index * cell + cell / 2} y={yX + cell / 2 + 0.35 * fs} anchor="middle" fill={ink.data}>{round(value)}</Label>
+      </g>)}
+      <line x1={cellsCx} x2={cellsCx} y1={yX + cell + 0.2 * fs} y2={yT - 0.3 * fs} stroke={ink.tracer} strokeWidth="1.6" />
+      <path d={`M${cellsCx},${yT - 0.1 * fs} l${-0.3 * fs},${-0.5 * fs} l${0.6 * fs},0 Z`} fill={ink.tracer} />
+      <Label x={0} y={yT + cell / 2 + 0.35 * fs} fill={ink.tracer}>tracer</Label>
+      {state.values.map((value, index) => <rect key={`t${index}`} x={gutter + index * cell} y={yT} width={cell} height={cell} fill={ink.fill} stroke={ink.tracer} strokeWidth="1.3" strokeDasharray="4 3" />)}
+      <Label x={gutter} y={yT + cell + 1.2 * fs} fill={ink.tracer}>{`sees ${state.signature}`}</Label>
+      <Label x={0} y={yS + box.h / 2 + 0.35 * fs} fill={ink.focus}>cache</Label>
+      {state.cache.map((signature, index) => {
+        const x = gutter + (index % perRow) * (box.w + gap);
+        const y = yS + Math.floor(index / perRow) * (box.h + gap);
+        const current = signature === state.signature;
+        const colour = current ? (state.hit ? ink.focus : ink.tracer) : ink.muted;
+        return <g key={signature}>
+          <rect x={x} y={y} width={box.w} height={box.h} rx="4" fill={current ? '#1d1a12' : ink.fill} stroke={current ? colour : ink.box} strokeWidth={current ? 2.6 : 1.2} strokeDasharray={current && !state.hit ? '5 3' : undefined} />
+          <Label x={x + box.w / 2} y={y + box.h / 2 + 0.35 * fs} anchor="middle" fill={current ? colour : ink.neutral}>{signature}</Label>
+        </g>;
+      })}
+    </>;
+  }}</Canvas>;
 }
 
 export function JaxTraceLab() {
-  const [length, setLength] = useState(4);
-  const [offset, setOffset] = useState(0);
-  const [dtype, setDtype] = useState('float32');
-  const [reduction, setReduction] = useState('sum');
-  const initial = traceSignature(4, 'float32', 'sum');
-  const [cached, setCached] = useState([initial]);
-  const [history, setHistory] = useState([{ signature: initial, status: 'compile', result: 14 }]);
-  const signature = traceSignature(length, dtype, reduction);
-  const output = traceOutput(length, offset, reduction);
-  const hit = cached.includes(signature);
-  function call() {
-    if (!hit) setCached(previous => [...previous, signature]);
-    setHistory(previous => [...previous, { signature, status: hit ? 'reuse' : 'compile', result: output.result }].slice(-8));
-  }
-  function reset() {
-    setLength(4); setOffset(0); setDtype('float32'); setReduction('sum');
-    setCached([initial]); setHistory([{ signature: initial, status: 'compile', result: 14 }]);
-  }
-  return <NeuralLab title="Change values or change the compiled signature" id="jax-trace">
-    <p>A teaching model of one function's cache: square the input values, then sum or average. The selected reduction is marked static. No real JAX compiler or benchmark runs here.</p>
-    <div className="neural-controls">
-      <NeuralNumber label="Array length" value={length} onChange={setLength} min={2} max={8} step={1} integer/>
-      <NeuralNumber label="Value offset" value={offset} onChange={setOffset} min={-4} max={4} step={0.25}/>
-      <NeuralSelect label="Array dtype" value={dtype} onChange={setDtype} options={[["float32", "float32"], ["float64", "float64 (x64 enabled)"]]}/>
-      <NeuralSelect label="Static reduction" value={reduction} onChange={setReduction} options={[["sum", "sum"], ["mean", "mean"]]}/>
+  const [state, dispatch] = useReducer(cacheReducer, firstCall);
+  const call = patch => dispatch({ type: 'call', patch });
+  const narrowed = state.choice === 'noX64';
+  return <Investigation id="jax-trace" kicker="Investigation" title="Which changes reuse the compiled recipe?">
+    <Key items={[
+      { name: 'this call reuses a cached recipe', colour: ink.focus, mark: 'box' },
+      { name: 'this call traces and compiles', colour: ink.tracer, mark: 'box', dash: '5 3' },
+    ]} />
+    <CacheDrawing state={state} />
+    <div className="jx-controls">
+      <NumberSlider label="Array length" value={state.length} onChange={value => call({ length: value })} min={2} max={8} step={1} decimals={0} />
+      <NumberSlider label="Value offset" value={state.offset} onChange={value => call({ offset: value })} min={-4} max={4} step={1} decimals={0} />
+      <Choice label="Requested dtype" value={state.choice} onChange={value => call({ choice: value })}
+        options={Object.entries(dtypeChoices).map(([value, choice]) => [value, choice.text])} />
+      <button type="button" className="jx-reset" onClick={() => dispatch({ type: 'reset' })}>Reset</button>
     </div>
-    <p>Values [{output.values.join(', ')}] → squares → {reduction} = <strong>{format(output.result)}</strong>.</p>
-    <p style={{ overflowWrap: 'anywhere' }}>Selected signature: <code>{signature}</code></p>
-    <p><strong>{hit ? 'Matching signature is cached.' : 'This signature is new.'}</strong> {hit ? 'Changing only the values leaves the recipe reusable.' : 'The next recorded call adds a compiled recipe in this model.'}</p>
-    <button type="button" onClick={call}>Record this call</button>{' '}<button type="button" onClick={reset}>Reset</button>
-    <NeuralTable caption="Last eight calls; values are calculated, compile/reuse is the stated model" headers={['Call', 'Signature', 'Action → result']} rows={history.map((entry, index) => [index + 1, <span style={{ overflowWrap: 'anywhere' }}>{entry.signature}</span>, `${entry.status} → ${format(entry.result)}`])}/>
-    <p>Cached recipes: {cached.length}. History keeps eight calls; the bounded configuration has at most 28 signatures. Dtype is a signature label here; this browser calculation uses JavaScript numbers, not float32 emulation.</p>
-  </NeuralLab>;
+    <p className="jx-readout" aria-live="polite">
+      Call {state.calls}: the sum of squares of [{state.values.map(value => round(value)).join(', ')}] is {round(state.result)}.
+      {' '}{state.hit
+        ? `Signature ${state.signature} is already in the cache, so the compiled recipe runs again without tracing.`
+        : `Signature ${state.signature} is not in the cache yet, so f is traced and compiled for it.`}
+      {narrowed ? ' float64 was requested with x64 disabled, so the array is float32 and shares the f32 signatures.' : ''}
+      {' '}{state.traces} {state.traces === 1 ? 'trace' : 'traces'} in {state.calls} {state.calls === 1 ? 'call' : 'calls'}.
+    </p>
+  </Investigation>;
 }

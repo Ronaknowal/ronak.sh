@@ -1,4 +1,4 @@
-import { RegressionDrawing as Drawing, RegressionLabel as Label, RegressionValue as Value, RegressionWire as Wire, RegressionOperation as Operation, RegressionPath, RegressionPlot, RegressionSeriesLabel } from './LinearLogisticDrawings.jsx';
+import { PlotText, RegressionDrawing as Drawing, RegressionLabel as Label, RegressionValue as Value, RegressionWire as Wire, RegressionOperation as Operation, RegressionPlot, plotLayout } from './LinearLogisticDrawings.jsx';
 import { binaryCurvatureReport } from '../../data/linear-logistic-flow-models.js';
 export function RegressionSplitDrawing({
   complete = false
@@ -41,12 +41,12 @@ export function RegressionSplitDrawing({
       <Label x={265} y={327} role="computed">report</Label>
     </>}
     {complete && <>
-      <Value x={160} y={374} label="validation choice" value="C = 0.1" width={116} />
-      <Value x={160} y={484} label="validation cost gate" value="τ = 0.325406" width={154} />
+      <Value x={160} y={374} label="validation choice" value="C = 0.1" width={116} labelPosition="left" />
+      <Value x={160} y={484} label="chosen gate" value="τ = 0.325406" width={154} labelPosition="left" />
       <Operation x={265} y={560} label="use" />
       <Label x={110} y={544}>frozen fit + gate</Label>
       <Label x={214} y={203} role="input" anchor="end">test x</Label>
-      <Label x={160} y={628} role="computed">probabilities / decisions</Label>
+      <Label x={152} y={628} role="computed" anchor="end">p and decisions</Label>
       <Label x={282} y={702} role="target">test y</Label>
       <Operation x={160} y={660} label="test" />
       <Label x={160} y={744} role="computed">probability loss + decision cost</Label>
@@ -123,8 +123,8 @@ export function NormalBalanceDrawing() {
     <Wire points={[[160, 243], [160, 263], [85, 263], [85, 276]]} />
     <Wire points={[[160, 243], [160, 263], [235, 263], [235, 276]]} />
     <Wire points={[[270, 243], [270, 300], [259, 300]]} />
-    <Wire points={[[85, 324], [85, 345], [45, 345], [45, 383], [50, 383]]} />
-    <Wire points={[[235, 324], [235, 345], [285, 345], [285, 383], [270, 383]]} />
+    <Wire points={[[85, 324], [85, 329], [45, 329], [45, 383], [50, 383]]} />
+    <Wire points={[[235, 324], [235, 329], [285, 329], [285, 383], [270, 383]]} />
     <Label x={50} y={27} role="input">constant</Label>
     <Label x={160} y={27} role="computed">residual e</Label>
     <Label x={270} y={27} role="input">distance x</Label>
@@ -136,8 +136,8 @@ export function NormalBalanceDrawing() {
     </g>)}
     <Operation x={85} y={300} label="dot" />
     <Operation x={235} y={300} label="dot" />
-    <Value x={85} y={383} label="1ᵀe" value="0" width={70} />
-    <Value x={235} y={383} label="xᵀe" value="0" width={70} />
+    <Value x={85} y={383} label="1ᵀe" value="0" width={70} labelPosition="right" />
+    <Value x={235} y={383} label="xᵀe" value="0" width={70} labelPosition="left" />
     <Label x={160} y={433}>Both balances vanish</Label>
   </Drawing>;
 }
@@ -220,7 +220,7 @@ function SharedPredictionErrorDrawing({ logistic }) {
   const targetY = logistic ? 790 : 610;
   const predictionY = logistic ? 680 : 490;
   const errorY = logistic ? 980 : 795;
-  return <Drawing name={logistic ? 'regression-binary-shared-error' : 'regression-linear-shared-errors'} width={400} height={logistic ? 1055 : 870} description="Every prediction uses both old coefficients and the supplied feature; the prediction and observed target then form the common error used by both derivatives" caption={logistic ? 'Fresh fixed binary row: x=2 and y=1. The shared old coefficients give score 1, probability 0.731059 and probability error −0.268941. This error feeds both derivative branches in the next cutaway.' : 'Fresh original four-row fixture. Both old coefficients are zero, so all predictions are zero. Subtracting the supplied targets gives errors −1, −2, −2 and −4. Both derivatives use these same four errors.'}>
+  return <Drawing name={logistic ? 'regression-binary-shared-error' : 'regression-linear-shared-errors'} width={400} height={logistic ? 1055 : 870} description="Every prediction uses both old coefficients and the supplied feature; the prediction and observed target then form the common error used by both derivatives" caption={logistic ? 'Fresh fixed binary row: x=2 and y=1. The shared old coefficients give score 1, probability 0.731059 and probability error −0.268941. This error feeds both derivative branches in the next cutaway.' : 'Fresh original four-row fixture. In each column, ŷ is the prediction, y the observed hours and ŷ−y the error. Both old coefficients are zero, so all predictions are zero. Subtracting the supplied targets gives errors −1, −2, −2 and −4. Both derivatives use these same four errors.'}>
     <Value x={110} y={68} label="old intercept b" value={parameters[0]} role="parameter" width={110} />
     <Value x={290} y={68} label="old slope w" value={parameters[1]} role="parameter" width={110} />
     <Wire points={[[290, 91], [390, 91], [390, 245]]} />
@@ -233,24 +233,24 @@ function SharedPredictionErrorDrawing({ logistic }) {
         <Wire points={[[x, 208], [x, 261]]} />
         <Wire points={[[390, 245], [x + 30, 245], [x + 30, 285], [x + 24, 285]]} />
         <Operation x={x} y={285} label="×" />
-        <Label x={x} y={335} role="computed">{parameters[1] * features[index]}</Label>
+        <Label x={x + 8} y={340} role="computed" anchor="start">{parameters[1] * features[index]}</Label>
         <Wire points={[[x, 309], [x, 381]]} />
         <Wire points={[[5, 355], [x - 30, 355], [x - 30, 405], [x - 24, 405]]} />
         <Operation x={x} y={405} label="+" />
         <Wire points={[[x, 429], [x, 467]]} />
-        <Value x={x} y={490} label={logistic ? 'score z' : 'prediction ŷ'} value={score} width={80} />
+        <Value x={x} y={490} label={logistic ? 'score z' : 'ŷ'} value={score} width={80} labelPosition="right" />
         {logistic && <>
           <Wire points={[[x, 513], [x, 571]]} />
           <Operation x={x} y={595} label="σ" />
           <Wire points={[[x, 619], [x, 657]]} />
-          <Value x={x} y={680} label="probability p" value="0.731059" width={112} />
+          <Value x={x} y={680} label="probability p" value="0.731059" width={112} labelPosition="right" />
         </>}
-        <Value x={x} y={targetY} label="observed y" value={targets[index]} role="target" width={80} />
+        <Value x={x} y={targetY} label={logistic ? 'observed y' : 'y'} value={targets[index]} role="target" width={80} labelPosition="right" />
         <Wire points={[[x, predictionY + 23], [x - 43, predictionY + 23], [x - 43, errorOperationY], [x - 24, errorOperationY]]} />
         <Wire points={[[x, targetY + 23], [x, errorOperationY - 24]]} />
         <Operation x={x} y={errorOperationY} label="−" />
         <Wire points={[[x, errorOperationY + 24], [x, errorY - 23]]} />
-        <Value x={x} y={errorY} label={logistic ? 'error p−y' : 'error ŷ−y'} value={Number((prediction - targets[index]).toFixed(6))} role="gradient" width={logistic ? 112 : 80} />
+        <Value x={x} y={errorY} label={logistic ? 'error p−y' : 'ŷ−y'} value={Number((prediction - targets[index]).toFixed(6))} role="gradient" width={logistic ? 112 : 80} labelPosition="right" />
       </g>;
     })}
     <Label x={200} y={logistic ? 1032 : 847}>One shared old state, then one error per row</Label>
@@ -270,7 +270,7 @@ function SharedGradientReductionDrawing({ logistic }) {
     <Value x={300} y={360} label="gradient for w" value="−0.537883" role="gradient" width={112} />
   </Drawing>;
   const errors = [-1, -2, -2, -4];
-  return <Drawing name="regression-linear-gradient-reductions" width={400} height={857} description="Shared prediction errors sum directly for the intercept; each error is first multiplied by its feature before the slope sum; both sums receive the same mean-squared-error factor two over four" caption="The intercept sums −1−2−2−4=−9. The slope sums 0−2−4−12=−18. For mean squared loss over four rows, both receive factor 2/n=0.5, giving gradients −4.5 and −9.">
+  return <Drawing name="regression-linear-gradient-reductions" width={400} height={857} description="Shared prediction errors sum directly for the intercept; each error is first multiplied by its feature before the slope sum; both sums receive the same mean-squared-error factor two over four" caption="Σ means “add up”. The third row holds x × error for each shipment. The intercept sums −1−2−2−4=−9. The slope sums 0−2−4−12=−18. For mean squared loss over four rows, both receive factor 2/n=0.5, giving gradients −4.5 and −9.">
     {errors.map((error, index) => {
       const x = 50 + index * 100;
       return <g key={x}>
@@ -280,7 +280,7 @@ function SharedGradientReductionDrawing({ logistic }) {
         <Wire points={[[x, 213], [x, 256]]} />
         <Operation x={x} y={280} label="×" />
         <Wire points={[[x, 304], [x, 347]]} />
-        <Value x={x} y={370} label="x × error" value={index * error} role="gradient" width={80} />
+        <Value x={x} y={370} label={index ? '' : 'x × error'} value={index * error} role="gradient" width={80} labelPosition="right" />
         <Wire points={[[x, 103], [x, 130], [5, 130], [5, 490], [76, 490]]} />
         <Wire points={[[x, 393], [x, 425], [300, 425], [300, 466]]} />
       </g>;
@@ -289,15 +289,15 @@ function SharedGradientReductionDrawing({ logistic }) {
     <Operation x={300} y={490} label="Σ" />
     <Wire points={[[100, 514], [100, 542]]} />
     <Wire points={[[300, 514], [300, 542]]} />
-    <Value x={100} y={565} label="sum errors" value="−9" role="gradient" />
-    <Value x={300} y={565} label="sum x × errors" value="−18" role="gradient" width={114} />
+    <Value x={100} y={565} label="Σ errors" value="−9" role="gradient" labelPosition="right" />
+    <Value x={300} y={565} label="Σ x × error" value="−18" role="gradient" width={114} labelPosition="right" />
     <Value x={200} y={700} label="factor 2/n" value="0.5" role="input" />
     {[100, 300].map((x, index) => <g key={x}>
       <Wire points={[[x, 588], [x, 676]]} />
       <Wire points={[[200 + (index ? 42 : -42), 700], [x + (index ? -24 : 24), 700]]} />
       <Operation x={x} y={700} label="×" />
       <Wire points={[[x, 724], [x, 772]]} />
-      <Value x={x} y={795} label={`gradient for ${index ? 'w' : 'b'}`} value={index ? '−9' : '−4.5'} role="gradient" width={114} />
+      <Value x={x} y={795} label={`gradient ${index ? 'w' : 'b'}`} value={index ? '−9' : '−4.5'} role="gradient" width={114} labelPosition="right" />
     </g>)}
   </Drawing>;
 }
@@ -315,10 +315,10 @@ export function RegressionUpdateDrawing({
     <Drawing name={logistic ? 'regression-logistic-gradient' : 'regression-same-state-update'} height={614} description="The two gradients already calculated from the shared old state are separately scaled and subtracted from the saved coefficients" caption={logistic ? 'Continue the same fixed binary row. The two gradients above are now scaled by rate 0.1 and subtracted from the saved old b=−1 and w=1. Solid arrows carry numerical operands.' : 'Continue the same original four rows. Both gradients above are now scaled by rate 0.05 and subtracted from the saved zero coefficients. The long side rails retain the old state; no newly updated b enters the w derivative.'}>
     {[75, 245].map((x, index) => <g key={x}>
       <Wire points={[[x, 210], [x, 266]]} />
-      <Wire points={[[x, 314], [x, 345], [x + (index ? 70 : -70), 345], [x + (index ? 70 : -70), 378], [x + (index ? 57 : -57), 378]]} />
+      <Wire points={[[x, 314], [x, 322], [x + (index ? -52 : 52), 322], [x + (index ? -52 : 52), 355]]} />
       <Wire points={[[x, 401], [x, 456]]} />
       <Wire points={[[x + (index ? 42 : -42), 68], [index ? 315 : 5, 68], [index ? 315 : 5, 480], [x + (index ? 24 : -24), 480]]} />
-      <Wire points={[[x, 504], [x, 519], [x + (index ? 70 : -70), 519], [x + (index ? 70 : -70), 562], [x + (index ? 57 : -57), 562]]} />
+      <Wire points={[[x, 504], [x, 509], [x + (index ? -50 : 50), 509], [x + (index ? -50 : 50), 539]]} />
       <Value x={x} y={68} label={`old ${names[index]}`} value={parameters[index]} role="parameter" />
       <Value x={x} y={187} label="gradient" value={Number(gradients[index].toFixed(6))} role="gradient" width={114} />
       <Operation x={x} y={290} label="×" />
@@ -363,7 +363,7 @@ export function BernoulliProductDrawing() {
     <Value x={75} y={60} label="row 1 mass" value="0.5" />
     <Value x={245} y={60} label="row 2 mass" value="0.5" />
     <Operation x={160} y={151} label="×" />
-    <Value x={160} y={241} label="joint mass" value="0.25" width={112} />
+    <Value x={160} y={241} label="joint mass" value="0.25" width={112} labelPosition="right" />
     <Operation x={160} y={315} label="−log" />
     <Label x={160} y={361} role="computed">Total −log likelihood = 1.386294</Label>
   </Drawing>;
@@ -380,7 +380,7 @@ export function LogisticCurvatureDrawing() {
     <Value x={75} y={60} label="score change" value="xᵀv = 2" role="computed" width={126} />
     <Value x={245} y={60} label="p(1−p)" value="0.25" width={112} />
     <Operation x={75} y={148} label="²" />
-    <Value x={75} y={240} label="squared change" value="4" width={126} />
+    <Value x={75} y={240} label="squared change" value="4" width={126} labelPosition="right" />
     <Operation x={160} y={320} label="×" />
     <Value x={160} y={410} label="this row's term" value="1" width={100} />
     <Value x={275} y={440} label="other rows" value="≥ 0" width={60} />
@@ -397,11 +397,11 @@ export function IRLSWorkingRowDrawing() {
     <Value x={75} y={60} label="observed y" value="1" role="target" />
     <Value x={245} y={60} label="current p" value="0.5" />
     <Operation x={160} y={151} label="−" />
-    <Value x={160} y={250} label="score correction numerator" value="0.5" width={126} />
+    <Value x={160} y={250} label="y − p" value="0.5" width={126} labelPosition="right" />
     <Value x={265} y={298} label="curvature W" value="0.25" width={90} />
     <Wire points={[[265, 321], [265, 362], [184, 362]]} />
     <Operation x={160} y={362} label="÷" />
-    <Wire points={[[160, 386], [160, 420], [70, 420], [70, 460], [104, 460]]} />
+    <Wire points={[[160, 386], [160, 398], [70, 398], [70, 460], [104, 460]]} />
     <Wire points={[[160, 483], [160, 527]]} />
     <Wire points={[[265, 483], [265, 551], [184, 551]]} />
     <Value x={160} y={460} label="score correction" value="2" width={112} />
@@ -417,38 +417,40 @@ export function LogisticNewtonDrawing() {
   const weights = Array.from({
     length: 101
   }, (_, index) => -1 + index * .03);
-  return <RegressionPlot name="regression-newton-quadratic" description="The current logistic objective, its tangent and its second-order local quadratic at zero slope; the quadratic's minimum proposes the first Newton slope" xDomain={[-1, 2]} yDomain={[.5, 1.35]} xLabel="Slope w, with intercept held at its symmetric optimum 0" yLabel="Mean log loss + 0.1w²/2" clipMarks caption="Solid violet: the exact eight-row objective. Dashed cyan: local tangent. Gray: local quadratic. Both approximations touch the exact curve at w=0; the orange line locates the quadratic's proposed minimum w=0.526316. The fixed axes clip the curves where they leave this displayed range.">
-    {({
-      xScale,
-      yScale,
-      left,
-      top,
-      bottom
-    }) => <>
-      <RegressionPath points={weights.map(w => [w, binaryCurvatureReport(w).objective])} xScale={xScale} yScale={yScale} />
-      <RegressionPath points={weights.map(w => [w, initial.objective + initial.slopeGradient * w])} xScale={xScale} yScale={yScale} color="#67cbd9" dashed />
-      <RegressionPath points={weights.map(w => [w, initial.objective + initial.slopeGradient * w + curvature * w ** 2 / 2])} xScale={xScale} yScale={yScale} color="#969b9f" />
-      <line x1={xScale(candidate)} x2={xScale(candidate)} y1={top} y2={bottom} stroke="#e99a61" strokeDasharray="4 4" />
-      <circle cx={xScale(0)} cy={yScale(initial.objective)} r={5} fill="#eeeae3" />
-      <RegressionSeriesLabel target={[xScale(1.5), yScale(binaryCurvatureReport(1.5).objective)]} position={[left + 4, 52]}>exact J</RegressionSeriesLabel>
-      <RegressionSeriesLabel target={[xScale(1.2), yScale(initial.objective + initial.slopeGradient * 1.2 + curvature * 1.2 ** 2 / 2)]} position={[left + 4, 90]} color="#969b9f">local quadratic</RegressionSeriesLabel>
-      <RegressionSeriesLabel target={[xScale(-.5), yScale(initial.objective - initial.slopeGradient * .5)]} position={[left + 4, 232]} color="#67cbd9">tangent</RegressionSeriesLabel>
-    </>}
+  return <RegressionPlot name="regression-newton-quadratic" description="The current logistic objective, its tangent and its second-order local quadratic at zero slope; the quadratic's minimum proposes the first Newton slope" xDomain={[-1, 2]} xTicks={[-1, 0, 1, 2]} yDomain={[.5, 1.35]} yTicks={[.6, .8, 1, 1.2]} xLabel="Slope w, with intercept held at its symmetric optimum 0" yLabel="Mean log loss + 0.1w²/2" clipMarks caption="Solid violet: the exact eight-row objective. Dashed cyan: local tangent. Gray: local quadratic. Both approximations touch the exact curve at w=0; the orange line locates the quadratic's proposed minimum w=0.526316. The fixed axes clip the curves where they leave this displayed range.">
+    {scales => {
+      const { xScale, yScale, top, bottom } = scales;
+      const layout = plotLayout(scales);
+      const inside = ([x, y]) => y >= top && y <= bottom;
+      const curve = (evaluate, color, dashed) => ({ points: weights.map(w => [xScale(w), yScale(evaluate(w))]), color, dashed });
+      const exact = curve(w => binaryCurvatureReport(w).objective, '#bb9aec', false);
+      const tangent = curve(w => initial.objective + initial.slopeGradient * w, '#67cbd9', true);
+      const quadratic = curve(w => initial.objective + initial.slopeGradient * w + curvature * w ** 2 / 2, '#969b9f', false);
+      const curves = [exact, tangent, quadratic];
+      curves.forEach(item => layout.line(item.points.filter(inside)));
+      layout.line([[xScale(candidate), top], [xScale(candidate), bottom]]).dot(xScale(0), yScale(initial.objective), 7);
+      const names = [[exact, 'exact J', 70, 100], [quadratic, 'quadratic', 60, 95], [tangent, 'tangent', 5, 33]].map(([item, text, from, to]) => [item, text, layout.place(text, layout.along(item.points.slice(from, to).filter(inside), 8, 10))]);
+      return <>
+        {curves.map((item, index) => <polyline key={index} points={item.points.map(point => point.join(',')).join(' ')} fill="none" stroke={item.color} strokeWidth={2} strokeDasharray={item.dashed ? '4 4' : undefined} />)}
+        <line x1={xScale(candidate)} x2={xScale(candidate)} y1={top} y2={bottom} stroke="#e99a61" strokeDasharray="4 4" />
+        <circle cx={xScale(0)} cy={yScale(initial.objective)} r={5} fill="#eeeae3" />
+        {names.map(([item, text, at]) => <PlotText key={text} at={at} color={item.color}>{text}</PlotText>)}
+      </>;
+    }}
   </RegressionPlot>;
 }
 export function LibraryPenaltyDrawing() {
-  return <Drawing name="regression-library-penalty" height={415} description="Sample count and scratch mean-loss penalty determine the library inverse-penalty parameter through C equals one over n lambda" caption="These are the same eight overlapping rows with λ=0.1. Duplicating every row doubles n, while mean loss and λ stay fixed; C must halve to preserve the matched optimum.">
+  return <Drawing name="regression-library-penalty" height={392} description="Sample count and scratch mean-loss penalty determine the library inverse-penalty parameter through C equals one over n lambda" caption="These are the same eight overlapping rows with λ=0.1. C depends on the row count as well as λ, because the library sums its data loss while the scratch objective averages it.">
     <Wire points={[[75, 83], [75, 151], [136, 151]]} />
     <Wire points={[[245, 83], [245, 151], [184, 151]]} />
     <Wire points={[[160, 175], [160, 218]]} />
     <Value x={75} y={60} label="row count n" value="8" role="input" />
     <Value x={245} y={60} label="mean penalty λ" value="0.1" role="input" />
     <Operation x={160} y={151} label="×" />
-    <Value x={160} y={241} label="nλ" value="0.8" width={112} />
+    <Value x={160} y={241} label="nλ" value="0.8" width={112} labelPosition="right" />
     <Wire points={[[160, 264], [160, 298]]} />
     <Operation x={160} y={322} label="1/" />
-    <Label x={160} y={378} role="computed">C = 1.25</Label>
-    <Label x={160} y={407} role="computed">Duplicate rows: C = 0.625</Label>
+    <Label x={160} y={378} role="computed">C = 1/(nλ) = 1.25</Label>
   </Drawing>;
 }
 export function PenaltyResponseDrawing() {
@@ -465,15 +467,19 @@ export function PenaltyResponseDrawing() {
     label: 'Lasso: w = sign(a) max(|a| − 0.5, 0)',
     solve: a => Math.sign(a) * Math.max(Math.abs(a) - .5, 0)
   }];
-  return <>{rules.map((rule, index) => <RegressionPlot key={rule.label} name={`regression-penalty-response-${index}`} description={rule.label} xDomain={[-2, 2]} yDomain={[-2, 2]} xLabel="Unpenalized optimum a" yLabel={rule.label} caption={`Same one-coordinate squared loss and λ=0.5. The white point marks a=0.3, w=${Number(rule.solve(.3).toFixed(3))}.`}>
-    {({
-        xScale,
-        yScale,
-        left
-      }) => <>
-      <RegressionPath points={values.map(a => [a, rule.solve(a)])} xScale={xScale} yScale={yScale} />
-      <circle cx={xScale(.3)} cy={yScale(rule.solve(.3))} r={5} fill="#eeeae3" />
-      <RegressionSeriesLabel target={[xScale(1.2), yScale(rule.solve(1.2))]} position={[left + 4, 52]}>{['No penalty', 'Ridge', 'Lasso'][index]}</RegressionSeriesLabel>
-    </>}
+  return <>{rules.map((rule, index) => <RegressionPlot key={rule.label} name={`regression-penalty-response-${index}`} description={rule.label} xDomain={[-2, 2]} xTicks={[-2, -1, 0, 1, 2]} yDomain={[-2, 2]} yTicks={[-2, -1, 0, 1, 2]} xLabel="Unpenalized optimum a" yLabel={rule.label} caption={`Same one-coordinate squared loss and λ=0.5. The white point marks a=0.3, w=${Number(rule.solve(.3).toFixed(3))}.`}>
+    {scales => {
+      const { xScale, yScale } = scales;
+      const layout = plotLayout(scales);
+      const points = values.map(a => [xScale(a), yScale(rule.solve(a))]);
+      layout.line(points).dot(xScale(.3), yScale(rule.solve(.3)), 7);
+      const name = ['No penalty', 'Ridge', 'Lasso'][index];
+      const at = layout.place(name, layout.along(points.slice(50, 78), 6, 10));
+      return <>
+        <polyline points={points.map(point => point.join(',')).join(' ')} fill="none" stroke="#bb9aec" strokeWidth={2} />
+        <circle cx={xScale(.3)} cy={yScale(rule.solve(.3))} r={5} fill="#eeeae3" />
+        <PlotText at={at} color="#bb9aec">{name}</PlotText>
+      </>;
+    }}
   </RegressionPlot>)}</>;
 }

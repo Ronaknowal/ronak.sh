@@ -1,4 +1,4 @@
-"""N12: complete optional MNE1.13.2 route, source-only in the author environment.
+"""Complete optional MNE 1.13.2 route; it needs MNE installed and prints no output here.
 
 The component exclusion is a constructed operation, not clinical identification.
 Run only after reconciling the optional environment and inspecting its warnings.
@@ -25,15 +25,15 @@ def main():
     ica.fit(fit_raw, picks="eeg")
     estimated = ica.get_sources(raw)
     print("channel_unit", "volts", "source_shape", estimated.get_data().shape,
-          "retained_ICA_count", ica.n_components_, "iterations", ica.n_iter_)
+          "kept_ICA_count", ica.n_components_, "iterations", ica.n_iter_)
     ica.plot_sources(raw, show=True)
     ica.plot_properties(fit_raw, picks=[0, 1], show=True)
     # Inspect both displays before assigning a real-world meaning. This fixture
     # demonstrates removal of coordinate zero only; it does not identify a blink.
     exclude = [0]
     residual_restored = ica.apply(raw.copy(), exclude=exclude, n_pca_components=None)
-    retained_only = ica.apply(raw.copy(), exclude=exclude, n_pca_components=2)
-    print("residual_policy_difference_volts_max", np.max(np.abs(residual_restored.get_data()-retained_only.get_data())))
+    kept_only = ica.apply(raw.copy(), exclude=exclude, n_pca_components=2)
+    print("residual_policy_difference_volts_max", np.max(np.abs(residual_restored.get_data()-kept_only.get_data())))
 
 
 if __name__ == "__main__":

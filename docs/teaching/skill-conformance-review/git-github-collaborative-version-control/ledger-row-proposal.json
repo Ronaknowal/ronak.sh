@@ -1,0 +1,87 @@
+{
+  "topicId": "git-github-collaborative-version-control",
+  "row": {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T10:25:10.637Z",
+      "manuscript": "src/learn/data/topics/git-github-collaborative-version-control.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/GitFigures.jsx",
+      "files": {
+        "src/learn/data/topics/git-github-collaborative-version-control.jsx": "7cc2f74bddb03fb308104eb4e597a6a2b6d7342e5131217f774258fec78dfe99",
+        "src/learn/components/lesson-labs/GitFigures.jsx": "5fa0250757b918d23c4a6acf125c7862adc3f7a2911b7f032108833b859c4f70",
+        "src/learn/components/lesson-labs/GitFoundationsLabs.jsx": "4b78275e74e7384b29e9d74eef6d2ef3bbf62b2bbd05d3a7fa8797f8fba35805",
+        "src/learn/components/lesson-labs/git-drawing.jsx": "ff32707b9d872b1dba9e3c3d9eb6fbf7830fb2764dd465bf34584cbd03330791",
+        "src/learn/components/lesson-labs/git-drawing.css": "c7a67873c1d7c6d42f82adadb4946d2b4cf75697c6a7d2994e58b256f4ec4244",
+        "src/learn/data/git-foundations-model.js": "78068a11949b28650ea94337c11261225bd9bc52b7c815864ba61e6c78bd1827",
+        "src/learn/data/git-examples.js": "15e120a98dd0054ec55f616e2666bb70a3c2829bc4f0ef781ef21ef1c6da6290",
+        "src/learn/data/git-practice-examples.js": "34f3360c2808980d64e54725cf2ac25d58bf15881aeb278bfa5ad343637fec46"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "NEXT-THREE-REIMPLEMENTATION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.912Z",
+          "manuscript": "src/learn/data/topics/git-github-collaborative-version-control.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/git-github-collaborative-version-control.jsx": "1e8cd70ad0c54b34617254cd1a1a3ebfed16056915027193430870c1faba2ba5",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/git-github-collaborative-version-control.js": "118376af6a567602cd60ab32f0c976b0b87975cbf4c5b0bc9db5b9c065cb620d",
+            "src/learn/data/git-examples.js": "74193e001e147fbbfa19df7107425c656c0e7092d69c491dd94ae0eba262cae3",
+            "src/learn/data/git-practice-examples.js": "8a95589d31c41e5949ab79697e4d5eb58ab844ad4ede6ec12623b85d8c56f10a"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.914Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/git-github-collaborative-version-control.jsx": "1e8cd70ad0c54b34617254cd1a1a3ebfed16056915027193430870c1faba2ba5",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/TerminalExample.jsx": "4abb94a941aa8d1d4086aea4879b05d0d36117aec1035676126b4407917c2784",
+            "src/learn/components/lesson-labs/GitFoundationsLabs.jsx": "8efabf267d1426eb180d2011e049e511ba3263b7774ee862014ebde296195212",
+            "src/learn/components/lesson-labs/LessonInvestigation.jsx": "0ade79e700801808e8b2de48818a5c9895ab04bdbf73251c0e13124ef0363bd5",
+            "src/learn/components/lesson-labs/lesson-investigations.css": "ea2d4645ec0cbaa96aa1833f9ff38d6f6b8c2f0d8882db8b6d76571bf7614c69",
+            "src/learn/data/git-foundations-model.js": "82718142e50b4f32f60ced062b4f80de048ec707cf7da11c093cb93305261b11",
+            "src/learn/components/lesson-labs/GitFigures.jsx": "5358472489cfe66173ccdfe9303f6786209ec1a87bd13e00532dae5f94fc5cd5",
+            "src/learn/components/lesson-labs/workflow-figures.css": "5701223d90a1e4172d5e06edc5ae6c6cbbdbf9a0a20b79e4bd6dcbac7a5a3f34",
+            "src/learn/data/git-examples.js": "74193e001e147fbbfa19df7107425c656c0e7092d69c491dd94ae0eba262cae3",
+            "src/learn/data/git-practice-examples.js": "8a95589d31c41e5949ab79697e4d5eb58ab844ad4ede6ec12623b85d8c56f10a",
+            "src/learn/data/curriculum/blueprints/git-github-collaborative-version-control.js": "118376af6a567602cd60ab32f0c976b0b87975cbf4c5b0bc9db5b9c065cb620d"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      }
+    ],
+    "nextAction": "Skill-conformance fixes applied (see the review record Corrections); awaiting closure review of the redrawn figures, labs and replaced practice checkpoints."
+  }
+}

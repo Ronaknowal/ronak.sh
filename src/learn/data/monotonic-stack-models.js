@@ -7,10 +7,10 @@ function validateValues(values, nonnegative = false) {
   }
 }
 export function parseStackValues(text, nonnegative = false) {
-  if (typeof text !== 'string') throw new TypeError('Enter comma-separated integers.');
+  if (typeof text !== 'string') throw new TypeError('Enter integers separated by commas.');
   if (!text.trim()) return [];
   const parts = text.split(',').map(part => part.trim());
-  if (parts.some(part => !/^-?\d+$/.test(part))) throw new TypeError('Enter comma-separated integers without empty positions.');
+  if (parts.some(part => !/^-?\d+$/.test(part))) throw new TypeError('Enter integers separated by commas, with no empty positions.');
   const values = parts.map(Number);
   validateValues(values, nonnegative);
   return values;

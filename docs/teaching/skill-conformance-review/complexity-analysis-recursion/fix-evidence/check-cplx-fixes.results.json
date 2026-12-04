@@ -1,0 +1,70 @@
+{
+ "checkedAt": "2026-11-27T12:27:16.068Z",
+ "base": "http://localhost:5978",
+ "results": [
+  {
+   "width": 1280,
+   "htmlFont": "32px",
+   "issues": [],
+   "minLabelPx": {
+    "Halving 8 cells gives 4, 2 a": 26.7,
+    "iteration-lattice": null,
+    "Upper plot: T of n equals 3n": 27.4,
+    "Nine bars of cost 1, 2, 3, 1": 26.7,
+    "One shared list 3, 1, 4. suf": 27.4,
+    "recursive-frames": null,
+    "recursion-tree": 29.6,
+    "At the deepest call the inpu": 29.6,
+    "Naive call tree for F of 5 w": 27.4
+   },
+   "states": {
+    "latticeStates": 51,
+    "treeStates": 25,
+    "frameStates": 42
+   }
+  },
+  {
+   "width": 390,
+   "htmlFont": "32px",
+   "issues": [],
+   "minLabelPx": {
+    "Halving 8 cells gives 4, 2 a": 12.3,
+    "iteration-lattice": null,
+    "Upper plot: T of n equals 3n": 12.6,
+    "Nine bars of cost 1, 2, 3, 1": 12.3,
+    "One shared list 3, 1, 4. suf": 12.6,
+    "recursive-frames": null,
+    "recursion-tree": 13.6,
+    "At the deepest call the inpu": 13.6,
+    "Naive call tree for F of 5 w": 12.6
+   },
+   "states": {
+    "latticeStates": 51,
+    "treeStates": 25,
+    "frameStates": 42
+   }
+  },
+  {
+   "width": 768,
+   "htmlFont": "32px",
+   "issues": [],
+   "minLabelPx": {
+    "Halving 8 cells gives 4, 2 a": 24.3,
+    "iteration-lattice": null,
+    "Upper plot: T of n equals 3n": 25,
+    "Nine bars of cost 1, 2, 3, 1": 24.3,
+    "One shared list 3, 1, 4. suf": 25,
+    "recursive-frames": null,
+    "recursion-tree": 26.9,
+    "At the deepest call the inpu": 26.9,
+    "Naive call tree for F of 5 w": 25
+   },
+   "states": {
+    "latticeStates": 51,
+    "treeStates": 25,
+    "frameStates": 42
+   }
+  }
+ ],
+ "errors": []
+}

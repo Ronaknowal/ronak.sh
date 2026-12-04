@@ -19,3 +19,16 @@ export function spacingExample(spacing){
   const result=densityPartition(provider,required,3);
   return {spacing,required,forbidden,feasible:required<forbidden,provider,partition:result,observations};
 }
+// Standardizer state of the 150 rows (population scale, as StandardScaler computes it)
+// and each row's self-inclusive fifth-neighbour distance in that geometry.
+export const irisStandardized = (() => {
+  const rows = irisData.observations.map(row => row.coordinates),
+    n = rows.length,
+    d = rows[0].length,
+    mean = Array.from({length: d}, (_, j) => rows.reduce((sum, row) => sum + row[j], 0) / n),
+    scale = mean.map((m, j) => Math.sqrt(rows.reduce((sum, row) => sum + (row[j] - m) ** 2, 0) / n)),
+    z = rows.map(row => row.map((x, j) => (x - mean[j]) / scale[j]));
+  const fifth = z.map(a => z.map(b => Math.hypot(...a.map((v, j) => v - b[j]))).sort((p, q) => p - q)[4]);
+  const sorted = fifth.map((value, id) => ({id, value})).sort((a, b) => a.value - b.value || a.id - b.id);
+  return {mean, scale, z, fifth, sorted};
+})();

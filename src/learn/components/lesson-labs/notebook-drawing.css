@@ -1,0 +1,69 @@
+/* Drawings and labs for the reproducible-notebooks lesson. Sizes are in em so everything follows the
+   reader's text. Colour meanings: blue = notebook source cells and code; amber = live kernel memory
+   and data files; violet = saved output and run results; cream = structure, keys and fitted
+   statistics; rose = an edit that has not run, an error, a mismatch or a leak. Hatching = stale.
+   No green or olive. */
+.nbd-figure { margin: 1.6em 0 1.2em; min-width: 0; max-width: 100%; }
+.nbd-figure > .nbd-svg + .nbd-svg { margin-top: 1.2em; }
+.nbd-figure figcaption { margin-top: .7em; color: #c9c3b5; font-size: .9em; line-height: 1.6; }
+.nbd-svg { display: block; max-width: 100%; height: auto; overflow: visible; margin: 0 auto 0 0; }
+
+.nbd-svg .nbd-t { fill: #d6cfbf; }
+.nbd-svg .nbd-t.is-ink { fill: #ece5d5; }
+.nbd-svg .nbd-t.is-dim { fill: #b3ab9c; }
+.nbd-svg .nbd-t.is-amber { fill: #f0c978; }
+.nbd-svg .nbd-t.is-rose { fill: #f29a8b; }
+.nbd-svg .nbd-t.is-a { fill: #9cc4ef; }
+.nbd-svg .nbd-t.is-b { fill: #c8b8f2; }
+.nbd-svg .nbd-t.is-cream { fill: #fff1cf; }
+
+.nbd-svg .nbd-box { fill: #141416; stroke: #8e8778; stroke-width: .06; }
+.nbd-svg .nbd-box.is-a { fill: #121a24; stroke: #7fa9d8; }
+.nbd-svg .nbd-box.is-b { fill: #1a1724; stroke: #a995e6; }
+.nbd-svg .nbd-box.is-kernel { fill: #2a2214; stroke: #e8b85c; }
+.nbd-svg .nbd-box.is-data { fill: #221c11; stroke: #e8b85c; }
+.nbd-svg .nbd-box.is-result { fill: #1a1724; stroke: #a995e6; stroke-width: .08; }
+.nbd-svg .nbd-box.is-cream { fill: #1d1b16; stroke: #e6dcc4; stroke-width: .08; }
+.nbd-svg .nbd-box.is-key { fill: #1d1b16; stroke: #e6dcc4; stroke-width: .08; }
+.nbd-svg .nbd-box.is-chip { fill: #18171a; stroke: #6f6a60; }
+.nbd-svg .nbd-box.is-edited { fill: #1d1414; stroke: #e07f70; stroke-width: .1; stroke-dasharray: .35 .2; }
+.nbd-svg .nbd-box.is-error { fill: #2a1714; stroke: #e07f70; stroke-width: .1; }
+.nbd-svg .nbd-box.is-stale { fill: #16181c; stroke: #8e8778; stroke-width: .08; stroke-dasharray: .3 .18; }
+.nbd-svg .nbd-box.is-idle { fill: none; stroke: #6f6a60; stroke-dasharray: .25 .18; }
+.nbd-svg .nbd-box.is-ghost { fill: none; stroke: #8e8778; stroke-dasharray: .25 .2; }
+.nbd-svg .nbd-box.is-missing { fill: none; stroke: #b98f45; stroke-dasharray: .25 .18; }
+.nbd-svg .nbd-box.is-take-a { fill: #1b2a3d; stroke: #9cc4ef; stroke-width: .1; }
+.nbd-svg .nbd-box.is-take-b { fill: #28213d; stroke: #c8b8f2; stroke-width: .1; }
+.nbd-svg .nbd-hatch { fill: none; stroke: #d6cfbf; stroke-width: .07; }
+.nbd-svg .nbd-rule { fill: none; stroke: #6f6a60; stroke-width: .06; }
+.nbd-svg .nbd-rule.is-dashed { stroke-dasharray: .3 .2; }
+.nbd-svg .nbd-codebar { stroke: #7fa9d8; stroke-width: .14; }
+.nbd-svg .nbd-lock path { fill: none; stroke: #f0c978; stroke-width: .1; }
+.nbd-svg .nbd-lock rect { fill: #f0c978; }
+.nbd-svg .nbd-axis { stroke: #8e8778; stroke-width: .07; }
+.nbd-svg .nbd-mean { stroke: #fff1cf; stroke-width: .12; }
+.nbd-svg .nbd-dot.is-a { fill: #9cc4ef; }
+.nbd-svg .nbd-dot.is-b { fill: #c8b8f2; }
+.nbd-svg .nbd-bracket { fill: none; stroke: #9cc4ef; stroke-width: .08; }
+.nbd-svg .nbd-bracket.is-rose { stroke: #f29a8b; }
+
+.nbd-svg .nbd-wire__line { fill: none; stroke: #b9b2a3; stroke-width: .08; }
+.nbd-svg .nbd-wire__head { fill: #b9b2a3; }
+.nbd-svg .nbd-wire.is-a .nbd-wire__line { stroke: #8fbbec; }
+.nbd-svg .nbd-wire.is-a .nbd-wire__head { fill: #8fbbec; }
+.nbd-svg .nbd-wire.is-b .nbd-wire__line { stroke: #b9a7ee; }
+.nbd-svg .nbd-wire.is-b .nbd-wire__head { fill: #b9a7ee; }
+.nbd-svg .nbd-wire.is-amber .nbd-wire__line { stroke: #e8b85c; }
+.nbd-svg .nbd-wire.is-amber .nbd-wire__head { fill: #e8b85c; }
+.nbd-svg .nbd-wire.is-cream .nbd-wire__line { stroke: #e6dcc4; }
+.nbd-svg .nbd-wire.is-cream .nbd-wire__head { fill: #e6dcc4; }
+.nbd-svg .nbd-wire.is-rose .nbd-wire__line { stroke: #f29a8b; stroke-width: .1; }
+.nbd-svg .nbd-wire.is-rose .nbd-wire__head { fill: #f29a8b; }
+.nbd-svg .nbd-wire.is-dashed .nbd-wire__line { stroke-dasharray: .3 .2; }
+
+/* Lab controls sit under the drawing, in one wrapping row; sizes in em follow the reader's text. */
+.nbd-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5em .8em; margin: .9em 0 .6em; }
+.wc-lab .nbd-controls label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .45em; margin: 0; max-width: 100%; min-width: 0; }
+.wc-lab[data-investigation^="notebook-"] :is(button, select) { min-height: 44px; }
+.nbd-controls select { max-width: 100%; }
+.nbd-readout { margin: .4em 0 0; color: #ddd6c8; line-height: 1.6; overflow-wrap: break-word; }

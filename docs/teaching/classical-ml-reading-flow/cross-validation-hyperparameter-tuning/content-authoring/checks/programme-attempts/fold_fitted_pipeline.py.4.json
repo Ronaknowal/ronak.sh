@@ -1,0 +1,35 @@
+{
+  "schema": "classical21-new-programme-execution/v1",
+  "at": "2026-12-01T17:56:13.539096+00:00",
+  "source": {
+    "file": "fold_fitted_pipeline.py",
+    "bytes": 13464,
+    "sha256": "9a1fa248fdb4f90850fbebcaec5ed6859d9fa0ec845766928129ec422adbf3a5"
+  },
+  "python": "C:\\Users\\ronak\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "command": [
+    "C:\\Users\\ronak\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "C:\\Personal Projects and files\\Portfolio\\Portfolio\\docs\\teaching\\classical-ml-reading-flow\\cross-validation-hyperparameter-tuning\\content-authoring\\programmes\\fold_fitted_pipeline.py"
+  ],
+  "dependencies": [],
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.4.4",
+    "scipy": "1.16.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "returncode": 0,
+  "stdout": {
+    "file": "fold_fitted_pipeline.py.4.stdout.txt",
+    "bytes": 592,
+    "sha256": "c840dce084fa2fc7cfb914fb63826c18bb862cc2b6b6698ba4269c82f5deed1d"
+  },
+  "stderr": {
+    "file": "fold_fitted_pipeline.py.4.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": "One new constructed educational programme; no retained science or checker execution"
+}

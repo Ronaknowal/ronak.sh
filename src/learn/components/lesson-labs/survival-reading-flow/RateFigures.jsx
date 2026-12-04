@@ -10,10 +10,10 @@ export function ConditionalRateFigure() {
   const [width,setWidth]=useState(1), model=conditionalExponential(.2,width);
   return <Drawing id="D15" label="A rate and a finite-window probability have different units">
     <MassStrip label="Among pumps still working at the beginning of this window" segments={[{label:'Fail during window',value:model.probability,color:colors.event},{label:'Still working at its end',value:1-model.probability,color:colors.observed}]} />
-    <Operation><Value label="Instantaneous rate">0.2 per day</Value><Arrow label={`accumulate across ${n(width)} days`} /><Value label="Integrated rate">{n(model.area)}</Value><Arrow label="1 − exp(−area)" /><Value label="Conditional failure chance">{n(model.probability)}</Value></Operation>
-    <CurvePlot lines={[{points:samples(t=>-Math.expm1(-.2*t),10),label:'Finite-window probability'}]} xMax={10} xLabel="window length in days" yLabel="failure probability" cursor={width} points={[[width,model.probability]]} />
     <QuantityControl label="Window length" value={width} onChange={setWidth} min={.01} max={10} step={.1} unit="days" reset={()=>setWidth(1)} />
     <FlowReadout>The probability is <strong>{n(model.probability)}</strong>; dividing by the window gives {n(model.probability/width)} per day. This approaches the rate 0.2 as the window shrinks. Starting width: 1 day.</FlowReadout>
+    <Operation><Value label="Instantaneous rate">0.2 per day</Value><Arrow label={`accumulate across ${n(width)} days`} /><Value label="Integrated rate">{n(model.area)}</Value><Arrow label="1 − exp(−area)" /><Value label="Conditional failure chance">{n(model.probability)}</Value></Operation>
+    <CurvePlot lines={[{points:samples(t=>-Math.expm1(-.2*t),10),label:'Finite-window probability'}]} xMax={10} xLabel="window length in days" yLabel="failure probability" cursor={width} points={[[width,model.probability]]} />
   </Drawing>;
 }
 
@@ -50,7 +50,7 @@ export function DiscreteJumpFigure() {
     <CurvePlot lines={[{points:staircase(),label:'KM: multiply (1 − d/n)'},{points:[[0,1],...groups.flatMap((row,index)=>[[row.time,Math.exp(-(groups[index-1]?.nelsonAalen||0))],[row.time,Math.exp(-row.nelsonAalen)]]),[9,Math.exp(-na)]],color:colors.computed,label:'exp(−Nelson–Aalen)'}]} />
     <p>The pump cohort ends at KM = 35/128 = {n(35/128)}, while exp(−25/24) = {n(Math.exp(-na))}. They are not algebraically identical at finite jumps.</p>
     <div className="survival-columns"><CurvePlot lines={[{points:samples(t=>.5+.5*Math.exp(-.2*t),14),label:'Half never fail; half have rate 0.2'}]} xMax={14} /><CurvePlot lines={[{points:[[0,1],[0,.75],...samples(t=>.75*Math.exp(-.2*t),14)],label:'Mass 1/4 fails at the origin; remainder has rate 0.2'}]} xMax={14} /></div>
-    <p>These last two curves are explicitly supplied population laws. An unobserved data tail does not establish either law.</p>
+    <p>These last two curves are explicitly specified population laws. An unobserved data tail does not establish either law.</p>
   </Drawing>;
 }
 
@@ -68,10 +68,10 @@ export function ExposureLikelihoodFigure() {
   const [extra,setExtra]=useState(0),model=exposureFit(extra),rows=PUMPS.map(row=>row.id==='H'?{...row,time:row.time+extra}:row);
   return <Drawing id="D20" label="All observed exposure contributes to the fitted constant rate">
     <Lifelines rows={rows} max={13} ticks={[0,4,9,13]} />
-    <Operation><Value label="Recorded failures">{model.events}</Value><Arrow label="divide by summed exposure"/><Value label="Pump-days">{n(model.exposure)}</Value><Arrow/><Value label="Fitted rate">{n(model.rate)} per day</Value></Operation>
-    <CurvePlot lines={[{points:samples(eta=>Math.exp(model.relativeLogLikelihood(eta)),0,160,-6),label:'Likelihood / maximum likelihood',color:colors.computed}]} xMin={-6} xMax={0} xTicks={[-6,-3,0]} xLabel="log-rate η" yLabel="likelihood / maximum likelihood" cursor={model.eta} points={[[model.eta,1]]} />
     <QuantityControl label="Extra follow-up for H" value={extra} onChange={setExtra} min={0} max={4} unit="days" reset={()=>setExtra(0)} />
     <FlowReadout>Still four failures, now <strong>{n(model.exposure)} pump-days</strong>: the fitted rate is {n(model.rate)}. More event-free exposure lowers that rate. Starting exposure: 43 pump-days. If there were no failures but 7 days of exposure, the maximum would instead be at rate zero.</FlowReadout>
+    <Operation><Value label="Recorded failures">{model.events}</Value><Arrow label="divide by summed exposure"/><Value label="Pump-days">{n(model.exposure)}</Value><Arrow/><Value label="Fitted rate">{n(model.rate)} per day</Value></Operation>
+    <CurvePlot lines={[{points:samples(eta=>Math.exp(model.relativeLogLikelihood(eta)),0,160,-6),label:'Likelihood / maximum likelihood',color:colors.computed}]} xMin={-6} xMax={0} xTicks={[-6,-3,0]} xLabel="log-rate η" yLabel="likelihood / maximum likelihood" cursor={model.eta} points={[[model.eta,1]]} />
   </Drawing>;
 }
 

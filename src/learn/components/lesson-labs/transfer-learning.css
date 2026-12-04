@@ -25,41 +25,9 @@
 .transfer-lesson table { border-collapse: collapse; width: 100%; line-height: 1.65; text-align: left; }
 .transfer-lesson :is(td, th) { padding: 10px; border-bottom: 1px solid #3a3631; vertical-align: top; }
 .transfer-lesson th { color: #ece8df; font-weight: 600; }
-.transfer-lesson .transfer-table-scroll { width: 100%; max-height: 620px; overflow: auto; margin: 12px 0; }
-.transfer-lesson .transfer-table-scroll :is(td, th) { overflow-wrap: normal; }
-.transfer-lesson .transfer-id-list { min-width: 220px; }
+.transfer-lesson .transfer-id-groups p { line-height: 1.7; margin: .5rem 0; }
 .transfer-lesson .transfer-violet { color: var(--tl-computed); }
 .transfer-lesson .transfer-part-title { font-weight: 600; color: #ece8df; margin: 0 0 .35rem; }
-.transfer-lesson .transfer-flow-arrow { color: #a9a499; font-size: 1.3rem; text-align: center; align-self: center; }
-
-/* Real 8 × 8 digit images. */
-.transfer-lesson .transfer-digit { margin: 0; display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 10px; }
-.transfer-lesson .transfer-pixels { display: block; width: 88px; height: 88px; image-rendering: pixelated; border: 1px solid var(--tl-input); }
-.transfer-lesson .transfer-digit figcaption { font-size: .85rem; line-height: 1.55; color: var(--tl-muted); margin: 0; }
-
-/* Diagram parts shared by the labs: input cyan, frozen grey, computed violet, added dashed amber. */
-.transfer-lesson :is(.transfer-reuse-box, .transfer-bn-cell, .transfer-lane) { display: flex; flex-direction: column; gap: .3rem; padding: .6rem .75rem; border: 1px solid #5a554d; border-radius: 4px; min-width: 0; font-size: .92rem; line-height: 1.5; }
-.transfer-lesson :is(.transfer-reuse-box, .transfer-bn-cell, .transfer-lane).is-input { border-color: var(--tl-input); }
-.transfer-lesson :is(.transfer-reuse-box, .transfer-bn-cell, .transfer-lane).is-frozen { border-color: #4a4640; background: var(--tl-frozen-fill); color: #c9c4ba; }
-.transfer-lesson :is(.transfer-reuse-box, .transfer-bn-cell, .transfer-lane).is-computed { border-color: var(--tl-computed); }
-.transfer-lesson :is(.transfer-reuse-box, .transfer-bn-cell, .transfer-lane).is-added { border: 2px dashed var(--tl-param); }
-.transfer-lesson :is(.transfer-reuse-box, .transfer-bn-cell, .transfer-lane).is-source { border-color: #716b60; }
-.transfer-lesson .transfer-bn-cell.is-backward { border: 1px dashed var(--tl-backward); color: #f1c8a8; }
-.transfer-lesson .transfer-bn-cell.is-backward strong { color: var(--tl-backward); }
-
-.transfer-lesson .transfer-reuse { display: grid; grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 1fr) auto minmax(0, .8fr) auto minmax(0, 1.1fr); gap: .5rem; align-items: center; }
-.transfer-lesson .transfer-bn-trace { display: grid; grid-template-columns: minmax(0, .8fr) auto minmax(0, 1.4fr) auto minmax(0, 1fr); gap: .5rem; align-items: stretch; }
-.transfer-lesson .transfer-bn-buffers { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: .7rem; padding: .5rem 0; border-top: 1px dashed #4a4640; font-size: .92rem; }
-@container (max-width: 44rem) {
-  .transfer-lesson :is(.transfer-reuse, .transfer-bn-trace) { grid-template-columns: minmax(0, 1fr); }
-  .transfer-lesson :is(.transfer-reuse, .transfer-bn-trace) > .transfer-flow-arrow { justify-self: center; transform: rotate(90deg); pointer-events: none; }
-}
-
-/* LoRA lab: input, two parallel lanes, the sum, then the backward signal. */
-.transfer-lesson .transfer-lora-lab { display: grid; gap: .55rem; }
-.transfer-lesson .transfer-lora-lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-@container (max-width: 34rem) { .transfer-lesson .transfer-lora-lanes { grid-template-columns: minmax(0, 1fr); } }
-.transfer-lesson .transfer-route-tag { display: block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: #a9a499; }
 
 /* Horizontal count bars: length encodes the count on one shared scale per lab. */
 .transfer-lesson .transfer-count-bars { display: grid; gap: .45rem; }
@@ -73,31 +41,5 @@
 .transfer-lesson .transfer-count-bars b { font-variant-numeric: tabular-nums; text-align: right; }
 @container (max-width: 30rem) { .transfer-lesson .transfer-count-bars > div { grid-template-columns: minmax(0, 1fr) minmax(3rem, auto); } .transfer-lesson .transfer-count-bars > div > i { grid-column: 1 / -1; order: 3; } }
 
-/* Fixed partitions. */
-.transfer-lesson .transfer-partitions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .6rem; }
-.transfer-lesson .transfer-partitions > div { padding: .6rem .75rem; border: 1px solid #4a4640; border-radius: 4px; font-size: .9rem; min-width: 0; }
-.transfer-lesson .transfer-partitions > div.is-source { border-left: 3px solid #d8d2c4; }
-.transfer-lesson .transfer-partitions > div.is-target { border-left: 3px solid var(--tl-input); }
-.transfer-lesson .transfer-partitions p { margin: .3rem 0; line-height: 1.5; }
-
-/* Selection under a cap. */
-.transfer-lesson .transfer-candidates { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
-.transfer-lesson .transfer-candidates li { margin: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr) minmax(5rem, auto); gap: .6rem; padding: .4rem .6rem; border: 1px solid #3a3631; border-radius: 4px; font-size: .9rem; }
-.transfer-lesson .transfer-candidates li.is-excluded { color: #8f897f; border-style: dashed; }
-.transfer-lesson .transfer-candidates li.is-winner { border: 3px solid #f4f0e6; }
-@container (max-width: 30rem) { .transfer-lesson .transfer-candidates li { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
-
-/* Checkpoint replay. */
-.transfer-lesson .transfer-checkpoint { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 1rem; align-items: start; }
-@container (max-width: 34rem) { .transfer-lesson .transfer-checkpoint { grid-template-columns: minmax(0, 1fr); } }
-.transfer-lesson .transfer-probabilities { display: grid; gap: 4px; font-size: .9rem; }
-.transfer-lesson .transfer-probabilities > div.is-largest span { font-weight: 700; color: #f4f0e6; }
-.transfer-lesson .transfer-bar { height: 10px; background: #2a2825; margin: 4px 0 8px; overflow: hidden; }
-.transfer-lesson .transfer-bar i { display: block; background: var(--tl-computed); height: 100%; }
-.transfer-lesson .is-largest .transfer-bar { outline: 2px solid #f4f0e6; outline-offset: 1px; }
-
-/* Plots. */
-.transfer-lesson :is(.transfer-trace, .transfer-schedule) { min-width: 0; }
-.transfer-lesson .transfer-plot { width: 100%; height: auto; display: block; overflow: visible; margin: 8px 0; }
-.transfer-lesson .transfer-plot text { fill: #cfcac0; font-family: inherit; font-size: 12px; }
+/* Downloads. */
 .transfer-lesson .transfer-downloads p { line-height: 1.7; }

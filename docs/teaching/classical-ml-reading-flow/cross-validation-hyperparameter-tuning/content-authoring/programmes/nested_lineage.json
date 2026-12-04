@@ -1,0 +1,7770 @@
+{
+ "default": {
+  "outer": [
+   {
+    "candidate_order": [
+     1,
+     3
+    ],
+    "scores": [
+     0.875,
+     0.875
+    ],
+    "selected_k": 1,
+    "inner": [
+     {
+      "folds": [
+       {
+        "train_ids": [
+         3,
+         7,
+         11,
+         15
+        ],
+        "held_ids": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "state": {
+         "medians": [
+          9.0
+         ],
+         "means": [
+          9.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            3,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            3,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            7,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            11,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         }
+        ],
+        "correct": 3,
+        "assessed": 4
+       },
+       {
+        "train_ids": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "held_ids": [
+         3,
+         7,
+         11,
+         15
+        ],
+        "state": {
+         "medians": [
+          7.0
+         ],
+         "means": [
+          7.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            1,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            5,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            9,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            13,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         }
+        ],
+        "correct": 4,
+        "assessed": 4
+       }
+      ],
+      "fold_mean": 0.875,
+      "pooled": 0.875
+     },
+     {
+      "folds": [
+       {
+        "train_ids": [
+         3,
+         7,
+         11,
+         15
+        ],
+        "held_ids": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "state": {
+         "medians": [
+          9.0
+         ],
+         "means": [
+          9.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            3,
+            0
+           ],
+           [
+            7,
+            0
+           ],
+           [
+            11,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           1.8,
+           5.000000000000001
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            3,
+            0
+           ],
+           [
+            7,
+            0
+           ],
+           [
+            11,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            7,
+            0
+           ],
+           [
+            11,
+            0
+           ],
+           [
+            3,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            11,
+            0
+           ],
+           [
+            15,
+            0
+           ],
+           [
+            7,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         }
+        ],
+        "correct": 3,
+        "assessed": 4
+       },
+       {
+        "train_ids": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "held_ids": [
+         3,
+         7,
+         11,
+         15
+        ],
+        "state": {
+         "medians": [
+          7.0
+         ],
+         "means": [
+          7.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            1,
+            0
+           ],
+           [
+            5,
+            0
+           ],
+           [
+            9,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            5,
+            0
+           ],
+           [
+            9,
+            0
+           ],
+           [
+            1,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            9,
+            0
+           ],
+           [
+            13,
+            0
+           ],
+           [
+            5,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            13,
+            0
+           ],
+           [
+            9,
+            0
+           ],
+           [
+            5,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           1.8,
+           5.000000000000001
+          ]
+         }
+        ],
+        "correct": 4,
+        "assessed": 4
+       }
+      ],
+      "fold_mean": 0.875,
+      "pooled": 0.875
+     }
+    ],
+    "refit_ids": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15
+    ],
+    "refit_state": {
+     "medians": [
+      8.0
+     ],
+     "means": [
+      8.0
+     ],
+     "variances": [
+      21.0
+     ],
+     "scales": [
+      4.58257569495584
+     ],
+     "vocabularies": []
+    },
+    "assessment_ids": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14
+    ],
+    "assessment_predictions": [
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        1,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        1,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        3,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        5,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        7,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       1
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        9,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       1
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        11,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       1
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        13,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     }
+    ],
+    "correct": 7
+   },
+   {
+    "candidate_order": [
+     1,
+     3
+    ],
+    "scores": [
+     0.875,
+     0.875
+    ],
+    "selected_k": 1,
+    "inner": [
+     {
+      "folds": [
+       {
+        "train_ids": [
+         2,
+         6,
+         10,
+         14
+        ],
+        "held_ids": [
+         0,
+         4,
+         8,
+         12
+        ],
+        "state": {
+         "medians": [
+          8.0
+         ],
+         "means": [
+          8.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            2,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            2,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            6,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            10,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         }
+        ],
+        "correct": 3,
+        "assessed": 4
+       },
+       {
+        "train_ids": [
+         0,
+         4,
+         8,
+         12
+        ],
+        "held_ids": [
+         2,
+         6,
+         10,
+         14
+        ],
+        "state": {
+         "medians": [
+          6.0
+         ],
+         "means": [
+          6.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            0,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            4,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            8,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            12,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         }
+        ],
+        "correct": 4,
+        "assessed": 4
+       }
+      ],
+      "fold_mean": 0.875,
+      "pooled": 0.875
+     },
+     {
+      "folds": [
+       {
+        "train_ids": [
+         2,
+         6,
+         10,
+         14
+        ],
+        "held_ids": [
+         0,
+         4,
+         8,
+         12
+        ],
+        "state": {
+         "medians": [
+          8.0
+         ],
+         "means": [
+          8.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            2,
+            0
+           ],
+           [
+            6,
+            0
+           ],
+           [
+            10,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           1.8,
+           5.000000000000001
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            2,
+            0
+           ],
+           [
+            6,
+            0
+           ],
+           [
+            10,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            6,
+            0
+           ],
+           [
+            10,
+            0
+           ],
+           [
+            2,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            10,
+            0
+           ],
+           [
+            14,
+            0
+           ],
+           [
+            6,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         }
+        ],
+        "correct": 3,
+        "assessed": 4
+       },
+       {
+        "train_ids": [
+         0,
+         4,
+         8,
+         12
+        ],
+        "held_ids": [
+         2,
+         6,
+         10,
+         14
+        ],
+        "state": {
+         "medians": [
+          6.0
+         ],
+         "means": [
+          6.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            0,
+            0
+           ],
+           [
+            4,
+            0
+           ],
+           [
+            8,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            4,
+            0
+           ],
+           [
+            8,
+            0
+           ],
+           [
+            0,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            8,
+            0
+           ],
+           [
+            12,
+            0
+           ],
+           [
+            4,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            12,
+            0
+           ],
+           [
+            8,
+            0
+           ],
+           [
+            4,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           1.8,
+           5.000000000000001
+          ]
+         }
+        ],
+        "correct": 4,
+        "assessed": 4
+       }
+      ],
+      "fold_mean": 0.875,
+      "pooled": 0.875
+     }
+    ],
+    "refit_ids": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14
+    ],
+    "refit_state": {
+     "medians": [
+      7.0
+     ],
+     "means": [
+      7.0
+     ],
+     "variances": [
+      21.0
+     ],
+     "scales": [
+      4.58257569495584
+     ],
+     "vocabularies": []
+    },
+    "assessment_ids": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15
+    ],
+    "assessment_predictions": [
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        0,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        2,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        4,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        6,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       1
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        8,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       1
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        10,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       1
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        12,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       1
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        14,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     }
+    ],
+    "correct": 8
+   }
+  ],
+  "final": {
+   "candidate_order": [
+    1,
+    3
+   ],
+   "scores": [
+    0.9375,
+    0.9375
+   ],
+   "selected_k": 1,
+   "inner": [
+    {
+     "folds": [
+      {
+       "train_ids": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ],
+       "held_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+       ],
+       "state": {
+        "medians": [
+         8.0
+        ],
+        "means": [
+         8.0
+        ],
+        "variances": [
+         21.0
+        ],
+        "scales": [
+         4.58257569495584
+        ],
+        "vocabularies": []
+       },
+       "predictions": [
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           1,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           1,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           3,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           5,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           7,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           9,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           11,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           13,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        }
+       ],
+       "correct": 7,
+       "assessed": 8
+      },
+      {
+       "train_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+       ],
+       "held_ids": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ],
+       "state": {
+        "medians": [
+         7.0
+        ],
+        "means": [
+         7.0
+        ],
+        "variances": [
+         21.0
+        ],
+        "scales": [
+         4.58257569495584
+        ],
+        "vocabularies": []
+       },
+       "predictions": [
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           0,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           2,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           4,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           6,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           8,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           10,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           12,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           14,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        }
+       ],
+       "correct": 8,
+       "assessed": 8
+      }
+     ],
+     "fold_mean": 0.9375,
+     "pooled": 0.9375
+    },
+    {
+     "folds": [
+      {
+       "train_ids": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ],
+       "held_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+       ],
+       "state": {
+        "medians": [
+         8.0
+        ],
+        "means": [
+         8.0
+        ],
+        "variances": [
+         21.0
+        ],
+        "scales": [
+         4.58257569495584
+        ],
+        "vocabularies": []
+       },
+       "predictions": [
+        {
+         "prediction": 0,
+         "votes": [
+          3,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           1,
+           0
+          ],
+          [
+           3,
+           0
+          ],
+          [
+           5,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.42857142857142866,
+          1.1904761904761907
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          3,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           1,
+           0
+          ],
+          [
+           3,
+           0
+          ],
+          [
+           5,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          3,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           3,
+           0
+          ],
+          [
+           5,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          3,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           5,
+           0
+          ],
+          [
+           7,
+           0
+          ],
+          [
+           3,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          2,
+          1
+         ],
+         "fractions": [
+          0.6666666666666666,
+          0.3333333333333333
+         ],
+         "neighbours": [
+          [
+           7,
+           0
+          ],
+          [
+           9,
+           0
+          ],
+          [
+           5,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          1,
+          2
+         ],
+         "fractions": [
+          0.3333333333333333,
+          0.6666666666666666
+         ],
+         "neighbours": [
+          [
+           9,
+           0
+          ],
+          [
+           11,
+           0
+          ],
+          [
+           7,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          3
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           11,
+           0
+          ],
+          [
+           13,
+           0
+          ],
+          [
+           9,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          3
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           13,
+           0
+          ],
+          [
+           15,
+           0
+          ],
+          [
+           11,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        }
+       ],
+       "correct": 7,
+       "assessed": 8
+      },
+      {
+       "train_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+       ],
+       "held_ids": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ],
+       "state": {
+        "medians": [
+         7.0
+        ],
+        "means": [
+         7.0
+        ],
+        "variances": [
+         21.0
+        ],
+        "scales": [
+         4.58257569495584
+        ],
+        "vocabularies": []
+       },
+       "predictions": [
+        {
+         "prediction": 0,
+         "votes": [
+          3,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           0,
+           0
+          ],
+          [
+           2,
+           0
+          ],
+          [
+           4,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          3,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           2,
+           0
+          ],
+          [
+           4,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          3,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           4,
+           0
+          ],
+          [
+           6,
+           0
+          ],
+          [
+           2,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          2,
+          1
+         ],
+         "fractions": [
+          0.6666666666666666,
+          0.3333333333333333
+         ],
+         "neighbours": [
+          [
+           6,
+           0
+          ],
+          [
+           8,
+           0
+          ],
+          [
+           4,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          1,
+          2
+         ],
+         "fractions": [
+          0.3333333333333333,
+          0.6666666666666666
+         ],
+         "neighbours": [
+          [
+           8,
+           0
+          ],
+          [
+           10,
+           0
+          ],
+          [
+           6,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          3
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           10,
+           0
+          ],
+          [
+           12,
+           0
+          ],
+          [
+           8,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          3
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           12,
+           0
+          ],
+          [
+           14,
+           0
+          ],
+          [
+           10,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          3
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           14,
+           0
+          ],
+          [
+           12,
+           0
+          ],
+          [
+           10,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.42857142857142866,
+          1.1904761904761907
+         ]
+        }
+       ],
+       "correct": 8,
+       "assessed": 8
+      }
+     ],
+     "fold_mean": 0.9375,
+     "pooled": 0.9375
+    }
+   ],
+   "refit_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "refit_state": {
+    "medians": [
+     7.5
+    ],
+    "means": [
+     7.5
+    ],
+    "variances": [
+     21.25
+    ],
+    "scales": [
+     4.6097722286464435
+    ],
+    "vocabularies": []
+   }
+  }
+ },
+ "training row 3 -> 1": {
+  "outer": [
+   {
+    "candidate_order": [
+     1,
+     3
+    ],
+    "scores": [
+     0.5,
+     0.625
+    ],
+    "selected_k": 3,
+    "inner": [
+     {
+      "folds": [
+       {
+        "train_ids": [
+         3,
+         7,
+         11,
+         15
+        ],
+        "held_ids": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "state": {
+         "medians": [
+          9.0
+         ],
+         "means": [
+          9.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            3,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            3,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            7,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            11,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         }
+        ],
+        "correct": 1,
+        "assessed": 4
+       },
+       {
+        "train_ids": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "held_ids": [
+         3,
+         7,
+         11,
+         15
+        ],
+        "state": {
+         "medians": [
+          7.0
+         ],
+         "means": [
+          7.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            1,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            5,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            9,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            13,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         }
+        ],
+        "correct": 3,
+        "assessed": 4
+       }
+      ],
+      "fold_mean": 0.5,
+      "pooled": 0.5
+     },
+     {
+      "folds": [
+       {
+        "train_ids": [
+         3,
+         7,
+         11,
+         15
+        ],
+        "held_ids": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "state": {
+         "medians": [
+          9.0
+         ],
+         "means": [
+          9.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            3,
+            0
+           ],
+           [
+            7,
+            0
+           ],
+           [
+            11,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           1.8,
+           5.000000000000001
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            3,
+            0
+           ],
+           [
+            7,
+            0
+           ],
+           [
+            11,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            7,
+            0
+           ],
+           [
+            11,
+            0
+           ],
+           [
+            3,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            11,
+            0
+           ],
+           [
+            15,
+            0
+           ],
+           [
+            7,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         }
+        ],
+        "correct": 2,
+        "assessed": 4
+       },
+       {
+        "train_ids": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "held_ids": [
+         3,
+         7,
+         11,
+         15
+        ],
+        "state": {
+         "medians": [
+          7.0
+         ],
+         "means": [
+          7.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            1,
+            0
+           ],
+           [
+            5,
+            0
+           ],
+           [
+            9,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            5,
+            0
+           ],
+           [
+            9,
+            0
+           ],
+           [
+            1,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            9,
+            0
+           ],
+           [
+            13,
+            0
+           ],
+           [
+            5,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            13,
+            0
+           ],
+           [
+            9,
+            0
+           ],
+           [
+            5,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           1.8,
+           5.000000000000001
+          ]
+         }
+        ],
+        "correct": 3,
+        "assessed": 4
+       }
+      ],
+      "fold_mean": 0.625,
+      "pooled": 0.625
+     }
+    ],
+    "refit_ids": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15
+    ],
+    "refit_state": {
+     "medians": [
+      8.0
+     ],
+     "means": [
+      8.0
+     ],
+     "variances": [
+      21.0
+     ],
+     "scales": [
+      4.58257569495584
+     ],
+     "vocabularies": []
+    },
+    "assessment_ids": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14
+    ],
+    "assessment_predictions": [
+     {
+      "prediction": 0,
+      "votes": [
+       2,
+       1
+      ],
+      "fractions": [
+       0.6666666666666666,
+       0.3333333333333333
+      ],
+      "neighbours": [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        5,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.42857142857142866,
+       1.1904761904761907
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       2,
+       1
+      ],
+      "fractions": [
+       0.6666666666666666,
+       0.3333333333333333
+      ],
+      "neighbours": [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        5,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.04761904761904762,
+       0.42857142857142866
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       2,
+       1
+      ],
+      "fractions": [
+       0.6666666666666666,
+       0.3333333333333333
+      ],
+      "neighbours": [
+       [
+        3,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.04761904761904762,
+       0.42857142857142866
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       2,
+       1
+      ],
+      "fractions": [
+       0.6666666666666666,
+       0.3333333333333333
+      ],
+      "neighbours": [
+       [
+        5,
+        0
+       ],
+       [
+        7,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.04761904761904762,
+       0.42857142857142866
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       2,
+       1
+      ],
+      "fractions": [
+       0.6666666666666666,
+       0.3333333333333333
+      ],
+      "neighbours": [
+       [
+        7,
+        0
+       ],
+       [
+        9,
+        0
+       ],
+       [
+        5,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.04761904761904762,
+       0.42857142857142866
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       1,
+       2
+      ],
+      "fractions": [
+       0.3333333333333333,
+       0.6666666666666666
+      ],
+      "neighbours": [
+       [
+        9,
+        0
+       ],
+       [
+        11,
+        0
+       ],
+       [
+        7,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.04761904761904762,
+       0.42857142857142866
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       3
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        11,
+        0
+       ],
+       [
+        13,
+        0
+       ],
+       [
+        9,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.04761904761904762,
+       0.42857142857142866
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       3
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        13,
+        0
+       ],
+       [
+        15,
+        0
+       ],
+       [
+        11,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.04761904761904762,
+       0.42857142857142866
+      ]
+     }
+    ],
+    "correct": 7
+   },
+   {
+    "candidate_order": [
+     1,
+     3
+    ],
+    "scores": [
+     0.875,
+     0.875
+    ],
+    "selected_k": 1,
+    "inner": [
+     {
+      "folds": [
+       {
+        "train_ids": [
+         2,
+         6,
+         10,
+         14
+        ],
+        "held_ids": [
+         0,
+         4,
+         8,
+         12
+        ],
+        "state": {
+         "medians": [
+          8.0
+         ],
+         "means": [
+          8.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            2,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            2,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            6,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            10,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         }
+        ],
+        "correct": 3,
+        "assessed": 4
+       },
+       {
+        "train_ids": [
+         0,
+         4,
+         8,
+         12
+        ],
+        "held_ids": [
+         2,
+         6,
+         10,
+         14
+        ],
+        "state": {
+         "medians": [
+          6.0
+         ],
+         "means": [
+          6.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            0,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            4,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            8,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            12,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         }
+        ],
+        "correct": 4,
+        "assessed": 4
+       }
+      ],
+      "fold_mean": 0.875,
+      "pooled": 0.875
+     },
+     {
+      "folds": [
+       {
+        "train_ids": [
+         2,
+         6,
+         10,
+         14
+        ],
+        "held_ids": [
+         0,
+         4,
+         8,
+         12
+        ],
+        "state": {
+         "medians": [
+          8.0
+         ],
+         "means": [
+          8.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            2,
+            0
+           ],
+           [
+            6,
+            0
+           ],
+           [
+            10,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           1.8,
+           5.000000000000001
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            2,
+            0
+           ],
+           [
+            6,
+            0
+           ],
+           [
+            10,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            6,
+            0
+           ],
+           [
+            10,
+            0
+           ],
+           [
+            2,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            10,
+            0
+           ],
+           [
+            14,
+            0
+           ],
+           [
+            6,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         }
+        ],
+        "correct": 3,
+        "assessed": 4
+       },
+       {
+        "train_ids": [
+         0,
+         4,
+         8,
+         12
+        ],
+        "held_ids": [
+         2,
+         6,
+         10,
+         14
+        ],
+        "state": {
+         "medians": [
+          6.0
+         ],
+         "means": [
+          6.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            0,
+            0
+           ],
+           [
+            4,
+            0
+           ],
+           [
+            8,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            4,
+            0
+           ],
+           [
+            8,
+            0
+           ],
+           [
+            0,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            8,
+            0
+           ],
+           [
+            12,
+            0
+           ],
+           [
+            4,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            12,
+            0
+           ],
+           [
+            8,
+            0
+           ],
+           [
+            4,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           1.8,
+           5.000000000000001
+          ]
+         }
+        ],
+        "correct": 4,
+        "assessed": 4
+       }
+      ],
+      "fold_mean": 0.875,
+      "pooled": 0.875
+     }
+    ],
+    "refit_ids": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14
+    ],
+    "refit_state": {
+     "medians": [
+      7.0
+     ],
+     "means": [
+      7.0
+     ],
+     "variances": [
+      21.0
+     ],
+     "scales": [
+      4.58257569495584
+     ],
+     "vocabularies": []
+    },
+    "assessment_ids": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15
+    ],
+    "assessment_predictions": [
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        0,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        2,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        4,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        6,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       1
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        8,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       1
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        10,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       1
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        12,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       1
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        14,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     }
+    ],
+    "correct": 7
+   }
+  ],
+  "final": {
+   "candidate_order": [
+    1,
+    3
+   ],
+   "scores": [
+    0.8125,
+    0.875
+   ],
+   "selected_k": 3,
+   "inner": [
+    {
+     "folds": [
+      {
+       "train_ids": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ],
+       "held_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+       ],
+       "state": {
+        "medians": [
+         8.0
+        ],
+        "means": [
+         8.0
+        ],
+        "variances": [
+         21.0
+        ],
+        "scales": [
+         4.58257569495584
+        ],
+        "vocabularies": []
+       },
+       "predictions": [
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           1,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           1,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           3,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           5,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           7,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           9,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           11,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           13,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        }
+       ],
+       "correct": 6,
+       "assessed": 8
+      },
+      {
+       "train_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+       ],
+       "held_ids": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ],
+       "state": {
+        "medians": [
+         7.0
+        ],
+        "means": [
+         7.0
+        ],
+        "variances": [
+         21.0
+        ],
+        "scales": [
+         4.58257569495584
+        ],
+        "vocabularies": []
+       },
+       "predictions": [
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           0,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           2,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           4,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           6,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           8,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           10,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           12,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           14,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        }
+       ],
+       "correct": 7,
+       "assessed": 8
+      }
+     ],
+     "fold_mean": 0.8125,
+     "pooled": 0.8125
+    },
+    {
+     "folds": [
+      {
+       "train_ids": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ],
+       "held_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+       ],
+       "state": {
+        "medians": [
+         8.0
+        ],
+        "means": [
+         8.0
+        ],
+        "variances": [
+         21.0
+        ],
+        "scales": [
+         4.58257569495584
+        ],
+        "vocabularies": []
+       },
+       "predictions": [
+        {
+         "prediction": 0,
+         "votes": [
+          2,
+          1
+         ],
+         "fractions": [
+          0.6666666666666666,
+          0.3333333333333333
+         ],
+         "neighbours": [
+          [
+           1,
+           0
+          ],
+          [
+           3,
+           0
+          ],
+          [
+           5,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.42857142857142866,
+          1.1904761904761907
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          2,
+          1
+         ],
+         "fractions": [
+          0.6666666666666666,
+          0.3333333333333333
+         ],
+         "neighbours": [
+          [
+           1,
+           0
+          ],
+          [
+           3,
+           0
+          ],
+          [
+           5,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          2,
+          1
+         ],
+         "fractions": [
+          0.6666666666666666,
+          0.3333333333333333
+         ],
+         "neighbours": [
+          [
+           3,
+           0
+          ],
+          [
+           5,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          2,
+          1
+         ],
+         "fractions": [
+          0.6666666666666666,
+          0.3333333333333333
+         ],
+         "neighbours": [
+          [
+           5,
+           0
+          ],
+          [
+           7,
+           0
+          ],
+          [
+           3,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          2,
+          1
+         ],
+         "fractions": [
+          0.6666666666666666,
+          0.3333333333333333
+         ],
+         "neighbours": [
+          [
+           7,
+           0
+          ],
+          [
+           9,
+           0
+          ],
+          [
+           5,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          1,
+          2
+         ],
+         "fractions": [
+          0.3333333333333333,
+          0.6666666666666666
+         ],
+         "neighbours": [
+          [
+           9,
+           0
+          ],
+          [
+           11,
+           0
+          ],
+          [
+           7,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          3
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           11,
+           0
+          ],
+          [
+           13,
+           0
+          ],
+          [
+           9,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          3
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           13,
+           0
+          ],
+          [
+           15,
+           0
+          ],
+          [
+           11,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        }
+       ],
+       "correct": 7,
+       "assessed": 8
+      },
+      {
+       "train_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+       ],
+       "held_ids": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ],
+       "state": {
+        "medians": [
+         7.0
+        ],
+        "means": [
+         7.0
+        ],
+        "variances": [
+         21.0
+        ],
+        "scales": [
+         4.58257569495584
+        ],
+        "vocabularies": []
+       },
+       "predictions": [
+        {
+         "prediction": 0,
+         "votes": [
+          3,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           0,
+           0
+          ],
+          [
+           2,
+           0
+          ],
+          [
+           4,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          3,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           2,
+           0
+          ],
+          [
+           4,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          3,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           4,
+           0
+          ],
+          [
+           6,
+           0
+          ],
+          [
+           2,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          2,
+          1
+         ],
+         "fractions": [
+          0.6666666666666666,
+          0.3333333333333333
+         ],
+         "neighbours": [
+          [
+           6,
+           0
+          ],
+          [
+           8,
+           0
+          ],
+          [
+           4,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          1,
+          2
+         ],
+         "fractions": [
+          0.3333333333333333,
+          0.6666666666666666
+         ],
+         "neighbours": [
+          [
+           8,
+           0
+          ],
+          [
+           10,
+           0
+          ],
+          [
+           6,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          3
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           10,
+           0
+          ],
+          [
+           12,
+           0
+          ],
+          [
+           8,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          3
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           12,
+           0
+          ],
+          [
+           14,
+           0
+          ],
+          [
+           10,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          3
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           14,
+           0
+          ],
+          [
+           12,
+           0
+          ],
+          [
+           10,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.42857142857142866,
+          1.1904761904761907
+         ]
+        }
+       ],
+       "correct": 7,
+       "assessed": 8
+      }
+     ],
+     "fold_mean": 0.875,
+     "pooled": 0.875
+    }
+   ],
+   "refit_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "refit_state": {
+    "medians": [
+     7.5
+    ],
+    "means": [
+     7.5
+    ],
+    "variances": [
+     21.25
+    ],
+    "scales": [
+     4.6097722286464435
+    ],
+    "vocabularies": []
+   }
+  }
+ },
+ "assessed row 2 -> 1": {
+  "outer": [
+   {
+    "candidate_order": [
+     1,
+     3
+    ],
+    "scores": [
+     0.875,
+     0.875
+    ],
+    "selected_k": 1,
+    "inner": [
+     {
+      "folds": [
+       {
+        "train_ids": [
+         3,
+         7,
+         11,
+         15
+        ],
+        "held_ids": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "state": {
+         "medians": [
+          9.0
+         ],
+         "means": [
+          9.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            3,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            3,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            7,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            11,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         }
+        ],
+        "correct": 3,
+        "assessed": 4
+       },
+       {
+        "train_ids": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "held_ids": [
+         3,
+         7,
+         11,
+         15
+        ],
+        "state": {
+         "medians": [
+          7.0
+         ],
+         "means": [
+          7.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            1,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            5,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            9,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            13,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         }
+        ],
+        "correct": 4,
+        "assessed": 4
+       }
+      ],
+      "fold_mean": 0.875,
+      "pooled": 0.875
+     },
+     {
+      "folds": [
+       {
+        "train_ids": [
+         3,
+         7,
+         11,
+         15
+        ],
+        "held_ids": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "state": {
+         "medians": [
+          9.0
+         ],
+         "means": [
+          9.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            3,
+            0
+           ],
+           [
+            7,
+            0
+           ],
+           [
+            11,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           1.8,
+           5.000000000000001
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            3,
+            0
+           ],
+           [
+            7,
+            0
+           ],
+           [
+            11,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            7,
+            0
+           ],
+           [
+            11,
+            0
+           ],
+           [
+            3,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            11,
+            0
+           ],
+           [
+            15,
+            0
+           ],
+           [
+            7,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         }
+        ],
+        "correct": 3,
+        "assessed": 4
+       },
+       {
+        "train_ids": [
+         1,
+         5,
+         9,
+         13
+        ],
+        "held_ids": [
+         3,
+         7,
+         11,
+         15
+        ],
+        "state": {
+         "medians": [
+          7.0
+         ],
+         "means": [
+          7.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            1,
+            0
+           ],
+           [
+            5,
+            0
+           ],
+           [
+            9,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            5,
+            0
+           ],
+           [
+            9,
+            0
+           ],
+           [
+            1,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            9,
+            0
+           ],
+           [
+            13,
+            0
+           ],
+           [
+            5,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            13,
+            0
+           ],
+           [
+            9,
+            0
+           ],
+           [
+            5,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           1.8,
+           5.000000000000001
+          ]
+         }
+        ],
+        "correct": 4,
+        "assessed": 4
+       }
+      ],
+      "fold_mean": 0.875,
+      "pooled": 0.875
+     }
+    ],
+    "refit_ids": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15
+    ],
+    "refit_state": {
+     "medians": [
+      8.0
+     ],
+     "means": [
+      8.0
+     ],
+     "variances": [
+      21.0
+     ],
+     "scales": [
+      4.58257569495584
+     ],
+     "vocabularies": []
+    },
+    "assessment_ids": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14
+    ],
+    "assessment_predictions": [
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        1,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        1,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        3,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        5,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       1,
+       0
+      ],
+      "fractions": [
+       1.0,
+       0.0
+      ],
+      "neighbours": [
+       [
+        7,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       1
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        9,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       1
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        11,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       1
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        13,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762
+      ]
+     }
+    ],
+    "correct": 6
+   },
+   {
+    "candidate_order": [
+     1,
+     3
+    ],
+    "scores": [
+     0.5,
+     0.625
+    ],
+    "selected_k": 3,
+    "inner": [
+     {
+      "folds": [
+       {
+        "train_ids": [
+         2,
+         6,
+         10,
+         14
+        ],
+        "held_ids": [
+         0,
+         4,
+         8,
+         12
+        ],
+        "state": {
+         "medians": [
+          8.0
+         ],
+         "means": [
+          8.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            2,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            2,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            6,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            10,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         }
+        ],
+        "correct": 1,
+        "assessed": 4
+       },
+       {
+        "train_ids": [
+         0,
+         4,
+         8,
+         12
+        ],
+        "held_ids": [
+         2,
+         6,
+         10,
+         14
+        ],
+        "state": {
+         "medians": [
+          6.0
+         ],
+         "means": [
+          6.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            0,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           1,
+           0
+          ],
+          "fractions": [
+           1.0,
+           0.0
+          ],
+          "neighbours": [
+           [
+            4,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            8,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           0,
+           1
+          ],
+          "fractions": [
+           0.0,
+           1.0
+          ],
+          "neighbours": [
+           [
+            12,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998
+          ]
+         }
+        ],
+        "correct": 3,
+        "assessed": 4
+       }
+      ],
+      "fold_mean": 0.5,
+      "pooled": 0.5
+     },
+     {
+      "folds": [
+       {
+        "train_ids": [
+         2,
+         6,
+         10,
+         14
+        ],
+        "held_ids": [
+         0,
+         4,
+         8,
+         12
+        ],
+        "state": {
+         "medians": [
+          8.0
+         ],
+         "means": [
+          8.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            2,
+            0
+           ],
+           [
+            6,
+            0
+           ],
+           [
+            10,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           1.8,
+           5.000000000000001
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            2,
+            0
+           ],
+           [
+            6,
+            0
+           ],
+           [
+            10,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            6,
+            0
+           ],
+           [
+            10,
+            0
+           ],
+           [
+            2,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            10,
+            0
+           ],
+           [
+            14,
+            0
+           ],
+           [
+            6,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         }
+        ],
+        "correct": 2,
+        "assessed": 4
+       },
+       {
+        "train_ids": [
+         0,
+         4,
+         8,
+         12
+        ],
+        "held_ids": [
+         2,
+         6,
+         10,
+         14
+        ],
+        "state": {
+         "medians": [
+          6.0
+         ],
+         "means": [
+          6.0
+         ],
+         "variances": [
+          20.0
+         ],
+         "scales": [
+          4.47213595499958
+         ],
+         "vocabularies": []
+        },
+        "predictions": [
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            0,
+            0
+           ],
+           [
+            4,
+            0
+           ],
+           [
+            8,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 0,
+          "votes": [
+           2,
+           1
+          ],
+          "fractions": [
+           0.6666666666666666,
+           0.3333333333333333
+          ],
+          "neighbours": [
+           [
+            4,
+            0
+           ],
+           [
+            8,
+            0
+           ],
+           [
+            0,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            8,
+            0
+           ],
+           [
+            12,
+            0
+           ],
+           [
+            4,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           0.19999999999999998,
+           1.8
+          ]
+         },
+         {
+          "prediction": 1,
+          "votes": [
+           1,
+           2
+          ],
+          "fractions": [
+           0.3333333333333333,
+           0.6666666666666666
+          ],
+          "neighbours": [
+           [
+            12,
+            0
+           ],
+           [
+            8,
+            0
+           ],
+           [
+            4,
+            0
+           ]
+          ],
+          "squared_distances": [
+           0.19999999999999998,
+           1.8,
+           5.000000000000001
+          ]
+         }
+        ],
+        "correct": 3,
+        "assessed": 4
+       }
+      ],
+      "fold_mean": 0.625,
+      "pooled": 0.625
+     }
+    ],
+    "refit_ids": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14
+    ],
+    "refit_state": {
+     "medians": [
+      7.0
+     ],
+     "means": [
+      7.0
+     ],
+     "variances": [
+      21.0
+     ],
+     "scales": [
+      4.58257569495584
+     ],
+     "vocabularies": []
+    },
+    "assessment_ids": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15
+    ],
+    "assessment_predictions": [
+     {
+      "prediction": 0,
+      "votes": [
+       2,
+       1
+      ],
+      "fractions": [
+       0.6666666666666666,
+       0.3333333333333333
+      ],
+      "neighbours": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.04761904761904762,
+       0.42857142857142866
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       2,
+       1
+      ],
+      "fractions": [
+       0.6666666666666666,
+       0.3333333333333333
+      ],
+      "neighbours": [
+       [
+        2,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.04761904761904762,
+       0.42857142857142866
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       2,
+       1
+      ],
+      "fractions": [
+       0.6666666666666666,
+       0.3333333333333333
+      ],
+      "neighbours": [
+       [
+        4,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.04761904761904762,
+       0.42857142857142866
+      ]
+     },
+     {
+      "prediction": 0,
+      "votes": [
+       2,
+       1
+      ],
+      "fractions": [
+       0.6666666666666666,
+       0.3333333333333333
+      ],
+      "neighbours": [
+       [
+        6,
+        0
+       ],
+       [
+        8,
+        0
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.04761904761904762,
+       0.42857142857142866
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       1,
+       2
+      ],
+      "fractions": [
+       0.3333333333333333,
+       0.6666666666666666
+      ],
+      "neighbours": [
+       [
+        8,
+        0
+       ],
+       [
+        10,
+        0
+       ],
+       [
+        6,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.04761904761904762,
+       0.42857142857142866
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       3
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        10,
+        0
+       ],
+       [
+        12,
+        0
+       ],
+       [
+        8,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.04761904761904762,
+       0.42857142857142866
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       3
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        12,
+        0
+       ],
+       [
+        14,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.04761904761904762,
+       0.42857142857142866
+      ]
+     },
+     {
+      "prediction": 1,
+      "votes": [
+       0,
+       3
+      ],
+      "fractions": [
+       0.0,
+       1.0
+      ],
+      "neighbours": [
+       [
+        14,
+        0
+       ],
+       [
+        12,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ],
+      "squared_distances": [
+       0.04761904761904762,
+       0.42857142857142866,
+       1.1904761904761907
+      ]
+     }
+    ],
+    "correct": 8
+   }
+  ],
+  "final": {
+   "candidate_order": [
+    1,
+    3
+   ],
+   "scores": [
+    0.8125,
+    0.875
+   ],
+   "selected_k": 3,
+   "inner": [
+    {
+     "folds": [
+      {
+       "train_ids": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ],
+       "held_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+       ],
+       "state": {
+        "medians": [
+         8.0
+        ],
+        "means": [
+         8.0
+        ],
+        "variances": [
+         21.0
+        ],
+        "scales": [
+         4.58257569495584
+        ],
+        "vocabularies": []
+       },
+       "predictions": [
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           1,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           1,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           3,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           5,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           7,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           9,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           11,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           13,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        }
+       ],
+       "correct": 6,
+       "assessed": 8
+      },
+      {
+       "train_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+       ],
+       "held_ids": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ],
+       "state": {
+        "medians": [
+         7.0
+        ],
+        "means": [
+         7.0
+        ],
+        "variances": [
+         21.0
+        ],
+        "scales": [
+         4.58257569495584
+        ],
+        "vocabularies": []
+       },
+       "predictions": [
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           0,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           2,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           4,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          1,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           6,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           8,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           10,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           12,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          1
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           14,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762
+         ]
+        }
+       ],
+       "correct": 7,
+       "assessed": 8
+      }
+     ],
+     "fold_mean": 0.8125,
+     "pooled": 0.8125
+    },
+    {
+     "folds": [
+      {
+       "train_ids": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ],
+       "held_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+       ],
+       "state": {
+        "medians": [
+         8.0
+        ],
+        "means": [
+         8.0
+        ],
+        "variances": [
+         21.0
+        ],
+        "scales": [
+         4.58257569495584
+        ],
+        "vocabularies": []
+       },
+       "predictions": [
+        {
+         "prediction": 0,
+         "votes": [
+          3,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           1,
+           0
+          ],
+          [
+           3,
+           0
+          ],
+          [
+           5,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.42857142857142866,
+          1.1904761904761907
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          3,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           1,
+           0
+          ],
+          [
+           3,
+           0
+          ],
+          [
+           5,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          3,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           3,
+           0
+          ],
+          [
+           5,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          3,
+          0
+         ],
+         "fractions": [
+          1.0,
+          0.0
+         ],
+         "neighbours": [
+          [
+           5,
+           0
+          ],
+          [
+           7,
+           0
+          ],
+          [
+           3,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          2,
+          1
+         ],
+         "fractions": [
+          0.6666666666666666,
+          0.3333333333333333
+         ],
+         "neighbours": [
+          [
+           7,
+           0
+          ],
+          [
+           9,
+           0
+          ],
+          [
+           5,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          1,
+          2
+         ],
+         "fractions": [
+          0.3333333333333333,
+          0.6666666666666666
+         ],
+         "neighbours": [
+          [
+           9,
+           0
+          ],
+          [
+           11,
+           0
+          ],
+          [
+           7,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          3
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           11,
+           0
+          ],
+          [
+           13,
+           0
+          ],
+          [
+           9,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          3
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           13,
+           0
+          ],
+          [
+           15,
+           0
+          ],
+          [
+           11,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        }
+       ],
+       "correct": 6,
+       "assessed": 8
+      },
+      {
+       "train_ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+       ],
+       "held_ids": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+       ],
+       "state": {
+        "medians": [
+         7.0
+        ],
+        "means": [
+         7.0
+        ],
+        "variances": [
+         21.0
+        ],
+        "scales": [
+         4.58257569495584
+        ],
+        "vocabularies": []
+       },
+       "predictions": [
+        {
+         "prediction": 0,
+         "votes": [
+          2,
+          1
+         ],
+         "fractions": [
+          0.6666666666666666,
+          0.3333333333333333
+         ],
+         "neighbours": [
+          [
+           0,
+           0
+          ],
+          [
+           2,
+           0
+          ],
+          [
+           4,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          2,
+          1
+         ],
+         "fractions": [
+          0.6666666666666666,
+          0.3333333333333333
+         ],
+         "neighbours": [
+          [
+           2,
+           0
+          ],
+          [
+           4,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          2,
+          1
+         ],
+         "fractions": [
+          0.6666666666666666,
+          0.3333333333333333
+         ],
+         "neighbours": [
+          [
+           4,
+           0
+          ],
+          [
+           6,
+           0
+          ],
+          [
+           2,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 0,
+         "votes": [
+          2,
+          1
+         ],
+         "fractions": [
+          0.6666666666666666,
+          0.3333333333333333
+         ],
+         "neighbours": [
+          [
+           6,
+           0
+          ],
+          [
+           8,
+           0
+          ],
+          [
+           4,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          1,
+          2
+         ],
+         "fractions": [
+          0.3333333333333333,
+          0.6666666666666666
+         ],
+         "neighbours": [
+          [
+           8,
+           0
+          ],
+          [
+           10,
+           0
+          ],
+          [
+           6,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          3
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           10,
+           0
+          ],
+          [
+           12,
+           0
+          ],
+          [
+           8,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          3
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           12,
+           0
+          ],
+          [
+           14,
+           0
+          ],
+          [
+           10,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.04761904761904762,
+          0.42857142857142866
+         ]
+        },
+        {
+         "prediction": 1,
+         "votes": [
+          0,
+          3
+         ],
+         "fractions": [
+          0.0,
+          1.0
+         ],
+         "neighbours": [
+          [
+           14,
+           0
+          ],
+          [
+           12,
+           0
+          ],
+          [
+           10,
+           0
+          ]
+         ],
+         "squared_distances": [
+          0.04761904761904762,
+          0.42857142857142866,
+          1.1904761904761907
+         ]
+        }
+       ],
+       "correct": 8,
+       "assessed": 8
+      }
+     ],
+     "fold_mean": 0.875,
+     "pooled": 0.875
+    }
+   ],
+   "refit_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "refit_state": {
+    "medians": [
+     7.5
+    ],
+    "means": [
+     7.5
+    ],
+    "variances": [
+     21.25
+    ],
+    "scales": [
+     4.6097722286464435
+    ],
+    "vocabularies": []
+   }
+  }
+ }
+}

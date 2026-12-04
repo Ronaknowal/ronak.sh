@@ -1,0 +1,937 @@
+{
+ "width": 390,
+ "screen": 844,
+ "errors": [],
+ "results": [
+  {
+   "job": "D03",
+   "original": "7, 9",
+   "tag": "INPUT",
+   "type": "text",
+   "disabled": false,
+   "label": "Forecasts A, B in hours, separat",
+   "distance": 189,
+   "changed": 1
+  },
+  {
+   "job": "D03",
+   "original": "0.25",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Weight on A 0.25",
+   "distance": 344,
+   "changed": 1
+  },
+  {
+   "job": "D03",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 407,
+   "changed": 1
+  },
+  {
+   "job": "D04",
+   "original": "0.51",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "A: P(delayed) 0.51",
+   "distance": 77,
+   "changed": 1
+  },
+  {
+   "job": "D04",
+   "original": "0.51",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "B: P(delayed) 0.51",
+   "distance": 198,
+   "changed": 1
+  },
+  {
+   "job": "D04",
+   "original": "0.01",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "C: P(delayed) 0.01",
+   "distance": 318,
+   "changed": 1
+  },
+  {
+   "job": "D04",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 381,
+   "changed": 1
+  },
+  {
+   "job": "D05",
+   "original": "1",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "A quantity 1",
+   "distance": 77,
+   "changed": 1
+  },
+  {
+   "job": "D05",
+   "original": "1",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "B quantity 1",
+   "distance": 198,
+   "changed": 1
+  },
+  {
+   "job": "D05",
+   "original": "1",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "C quantity 1",
+   "distance": 318,
+   "changed": 1
+  },
+  {
+   "job": "D05",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 381,
+   "changed": 1
+  },
+  {
+   "job": "D07",
+   "original": "0.5",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Weight on A 0.5",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D07",
+   "original": "complementary",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "Residual patternDifferent signed",
+   "distance": 207,
+   "changed": 1
+  },
+  {
+   "job": "D07",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 296,
+   "changed": 1
+  },
+  {
+   "job": "D08",
+   "original": "-3, -1, 2, 2",
+   "tag": "INPUT",
+   "type": "text",
+   "disabled": false,
+   "label": "Member A residuals, separated by",
+   "distance": 138,
+   "changed": 1
+  },
+  {
+   "job": "D08",
+   "original": "1, 1, -1, -3",
+   "tag": "INPUT",
+   "type": "text",
+   "disabled": false,
+   "label": "Member B residuals, separated by",
+   "distance": 344,
+   "changed": 1
+  },
+  {
+   "job": "D08",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 442,
+   "changed": 1
+  },
+  {
+   "job": "D09",
+   "original": "0.5",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Weight on A 0.5",
+   "distance": 416,
+   "changed": 1
+  },
+  {
+   "job": "D09",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 479,
+   "changed": 1
+  },
+  {
+   "job": "D10-step",
+   "original": "0.8, 0.3, -0.1",
+   "tag": "INPUT",
+   "type": "text",
+   "disabled": false,
+   "label": "Candidate A, B, C, separated by ",
+   "distance": 138,
+   "changed": 1
+  },
+  {
+   "job": "D10-step",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Use the step candidate",
+   "distance": 236,
+   "changed": 1
+  },
+  {
+   "job": "D10-step",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 388,
+   "changed": 1
+  },
+  {
+   "job": "D13",
+   "original": "0",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "BagBag 1Bag 2Bag 3",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D13",
+   "original": "repeated",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "Draw exampleRepeated six-draw sa",
+   "distance": 233,
+   "changed": 1
+  },
+  {
+   "job": "D13",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 322,
+   "changed": 1
+  },
+  {
+   "job": "D14",
+   "original": "A, A, C, D, D, F",
+   "tag": "INPUT",
+   "type": "text",
+   "disabled": false,
+   "label": "Enter 1–12 identities A–F; repea",
+   "distance": 291,
+   "changed": 2
+  },
+  {
+   "job": "D14",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 389,
+   "changed": 2
+  },
+  {
+   "job": "D15",
+   "original": "0",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "Inspect rowA: x=0, y=1B: x=1, y=",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D15",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 175,
+   "changed": 1
+  },
+  {
+   "job": "D16",
+   "original": "6",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Draws per bag m 6",
+   "distance": 86,
+   "changed": 3
+  },
+  {
+   "job": "D16",
+   "original": "3",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Independent bags B 3",
+   "distance": 258,
+   "changed": 1
+  },
+  {
+   "job": "D16",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 270,
+   "changed": 3
+  },
+  {
+   "job": "D18",
+   "original": "mixed",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "Training rowsSix distinct casesO",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D18",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Next round",
+   "distance": 276,
+   "changed": 1
+  },
+  {
+   "job": "D18",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Back one round",
+   "distance": 175,
+   "changed": 1
+  },
+  {
+   "job": "D18",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 377,
+   "changed": 1
+  },
+  {
+   "job": "D20",
+   "original": "2.5",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Query x 2.5",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D20",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 150,
+   "changed": 1
+  },
+  {
+   "job": "D21",
+   "original": "0.80471895621705",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Coefficient α 0.804718956",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D21",
+   "original": "0.166666666666667",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Weighted error ε 0.166666667",
+   "distance": 258,
+   "changed": 1
+  },
+  {
+   "job": "D21",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 373,
+   "changed": 1
+  },
+  {
+   "job": "D23",
+   "original": "1",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "Stored rounds0: no votes1: accep",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D23",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 175,
+   "changed": 1
+  },
+  {
+   "job": "D24",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Back one fold",
+   "distance": 29,
+   "changed": 1
+  },
+  {
+   "job": "D24",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Fill the next fold",
+   "distance": 130,
+   "changed": 1
+  },
+  {
+   "job": "D24",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 231,
+   "changed": 1
+  },
+  {
+   "job": "D26",
+   "original": "honest",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "Neighbour columnOut-of-fold pred",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D26",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 175,
+   "changed": 1
+  },
+  {
+   "job": "D27",
+   "original": "2.5",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Query x 2.5",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D27",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 150,
+   "changed": 1
+  },
+  {
+   "job": "D28",
+   "original": "simplex",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "ConstraintSimplex: nonnegative, ",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D28",
+   "original": "0.2",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Ridge strength λ 0.2",
+   "distance": 233,
+   "changed": 1
+  },
+  {
+   "job": "D28",
+   "original": "1, 2, 4 => 2\n3, 2, 1 => 1\n2, 5, 0 => 3",
+   "tag": "TEXTAREA",
+   "type": "textarea",
+   "disabled": false,
+   "label": "Rows of P and y: forecasts => ta",
+   "distance": 405,
+   "changed": 1
+  },
+  {
+   "job": "D28",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 611,
+   "changed": 1
+  },
+  {
+   "job": "D29",
+   "original": "binary",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "Output contractThree binary prob",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D29",
+   "original": "on",
+   "tag": "INPUT",
+   "type": "checkbox",
+   "disabled": false,
+   "label": "Append the two raw features",
+   "distance": 209,
+   "changed": 1
+  },
+  {
+   "job": "D29",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 297,
+   "changed": 1
+  },
+  {
+   "job": "D31",
+   "original": "0",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "Held rowABCDEF",
+   "distance": 90,
+   "changed": 1
+  },
+  {
+   "job": "D31",
+   "original": "fold",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "Where the setting is chosenInsid",
+   "distance": 287,
+   "changed": 1
+  },
+  {
+   "job": "D31",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 376,
+   "changed": 1
+  },
+  {
+   "job": "D32",
+   "original": "0",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "Prediction originOrigin 3 → rows",
+   "distance": 467,
+   "changed": 1
+  },
+  {
+   "job": "D32",
+   "original": "0",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Outcome delay 0",
+   "distance": 613,
+   "changed": 1
+  },
+  {
+   "job": "D32",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 677,
+   "changed": 1
+  },
+  {
+   "job": "D33",
+   "original": "0",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Entity 0",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D33",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 150,
+   "changed": 1
+  },
+  {
+   "job": "D35",
+   "original": "kept",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "Serving basesKeep the bases fitt",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D35",
+   "original": "2.5",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Query x 2.5",
+   "distance": 233,
+   "changed": 1
+  },
+  {
+   "job": "D35",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 296,
+   "changed": 1
+  },
+  {
+   "job": "D37",
+   "original": "stack",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "Saved modelLogistic lineDepth-fo",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D37",
+   "original": "16",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Grid column 16",
+   "distance": 233,
+   "changed": 1
+  },
+  {
+   "job": "D37",
+   "original": "12",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Grid row 12",
+   "distance": 354,
+   "changed": 1
+  },
+  {
+   "job": "D37",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 417,
+   "changed": 1
+  },
+  {
+   "job": "D38",
+   "original": "0.3",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Threshold t 0.3",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D38",
+   "original": "4",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Missed-event cost 4",
+   "distance": 207,
+   "changed": 1
+  },
+  {
+   "job": "D38",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 270,
+   "changed": 1
+  },
+  {
+   "job": "D39",
+   "original": "3",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Bases B 3",
+   "distance": 416,
+   "changed": 1
+  },
+  {
+   "job": "D39",
+   "original": "3",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Folds K 3",
+   "distance": 485,
+   "changed": 1
+  },
+  {
+   "job": "D39",
+   "original": "216",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Training rows n 216",
+   "distance": 657,
+   "changed": 1
+  },
+  {
+   "job": "D39",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 721,
+   "changed": 1
+  },
+  {
+   "job": "D40",
+   "original": "1, 8, 15",
+   "tag": "INPUT",
+   "type": "text",
+   "disabled": false,
+   "label": "Latencies A, B, C, separated by ",
+   "distance": 138,
+   "changed": 1
+  },
+  {
+   "job": "D40",
+   "original": "sequential",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "ExecutionOne base after anotherI",
+   "distance": 293,
+   "changed": 1
+  },
+  {
+   "job": "D40",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 382,
+   "changed": 1
+  },
+  {
+   "job": "D41",
+   "original": "0",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "Focused feature0: mean radius1: ",
+   "distance": 86,
+   "changed": 3
+  },
+  {
+   "job": "D41",
+   "original": "14.45",
+   "tag": "INPUT",
+   "type": "text",
+   "disabled": false,
+   "label": "Value of feature 0",
+   "distance": 233,
+   "changed": 5
+  },
+  {
+   "job": "D41",
+   "original": "15.45, 20.22, 94.49, 642.7, 0.09872, 0.1206, 0.118, 0.0598, 0.195, 0.06466, 0.2092, 0.6509, 1.446, 19.42, 0.004044, 0.01597, 0.02, 0.007303, 0.01522, 0.001976, 18.33, 30.12, 117.9, 1044, 0.1552, 0.4056, 0.4967, 0.1838, 0.4753, 0.1013",
+   "tag": "INPUT",
+   "type": "text",
+   "disabled": false,
+   "label": "All thirty query features in sav",
+   "distance": 29,
+   "changed": 5
+  },
+  {
+   "job": "D41",
+   "original": "line",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "Saved candidateTraining priorSin",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D41",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 175,
+   "changed": 5
+  },
+  {
+   "job": "D42",
+   "original": "0.2",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "A forecast 0.2",
+   "distance": 86,
+   "changed": 1
+  },
+  {
+   "job": "D42",
+   "original": "0.8",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "B forecast 0.8",
+   "distance": 207,
+   "changed": 1
+  },
+  {
+   "job": "D42",
+   "original": "0",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "Context z 0",
+   "distance": 328,
+   "changed": 1
+  },
+  {
+   "job": "D42",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reset",
+   "distance": 391,
+   "changed": 1
+  },
+  {
+   "job": "D44",
+   "original": "valid",
+   "tag": "SELECT",
+   "type": "select-one",
+   "disabled": false,
+   "label": "Saved bundleValid saved stateSwa",
+   "distance": 80,
+   "changed": 1
+  },
+  {
+   "job": "D44",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Reload valid state",
+   "distance": 175,
+   "changed": 1
+  }
+ ]
+}

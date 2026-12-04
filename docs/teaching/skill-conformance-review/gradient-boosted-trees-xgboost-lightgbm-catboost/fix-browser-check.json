@@ -1,0 +1,55 @@
+{
+ "source": "production build of the working tree, served on port 7006; Edge persistent profile default_font_size 32",
+ "widths": {
+  "390": {
+   "html": "32px",
+   "pageOverflow": 0,
+   "consoleErrors": 0,
+   "scrollingRegionsOutsideCodeAndEquations": 0,
+   "figures": 50,
+   "minSvgLabelPx": 13,
+   "labelOverlaps": 0,
+   "labelStrokeCrossings": 0,
+   "labelsOutsideSvg": 0,
+   "wordsBrokenMidWord": 0
+  },
+  "768": {
+   "html": "32px",
+   "pageOverflow": 0,
+   "consoleErrors": 0,
+   "scrollingRegionsOutsideCodeAndEquations": 0,
+   "figures": 50,
+   "minSvgLabelPx": 25.7,
+   "labelOverlaps": 0,
+   "labelStrokeCrossings": 0,
+   "labelsOutsideSvg": 0,
+   "wordsBrokenMidWord": 0
+  },
+  "1280": {
+   "html": "32px",
+   "pageOverflow": 0,
+   "consoleErrors": 0,
+   "scrollingRegionsOutsideCodeAndEquations": 0,
+   "figures": 50,
+   "minSvgLabelPx": 27.2,
+   "labelOverlaps": 0,
+   "labelStrokeCrossings": 0,
+   "labelsOutsideSvg": 0,
+   "wordsBrokenMidWord": 0
+  }
+ },
+ "sweep390": {
+  "states": 107,
+  "minSvgLabelPx": 13,
+  "flaggedStates": [
+   "D13 input0=0:  a probability/curvature null. 1 | 0 | 0 | 1 | 2 |",
+   "D13 input0=2:  a probability/curvature null. 1 | 0 | 0 | 1 | 2 |",
+   "D13 input1=-4:  a probability/curvature null. 1 | 0 | 0 | 1 | 2 |",
+   "D13 input1=4:  a probability/curvature null. 1 | 0 | 0 | 1 | 2 |",
+   "D13 select0=0:  a probability/curvature null. 1 | 0 | 0 | 1 | 2 |",
+   "D13 select0=1:  a probability/curvature null. 1 | 0 | 0 | 1 | 2 |",
+   "D13 select0=2:  a probability/curvature null. 1 | 0 | 0 | 1 | 2 |"
+  ],
+  "note": "each numeric field at its min and max, every select option, every non-reset button, three D04 target vectors; flagged states are the intended prose word null in D13"
+ }
+}

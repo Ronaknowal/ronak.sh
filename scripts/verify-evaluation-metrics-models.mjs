@@ -5,7 +5,7 @@ import { parse } from '@babel/parser';
 import katex from 'katex';
 import { METRIC_ROWS, RESIDUAL_ROWS, DOCUMENT_ROWS, binaryMetrics, rankingMetrics, probabilityMetrics, regressionMetrics, retrievalMetrics, direction } from '../src/learn/data/evaluation-metrics-models.js';
 import { evaluationMetricsExamples } from '../src/learn/data/evaluation-metrics-examples.js';
-const fixture = JSON.parse(fs.readFileSync('public/learn-assets/evaluation-metrics/metric-fixtures.json', 'utf8'));
+const fixture = JSON.parse(fs.readFileSync('public/learn-assets/evaluation-metrics/metric-results.json', 'utf8'));
 const close = (actual, expected) => expected === null ? assert.equal(actual, null) : assert.ok(Math.abs(actual - expected) <= 1e-10 * Math.max(1, Math.abs(expected)), `${actual} versus ${expected}`);
 const groups = [];
 function check(name, fn) { fn(); groups.push(name); }
@@ -80,9 +80,9 @@ function compareRetrieval(rows, reference) {
   for (const [key, expected] of Object.entries({ precision: reference.precision_at_k, recall: reference.recall_at_k, rr: reference.reciprocal_rank, ap: reference.ap, dcg: reference.dcg, idcg: reference.ideal_dcg, ndcg: reference.ndcg })) close(actual[key], expected);
 }
 check('Actual/ideal retrieval shelves, zero-grade undefineds, swap/null and both gain conventions match Python', () => {
-  compareRetrieval(DOCUMENT_ROWS, fixture.retrieval.original);
+  compareRetrieval(DOCUMENT_ROWS, fixture.retrieval.displayed_order);
   compareRetrieval([DOCUMENT_ROWS[1], DOCUMENT_ROWS[0], ...DOCUMENT_ROWS.slice(2)], fixture.retrieval.changed_order);
-  compareRetrieval([DOCUMENT_ROWS[4], ...DOCUMENT_ROWS.slice(1, 4), DOCUMENT_ROWS[0]], fixture.retrieval.original);
+  compareRetrieval([DOCUMENT_ROWS[4], ...DOCUMENT_ROWS.slice(1, 4), DOCUMENT_ROWS[0]], fixture.retrieval.displayed_order);
   compareRetrieval(DOCUMENT_ROWS.map(r => ({ ...r, grade: 0 })), fixture.retrieval.all_zero);
   close(retrievalMetrics(DOCUMENT_ROWS, 3, 'linear').ndcg, fixture.retrieval.sklearn_linear_gain);
   close(retrievalMetrics(DOCUMENT_ROWS).ndcg, fixture.retrieval.sklearn_exponential_gain);

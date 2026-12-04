@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-02",
+ "build": "dist-fix-ts on port 7037, Edge profile default_font_size 32",
+ "labelcheckFill": {
+  "390": "0 issues",
+  "768": "0 issues",
+  "1280": "0 issues",
+  "statesPerWidth": 410,
+  "svgs": 61
+ },
+ "labelcheckTsne": {
+  "390": 0,
+  "768": 0,
+  "1280": 0
+ },
+ "controlDistance": {
+  "390": "11 controls, 0 over one screen, 0 change no drawing",
+  "1280": "11 controls, 0 over one screen, 0 change no drawing"
+ },
+ "drawingToControlsGapMaxScreens": 0.35,
+ "minLabelPx390": 14.6,
+ "labelsUnder12px": 0,
+ "selects": {
+  "optionsChecked": 43,
+  "clipped": 0,
+  "runons": 0
+ },
+ "pageOverflowPx": {
+  "390": 0,
+  "768": 0,
+  "1280": 0
+ },
+ "consoleErrors": 0,
+ "renderedText": {
+  "rawTeX": 0,
+  "literals": "only 'undefined' in the two MASE zero-scale sentences"
+ },
+ "practiceLeaks": {
+  "labStatesScanned": 2148,
+  "hits": 0,
+  "script": "leakcheck.cjs"
+ },
+ "programmeRerun": {
+  "file": "forecast-experiments.py",
+  "python": "3.12.8",
+  "stdoutBeforeAfterIdentical": true,
+  "calculatedInputsBeforeAfterIdentical": true,
+  "stdoutEqualsShownExpectedExceptFinalNewline": true,
+  "oldPinLF": "dd2ac9ff03e226b43859524bb260f442ee1e1c87718928a30778f4d21df75ee6",
+  "newPinLF": "c7872d634264e516d75d1d48b4b38be7f2ea7f776bfb351fcf8df341ceb24f8b"
+ },
+ "closureRound2": {
+  "renamed": "toy_fixtures -> toy_examples",
+  "stdoutBeforeAfterIdentical": true,
+  "calculatedInputsBeforeAfterIdentical": true,
+  "oldPinLF": "c7872d634264e516d75d1d48b4b38be7f2ea7f776bfb351fcf8df341ceb24f8b",
+  "newPinLF": "ee47cfc09c85573c6fd95f99ba4333d72a8ea74c582479e812a702e15817da43",
+  "readoutStates": 108,
+  "readoutMismatches": 0,
+  "labelcheckFillIssues": {
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  }
+ }
+}

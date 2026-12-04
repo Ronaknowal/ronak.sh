@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "checkedAt": "2026-09-21T23:29:34.060Z",
+  "checkedAt": "2026-12-03T18:48:12.490Z",
   "groups": [
     "Patch correspondence, changed filter and zero-weight null",
     "Shared derivatives checked by independent perturbations, descent, overshoot and null",
@@ -10,14 +10,14 @@
     "Actual full CPU replay matches the conserved experimental data"
   ],
   "sourceHashes": {
-    "src/learn/data/convolution-models.js": "57fddf3dc09c15eb277f228196b263e6a9b5a93d7b9fb5d520fb5877df9af136",
-    "src/learn/components/lesson-labs/ConvolutionLabs.jsx": "621d961c4015a7f0bd034157cd76397a4a60c997f8db0f15a0b68cec09bf5644",
-    "src/learn/components/lesson-labs/convolution-labs.css": "398e4ae8fb66bfb61082c0deec029e2d90f9af04772f187ac7dac13f025a5340",
-    "src/learn/data/topics/convolution-pooling-receptive-fields.jsx": "fee2539841af0e4d7e3256e34b234007d269c4517d0c935b92e7acff54a50b9b",
-    "src/learn/data/curriculum/blueprints/convolution-pooling-receptive-fields.js": "71e1b32e0c24bfcc7599595dd282ad72ec7abcba2f516fbd3ff9e9a665a2a478",
-    "public/learn-code/convolution-pooling-receptive-fields/convolution-experiments.py": "d6dec2070465e8e00dbd2fad082e84fb7386375b10b30a52c551390ae2efde2c",
-    "public/learn-code/convolution-pooling-receptive-fields/convolution_pullbacks.py": "2ec86d85e950faca0726212decc6cfe749023e77d381915ccbafed9df0a87923",
-    "public/learn-code/convolution-pooling-receptive-fields/calculated-inputs.json": "d681f19e1af034c2ec2e188cc34f720700cd23bd129ccfd8b10edfd7a4881e6c",
+    "src/learn/data/convolution-models.js": "c6851f060bcc23ded03cf6e7ecc9bc058b9cba33c2eb974b675a9f17300a8982",
+    "src/learn/components/lesson-labs/ConvolutionLabs.jsx": "87bff4d99ae4383ba5f14c8c19cc55376c9c8ec2bc8b77a2c98a1ae0e6138647",
+    "src/learn/components/lesson-labs/convolution-labs.css": "899fe4d994e6f717ca2505905b520b51393382eff4af5e7f4c2b7e88d3eed430",
+    "src/learn/data/topics/convolution-pooling-receptive-fields.jsx": "97b292997224399830febc8c37089bfacd77f713e6e180a7829e0a10989e4215",
+    "src/learn/data/curriculum/blueprints/convolution-pooling-receptive-fields.js": "c64c093e0ad424965940eec050331d1aa28cd23f9703bc7b2d257932d98444c3",
+    "public/learn-code/convolution-pooling-receptive-fields/convolution-experiments.py": "1c375d0c69ca351df4a92786aab02af5a7cc97560c21b479fd999ac886813972",
+    "public/learn-code/convolution-pooling-receptive-fields/convolution_pullbacks.py": "5b090d9d0e18db8ef105db06c9bb9f01926cd2665e8b40beeab72657397e62ab",
+    "public/learn-code/convolution-pooling-receptive-fields/calculated-inputs.json": "a710ce504c6aae9003c67355931d75d6e54d32155adf0a8823ffe2da99c4358b",
     "public/learn-code/convolution-pooling-receptive-fields/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672"
   },
   "nativeExecution": {

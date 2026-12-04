@@ -2,7 +2,7 @@
 
 Run: python ensemble-context-gradients.py
 Dependencies: NumPy, SciPy, scikit-learn. This is a new constructed example.
-The historical eight-row example is preserved separately, without replay.
+The eight-row context-interactions example is a separate program and is not rerun here.
 """
 import numpy as np
 from scipy.optimize import approx_fprime

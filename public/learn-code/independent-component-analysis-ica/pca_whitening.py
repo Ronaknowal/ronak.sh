@@ -1,4 +1,4 @@
-"""Complete positive-rank whitening adapter after its mechanism in §10.3."""
+"""Positive-rank whitening adapter from the PCA lesson's whitening section."""
 
 from dataclasses import dataclass
 import numpy as np
@@ -14,10 +14,10 @@ class WhitenedPCA:
     def from_fitted(cls, base):
         k = base.directions.shape[0]
         if np.any(base.singular_values[:k] <= base.rank_threshold):
-            raise ValueError("Whitening a numerically zero retained direction is undefined")
+            raise ValueError("Whitening a numerically zero kept direction is undefined")
         factors = np.sqrt(base.variances[:k]).copy()
         if not np.isfinite(factors).all() or np.any(factors <= 0):
-            raise ValueError("Whitening needs finite positive retained variance")
+            raise ValueError("Whitening needs finite positive kept variance")
         factors.setflags(write=False)
         return cls(base, factors)
 

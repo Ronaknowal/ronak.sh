@@ -33,15 +33,15 @@ for name, constructor in builder.BUILDERS.items():
 checks.append('All five full builders: declared meta shapes and independent parameter totals')
 
 # Execute the exact independent modification problem, rather than just checking
-# its formula. The unchanged VGG trunk accepts different legal input grids.
+# its formula. The same VGG trunk accepts different legal input grids.
 with torch.device('meta'):
     model = builder.vgg16().eval()
-    model.pool = nn.AdaptiveAvgPool2d(1)
-    model.head = nn.Linear(512, 7)
-    assert sum(value.numel() for value in model.head.parameters()) == 3591
+    model.pool = nn.AdaptiveAvgPool2d(2)
+    model.head = nn.Linear(512 * 2 * 2, 20)
+    assert sum(value.numel() for value in model.head.parameters()) == 40980
     for side in (224, 256):
-        assert model(torch.empty(3, 3, side, side)).shape == (3, 7)
-checks.append('Executed seven-class GAP head exercise at two image sizes; 3,591 head parameters')
+        assert model(torch.empty(3, 3, side, side)).shape == (3, 20)
+checks.append('Executed the 2 x 2 pooled twenty-class head construction at two image sizes; 40,980 head parameters')
 
 # Channel gating is spatially equivariant: a common spatial permutation changes
 # positions, while the global mean and every channel multiplier stay the same.
@@ -92,7 +92,7 @@ for block, incoming in zip(blocks, incoming_widths):
     channel_gate = next(module for module in block.modules() if isinstance(module, builder.ChannelGate))
     assert channel_gate.reduce.out_channels == max(1, incoming//4)
     assert channel_gate.expand.in_channels == max(1, incoming//4)
-checks.append('B0 complete16-block schedule and squeeze width from each block incoming width')
+checks.append('B0 complete 16-block schedule and squeeze width from each block incoming width')
 
 # A spatial permutation is a meaningful CAM null; changing a single channel's
 # feature independently still has a signed, exact linear consequence.
@@ -126,7 +126,7 @@ checks.append('Every saved image/class: scalar CAM reconstruction, spatial-permu
 result = {'passed':True,'reviewer':'/root/decision_depth_prose','torch':torch.__version__,
           'sourceHash':hashlib.sha256((ASSETS/'landmark_builders.py').read_bytes()).hexdigest(),
           'completeBuilderParameters':counts,'maxSavedCAMError':largest_error,'checks':checks,
-          'limits':['No12-fit rerun','Meta shape/count execution is not numerical full-model fitting',
+          'limits':['No 12-fit rerun','Meta shape/count execution is not numerical full-model fitting',
                     'No pretrained weights downloaded','No browser or screenshot review']}
 REPORT.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(result,indent=2))

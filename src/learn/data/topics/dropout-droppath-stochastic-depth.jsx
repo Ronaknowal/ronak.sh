@@ -3,9 +3,9 @@
 import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as InlineMath, MathBlock } from '../../components/content/Math.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { NeuralTable } from '../../components/lesson-labs/NeuralLessonElements.jsx';
+import { DropoutTable } from '../../components/lesson-labs/DropoutDrawings.jsx';
 import { DropBlockFootprintFigure, DropConnectTopologyFigure, LocalNoiseFigure } from '../../components/lesson-labs/DropoutNoiseIntuition.jsx';
-import { DropoutExpectationLab, DropoutGeometryLab, DropoutBranchLab, DropoutDepthLab, DropoutModeLab, DropoutMeasuredLab, DropoutMonteCarloLab, DropoutProgram, DigitSpecimensFigure } from '../../components/lesson-labs/DropoutLabs.jsx';
+import { DropoutExpectationLab, DropoutGeometryLab, DropoutBranchLab, DropoutDepthLab, DropoutModeLab, DropoutMeasuredLab, DropoutMonteCarloLab, MonteCarloSummaryFigure, DropoutProgram, DigitSpecimensFigure } from '../../components/lesson-labs/DropoutLabs.jsx';
 import { DropoutNetworkLab, DropoutGradientLab, ThinnedNetworksFigure, ReluForkFigure, VarianceShiftFigure, MonteCarloPassesFigure } from '../../components/lesson-labs/DropoutStructureFigures.jsx';
 
 const perceptronsWiring = '/learn/path/full-curriculum/perceptrons-neurons-activation-functions?module=deep-learning-fundamentals#neuron-network-wiring';
@@ -39,7 +39,7 @@ export default {
 
 <Prose>{"The white boxes are the mask gates. Each holds one random "}<strong>{"bit"}</strong>{", labelled "}<InlineMath>{"m_1"}</InlineMath>{" and "}<InlineMath>{"m_2"}</InlineMath>{": 1 keeps the value, 0 replaces it with 0 for this one forward pass. Together the bits form the mask "}<InlineMath>{"m"}</InlineMath>{", and the values leaving the gates are written "}<InlineMath>{"\\widetilde h"}</InlineMath>{". With the mask "}<InlineMath>{"m=[1,0]"}</InlineMath>{", the first gate keeps "}<InlineMath>{"h_1"}</InlineMath>{" and the second drops "}<InlineMath>{"h_2"}</InlineMath>{": that unit is dashed and marked ×, and the arrow after its gate is dashed because it carries 0. The kept value leaves its gate doubled; §2 explains why. The weights are untouched: only the values passing through change."}</Prose>
 
-<Prose>{"Now choose Evaluation. The gates stop being random: nothing is dropped and nothing is doubled, so the full network runs. Back in Training, try the other three masks; each routes a different subset of the hidden values to the output. The same gates can also sit on the inputs, usually with a much smaller drop probability: Srivastava et al. found the best input retention probability closer to 1 than to 0.5. A deeper network can have gates after every hidden layer. We keep one gated layer so every value stays visible."}</Prose>
+<Prose>{"Now choose Evaluation. The gates stop being random: nothing is dropped and nothing is doubled, so the full network runs. Back in Training, try the other three masks; each routes a different subset of the hidden values to the output. The same gates can also sit on the inputs, usually with a much smaller drop probability: Srivastava et al. found that the best keep probability for inputs is closer to 1 than to 0.5. A deeper network can have gates after every hidden layer. We keep one gated layer so every value stays visible."}</Prose>
 
 <Prose>{"Write out the output step of that network. The hidden representation is "}<InlineMath>{"h=[1,2]"}</InlineMath>{", and the two amber weights on the arrows into ŷ are "}<InlineMath>{"w=[1,-0.5]"}</InlineMath>{". With no mask,"}</Prose>
 
@@ -85,15 +85,15 @@ export default {
 
 <div className="neural-equation"><MathBlock>{"\\operatorname{Var}(\\widetilde h_i\\mid h_i)=\\frac{h_i^2}{q}-h_i^2=\\frac{p}{1-p}h_i^2."}</MathBlock></div>
 
-<Prose>{"The next drawing lists the same four outcomes for any drop probability. Move p and watch the probabilities and the surviving values change together, then switch the survivor rule."}</Prose>
+<Prose>{"Where does that average sit, and what would move it away from h? The next drawing places each of the four outcomes as a violet dot in the plane of the two masked values, h̃₁ across and h̃₂ up, with the dot's area proportional to the mask's probability. The white ring marks the unmasked h = (1, 2), and the white cross marks the probability-weighted average of the dots. Move p, then switch the survivor rule."}</Prose>
 
 <DropoutExpectationLab />
 
-<Prose>{"At "}<InlineMath>{"p=0.25"}</InlineMath>{", the four probabilities are "}<InlineMath>{"0.0625,0.1875,0.1875,0.5625"}</InlineMath>{", in the same order as the panels. They are not uniform. The mean stays "}<InlineMath>{"[1,2]"}</InlineMath>{", while the variances become "}<InlineMath>{"[1/3,4/3]"}</InlineMath>{". Increasing "}<InlineMath>{"p"}</InlineMath>{" changes both how often information disappears and the amplitude of surviving values. Now choose “multiplied by q”: at p = 0.25 survivors become × 0.75 instead of × 4/3, and the average shrinks to [0.5625, 1.125]. That is the bug practice 1 asks you to repair."}</Prose>
+<Prose>{"Move p to 0.25. The [1, 1] dot grows to probability 0.5625, the [0, 1] and [1, 0] dots shrink to 0.1875 each and [0, 0] to 0.0625, and the dots move inward because survivors are now divided by 0.75 rather than 0.5. They are not equally likely, yet the cross stays on the ring: the mean is still [1, 2], while the variances become [1/3, 4/3]. Increasing p changes both how often information disappears and how far the surviving values are pushed out. Now choose “multiplied by q”: at p = 0.25 survivors become × 0.75 instead of × 4/3, every dot slides toward the origin, and the cross falls to [0.5625, 1.125], short of the ring. The drawing stops at p = 0.5 so that every state shares one scale."}</Prose>
 
-<Prose>{"At ordinary evaluation, inverted dropout returns "}<InlineMath>{"h"}</InlineMath>{" directly. It applies neither a random mask nor an extra keep-probability multiplier. Historical implementations instead left training survivors unscaled and multiplied by "}<InlineMath>{"q"}</InlineMath>{" at evaluation. Figure 2 of the original paper draws exactly that: a unit present with probability p during training, and at test time always present with its outgoing weights multiplied by p. Their p is a keep probability, our q. Both conventions need internally consistent initialization and training scale; mixing their evaluation rules is an error. See the explicit current "}<a href={"https://docs.pytorch.org/docs/2.14/generated/torch.nn.Dropout.html"}>{"PyTorch Dropout contract"}</a>{"."}</Prose>
+<Prose>{"At ordinary evaluation, inverted dropout returns "}<InlineMath>{"h"}</InlineMath>{" directly. It applies neither a random mask nor an extra keep-probability multiplier. Historical implementations instead left training survivors unscaled and multiplied by "}<InlineMath>{"q"}</InlineMath>{" at evaluation. Figure 2 of Srivastava et al.'s paper draws exactly that: a unit present with probability p during training, and at test time always present with its outgoing weights multiplied by p. Their p is a keep probability, our q. Both conventions need internally consistent initialization and training scale; mixing their evaluation rules is an error. See the explicit current "}<a href={"https://docs.pytorch.org/docs/2.14/generated/torch.nn.Dropout.html"}>{"PyTorch Dropout contract"}</a>{"."}</Prose>
 
-<Prose>{"At "}<InlineMath>{"p=0"}</InlineMath>{", training also becomes identity. At "}<InlineMath>{"p=1"}</InlineMath>{", division by zero is invalid; the supplied implementation explicitly returns zeros during training and identity during evaluation. The expectation-preservation formula applies to "}<InlineMath>{"p<1"}</InlineMath>{"."}</Prose>
+<Prose>{"At "}<InlineMath>{"p=0"}</InlineMath>{", training also becomes identity. At "}<InlineMath>{"p=1"}</InlineMath>{", division by zero is invalid; the program's "}<code>{"mask_values"}</code>{" returns zeros during training and identity during evaluation. The expectation formula applies to "}<InlineMath>{"p<1"}</InlineMath>{"."}</Prose>
 
 <H3>{"Preserved means do not imply an unchanged network"}</H3>
 
@@ -101,7 +101,7 @@ export default {
 
 <ReluForkFigure />
 
-<Prose>{"Unmasked, the result is "}<InlineMath>{"\\max(0,1-1)=0"}</InlineMath>{". Across the four equally likely masks, the results are "}<InlineMath>{"0,0,2,0"}</InlineMath>{", whose mean is 0.5. The masked sums still average to 0; ReLU clips the negative one to 0 and leaves the positive one, so the average after clipping is not the clipped average. Writing "}<InlineMath>{"Z"}</InlineMath>{" for the masked sum:"}</Prose>
+<Prose>{"Read the drawing from the bottom row up. The four masks give masked sums −2, 0, 0 and 2, drawn as dots on the bottom row; they average to 0, and the unmasked network computes ReLU(1 − 1) = ReLU(0) = 0. Each dashed line carries a sum up to the ReLU curve: −2 and 0 land on its flat part at 0, while 2 lands at 2. On the ReLU(Z) axis three of the four masks give 0 and one gives 2, so the average output is 0.5, the tick marked “mean 0.5”. ReLU clips the negative sum but keeps the positive one, so the average after clipping is not the clipped average. Writing "}<InlineMath>{"Z"}</InlineMath>{" for the masked sum:"}</Prose>
 
 <div className="neural-equation"><MathBlock>{"\\mathbb E[\\operatorname{ReLU}(Z)]\\ne\n\\operatorname{ReLU}(\\mathbb E[Z])."}</MathBlock></div>
 
@@ -119,11 +119,11 @@ export default {
 
 <DropoutGeometryLab />
 
-<Prose>{"Each cell shows its input → output and the number of the bit it uses. In the opening state one bit covers a whole channel. Example 1 keeps channel 1 and drops channel 2; example 2 drops channel 1 and keeps channel 2. With "}<InlineMath>{"p=0.5"}</InlineMath>{" the surviving maps contain "}<InlineMath>{"[[2,4],[6,8]]"}</InlineMath>{" and "}<InlineMath>{"[[26,28],[30,32]]"}</InlineMath>{", and the other two maps are entirely zero. Choose “Example”: both maps of an example now rise or fall together. Every bit starts at 1; select a cell of example 2 to drop its bit, and the mask "}<InlineMath>{"[1,0]"}</InlineMath>{" keeps both maps of example 1 and drops both of example 2. Choose “Element”: every value draws its own bit."}</Prose>
+<Prose>{"Each cell shows the number of the bit it uses and its output; the inputs are 1 to 16 in reading order. In the opening state one bit covers a whole channel. Example 1 keeps channel 1 and drops channel 2; example 2 drops channel 1 and keeps channel 2. With "}<InlineMath>{"p=0.5"}</InlineMath>{" the surviving maps contain "}<InlineMath>{"[[2,4],[6,8]]"}</InlineMath>{" and "}<InlineMath>{"[[26,28],[30,32]]"}</InlineMath>{", and the other two maps are entirely zero. Choose “Example”: both maps of an example now rise or fall together. Every bit starts at 1; select a cell of example 2 to drop its bit, and the mask "}<InlineMath>{"[1,0]"}</InlineMath>{" keeps both maps of example 1 and drops both of example 2. Choose “Element”: every value draws its own bit."}</Prose>
 
 <Prose>{"The mask's shape names this choice. Dimensions of size 1 are "}<strong>{"broadcast"}</strong>{": the same bit is repeated along that axis."}</Prose>
 
-<NeuralTable caption={"Mask shape for each masking scope on an [N, C, H, W] tensor"} headers={[<>{"Operation"}</>,<>{"Independent mask shape"}</>,<>{"What disappears together"}</>]} rows={[[<>{"Element dropout"}</>,<>{"[N,C,H,W]"}</>,<>{"One activation value"}</>],[<>{"Channel dropout"}</>,<>{"[N,C,1,1]"}</>,<>{"A whole feature map for one example"}</>],[<>{"Per-example dropout"}</>,<>{"[N,1,1,1]"}</>,<>{"Everything in one example (§4 uses this for a residual correction)"}</>],[<>{"Batchwise dropout"}</>,<>{"[1,1,1,1]"}</>,<>{"Everything in the batch at once"}</>]]} />
+<DropoutTable caption="Mask shape for each masking scope on an [N, C, H, W] tensor" headers={['Operation', 'Independent mask shape', 'What disappears together']} rows={[['Element dropout', '[N, C, H, W]', 'One activation value'], ['Channel dropout', '[N, C, 1, 1]', 'A whole feature map for one example'], ['Per-example dropout', '[N, 1, 1, 1]', 'Everything in one example (§4 uses this for a residual correction)'], ['Batchwise dropout', '[1, 1, 1, 1]', 'Everything in the batch at once']]} />
 
 <Prose>{"This small shape choice defines the intervention. On a sequence shaped "}<InlineMath>{"[N,T,D]"}</InlineMath>{" (examples, time steps, features), a branch mask "}<InlineMath>{"[N,1,1]"}</InlineMath>{" is shared across tokens and features for an example. An element mask "}<InlineMath>{"[N,T,D]"}</InlineMath>{" makes separate decisions. Neither shape can be inferred from the word “dropout” alone."}</Prose>
 
@@ -143,7 +143,7 @@ export default {
 
 <Prose>{"Now move the gate after the addition, masking the "}<strong>{"whole sum"}</strong>{". A dropped pass gives "}<InlineMath>{"[0,0]"}</InlineMath>{", removing the direct path too; a kept pass doubles the whole sum, skip included, giving [5, 0]. It is a different architecture."}</Prose>
 
-<Prose>{"For a sampled branch bit, the local derivative is "}<InlineMath>{"I+(m/q)J_F"}</InlineMath>{". Here "}<InlineMath>{"I"}</InlineMath>{" is the identity, the skip passing each small input change straight through, and "}<InlineMath>{"J_F"}</InlineMath>{" describes how the correction changes with input. A dropped correction leaves only "}<InlineMath>{"I"}</InlineMath>{". A surviving correction can still cancel, shrink or amplify the total derivative, as the preceding residual lesson demonstrated. The preserved path is useful, not an unconditional gradient guarantee."}</Prose>
+<Prose>{"For a sampled branch bit, the local derivative is "}<InlineMath>{"I+(m/q)J_F"}</InlineMath>{". Here "}<InlineMath>{"I"}</InlineMath>{" is the identity, the skip passing each small input change straight through, and "}<InlineMath>{"J_F"}</InlineMath>{" describes how the correction changes with input. A dropped correction leaves only "}<InlineMath>{"I"}</InlineMath>{". A surviving correction can still cancel, shrink or amplify the total derivative, as the preceding residual lesson demonstrated. The skip path is useful, not an unconditional gradient guarantee."}</Prose>
 
 <Prose>{"Terminology varies. Modern libraries commonly call per-example residual-branch masking "}<strong>{"DropPath"}</strong>{", and also call it stochastic depth. Torchvision's "}<a href={"https://docs.pytorch.org/vision/main/_modules/torchvision/ops/stochastic_depth.html"}>{"stochastic-depth implementation"}</a>{" supports both row and batch modes. The "}<a href={"https://raw.githubusercontent.com/huggingface/pytorch-image-models/main/timm/layers/drop.py"}>{"timm implementation"}</a>{" uses one bit per example and has a keep-scaling option. Read the mask and scaling contract instead of assuming two names imply two incompatible algorithms."}</Prose>
 
@@ -155,63 +155,63 @@ export default {
 
 <div className="neural-equation"><MathBlock>{"\\mathbb E[A]=\\sum_{l=1}^L(1-p_l)."}</MathBlock></div>
 
-<Prose>{"The rates usually rise with depth according to a "}<strong>{"schedule"}</strong>{" set by the last block's rate "}<InlineMath>{"p_{\\max}"}</InlineMath>{". The original stochastic-depth schedule is "}<InlineMath>{"p_l=p_{\\max}l/L"}</InlineMath>{"; a common "}<strong>{"zero-first"}</strong>{" variant spaces the rates evenly from 0 for the first block to "}<InlineMath>{"p_{\\max}"}</InlineMath>{" for the last, so the first block is never dropped. The drawing below has four blocks and adds up E[A] for whichever schedule you choose. It also counts the work: if the code computes every branch "}<InlineMath>{"F(x)"}</InlineMath>{" and only then multiplies by the bit, every branch function runs; if it checks the bit first, dropped branches are never called."}</Prose>
+<Prose>{"The rates usually rise with depth according to a "}<strong>{"schedule"}</strong>{" set by the last block's rate "}<InlineMath>{"p_{\\max}"}</InlineMath>{". Huang et al.'s stochastic-depth schedule is "}<InlineMath>{"p_l=p_{\\max}l/L"}</InlineMath>{"; a common "}<strong>{"zero-first"}</strong>{" variant spaces the rates evenly from 0 for the first block to "}<InlineMath>{"p_{\\max}"}</InlineMath>{" for the last, so the first block is never dropped. How deep is the network that one example sees, and how many blocks are active on average? The drawing below chains four blocks from the input H₀ to the output: each branch leaves the grey skip rail, passes its F box and its gate, and rejoins at ⊕, with the block's drop rate written under it. It adds up E[A] for whichever schedule you choose. It also counts the work: if the code computes every branch "}<InlineMath>{"F(x)"}</InlineMath>{" and only then multiplies by the bit, every branch function runs; if it checks the bit first, dropped branches are never called."}</Prose>
 
 <DropoutDepthLab />
 
-<Prose>{"Follow the chain from "}<InlineMath>{"H_0"}</InlineMath>{", the input to the first block. An active block adds its correction; a dropped block, dashed and marked ×, passes only its skip. Each block shows its own drop rate. With the opening bits, blocks 1 and 3 are active, so this example sees a network two blocks deep. Select a block to flip its bit, or move "}<InlineMath>{"p_{\\max}"}</InlineMath>{" and watch every rate follow the schedule."}</Prose>
+<Prose>{"Follow the chain from "}<InlineMath>{"H_0"}</InlineMath>{", the input to the first block. An active block adds its correction, and its gate shows the inverted scale 1/(1 − pₗ); a dropped block, dashed and marked ×, passes only its skip. In a narrow column the chain wraps onto a second row. With the opening bits, blocks 1 and 3 are active, so this example sees a network two blocks deep. Select a block to flip its bit, or move "}<InlineMath>{"p_{\\max}"}</InlineMath>{" and watch every rate follow the schedule."}</Prose>
 
-<Prose>{"The original schedule, in our drop-probability notation "}<InlineMath>{"p_l=p_{\\max}l/L"}</InlineMath>{", drops deeper blocks more often, while the input "}<InlineMath>{"H_0"}</InlineMath>{" always passes. Because "}<InlineMath>{"1+2+\\cdots+L=L(L+1)/2"}</InlineMath>{", the total drop probability is "}<InlineMath>{"p_{\\max}(L+1)/2"}</InlineMath>{", and"}</Prose>
+<Prose>{"Huang et al.'s schedule, in our drop-probability notation "}<InlineMath>{"p_l=p_{\\max}l/L"}</InlineMath>{", drops deeper blocks more often, while the input "}<InlineMath>{"H_0"}</InlineMath>{" always passes. Because "}<InlineMath>{"1+2+\\cdots+L=L(L+1)/2"}</InlineMath>{", the total drop probability is "}<InlineMath>{"p_{\\max}(L+1)/2"}</InlineMath>{", and"}</Prose>
 
 <div className="neural-equation"><MathBlock>{"\\mathbb E[A]=L-p_{\\max}(L+1)/2."}</MathBlock></div>
 
-<Prose>{"Four blocks with "}<InlineMath>{"p_{\\max}=0.5"}</InlineMath>{" have rates "}<InlineMath>{"[0.125,0.25,0.375,0.5]"}</InlineMath>{", giving 2.75 expected active blocks, as the drawing reports. Switch to the zero-first schedule "}<InlineMath>{"[0,1/6,1/3,1/2]"}</InlineMath>{" and the expectation becomes 3; its first block, with rate 0, can never be dropped. These are different conventions, both explicit. For a one-block zero-first schedule, our code uses "}<InlineMath>{"[0]"}</InlineMath>{" rather than dividing by "}<InlineMath>{"L-1=0"}</InlineMath>{"."}</Prose>
+<Prose>{"Four blocks with "}<InlineMath>{"p_{\\max}=0.5"}</InlineMath>{" have rates "}<InlineMath>{"[0.125,0.25,0.375,0.5]"}</InlineMath>{", giving 2.75 expected active blocks, as the drawing reports. Switch to the zero-first schedule "}<InlineMath>{"[0,\\ 1/6,\\ 1/3,\\ 1/2]"}</InlineMath>{" and the expectation becomes 3; its first block, with rate 0, can never be dropped. These are different conventions, both explicit. For a one-block zero-first schedule, our code uses "}<InlineMath>{"[0]"}</InlineMath>{" rather than dividing by "}<InlineMath>{"L-1=0"}</InlineMath>{"."}</Prose>
 
-<Prose>{"Also count "}<strong>{"blocks"}</strong>{", not every layer within them. Huang et al.'s 110-layer example has 54 residual blocks. Their original convention used unscaled surviving branches in training and survival-scaled branches in evaluation. Their speed results involved actually bypassing computation. "}<a href={"https://arxiv.org/pdf/1603.09382"}>{"Deep Networks with Stochastic Depth, §3"}</a>{"."}</Prose>
+<Prose>{"Also count "}<strong>{"blocks"}</strong>{", not every layer within them. Huang et al.'s 110-layer example has 54 residual blocks. Their paper used unscaled surviving branches in training and survival-scaled branches in evaluation. Their speed results involved actually bypassing computation. "}<a href={"https://arxiv.org/pdf/1603.09382"}>{"Deep Networks with Stochastic Depth, §3"}</a>{"."}</Prose>
 
 <Prose>{"The drawing's readout counts work two ways for a reason. If the code computes "}<code>{"F(x)"}</code>{" and then multiplies by the bit, Python has already evaluated "}<code>{"F(x)"}</code>{". Multiplication by zero cannot undo that work. Batchwise conditional execution can avoid a branch if the decision comes first; per-example skipping may need gathering, scattering and different batch-statistic treatment. Unequal block costs, random generation, memory traffic and hardware scheduling also matter. Expected active depth is a structural quantity, not a speedup benchmark."}</Prose>
 
 <H2>{"5. Modes, state and a normalization trap"}</H2>
 
-<Prose>{"So far a switch called “mode” decided whether the gates were random. In PyTorch that switch is "}<code>{"model.train()"}</code>{", which enables modules' training behavior, and "}<code>{"model.eval()"}</code>{", which selects evaluation behavior. A separate switch, "}<code>{"torch.no_grad()"}</code>{", controls whether gradients are recorded. It does "}<strong>{"not"}</strong>{" turn dropout off or stop BatchNorm running-statistic updates."}</Prose>
+<Prose>{"So far a switch called “mode” decided whether the gates were random. In PyTorch that switch is "}<code>{"model.train()"}</code>{", which enables modules' training behavior, and "}<code>{"model.eval()"}</code>{", which selects evaluation behavior. A separate switch, "}<code>{"torch.no_grad()"}</code>{", controls whether gradients are tracked. It does "}<strong>{"not"}</strong>{" turn dropout off or stop BatchNorm running-statistic updates."}</Prose>
 
-<Prose>{"Ordinary validation uses both evaluation behavior and no gradient recording. The complete experiment calls these explicitly before measuring either training or validation rows. Measuring training data with dropout enabled and validation data with it disabled mixes two forward procedures and can create a misleading “generalization gap.”"}</Prose>
+<Prose>{"Ordinary validation uses both evaluation behavior and no gradient tracking. The complete experiment calls these explicitly before measuring either training or validation rows. Measuring training data with dropout enabled and validation data with it disabled mixes two forward procedures and can create a misleading “generalization gap.”"}</Prose>
 
-<Prose>{"Modes matter most when dropout feeds a layer that keeps state. Recall from the "}<a href={"/learn/path/full-curriculum/batch-layer-group-rms-normalization?module=deep-learning-fundamentals"}>{"Normalization lesson"}</a>{" that BatchNorm subtracts a mean and divides by a standard deviation. In training it uses the current batch's statistics and also updates stored running estimates; in evaluation it uses only those stored estimates. The figure puts a dropout gate directly in front of it and follows one activation "}<InlineMath>{"X"}</InlineMath>{", equally likely to be 1 or 3, through both modes."}</Prose>
+<Prose>{"Modes matter most when dropout feeds a layer that keeps state. Recall from the "}<a href={"/learn/path/full-curriculum/batch-layer-group-rms-normalization?module=deep-learning-fundamentals"}>{"Normalization lesson"}</a>{" that BatchNorm subtracts a mean and divides by a standard deviation. In training it uses the current batch's statistics and also updates stored running estimates; in evaluation it uses only those stored estimates. The drawing below puts a dropout gate directly in front of it and follows one activation "}<InlineMath>{"X"}</InlineMath>{", equally likely to be 1 or 3: the top row is what BatchNorm sees in evaluation, the bottom row what it sees in training."}</Prose>
 
 <VarianceShiftFigure />
 
-<Prose>{"In the Training chain, BatchNorm sees the masked "}<InlineMath>{"\\widetilde X"}</InlineMath>{" rather than X. Its mean is still 2, but its spread grew. With independent inverted dropout at "}<InlineMath>{"q=0.5"}</InlineMath>{","}</Prose>
+<Prose>{"In training, BatchNorm sees the masked "}<InlineMath>{"\\widetilde X"}</InlineMath>{" of the bottom row rather than X: 0 with probability 0.5, and 2 or 6 with probability 0.25 each. Its mean is still 2, but its bracket is far wider. With independent inverted dropout at "}<InlineMath>{"q=0.5"}</InlineMath>{","}</Prose>
 
 <div className="neural-equation"><MathBlock>{"\\mathbb E[\\widetilde X^2]=\\mathbb E[X^2]/q=5/0.5=10,\n\\quad \\operatorname{Var}(\\widetilde X)=10-2^2=6."}</MathBlock></div>
 
-<Prose>{"So BatchNorm learns statistics of this noisier distribution. In the Evaluation chain, dropout is off and the clean X arrives with variance 1, yet BatchNorm still divides by the stored noisy spread, so the outputs come out narrower than the ±1 the clean values' own statistics would give. The mean was preserved; the variance was not. That is the variance-shift mechanism studied by "}<a href={"https://arxiv.org/abs/1801.05134"}>{"Li et al."}</a>{", whose Figure 1 draws the same train/test contrast."}</Prose>
+<Prose>{"So BatchNorm learns statistics of this noisier distribution. In evaluation, dropout is off and the clean X of the top row arrives with variance 1, yet BatchNorm still divides by the stored noisy spread, so the outputs come out narrower than the ±1 the clean values' own statistics would give. The mean was preserved; the variance was not. That is the variance-shift mechanism studied by "}<a href={"https://arxiv.org/abs/1801.05134"}>{"Li et al."}</a>{", whose Figure 1 draws the same train/test contrast."}</Prose>
 
-<Prose>{"The next drawing runs that chain on one batch. Activations "}<InlineMath>{"X=[1,1,3,3]"}</InlineMath>{" with keep bits "}<InlineMath>{"[0,1,0,1]"}</InlineMath>{" become "}<InlineMath>{"\\widetilde X=[0,2,0,6]"}</InlineMath>{", which then passes through BatchNorm with momentum 1, ε = 10⁻⁵ and no learned scale or shift. The keep bits are one fixed draw, so every situation uses the same mask. Choose a situation and follow what reaches BatchNorm, what it divides by, and whether it writes its stored buffers."}</Prose>
+<Prose>{"The next drawing runs that chain on one batch. Activations "}<InlineMath>{"X=[1,1,3,3]"}</InlineMath>{" with keep bits "}<InlineMath>{"[0,1,0,1]"}</InlineMath>{" become "}<InlineMath>{"\\widetilde X=[0,2,0,6]"}</InlineMath>{", which then passes through BatchNorm with momentum 1, ε = 10⁻⁵ and no learned scale or shift. The keep bits are one fixed draw, so every situation uses the same mask. The batch enters at the top; the gate and BatchNorm are white operation boxes, the violet box holds BatchNorm's stored buffers, and a solid white arrow marks a write or a read. The axis at the bottom shows the outputs against ±1. Choose a situation and follow what reaches BatchNorm, what it divides by, and whether it writes its stored buffers."}</Prose>
 
 <DropoutModeLab />
 
-<Prose>{"In the training pass the batch variance uses divisor 4, giving 6; the stored running variance is the unbiased estimate with divisor 3, giving 8. Do not confuse population variance 6 with the stored finite-batch estimate 8. Evaluation then maps the clean inputs 1 and 3 to approximately "}<InlineMath>{"-0.353553"}</InlineMath>{" and "}<InlineMath>{"0.353553"}</InlineMath>{". Training inside "}<code>{"no_grad()"}</code>{" gives the same numbers and still writes the buffers, which is the trap in practice 4."}</Prose>
+<Prose>{"In the training pass the batch variance uses divisor 4, giving 6; the stored running variance is the unbiased estimate with divisor 3, giving 8. Do not confuse population variance 6 with the stored finite-batch estimate 8. Evaluation then maps the clean inputs 1 and 3 to approximately "}<InlineMath>{"-0.353553"}</InlineMath>{" and "}<InlineMath>{"0.353553"}</InlineMath>{". Training inside "}<code>{"no_grad()"}</code>{" gives the same numbers and still writes the buffers: switching off gradient tracking is not switching to evaluation."}</Prose>
 
 <Prose>{"Placing masking after a particular BatchNorm avoids directly masking that layer's input, but later normalization layers may still see altered distributions. LayerNorm and GroupNorm do not have the same running-statistic mismatch, yet they are not immune to masking. LayerNorm of "}<InlineMath>{"[1,3]"}</InlineMath>{" is approximately "}<InlineMath>{"[-1,1]"}</InlineMath>{"; after the mask produces "}<InlineMath>{"[2,0]"}</InlineMath>{", it is approximately "}<InlineMath>{"[1,-1]"}</InlineMath>{". The representation reversed."}</Prose>
 
-<Prose>{"Our state probe verifies that "}<code>{"no_grad()"}</code>{" in training still increments a BatchNorm counter. For functional calls, pass "}<code>{"training=self.training"}</code>{" during ordinary operation; a hardcoded "}<code>{"True"}</code>{" deliberately ignores "}<code>{"eval()"}</code>{"."}</Prose>
+<Prose>{"In PyTorch, a BatchNorm layer in training mode inside "}<code>{"no_grad()"}</code>{" still increments its "}<code>{"num_batches_tracked"}</code>{" counter; printing that buffer before and after one call shows it. For functional calls, pass "}<code>{"training="}<wbr />{"self.training"}</code>{" during ordinary operation; a hardcoded "}<code>{"True"}</code>{" deliberately ignores "}<code>{"eval()"}</code>{"."}</Prose>
 
 <H2>{"Use the mask contract in a library without changing its meaning"}</H2>
 
-<Prose>{"Everything so far fits in one function. Read "}<code>{"mask_values"}</code>{" in "}<a href={"/learn-assets/dropout-droppath-stochastic-depth/dropout-experiments.py"}>{"the complete program"}</a>{" before the model. It is the mask gate from §1, written once for a tensor of any shape: choose the broadcast shape from §3, draw Bernoulli bits once, multiply, divide by keep probability, and bypass sampling in evaluation. Its array work is O(number of activation values); the random mask contains only as many independent entries as its chosen shape. "}<code>{"fixtures"}</code>{" keeps masks fixed for forward/backward arithmetic, while "}<code>{"DigitModel"}</code>{" shows ordinary "}<code>{"nn.Dropout"}</code>{" training."}</Prose>
+<Prose>{"Everything so far fits in one function. Read "}<code>{"mask_values"}</code>{" in "}<a href={"/learn-assets/dropout-droppath-stochastic-depth/dropout-experiments.py"}>{"the complete program"}</a>{" before the model. It is the mask gate from §1, written once for a tensor of any shape: choose the broadcast shape from §3, draw Bernoulli bits once, multiply, divide by keep probability, and bypass sampling in evaluation. Its array work is O(number of activation values); the random mask contains only as many independent entries as its chosen shape. "}<code>{"worked_examples"}</code>{" fixes the masks for the forward and backward arithmetic of §§1–5, while "}<code>{"DigitModel"}</code>{" shows ordinary "}<code>{"nn.Dropout"}</code>{" training."}</Prose>
 
-<DropoutProgram title="Read the scratch mask and its axis contract" start="def mask_values" end="def fixtures" />
+<DropoutProgram title="Read the scratch mask and its axis contract" start="def mask_values" end="def worked_examples" />
 
 <Prose>{"The usual library interfaces for the four scopes of §3 are:"}</Prose>
 
-<CodeBlock language={"python"}>{"import torch\nfrom torch import nn\nfrom torchvision.ops import stochastic_depth\n\ntorch.manual_seed(9)\nfeatures = torch.arange(1., 17.).reshape(2, 2, 2, 2)\nelement = nn.Dropout(p=0.25)\nchannel = nn.Dropout2d(p=0.25)\nprint(element(features).shape, channel(features).shape)\nfor mode in (\"row\", \"batch\"):\n    branch = stochastic_depth(features, p=0.25, mode=mode, training=True)\n    print(mode, branch)\n    torch.testing.assert_close(\n        stochastic_depth(features, p=0.25, mode=mode, training=False), features)\nelement.eval()\nchannel.eval()\ntorch.testing.assert_close(element(features), features)\ntorch.testing.assert_close(channel(features), features)"}</CodeBlock>
+<CodeBlock language={"python"} filename={"library-dropout-shapes.py"}>{"import torch\nfrom torch import nn\nfrom torchvision.ops import stochastic_depth\n\ntorch.manual_seed(9)\nfeatures = torch.arange(1., 17.).reshape(2, 2, 2, 2)\nelement = nn.Dropout(p=0.25)\nchannel = nn.Dropout2d(p=0.25)\nprint(element(features).shape, channel(features).shape)\nfor mode in (\"row\", \"batch\"):\n    branch = stochastic_depth(features, p=0.25, mode=mode, training=True)\n    print(mode, branch)\n    torch.testing.assert_close(\n        stochastic_depth(features, p=0.25, mode=mode, training=False), features)\nelement.eval()\nchannel.eval()\ntorch.testing.assert_close(element(features), features)\ntorch.testing.assert_close(channel(features), features)"}</CodeBlock>
 
-<Prose>{"This standalone code needs compatible PyTorch/Torchvision versions. It requests the same mask geometry as the scratch implementation; its random draws differ. In "}<code>{"stochastic_depth"}</code>{", row means one bit per batch member, even when each member contains many tokens or pixels; batch means one bit for the entire supplied tensor. Both mask the supplied "}<strong>{"correction"}</strong>{", so the caller still adds the untouched residual input. The "}<a href={"https://docs.pytorch.org/vision/main/_modules/torchvision/ops/stochastic_depth.html"}>{"maintained implementation"}</a>{" makes that convention visible. Record the installed version when executing this newly prepared example."}</Prose>
+<Prose>{"This standalone code needs compatible PyTorch/Torchvision versions. It requests the same mask geometry as the scratch implementation; its random draws differ. In "}<code>{"stochastic_depth"}</code>{", row means one bit per batch member, even when each member contains many tokens or pixels; batch means one bit for the entire input tensor. Both mask the "}<strong>{"correction"}</strong>{", so the caller still adds the untouched residual input. The "}<a href={"https://docs.pytorch.org/vision/main/_modules/torchvision/ops/stochastic_depth.html"}>{"maintained implementation"}</a>{" makes that convention visible. This example runs with PyTorch 2.6 and Torchvision 0.21; its random draws, and so the printed tensors, can differ between versions."}</Prose>
 
 <DropoutProgram file="dropout-library-checks.py" title="Read the matched library checks and locked-feature solution" />
 
-<Prose>{""}<strong>{"Independent modification:"}</strong>{" add a "}<code>{"locked_features"}</code>{" case for a sequence "}<code>{"[N,T,D]"}</code>{", with independent bits shaped "}<code>{"[N,1,D]"}</code>{". Let the caller supply a fixed mask for a deterministic comparison. Return identity in eval, zeros at p1 in training, and "}<code>{"values * mask / (1-p)"}</code>{" otherwise. Then differentiate the sum of the output."}</Prose>
+<Prose>{""}<strong>{"Independent modification:"}</strong>{" add a "}<code>{"locked_features"}</code>{" case for a sequence "}<code>{"[N,T,D]"}</code>{", with independent bits shaped "}<code>{"[N,1,D]"}</code>{". Let the caller pass a fixed mask for a deterministic comparison. Return identity in eval, zeros at p = 1 in training, and "}<code>{"values * mask / (1-p)"}</code>{" otherwise. Then differentiate the sum of the output."}</Prose>
 
 <details>
 
@@ -225,7 +225,7 @@ export default {
 
 <summary>Solution and success criteria</summary>
 
-<Prose>{"For one example with time rows [1,2] and [3,4], p0.5 and mask [1,0], the result is [2,0] and [6,0]. The gradient of their total with respect to the input is [2,0] on both rows. A fresh backward mask or a "}<code>{"[N,T,D]"}</code>{" draw changes the contract. Test identity evaluation, p0 and p1 separately, and only then use random masks during training. A mask factory is a meaningful customization point; the loss, tensor gradients and optimizer can remain ordinary library operations."}</Prose>
+<Prose>{"For one example with time rows [1, 2] and [3, 4], p = 0.5 and mask [1, 0], the result is [2,0] and [6,0]. The gradient of their total with respect to the input is [2,0] on both rows. A fresh backward mask or a "}<code>{"[N,T,D]"}</code>{" draw changes the contract. Test identity evaluation, p = 0 and p = 1 separately, and only then use random masks during training. A mask factory is a meaningful customization point; the loss, tensor gradients and optimizer can remain ordinary library operations."}</Prose>
 
 </details>
 
@@ -237,9 +237,9 @@ export default {
 
 <Prose>{"A fixed stratified split uses 280 training and 120 validation examples, seed 22. Pixel values are divided by their known maximum 16. No fitted preprocessing uses validation data, and this small reused teaching split is not an official benchmark or final test. Download "}<a href={"/learn-assets/dropout-droppath-stochastic-depth/dropout-experiments.py"}>{"dropout-experiments.py"}</a>{", "}<a href={"/learn-assets/dropout-droppath-stochastic-depth/digits-400.csv"}>{"digits-400.csv"}</a>{" and the "}<a href={"/learn-assets/dropout-droppath-stochastic-depth/data-provenance.md"}>{"data provenance"}</a>{" into one directory. The program uses Python, PyTorch, NumPy and scikit-learn; run:"}</Prose>
 
-<CodeBlock language={"sh"}>{"python -m pip install torch numpy scikit-learn\npython dropout-experiments.py"}</CodeBlock>
+<CodeBlock language={"sh"} filename={"run-dropout-experiments.sh"}>{"python -m pip install torch numpy scikit-learn\npython dropout-experiments.py"}</CodeBlock>
 
-<Prose>{"The recorded run used Python 3.12.14, PyTorch 2.14.0 CPU, NumPy 2.3.5 and scikit-learn 1.9.1."}</Prose>
+<Prose>{"The results below come from a run with Python 3.12.14, PyTorch 2.14.0 (CPU), NumPy 2.3.5 and scikit-learn 1.9.1. Rerunning the same program with PyTorch 2.6.0 reproduces every unmasked baseline exactly but gives different masked results, because the stream of random dropout bits differs between PyTorch versions; the note after the seed-1 table shows how much."}</Prose>
 
 <DropoutProgram />
 
@@ -251,17 +251,17 @@ export default {
 
 <Prose>{"The mask producer is implemented explicitly for element, channel, row and batch shapes. The model's forward method makes placement visible. Training minimizes cross-entropy of raw logits; reported losses are deterministic evaluation-mode cross-entropy in natural-log units per example. Saved points at steps 0, 1, 25, 100, 200 and 400 are actual measurements, available in "}<a href={"/learn-assets/dropout-droppath-stochastic-depth/calculated-inputs.json"}>{"calculated-inputs.json"}</a>{"."}</Prose>
 
-<Prose>{""}<strong>{"Investigate:"}</strong>{" the next plot reads those saved runs; it does not train a model in your browser. White is the unmasked baseline and amber the selected masking variant, with the same family, seed and 400-update budget. The plot shows the shape of each fit; the final differences can be as small as 0.002, so read them from the table and the sentence beneath it. Compare the validation losses, then the correct counts and training losses. Explain why a smaller training–validation gap alone does not decide the winner."}</Prose>
+<Prose>{"How much does masking change the fit, and when? The next plot reads the saved runs; it does not train a model in your browser. The top panel plots cross-entropy on a log scale against updates on a square-root scale, with the unmasked baseline in white and the selected masking variant in amber, each labelled at its end; both share the family, seed and 400-update budget. The lower panel plots the variant's validation loss minus the baseline's at each checkpoint, so a final difference as small as 0.002 stays visible. Solid lines are validation; the toggle adds training as dashed lines. Segments join the six measured checkpoints (updates 0, 1, 25, 100, 200, 400). Compare the validation losses first, then the correct counts in the sentence under the controls."}</Prose>
 
 <DropoutMeasuredLab />
 
-<Prose>{"The complete seed-1 picture, from the same recorded runs:"}</Prose>
+<Prose>{"Seed 1 across all nine configurations, from the same run (residual rows name the mask mode and the endpoint of its zero-first schedule):"}</Prose>
 
-<NeuralTable caption={"Final validation results, seed 1, all nine recorded configurations"} headers={[<>{"Family"}</>,<>{"Mask configuration"}</>,<>{"CE"}</>,<>{"Correct / 120"}</>]} rows={[[<>{"MLP"}</>,<>{"none"}</>,<>{"0.088034"}</>,<>{"118"}</>],[<>{"MLP"}</>,<>{"element 0.2"}</>,<>{"0.090138"}</>,<>{"118"}</>],[<>{"MLP"}</>,<>{"element 0.5"}</>,<>{"0.111671"}</>,<>{"116"}</>],[<>{"MLP"}</>,<>{"element 0.8"}</>,<>{"0.144736"}</>,<>{"116"}</>],[<>{"Residual"}</>,<>{"none"}</>,<>{"0.136714"}</>,<>{"117"}</>],[<>{"Residual"}</>,<>{"row, endpoint 0.2"}</>,<>{"0.150095"}</>,<>{"117"}</>],[<>{"Residual"}</>,<>{"batch, endpoint 0.2"}</>,<>{"0.146876"}</>,<>{"117"}</>],[<>{"Residual"}</>,<>{"row, endpoint 0.5"}</>,<>{"0.157595"}</>,<>{"117"}</>],[<>{"Residual"}</>,<>{"batch, endpoint 0.5"}</>,<>{"0.167144"}</>,<>{"116"}</>]]} />
+<DropoutTable caption="Validation results after 400 updates, seed 1, all nine configurations (PyTorch 2.14 run)" headers={['Model and masking', 'Validation CE', 'Correct of 120']} rows={[['MLP, no masking', '0.088034', '118'], ['MLP, element 0.2', '0.090138', '118'], ['MLP, element 0.5', '0.111671', '116'], ['MLP, element 0.8', '0.144736', '116'], ['Residual, no masking', '0.136714', '117'], ['Residual, row 0.2', '0.150095', '117'], ['Residual, batch 0.2', '0.146876', '117'], ['Residual, row 0.5', '0.157595', '117'], ['Residual, batch 0.5', '0.167144', '116']]} />
 
 <Prose>{"All but the element-0.8 configuration classify all 280 training images correctly; that configuration gets 279. Even high dropout did not force chance-level training accuracy here."}</Prose>
 
-<Prose>{"Across seeds, the MLP's no-dropout validation correct count is 117–118, compared with 118 for all three element-0.2 runs. Seed 2's loss improves from 0.071144 to 0.067003 with 0.2, while seeds 1 and 3 slightly worsen. All recorded residual masking variants have worse final validation CE than their corresponding unmasked residual baseline. These observations support a narrow conclusion: masking is not clearly needed for this setup. They do not establish that a different dataset, architecture, schedule or training budget cannot benefit. If you change a rate or budget in the program, keep the baseline, retain the new outputs and identify that as another validation experiment; a final generalization claim requires a separate evaluation plan."}</Prose>
+<Prose>{"Across seeds, the MLP's no-dropout validation correct count is 117–118, compared with 118 for all three element-0.2 runs. Seed 2's loss improves from 0.071144 to 0.067003 with 0.2, while seeds 1 and 3 slightly worsen. Every residual masking variant in this run has worse final validation CE than its unmasked residual baseline. These observations support a narrow conclusion: masking is not clearly needed for this setup. That conclusion also depends on the particular masks drawn. With PyTorch 2.6.0 the same program draws different bits: seed 1's element-0.2 MLP then reaches validation CE 0.078873 instead of 0.090138, better than the baseline 0.088034 (identical in both versions), and the batch-0.2 residual model reaches 0.133029, better than its baseline 0.136714. Differences this small can change sign with the random draw. They do not establish that a different dataset, architecture, schedule or training budget cannot benefit. If you change a rate or budget in the program, keep the baseline, save the outputs and treat the comparison as another validation experiment, ideally over several seeds; a final generalization claim requires a separate evaluation plan."}</Prose>
 
 <H2>{"7. Optional: several predictions from one dropout model"}</H2>
 
@@ -281,11 +281,17 @@ export default {
 
 <Prose>{"The first term is the uncertainty of the averaged prediction; the second is how uncertain the passes were on their own. Their difference "}<InlineMath>{"D"}</InlineMath>{" is large only when individual passes are confident but point in different directions. In “Masks disagree”, entropy of the mean is "}<InlineMath>{"\\ln 2=0.693147"}</InlineMath>{", each pass has entropy 0.325083, and "}<InlineMath>{"D=0.368064"}</InlineMath>{". In “Each pass is unsure”, both passes already give "}<InlineMath>{"[0.5,0.5]"}</InlineMath>{", so the two entropies are equal and "}<InlineMath>{"D=0"}</InlineMath>{". This arithmetic is illustrative, separate from the measured digit outputs below."}</Prose>
 
-<Prose>{"To run MC dropout, put the model in evaluation mode first, then selectively enable its dropout modules, and keep BatchNorm in evaluation mode. With §5's batch, X̃ = [0, 2, 0, 6] then passes through BatchNorm's stored buffers (mean 2, variance 8), giving about [−0.707, 0, −0.707, 1.414], and BatchNorm writes nothing: our state probe verifies that selective dropout activation leaves its counter unchanged."}</Prose>
+<Prose>{"To run MC dropout, put the model in evaluation mode first, then selectively enable its dropout modules, and keep BatchNorm in evaluation mode. With §5's batch, X̃ = [0, 2, 0, 6] then passes through BatchNorm's stored buffers (mean 2, variance 8), giving about [−0.707, 0, −0.707, 1.414], and BatchNorm writes nothing: the complete program confirms that enabling only the dropout modules leaves BatchNorm's counter where it was."}</Prose>
 
-<Prose>{"Now the real model. The supplied "}<code>{"mc_measure"}</code>{" function uses the seed-1 MLP trained with "}<InlineMath>{"p=0.5"}</InlineMath>{", selected in advance for demonstration, and 100 fresh masks. It sets only "}<code>{"nn.Dropout"}</code>{" modules to training mode and restores evaluation afterward. Deterministic evaluation has CE 0.111671, Brier score 0.040718 and 116/120 correct. The actual MC mean has CE 0.113693, Brier score 0.042566 and the same correct count. Brier here is the mean over examples of the "}<strong>{"sum across ten classes"}</strong>{" of squared probability errors. Repeated inference did not improve these scores."}</Prose>
+<Prose>{"Now the real model, from the PyTorch 2.14 run. The program's "}<code>{"mc_measure"}</code>{" function uses the seed-1 MLP trained with "}<InlineMath>{"p=0.5"}</InlineMath>{", selected in advance for demonstration, and 100 fresh masks. It sets only "}<code>{"nn.Dropout"}</code>{" modules to training mode and restores evaluation afterward. Deterministic evaluation has CE 0.111671, Brier score 0.040718 and 116/120 correct. The actual MC mean has CE 0.113693, Brier score 0.042566 and the same correct count. Brier here is the mean over examples of the "}<strong>{"sum across ten classes"}</strong>{" of squared probability errors. Repeated inference did not improve these scores."}</Prose>
 
-<Prose>{"Probability spread can still reveal sensitivity to learned-feature availability. In the actual run, validation specimen source ID 299 is a digit 1 but the mean predicts 6; predictive entropy is 1.216163 and disagreement 0.493401. Source ID 251 is correctly classified as 4, with entropy 0.061497 and disagreement 0.020239. They illustrate the two quantities; they do not set an error-detection threshold. The drawing below averages the first T of the 100 recorded passes for the three digits whose individual passes were saved; all three are correctly classified, low-disagreement cases, so source 299 is not among them."}</Prose>
+<Prose>{"Probability spread can still reveal sensitivity to which learned features are available. The next drawing shows two validation digits after all 100 passes: for each class, the violet bar is the mean probability and the white bar spans the passes' spread around it."}</Prose>
+
+<MonteCarloSummaryFigure />
+
+<Prose>{"Source 299 is a 1, but the mean predicts 6, with 0.4479 against 0.3415 for 1, and both bars carry wide spreads: individual passes swing between the two classes. Its entropy of the mean is 1.216163 nats and its disagreement 0.493401. Source 251 is correctly classified as 4, with mean probability 0.9905 and almost no spread: entropy 0.061497, disagreement 0.020239. They illustrate the two quantities; they do not set an error-detection threshold."}</Prose>
+
+<Prose>{"How does the average settle as passes accumulate? The program saved every individual pass only for three validation digits, all correctly classified and low in disagreement. The next drawing averages the first T of their 100 passes; choose a digit and move T."}</Prose>
 
 <DropoutMonteCarloLab />
 
@@ -309,19 +315,19 @@ export default {
 
 <DropBlockFootprintFigure />
 
-<Prose>{"Neighboring activations can encode similar evidence, so a local detector can often use the retained neighbors around scattered gaps. A block removes an entire neighborhood and asks the network to use evidence elsewhere. DropBlock samples block centers and expands them into blocks. Overlap and boundaries mean the center probability is not the final fraction removed, and its normalization also accounts for retained positions. Read the "}<a href={"https://proceedings.neurips.cc/paper/2018/file/7edcfb2d8f6a659ef4cd1e6c9b6d7079-Paper.pdf"}>{"original paper, Figure 1 and Algorithm 1"}</a>{" for the full sampling recipe; the figure above shows only the footprint."}</Prose>
+<Prose>{"Neighboring activations can encode similar evidence, so a local detector can often use the remaining neighbors around scattered gaps. A block removes an entire neighborhood and asks the network to use evidence elsewhere. DropBlock samples block centers and expands them into blocks. Overlap and boundaries mean the center probability is not the final fraction removed, and its normalization also accounts for kept positions. Read the "}<a href={"https://proceedings.neurips.cc/paper/2018/file/7edcfb2d8f6a659ef4cd1e6c9b6d7079-Paper.pdf"}>{"DropBlock paper, Figure 1 and Algorithm 1"}</a>{" for the full sampling recipe; the figure above shows only the footprint."}</Prose>
 
 <Prose>{"The other direction is finer than a unit. "}<strong>{"DropConnect"}</strong>{" masks weights rather than activations. Compare the two on the same small layer: two hidden values feeding two recipients r₁ and r₂."}</Prose>
 
 <DropConnectTopologyFigure />
 
-<Prose>{"Dropping the activation "}<InlineMath>{"h_2"}</InlineMath>{" removes its contribution to every recipient: in the matrix, a whole column of the effective weights becomes 0. Masking individual weights can remove different connections to different recipients, so part of a column survives. This comparison applies our inverted convention to both operations; it does not assert that the original DropConnect paper used that convention. "}<a href={"https://proceedings.mlr.press/v28/wan13.pdf"}>{"Wan et al., section 2.2"}</a>{" develops the connection-mask model and its own inference approximation."}</Prose>
+<Prose>{"Dropping the activation "}<InlineMath>{"h_2"}</InlineMath>{" removes its contribution to every recipient: in the matrix, a whole column of the effective weights becomes 0. Masking individual weights can remove different connections to different recipients, so part of a column survives. This comparison applies our inverted convention to both operations; it does not assert that Wan et al. used that convention. "}<a href={"https://proceedings.mlr.press/v28/wan13.pdf"}>{"Wan et al., section 2.2"}</a>{" develops the connection-mask model and its own inference approximation."}</Prose>
 
 <H3>{"Preserve an old state, or perturb a branch mixture?"}</H3>
 
 <Prose>{""}<strong>{"Zoneout"}</strong>{" carries selected previous recurrent-state values forward instead of replacing them with zero. If the old state is 0.7 and a proposed update is 0.2, a preserve decision returns 0.7. It is a memory-preserving intervention across time, not ordinary hidden dropout under another name. "}<a href={"https://arxiv.org/abs/1606.01305"}>{"Zoneout"}</a>{"."}</Prose>
 
-<Prose>{""}<strong>{"Shake-Shake"}</strong>{" blends two residual branches with a random coefficient. For branch outputs 1 and 3 and forward coefficient 0.25, the correction is "}<InlineMath>{"0.25(1)+0.75(3)=2.5"}</InlineMath>{". Its original training procedure samples another coefficient for the backward pass: with 0.75 and upstream gradient 1, the branch gradients are 0.75 and 0.25. Those are deliberately different from differentiating the fixed forward mixture, which would give 0.25 and 0.75. Test-time coefficients are 0.5. This explains why simply adding a random multiplier with ordinary automatic differentiation does not reproduce the full procedure. "}<a href={"https://arxiv.org/pdf/1705.07485"}>{"Shake-Shake, sections 1.2–1.3"}</a>{"."}</Prose>
+<Prose>{""}<strong>{"Shake-Shake"}</strong>{" blends two residual branches with a random coefficient. For branch outputs 1 and 3 and forward coefficient 0.25, the correction is "}<InlineMath>{"0.25(1)+0.75(3)=2.5"}</InlineMath>{". The published procedure samples another coefficient for the backward pass: with 0.75 and upstream gradient 1, the branch gradients are 0.75 and 0.25. Those are deliberately different from differentiating the fixed forward mixture, which would give 0.25 and 0.75. Test-time coefficients are 0.5. This explains why simply adding a random multiplier with ordinary automatic differentiation does not reproduce the full procedure. "}<a href={"https://arxiv.org/pdf/1705.07485"}>{"Shake-Shake, sections 1.2–1.3"}</a>{"."}</Prose>
 
 <Prose>{""}<strong>{"ShakeDrop"}</strong>{" develops a related residual regularizer with a different forward/backward recipe and stabilization behavior. It deserves its own implementation study; arbitrary branch noise is not interchangeable with it. "}<a href={"https://arxiv.org/abs/1802.02375"}>{"ShakeDrop"}</a>{"."}</Prose>
 
@@ -339,15 +345,15 @@ export default {
 
 <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>{"9. Practice with changed inputs"}</H2>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Repair the scaling"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Repair the evaluation rule"}</H3>
 
-<Prose>{"A value 3 survives with probability 0.75. A program multiplies survivors by 0.75. What are its expected output and the correct survivor value?"}</Prose>
+<Prose>{"A layer was trained with inverted dropout at p = 0.2, so training divided survivors by 0.8. Its evaluation code still multiplies every activation by the keep probability, as the historical convention did. An activation h = 5 reaches it. What does evaluation return, what should it return, and what was this activation's average value during training?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Distinguish the chance of survival from the value conditional on survival."}</Prose>
+<Prose>{"Work out the training-time average from its two outcomes, then compare it with each evaluation rule."}</Prose>
 
 </details>
 
@@ -355,13 +361,13 @@ export default {
 
 <summary>Worked solution</summary>
 
-<Prose>{"Its expectation is "}<InlineMath>{"0.75(3\\cdot0.75)=1.6875"}</InlineMath>{". Correct inverted scaling returns "}<InlineMath>{"3/0.75=4"}</InlineMath>{" when kept and 0 otherwise, giving expectation 3."}</Prose>
+<Prose>{"During training the value was 5/0.8 = 6.25 with probability 0.8 and 0 with probability 0.2, so its average was 0.8 × 6.25 = 5. Correct inverted evaluation returns 5 and applies no factor. The buggy rule returns 0.8 × 5 = 4, so every later layer sees inputs 20% smaller than the scale it was trained on. Remove the multiplication; it belongs only in a model trained with the historical unscaled convention."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"2. Follow a different update"}</H3>
 
-<Prose>{"Let "}<InlineMath>{"h=[2,-1]"}</InlineMath>{", "}<InlineMath>{"w=[0.5,1]"}</InlineMath>{", target 0, "}<InlineMath>{"q=0.5"}</InlineMath>{", mask "}<InlineMath>{"[0,1]"}</InlineMath>{", half-squared loss. Find output, weight gradient and weights after an SGD step of 0.1."}</Prose>
+<Prose>{"Let "}<InlineMath>{"h=[1,3]"}</InlineMath>{", "}<InlineMath>{"w=[0.4,0.13]"}</InlineMath>{", target 0, "}<InlineMath>{"q=0.5"}</InlineMath>{", mask "}<InlineMath>{"[0,1]"}</InlineMath>{", half-squared loss. Find output, weight gradient and weights after one SGD step with learning rate 0.02."}</Prose>
 
 <details>
 
@@ -375,19 +381,19 @@ export default {
 
 <summary>Worked solution</summary>
 
-<Prose>{"Masked input "}<InlineMath>{"[0,-2]"}</InlineMath>{", output −2, loss 2, gradient "}<InlineMath>{"[0,4]"}</InlineMath>{", new weights "}<InlineMath>{"[0.5,0.6]"}</InlineMath>{". With the same mask the new output is −1.2 and loss 0.72."}</Prose>
+<Prose>{"Masked input "}<InlineMath>{"[0,6]"}</InlineMath>{", output 0.78, loss 0.3042, gradient "}<InlineMath>{"[0,4.68]"}</InlineMath>{" (the dropped input gives its weight no gradient), new weights "}<InlineMath>{"[0.4,0.0364]"}</InlineMath>{". With the same mask the new output is 0.2184 and loss about 0.023849."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"3. Design the mask axes"}</H3>
 
-<Prose>{"For "}<InlineMath>{"[N,T,D]=[3,5,4]"}</InlineMath>{", hide a feature consistently over all time positions for each example, but allow different examples to keep different features. What mask shape is appropriate?"}</Prose>
+<Prose>{"A convolutional feature tensor has shape [N, C, H, W] = [4, 3, 6, 6]. You want to hide whole horizontal rows of each feature map: within one example and channel, every row is kept or dropped as a unit, different rows decide independently, and different channels and examples also decide independently. What mask shape gives this, and how many independent bits does one draw use?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"List which axis must share a decision, and which axes need independent decisions."}</Prose>
+<Prose>{"Give size 1 to each axis whose positions must share a decision; keep the full size on axes whose positions decide separately."}</Prose>
 
 </details>
 
@@ -395,19 +401,19 @@ export default {
 
 <summary>Worked solution</summary>
 
-<Prose>{""}<InlineMath>{"[3,1,4]"}</InlineMath>{". A "}<InlineMath>{"[3,5,4]"}</InlineMath>{" mask varies over time; "}<InlineMath>{"[3,1,1]"}</InlineMath>{" hides the whole example's branch; "}<InlineMath>{"[1,1,4]"}</InlineMath>{" forces the same feature decisions across examples. Actual recurrent placement needs its own temporal-state reasoning."}</Prose>
+<Prose>{"[4, 3, 6, 1], with 4 × 3 × 6 = 72 bits; each bit is broadcast along the 6 columns of its row. [4, 3, 6, 6] would decide every value separately, [4, 3, 1, 1] would drop whole channels, [4, 3, 1, 6] would drop columns, and [1, 3, 6, 1] would force every example to hide the same rows."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Catch two validation bugs"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Find the state that validation changes"}</H3>
 
-<Prose>{"A model with dropout and BatchNorm is scored inside "}<code>{"no_grad()"}</code>{" after training. A second engineer “fixes” its randomness by resetting the random seed before each prediction."}</Prose>
+<Prose>{"A self-training setup has a student and a teacher network, both with dropout and GroupNorm and no BatchNorm. After each optimizer step the teacher's weights move toward the student's: teacher ← 0.99 · teacher + 0.01 · student. To score the teacher, an engineer leaves it in "}<code>{"train()"}</code>{" mode inside "}<code>{"no_grad()"}</code>{", and also calls the moving-average update once per validation batch “so the teacher stays current”. One teacher weight is 1.0 and the matching student weight is 2.0 when validation starts; validation has 10 batches and the student does not change during it. What state changes during validation, what randomness is present, and what is that teacher weight afterwards?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Separate whether gradients are recorded, whether modules use training behavior, and whether a random draw is repeated."}</Prose>
+<Prose>{"Separate three things: whether gradients are tracked, whether modules use training behavior, and which buffers or weights are written."}</Prose>
 
 </details>
 
@@ -415,19 +421,19 @@ export default {
 
 <summary>Worked solution</summary>
 
-<Prose>{""}<code>{"no_grad()"}</code>{" alone leaves training behavior active. Resetting the seed repeats randomness rather than making the intended deterministic predictor; BatchNorm state can still change. Use "}<code>{"eval()"}</code>{" plus no gradient recording for ordinary validation. For an explicitly requested MC procedure, selectively enable dropout and draw fresh masks without modifying BatchNorm state."}</Prose>
+<Prose>{""}<code>{"no_grad()"}</code>{" only stops gradient tracking, so the teacher in "}<code>{"train()"}</code>{" still samples dropout masks: its validation predictions are noisy and differ between runs. GroupNorm keeps no running buffers, so it computes the same statistics in either mode and writes nothing. The moving-average update is a write: after ten calls the teacher weight is 2 − 0.99¹⁰ ≈ 1.095618, although no training happened, so the scored teacher is not the one that existed before validation. Score the teacher with "}<code>{"teacher.eval()"}</code>{" inside "}<code>{"no_grad()"}</code>{", and run the moving-average update only after optimizer steps."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"5. Choose from evidence"}</H3>
 
-<Prose>{"Model A scores training CE 0.01 and validation CE 0.20. Model B scores 0.30 on both. Which has the smaller gap, and which has the better observed validation loss?"}</Prose>
+<Prose>{"Three models were scored on the same 120 validation examples. A: training CE 0.02, validation CE 0.31. B: 0.16 and 0.22. C: 0.30 and 0.41. Which model do you select, and is its training–validation gap the reason? A fourth model D then scores 0.40 and 0.41; does it change your choice?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Compute the two gaps, then compare the validation objective independently of those gaps."}</Prose>
+<Prose>{"Compute the four gaps, then rank the validation losses on their own."}</Prose>
 
 </details>
 
@@ -435,13 +441,13 @@ export default {
 
 <summary>Worked solution</summary>
 
-<Prose>{"B has zero gap; A has lower validation loss. B's small gap is compatible with underfitting. These values are a hypothetical diagnostic, not the digit measurements. The gap alone is not the selection objective."}</Prose>
+<Prose>{"Gaps: A 0.29, B 0.06, C 0.11, D 0.01. Select B because its validation CE, 0.22, is the lowest; that it also has the smallest gap among A–C is a coincidence here, not the reason. D's gap is smaller still, but its validation CE of 0.41 is worse, so B remains the choice; D's tiny gap is compatible with underfitting. Because B was selected using these 120 examples, its 0.22 is an optimistic estimate, and a final claim needs separate data. These values are hypothetical, not the digit measurements."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"6. Count blocks and distinguish conventions"}</H3>
 
-<Prose>{"Six blocks use a zero-first schedule ending at drop probability 0.4. Find the rates and expected active count. A programmer computes every correction before masking. Does your answer predict saved computation?"}</Prose>
+<Prose>{"Six blocks use a zero-first schedule ending at drop probability 0.35. Find the rates and expected active count. A programmer computes every correction before masking. Does your answer predict saved computation?"}</Prose>
 
 <details>
 
@@ -455,19 +461,19 @@ export default {
 
 <summary>Worked solution</summary>
 
-<Prose>{"Rates "}<InlineMath>{"[0,0.08,0.16,0.24,0.32,0.4]"}</InlineMath>{" sum to 1.2, so expected active count is 4.8. Every correction was computed; 20% fewer active contributions does not imply 20% less computation."}</Prose>
+<Prose>{"Rates "}<InlineMath>{"[0,\\ 0.07,\\ 0.14,\\ 0.21,\\ 0.28,\\ 0.35]"}</InlineMath>{" sum to 1.05, so expected active count is 6 − 1.05 = 4.95. Every correction was computed; 17.5% fewer active contributions does not imply 17.5% less computation."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"7. Explain a zero uncertainty score"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"7. Read a disagreement score"}</H3>
 
-<Prose>{"Every MC pass assigns probability 0.99 to the same wrong class. What does low mask disagreement establish?"}</Prose>
+<Prose>{"Four MC passes on a two-class input whose true class is B give π = [0.04, 0.96] three times and [0.7, 0.3] once, with class A first. Compute the mean prediction, the entropy of the mean, the average entropy of the passes and D, in nats. Does a positive disagreement mean the averaged prediction is wrong?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Ask what changes across the sampled predictions and what information about correctness the masks actually provide."}</Prose>
+<Prose>{"Average the probability vectors first; then compute each entropy with the natural logarithm."}</Prose>
 
 </details>
 
@@ -475,7 +481,7 @@ export default {
 
 <summary>Worked solution</summary>
 
-<Prose>{"The sampled masks agree, not that the prediction is correct or the input familiar. More passes estimate that agreement more precisely. Assess probability quality and any deferral policy against observed outcomes on relevant held-out data."}</Prose>
+<Prose>{"The mean is [0.205, 0.795], which picks B, the correct class. Its entropy is 0.507256. The passes' entropies are 0.167944 three times and 0.610864 once, averaging 0.278674, so D = 0.228582. D is positive because one mask flips the decision, not because the average is wrong. Disagreement measures how much the prediction depends on which features the masks hide; whether high-disagreement inputs are more often wrong must be checked against held-out outcomes."}</Prose>
 
 </details></div></section>
 

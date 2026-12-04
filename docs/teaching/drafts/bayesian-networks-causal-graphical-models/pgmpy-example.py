@@ -1,4 +1,4 @@
-"""Optional documented library route; written, not executed in phase one.
+"""Optional library route: the alarm network through pgmpy.
 
 Install a compatible pgmpy in your own environment, then run this file.
 The five-node teaching network is unrelated to the larger named ALARM dataset.

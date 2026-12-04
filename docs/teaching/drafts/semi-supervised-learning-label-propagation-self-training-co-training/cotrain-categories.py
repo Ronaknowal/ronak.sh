@@ -1,4 +1,4 @@
-"""Complete categorical co-training mechanism; authored fixture, not a benchmark."""
+"""Complete categorical co-training mechanism on seven constructed rows; not a benchmark."""
 from collections import defaultdict
 
 

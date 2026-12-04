@@ -1,39 +1,42 @@
-/* Structure drawings for the Depthwise lesson. Scoped to .dd-svg so KaTeX svgs are untouched. */
+/* Structure drawings for the Depthwise lesson. Scoped to .dd-svg so KaTeX svgs are untouched.
+   Every drawing is at most 336 units wide; it renders at least 1:1 in a 349 px column and at
+   most 1.3× its natural width, so 13-unit labels never fall below 12 CSS px. */
 .depthwise-lesson { --dd-input: #77cddb; --dd-param: #e4b752; --dd-computed: #be9cf5; --dd-gradient: #eda064; }
 .depthwise-lesson .dd-figure { margin-block: 1.25rem; }
-.depthwise-lesson svg.dd-svg { display: block; width: 100%; height: auto; margin: 0.5rem auto; }
-.depthwise-lesson svg.dd-svg-tensor { max-width: 400px; }
-.depthwise-lesson svg.dd-svg-tensor-wide { max-width: 480px; }
-.depthwise-lesson svg.dd-svg-groups { max-width: 470px; }
-.depthwise-lesson svg.dd-svg-shuffle { max-width: 420px; }
-.depthwise-lesson svg.dd-svg-dilated { max-width: 460px; }
-.depthwise-lesson svg.dd-svg-gridding { max-width: 420px; }
-.depthwise-lesson svg.dd-svg-blocks { max-width: 440px; }
-.depthwise-lesson svg.dd-svg-aspp { max-width: 440px; }
-.depthwise-lesson svg.dd-svg-footprint { max-width: 380px; }
-.depthwise-lesson svg.dd-svg-spectrum, .depthwise-lesson svg.dd-svg-factors { max-width: 400px; }
+.depthwise-lesson svg.dd-svg { display: block; width: 100%; height: auto; max-width: calc(var(--w) * 1.3px); margin: 0.5rem auto; overflow: visible; }
+.depthwise-lesson .dd-panels { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 0.75rem 1.75rem; margin-block: 0.5rem; }
+.depthwise-lesson .dd-panels > svg.dd-svg { flex: none; width: calc(var(--w) * 1.1px); max-width: 100%; margin: 0; }
+.depthwise-lesson .dd-caption { margin: 0.4rem 0 0; color: #bdbdbd; font-size: 0.9rem; line-height: 1.5; text-align: center; }
 
-.depthwise-lesson .dd-svg text { font: 11px ui-sans-serif, system-ui, sans-serif; fill: #d6d6d6; }
+.depthwise-lesson .dd-svg text { font: 13px ui-sans-serif, system-ui, sans-serif; fill: #d6d6d6; paint-order: stroke; stroke: #0b0b0b; stroke-width: 3px; stroke-linejoin: round; }
 .depthwise-lesson .dd-svg .dd-heading { font-weight: 600; fill: #ececec; }
-.depthwise-lesson .dd-svg .dd-note, .depthwise-lesson .dd-svg .dd-row-label { fill: #a8a8a8; }
+.depthwise-lesson .dd-svg .dd-note, .depthwise-lesson .dd-svg .dd-row-label { fill: #b4b4b4; }
 .depthwise-lesson .dd-svg .dd-input-text { fill: var(--dd-input); }
 .depthwise-lesson .dd-svg .dd-param-text { fill: var(--dd-param); }
 .depthwise-lesson .dd-svg .dd-computed-text { fill: var(--dd-computed); }
-.depthwise-lesson .dd-svg .dd-op-text { font-size: 15px; fill: #f2f2f2; }
-.depthwise-lesson .dd-svg .dd-op-text-small { fill: #f2f2f2; font-size: 10.5px; }
-.depthwise-lesson .dd-svg .dd-bar-value { font-size: 9.5px; fill: #cfcfcf; }
+.depthwise-lesson .dd-svg .dd-op-text { font-size: 16px; fill: #f2f2f2; }
+.depthwise-lesson .dd-svg .dd-op-text-small { fill: #f2f2f2; font-size: 13px; }
+.depthwise-lesson .dd-svg .dd-bar-value { font-size: 12.5px; fill: #cfcfcf; }
+.depthwise-lesson .dd-svg .dd-cell-text { font-size: 13px; fill: #f0f0f0; }
+.depthwise-lesson .dd-svg .dd-node-text { font-size: 12.5px; fill: #e8e8e8; }
+.depthwise-lesson .dd-svg .dd-grad-text { fill: var(--dd-gradient); }
 
 .depthwise-lesson .dd-cell { fill: #141414; stroke-width: 1; }
 .depthwise-lesson .dd-input { stroke: rgba(119, 205, 219, 0.7); }
 .depthwise-lesson .dd-param { stroke: rgba(228, 183, 82, 0.85); fill: rgba(228, 183, 82, 0.16); }
 .depthwise-lesson .dd-computed { stroke: rgba(190, 156, 245, 0.8); fill: rgba(190, 156, 245, 0.1); }
+.depthwise-lesson .dd-centre-cell { fill: #4a3a1c; stroke: var(--dd-param); stroke-width: 1; }
+.depthwise-lesson .dd-pad-cell { fill: #101010; stroke: #6a6a6a; stroke-dasharray: 3 2; }
 .depthwise-lesson .dd-traced { fill: none; stroke: #fff; stroke-width: 2.5; }
 .depthwise-lesson .dd-wire { stroke: #8c8c8c; stroke-width: 1.3; fill: none; }
 .depthwise-lesson .dd-weight-wire { stroke: rgba(228, 183, 82, 0.75); stroke-width: 1.4; }
+.depthwise-lesson .dd-dot-param { fill: var(--dd-param); }
+.depthwise-lesson .dd-fine-guide { stroke: #333; stroke-width: 1; }
 .depthwise-lesson .dd-reach-wire { stroke: #fff; stroke-width: 2.2; }
 .depthwise-lesson .dd-faint { opacity: 0.35; }
-.depthwise-lesson .dd-divider { stroke: #4a4a4a; stroke-dasharray: 4 4; }
+.depthwise-lesson .dd-divider { stroke: #5a5a5a; stroke-dasharray: 4 4; }
 .depthwise-lesson .dd-op { fill: #121212; stroke: #e6e6e6; stroke-width: 1.4; }
+.depthwise-lesson .dd-op-stroke { fill: none; stroke: #f2f2f2; stroke-width: 1.6; }
 .depthwise-lesson .dd-node { fill: #161616; stroke-width: 1.6; }
 .depthwise-lesson .dd-node-input { stroke: var(--dd-input); }
 .depthwise-lesson .dd-node-computed { stroke: var(--dd-computed); }
@@ -43,7 +46,7 @@
 .depthwise-lesson .dd-tap { fill: rgba(228, 183, 82, 0.75); }
 .depthwise-lesson .dd-span { fill: none; stroke: #bdbdbd; stroke-dasharray: 3 3; }
 .depthwise-lesson .dd-reached { fill: rgba(190, 156, 245, 0.85); }
-.depthwise-lesson .dd-hole { fill: #141414; stroke: #3c3c3c; }
+.depthwise-lesson .dd-hole { fill: #141414; stroke: #4a4a4a; }
 
 .depthwise-lesson .dd-slab { stroke-width: 1.6; }
 .depthwise-lesson .dd-slab-input { fill: rgba(119, 205, 219, 0.18); stroke: var(--dd-input); }
@@ -65,27 +68,33 @@
 .depthwise-lesson .dd-bar-kept { fill: rgba(228, 183, 82, 0.8); }
 .depthwise-lesson .dd-bar-dropped { fill: none; stroke: #9a9a9a; stroke-dasharray: 3 2; }
 
+/* Value grids: all columns when they fit, otherwise one 12 × 3 block per kernel row. */
 .depthwise-lesson .dd-value-block { min-width: 0; margin-block: 0.5rem; }
 .depthwise-lesson .dd-grid-label { margin: 0 0 0.35rem; color: #cfcfcf; font-size: 0.9rem; }
-.depthwise-lesson .dd-value-scroll { overflow-x: auto; max-width: 100%; }
-.depthwise-lesson .dd-value-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(2.6rem, 1fr)); gap: 2px; width: max-content; min-width: min(100%, calc(var(--cols) * 2.9rem)); }
-.depthwise-lesson .dd-value-grid > span { padding: 0.25rem 0.15rem; text-align: center; font: 0.75rem ui-monospace, monospace; }
+.depthwise-lesson .dd-grid-sub { margin: 0 0 0.25rem; color: #b4b4b4; font-size: 0.8rem; }
+.depthwise-lesson .dd-value-blocks { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+.depthwise-lesson .dd-value-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(2.6rem, auto)); gap: 2px; width: max-content; max-width: 100%; }
+.depthwise-lesson .dd-value-grid > span { padding: 0.25rem 0.15rem; text-align: center; font: 0.75rem "JetBrains Mono", "Fira Code", Consolas, ui-monospace, monospace; }
 .depthwise-lesson .dd-positive { background: #332716; color: #f3d48f; }
 .depthwise-lesson .dd-negative { background: #172b3b; color: #acd7f1; }
 .depthwise-lesson .dd-zero { background: #202020; color: #ccc; }
 
+/* Topic tables: wrap first, then each row becomes a labelled card. */
+.depthwise-lesson .dd-table-wrap { margin-block: 1rem; max-width: 100%; }
+.depthwise-lesson .dd-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.depthwise-lesson .dd-table caption, .depthwise-lesson .dd-table-caption { text-align: left; font-weight: 500; padding: 0.4rem 0 0.6rem; margin: 0; line-height: 1.55; color: #e6e6e6; }
+.depthwise-lesson .dd-table :is(th, td) { padding: 0.4rem 0.6rem; border-bottom: 1px solid #333; text-align: left; vertical-align: top; overflow-wrap: normal; }
+.depthwise-lesson .dd-table thead th { color: #cfcfcf; font-weight: 500; border-bottom-color: #555; }
+.depthwise-lesson .dd-table tbody th { font-weight: 500; }
+.depthwise-lesson .dd-cards ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.depthwise-lesson .dd-cards li { border-top: 1px solid #3a3a3a; padding-top: 0.5rem; }
+.depthwise-lesson .dd-cards dl { margin: 0; display: grid; gap: 0.2rem; }
+.depthwise-lesson .dd-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 0.6rem; }
+.depthwise-lesson .dd-cards dt { color: #a8a8a8; font-size: 0.85rem; }
+.depthwise-lesson .dd-cards dt::after { content: ':'; }
+.depthwise-lesson .dd-cards dd { margin: 0; }
+
 /* Worked-number drawings (DepthwiseFlowFigures.jsx) */
-.depthwise-lesson svg.dd-svg-dense { max-width: 440px; }
-.depthwise-lesson svg.dd-svg-gradient { max-width: 460px; }
-.depthwise-lesson svg.dd-svg-interval { max-width: 430px; }
-.depthwise-lesson svg.dd-svg-receptive { max-width: 440px; }
-.depthwise-lesson svg.dd-svg-sign { max-width: 420px; }
-.depthwise-lesson svg.dd-svg-pipeline { max-width: 340px; }
-.depthwise-lesson svg.dd-svg-stride { max-width: 440px; }
-.depthwise-lesson .dd-svg .dd-cell-text { font-size: 12.5px; fill: #f0f0f0; }
-.depthwise-lesson .dd-svg .dd-node-text { font-size: 8.5px; fill: #e8e8e8; }
-.depthwise-lesson .dd-svg .dd-label-small { font-size: 10px; fill: #bdbdbd; }
-.depthwise-lesson .dd-svg .dd-grad-text { fill: var(--dd-gradient); }
 .depthwise-lesson .dd-param-box { fill: rgba(228, 183, 82, 0.1); stroke: var(--dd-param); stroke-width: 1.3; }
 .depthwise-lesson .dd-back { fill: none; stroke: var(--dd-gradient); stroke-width: 1.6; stroke-dasharray: 4 3; }
 .depthwise-lesson .dd-head-fwd { fill: #8c8c8c; }
@@ -98,4 +107,3 @@
 .depthwise-lesson .dd-dimension { fill: none; stroke: #bdbdbd; stroke-width: 1.2; }
 .depthwise-lesson .dd-replaced { stroke: #fff; stroke-width: 2.5; }
 .depthwise-lesson .dd-slab-dilated { fill: rgba(190, 156, 245, 0.16); stroke: var(--dd-param); stroke-dasharray: 4 2; }
-.depthwise-lesson .dd-svg .dd-under { font-size: 10.5px; }

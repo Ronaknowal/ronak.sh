@@ -1,10 +1,38 @@
-import "./python-mechanism-figures.css";
+import { Arrow, Drawing, Markers, useMarkers } from "./TestingFigures.jsx";
+
+// Section 3: one chain of components, and the part of it each kind of test exercises.
+const parts = [
+  ["readings.txt", "a real file on disk"],
+  ['open(…, encoding="utf-8")', "path, open, decode, read lines"],
+  ["float(line)", "skip blanks, convert each line"],
+  ["sum / len → 21.0", "the calculation"],
+  ["print(...)", "the report a user sees"],
+];
+const top = i => 20 + i * 62;
+
+function Bracket({ x, from, to, label, tone = "n", dashed = false }) {
+  const y1 = top(from), y2 = top(to) + 44;
+  return <g>
+    <path className={`tdd-ln tdd-ln--${tone}${dashed ? " tdd-dash" : ""}`} d={`M${x + 8},${y1} L${x},${y1} L${x},${y2} L${x + 8},${y2}`} />
+    <text className={`tdd-t-s${tone === "a" ? " tdd-t-amber" : ""}`} transform={`translate(${x - 5} ${(y1 + y2) / 2}) rotate(-90)`} textAnchor="middle">{label}</text>
+  </g>;
+}
 
 export function TestingBoundaryFigure() {
-  return <figure className="pmf-figure" data-python-figure="test-boundary">
-    <figcaption><strong>The test's starting point determines what it exercises.</strong><span>These are the two concrete examples below, with the same numeric readings.</span></figcaption>
-    <div className="pmf-test-route"><strong>Controlled reader</strong><div className="pmf-test-source pmf-test-substitute"><small>Mock supplies text</small><code>{'"18\\n24\\n"'}</code></div><span className="pmf-link">→</span><div className="pmf-test-calculation"><small>REAL CALCULATION</small><code>[18.0, 24.0] → 21.0</code></div><p>Check result, call count and reader errors. File paths, opening and decoding are bypassed.</p></div>
-    <div className="pmf-test-route"><strong>Temporary-file integration</strong><div className="pmf-test-source"><small>Actual UTF-8 file</small><code>{'18\\n\\n24\\n'}</code></div><span className="pmf-link">→</span><div className="pmf-test-real"><small>REAL FILE BOUNDARY</small><span>path → open → decode</span><span>iterate lines → close</span></div><span className="pmf-link">→</span><div className="pmf-test-calculation"><small>REAL CALCULATION</small><code>[18.0, 24.0] → 21.0</code></div><p>Exercise file I/O and blank-line parsing; then check the calculated mean and temporary-directory removal.</p></div>
-    <p className="pmf-caption">Both can return 21.0 while testing different boundaries. The second is a local file integration check, not evidence about a network service, every encoding or all deployment platforms.</p>
+  const ids = useMarkers();
+  return <figure className="tdd-fig" data-tdd-figure="test-boundary">
+    <Drawing W={340} H={330} label="One chain of components from top to bottom: the file readings.txt on disk, opening and decoding it as UTF-8, converting each line with float, the mean calculation giving 21.0, and the printed report. The unit test with a Mock covers only the conversion and the calculation; the Mock stands in for the file and the reader. The integration test covers the real file, the reader and the conversion. An end-to-end test covers the whole chain.">
+      <Markers ids={ids} />
+      {parts.map(([code, note], i) => <g key={code}>
+        <g className="tdd-box"><rect x="100" y={top(i)} width="240" height="44" rx="5" /></g>
+        <text x="110" y={top(i) + 19}>{code}</text>
+        <text className="tdd-t-s" x="110" y={top(i) + 36}>{note}</text>
+        {i < parts.length - 1 && <Arrow ids={ids} d={`M220,${top(i) + 44} L220,${top(i + 1) - 1}`} />}
+      </g>)}
+      <Bracket x={86} from={0} to={1} label="Mock here" tone="a" dashed />
+      <Bracket x={86} from={2} to={3} label="unit test" tone="a" />
+      <Bracket x={56} from={0} to={2} label="integration test" />
+      <Bracket x={26} from={0} to={4} label="end-to-end test" />
+    </Drawing>
   </figure>;
 }

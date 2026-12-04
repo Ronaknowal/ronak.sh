@@ -1,0 +1,92 @@
+/* Drawings and labs for Linked Lists, Stacks & Queues.
+   Vocabulary: a node is a two-field box [value | next] on charcoal, outlined in its identity hue
+   (A blue, B rose, C violet, X cream; traversal nodes n0, n1 ... stay sand because their identity is
+   the label). A reference is an arrow leaving the dot in the next field; None is the ⊥ mark drawn in
+   that field. Pointer names (head, previous, slow ...) are outlined tags above the node: amber for the
+   primary pointer, blue for the second. A newly written reference is a dashed amber arrow; a replaced
+   one is a dim dashed arrow struck with ×. Unreachable nodes are dimmed and dashed. A stack is a
+   vertical column, open at the top, with a TOP tag. Ring slots are boxes joined by dotted order arrows,
+   with head and next tags outside the slots. No green or olive.
+   Text sizes are explicit classes so shared narrow-width SVG rules do not override them. */
+.ll-figure { margin: 1.6em 0 1.4em; min-width: 0; max-width: 100%; color: #ddd5c6; }
+.ll-figure figcaption, .ll-caption { margin: .2em 0 .8em; color: #cfc6b6; line-height: 1.65; }
+.ll-svg { display: block; width: 100%; max-width: 26em; height: auto; margin: .5em 0; overflow: visible; }
+.ll-svg.is-narrow { width: calc(min(100%, 26em) * .503); max-width: none; }
+.ll-panels { display: flex; flex-wrap: wrap; gap: .2em 2em; align-items: flex-start; }
+.ll-panels > div { flex: 1 1 20em; min-width: 0; max-width: 26em; }
+.ll-panel-title { margin: .6em 0 0; color: #e6dccb; font-weight: 600; line-height: 1.5; }
+.ll-svg text { font-family: inherit; fill: #e6dccb; }
+.ll-svg .t13 { font-size: 13px; }
+.ll-svg .t14 { font-size: 14px; }
+.ll-svg .t15 { font-size: 15px; }
+.ll-svg .t16 { font-size: 16px; }
+.ll-svg .t17 { font-size: 17px; }
+.ll-svg .t18 { font-size: 18px; }
+.ll-svg .is-dim { fill: #bfb39c; }
+.ll-svg .is-faint { fill: #8f8574; }
+.ll-svg .is-bold { font-weight: 700; }
+.ll-svg .is-amber { fill: #eec06a; }
+.ll-svg .is-blue { fill: #8dbcf0; }
+.ll-svg .is-rose { fill: #ee9f8d; }
+.ll-svg .is-violet { fill: #c6b0f0; }
+.ll-svg .is-cream { fill: #e8dcc0; }
+.ll-svg .is-sand { fill: #d4c6a6; }
+.ll-svg .ll-node { fill: #1d1a15; stroke: #b8a988; stroke-width: 2; }
+.ll-svg .ll-node.hue-blue { stroke: #8dbcf0; }
+.ll-svg .ll-node.hue-rose { stroke: #ee9f8d; }
+.ll-svg .ll-node.hue-violet { stroke: #c6b0f0; }
+.ll-svg .ll-node.hue-cream { stroke: #e8dcc0; }
+.ll-svg .ll-node.is-active { fill: #33291a; stroke-width: 3; }
+.ll-svg .ll-divider { stroke: #6f6552; stroke-width: 1.2; }
+.ll-svg .ll-dot { fill: #e8dcc0; }
+.ll-svg .ll-none { fill: none; stroke: #bfb39c; stroke-width: 2; stroke-linecap: round; }
+.ll-svg .is-lost { opacity: .5; }
+.ll-svg .is-lost .ll-node { stroke-dasharray: 5 4; }
+.ll-svg .ll-ref { fill: none; stroke: #b8a988; stroke-width: 1.8; }
+.ll-svg .ll-ref.is-new { stroke: #eec06a; stroke-width: 2.4; stroke-dasharray: 7 4; }
+.ll-svg .ll-ref.is-amber { stroke: #eec06a; stroke-width: 2.2; }
+.ll-svg .ll-ref.is-blue { stroke: #8dbcf0; stroke-width: 2.2; }
+.ll-svg .ll-ref.is-old { stroke: #6f6552; stroke-dasharray: 4 4; }
+.ll-svg .ll-ref.is-order { stroke: #8f8064; stroke-width: 1.6; stroke-dasharray: 2 4; }
+.ll-svg .ll-ref.is-faint { stroke: #6f6552; }
+.ll-svg .ll-strike { fill: none; stroke: #ee9f8d; stroke-width: 2.4; stroke-linecap: round; }
+.ll-svg .ll-tag rect { fill: #2a2112; stroke: #eec06a; stroke-width: 1.6; }
+.ll-svg .ll-tag text { fill: #eec06a; }
+.ll-svg .ll-tag.is-blue rect { fill: #14202c; stroke: #8dbcf0; }
+.ll-svg .ll-tag.is-blue text { fill: #8dbcf0; }
+.ll-svg .ll-tag line { stroke: #eec06a; stroke-width: 1.6; }
+.ll-svg .ll-tag.is-blue line { stroke: #8dbcf0; }
+.ll-svg .ll-cell { fill: #1d1a15; stroke: #8f8064; stroke-width: 1.2; }
+.ll-svg .ll-cell.is-active { fill: #3b2e16; stroke: #eec06a; stroke-width: 3; }
+.ll-svg .ll-cell.is-done { fill: none; stroke: #5f574a; stroke-dasharray: 3 3; }
+.ll-svg .ll-cell.is-empty { fill: none; stroke: #6f6552; stroke-dasharray: 5 4; }
+.ll-svg .ll-column { fill: none; stroke: #b8a988; stroke-width: 2; }
+.ll-svg .ll-link { fill: none; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.ll-svg .ll-link.is-blue { stroke: #8dbcf0; }
+.ll-svg .ll-link.is-rose { stroke: #ee9f8d; }
+.ll-svg .ll-link.is-violet { stroke: #c6b0f0; }
+.ll-svg .ll-bar { fill: #3a342a; stroke: #8f8064; stroke-width: 1.4; }
+.ll-svg .ll-bar.is-stacked { stroke: #8dbcf0; stroke-width: 2.6; }
+.ll-svg .ll-bar.is-current { fill: #8a6a2a; stroke: #eec06a; stroke-width: 2.6; }
+.ll-svg .ll-bar.is-blocker { stroke: #ee9f8d; stroke-width: 2.6; stroke-dasharray: 5 3; }
+.ll-svg .ll-axis { stroke: #8f8064; stroke-width: 1.2; }
+.ll-svg .ll-rect { fill: #eec06a; fill-opacity: .2; stroke: #eec06a; stroke-width: 2.6; stroke-dasharray: 6 3; }
+.ll-svg .ll-rule { stroke: #4f4635; stroke-width: 1; }
+
+/* Labs sit inline in the reading flow: no frame or banner, controls directly under the drawing. */
+.ll-lab { margin: 1.4em 0 1.8em; min-width: 0; color: #ddd5c6; }
+.ll-controls { display: flex; flex-wrap: wrap; gap: .6em 1em; align-items: end; margin: .3em 0 .7em; }
+.ll-controls label { display: grid; gap: .3em; flex: 1 1 12em; min-width: 0; font-size: .9em; }
+.ll-controls label.is-inline { display: flex; align-items: center; gap: .5em; flex: 0 1 auto; min-height: 44px; }
+.ll-controls input[type=checkbox] { width: 1.2em; height: 1.2em; min-height: 0; accent-color: #e9b84d; }
+.ll-controls input[type=range] { width: 100%; padding: 0; accent-color: #e9b84d; }
+.ll-controls input[type=text] { width: 100%; box-sizing: border-box; }
+.ll-controls form { display: flex; flex-wrap: wrap; gap: .6em; align-items: end; flex: 1 1 100%; margin: 0; }
+.ll-controls form label { flex: 1 1 14em; }
+.ll-readout { margin: .5em 0; color: #eec06a; font-weight: 600; line-height: 1.6; }
+.ll-note { color: #cfc6b6; line-height: 1.65; margin: .5em 0; }
+.ll-alert { color: #eeb7a6; margin: .4em 0; }
+.ll-empty { margin: .8em 0; padding: .6em 0; color: #cfc6b6; border-block: 1px dashed #6f6552; }
+.ll-lab .nt-stepper { margin-top: .4em; padding-top: .6em; }
+.ll-drawings { min-width: 0; }
+.ll-lab :is(button, input, select):focus-visible { outline: 2px solid #f0c86a; outline-offset: 3px; }

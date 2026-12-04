@@ -1,0 +1,76 @@
+{
+  "checkedAt": "2026-11-27T08:45:52.035Z",
+  "python": "Python 3.12.8",
+  "mypy": "mypy 2.3.1 (compiled: yes)",
+  "output:hints": "match",
+  "output:contract": "match",
+  "output:optional": "match",
+  "output:defaults": "match",
+  "output:result": "match",
+  "output:loader": "match",
+  "output:deprecation": "match",
+  "output:ownership": "match",
+  "output:apiTransfer": "match",
+  "mypyDeclarations": "Success: no issues found in 7 source files",
+  "mypyRejectsBadCall": true,
+  "mypyAcceptsTidiedComparison": true,
+  "practiceAnswers": {
+    "zero_original": [
+      0
+    ],
+    "zero_tidied": "ValueError: duration must be finite and nonnegative",
+    "above_one": "ValueError: scores must be finite and in [0, 1]",
+    "spaced_names": "{'recall': 0.9, 'recall ': 0.4}"
+  },
+  "ownership": {
+    "shared": [
+      [
+        "first",
+        "second"
+      ],
+      true
+    ],
+    "mutate": [
+      [
+        "raw",
+        "checked"
+      ],
+      true
+    ],
+    "copy": [
+      [
+        "raw"
+      ],
+      [
+        "raw",
+        "checked"
+      ],
+      false
+    ],
+    "nested": [
+      [
+        [
+          1,
+          2
+        ]
+      ],
+      false,
+      true
+    ]
+  },
+  "leakScan": {
+    "phrases": [
+      "1.2",
+      "\"precision\"",
+      "\"recall\"",
+      "recall ",
+      "0.95",
+      "<= 0",
+      "minimum=0.9)",
+      "'recall '"
+    ],
+    "labStates": "clear",
+    "outputs": "clear",
+    "bodySource": "clear"
+  }
+}

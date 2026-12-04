@@ -1,0 +1,183 @@
+{
+  "revision": 5,
+  "deliveryMode": "full",
+  "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-11-27T21:20:50.739Z",
+    "manuscript": "src/learn/data/topics/network-flow-minimum-cuts-bipartite-matching.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/NetworkFlowDrawings.jsx",
+    "files": {
+      "src/learn/data/topics/network-flow-minimum-cuts-bipartite-matching.jsx": "311107c49c79ce88e0032c44955cd6ff6a8bff2584b62c49ad87673d8ce3239e",
+      "src/learn/components/lesson-labs/NetworkFlowLabs.jsx": "3d35a2d5e9c556f7d9ec879c9dae92e85bacdc62b2d409332e917327d9913836",
+      "src/learn/components/lesson-labs/NetworkFlowDrawings.jsx": "655b0c849d8790704341a09edce95b55b6b00ad4482c92dd6bb5c33ec5aac032",
+      "src/learn/components/lesson-labs/network-flow-labs.css": "3e5379f26daaeb2c26a7d38bb4f93752d3e31b74e918b5d6a2a12958cb087d1e",
+      "src/learn/components/lesson-labs/FlowLibraryBridge.jsx": "8b0d6e845731c8f3ec5f7f23124e7c8b6d42f770b0f9e48e46ace468a1708204",
+      "src/learn/data/network-flow-models.js": "ccd885dd97e12490fadf4241b1a665b7044281763540e389dde386f6205d9f47",
+      "src/learn/data/network-flow-examples.js": "38299dbdf849496bd98de757d6957a9819b621f3830fcebf8e49c00273462240",
+      "src/learn/data/network-flow-library-output.json": "0805136836bfc3b1c33e54a3fad0d87418c6c5743bdc1881dfd429b323c32a33",
+      "src/learn/data/practice/network-flow-minimum-cuts-bipartite-matching.js": "dc55c1a0799d19b2eda7f43fbfde10baa925aca0431bc972fb500d86a219af54",
+      "public/learn-assets/network-flow-minimum-cuts-bipartite-matching/network_flow_mechanisms.py": "7c1a4d8337e25159b8ba24e321b1a8e4b257e4d3e9be2fec4b4316a7cf7c497e",
+      "public/learn-assets/network-flow-minimum-cuts-bipartite-matching/flow_library.py": "4b6b4a84af2ac0ab8a27e68beff9471647ac07ff212718877a6dea512494713f"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "nextAction": "Independent closure review of the 2026-11-28 skill-conformance corrections (review.md, Corrections), then record implementation complete.",
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+        "status": "complete"
+      },
+      "implementation": {
+        "status": "complete"
+      },
+      "record": "docs/teaching/NETWORK-FLOW-VERIFICATION.md",
+      "legacyReview": true
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.519Z",
+        "manuscript": "src/learn/data/topics/network-flow-minimum-cuts-bipartite-matching.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/network-flow-minimum-cuts-bipartite-matching.jsx": "bcf01af1dca1a5cfd3c6eadcb8ad548ad522c86d1e2fa807f573aceb8a8dfdcc",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/network-flow-minimum-cuts-bipartite-matching.js": "7b1e2c9b9fce6e708cefd88d04675ef0ca28995ea08a08769ddf3b3e86998f20",
+          "src/learn/data/network-flow-examples.js": "85caf4c93aec4c4226062cba39e14fc3a167fc20db970743cf8d9722bebb70f9"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.521Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/network-flow-minimum-cuts-bipartite-matching.jsx": "bcf01af1dca1a5cfd3c6eadcb8ad548ad522c86d1e2fa807f573aceb8a8dfdcc",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/components/lesson-labs/NetworkFlowLabs.jsx": "de36f0db1bf2a33158ae2ac449f4ffadd0a6451262dde6cf241aaea173091f95",
+          "src/learn/data/network-flow-models.js": "de1f0050c6d0e68e3ed0693c46a08bbd2d471c098768cf741609e9735bf97e67",
+          "src/learn/components/lesson-labs/network-flow-labs.css": "36f6a764ecdaa475b148428ac6c448e0cc73bd1a4ab9147ec8d62dbc325a88de",
+          "src/learn/data/network-flow-examples.js": "85caf4c93aec4c4226062cba39e14fc3a167fc20db970743cf8d9722bebb70f9",
+          "src/learn/data/practice/network-flow-minimum-cuts-bipartite-matching.js": "b194bbee11e0bb27ff6f0b0de0fdfd288a141a6430c45c4d3eba246ec4f34aae",
+          "src/learn/data/curriculum/blueprints/network-flow-minimum-cuts-bipartite-matching.js": "7b1e2c9b9fce6e708cefd88d04675ef0ca28995ea08a08769ddf3b3e86998f20"
+        }
+      },
+      "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+    },
+    {
+      "revision": 3,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T16:34:19.619Z",
+        "manuscript": "src/learn/data/topics/network-flow-minimum-cuts-bipartite-matching.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/network-flow-minimum-cuts-bipartite-matching.jsx": "bcf01af1dca1a5cfd3c6eadcb8ad548ad522c86d1e2fa807f573aceb8a8dfdcc",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/network-flow-minimum-cuts-bipartite-matching.js": "7b1e2c9b9fce6e708cefd88d04675ef0ca28995ea08a08769ddf3b3e86998f20",
+          "src/learn/data/network-flow-examples.js": "85caf4c93aec4c4226062cba39e14fc3a167fc20db970743cf8d9722bebb70f9",
+          "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T16:34:19.619Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/network-flow-minimum-cuts-bipartite-matching.jsx": "bcf01af1dca1a5cfd3c6eadcb8ad548ad522c86d1e2fa807f573aceb8a8dfdcc",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/components/lesson-labs/NetworkFlowLabs.jsx": "641d694d87ff8ff296326609191cf1c3d99f6b1a7f6b4556455026e4bca7c9d2",
+          "src/learn/data/network-flow-models.js": "de1f0050c6d0e68e3ed0693c46a08bbd2d471c098768cf741609e9735bf97e67",
+          "src/learn/components/lesson-labs/network-flow-labs.css": "36f6a764ecdaa475b148428ac6c448e0cc73bd1a4ab9147ec8d62dbc325a88de",
+          "src/learn/data/network-flow-examples.js": "85caf4c93aec4c4226062cba39e14fc3a167fc20db970743cf8d9722bebb70f9",
+          "src/learn/data/practice/network-flow-minimum-cuts-bipartite-matching.js": "b194bbee11e0bb27ff6f0b0de0fdfd288a141a6430c45c4d3eba246ec4f34aae",
+          "src/learn/data/curriculum/blueprints/network-flow-minimum-cuts-bipartite-matching.js": "7b1e2c9b9fce6e708cefd88d04675ef0ca28995ea08a08769ddf3b3e86998f20"
+        }
+      },
+      "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+    },
+    {
+      "revision": 4,
+      "deliveryMode": "full",
+      "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:20.123Z",
+        "manuscript": "src/learn/data/topics/network-flow-minimum-cuts-bipartite-matching.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/network-flow-minimum-cuts-bipartite-matching.jsx": "f3547370e4cd1d89e4d0926704d699dac98c2eba3e9d39cd2579880c84a66b71",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/network-flow-minimum-cuts-bipartite-matching.js": "7b1e2c9b9fce6e708cefd88d04675ef0ca28995ea08a08769ddf3b3e86998f20",
+          "src/learn/data/network-flow-examples.js": "85caf4c93aec4c4226062cba39e14fc3a167fc20db970743cf8d9722bebb70f9",
+          "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b",
+          "src/learn/components/lesson-labs/FlowLibraryBridge.jsx": "6f31f359b2ad94363e9b736fcef577432516c1729659ed2d9f98fca45eeb8111",
+          "src/learn/data/network-flow-library-output.json": "b4707fc399fd6bdc1b1a092d19a03d0c2b9cd7600e549d810945d53c5bad0631",
+          "public/learn-assets/network-flow-minimum-cuts-bipartite-matching/flow_library.py": "97363f87f128fe8b1c9270d8a395fcc637dafff55a95a0b8c64e572793c9e141",
+          "public/learn-assets/network-flow-minimum-cuts-bipartite-matching/network_flow_mechanisms.py": "518385eb3d2a76319832032dc0e11461ef8f5a9ef18d6ac4d2d1dc7eb38f40ea"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:20.160Z",
+        "reviewedFiles": {
+          "public/learn-assets/network-flow-minimum-cuts-bipartite-matching/flow_library.py": "97363f87f128fe8b1c9270d8a395fcc637dafff55a95a0b8c64e572793c9e141",
+          "public/learn-assets/network-flow-minimum-cuts-bipartite-matching/network_flow_mechanisms.py": "518385eb3d2a76319832032dc0e11461ef8f5a9ef18d6ac4d2d1dc7eb38f40ea",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/FlowLibraryBridge.jsx": "6f31f359b2ad94363e9b736fcef577432516c1729659ed2d9f98fca45eeb8111",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/MechanismProgram.jsx": "347fde8eefd4ce624c0db36597d4a421412a7c70a60e4a553a708f30f4b9d920",
+          "src/learn/components/lesson-labs/NetworkFlowLabs.jsx": "641d694d87ff8ff296326609191cf1c3d99f6b1a7f6b4556455026e4bca7c9d2",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/mechanism-program.css": "a2758dfc67cd54052aebf4f753b08fa66a054766da862bdb9aa6fa0c54e83316",
+          "src/learn/components/lesson-labs/network-flow-labs.css": "36f6a764ecdaa475b148428ac6c448e0cc73bd1a4ab9147ec8d62dbc325a88de",
+          "src/learn/data/curriculum/blueprints/network-flow-minimum-cuts-bipartite-matching.js": "7b1e2c9b9fce6e708cefd88d04675ef0ca28995ea08a08769ddf3b3e86998f20",
+          "src/learn/data/network-flow-examples.js": "85caf4c93aec4c4226062cba39e14fc3a167fc20db970743cf8d9722bebb70f9",
+          "src/learn/data/network-flow-library-output.json": "b4707fc399fd6bdc1b1a092d19a03d0c2b9cd7600e549d810945d53c5bad0631",
+          "src/learn/data/network-flow-models.js": "de1f0050c6d0e68e3ed0693c46a08bbd2d471c098768cf741609e9735bf97e67",
+          "src/learn/data/practice/network-flow-minimum-cuts-bipartite-matching.js": "b194bbee11e0bb27ff6f0b0de0fdfd288a141a6430c45c4d3eba246ec4f34aae",
+          "src/learn/data/topics/network-flow-minimum-cuts-bipartite-matching.jsx": "f3547370e4cd1d89e4d0926704d699dac98c2eba3e9d39cd2579880c84a66b71",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+        }
+      },
+      "nextAction": "Scoped implementation-depth revision complete; retain source-bound evidence. User acceptance remains separate."
+    }
+  ]
+}

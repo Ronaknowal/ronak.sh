@@ -1,0 +1,81 @@
+{
+  "revision": 3,
+  "deliveryMode": "full",
+  "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-11-27T10:18:35.884Z",
+    "manuscript": "src/learn/data/topics/os-processes-virtual-memory-isolation.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/OsFigures.jsx",
+    "files": {
+      "src/learn/data/topics/os-processes-virtual-memory-isolation.jsx": "64505c43e77b84f9e98deda5bce6ed7b209a2221ea7960b13c6aa2977c5a9f50",
+      "src/learn/components/lesson-labs/OsFigures.jsx": "c8c1aed14dd9b8595e3c97a312488fe7ddc1ae21e083543e83f4f0002ab78640",
+      "src/learn/components/lesson-labs/OsFoundationsLabs.jsx": "f447b6c9cd6123b096659d246a6c5609e49166ce2b63e86fd956feac7d0e125b",
+      "src/learn/components/lesson-labs/os-drawing.css": "5f3d186e7a08d3646d3ced2eeb014f6b1b32ceaf5f4fdd5f3fabebaf56813129",
+      "src/learn/data/os-foundations-model.js": "8ceb3bb49574b803a926b4313cac20a5826269d4baec210216e941099c9ae19f",
+      "src/learn/data/os-foundations-examples.js": "596847960ad96c37f94834876a006943b5a0c69cae4776bec7646b04c47c4d0b"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+        "status": "complete"
+      },
+      "implementation": {
+        "status": "complete"
+      },
+      "record": "SYSTEMS-STRUCTURES-IMPLEMENTATION.md",
+      "legacyReview": true
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:49.990Z",
+        "manuscript": "src/learn/data/topics/os-processes-virtual-memory-isolation.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/os-processes-virtual-memory-isolation.jsx": "58dcf866838ceacc1bb934ac53bac5b94187f9e070d8559f7cd7836d85c167c9",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/os-processes-virtual-memory-isolation.js": "68cfb615233b02226aea866db3728930951f5c3b7c286c3832dade05158d4569",
+          "src/learn/data/os-foundations-examples.js": "0b30fb72bdbd52b182e1bb524b2b62d4c84694d12bd69af3a7da3f17e96605f1"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:49.992Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/os-processes-virtual-memory-isolation.jsx": "58dcf866838ceacc1bb934ac53bac5b94187f9e070d8559f7cd7836d85c167c9",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/LessonInvestigation.jsx": "0ade79e700801808e8b2de48818a5c9895ab04bdbf73251c0e13124ef0363bd5",
+          "src/learn/components/lesson-labs/lesson-investigations.css": "ea2d4645ec0cbaa96aa1833f9ff38d6f6b8c2f0d8882db8b6d76571bf7614c69",
+          "src/learn/components/lesson-labs/OsFoundationsLabs.jsx": "2f6386bbc612138bbeadb720b81b469e1c834f9dc038e649a84e9ada57976933",
+          "src/learn/data/os-foundations-model.js": "0f526563fa2bd4a5e97fd05002228320b2656ca2567165e0605a8d4287e5a140",
+          "src/learn/components/lesson-labs/systems-structures.css": "f527533566232abe4779693b0bd9d82bbe78c8cd7390fc7b0cfc260055130b97",
+          "src/learn/components/lesson-labs/mechanism-figures.css": "d08c67822d24fa5e4b3b2df5e351656a81829f85d61787a61e6151f93af55266",
+          "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+          "src/learn/data/os-foundations-examples.js": "0b30fb72bdbd52b182e1bb524b2b62d4c84694d12bd69af3a7da3f17e96605f1",
+          "src/learn/components/lesson-labs/SystemsMechanismFigures.jsx": "8bab3f7e3310876a59e6896f4572821e71f4be5feb1205642eb4a76faebb8e4f",
+          "src/learn/data/curriculum/blueprints/os-processes-virtual-memory-isolation.js": "68cfb615233b02226aea866db3728930951f5c3b7c286c3832dade05158d4569"
+        }
+      },
+      "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+    }
+  ],
+  "nextAction": "Skill-conformance corrections applied (drawings, practice leaks, lab layout); independent re-review and browser acceptance of revision 3 next."
+}

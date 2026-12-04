@@ -26,7 +26,7 @@ divided by 16; there is no centering, no learned per-feature scale and no imputa
 giving 180 training, 60 validation and 60 test rows. Writer IDs are unavailable in this extract, so
 this is a withheld-image split within one collection, not a new-writer evaluation.
 
-Recorded fits use k = 1, 4, 8, 16 with seeds 7 and 19, random initialization, the coordinate-descent
+The saved fits use k = 1, 4, 8, 16 with seeds 7 and 19, random initialization, the coordinate-descent
 solver, Frobenius loss, no penalty, `max_iter = 2000` and `tol = 1e-5`. The inspection case k = 8,
 seed = 19 was declared for readable images, not selected by validation. PCA with eight components
 and full SVD, plus the training-mean image, are measured on the same reserved rows. No elapsed time,
@@ -35,4 +35,4 @@ repeatability is tied to Python 3.12.14, NumPy 2.3.5 and scikit-learn 1.9.1.
 
 Everything else in the lesson — the three-by-three matrices, the two exact factorizations, the
 loss comparison table, the zero-lock case, the nonnegative-rank matrix, the three-band spectrum and
-the five-document corpus — is an original constructed teaching fixture, not this real dataset.
+the five-document corpus — is a constructed teaching fixture, not this real dataset.

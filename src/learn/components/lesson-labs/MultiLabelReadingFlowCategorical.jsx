@@ -137,7 +137,7 @@ export function CategoricalArraysFigure() {
       <thead>
         <tr>
           <th>Output</th>
-          <th>Recorded classes_</th>
+          <th>Recorded <code>classes_</code></th>
           <th>Two-query probability shape</th>
           <th>Recorded query answers</th>
         </tr>

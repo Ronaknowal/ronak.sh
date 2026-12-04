@@ -27,7 +27,7 @@ export function fixedCombinerStep() {
   const rows = forecasts.map((values, index) => {
     const products = values.map((value, member) => value * weights[member]);
     const forecast = products.reduce((total, value) => total + value, 0);
-    return { id: ['A', 'B', 'C'][index], values, products, forecast, target: targets[index], residual: forecast - targets[index] };
+    return { id: ['1', '2', '3'][index], values, products, forecast, target: targets[index], residual: forecast - targets[index] };
   });
   const gradient = weights.map((weight, member) => rows.reduce(
     (total, row) => total + row.values[member] * row.residual / rows.length, 0

@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-12-03",
+  "build": "dist-fix-dl03 on http://localhost:7060 (removed after checks)",
+  "font": "Edge persistent profile, default_font_size 32",
+  "labelcheckFill": {
+    "390": "page 0 issues, labs 0",
+    "768": "page 0 issues, labs 0",
+    "1280": "page 0 issues, labs 0"
+  },
+  "labelcheckIndependent": {
+    "390": 0,
+    "768": 0,
+    "1280": 0
+  },
+  "gridSweep": {
+    "statesPerWidth": 1149,
+    "390": 0,
+    "768": 0,
+    "1280": 0,
+    "includes": "every slider step x every choice; 90 random triplet-board drag configurations at margins .3, 1, 2.5; collapsed states at margins 0-4"
+  },
+  "minLabelPx390": 13.5,
+  "labelsUnder12px": 0,
+  "wordbreak": "no broken words",
+  "boxedge": "no text crossing box edges",
+  "arrowtext": "no stroke-through-text hits",
+  "controlsOverOneScreen": {
+    "390": 0,
+    "1280": 0
+  },
+  "firstDrawingToControlsGapPx390": 28,
+  "textclip": "only KaTeX display glyphs (shared MathBlock, minor 3)",
+  "renderedTextScan": {
+    "revisionWords": 0,
+    "literalNullUndefinedNaN": "only the prose phrase 'null case' (x2)"
+  },
+  "practiceLeakCheck": {
+    "labStates": 1893,
+    "hits": []
+  },
+  "programmes": {
+    "loss-experiments.py": "rerun Python 3.12.8 / NumPy 2.4.4 / scikit-learn 1.7.2 / torch 2.6.0: stdout identical to loss-experiments-output.txt",
+    "loss-mechanisms-output.json": "verbatim stdout of python -B loss-mechanisms.py, same environment; values equal the previous file",
+    "focal_gamma_0 practice": "max |p_focal0 - p_bce| = 1.79e-7, 1.19e-7, 5.96e-8 (seeds 1-3); objective traces differ by <= 7.45e-9"
+  }
+}

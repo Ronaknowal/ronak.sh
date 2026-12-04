@@ -1,4 +1,4 @@
-"""N3: training-only scaling and the metric that PCA sees."""
+"""Training-only scaling and the metric that PCA sees."""
 
 from dataclasses import dataclass
 import numpy as np

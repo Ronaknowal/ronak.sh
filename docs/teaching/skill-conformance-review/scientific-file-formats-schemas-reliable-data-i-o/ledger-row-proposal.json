@@ -1,0 +1,82 @@
+{
+  "revision": 3,
+  "deliveryMode": "full",
+  "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-11-27T11:32:22.276Z",
+    "manuscript": "src/learn/data/topics/scientific-file-formats-schemas-reliable-data-i-o.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/ScientificFileFigures.jsx",
+    "files": {
+      "src/learn/data/topics/scientific-file-formats-schemas-reliable-data-i-o.jsx": "e4011ac26be831f9471c2bb6999a66f4dbe2aa508b306295479e55a03a3aa38e",
+      "src/learn/components/lesson-labs/ScientificFileFigures.jsx": "477fb4530127e3ba37252737f055e08128b64bd858e2539e31f4cbfed6d52f48",
+      "src/learn/components/lesson-labs/ScientificFileLabs.jsx": "539de4f0302aeb490e73c1f953cb2d63843c5a5cc5959665fe1124617001b5c8",
+      "src/learn/components/lesson-labs/file-io.css": "6fcc545afd9daa385191d3f9ca511e1ff8a84165de1c45f33ff2dcf4a3c4b38e",
+      "src/learn/data/scientific-file-examples.js": "59df2c7bbf9da9e3acbada69960d7aa46b9209942e7c48311c536941dccc01fe",
+      "src/learn/data/scientific-file-models.js": "29e8a478ec548d746616bb536614081854b57f58c262874a0af194b47d116af2",
+      "src/learn/data/csv-parsing-model.js": "cc7b1f64f572dd40083b123447191623c95d265642460dab47e800ff9003914b"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+        "status": "complete"
+      },
+      "implementation": {
+        "status": "complete"
+      },
+      "record": "FIRST-FIVE-REIMPLEMENTATION.md",
+      "legacyReview": true
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:49.765Z",
+        "manuscript": "src/learn/data/topics/scientific-file-formats-schemas-reliable-data-i-o.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/scientific-file-formats-schemas-reliable-data-i-o.jsx": "522271fd01d9f7b67c44e692259723769122b3fa18d82f456b2c11c850dbf3e8",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/scientific-file-formats-schemas-reliable-data-i-o.js": "2dc8ec8b697e34e2a1c0e829e8bb0e0ed715b6cc7599a7d0f2ca20cecbe23e1e",
+          "src/learn/data/scientific-file-examples.js": "0af8fb6be47155b754f37b2cb9cc11ffe8a3ce643775a9211b71360a6c937713"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:49.768Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/scientific-file-formats-schemas-reliable-data-i-o.jsx": "522271fd01d9f7b67c44e692259723769122b3fa18d82f456b2c11c850dbf3e8",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+          "src/learn/components/lesson-labs/ScientificFileLabs.jsx": "b28b1ab4a13b7f573e878166df8d4beb03fc062a85cf8d76281c3c750dde7423",
+          "src/learn/components/lesson-labs/DataLabControls.jsx": "37057aef8e48bcc01bcad98e422966c1524a6da1d5c55e5eac027b9a8e620689",
+          "src/learn/data/scientific-file-models.js": "ddef6da5e3f56c90dabb6f8ec90756ea9f35f12739667dee158f7905ef891e30",
+          "src/learn/components/lesson-labs/data-foundations.css": "40fcb47228ba42ffa2aa393ac44b2d2027c6a9cd083c087f26788025e9a00b5b",
+          "src/learn/components/lesson-labs/scientific-concept-visuals.css": "6ee7e1cee6f26992fa7cc4457573d982661478a156a1d3fd1fd38299499f45ea",
+          "src/learn/components/lesson-labs/ScientificFileFigures.jsx": "ce285ef8bd9a6c0cd3398c7ff2767a5da5dc215ff91ab78cf64620868050906b",
+          "src/learn/data/csv-parsing-model.js": "e5f3cb59d63eb1c75244bc24daebb9e868fae4b3268cf9b9fc86e5a6bbd1a76f",
+          "src/learn/data/scientific-file-examples.js": "0af8fb6be47155b754f37b2cb9cc11ffe8a3ce643775a9211b71360a6c937713",
+          "src/learn/data/curriculum/blueprints/scientific-file-formats-schemas-reliable-data-i-o.js": "2dc8ec8b697e34e2a1c0e829e8bb0e0ed715b6cc7599a7d0f2ca20cecbe23e1e"
+        }
+      },
+      "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+    }
+  ],
+  "nextAction": "Skill-conformance fixes applied (bytes, encoding, CSV, schema gates, JSON envelope, row/columnar, array axes, manifest and chunk drawings; inline labs); awaiting closure review."
+}

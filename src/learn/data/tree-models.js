@@ -129,7 +129,7 @@ export function searchTrace(tree, key) {
     const node = nodeAt(tree, currentId);
     comparisonCount++; visitedIds.push(node.id);
     if (key === node.key) {
-      save({ phase: 'Key found', result: 'found', note: `${key} equals the key at ${node.id}. Stop after ${comparisonCount} node comparison${comparisonCount === 1 ? '' : 's'}.` });
+      save({ phase: 'Key found', result: 'found', note: `${key} equals this node's key. Stop after ${comparisonCount} node comparison${comparisonCount === 1 ? '' : 's'}.` });
       return trace;
     }
     side = key < node.key ? 'leftId' : 'rightId';
@@ -137,7 +137,7 @@ export function searchTrace(tree, key) {
     if (side === 'leftId') upper = node.key; else lower = node.key;
     parentId = node.id; currentId = node[side];
   }
-  save({ phase: 'Reach an empty child link', result: 'absent', note: parentId === null ? 'The root is empty, so the key is absent without any node comparison.' : `${parentId}.${side === 'leftId' ? 'left' : 'right'} is empty. The search has exhausted the only subtree where ${key} could belong.` });
+  save({ phase: 'Reach an empty child link', result: 'absent', emptyLink: parentId === null ? null : { parentId, side: side === 'leftId' ? 'left' : 'right' }, note: parentId === null ? 'The root is empty, so the key is absent without any node comparison.' : `The ${side === 'leftId' ? 'left' : 'right'} link of ${nodeAt(tree, parentId).key} is empty (⊥). The search has exhausted the only subtree where ${key} could belong.` });
   return trace;
 }
 
@@ -155,7 +155,7 @@ export function insertionTrace(tree, key) {
   updated.nodes.push(node);
   if (terminal.parentId === null) updated.rootId = node.id;
   else nodeAt(updated, terminal.parentId)[terminal.side] = node.id;
-  trace.push(snapshot(updated, { ...terminal, tree: updated, activeId: node.id, visitedIds: [...terminal.visitedIds, node.id], phase: 'Attach one new leaf', result: 'inserted', note: `Allocate ${node.id} with key ${key}; replace the empty ${terminal.parentId === null ? 'root reference' : terminal.parentId + '.' + (terminal.side === 'leftId' ? 'left' : 'right') + ' link'}. No existing node moves in memory, and both new child links are empty.` }));
+  trace.push(snapshot(updated, { ...terminal, tree: updated, emptyLink: null, activeId: node.id, visitedIds: [...terminal.visitedIds, node.id], phase: 'Attach one new leaf', result: 'inserted', note: `Allocate a new node for ${key} and store it in the empty ${terminal.parentId === null ? 'root reference' : (terminal.side === 'leftId' ? 'left' : 'right') + ' link of ' + nodeAt(tree, terminal.parentId).key}. No existing node moves in memory, and both new child links are empty.` }));
   return trace;
 }
 
@@ -168,25 +168,25 @@ export function traversalTrace(tree, order = 'inorder') {
     save('Start the queue', 'The front is the next node to process. Enqueue children left before right so each level is read left to right.');
     while (frontier.length) {
       const { nodeId } = frontier.shift(), node = nodeAt(tree, nodeId);
-      save('Dequeue the front', `${nodeId} leaves the front of the queue; later arrivals remain behind it.`, nodeId);
+      save('Dequeue the front', `${node.key} leaves the front of the queue; later arrivals remain behind it.`, nodeId);
       output.push(node.key); outputIds.push(node.id);
       save('Emit the key', `Append ${node.key} to output. Output is the answer built so far, not the pending queue.`, nodeId);
       for (const childId of [node.leftId, node.rightId]) if (childId !== null) frontier.push({ nodeId: childId, phase: 'waiting' });
-      save('Enqueue the children', `Append the nonempty left and right children of ${nodeId}, in that order.`, nodeId);
+      save('Enqueue the children', `Append the nonempty left and right children of ${node.key}, in that order.`, nodeId);
     }
   } else {
     save('Start the traversal', 'The call stack remembers unfinished ancestor calls. A key enters the output only at the chosen visit moment.');
     function visit(nodeId) {
       if (nodeId === null) return;
       const node = nodeAt(tree, nodeId), frame = { nodeId, phase: 'entered' };
-      frontier.push(frame); save('Enter a call', `Begin the call for ${nodeId}, key ${node.key}. Its children are still to be considered.`, nodeId);
+      frontier.push(frame); save('Enter a call', `Begin the call for ${node.key}. Its children are still to be considered.`, nodeId);
       const emit = () => { frame.phase = 'emit key'; output.push(node.key); outputIds.push(node.id); save('Emit the key', `Append ${node.key} ${order === 'preorder' ? 'before both subtrees' : order === 'inorder' ? 'after the left subtree and before the right' : 'after both subtrees'}.`, nodeId); };
       if (order === 'preorder') emit();
       frame.phase = 'resume after left'; visit(node.leftId);
       if (order === 'inorder') emit();
       frame.phase = 'resume after right'; visit(node.rightId);
       if (order === 'postorder') emit();
-      frontier.pop(); save('Return to the caller', `${nodeId}'s subtree is finished. Remove its frame; the caller resumes from its saved phase.`, nodeId);
+      frontier.pop(); save('Return to the caller', `The subtree of ${node.key} is finished. Remove its frame; the caller resumes from its saved phase.`, nodeId);
     }
     visit(tree.rootId);
   }

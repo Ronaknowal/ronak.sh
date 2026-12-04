@@ -1,0 +1,199 @@
+{
+ "date": "2026-11-27",
+ "server": "vite preview of dist-fix-heap on 127.0.0.1:5982, Edge persistent profile default_font_size 32",
+ "sweep": {
+  "390": {
+   "htmlFont": "32px",
+   "proseFont": "32px",
+   "column": 350,
+   "pageOverflow": 0,
+   "consoleErrors": 0,
+   "roots": {
+    "heap-operations": {
+     "states": 89,
+     "minLabelPx": 15.7,
+     "minText": "i = 0 @ push0 s0",
+     "issues": []
+    },
+    "figure1": {
+     "states": 1,
+     "minLabelPx": 12.9,
+     "minText": "7 @ static",
+     "issues": []
+    },
+    "top-k-stream": {
+     "states": 84,
+     "minLabelPx": 15.7,
+     "minText": "#1 @ k1 s2",
+     "issues": []
+    },
+    "figure3": {
+     "states": 1,
+     "minLabelPx": 14.4,
+     "minText": "current map @ static",
+     "issues": []
+    },
+    "figure4": {
+     "states": 1,
+     "minLabelPx": 14.4,
+     "minText": "sorted runs (head ou @ static",
+     "issues": []
+    },
+    "figure5": {
+     "states": 1,
+     "minLabelPx": 22.6,
+     "minText": "cart @ static",
+     "issues": []
+    },
+    "trie-prefix": {
+     "states": 465,
+     "minLabelPx": 15.1,
+     "minText": "abcde @ set1 exact \"abcde\" s0",
+     "issues": []
+    },
+    "figure7": {
+     "states": 1,
+     "minLabelPx": 15.9,
+     "minText": "shortest: a @ static",
+     "issues": []
+    }
+   }
+  },
+  "768": {
+   "htmlFont": "32px",
+   "proseFont": "32px",
+   "column": 691,
+   "pageOverflow": 0,
+   "consoleErrors": 0,
+   "roots": {
+    "heap-operations": {
+     "states": 89,
+     "minLabelPx": 25.6,
+     "minText": "i = 0 @ push0 s0",
+     "issues": []
+    },
+    "figure1": {
+     "states": 1,
+     "minLabelPx": 25.5,
+     "minText": "7 @ static",
+     "issues": []
+    },
+    "top-k-stream": {
+     "states": 84,
+     "minLabelPx": 25.6,
+     "minText": "# @ k1 s0",
+     "issues": []
+    },
+    "figure3": {
+     "states": 1,
+     "minLabelPx": 28,
+     "minText": "current map @ static",
+     "issues": []
+    },
+    "figure4": {
+     "states": 1,
+     "minLabelPx": 28,
+     "minText": "sorted runs (head ou @ static",
+     "issues": []
+    },
+    "figure5": {
+     "states": 1,
+     "minLabelPx": 28.8,
+     "minText": "Each circle shows th @ static",
+     "issues": []
+    },
+    "trie-prefix": {
+     "states": 465,
+     "minLabelPx": 24,
+     "minText": "next @ set0 exact \"ca\" s0",
+     "issues": []
+    },
+    "figure7": {
+     "states": 1,
+     "minLabelPx": 24,
+     "minText": "read @ static",
+     "issues": []
+    }
+   }
+  },
+  "1280": {
+   "htmlFont": "32px",
+   "proseFont": "32px",
+   "column": 760,
+   "pageOverflow": 0,
+   "consoleErrors": 0,
+   "roots": {
+    "heap-operations": {
+     "states": 89,
+     "minLabelPx": 25.6,
+     "minText": "i = 0 @ push0 s0",
+     "issues": []
+    },
+    "figure1": {
+     "states": 1,
+     "minLabelPx": 26,
+     "minText": "7 @ static",
+     "issues": []
+    },
+    "top-k-stream": {
+     "states": 84,
+     "minLabelPx": 25.6,
+     "minText": "# @ k1 s0",
+     "issues": []
+    },
+    "figure3": {
+     "states": 1,
+     "minLabelPx": 28,
+     "minText": "current map @ static",
+     "issues": []
+    },
+    "figure4": {
+     "states": 1,
+     "minLabelPx": 28,
+     "minText": "sorted runs (head ou @ static",
+     "issues": []
+    },
+    "figure5": {
+     "states": 1,
+     "minLabelPx": 28.8,
+     "minText": "Each circle shows th @ static",
+     "issues": []
+    },
+    "trie-prefix": {
+     "states": 465,
+     "minLabelPx": 24,
+     "minText": "next @ set0 exact \"ca\" s0",
+     "issues": []
+    },
+    "figure7": {
+     "states": 1,
+     "minLabelPx": 24,
+     "minText": "read @ static",
+     "issues": []
+    }
+   }
+  }
+ },
+ "scrollsNote": "Only scrolling elements found: the visually hidden lab h3 (1 px clip) and the word-list input with a long value; neither is a drawing.",
+ "closureChecks": {
+  "boxedge": "no text crossing box edges",
+  "wordbreak": "no broken words (after non-breaking hyphens in kth-largest, comma-separated, amber-ringed, shortest/longest-prefix and two model notes)",
+  "arrowtext": "only hits are the deliberate stale-strike lines through the two stale tuples (390, 768, 1280)",
+  "minfontB2": {
+   "390": "min 12.9 px (build-figure digit), no label <12 px",
+   "768": "min 24.0 px"
+  }
+ },
+ "leakScan": {
+  "hitsOutsidePractice": [
+   "D: \"spell\""
+  ],
+  "note": "\"spell\" matches only \"interchangeable spelling\" in section 2; NaN appears only in the section 1 prose about ordering; \"_\" in practice is Python code (smallest_k)."
+ },
+ "numbers": "check_fix_numbers.py: all checks pass",
+ "verifiers": [
+  "scripts/verify-heap-trie-models.mjs pass",
+  "scripts/verify-heap-trie-examples.mjs pass (10 programmes, LESSON_PYTHON=python 3.12)",
+  "scripts/find-jsx-comma-text.mjs: no findings"
+ ]
+}

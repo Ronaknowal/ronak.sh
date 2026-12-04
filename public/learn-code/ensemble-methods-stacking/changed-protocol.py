@@ -12,7 +12,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
 
-def experiment(seed=71, noise=0.14, omit_tree=False):
+def experiment(seed=71, noise=0.14, omit=None, missed_cost=4):
     x, y = make_circles(n_samples=360, noise=noise, factor=0.5, random_state=seed)
     indices = np.arange(len(y))
     train, rest = train_test_split(indices, test_size=0.4, stratify=y, random_state=23)
@@ -30,8 +30,8 @@ def experiment(seed=71, noise=0.14, omit_tree=False):
             make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=9)),
         ),
     ]
-    if omit_tree:
-        bases = [item for item in bases if item[0] != "tree"]
+    if omit is not None:
+        bases = [item for item in bases if item[0] != omit]
     candidates = {name: clone(model) for name, model in bases}
     candidates["soft"] = VotingClassifier(estimators=bases, voting="soft", n_jobs=1)
     candidates["stack"] = StackingClassifier(
@@ -47,14 +47,14 @@ def experiment(seed=71, noise=0.14, omit_tree=False):
         for name, model in fitted.items()
     }
     selected = min(validation, key=lambda name: (validation[name], name))
-    # Select action threshold using only validation; false negative costs four.
+    # Select the action threshold using only validation; a missed event costs missed_cost.
     pv = fitted[selected].predict_proba(x[valid])[:, 1]
     thresholds = np.unique(np.r_[0.0, pv, 1.0])
 
     def cost(threshold):
         action = pv >= threshold
         return int(
-            np.sum(action & (y[valid] == 0)) + 4 * np.sum((~action) & (y[valid] == 1))
+            np.sum(action & (y[valid] == 0)) + missed_cost * np.sum((~action) & (y[valid] == 1))
         )
 
     threshold = min(thresholds, key=lambda value: (cost(value), value))
@@ -79,7 +79,7 @@ def experiment(seed=71, noise=0.14, omit_tree=False):
     print("selected on validation:", selected)
     print(f"selected validation cost threshold: {threshold:.6f}")
     print("test confusion [TN,FP;FN,TP]:", matrix.tolist())
-    print("test action cost:", int(matrix[0, 1] + 4 * matrix[1, 0]))
+    print("test action cost:", int(matrix[0, 1] + missed_cost * matrix[1, 0]))
     print(
         "Keep this finite report separate from a guarantee of calibration or superiority."
     )
@@ -96,4 +96,4 @@ def experiment(seed=71, noise=0.14, omit_tree=False):
     }
 
 
-run = experiment(seed=83, noise=0.20, omit_tree=True)
+run = experiment(seed=47, noise=0.26, omit="neighbor", missed_cost=6)

@@ -1,141 +1,125 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { histogramState, nextGreaterTrace, parseStackValues } from '../../data/monotonic-stack-models.js';
-import './monotonic-stack-labs.css';
-function Bars({
-  values,
-  current = null,
-  resolved = null,
-  candidate = null,
-  label
-}) {
-  if (!values.length) return <p className="monostack-empty">Empty input: no bar, unresolved index or positive rectangle.</p>;
-  const minimum = Math.min(0, ...values);
-  const maximum = Math.max(1, ...values);
-  const y = value => 25 + 145 * (maximum - value) / (maximum - minimum);
-  const x = index => 36 + index * 52;
-  const width = Math.max(300, values.length * 52 + 72);
-  return <div className="monostack-scroll" role="region" tabIndex="0" aria-label={label}>
-    <svg width={width} height={resolved === null ? 236 : 292} viewBox={`0 0 ${width} ${resolved === null ? 236 : 292}`} role="img" aria-label={label}>
-      <path d={`M30 ${y(0)}H${x(values.length) + 6}`} stroke="#878d79" />
-      <text x="8" y={y(0) + 5} className="monostack-small">0</text>
-      {values.map((value, index) => <g key={index} data-bar={index}>
-        <rect x={x(index)} y={Math.min(y(value), y(0))} width="52" height={Math.abs(y(value) - y(0))} fill={index === current ? '#b29338' : '#314936'} stroke={candidate && [candidate.left, candidate.right].includes(index) ? '#e8a38b' : '#81917b'} strokeWidth="2" />
-        <text x={x(index) + 26} y={value >= 0 ? y(value) - 7 : y(value) + 18} textAnchor="middle">{value}</text>
-        <text x={x(index) + 26} y="213" textAnchor="middle" className="monostack-small">i={index}</text>
-      </g>)}
-      {candidate && candidate.height > 0 && <rect data-rectangle="candidate" x={x(candidate.start)} y={y(candidate.height)} width={candidate.width * 52} height={y(0) - y(candidate.height)} fill="#e7ba43" fillOpacity=".22" stroke="#f4c850" strokeWidth="3" strokeDasharray="6 3" />}
-      {resolved !== null && <g><path d={`M${x(resolved) + 26} 229Q${(x(resolved) + x(current)) / 2 + 26} 282 ${x(current) + 26} 229`} fill="none" stroke="#edc75c" strokeWidth="2" /><text x={(x(resolved) + x(current)) / 2 + 26} y="283" textAnchor="middle" className="monostack-small">answer distance {current - resolved}</text></g>}
-    </svg>
-  </div>;
+import { Stepper } from './LessonInvestigation.jsx';
+import { Markers, StackColumn } from './LinkedListFigures.jsx';
+
+const num = value => value === null || value === undefined ? '?' : value < 0 ? `−${-value}` : String(value);
+const list = values => `[${values.map(num).join(', ')}]`;
+
+/* Bars scale to the column through the viewBox: up to 12 bars always fit, labels stay at 13–14 px. */
+function Bars({ values, current = null, stacked = [], resolved = null, candidate = null, rowLabel = null, row = null, label }) {
+  const id = useId();
+  const n = values.length;
+  const x0 = 50, pitch = Math.min(50, 302 / n), bw = pitch - 6;
+  const minimum = Math.min(0, ...values), maximum = Math.max(1, ...values);
+  const y = value => 26 + 150 * (maximum - value) / (maximum - minimum);
+  const cx = index => x0 + index * pitch + pitch / 2;
+  const size = pitch >= 34 ? 't14' : 't13';
+  const indexY = 198 + (minimum < 0 ? 14 : 0), rowY = indexY + 24, arcY = (row ? rowY : indexY) + 10;
+  const height = resolved !== undefined && row && rowLabel === 'wait' ? arcY + 46 : (row ? rowY : indexY) + 12;
+  const blockers = candidate ? [candidate.left, candidate.right] : [];
+  return <svg className="ll-svg" viewBox={`0 0 362 ${height}`} role="img" aria-label={label}>
+    <Markers id={id} />
+    {values.map((value, index) => {
+      const cls = index === current ? ' is-current' : blockers.includes(index) ? ' is-blocker' : stacked.includes(index) ? ' is-stacked' : '';
+      return <g key={index} data-bar={index}>
+        <rect x={cx(index) - bw / 2} y={Math.min(y(value), y(0))} width={bw} height={Math.max(0.5, Math.abs(y(value) - y(0)))} className={`ll-bar${cls}`} />
+        <text x={cx(index)} y={value >= 0 ? y(value) - 6 : y(value) + 15} textAnchor="middle" className={`${size} is-bold`}>{num(value)}</text>
+        <text x={cx(index)} y={indexY} textAnchor="middle" className={`${size}${index === current ? ' is-amber is-bold' : ' is-dim'}`}>{index}</text>
+        {row && <text x={cx(index)} y={rowY} textAnchor="middle" className={`${size} is-bold${row[index] === null ? ' is-faint' : ''}`}>{num(row[index])}</text>}
+      </g>;
+    })}
+    <path d={`M${x0 - 4} ${y(0)} H${x0 + n * pitch + 2}`} className="ll-axis" />
+    <text x={x0 - 8} y={y(0) + 5} textAnchor="end" className="t13 is-dim">0</text>
+    <text x="4" y={indexY} className="t13 is-dim">index</text>
+    {row && <text x="4" y={rowY} className="t13 is-dim">{rowLabel}</text>}
+    {candidate && candidate.height > 0 && <rect data-rectangle="candidate" x={x0 + candidate.start * pitch + 1} y={y(candidate.height)} width={candidate.width * pitch - 2} height={y(0) - y(candidate.height)} className="ll-rect" />}
+    {resolved !== null && resolved !== undefined && current !== null && <g>
+      <path d={`M${cx(resolved)} ${arcY} Q${(cx(resolved) + cx(current)) / 2} ${arcY + 26} ${cx(current)} ${arcY}`} className="ll-ref is-amber" markerEnd={`url(#${id}-amber)`} />
+      <text x={Math.min(300, Math.max(60, (cx(resolved) + cx(current)) / 2))} y={arcY + 40} textAnchor="middle" className="t14 is-amber is-bold">{`d = ${current} − ${resolved} = ${current - resolved}`}</text>
+    </g>}
+  </svg>;
 }
-function StackView({
-  stack,
-  values
-}) {
-  return <div className="monostack-memory"><p>Stack: bottom → top</p><ol aria-label="Stack bottom to top">{stack.map(index => <li key={index}><strong>index {index}</strong><span>value {values[index]}</span></li>)}</ol>{!stack.length && <p>Empty stack</p>}</div>;
+
+function ValuesForm({ draft, setDraft, apply, label, placeholder }) {
+  return <form onSubmit={apply}><label>{label}<input type="text" aria-label={label} placeholder={placeholder} value={draft} onChange={event => setDraft(event.target.value)} /></label><button type="submit">Apply</button></form>;
 }
-function ResultRow({
-  caption,
-  values
-}) {
-  return <div className="monostack-scroll" role="region" tabIndex="0" aria-label={caption}><table><caption>{caption}</caption><thead><tr><th scope="col">Index</th>{values.map((_, index) => <th scope="col" key={index}>{index}</th>)}</tr></thead><tbody><tr><th scope="row">Result</th>{values.map((value, index) => <td key={index}>{value === null ? '?' : value}</td>)}</tr></tbody></table></div>;
-}
-export function NextGreaterLab() {
-  const [values, setValues] = useState([6, 6, 4, 7, 5, 8]);
-  const [draft, setDraft] = useState('6, 6, 4, 7, 5, 8');
-  const [inclusive, setInclusive] = useState(false);
-  const [step, setStep] = useState(0);
+
+function useValues(initial, nonnegative) {
+  const [values, setValues] = useState(initial);
+  const [draft, setDraft] = useState(initial.join(', '));
   const [error, setError] = useState('');
-  const trace = useMemo(() => nextGreaterTrace(values, inclusive), [values, inclusive]);
-  const frame = trace.frames[step];
-  const replace = next => {
-    setValues(next);
-    setDraft(next.join(', '));
-    setStep(0);
-    setError('');
-  };
-  const apply = event => {
+  const apply = (event, after) => {
     event.preventDefault();
     try {
-      replace(parseStackValues(draft));
+      const next = parseStackValues(draft, nonnegative);
+      setValues(next);
+      setDraft(next.join(', '));
+      setError('');
+      after(next);
     } catch (problem) {
       setError(problem.message);
     }
   };
-  return <section className="monostack-lab" data-monostack-lab="greater" aria-label="Next greater unresolved-index investigation">
-    <h3>One new reading can answer several earlier questions</h3>
-    <p>Inspect which indices the next arrival will settle. A stack entry keeps its original position and value. A question mark means “not resolved yet”; zero becomes final only when the input ends.</p>
-    <form onSubmit={apply}><label>Readings<input aria-label="Next-greater readings" value={draft} onChange={event => setDraft(event.target.value)} /></label><p>Up to 12 integers from −20 to 20; blank means empty. Drafts apply on the button. Invalid input preserves the active calculation.</p><button type="submit">Apply readings</button></form>
-    {error && <p role="alert">{error}</p>}
-    <label>Qualifying future reading<select aria-label="Future comparison" value={inclusive ? 'inclusive' : 'strict'} onChange={event => {
-        setInclusive(event.target.value === 'inclusive');
-        setStep(0);
-      }}><option value="strict">Strictly greater</option><option value="inclusive">Greater or equal</option></select></label>
-    <p>{inclusive ? 'Changed contract: an equal later reading now qualifies. The original strictly-warmer question uses the other setting.' : 'Original contract: an equal later reading does not answer the question.'}</p>
-    <div className="monostack-buttons"><button onClick={() => replace([5, 5, 6])}>Equal readings</button><button onClick={() => replace([9, 8, 7, 6, 10])}>Many pops at once</button><button onClick={() => replace([])}>Empty readings</button><button onClick={() => {
-        replace([6, 6, 4, 7, 5, 8]);
-        setInclusive(false);
-      }}>Reset future search</button></div>
-    <p>Current event: <strong>{frame.phase}</strong>{frame.current !== null && ` at index ${frame.current}`}. Scroll the bars sideways if needed.</p>
-    <Bars values={values} current={frame.current} resolved={frame.resolved} label="Readings by original index and resolved future distance" />
-    <StackView stack={frame.stack} values={values} />
-    <ResultRow caption="Distances to the first qualifying future reading" values={frame.distances} />
-    <p role="status">{frame.note}</p>
-    <p>Pushes {frame.pushes}; pops {frame.pops}; total {frame.pushes + frame.pops}. An arrival may do several pops, but every index can leave the stack only once.</p>
-    <div className="monostack-buttons"><button disabled={!step} onClick={() => setStep(step - 1)}>Previous stack event</button><button disabled={step === trace.frames.length - 1} onClick={() => setStep(step + 1)}>Next stack event</button><button onClick={() => setStep(trace.frames.length - 1)}>Finish future search</button></div>
-    <p>Frame {step + 1} of {trace.frames.length}. The illustration retains history for stepping; the algorithm needs only its current stack and output.</p>
+  return { values, draft, setDraft, error, apply };
+}
+
+export function NextGreaterLab() {
+  const input = useValues([6, 6, 4, 7, 5, 8], false);
+  const [inclusive, setInclusive] = useState(false);
+  const [step, setStep] = useState(0);
+  const trace = useMemo(() => nextGreaterTrace(input.values, inclusive), [input.values, inclusive]);
+  const frame = trace.frames[step];
+  const values = input.values;
+  return <section className="ll-lab nt-lab" data-monostack-lab="greater" aria-label="Next greater unresolved-index investigation">
+    {values.length ? <div className="ll-drawings">
+      <Bars values={values} current={frame.current} stacked={frame.stack} resolved={frame.resolved} rowLabel="wait" row={frame.distances} label={`Readings ${list(values)}. ${frame.current === null ? '' : `Arriving index ${frame.current}. `}Distances so far ${list(frame.distances)}.`} />
+      <StackColumn depth={values.length} cellH={26} entries={frame.stack.map(index => ({ key: index, text: `i=${index} · ${num(values[index])}`, hue: 'blue' }))} label={`Unresolved stack, bottom to top: ${frame.stack.map(index => `index ${index} value ${num(values[index])}`).join(', ') || 'empty'}.`} title="unresolved stack" />
+    </div> : <p className="ll-empty">Empty readings: no index waits, and the answer is [].</p>}
+    <p className="ll-readout" aria-live="polite">{frame.phase}{frame.current !== null && ` at index ${frame.current}`} · pushes {frame.pushes} · pops {frame.pops}</p>
+    <p className="ll-note">{frame.note}</p>
+    {input.error && <p className="ll-alert" role="alert">{input.error} The previous readings stay active.</p>}
+    <div className="ll-controls"><ValuesForm label="Readings (up to 12 integers, −20 to 20)" placeholder="for example 5, 5, 6" draft={input.draft} setDraft={input.setDraft} apply={event => input.apply(event, () => setStep(0))} />
+      <label>A later reading qualifies when it is<select aria-label="Future comparison" value={inclusive ? 'inclusive' : 'strict'} onChange={event => {
+          setInclusive(event.target.value === 'inclusive');
+          setStep(0);
+        }}><option value="strict">strictly greater</option><option value="inclusive">greater or equal</option></select></label></div>
+    <Stepper step={step} count={trace.frames.length} setStep={setStep} />
   </section>;
 }
+
 export function HistogramBoundaryLab() {
-  const [heights, setHeights] = useState([2, 2, 1, 4, 4, 3]);
-  const [draft, setDraft] = useState('2, 2, 1, 4, 4, 3');
   const [direction, setDirection] = useState('left');
   const [step, setStep] = useState(0);
   const [selected, setSelected] = useState(5);
-  const [error, setError] = useState('');
+  const input = useValues([2, 2, 1, 4, 4, 3], true);
+  const heights = input.values;
   const state = useMemo(() => histogramState(heights), [heights]);
   const trace = direction === 'left' ? state.leftTrace : state.rightTrace;
   const frame = trace.frames[step];
   const candidate = state.candidates[selected] ?? null;
-  const replace = values => {
-    setHeights(values);
-    setDraft(values.join(', '));
-    setSelected(Math.max(0, values.length - 1));
-    setStep(0);
-    setError('');
-  };
-  const apply = event => {
-    event.preventDefault();
-    try {
-      replace(parseStackValues(draft, true));
-    } catch (problem) {
-      setError(problem.message);
-    }
-  };
-  return <section className="monostack-lab" data-monostack-lab="histogram" aria-label="Nearest smaller boundaries and rectangle investigation">
-    <h3>Find the blockers; then measure the rectangle</h3>
-    <form onSubmit={apply}><label>Unit-width bar heights<input aria-label="Histogram heights" value={draft} onChange={event => setDraft(event.target.value)} /></label><p>Up to 12 nonnegative integers, each at most 20. Blank means empty. The figure uses actual height and unit-width geometry.</p><button type="submit">Apply heights</button></form>
-    {error && <p role="alert">{error}</p>}
-    <div className="monostack-buttons"><button onClick={() => replace([2, 2])}>Equal plateau</button><button onClick={() => replace([3, 1, 3, 3, 2])}>Tied maxima</button><button onClick={() => replace([0, 0])}>Zero heights</button><button onClick={() => replace([])}>Empty histogram</button><button onClick={() => {
-        replace([2, 2, 1, 4, 4, 3]);
-        setDirection('left');
-      }}>Reset boundaries</button></div>
-    <h4>Build one directional boundary array</h4>
-    <label>Boundary direction<select aria-label="Smaller boundary direction" value={direction} onChange={event => {
-        setDirection(event.target.value);
+  const letter = direction === 'left' ? 'L' : 'R';
+  return <section className="ll-lab nt-lab" data-monostack-lab="histogram" aria-label="Nearest smaller boundaries and rectangle investigation">
+    {heights.length ? <div className="ll-drawings">
+      <Bars values={heights} current={frame.current} stacked={frame.stack} rowLabel={letter} row={frame.boundaries} label={`Heights ${list(heights)}. ${frame.current === null ? '' : `Inspecting bar ${frame.current}. `}${letter} so far ${list(frame.boundaries)}.`} />
+      <StackColumn depth={heights.length} cellH={26} entries={frame.stack.map(index => ({ key: index, text: `i=${index} · ${heights[index]}`, hue: 'blue' }))} label={`Candidate stack, bottom to top: ${frame.stack.map(index => `index ${index} height ${heights[index]}`).join(', ') || 'empty'}.`} title="candidate stack" />
+    </div> : <p className="ll-empty">Empty histogram: no bar, no boundary and no positive rectangle; the area is 0.</p>}
+    <p className="ll-note" aria-live="polite">{frame.note}</p>
+    {input.error && <p className="ll-alert" role="alert">{input.error} The previous heights stay active.</p>}
+    <div className="ll-controls"><ValuesForm label="Heights (up to 12 integers, 0 to 20)" placeholder="for example 2, 2" draft={input.draft} setDraft={input.setDraft} apply={event => input.apply(event, next => {
+        setSelected(Math.max(0, next.length - 1));
         setStep(0);
-      }}><option value="left">Nearest smaller on left</option><option value="right">Nearest smaller on right</option></select></label>
-    <Bars values={heights} current={frame.current} label="Histogram bars and the active directional scan" />
-    <StackView stack={frame.stack} values={heights} />
-    <ResultRow caption={`Computed ${direction} boundaries so far`} values={frame.boundaries} />
-    <p role="status">{frame.note}</p>
-    <div className="monostack-buttons"><button disabled={!step} onClick={() => setStep(step - 1)}>Previous boundary event</button><button disabled={step === trace.frames.length - 1} onClick={() => setStep(step + 1)}>Next boundary event</button><button onClick={() => setStep(trace.frames.length - 1)}>Finish boundary scan</button></div>
-    <h4>Audit a completed rectangle</h4>
-    <p>This separate view uses both completed scans. Equal bars can belong to the same rectangle; only strictly smaller bars block it. Scroll locally to inspect every bar.</p>
-    <label>Limiting bar<select aria-label="Limiting histogram bar" disabled={!heights.length} value={selected} onChange={event => setSelected(Number(event.target.value))}>{!heights.length && <option value="0">No bar</option>}{heights.map((height, index) => <option key={index} value={index}>Index {index}: height {height}</option>)}</select></label>
-    <Bars values={heights} candidate={candidate} label="Chosen histogram rectangle and its excluded smaller boundary bars" />
-    {candidate && <p className="monostack-candidate">L={candidate.left}, R={candidate.right}. Include indices {candidate.start} through {candidate.end - 1}. Width = {candidate.right} − ({candidate.left}) − 1 = {candidate.width}; area = {candidate.height} × {candidate.width} = {candidate.area}.</p>}
-    <ResultRow caption="Completed nearest strictly smaller left indices" values={state.leftTrace.boundaries} /><ResultRow caption="Completed nearest strictly smaller right indices" values={state.rightTrace.boundaries} />
-    <p>Largest area: <strong>{state.area}</strong>. {state.best ? `One witness spans indices ${state.best.start} through ${state.best.end - 1} at height ${state.best.height}. Ties need not give a unique rectangle.` : 'No positive-area rectangle exists.'} Missing boundaries −1 and n are outside the array, not extra bars.</p>
+      })} />
+      <label>Scan for the nearest smaller bar on the<select aria-label="Smaller boundary direction" value={direction} onChange={event => {
+          setDirection(event.target.value);
+          setStep(0);
+        }}><option value="left">left (L)</option><option value="right">right (R)</option></select></label></div>
+    <Stepper step={step} count={trace.frames.length} setStep={setStep} />
+    {heights.length > 0 && <>
+      <p className="ll-note">With both scans complete, L = {list(state.leftTrace.boundaries)} and R = {list(state.rightTrace.boundaries)}. Choose a bar to treat as the rectangle's lowest bar:</p>
+      <Bars values={heights} candidate={candidate} label={`Bar ${selected} as the limiting height: rectangle over indices ${candidate?.start} to ${(candidate?.end ?? 1) - 1}, blocked by ${candidate?.left} and ${candidate?.right}.`} />
+      {candidate && <p className="ll-readout">L = {num(candidate.left)}, R = {candidate.right}: indices {candidate.start} to {candidate.end - 1}, width {candidate.right} − ({num(candidate.left)}) − 1 = {candidate.width}, area {candidate.height} × {candidate.width} = {candidate.area}. Largest area over all bars: {state.area}.</p>}
+      <div className="ll-controls"><label>Lowest bar<select aria-label="Limiting histogram bar" value={selected} onChange={event => setSelected(Number(event.target.value))}>{heights.map((height, index) => <option key={index} value={index}>index {index}, height {height}</option>)}</select></label></div>
+    </>}
   </section>;
 }

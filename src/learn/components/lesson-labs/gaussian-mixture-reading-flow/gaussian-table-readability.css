@@ -1,32 +1,26 @@
-/* Scientific names, observation IDs and scalar tokens must remain whole.
-   Allow prose to wrap at spaces; scroll the table locally when its meaningful
-   columns need more width than the Reader. Keep native table semantics. */
-.gmm-lesson :is(.gmm-readable-table-region, .em-table-region, .gmm-conditional-table, .gmm-family-table-region, .gmm-selection-table-region, .gmm-bayes-inline-table, .gmm-bayes-table-scroll, .neural-table-scroll) {
-  min-inline-size: 0;
-  max-inline-size: 100%;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
+/* Topic tables wrap inside the reading column. A table whose wrapped columns still
+   cannot fit becomes one labelled card per row (class added by GaussianTable after
+   measuring). Words and numbers never break in the middle. */
+.gmm-lesson .gmm-table { max-width: 100%; min-width: 0; margin-block: 1.25rem; }
+.gmm-lesson .gmm-table table { width: 100%; max-width: 100%; border-collapse: collapse; margin-block: 0; font-variant-numeric: tabular-nums; table-layout: auto; }
+.gmm-lesson .gmm-table caption { text-align: left; font-weight: 600; margin-block: 0 .6rem; }
+.gmm-lesson .gmm-table :is(th, td) {
+  text-align: left; vertical-align: top; padding: .45rem .6rem .45rem 0;
+  border-bottom: 1px solid #3d3d42; overflow-wrap: normal; word-break: normal; white-space: normal; min-width: 0;
 }
-
-.gmm-lesson :is(.gmm-readable-table-region, .em-table-region, .gmm-conditional-table, .gmm-family-table-region, .gmm-selection-table-region, .gmm-bayes-inline-table, .gmm-bayes-table-scroll, .neural-table-scroll) > table {
-  inline-size: max-content;
-  min-inline-size: 100%;
-  table-layout: auto;
+.gmm-lesson .gmm-table thead th { font-weight: 500; color: #c9c7cc; }
+.gmm-lesson .gmm-table .gmm-cell-label { display: none; color: #aaa8ad; font-weight: 400; }
+.gmm-lesson .gmm-table .gmm-table-count { font-weight: 400; color: #aaa8ad; }
+.gmm-lesson .gmm-table table.gmm-table-stacked,
+.gmm-lesson .gmm-table .gmm-table-stacked :is(tbody, tfoot, tr, td, th, caption) { display: block; width: auto; }
+.gmm-lesson .gmm-table .gmm-table-stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gmm-lesson .gmm-table .gmm-table-stacked tr { border-bottom: 1px solid #3d3d42; padding-block: .5rem; }
+.gmm-lesson .gmm-table .gmm-table-stacked :is(td, th) { border: 0; padding: .1rem 0; }
+.gmm-lesson .gmm-table .gmm-table-stacked th[scope='row'] { font-weight: 600; }
+.gmm-lesson .gmm-table .gmm-table-stacked .gmm-cell-label { display: inline; }
+.gmm-lesson .gmm-table-toggle {
+  font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px;
+  min-height: 2.25rem; padding: .3rem .7rem; margin-top: .6rem; cursor: pointer; max-width: 100%;
 }
-
-.gmm-lesson :is(.gmm-readable-table-region, .em-table-region, .gmm-conditional-table, .gmm-family-table-region, .gmm-selection-table-region, .gmm-bayes-inline-table, .gmm-bayes-table-scroll, .neural-table-scroll) > table :is(th, td) {
-  min-inline-size: 6ch;
-  max-inline-size: 26rem;
-  overflow-wrap: normal;
-  word-break: normal;
-  white-space: normal;
-}
-
-.gmm-lesson .gmm-readable-table-region:focus-visible {
-  outline: 2px solid #e9b94c;
-  outline-offset: 3px;
-}
-
-.gmm-lesson .gmm-family-tables > .gmm-readable-table-region {
-  flex: 1 1 19rem;
-}
+.gmm-lesson .gmm-table-toggle:focus-visible { outline: 2px solid #e9b94c; outline-offset: 2px; }
+.gmm-lesson .gmm-table-compact table { width: auto; }

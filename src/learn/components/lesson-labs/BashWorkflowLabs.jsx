@@ -1,53 +1,61 @@
-import { MechanismLab, StatePanel } from "./MechanismLab.jsx";
 import { useState } from "react";
-import { argumentTrace, pipelineStatus, publicationTrace } from "../../data/bash-workflow-models.js";
+import { MechanismLab } from "./MechanismLab.jsx";
+import { argumentTrace, pipelineStatus, pipelineStatusSource, publicationScenes } from "../../data/bash-workflow-models.js";
+import { ArgumentStagesDrawing, PipelineStatusDrawing, PublicationDrawing } from "./BashDrawings.jsx";
 
+/* Each lab: the drawing first, its controls in one row directly under it, then one live sentence.
+ * The question is asked in the lesson prose just before the lab. */
 
-import { Stepper } from "./LessonInvestigation.jsx";
-import { BashArgumentPicture, BashPipelinePicture } from "./BashFigures.jsx";
-
-import "./workflow-labs.css";
-
-
-
-
+const VALUE_LABEL = { spaces: "run alpha.csv", wildcard: "*.csv", empty: "empty string" };
+const show = a => `<${a}>`;
 
 export function BashArgumentsLab() {
-  const [fixture,setFixture]=useState('spaces'),[quoted,setQuoted]=useState(true),[step,setStep]=useState(0);
-  const trace=argumentTrace(fixture,quoted);
+  const [fixture, setFixture] = useState("spaces"), [quoted, setQuoted] = useState(true);
+  const trace = argumentTrace(fixture, quoted), n = trace.argv.length;
+  const how = quoted ? "Double quotes keep the expansion as one field and switch off globbing"
+    : fixture === "spaces" ? "Unquoted, the value is cut at its space"
+    : fixture === "wildcard" ? "Unquoted, *.csv has no space to cut but is a pattern, so it is replaced by the matching names"
+    : "Unquoted, an empty expansion leaves no field";
   return <MechanismLab id="bash-arguments" title="Where does one argument end?">
-    <p>Explore how many arguments a program receives from <code>show_args $value</code>. Then change the quotes. A filename with a space is one value; the shell can accidentally turn it into two.</p>
-    <label>Value <select value={fixture} onChange={e=>{setFixture(e.target.value);setStep(0);}}><option value="spaces">run alpha.csv</option><option value="wildcard">*.csv</option><option value="empty">Empty string</option></select></label>
-    <label>Expansion <select value={String(quoted)} onChange={e=>{setQuoted(e.target.value==='true');setStep(0);}}><option value="true">Quoted: "$value"</option><option value="false">Unquoted: $value</option></select></label>
-    <Stepper step={step} count={4} setStep={setStep}/>
-    <BashArgumentPicture trace={trace} quoted={quoted} step={step}/>
-    <p className="wc-feedback" aria-live="polite">{trace.phases[step]}</p>
-    <p>Bounded model: default IFS, no custom shell options; the wildcard fixture has exactly a.csv and run alpha.csv. Quoting prevents splitting/globbing, but a leading dash can still be interpreted as a command option. Transfer: what would happen to the empty value with and without quotes?</p>
+    <ArgumentStagesDrawing trace={trace} quoted={quoted} />
+    <div className="bshd-controls">
+      <label>Value <select value={fixture} onChange={e => setFixture(e.target.value)}>{Object.entries(VALUE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+      <label>Expansion <select value={String(quoted)} onChange={e => setQuoted(e.target.value === "true")}><option value="true">"$value"</option><option value="false">$value</option></select></label>
+    </div>
+    <p className="bshd-readout" aria-live="polite">{how}: show_args receives {n} argument{n === 1 ? "" : "s"}{n ? <>, {trace.argv.map((a, k) => <span key={k}>{k ? " and " : ""}<code>{show(a)}</code></span>)}</> : null}.</p>
   </MechanismLab>;
 }
 
 export function BashStatusLab() {
-  const [upstream,setUpstream]=useState(4),[downstream,setDownstream]=useState(0),[pipefailEnabled,setPipefailEnabled]=useState(false);
-  const status=pipelineStatus([upstream,downstream],pipefailEnabled);
-  return <MechanismLab id="bash-status" title="Data can arrive even when a producer fails">
-    <p>A producer prints two rows, then fails. The consumer reads those rows and exits successfully. Inspect the pipeline status before enabling pipefail.</p>
-    <label>Producer status <select value={upstream} onChange={e=>setUpstream(Number(e.target.value))}><option value={0}>0 · success</option><option value={4}>4 · partial output then failure</option></select></label>
-    <label>Consumer status <select value={downstream} onChange={e=>setDownstream(Number(e.target.value))}><option value={0}>0 · success</option><option value={2}>2 · consumer error</option></select></label>
-    <label><input type="checkbox" checked={pipefailEnabled} onChange={e=>setPipefailEnabled(e.target.checked)}/> Enable pipefail</label>
-    <BashPipelinePicture upstream={upstream} downstream={downstream} strict={pipefailEnabled} status={status}/>
-    <p className="wc-feedback" aria-live="polite">Pipeline status: <strong>{status}</strong>. {pipefailEnabled?'Rightmost nonzero status, or zero when all succeed.':'Status of the last command only.'} No output has been rolled back.</p>
-    <p>Transfer: if both commands fail, why is the result 2 rather than 4? pipefail selects the rightmost failure, not the earliest failure in time. An expected no-match status still needs your explicit policy.</p>
+  const [upstream, setUpstream] = useState(4), [downstream, setDownstream] = useState(0), [pipefail, setPipefail] = useState(false);
+  const statuses = [upstream, downstream], status = pipelineStatus(statuses, pipefail), source = pipelineStatusSource(statuses, pipefail);
+  const from = source === 0 ? "the producer's" : source === 1 ? "the consumer's" : "no command failed, so";
+  return <MechanismLab id="bash-status" title="Which status does the parent report?">
+    <PipelineStatusDrawing statuses={statuses} pipefail={pipefail} status={status} source={source} />
+    <div className="bshd-controls">
+      <label>Producer exits <select value={upstream} onChange={e => setUpstream(Number(e.target.value))}><option value={0}>0</option><option value={4}>4</option></select></label>
+      <label>Consumer exits <select value={downstream} onChange={e => setDownstream(Number(e.target.value))}><option value={0}>0</option><option value={2}>2</option></select></label>
+      <label><input type="checkbox" checked={pipefail} onChange={e => setPipefail(e.target.checked)} /> pipefail</label>
+    </div>
+    <p className="bshd-readout" aria-live="polite">The pipeline's status is <strong>{status}</strong>: {source === -1 ? "no command failed, so it is 0" : `${from} exit status`}. Both rows reached the consumer either way.</p>
   </MechanismLab>;
 }
 
+const MODE_LABEL = { failure: "staged, fails", success: "staged, succeeds", direct: "direct >, fails" };
+
 export function BashPublicationLab() {
-  const [failure,setFailure]=useState(false),[step,setStep]=useState(0),states=publicationTrace(failure),state=states[step];
+  const [mode, setMode] = useState("failure"), [step, setStep] = useState(3);
+  const scenes = publicationScenes(mode), scene = scenes[step];
   return <MechanismLab id="bash-publication" title="Which version can a reader see?">
-    <p>A previously complete report exists. Inspect whether a failed replacement should change it, then follow staging and publication.</p>
-    <label>Producer outcome <select value={String(failure)} onChange={e=>{setFailure(e.target.value==='true');setStep(0);}}><option value="false">Complete successfully</option><option value="true">Fail after partial output</option></select></label>
-    <Stepper step={step} count={states.length} setStep={setStep}/>
-    <div className="wc-grid"><StatePanel title="Staging file">{state.staged}</StatePanel><StatePanel title="Public destination">{state.visible}</StatePanel><StatePanel title="Command status">{state.status}</StatePanel></div>
-    <p className="wc-feedback" aria-live="polite">{state.step}</p>
-    <p>Model assumes a successful same-filesystem rename. It does not simulate crashes, fsync durability, concurrent publishers or network-filesystem behavior. Directly redirecting into the public file would truncate it before the producer succeeds.</p>
+    <PublicationDrawing mode={mode} scene={scene} index={step} />
+    <div className="bshd-controls">
+      <label>Run <select value={mode} onChange={e => { setMode(e.target.value); setStep(3); }}>{Object.entries(MODE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+      <div className="bshd-stepper" role="group" aria-label="Step through the run">
+        <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</button>
+        <span>Step {step + 1} of {scenes.length}</span>
+        <button type="button" disabled={step === scenes.length - 1} onClick={() => setStep(step + 1)}>Next</button>
+      </div>
+    </div>
+    <p className="bshd-readout" aria-live="polite">{scene.step}</p>
   </MechanismLab>;
 }

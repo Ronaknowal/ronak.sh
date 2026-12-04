@@ -270,7 +270,7 @@
           },
           {
             "kind": "mix",
-            "label": "1 × 1 projection, 192 → 32, + ReLU",
+            "label": "1 × 1 conv, 192 → 32, + ReLU",
             "weights": 6144
           }
         ],

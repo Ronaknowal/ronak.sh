@@ -1,27 +1,77 @@
-import { useId, useState } from 'react';
-import { NeuralLab, NeuralNumber, NeuralSelect } from './NeuralLessonElements.jsx';
-import { anchorText, inspectTextSpan } from '../../data/text-alignment-model.js';
-import './neural-lesson-neutral.css';
-import './framework-data-contracts.css';
+import { useState } from 'react';
+import { Investigation } from './LessonInvestigation.jsx';
+import { Canvas, Choice, Key, Slider, ink } from './nlp-libraries/NlpShared.jsx';
+import { StripMarks, layoutStrip } from './nlp-libraries/NlpFigures.jsx';
+import { anchorText, inspectPlaceSpan, personSpan } from '../../data/text-alignment-model.js';
 
-export function TextOffsetLab() {
-  const id = useId();
-  const [text, setText] = useState(anchorText), [start, setStart] = useState(14), [end, setEnd] = useState(22), [policy, setPolicy] = useState('punctuation');
-  const view = inspectTextSpan(text, start, end, policy), length = view.chars.length;
-  const editText = value => { const next = Array.from(value).slice(0,200).join(''); const n = Array.from(next).length; setText(next); setStart(previous => Math.min(previous,n)); setEnd(previous => Math.min(previous,n)); };
-  const reset = () => { setText(anchorText); setStart(14); setEnd(22); setPolicy('punctuation'); };
-  return <NeuralLab id="text-offsets" title="Inspect source characters, token boundaries and a PLACE span">
-    <label htmlFor={id}>Source text (up to 200 Unicode code points)</label><textarea id={id} className="contract-text" value={text} onChange={event => editText(event.target.value)} />
-    <div className="neural-controls"><NeuralNumber label="Span start (included)" value={start} onChange={setStart} min={0} max={length} step={1} integer /><NeuralNumber label="Span end (excluded)" value={end} onChange={setEnd} min={0} max={length} step={1} integer /><NeuralSelect label="Teaching tokenizer" value={policy} onChange={setPolicy} options={[["punctuation","Group letters/numbers; separate punctuation"],["whitespace","Whitespace-only split"]]} /></div>
-    <h4>Original code-point positions</h4><div className="contract-characters" aria-label="Characters with source indices">{view.chars.map((character,index) => <span className="contract-character" data-selected={index >= start && index < end} key={index}><small>{index}</small>{/\s/u.test(character) ? '·' : character}</span>)}</div>
-    <p>Selected source slice: <strong>{view.validRange ? `“${view.substring}”` : 'empty or invalid interval'}</strong>. Spaces appear as dots above; the source remains unchanged.</p>
-    <h4>Tokens and strict labels</h4><div className="contract-tokens">{view.tokens.map((token,index) => <div className="contract-token" data-selected={view.aligned && view.tags[index] !== 'O'} key={`${token.start}-${token.end}`}><strong>{token.text}</strong><small>[{token.start},{token.end})</small><span>{view.tags[index]}</span></div>)}</div>
-    <p className="contract-result">{view.aligned ? 'Aligned: both span boundaries coincide with token boundaries. B starts the place and I continues it.' : 'No aligned PLACE label is produced: use a nonempty range whose start and end both match token boundaries. O labels here mean the proposed span was rejected, not that an independent annotator certified no entity.'}</p>
-    <button type="button" onClick={reset}>Reset sentence and span</button><p>This transparent tokenizer is not spaCy or a general word segmenter. Choosing a span edits the modeled annotation; it is never graded.</p>
-  </NeuralLab>;
+export { SubwordFigure as SubwordLabelFigure } from './nlp-libraries/NlpFigures.jsx';
+
+const halfOpen = (start, end) => `[${start},${end})`;
+const tagColour = tag => (tag.endsWith('PERSON') ? ink.person : tag.endsWith('PLACE') ? ink.place : ink.muted);
+
+/** A quoted source slice that wraps only at its own spaces: each word is kept whole,
+ * and a space at either edge stays glued to its quotation mark. */
+function QuotedSlice({ text }) {
+  const words = text.split(' ');
+  let leading = 0, trailing = 0;
+  while (words.length > 1 && words[0] === '') { words.shift(); leading += 1; }
+  while (words.length > 1 && words.at(-1) === '') { words.pop(); trailing += 1; }
+  words[0] = `“${' '.repeat(leading)}${words[0]}`;
+  words[words.length - 1] = `${words.at(-1)}${' '.repeat(trailing)}”`;
+  return <>{words.map((word, index) => <span key={index}>{index ? ' ' : ''}<span className="nlp-nowrap">{word}</span></span>)}</>;
 }
 
-export function SubwordLabelFigure() {
-  const pieces = [['[CLS]','none','−100'],['play','0','0'],['##ing','0','−100'],['[SEP]','none','−100']];
-  return <figure className="contract-figure"><figcaption>One annotated word, two pieces, one supervised position</figcaption><p>Original word 0: <strong>playing</strong> · class label 0. The first-piece policy supervises play.</p><div className="contract-subword">{pieces.map(([piece,owner,label]) => <div key={piece}><strong>{piece}</strong><p>Word owner: {owner}</p><p>Attention: 1</p><p>Loss label: {label}</p></div>)}</div><p>−100 is the chosen loss ignore index. A position can remain visible to attention while contributing no direct token-label loss.</p></figure>;
+/** The anchor sentence with a fixed PERSON span and one proposed PLACE span whose
+ * start and end the reader moves; the tokenizer contract decides whether it aligns. */
+export function TextOffsetLab() {
+  const [start, setStart] = useState(14);
+  const [end, setEnd] = useState(22);
+  const [policy, setPolicy] = useState('punctuation');
+  const view = inspectPlaceSpan(anchorText, start, end, policy);
+  const n = view.chars.length;
+  const spans = [
+    { ...personSpan, label: `PERSON ${halfOpen(personSpan.start, personSpan.end)}`, colour: ink.person, fill: ink.personFill },
+    ...(view.validRange ? [{
+      start, end, type: 'PLACE', raise: 1, colour: ink.place,
+      label: `${view.aligned ? 'PLACE' : 'rejected'} ${halfOpen(start, end)}`,
+      fill: view.aligned ? ink.placeFill : undefined, dash: view.aligned ? undefined : '5 4',
+    }] : []),
+  ];
+  const options = {
+    chars: view.chars, tokens: view.tokens, spans,
+    tokenLabels: (token, index) => [{ text: halfOpen(token.start, token.end) }, { text: view.tags[index], colour: tagColour(view.tags[index]) }],
+  };
+  const describe = `The sentence ${anchorText} as ${n} code-point cells numbered 0 to ${n - 1}. A fixed rose PERSON bracket covers [0,4). The proposed PLACE span ${halfOpen(start, end)} ${view.validRange ? (view.aligned ? 'is drawn as a solid amber bracket' : 'is drawn as a dashed amber bracket marked rejected') : 'is empty and not drawn'}. Under the cells, the ${view.tokens.length} tokens of the ${policy === 'whitespace' ? 'whitespace-only' : 'letters and numbers plus punctuation'} tokenizer carry their intervals and tags: ${view.tokens.map((token, index) => `${token.text} ${halfOpen(token.start, token.end)} ${view.tags[index]}`).join('; ')}.`;
+  const cut = view.cut;
+  const slice = view.validRange ? <QuotedSlice text={view.substring} /> : null;
+  let message;
+  if (view.reason === 'aligned') {
+    message = <>The slice {slice} starts where a token starts and ends where a token ends, so it becomes {view.tags.filter(tag => tag.endsWith('PLACE')).length === 1 ? 'one B‑PLACE tag' : 'B‑PLACE on its first token and I‑PLACE on the rest'}. Asha keeps B‑PERSON from the fixed PERSON span; every other token is O.</>;
+  } else if (view.reason === 'empty') {
+    message = view.validRange
+      ? <>The slice {slice} contains no token, so there is nothing to tag. Asha keeps B‑PERSON; every other token is O.</>
+      : <>The interval {halfOpen(start, end)} is empty: choose an end greater than the start. Asha keeps B‑PERSON; every other token is O.</>;
+  } else if (view.reason === 'overlap') {
+    message = <>The slice {slice} shares characters with the PERSON span [0,4). Doc.ents and a single BIO layer hold non-overlapping spans only, so strict alignment rejects the PLACE proposal and the tags come from PERSON alone.</>;
+  } else {
+    const which = view.reason === 'start' ? `Start ${start} is not where a token begins` : `End ${end} is not where a token ends`;
+    message = <>{which}: the token {cut.text} covers {halfOpen(cut.start, cut.end)}. Strict alignment rejects the slice {slice}, so it adds no PLACE tags; Asha keeps B‑PERSON and every other token is O.</>;
+  }
+  return <Investigation id="text-offsets" kicker="Investigation" title="Which spans survive strict token alignment?">
+    <Key items={[
+      { name: 'PERSON span (fixed)', colour: ink.person, fill: ink.personFill, mark: 'box' },
+      { name: 'proposed PLACE span', colour: ink.place, fill: ink.placeFill, mark: 'box' },
+      { name: 'rejected proposal', colour: ink.place, line: true, dash: '5 4' },
+    ]} />
+    <Canvas label={describe} height={(W, fs) => layoutStrip(W, fs, options).height}>
+      {({ width: W, fs }) => <StripMarks layout={layoutStrip(W, fs, options)} fs={fs} />}
+    </Canvas>
+    <div className="nlp-controls">
+      <Slider label="PLACE start (included):" value={start} onChange={setStart} min={0} max={n} />
+      <Slider label="PLACE end (excluded):" value={end} onChange={setEnd} min={0} max={n} />
+      <Choice label="Tokenizer" value={policy} onChange={setPolicy}
+        options={[['punctuation', 'letters/numbers + punctuation'], ['whitespace', 'whitespace only']]} />
+    </div>
+    <p className="nlp-readout" aria-live="polite">{message}</p>
+  </Investigation>;
 }

@@ -1,0 +1,123 @@
+/* Dropout lesson drawings (DropoutDrawings.jsx). Colours follow the module visual vocabulary:
+   cyan inputs, amber learned weights, violet computed values, white-outline operations, dimmed
+   dashed outline with × for anything a mask removed. Labels carry a dark halo. Single-layout
+   drawings are sized in rem so their labels grow with the reader's text size. */
+.dd-drawing { container-type: inline-size; }
+.dd-svg { display: block; width: 100%; height: auto; overflow: visible; margin: .25rem auto .75rem; }
+.dd-svg--single { max-width: 20rem; }
+.dd-svg--plot { max-width: 22rem; }
+.dd-svg--wide { max-width: 48rem; }
+.dd-svg--compact { display: none; max-width: 24rem; }
+@container (max-width: 600px) {
+  .dd-svg--wide { display: none; }
+  .dd-svg--compact { display: block; }
+}
+.dd-svg text { font: 15px system-ui, sans-serif; fill: #e7e4df; }
+.dd-svg .dd-small { font-size: 14px; }
+.dd-t { paint-order: stroke; stroke: #111; stroke-width: 5px; stroke-linejoin: round; }
+.dd-axis-title { fill: #d6d1c9 !important; }
+.dd-tick-label { fill: #c9c3ba !important; }
+.dd-axis, .dd-lane { stroke: #8a857e; stroke-width: 1.4; }
+.dd-tick { stroke: #8a857e; stroke-width: 1.2; }
+.dd-frame { fill: none; stroke: #3a3a3a; stroke-width: 1; }
+.dd-outcome { fill: rgba(199, 165, 238, .45); stroke: var(--dx-computed, #c7a5ee); stroke-width: 1.6; }
+.dd-outcome.is-clean { fill: rgba(125, 213, 233, .35); stroke: var(--dx-input, #7dd5e9); }
+.dd-outcome.is-bug { fill: rgba(242, 154, 92, .25); stroke: #e7e4df; stroke-dasharray: 4 3; }
+.dd-outcome.is-impossible { fill: none; stroke: #77736d; stroke-dasharray: 3 3; }
+.dd-output-dot { fill: rgba(199, 165, 238, .7); }
+.dd-outcome-label { fill: #eee5d3 !important; }
+.dd-prob { fill: #c7a5ee; }
+.dd-h-ring { fill: none; stroke: #f4f1ec; stroke-width: 2.4; }
+.dd-mean-cross path { stroke: #f4f1ec; stroke-width: 3; stroke-linecap: round; }
+.dd-mark-label { fill: #f4f1ec !important; font-weight: 650; }
+.dd-leader { stroke: #8a857e; stroke-width: 1; }
+.dd-curve { fill: none; stroke: #e7e4df; stroke-width: 2.4; }
+.dd-curve-label { fill: #e7e4df !important; font-weight: 650; }
+.dd-connector { stroke: #9a958e; stroke-width: 1.3; stroke-dasharray: 4 4; }
+.dd-mean-tick { stroke: #f4f1ec; stroke-width: 2.4; }
+.dd-bracket { fill: none; stroke: #d6d1c9; stroke-width: 1.5; }
+
+/* Mode drawing: batch cells, operations, stored buffers. */
+.dd-cell rect { fill: #111; stroke-width: 1.6; }
+.dd-cell--input rect { stroke: var(--dx-input, #7dd5e9); }
+.dd-cell--computed rect { stroke: var(--dx-computed, #c7a5ee); }
+.dd-cell.is-off rect { stroke: #77736d; stroke-dasharray: 5 4; }
+.dd-cell.is-off text { fill: #a9a49c; }
+.dd-cross-mark { fill: #d6d1c9 !important; font-size: 13px !important; }
+.dd-op rect { fill: #111; stroke: var(--dx-op, #e7e4df); stroke-width: 1.6; }
+.dd-op.is-idle rect { stroke: #77736d; stroke-dasharray: 5 4; }
+.dd-store rect { fill: #111; stroke: var(--dx-computed, #c7a5ee); stroke-width: 1.6; }
+.dd-flow { stroke: #b9b5af; stroke-width: 1.7; }
+.dd-write { stroke: #77736d; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.dd-write.is-active { stroke: #f4f1ec; stroke-width: 2.6; stroke-dasharray: none; }
+.dd-write-label { fill: #a9a49c !important; }
+.dd-write-label.is-active { fill: #f4f1ec !important; font-weight: 650; }
+
+/* Depth chain: each block is a button; a dropped branch is dashed and marked ×. */
+.dd-rail { fill: none; stroke: #b9b5af; stroke-width: 2.2; }
+.dd-node { fill: #111; stroke-width: 2; }
+.dd-node--input { stroke: var(--dx-input, #7dd5e9); }
+.dd-node--computed { stroke: var(--dx-computed, #c7a5ee); }
+.dd-block { cursor: pointer; outline: none; }
+.dd-block.is-fixed { cursor: default; }
+.dd-hit { fill: transparent; stroke: transparent; stroke-width: 2; }
+.dd-block:hover .dd-hit { stroke: #555; }
+.dd-block:focus-visible .dd-hit { stroke: #e4b752; stroke-width: 2.5; }
+.dd-branch { fill: none; stroke: var(--dx-op, #e7e4df); stroke-width: 2; }
+.dd-fbox, .dd-gate { fill: #111; stroke: var(--dx-op, #e7e4df); stroke-width: 1.6; }
+.dd-block.is-off .dd-branch, .dd-block.is-off .dd-fbox, .dd-block.is-off .dd-gate { stroke: #77736d; stroke-dasharray: 5 4; }
+.dd-block.is-off text { fill: #a9a49c; }
+.dd-block .dd-state { fill: #d6d1c9; }
+.dd-xmark circle { fill: #2a2a2a; stroke: #77736d; stroke-width: 1.5; }
+.dd-xmark path { stroke: #d6d1c9; stroke-width: 1.8; }
+.dd-sum { fill: #111; stroke: var(--dx-op, #e7e4df); stroke-width: 1.8; }
+.dd-plus-mark { stroke: #f4f1ec; stroke-width: 1.8; }
+
+/* Measured plot. */
+.dd-series { fill: none; stroke-width: 2.2; }
+.dd-series.is-dashed { stroke-dasharray: 6 4; stroke-width: 1.6; }
+.dd-series--baseline { stroke: #e7e4df; }
+.dd-series--variant { stroke: #e4b752; }
+.dd-series-dot.dd-series--baseline { fill: #e7e4df; stroke: none; }
+.dd-series-dot.dd-series--variant { fill: #e4b752; stroke: none; }
+.dd-end--baseline { fill: #f4f1ec !important; }
+.dd-end--variant { fill: #e4b752 !important; }
+
+/* Local reparameterization. */
+.dd-bell { fill: none; stroke-width: 2.2; }
+.dd-bell--weight { stroke: var(--dx-weight, #f1c76c); }
+.dd-bell--computed { stroke: var(--dx-computed, #c7a5ee); }
+.dd-weight-label { fill: var(--dx-weight, #f1c76c) !important; }
+.dd-computed-label { fill: var(--dx-computed, #c7a5ee) !important; }
+
+/* Tables: cells wrap; in a narrow column each row becomes a labelled card. */
+.dd-table { margin: .75rem 0 1rem; container-type: inline-size; }
+.dd-table-caption { margin: 0 0 .4rem; color: #c9c3ba; font-size: .95em; }
+.dd-table table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.dd-table :is(th, td) { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #333; overflow-wrap: break-word; vertical-align: top; }
+.dd-table thead th { color: #b9b5af; font-weight: 500; font-size: .9em; }
+.dd-table tbody th { color: #eee5d3; font-weight: 600; }
+@container (max-width: 34rem) {
+  .dd-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .dd-table :is(table, tbody, tr, th, td) { display: block; }
+  .dd-table tr { border: 1px solid #333; border-radius: 6px; padding: .4rem .6rem; margin-bottom: .6rem; }
+  .dd-table :is(th, td) { border: 0; padding: .15rem 0; }
+  .dd-table td::before { content: attr(data-label) ': '; color: #b9b5af; }
+}
+
+/* §7: saved summaries after all 100 passes. */
+.dd-mc-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem 1.5rem; margin: .5rem 0; }
+.dd-mc-summary section { min-width: 0; }
+.dd-mc-bars { display: grid; gap: .3rem; margin-top: .5rem; }
+.dd-mc-bars > div { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr) auto; gap: .5rem; align-items: center; font-size: .82em; font-variant-numeric: tabular-nums; }
+.dd-mc-track { position: relative; height: .7rem; background: #262626; border-radius: 3px; }
+.dd-mc-mean { position: absolute; left: 0; top: 0; bottom: 0; background: #c7a5ee; border-radius: 3px; }
+.dd-mc-spread { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: #f4f1ec; }
+.dd-mc-spread::before, .dd-mc-spread::after { content: ''; position: absolute; top: -4px; width: 2px; height: 10px; background: #f4f1ec; }
+.dd-mc-spread::before { left: 0; }
+.dd-mc-spread::after { right: 0; }
+.dd-mc-bars .is-choice b { color: #c7a5ee; }
+.dd-mc-bars .is-target span:first-child { text-decoration: underline; }
+/* The shared lesson stylesheet sets overflow-wrap:anywhere, which lets grid and flex cells split words mid-word. */
+.neural-lesson.dropout-lesson { overflow-wrap: break-word; }
+.neural-lesson.dropout-lesson :is(p, li, figcaption, td) code { overflow-wrap: break-word; }

@@ -1,0 +1,284 @@
+{
+  "revision": 5,
+  "deliveryMode": "full",
+  "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-11-27T20:17:54.889Z",
+    "manuscript": "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/WeightedGraphLabs.jsx",
+    "files": {
+      "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx": "7ed57c47aac08bbb33b6d58f62fb31ef2b2913fc12c9b4f3eb0b6679a11a7985",
+      "src/learn/components/lesson-labs/WeightedGraphLabs.jsx": "d99ee21f0f789fa41f527de4dde1a1e27e9c51a99e4ce49ddcbe0a037bbd79dd",
+      "src/learn/components/lesson-labs/weighted-graph-geometry.js": "65ba6c356e967d24b22eaa65a6466e5d1263d2513d397110640c322048bbdc1b",
+      "src/learn/components/lesson-labs/weighted-graph-labs.css": "ff7426ef0881b319bb5c789e4f5681aba447788fc4f0d134516c5903f2e5fe27",
+      "src/learn/components/lesson-labs/WeightedGraphLibraryBridge.jsx": "f9dae86df87d4a3097631e5aa4f7b47e0afd93294f0ccb9d007b3f03a18b60d3",
+      "src/learn/data/weighted-graph-models.js": "546a0308ea79f4098d2ea43be7efc474db7116a3c30c49fa83b9585d754a0dd1",
+      "src/learn/data/weighted-graph-examples.js": "6f33a54590749766a93d3a56108f900e19e361a7e5eca9452974e92fe271bbf8",
+      "src/learn/data/weighted-graph-library-output.json": "52ec4bab7ab15ce421b02dbbee4a03140171b73d137a88799d6fae719fff2584",
+      "src/learn/data/practice/shortest-paths-spanning-trees-topological-ordering.js": "785986c139b056f3a43e9e1253a1f9c8dbbe3b1ca2b267442e77cf9ffb6156b1",
+      "public/learn-assets/shortest-paths-spanning-trees-topological-ordering/weighted_graph_mechanisms.py": "43c71948a54f323e0823ebfec8145c9cf5ee53c4ea2bc2cf1d760012a97f9886",
+      "public/learn-assets/shortest-paths-spanning-trees-topological-ordering/weighted_graph_library.py": "41c39ffe8dfd765ad975a537f4768d6b06ac461da872969521f9ceb0921c1c50"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "nextAction": "Independent closure review of the skill-conformance corrections (review.md ## Corrections); then promote implementation.",
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+        "status": "complete"
+      },
+      "implementation": {
+        "status": "complete"
+      },
+      "record": "docs/teaching/WEIGHTED-GRAPHS-VERIFICATION.md",
+      "legacyReview": true
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.426Z",
+        "manuscript": "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx": "07dcee3a85272c4f6bf8dd65f76159faf33326fcc9f2f93ab8db4b995baa99b8",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/shortest-paths-spanning-trees-topological-ordering.js": "cf9d5ee1870be71a716e4e2dce5d1c223ed089b21b8ce943ce5a6a271c366d50",
+          "src/learn/data/weighted-graph-examples.js": "9dfd5c61d2a904d9f0e49655af9a58a94a6ee37c89297609067f4bcb2db250f7"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.428Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx": "07dcee3a85272c4f6bf8dd65f76159faf33326fcc9f2f93ab8db4b995baa99b8",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/WeightedGraphLabs.jsx": "722d16603979e38ed54aeb52f385739ddee9da768bc1485ea4963a16d713a25c",
+          "src/learn/data/weighted-graph-models.js": "2e46dad2364acb34626ade4b0680af06f50cc39844a7cc79c24e3f41c0db0b38",
+          "src/learn/components/lesson-labs/weighted-graph-labs.css": "0fd516660f8c0ea88725fbcb3ee06725adf22c63dd0f729891910766372515f4",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/data/weighted-graph-examples.js": "9dfd5c61d2a904d9f0e49655af9a58a94a6ee37c89297609067f4bcb2db250f7",
+          "src/learn/data/practice/shortest-paths-spanning-trees-topological-ordering.js": "ff767a22f1db14652f32475d10defc8a42a0bb44f02351f35d8bd20ec86b7bb6",
+          "src/learn/data/curriculum/blueprints/shortest-paths-spanning-trees-topological-ordering.js": "cf9d5ee1870be71a716e4e2dce5d1c223ed089b21b8ce943ce5a6a271c366d50"
+        }
+      },
+      "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+    },
+    {
+      "revision": 3,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T16:34:19.619Z",
+        "manuscript": "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx": "07dcee3a85272c4f6bf8dd65f76159faf33326fcc9f2f93ab8db4b995baa99b8",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/shortest-paths-spanning-trees-topological-ordering.js": "cf9d5ee1870be71a716e4e2dce5d1c223ed089b21b8ce943ce5a6a271c366d50",
+          "src/learn/data/weighted-graph-examples.js": "9dfd5c61d2a904d9f0e49655af9a58a94a6ee37c89297609067f4bcb2db250f7",
+          "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T16:34:19.619Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx": "07dcee3a85272c4f6bf8dd65f76159faf33326fcc9f2f93ab8db4b995baa99b8",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/WeightedGraphLabs.jsx": "db8a914517c89dcd1c9ac369445b40bc7860cd593c74ae434c25449e0213805a",
+          "src/learn/data/weighted-graph-models.js": "2e46dad2364acb34626ade4b0680af06f50cc39844a7cc79c24e3f41c0db0b38",
+          "src/learn/components/lesson-labs/weighted-graph-labs.css": "0fd516660f8c0ea88725fbcb3ee06725adf22c63dd0f729891910766372515f4",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/data/weighted-graph-examples.js": "9dfd5c61d2a904d9f0e49655af9a58a94a6ee37c89297609067f4bcb2db250f7",
+          "src/learn/data/practice/shortest-paths-spanning-trees-topological-ordering.js": "ff767a22f1db14652f32475d10defc8a42a0bb44f02351f35d8bd20ec86b7bb6",
+          "src/learn/data/curriculum/blueprints/shortest-paths-spanning-trees-topological-ordering.js": "cf9d5ee1870be71a716e4e2dce5d1c223ed089b21b8ce943ce5a6a271c366d50"
+        }
+      },
+      "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+    },
+    {
+      "revision": 4,
+      "deliveryMode": "full",
+      "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:19.984Z",
+        "manuscript": "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx": "066454a3225ca983ecaba013f69eb6eebc6bce2e63063278fe40960984136183",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/shortest-paths-spanning-trees-topological-ordering.js": "cf9d5ee1870be71a716e4e2dce5d1c223ed089b21b8ce943ce5a6a271c366d50",
+          "src/learn/data/weighted-graph-examples.js": "9dfd5c61d2a904d9f0e49655af9a58a94a6ee37c89297609067f4bcb2db250f7",
+          "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b",
+          "src/learn/components/lesson-labs/WeightedGraphLibraryBridge.jsx": "7c7a5c192dc13b9e3ecbc9da87abf571fb5830eea7b159027ccc7fbce0827983",
+          "src/learn/data/weighted-graph-library-output.json": "e0441e98081747bbc57970d088af9846bc1986f756a3968c21a5a7248391eea3",
+          "public/learn-assets/shortest-paths-spanning-trees-topological-ordering/weighted_graph_library.py": "f9ff45ae5d48f27f51b59fdf8e18e606acde6e62cdb6be881d7e7fdce763ca30",
+          "public/learn-assets/shortest-paths-spanning-trees-topological-ordering/weighted_graph_mechanisms.py": "ca38811f5b9a36afb0a68f01223d4060023e3fd1ef8ff96b1e3ad6fb6882e8a5"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:20.024Z",
+        "reviewedFiles": {
+          "public/learn-assets/shortest-paths-spanning-trees-topological-ordering/weighted_graph_library.py": "f9ff45ae5d48f27f51b59fdf8e18e606acde6e62cdb6be881d7e7fdce763ca30",
+          "public/learn-assets/shortest-paths-spanning-trees-topological-ordering/weighted_graph_mechanisms.py": "ca38811f5b9a36afb0a68f01223d4060023e3fd1ef8ff96b1e3ad6fb6882e8a5",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/MechanismProgram.jsx": "347fde8eefd4ce624c0db36597d4a421412a7c70a60e4a553a708f30f4b9d920",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/WeightedGraphLabs.jsx": "db8a914517c89dcd1c9ac369445b40bc7860cd593c74ae434c25449e0213805a",
+          "src/learn/components/lesson-labs/WeightedGraphLibraryBridge.jsx": "7c7a5c192dc13b9e3ecbc9da87abf571fb5830eea7b159027ccc7fbce0827983",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/mechanism-program.css": "a2758dfc67cd54052aebf4f753b08fa66a054766da862bdb9aa6fa0c54e83316",
+          "src/learn/components/lesson-labs/weighted-graph-labs.css": "0fd516660f8c0ea88725fbcb3ee06725adf22c63dd0f729891910766372515f4",
+          "src/learn/data/curriculum/blueprints/shortest-paths-spanning-trees-topological-ordering.js": "cf9d5ee1870be71a716e4e2dce5d1c223ed089b21b8ce943ce5a6a271c366d50",
+          "src/learn/data/practice/shortest-paths-spanning-trees-topological-ordering.js": "ff767a22f1db14652f32475d10defc8a42a0bb44f02351f35d8bd20ec86b7bb6",
+          "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx": "066454a3225ca983ecaba013f69eb6eebc6bce2e63063278fe40960984136183",
+          "src/learn/data/weighted-graph-examples.js": "9dfd5c61d2a904d9f0e49655af9a58a94a6ee37c89297609067f4bcb2db250f7",
+          "src/learn/data/weighted-graph-library-output.json": "e0441e98081747bbc57970d088af9846bc1986f756a3968c21a5a7248391eea3",
+          "src/learn/data/weighted-graph-models.js": "2e46dad2364acb34626ade4b0680af06f50cc39844a7cc79c24e3f41c0db0b38",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+        }
+      },
+      "previousRevisions": [
+        {
+          "revision": 1,
+          "deliveryMode": "full",
+          "content": {
+            "status": "complete"
+          },
+          "implementation": {
+            "status": "complete"
+          },
+          "record": "docs/teaching/WEIGHTED-GRAPHS-VERIFICATION.md",
+          "legacyReview": true
+        },
+        {
+          "revision": 2,
+          "deliveryMode": "full",
+          "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "content": {
+            "status": "complete",
+            "completedAt": "2026-09-21T15:16:50.426Z",
+            "manuscript": "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx",
+            "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+            "files": {
+              "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx": "07dcee3a85272c4f6bf8dd65f76159faf33326fcc9f2f93ab8db4b995baa99b8",
+              "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+              "src/learn/data/curriculum/blueprints/shortest-paths-spanning-trees-topological-ordering.js": "cf9d5ee1870be71a716e4e2dce5d1c223ed089b21b8ce943ce5a6a271c366d50",
+              "src/learn/data/weighted-graph-examples.js": "9dfd5c61d2a904d9f0e49655af9a58a94a6ee37c89297609067f4bcb2db250f7"
+            }
+          },
+          "implementation": {
+            "status": "complete",
+            "completedAt": "2026-09-21T15:16:50.428Z",
+            "reviewedFiles": {
+              "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx": "07dcee3a85272c4f6bf8dd65f76159faf33326fcc9f2f93ab8db4b995baa99b8",
+              "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+              "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+              "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+              "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+              "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+              "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+              "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+              "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+              "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+              "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+              "src/learn/components/lesson-labs/WeightedGraphLabs.jsx": "722d16603979e38ed54aeb52f385739ddee9da768bc1485ea4963a16d713a25c",
+              "src/learn/data/weighted-graph-models.js": "2e46dad2364acb34626ade4b0680af06f50cc39844a7cc79c24e3f41c0db0b38",
+              "src/learn/components/lesson-labs/weighted-graph-labs.css": "0fd516660f8c0ea88725fbcb3ee06725adf22c63dd0f729891910766372515f4",
+              "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+              "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+              "src/learn/data/weighted-graph-examples.js": "9dfd5c61d2a904d9f0e49655af9a58a94a6ee37c89297609067f4bcb2db250f7",
+              "src/learn/data/practice/shortest-paths-spanning-trees-topological-ordering.js": "ff767a22f1db14652f32475d10defc8a42a0bb44f02351f35d8bd20ec86b7bb6",
+              "src/learn/data/curriculum/blueprints/shortest-paths-spanning-trees-topological-ordering.js": "cf9d5ee1870be71a716e4e2dce5d1c223ed089b21b8ce943ce5a6a271c366d50"
+            }
+          },
+          "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+        },
+        {
+          "revision": 3,
+          "deliveryMode": "full",
+          "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+          "content": {
+            "status": "complete",
+            "completedAt": "2026-09-21T16:34:19.619Z",
+            "manuscript": "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx",
+            "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+            "files": {
+              "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx": "07dcee3a85272c4f6bf8dd65f76159faf33326fcc9f2f93ab8db4b995baa99b8",
+              "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+              "src/learn/data/curriculum/blueprints/shortest-paths-spanning-trees-topological-ordering.js": "cf9d5ee1870be71a716e4e2dce5d1c223ed089b21b8ce943ce5a6a271c366d50",
+              "src/learn/data/weighted-graph-examples.js": "9dfd5c61d2a904d9f0e49655af9a58a94a6ee37c89297609067f4bcb2db250f7",
+              "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+            }
+          },
+          "implementation": {
+            "status": "complete",
+            "completedAt": "2026-09-21T16:34:19.619Z",
+            "reviewedFiles": {
+              "src/learn/data/topics/shortest-paths-spanning-trees-topological-ordering.jsx": "07dcee3a85272c4f6bf8dd65f76159faf33326fcc9f2f93ab8db4b995baa99b8",
+              "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+              "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+              "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+              "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+              "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+              "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+              "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+              "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+              "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+              "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+              "src/learn/components/lesson-labs/WeightedGraphLabs.jsx": "db8a914517c89dcd1c9ac369445b40bc7860cd593c74ae434c25449e0213805a",
+              "src/learn/data/weighted-graph-models.js": "2e46dad2364acb34626ade4b0680af06f50cc39844a7cc79c24e3f41c0db0b38",
+              "src/learn/components/lesson-labs/weighted-graph-labs.css": "0fd516660f8c0ea88725fbcb3ee06725adf22c63dd0f729891910766372515f4",
+              "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+              "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+              "src/learn/data/weighted-graph-examples.js": "9dfd5c61d2a904d9f0e49655af9a58a94a6ee37c89297609067f4bcb2db250f7",
+              "src/learn/data/practice/shortest-paths-spanning-trees-topological-ordering.js": "ff767a22f1db14652f32475d10defc8a42a0bb44f02351f35d8bd20ec86b7bb6",
+              "src/learn/data/curriculum/blueprints/shortest-paths-spanning-trees-topological-ordering.js": "cf9d5ee1870be71a716e4e2dce5d1c223ed089b21b8ce943ce5a6a271c366d50"
+            }
+          },
+          "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+        }
+      ],
+      "nextAction": "Scoped implementation-depth revision complete; retain source-bound evidence. User acceptance remains separate."
+    }
+  ]
+}

@@ -11,7 +11,8 @@ function ChainAnatomyPanel({
   training
 }) {
   return <MultiLabelCanvas
-    width={1020}
+    width={1040}
+    cuts={[397, 682]}
     height={650}
     title={`${training ? 'Training' : 'Serving'}: original features and ${training ? 'true' : 'predicted'} prefixes enter weighted classifier heads`}
   >
@@ -19,16 +20,16 @@ function ChainAnatomyPanel({
       {training ? 'training rows: copied true prefix' : 'serving query: earlier predictions only'}
     </text>
     <path d="M62,56 V570" stroke="#aaa3b1" />
-    <text x={15} y={620}>X: d original features</text>
+    <text x={15} y={622}>X: d original features</text>
     {!training && state.stages.flatMap(stage => stage.prefix.map((id, prior) => {
       const sourceY = 111 + state.order.indexOf(id) * 185;
       const targetY = 111 + stage.stage * 185;
-      const portX = 191 + prior * 128;
-      const lane = 960 + prior * 24;
+      const portX = 191 + prior * 109;
+      const lane = 1000 + prior * 24;
       return <path
         key={`${stage.id}-${id}`}
         data-prediction-copy={`${id}-to-${stage.id}`}
-        d={`M798,${sourceY + 15} V${sourceY + 30} H${lane} V${targetY + 95 + prior * 6} H${portX} V${targetY + 60}`}
+        d={`M798,${sourceY + 15} V${sourceY + 30} H${lane} V${targetY + 100 + prior * 8} H${portX} V${targetY + 60}`}
         stroke={identity(id).color}
         fill="none"
       />;
@@ -37,38 +38,36 @@ function ChainAnatomyPanel({
       const y = 111 + stage.stage * 185;
       const label = identity(stage.id);
       return <g key={stage.id}>
-        <path d={`M62,${y} H145 V${y - 27} H393`} fill="none" stroke="#aaa3b1" />
-        <text x={163} y={y - 43}>X · weights w_{stage.id},x</text>
+        <path d={`M62,${y} H145 V${y - 27} H405`} fill="none" stroke="#aaa3b1" />
+        <text x={163} y={y - 43}>{`X · weights w_{${stage.id},x}`}</text>
         {stage.prefix.map((id, prior) => <g
           key={id}
           style={{
             color: identity(id).color
           }}
         >
-          <circle cx={191 + prior * 128} cy={y + 47} r={13} fill="#111114" stroke={identity(id).color} />
-          <text x={191 + prior * 128} y={y + 82} textAnchor="middle">
-            {training ? `true ${id}` : `hat ${id}`}
-          </text>
+          <circle cx={191 + prior * 109} cy={y + 47} r={13} fill="#111114" stroke={identity(id).color} />
           <path
-            d={`M${191 + prior * 128},${y + 34} V${y + 15 + prior * 7} H393`}
+            d={`M${191 + prior * 109},${y + 34} V${y + 15 + prior * 7} H405`}
             stroke={identity(id).color}
             strokeDasharray={training ? '5 4' : undefined}
             fill="none"
           />
-          <text x={181 + prior * 128} y={y + 124}>× c_{stage.id},{id}</text>
+          <text x={210 + prior * 109} y={y + 53}>{`× c_{${stage.id},${id}}`}</text>
+          <text x={210 + prior * 109} y={y + 84}>{training ? `y_${id}` : `ŷ_${id}`}</text>
         </g>)}
-        <circle cx={417} cy={y} r={25} fill="#111114" stroke={label.color} />
-        <text x={417} y={y + 6} textAnchor="middle">Σ</text>
-        <path d={`M417,${y - 25} V${y - 54}`} stroke="#aaa3b1" />
-        <text x={444} y={y - 49}>bias b_{stage.id}</text>
-        <path d={`M442,${y} H627`} stroke={label.color} />
+        <circle cx={430} cy={y} r={25} fill="#111114" stroke={label.color} />
+        <text x={430} y={y + 6} textAnchor="middle">Σ</text>
+        <path d={`M430,${y - 25} V${y - 54}`} stroke="#aaa3b1" />
+        <text x={457} y={y - 49}>{`bias b_${stage.id}`}</text>
+        <path d={`M455,${y} H627`} stroke={label.color} />
         <text
-          x={494}
+          x={505}
           y={y - 17}
           style={{
             color: label.color
           }}
-        >logit z_{stage.id}</text>
+        >{`logit z_${stage.id}`}</text>
         <circle cx={650} cy={y} r={23} fill="#111114" stroke={label.color} />
         <text x={650} y={y + 6} textAnchor="middle">σ</text>
         <path d={`M673,${y} H783`} stroke={label.color} />
@@ -80,8 +79,8 @@ function ChainAnatomyPanel({
           style={{
             color: label.color
           }}
-        >{training ? 'fitted' : 'hat'} {stage.id} · {label.name}</text>
-        <text x={494} y={y + 46}>input width d{stage.stage ? `+${stage.stage}` : ''}</text>
+        >{training ? `fitted ${stage.id}` : `ŷ_${stage.id}`} · {label.name}</text>
+        <text x={490} y={y + 46}>input width d{stage.stage ? `+${stage.stage}` : ''}</text>
       </g>;
     })}
   </MultiLabelCanvas>;
@@ -127,7 +126,7 @@ export function ChainAnatomyFigure() {
       </select></label>
       <button type="button" onClick={() => setOrder('ABC')}>Reset chain order</button>
     </FlowControls>
-    <FlowReadout>Order {order} uses widths d, d+1 and d+2. Training copies true predecessor columns along dashed wires; serving uses predicted predecessor ports along solid wires. The restore map returns A/B/C to their original identities. Symbols name learned parameters; this anatomy does not supply a new fit.</FlowReadout>
+    <FlowReadout>Order {order} uses widths d, d+1 and d+2. Training copies true predecessor columns y along dashed wires; serving feeds the predicted ports ŷ along solid wires. The restore map returns A/B/C to their original identities. Symbols name learned parameters; this anatomy does not supply a new fit.</FlowReadout>
   </MultiLabelFigure>;
 }
 function ProbabilityTree({
@@ -217,36 +216,6 @@ export function ChainFactorizationFigure() {
       level={level}
       title={`Full conditional probability factorization ${order}`}
     />
-    {!law.empty && level === 2 && <MultiLabelTable
-      caption="Every leaf has a first mass and a conditional factor; unused zero branches do not divide by zero"
-    >
-      <thead>
-        <tr>
-          <th>Prefix</th>
-          <th>First mass</th>
-          <th>Second factor</th>
-          <th>Original-order leaf</th>
-          <th>Product</th>
-        </tr>
-      </thead>
-      <tbody>
-        {factor.first.flatMap(branch => branch.next.map(leaf => <tr key={leaf.index}>
-          <th>{order[0]}={branch.bit}</th>
-          <td>
-            {number(branch.mass)}
-          </td>
-          <td>
-            {leaf.conditional === null ? 'undefined · unused' : number(leaf.conditional)}
-          </td>
-          <td>
-            {leaf.vector.join('')}
-          </td>
-          <td>
-            {number(leaf.mass)}
-          </td>
-        </tr>))}
-      </tbody>
-    </MultiLabelTable>}
     <FlowControls>
       <MultiLabelQuantity
         label="Expanded tree level"
@@ -278,6 +247,36 @@ export function ChainFactorizationFigure() {
     <FlowReadout>
       {law.empty ? 'No factorization exists for total-zero counts.' : `Order ${order} refactors the same four original-order masses [${law.masses.map(value => number(value)).join(', ')}]. A conditional below a zero-mass prefix is undefined and unused; its descendant mass remains zero.`}
     </FlowReadout>
+    {!law.empty && level === 2 && <MultiLabelTable
+      caption="Every leaf has a first mass and a conditional factor; unused zero branches do not divide by zero"
+    >
+      <thead>
+        <tr>
+          <th>Prefix</th>
+          <th>First mass</th>
+          <th>Second factor</th>
+          <th>Original-order leaf</th>
+          <th>Product</th>
+        </tr>
+      </thead>
+      <tbody>
+        {factor.first.flatMap(branch => branch.next.map(leaf => <tr key={leaf.index}>
+          <th>{order[0]}={branch.bit}</th>
+          <td>
+            {number(branch.mass)}
+          </td>
+          <td>
+            {leaf.conditional === null ? 'undefined · unused' : number(leaf.conditional)}
+          </td>
+          <td>
+            {leaf.vector.join('')}
+          </td>
+          <td>
+            {number(leaf.mass)}
+          </td>
+        </tr>))}
+      </tbody>
+    </MultiLabelTable>}
   </MultiLabelFigure>;
 }
 export function GreedyMapFigure() {
@@ -384,6 +383,32 @@ export function MarginalPathsFigure() {
         >P({labels[output].id}{bit})={number(mass)}</text>
         <text x={16} y={380}>All matching leaves contribute; the unused bit values are not overwritten.</text>
       </MultiLabelCanvas>
+    </>}
+    <FlowControls>
+      <label>Requested output<select
+        aria-label="Marginal output"
+        value={output}
+        onChange={event => setOutput(Number(event.target.value))}
+      >
+        <option value={0}>A · Billing</option>
+        <option value={1}>B · Access</option>
+      </select></label>
+      <label>Requested bit<select aria-label="Marginal bit" value={bit} onChange={event => setBit(Number(event.target.value))}>
+        <option value={0}>0</option>
+        <option value={1}>1</option>
+      </select></label>
+      <button
+        type="button"
+        onClick={() => {
+          resetLaw();
+          setOutput(1);
+          setBit(1);
+        }}
+      >Reset law and marginal</button>
+    </FlowControls>
+    <FlowReadout>
+      {law.empty ? 'No marginal or conditional is supported by total-zero counts.' : `P(${labels[output].id}=${bit}) = ${selected.map(row => number(law.masses[row.index])).join(' + ')} = ${number(mass)}. The two separately labelled conditional probabilities refer to different predecessor events.`}
+    </FlowReadout>
       <MultiLabelTable
         caption="Marginal probability and two predecessor-conditioned probabilities are different quantities"
       >
@@ -416,32 +441,6 @@ export function MarginalPathsFigure() {
           })}
         </tbody>
       </MultiLabelTable>
-    </>}
-    <FlowControls>
-      <label>Requested output<select
-        aria-label="Marginal output"
-        value={output}
-        onChange={event => setOutput(Number(event.target.value))}
-      >
-        <option value={0}>A · Billing</option>
-        <option value={1}>B · Access</option>
-      </select></label>
-      <label>Requested bit<select aria-label="Marginal bit" value={bit} onChange={event => setBit(Number(event.target.value))}>
-        <option value={0}>0</option>
-        <option value={1}>1</option>
-      </select></label>
-      <button
-        type="button"
-        onClick={() => {
-          resetLaw();
-          setOutput(1);
-          setBit(1);
-        }}
-      >Reset law and marginal</button>
-    </FlowControls>
-    <FlowReadout>
-      {law.empty ? 'No marginal or conditional is supported by total-zero counts.' : `P(${labels[output].id}=${bit}) = ${selected.map(row => number(law.masses[row.index])).join(' + ')} = ${number(mass)}. The two separately labelled conditional probabilities refer to different predecessor events.`}
-    </FlowReadout>
   </MultiLabelFigure>;
 }
 export function RecordedChainPathFigure() {
@@ -470,7 +469,11 @@ export function RecordedChainPathFigure() {
           const y = 46 + index * 103;
           return <g key={second}>
             <path d={`M368,${92 + bit * 209} L712,${y}`} stroke={bit === 1 ? '#fff' : labels[1].color} />
-            <text x={392} y={y + 24}>B{second} | A{bit}≈{number(saved.masses[index] / prefixMass[bit])}</text>
+            <text
+              x={700}
+              y={(() => { const ya = 92 + bit * 209; const at = ya + (y - ya) * (700 - 368) / 344; return y > ya ? at + 24 : at - 10; })()}
+              textAnchor="end"
+            >B{second} | A{bit}≈{number(saved.masses[index] / prefixMass[bit])}</text>
             <circle cx={728} cy={y} r={12} stroke={labels[1].color} fill="#111114" />
             <text x={755} y={y + 6}>{bit}{second}: {number(saved.masses[index])}</text>
           </g>;
@@ -504,6 +507,6 @@ export function RecordedChainPathFigure() {
         </tr>
       </tbody>
     </MultiLabelTable>
-    <figcaption>Recorded chainApi.py, 240 rows, six-decimal output. The path’s reported .771639 remains distinct from the approximately derived ratio of rounded leaves. cv=None copies true previous labels at training; chain_method='predict' passes hard predictions at serving. order_ and its inverse restore original A/B column identities. <a href="/learn-code/multi-label-multi-output-learning/chainApi.stdout.txt" download>Read the complete saved output</a>.</figcaption>
+    <figcaption>Recorded chainApi.py, 240 rows, six-decimal output. The path’s reported .771639 remains distinct from the approximately derived ratio of rounded leaves. <code>cv=None</code> copies true previous labels at training; <code>chain_method='predict'</code> passes hard predictions at serving. <code>order_</code> and its inverse restore original A/B column identities. <a href="/learn-code/multi-label-multi-output-learning/chainApi.stdout.txt" download>Read the complete saved output</a>.</figcaption>
   </MultiLabelFigure>;
 }

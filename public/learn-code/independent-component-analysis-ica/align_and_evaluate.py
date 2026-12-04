@@ -1,4 +1,4 @@
-"""N7: fit assignment, polarity and scale on calibration; never on test truth."""
+"""Fit assignment, polarity and scale on calibration rows; never on test truth."""
 from dataclasses import dataclass
 import numpy as np
 from scipy.optimize import linear_sum_assignment
@@ -86,7 +86,7 @@ def main():
     heldout = np.array([[2., 3.], [-4., 1.]])
     query = np.column_stack([-2*heldout[:, 1] + 3, .5*heldout[:, 0] - 4])
     print("columns", mapping.columns, "calibration_scales", mapping.scale,
-          "unchanged_test_mapping", mapping.transform(query), "test", evaluate(heldout, mapping.transform(query)))
+          "fitted_mapping_on_test", mapping.transform(query), "test", evaluate(heldout, mapping.transform(query)))
     try:
         correlation(truth, np.ones_like(truth))
     except ValueError as error:

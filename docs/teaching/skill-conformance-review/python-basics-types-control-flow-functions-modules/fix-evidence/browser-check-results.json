@@ -1,0 +1,437 @@
+{
+ "real32-1280": {
+  "problems": [],
+  "names-objects": [
+   {
+    "min": "24.8",
+    "max": "28.9"
+   }
+  ],
+  "slice": [
+   {
+    "min": "24.8",
+    "max": "28.9"
+   }
+  ],
+  "reference-setup": [
+   {
+    "min": "24.8",
+    "max": "28.9"
+   },
+   {
+    "min": "24.8",
+    "max": "28.9"
+   }
+  ],
+  "references": [
+   {
+    "min": "24.8",
+    "max": "28.9"
+   }
+  ],
+  "nested-copy": [
+   {
+    "min": "24.8",
+    "max": "28.9"
+   },
+   {
+    "min": "24.8",
+    "max": "28.9"
+   }
+  ],
+  "flow": [
+   {
+    "min": "24.8",
+    "max": "28.9"
+   }
+  ],
+  "calls": [
+   {
+    "min": "24.8",
+    "max": "33.0"
+   }
+  ],
+  "alias-call": [
+   {
+    "min": "24.8",
+    "max": "28.9"
+   },
+   {
+    "min": "24.8",
+    "max": "28.9"
+   }
+  ],
+  "try-flow": [
+   {
+    "min": "24.8",
+    "max": "28.9"
+   }
+  ],
+  "traceback-stack": [
+   {
+    "min": "24.8",
+    "max": "28.9"
+   }
+  ],
+  "module-namespaces": [
+   {
+    "min": "24.8",
+    "max": "28.9"
+   }
+  ],
+  "prosePx": "32px",
+  "html": "32px",
+  "overflow": 0,
+  "errors": [],
+  "sweepProblems": [],
+  "moduleImportedProblems": []
+ },
+ "real32-768": {
+  "problems": [],
+  "names-objects": [
+   {
+    "min": "24.8",
+    "max": "28.9"
+   }
+  ],
+  "slice": [
+   {
+    "min": "24.8",
+    "max": "28.9"
+   }
+  ],
+  "reference-setup": [
+   {
+    "min": "24.8",
+    "max": "28.9"
+   },
+   {
+    "min": "24.8",
+    "max": "28.9"
+   }
+  ],
+  "references": [
+   {
+    "min": "24.8",
+    "max": "28.9"
+   }
+  ],
+  "nested-copy": [
+   {
+    "min": "23.1",
+    "max": "26.9"
+   },
+   {
+    "min": "23.1",
+    "max": "26.9"
+   }
+  ],
+  "flow": [
+   {
+    "min": "24.4",
+    "max": "28.5"
+   }
+  ],
+  "calls": [
+   {
+    "min": "24.8",
+    "max": "33.0"
+   }
+  ],
+  "alias-call": [
+   {
+    "min": "23.1",
+    "max": "26.9"
+   },
+   {
+    "min": "23.1",
+    "max": "26.9"
+   }
+  ],
+  "try-flow": [
+   {
+    "min": "24.4",
+    "max": "28.5"
+   }
+  ],
+  "traceback-stack": [
+   {
+    "min": "24.4",
+    "max": "28.5"
+   }
+  ],
+  "module-namespaces": [
+   {
+    "min": "24.4",
+    "max": "28.5"
+   }
+  ],
+  "prosePx": "32px",
+  "html": "32px",
+  "overflow": 0,
+  "errors": [],
+  "sweepProblems": [],
+  "moduleImportedProblems": []
+ },
+ "real32-390": {
+  "problems": [],
+  "names-objects": [
+   {
+    "min": "14.0",
+    "max": "16.3"
+   }
+  ],
+  "slice": [
+   {
+    "min": "13.5",
+    "max": "15.8"
+   }
+  ],
+  "reference-setup": [
+   {
+    "min": "15.0",
+    "max": "17.5"
+   },
+   {
+    "min": "15.0",
+    "max": "17.5"
+   }
+  ],
+  "references": [
+   {
+    "min": "13.5",
+    "max": "15.8"
+   }
+  ],
+  "nested-copy": [
+   {
+    "min": "11.0",
+    "max": "12.9"
+   },
+   {
+    "min": "11.0",
+    "max": "12.9"
+   }
+  ],
+  "flow": [
+   {
+    "min": "12.4",
+    "max": "14.4"
+   }
+  ],
+  "calls": [
+   {
+    "min": "13.1",
+    "max": "17.5"
+   }
+  ],
+  "alias-call": [
+   {
+    "min": "11.0",
+    "max": "12.9"
+   },
+   {
+    "min": "11.0",
+    "max": "12.9"
+   }
+  ],
+  "try-flow": [
+   {
+    "min": "12.4",
+    "max": "14.4"
+   }
+  ],
+  "traceback-stack": [
+   {
+    "min": "12.4",
+    "max": "14.4"
+   }
+  ],
+  "module-namespaces": [
+   {
+    "min": "12.4",
+    "max": "14.4"
+   }
+  ],
+  "prosePx": "32px",
+  "html": "32px",
+  "overflow": 0,
+  "errors": [],
+  "sweepProblems": [],
+  "moduleImportedProblems": []
+ },
+ "default-1280": {
+  "problems": [],
+  "names-objects": [
+   {
+    "min": "12.4",
+    "max": "14.4"
+   }
+  ],
+  "slice": [
+   {
+    "min": "12.4",
+    "max": "14.5"
+   }
+  ],
+  "reference-setup": [
+   {
+    "min": "12.4",
+    "max": "14.4"
+   },
+   {
+    "min": "12.4",
+    "max": "14.4"
+   }
+  ],
+  "references": [
+   {
+    "min": "12.4",
+    "max": "14.5"
+   }
+  ],
+  "nested-copy": [
+   {
+    "min": "12.4",
+    "max": "14.5"
+   },
+   {
+    "min": "12.4",
+    "max": "14.5"
+   }
+  ],
+  "flow": [
+   {
+    "min": "12.4",
+    "max": "14.5"
+   }
+  ],
+  "calls": [
+   {
+    "min": "12.4",
+    "max": "16.5"
+   }
+  ],
+  "alias-call": [
+   {
+    "min": "12.4",
+    "max": "14.5"
+   },
+   {
+    "min": "12.4",
+    "max": "14.5"
+   }
+  ],
+  "try-flow": [
+   {
+    "min": "12.4",
+    "max": "14.5"
+   }
+  ],
+  "traceback-stack": [
+   {
+    "min": "12.4",
+    "max": "14.5"
+   }
+  ],
+  "module-namespaces": [
+   {
+    "min": "12.4",
+    "max": "14.5"
+   }
+  ],
+  "prosePx": "16px",
+  "html": "16px",
+  "overflow": 0,
+  "errors": [],
+  "sweepProblems": [],
+  "moduleImportedProblems": []
+ },
+ "default-390": {
+  "problems": [],
+  "names-objects": [
+   {
+    "min": "12.4",
+    "max": "14.4"
+   }
+  ],
+  "slice": [
+   {
+    "min": "12.4",
+    "max": "14.5"
+   }
+  ],
+  "reference-setup": [
+   {
+    "min": "12.4",
+    "max": "14.4"
+   },
+   {
+    "min": "12.4",
+    "max": "14.4"
+   }
+  ],
+  "references": [
+   {
+    "min": "12.4",
+    "max": "14.5"
+   }
+  ],
+  "nested-copy": [
+   {
+    "min": "11.7",
+    "max": "13.6"
+   },
+   {
+    "min": "11.7",
+    "max": "13.6"
+   }
+  ],
+  "flow": [
+   {
+    "min": "12.4",
+    "max": "14.4"
+   }
+  ],
+  "calls": [
+   {
+    "min": "12.4",
+    "max": "16.5"
+   }
+  ],
+  "alias-call": [
+   {
+    "min": "11.7",
+    "max": "13.6"
+   },
+   {
+    "min": "11.7",
+    "max": "13.6"
+   }
+  ],
+  "try-flow": [
+   {
+    "min": "12.4",
+    "max": "14.4"
+   }
+  ],
+  "traceback-stack": [
+   {
+    "min": "12.4",
+    "max": "14.4"
+   }
+  ],
+  "module-namespaces": [
+   {
+    "min": "12.4",
+    "max": "14.4"
+   }
+  ],
+  "prosePx": "16px",
+  "html": "16px",
+  "overflow": 0,
+  "errors": [],
+  "sweepProblems": [],
+  "moduleImportedProblems": []
+ }
+}

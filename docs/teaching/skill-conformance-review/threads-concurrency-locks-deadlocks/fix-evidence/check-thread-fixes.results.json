@@ -1,0 +1,92 @@
+{
+  "when": "2026-11-27T10:02:41.644Z",
+  "models": {
+    "race": {
+      "interleavings": 20,
+      "unlockedKeepBoth": [
+        "AAABBB",
+        "BBBAAA"
+      ],
+      "unlockedLose": 18,
+      "lockedSchedules": 2,
+      "lockedAllEndAt2": true
+    },
+    "deadlock": {
+      "oppositeEnds": [
+        "finished",
+        "deadlock"
+      ],
+      "orderedEnds": [
+        "finished"
+      ],
+      "openingAB": "A holds L1, B holds L2"
+    },
+    "condition": {
+      "scenarios": {
+        "empty": 4,
+        "item": 5,
+        "stolen": 5
+      },
+      "openingStage": "item step 3: P owns the lock, queue [7], C1 in the lock queue"
+    }
+  },
+  "prose": {
+    "lostCounter": "0 0 0 0 1 1",
+    "lockedCounter": "0 0 1 1 1 2",
+    "orderAABABB": 1,
+    "protectedTotal": 2000
+  },
+  "programmes": {
+    "lifecycle": {
+      "status": 0,
+      "stdout": "work runs in MainThread\nwork runs in worker-B\nworker-B alive after join: False\n",
+      "stderr": "",
+      "matches": true
+    },
+    "race": {
+      "status": 0,
+      "stdout": "unprotected: 1\nprotected: 2000\n",
+      "stderr": "",
+      "matches": true
+    },
+    "condition": {
+      "status": 0,
+      "stdout": "7\n7\n",
+      "stderr": "",
+      "matches": true
+    },
+    "transfer": {
+      "status": 0,
+      "stdout": "{'A': 100, 'B': 100} total: 200\n",
+      "stderr": "",
+      "matches": true
+    },
+    "futures": {
+      "status": 0,
+      "stdout": "('a.json', 2)\n('b.json', 0)\n('bad.json', 'invalid JSON')\n",
+      "stderr": "",
+      "matches": true
+    },
+    "cancellation": {
+      "status": 0,
+      "stdout": "stopped cooperatively\n",
+      "stderr": "",
+      "matches": true
+    },
+    "queue": {
+      "status": 0,
+      "stdout": "(0, 'ok', 4)\n(1, 'ok', 0)\n(2, 'error', 'expected finite number')\n(3, 'ok', -6)\n",
+      "stderr": "",
+      "matches": true
+    },
+    "verifyThreadCompletionPy": {
+      "status": 0,
+      "stdout": "native changed queue cases: 18 ; no leaked workers or unfinished items\nPASS: all 7 displayed thread programs on Python 3.12.3; exact outputs, explicit errors, 18 changed queue cases, native subprocess timeouts.",
+      "stderr": ""
+    }
+  },
+  "claims": {
+    "secondStart": "RuntimeError: threads can only be started once"
+  },
+  "python": "Python 3.12.3"
+}

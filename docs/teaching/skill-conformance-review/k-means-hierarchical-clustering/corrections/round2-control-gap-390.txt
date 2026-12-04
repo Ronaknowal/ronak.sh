@@ -1,0 +1,66 @@
+0.78 662 above 1 below 5 | mechanism-d56 | Does the proposed merged radius fit this entry?
+0.69 580 above 1 below 5 | mechanism-d16 | Which extra calculation selects a greedy trial?
+0.62 522 above 1 below 2 | mechanism-d14 | Which interval contains this uniform draw?
+0.62 522 above 1 below 2 | mechanism-d15 | Which probabilities change when another seed is accepted?
+0.59 501 above 1 below 1 | mechanism-d40 | What changes when the axis changes but the recorded errors d
+0.54 458 above 1 below 3 | mechanism-d49 | How does a small palette replace the current colour cloud?
+0.53 449 above 1 below 4 | mechanism-d43 | Where may two resampled systems make comparable decisions?
+0.45 378 above 1 below 4 | mechanism-d02 | What does a flat partition keep that a tree also organizes?
+0.42 356 above 1 below 3 | mechanism-d55 | What happens when large raw moments nearly cancel?
+0.36 304 above 1 below 3 | mechanism-d24 | Which learned cells stay fixed for a separate query?
+0.3 256 above 1 below 1 | mechanism-d01 | Which cells belong to one observation?
+0.3 256 above 1 below 5 | mechanism-d06 | Which values may a held-out row change?
+0.25 208 above 1 below 3 | mechanism-d35 | Which original observation does this local tree leaf name?
+0.25 208 above 1 below 3 | mechanism-d63 | How can kernels measure distance to an implicit feature mean
+0.23 192 above 1 below 3 | mechanism-d09 | Can two complete fits settle at different objectives?
+0.19 160 above 1 below 3 | mechanism-d23 | Which geometry produced these recorded representatives?
+0.19 160 above 1 below 4 | mechanism-d29 | Which scatter bill appears when two means become one?
+0.19 160 above 1 below 0 | mechanism-d61 | What shape can one Euclidean nearest-center cell describe?
+0.19 160 above 1 below 3 | mechanism-d62 | What changes when the mean direction is normalized?
+0.11 96 above 1 below 2 | mechanism-d03 | How do two coordinate differences become one length?
+0.11 96 above 1 below 3 | mechanism-d07 | Which representative does one point choose?
+0.11 96 above 1 below 1 | mechanism-d08 | Which initial rows will the complete trace use?
+0.11 96 above 1 below 1 | mechanism-d08-phase | What changes during an assignment and during a mean movement
+0.11 96 above 1 below 2 | mechanism-d10 | Which residual contributes one term to the objective?
+0.11 96 above 1 below 2 | mechanism-d18 | Which returned state is actually a fixed point?
+0.11 96 above 1 below 2 | mechanism-d19 | Can a valid return be unfinished or have fewer occupied grou
+0.11 96 above 1 below 2 | mechanism-d25 | Which rows correspond to a symmetric distance cell?
+0.11 96 above 1 below 5 | mechanism-d26 | Which cross-member operation defines single linkage?
+0.11 96 above 1 below 5 | mechanism-d27 | Which cross-member operation defines complete linkage?
+0.11 96 above 1 below 5 | mechanism-d28 | Which cross-member operation defines average linkage?
+0.11 96 above 1 below 3 | mechanism-d31 | Does an equal final partition imply equal optimization histo
+0.11 96 above 1 below 2 | mechanism-d36 | Which paths preserve a single-linkage threshold component?
+0.11 96 above 1 below 4 | mechanism-d38 | Can a newly joined parent lie below its child?
+0.11 96 above 1 below 3 | mechanism-d41 | Which member edges enter one silhouette score?
+0.11 96 above 1 below 5 | mechanism-d44 | What geometry does this declared reference generator fill?
+0.09 74 above 1 below 2 | mechanism-d20 | Which temporary array does streaming one center avoid?
+0.09 74 above 1 below 3 | mechanism-d42 | Which relation survives a renaming of numeric group IDs?
+0.06 48 above 1 below 1 | mechanism-d04 | Does squaring preserve the triangle inequality?
+0.06 48 above 1 below 2 | mechanism-d11 | Why does the member mean minimize a fixed-group error?
+0.06 48 above 1 below 5 | mechanism-d12 | How is repeated evidence different from a feature ruler?
+0.06 48 above 1 below 4 | mechanism-d13 | What normalization makes pair scatter equal mean scatter?
+0.06 48 above 1 below 3 | mechanism-d21 | When can an ordinary-length bound skip this candidate?
+0.06 48 above 1 below 2 | mechanism-d22 | Why does center motion require bound repair?
+0.06 48 above 1 below 2 | mechanism-d30 | Does reported Ward height equal the increase in SSE?
+0.06 48 above 1 below 2 | mechanism-d32 | Where do a linkage row’s four fields appear?
+0.06 48 above 1 below 2 | mechanism-d33 | Why can a tied height cut skip an exact group count?
+0.06 48 above 1 below 5 | mechanism-d34 | Which shape does the library interpret as observations?
+0.06 48 above 1 below 4 | mechanism-d37 | Which reciprocal pointers allow the next reducible join?
+0.06 48 above 1 below 1 | mechanism-d39 | Which distance buffer must fit before starting?
+0.06 48 above 1 below 4 | mechanism-d47 | What can be supplied before the next wait exists?
+0.06 48 above 1 below 2 | mechanism-d51 | What history is stored in a cumulative center?
+0.06 48 above 1 below 3 | mechanism-d52 | Why does caching a minibatch differ from updating each row i
+0.06 48 above 1 below 2 | mechanism-d53 | Does a cumulative count forget old observations?
+0.06 48 above 1 below 2 | mechanism-d54 | Which information does a clustering feature retain?
+0.06 48 above 1 below 4 | mechanism-d57 | Where do entries and counts go when a leaf overflows?
+0.06 48 above 1 below 4 | mechanism-d58 | What cost does a whole summary contribute to one representat
+0.06 48 above 1 below 5 | mechanism-d59 | Does following a bisecting tree equal global nearest-leaf se
+0.06 48 above 1 below 4 | mechanism-d60 | Which database rows does coarse routing let the query examin
+0.06 48 above 1 below 3 | mechanism-d64 | How do squared distance, variance and prior mass produce sof
+-1.12 -944 above 0 below 2 | mechanism-d48 | Which coordinates does one image pixel contribute?
+-1.23 -1040 above 0 below 6 | mechanism-d05 | Which geometry changes when a coordinate unit changes?
+-1.54 -1303 above 0 below 4 | mechanism-d45 | Which next-k comparison first satisfies the uncertainty rule
+-1.7 -1432 above 0 below 3 | mechanism-d50 | How does a pixel index reach its stored colour?
+-1.83 -1547 above 0 below 4 | mechanism-d46 | Which evidence locks the candidate before test scoring?
+-1.89 -1597 above 0 below 5 | mechanism-d65 | What duplicated variation reaches the clustering ruler?
+-3.07 -2594 above 0 below 1 | mechanism-d17 | Why can a finite frequency differ from its probability?

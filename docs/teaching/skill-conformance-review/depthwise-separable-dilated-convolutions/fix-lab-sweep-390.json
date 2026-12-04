@@ -1,0 +1,50 @@
+{
+ "depthwise-channels": {
+  "states": 169,
+  "issues": {}
+ },
+ "depthwise-gradient": {
+  "states": 175,
+  "issues": {}
+ },
+ "depthwise-rank": {
+  "states": 81,
+  "issues": {}
+ },
+ "depthwise-stencil": {
+  "states": 360,
+  "issues": {}
+ },
+ "depthwise-coverage": {
+  "states": 216,
+  "issues": {}
+ },
+ "depthwise-boundary": {
+  "states": 512,
+  "issues": {}
+ },
+ "depthwise-context": {
+  "states": 246,
+  "issues": {}
+ },
+ "figure standard-tensor-anatomy": [],
+ "figure dense-channel-anatomy": [],
+ "figure separable-tensor-anatomy": [],
+ "figure separable-gradient-route": [],
+ "figure separable-weight-budget": [],
+ "figure group-wiring": [],
+ "figure channel-shuffle": [],
+ "figure dilated-kernels-2d": [],
+ "figure receptive-field-jump": [],
+ "figure gridding-2d": [],
+ "figure dilation-interval-join": [],
+ "figure block-shapes": [],
+ "figure linear-bottleneck-sign": [],
+ "figure hard-swish-curve": [],
+ "figure output-stride": [],
+ "figure aspp-branches": [],
+ "figure aspp-footprints": [],
+ "figure compressed-digit-pipeline": [],
+ "figure trained-weight-matrix": [],
+ "figure singular-values-and-factors": []
+}

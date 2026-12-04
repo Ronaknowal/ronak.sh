@@ -1,0 +1,39 @@
+{
+  "ranAt": "2026-11-27T08:50:00.422Z",
+  "python": "Python 3.12.3",
+  "results": [
+    {
+      "id": "child",
+      "pass": true,
+      "status": 0,
+      "expected": "different process: True\nchild value: 99\nparent value: 7\nexit status: 0",
+      "actual": "different process: True\nchild value: 99\nparent value: 7\nexit status: 0",
+      "stderr": ""
+    },
+    {
+      "id": "translation",
+      "pass": true,
+      "status": 0,
+      "expected": "A virtual 22 -> 54\nB virtual 22 -> 86\nwrite code: protection fault\nread page 2: valid page: fault service required\nread page 3: unmapped",
+      "actual": "A virtual 22 -> 54\nB virtual 22 -> 86\nwrite code: protection fault\nread page 2: valid page: fault service required\nread page 3: unmapped",
+      "stderr": ""
+    },
+    {
+      "id": "mappings",
+      "pass": true,
+      "status": 0,
+      "expected": "parent private: A\nparent shared: S",
+      "actual": "parent private: A\nparent shared: S",
+      "stderr": ""
+    },
+    {
+      "id": "worker",
+      "pass": true,
+      "status": 0,
+      "expected": "'3' -> 9\n'bad' -> failed 2 invalid integer\n'0' -> 0",
+      "actual": "'3' -> 9\n'bad' -> failed 2 invalid integer\n'0' -> 0",
+      "stderr": ""
+    }
+  ],
+  "nativeChecksStatus": 0
+}

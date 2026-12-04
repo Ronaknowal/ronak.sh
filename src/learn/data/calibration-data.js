@@ -29,20 +29,20 @@ export const calibrationData = {
       },
       "calibration_calculations.py": {
         "file": "/learn-assets/calibration/calibration_calculations.py",
-        "bytes": 11811,
-        "sha256": "c2884d2a47fa601b5f1b8aeee35afe4ad6074490cf9b62c71903d6d081ea21a2",
+        "bytes": 11817,
+        "sha256": "89c328dc9dcebb27c8e0a8dbcb6a442b4f8408a3c110061928aa730bec2c2fb5",
         "describes": "Every constructed mechanism, complete and runnable"
       },
       "uncertainty_experiments.py": {
         "file": "/learn-assets/calibration/uncertainty_experiments.py",
-        "bytes": 8740,
-        "sha256": "92463e8a10ed7e338fb3c8af411a4ca5d76fabb020b84fb7b0c941ab6d7c0e19",
+        "bytes": 8765,
+        "sha256": "a7913ea91069524296acfb82ee2e2b8a1ee9ea3cc054908b960ecc7a4c9fec70",
         "describes": "Both offline experiments, complete and runnable"
       },
       "reliability_bins.py": {
         "file": "/learn-assets/calibration/reliability_bins.py",
         "bytes": 3171,
-        "sha256": "c3359a95f7fd2ef29c025b95072d3b1b8e71631bc25bd03f71c09168206f0ae5",
+        "sha256": "4d1247a50cc987d2938881608372ae11e31fe6d49d7931518c339f6308fddf57",
         "describes": "Displayed: binning and ECE"
       },
       "monotone_map.py": {
@@ -59,8 +59,8 @@ export const calibrationData = {
       },
       "ATTRIBUTION.txt": {
         "file": "/learn-assets/calibration/ATTRIBUTION.txt",
-        "bytes": 7672,
-        "sha256": "064372ff6d38ef049e08d2617e36d9655df8999441ab504003e1dd7bf300e07c",
+        "bytes": 7157,
+        "sha256": "2cfe5e1040ff7722d6662465089e8dd900fd68ae385fb022c4d78112f67e2e71",
         "describes": "Sources, licences, selection rules and role allocation"
       }
     },

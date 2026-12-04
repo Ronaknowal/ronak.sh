@@ -5,9 +5,14 @@ import './recommender-flow-policy.css';
 
 const PolicyContext = createContext(null);
 const f = value => typeof value === 'number' && !Number.isFinite(value) ? 'unavailable (numeric range)' : formatRec(value);
+const tree = value => {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
+  const text = String(Number(value.toPrecision(3)));
+  return text.replace(/^0\./, '.').replace(/^-0\./, '−.').replace(/^-/, '−');
+};
 const squared = value => value !== null && Number.isFinite(value ** 2) ? value ** 2 : null;
 const defaults = () => ({ loggingA: .8, targetA: .5, rewards: [.4, .8], seed: 19,
-  events: retainedPolicyEvents.map(event => ({ ...event })), mode: 'retained constructed twenty-event log' });
+  events: retainedPolicyEvents.map(event => ({ ...event })), mode: 'declared twenty-event log' });
 export function RecommenderPolicyProvider({ children }) {
   const [state, setState] = useState(defaults), [revision, setRevision] = useState(0);
   const patch = values => setState(previous => ({ ...previous, ...values }));
@@ -37,29 +42,31 @@ export function PolicyProbabilityTreeFigure() {
         parse={text => parseRecVector(text, 2, 0, 1)} onChange={rewards => state.patch({ rewards })} />
     </>}
     result={`Logging value ${f(policy.loggerValue)}; known constructed target value ${f(policy.targetValue)}. ${policy.identified ? `Every positive target action has logging support; weighted path expectation is ${f(policy.targetValue)}.${policy.representable ? '' : ' A ratio exceeds the representable numeric range; that numerical route is unavailable.'}` : 'Positive target mass has zero logging support: its value is not identified from the log, even though this constructed reward model supplies a known value.'}`}>
-    <div className="rec-flow-pan" role="region" tabIndex={0} aria-label="Policy probability tree: scroll locally">
-      <svg className="rec-policy-tree" viewBox="0 0 1000 490" role="img" aria-label={`Request branches to actions A and B, then reward one and zero. Logging probabilities ${f(policy.logging[0])}, ${f(policy.logging[1])}; target probabilities ${f(policy.target[0])}, ${f(policy.target[1])}.`}>
-        <circle cx="90" cy="245" r="12" /><text x="25" y="280">Request</text>
+    <div className="rec-flow-plot">
+      <svg className="rec-policy-tree" viewBox="0 0 360 314" role="img" aria-label={`Request branches to actions A and B, then reward one and zero. Logging probabilities ${f(policy.logging[0])}, ${f(policy.logging[1])}; target probabilities ${f(policy.target[0])}, ${f(policy.target[1])}.`}>
+        <circle cx="180" cy="30" r="8" /><text x="180" y="14" textAnchor="middle">Request</text>
         {[0, 1].map(action => {
-          const y = action ? 360 : 130;
+          const ax = action ? 270 : 90, side = action ? 1 : -1;
+          const lineX = y => 180 + (ax - 180) * (y - 30) / 90;
           return <g key={action} style={{ color: action ? '#c59bdd' : '#84b8ef' }}>
-            <path d={`M102 245 L330 ${y}`} /><circle cx="330" cy={y} r="10" />
-            <text x="160" y={action ? 330 : 150}>log {f(policy.logging[action])}</text>
-            <text x="160" y={action ? 354 : 174}>target {f(policy.target[action])}</text>
-            <text x="320" y={y - 22}>{action ? 'B' : 'A'}</text>
+            <path d={`M180 30 L${ax} 120`} /><circle cx={ax} cy="120" r="8" />
+            <text x={lineX(62) + side * 10} y="62" textAnchor={action ? 'start' : 'end'}>log {tree(policy.logging[action])}</text>
+            <text x={lineX(80) + side * 10} y="80" textAnchor={action ? 'start' : 'end'}>target {tree(policy.target[action])}</text>
+            <text x={ax - side * 16} y="125" textAnchor={action ? 'end' : 'start'}>{action ? 'B' : 'A'}</text>
             {[1, 0].map(reward => {
-              const leafY = y + (reward ? -55 : 55), path = policy.paths.find(row => row.action === action && row.reward === reward);
+              const leafX = ax + (reward ? -45 : 45), path = policy.paths.find(row => row.action === action && row.reward === reward);
               return <g key={reward}>
-                <path d={`M340 ${y} L650 ${leafY}`} /><circle cx="650" cy={leafY} r="7" />
-                <text x="445" y={leafY + (reward ? -20 : 32)}>P(r={reward} | {action ? 'B' : 'A'}) = {f(path.conditional)}</text>
-                <text x="678" y={leafY - 10}>reward {reward}</text>
-                <text x="678" y={leafY + 14}>joint mass {f(path.mass)}</text>
-                <text x="678" y={leafY + 38}>ratio {f(path.ratio)} × {reward} = {f(path.weightedReward)}</text>
+                <path d={`M${ax} 120 L${leafX} 222`} /><circle cx={leafX} cy="222" r="6" />
+                <text x={leafX} y="246" textAnchor="middle">r = {reward}</text>
+                <text x={leafX} y="264" textAnchor="middle">chance {tree(path.conditional)}</text>
+                <text x={leafX} y="282" textAnchor="middle">mass {tree(path.mass)}</text>
+                <text x={leafX} y="300" textAnchor="middle">w×r {tree(path.weightedReward)}</text>
               </g>;
             })}
           </g>;
         })}
       </svg>
+      <p className="rec-flow-drawing-note">Branch labels give each action's logging and target probability. Under each leaf: chance is the reward probability given that action, mass is logging probability × chance, and w×r is the target/logging ratio times the reward. The table lists the exact values.</p>
     </div>
     <RecOperands label="Every probability path and its expectation term"
       headers={['Action / reward', 'Logging × conditional', 'Joint mass', 'Target / logging', 'Weighted reward', 'Mass × weighted reward']}
@@ -73,7 +80,7 @@ export function FinitePolicyLogFigure() {
   return <RecFigure id="D49" label="Finite logged actions, weighting, second moment and variance" reset={state.reset}
     controls={<>
       <RecQuantity label="Number of finite log events" value={state.events.length} min={1} max={10000} integer revision={state.revision}
-        onChange={count => state.patch({ events: extendPolicyEvents(state.events, count, state.seed, state.loggingA, state.rewards), mode: 'retained prefix with seeded tail when grown' })} />
+        onChange={count => state.patch({ events: extendPolicyEvents(state.events, count, state.seed, state.loggingA, state.rewards), mode: 'declared prefix with seeded tail when grown' })} />
       <RecQuantity label="Seed for a new constructed log" value={state.seed} min={0} max={4294967295} integer revision={state.revision}
         onChange={seed => state.patch({ seed, events: extendPolicyEvents([], state.events.length, seed, state.loggingA, state.rewards), mode: 'new seeded constructed log' })} />
       <RecExactObject label="Complete action/reward event sequence" value={state.events} revision={state.revision} parse={parseEvents}

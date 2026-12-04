@@ -1,4 +1,4 @@
-"""N8: isotropic-noise ML spectral PPCA, posterior solves and log density."""
+"""Isotropic-noise ML spectral PPCA, posterior solves and log density."""
 
 from dataclasses import dataclass
 import numpy as np

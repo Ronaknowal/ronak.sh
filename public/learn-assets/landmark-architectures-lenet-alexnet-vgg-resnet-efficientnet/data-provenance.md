@@ -1,57 +1,61 @@
-# Architecture investigation: data and calculation provenance
+# Architecture investigation: data, versions and limits
 
-Prepared 2026-09-13; implementation replay 2026-09-22. The complete twelve-fit experiment was executed again and every saved value matches the conserved preparation record exactly. The website now exposes the stated computations, recorded results and deferred feature-map/code downloads. `native-verification.json` records the executed environment and bounded implementation checks. The dataset and experimental protocol below remain unchanged.
+This file describes the data behind the lesson's small architecture comparison, how the program uses it, which software versions produced the numbers on the page, and what those numbers do and do not show.
 
-## Real dataset and transformation
+## Dataset and transformation
 
-The original dataset is **Optical Recognition of Handwritten Digits**, E. Alpaydin and C. Kaynak,1998, [UCI record](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits), [DOI10.24432/C50P49](https://doi.org/10.24432/C50P49). The inspected UCI record distributes it under **CC BY4.0**. Preserve attribution and this transformation notice when redistributing the subset.
+The source dataset is **Optical Recognition of Handwritten Digits**, E. Alpaydin and C. Kaynak, 1998, [UCI record](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits), [DOI 10.24432/C50P49](https://doi.org/10.24432/C50P49). The UCI record distributes it under **CC BY 4.0**. Keep the attribution and this transformation notice when redistributing the subset.
 
-The supplied digits-400.csv is the unchanged subset already retained in the preceding convolution packet: the first40 occurrences of each digit0–9 in scikit-learn load_digits, concatenated by label. Scikit-learn's1,797-row copy comes from the historical UCI optical-digit test partition, not MNIST. Current dataset/API description rechecked2026-09-13; the unchanged local subset was reused rather than downloading a second copy.
+`digits-400.csv` holds the first 40 occurrences of each digit 0–9 in scikit-learn's `load_digits`, concatenated by label. Scikit-learn's 1,797-row copy comes from the historical UCI optical-digit test partition; it is not MNIST.
 
-Columns: source_id is the one-based row in that sklearn copy; pixel_0…pixel_63 are row-major8×8 integer intensities in0…16; digit is the label0…9. Source CSV61,444bytes, SHA-256 **a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672**.
+Columns: `source_id` is the one-based row in that scikit-learn copy; `pixel_0` … `pixel_63` are row-major 8 × 8 integer intensities from 0 to 16; `digit` is the label 0–9. The CSV is 61,444 bytes with SHA-256 `a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672`.
 
-Fresh pre-fit inspection found400 distinct source IDs and400 distinct complete pixel vectors among400 rows. No exact duplicate row/image crosses the split. These records do not expose writer identities; uniqueness does not prove writer independence or exclude related handwriting. The development question is recognition of held-out images from this selected corpus, not independent-writer/general deployment reliability.
+The 400 rows have 400 distinct source IDs and 400 distinct pixel vectors, so no exact duplicate image crosses the split. The rows carry no writer identities: distinct images do not prove distinct writers or rule out related handwriting. The question the experiment can answer is recognition of held-out images from this corpus, not reliability for new writers or a deployment.
 
-Divide pixels by the known intensity bound16; stratified train_test_split on row indices with test_size.3,random_state22, yielding280 training and120 development rows. The full source-ID arrays are retained in calculated-inputs.json. No learned transform uses development data. This is a teaching split inside a historical benchmark subset; it is not the benchmark's original train/test experiment and has no untouched final test.
+Pixels are divided by the known intensity bound 16. A stratified `train_test_split` on row indices with `test_size=0.3` and `random_state=22` gives 280 training and 120 development rows; the full source-ID lists are in `calculated-inputs.json`. No learned transform uses development rows. This is a teaching split inside a historical benchmark subset, not the benchmark's own train/test protocol, and there is no untouched final test.
 
-## Actually executed training
+## Training protocol
 
-architecture-experiments.py ran12 CPU fits: seeds1,2,3 × plain,residual,parallel,inverted_gated. Python3.12.14; PyTorch2.14.0+cpu; NumPy2.3.5; scikit-learn1.9.1; one PyTorch thread. Shared scratch/lesson-tools runtime used read-only, with no installation, pretrained download, CUDA execution, timing comparison or production benchmark.
+`architecture-experiments.py` runs 12 CPU fits: seeds 1, 2 and 3 for each of the bodies plain, residual, parallel and inverted-with-gate. The numbers on the page come from Python 3.12.8, PyTorch 2.6.0 (the 2.6.0+cu124 build, run on the CPU), NumPy 2.4.4 and scikit-learn 1.7.2 with one PyTorch thread. The program needs no GPU, no pretrained download and no image folder.
 
-All models share stem Conv1→12 k3p1/ReLU/maxpool2, body12×4×4→12×4×4, tail Conv12→16 k3p1/ReLU/maxpool2, spatial mean, linear16→10. Common stem/tail/head are constructed before variant body so their initial tensors match within seed. Plain/residual also share branch initialization; the extra addition is their only forward-rule difference. Other families change topology, nonlinearity, parameter count and operators together.
+Every model has the same frame: a stem (3 × 3 convolution 1 → 12, padding 1, ReLU, 2 × 2 max pool), a body that maps 12 × 4 × 4 to 12 × 4 × 4, a tail (3 × 3 convolution 12 → 16, padding 1, ReLU, 2 × 2 max pool), a spatial mean and a linear layer 16 → 10. Within a seed the stem, tail and head start from identical tensors in all four models, and plain and residual also share their initial branch weights, so the skip addition is their only forward-rule difference. The other bodies change topology, nonlinearity, parameter count and operators together.
 
-Plain/residual body: two12→12 k3p1 convolutions, intermediate ReLU; final ReLU on branch alone or branch+x. Parallel body:1×1;1×1→ReLU→3×3;1×1→ReLU→5×5;maxpool3s1p1→1×1, each3 output channels, concatenate+ReLU. Inverted:12→36 1×1/SiLU, depthwise36 k3p1/SiLU, mean→linear36→9/ReLU→linear9→36/sigmoid gate, multiply maps, linear1×1 36→12, add input. No BatchNorm in these declared teaching bodies; they are not benchmark architecture reproductions.
+- Plain and residual: two 12 → 12 3 × 3 convolutions with padding 1 and a ReLU between them; the final ReLU acts on the branch alone (plain) or on branch + input (residual).
+- Parallel: four branches with 3 output channels each (1 × 1; 1 × 1 → ReLU → 3 × 3; 1 × 1 → ReLU → 5 × 5; 3 × 3 max pool with stride 1 → 1 × 1), concatenated, then ReLU.
+- Inverted with gate: 1 × 1 expansion 12 → 36 with SiLU, 3 × 3 depthwise with SiLU, a gate (mean of each channel → linear 36 → 9 → ReLU → linear 9 → 36 → sigmoid) that multiplies the maps, a linear 1 × 1 projection 36 → 12, and addition of the input.
 
-Adam.003,400 full-batch updates; no weight decay, dropout, augmentation, early stopping or selected checkpoint. Training/development CE and correct/count recorded in eval/no_grad at steps0,1,25,100,200,400. All final training counts280/280. Full12-run results and layer costs preserved in calculated-inputs.json; manuscript reports all seeds rather than selecting a winner's favorable seed.
+These bodies have no BatchNorm; they are small teaching constructions, not reproductions of the named benchmark architectures.
 
-Parameter totals plain/residual4650,parallel2502,inverted3999. Conv/linear MACs/image76192,41920,54376 respectively. Instrumentation counts each Conv2d/Linear output element times terms in one weight row/filter. This excludes activation, bias addition, pooling, residual addition, SE map multiplication and other work. No runtime ranking follows from the counts.
+Training uses Adam with learning rate 0.003 for 400 full-batch updates, with no weight decay, dropout, augmentation, early stopping or checkpoint selection. Training and development cross-entropy and correct counts are measured in evaluation mode without gradients at updates 0, 1, 25, 100, 200 and 400. All 12 final models classify all 280 training images correctly. The page reports every seed rather than a favourable one.
 
-Seed1 final development correct/CE: plain116/.1179668084,residual112/.2065355033,parallel119/.0367311090,inverted116/.1970604211. Seed2:115/.2325255871,115/.2073657811,117/.1056078598,112/.3330711424. Seed3:112/.3060728908,114/.3737169802,115/.2091468275,117/.0928347632.
+## Results
 
-## Saved real visual inputs
+Parameters: plain and residual 4,650; parallel 2,502; inverted with gate 3,999. Counted convolution/linear multiply-accumulates per image: 76,192, 76,192, 41,920 and 54,376. The count multiplies each Conv2d or Linear output element by the number of terms in one weight row or filter. It leaves out activations, bias additions, pooling, the residual addition and the gate's map multiplication, so it is not a runtime ranking.
 
-For each seed1 model, retain the first development row (source251,actual4,predicted4 in all), plus its first misclassification: plain97 actual8/pred5; residual104 actual3/pred7; parallel379 actual8/pred5; inverted310 actual8/pred0. The second observation is explicitly selected to show a failure, not a representative sample.
+Final development correct (of 120) and cross-entropy:
 
-For these eight observations: original scaled8×8 input,16 final2×2 feature maps,10 logits,10 probabilities,all10 class activation maps. Each seed1 model additionally retains its final10×16 head weights and10 biases. Float32 mean(CAM)+bias versus head(mean(features)) maximum discrepancy across saved cases5.7220458984375e−6.
+| Seed | Plain | Residual | Parallel | Inverted with gate |
+|---|---|---|---|---|
+| 1 | 116 / 0.1180 | 112 / 0.2065 | 119 / 0.0367 | 116 / 0.1971 |
+| 2 | 115 / 0.2325 | 115 / 0.2074 | 117 / 0.1056 | 112 / 0.3331 |
+| 3 | 112 / 0.3061 | 114 / 0.3737 | 115 / 0.2091 | 117 / 0.0928 |
 
-The **whole trained backbone is not saved**. These inputs support exact head/feature/CAM investigations and recorded observations, not arbitrary edited-image inference, other seeds' feature maps, or a claim that a kernel picture reconstructs every activation. Running the complete program is the route to new fitted outputs. A feature-space edit is a constructed intervention.
+Rerunning the program with other library versions can change low-order digits.
 
-## Exact calculations and independent bounded checks
+## Saved feature maps
 
-calculated-inputs.json contains parameter/MAC budgets, VGG component sums and storage estimate, explicit dense/pointwise/depthwise counts, ResNet bottleneck/Inception reduction/SE counts, compound coefficient powers, CAM signed-cell edits/permutation/zero cases, context gates, DenseNet channel-growth counts and changed arithmetic exercises.
+The saved-observation file that §9 of the lesson loads keeps, for each seed-1 model, two development images: source 251 (a 4, classified correctly by all four models) and that model's first misclassified development image (plain: source 97, an 8 predicted as 5; residual: 104, a 3 predicted as 7; parallel: 379, an 8 predicted as 5; inverted with gate: 310, an 8 predicted as 0). The second image was chosen to show a failure; it is not a representative sample.
 
-author-checks.py separately counts Linear parameters using PyTorch meta tensors (no large weight allocation), recomputes every saved class logit via direct Python loops over feature cells, checks a changed class-map problem, cell-based gate edits and permutation/equal-shift nulls, budget eligibility endpoints, and scaling allocations. It does not call the original CAM helper to “independently” verify it.
+For each of these images the file holds the scaled 8 × 8 input, the 16 final 2 × 2 feature maps, the 10 logits, the 10 probabilities and all 10 class activation maps, plus each model's 10 × 16 head weights and 10 biases. In float32, mean(class map) + bias and the head applied to the averaged features differ by at most 5.72 × 10⁻⁶ across these cases: rounding in two evaluation orders of one algebraic identity.
 
-The independent Python-double CAM route versus saved float32 logits has maximum difference7.099608438920768e−6, under1e−5. This compares evaluation orders/precisions of the same algebraic identity, not a general guarantee about CAM interpretation. Exact direct/GAP head equality at1×1, changed43,911/903 head case, class-map score0→−1, gate mean-difference invariances and four-candidate budget boundaries passed. Results are retained in author-check-results.json.
+The trained backbones are not saved. The file supports the head, feature and class-map calculations on the page; it cannot run an edited image, give other seeds' feature maps, or show that a filter picture explains every activation. To obtain new fitted outputs, run the program.
 
-The twofold scaling budget with d1.5,r1.25 requires w≈.92376, below this investigation's bound1. The specification correctly calls it infeasible instead of clamping. At a threefold budget w=√1.28≈1.13137 is feasible. No optimization or accuracy surface was simulated.
+## Named-family builders
 
-Initial fit outputs were generated once; no fit was repeated for later text/spec repairs. The bounded author-check program runs only calculations/meta tensors and saved-result reconciliation. No disposable data copies, caches, screenshots or source archives are needed beyond the packet.
+`landmark_builders.py` builds LeNet (a modern variant), AlexNet, VGG-16, ResNet-18 and EfficientNet-B0 from ordinary PyTorch layers. With PyTorch 2.14.0+cpu and Torchvision 0.29.0+cpu, `--compare` for ResNet-18, EfficientNet-B0, VGG-16 and AlexNet, each run separately on the CPU, matched the Torchvision model at maximum absolute logit difference 0 after copying all component state. With PyTorch 2.6 and Torchvision 0.21, ResNet-18 and EfficientNet-B0 also match at difference 0, and `--family vgg16` prints `vgg16 138357544 (1, 1000)`. These comparisons use matched random weights; they check the computation, not training quality. LeNet has no Torchvision counterpart. The VGG and AlexNet comparisons allocate two full models, so run them one at a time.
 
-## Reproduction and current boundaries
+The reusable mobile block rejects drop probabilities outside 0–1 and handles probability 1 without dividing by zero. The default EfficientNet-B0 drop schedule stays below 1.
 
-The transparent named-family builders are in `landmark_builders.py`. In separate CPU invocations, `--family resnet18 --compare`, `--family efficientnet_b0 --compare`, `--family vgg16 --compare` and `--family alexnet --compare` each matched the corresponding Torchvision model at maximum absolute logit difference 0, after copying all component state. The environment was PyTorch 2.14.0+cpu and Torchvision 0.29.0+cpu. This checks architecture computation with matched random weights, not training quality. LeNet has no Torchvision counterpart and is explicitly the declared modern variant; all five constructors passed shape/count checks. Large comparisons allocate both full models and were run separately.
+## Limits
 
-The reusable mobile block rejects invalid drop probabilities and handles probability 1 without division by zero. The default EfficientNet-B0 schedule remains unchanged. A seven-class GAP head modification was also checked at two image sizes.
-
-The photograph/pretrained ResNet example was not executed: no external photograph or pretrained weights were downloaded. No hardware timing, full historical ImageNet training, or architecture-wide performance claim is supplied. The browser performs only small arithmetic or reads the stated saved observations; it does not train these networks.
+The pretrained ResNet-18 photograph example needs a local photograph and downloads weights, so the page shows no output for it. Nothing here measures hardware speed, reproduces full ImageNet training, or ranks architecture families in general. The browser performs only small arithmetic and reads the saved observations; it does not train these networks.

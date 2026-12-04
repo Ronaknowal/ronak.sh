@@ -1,93 +1,199 @@
-import { useId, useState } from "react";
-import { Investigation, Stepper } from "./LessonInvestigation.jsx";
-import { LessonTable } from "./LessonElements";
-import { scheduleTrace, translationModel, sharingTrace } from "../../data/os-foundations-model";
-import './systems-structures.css';
-import './mechanism-figures.css';
+import { useRef, useState } from "react";
+import { Investigation } from "./LessonInvestigation.jsx";
+import { Arrow, Drawing, OsDefs, StopMark, Unmapped, useOsIds } from "./OsFigures.jsx";
+import { scheduleTrace, waitingIntervals, translationModel, translationText, sharingTrace } from "../../data/os-foundations-model";
+import "./os-drawing.css";
+
+/** Back / Next / first / last for a stepped trace that opens on its final state. */
+function StepButtons({ step, count, setStep, what }) {
+  return <div>
+    <button type="button" disabled={!step} onClick={() => setStep(step - 1)}>Back</button>
+    <button type="button" disabled={step === count - 1} onClick={() => setStep(step + 1)}>Next</button>
+    <button type="button" disabled={!step} onClick={() => setStep(0)}>Start</button>
+    <button type="button" disabled={step === count - 1} onClick={() => setStep(count - 1)}>End</button>
+    <span className="os-step" aria-live="polite">{what}</span>
+  </div>;
+}
+
+function Toggle({ label, options, value, onChange }) {
+  return <div role="group" aria-label={label}><span className="os-group-label" aria-hidden="true">{label}</span>
+    {options.map(([v, text]) => <button key={String(v)} type="button" aria-pressed={value === v} onClick={() => onChange(v)}>{text}</button>)}
+  </div>;
+}
+
+// Section 2: one CPU, two saved contexts.
+const stripStates = [["ready", "Ready"], ["running", "Running"], ["waiting", "Waiting"], ["exited", "Exited"]];
 export function SchedulingLab() {
-  const [quantum, setQuantum] = useState(1),
-    [io, setIo] = useState(true),
-    [step, setStep] = useState(0);
-  const trace = scheduleTrace(quantum, io),
-    state = trace[step];
-  return <Investigation id="os-scheduler" kicker="ONE CPU · TWO SAVED CONTEXTS" title="Where does a paused calculation keep its place?">
-    <p>A adds 1 to its own counter; B adds 10 to its own. One CPU can execute only one of these instruction streams at a time. A may request I/O between its additions.</p>
-    <p className="lesson-note">Change the time slice and block A for device work. Follow which process runs and which counters belong to it.</p>
-    <div className="nt-controls"><label>Time slice<select value={quantum} onChange={e => {
-          setQuantum(Number(e.target.value));
-          setStep(0);
-        }}><option value="1">One instruction interval</option><option value="2">Two instruction intervals</option></select></label><label>A's middle instruction<select value={String(io)} onChange={e => {
-          setIo(e.target.value === 'true');
-          setStep(0);
-        }}><option value="true">Request I/O, then wait two intervals</option><option value="false">Add 1 without waiting</option></select></label></div>
-    <p className="foundation-state">Time {state.time} · last interval: {state.cpu ?? (step ? 'idle' : 'not started')} · ready queue: {state.ready.join(' → ') || 'empty'}</p>
-    <ol className="foundation-timeline" aria-label="CPU execution timeline">{state.timeline.map((id, i) => <li className={id === 'B' ? 'is-b' : ''} key={i}>{id}<small>{i}→{i + 1}</small></li>)}</ol>
-    <LessonTable caption="Saved process state after this interval" headers={['Process', 'Counter', 'Next instruction', 'State']} rows={Object.entries(state.jobs).map(([id, j]) => [id, j.value, j.code[j.pc] ?? 'finished', j.state])} />
-    <div className="nt-columns">{Object.entries(state.jobs).map(([id, j]) => <div key={id}><h4>{id}'s instruction stream</h4><ol>{j.code.map((code, i) => <li key={i} className={i === j.pc ? 'foundation-state' : ''}>{code}{i === j.pc ? ' ← next' : i < j.pc ? ' · executed' : ''}</li>)}</ol></div>)}</div>
-    <p className="nt-feedback" aria-live="polite">{state.note}</p><Stepper step={step} count={trace.length} setStep={setStep} />
-    <p className="lesson-note">A deterministic one-core round-robin model with zero switching overhead. Device completion is processed at the next interval boundary. Real scheduling includes priorities, interrupts, kernel work and multiple cores; this timeline does not predict Linux scheduling or elapsed performance.</p>
+  const [quantum, setQuantum] = useState(1), [io, setIo] = useState(true);
+  const trace = scheduleTrace(quantum, io), last = trace.length - 1;
+  const [step, setStep] = useState(last);
+  const s = trace[Math.min(step, last)], waits = waitingIntervals(trace, Math.min(step, last));
+  const ids = useOsIds();
+  const choose = (q, withIo) => { setQuantum(q); setIo(withIo); setStep(scheduleTrace(q, withIo).length - 1); };
+  const cellW = 53, x0 = 34;
+  const label = `Time ${s.time}. A: counter ${s.jobs.A.value}, ${s.jobs.A.state}. B: counter ${s.jobs.B.value}, ${s.jobs.B.state}. CPU so far: ${s.timeline.join(', ') || 'nothing yet'}.${waits.length ? ` A waited for I/O in intervals ${waits.map(i => `${i} to ${i + 1}`).join(' and ')}.` : ''}`;
+  return <Investigation id="os-scheduler" kicker="One CPU, two saved contexts" title="Where does a paused calculation keep its place?">
+    <div className="os-lab-body">
+      <Drawing W={360} H={318} label={label}>
+        <OsDefs ids={ids} />
+        {stripStates.map(([key, name], i) => {
+          const x = i * 92, on = Object.values(s.jobs).some(j => j.state === key), here = ['A', 'B'].filter(id => s.jobs[id].state === key);
+          return <g key={key}>
+            <rect x={x} y="2" width="84" height="52" rx="14" className={on ? "os-node os-node--on" : "os-node"} />
+            <text x={x + 42} y="21" textAnchor="middle" className={on ? "os-t-h" : "os-t-s"}>{name}</text>
+            {here.map((id, k) => <g key={id}><circle cx={x + 42 + (k - (here.length - 1) / 2) * 22} cy="38" r="9" className={id === 'A' ? "os-token-a" : "os-token-b"} /><text x={x + 42 + (k - (here.length - 1) / 2) * 22} y="43" textAnchor="middle" className="os-t-dark">{id}</text></g>)}
+          </g>;
+        })}
+        <text x="0" y="78" className="os-t-s">CPU time: one interval per box</text>
+        {['A', 'B'].map((id, r) => <g key={id}>
+          <text x="10" y={106 + r * 32} className={`os-t-b ${id === 'A' ? 'os-t-a' : 'os-t-bl'}`}>{id}</text>
+          {Array.from({ length: 6 }, (_, i) => {
+            const ran = s.timeline[i] === id, wait = id === 'A' && waits.includes(i), code = ran ? trace[i + 1].jobs[id].code[trace[i + 1].jobs[id].pc - 1] : '';
+            return <g key={i}>
+              <rect x={x0 + i * cellW} y={88 + r * 32} width={cellW - 2} height="26" fill={wait ? `url(#${ids.hatchA})` : undefined} className={ran ? `os-fill-${id === 'A' ? 'a' : 'b'}` : wait ? "os-wait" : "os-box os-box--band"} />
+              <text x={x0 + i * cellW + 26} y={106 + r * 32} textAnchor="middle" className={ran ? "os-t-b" : "os-t-a"}>{ran ? code : wait ? 'wait' : ''}</text>
+            </g>;
+          })}
+        </g>)}
+        {Array.from({ length: 7 }, (_, k) => <text key={k} x={x0 + k * cellW - 1} y="168" textAnchor="middle" className={k === s.time ? "os-t-b" : "os-t-s"}>{k}</text>)}
+        {s.time > 0 && <path d={`M${x0 + s.time * cellW - 1},84 L${x0 + s.time * cellW - 1},152`} className="os-select" />}
+        {['A', 'B'].map((id, c) => {
+          const j = s.jobs[id], x = c * 186, tone = id === 'A' ? 'a' : 'b';
+          return <g key={id}>
+            <rect x={x} y="186" width="174" height="128" rx="6" className={`os-box os-box--${tone}`} />
+            <text x={x + 10} y="206" className={`os-t-h ${tone === 'a' ? 'os-t-a' : 'os-t-bl'}`}>{id}'s saved context</text>
+            <text x={x + 10} y="230">counter = <tspan className="os-t-b">{j.value}</tspan></text>
+            {j.code.map((code, i) => <g key={i}>
+              <rect x={x + 10 + i * 52} y="242" width="48" height="28" className={i < j.pc ? "os-box os-box--band" : "os-box"} />
+              {i === j.pc && <rect x={x + 10 + i * 52} y="242" width="48" height="28" className="os-select" />}
+              <text x={x + 34 + i * 52} y="261" textAnchor="middle" className={i < j.pc ? "os-t-dim os-t-m" : "os-t-m"}>{code}</text>
+            </g>)}
+            <text x={x + 10} y="296" className="os-t-s">{j.pc >= j.code.length ? 'all three done' : `next: instruction ${j.pc + 1}`}</text>
+          </g>;
+        })}
+      </Drawing>
+      <div className="os-controls">
+        <StepButtons step={step} count={trace.length} setStep={setStep} what={`time ${s.time} of ${last}`} />
+        <label>Time slice<select value={quantum} onChange={e => choose(Number(e.target.value), io)}><option value="1">1 interval</option><option value="2">2 intervals</option></select></label>
+        <label>A's middle instruction<select value={String(io)} onChange={e => choose(quantum, e.target.value === 'true')}><option value="true">request I/O</option><option value="false">add 1</option></select></label>
+      </div>
+      <p className="os-readout" aria-live="polite"><strong>Time {s.time}.</strong> {s.note}{s.ready.length ? ` Ready queue: ${s.ready.join(' → ')}.` : ''}</p>
+    </div>
   </Investigation>;
+}
+
+// Section 4: translate one virtual byte for A or B.
+const pageNames = [["page 0", "r-x"], ["page 1", "rw-"], ["page 2", "rw-"], ["page 3", "unmapped"]];
+function useRoving(count, value, onPick) {
+  const refs = useRef([]);
+  const keyDown = e => {
+    const delta = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    let next = null;
+    if (delta) next = (value + delta + count) % count;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = count - 1;
+    if (next === null) return;
+    e.preventDefault(); onPick(next); refs.current[next]?.focus();
+  };
+  return { refs, keyDown };
 }
 export function AddressTranslationLab() {
-  const uid = useId(),
-    [process, setProcess] = useState('A'),
-    [address, setAddress] = useState(22),
-    [access, setAccess] = useState('read'),
-    [step, setStep] = useState(0);
-  const m = translationModel(process, address, access);
-  const notes = [`Split ${address} into page ${m.page} and offset ${m.offset}: ${m.page} × 16 + ${m.offset}. Offset means the byte's position within its page.`, m.entry ? `Process ${process}'s page ${m.page} is ${m.entry.resident ? 'resident in frame ' + m.entry.frame : 'valid but not resident'}, with ${m.entry.rights} permission.` : `There is no valid mapping for page ${m.page}. No physical address is available.`, m.kind === 'resident' ? `The mapping is resident and ${access} is permitted. Keep the offset and substitute frame ${m.frame}.` : m.kind === 'demand' ? 'This is a valid anonymous page. The kernel can allocate a zero-filled frame, update the mapping and retry; this example needs no disk read.' : m.kind === 'protection' ? 'The requested write is forbidden. This read-only page is not marked copy-on-write, so copying it is not a valid repair.' : 'The access faults because the address is outside the permitted mappings. The kernel cannot treat every arbitrary address as new memory.', m.physical === null ? 'No access completes. A normal unhandled invalid/protection access may terminate the process.' : `${m.frame} × 16 + ${m.offset} = physical byte ${m.physical}. ${access === 'write' ? 'Write 99' : 'Read value ' + m.value}${m.kind === 'demand' ? ' after servicing the fault and retrying' : ''}.`];
-  return <Investigation id="os-translation" kicker="VIRTUAL BYTE → PAGE ENTRY → PHYSICAL BYTE" title="Can the same address identify different data?">
-    <p>Select A or B while holding virtual byte 22 fixed. These toy pages contain 16 bytes; real base pages are usually much larger. Page 0 is read-only, page 1 is private data, page 2 is valid but not resident, and page 3 is unmapped.</p><p className="lesson-note">Change access type and page state. Follow address translation and distinguish permission failures from valid nonresident pages.</p>
-    <div className="nt-controls"><label>Selected process<select value={process} onChange={e => {
-          setProcess(e.target.value);
-          setStep(0);
-        }}><option>A</option><option>B</option></select></label><label>Virtual byte address<select value={address} onChange={e => {
-          setAddress(Number(e.target.value));
-          setStep(0);
-        }}>{[0, 1, 2, 3].map(page => page * 16 + m.offset).map(v => <option key={v} value={v}>{v} · page {Math.floor(v / 16)}</option>)}</select></label><label>Requested access<select value={access} onChange={e => {
-          setAccess(e.target.value);
-          setStep(0);
-        }}><option value="read">Read</option><option value="write">Write 99</option></select></label></div>
-    <p><strong>Choose a byte within page {m.page}.</strong> Each position below is one byte offset. Inspect which part of the physical address changes when you choose a neighbor.</p>
-    <div className="offset-strip" role="group" aria-label="Byte offset within the selected virtual page">{Array.from({
-        length: 16
-      }, (_, offset) => <button type="button" key={offset} aria-label={`Offset ${offset}`} aria-pressed={m.offset === offset} onClick={() => {
-        setAddress(m.page * 16 + offset);
-        setStep(0);
-      }}>{offset}</button>)}</div>
-    <p className="offset-strip-note">Offsets 0–15 form one consecutive page; grid rows wrap to fit the screen and are not page boundaries. Offset {m.offset} stays fixed when you change the process or virtual page. Choosing a byte restarts the translation.</p>
-    <svg className="nt-diagram foundation-diagram" viewBox="0 0 360 265" role="img" aria-label={`Process ${process}: virtual ${address}, page ${m.page}, offset ${m.offset}; ${step < 2 ? 'translation in progress' : m.kind}; ${step === 3 && m.physical !== null ? 'physical ' + m.physical : 'no completed access yet'}`}>
-      <defs><marker id={uid} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7" fill="#d8b16a" /></marker></defs>
-      <rect x="20" y="10" width="320" height="54" fill="#221d13" stroke="#bd9b55" /><text x="34" y="43">Virtual {address} = page {m.page} · offset {m.offset}</text>
-      <path d="M96 66 V102" stroke="#c4a567" strokeWidth="2" markerEnd={`url(#${uid})`} />
-      <rect x="18" y="109" width="144" height="68" fill="#151b17" stroke="#8aac92" /><text x="28" y="134">{process}'s page {m.page}</text><text x="28" y="157" className="nt-small">{step < 1 ? 'inspect mapping' : m.entry ? m.entry.rights : 'no mapping'}</text>
-      <path d="M165 142 H208" stroke="#c4a567" strokeWidth="2" markerEnd={`url(#${uid})`} />
-      <rect x="218" y="109" width="122" height="68" fill="#221d13" stroke="#bd9b55" /><text x="230" y="135">{step < 2 ? 'Pending' : m.physical === null ? 'Blocked' : 'Frame ' + m.frame}</text><text x="230" y="158" className="nt-small">{step < 2 ? 'check first' : m.physical === null ? 'no access' : 'offset ' + m.offset}</text>
-      <text x="20" y="209">{step === 3 && m.physical !== null ? 'Physical address: ' + m.physical : 'Same offset · different mapping'}</text><text x="20" y="241" className="nt-small">{step === 3 && m.physical !== null ? 'Resulting byte value: ' + m.value : 'The selected process supplies the page table.'}</text>
-    </svg>
-    <LessonTable caption={`Process ${process}: permitted virtual pages${m.kind === 'demand' && step >= 2 ? ' after fault service' : ''}`} headers={['Virtual page', 'Resident frame', 'Permission']} rows={m.table.map(p => [p.page, m.kind === 'demand' && step >= 2 && p.page === m.page ? m.frame : p.frame ?? 'not resident', p.rights])} />
-    <p className="nt-feedback" aria-live="polite">{notes[step]}</p><Stepper step={step} count={4} setStep={setStep} /><p className="lesson-note">One-level page-table model; no TLB, eviction, multilevel walk or allocation failure. Values in each demonstrated frame are fixed illustrative bytes. A demand-page write is retried after allocation; the zero-fill is its initial content, not a forced final zero.</p>
+  const ids = useOsIds();
+  const [process, setProcess] = useState('A'), [address, setAddress] = useState(22), [access, setAccess] = useState('read');
+  const m = translationModel(process, address, access), text = translationText(m);
+  const tone = process === 'A' ? 'a' : 'b', tt = process === 'A' ? 'os-t-a' : 'os-t-bl';
+  const pages = useRoving(4, m.page, p => setAddress(p * 16 + m.offset));
+  const cells = useRoving(16, m.offset, o => setAddress(m.page * 16 + o));
+  const reached = m.physical !== null, cw = 22.5, cx = m.offset * cw;
+  const frameLabel = m.kind === 'resident' ? `frame ${m.frame}` : m.kind === 'demand' ? `new frame ${m.frame}` : 'no frame';
+  return <Investigation id="os-translation" kicker="Virtual byte, page entry, physical byte" title="Can the same address identify different data?">
+    <div className="os-lab-body">
+      <Drawing W={360} H={310} interactive label={`Translation for process ${process}: ${text.split}; ${text.entry}; ${m.physical === null ? "no physical byte" : "physical byte " + m.physical}. Choose a page, then a byte; arrow keys move within each row.`}>
+        <OsDefs ids={ids} />
+        <text x="0" y="14" className={`os-t-h ${tt}`}>Process {process} · virtual pages</text>
+        <g role="radiogroup" aria-label={`Virtual page of process ${process}`}>
+          {pageNames.map(([name, rights], i) => {
+            const x = i * 91.33, on = i === m.page;
+            return <g key={i} role="radio" aria-checked={on} aria-label={`${name}, ${rights === 'unmapped' ? 'unmapped' : rights + (i === 2 ? ', not resident' : '')}`} tabIndex={on ? 0 : -1} ref={el => (pages.refs.current[i] = el)} onKeyDown={pages.keyDown} onClick={() => setAddress(i * 16 + m.offset)}>
+              {i === 3 ? <Unmapped ids={ids} x={x} y={22} w={86} h={44} /> : <rect x={x} y="22" width="86" height="44" className={i === 2 ? `os-out-${tone}` : `os-fill-${tone}`} />}
+              {on && <rect x={x} y="22" width="86" height="44" className="os-select" />}
+              <rect x={x + 2} y="24" width="82" height="40" className="os-focus" />
+              <text x={x + 43} y="41" textAnchor="middle" className={i === 3 ? "os-t-dim" : on ? "os-t-b" : ""}>{name}</text>
+              <text x={x + 43} y="58" textAnchor="middle" className={i === 3 ? "os-t-dim" : i === 2 ? "" : "os-t-m"}>{i === 2 ? 'rw-, absent' : rights}</text>
+            </g>;
+          })}
+        </g>
+        <text x="0" y="92" className="os-t-b">page {m.page}: virtual bytes</text><text x="360" y="92" textAnchor="end" className="os-t-s">offset {m.offset}</text>
+        <g role="radiogroup" aria-label={`Byte within page ${m.page}`}>
+          {Array.from({ length: 16 }, (_, k) => {
+            const on = k === m.offset, v = m.page * 16 + k;
+            return <g key={k} role="radio" aria-checked={on} aria-label={`virtual byte ${v}, offset ${k}`} tabIndex={on ? 0 : -1} ref={el => (cells.refs.current[k] = el)} onKeyDown={cells.keyDown} onClick={() => setAddress(v)}>
+              <rect x={k * cw} y="100" width={cw} height="28" className={on ? "os-fill-n" : "os-box"} />
+              <rect x={k * cw + 1.5} y="101.5" width={cw - 3} height="25" className="os-focus" />
+              <text x={k * cw + cw / 2} y="119" textAnchor="middle" className={on ? "os-t-b" : "os-t-s"}>{v}</text>
+            </g>;
+          })}
+        </g>
+        <rect x={cx} y="100" width={cw} height="28" className="os-select" pointerEvents="none" />
+        <Arrow ids={ids} d={`M${cx + cw / 2},130 L${cx + cw / 2},150`} tone={tone} />
+        <rect x="0" y="152" width="360" height="34" rx="4" className={m.kind === 'resident' ? "os-box" : m.kind === 'demand' ? "os-box--ghost" : "os-box os-box--stop"} />
+        <text x="10" y="174" className={m.entry ? "" : "os-t-stop"}>{text.entry.replace(`${process}'s page table: `, 'page table: ')}</text>
+        {reached && <Arrow ids={ids} d={`M${cx + cw / 2},188 L${cx + cw / 2},212`} tone={tone} />}
+        {reached ? Array.from({ length: 16 }, (_, k) => <g key={k}>
+          <rect x={k * cw} y="216" width={cw} height="28" className={k === m.offset ? `os-fill-${tone}` : "os-box"} />
+          <text x={k * cw + cw / 2} y="235" textAnchor="middle" className={k === m.offset ? "os-t-b" : "os-t-s"}>{m.frame * 16 + k}</text>
+        </g>) : <g><rect x="0" y="216" width="360" height="28" className="os-box--ghost" /><StopMark x={cx + cw / 2} y={230} /><text x={cx + cw / 2 > 180 ? cx - 6 : cx + cw + 6} y="235" textAnchor={cx + cw / 2 > 180 ? "end" : "start"} className="os-t-stop">no physical byte</text></g>}
+        <text x="0" y="264" className={`os-t-b ${reached ? tt : 'os-t-stop'}`}>{frameLabel}</text>
+        {reached && <text x="360" y="264" textAnchor="end" className="os-t-s">physical bytes {m.frame * 16}–{m.frame * 16 + 15}</text>}
+        <text x="0" y="288" className="os-t-m">{text.split}</text>
+        <text x="0" y="306" className={`os-t-m ${reached ? tt : 'os-t-stop'}`}>{reached ? `physical ${m.physical} = ${m.frame} × 16 + ${m.offset}` : m.kind === 'protection' ? 'protection fault' : 'invalid access'}</text>
+      </Drawing>
+      <div className="os-controls">
+        <Toggle label="Process" options={[['A', 'A'], ['B', 'B']]} value={process} onChange={setProcess} />
+        <Toggle label="Access" options={[['read', 'Read'], ['write', 'Write 99']]} value={access} onChange={setAccess} />
+      </div>
+      <p className="os-readout" aria-live="polite">{text.result}</p>
+    </div>
   </Investigation>;
 }
+
+// Section 6: copy-on-write against an explicitly shared mapping.
 export function CopyOnWriteLab() {
-  const uid = useId(),
-    [shared, setShared] = useState(false),
-    [step, setStep] = useState(0),
-    trace = sharingTrace(shared),
-    s = trace[step];
-  const y = frame => frame === 2 ? 92 : 219;
-  return <Investigation id="os-sharing" kicker="PRIVATE BEHAVIOR CAN START WITH SHARED STORAGE" title="Why can copying wait until the first write?">
-    <p>A and B initially read 7 from the same physical frame. Choose whether their mapping promises private writes or deliberately shared updates; then let B write 9.</p><p className="lesson-note">Compare private and shared mappings while writing 7 or 9. Track virtual addresses and backing frames to see which process observes the write.</p>
-    <div className="nt-controls"><label>Mapping contract<select value={String(shared)} onChange={e => {
-          setShared(e.target.value === 'true');
-          setStep(0);
-        }}><option value="false">Private · copy on write</option><option value="true">Explicit shared mapping</option></select></label></div>
-    <svg className="nt-diagram foundation-diagram" viewBox="0 0 360 285" role="img" aria-label={`A maps frame ${s.aFrame} and reads ${s.aValue}; B maps frame ${s.bFrame} and reads ${s.bValue}`}>
-      <defs><marker id={uid} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7" fill="#d8b16a" /></marker></defs>
-      {['A', 'B'].map((id, i) => <g key={id}><rect x="12" y={46 + i * 144} width="122" height="63" fill="#1c221a" stroke="#8eab91" /><text x="26" y={73 + i * 144}>{id} reads {s[id.toLowerCase() + 'Value']}</text><text x="26" y={96 + i * 144} className="nt-small">virtual page 1</text><path d={`M137 ${79 + i * 144} C164 ${79 + i * 144},184 ${y(s[id.toLowerCase() + 'Frame'])},216 ${y(s[id.toLowerCase() + 'Frame'])}`} fill="none" stroke="#d8b16a" strokeWidth="2" markerEnd={`url(#${uid})`} /></g>)}
-      {Object.entries(s.frames).map(([frame, value]) => <g key={frame}><rect x="226" y={y(Number(frame)) - 35} width="122" height="69" fill="#292013" stroke="#e1b869" /><text x="240" y={y(Number(frame)) - 8}>Frame {frame}</text><text x="240" y={y(Number(frame)) + 20}>value {value}</text></g>)}
-    </svg>
-    <p className="foundation-state">{s.phase}</p><p className="nt-feedback" aria-live="polite">{s.note}</p><Stepper step={step} count={trace.length} setStep={setStep} />
-    <p className="lesson-note">Two processes, one illustrative page, one write, available memory. Real private mappings can need no copy when a page is exclusively owned. Shared memory still needs a coordination protocol; a visible new value alone does not make a multi-step update safe.</p>
+  const ids = useOsIds();
+  const [shared, setShared] = useState(false), trace = sharingTrace(shared), last = trace.length - 1;
+  const [step, setStep] = useState(last), s = trace[step];
+  const fy = { 3: 40, 4: 128, 5: 216 };
+  const entry = (id) => shared ? 'rw- · shared' : step >= 2 && id === 'B' ? 'rw- · own copy' : 'r-- · copy on write';
+  return <Investigation id="os-sharing" kicker="Private behaviour can start with shared storage" title="Why can copying wait until the first write?">
+    <div className="os-lab-body">
+      <Drawing W={360} H={292} label={`${s.phase}. A's page 1 maps to frame ${s.aFrame} and reads ${s.aValue}. B's page 1 maps to frame ${s.bFrame} and reads ${s.bValue}. Frames: ${Object.entries(s.frames).map(([f, v]) => `frame ${f} holds ${v}`).join(', ')}.`}>
+        <OsDefs ids={ids} />
+        <text x="0" y="14" className="os-t-s">page-table entries</text><text x="232" y="14" className="os-t-s">physical frames</text>
+        {['A', 'B'].map((id, i) => {
+          const y = 40 + i * 176, tone = id === 'A' ? 'a' : 'b', f = id === 'A' ? s.aFrame : s.bFrame, v = id === 'A' ? s.aValue : s.bValue;
+          const ty = fy[f] + 30 + (s.aFrame === s.bFrame ? (id === 'A' ? -9 : 9) : 0);
+          return <g key={id}>
+            <rect x="0" y={y} width="164" height="60" rx="5" className={`os-box os-box--${tone}`} />
+            <text x="10" y={y + 20} className={`os-t-b ${tone === 'a' ? 'os-t-a' : 'os-t-bl'}`}>{id}'s page 1 → frame {f}</text>
+            <text x="10" y={y + 38} className="os-t-m">{entry(id)}</text>
+            <text x="10" y={y + 54} className="os-t-s">reads {v}</text>
+            <path d={`M166,${y + 30} C198,${y + 30} 198,${ty} 228,${ty}`} className={`os-ln os-ln--${tone}`} markerEnd={`url(#${ids[tone]})`} />
+          </g>;
+        })}
+        {[3, 4, 5].map(f => {
+          const has = f in s.frames, y = fy[f];
+          return <g key={f}>
+            <rect x="232" y={y} width="128" height="60" rx="4" className={has ? "os-box" : "os-box--ghost"} />
+            <text x="244" y={y + 24} className={has ? "os-t-b" : "os-t-dim"}>frame {f}</text>
+            <text x="244" y={y + 46} className={has ? "" : "os-t-dim"}>{has ? `value ${s.frames[f]}` : f === 4 ? 'other data' : 'free'}</text>
+          </g>;
+        })}
+      </Drawing>
+      <div className="os-controls">
+        <Toggle label="Mapping" options={[[false, 'Private (copy on write)'], [true, 'Shared']]} value={shared} onChange={v => { setShared(v); setStep(sharingTrace(v).length - 1); }} />
+        <StepButtons step={step} count={trace.length} setStep={setStep} what={`step ${step + 1} of ${trace.length}: ${s.phase.toLowerCase()}`} />
+      </div>
+      <p className="os-readout" aria-live="polite">{s.note}</p>
+    </div>
   </Investigation>;
 }

@@ -112,6 +112,7 @@ export function segmentQuery(state, left, right) {
   const leftNodes = [];
   const rightNodes = [];
   const frames = [];
+  let level = Math.round(Math.log2(state.size));
   function emit(phase, current, message) {
     frames.push(snapshot({
       state,
@@ -119,6 +120,7 @@ export function segmentQuery(state, left, right) {
       current,
       low,
       high,
+      level,
       leftValue,
       rightValue,
       leftNodes,
@@ -143,6 +145,7 @@ export function segmentQuery(state, left, right) {
     }
     low = Math.floor(low / 2);
     high = Math.floor(high / 2);
+    level--;
     emit('ascend', null, 'The remaining boundaries move to their parents. Already taken intervals are excluded.');
   }
   const result = combine(leftValue, rightValue);

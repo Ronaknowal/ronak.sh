@@ -1,4 +1,4 @@
-"""Bounded author math and fixed-weight mechanism traces, separate from fitting."""
+"""Small hand-checkable calculations and fixed-weight mechanism traces, separate from fitting."""
 from pathlib import Path
 import importlib.util
 import json
@@ -199,9 +199,7 @@ def main():
                             "valid_loss": float(loss), "added_padding_valid_loss": float(masked),
                             "future_target_edit_first4_logits_unchanged": True},
               "tree_worked_greedy": tree_search(), "tree_worked_beam2": tree_search(width=2),
-              "tree_fresh_greedy": tree_search(.55, .6, .85), "tree_fresh_beam2": tree_search(.55, .6, .85, width=2),
-              "tree_fresh_branch_edit": tree_search(.55, .9, .85, width=2), "length_score": score_examples,
-              "slices": {}, "fresh_cap_3": lesson.greedy(model, [fresh], max_output=3)[0]}
+              "length_score": score_examples, "slices": {}}
     for run in trained["runs"]:
         groups = {}
         for feature in ("past", "participle", "third_person"):
@@ -214,8 +212,7 @@ def main():
     (ROOT/"mechanics-results.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
     print(json.dumps({"scalar_worked": report["scalar_worked"], "scalar_fresh": report["scalar_fresh"],
                      "trace_outputs": {label: trace["generated"] for label, trace in traces.items()},
-                     "joint_encoder_gradient_norm": full_gradient, "slices": report["slices"],
-                     "fresh_cap_3": report["fresh_cap_3"]}, indent=2))
+                     "joint_encoder_gradient_norm": full_gradient, "slices": report["slices"]}, indent=2))
 
 
 if __name__ == "__main__":

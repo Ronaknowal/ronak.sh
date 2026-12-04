@@ -1,4 +1,4 @@
-"""Manual shape-aware affine gradients, matched PyTorch, and a repaired loop."""
+"""Manual shape-aware affine gradients, matched PyTorch, and a matched training loop."""
 import json
 
 import numpy as np
@@ -8,8 +8,7 @@ import torch
 def affine_gradients(x, weight, bias, target):
     """X[B,F], W[F,O], b[O], y[B,O]; L = mean((XW+b-y)^2)/2.
 
-    Uses array/matrix primitives, explicitly implementing the pullbacks rather
-    than rebuilding the prerequisite's automatic-differentiation engine.
+    Implements each pullback explicitly with array and matrix operations.
     """
     if x.ndim != 2 or weight.ndim != 2 or bias.ndim != 1:
         raise ValueError("Require X[B,F], W[F,O], b[O]")
@@ -86,10 +85,10 @@ def run():
     final_loss, _ = affine_gradients(x, weight, bias, target)
     np.testing.assert_allclose(model.weight.detach().numpy().T, weight, atol=1e-13)
     return {"numpy": np.__version__, "torch": torch.__version__,
-            "broadcast_fixture": broadcast_case(),
+            "broadcast_case": broadcast_case(),
             "initial_affine_loss": loss,
             "initial_manual_gradients": {key: value.tolist() for key, value in gradients.items()},
-            "matched_steps": len(history), "final_training_fixture_loss": final_loss}
+            "matched_steps": len(history), "final_training_loss": final_loss}
 
 
 if __name__ == '__main__':

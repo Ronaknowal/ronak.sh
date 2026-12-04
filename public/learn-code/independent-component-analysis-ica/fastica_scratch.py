@@ -1,6 +1,6 @@
-"""N5: complete dense FastICA assembly; a failed candidate is never a usable fit.
+"""Complete dense FastICA; a failed candidate is never a usable fit.
 
-The maintained SVD/eigh kernels are reused; fixed-point updates, deflation,
+The SVD/eigh routines from the PCA files are reused; fixed-point updates, deflation,
 population normalization, state boundaries, and component operations are explicit.
 """
 from dataclasses import dataclass
@@ -172,7 +172,7 @@ def main():
     try:
         candidate = FastICAFit.fit(fixture.observations[fixture.train], 2, max_iter=1, tol=1e-15)
     except FitRefused as error:
-        print("candidate_refused", error.metadata["converged"], "retained_previous", fitted is previous)
+        print("candidate_refused", error.metadata["converged"], "previous_fit_kept", fitted is previous)
     else:
         fitted = candidate
         print("candidate_converged_within_one_step", fitted.iterations)

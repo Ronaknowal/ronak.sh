@@ -1,0 +1,377 @@
+{
+ "build": "vite production build to dist-fix-tsne, served on port 7016; Edge profile default_font_size 32 (computed html 32px)",
+ "page-390": {
+  "htmlFont": "32px",
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "textPastViewportCount": 0,
+  "tables": 104,
+  "stacked": 80,
+  "excerpts": 4,
+  "labs": [
+   {
+    "id": "L1",
+    "gap": 380,
+    "screens": 0.45,
+    "lead": ""
+   },
+   {
+    "id": "L2",
+    "gap": 380,
+    "screens": 0.45,
+    "lead": ""
+   },
+   {
+    "id": "L3",
+    "gap": 380,
+    "screens": 0.45,
+    "lead": ""
+   },
+   {
+    "id": "L4",
+    "gap": 666,
+    "screens": 0.79,
+    "lead": ""
+   },
+   {
+    "id": "L5",
+    "gap": 666,
+    "screens": 0.79,
+    "lead": ""
+   },
+   {
+    "id": "L6",
+    "gap": 325,
+    "screens": 0.39,
+    "lead": ""
+   },
+   {
+    "id": "L7",
+    "gap": 380,
+    "screens": 0.45,
+    "lead": ""
+   },
+   {
+    "id": "L8",
+    "gap": 331,
+    "screens": 0.39,
+    "lead": ""
+   },
+   {
+    "id": "L9",
+    "gap": 422,
+    "screens": 0.5,
+    "lead": ""
+   },
+   {
+    "id": "L10",
+    "gap": 389,
+    "screens": 0.46,
+    "lead": ""
+   },
+   {
+    "id": "L11",
+    "gap": 325,
+    "screens": 0.39,
+    "lead": ""
+   },
+   {
+    "id": "L12",
+    "gap": 542,
+    "screens": 0.64,
+    "lead": ""
+   }
+  ],
+  "literals": [],
+  "errors": []
+ },
+ "page-768": {
+  "htmlFont": "32px",
+  "scrollWidth": 768,
+  "innerWidth": 768,
+  "textPastViewportCount": 0,
+  "tables": 104,
+  "stacked": 21,
+  "excerpts": 4,
+  "labs": [
+   {
+    "id": "L1",
+    "gap": 283,
+    "screens": 0.31,
+    "lead": ""
+   },
+   {
+    "id": "L2",
+    "gap": 283,
+    "screens": 0.31,
+    "lead": ""
+   },
+   {
+    "id": "L3",
+    "gap": 283,
+    "screens": 0.31,
+    "lead": ""
+   },
+   {
+    "id": "L4",
+    "gap": 821,
+    "screens": 0.91,
+    "lead": ""
+   },
+   {
+    "id": "L5",
+    "gap": 821,
+    "screens": 0.91,
+    "lead": ""
+   },
+   {
+    "id": "L6",
+    "gap": 276,
+    "screens": 0.31,
+    "lead": ""
+   },
+   {
+    "id": "L7",
+    "gap": 228,
+    "screens": 0.25,
+    "lead": ""
+   },
+   {
+    "id": "L8",
+    "gap": 331,
+    "screens": 0.37,
+    "lead": ""
+   },
+   {
+    "id": "L9",
+    "gap": 325,
+    "screens": 0.36,
+    "lead": ""
+   },
+   {
+    "id": "L10",
+    "gap": 243,
+    "screens": 0.27,
+    "lead": ""
+   },
+   {
+    "id": "L11",
+    "gap": 276,
+    "screens": 0.31,
+    "lead": ""
+   },
+   {
+    "id": "L12",
+    "gap": 560,
+    "screens": 0.62,
+    "lead": ""
+   }
+  ],
+  "literals": [],
+  "errors": []
+ },
+ "page-1280": {
+  "htmlFont": "32px",
+  "scrollWidth": 1280,
+  "innerWidth": 1280,
+  "textPastViewportCount": 0,
+  "tables": 104,
+  "stacked": 13,
+  "excerpts": 4,
+  "labs": [
+   {
+    "id": "L1",
+    "gap": 210,
+    "screens": 0.23,
+    "lead": ""
+   },
+   {
+    "id": "L2",
+    "gap": 210,
+    "screens": 0.23,
+    "lead": ""
+   },
+   {
+    "id": "L3",
+    "gap": 210,
+    "screens": 0.23,
+    "lead": ""
+   },
+   {
+    "id": "L4",
+    "gap": 797,
+    "screens": 0.89,
+    "lead": ""
+   },
+   {
+    "id": "L5",
+    "gap": 797,
+    "screens": 0.89,
+    "lead": ""
+   },
+   {
+    "id": "L6",
+    "gap": 252,
+    "screens": 0.28,
+    "lead": ""
+   },
+   {
+    "id": "L7",
+    "gap": 204,
+    "screens": 0.23,
+    "lead": ""
+   },
+   {
+    "id": "L8",
+    "gap": 259,
+    "screens": 0.29,
+    "lead": ""
+   },
+   {
+    "id": "L9",
+    "gap": 252,
+    "screens": 0.28,
+    "lead": ""
+   },
+   {
+    "id": "L10",
+    "gap": 186,
+    "screens": 0.21,
+    "lead": ""
+   },
+   {
+    "id": "L11",
+    "gap": 252,
+    "screens": 0.28,
+    "lead": ""
+   },
+   {
+    "id": "L12",
+    "gap": 558,
+    "screens": 0.62,
+    "lead": ""
+   }
+  ],
+  "literals": [],
+  "errors": []
+ },
+ "controls-390": {
+  "screen": 844,
+  "controls": 57,
+  "overOneScreen": 0,
+  "maxDistance": 761,
+  "changedNoDrawing": [
+   "L5 B",
+   "L7 A",
+   "L7 Learning rate",
+   "L7 range",
+   "L8 Reset"
+  ],
+  "errors": []
+ },
+ "controls-1280": {
+  "screen": 900,
+  "controls": 57,
+  "overOneScreen": 0,
+  "maxDistance": 512,
+  "changedNoDrawing": [
+   "L5 B",
+   "L7 A",
+   "L7 Learning rate",
+   "L7 range",
+   "L8 Reset"
+  ],
+  "errors": []
+ },
+ "labels-390": {
+  "drawingsAndLabs": 57,
+  "minRenderedPx": 12.6,
+  "below12": 0,
+  "svgTextOverlaps": 0,
+  "strokeThroughLabel": 0
+ },
+ "labSweep-390": {
+  "labs": 12,
+  "states": 217,
+  "issues (incl. stroke-through-label, text overlap, marks outside, literals)": [],
+  "consoleErrors": []
+ },
+ "practiceLeakCheck": "python -B docs/teaching/skill-conformance-review/t-sne-umap-manifold-learning/check_practice_leaks.py -> leak hits: 0",
+ "jsxCommaText": "node scripts/find-jsx-comma-text.mjs on topic and all manifold-reading-flow .jsx: no findings",
+ "labels-768": {
+  "drawingsAndLabs": 57,
+  "minRenderedPx": 21.7,
+  "below12": 0,
+  "svgTextOverlaps": 0,
+  "strokeThroughLabel": 0
+ },
+ "labSweep-768": {
+  "labs": 12,
+  "states": 192,
+  "issues (incl. stroke-through-label, text overlap, marks outside, literals)": [],
+  "consoleErrors": []
+ },
+ "labels-1280": {
+  "drawingsAndLabs": 57,
+  "minRenderedPx": 13.7,
+  "below12": 0,
+  "svgTextOverlaps": 0,
+  "strokeThroughLabel": 0
+ },
+ "labSweep-1280": {
+  "labs": 12,
+  "states": 192,
+  "issues (incl. stroke-through-label, text overlap, marks outside, literals)": [],
+  "consoleErrors": []
+ },
+ "reviewerLabelcheck-390": {
+  "pageSvgs": 281,
+  "pageTexts": 1596,
+  "pageIssues": [],
+  "labStates": 258,
+  "labIssues": [],
+  "consoleErrors": []
+ },
+ "reviewerLabelcheck-768": {
+  "pageSvgs": 281,
+  "pageTexts": 1596,
+  "pageIssues": [],
+  "labStates": 253,
+  "labIssues": [],
+  "consoleErrors": []
+ },
+ "reviewerLabelcheck-1280": {
+  "pageSvgs": 281,
+  "pageTexts": 1596,
+  "pageIssues": [],
+  "labStates": 254,
+  "labIssues": [],
+  "consoleErrors": []
+ },
+ "controls-390-svgOnly": {
+  "overOneScreen": 0,
+  "maxDistance": 826,
+  "widthSigma": [
+   [
+    "Change the Gaussian width",
+    "Exact Width σ, from 0.1 to 3",
+    185
+   ],
+   [
+    "Change the Gaussian width",
+    "Width σ slider",
+    305
+   ],
+   [
+    "Edit one candidate distance",
+    "Exact Width σ, from 0.1 to 3",
+    619
+   ],
+   [
+    "Edit one candidate distance",
+    "Width σ slider",
+    738
+   ]
+  ]
+ }
+}

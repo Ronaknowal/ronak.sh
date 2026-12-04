@@ -52,10 +52,10 @@ export function RecordingSelectionFigure() {
   const [chance, setChance] = useState(.5), model = retention(chance);
   return <Drawing id="D05" label="Recording can change the mix of lifetimes">
     <MassStrip label="Original population: equal short- and long-lifetime types" segments={[{label:'Short',value:.5,color:colors.event},{label:'Long',value:.5,color:colors.computed}]} />
-    <div className="survival-selection-forks"><div><span>Short type: ½</span><span aria-hidden="true">↓</span><span>Retain with probability ½</span><strong>Recorded mass ¼</strong></div><div><span>Long type: ½</span><span aria-hidden="true">↓</span><span>Retain with probability {n(chance)}</span><strong>Recorded mass {n(model.longMass)}</strong></div></div>
-    <MassStrip label="Among retained records: renormalize by the retained total" segments={[{label:'Short',value:1-model.selectedLongShare,color:colors.event},{label:'Long',value:model.selectedLongShare,color:colors.computed}]} />
     <QuantityControl label="Long-type recording chance" value={chance} onChange={setChance} min={0} max={1} step={.05} reset={() => setChance(.5)} />
     <FlowReadout>Long lifetimes occupy <strong>{n(model.selectedLongShare)}</strong> of retained records, compared with 0.5 in the original population. The original lifetimes have not changed; only their observation chances have.</FlowReadout>
+    <div className="survival-selection-forks"><div><span>Short type: ½</span><span aria-hidden="true">↓</span><span>Retain with probability ½</span><strong>Recorded mass ¼</strong></div><div><span>Long type: ½</span><span aria-hidden="true">↓</span><span>Retain with probability {n(chance)}</span><strong>Recorded mass {n(model.longMass)}</strong></div></div>
+    <MassStrip label="Among retained records: renormalize by the retained total" segments={[{label:'Short',value:1-model.selectedLongShare,color:colors.event},{label:'Long',value:model.selectedLongShare,color:colors.computed}]} />
   </Drawing>;
 }
 

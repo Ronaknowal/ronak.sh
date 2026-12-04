@@ -1,340 +1,841 @@
-import { H2, H3, Prose, Code, CodeBlock } from '../../components/content';
-import { Math, MathBlock } from '../../components/content/Math.jsx';
-import { LessonIntro, LessonTable, Checkpoint, Sources } from '../../components/lesson-labs/LessonElements.jsx';
-import { RunnableExample } from '../../components/lesson-labs/RunnableExample.jsx';
-import { RulerLab, DonorLab, PipelineLab, TargetEncodingLab } from '../../components/lesson-labs/ScalingLabs.jsx';
-import {
-  RecordFigure, RulerFigure, CategoryFigure, BoundaryFigure, PipelineFigure, ComparisonFigure, RankFigure,
-  EncodingFigure, PoolingFigure,
-} from '../../components/lesson-labs/ScalingFigures.jsx';
-import { scalingExamples } from '../scaling-examples.js';
-import { comparison, fitted, provenance, scaleFixture, split } from '../scaling-data.js';
-import { signedHash } from '../scaling-models.js';
+import React from 'react';
+import { H2, H3 } from '../../components/content/Headings.jsx';
+import { Prose } from '../../components/content/Prose.jsx';
+import { CodeBlock } from '../../components/content/Code.jsx';
+import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
+import { Math as InlineMath, MathBlock } from '../../components/content/Math.jsx';
+import { Table } from '../../components/lesson-labs/PreparationDrawing.jsx';
+import { PreparationFigure } from '../../components/lesson-labs/PreparationFigures.jsx';
+import { PreparationInvestigation } from '../../components/lesson-labs/PreparationInvestigations.jsx';
+import '../../components/lesson-labs/preparation-lesson.css';
 
-const fixture = ['standard', 'minmax', 'robust'];
-const four = value => value.toFixed(4);
-const counted = Object.fromEntries(comparison.map(row => [row.method, row]));
-/** The constructed signed map of section 8, hashed by the model layer rather
- * than written out by hand, so the table cannot drift from the arithmetic. */
-const hashMap = { apple: { bucket: 0, sign: 1 }, pear: { bucket: 0, sign: -1 }, banana: { bucket: 1, sign: 1 } };
-const hashBags = [{ apple: 3, pear: 1, banana: 2 }, { apple: 2, banana: 2 }];
+const code = '/learn-code/feature-scaling-encoding-imputation/';
 
-const headings = [
-  '1. Three different questions hiding inside “preprocessing”',
-  '2. Scaling changes the meaning of “nearby”',
-  '3. Encoding categories means choosing relationships',
-  '4. A missing value is a question, not a zero',
-  '5. Learn the preparation rule without looking ahead',
-  '6. A complete experiment on real penguin measurements',
-  '7. Deeper branch: change the shape, not only the ruler',
-  '8. Deeper branch: high-cardinality categories and target information',
-  '9. Deeper branch: completing data versus representing uncertainty',
-  '10. Practice: explain the representation before choosing the function',
-  '11. Readiness and the next connection'
-];
-const headingId = heading => heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function PreparationLesson() {
+  return <div className="lesson-flow prep-reader">
+<Prose>{"A model reads coordinates. A field notebook records measurements, categories and gaps. Turning one into the other is part of the modeling decision: a ruler changes which penguin looks nearest, a category representation changes which differences count, and a fill supplies a number we did not observe."}</Prose>
 
-function Program({ example, children }) {
-  return <section><Prose><strong>Before running:</strong> {example.question}</Prose><RunnableExample example={example}>{children}</RunnableExample></section>;
+<Prose opening="summary">{"We will follow one practical question: can a penguin's measurements help distinguish its species? The real observations anchor the question; small, explicitly constructed tables make each mechanism possible to calculate. We will build preparation functions, recognize their stored state in ordinary library objects, and inspect one complete experiment on real data. No method is a universal winner."}</Prose>
+
+<Prose opening="route">{"Start with sections 1–6, then core practice in section 10 and readiness in section 11. Sections 7–9 are visible deeper branches: nonlinear coordinates and bases; high-cardinality categories; conditional completion and uncertainty. They use the same step-by-step approach and can be read in a second sitting. You need rows and columns, Python arrays, averages and the idea of predicting a label. We introduce new notation where it enters. Every program is shown in full with its output, and the setup steps are at the end. Only the practice hints and solutions are folded away."}</Prose>
+
+<H2>{"1. Three different questions hiding inside “preprocessing”"}</H2>
+
+<Prose>{"The first held-out case in the penguin experiment of section 6 is zero-based source row 309. “309” means its position in this file, not a biological identifier and not a feature used by our model. Look across its measurement cells, then across to the separate answer column."}</Prose>
+
+<PreparationFigure id="D01" />
+
+<Table headers={[<>{"Source position"}</>,<>{"Bill length"}</>,<>{"Bill depth"}</>,<>{"Flipper length"}</>,<>{"Body mass"}</>,<>{"Recorded sex"}</>,<>{"Target species"}</>]} rows={[[<>{"309"}</>,<>{"51.0 mm"}</>,<>{"18.8 mm"}</>,<>{"203.0 mm"}</>,<>{"4100 g"}</>,<>{"male"}</>,<>{"Chinstrap"}</>]]} />
+
+<Prose>{"An observation is one row. A feature is a selected input available when a prediction must be made. The target is the answer used for training or later assessment, species here. Availability matters as much as numerical format: a field recorded after species identification might reveal the answer rather than help predict it. Our experiment excludes source position, island, year and species from its input."}</Prose>
+
+<Prose>{"Write the feature table as X with n rows and d columns. Thus X has shape n×d; a row xᵢ holds one case's inputs, and column j follows one feature across cases. The target vector y has n entries and stays separate. Before encoding, X can contain different kinds of values. A numerical estimator ultimately needs the representation its interface promises; being stored in a table does not make every column a quantitative measurement."}</Prose>
+
+<Prose>{"Now make an independent copy of row 309 and erase only its mass. Follow the same row positions into the prepared coordinates."}</Prose>
+
+<PreparationFigure id="D02" />
+
+<Prose>{"The altered copy is "}<code>{"[51, 18.8, 203, NA, male]"}</code>{". Sex is still observed. For numeric cells define Mᵢⱼ=1 when the "}<strong>{"input is missing"}</strong>{", and 0 when observed. This convention is the opposite of an observation indicator R used in many statistical texts: R=1−M. We will keep M after filling. A filled mass coordinate is an estimate carrying a missing marker, not an observed 4000 g. Unknown sex, when a present string was absent from the fitted vocabulary, is a separate input-policy case; it is not another biological state we found in the file."}</Prose>
+
+<Prose>{"Scaling asks which numeric differences should have comparable influence. Encoding asks which relationships a category should express. Imputation asks which usable input to supply for an absent measurement. Converting grams to kilograms, making an indicator for "}<code>{"male"}</code>{", and replacing a missing mass are three different operations. Combining them does not remove their separate assumptions."}</Prose>
+
+<Prose>{"The preceding "}<a href={"/learn/path/full-curriculum/non-negative-matrix-factorization-nmf?module=classical-ml"}>{"NMF lesson"}</a>{" uses rows as observations and requires nonnegative X for its additive reconstruction. Centering can create negative coordinates, so a useful preparation for a distance model can violate that domain. Begin with the downstream operation's meaning and input contract, rather than choosing a familiar preprocessing recipe."}</Prose>
+
+<H2>{"2. Scaling changes the meaning of “nearby”"}</H2>
+
+<H3>{"Make the ruler explicit"}</H3>
+
+<Prose>{"Switch now to three "}<strong>{"constructed"}</strong>{" two-feature cases: Q=(40, 4000), A=(41, 4100), B=(43, 4001), in millimeters and grams. These are small worked examples, not additional penguin observations. The KNN prerequisite's "}<a href={"/learn/path/full-curriculum/k-nearest-neighbors-knn?module=classical-ml#2-make-nearness-an-explicit-choice"}>{"distance section"}</a>{" derives Euclidean, Manhattan and maximum-coordinate distances; its complete "}<code>{"units-cosine"}</code>{" example shows why units and directions matter. Here we change the coordinate map before using that distance."}</Prose>
+
+<Prose>{"Look first at the differences from Q, which are much easier to compare than absolute masses."}</Prose>
+
+<PreparationFigure id="D03" />
+
+<Prose>{"A differs by (1, 100); B by (3, 1). Raw squared Euclidean distance gives 1²+100²=10001 for A and 3²+1²=10 for B. The rule chooses B. The arithmetic silently gave a 100 g difference much more numerical influence than a few millimeters."}</Prose>
+
+<Prose>{"Decide instead that 1 mm and 100 g should each count as one comparison unit. Draw each divided difference as a triangle leg and its squared contribution beside it."}</Prose>
+
+<PreparationFigure id="D04" />
+
+<Prose>{"With divisors a=1, b=100, A has squared distance 1²+1²=2, while B has 3²+.01²=9.0001. A is now nearest. Nothing about the physical measurements changed. Dividing feature j by sⱼ gives"}</Prose>
+
+<div className="neural-equation"><MathBlock>{"\\begin{aligned}d_s^2(x,z)&=\\sum_j\\Big(\\frac{x_j-z_j}{s_j}\\Big)^2\\\\&=\\sum_j\\frac{(x_j-z_j)^2}{s_j^2},\\\\ s_j&>0.\\end{aligned}"}</MathBlock></div>
+
+<Prose>{"The squared-distance weight is 1/sⱼ². A shared center cancels: "}<code>{"(x−c)−(z−c)=x−z"}</code>{". Doubling "}<strong>{"both"}</strong>{" divisors divides both sums by four, giving .5 and 2.250025; the ranking stays the same. Changing just one divisor changes relative influence. L1 and maximum-coordinate distance use their own contribution rules; dividing coordinates still changes their geometry, but the L2 circles here are not pictures of L1 diamonds."}</Prose>
+
+<Prose>{"Try it: how small must the mass divisor become before B is the nearer case again?"}</Prose>
+
+<PreparationInvestigation id="L1" />
+
+<Prose>{"Begin with A nearer at 2 versus 9.0001. Change the mass divisor toward 1 and watch the mass leg and squared contribution grow until B is nearer. The immediately visible result explains which contribution changed. Doubling both divisors is a useful check: the ranking cannot change. Choose a divisor because of feature meaning or development evidence, rather than because standardization is fashionable."}</Prose>
+
+<Prose>{"Now keep the divisors at 1 and 100 and move the cases instead: what happens to both distances when one case moves?"}</Prose>
+
+<PreparationInvestigation id="L2" />
+
+<Prose>{"Keep divisors 1 and 100, then change A's mass to 4400. Its difference becomes (1, 400), giving 1+16=17; B stays at 9.0001 and wins. Coincide A with Q and its distance becomes zero. Moving Q changes both distances at once, because both are measured from Q."}</Prose>
+
+<H3>{"Fit a ruler on training observations"}</H3>
+
+<Prose>{"If domain knowledge does not supply divisors, summarize typical training variation. For a numerical column, fit mean μ=(Σxᵢ)/n and population standard deviation s=√[Σ(xᵢ−μ)²/n], then transform a later x into z=(x−μ)/s. Dividing by n matches the transformation convention in StandardScaler; this is not an unbiased sample-variance calculation. A nonconstant training column gets mean zero and variance one. Its ordering and distribution shape otherwise stay the same: a skewed distribution remains skewed, and no regression-error assumption has been proved."}</Prose>
+
+<Prose>{"See which observations determine three different rulers on the constructed training column "}<code>{"[1, 2, 3, 4, 100]"}</code>{"."}</Prose>
+
+<PreparationFigure id="D05" />
+
+<Prose>{"The mean is 22, the population scale is about 39.012818, the minimum/range are 1/99, and the median/IQR are 3/2 under linear percentiles (Q25=2, Q75=4). Standard scaling uses "}<code>{"(x−22)/39.012818"}</code>{"; min–max uses "}<code>{"(x−1)/99"}</code>{"; robust uses "}<code>{"(x−3)/2"}</code>{". Max-absolute scaling uses x/100 and preserves measured zeros."}</Prose>
+
+<Table headers={[<>{"Value"}</>,<>{"Standard"}</>,<>{"Min–max"}</>,<>{"Robust"}</>,<>{"Max-absolute"}</>]} rows={[[<>{"1"}</>,<>{"−.5383"}</>,<>{"0"}</>,<>{"−1"}</>,<>{".01"}</>],[<>{"2"}</>,<>{"−.5127"}</>,<>{".0101"}</>,<>{"−.5"}</>,<>{".02"}</>],[<>{"3"}</>,<>{"−.4870"}</>,<>{".0202"}</>,<>{"0"}</>,<>{".03"}</>],[<>{"4"}</>,<>{"−.4614"}</>,<>{".0303"}</>,<>{".5"}</>,<>{".04"}</>],[<>{"100"}</>,<>{"1.9993"}</>,<>{"1"}</>,<>{"48.5"}</>,<>{"1"}</>],[<>{"Later 150"}</>,<>{"3.2810"}</>,<>{"1.5051"}</>,<>{"73.5"}</>,<>{"1.5"}</>]]} />
+
+<Prose>{"The full extent keeps 100 and later 150 visible; the magnified view makes the separation among 1–4 perceptible. Robust scaling has not deleted or clipped the outlier. It uses central spread, making 100 a large coordinate. Min–max places "}<strong>{"training"}</strong>{" endpoints at 0 and 1. Later values can exceed them. Clipping would be another operation that discards how far beyond the fitted range a value lies."}</Prose>
+
+<Prose>{"Which saved summaries move when one training value changes, and which move when only the later query changes?"}</Prose>
+
+<PreparationInvestigation id="L3" />
+
+<Prose>{"Change the last training value from 100 to 1000. Mean, standard deviation and range change. The central quartiles here remain 2 and 4, so robust scaling's saved center/scale remain 3/2. Change only the query and none of these fitted summaries should move. “Robust” refers to this rule's resistance to particular changes in the fit, not proof that outliers never matter downstream."}</Prose>
+
+<Prose>{"What if training variation is zero? Trace the replacement divisor separately from the later coordinate."}</Prose>
+
+<PreparationFigure id="D06" />
+
+<Prose>{"For "}<code>{"[7, 7, 7]"}</code>{", center=7 and measured spread=0. Our explicit policy stores divisor 1 with a zero-spread flag. Training values and later 7 become zero; later 9 becomes 2. “Constant during fit” does not mean “force every future input to zero.” An all-missing training column is different: there is no center or spread supported by observations. Refuse it or choose a declared keep/drop policy; do not infer a median of zero."}</Prose>
+
+<H3>{"Preserve direction only when size is dispensable"}</H3>
+
+<Prose>{"Column scaling learns one ruler per feature. Row normalization uses each case's own size. Look at two vectors on one ray and the single point they become on the unit circle."}</Prose>
+
+<PreparationFigure id="D07" />
+
+<Prose>{"The lengths of [3, 4] and [6, 8] are 5 and 10. Both become [.6, .8] after L2 normalization. Direction survives; amplitude disappears. This can suit document composition or a spectral shape comparison. It can harm a task in which total count, energy or body size is informative. For nonzero vectors, expanding their normalized squared Euclidean difference gives "}<code>{"2−2 cosine_similarity"}</code>{"; that is why the prerequisite compares direction this way. The zero vector has no direction; our policy leaves it zero and does not call that a meaningful angle. L1 divides by the sum of absolute coordinates; max normalization divides by the largest absolute coordinate. These are row operations, not column standardization."}</Prose>
+
+<Prose>{"Storage and penalties introduce further reasons to inspect the map. Watch actual zeros change when a sparse matrix is centered, then compare two coefficient vectors making the same prediction."}</Prose>
+
+<PreparationFigure id="D08" />
+
+<Prose>{"The matrix "}<code>{"[[0, 0, 3], [1, 0, 0], [0, 2, 0]]"}</code>{" has three nonzero cells. Subtracting column means [1/3, 2/3, 1] makes all nine cells nonzero. A sparse container cannot make those new values free. Scale-only StandardScaler(with_mean=False) and MaxAbsScaler can preserve zero support; they serve a different centering contract."}</Prose>
+
+<Prose>{"For x=[1, 100], w=[1, .01], the prediction x·w=2. Divide the second coordinate by 100 and multiply its coefficient by 100: x′=[1, 1], w′=[1, 1] still predict 2. But squared coefficient penalties are 1.0001 and 2. Equal predictions do not give equal regularized objectives. Feature units therefore determine which coefficient changes a fixed penalty discourages. We derive this two-coordinate example here; the regularization lesson covers penalties systematically."}</Prose>
+
+<Prose>{"Ideal threshold trees depend on order: a strictly increasing map with a corresponding threshold preserves a split's membership. This explains their lesser sensitivity to unit scaling. Finite precision, histogram boundaries, clipping and merged values qualify implementation behavior. Polynomial construction or row normalization changes more than one column's strictly increasing coordinate map, so this observation does not establish invariance to arbitrary preparation."}</Prose>
+
+<Prose>{"The program below fits the summaries, checks the schema, transforms and inverts, and also normalizes rows (which needs no fitting). Read "}<code>{"Ruler"}</code>{" as saved state. Frozen arrays prevent accidental edits; transformation validates both feature names and width. NaNs are skipped during fit and passed through at transform so a separate imputation policy can handle them. Infinite values are refused. Our exact-zero spread policy is intentionally simpler than sklearn's numerical near-constant heuristics."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/fitted_rulers.py"} filename={"fitted_rulers.py"} language="python" title={"fitted_rulers.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/fitted_rulers.stdout.txt"} filename={"fitted_rulers.stdout.txt"} language="output" title={"Output · fitted_rulers.stdout.txt"} />
+
+<Prose>{"Each estimator is fitted to the same column before its query is transformed. The comparisons check state-dependent coordinates and inverse consistency, not every possible floating-point input. The row routine divides first by the largest magnitude to avoid squaring enormous raw values. It changes no fitting state. Reductions and transformation take O(nd) work; percentile fitting may sort, costing O(dn log n). Dense output occupies its actual row×column width. Sparse scaling retains sparse storage; our dense scratch functions do not promise sparse centering."}</Prose>
+
+<H2>{"3. Encoding categories means choosing relationships"}</H2>
+
+<H3>{"Membership is different from order"}</H3>
+
+<Prose>{"A label is not necessarily a quantity. Use the constructed category vocabulary "}<code>{"red"}</code>{", "}<code>{"green"}</code>{", "}<code>{"blue"}</code>{". Giving them codes 0, 1, 2 lets a distance model treat the middle code as between the others. A name alone does not justify that relation. Look at their membership coordinates instead."}</Prose>
+
+<PreparationFigure id="D09" />
+
+<Prose>{"The full one-hot rows are red=[1, 0, 0], green=[0, 1, 0], blue=[0, 0, 1]. Each has exactly one active category coordinate. Any two distinct categories differ in two cells and have distance √2. The three-coordinate geometry is symmetric; a two-dimensional schematic is only a projection, and the literal vectors establish the true distances. Different one-hot blocks and numeric features still need relative weighting. Encoding does not discover their importance."}</Prose>
+
+<Prose>{"Now remove the red coordinate and examine both distances and the intercept relation."}</Prose>
+
+<PreparationFigure id="D10" />
+
+<Prose>{"Red becomes [0, 0], green [1, 0], blue [0, 1]. Red is distance 1 from either, while green and blue remain √2 apart. Dropping a reference is useful for some parameterizations, but it changes a distance model's geometry. For a full linear design with an intercept, the three indicator columns sum to the all-ones intercept column. Coefficients are therefore not uniquely identified without a constraint. A suitable least-squares solver can still fit predictions; “all solvers require dropping one column” is false. A penalty also depends on the parameterization, just as units affected the previous coefficient example."}</Prose>
+
+<H3>{"Unknown, missing and rare need explicit policies"}</H3>
+
+<Prose>{"A missing category was not recorded. An unknown category is present now but absent from the fitted vocabulary. A rare category is known with little training support. See how the fitted frequency table, not the query batch, determines the output positions."}</Prose>
+
+<PreparationFigure id="D11" />
+
+<Prose>{"In the constructed policy program, train on a×4, b×1 and one missing label. With threshold 2, b enters a fitted "}<code>{"@rare"}</code>{" bucket, missing keeps its own "}<code>{"@missing"}</code>{" coordinate, and a remains frequent. These "}<code>{"@"}</code>{" names are reserved internal markers: real labels starting with "}<code>{"@"}</code>{" are refused so no measured category silently collides with absence. A present "}<code>{"new"}</code>{" label either errors, becomes all zeros, or uses the rare bucket "}<strong>{"if one exists"}</strong>{", according to the selected unknown policy. Missing is not automatically unknown if it had a fitted coordinate."}</Prose>
+
+<Prose>{"Type a label, choose the unknown-label policy and the threshold: which output position becomes 1?"}</Prose>
+
+<PreparationInvestigation id="L4" />
+
+<Prose>{"Compare a, b, None and new. A threshold can remove the rare bucket; "}<code>{"infrequent_if_exist"}</code>{" then has no fitted bucket to use and falls back to all zeros in this custom contract. A frequent label such as a gives the same output under every policy. Raising a threshold refits the training policy; changing only the query does not."}</Prose>
+
+<Prose>{"OneHotEncoder exposes categories_, output names, drop and unknown/rare policy. Its native frequency grouping can put a missing marker into the infrequent bucket. That differs from our policy keeping missing separate. The program first compares an explicitly pregrouped, same-column library route, then prints the native route's distinct names. This qualification is more useful than asserting universal parity because two examples happen to have the same width. Sparse output stores active coordinates without allocating a dense n×v matrix."}</Prose>
+
+<Prose>{"Order can be real without equal gaps being real. Put small, medium and large on their given code axis."}</Prose>
+
+<PreparationFigure id="D12" />
+
+<Prose>{"Codes 0, 1, 2 express an order and, for linear/distance arithmetic, equal adjacent gaps. Clinical grades or sizes may justify the order without equal spacing. An ordinal threshold can split contiguous parts of the order; arbitrary nominal subsets need another representation or estimator. Renaming nominal codes can alter distance while renaming full one-hot columns preserves its geometry."}</Prose>
+
+<Prose>{"The complete program fits deterministic counts/vocabulary, creates dense or sparse membership rows, and separately maps a given ordinal order. It returns output names alongside the matrix. Unknown and missing ordinal codes are distinct negative values outside the ordered range; a model still needs to interpret them appropriately. Native categorical estimators can offer another route—check the actual estimator's category and missing interfaces rather than feeding arbitrary codes to every tree implementation."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/category_policies.py"} filename={"category_policies.py"} language="python" title={"category_policies.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/category_policies.stdout.txt"} filename={"category_policies.stdout.txt"} language="output" title={"Output · category_policies.stdout.txt"} />
+
+<Prose>{"Counting costs O(n), with O(v log v) sorting for reproducible vocabulary order. One sparse one-hot field needs at most one active entry per row; dense output still has n×v cells. Rare grouping discards individual identities deliberately. Unknown all-zero encoding is not neutral: it is distance 1 from a full known one-hot row, closer than the √2 between two known categories. With a dropped reference it can coincide with the reference. Monitoring unseen valid labels remains an application decision even when transformation does not raise."}</Prose>
+
+<H2>{"4. A missing value is a question, not a zero"}</H2>
+
+<H3>{"A transparent fill preserves its recording history"}</H3>
+
+<Prose>{"Switch to the constructed measurements "}<code>{"[10, 20, NA, NA]"}</code>{". Look at the observed values, the filled cells and the missing mask side by side."}</Prose>
+
+<PreparationFigure id="D13" />
+
+<Prose>{"The median of the observed 10 and 20 is 15. Replacing the two missing cells gives [10, 20, 15, 15], with M=[0, 0, 1, 1]. It is a usable numerical input, but its spread is reduced: population squared deviations from 15 average to 12.5, versus 25 among the two observed values. Neither figure estimates the true full-data variance without assumptions. Both [10, 20, 10, 20] and [10, 20, 50, 60] agree with the observations; their full means are 15 and 35. Filling did not decide which unseen world occurred."}</Prose>
+
+<Prose>{"An actual measured 15 and a filled 15 have the same numeric coordinate. Appending M lets a predictor distinguish their recording histories. This can help when measurement is selective. If collection policy changes, the indicator relationship can change too. A measured zero remains observed; we represent absence with NaN, not every zero."}</Prose>
+
+<H3>{"What caused the gap?"}</H3>
+
+<Prose>{"Now compare three "}<strong>{"specified generators"}</strong>{" for missing mass while holding a small station/weight table visible. Their probability rules are assumptions about the recording process, not diagnoses inferred from the mask."}</Prose>
+
+<PreparationFigure id="D14" />
+
+<Prose>{"MCAR means missingness is independent of the data values under the stated model. An independent coin erasing mass with probability .2 is an example. MAR permits dependence on observed information: station a erases with probability .1 and station b with probability .6, with no remaining weight dependence within a station. Rates can be unequal and still satisfy that conditional assumption. MNAR permits remaining dependence on the unseen value, such as a scale failing above an unrecorded weight threshold even after conditioning on other observed information. Remember M=1 means missing here; statistical texts often state these conditions using R=1 observed instead."}</Prose>
+
+<Prose>{"The same observed pattern may be compatible with different mechanisms. Observed cells generally cannot rule out all MNAR alternatives. MAR alone is also not a universal inferential validity certificate: the imputation/analysis model and relevant ignorability conditions matter. A descriptive co-missingness plot shows which gaps occur together, not why. Structural “not applicable” may need a distinct state rather than an estimated measurement. Complete-case deletion can alter which population is represented and reduce precision; there is no universal percentage below which deletion is safe. Indicators can improve prediction without identifying unseen values or fixing MNAR."}</Prose>
+
+<Prose>{"The simple-fill program saves observed counts and a median, mean or declared constant for each named feature. Transform returns both the completed values and the missing mask. All-missing training columns are rejected by default; an explicit constant policy retains width. "}<code>{"SimpleImputer(keep_empty_features=True)"}</code>{" is an ordinary route with its own empty-column semantics. We compare supported observed-column median behavior, rather than pretending every constant policy is identical."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/masked_simple_imputation.py"} filename={"masked_simple_imputation.py"} language="python" title={"masked_simple_imputation.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/masked_simple_imputation.stdout.txt"} filename={"masked_simple_imputation.stdout.txt"} language="output" title={"Output · masked_simple_imputation.stdout.txt"} />
+
+<Prose>{""}<code>{"fit_mixed"}</code>{" extends the small pipeline of section 5 (fitted_preparation.py) with an indicator for every numeric input and an optional robust ruler; it does not import that file. Its three stages fit fills, fit a standard or robust numeric ruler on the filled training matrix, then save category order. "}<code>{"mixed_transform"}</code>{" appends the missing mask "}<strong>{"after"}</strong>{" the numeric and category coordinates. MissingIndicator(features='all', error_on_new=False) supplies the same fixed-width indicator branch. SimpleImputer(add_indicator=True) instead includes only columns missing during fitting; a newly missing column can therefore lack its own indicator. The printed widths make that difference concrete."}</Prose>
+
+<H3>{"Borrow only from rows that can donate this target"}</H3>
+
+<Prose>{"For local conditional information, compare the constructed query Q=[2, 12, NA] with three donors. Look first at which coordinates can be compared."}</Prose>
+
+<PreparationFigure id="D15" />
+
+<Table headers={[<>{"Row"}</>,<>{"a"}</>,<>{"b"}</>,<>{"c"}</>]} rows={[[<>{"Q"}</>,<>{"2"}</>,<>{"12"}</>,<>{"NA"}</>],[<>{"D1"}</>,<>{"1"}</>,<>{"10"}</>,<>{"100"}</>],[<>{"D2"}</>,<>{"3"}</>,<>{"NA"}</>,<>{"300"}</>],[<>{"D3"}</>,<>{"NA"}</>,<>{"14"}</>,<>{"500"}</>]]} />
+
+<Prose>{"Q and D1 overlap on a, b; Q and D2 only a; Q and D3 only b. The target c is missing in Q, so none of the donors' c values enter a Q-to-donor distance. Having a defined distance and observing the requested target are separate requirements."}</Prose>
+
+<Prose>{"Draw the overlap counts and adjusted squared differences before ranking lengths."}</Prose>
+
+<PreparationFigure id="D16" />
+
+<Prose>{"For total width d and q jointly observed coordinates, the nan-aware squared distance is "}<code>{"(d/q) Σshared Δ²"}</code>{". Here d=3. D1 gives (3/2)(1+4)=7.5; D2 gives 3(1)=3; D3 gives 3(4)=12. The distances are their square roots, not 7.5, 3, 12 drawn as Euclidean lengths. D1, D2 and D3 keep separate labelled lanes on the same distance scale; ties align horizontally without merging identities. Amber rings mark selected target donors, while an absent target remains a separate eligibility flag. No overlap means there is no distance at all, not a distance of zero. The factor extrapolates the average squared discrepancy across the full width; weak or selective overlap can make this a poor similarity estimate."}</Prose>
+
+<Prose>{"Now connect only the selected target cells to the estimate."}</Prose>
+
+<PreparationFigure id="D17" />
+
+<Prose>{"With k=2 and uniform weights, D2 and D1 supply (300+100)/2=200. Remove D2's c and it cannot donate c even though its observed a still permits a comparison; D1 and D3 now give 300. Separately, change D1's c to 140 with every other cell as in the table: selection stays D2, D1 and the answer becomes 220. Changing D3's unused c changes nothing. If no target-eligible donor has any overlap, the fallback uses the training target's observed mean, 300 here. If the entire training target column is absent, no donor evidence supports an estimate; our default refuses it, while an explicit constant policy remains a modeling choice."}</Prose>
+
+<Prose>{"Edit any cell, or the number of donors k: which rows donate, and what value fills Q's c?"}</Prose>
+
+<PreparationInvestigation id="L5" />
+
+<Prose>{"Edit one cell (blank marks it missing) and vary k. Eligibility, overlap, distances, the selected c cells and the result update together. Start at 200; inspect the 300 and 220 contrasts and the no-overlap fallback. Stable source-index ties are our custom policy. sklearn need not select the same tied subset; compare untied cases or aggregates invariant to the tie."}</Prose>
+
+<Prose>{"For multiple missing query features, compute distances from the "}<strong>{"recorded"}</strong>{" query once, before any of its gaps are filled. Filling c must not silently make c available when selecting donors for another target. This differs from iterative conditional completion, which deliberately uses current filled predictors and will receive its own algorithm. Read the full target-specific selection loop below."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/nan_aware_donors.py"} filename={"nan_aware_donors.py"} language="python" title={"nan_aware_donors.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/nan_aware_donors.stdout.txt"} filename={"nan_aware_donors.stdout.txt"} language="output" title={"Output · nan_aware_donors.stdout.txt"} />
+
+<Prose>{"The state keeps copies of training donors, observed means and counts. For each query, the shared mask creates one distance vector. For each missing target, it filters eligible target-observed rows, stably orders them and chooses up to k defined distances. Uniform means and normalized inverse-distance weights are separate choices; when exact-zero donors occur, distance weighting shares mass among exact matches, avoiding division by zero. Observed query cells are never altered. Distance work is O(qnd) for q query rows; full donor sorting costs O(n log n) per missing target in this transparent reference. Reusing the distance vector saves repeated coordinate arithmetic, but does not make a wide incomplete table free."}</Prose>
+
+<Prose>{"Iterative completion can use broader feature relationships. For a first conceptual turn, if complete cases follow mass=100×length, observed length 3 can suggest missing mass 300. That is a fitted conditional estimate, not a measurement. When another row lacks length, a later model may use currently filled mass. Section 9 builds and saves this sequence rather than leaving the mechanism inside an unexplained estimator."}</Prose>
+
+<H2>{"5. Learn the preparation rule without looking ahead"}</H2>
+
+<H3>{"Fit and transform have different information"}</H3>
+
+<Prose>{"Fit learns state: medians, centers, scales, vocabulary or parameters. Transform applies that state to new inputs. A query must not redefine its own ruler. If training endpoints are 1 and 100, later 150 maps to 149/99; fitting again on the later batch changes the question."}</Prose>
+
+<Prose>{"Switch to a "}<strong>{"four-row constructed example with three numeric features"}</strong>{", not the penguin experiment's four. Follow each training column into its saved arrays."}</Prose>
+
+<PreparationFigure id="D18" />
+
+<Prose>{"The training numeric rows are [10, 100, 7], [20, NA, 7], [30, 300, 7], [NA, 500, 7]. Medians are [20, 300, 7]. After filling, means are [20, 300, 7] and population scales [√50, √20000, 1], with 1 replacing the third column's zero spread. Categories b, a, missing, a give sorted columns a, b, not_recorded. These arrays, not the later batch, determine subsequent coordinates."}</Prose>
+
+<Prose>{"Join the actual numeric and categorical cells in their invariant order."}</Prose>
+
+<PreparationFigure id="D19" />
+
+<Prose>{"The small example (fitted_preparation.py) outputs three numeric plus three one-hot coordinates: width "}<strong>{"6"}</strong>{". The later real penguin pipeline has four numeric plus three one-hot coordinates: width "}<strong>{"7"}</strong>{". This switch is explicit. The target remains separate in both. In a Pipeline, steps in one branch run sequentially; ColumnTransformer runs designated column branches and concatenates their outputs in the declared order. Output names are part of the schema, not decoration."}</Prose>
+
+<Prose>{"The program below builds this state with NumPy, then fits SimpleImputer, StandardScaler and OneHotEncoder on the same inputs and checks that both routes agree. The scratch policy rejects all-missing training numeric columns and reserves "}<code>{"not_recorded"}</code>{" for absence. That is a bounded teaching policy, not general equivalence to every library configuration."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/fitted_preparation.py"} filename={"fitted_preparation.py"} language="python" title={"fitted_preparation.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/fitted_preparation.stdout.txt"} filename={"fitted_preparation.stdout.txt"} language="output" title={"Output · fitted_preparation.stdout.txt"} />
+
+<Prose>{""}<code>{"inputs"}</code>{" checks row/column form and one category per row. "}<code>{"np.where"}</code>{" fills only NaNs, broadcasting the three saved medians across rows. Means/scales broadcast the same way at transform. Comparing each category against vocabulary positions creates one-hot membership; "}<code>{"column_stack"}</code>{" places the numeric block before it. The first query [25, NA, 9], unknown becomes approximately [.707107, 0, 2, 0, 0, 0]. Missing numeric feature two is filled with its fitted median and becomes zero here. Constant-training feature three later 9 becomes 2. The unknown category gets zeros; a missing category instead uses not_recorded. The second query's edited measurement 1000 changes its coordinate to about 4.949747 while state and the other row stay fixed."}</Prose>
+
+<Prose>{"Keep a boundary around the rows allowed to fit those arrays. Below, the same drawing adds one missing-value indicator per numeric input; the later row has no path back into the fit."}</Prose>
+
+<PreparationFigure id="D20" />
+
+<Prose>{"Split before learning preparation. Unsupervised summaries can leak held-out feature distribution even without labels. Fit the preprocessing and predictor using training rows; transform the held-out inputs and compare predictions with held-out outcomes afterward. In a validation fold, that boundary is repeated with a fresh fitting state for the fold's training rows. This local explanation needs only a held-out subset; the next lesson covers complete selection, inner/outer assessment and refit procedures."}</Prose>
+
+<Prose>{"Edit one cell of the later row: does any saved array move?"}</Prose>
+
+<PreparationInvestigation id="L6" />
+
+<Prose>{"Edit one numeric cell of the later row. Its output coordinate changes, or uses the stored median when blank; every fitted array stays as it was. Change third-feature 7 to 9 and see 2. Reset restores the query, selection and current output together. A no-refit invariant is something to inspect, not a badge automatically earned by using a Pipeline."}</Prose>
+
+<Prose>{"masked_simple_imputation.py, shown in section 4, combines numeric coordinates, category coordinates and the missing-value mask, with standard or robust scaling. For [15, 500, NA], b, standard numeric coordinates are [−1/√2, √2, 0], category block [0, 1, 0], mask [0, 0, 1]. Its nine-coordinate result is approximately [−.707107, 1.414214, 0, 0, 1, 0, 0, 0, 1]. Robust state uses the filled training medians and linear IQR, with constant spread replaced by 1."}</Prose>
+
+<Prose>{"Pipeline packages the boundary but does not repair a target-revealing feature, related subjects split on both sides, or a transformer manually fitted on all rows beforehand. TargetEncoder also has a deliberate training exception: fit_transform creates cross-fitted codes, whereas fit then transform creates full-fit codes. Section 8 teaches why the two representations differ."}</Prose>
+
+<H2>{"6. A complete experiment on real penguin measurements"}</H2>
+
+<Prose>{"Return now to the real Palmer Penguins file. It contains 344 observations; the four measurements each have two missing rows, and recorded sex has eleven. Bill length/depth and flipper length are millimeters, mass grams. We select these four measurements plus sex and predict Adelie, Chinstrap or Gentoo. The data were collected for ecological research; this classification exercise does not establish performance for every future population or collection protocol."}</Prose>
+
+<Prose>{"Look at the partition and the correct counts on a common axis starting at zero."}</Prose>
+
+<PreparationFigure id="D21" />
+
+<Prose>{"The stratified seed-20 split has 258 training and 86 assessment rows. Each classifier uses five neighbors, identical categorical preparation and the same indices. The only comparison choice is the numerical ruler after median fill. The training majority baseline gets 38/86 correct. Raw numeric coordinates get 67, standard 84, min–max 85, robust 85. An extra correct case does not identify a generally superior scaler. Repeatedly choosing from this held-out result makes it development evidence rather than fresh assessment; the next lesson formalizes a better selection protocol."}</Prose>
+
+<Prose>{"The program below runs the whole experiment. Keep "}<a href={code + "penguins.csv"}>{"penguins.csv"}</a>{" (all 344 rows, CC0 licence) beside it. "}<a href={code + "calculated-inputs.json"}>{"calculated-inputs.json"}</a>{" stores the split, the fitted medians, means and scales, the predictions and the 86 transformed held-out rows, so you can inspect them without rerunning anything."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/penguins_prepare.py"} filename={"penguins_prepare.py"} language="python" title={"penguins_prepare.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/penguins_prepare.stdout.txt"} filename={"penguins_prepare.stdout.txt"} language="output" title={"Output · penguins_prepare.stdout.txt"} />
+
+<Prose>{""}<code>{"train_test_split"}</code>{" returns source positions, stratifying by species. Numeric and categorical names select X; y is separate. "}<code>{"make_model"}</code>{" constructs new fitted objects for each comparison. Numeric Pipeline fills and then scales; categorical Pipeline inserts a reserved marker and then one-hot encodes. ColumnTransformer joins their outputs. The outer Pipeline applies fitted preparation before KNeighborsClassifier. "}<code>{"fit(X.iloc[train], y.iloc[train])"}</code>{" is the only fitting route. "}<code>{"predict(X.iloc[test])"}</code>{" applies saved state. “passthrough” keeps the recorded numeric units but still applies the median fill. DummyClassifier learns the training majority; it does not read the held-out class counts to choose its answer."}</Prose>
+
+<Prose>{"Follow the actual source row 309 through frozen statistics into all seven coordinates."}</Prose>
+
+<PreparationFigure id="D22" />
+
+<Prose>{"The numeric medians are [45, 17.3, 197, 4000]. Training means after fill are approximately [43.9306, 17.0992, 200.6589, 4190.9884]; scales [5.4000, 1.9387, 14.2307, 806.6876]. Row 309's observed [51, 18.8, 203, 4100] becomes approximately [1.3091, .8773, .1645, −.1128]. The ordered categorical block is female, male, not_recorded, giving [0, 1, 0]. A negative mass coordinate means below the training mean, not negative physical mass."}</Prose>
+
+<Prose>{"Pick a held-out row and change one field in a copy: which of the seven coordinates move?"}</Prose>
+
+<PreparationInvestigation id="L7" />
+
+<Prose>{"Choose a held-out row, or change one field in a copy, with the fitted state fixed. Erasing row 309's mass supplies the median 4000 and computes "}<code>{"(4000 − 4190.99) / 806.69 ≈ −.2368"}</code>{"; the other coordinates do not move. Editing sex changes only the category block: a present label never seen in training maps to all zeros under the saved policy, while a blank uses not_recorded. These are inspections of the input, not new predictions or a new accuracy."}</Prose>
+
+<Prose>{"Now line up source positions, held-out order, true species and predictions."}</Prose>
+
+<PreparationFigure id="D23" />
+
+<Prose>{"Standard scaling misclassified two rows and raw coordinates nineteen on this split. Examine actual errors, feature availability and geometry before inventing a species story. The recording process and population matter more than a tidy score. This is a controlled application showing that representation changes an estimator's evidence; it is not a leaderboard or proof that prediction-oriented fills recover scientific truth."}</Prose>
+
+<H2>{"7. Deeper branch: change the shape, not only the ruler"}</H2>
+
+<H3>{"Equal ratios, power families and fitted parameters"}</H3>
+
+<Prose>{"An affine map "}<code>{"(x−a)/b"}</code>{" changes every gap by the same factor. Sometimes equal ratios should have equal influence instead. On the constructed values 1, 10, 100, follow equal tenfold steps into equal log differences."}</Prose>
+
+<PreparationFigure id="D24" />
+
+<Prose>{"Natural logs give 0, ln 10 and ln 100 = 2 ln 10. Each tenfold change adds ln 10 ≈ 2.302585. This is useful when a multiplicative concentration change is the meaningful comparison. It does not justify logging an arbitrary signed measurement. log x requires x>0; log1p x means log(1+x), with a different domain x>−1 and a different offset."}</Prose>
+
+<Prose>{"Box–Cox supplies a family: for x>0, "}<code>{"gλ(x)=(x^λ−1)/λ"}</code>{" when λ≠0 and log x when λ=0. Why this log limit? Write x^λ=exp(λlog x); "}<code>{"(exp(t)−1)/t→1"}</code>{" as t→0. Multiplying by log x gives the result. At λ=1, Box–Cox gives x−1, an identity "}<strong>{"up to an offset"}</strong>{", whereas the signed Yeo–Johnson family gives exactly x. The book's geometric-mean-normalized Box–Cox convention is another stated scaling; our ordinary sklearn route uses the unnormalized formula here."}</Prose>
+
+<Prose>{"For Yeo–Johnson, see the positive and negative pieces and the active branch before doing arithmetic."}</Prose>
+
+<PreparationFigure id="D25" />
+
+<Prose>{"For x≥0, let v=1+x. Use "}<code>{"(v^λ−1)/λ"}</code>{", or log v at λ=0. For x<0, let u=1−x>1. Use "}<code>{"−(u^(2−λ)−1)/(2−λ)"}</code>{", or −log u at λ=2. The reflected negative branch joins at zero and uses exponent 2−λ. Thus x=−3 gives −7.5 at λ=0, −3 at λ=1, and −ln 4 ≈ −1.386294 at λ=2. Positive 3 at λ=1 gives 3 as well. “Negative inputs use a square root” misses the parameter dependence entirely."}</Prose>
+
+<Prose>{"Move x and λ: which branch is active, and where does x land?"}</Prose>
+
+<PreparationInvestigation id="L8" />
+
+<Prose>{"Begin at Yeo–Johnson x=−3, λ=2 with the logarithmic negative branch visible. Change x and λ to see the expression and coordinate move together. Box–Cox nonpositive x is a domain refusal, not a point to clamp into the plot. Near λ=0 or 2, "}<code>{"expm1"}</code>{" computes exp(t)−1 accurately without subtracting nearly equal floating-point numbers. "}<code>{"log1p"}</code>{" similarly computes log(1+t). Manually selecting λ is an exploration; it must not be labeled a learned parameter."}</Prose>
+
+<Prose>{"Fitting λ is a separate operation. Suppose a transformed scalar feature is approximated by a normal distribution with its mean and variance estimated at each λ. The normal log density, maximized over mean/variance, contributes "}<code>{"−n log(vλ)/2"}</code>{" up to constants, where vλ is the transformed "}<strong>{"population"}</strong>{" variance. But transformed densities must be measured in the x units we started with. The derivative g′ supplies a change-of-variables Jacobian; summing log|g′(xᵢ)| adds another term. Without it, shrinking all transformed numbers can falsely look like a better fit just by changing units."}</Prose>
+
+<Prose>{"Inspect both terms over a finite constructed training column and mark the selected λ on the computed curve."}</Prose>
+
+<PreparationFigure id="D26" />
+
+<Prose>{"For positive Box–Cox data,"}</Prose>
+
+<div className="neural-equation"><MathBlock>{"\\begin{aligned}\\ell(\\lambda)={}&-\\frac n2\\log v_\\lambda\\\\&+(\\lambda-1)\\sum_i\\log x_i.\\end{aligned}"}</MathBlock></div>
+
+<Prose>{"For Yeo–Johnson, replace the sum of logs by "}<code>{"Σ sign(xᵢ) log(1+|xᵢ|)"}</code>{" in the Jacobian term. Positive branch derivative is (1+x)^(λ−1); negative branch derivative is (1−x)^(1−λ), giving that sign. Zero variance is degenerate: it is not an infinitely successful normalizing fit. Fit only on training observations, save λ, then optionally fit a separate affine standardization on those transformed training values."}</Prose>
+
+<Prose>{"The complete program implements forward/inverse families, objective terms and a bounded scalar search. SciPy's optimizer is a declared numerical primitive; it does not implement the owned transform or likelihood for us. Candidate endpoints are explicitly compared. State records name, bounds, selected λ, objective, evaluation count and whether the selection is interior, boundary or capped. A bounded local search is not a universal global optimum theorem. A boundary result is information that the specified search range mattered."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/fitted_power_maps.py"} filename={"fitted_power_maps.py"} language="python" title={"fitted_power_maps.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/fitted_power_maps.stdout.txt"} filename={"fitted_power_maps.stdout.txt"} language="output" title={"Output · fitted_power_maps.stdout.txt"} />
+
+<Prose>{"Read the inverse algebra alongside the code. For a nonzero exponent p, y=(v^p−1)/p implies "}<code>{"log v=log1p(py)/p"}</code>{", requiring 1+py>0. This holds for either sign of p. In the zero-power limit log v=y. Undo the Yeo–Johnson sign/shift after recovering v or u. Box–Cox uses exp rather than expm1 because its input variable is v itself; Yeo–Johnson removes the added 1. The saved center/scale are undone before the family inverse."}</Prose>
+
+<Prose>{"The bounded Box–Cox example [1, 2, 4, 10, 30] selects about −.146859; the signed example [−3, −1, 0, 2, 8] selects about .596210. These are small constructed fits, not ecology experiments. Same-λ comparison against the ordinary family and PowerTransformer verifies formulas, while attained likelihood and actual learned λ expose differences between bounded and library search. Do not assume every dataset's optima match. PowerTransformer standardizes by default; this code requests standardize=False for a clear family comparison. Work is O(n) per scalar objective evaluation, plus the search's evaluations. Domains, overflows and unsupported constant fits are refused. Better marginal shape does not guarantee jointly Gaussian features, correct regression residuals or better prediction."}</Prose>
+
+<H3>{"A fitted quantile map is not a new-batch rank"}</H3>
+
+<Prose>{"An illustrative rank map for sorted [1, 2, 3, 4, 100] uses "}<code>{"(rank−1)/4"}</code>{", giving 0, .25, .5, .75, 1. It forgets the large final numerical gap. That illustration explains rank; it is not the exact fitted QuantileTransformer algorithm, particularly with ties and unseen values."}</Prose>
+
+<Prose>{"Switch to fitted value landmarks [1, 2, 2, 4, 100] and probabilities [0, .25, .5, .75, 1]. Follow interpolation from a later value to its probability and, optionally, to a normal quantile."}</Prose>
+
+<PreparationFigure id="D27" />
+
+<Prose>{"At a repeated landmark 2, ascending interpolation picks one edge of the tie interval and descending interpolation the other. Averaging gives (.25+.5)/2=.375. At 3, the interval from the last 2 at .5 to 4 at .75 gives .625. Below the fitted extent maps to 0, above to 1. Changing a later batch cannot recompute these landmarks; 3 alone and 3 beside 10000 must get the same coordinate."}</Prose>
+
+<Prose>{"Uniform output uses u directly. Normal output uses Φ⁻¹(u), the number below which a standard normal distribution places probability u. At u=.375 and .625, coordinates are about −.318639 and .318639. Since Φ⁻¹(0/1) is infinite, our explicitly declared finite clipping epsilon is 10⁻⁷; endpoints are about ±5.199338. This is a coordinate convention, not evidence for a normal scientific data-generating process."}</Prose>
+
+<Prose>{"Move the later query: where does it land, and when does it stop moving?"}</Prose>
+
+<PreparationInvestigation id="L9" />
+
+<Prose>{"Change only the query, keeping landmarks visible. A query 1000 saturates at the upper endpoint. Many large values therefore merge. A duplicate 2 always receives the same tie result. Query edits never refit. Normal output changes numerical spacing again but preserves the declared ordering away from merged points."}</Prose>
+
+<Prose>{"The complete program saves column names, reference probabilities and fitted landmarks, skips NaNs during fit and preserves them in transformation. It implements both interpolation directions and the inverse's limited return to fitted value space. Exact inversion is impossible after saturation or merged ties. Its custom constant-column convention is 0 below c, .5 at c, 1 above c. Actual sklearn 1.9.1 maps the constant c itself to 0 in the checked uniform case, so the two policies are printed separately. Its normal endpoint source also uses 10⁻⁷ minus spacing(1) and a boundary tolerance; we compare supported interior values, not claim bit-level endpoint identity."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/fitted_quantile_maps.py"} filename={"fitted_quantile_maps.py"} language="python" title={"fitted_quantile_maps.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/fitted_quantile_maps.stdout.txt"} filename={"fitted_quantile_maps.stdout.txt"} language="output" title={"Output · fitted_quantile_maps.stdout.txt"} />
+
+<Prose>{"QuantileTransformer(n_quantiles=5, subsample=None, random_state=20) makes the ordinary landmark choice explicit. Subsampling can change fitted landmarks, so it must be part of a reproducibility statement. Sorting costs O(dn log n), and interpolation about O(qd log k) for q queries and k landmarks. This nonlinear marginal map can alter correlations and remove useful magnitude. A pleasant histogram is not a sufficient selection criterion."}</Prose>
+
+<H3>{"Add boundaries and interactions deliberately"}</H3>
+
+<Prose>{"Bins replace a measurement by an interval. Look at actual training points and the fitted edges before inspecting the one-hot interval coordinate."}</Prose>
+
+<PreparationFigure id="D28" />
+
+<Prose>{"Uniform four-bin edges for [1, 2, 2, 4, 100] are [1, 25.75, 50.5, 75.25, 100]. Linear-quantile requested edges are [1, 2, 2, 4, 100]; merging duplicate edges leaves [1, 2, 4, 100], only three effective bins. Equal requested counts do not guarantee equal populations when ties cannot be split by a value boundary. Our membership uses right insertion at an interior edge: x=2 enters the interval beginning at 2. Outside the fitted range stays in the first/last bin. A coordinate for a bin is not a continuous value within it; distinctions are intentionally lost."}</Prose>
+
+<Prose>{"K-means bins add a fitted-center mechanism. Assign each value to its nearest given center, update each nonempty cluster to its mean, repeat to a cap/tolerance, sort distinct final centers and form midpoint boundaries. The full local one-dimensional Lloyd loop breaks ties toward the lower-index center and keeps an empty center in place. Invalid outer partitions from such empty centers are refused. With [0, 1, 2, 8, 9, 10] and initial centers [0, 10], the first update gives [1, 9], the next update leaves them at [1, 9], and the midpoint edge is 5. KMeans with an explicit (k, 1) center array, n_init=1 and algorithm='lloyd' is the controlled comparator. KBinsDiscretizer(strategy='kmeans') is a separate route; it accepts neither init nor n_init and chooses its own initialization. Stopping and empty-cluster rules can differ, so this supported match is not universal parity."}</Prose>
+
+<Prose>{"Polynomial features retain numbers and add products. Trace each exponent column from the constructed row (a, b)=(2, 3)."}</Prose>
+
+<PreparationFigure id="D29" />
+
+<Prose>{"Degree two with bias gives [1, a, b, a², ab, b²]=[1, 2, 3, 4, 6, 9]. The exponent rows are (0, 0), (1, 0), (0, 1), (2, 0), (1, 1), (0, 2). A coefficient multiplying ab makes one variable's influence depend on the other. A model is still linear "}<strong>{"in its coefficients"}</strong>{", though nonlinear in the measurements. Interaction-only omits a²/b² and keeps [1, 2, 3, 6]. Adding a bias feature beside a model intercept duplicates a constant column. With d variables, total-degree-p features including bias number C(d+p, p); width and conditioning can grow quickly. The complete implementation bounds degree/width before allocation and refuses overflowing products."}</Prose>
+
+<Prose>{"The following program implements fitted bins, Lloyd updates, monomial generation and the cycle function used shortly (which needs no fitting). Keeping functions separate makes their different state contracts visible. Ordinary KBinsDiscretizer specifies quantile_method='linear' and subsample=None, avoiding the version 1.9 default percentile change. PolynomialFeatures exposes powers_ so output order is checked directly."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/bins_polynomials_cycles.py"} filename={"bins_polynomials_cycles.py"} language="python" title={"bins_polynomials_cycles.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/bins_polynomials_cycles.stdout.txt"} filename={"bins_polynomials_cycles.stdout.txt"} language="output" title={"Output · bins_polynomials_cycles.stdout.txt"} />
+
+<Prose>{"It also prints one library warning, on the separate error stream:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/bins_polynomials_cycles.stderr.txt"} filename={"bins_polynomials_cycles.stderr.txt"} language="output" title={"Warning output · bins_polynomials_cycles.stderr.txt"} />
+
+<Prose>{"The warning concerns quantile bins too narrow to keep; scikit-learn is reporting the merged edge, not a failed calculation. Bin fitting uses O(n) reductions or sorting for quantiles; membership searches edges. Each Lloyd iteration compares n×k distances then reduces clusters, bounded by the recorded cap. Monomial evaluation costs proportional to output cells and exponent work; its combinatorial width is a modeling and storage choice. Capacity settings need training-only selection, not after-the-fact tuning on assessment outcomes."}</Prose>
+
+<H3>{"Draw the local basis before fitting a curve"}</H3>
+
+<Prose>{"A spline basis supplies local overlapping functions. Coefficients combine them into a curve; choosing the basis does not itself estimate those coefficients. Start with degree-zero interval indicators, then watch adjacent pieces combine at degree one."}</Prose>
+
+<PreparationFigure id="D30" />
+
+<Prose>{"For full nondecreasing knots t₀, …, tₖ, define Bᵢ, 0(x)=1 on [tᵢ, tᵢ₊₁), 0 otherwise. A higher-degree basis is"}</Prose>
+
+<div className="neural-equation"><MathBlock>{"\\begin{aligned}B_{i,p}(x)={}&\\frac{x-t_i}{t_{i+p}-t_i}\\,B_{i,p-1}(x)\\\\&+\\frac{t_{i+p+1}-x}{t_{i+p+1}-t_{i+1}}\\\\&\\quad\\times B_{i+1,p-1}(x).\\end{aligned}"}</MathBlock></div>
+
+<Prose>{"A zero-width denominator contributes zero. This recurrence blends neighboring supported pieces; outside a piece's knot support its contribution is zero. Degree one makes triangles, degree two smoother pieces. For degree one and extended knots [−1, 0, 1, 2, 3], the supported base interval is [0, 2]. At x=.5, the row is [.5, .5, 0]; at x=2, [0, 0, 1]. Given coefficients [2, 4, 1], the first prediction is .5×2+.5×4=3 and the endpoint prediction 1. Nonnegative basis rows sum to one inside the supported interval, so a constant coefficient vector produces a constant function. Only nearby bases are active: this gives the design matrix its banded pattern and lets a coefficient change affect a local part of the curve."}</Prose>
+
+<Prose>{"The base knots [0, 1, 2] differ from the extended full knot vector. Our saved state extends each end by degree times the adjacent spacing, which is the convention SplineTransformer uses for non-periodic splines. A right endpoint uses its interior limiting value; the linear extrapolation derivative there is the "}<strong>{"left"}</strong>{" derivative. For degree one, using the outside derivative would choose the wrong piece at a knot. Constant extrapolation uses the nearest boundary basis row; error policy refuses outside values; linear policy continues with that interior derivative. Beyond the fitted interval, linearly extrapolated basis entries can be negative, so interior nonnegativity should not be advertised there."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/local_spline_basis.py"} filename={"local_spline_basis.py"} language="python" title={"local_spline_basis.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/local_spline_basis.stdout.txt"} filename={"local_spline_basis.stdout.txt"} language="output" title={"Output · local_spline_basis.stdout.txt"} />
+
+<Prose>{"This output was printed with scikit-learn 1.9.1, the pinned version; the program needs scikit-learn 1.9 or later."}</Prose>
+
+<Prose>{"The program implements the complete recurrence, knot fitting/extension, basis design, derivative and saved extrapolation policy. NumPy provides arrays; SciPy BSpline independently compares supported rows; SplineTransformer supplies the ordinary preprocessing route with explicit knots, include_bias=True and handle_missing='error'. scikit-learn 1.9.1 raises a shape error for degree-zero constant extrapolation outside the fitted interval, so the program compares degree-zero values "}<strong>{"inside"}</strong>{" the interval, checks its own constant extrapolation separately, and compares degree one and two under every policy. This is one specific limitation, not a reason to distrust library splines in general."}</Prose>
+
+<Prose>{"Natural cubic splines impose a different boundary constraint; they are not the same as this B-spline feature API. Full basis rows already sum to one, so another intercept can create rank dependence. Dropping a basis column is a parameterization choice. The transparent recurrence uses O(qpK) work and O(qK) workspace for q values, degree p and K intermediate bases; optimized routines exploit local support. It intentionally delegates no owned recurrence to the ordinary estimator. Missing input is refused rather than equated with the all-zero feature vector."}</Prose>
+
+<H3>{"Close a genuine cycle's seam"}</H3>
+
+<Prose>{"A direction wraps after a full turn; elapsed duration does not. Draw both coordinates of the unit circle so the seam has a geometric meaning."}</Prose>
+
+<PreparationFigure id="D31" />
+
+<Prose>{"For period P, encode t as [cos(2πt/P), sin(2πt/P)]. NumPy expects radians; P=360 converts degrees. Angles 350° and 10° become approximately [.984808, −.173648] and [.984808, .173648], chord distance 2 sin 10° ≈ .347296. The raw 340-degree difference was a coordinate seam. Zero and 360 coincide by design. Sine alone merges 30° and 150° at .5; cosine distinguishes +.866025 from −.866025. bins_polynomials_cycles.py provides the full function and a FunctionTransformer comparison."}</Prose>
+
+<Prose>{"Move either angle: when are two angles close on the circle, and when does one coordinate fail to tell them apart?"}</Prose>
+
+<PreparationInvestigation id="L10" />
+
+<Prose>{"Move either angle and inspect both projections and chord. Try 1/359, opposite points, and the sine-only collision. Equal axis scales keep the circle circular. The map deliberately forgets completed cycles: that suits time of day or direction if the task is periodic, but it is wrong for elapsed hours when days of duration matter. Preserve a noncyclic magnitude coordinate when it carries required information."}</Prose>
+
+<H2>{"8. Deeper branch: high-cardinality categories and target information"}</H2>
+
+<H3>{"Shrink noisy category estimates"}</H3>
+
+<Prose>{"One-hot width may grow large for many products or devices. A target encoding replaces a category by an estimate of its target behavior. For category c with n_c permitted donor targets and sum s_c, prior mean μ and smoothing α≥0, use "}<code>{"t_c=(s_c+αμ)/(n_c+α)"}</code>{" when n_c>0. For no donors use μ, including α=0; this explicit fallback avoids 0/0."}</Prose>
+
+<Prose>{"Draw the actual target cells contributing to the category average, then their weights on a scalar segment toward the prior."}</Prose>
+
+<PreparationFigure id="D32" />
+
+<Prose>{"For one positive target, μ=.5 and α=2, t=(1+1)/3=2/3. Write it as "}<code>{"(n/(n+α)) category_mean + (α/(n+α)) μ"}</code>{". The singleton receives weight 1/3; a category with 100 positives receives 100/102 and a result 101/102≈.990196. More support reduces the pull to the prior. At α=0 a supported category uses its own donor mean; large α approaches μ."}</Prose>
+
+<Prose>{"Change the support and α: how far is the encoded value pulled toward the prior?"}</Prose>
+
+<PreparationInvestigation id="L11a" />
+
+<Prose>{"Change α while inspecting a singleton or the category with 100 positive targets. Start at 2/3. The target counts and both weights remain visible. An absent category uses the prior. Shrinkage addresses unstable estimates, but it does "}<strong>{"not"}</strong>{" prevent a training row's answer from entering its own feature. These are different problems."}</Prose>
+
+<H3>{"Remove the row's fold from every target path"}</H3>
+
+<Prose>{"Without separation, an unsmoothed singleton encodes its own target exactly. Even with smoothing, its answer enters the numerator and often the prior. A downstream model can then learn an answer-containing input it will not have for a genuinely new row."}</Prose>
+
+<Prose>{"Switch to six constructed rows. Follow all target-to-prior edges, not only the matching-category edge."}</Prose>
+
+<PreparationFigure id="D33" />
+
+<Table headers={[<>{"Row"}</>,<>{"Category"}</>,<>{"Target"}</>,<>{"Fold"}</>,<>{"OOF value, α=2"}</>]} rows={[[<>{"0"}</>,<>{"A"}</>,<>{"1"}</>,<>{"0"}</>,<>{"5/9"}</>],[<>{"1"}</>,<>{"A"}</>,<>{"1"}</>,<>{"1"}</>,<>{"7/9"}</>],[<>{"2"}</>,<>{"B"}</>,<>{"0"}</>,<>{"0"}</>,<>{"2/9"}</>],[<>{"3"}</>,<>{"B"}</>,<>{"0"}</>,<>{"1"}</>,<>{"4/9"}</>],[<>{"4"}</>,<>{"C"}</>,<>{"1"}</>,<>{"0"}</>,<>{"2/9"}</>],[<>{"5"}</>,<>{"C"}</>,<>{"0"}</>,<>{"1"}</>,<>{"7/9"}</>]]} />
+
+<Prose>{"For held fold 0, donors are rows 1, 3, 5 with targets [1, 0, 0], giving μ=1/3. Row 0's A numerator uses target 1 from row 1 and 2μ=2/3; divide by 1+2 to get 5/9. For fold 1, donors 0, 2, 4 give μ=2/3, hence row 1 gets 7/9. All donor targets enter the prior, even categories that do not match. Computing a global μ before splitting would leave a leakage path around the category exclusion."}</Prose>
+
+<Prose>{"Change row 0's own target 1→0. Fold-0 encodings do not move. Fold-1 values become [2/9, 2/9, 5/9]; B changed even though no B target changed, through μ. The short program below computes this α=2 example. It is deliberately minimal and not a general tool: α=0 with no same-category donor would divide by zero, and empty donor sets are not checked. fitted_target_encoding.py, further down, validates those cases."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/cross_fit.py"} filename={"cross_fit.py"} language="python" title={"cross_fit.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/cross_fit.stdout.txt"} filename={"cross_fit.stdout.txt"} language="output" title={"Output · cross_fit.stdout.txt"} />
+
+<Prose>{""}<code>{"donors = folds != held_fold"}</code>{" creates the permitted set. The prior is recomputed inside that loop; the inner category mask narrows those same donors. Reusing a target mean from all rows would change the dependency, even if many values looked similar on a small example. The fact that row 0's code does not move tests exclusion, not absence of all statistical dependence between training features and other rows' targets."}</Prose>
+
+<Prose>{"Change one row's target: which other rows' codes move?"}</Prose>
+
+<PreparationInvestigation id="L11b" />
+
+<Prose>{"Set any row's target and choose a row to inspect, with α fixed at 2. Begin at row 0 = 5/9. Flip row 3's target: row 0 becomes 7/9 through the prior, while row 3's own code stays 4/9. Then flip the inspected row's own target: its code does not move."}</Prose>
+
+<H3>{"Training and inference are intentionally different"}</H3>
+
+<Prose>{"OOF means out-of-fold: each training row's feature uses a permitted other-row fit. For a later external row, use a map fitted on the "}<strong>{"whole outer training set"}</strong>{", because those targets are then available. Look at the two states and their row coverage side by side."}</Prose>
+
+<PreparationFigure id="D34" />
+
+<Prose>{"The six training targets reduce to sum 3/count 6, giving prior .5. Category A stores sum 2/count 2, B sum 0/count 2 and C sum 1/count 2. A genuinely external A row reads (2+2×.5)/(2+2)=.75; an unseen category reads the saved prior .5. Neither later row supplies a target or changes the map. With α=2 and the whole six-row training prior .5, full-fit A codes are .75, B .25, C .5; without smoothing (α=0), A=1, B=0, C=.5. These are different from the OOF values by design. The downstream model trains on OOF features, then sees full-fit encodings for later inference. The outer assessment targets enter neither state. TargetEncoder.fit_transform implements internal cross-fitting; fit(...).transform(...) does not produce those training OOF values. Explicit target_type='continuous' prevents integer-valued regression targets being inferred as multiclass; actual multiclass encoding expands columns for classes and is a separate shape contract."}</Prose>
+
+<Prose>{"fitted_target_encoding.py accepts explicit index pairs, validates nonempty disjoint donors, forbids repeated validation coverage and reports row coverage. It rebuilds sums "}<strong>{"and priors"}</strong>{" within every split. Group validation checks no group ID appears on both sides. In that program the group IDs are [0, 0, 1, 1, 2, 2]. Ordinary fold 0 holds rows 0, 2, 4 but admits rows 1, 3, 5, splitting every group and failing that contract. Holding all of group 0 instead keeps rows 0, 1 out and admits only rows 2, 3, 4, 5. Their target sum 1/count 4 gives prior .25; A has no donor support, so its held rows read .25. These group IDs describe related observations and are not inferred from category names. Past-only validation requires max donor time < min held time. This is a local information contract; it does not select a scientifically appropriate outer split automatically."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/fitted_target_encoding.py"} filename={"fitted_target_encoding.py"} language="python" title={"fitted_target_encoding.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/fitted_target_encoding.stdout.txt"} filename={"fitted_target_encoding.stdout.txt"} language="output" title={"Output · fitted_target_encoding.stdout.txt"} />
+
+<Prose>{"This output was printed with scikit-learn 1.9.1, the pinned version; the program needs scikit-learn 1.9 or later."}</Prose>
+
+<Prose>{"The ordinary same-fold comparison uses TargetEncoder(smooth=2, target_type='continuous', cv=splits). sklearn 1.9.1 requires every training row in validation exactly once for that internal cv API. Ordinary expanding TimeSeriesSplit leaves the earliest warm-up observations unvalidated; passing it as though it were a full-coverage drop-in is invalid. The chronological path here instead fits an ordinary encoder manually in each past-only window, transforms that window's future rows, and returns only the aligned row indices that have a code, their features "}<strong>{"and targets"}</strong>{". For this six-row example, rows [2, 3, 4, 5] remain, targets [0, 0, 1, 0], codes [1, 1, .5, .5]; coverage [0, 0, 1, 1, 1, 1] exposes the warm-up gap. There is no encoded placeholder trained on future targets."}</Prose>
+
+<Prose>{"Groups and time answer different dependence questions. Group-disjoint random folds can use later times; past-only windows can include repeated subjects. If the application needs both restrictions, each permitted donor pair must satisfy both, possibly reducing support substantially. A time/group rule cannot be inferred from a category string alone. This transparent reference scans a donor column for each distinct category: aggregation takes O(nv) for n donor rows and v categories, plus category sorting, repeated across K splits. A dictionary accumulation can reduce aggregation to O(n) per split; an optimized subtraction implementation must still preserve every donor restriction, including priors. Full-fit inference state is immutable. Reserved string markers remain validated, missing is one category, and unseen values use the fitted prior even at α=0."}</Prose>
+
+<H3>{"A fixed-width sparse map trades state for collisions"}</H3>
+
+<Prose>{"Hashing avoids fitting a vocabulary: a deterministic map assigns a token to a bucket and optionally a sign, then sums signed counts. Inspect every contribution for a deliberately constructed map, separate from the ordinary library's mapping."}</Prose>
+
+<PreparationFigure id="D35" />
+
+<Prose>{"Let apple→(bucket 0, +1), pear→(bucket 0, −1), banana→(bucket 1, +1). Counts apple 3, pear 1, banana 2 give bucket 0 = 3 − 1 = 2 and bucket 1 = 2. This is sparse linear accumulation, not merely setting a binary membership flag. Opposite signs can cancel."}</Prose>
+
+<Prose>{"Now pass two different bags through that same map."}</Prose>
+
+<PreparationFigure id="D36" />
+
+<Prose>{"Bag {apple:3, pear:1, banana:2} and bag {apple:2, banana:2} both give [2, 2]. The vocabulary and counts cannot be recovered from this representation alone. Increasing width changes collision pressure and model size; it does not remove the need to inspect what information the task can tolerate losing. Random signed maps have inner-product expectation results under their stated assumptions. A single small map does not prove that theorem, and signs do not eliminate every collision."}</Prose>
+
+<Prose>{"Change one token's count, bucket or sign: which bucket sums move, and when do two bags collide?"}</Prose>
+
+<PreparationInvestigation id="L12" />
+
+<Prose>{"Edit one token's count, or its bucket and sign, and watch the signed contributions and bucket sums. Begin with the [2, 2] collision; give apple and pear equal counts to see cancellation. Editing a zero-count token's map has no effect. In the program, a token missing from a hand-written map raises an error. FeatureHasher uses its own hash function (MurmurHash3), not this hand-written map."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/signed_feature_hashing.py"} filename={"signed_feature_hashing.py"} language="python" title={"signed_feature_hashing.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/signed_feature_hashing.stdout.txt"} filename={"signed_feature_hashing.stdout.txt"} language="output" title={"Output · signed_feature_hashing.stdout.txt"} />
+
+<Prose>{"The scratch accumulator stores only touched nonzero buckets and refuses nonfinite counts, invalid signs or out-of-range buckets. Its arbitrary-string adapter explicitly uses SHA-256 bytes; the ordinary FeatureHasher uses its own mapping, whose actual single-token sparse vectors are printed. There is no fitted target information or learned vocabulary in either hashing operation. Work is O(number of input nonzeros), with sorting of touched buckets for deterministic output ordering in this reference. Output width still determines the downstream parameter/storage requirement. No speed benchmark is inferred from sparse code."}</Prose>
+
+<H2>{"9. Deeper branch: completing data versus representing uncertainty"}</H2>
+
+<H3>{"Fit conditional relationships one column at a time"}</H3>
+
+<Prose>{"The length-to-mass example at the end of section 4 described one turn. Now build the complete cycle on a constructed incomplete two-column table. Keep the missing mask beside the filled copy."}</Prose>
+
+<PreparationFigure id="D37" />
+
+<Prose>{"Use rows [1, 2], [2, 4], [3, NA], [NA, 8], [5, 10]. The observed a values [1, 2, 3, 5] have median 2.5; observed b values [2, 4, 8, 10] have median 6. These fill row 2 as [3, 6] and row 3 as [2.5, 8], giving the initialized matrix [[1, 2], [2, 4], [3, 6], [2.5, 8], [5, 10]]. Observed cells remain measurements; initialized cells retain their missing marker. Select column a as the first conditional target. Only rows 0, 1, 2, 4 observed a; their b predictors include the current estimated 6 in row 2. A row may fit this conditional regression only if its target a was originally observed; its predictors may contain current estimates."}</Prose>
+
+<Prose>{"Draw the actual design, target, coefficients and product for this turn before advancing to b."}</Prose>
+
+<PreparationFigure id="D38" />
+
+<Prose>{"For a from b, the first predictor column is [2, 4, 6, 10], targets [1, 2, 3, 5]. Fit "}<code>{"Σ(y−intercept−Aβ)²+α||β||²"}</code>{" with α=1 and an unpenalized intercept. Center A and y, append √α times the identity below centered A and zeros below centered y, then solve least squares. This augmented system minimizes the same ridge objective without explicitly forming an inverse. Restore intercept = ymean − Amean·β. The coefficient is about .4861111111 and intercept .0763888889, so missing row-3 a at b=8 becomes 3.9652777778."}</Prose>
+
+<Prose>{"Now fit b using its observed-target rows 0, 1, 3, 4. Their a predictor values are [1, 2, 3.9652777778, 5], including the "}<strong>{"newly updated"}</strong>{" a. The coefficient is about 1.8232290981 and intercept .5461393472, so missing row-2 b at a=3 becomes 6.0158266415. Feeding stale initialized a=2.5 into this second regression would fit a different model. Conditional cycling deliberately reuses current estimates, unlike the donor rule of section 4, which measures distances from the query as recorded."}</Prose>
+
+<Prose>{"After a sweep, repeat the ordered column loop. Stop at a declared tolerance or cap. Our tolerance compares the maximum row sum of absolute changes with tol times the largest absolute observed input, matching the configured ordinary criterion. A cap is not convergence. The three-sweep example ends at a cap with last change about .00013875; the ordinary warning is printed rather than suppressed as success."}</Prose>
+
+<Prose>{"Draw the ordered fitted models that a new row will actually use."}</Prose>
+
+<PreparationFigure id="D39" />
+
+<Prose>{"Save each conditional model's target index, other-feature indices, coefficient and intercept "}<strong>{"in order for every turn"}</strong>{". A later row starts from the training medians, keeps its own missing mask, then applies that saved sequence only to its missing cells. It does not fit regressions on the query. Observed values are never overwritten, even if a conditional predictor would suggest another number. Repeated deterministic transformation gives the same result. A row with all inputs missing is numerically transformable under the saved model but supported only by its assumptions and initial training summaries; do not call it rich new evidence."}</Prose>
+
+<Prose>{"Give a missing cell a different starting value, or step through the turns: how do the fitted models and the later rows change?"}</Prose>
+
+<PreparationInvestigation id="L13" />
+
+<Prose>{"The lab opens on turn 1. Step through turns 0 to 6, or give one missing cell a different starting value. The six saved models below the controls, and the three later rows [3, NA], [NA, 6] and [NA, NA] that pass through them, update together; the later rows never refit a model. Try starting row 2 b at −10: the first fit changes, and so does the all-missing later row. Reset restores both."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/conditional_iterative_completion.py"} filename={"conditional_iterative_completion.py"} language="python" title={"conditional_iterative_completion.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/conditional_iterative_completion.stdout.txt"} filename={"conditional_iterative_completion.stdout.txt"} language="output" title={"Output · conditional_iterative_completion.stdout.txt"} />
+
+<Prose>{"This program uses NumPy's least-squares primitive for the linear solve, while owning mask, observed-target selection, ridge design, ordered updates, saved sequence and inference. The ordinary route explicitly enables experimental IterativeImputer, selects Ridge(alpha=1, solver='svd'), roman column order, median initialization, skip_complete=False and no posterior sampling. On this example the fitted values and the later rows match within the stated tolerance. The output prints every turn's matrices and coefficients. General estimator heuristics or order choices can produce different sequences; there is no claim to clone every IterativeImputer configuration."}</Prose>
+
+<Prose>{"For S sweeps, d targets and n rows, work is S times the sum of conditional regression costs; with dense least squares on d−1 predictors this can be substantial. State stores every fitted model used at inference. Shared numerical primitives avoid teaching an unneeded matrix inversion engine. Misspecified relationships, poor conditioning, unconverged cycles or collection shifts can give poor fills. Deterministic iteration gives a single completed table, not proper multiple imputation."}</Prose>
+
+<H3>{"Several completions must become several analyses"}</H3>
+
+<Prose>{"Prediction preparation asks for usable inputs. Scientific inference asks how unknown values affect an estimate and its uncertainty. Treating a single completed table as observed can hide uncertainty from missing data. Multiple imputation creates several plausible completions under an explicit model, analyzes each, then pools "}<strong>{"analysis estimates"}</strong>{", not raw table cells."}</Prose>
+
+<Prose>{"Look at actual completed matrices sharing observed cells and carrying different hatched missing entries. Follow each table into its own estimate Qₗ and estimated variance Uₗ."}</Prose>
+
+<PreparationFigure id="D40" />
+
+<Prose>{"The order matters even without probability theory. If one unseen value could be completed as 0 or 2 and analysis squares it, analyzing first gives 0 and 4, average 2. Averaging the input first gives 1, whose square is 1. Pooling tables erased a nonlinear effect and all disagreement. The completed tables in this drawing are the first three of five drawn from the normal model developed below, each with its own Q and U; their validity depends on that model's assumptions. The Q=[9, 10, 11], U=[4, 4, 4] example next is separate arithmetic, not taken from these tables. Arbitrary plausible-looking tables are not thereby proper stochastic imputations."}</Prose>
+
+<Prose>{"First compare three given estimates 9, 10, 11 and their variances 4, 4, 4. Each segment extends one standard error, √4=2, on either side of its estimate. The separate bars show within-analysis, between-analysis and finite-completion variance on a squared-unit scale."}</Prose>
+
+<PreparationFigure id="D41" />
+
+<Prose>{"For m≥2 scalar analyses, define Qbar=mean(Qₗ), Ubar=mean(Uₗ), B=Σ(Qₗ−Qbar)²/(m−1). The total variance rule is"}</Prose>
+
+<div className="neural-equation"><MathBlock>{"\\begin{aligned}T&=\\bar U+(1+1/m)B\\\\&=\\bar U+B+B/m,\\\\ SE&=\\sqrt T.\\end{aligned}"}</MathBlock></div>
+
+<Prose>{"Uₗ is a "}<strong>{"variance"}</strong>{", in squared estimate units, not a standard error. B uses sample denominator m−1 because the finite set of completions estimates between-completion variability. The B/m term reflects finite-m simulation variation. Show these contributions on a squared-unit scale, keeping the standard-error length separate."}</Prose>
+
+<Prose>{"For Q=[9, 10, 11] and U=[4, 4, 4], Qbar=10, Ubar=4, B=(1+0+1)/2=1, simulation=1/3 and T=16/3. SE≈2.309401, larger than √4=2. Identical Q gives B=0 while within-analysis uncertainty can remain. More completions reduce the finite-m term but cannot fix an inappropriate model."}</Prose>
+
+<Prose>{"Edit one estimate or variance: which variance component moves?"}</Prose>
+
+<PreparationInvestigation id="L14a" />
+
+<Prose>{"Edit one estimate or variance and see all components immediately. Changing a Q affects the mean and between component; changing a U affects within variance. The program refuses a negative variance or a single analysis. The given tables/analyses are instructional objects, not evidence that an arbitrary completion sampler satisfies inferential assumptions. A standard error alone does not specify a universally valid confidence interval: degrees of freedom and the complete-data/imputation model matter."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/pool_scalar_analyses.py"} filename={"pool_scalar_analyses.py"} language="python" title={"pool_scalar_analyses.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/pool_scalar_analyses.stdout.txt"} filename={"pool_scalar_analyses.stdout.txt"} language="output" title={"Output · pool_scalar_analyses.stdout.txt"} />
+
+<Prose>{"The full O(m) scalar routine checks paired finite vectors and nonnegative U, computes every labeled term, and refuses invalid inputs. It does not silently use 1.96 for all intervals. Proper imputations and valid compatible complete-data analysis are conditions for using pooling inferentially, not consequences of applying this arithmetic. A predictive accuracy improvement supplies no evidence for those conditions."}</Prose>
+
+<H3>{"A bounded stochastic model with declared assumptions"}</H3>
+
+<Prose>{"To see what “stochastic completion” actually samples, use one scalar column [8, 10, NA, 12, NA]. This is constructed data under a marginal normal model with an ignorability/MCAR teaching assumption. There are no unimplemented MAR covariates. Let unknown mean μ and variance σ² have a proper normal–inverse-gamma prior: σ²∼inverse-gamma(α₀, scale β₀), and μ|σ²∼Normal(μ₀, σ²/κ₀), with positive κ₀, α₀, β₀."}</Prose>
+
+<Prose>{"Conditioning on n observed values updates"}</Prose>
+
+<div className="neural-equation"><MathBlock>{"\\begin{aligned}\\kappa_n&=\\kappa_0+n,\\\\ \\mu_n&=\\frac{\\kappa_0\\mu_0+n\\bar x}{\\kappa_n},\\\\ \\alpha_n&=\\alpha_0+n/2,\\end{aligned}"}</MathBlock></div>
+
+<div className="neural-equation"><MathBlock>{"\\begin{aligned}\\beta_n={}&\\beta_0+\\tfrac12\\sum(x_i-\\bar x)^2\\\\&+\\frac{\\kappa_0n(\\bar x-\\mu_0)^2}{2\\kappa_n}.\\end{aligned}"}</MathBlock></div>
+
+<Prose>{"These terms follow by completing the square in the normal likelihood times prior. Observed variation contributes the squared-deviation term; disagreement between the prior mean and observed mean adds the last term. Mean precision combines κ₀ with n. Given μ₀=0, κ₀=1, α₀=2, β₀=2 and observed [8, 10, 12], n=3, xbar=10, squared deviations sum 8. Thus κn=4, μn=7.5, αn=3.5, βn=2+4+37.5=43.5. The visibly influential prior is intentional and should be examined, not hidden behind “proper.”"}</Prose>
+
+<Prose>{"For each completion, draw σ² from the posterior inverse gamma, draw μ conditionally using σ²/κn, then draw each missing value conditionally using σ². Draws of μ/σ² represent parameter uncertainty; conditional missing draws represent remaining value uncertainty. Keep all observed cells exactly fixed. Analyze each completed mean Q and complete-data variance-of-mean U=s²/N before pooling. The normal sample variance uses N−1; N is total completed row count, distinct from the n observed values used for the posterior."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/normal_completion_and_sensitivity.py"} filename={"normal_completion_and_sensitivity.py"} language="python" title={"normal_completion_and_sensitivity.py"} />
+
+<Prose>{"Its printed output:"}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/normal_completion_and_sensitivity.stdout.txt"} filename={"normal_completion_and_sensitivity.stdout.txt"} language="output" title={"Output · normal_completion_and_sensitivity.stdout.txt"} />
+
+<Prose>{"The program prints the posterior parameters, all five seed-20 completed tables, per-completion Q/U and pooled components. Different seed/m values show a changed realization without a large simulation campaign. The ordinary SciPy normal_inverse_gamma route receives (μn, κn, αn, βn); identical posterior parameters and conditional identities are the relevant bridge. Its actual draws happen to agree for this environment/seed, but cross-generator random sample equality is not the contract. A no-observation case needs explicit prior-only opt-in, and at least two total rows are needed for the stated complete-data variance calculation."}</Prose>
+
+<Prose>{"A proper prior makes this model a defined posterior; it does not prove frequentist coverage of every pooled interval or justify the model for real penguin gaps. Unbounded normal draws can be unsuitable for physical nonnegative quantities. Choose a scientific model respecting the estimand and support, inspect diagnostics and assess sensitivity rather than patching negative draws into false observations."}</Prose>
+
+<Prose>{"Now assume the missing values differ by an additive δ from this baseline completion model. Change δ while all random baseline draws and observed cells stay fixed. With two of five values missing, each completed mean moves by (2/5)δ. Seed-20 pooled means are about 7.886461, 8.686461, 9.486461 for δ=−2, 0, 2. If no values are missing, δ has no effect. This sensitivity parameter is "}<strong>{"assumed"}</strong>{", not identified from observed data; the curve shows which conclusion depends on that assumption. It does not diagnose actual MNAR."}</Prose>
+
+<PreparationFigure id="D41b" />
+
+<Prose>{"Move δ yourself: which cells change, and how far does the pooled mean move?"}</Prose>
+
+<PreparationInvestigation id="L14b" />
+
+<Prose>{"The optional R program below shows the same workflow with the mice package: impute, analyse each completed table, then pool. It has no saved output. The tiny constructed regression is instructional, not a coverage experiment; actual analysis must inspect logged events, trace behavior, model compatibility, degrees of freedom and support. Including an outcome in a scientific imputation model differs from giving unavailable deployment targets to a predictive pipeline."}</Prose>
+
+<RemoteCodeBlock source={"/learn-code/feature-scaling-encoding-imputation/multiple_imputation_mice.R"} filename={"multiple_imputation_mice.R"} language="r" title={"multiple_imputation_mice.R"} />
+
+<Prose>{"The Python completion work is O(mN), plus each analysis, for m completions and N total rows. Saving all tables costs O(mN); streaming analyses can reduce storage when the complete tables need not be kept. More sophisticated conditional/multilevel models, survey weights and a full causal identification theory belong to later specialist work. The local lesson remains: unknown values require explicit assumptions, analysis comes before pooling, and uncertainty and sensitivity are different from deterministic input preparation."}</Prose>
+
+<section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>{"10. Practice: explain the representation before choosing the function"}</H2>
+
+<Prose>{"Attempt each task before opening its hint or solution. Tasks 1–14 use sections 1–6; tasks 15–26 belong with the deeper sections 7–9. The numbers and tables differ from the worked examples and labs above, so work each one through. Each solution also names the tempting wrong route."}</Prose>
+
+<Practice id="t1" title="1. Follow a missing measurement without erasing another fact" question={<Prose>{"Take a copy of training source row 0 (Adelie; bill 39.1 mm, depth 18.7 mm, flipper 181 mm, mass 3750 g, male) and treat it as a later input. Set its flipper length to missing and its sex to female. List the features, the target, the numeric missing mask and the information allowed to fill the gap. Does the missing flipper make sex unknown?"}</Prose>} hint={"Keep one mask bit per numeric input, separate from the target and from the category policy."}>
+<Prose>{"The features are [39.1, 18.7, NA, 3750, female]; the target Adelie stays in its own column; the numeric mask is M = [0, 0, 1, 0]. Only the saved training median, 197 mm, may fill the flipper, before the saved centre and divisor apply; the later row may not refit anything. Sex is observed, so it takes the fitted female position [1, 0, 0]: it is neither missing nor unknown. Treating the whole row as missing would throw away four observed facts, and using the species as an input would hand the model its answer."}</Prose>
+</Practice>
+
+<Practice id="t2" title="2. A changed ruler" question={<Prose>{"Query "}<code>{"[0, 0]"}</code>{" has candidates A "}<code>{"[2, 60]"}</code>{" and B "}<code>{"[5, 10]"}</code>{". Which is nearest under raw squared distance? Which is nearest with divisors "}<code>{"[1, 30]"}</code>{"?"}</Prose>} hint={"Calculate one contribution per feature; the divisor belongs inside the square."}>
+<Prose>{"Raw squared distances are 3,604 and 125, so B wins. With the divisors they are "}<InlineMath>{"4+4=8"}</InlineMath>{" and "}<InlineMath>{"25+1/9=25.111\\ldots"}</InlineMath>{", so A wins. The observations did not move; only the relative weight of the two features did."}</Prose>
+</Practice>
+
+<Practice id="t3" title="3. Fit once, transform later" question={<Prose>{"A training column is "}<code>{"[2, 4, 6]"}</code>{". Find its mean, population standard deviation, the standardized value of a later 8, and the min–max value of that 8. Should the later 8 change the saved training statistics?"}</Prose>} hint={"The training squared deviations are 4, 0 and 4."}>
+<Prose>{"The mean is 4 and the standard deviation "}<InlineMath>{"\\sqrt{8/3}"}</InlineMath>{". The standardized later value is "}<InlineMath>{"4/\\sqrt{8/3}=\\sqrt6\\approx2.4495"}</InlineMath>{". Min–max gives "}<InlineMath>{"(8-2)/(6-2)=1.5"}</InlineMath>{", beyond the training range. Transformation reuses the fitted statistics; refitting on the later value would be a different map."}</Prose>
+</Practice>
+
+<Practice id="t4" title="4. What did normalization discard?" question={<Prose>{"A spectrum "}<code>{"[2, 1, 2]"}</code>{" and another "}<code>{"[6, 3, 6]"}</code>{" are L2-normalized. What are the results? Is this appropriate if total emitted energy is the signal to predict?"}</Prose>}>
+<Prose>{"The lengths are 3 and 9, so both map to "}<code>{"[2/3, 1/3, 2/3]"}</code>{". The shape survives, but the threefold intensity difference is gone. If total energy matters, keep a magnitude feature or choose another representation."}</Prose>
+</Practice>
+
+<Practice id="t5" title="5. Equal predictions, different penalties and storage" question={<Prose>{"Compare x = [2, 50, 4], w = [.3, .04, .5] with the version whose second coordinate is divided by 50 and whose second coefficient is multiplied by 50. Compute both predictions and both squared coefficient norms. Then centre the columns of "}<code>{"[[4, 0, 0], [0, 0, 6], [0, 3, 0], [0, 0, 0]]"}</code>{" and count the nonzero cells before and after."}</Prose>} hint={"Divide a coordinate and multiply its coefficient by the same number; for the matrix, first find the three column means."}>
+<Prose>{"x′ = [2, 1, 4] and w′ = [.3, 2, .5]. Both predictions are .6 + 2 + 2 = 4.6. The squared coefficient norms are .09 + .0016 + .25 = .3416 and .09 + 4 + .25 = 4.34, so a fixed ridge penalty treats the two versions differently even though they predict the same. The column means are [1, .75, 1.5]; the centred rows are [3, −.75, −1.5], [−1, −.75, 4.5], [−1, 2.25, −1.5] and [−1, −.75, −1.5], so 3 nonzero cells become 12. Scale-only transformations keep the zeros; storing centred values as zeros would change the data."}</Prose>
+</Practice>
+
+<Practice id="t6" title="6. A weighted category block and an unknown label" question={<Prose>{"A full one-hot block for "}<code>{"small"}</code>{", "}<code>{"medium"}</code>{" and "}<code>{"large"}</code>{" is multiplied by 3 to give the category more weight beside numeric features. An unknown label receives the all-zero block. Compare the unknown-to-small distance with the small-to-medium distance. What application decision hides behind accepting the unknown value?"}</Prose>}>
+<Prose>{"Small is [3, 0, 0] and medium [0, 3, 0], so they are "}<InlineMath>{"3\\sqrt2\\approx4.243"}</InlineMath>{" apart, while the all-zero unknown is 3 from every known category: closer to each of them than they are to one another. Accepting unknown labels silently gives them this geometry. The application must decide whether a new value is valid, needs review or a fallback, or belongs in a deliberately fitted rare group."}</Prose>
+</Practice>
+
+<Practice id="t7" title="7. Let training counts decide the rare policy" question={<Prose>{"Fit labels x×3, y×2, z×1 and missing×2 with minimum count 2, keeping missing in its own position. Transform z, w, missing and y with the rare bucket used for unknown labels. What changes with minimum count 3? What happens to a real label "}<code>{"@rare"}</code>{"?"}</Prose>} hint={"Write the fitted vocabulary first; the reserved names start with @ and sort before letters."}>
+<Prose>{"With minimum count 2 the rare set is {z} and the columns are @missing, @rare, x, y. Then z = [0, 1, 0, 0], the unknown w = [0, 1, 0, 0], missing = [1, 0, 0, 0] and y = [0, 0, 0, 1]. With minimum count 3, y joins z as rare; the columns become @missing, @rare, x and y = [0, 1, 0]. A real label starting with @ is refused, so no measured category can collide with a reserved position. The query labels never change the fitted counts or the width."}</Prose>
+</Practice>
+
+<Practice id="t8" title="8. Changed donors in a wider table" question={<Prose>{"A table has four columns a, b, e and target t (so d = 4). Query Q = [4, 20, 1, NA]. Donors: E1 = [3, 23, NA, 50], E2 = [NA, 19, 2, 70], E3 = [6, NA, NA, 90], E4 = [5, 20, 1, NA]. With k = 2 and equal weights, what fills Q's t? Then make E3's a missing as well: what fills t now?"}</Prose>} hint={"Use (d/q) × (sum of squared shared differences), and decide who has a target before ranking."}>
+<Prose>{"Squared distances: E1 shares a, b, so (4/2)(1 + 9) = 20; E2 shares b, e: (4/2)(1 + 1) = 4; E3 shares a: 4 × 4 = 16; E4 shares a, b, e: (4/3)(1) ≈ 1.333 but has no target, so it cannot donate. The two nearest eligible donors are E2 and E3, giving (70 + 90)/2 = 80. With E3's a missing, E3 shares nothing with Q and has no distance, so E2 and E1 donate: (70 + 50)/2 = 60. E4 being nearest overall is a trap: having a distance and having the target are separate requirements."}</Prose>
+</Practice>
+
+<Practice id="t9" title="9. Expose forbidden feedback between fills" question={<Prose>{"With k = 1, donors R0 = [0, 5, 0, NA], R1 = [2, 7, 0, 100], R2 = [3, 5, 70, 200], R3 = [1, 9, 40, NA] (columns a, e, b, c) and query [1, 5, NA, NA]. Fill b and c using distances from the query as recorded. Then deliberately feed the b fill back in before choosing c. Explain the difference."}</Prose>} hint={"The recorded query shares only a and e with every donor; for c, two donors have no target."}>
+<Prose>{"Recorded-query squared distances are 2, 10, 8 and 32. For b the nearest donor is R0, so b = 0. For c, R0 and R3 lack c; of R1 (10) and R2 (8), R2 is nearer, so c = 200. The correct result is [1, 5, 0, 200]. If the filled b = 0 is treated as observed, R1 becomes (4/3)(1 + 4 + 0) ≈ 6.667 and R2 (4/3)(4 + 0 + 4900) ≈ 6538.7, so c = 100: the wrong algorithm outputs [1, 5, 0, 100]. Conditional iteration in section 9 feeds estimates forward on purpose, under a different model; the error is mixing the two rules silently."}</Prose>
+</Practice>
+
+<Practice id="t10" title="10. Robust scaling with every recording indicator" question={<Prose>{"Use the four training rows of section 5 and masked_simple_imputation.py's robust option: medians fill, then each numeric column is centred by its median and divided by its linear IQR (1 for zero spread), then categories, then one indicator per numeric input. Transform the later row [NA, 100, 7] with a missing category."}</Prose>} hint={"Fit the robust ruler on the already-filled training columns [10, 20, 30, 20], [100, 300, 300, 500] and [7, 7, 7, 7]."}>
+<Prose>{"The filled columns have medians 20, 300, 7 and IQRs 5, 100 and 0 (stored as 1). The row fills to [20, 100, 7] and scales to [0, (100 − 300)/100, 0] = [0, −2, 0]. The missing category takes not_recorded: [0, 0, 1]. The indicators are [1, 0, 0]. The output is [0, −2, 0, 0, 0, 1, 1, 0, 0]. Snapshot the fitted arrays before transforming and compare afterwards to confirm nothing moved. Reading the mask back from the filled values would fail: a measured 20 and a filled 20 look identical."}</Prose>
+</Practice>
+
+<Practice id="t11" title="11. Explain a transformed new penguin record" question={<Prose>{"A newly measured penguin has bill 47.0 mm, depth missing, flipper 215 mm, mass 4475 g and sex female. Using the fitted standard pipeline of section 6, compute its seven coordinates. Does the depth coordinate mean the bird's bill depth was 17.3 mm?"}</Prose>} hint={"Fill with the saved median, then subtract the saved mean and divide by the saved scale, one feature at a time."}>
+<Prose>{"Depth fills with the median 17.3. The coordinates are (47.0 − 43.9306) / 5.4000 ≈ .5684, (17.3 − 17.0992) / 1.9387 ≈ .1036, (215 − 200.6589) / 14.2307 ≈ 1.0078 and (4475 − 4190.9884) / 806.6876 ≈ .3521, followed by [1, 0, 0] for female. The depth coordinate is an estimate passed to the model, not a recovered measurement; nothing tells us the bird's real depth."}</Prose>
+</Practice>
+
+<Practice id="t12" title="12. Which columns are features?" question={<Prose>{"A clinic wants to predict a patient's discharge diagnosis at the moment of admission. Its table has patient ID, age, blood pressure at admission, a lab value measured two days after admission, the ward the patient was later moved to, and the discharge diagnosis. Which columns may be features?"}</Prose>} hint={"Ask, for each column, whether it exists at admission and whether it carries the answer."}>
+<Prose>{"Age and admission blood pressure may be features. The diagnosis is the target. The patient ID is an identifier, not a measurement. The two-day lab value and the later ward do not exist at admission; the ward may even be chosen because of the diagnosis. Including them would make the experiment look better than any real admission-time prediction could be."}</Prose>
+</Practice>
+
+<Practice id="t13" title="13. Feature-only leakage is still a fitting dependency" question={<Prose>{"A held-out row changes the fitted quantile landmarks, or decides whether a category passes the rare threshold. No targets were used. Is the assessment still clean? Contrast a category list fixed in advance."}</Prose>} hint={"Ask whether the map uses information that would not exist before the assessment row arrives."}>
+<Prose>{"No. The assessment rows' feature distribution shaped a fitted rule, so the representation is adapted to the rows that judge it. Split first, then fit landmarks and counts inside each training set. A category list written down in advance from domain knowledge is different from a vocabulary estimated from all rows. A Pipeline helps only if it receives training rows at fit time; it cannot repair related subjects on both sides, post-outcome features or a transformer fitted beforehand."}</Prose>
+</Practice>
+
+<Practice id="t14" title="14. Report a result without a winner claim" question={<Prose>{"A colleague reports, on one fixed split with 200 assessment rows and the same five-neighbour model: majority baseline 88 correct, raw numeric inputs 141, standard scaling 168, robust scaling 170. Write a short paragraph a product team could act on. Name one next decision and one limitation."}</Prose>} hint={"State what was held fixed before comparing numbers."}>
+<Prose>{"A good paragraph: “On one fixed split with 200 assessment rows, five-neighbour models that differed only in numeric scaling got 141 (raw), 168 (standard) and 170 (robust) correct, against 88 for always predicting the majority class. Scaling clearly mattered for this distance-based model. The two-row gap between standard and robust is too small to choose between them from one split. Next, compare the two scalers with training-only cross-validation and keep a separate final assessment; also check that future data share the units and missing-value patterns.” Omitting the baseline or calling 170 versus 168 a proven win misses the point."}</Prose>
+</Practice>
+
+<Practice id="t15" title="15. Yeo–Johnson away from the identity — deeper" question={<Prose>{"Use the Yeo–Johnson formula at λ = .5 on 48 and on −48. Why is the claim “negative inputs use a square root” wrong? Then evaluate −48 at λ = 2 and at λ = 0."}</Prose>} hint={"For a negative x the exponent is 2 − λ and the base is 1 − x."}>
+<Prose>{"For 48: "}<InlineMath>{"((48+1)^{0.5}-1)/0.5=(7-1)/0.5=12"}</InlineMath>{". For −48 the exponent is 2 − .5 = 1.5: "}<InlineMath>{"-((1+48)^{1.5}-1)/1.5=-(343-1)/1.5=-228"}</InlineMath>{". So at λ = .5 it is the positive branch that takes a square root; the negative branch uses power 1.5. At λ = 2 the negative branch is the logarithm limit "}<InlineMath>{"-\\ln 49\\approx-3.891820"}</InlineMath>{"; at λ = 0 its exponent is 2, giving "}<InlineMath>{"-(49^2-1)/2=-1200"}</InlineMath>{". The branch depends on λ, never on a fixed root."}</Prose>
+</Practice>
+
+<Practice id="t16" title="16. A stable Box–Cox near λ = 0, its inverse and a refusal — deeper" question={<Prose>{"Evaluate Box–Cox(50, λ = 10⁻⁹), invert y = ln 50 at λ = 0, and try Box–Cox(−2, λ = 0). What may a fitted λ that lands on a search bound mean?"}</Prose>} hint={"Compute expm1(λ ln 50)/λ rather than (50^λ − 1)/λ."}>
+<Prose>{"The first value is ln 50 ≈ 3.912023 (plus a correction near 10⁻⁹); the naive formula would lose most digits to cancellation. Inverting ln 50 at λ = 0 gives exp(ln 50) = 50. −2 is outside Box–Cox's positive domain, so the program raises an error; replacing it by a tiny positive number would change the data. A λ on the search bound says the range limited the fit; report it with the bounds rather than calling it the optimum."}</Prose>
+</Practice>
+
+<Practice id="t17" title="17. Query saved landmarks and bin edges — deeper" question={<Prose>{"A quantile map was fitted on [5, 10, 10, 20, 80] with probabilities [0, .25, .5, .75, 1]. Transform later values 10, 12 and 500. What does the inverse of 1 return? Fit four requested quantile bins on the same values and place x = 10."}</Prose>} hint={"Average the two tie positions for 10; for 12, interpolate from the last 10 to 20."}>
+<Prose>{"10 sits on the tie, so it maps to (.25 + .5)/2 = .375. 12 lies a fifth of the way from 10 (at .5) to 20 (at .75): .5 + .2 × .25 = .55. 500 is beyond the training range and stops at 1; the inverse of 1 returns 80, so the size of 500 is lost. The requested edges [5, 10, 10, 20, 80] merge to [5, 10, 20, 80], three bins, and 10 falls in bin 1, which starts at 10. A later batch cannot refit any of these."}</Prose>
+</Practice>
+
+<Practice id="t18" title="18. A product, a local basis and a cyclic ambiguity — deeper" question={<Prose>{"Build the degree-two features of (a, b) = (3, −1). With knots [−1, 0, 1, 2, 3] and degree one, find the basis row at x = 1.25 and the response for coefficients [1, −2, 5]. On a 12-month cycle, which month shares its sine with month 2, and what tells them apart?"}</Prose>} hint={"At x = 1.25 only the triangles peaking at 1 and at 2 are active. Month m sits at angle 360° × m/12."}>
+<Prose>{"[1, a, b, a², ab, b²] = [1, 3, −1, 9, −3, 1]. At 1.25 the basis row is [0, .75, .25], summing to 1, and the response is −2 × .75 + 5 × .25 = −.25. Month 2 sits at 60° and month 4 at 120°: both have sine ≈ .866, but cosines .5 and −.5 separate them, so both coordinates are needed."}</Prose>
+</Practice>
+
+<Practice id="t19" title="19. Which out-of-fold codes moved? — deeper" question={<Prose>{"Seven rows have categories A, A, B, B, C, C, A, targets 1, 0, 0, 1, 1, 0, 1 and folds 0, 1, 0, 1, 0, 1, 0. With α = 2, change row 4's target from 1 to 0. Which rows' out-of-fold codes change, and to what? Does row 4's own code change?"}</Prose>} hint={"Row 4 is in fold 0, so it is a donor only for fold-1 rows: their prior and possibly their category sum change."}>
+<Prose>{"Fold-1 rows use donors 0, 2, 4, 6, whose prior falls from .75 to .5. Row 1 (A, donors 0 and 6) goes from (2 + 1.5)/4 = .875 to (2 + 1)/4 = .75. Row 3 (B, donor 2) goes from 1.5/3 = .5 to 1/3. Row 5 (C, donor 4) goes from 2.5/3 ≈ .833 to 1/3, through both its sum and the prior. Every fold-0 row, including row 4, keeps its code (row 4 stays 2/9), because fold-0 codes use only fold-1 targets."}</Prose>
+</Practice>
+
+<Practice id="t20" title="20. Unsmoothed full-fit and out-of-fold codes — deeper" question={<Prose>{"Seven rows have categories A, B, A, C, B, A, C, targets 1, 0, 0, 1, 1, 1, 0 and folds 0, 0, 1, 1, 0, 1, 1. With α = 0, compute the full-fit codes for each category and for an unseen category D, then the out-of-fold codes of all seven rows."}</Prose>} hint={"With α = 0 a category with donors gets its donor mean; a category with none gets the prior of those donors."}>
+<Prose>{"Full fit: A = 2/3, B = 1/2, C = 1/2, and unseen D gets the overall prior 4/7 ≈ .5714. Out of fold: rows 0, 1, 4 use donors 2, 3, 5, 6 (prior .5; A mean .5; no B donor, so B gets .5), giving .5, .5, .5. Rows 2, 3, 5, 6 use donors 0, 1, 4 (prior 2/3; A mean 1; no C donor, so C gets 2/3), giving 1, 2/3, 1, 2/3. The full list is [.5, .5, 1, 2/3, .5, 1, 2/3]. Smoothing and exclusion are separate choices: α = 0 does not decide which targets are allowed."}</Prose>
+</Practice>
+
+<Practice id="t21" title="21. Keep group and time rules explicit — deeper" question={<Prose>{"Eight rows arrive in monthly order, two per person (rows 0–1, 2–3, 4–5, 6–7). An expanding split codes rows 3–4 from donors 0–2, then rows 5–7 from donors 0–4. Which rows receive codes? Can this splitter be passed directly to TargetEncoder 1.9 as its cv argument? Is any person on both sides?"}</Prose>} hint={"Write the coverage vector, then check each window for a shared person."}>
+<Prose>{"Coverage is [0, 0, 0, 1, 1, 1, 1, 1]: rows 3–7 get past-only codes, and the downstream targets must be those same rows. Rows 0–2 are warm-up rows; they are dropped, not filled from future targets. TargetEncoder's cv must validate every row exactly once, so this splitter breaks its contract; fit and transform each window by hand instead. Person 2–3 has row 2 donating while row 3 is coded in the first window, and person 4–5 has row 4 donating while row 5 is coded in the second, so a group rule would also exclude those donor rows."}</Prose>
+</Practice>
+
+<Practice id="t22" title="22. Break a collision without claiming a theorem — deeper" question={<Prose>{"A hand-written map sends apple to (bucket 0, +), pear to (bucket 0, −), banana to (bucket 1, +) and plum to (bucket 1, −). Bag X has apple 2, pear 1, banana 3, plum 1; bag Y has apple 1, banana 2. Compute both outputs. Add one plum to Y: what changes? Does this show signed hashing is unbiased?"}</Prose>} hint={"Add signed counts within each bucket."}>
+<Prose>{"X = [2 − 1, 3 − 1] = [1, 2] and Y = [1, 2]: a collision. With one plum, Y = [1, 2 − 1] = [1, 1], so the bags separate; another change could create a different collision elsewhere. Unbiasedness is a statement about the average over a random family of maps; one fixed map shows nothing about it, and the output still cannot be inverted."}</Prose>
+</Practice>
+
+<Practice id="t23" title="23. Complete one conditional sweep and save its route — deeper" question={<Prose>{"Use rows [2, 5], [4, 9], [6, NA], [NA, 15], [10, 21], ridge α = 1 with an unpenalized intercept, the order a then b, and one sweep. Give the starting values, both fitted models and both fills. Then transform a later row [NA, 13] with the saved sequence."}</Prose>} hint={"Start from the medians of the observed values; fit b with the a column that already contains model 1's fill."}>
+<Prose>{"Medians are 5 for a and 12 for b, so row 2 starts as [6, 12] and row 3 as [5, 15]. Model 1 fits a from b on rows 0, 1, 2, 4 (b = [5, 9, 12, 21]): coefficient ≈ .4973166369, intercept ≈ −.3434704830, so row 3 a becomes ≈ 7.1162790698. Model 2 fits b from a on rows 0, 1, 3, 4 (a = [2, 4, 7.1162790698, 10]): coefficient ≈ 1.9392660185, intercept ≈ 1.2928463813, so row 2 b becomes ≈ 12.9284424925. The later row starts at a = 5; model 1 gives a ≈ .4973166369 × 13 − .3434704830 ≈ 6.1216457961, and model 2 leaves the observed 13 alone: [6.1216457961, 13]. One sweep stops at the cap; it does not certify convergence."}</Prose>
+</Practice>
+
+<Practice id="t24" title="24. Pool estimates, not completed tables — deeper" question={<Prose>{"Four completed-data analyses give estimates "}<code>{"[8, 10, 10, 12]"}</code>{", each with variance 1. Find the pooled estimate, the total variance and the standard error. Then compare “cube each completion's value, then average” with “average, then cube” for two completions of one cell, 1 and 3."}</Prose>} hint={"B uses the sample denominator m − 1; nonlinear analysis and averaging need not commute."}>
+<Prose>{"The average is 10. Squared deviations sum to 8, so "}<InlineMath>{"B=8/3"}</InlineMath>{" and "}<InlineMath>{"T=1+(1+1/4)(8/3)=13/3\\approx4.3333"}</InlineMath>{", with standard error "}<InlineMath>{"\\sqrt{13/3}\\approx2.0817"}</InlineMath>{". Analysing first gives (1 + 27)/2 = 14; averaging first gives 2³ = 8. That is why each completed table is analysed before pooling. Validity still depends on how the completions and analyses were built."}</Prose>
+</Practice>
+
+<Practice id="t25" title="25. Separate random variation from an assumed shift — deeper" question={<Prose>{"For the column [8, 10, NA, 12, NA] with the seed-20, five-completion normal model, the pooled mean at δ = 0 is about 8.686461. Find the pooled mean for δ = −5 and δ = 3.5. How would each completed mean move per unit δ if three of five values were missing? What does changing the seed change instead?"}</Prose>} hint={"Only missing cells move by δ; a completed mean averages all five cells."}>
+<Prose>{"With two of five cells missing, each completed mean moves by 2δ/5, so the pooled mean is 8.686461 + .4δ: about 6.686461 at δ = −5 and 10.086461 at δ = 3.5. With three of five missing it would move by 3δ/5. Changing the seed changes the random parameter and missing-value draws, and so the realized Q and U; it is not new evidence about the data. δ is an assumption, not an estimate of an MNAR mechanism."}</Prose>
+</Practice>
+
+<Practice id="t26" title="26. Build a representation for a new sensor task — deeper" question={<Prose>{"The inputs are an amount in physical units, a direction in degrees, a grade low/medium/high, a nominal device ID, and gaps; all exist before the target. Training: amounts [10, 20, NA, 40], angles [350, 10, 30, 150], grades [low, high, medium, low], devices [a, a, b, missing]. Transform later amounts [30, NA], angles [359, 1], grades [medium, new], devices [c, missing]. Implement and compare one justified pipeline."}</Prose>} hint={"Fit the amount fill and ruler, use a 360° circle for direction, a given order for grade and a fitted rare policy for devices. Keep the target out of the preparation."}>
+<Prose>{"sensor_solution() in the answer file is one complete implementation. The median 20 fills training to [10, 20, 20, 40]; the saved mean and scale standardize later 30 and the filled 20. A 360° circle gives cosine and sine, so 359° and 1° stay neighbours. The given grade order maps medium to 1 and an unknown grade to −1, which needs monitoring rather than being treated as a low grade. Device minimum count 2 gives columns @missing, @rare, a: c goes to the rare bucket and missing keeps its own position. One amount indicator is appended. The output is 2 × 8 with columns amount, cos_direction, sin_direction, grade, @missing, @rare, a, amount_missing, and the program checks it against a ColumnTransformer built from ordinary scikit-learn parts. Another pipeline can be right if its choices are justified and tested the same way."}</Prose>
+</Practice>
+
+<Prose>{"The answer key computes the numbers in tasks 5–11 and 15–26 with the teaching modules above. Keep it in the same folder; it is a separate file so that downloading an exercise does not reveal the answers."}</Prose>
+
+<details className="prep-answer-key"><summary>Show the answer-key program and its output</summary>
+<RemoteCodeBlock source={code + "practice_solutions.py"} filename={"practice_solutions.py"} language="python" title={"practice_solutions.py"} />
+<RemoteCodeBlock source={code + "practice_solutions.stdout.txt"} filename={"practice_solutions.stdout.txt"} language="output" title={"Output · practice_solutions.stdout.txt"} />
+</details></section>
+
+<section className="lesson-ending lesson-ending--next" data-lesson-ending="next"><H2>{"11. Readiness and the next connection"}</H2>
+
+<Prose>{"You are ready for the next core topic when you can take a new row, say which inputs are observed, missing or unknown, apply a fitted fill, ruler and vocabulary without changing them, and explain how the chosen representation changes what the model compares. Trace row 309, or one of the practice rows, through every output name. A count of finished sections or a model score is not that test."}</Prose>
+
+<Prose>{"The deeper sections add their own checks: derive a power branch and its inverse; transform a later value with saved landmarks; build a bin, a product, a local basis and a cyclic pair; keep a held row's targets out of both the category sum and the prior; tell full-fit codes for later rows from out-of-fold codes for training; never overwrite observed cells during conditional completion; and analyse before pooling, under stated assumptions. If one of these is unclear, return to its small table or trace."}</Prose>
+
+<Prose>{"Next, "}<a href={"/learn/path/full-curriculum/cross-validation-hyperparameter-tuning?module=classical-ml"}>{"Cross-Validation & Hyperparameter Tuning"}</a>{" asks which rows may choose a preparation and model, and which may assess the chosen procedure. Here one split was held fixed so that representations could be compared. There, each fold fits fresh preparation inside its own training rows, and selection, refit and final assessment get separate roles. The regularization lesson develops the units-and-penalty connection, and feature selection asks which inputs should stay."}</Prose></section>
+
+<section className="lesson-ending lesson-ending--further-learning" data-lesson-ending="further-learning"><H3>{"Further learning"}</H3>
+
+<Prose>{"These give a second explanation or a broader worked context; the lesson does not depend on them."}</Prose>
+
+<ul><li><a href={"https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_scaling.html"}>{"Inria's scikit-learn course: numerical preprocessing"}</a>{" is a notebook-style second account of training summaries, saved state and Pipeline. Use it after section 5 and follow which table is passed to fit."}</li><li>{"Kuhn and Johnson's "}<a href={"https://feat.engineering/05-Encoding_Categorical_Predictors.html"}>{"categorical predictors"}</a>{", "}<a href={"https://feat.engineering/06-Engineering_Numeric_Predictors.html"}>{"numeric predictors"}</a>{" and "}<a href={"https://feat.engineering/08-Handling_Missing_Data.html"}>{"missing data"}</a>{" chapters add predictive feature-engineering context. Compare their normalized Box–Cox and natural-cubic spline conventions with ours, and do not adopt a fixed missing-percentage rule from any source."}</li><li>{"Van Buuren's "}<a href={"https://stefvanbuuren.name/fimd/sec-nutshell.html"}>{"multiple imputation in a nutshell"}</a>{" and "}<a href={"https://stefvanbuuren.name/fimd/sec-whyandwhen.html"}>{"why and when multiple imputation works"}</a>{" deepen section 9's impute, analyse, pool sequence and the conditions behind its variance terms."}</li><li>{"The official "}<a href={"https://scikit-learn.org/stable/auto_examples/preprocessing/plot_target_encoder_cross_val.html"}>{"TargetEncoder cross-fitting example"}</a>{" shows near-unique categories overfitting without cross-fitting. Follow where fit_transform differs from transform and which features the model trains on."}</li></ul></section>
+
+<section className="lesson-ending lesson-ending--references" data-lesson-ending="references"><H3>{"Technical references and attribution"}</H3>
+
+<Prose>{"Use a reference to check a specific contract you can already explain. These APIs change between versions; the programs pin scikit-learn 1.9.1 and SciPy 1.18.1."}</Prose>
+
+<ul><li><a href={"https://scikit-learn.org/stable/modules/preprocessing.html"}>{"Preprocessing guide"}</a>{": formulas and the ordinary numeric, category and basis transformers. "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html"}>{"StandardScaler"}</a>{", "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html"}>{"OneHotEncoder"}</a>{" and "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OrdinalEncoder.html"}>{"OrdinalEncoder"}</a>{" document their fitted state and unknown-value policies."}</li><li><a href={"https://scikit-learn.org/stable/modules/impute.html"}>{"Imputation guide"}</a>{", "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.impute.KNNImputer.html"}>{"KNNImputer"}</a>{" and "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.impute.IterativeImputer.html"}>{"IterativeImputer"}</a>{": donor selection and fallbacks, indicators and empty columns, and the experimental conditional completion. Accepting missing cells is not an assumption about why they are missing."}</li><li><a href={"https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.PowerTransformer.html"}>{"PowerTransformer"}</a>{" and "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.QuantileTransformer.html"}>{"QuantileTransformer"}</a>{": fitted λ and landmark state, standardization and endpoint conventions. The families come from Box and Cox's "}<a href={"https://doi.org/10.1111/j.2517-6161.1964.tb00553.x"}>{"1964 paper"}</a>{" and Yeo and Johnson's "}<a href={"https://academic.oup.com/biomet/article-abstract/87/4/954/232908"}>{"2000 paper"}</a>{"."}</li><li><a href={"https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.KBinsDiscretizer.html"}>{"KBinsDiscretizer"}</a>{", "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html"}>{"KMeans"}</a>{", "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.PolynomialFeatures.html"}>{"PolynomialFeatures"}</a>{" and "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.SplineTransformer.html"}>{"SplineTransformer"}</a>{": percentile method, starting centres (KMeans accepts init and n_init; KBinsDiscretizer does not), exponent order and extended knots."}</li><li><a href={"https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.TargetEncoder.html"}>{"TargetEncoder"}</a>{": the training-versus-later-row distinction, target types, smoothing and the rule that cv validates every row exactly once."}</li><li><a href={"https://arxiv.org/pdf/0902.2206v5"}>{"Weinberger and colleagues' feature-hashing paper"}</a>{": the signed projection, its assumptions and the inner-product analysis. Our small collision example illustrates the mechanism; it does not test the theorem."}</li><li><a href={"https://amices.org/mice/reference/pool.html"}>{"mice pooling"}</a>{" and "}<a href={"https://amices.org/mice/reference/pool.scalar.html"}>{"pool.scalar"}</a>{": the specialist route for analysis estimates, variances and degrees of freedom. "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.normal_inverse_gamma.html"}>{"SciPy normal_inverse_gamma"}</a>{" (added in SciPy 1.15) supplies the joint distribution; the posterior updates are derived in section 9. Rubin's "}<a href={"https://dash.harvard.edu/entities/publication/73120378-8764-6bd4-e053-0100007fdf3b"}>{"1976 paper"}</a>{" introduced the missing-data framework used here."}</li><li><a href={"https://allisonhorst.github.io/palmerpenguins/reference/penguins.html"}>{"Palmer Penguins project and variables"}</a>{", by Allison Horst, Alison Hill and Kristen Gorman, using Palmer Station observations collected by Gorman and colleagues; CC0 licence. Our CSV keeps all 344 rows and NA cells in source order. The prediction task and fixed-split comparison are this lesson's exercise, not a claim about every penguin population."}</li></ul></section>
+
+<H3>{"Setup and files"}</H3>
+
+<Prose>{"Keep the files together: "}<a href={code + "README.md"}>{"setup and run instructions"}</a>{" and the "}<a href={code + "requirements.txt"}>{"pinned Python dependencies"}</a>{". Every program above is complete and has a Copy and a Download button; the shared file index collects them. Use Python 3.12 and install the requirements once:"}</Prose>
+
+<CodeBlock language={"shell"}>{"python -m venv .venv\n# Activate .venv for your platform, then:\npython -m pip install -r requirements.txt\npython fitted_rulers.py"}</CodeBlock>
+
+<Prose>{"fitted_target_encoding.py and local_spline_basis.py use scikit-learn 1.9 interfaces, so they stop with an error on older releases; the other programs also run on recent older versions, where the last printed digits can differ. multiple_imputation_mice.R needs R and the mice package and has no saved output."}</Prose>
+  </div>;
 }
-function Practice({ title, question, hint, children }) {
-  return <section className="sc-practice"><H3>{title}</H3><Prose>{question}</Prose>{hint && <details><summary>Get a hint</summary><Prose>{hint}</Prose></details>}<details><summary>Show the explained solution</summary>{children}</details></section>;
+
+function Practice({ id, title, question, hint, children }) {
+  return <div className="lesson-exercise" data-lesson-exercise="" id={id}><H3>{title}</H3>{question}{hint ? <details><summary>Hint</summary><Prose>{hint}</Prose></details> : null}<details><summary>Solution</summary>{children}</details></div>;
 }
 
-const featureScalingContent = {
-  title: 'Feature Scaling, Encoding & Imputation',
-  readTime: '~50 min core reading · 50–80 min code and practice · deeper branches a second sitting',
-  hasIntegratedGuide: true,
-  content: () => <div className="lesson-pilot sc-lesson">
-    <LessonIntro prerequisites={<>Python arrays, a table with rows and columns, averages, and the idea of predicting a label from examples. Each new formula is unpacked where it appears. The preceding <a href="/learn/path/full-curriculum/non-negative-matrix-factorization-nmf?module=classical-ml">NMF</a> lesson also depended on representation, and <a href="/learn/path/full-curriculum/k-nearest-neighbors-knn?module=classical-ml">k-nearest neighbours</a> supplies the distance rule this lesson keeps changing the ruler for.</>} sections={headings.map(heading => [headingId(heading), heading.replace(/^\d+\. /, '')])}>
-      A table is not yet a model input. Learn to turn one into a set of coordinates on purpose: choose a ruler for measurements and watch the nearest neighbour change, give categories a geometry instead of an invented order, tell a missing value apart from a measured zero, and keep the fit/transform boundary intact on 344 real penguin observations. Explore each investigation by changing its controls: calculations and diagrams update together, while algorithm traces let you step through the process.
-    </LessonIntro>
-    <Prose opening="route" className="sc-route"><strong>First pass.</strong> Read sections 1 to 6, work through the ruler investigation in section 2, the donor investigation in section 4 and the fitted-pipeline investigation in section 6, and run the penguin program. Attempt practice questions 1 to 6. Sections 7, 8 and 9 are deeper branches on nonlinear representations, target encoding and missing-data uncertainty; they extend the core rather than being prerequisites for finishing it, and practices 7 to 9 belong with them. Allow roughly 50 minutes for the core reading and another 50 to 80 for calculation and code.</Prose>
-
-    <H2>{headings[0]}</H2>
-    <Prose>A body mass of <Code>4000</Code> might mean grams, a category called <Code>female</Code> is not a smaller number than <Code>male</Code>, and a blank measurement is not a measured zero. Before fitting a model, we need a consistent way to represent what each entry means. This lesson follows one practical question: <strong>can measurements of a penguin help distinguish its species?</strong> The answer will depend partly on the model, and partly on the representation that decides which measurements the model can compare.</Prose>
-    <Prose>Suppose one row contains a bill length, body mass, recorded sex, and species:</Prose>
-    <LessonTable caption="One row of a table, before any preparation" headers={['Bill length', 'Body mass', 'Recorded sex', 'Species']} rows={[['40 mm', '4,000 g', 'female', 'Adelie']]} />
-    <Prose>For our prediction task, species is the <strong>target</strong>: the answer available in the training examples. The other selected columns are <strong>features</strong>: information we intend to have when making a new prediction. A feature is not useful merely because it is present in the file; an identification number or a label recorded only after the answer is known can mislead the experiment.</Prose>
-    <Prose>Three preparation operations answer different questions:</Prose>
-    <LessonTable caption="Three operations, three questions" headers={['Operation', 'Question', 'Example']} rows={[
-      ['Scaling', 'What numerical differences should have comparable influence?', 'Express a difference in body mass relative to its training spread'],
-      ['Encoding', 'How should a category become a model-readable representation?', 'Give each recorded category its own indicator coordinate'],
-      ['Imputation', 'What input should we supply where a measurement is absent?', 'Insert a training median and optionally retain a missingness indicator']
-    ]} />
-    <Prose>They can interact, but they are not interchangeable. Converting grams to kilograms changes units. Replacing a missing mass with 4,000 g makes an estimate. Encoding <Code>not_recorded</Code> as its own category records absence without inventing a biological category.</Prose>
-    <Prose>The preceding <a href="/learn/path/full-curriculum/non-negative-matrix-factorization-nmf?module=classical-ml">NMF lesson</a> also depended on representation: its additive factors required nonnegative input. Subtracting a column mean can create negative numbers, so a preprocessing choice suitable for a distance model may violate an NMF input requirement. The useful question is always <strong>what information and geometry does the next model need?</strong></Prose>
-    <RecordFigure />
-
-    <H2>{headings[1]}</H2>
-    <H3>A nearest-neighbor decision you can calculate</H3>
-    <Prose>Consider a new measurement <Math>{'Q=(40,4000)'}</Math>, where the coordinates are bill length in millimeters and body mass in grams. Two possible neighbors are <Math>{'A=(41,4100)'}</Math> and <Math>{'B=(43,4001)'}</Math>. These are constructed measurements for arithmetic, not rows claimed to come from the real dataset.</Prose>
-    <Prose>The usual squared Euclidean distance adds squared coordinate differences:</Prose>
-    <MathBlock>{'\\begin{gathered}d^2(Q,A)=(41-40)^2\\\\[4pt] +(4100-4000)^2=10{,}001,\\end{gathered}'}</MathBlock>
-    <MathBlock>{'d^2(Q,B)=3^2+1^2=10.'}</MathBlock>
-    <Prose>The raw-number rule chooses B. A difference of 100 g overwhelms a difference of a few millimeters. The calculation is well defined, but its implicit relative importance came from the units we happened to write.</Prose>
-    <Prose>Now decide, explicitly, that 1 mm and 100 g should each count as one unit of difference. Divide bill differences by 1 and mass differences by 100:</Prose>
-    <MathBlock>{'\\begin{gathered}d_s^2(Q,A)=1^2+1^2=2,\\\\[4pt] d_s^2(Q,B)=3^2+0.01^2=9.0001.\\end{gathered}'}</MathBlock>
-    <Prose>A is now nearer. Nothing moved in the physical world. We changed the ruler used by the model.</Prose>
-    <Prose>For positive divisors <Math>{'s_j'}</Math>, this rule is</Prose>
-    <MathBlock>{'d_s^2(x,z)=\\sum_j\\frac{(x_j-z_j)^2}{s_j^2}.'}</MathBlock>
-    <Prose>So scaling a feature by <Math>{'1/s_j'}</Math> is equivalent to assigning its squared difference weight <Math>{'1/s_j^2'}</Math>. This is why scaling matters to nearest neighbors, k-means, and distance-based kernels. It also affects the meaning of coefficient penalties and can improve the numerical conditioning of gradient-based fitting. There is no theorem saying equal training variance is the best measure of relevance for every task.</Prose>
-    <RulerLab />
-
-    <H3>Learn a ruler from training data</H3>
-    <Prose>Often we do not have a justified domain divisor. A common baseline is to fit a separate mean and standard deviation for each feature:</Prose>
-    <MathBlock>{'\\begin{gathered}\\mu_j=\\frac1n\\sum_i x_{ij},\\\\[4pt] s_j=\\sqrt{\\frac1n\\sum_i(x_{ij}-\\mu_j)^2},\\\\[4pt] z_{ij}=\\frac{x_{ij}-\\mu_j}{s_j}.\\end{gathered}'}</MathBlock>
-    <Prose>Here <Math>{'n'}</Math> counts training rows, <Math>{'i'}</Math> selects a row, and <Math>{'j'}</Math> selects a column. The divisor <Math>{'n'}</Math>, rather than <Math>{'n-1'}</Math>, matches <Code>StandardScaler</Code>&apos;s population-style training variance. The purpose is a transformation, not an unbiased estimate of an unknown population variance.</Prose>
-    <Prose>Subtracting the same mean from two rows cancels in their difference. Centering therefore does not change their Euclidean separation; the division changes the relative feature weights. Centering still matters to other operations, including a model&apos;s intercept and ordinary PCA&apos;s variance interpretation.</Prose>
-    <Prose>Standardization makes a nonconstant training column have mean zero and variance one. It <strong>does not turn a skewed distribution into a Gaussian distribution</strong>. It also does not establish the assumptions needed for a regression confidence interval: the distribution of a feature and the distribution of a model&apos;s errors are different objects.</Prose>
-    <Prose>For a constant training column, the standard deviation is zero. A practical implementation uses a scale of one rather than dividing by zero. Its training values become zero after centering; a different future value need not become zero. Constant columns may be removed, but a value changing after training can also be a useful data-quality signal.</Prose>
-
-    <H3>An outlier makes the choice visible</H3>
-    <Prose>Fit three scalers to the five training values <Code>[1, 2, 3, 4, 100]</Code>:</Prose>
-    <LessonTable caption="Five training values on three fitted rulers, plus a later value the fit never saw" headers={['Training value', 'Standard scaling', 'Min–max scaling', 'Median/IQR scaling']} rows={[
-      ...[1, 2, 3, 4, 100].map((value, index) => [String(value), ...fixture.map(kind => four(scaleFixture[kind].values[index]))]),
-      ['New value 150', ...fixture.map(kind => four(scaleFixture[kind].new150))]
-    ]} />
-    <Prose>Standard scaling uses mean {scaleFixture.statistics.standard.center} and standard deviation about {four(scaleFixture.statistics.standard.scale)}. <strong>Min–max scaling</strong> subtracts the training minimum and divides by the training range: here <Math>{'(x-1)/99'}</Math>. <strong>Robust scaling</strong> here subtracts the training median {scaleFixture.statistics.robust.center} and divides by the interquartile range <Math>{'Q_{75}-Q_{25}=4-2=2'}</Math>, using the stated linear percentile convention.</Prose>
-    <Prose>The robust rule preserves visible separation among 1, 2, 3, and 4. It does not remove 100: that observation is still 48.5 transformed units away from the median. A new value 150 is outside the training min–max interval. Forcing it into <Code>[0,1]</Code> would be a separate clipping operation that discards how far outside the range it lies.</Prose>
-    <RulerFigure />
-
-    <H3>Column scaling is different from row normalization</H3>
-    <Prose>For a row <Math>{'x'}</Math>, L2 normalization divides by its own length, <Math>{'\\|x\\|_2=\\sqrt{\\sum_jx_j^2}'}</Math>. Thus <Code>[3,4]</Code> and <Code>[6,8]</Code> both become <Code>[0.6,0.8]</Code>. Their direction survives; their overall size does not.</Prose>
-    <Prose>This can be useful when comparing the composition of documents rather than their lengths, or a spectrum&apos;s shape rather than its overall intensity. It would be a questionable default if total intensity or total body size carries the signal. A zero vector has no mathematical direction; implementations generally leave it zero.</Prose>
-    <Prose>Sparse matrices introduce another practical constraint. A table of mostly zero word counts can become dense if we subtract a nonzero column mean. <Code>StandardScaler(with_mean=False)</Code> or <Code>MaxAbsScaler</Code> can preserve zeros when appropriate. Sparse storage and row normalization are tools for a specific representation, not mandatory steps for every dataset.</Prose>
-    <Prose>For an ideal threshold decision tree, strictly increasing transformations preserve the order of observed values and therefore the possible training partitions. This explains why unit scaling is usually much less important there. Finite precision, histogram binning, clipping, and transformations that merge values qualify that statement; it is not a promise that every implementation gives identical predictions under every transformation.</Prose>
-
-    <H2>{headings[2]}</H2>
-    <H3>One-hot coordinates avoid an invented ordering</H3>
-    <Prose>Suppose a feature records <Code>red</Code>, <Code>green</Code>, or <Code>blue</Code>. Assigning numbers 0, 1, and 2 allows a numerical model to treat blue as twice green or to place green between the other two. A color label does not imply those relationships.</Prose>
-    <Prose>One-hot encoding assigns one coordinate to each known category. Any two different rows in that table are distance <Math>{'\\sqrt2'}</Math> apart. This is a chosen geometry: all different categories have equal separation in that feature block. With several categorical columns, each block contributes to the total distance, so mixing one-hot blocks and scaled measurements still requires judgment about their relative influence.</Prose>
-    <Prose>Dropping one column is sometimes useful for interpreting an unregularized linear model with an intercept. If all three columns are kept, their sum is the intercept column, so its coefficients are not uniquely identified. Predictions can still be fitted with a suitable numerical least-squares solver. Removing red also changes distances: red becomes <Code>[0,0]</Code>, one unit from green, while green and blue remain <Math>{'\\sqrt2'}</Math> apart. Regularization can likewise make the choice of reference coding affect fitted predictions. “Always drop the first category” is not a universal preparation rule.</Prose>
-    <CategoryFigure />
-
-    <H3>Missing, unknown, and rare are different states</H3>
-    <Prose>A missing category means the value was not recorded. An unknown category means a value is present now but was absent from the fitted vocabulary. A rare category is known but has little training support.</Prose>
-    <Prose>For example, a device model called <Code>sensor_C</Code> may be new at prediction time. <Code>OneHotEncoder(handle_unknown=&quot;ignore&quot;)</Code> represents an unknown value with zeros across that categorical block. This avoids an exception, but it does not teach the model how <Code>sensor_C</Code> behaves. With a dropped reference column, all-zero encoding can also coincide with the reference category. Alternative policies include rejecting invalid input or deliberately grouping infrequent or new values into a fitted bucket; the choice belongs to the application.</Prose>
-    <Prose>In our penguin program, absent recorded sex becomes <Code>not_recorded</Code>, and that fitted category gets its own coordinate. We keep all known one-hot columns. At deployment, unexpected values should still be monitored even when prediction remains possible.</Prose>
-
-    <H3>When order is real</H3>
-    <Prose>For <Code>low</Code>, <Code>medium</Code>, and <Code>high</Code>, an ordinal encoding may express useful order. The values <Code>[0,1,2]</Code> additionally give equal numerical gaps to a linear or distance model. An ordinal scale alone does not justify those gaps. A threshold tree can use the ordering without multiplying by a coefficient, but a single threshold still divides a contiguous portion of the order; it cannot select an arbitrary subset of categories in one split.</Prose>
-    <Prose>For very many categories, one-hot width can become expensive or weakly supported. The deeper branch explains target encoding and hashing. Some estimators also provide native categorical treatment. Check the estimator&apos;s actual interface and treatment of categories instead of assuming every model needs the same numeric encoding.</Prose>
-
-    <H2>{headings[3]}</H2>
-    <H3>Begin with a transparent estimate</H3>
-    <Prose>Consider measured lengths <Code>[10, 20, missing, missing]</Code>. Median imputation fills both missing cells with 15. The filled table has mean 15, but the two missing measurements have not been discovered. Both <Code>[10,20,10,20]</Code>, with mean 15, and <Code>[10,20,50,60]</Code>, with mean 35, are compatible with the observed cells.</Prose>
-    <Prose>This distinction matters even when prediction improves. An imputer supplies a usable model input; it does not certify that an estimated value was physically measured.</Prose>
-    <Prose>A numeric <strong>missingness indicator</strong> adds a second feature that is 1 when the original value was absent and 0 otherwise. Now an actual 15 and an imputed 15 need not look identical to the model. This can help when absence contains predictive information, such as an optional measurement that technicians order selectively. If collection policy changes, that relationship can change too.</Prose>
-    <Prose>Fit the replacement value on training rows, then reuse it for later rows. For entirely missing training columns, specify a stable output policy: dropping the column, keeping an explicit empty feature, or refusing an unusable input. Our program uses <Code>keep_empty_features=True</Code> so its column structure is retained, although its actual numeric training columns are not entirely missing.</Prose>
-
-    <H3>Why the reason for missingness matters</H3>
-    <Prose>Let <Math>{'R'}</Math> say whether a measurement was observed. <strong>MCAR</strong> means the missingness process is independent of the data values. <strong>MAR</strong> allows missingness to depend on observed information but, conditional on that information, not additionally on the missing values. <strong>MNAR</strong> allows a remaining dependence on those unseen values. A scale that fails above an unrecorded weight limit illustrates the last case.</Prose>
-    <Prose>These describe a data-generating process, not a property a median imputer can establish from a blank cell. Observed data alone generally cannot distinguish MAR from every MNAR alternative. Understanding collection and performing sensitivity analysis matter. Adding an indicator does not, by itself, solve MNAR or recover valid scientific uncertainty. <a href="https://stefvanbuuren.name/fimd/sec-MCAR.html">Van Buuren&apos;s missingness introduction</a> develops these assumptions through concrete measurement examples.</Prose>
-    <LessonTable caption="Same missing mass cell, three different collection mechanisms" headers={['constructed collection rule', 'what changes the recording chance?', 'what the assumption means']} rows={[
-      ['A random coin decides whether each mass is recorded', 'Nothing about the animal or its measurements', 'MCAR under the stated independent coin rule'],
-      ['A recorded field-station ID determines the chance of weighing', 'A variable we still observe', 'MAR if animals within a station are sampled independently of their unrecorded masses'],
-      ['The scale stops recording above an unknown mass threshold', 'The very mass that becomes unavailable', 'MNAR if that dependence remains after conditioning on the other recorded variables']
-    ]} />
-    <Prose>The distinction is about which information would make the recording decision understandable. “Missing at random” does not mean equal missingness rates everywhere: the station-dependent rule can have very unequal rates. It means the remaining unseen value adds no further dependence once the relevant observed information is held fixed.</Prose>
-
-    <H3>Borrowing information from other rows</H3>
-    <Prose>Nearest-neighbor imputation estimates a missing feature from similar rows that actually contain that feature. With incomplete rows, distance must be calculated using their available overlap.</Prose>
-    <Prose>Use these three donor rows, whose columns are <Math>{'a,b,c'}</Math>, and query <Code>[2,12,missing]</Code>:</Prose>
-    <LessonTable caption="Three donor rows with different gaps, and a query whose c is absent" headers={['Donor', 'a', 'b', 'c']} rows={[
-      ['D1', '1', '10', '100'],
-      ['D2', '3', 'missing', '300'],
-      ['D3', 'missing', '14', '500']
-    ]} />
-    <Prose>The nan-aware distance used here takes the squared differences on shared observed coordinates and multiplies by <Math>{'m/q'}</Math>, where <Math>{'m=3'}</Math> is the total number of features and <Math>{'q'}</Math> the number jointly observed. The three squared distances are:</Prose>
-    <MathBlock>{'\\begin{gathered}D1:\\tfrac32(1^2+2^2)=7.5,\\\\[4pt] D2:3(1^2)=3,\\\\[4pt] D3:3(2^2)=12.\\end{gathered}'}</MathBlock>
-    <Prose>With two neighbors and uniform weights, D2 and D1 supply <Math>{'c=(300+100)/2=200'}</Math>. D2 is a valid donor even though another feature is absent. For a different missing target column, donor eligibility may differ. If no donor has a defined overlap distance, the implementation needs a fallback; scikit-learn uses the relevant training feature&apos;s average when available. Scaling of observed features still affects these distances. <a href="https://scikit-learn.org/stable/modules/impute.html#nearest-neighbors-imputation">The imputation guide</a> describes this feature-by-feature donor behavior.</Prose>
-    <DonorLab />
-    <Prose>Iterative imputation takes a different approach: initialize missing cells, fit one incomplete column from the others using rows where that column is observed, update its missing entries, then cycle through columns. This models relationships that a separate median ignores. It still depends on the chosen conditional models and on how missingness arose. The deeper uncertainty section explains why one completed table is different from multiple imputation.</Prose>
-    <Prose>For a concrete first turn, suppose rows with both measurements follow mass = 100 × length, and a row has observed length 3 but missing mass. A conditional model fitted to those complete mass targets can propose mass 300, whereas a single global median ignores its length. If length is also missing elsewhere, the next column model uses the currently completed mass values to update those lengths. Repeating the cycle revises a mutually dependent set of estimates; it does not create new measurements. A deterministic cycle gives one completed table, which is why uncertainty needs the separate treatment in section 9.</Prose>
-
-    <H2>{headings[4]}</H2>
-    <Prose>There are two distinct operations:</Prose>
-    <Prose><strong>Fit:</strong> learn training medians, means, scales, and categories. <strong>Transform:</strong> apply those already learned values to a table.</Prose>
-    <Prose>A new row should not redefine the ruler. If the training minimum and maximum are 1 and 100, the new value 150 maps to <Math>{'149/99'}</Math>; fitting min–max again on the new batch would create a different coordinate system.</Prose>
-    <Prose>The same principle applies to evaluation. Split rows before learning preprocessing statistics. Fit preparation and the model using training rows. Apply the fitted preparation to the held-out rows, then count correct predictions. An estimate of future performance is compromised when the fitting procedure gets information it would not have at prediction time. Looking at held-out feature distributions to choose a transformation can also make an experiment adaptive, even without reading labels.</Prose>
-    <BoundaryFigure />
-    <Prose>A pipeline packages this sequence so the software can repeat it consistently. It does not repair a feature that already leaks the target, a split that puts repeated subjects on both sides, or a manually fitted transformer created before the split. Next, <a href="/learn/path/full-curriculum/cross-validation-hyperparameter-tuning?module=classical-ml">Cross-Validation &amp; Hyperparameter Tuning</a> will repeat this fit/transform boundary inside each training/validation partition.</Prose>
-
-    <H3>Build the saved state, then recognize it in the library</H3>
-    <Prose>A fitted preparation rule is a small collection of learned values plus a function that reuses them. The program below builds that collection directly with NumPy, then fits the corresponding scikit-learn objects to the same four constructed training rows. Save it as <Code>fitted_preparation.py</Code> and run it with NumPy and scikit-learn; the pinned environment command in section 6 works for this program too. It needs no data download.</Prose>
-    <Program example={scalingExamples.fittedStateParity}>
-      <Prose><Code>fit_preparation</Code> computes medians first, fills only the missing training cells, and then learns means and population standard deviations from the filled table. It also saves a sorted category vocabulary. <Code>transform_preparation</Code> reads those values without fitting anything. Its two branches are the numeric and categorical branches that <Code>ColumnTransformer</Code> will join in the real-data program.</Prose>
-    </Program>
-    <LessonTable caption="The same fitted information in two implementations" headers={['Teaching state', 'Library state', 'How a later row uses it']} rows={[
-      ['median', 'SimpleImputer.statistics_', 'Replace a missing numeric measurement'],
-      ['mean and scale', 'StandardScaler.mean_ and scale_', 'Subtract the frozen center and divide by the frozen scale'],
-      ['categories', 'OneHotEncoder.categories_[0]', 'Keep the same indicator columns and order'],
-    ]} />
-    <Prose>The first new row becomes <Code>[0.707107, 0, 2, 0, 0, 0]</Code>. Its missing second measurement becomes the training median and therefore has zero centered coordinate here. The third training feature was always 7: its scale is one, so the new value 9 becomes 2. The present but unknown category <Code>new</Code> gets three zeros; the second row&apos;s missing category uses the learned <Code>not_recorded</Code> coordinate instead. Changing the second row&apos;s measurement to 1000 changes its coordinate to about 4.949747 and leaves the first row and every fitted statistic unchanged.</Prose>
-    <Prose>This is a dense teaching implementation for moderate numeric values and one string-valued category column. <Code>not_recorded</Code> is a reserved missing marker; passing it as a real category, an entirely missing numeric training column or a changed feature count raises an error. Floating-point overflow also raises an error instead of silently producing unusable fitted state. It does not reproduce sparse storage, weights, rare-category grouping or every near-constant floating-point rule in the library. Numeric transformation takes work proportional to rows × numeric columns. A dense one-hot result has rows × known categories cells: vectorizing that comparison does not remove its memory cost. Use the library&apos;s sparse output when that width is large.</Prose>
-    <Prose>To customize the mechanism, replace only the fitted center/scale calculation with a training median and interquartile range, then compare against <Code>RobustScaler</Code> under the same percentile convention; keep imputation and vocabulary fixed. To add a missingness indicator, save the original mask before filling rather than trying to infer absence from the completed numbers. For routine model fitting use the library pipeline below, whose fitted attributes now have a concrete meaning. The <a href="https://scikit-learn.org/stable/modules/generated/sklearn.impute.SimpleImputer.html">imputer</a>, <a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html">scaler</a> and <a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html">encoder</a> API references describe their fuller contracts.</Prose>
-    <Practice title="Implementation practice: retain what was missing" question={<>Extend <Code>transform_preparation</Code> with one missingness indicator for every numeric input column. Append those indicators after the existing output. Transform <Code>[15, 500, NaN]</Code> with category <Code>b</Code>; verify the original six coordinates, the new three indicators and unchanged fitted state.</>} hint={<>Capture <Code>np.isnan(numeric)</Code> before replacing NaNs. Your policy keeps all three indicators, including a column that had no missing training value.</>}>
-      <Prose>Immediately after validating the input, save <Code>missing = np.isnan(numeric).astype(float)</Code>. Change the return to <Code>np.column_stack([scaled, indicators, missing])</Code>. The result is approximately <Code>[-0.707107, 1.414214, 0, 0, 1, 0, 0, 0, 1]</Code>. The missing third value becomes its training median 7, so its centered coordinate is zero; its indicator is still one. Assert that the first six coordinates equal the original function&apos;s output and that all saved arrays equal their pre-transform copies. This fixed-width policy differs from <Code>SimpleImputer(add_indicator=True)</Code>, which only includes features missing during fitting; use <Code>MissingIndicator(features=&quot;all&quot;)</Code> if you want the same three-indicator library contract.</Prose>
-    </Practice>
-
-    <H2>{headings[5]}</H2>
-    <Prose>The supplied <a href="/learn-assets/feature-scaling/penguins.csv" download>penguins.csv</a> contains {provenance.rows} observations in the openly available Palmer Penguins dataset. We use four numeric measurements and recorded sex to predict Adelie, Chinstrap, or Gentoo. Bill length and depth are in millimeters, flipper length in millimeters, and body mass in grams. Two rows lack each of the four measurements; eleven lack recorded sex. The dataset&apos;s original research context is ecological measurement, and this small classification exercise does not establish performance on every future population or collection protocol. Dataset attribution and the original variables are described by the <a href="https://allisonhorst.github.io/palmerpenguins/reference/penguins.html">Palmer Penguins authors</a>.</Prose>
-    <Prose>We reserve {split.heldOut} rows and fit on {split.training}, keeping roughly the same species proportions with a fixed stratified split. Here “accuracy” simply means correct species predictions divided by {split.heldOut}. The model takes the majority species among the five nearest training rows.</Prose>
-    <Prose>Save the supplied CSV beside this program as <Code>penguins.csv</Code>. A compatible environment is Python 3.12 with NumPy 2.3.5, pandas 3.0.1, and scikit-learn 1.9.1; for a fresh environment install those packages once:</Prose>
-    <CodeBlock language="bash">{'python -m pip install "numpy==2.3.5" "pandas==3.0.1" "scikit-learn==1.9.1"'}</CodeBlock>
-    <Prose>The block below is executed verbatim against the same served CSV before this page is published, and the output shown underneath it is that run&apos;s own output, not a transcription.</Prose>
-    <Program example={scalingExamples.penguinExperiment}>
-      <Prose>The four numeric columns go through a median imputer and then a scaler; the single categorical column goes through a constant imputer and then a one-hot encoder. <Code>ColumnTransformer</Code> keeps those two routes apart and concatenates their outputs, and <Code>Pipeline</Code> makes <Code>fit</Code> mean “fit every step on these rows” and <Code>predict</Code> mean “apply every fitted step, then classify”. Only <Code>X.iloc[train]</Code> is ever passed to <Code>fit</Code>.</Prose>
-    </Program>
-    <Prose>The recorded results are:</Prose>
-    <LessonTable caption="One split, one neighbour count, one categorical preparation; only the numeric ruler changes" headers={['Preparation for numeric features', 'Correct / held-out rows', 'Accuracy']} rows={comparison.map(row => [row.label, `${row.correct} / ${split.heldOut}`, four(row.accuracy)])} />
-    <ComparisonFigure />
-    <Prose>All four models use the same categorical preparation, split, and neighbor count. This controlled comparison makes the influence of a numerical ruler visible. One extra correct row does not establish that min–max or robust scaling is generally superior to standard scaling. We have now inspected this held-out set across several alternatives; selecting a procedure from these results would require a separate evaluation plan. The next lesson builds that plan.</Prose>
-    <Prose>The standard model&apos;s fitted medians are <Code>[45.0,17.3,197.0,4000.0]</Code>. After imputation, its training means are approximately <Code>{`[${fitted.standard.center.map(value => four(value)).join(',')}]`}</Code>, and its scales <Code>{`[${fitted.standard.scale.map(value => four(value)).join(',')}]`}</Code>.</Prose>
-    <Prose>The first held-out row, zero-based source row 309, is <Code>[51.0,18.8,203.0,4100.0,&quot;male&quot;]</Code>. It becomes:</Prose>
-    <MathBlock>{'\\begin{gathered}[1.3091,\\;0.8773,\\;0.1645,\\\\ -0.1128,\\;0,\\;1,\\;0].\\end{gathered}'}</MathBlock>
-    <Prose>The final three columns mean <Code>sex_female</Code>, <Code>sex_male</Code>, and <Code>sex_not_recorded</Code>. The negative mass coordinate says this mass is below the fitted mean; it does not mean a negative mass. Species, island, year, and row number were not included as features in this experiment.</Prose>
-    <PipelineFigure />
-    <PipelineLab />
-    <Prose>As a practical extension, compare errors rather than only the score: standard scaling misclassified {split.heldOut - counted.standard.correct} rows here, whereas the raw model misclassified {split.heldOut - counted.raw.correct}. Inspect their actual measured values and nearest-neighbor contributions before inventing a story about why. Do not treat a species label as available input while exploring those errors.</Prose>
-    <Checkpoint prompt="Set Investigation 3 to source row 309, clear its body mass, and trace the updated body-mass coordinate back to the frozen median, center and scale.">
-      <Prose>The fitted median 4,000 g fills the absent cell, and the frozen centre and scale then give (4000 − 4190.988372093023) ÷ 806.6875829303058 ≈ −0.2368. Every other coordinate is unchanged, because nothing about the fit moved. The value is a numerical estimate supplied to the model, not a recovered observation.</Prose>
-    </Checkpoint>
-
-    <H2>{headings[6]}</H2>
-    <Prose>Affine scaling maps <Math>{'x'}</Math> to <Math>{'(x-a)/b'}</Math>. It preserves relative gaps within a feature up to a common factor. Sometimes the modeling question calls for a nonlinear relationship instead.</Prose>
-    <H3>Logs and power transforms</H3>
-    <Prose>If a quantity varies multiplicatively, <Code>log</Code> can make ratios into differences: <Math>{'\\log(100)-\\log(10)=\\log(10)-\\log(1)'}</Math>. This is useful when equal multiplicative changes should have equal influence, as in a model of concentrations or elapsed times spanning several orders of magnitude. It does not justify taking the logarithm of arbitrary signed measurements.</Prose>
-    <Prose>For strictly positive <Math>{'x'}</Math>, the Box–Cox family is</Prose>
-    <MathBlock>{'g_\\lambda(x)=\\begin{cases}(x^\\lambda-1)/\\lambda,&\\lambda\\ne0,\\\\\\log x,&\\lambda=0.\\end{cases}'}</MathBlock>
-    <Prose>Yeo–Johnson extends a related family to zero and negative values. For <Math>{'x\\ge0'}</Math>, naming the shifted value <Math>{'v=x+1'}</Math>:</Prose>
-    <MathBlock>{'g_\\lambda(x)=\\begin{cases}\\dfrac{v^\\lambda-1}{\\lambda},&\\lambda\\ne0,\\\\[6pt]\\log v,&\\lambda=0,\\end{cases}'}</MathBlock>
-    <Prose>and for <Math>{'x<0'}</Math>, naming the reflected value <Math>{'u=1-x'}</Math>:</Prose>
-    <MathBlock>{'g_\\lambda(x)=\\begin{cases}-\\dfrac{u^{2-\\lambda}-1}{2-\\lambda},&\\lambda\\ne2,\\\\[6pt]-\\log u,&\\lambda=2.\\end{cases}'}</MathBlock>
-    <Prose>Check the special cases rather than memorizing a name: <Math>{'\\lambda=1'}</Math> gives <Math>{'g(x)=x'}</Math> on both sides. At <Math>{'\\lambda=0'}</Math>, nonnegative inputs use <Code>log1p</Code>, but negative inputs use the negative quadratic branch. At <Math>{'\\lambda=2'}</Math>, negative inputs use a logarithm, not a square root. <Code>PowerTransformer</Code> fits its parameter per training feature by a likelihood criterion and standardizes afterward by default. Better marginal symmetry is a possible useful result; it is not a guarantee of jointly Gaussian features or correctly modeled residuals. The <a href="https://scikit-learn.org/stable/modules/preprocessing.html#non-linear-transformation">preprocessing guide&apos;s nonlinear section</a> gives the API and definitions.</Prose>
-
-    <H3>Quantiles answer a different question</H3>
-    <Prose>A quantile transform replaces a value by where it lies in the fitted distribution. For training values <Code>[1,2,3,4,100]</Code>, a simple illustrative rank coordinate <Math>{'(r-1)/(5-1)'}</Math> maps the sorted observations to <Code>[0,.25,.5,.75,1]</Code>. The large final gap becomes the same rank gap as the others. This rank calculation explains the idea; interpolation, ties, and endpoint handling in an actual transformer must be specified separately.</Prose>
-    <Prose>Mapping those probabilities through an inverse normal CDF gives normal-quantile coordinates, with finite endpoint handling in software. Rank ordering is generally retained where the map is strictly increasing, but original numerical gaps are not. Ties and saturation outside the fitted range can merge values, making a complete inverse impossible. A “Gaussian-looking” histogram can therefore hide an important loss of magnitude information.</Prose>
-    <RankFigure />
-
-    <H3>Features can also express thresholds and interactions</H3>
-    <Prose>Discretization assigns a value to a fitted interval: for thresholds 10 and 20, a quantity can be represented as <Code>below 10</Code>, <Code>10 to below 20</Code>, or <Code>20 and above</Code>. One-hot interval features let a linear model fit a stepwise response, at the cost of losing within-bin differences. Bin rules must be fitted on training data when they are data-dependent.</Prose>
-    <Prose>A polynomial map can instead add <Math>{'x^2'}</Math> or <Math>{'x_1x_2'}</Math>. The model remains linear in its fitted coefficients while its response varies nonlinearly with the original variables. Spline bases provide smoother local building blocks. These are choices about which relationships a model can express, beyond simply fixing units. A custom deterministic transform, such as converting an angle to sine and cosine, can express that 359° and 1° are nearby. Keep the original unit and period explicit: <Code>sin</Code> and <Code>cos</Code> expect radians in NumPy.</Prose>
-    <Prose>This circular representation is particularly useful for direction or time of day. It avoids declaring midnight far from 23:59, while preserving the fact that morning and evening can differ. It would be inappropriate for elapsed time, where completing a 24-hour cycle does not erase duration.</Prose>
-    <figure className="sc-figure" data-intuition="cyclic-feature-geometry">
-      <figcaption><strong>Keep the seam from becoming a false distance</strong> · constructed unit-circle representation</figcaption>
-      <p>Encode a direction θ as (cos θ, sin θ), with degrees converted to radians. Equal physical axis scales below preserve the circle. The two amber points are 350° and 10°: a 20° separation across the seam, despite a 340° raw-number difference.</p>
-      <svg style={{ width: '100%', maxWidth: '330px' }} viewBox="0 0 300 280" role="img" aria-label="350 and 10 degrees lie on either side of the zero-degree point on the unit circle, with chord distance approximately 0.347296. The point at 180 degrees is on the opposite side.">
-        <circle cx="150" cy="130" r="90" fill="none" stroke="currentColor" />
-        <line x1="45" x2="255" y1="130" y2="130" stroke="currentColor" strokeOpacity=".4" />
-        <line x1="150" x2="150" y1="25" y2="235" stroke="currentColor" strokeOpacity=".4" />
-        <line x1={150 + 90 * globalThis.Math.cos(globalThis.Math.PI / 18)} x2={150 + 90 * globalThis.Math.cos(globalThis.Math.PI / 18)} y1={130 - 90 * globalThis.Math.sin(globalThis.Math.PI / 18)} y2={130 + 90 * globalThis.Math.sin(globalThis.Math.PI / 18)} stroke="#e7b94a" strokeWidth="3" />
-        {[-1, 1].map(sign => <circle key={sign} cx={150 + 90 * globalThis.Math.cos(globalThis.Math.PI / 18)} cy={130 + sign * 90 * globalThis.Math.sin(globalThis.Math.PI / 18)} r="5" fill="#e7b94a" />)}
-        <text x="232" y="100" textAnchor="middle" style={{ fontSize: 16 }}>10°</text>
-        <text x="230" y="175" textAnchor="middle" style={{ fontSize: 16 }}>350°</text>
-        <text x="35" y="121" textAnchor="middle" style={{ fontSize: 16 }}>180°</text>
-        <text x="150" y="264" textAnchor="middle" style={{ fontSize: 16 }}>chord distance ≈ 0.3473</text>
-      </svg>
-      <p>The chord is 2 sin(10°) ≈ 0.3473. The encoding joins the seam because sine and cosine repeat after one full turn. Keeping only sine would merge 10° and 170°; the cosine coordinate distinguishes them. Encoding elapsed hours this way would intentionally forget completed days, so the representation must match the question.</p>
-    </figure>
-
-    <H2>{headings[7]}</H2>
-    <H3>Why a category average can accidentally contain the answer</H3>
-    <Prose>Suppose many rows carry a product identifier, and the target is whether a product was returned. A smoothed target encoding represents category <Math>{'c'}</Math> by</Prose>
-    <MathBlock>{'t_c=\\frac{\\sum_{i:x_i=c}y_i+\\alpha\\mu}{n_c+\\alpha},'}</MathBlock>
-    <Prose>where <Math>{'n_c'}</Math> counts training examples of the category, <Math>{'\\mu'}</Math> is the relevant training target mean, and <Math>{'\\alpha\\ge0'}</Math> controls the pull toward that mean. An unseen category maps to <Math>{'\\mu'}</Math>. A category with one positive example and <Math>{'\\alpha=2,\\mu=.5'}</Math> maps to <Math>{'2/3'}</Math>, rather than an unqualified 1.</Prose>
-    <Prose>Read smoothing as a weighted compromise. The category’s own rate gets weight n_c/(n_c + α), while the donor population’s rate gets α/(n_c + α). With one row and α = 2, the category gets one third of the influence; with 100 rows it gets 100/102. More category evidence therefore weakens the pull toward the prior. This pooling of information addresses small-sample volatility; the next cross-fitting step addresses a different problem, whether the encoded row supplied its own answer.</Prose>
-    <Prose>The danger is easiest to see without smoothing: if a category occurs once, its training encoded value equals that row&apos;s target. The model is being given part of the answer. Smoothing reduces this direct influence but does not replace a separation rule.</Prose>
-    <Prose><strong>Cross-fitting</strong> generates each training row&apos;s encoded feature using other training rows. Divide the outer training set into internal folds. For one fold, learn category sums, counts, <strong>and the prior mean</strong> from the other folds, then encode the held-out internal rows. Repeat until each training row has an out-of-fold representation. Once the downstream model is trained, a new external row is encoded from statistics fitted on the whole outer training set. Outer evaluation targets are never used.</Prose>
-    <EncodingFigure />
-    <Prose>Change only row 0&apos;s target from 1 to 0. Encodings for held-out fold 0 remain unchanged because their donor set did not change. Encodings for fold 1 become <Code>[2/9,2/9,5/9]</Code>. Notice that B changes even though no B target changed: the fold-specific prior changed. Computing one global prior before internal splitting would let a held-out target affect its own encoding through smoothing.</Prose>
-    <Prose>The following complete teaching calculation reproduces the table and this contrast using NumPy from the earlier setup:</Prose>
-    <Program example={scalingExamples.crossFitEncoding}>
-      <Prose>Expected arrays are <Code>[.555556,.777778,.222222,.444444,.222222,.777778]</Code> and <Code>[.555556,.222222,.222222,.222222,.222222,.555556]</Code>. This block is executed and its output pinned by the same verifier as the penguin program, so the arrays above are that run&apos;s own output. The inner loop recomputes <Code>prior</Code> once per held-out fold, from the donors alone; that single line is what keeps a row&apos;s own target out of its own encoding.</Prose>
-    </Program>
-    <TargetEncodingLab />
-    <Prose>For production use, <Code>TargetEncoder.fit_transform</Code> supplies internal cross-fitting, whereas <Code>fit(...).transform(...)</Code> does not produce the same training representation. In scikit-learn 1.9, <Code>cv</Code> can accept a splitter or iterable of splits; older examples using encoder-level <Code>shuffle</Code> and <Code>random_state</Code> are being deprecated. Group or time relationships require appropriate internal and outer splits. The default shuffled split cannot decide that for you. See the <a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.TargetEncoder.html">current TargetEncoder API</a> and its <a href="https://scikit-learn.org/stable/auto_examples/preprocessing/plot_target_encoder_cross_val.html">worked cross-fitting example</a>.</Prose>
-
-    <H3>Hashing trades a learned vocabulary for collisions</H3>
-    <Prose>Feature hashing assigns each category or token to one of a fixed number of buckets. A signed version also assigns a deterministic sign and adds the signed feature value to that bucket. It is not merely a binary flag.</Prose>
-    <Prose>For a constructed map, let <Code>apple</Code> and <Code>pear</Code> both use bucket 0, with signs +1 and −1, and <Code>banana</Code> use bucket 1 with sign +1. Counts <Code>apple:3, pear:1, banana:2</Code> produce <Code>[2,2]</Code>. Counts <Code>apple:2, banana:2</Code> produce the same vector. The collision makes the original dictionary impossible to recover from this vector alone.</Prose>
-    <LessonTable caption="Two different bags of counts, one signed hash vector" headers={['Counts', 'bucket 0 = apple − pear', 'bucket 1 = banana', 'Vector']} rows={hashBags.map(bag => {
-      const hashed = signedHash(bag, hashMap, 2);
-      const part = token => hashed.detail.find(row => row.token === token);
-      return [
-        Object.entries(bag).map(([token, count]) => `${token}:${count}`).join(', '),
-        `${part('apple')?.count ?? 0} − ${part('pear')?.count ?? 0} = ${hashed.vector[0]}`,
-        String(hashed.vector[1]),
-        `[${hashed.vector.join(',')}]`
-      ];
-    })} />
-    <Prose>Hashing can bound memory and accept previously unseen names without growing a vocabulary. With suitable random-hash assumptions, signed hashing preserves inner products in expectation; that expectation is not a guarantee for every pair under a fixed small hash table. Increasing the number of buckets reduces typical collision pressure while increasing model width. The <a href="https://arxiv.org/pdf/0902.2206">original feature-hashing paper</a> derives this tradeoff.</Prose>
-
-    <H2>{headings[8]}</H2>
-    <Prose>Iterative conditional prediction is useful for building model input, but one completed dataset treats its filled cells as if there were no uncertainty about them. A point estimate can look reasonable while standard errors are too small if uncertainty from missing data is ignored.</Prose>
-    <Prose>Multiple imputation creates several plausible completed datasets under an explicit imputation model, fits the intended analysis to each, then combines <strong>analysis estimates</strong>, rather than averaging the filled tables first. Properly representing uncertainty requires more than running a deterministic imputer with a different random seed; the imputations must reflect the relevant conditional uncertainty and assumptions.</Prose>
-    <Prose>The order matters even for simple nonlinear analyses. Suppose one missing value has plausible completions 0 and 2, and the analysis reports its square. Analyze each completion first and the results are 0 and 4, averaging to 2. Average the completed values first and you square 1, obtaining 1. Averaging erased both the nonlinear effect and the disagreement between plausible completions. The pooling rule below retains the analysis-level disagreement as a separate contribution to uncertainty.</Prose>
-    <Prose>For a scalar estimate, let <Math>{'\\hat\\theta_k'}</Math> be the result from completed dataset <Math>{'k'}</Math>, <Math>{'U_k'}</Math> its estimated variance, and <Math>{'m'}</Math> the number of completed datasets. Define</Prose>
-    <MathBlock>{'\\begin{gathered}\\bar\\theta=\\frac1m\\sum_k\\hat\\theta_k,\\\\[4pt] \\bar U=\\frac1m\\sum_kU_k,\\\\[4pt] B=\\frac1{m-1}\\sum_k(\\hat\\theta_k-\\bar\\theta)^2.\\end{gathered}'}</MathBlock>
-    <Prose>Rubin&apos;s pooling rule uses total variance <Math>{'T=\\bar U+(1+1/m)B'}</Math>. The first term captures uncertainty within each completed-data analysis; the second captures variation between plausible completions, with a finite-<Math>{'m'}</Math> adjustment. For estimates <Code>[9,10,11]</Code> and within-analysis variances <Code>[4,4,4]</Code>, the pooled estimate is 10, <Math>{'B=1'}</Math>, and <Math>{'T=4+4/3=16/3'}</Math>. Its standard error is about 2.309, larger than 2 from treating the completion as certain. Constructing intervals also requires the appropriate degrees-of-freedom calculation and imputation assumptions; this small arithmetic example is not an automatic validity certificate. The <a href="https://amices.org/mice/reference/pool.html">mice pooling documentation</a> explains the analysis-then-pool workflow and available small-sample treatment.</Prose>
-    <PoolingFigure />
-    <Prose><Code>IterativeImputer</Code> is an experimental scikit-learn estimator and returns a single completion per transform. Its optional posterior sampling can support repeated completions under the chosen estimator, but a sound multiple-imputation analysis also requires a compatible scientific model, diagnostics, and pooling. A predictive pipeline and a scientific missing-data analysis share tools while answering different questions.</Prose>
-
-    <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>{headings[9]}</H2>
-    <Prose>Try each question before opening its hint or solution. The first six use only the core route.</Prose>
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="1. A changed ruler" question="Query [0,0] has candidates A [2,60] and B [5,10]. Which is nearest under raw squared distance? Which is nearest with divisors [1,30]?" hint="Calculate one contribution per feature; the divisor belongs inside the square.">
-      <Prose>Raw distances squared are 3,604 and 125, so B wins. Scaled distances squared are <Math>{'4+4=8'}</Math> and <Math>{'25+1/9=25.111\\ldots'}</Math>, so A wins. The input observations are unchanged; relative feature weighting changed. Investigation 1 shows the same mechanism, but its fields are bounded to plausible penguin measurements, so these particular coordinates cannot be typed there; reproduce the effect with its own numbers instead.</Prose>
-    </Practice></div>
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="2. Fit once, transform later" question="A training column is [2,4,6]. Find its mean, population-style standard deviation, standardized value for a new 8, and min–max value for that 8. Should adding 8 to the later batch change the saved training statistics?" hint="The training squared deviations are 4, 0, and 4.">
-      <Prose>The mean is 4 and standard deviation <Math>{'\\sqrt{8/3}'}</Math>. The standardized new value is <Math>{'4/\\sqrt{8/3}=\\sqrt6\\approx2.4495'}</Math>. Min–max gives <Math>{'(8-2)/(6-2)=1.5'}</Math>. Transformation reuses the fitted statistics; refitting on later inputs would create a different map.</Prose>
-    </Practice></div>
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="3. What did normalization discard?" question="A spectrum [2,1,2] and another [6,3,6] are L2-normalized. What are the results? Would this be appropriate if total emitted energy is the prediction signal?">
-      <Prose>The lengths are 3 and 9, so both map to <Code>[2/3,1/3,2/3]</Code>. Relative shape remains, but the threefold intensity difference disappears. If total energy matters, preserve a magnitude feature or choose another representation rather than discarding it blindly.</Prose>
-    </Practice></div>
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="4. A category that did not exist during fitting" question="A full one-hot vocabulary has small, medium, and large, and an unknown value uses an all-zero block. Compare unknown-to-small distance with small-to-medium distance. What application decision is hidden behind accepting the unknown value?">
-      <Prose>The distances are 1 and <Math>{'\\sqrt2'}</Math>. Ignoring unknown categories creates a representation with a specific geometry; it is not neutral. The application must decide whether a new value is valid, should trigger a review or fallback, or belongs in a deliberately learned other-category group.</Prose>
-    </Practice></div>
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="5. Changed donors" question="In the imputation table, change D2's c to missing. With two neighbors, what value replaces the query's missing c? What if D1's c changes from 100 to 140 while the other original cells remain unchanged?" hint="First decide who can donate the target feature, then use the distances on the query's observed coordinates.">
-      <Prose>With D2 ineligible, D1 and D3 supply <Math>{'(100+500)/2=300'}</Math>. In the separate second change, the original selected donors D2 and D1 remain nearest, so the estimate becomes <Math>{'(300+140)/2=220'}</Math>. Changing a value in the query&apos;s missing target column does not itself enter these overlap distances. Both edits are available in Investigation 2.</Prose>
-    </Practice></div>
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="6. Explain a transformed real record" question="For the fitted standard penguin pipeline, keep the first held-out record unchanged except set its body mass to missing. Predict that output coordinate. Does this mean the animal's true mass was 4,000 g?" hint="First apply the saved median, then the saved mean and scale.">
-      <Prose>The coordinate becomes <Math>{'(4000-4190.9883721)/806.6875829\\approx-0.2368'}</Math>. This is a numerical estimate passed to the model. It is not a recovered observation. Other coordinate values and the fitted statistics remain unchanged.</Prose>
-    </Practice></div>
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="7. Which part of target encoding changed? — deeper" question="In the six-row example, change row 3's target from 0 to 1. Calculate row 0's new encoding. Does row 3's own cross-fitted encoding change?">
-      <Prose>Row 0&apos;s donors are rows 1, 3, and 5, now with prior <Math>{'2/3'}</Math>. Its A donor is still positive, so its value becomes <Math>{'7/9'}</Math>. Row 3 belongs to held-out fold 1, whose donor targets are unchanged, so its own value remains <Math>{'4/9'}</Math>. The first change passes through the prior; the null demonstrates excluding one&apos;s own target.</Prose>
-    </Practice></div>
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="8. Identity is a useful transform check — deeper" question="Use the Yeo–Johnson formula at λ = 1 on 3 and −3. Why is a generic claim that “negative inputs use a square root” wrong?">
-      <Prose>For 3, <Math>{'((3+1)^1-1)/1=3'}</Math>. For −3, <Math>{'-((1+3)^1-1)/1=-3'}</Math>. Both branches depend on <Math>{'\\lambda'}</Math>; the negative exponent is <Math>{'2-\\lambda'}</Math>, with a logarithmic limit at <Math>{'\\lambda=2'}</Math>, not a fixed square root.</Prose>
-    </Practice></div>
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="9. Pool estimates, not completed tables — deeper" question="Four completed-data analyses yield estimates [8,10,10,12], each with variance 1. Find the pooled estimate and total variance using the stated rule.">
-      <Prose>The average is 10. Squared deviations sum to 8, so <Math>{'B=8/3'}</Math>. Then <Math>{'T=1+(1+1/4)(8/3)=13/3\\approx4.3333'}</Math>. Its standard error is <Math>{'\\sqrt{13/3}\\approx2.0817'}</Math>. Between-completion disagreement contributes substantial uncertainty; validity still depends on how the completions and analyses were constructed.</Prose>
-    </Practice></div></section>
-
-    <section className="lesson-ending lesson-ending--next" data-lesson-ending="next"><H2>{headings[10]}</H2>
-    <Prose>You are ready to continue when you can trace one record through a fitted imputer, scaler, and encoder; explain how scaling changes a distance; distinguish a missing value from an unknown category; and keep the fit/transform boundary intact for a new row. Those are core skills, independent of whether you have finished the deeper branches.</Prose>
-    <LessonTable caption="Readiness check" headers={['you should be able to', 'where it was taught']} rows={[
-      ['Show that a chosen divisor, not the data, decided which neighbour was nearer', 'Section 2, Investigation 1, practice 1'],
-      ['Fit a ruler on a training column and apply it to a value outside the fitted range', 'Section 2, Figure 2, practice 2'],
-      ['Give categories a geometry and say what dropping a reference column changes', 'Section 3, Figure 3, practice 4'],
-      ['Decide which incomplete rows may donate a missing measurement, and why', 'Section 4, Investigation 2, practice 5'],
-      ['Transform an edited held-out record without moving a single fitted statistic', 'Sections 5 and 6, Investigation 3, practice 6'],
-      ['Explain how a row’s own target can reach its own encoding, and how cross-fitting stops it', 'Section 8, Investigation 4, practice 7']
-    ]} />
-    <Prose>The next topic is <a href="/learn/path/full-curriculum/cross-validation-hyperparameter-tuning?module=classical-ml">Cross-Validation &amp; Hyperparameter Tuning</a>. Here, we held a split fixed to inspect a representation. Next, we will decide how to compare multiple procedures without repeatedly treating the same observations as fresh evidence. Later regularization makes the connection between feature units and coefficient penalties explicit; feature selection asks which input information should remain at all.</Prose></section>
-    <Sources alternatives={<><Prose>Use these after the core route. The lesson is self-contained; these offer a second explanation or a fuller reference.</Prose><ul>
-      <li><a href="https://scikit-learn.org/stable/auto_examples/preprocessing/plot_all_scaling.html">Compare scalers on data with outliers</a>: a visual alternative with full-range and magnified views of actual housing data. Compare robust scaling with a quantile transform and explain what happens to an identified extreme observation. The example&apos;s code and figure descriptions were inspected; its runtime is not our benchmark.</li>
-      <li><a href="https://scikit-learn.org/stable/auto_examples/preprocessing/plot_target_encoder_cross_val.html">Target Encoder&apos;s Internal Cross Fitting</a>: a worked code-and-results alternative showing why near-unique categories can overfit without cross-fitting. Follow where <Code>fit_transform</Code> occurs inside its pipeline.</li>
-      <li><a href="https://stefvanbuuren.name/fimd/sec-MCAR.html">Flexible Imputation of Missing Data: missingness concepts</a> and the <a href="https://amices.org/mice/reference/pool.html">mice pooling reference</a>: a conceptual measurement-based reading and a concrete analysis workflow for the deeper uncertainty branch. Do not substitute a prediction score for evidence that an inferential missingness assumption is valid.</li>
-    </ul></>}>
-      <li><a href="https://scikit-learn.org/stable/modules/preprocessing.html">Scikit-learn preprocessing guide</a>: the technical reference for current scaler, nonlinear transform, categorical, binning, polynomial and custom-transform behavior. Read the subsection matching a representation you can already explain, then inspect its API rather than treating the whole page as a required first pass.</li>
-      <li><a href="https://scikit-learn.org/stable/modules/impute.html">Imputation guide</a>: current simple, iterative, neighbor and indicator behavior, including entirely missing columns. Use it to check a proposed imputer&apos;s exact contract.</li>
-      <li><a href="https://allisonhorst.github.io/palmerpenguins/">Palmer Penguins dataset and project</a>: measurements, dataset context, and CC0 availability, by Allison Horst, Alison Hill, and Kristen Gorman, using Palmer Station penguin observations collected by Gorman and colleagues. The <a href="/learn-assets/feature-scaling/penguins.csv" download>CSV this page serves</a> is the unchanged {provenance.bytes.toLocaleString('en-US')}-byte public file, SHA-256 <Code>{provenance.sha256}</Code>, with all {provenance.rows} rows in their original order and missing values left as <Code>NA</Code>.</li>
-      <li><a href="https://arxiv.org/pdf/0902.2206">Weinberger and colleagues, Feature Hashing for Large Scale Multitask Learning</a>: primary treatment of signed hashing and its inner-product analysis; useful when a fixed-memory representation matters more than recovering an explicit vocabulary.</li>
-    </Sources>
-    <Prose>The Q/A/B measurements, the five-value column, the red/green/blue vocabulary, the three donor rows, the six-row encoding table and the three pooled analyses are constructed fixtures with declared values. The penguin results are calculations on the identified real dataset under one fixed stratified split, with every fitted statistic learned from the {split.training} training rows alone. None of them is a benchmark or a claim about any future dataset.</Prose>
-  </div>
-};
-
-export default featureScalingContent;
+export default { title: 'Feature Scaling, Encoding & Imputation', readTime: '~110 min core reading · deeper sections, code and practice in later sittings', hasIntegratedGuide: true, content: PreparationLesson };

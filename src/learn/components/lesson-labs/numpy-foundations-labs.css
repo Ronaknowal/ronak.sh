@@ -1,52 +1,71 @@
-.numpy-lesson .numpy-deeper { border-top: 1px solid #39332a; margin: 22px 0; padding: 10px 0; }
-.numpy-lesson .numpy-deeper > summary { color: #e2b55a; cursor: pointer; padding: 9px 0; min-height: 44px; }
-.numpy-lab { font-size: 14px; }
-.numpy-lab *, .numpy-data-diagram * { box-sizing: border-box; }
-.numpy-lab code, .numpy-data-diagram code { overflow-wrap: anywhere; }
-.numpy-array { margin: 0; min-width: 0; }
-.numpy-array figcaption { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; font-size: 12px; margin-bottom: 10px; line-height: 1.6; }
-.numpy-array figcaption span { color: #bdb9af; }
-.numpy-array__grid { display: grid; grid-template-columns: repeat(var(--numpy-columns), minmax(0, 1fr)); gap: 5px; }
-.numpy-array__grid > :is(div, button) { min-height: 65px; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px solid #484138; background: #181714; color: #efefef; border-radius: 3px; padding: 5px 2px; text-align: center; font: inherit; line-height: 1.45; }
-.numpy-array__grid > button { cursor: pointer; }
-.numpy-array__grid small { color: #bbb7af; font-size: 11px; }
-.numpy-array__grid strong { font-size: 20px; font-variant-numeric: tabular-nums; }
-.numpy-array__grid > .is-selected, .numpy-storage-track .is-selected { border: 2px solid #e2b55a; background: #302713; }
-.numpy-array__grid > .is-selected small { color: #f4d797; }
-.numpy-linked-arrays, .numpy-operand-arrays { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); align-items: center; gap: 10px; margin: 20px 0; }
-.numpy-flow-arrow { text-align: center; font-size: 26px; color: #e2b55a; pointer-events: none; }
-.numpy-await { padding: 18px; border: 1px dashed #5e5546; color: #c7c1b4; }
-.numpy-feedback { border-left: 2px solid #9bab8a; padding: 1px 0 1px 16px; margin: 20px 0; }
-.numpy-code-line { background: #171715; padding: 12px; border-left: 2px solid #e2b55a; overflow-wrap: anywhere; }
-.numpy-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-.numpy-actions button { min-height: 44px; padding: 8px 12px; background: #211d15; color: #eedcb6; border: 1px solid #74623c; border-radius: 3px; font: inherit; cursor: pointer; }
-.numpy-actions button:disabled { opacity: .5; cursor: default; }
-.numpy-storage-track { margin: 20px 0; font-size: 12px; }
-.numpy-storage-track > div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
-.numpy-storage-track span { display: grid; gap: 3px; border: 1px solid #555048; padding: 6px 2px; text-align: center; }
-.numpy-storage-track small { font-size: 10px; }
-.numpy-storage-track b { font-size: 17px; }
-.numpy-memory-copy { border-left: 2px dashed #9bab8a; padding-left: 14px; }
-.numpy-alignment { width: min(100%, 330px); margin: 18px 0; }
-.numpy-alignment > div { display: grid; grid-template-columns: minmax(90px, 1fr) 56px 56px; gap: 4px; margin-bottom: 4px; }
-.numpy-alignment b { text-align: center; border-bottom: 1px solid #74623c; color: #e2b55a; }
-.numpy-alignment p { font-size: 12px; color: #bdb9af; }
-.numpy-output { border-top: 1px solid #474037; padding-top: 16px; max-width: 380px; margin: 22px auto; }
-.numpy-equation { font-variant-numeric: tabular-nums; color: #ead7ad; font-size: 18px; }
-.numpy-data-diagram { margin: 24px 0; border-block: 1px solid #39332a; padding: 22px 0; font-size: 14px; }
-.numpy-data-diagram > figcaption { color: #e2b55a; margin-bottom: 16px; }
-.numpy-data-layout { display: grid; grid-template-columns: 64px minmax(0, 380px); align-items: center; gap: 16px; }
-.numpy-axis-label { font-size: 12px; color: #c7c1b4; text-align: center; line-height: 2; }
-.numpy-sensor-labels { display: grid; grid-template-columns: 1fr 1fr; text-align: center; color: #c7c1b4; font-size: 11px; margin: 8px 0; }
-.numpy-workflow { padding-left: 24px; }
-.numpy-workflow li { margin: 12px 0; padding-left: 4px; }
-@media (max-width: 620px) {
-  .numpy-linked-arrays, .numpy-operand-arrays { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .numpy-linked-arrays > .numpy-flow-arrow { transform: rotate(90deg); width: 36px; height: 36px; justify-self: center; }
-  .numpy-operand-arrays > .numpy-flow-arrow { line-height: 1; }
-  .numpy-array { width: 100%; }
-  .numpy-data-layout { grid-template-columns: 42px minmax(0, 1fr); gap: 8px; }
-  .numpy-lab .lesson-controls label { flex-basis: 100%; min-width: 0; }
-  .numpy-lab .lesson-controls select { width: 100%; min-width: 0; font-size: 13px; padding: 8px 6px; }
-  .numpy-actions button { flex: 1 1 140px; }
-}
+/* NumPy lesson: drawings and labs sit in the reading flow (no card frame, banner or fill).
+   Sizes are in em of the reader's prose size, so they follow the reader's text setting.
+   Every drawing is at most 360 units wide and its smallest label is 13 units, so labels stay at
+   12 CSS px or larger when a drawing shrinks to a 350 px column.
+   Vocabulary: sensor A is amber and sensor B is blue in every grid, buffer slot and result that
+   belongs to one sensor; values that belong to no single sensor are neutral charcoal; a dashed outline
+   with no fill is a value reused by broadcasting, not stored; a pale outline is the current selection;
+   salmon with a drawn x marks a missing value or a shape mismatch. No green or olive. */
+.numpy-lesson .numpy-deeper { border-top: 1px solid #39332a; margin: 1.4em 0; padding: 0.6em 0; }
+.numpy-lesson .numpy-deeper > summary { color: #e2b55a; cursor: pointer; padding: 0.5em 0; min-height: 44px; }
+
+.numpy-lesson .np-fig,
+.numpy-lesson .np-lab-body { margin: 1.6em 0 1.9em; font-size: clamp(1rem, 1.25vw, 1.08rem); color: #d8d3c6; line-height: 1.6; }
+.numpy-lesson .np-fig--pair { display: grid; gap: 1.6em; }
+.numpy-lesson .np-lab-body p { overflow-wrap: break-word; margin: 0.6em 0 0; }
+
+.numpy-lesson .np-svg { display: block; width: min(100%, var(--np-w, 23.7em)); height: auto; margin: 0 auto; overflow: visible; }
+.numpy-lesson .np-svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13px; fill: #ece6d6; }
+.numpy-lesson .np-svg .np-t-m { font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace; font-variant-ligatures: none; }
+.numpy-lesson .np-svg .np-t-v { font-size: 16px; font-weight: 600; fill: #f3ede0; font-variant-numeric: tabular-nums; }
+.numpy-lesson .np-svg .np-t-ghost { fill: #b9b2a3; font-weight: 500; }
+.numpy-lesson .np-svg .np-t-b { font-weight: 600; fill: #f3ede0; }
+.numpy-lesson .np-svg .np-t-h { font-size: 14px; font-weight: 600; fill: #f3ede0; }
+.numpy-lesson .np-svg .np-t-s { fill: #c4bdae; }
+.numpy-lesson .np-svg .np-t-a { fill: #ecc06a; }
+.numpy-lesson .np-svg .np-t-bl { fill: #a9cde3; }
+.numpy-lesson .np-svg .np-t-on { fill: #f7f1e4; }
+
+.np-ln { fill: none; stroke-width: 1.7; stroke: #bdb6a6; }
+.np-ln--p { stroke: #f5efe0; stroke-width: 2; }
+.np-ln--d { stroke: #a59d8c; stroke-dasharray: 5 4; stroke-width: 1.5; }
+.np-head { fill: #bdb6a6; }
+.np-head--p { fill: #f5efe0; }
+.np-stop { stroke: #f0b8a0; stroke-width: 2.4; stroke-linecap: round; fill: none; }
+
+/* Cells: identity fills for sensor A (amber) and B (blue), neutral for anything else. */
+.np-fill { stroke-width: 1.3; }
+.np-fill--a { fill: #4a3a1c; stroke: #e2b55a; }
+.np-fill--b { fill: #1f3a4e; stroke: #8fbcd8; }
+.np-fill--n { fill: #2a2824; stroke: #8d8676; }
+.np-fill--bad { fill: #3a2520; stroke: #e09a82; stroke-dasharray: 4 3; }
+.np-ghost { fill: none; stroke-width: 1.3; stroke-dasharray: 4 3; }
+.np-ghost--a { stroke: #c99c48; }
+.np-ghost--b { stroke: #7aa6c2; }
+.np-ghost--n { stroke: #8d8676; }
+.np-select { fill: none; stroke: #f5efe0; stroke-width: 2.6; }
+.np-group { fill: none; stroke: #77726a; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.np-group--on { stroke: #f5efe0; stroke-width: 1.6; stroke-dasharray: none; }
+.np-bar { fill: #3a3730; stroke: #a59d8c; stroke-width: 1.2; }
+.np-bar--on { fill: #4d4a42; stroke: #f5efe0; stroke-width: 2; }
+
+/* Selectable cells drawn in SVG. */
+.numpy-lesson .np-svg .np-pick { cursor: pointer; }
+.numpy-lesson .np-svg .np-pick:focus { outline: none; }
+.numpy-lesson .np-svg .np-focus { fill: none; stroke: none; }
+.numpy-lesson .np-svg .np-pick:focus-visible .np-focus { stroke: #f0c86a; stroke-width: 2.4; }
+
+/* Labs: controls directly under the drawing they change; then the code line and one live sentence. */
+.numpy-lesson .np-lab-body :is(button, select) { font: inherit; font-size: 0.9em; color: #e5ddce; background: #191711; border: 1px solid #726345; border-radius: 3px; min-height: 44px; padding: 0.35em 0.65em; max-width: 100%; min-width: 0; cursor: pointer; }
+.numpy-lesson .np-lab-body button:hover:not(:disabled),
+.numpy-lesson .np-lab-body button[aria-pressed="true"] { border-color: #e0b853; background: #2b2415; color: #f3dba8; }
+.numpy-lesson .np-lab-body :focus-visible { outline: 2px solid #f0c86a; outline-offset: 3px; }
+.numpy-lesson .np-lab-body button code { font: inherit; font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace; background: none; padding: 0; color: inherit; }
+.np-controls { display: flex; flex-wrap: wrap; gap: 0.5em 0.9em; margin: 0.9em 0 0.4em; align-items: flex-end; }
+.np-controls > div { display: flex; flex-wrap: wrap; gap: 0.4em; align-items: center; }
+.np-controls .np-group-label { font-size: 0.9em; color: #bdb7a8; margin-right: 0.15em; }
+.np-controls label { display: grid; gap: 0.25em; font-size: 0.9em; min-width: 0; max-width: 100%; }
+.np-controls label > select { font-size: 1em; }
+.numpy-lesson .np-code code { font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace; font-size: 0.9em; color: #ead7ad; }
+.numpy-lesson .np-readout strong { color: #f3ede0; }
+.numpy-lesson .np-readout code { font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace; }

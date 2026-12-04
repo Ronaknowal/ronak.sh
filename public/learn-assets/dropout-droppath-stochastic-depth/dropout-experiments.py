@@ -34,7 +34,7 @@ def mask_values(x, probability, training, mode="element"):
     return x * mask / (1 - probability)
 
 
-def fixtures():
+def worked_examples():
     dtype = torch.float64
     h = torch.tensor([1., 2.], dtype=dtype, requires_grad=True)
     w = torch.tensor([1., -.5], dtype=dtype, requires_grad=True)
@@ -237,7 +237,7 @@ def run():
                               numpy=np.__version__,sklearn=sklearn.__version__),
                 split=dict(train_source_ids=rows["source_id"][train].astype(int).tolist(),
                            validation_source_ids=rows["source_id"][validation].astype(int).tolist()),
-                mechanisms=fixtures(),fits=results,monte_carlo=mc)
+                mechanisms=worked_examples(),fits=results,monte_carlo=mc)
     (HERE/"calculated-inputs.json").write_text(json.dumps(output,indent=2,allow_nan=False),encoding="utf-8")
 
 

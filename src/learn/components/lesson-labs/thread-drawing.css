@@ -1,0 +1,61 @@
+/* Drawings and labs for the threads lesson. Sizes are in em so everything follows the reader's text.
+   Colour meanings: blue = thread A, consumer C1 and worker W1; violet = thread B, consumer C2 and
+   worker W2; amber = shared data (the heap, the counter, queue items); cream = a lock, the
+   producer and structure; rose = a lost update or a waiting cycle. No green or olive. */
+.thd-figure { margin: 1.6em 0 1.2em; min-width: 0; max-width: 100%; }
+.thd-figure > .thd-svg + .thd-svg { margin-top: 1.4em; }
+.thd-svg { display: block; max-width: 100%; height: auto; overflow: visible; margin: 0 auto 0 0; }
+
+.thd-svg .thd-t { fill: #d6cfbf; }
+.thd-svg .thd-t.is-ink { fill: #ece5d5; }
+.thd-svg .thd-t.is-dim { fill: #b3ab9c; }
+.thd-svg .thd-t.is-amber { fill: #f0c978; }
+.thd-svg .thd-t.is-rose { fill: #f29a8b; }
+.thd-svg .thd-t.is-a { fill: #9cc4ef; }
+.thd-svg .thd-t.is-b { fill: #c8b8f2; }
+.thd-svg .thd-t.is-cream { fill: #fff1cf; }
+
+.thd-svg .thd-box { fill: #141416; stroke: #8e8778; stroke-width: .06; }
+.thd-svg .thd-box.is-dashed { stroke-dasharray: .3 .2; }
+.thd-svg .thd-box.is-frame { fill: none; stroke: #6f6a60; }
+.thd-svg .thd-box.is-process { fill: #121214; stroke: #b9b2a3; stroke-width: .08; }
+.thd-svg .thd-box.is-a { fill: #121a24; stroke: #7fa9d8; }
+.thd-svg .thd-box.is-b { fill: #1a1724; stroke: #a995e6; }
+.thd-svg .thd-box.is-shared { fill: #2d2415; stroke: #e8b85c; }
+.thd-svg .thd-box.is-heap { fill: #19160f; stroke: #b98f45; }
+.thd-svg .thd-box.is-lock { fill: #1d1b16; stroke: #e6dcc4; stroke-width: .08; }
+.thd-svg .thd-box.is-empty { fill: none; stroke: #6f6a60; stroke-dasharray: .25 .18; }
+.thd-svg .thd-box.is-lost { fill: #2a1714; stroke: #e07f70; stroke-width: .11; }
+.thd-svg .thd-box.is-kept { stroke: #fff1cf; stroke-width: .11; }
+.thd-svg .thd-box.is-chip { fill: #141416; stroke: none; }
+.thd-svg .thd-hatch { stroke: none; }
+.thd-svg .thd-hatch-line { stroke: #8e8778; stroke-width: .07; }
+
+.thd-svg .thd-node { stroke-width: .08; }
+.thd-svg .thd-node.is-a { fill: #121a24; stroke: #9cc4ef; }
+.thd-svg .thd-node.is-b { fill: #1a1724; stroke: #c8b8f2; }
+.thd-svg .thd-node.is-cream { fill: #1d1b16; stroke: #e6dcc4; }
+.thd-svg .thd-node.is-moved { stroke-width: .16; }
+.thd-svg .thd-node.is-cycle { stroke: #f29a8b; }
+
+.thd-svg .thd-wire__line { fill: none; stroke: #b9b2a3; stroke-width: .08; }
+.thd-svg .thd-wire__head { fill: #b9b2a3; }
+.thd-svg .thd-wire.is-a .thd-wire__line { stroke: #8fbbec; }
+.thd-svg .thd-wire.is-a .thd-wire__head { fill: #8fbbec; }
+.thd-svg .thd-wire.is-b .thd-wire__line { stroke: #b9a7ee; }
+.thd-svg .thd-wire.is-b .thd-wire__head { fill: #b9a7ee; }
+.thd-svg .thd-wire.is-amber .thd-wire__line { stroke: #e8b85c; stroke-width: .1; }
+.thd-svg .thd-wire.is-amber .thd-wire__head { fill: #e8b85c; }
+.thd-svg .thd-wire.is-cream .thd-wire__line { stroke: #e6dcc4; }
+.thd-svg .thd-wire.is-cream .thd-wire__head { fill: #e6dcc4; }
+.thd-svg .thd-wire.is-rose .thd-wire__line { stroke: #f29a8b; stroke-width: .12; }
+.thd-svg .thd-wire.is-rose .thd-wire__head { fill: #f29a8b; }
+.thd-svg .thd-wire.is-dashed .thd-wire__line { stroke-dasharray: .32 .2; }
+.thd-svg .thd-bracket { fill: none; stroke: #e6dcc4; stroke-width: .08; }
+
+/* Lab controls sit under the drawing, in one wrapping row; sizes in em follow the reader's text. */
+.thd-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5em .8em; margin: .9em 0 .6em; }
+.wc-lab .thd-controls label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .45em; margin: 0; }
+.thd-controls select { max-width: 100%; }
+.thd-controls .thd-step { color: #d7d3c3; }
+.thd-readout { margin: .4em 0 0; color: #ddd6c8; line-height: 1.6; }

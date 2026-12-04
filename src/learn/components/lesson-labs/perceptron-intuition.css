@@ -30,12 +30,18 @@
 .neuron-share-strip > span:nth-child(3) { background: #c7a5ee; }
 .neuron-share-labels { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; font-size: .9rem; margin-top: .4rem; }
 
-.neuron-gate-row { display: grid; grid-template-columns: 3.5rem minmax(3rem, 1fr) minmax(12rem, 1.4fr); gap: .75rem; align-items: center; margin: .55rem 0; font-size: .9rem; }
+.neuron-gate-row { display: grid; grid-template-columns: 3.5rem minmax(3rem, 1fr) minmax(0, 1.4fr); gap: .75rem; align-items: center; margin: .55rem 0; font-size: .9rem; }
 .neuron-gate-track { background: #262626; height: .7rem; }
 .neuron-gate-track > span { display: block; height: 100%; background: #c7a5ee; }
 
 @container (max-width: 470px) {
   .neuron-update-row, .neuron-matrix-layout, .neuron-matrix-results { grid-template-columns: 1fr; gap: .5rem; }
+  .neuron-gate-row { grid-template-columns: 3.5rem minmax(0, 1fr); }
+  .neuron-gate-row > span:last-child { grid-column: 2; }
+}
+/* The fraction sentence takes its own line whenever the figure is narrower than the row needs at the
+   reader's text size (rem query, so a large default font also stacks it). */
+@container (max-width: 44rem) {
   .neuron-gate-row { grid-template-columns: 3.5rem minmax(0, 1fr); }
   .neuron-gate-row > span:last-child { grid-column: 2; }
 }

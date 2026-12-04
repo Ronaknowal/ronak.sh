@@ -32,21 +32,21 @@ function CornerGeometry({
       style={{
         color: transformed ? roles.OR : '#eee8f1'
       }}
-    >{transformed ? 'OR_hat' : 'a'} →</text>
+    >{transformed ? 'pred. OR' : 'a'} →</text>
     <text
-      x={12}
-      y={24}
+      x={100}
+      y={30}
       style={{
         color: transformed ? roles.AND : '#eee8f1'
       }}
     >
-      {transformed ? 'AND_hat' : 'b'}
+      {transformed ? 'pred. AND' : 'b'}
     </text>
     {transformed ? <>
       <path d={`M${x(.5)},${y(0)} L${x(1)},${y(.5)}`} stroke="#eee8f1" strokeDasharray="6 4" />
-      <text x={194} y={196}>XOR_hat 0</text>
-      <text x={274} y={272}>XOR_hat 1</text>
-      <text x={119} y={399}>boundary OR_hat−AND_hat=.5</text>
+      <text x={194} y={196}>pred. XOR 0</text>
+      <text x={274} y={272}>pred. XOR 1</text>
+      <text x={119} y={399}>boundary pred. OR − pred. AND = .5</text>
     </> : <>
       <path
         d={`M${x(0)},${y(0)} L${x(1)},${y(1)} M${x(0)},${y(1)} L${x(1)},${y(0)}`}
@@ -65,7 +65,7 @@ function CornerGeometry({
         <circle cx={px} cy={py} r={11} stroke={roles.XOR} fill={row.truth ? roles.XOR : '#111114'} />
         {transformed && corner === 1 && <circle cx={px} cy={py} r={16} stroke={roles.XOR} fill="none" />}
         {selected && <circle cx={px} cy={py} r={21} stroke="#fff" strokeWidth={2} fill="none" />}
-        <text x={px + (corner === 1 || corner === 0 ? 27 : 24)} y={py + (corner === 0 ? -13 : 5)}>
+        <text x={px + (corner === 1 || corner === 0 ? 27 : 24)} y={py + (py >= y(0) - .5 ? -14 : 5)}>
           {transformed && corner === 1 ? '01,10 · y=1' : `${row.a}${row.b} · y=${row.truth}`}
         </text>
       </g>;
@@ -76,7 +76,7 @@ function CornerGeometry({
         stroke="#fff"
         strokeWidth={3}
       />
-      <text x={110} y={23}>white ×: perturbed served coordinate</text>
+      <text x={200} y={23}>white ×: perturbed served coordinate</text>
     </g>}
   </MultiLabelCanvas>;
 }
@@ -100,8 +100,8 @@ function RestrictedCircuit({
         color: roles[name]
       }}
     >
-      <text x={171} y={y - 42}>a × +1</text>
-      <text x={171} y={y + 57}>b × +1</text>
+      <text x={232} y={y - 42}>a × +1</text>
+      <text x={232} y={y + 57}>b × +1</text>
       <path d={`M309,${y - 28} V${y - 65}`} stroke="#aaa3b1" />
       <text x={330} y={y - 58}>bias {number(bias)}</text>
       <circle cx={309} cy={y} r={28} stroke={roles[name]} fill="#111114" />
@@ -159,11 +159,11 @@ function PrefixRow({
     <text x={15} y={28}>
       {training ? 'training truth: dashed prefix wires' : 'served predictions: solid prefix wires'}
     </text>
-    {[['a', state.a, 0, '#eee8f1'], ['b', state.b, 0, '#eee8f1'], [training ? 'true OR' : 'OR_hat', a, 1, roles.OR], [training ? 'true AND' : 'AND_hat', b, -1, roles.AND]].map(([name, value, weight, color], index) => <g key={name}>
+    {[['a', state.a, 0, '#eee8f1'], ['b', state.b, 0, '#eee8f1'], [training ? 'true OR' : 'pred. OR', a, 1, roles.OR], [training ? 'true AND' : 'pred. AND', b, -1, roles.AND]].map(([name, value, weight, color], index) => <g key={name}>
       <circle cx={52 + index * 167} cy={85} r={14} stroke={color} fill={value ? color : '#111114'} />
       <text
-        x={16 + index * 167}
-        y={128}
+        x={72 + index * 167}
+        y={91}
         style={{
           color
         }}
@@ -201,6 +201,34 @@ export function RestrictedClassBridgeFigure() {
     <RestrictedCircuit state={state} />
     <PrefixRow state={state} training />
     <PrefixRow state={state} training={false} />
+    <FlowControls>
+      <label>Raw input corner<select
+        aria-label="Restricted chain corner"
+        value={corner}
+        onChange={event => setCorner(Number(event.target.value))}
+      >
+        {restrictedCorners.map((row, index) => <option key={index} value={index}>
+          {row.join('')}
+        </option>)}
+      </select></label>
+      <label>Deliberately flipped earlier prediction<select
+        aria-label="Restricted served-bit flip"
+        value={flip}
+        onChange={event => setFlip(event.target.value)}
+      >
+        <option value="none">none</option>
+        <option>OR</option>
+        <option>AND</option>
+      </select></label>
+      <button
+        type="button"
+        onClick={() => {
+          setCorner(1);
+          setFlip('none');
+        }}
+      >Reset corner and served bits</button>
+    </FlowControls>
+    <FlowReadout>At {state.a}{state.b}, served OR is {state.servedOR} and AND is {state.servedAND}{flip === 'none' ? '' : ` after the ${flip} flip`}; score {number(state.xorScore)} selects XOR {state.prediction}, while this corner’s separate XOR truth is {state.truth}. {state.matches ? 'They agree.' : 'The predecessor error changes the final answer.'} The flip affects only this query’s served prefix, never training labels or fitted coefficients.</FlowReadout>
     <MultiLabelTable
       caption="All four unperturbed constructed rows remain intact; a selected served-bit intervention is separate"
     >
@@ -238,33 +266,5 @@ export function RestrictedClassBridgeFigure() {
         </tr>}
       </tbody>
     </MultiLabelTable>
-    <FlowControls>
-      <label>Raw input corner<select
-        aria-label="Restricted chain corner"
-        value={corner}
-        onChange={event => setCorner(Number(event.target.value))}
-      >
-        {restrictedCorners.map((row, index) => <option key={index} value={index}>
-          {row.join('')}
-        </option>)}
-      </select></label>
-      <label>Deliberately flipped earlier prediction<select
-        aria-label="Restricted served-bit flip"
-        value={flip}
-        onChange={event => setFlip(event.target.value)}
-      >
-        <option value="none">none</option>
-        <option>OR</option>
-        <option>AND</option>
-      </select></label>
-      <button
-        type="button"
-        onClick={() => {
-          setCorner(1);
-          setFlip('none');
-        }}
-      >Reset corner and served bits</button>
-    </FlowControls>
-    <FlowReadout>At {state.a}{state.b}, served OR is {state.servedOR} and AND is {state.servedAND}{flip === 'none' ? '' : ` after the ${flip} flip`}; score {number(state.xorScore)} selects XOR {state.prediction}, while this corner’s separate XOR truth is {state.truth}. {state.matches ? 'They agree.' : 'The predecessor error changes the final answer.'} The flip affects only this query’s served prefix, never training labels or fitted coefficients.</FlowReadout>
   </MultiLabelFigure>;
 }

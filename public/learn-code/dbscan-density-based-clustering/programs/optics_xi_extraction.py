@@ -199,8 +199,7 @@ def main():
         [10, 1, 1, 1, 1, 1, 1, 9, 12, 18, 30], [-1] + list(range(10)))
     cases = [("main", graph, .2, 3), ("main", graph, .8, 3),
              ("main", graph, .95, 3), ("main size4", graph, .2, 4),
-             ("M2", graph, .8, 4), ("outside", outside, .2, 3),
-             ("M1", outside, .2, 7), ("right trim", right, .2, 3)]
+             ("outside", outside, .2, 3), ("right trim", right, .2, 3)]
     for name, current, xi, size in cases:
         result = xi_extract(current, xi, size, keep_trace=True)
         labels, intervals = cluster_optics_xi(

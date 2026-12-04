@@ -1,0 +1,252 @@
+{
+ "topicId": "end-to-end-supervised-learning-error-analysis",
+ "row": {
+  "revision": 4,
+  "deliveryMode": "full",
+  "record": "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/review.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-12-02T12:53:19.827756+00:00",
+   "manuscript": "src/learn/data/topics/end-to-end-supervised-learning-error-analysis.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/EndToEndFigures.jsx",
+   "files": {
+    "src/learn/data/topics/end-to-end-supervised-learning-error-analysis.jsx": "0c90fdd6b1407af5eed8674e37facac1961466a6fd35dcbfe279925d522246bc",
+    "src/learn/components/lesson-labs/EndToEndFigures.jsx": "d6f85791507ab66c92c45dda843f59b272d6acbdc2eccc502eefbd62b5deacc5",
+    "src/learn/components/lesson-labs/EndToEndLabs.jsx": "e1b4e7104fd45079b3e6c2e3970c31b0511d80d7e59ac96671dc8c91ab4268ed",
+    "src/learn/components/lesson-labs/EndToEndShared.jsx": "4b57b3c817ddd4b64b4507d6caf0640a3abb3613c2717a45d2880825e1471a3a",
+    "src/learn/components/lesson-labs/EndToEndIntuitionFigures.jsx": "d5fd47ad944bc54e2c44a3287ccbff10396aa717ff32ffb7a58a38776ab8c0e7",
+    "src/learn/components/lesson-labs/endtoend-labs.css": "cdfe85be8d585e792851fbd15810a5e92a43fa9df9a3bdad17e2994f53a737e1",
+    "src/learn/data/endtoend-data.js": "0c4f87dc5baf85a29f3c9eb33776a56187f1f5eaa2b360c1925fce79fef38fd7",
+    "src/learn/data/endtoend-models.js": "c8ac8eb0d0a6083d1ce001620ffeb07708eed8f7e52f1892649f7d0ea23f17d3",
+    "src/learn/data/endtoend-examples.js": "49e70022f5765258831f9cbe6a6a439c96c654fb839977dd5523ab2b7d1ecb89",
+    "src/learn/data/endtoend-scaler.js": "54d2e19f489d10c3bfb0e9fefac72d3e0770a7faa30282e87fa89209c0798191",
+    "public/learn-assets/end-to-end/wine.csv": "34ced17cfa0a96bf5ae5c25565da075c612145b20368fc2455e5e8f966e818be",
+    "public/learn-assets/end-to-end/wine_study.py": "8408625c54885e50b92c188357e7279122b803aaefb2e81af3d44ae8192c8a49",
+    "public/learn-assets/end-to-end/ATTRIBUTION.txt": "b6f9c7c6591871dc2b017dc72364f4047eccd800993261b773412252f3d7e238"
+   }
+  },
+  "implementation": {
+   "status": "in-progress",
+   "completedAt": "2026-09-26T16:12:08.221Z",
+   "reviewedFiles": {
+    "src/learn/data/topics/end-to-end-supervised-learning-error-analysis.jsx": "cb5236f2556402c0c06bdd3c88f1ffb62fa1d32e7c042fcd953432dbd57e7e5a",
+    "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/review.md": "f463ebb9a4da544b3afa9b6d641a2d676ad3d78cf8185ab6d795cc485fde30c7",
+    "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/author-checks.json": "1c190d996551f4382f8d7e7882a6b434fe2c239dc3aceb6571dd4af104f154c2",
+    "src/learn/data/curriculum/blueprints/end-to-end-supervised-learning-error-analysis.js": "ea88c483217090a37c31c401b13c647c5c104323129274461f86b2e857e1bde2",
+    "src/learn/data/endtoend-examples.js": "49e70022f5765258831f9cbe6a6a439c96c654fb839977dd5523ab2b7d1ecb89",
+    "src/learn/components/lesson-labs/EndToEndIntuitionFigures.jsx": "6e5eb9d54e7fa155257972d2bd06df8bd726ef937ad35efc03c77e5b76610b6b",
+    "src/learn/components/lesson-labs/endtoend-intuition.css": "1a3cffcb0b49bfcaa42aff9235e35ac42c41800fbf0a7d800548dfc721d7a132",
+    "src/learn/components/lesson-labs/EndToEndLabs.jsx": "862111f0af25531b242ae6e684ad81eff6cbcc388be6fdf3eb9451a217116cd7",
+    "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/independent-checks.json": "b2edee1e607f162d4dd1d3e63e9c6372009c59cad5dbd16e4a4dd8cec8dd5d7e",
+    "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/independent-review.md": "6f4eff938d8d4018abcf4e5240b4f77ab3f3ac2f101fa1ba087ce54a0fb4a181",
+    "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/browser-checks.json": "d4817850fdfd47d217616820a985e2d9798a1baa8647addec17021363a5d70dc",
+    "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+    "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+    "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+    "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+    "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+    "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+    "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+    "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+    "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+    "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+    "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+    "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+    "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+    "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+    "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+    "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+    "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+   },
+   "evidence": {
+    "author": "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/author-checks.json",
+    "independent": "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/independent-checks.json",
+    "browser": "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/browser-checks.json",
+    "integration": "docs/teaching/concept-intuition/integration-checks.json"
+   },
+   "presentationReviews": [
+    "docs/teaching/lesson-navigation/presentation-review.json",
+    "docs/teaching/lesson-endings/presentation-review.json",
+    "docs/teaching/lesson-code-access/presentation-review.json",
+    "docs/teaching/lesson-code-access/copy-feedback-review.json"
+   ]
+  },
+  "nextAction": "Skill-conformance fixes applied (reading-flow rework, reveal gate removed); independent re-review of the corrections, then integrate.",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "content-first",
+    "record": "docs/teaching/CLASSICAL-FINAL-TIMESERIES-ENDTOEND-AUDIT.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/lesson.md",
+     "visualSpecifications": "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/visual-specifications.md",
+     "files": {
+      "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/author-calculations.py": "58672e87049de672355affff3f1f3568af060ddb9964727120facc0f2bdb446d",
+      "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/calculated-inputs.json": "24fb758fe088b6afd4baec315429bf9554cc3936e6bff474bf4d188e2ed90688",
+      "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/data-provenance.md": "4b35d16df631bb69edc021f2f2b638b02397ee2b524c6f8ad167e6b5e40352e7",
+      "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/design.md": "dfd5793199ef5f2dd6639c96f0ddb750bbb9ca1788ff98336971094061258747",
+      "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/lesson.md": "0b25eaad5fe45232c97f756222805e9222bb91659aeec08835c7a88e5e5338e0",
+      "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/visual-specifications.md": "7cd2388454c9060062886b8c0f8818684190266ccefbe5cd503454718fc2c3a3",
+      "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/wine.csv": "34ced17cfa0a96bf5ae5c25565da075c612145b20368fc2455e5e8f966e818be"
+     },
+     "completedAt": "2026-09-12T11:30:09.306Z",
+     "correctedAt": "2026-09-21T00:15:45.741495+00:00",
+     "corrections": "Phase two appended its implementation section and the disposition of the independent review to the design record. The manuscript, visual specifications, recorded calculations, provenance and dataset are unchanged."
+    },
+    "implementation": {
+     "status": "complete",
+     "reviewedFiles": {
+      "src/learn/data/topics/end-to-end-supervised-learning-error-analysis.jsx": "b581068c09db7cee090646b6acc8e6babc49164ca4983ea5d455b21f45e3e4cc",
+      "src/learn/data/endtoend-models.js": "d35048d9057747786c5bef5960055ff05643c11c9f9449e1989fc954a12d15c4",
+      "src/learn/data/endtoend-data.js": "92a4d405e75ff085554a3268fac1b97b0854ef82c1addae6c27f2f2ad68b75ff",
+      "src/learn/data/endtoend-examples.js": "f17d70ef6a313ff0d6922fa06c224cace3681170d7b69652103813d73e5c1952",
+      "src/learn/components/lesson-labs/EndToEndShared.jsx": "95e87750838ebcfcb3ecebf189e91db961702fdaac5140afc2b34182f3f20aac",
+      "src/learn/components/lesson-labs/EndToEndLabs.jsx": "b9a590129c4ba46b2c878fef9bb080eb5b749ded15678696f618043b14cd086f",
+      "src/learn/components/lesson-labs/EndToEndFigures.jsx": "2bc3c3389eae63997769379cd9cdd7cb6007fcc2ff9a777b12f3611077c0188c",
+      "src/learn/components/lesson-labs/endtoend-labs.css": "b421dc0a035c0dfbd8ae6bc20a8a35e420d6a1cf8a4039da51d181aca16e1242",
+      "src/learn/data/curriculum/blueprints/end-to-end-supervised-learning-error-analysis.js": "b94116e2cd1b099d93a942cfd8c778cf67295797c759366f1bc12b8e74ce3da6",
+      "public/learn-assets/end-to-end/ATTRIBUTION.txt": "03704a5fab646d98eac72b95e44b39103367565d3b7a9495104a2733f574941e",
+      "public/learn-assets/end-to-end/wine.csv": "34ced17cfa0a96bf5ae5c25565da075c612145b20368fc2455e5e8f966e818be",
+      "public/learn-assets/end-to-end/wine_study.py": "e0dcd56d83d241228d0c92f5308a102fb11ba90fbc8adfec9c4bd201714beecc"
+     },
+     "completedAt": "2026-09-21T00:15:45.741495+00:00",
+     "evidence": [
+      "docs/teaching/evidence/endtoend-models.json",
+      "docs/teaching/evidence/endtoend-data.json",
+      "docs/teaching/evidence/endtoend-native.json",
+      "docs/teaching/evidence/endtoend-sources.json",
+      "docs/teaching/evidence/endtoend-browser.json",
+      "docs/teaching/evidence/endtoend-falsification.json",
+      "docs/teaching/END-TO-END-INDEPENDENT-REVIEW.md",
+      "docs/teaching/CLASSICAL-FINAL-TIMESERIES-ENDTOEND-AUDIT.md",
+      "docs/teaching/evidence/classical-final-audit-timeseries-endtoend.json",
+      "docs/teaching/evidence/classical-final-audit-integration.json",
+      "docs/teaching/CLASSICAL-FINAL-TOPICS-AUDIT.md"
+     ],
+     "verifiedAt": "2026-09-21T13:10:55.080Z"
+    },
+    "nextAction": "Both phases complete. Independent final audit and production integration passed on 21 September 2026. The paired audit links the preserved manuscript, specifications and original implementation record. Reuse source-matching evidence; user acceptance is separate. No next module is authorized by this audit."
+   },
+   {
+    "revision": 2,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:49.581Z",
+     "manuscript": "src/learn/data/topics/end-to-end-supervised-learning-error-analysis.jsx",
+     "visualSpecifications": "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/live-exploration.md",
+     "files": {
+      "src/learn/data/topics/end-to-end-supervised-learning-error-analysis.jsx": "65a796cab0e398249d50c8ae1b546f740c1a47fc6257fd8a89923e3b3286dda5",
+      "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/live-exploration.md": "fee751236e54edac0f53312bfc0051d2016c1107133614835cbef58cfb758e65",
+      "src/learn/data/curriculum/blueprints/end-to-end-supervised-learning-error-analysis.js": "d49616e0ab430023eafe36d375b9a2455ee195afb66caed714f6d3df4d59514c",
+      "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/author-calculations.py": "58672e87049de672355affff3f1f3568af060ddb9964727120facc0f2bdb446d",
+      "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/calculated-inputs.json": "24fb758fe088b6afd4baec315429bf9554cc3936e6bff474bf4d188e2ed90688",
+      "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/data-provenance.md": "4b35d16df631bb69edc021f2f2b638b02397ee2b524c6f8ad167e6b5e40352e7",
+      "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/design.md": "7411770afff5d006288af093f827b537ecc0cc78a200e95176d048a8ff266a88",
+      "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/lesson.md": "d1edc662ccb0fe78034d0ed84f9e9e1dddec1d112eab22135abf111d3c71c75a",
+      "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/visual-specifications.md": "606b2e9adf6549601ef135565676aa0321f49f7cd9759b32960343bfbfc55945",
+      "docs/teaching/drafts/end-to-end-supervised-learning-error-analysis/wine.csv": "34ced17cfa0a96bf5ae5c25565da075c612145b20368fc2455e5e8f966e818be",
+      "src/learn/data/endtoend-examples.js": "f17d70ef6a313ff0d6922fa06c224cace3681170d7b69652103813d73e5c1952"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:49.587Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/end-to-end-supervised-learning-error-analysis.jsx": "65a796cab0e398249d50c8ae1b546f740c1a47fc6257fd8a89923e3b3286dda5",
+      "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+      "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+      "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+      "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+      "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+      "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+      "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+      "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+      "src/learn/components/lesson-labs/EndToEndFigures.jsx": "2bc3c3389eae63997769379cd9cdd7cb6007fcc2ff9a777b12f3611077c0188c",
+      "src/learn/components/lesson-labs/EndToEndShared.jsx": "4ba3e558db96846e73fb098946afd543e6d8f94efc99fc35337c0a44e1678acf",
+      "src/learn/components/lesson-labs/LiveInvestigationState.js": "6ab50dd99db7c00d09a0a36057f584f516e93958b5d935b0bcdada076b60dd16",
+      "src/learn/components/lesson-labs/endtoend-labs.css": "b421dc0a035c0dfbd8ae6bc20a8a35e420d6a1cf8a4039da51d181aca16e1242",
+      "src/learn/data/endtoend-models.js": "d35048d9057747786c5bef5960055ff05643c11c9f9449e1989fc954a12d15c4",
+      "src/learn/data/endtoend-data.js": "92a4d405e75ff085554a3268fac1b97b0854ef82c1addae6c27f2f2ad68b75ff",
+      "src/learn/data/endtoend-examples.js": "f17d70ef6a313ff0d6922fa06c224cace3681170d7b69652103813d73e5c1952",
+      "src/learn/components/lesson-labs/EndToEndLabs.jsx": "3301bc83d4ade95dbb583b44f2f51ae760a9eadc4def2f5e7847cef86fd5b0d3",
+      "src/learn/data/curriculum/blueprints/end-to-end-supervised-learning-error-analysis.js": "d49616e0ab430023eafe36d375b9a2455ee195afb66caed714f6d3df4d59514c"
+     }
+    },
+    "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+   },
+   {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/review.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:07:53.623Z",
+     "manuscript": "src/learn/data/topics/end-to-end-supervised-learning-error-analysis.jsx",
+     "visualSpecifications": "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/review.md",
+     "files": {
+      "src/learn/data/topics/end-to-end-supervised-learning-error-analysis.jsx": "cb5236f2556402c0c06bdd3c88f1ffb62fa1d32e7c042fcd953432dbd57e7e5a",
+      "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/review.md": "f463ebb9a4da544b3afa9b6d641a2d676ad3d78cf8185ab6d795cc485fde30c7",
+      "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/author-checks.json": "1c190d996551f4382f8d7e7882a6b434fe2c239dc3aceb6571dd4af104f154c2",
+      "src/learn/data/curriculum/blueprints/end-to-end-supervised-learning-error-analysis.js": "ea88c483217090a37c31c401b13c647c5c104323129274461f86b2e857e1bde2",
+      "src/learn/data/endtoend-examples.js": "49e70022f5765258831f9cbe6a6a439c96c654fb839977dd5523ab2b7d1ecb89",
+      "src/learn/components/lesson-labs/EndToEndIntuitionFigures.jsx": "6e5eb9d54e7fa155257972d2bd06df8bd726ef937ad35efc03c77e5b76610b6b",
+      "src/learn/components/lesson-labs/endtoend-intuition.css": "1a3cffcb0b49bfcaa42aff9235e35ac42c41800fbf0a7d800548dfc721d7a132",
+      "src/learn/components/lesson-labs/EndToEndLabs.jsx": "862111f0af25531b242ae6e684ad81eff6cbcc388be6fdf3eb9451a217116cd7"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:12:08.221Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/end-to-end-supervised-learning-error-analysis.jsx": "cb5236f2556402c0c06bdd3c88f1ffb62fa1d32e7c042fcd953432dbd57e7e5a",
+      "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/review.md": "f463ebb9a4da544b3afa9b6d641a2d676ad3d78cf8185ab6d795cc485fde30c7",
+      "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/author-checks.json": "1c190d996551f4382f8d7e7882a6b434fe2c239dc3aceb6571dd4af104f154c2",
+      "src/learn/data/curriculum/blueprints/end-to-end-supervised-learning-error-analysis.js": "ea88c483217090a37c31c401b13c647c5c104323129274461f86b2e857e1bde2",
+      "src/learn/data/endtoend-examples.js": "49e70022f5765258831f9cbe6a6a439c96c654fb839977dd5523ab2b7d1ecb89",
+      "src/learn/components/lesson-labs/EndToEndIntuitionFigures.jsx": "6e5eb9d54e7fa155257972d2bd06df8bd726ef937ad35efc03c77e5b76610b6b",
+      "src/learn/components/lesson-labs/endtoend-intuition.css": "1a3cffcb0b49bfcaa42aff9235e35ac42c41800fbf0a7d800548dfc721d7a132",
+      "src/learn/components/lesson-labs/EndToEndLabs.jsx": "862111f0af25531b242ae6e684ad81eff6cbcc388be6fdf3eb9451a217116cd7",
+      "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/independent-checks.json": "b2edee1e607f162d4dd1d3e63e9c6372009c59cad5dbd16e4a4dd8cec8dd5d7e",
+      "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/independent-review.md": "6f4eff938d8d4018abcf4e5240b4f77ab3f3ac2f101fa1ba087ce54a0fb4a181",
+      "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/browser-checks.json": "d4817850fdfd47d217616820a985e2d9798a1baa8647addec17021363a5d70dc",
+      "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+      "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+      "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+      "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+      "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+      "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+     },
+     "evidence": {
+      "author": "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/author-checks.json",
+      "independent": "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/independent-checks.json",
+      "browser": "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/browser-checks.json",
+      "integration": "docs/teaching/concept-intuition/integration-checks.json"
+     },
+     "presentationReviews": [
+      "docs/teaching/lesson-navigation/presentation-review.json",
+      "docs/teaching/lesson-endings/presentation-review.json",
+      "docs/teaching/lesson-code-access/presentation-review.json",
+      "docs/teaching/lesson-code-access/copy-feedback-review.json"
+     ]
+    },
+    "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+   }
+  ]
+ }
+}

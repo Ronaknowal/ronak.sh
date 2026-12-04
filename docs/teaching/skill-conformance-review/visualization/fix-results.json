@@ -1,0 +1,374 @@
+{
+ "server": "dist-fix-viz on http://localhost:7049 (vite preview), Edge with default font 32 px",
+ "widths": {
+  "390": {
+   "rootFont": "32px",
+   "column": 350,
+   "drawings": 7,
+   "labels": 131,
+   "minLabelPx": 14.58,
+   "pageDrawingIssues": 0,
+   "consoleErrors": 0,
+   "docScroll": 0,
+   "scrollers": [
+    "PRE. 1026>348",
+    "PRE. 1104>348"
+   ],
+   "tables": [
+    "cards sw 350/350",
+    "cards sw 350/350",
+    "cards sw 350/350",
+    "cards sw 350/350"
+   ],
+   "midWordBreaks": [
+    "Visualization",
+    "visualization_pipeline.py",
+    "visualization_library_views.py",
+    "run_visualization_libraries.sh"
+   ],
+   "clipped": [],
+   "selects": {
+    "checked": 2,
+    "options": [
+     {
+      "option": "2, 2, 4",
+      "text": 91,
+      "room": 274,
+      "fits": true
+     },
+     {
+      "option": "2, 2, 2, 2",
+      "text": 126,
+      "room": 274,
+      "fits": true
+     }
+    ]
+   },
+   "literals": [],
+   "hyphenMinus": [],
+   "practiceLeaksInBody": [],
+   "labs": [
+    {
+     "lab": "visual-histogram",
+     "states": 66,
+     "minFs": 14.5833,
+     "distinct": 66,
+     "issues": [],
+     "leaks": []
+    },
+    {
+     "lab": "visual-scales",
+     "states": 199,
+     "minFs": 14.5833,
+     "distinct": 199,
+     "issues": [],
+     "leaks": []
+    }
+   ],
+   "controls": {
+    "histogram slider": [
+     {
+      "drawing": "Eight observations 1, 1, 2, ",
+      "gapBelowDrawing": 87,
+      "drawingTopToControlBottom": 507,
+      "screen": 844
+     }
+    ],
+    "histogram number": [
+     {
+      "drawing": "Eight observations 1, 1, 2, ",
+      "gapBelowDrawing": 78,
+      "drawingTopToControlBottom": 515,
+      "screen": 844
+     }
+    ],
+    "scale slider": [
+     {
+      "drawing": "Two axes from 1 to 100. Line",
+      "gapBelowDrawing": 87,
+      "drawingTopToControlBottom": 333,
+      "screen": 844
+     }
+    ],
+    "scale number": [
+     {
+      "drawing": "Two axes from 1 to 100. Line",
+      "gapBelowDrawing": 78,
+      "drawingTopToControlBottom": 341,
+      "screen": 844
+     }
+    ],
+    "scale reset": [
+     {
+      "drawing": "Two axes from 1 to 100. Line",
+      "gapBelowDrawing": 192,
+      "drawingTopToControlBottom": 455,
+      "screen": 844
+     }
+    ],
+    "histogram select": [
+     {
+      "drawing": "Eight observations 1, 1, 2, ",
+      "gapBelowDrawing": 251,
+      "drawingTopToControlBottom": 688,
+      "screen": 844
+     }
+    ]
+   },
+   "codeFileNames": [
+    "run_visualization.sh",
+    "run_visualization_libraries.sh",
+    "visualization_pipeline.py",
+    "wine.csv",
+    "visualization_library_views.py",
+    "run_visualization.sh",
+    "run_visualization_libraries.sh"
+   ]
+  },
+  "768": {
+   "rootFont": "32px",
+   "column": 691,
+   "drawings": 7,
+   "labels": 131,
+   "minLabelPx": 24.01,
+   "pageDrawingIssues": 0,
+   "consoleErrors": 0,
+   "docScroll": 0,
+   "scrollers": [
+    "PRE. 1026>689",
+    "PRE. 1104>689"
+   ],
+   "tables": [
+    "cards sw 691/691",
+    "table sw 691/691",
+    "table sw 691/691",
+    "table sw 691/691"
+   ],
+   "midWordBreaks": [],
+   "clipped": [],
+   "selects": {
+    "checked": 2,
+    "options": [
+     {
+      "option": "2, 2, 4",
+      "text": 91,
+      "room": 250,
+      "fits": true
+     },
+     {
+      "option": "2, 2, 2, 2",
+      "text": 126,
+      "room": 250,
+      "fits": true
+     }
+    ]
+   },
+   "literals": [],
+   "hyphenMinus": [],
+   "practiceLeaksInBody": [],
+   "labs": [
+    {
+     "lab": "visual-histogram",
+     "states": 66,
+     "minFs": 24.0075,
+     "distinct": 66,
+     "issues": [],
+     "leaks": []
+    },
+    {
+     "lab": "visual-scales",
+     "states": 199,
+     "minFs": 24.006510416666668,
+     "distinct": 199,
+     "issues": [],
+     "leaks": []
+    }
+   ],
+   "controls": {
+    "histogram slider": [
+     {
+      "drawing": "Eight observations 1, 1, 2, ",
+      "gapBelowDrawing": 87,
+      "drawingTopToControlBottom": 758,
+      "screen": 1024
+     }
+    ],
+    "histogram number": [
+     {
+      "drawing": "Eight observations 1, 1, 2, ",
+      "gapBelowDrawing": 78,
+      "drawingTopToControlBottom": 767,
+      "screen": 1024
+     }
+    ],
+    "scale slider": [
+     {
+      "drawing": "Two axes from 1 to 100. Line",
+      "gapBelowDrawing": 87,
+      "drawingTopToControlBottom": 446,
+      "screen": 1024
+     }
+    ],
+    "scale number": [
+     {
+      "drawing": "Two axes from 1 to 100. Line",
+      "gapBelowDrawing": 78,
+      "drawingTopToControlBottom": 454,
+      "screen": 1024
+     }
+    ],
+    "scale reset": [
+     {
+      "drawing": "Two axes from 1 to 100. Line",
+      "gapBelowDrawing": 78,
+      "drawingTopToControlBottom": 454,
+      "screen": 1024
+     }
+    ],
+    "histogram select": [
+     {
+      "drawing": "Eight observations 1, 1, 2, ",
+      "gapBelowDrawing": 78,
+      "drawingTopToControlBottom": 767,
+      "screen": 1024
+     }
+    ]
+   },
+   "codeFileNames": [
+    "run_visualization.sh",
+    "run_visualization_libraries.sh",
+    "visualization_pipeline.py",
+    "wine.csv",
+    "visualization_library_views.py",
+    "run_visualization.sh",
+    "run_visualization_libraries.sh"
+   ]
+  },
+  "1280": {
+   "rootFont": "32px",
+   "column": 760,
+   "drawings": 7,
+   "labels": 131,
+   "minLabelPx": 24,
+   "pageDrawingIssues": 0,
+   "consoleErrors": 0,
+   "docScroll": 0,
+   "scrollers": [
+    "PRE. 1030>758",
+    "PRE. 1108>758"
+   ],
+   "tables": [
+    "table sw 760/760",
+    "table sw 760/760",
+    "table sw 760/760",
+    "table sw 760/760"
+   ],
+   "midWordBreaks": [
+    "run_visualization_libraries.sh"
+   ],
+   "clipped": [],
+   "selects": {
+    "checked": 2,
+    "options": [
+     {
+      "option": "2, 2, 4",
+      "text": 91,
+      "room": 285,
+      "fits": true
+     },
+     {
+      "option": "2, 2, 2, 2",
+      "text": 126,
+      "room": 285,
+      "fits": true
+     }
+    ]
+   },
+   "literals": [],
+   "hyphenMinus": [],
+   "practiceLeaksInBody": [],
+   "labs": [
+    {
+     "lab": "visual-histogram",
+     "states": 66,
+     "minFs": 25.333128078817737,
+     "distinct": 66,
+     "issues": [],
+     "leaks": []
+    },
+    {
+     "lab": "visual-scales",
+     "states": 199,
+     "minFs": 25.333333333333336,
+     "distinct": 199,
+     "issues": [],
+     "leaks": []
+    }
+   ],
+   "controls": {
+    "histogram slider": [
+     {
+      "drawing": "Eight observations 1, 1, 2, ",
+      "gapBelowDrawing": 87,
+      "drawingTopToControlBottom": 800,
+      "screen": 900
+     }
+    ],
+    "histogram number": [
+     {
+      "drawing": "Eight observations 1, 1, 2, ",
+      "gapBelowDrawing": 78,
+      "drawingTopToControlBottom": 809,
+      "screen": 900
+     }
+    ],
+    "scale slider": [
+     {
+      "drawing": "Two axes from 1 to 100. Line",
+      "gapBelowDrawing": 87,
+      "drawingTopToControlBottom": 462,
+      "screen": 900
+     }
+    ],
+    "scale number": [
+     {
+      "drawing": "Two axes from 1 to 100. Line",
+      "gapBelowDrawing": 78,
+      "drawingTopToControlBottom": 470,
+      "screen": 900
+     }
+    ],
+    "scale reset": [
+     {
+      "drawing": "Two axes from 1 to 100. Line",
+      "gapBelowDrawing": 78,
+      "drawingTopToControlBottom": 470,
+      "screen": 900
+     }
+    ],
+    "histogram select": [
+     {
+      "drawing": "Eight observations 1, 1, 2, ",
+      "gapBelowDrawing": 78,
+      "drawingTopToControlBottom": 809,
+      "screen": 900
+     }
+    ]
+   },
+   "codeFileNames": [
+    "run_visualization.sh",
+    "run_visualization_libraries.sh",
+    "visualization_pipeline.py",
+    "wine.csv",
+    "visualization_library_views.py",
+    "run_visualization.sh",
+    "run_visualization_libraries.sh"
+   ]
+  }
+ },
+ "notes": [
+  "scrollers are the two shared RemoteCodeBlock <pre> blocks (shared code-block follow-up)",
+  "mid-word breaks listed are the shared page H1 and shared code headers/download list file names",
+  "labelcheck.cjs and labelcheck-fill.cjs (copied with URL/profile changed) report 0 issues on 12 svgs/131 labels and both labs at 390, 768 and 1280"
+ ]
+}

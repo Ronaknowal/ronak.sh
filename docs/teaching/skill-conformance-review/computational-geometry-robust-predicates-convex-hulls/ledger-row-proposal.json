@@ -1,0 +1,186 @@
+{
+  "revision": 5,
+  "deliveryMode": "full",
+  "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-11-27T22:26:22.803158Z",
+    "manuscript": "src/learn/data/topics/computational-geometry-robust-predicates-convex-hulls.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/ComputationalGeometryLabs.jsx",
+    "files": {
+      "src/learn/data/topics/computational-geometry-robust-predicates-convex-hulls.jsx": "c29b733edf6d84d9f7462399ad7dbcb0aa837eb5474e2c8fed3a13b43d3bf249",
+      "src/learn/components/lesson-labs/ComputationalGeometryLabs.jsx": "49bd412fc155ef36e4da6ce8d33f725a905c83906c713bdd7b9bcf0f1c8376b8",
+      "src/learn/components/lesson-labs/computational-geometry-labs.css": "96c1f86e722488dff20c56e6814b8470f5d659c98e96b45d0e97221465ad5a19",
+      "src/learn/components/lesson-labs/GeometryLibraryBridge.jsx": "b6cc33e6bf82db0d6e042f2d15953cf74069b400ac4a66561608c8de8a38dac4",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+      "src/learn/components/lesson-labs/RunnableExample.jsx": "ab88ea2bc0a11e9ba606168de2207ea7878b3124026d0a8950c0659fc43470a6",
+      "src/learn/components/lesson-labs/DsaPractice.jsx": "a1a527470506a8f1c3c8ee494b73de3158174f95527122eaf41dd906fce242e7",
+      "src/learn/components/lesson-labs/MechanismProgram.jsx": "fbfc528a749cc8d372a2ec73ab6b18787271432aac3cc59130eadd82a2752cf2",
+      "src/learn/data/computational-geometry-models.js": "3c0d65f42e4b2cfc3ce7586df60ed0a162835aa686191f89901abd2a61d62876",
+      "src/learn/data/computational-geometry-examples.js": "66d9e98db6d0780c272cf862fa98a1011217dc4171791cec12393d8d06f9074d",
+      "src/learn/data/computational-geometry-library-output.json": "6223060438ff92df695cae13a1e824b9ec7c8a4a384a5e612f3f12126d111554",
+      "src/learn/data/practice/computational-geometry-robust-predicates-convex-hulls.js": "2005c64cb3226365c84a1a020d3f38f9cdb6817b4892d8597e8afb8a4fd3dbd3",
+      "public/learn-assets/computational-geometry-robust-predicates-convex-hulls/computational_geometry_mechanisms.py": "5258325268559f699d3ad42fa54bbb56d7f43d5b6e5cadca7e526304c8c0caa4",
+      "public/learn-assets/computational-geometry-robust-predicates-convex-hulls/hull_library.py": "c60f80a4b016e7ddf7f108e579816becc3a073df56657b6be965052710b64e49"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+        "status": "complete"
+      },
+      "implementation": {
+        "status": "complete"
+      },
+      "record": "docs/teaching/COMPUTATIONAL-GEOMETRY-VERIFICATION.md",
+      "legacyReview": true
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.542Z",
+        "manuscript": "src/learn/data/topics/computational-geometry-robust-predicates-convex-hulls.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/computational-geometry-robust-predicates-convex-hulls.jsx": "86cd3e801ab261c58bacad0e09a223ce300723f117ba6eaa532368fed258dd38",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/computational-geometry-robust-predicates-convex-hulls.js": "f69e07cfaa26fdf83ee1305ace9be8a2a29e9ae3b2631c786c7adb28a3f09baa",
+          "src/learn/data/computational-geometry-examples.js": "0604ad285016a72363515606af24476f96b4213d38c43a25789f99f4599a7ff4"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.543Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/computational-geometry-robust-predicates-convex-hulls.jsx": "86cd3e801ab261c58bacad0e09a223ce300723f117ba6eaa532368fed258dd38",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/components/lesson-labs/ComputationalGeometryLabs.jsx": "fba303d3bd8006408988e0428a0050f36b45e2a2436c604b49be21e19840aa13",
+          "src/learn/data/computational-geometry-models.js": "cdeec084e7c77f7f0de5c8c8453a9086b47b409a5ee9e2710725670f1b3d615d",
+          "src/learn/components/lesson-labs/computational-geometry-labs.css": "ead0b07c205c062192f73b2dec0a003fd7da47fea301648d4667b55a41f81a41",
+          "src/learn/data/computational-geometry-examples.js": "0604ad285016a72363515606af24476f96b4213d38c43a25789f99f4599a7ff4",
+          "src/learn/data/practice/computational-geometry-robust-predicates-convex-hulls.js": "f7928a09ffc52455ff9824848c80e36b466bf9d5eaab9acbf5c2bcf3f2db0626",
+          "src/learn/data/curriculum/blueprints/computational-geometry-robust-predicates-convex-hulls.js": "f69e07cfaa26fdf83ee1305ace9be8a2a29e9ae3b2631c786c7adb28a3f09baa"
+        }
+      },
+      "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+    },
+    {
+      "revision": 3,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T16:34:19.619Z",
+        "manuscript": "src/learn/data/topics/computational-geometry-robust-predicates-convex-hulls.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/computational-geometry-robust-predicates-convex-hulls.jsx": "86cd3e801ab261c58bacad0e09a223ce300723f117ba6eaa532368fed258dd38",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/computational-geometry-robust-predicates-convex-hulls.js": "f69e07cfaa26fdf83ee1305ace9be8a2a29e9ae3b2631c786c7adb28a3f09baa",
+          "src/learn/data/computational-geometry-examples.js": "0604ad285016a72363515606af24476f96b4213d38c43a25789f99f4599a7ff4",
+          "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T16:34:19.619Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/computational-geometry-robust-predicates-convex-hulls.jsx": "86cd3e801ab261c58bacad0e09a223ce300723f117ba6eaa532368fed258dd38",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/components/lesson-labs/ComputationalGeometryLabs.jsx": "6edb4c4dbc09d7b053db26c7f09ff7e3ae44a5f82fe94dd922ba52a7806e68bb",
+          "src/learn/data/computational-geometry-models.js": "cdeec084e7c77f7f0de5c8c8453a9086b47b409a5ee9e2710725670f1b3d615d",
+          "src/learn/components/lesson-labs/computational-geometry-labs.css": "ead0b07c205c062192f73b2dec0a003fd7da47fea301648d4667b55a41f81a41",
+          "src/learn/data/computational-geometry-examples.js": "0604ad285016a72363515606af24476f96b4213d38c43a25789f99f4599a7ff4",
+          "src/learn/data/practice/computational-geometry-robust-predicates-convex-hulls.js": "f7928a09ffc52455ff9824848c80e36b466bf9d5eaab9acbf5c2bcf3f2db0626",
+          "src/learn/data/curriculum/blueprints/computational-geometry-robust-predicates-convex-hulls.js": "f69e07cfaa26fdf83ee1305ace9be8a2a29e9ae3b2631c786c7adb28a3f09baa"
+        }
+      },
+      "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+    },
+    {
+      "revision": 4,
+      "deliveryMode": "full",
+      "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:20.172Z",
+        "manuscript": "src/learn/data/topics/computational-geometry-robust-predicates-convex-hulls.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/computational-geometry-robust-predicates-convex-hulls.jsx": "22a850dcad87fb773e662c0de2b2ccce7ce6a6520cd3eb6fb73f9096c7f5f44a",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/computational-geometry-robust-predicates-convex-hulls.js": "f69e07cfaa26fdf83ee1305ace9be8a2a29e9ae3b2631c786c7adb28a3f09baa",
+          "src/learn/data/computational-geometry-examples.js": "0604ad285016a72363515606af24476f96b4213d38c43a25789f99f4599a7ff4",
+          "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b",
+          "src/learn/components/lesson-labs/GeometryLibraryBridge.jsx": "1da0ec927ceb9902fb7d7b8f79671b0c66f89c31e1cac49b76c2a82370c95e5d",
+          "src/learn/data/computational-geometry-library-output.json": "508adb43ca7f67102262e7c55319eae088ec48ef7ea0f8c029e82ce3a8215c9a",
+          "public/learn-assets/computational-geometry-robust-predicates-convex-hulls/computational_geometry_mechanisms.py": "6f599a25b5d506cd90d3865602776d115e9711c633222e31dd74282c28866e0f",
+          "public/learn-assets/computational-geometry-robust-predicates-convex-hulls/hull_library.py": "06d7d6ecff699a53dc642b9b679ea2e28c1ee6c553bd5424ff4fff94a884f3c5"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:20.204Z",
+        "reviewedFiles": {
+          "public/learn-assets/computational-geometry-robust-predicates-convex-hulls/computational_geometry_mechanisms.py": "6f599a25b5d506cd90d3865602776d115e9711c633222e31dd74282c28866e0f",
+          "public/learn-assets/computational-geometry-robust-predicates-convex-hulls/hull_library.py": "06d7d6ecff699a53dc642b9b679ea2e28c1ee6c553bd5424ff4fff94a884f3c5",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/lesson-labs/ComputationalGeometryLabs.jsx": "6edb4c4dbc09d7b053db26c7f09ff7e3ae44a5f82fe94dd922ba52a7806e68bb",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/GeometryLibraryBridge.jsx": "1da0ec927ceb9902fb7d7b8f79671b0c66f89c31e1cac49b76c2a82370c95e5d",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/MechanismProgram.jsx": "347fde8eefd4ce624c0db36597d4a421412a7c70a60e4a553a708f30f4b9d920",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/computational-geometry-labs.css": "ead0b07c205c062192f73b2dec0a003fd7da47fea301648d4667b55a41f81a41",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/mechanism-program.css": "a2758dfc67cd54052aebf4f753b08fa66a054766da862bdb9aa6fa0c54e83316",
+          "src/learn/data/computational-geometry-examples.js": "0604ad285016a72363515606af24476f96b4213d38c43a25789f99f4599a7ff4",
+          "src/learn/data/computational-geometry-library-output.json": "508adb43ca7f67102262e7c55319eae088ec48ef7ea0f8c029e82ce3a8215c9a",
+          "src/learn/data/computational-geometry-models.js": "cdeec084e7c77f7f0de5c8c8453a9086b47b409a5ee9e2710725670f1b3d615d",
+          "src/learn/data/curriculum/blueprints/computational-geometry-robust-predicates-convex-hulls.js": "f69e07cfaa26fdf83ee1305ace9be8a2a29e9ae3b2631c786c7adb28a3f09baa",
+          "src/learn/data/practice/computational-geometry-robust-predicates-convex-hulls.js": "f7928a09ffc52455ff9824848c80e36b466bf9d5eaab9acbf5c2bcf3f2db0626",
+          "src/learn/data/topics/computational-geometry-robust-predicates-convex-hulls.jsx": "22a850dcad87fb773e662c0de2b2ccce7ce6a6520cd3eb6fb73f9096c7f5f44a",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+        }
+      },
+      "nextAction": "Scoped implementation-depth revision complete; retain source-bound evidence. User acceptance remains separate."
+    }
+  ],
+  "nextAction": "Closure review of docs/teaching/skill-conformance-review/computational-geometry-robust-predicates-convex-hulls/review.md (Corrections); scripts/build-dsa-library-bridges.mjs still writes the old Generated-by header for the geometry download, and scripts/verify-computational-geometry.py pins the old practice answers; then coordinator CI before recording implementation complete."
+}

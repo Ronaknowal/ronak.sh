@@ -1,0 +1,451 @@
+{
+ "topicId": "weight-initialization-xavier-kaiming-p",
+ "row": {
+  "revision": 7,
+  "deliveryMode": "full",
+  "record": "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/reading-flow-revision.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-12-03T02:56:00.000Z",
+   "manuscript": "src/learn/data/topics/weight-initialization-xavier-kaiming-p.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/InitializationBuildupFigures.jsx",
+   "files": {
+    "src/learn/data/topics/weight-initialization-xavier-kaiming-p.jsx": "39a797c0ff05541d5807c94c275d467c97ec3fa1e5bae1e620b23fc0e94849c9",
+    "src/learn/components/lesson-labs/InitializationBuildupFigures.jsx": "b80c9f2a9f9a188804856facf838b52d34ee01dbdcb575fddec060187aa47ec6",
+    "src/learn/components/lesson-labs/WeightInitializationLabs.jsx": "bbd122d60d360770d61f2aba483fa55dcbff9fe59af93bfcbbf2b5522b077d6c",
+    "src/learn/components/lesson-labs/InitializationUpdateIntuition.jsx": "ada66bc1c328a436010e13a28342c04b0cd451f82ad2fde385b183039a8c66ad",
+    "src/learn/components/lesson-labs/weight-initialization/WiShared.jsx": "79e78db00034ea2b2489ccc11a44a00b2c6861ae367cf79050377f71ae5fdfbc",
+    "src/learn/components/lesson-labs/weight-initialization/wi-reader.css": "4b913e24aa354dd091223124344fe3ca5154573f446b0c08d4eaa462d6b0ce1b",
+    "src/learn/components/lesson-labs/initialization-buildup.css": "806fb3aecb4f74a61586bd4afa6a28829710b92cf0f679cadf262015f0160a33",
+    "src/learn/components/lesson-labs/weight-initialization.css": "d929338b398a75fd6828a37aa14b536efb07fb340a9acafa833131aea203b1b3",
+    "src/learn/components/lesson-labs/initialization-update-intuition.css": "9b61e08b61830e83513b8977f1d41871407c7208128022a15d5d8fea4d94b4b1",
+    "src/learn/data/weight-initialization-buildup.js": "97604ec1cf00d41514484d549a2dca973459262503ee50fd7ad0eea5e2a28a5a",
+    "src/learn/data/weight-initialization-models.js": "eb96cb95ae140363120dfac48740173c691b661f2b00da459595369d27d0bcb7",
+    "src/learn/data/weight-initialization-measurements.json": "5e363fcad6069ab59776512459f2a1049e98365a2f98405fb7a1471792e0eb1e",
+    "public/learn-assets/weight-initialization-xavier-kaiming-p/initialization-experiments.py": "8131e8d5f22945fdda07a8ae0ed1f65910294d019ce63bcf2c4036dba1fb7456",
+    "public/learn-assets/weight-initialization-xavier-kaiming-p/initialization_library_bridge.py": "f3aaa7585dcd00fc4a80386ba6259492b79b0fd6a9cabe879b152cb90e12f6c8",
+    "public/learn-assets/weight-initialization-xavier-kaiming-p/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+    "public/learn-assets/weight-initialization-xavier-kaiming-p/calculated-inputs.json": "5eb7934b301fb95d6bb35c875c84a6dcdff94a80d4c7882f28ab1982139b7c84",
+    "public/learn-assets/weight-initialization-xavier-kaiming-p/data-provenance.md": "99f9642fd857a8016b16245faaed86f7fea2e3ac028a1da01ba4f74ff23602e8"
+   }
+  },
+  "implementation": {
+   "status": "in-progress",
+   "completedAt": "2026-10-04T14:09:51.410Z",
+   "reviewedFiles": {
+    "docs/teaching/deep-learning-beginner/reading-flow-checks.json": "a485047de79156b7de04ce236a37407598cf3b7317dfc41f91fd96eb70ba2817",
+    "docs/teaching/deep-learning-beginner/reading-flow.md": "23896b3fb228efc2f80f1283ec33319faea8529cc8f36aa56328148e97048dab",
+    "docs/teaching/deep-learning-beginner/visual-vocabulary.md": "175f9b38a2db3182381992b57c1fbdf2d78d9bfe1aede2ba0131b5049797b37d",
+    "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/author-checks-flow.json": "fd689ae90664b628efd2bb1ef309a159570c37e856637858e45a57838d8f85b1",
+    "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/reading-flow-review.md": "e855a29e2cd9800e9887acbaeecb3c06d59dc9c562381fa5d25707ce55ca7940",
+    "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/reading-flow-revision.md": "6c82e35a96fa2bd2f50e8e01d4f51e987f90ef91ee6d6b97ea5990a201d5f2b3",
+    "public/learn-assets/weight-initialization-xavier-kaiming-p/data-provenance.md": "b7308c4d0db30259537824cda0056bdb6febd625f213d39269804cb89da5ac20",
+    "public/learn-assets/weight-initialization-xavier-kaiming-p/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+    "public/learn-assets/weight-initialization-xavier-kaiming-p/initialization-experiments.py": "ebbda7c930adebd9fffc1688071d3b4d0a0eb82f4be0cc7420a511e3403422e7",
+    "public/learn-assets/weight-initialization-xavier-kaiming-p/initialization_library_bridge.py": "6b48fdd5163f59cbcbfd762f5c23b636cc8ecfda04f7a98362f8956b77c9becd",
+    "scripts/verify-weight-initialization-beginner.mjs": "43e7951015be19730896697043665fca53ee8758059ed2b831d8461ff32f3b8a",
+    "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+    "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+    "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+    "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+    "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+    "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+    "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+    "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+    "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+    "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+    "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+    "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+    "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+    "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+    "src/learn/components/lesson-endings.css": "62ca8c3249d3e360b0198e60c20ae6e459b5cf519233cb79f8fdc2be247e4f2a",
+    "src/learn/components/lesson-guide.css": "39ee8bb8a81f4a65517702cafe897c74967af59989cc0a0c64a747be3d0de6d1",
+    "src/learn/components/lesson-labs/InitializationBuildupFigures.jsx": "50a1b8c621e3f58f1ddfd667aa7257ac83645b95730b2bd5a27066220f5d3b77",
+    "src/learn/components/lesson-labs/InitializationUpdateIntuition.jsx": "5fa1b7a8a344ed7975b370c1c0f6de2c9d55b2083aaad7a3373a382966ccb717",
+    "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+    "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+    "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+    "src/learn/components/lesson-labs/WeightInitializationLabs.jsx": "ce398db42420983d192999b2b70ed98b7dc543d2691e33c31989b30c8020e096",
+    "src/learn/components/lesson-labs/initialization-buildup.css": "2edc0c53ac76dba34e417c55a287b06f730f4edaedf04617022bee7d9f5d3ac9",
+    "src/learn/components/lesson-labs/initialization-update-intuition.css": "9b61e08b61830e83513b8977f1d41871407c7208128022a15d5d8fea4d94b4b1",
+    "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+    "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+    "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+    "src/learn/components/lesson-labs/weight-initialization.css": "d929338b398a75fd6828a37aa14b536efb07fb340a9acafa833131aea203b1b3",
+    "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+    "src/learn/data/topics/weight-initialization-xavier-kaiming-p.jsx": "63330c774fa356486921b079701fd80977fc6fa52c5455537e768b4d86aabd47",
+    "src/learn/data/weight-initialization-buildup.js": "97604ec1cf00d41514484d549a2dca973459262503ee50fd7ad0eea5e2a28a5a",
+    "src/learn/data/weight-initialization-measurements.json": "5e363fcad6069ab59776512459f2a1049e98365a2f98405fb7a1471792e0eb1e",
+    "src/learn/data/weight-initialization-models.js": "eb96cb95ae140363120dfac48740173c691b661f2b00da459595369d27d0bcb7",
+    "src/learn/learning-base.css": "78c1e8b17f8595cd67dc5c2515b9215de404adbf9b13f84f4b6a90f23e119d34",
+    "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+    "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/proposed-reconciliation-packet.json": "f0997fe6a934359b582244070833b6e135fe35390426dc90e9ee5237f9dcc014",
+    "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/report.md": "77e1b1b5375773669ade95cb009824ce59f7e6b5e6f5b10d6a64e13a6d9eb07f",
+    "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-reconciliation-acceptance.json": "e7bf0a244d3d46fb7c7bc9083e93df62068bd33d440bd7fbb87283a5452ea298"
+   },
+   "evidence": {
+    "author": "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/author-checks-flow.json",
+    "independent": "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/reading-flow-review.md",
+    "integration": "docs/teaching/deep-learning-beginner/reading-flow-checks.json"
+   },
+   "presentationReviews": [
+    "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-reconciliation-acceptance.json",
+    {
+     "date": "2026-10-22",
+     "record": "docs/teaching/reader-text-size/presentation-review.json",
+     "review": "docs/teaching/reader-text-size/README.md",
+     "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+    },
+    {
+     "date": "2026-11-27",
+     "record": "docs/teaching/table-presentation/presentation-review.json",
+     "review": "docs/teaching/table-presentation/README.md",
+     "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+    },
+    {
+     "date": "2026-11-27",
+     "record": "docs/teaching/code-presentation/presentation-review.json",
+     "review": "docs/teaching/code-presentation/README.md",
+     "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+    }
+   ]
+  },
+  "nextAction": "Skill-conformance targeted fixes applied (review.md Corrections); independent closure review, then integrate.",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "content-first",
+    "record": "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/design.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/lesson.md",
+     "visualSpecifications": "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/visual-specifications.md",
+     "files": {
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/calculated-inputs.json": "5eb7934b301fb95d6bb35c875c84a6dcdff94a80d4c7882f28ab1982139b7c84",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/data-provenance.md": "f0a632ef8c94f03def527cd3cd8039d012e66291fcdd4a57d1d9ac486f1c35f6",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/design.md": "43ac695b72bb5bae1f74cdd5ed6dad98a8f41668c2d8cfbbcead94d0f0be0905",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/initialization-experiments.py": "8344ad0418e70c2b766bf8d9d3c3afb3ce85805fb101b25465487b06b8cc164b",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/lesson.md": "6f85aa4fdc58fb582b269a99b415137845279e3a0bbd64067a75dbb038f9eeb4",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/visual-specifications.md": "d740a014ae62457794d689eb4e4b51465b608d35c3969d787ca3bdbb2dc23296"
+     },
+     "completedAt": "2026-09-12T14:37:49.316Z"
+    },
+    "implementation": {
+     "status": "not-started"
+    },
+    "nextAction": "On an explicit finish request, pass --work finish and consume the complete manuscript, specifications, design/research and offline inputs. Implement the lesson and visuals/labs, execute final displayed programs, complete independent correctness and learning-experience review, applicable fixes/checks and integration. Content is complete; implementation has not started."
+   },
+   {
+    "revision": 2,
+    "deliveryMode": "content-first",
+    "record": "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/design.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/lesson.md",
+     "visualSpecifications": "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/visual-specifications.md",
+     "files": {
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/calculated-inputs.json": "5eb7934b301fb95d6bb35c875c84a6dcdff94a80d4c7882f28ab1982139b7c84",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/data-provenance.md": "f0a632ef8c94f03def527cd3cd8039d012e66291fcdd4a57d1d9ac486f1c35f6",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/design.md": "537c0732ae996b02649070831d1b11487d64cf78331ef1251316441f35fd8bd7",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/initialization-experiments.py": "8344ad0418e70c2b766bf8d9d3c3afb3ce85805fb101b25465487b06b8cc164b",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/lesson.md": "529178437882e9da30fcc1f641c7f408cae099d9aa9e729372b27ad98cf28ced",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/visual-specifications.md": "89c315f814f389a42613f225386687ddf3821094e9c9762844473bd9504beebf"
+     },
+     "completedAt": "2026-09-21T15:07:05.728Z"
+    },
+    "implementation": {
+     "status": "not-started"
+    },
+    "nextAction": "Content and topic-specific live-exploration specifications are complete. Under an authorized finish request, implement the prepared packet without learner prediction inputs or gates, then complete model/runtime, independent, accessibility and production review. See docs/teaching/LIVE-EXPLORATION-PREPARED-CONTENT.md."
+   },
+   {
+    "revision": 3,
+    "deliveryMode": "content-first",
+    "record": "docs/teaching/DEEP-LEARNING-CNN-IMPLEMENTATION.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/lesson.md",
+     "visualSpecifications": "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/visual-specifications.md",
+     "files": {
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/calculated-inputs.json": "5eb7934b301fb95d6bb35c875c84a6dcdff94a80d4c7882f28ab1982139b7c84",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/data-provenance.md": "f0a632ef8c94f03def527cd3cd8039d012e66291fcdd4a57d1d9ac486f1c35f6",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/design.md": "319ff28bf49a104ba13f990a11cb4299080d9512cc3221941fe19d86d6b451a6",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/initialization-experiments.py": "8344ad0418e70c2b766bf8d9d3c3afb3ce85805fb101b25465487b06b8cc164b",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/lesson.md": "96a1d170ec39ffc24219c841bef09179a3e7cdbb85a12af94b8643c5055839bb",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/visual-specifications.md": "60f8012ce301413a764cc73cd3af0fcb26c18c683648480b5c3d0562d57b0254",
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/initialization_library_bridge.py": "854edb6a411f4db6ffee05284d20c40568b3a7d041270419771aab827c2b5515"
+     },
+     "completedAt": "2026-09-21T21:02:01.458Z"
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-22T00:09:19.981199+00:00",
+     "reviewedFiles": {
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/calculated-inputs.json": "5eb7934b301fb95d6bb35c875c84a6dcdff94a80d4c7882f28ab1982139b7c84",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/data-provenance.md": "9a7a5db9457207c48dbdc3079e2fb1c924f502a552f1505e29a29cb6cb4d7a18",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/initialization-experiments.py": "8344ad0418e70c2b766bf8d9d3c3afb3ce85805fb101b25465487b06b8cc164b",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/initialization_library_bridge.py": "a23b106f241159e7e642d9663f26bee8407985eb2f2de4886c203409c96bf37a",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/native-verification.json": "b3bdb84a93ac50df4535916514467cbb0238c3c505c9a20eb55d80bdeb2a4cbf",
+      "src/learn/components/lesson-labs/WeightInitializationLabs.jsx": "5120b360a3d20199195227101844b76700b6771f2d386de11c8182e86a8314b4",
+      "src/learn/components/lesson-labs/weight-initialization.css": "3eb8ac965ed1d22cd1d5af63dceeedd6d92dc138f5fcf7528261a109d86caa52",
+      "src/learn/data/curriculum/blueprints/weight-initialization-xavier-kaiming-p.js": "ee7896fc1c5eb1b01e2d21b452b91fd43e4b4e696c03283242cbe76a0bf38cae",
+      "src/learn/data/topics/weight-initialization-xavier-kaiming-p.jsx": "df4a690ce487db087ea394ade5514767103f3681fd021a38965f2c9437f28148",
+      "src/learn/data/weight-initialization-measurements.json": "5e363fcad6069ab59776512459f2a1049e98365a2f98405fb7a1471792e0eb1e",
+      "src/learn/data/weight-initialization-models.js": "20bd9cafc4fe19495a2804a9e864adff5190458f8c465c08e70890fb3409688f"
+     },
+     "independentReview": "docs/teaching/evidence/initialization-independent-review.json",
+     "integrationRecord": "docs/teaching/DEEP-LEARNING-CNN-IMPLEMENTATION.md"
+    },
+    "nextAction": "Both phases complete at revision 3. Preserve the original prepared checkpoint and reuse source-bound verification. New changes require a scoped request; learner/user acceptance is separate."
+   },
+   {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/weight-initialization-xavier-kaiming-p/review.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:07:53.735Z",
+     "manuscript": "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/lesson.md",
+     "visualSpecifications": "docs/teaching/concept-intuition/weight-initialization-xavier-kaiming-p/review.md",
+     "files": {
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/lesson.md": "e77b0c723c02c9dcac541628a629e705a6418de28b74be13fb0c732cca895ccf",
+      "docs/teaching/concept-intuition/weight-initialization-xavier-kaiming-p/review.md": "6a093babfadaafe5ceba8c52a38da015c13eb12c016e280c5cbf70ef6f23d789",
+      "docs/teaching/concept-intuition/weight-initialization-xavier-kaiming-p/author-checks.json": "a90839dc4ac159a2576563c104dca5e9809c1db708caa609f44ef0c818562f07",
+      "src/learn/data/topics/weight-initialization-xavier-kaiming-p.jsx": "1145aa89e5676f2845acf2535828bb9cf45574e5a91e2460d75eb194deea382c",
+      "src/learn/components/lesson-labs/InitializationUpdateIntuition.jsx": "8cca86a9d7af53d6e0f0b76aea310990f075e15dcf369da066d507b4239f08bc",
+      "src/learn/components/lesson-labs/initialization-update-intuition.css": "72374b475e8d07da25e62ed002d89af452de36aa2cec5c7cbe48eada3e9c7973",
+      "scripts/generate-weight-initialization-lesson.mjs": "b9d6250570c64abccd8aa9bd482e21dcc76d13bc720727a49e3345f155c52633"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:12:08.403Z",
+     "reviewedFiles": {
+      "docs/teaching/drafts/weight-initialization-xavier-kaiming-p/lesson.md": "e77b0c723c02c9dcac541628a629e705a6418de28b74be13fb0c732cca895ccf",
+      "docs/teaching/concept-intuition/weight-initialization-xavier-kaiming-p/review.md": "6a093babfadaafe5ceba8c52a38da015c13eb12c016e280c5cbf70ef6f23d789",
+      "docs/teaching/concept-intuition/weight-initialization-xavier-kaiming-p/author-checks.json": "a90839dc4ac159a2576563c104dca5e9809c1db708caa609f44ef0c818562f07",
+      "src/learn/data/topics/weight-initialization-xavier-kaiming-p.jsx": "1145aa89e5676f2845acf2535828bb9cf45574e5a91e2460d75eb194deea382c",
+      "src/learn/components/lesson-labs/InitializationUpdateIntuition.jsx": "8cca86a9d7af53d6e0f0b76aea310990f075e15dcf369da066d507b4239f08bc",
+      "src/learn/components/lesson-labs/initialization-update-intuition.css": "72374b475e8d07da25e62ed002d89af452de36aa2cec5c7cbe48eada3e9c7973",
+      "scripts/generate-weight-initialization-lesson.mjs": "b9d6250570c64abccd8aa9bd482e21dcc76d13bc720727a49e3345f155c52633",
+      "docs/teaching/concept-intuition/weight-initialization-xavier-kaiming-p/independent-review.md": "fa7e5d6a191ee88f30f64174eb1da395f67615d8e154274089cafe805cb8fb71",
+      "scripts/review-network-architecture-intuition.mjs": "5185333ed3ee2340f3d1f1d25474db08870c76a3bd6fee4311dac897be3a78c7",
+      "docs/teaching/concept-intuition/weight-initialization-xavier-kaiming-p/independent-checks.json": "a4daca75f3e0c8de21d189d84ba3d3c2f7dae5d7d07294002b2b9f6102486082",
+      "docs/teaching/concept-intuition/weight-initialization-xavier-kaiming-p/browser-checks.json": "5baaed7874fe377619439f2418117bc846bc9f47e2cc4d486f7787c6caeb8388",
+      "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+      "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+      "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+      "scripts/lib/lesson-opening-annotations.mjs": "b88656acef65c27dc1c34921a2b9df6e6e1dc3aa849d84692fb4b6f6bd47a990",
+      "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+      "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+      "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+     },
+     "evidence": {
+      "author": "docs/teaching/concept-intuition/weight-initialization-xavier-kaiming-p/author-checks.json",
+      "independent": "docs/teaching/concept-intuition/weight-initialization-xavier-kaiming-p/independent-checks.json",
+      "browser": "docs/teaching/concept-intuition/weight-initialization-xavier-kaiming-p/browser-checks.json",
+      "integration": "docs/teaching/concept-intuition/integration-checks.json"
+     },
+     "presentationReviews": [
+      "docs/teaching/lesson-navigation/presentation-review.json",
+      "docs/teaching/lesson-endings/presentation-review.json",
+      "docs/teaching/lesson-code-access/presentation-review.json",
+      "docs/teaching/lesson-code-access/copy-feedback-review.json"
+     ]
+    },
+    "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+   },
+   {
+    "revision": 5,
+    "deliveryMode": "full",
+    "record": "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/beginner-revision.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-29T16:16:57.121Z",
+     "manuscript": "src/learn/data/topics/weight-initialization-xavier-kaiming-p.jsx",
+     "visualSpecifications": "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/beginner-revision.md",
+     "files": {
+      "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/beginner-revision.md": "308673eb676f30cbeee1a0f31eba6929772c8db5f2950c84ce9f76f05cbac9c7",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/data-provenance.md": "b7308c4d0db30259537824cda0056bdb6febd625f213d39269804cb89da5ac20",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/initialization-experiments.py": "ebbda7c930adebd9fffc1688071d3b4d0a0eb82f4be0cc7420a511e3403422e7",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/initialization_library_bridge.py": "6b48fdd5163f59cbcbfd762f5c23b636cc8ecfda04f7a98362f8956b77c9becd",
+      "src/learn/data/topics/weight-initialization-xavier-kaiming-p.jsx": "1aa9bdb6492c21f01e88ecd239abac7d585247c0e709afcf09e1c341a2dc722d"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-29T16:16:57.121Z",
+     "reviewedFiles": {
+      "docs/teaching/deep-learning-beginner/initialization-to-landmark-cnns-checks.json": "24f5d276886423c3c1ea80369b36019af5db8211490c2bcf63903c98b576745e",
+      "docs/teaching/deep-learning-beginner/initialization-to-landmark-cnns.md": "b78406dedd289b0667caf8f789ec8ae478bd320f40a0184f7945a814135dfa14",
+      "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/author-checks.json": "cf9c3e98a11aa745b730ac608d11aeaee6cb6d5d8c9d91aab81e64c308d57c09",
+      "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/beginner-review.md": "1073f9c283a3f53b0111757769030479dbbb43dae1b45c49cb44468740b32ab7",
+      "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/beginner-revision.md": "308673eb676f30cbeee1a0f31eba6929772c8db5f2950c84ce9f76f05cbac9c7",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/data-provenance.md": "b7308c4d0db30259537824cda0056bdb6febd625f213d39269804cb89da5ac20",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/initialization-experiments.py": "ebbda7c930adebd9fffc1688071d3b4d0a0eb82f4be0cc7420a511e3403422e7",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/initialization_library_bridge.py": "6b48fdd5163f59cbcbfd762f5c23b636cc8ecfda04f7a98362f8956b77c9becd",
+      "scripts/generate-weight-initialization-lesson.mjs": "701cbe11941cde4776a140ff923faf43b8288e1774a16f43eed67ecb4bf3ce32",
+      "scripts/verify-weight-initialization-beginner.mjs": "9f4b9447c2a3ff7aa7ff5c8868debf11f84688ea7f44336a263daf52e1cb4161",
+      "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+      "src/learn/components/content/Callout.jsx": "810f228309aa7c3e616fcbbb87bc76e768e1ef5c599e57699a9595bee873e758",
+      "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+      "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+      "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/Math.jsx": "427a466aaa33b2733c7b87cf9c2c8e2ed338a2f234764590b69fafc1b5952459",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+      "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+      "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+      "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+      "src/learn/components/lesson-labs/InitializationBuildupFigures.jsx": "da98b462630fbde4e93964477cca0f3112d767419aa2577ba18ae71c8b3de609",
+      "src/learn/components/lesson-labs/InitializationUpdateIntuition.jsx": "8cca86a9d7af53d6e0f0b76aea310990f075e15dcf369da066d507b4239f08bc",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+      "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+      "src/learn/components/lesson-labs/WeightInitializationLabs.jsx": "606f659a2da09086543c1f71718ffead5ff7c108e4ae20c81e096cf7638bcaa4",
+      "src/learn/components/lesson-labs/initialization-buildup.css": "1ff38a9faa4e69fb10f9b8b343027e4aee41627d556a7536c16ef6ec8a2a2532",
+      "src/learn/components/lesson-labs/initialization-update-intuition.css": "72374b475e8d07da25e62ed002d89af452de36aa2cec5c7cbe48eada3e9c7973",
+      "src/learn/components/lesson-labs/lessons.css": "83fec316b8b2c2665fba9ac98e68fbb961d90e7e6570bc416aed9f9f97369764",
+      "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+      "src/learn/components/lesson-labs/weight-initialization.css": "ed09b3b39647fd8fa06dae729d201eaa3f7467abc0e41a8a90d12933d4f972c1",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/data/topics/weight-initialization-xavier-kaiming-p.jsx": "1aa9bdb6492c21f01e88ecd239abac7d585247c0e709afcf09e1c341a2dc722d",
+      "src/learn/data/weight-initialization-buildup.js": "a35f01b222e4db81b608749fc3d31d48f80848d0b7f3c4a63025c7ea645e7e5a",
+      "src/learn/data/weight-initialization-measurements.json": "5e363fcad6069ab59776512459f2a1049e98365a2f98405fb7a1471792e0eb1e",
+      "src/learn/data/weight-initialization-models.js": "eb96cb95ae140363120dfac48740173c691b661f2b00da459595369d27d0bcb7",
+      "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+     },
+     "evidence": {
+      "author": "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/author-checks.json",
+      "independent": "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/beginner-review.md",
+      "integration": "docs/teaching/deep-learning-beginner/initialization-to-landmark-cnns-checks.json"
+     }
+    },
+    "nextAction": "Beginner buildup revision 5 (foundational anatomy, traced operation, composition and contrast throughout) is implemented, independently reviewed and integrated. User acceptance remains separate; revision 4 and the protected rollback copies are preserved. Further topics need a new scoped request."
+   },
+   {
+    "revision": 6,
+    "deliveryMode": "full",
+    "record": "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/reading-flow-revision.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-10-04T14:09:51.410Z",
+     "manuscript": "src/learn/data/topics/weight-initialization-xavier-kaiming-p.jsx",
+     "visualSpecifications": "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/reading-flow-revision.md",
+     "files": {
+      "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/reading-flow-revision.md": "6c82e35a96fa2bd2f50e8e01d4f51e987f90ef91ee6d6b97ea5990a201d5f2b3",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/data-provenance.md": "b7308c4d0db30259537824cda0056bdb6febd625f213d39269804cb89da5ac20",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/initialization-experiments.py": "ebbda7c930adebd9fffc1688071d3b4d0a0eb82f4be0cc7420a511e3403422e7",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/initialization_library_bridge.py": "6b48fdd5163f59cbcbfd762f5c23b636cc8ecfda04f7a98362f8956b77c9becd",
+      "src/learn/data/topics/weight-initialization-xavier-kaiming-p.jsx": "63330c774fa356486921b079701fd80977fc6fa52c5455537e768b4d86aabd47"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-10-04T14:09:51.410Z",
+     "reviewedFiles": {
+      "docs/teaching/deep-learning-beginner/reading-flow-checks.json": "a485047de79156b7de04ce236a37407598cf3b7317dfc41f91fd96eb70ba2817",
+      "docs/teaching/deep-learning-beginner/reading-flow.md": "23896b3fb228efc2f80f1283ec33319faea8529cc8f36aa56328148e97048dab",
+      "docs/teaching/deep-learning-beginner/visual-vocabulary.md": "175f9b38a2db3182381992b57c1fbdf2d78d9bfe1aede2ba0131b5049797b37d",
+      "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/author-checks-flow.json": "fd689ae90664b628efd2bb1ef309a159570c37e856637858e45a57838d8f85b1",
+      "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/reading-flow-review.md": "e855a29e2cd9800e9887acbaeecb3c06d59dc9c562381fa5d25707ce55ca7940",
+      "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/reading-flow-revision.md": "6c82e35a96fa2bd2f50e8e01d4f51e987f90ef91ee6d6b97ea5990a201d5f2b3",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/data-provenance.md": "b7308c4d0db30259537824cda0056bdb6febd625f213d39269804cb89da5ac20",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/initialization-experiments.py": "ebbda7c930adebd9fffc1688071d3b4d0a0eb82f4be0cc7420a511e3403422e7",
+      "public/learn-assets/weight-initialization-xavier-kaiming-p/initialization_library_bridge.py": "6b48fdd5163f59cbcbfd762f5c23b636cc8ecfda04f7a98362f8956b77c9becd",
+      "scripts/verify-weight-initialization-beginner.mjs": "43e7951015be19730896697043665fca53ee8758059ed2b831d8461ff32f3b8a",
+      "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+      "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+      "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+      "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+      "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+      "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+      "src/learn/components/lesson-endings.css": "62ca8c3249d3e360b0198e60c20ae6e459b5cf519233cb79f8fdc2be247e4f2a",
+      "src/learn/components/lesson-guide.css": "39ee8bb8a81f4a65517702cafe897c74967af59989cc0a0c64a747be3d0de6d1",
+      "src/learn/components/lesson-labs/InitializationBuildupFigures.jsx": "50a1b8c621e3f58f1ddfd667aa7257ac83645b95730b2bd5a27066220f5d3b77",
+      "src/learn/components/lesson-labs/InitializationUpdateIntuition.jsx": "5fa1b7a8a344ed7975b370c1c0f6de2c9d55b2083aaad7a3373a382966ccb717",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+      "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+      "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+      "src/learn/components/lesson-labs/WeightInitializationLabs.jsx": "ce398db42420983d192999b2b70ed98b7dc543d2691e33c31989b30c8020e096",
+      "src/learn/components/lesson-labs/initialization-buildup.css": "2edc0c53ac76dba34e417c55a287b06f730f4edaedf04617022bee7d9f5d3ac9",
+      "src/learn/components/lesson-labs/initialization-update-intuition.css": "9b61e08b61830e83513b8977f1d41871407c7208128022a15d5d8fea4d94b4b1",
+      "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+      "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+      "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+      "src/learn/components/lesson-labs/weight-initialization.css": "d929338b398a75fd6828a37aa14b536efb07fb340a9acafa833131aea203b1b3",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/data/topics/weight-initialization-xavier-kaiming-p.jsx": "63330c774fa356486921b079701fd80977fc6fa52c5455537e768b4d86aabd47",
+      "src/learn/data/weight-initialization-buildup.js": "97604ec1cf00d41514484d549a2dca973459262503ee50fd7ad0eea5e2a28a5a",
+      "src/learn/data/weight-initialization-measurements.json": "5e363fcad6069ab59776512459f2a1049e98365a2f98405fb7a1471792e0eb1e",
+      "src/learn/data/weight-initialization-models.js": "eb96cb95ae140363120dfac48740173c691b661f2b00da459595369d27d0bcb7",
+      "src/learn/learning-base.css": "78c1e8b17f8595cd67dc5c2515b9215de404adbf9b13f84f4b6a90f23e119d34",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+      "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/proposed-reconciliation-packet.json": "f0997fe6a934359b582244070833b6e135fe35390426dc90e9ee5237f9dcc014",
+      "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/report.md": "77e1b1b5375773669ade95cb009824ce59f7e6b5e6f5b10d6a64e13a6d9eb07f",
+      "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-reconciliation-acceptance.json": "e7bf0a244d3d46fb7c7bc9083e93df62068bd33d440bd7fbb87283a5452ea298"
+     },
+     "evidence": {
+      "author": "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/author-checks-flow.json",
+      "independent": "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/reading-flow-review.md",
+      "integration": "docs/teaching/deep-learning-beginner/reading-flow-checks.json"
+     },
+     "presentationReviews": [
+      "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-reconciliation-acceptance.json",
+      {
+       "date": "2026-10-22",
+       "record": "docs/teaching/reader-text-size/presentation-review.json",
+       "review": "docs/teaching/reader-text-size/README.md",
+       "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+      },
+      {
+       "date": "2026-11-27",
+       "record": "docs/teaching/table-presentation/presentation-review.json",
+       "review": "docs/teaching/table-presentation/README.md",
+       "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+      },
+      {
+       "date": "2026-11-27",
+       "record": "docs/teaching/code-presentation/presentation-review.json",
+       "review": "docs/teaching/code-presentation/README.md",
+       "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+      }
+     ]
+    },
+    "nextAction": "Reading-flow revision (picture first, no card chrome, minimal in-flow labs, continuous bridges, module visual vocabulary) is implemented, independently reviewed with confirmed closure, and integrated. User acceptance remains separate; earlier revisions and the protected rollback copies are preserved. Further topics need a new scoped request."
+   }
+  ]
+ }
+}

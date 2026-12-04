@@ -1,0 +1,1160 @@
+[
+ {
+  "w": 390,
+  "fontPx": "32px",
+  "bodyOverflow": 0,
+  "drawings": [
+   {
+    "job": "D01",
+    "open": {
+     "issues": [],
+     "min": 18.7,
+     "minText": "input x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D02",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D03",
+    "open": {
+     "issues": [],
+     "min": 14,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D04",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "score"
+    },
+    "states": []
+   },
+   {
+    "job": "D05",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D06",
+    "open": {
+     "issues": [],
+     "min": 12.7,
+     "minText": "old fit: w=1, b=0"
+    },
+    "states": []
+   },
+   {
+    "job": "D07",
+    "open": {
+     "issues": [],
+     "min": 14,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D39",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D08",
+    "open": {
+     "issues": [],
+     "min": 12.7,
+     "minText": "m=1.7"
+    },
+    "states": []
+   },
+   {
+    "job": "D09",
+    "open": {
+     "issues": [],
+     "min": 12.7,
+     "minText": "loss"
+    },
+    "states": []
+   },
+   {
+    "job": "D10",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "w"
+    },
+    "states": []
+   },
+   {
+    "job": "D11",
+    "open": {
+     "issues": [],
+     "min": 12.7,
+     "minText": "x"
+    },
+    "states": []
+   },
+   {
+    "job": "D12",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "row 0"
+    },
+    "states": []
+   },
+   {
+    "job": "D13",
+    "open": {
+     "issues": [],
+     "min": 12.7,
+     "minText": "α=(0, 0), w=0: D=0, P=0.5"
+    },
+    "states": []
+   },
+   {
+    "job": "D14",
+    "open": {
+     "issues": [],
+     "min": 18.1,
+     "minText": "weight: ½w² − .2w"
+    },
+    "states": []
+   },
+   {
+    "job": "D15",
+    "open": {
+     "issues": [],
+     "min": 13,
+     "minText": "label-signed score m"
+    },
+    "states": []
+   },
+   {
+    "job": "D16",
+    "open": {
+     "issues": [],
+     "min": 12.7,
+     "minText": "row 0: 0.5"
+    },
+    "states": []
+   },
+   {
+    "job": "D17",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D40",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "input (x₁, x₂)"
+    },
+    "states": []
+   },
+   {
+    "job": "D18",
+    "open": {
+     "issues": [],
+     "min": 12.7,
+     "minText": "0"
+    },
+    "states": []
+   },
+   {
+    "job": "D19",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "+φ₀"
+    },
+    "states": []
+   },
+   {
+    "job": "D21",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "d=0"
+    },
+    "states": []
+   },
+   {
+    "job": "D20",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "query x"
+    },
+    "states": []
+   },
+   {
+    "job": "D22",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "box 0 ≤ αᵢ, αⱼ ≤ C=1.2"
+    },
+    "states": []
+   },
+   {
+    "job": "D23",
+    "open": {
+     "issues": [],
+     "min": 12.7,
+     "minText": "dual gain gδ − ½qδ²"
+    },
+    "states": []
+   },
+   {
+    "job": "D41",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "1 pick a pair"
+    },
+    "states": []
+   },
+   {
+    "job": "D24",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "ID 0"
+    },
+    "states": []
+   },
+   {
+    "job": "D25",
+    "open": {
+     "issues": [],
+     "min": 12.7,
+     "minText": "objective"
+    },
+    "states": []
+   },
+   {
+    "job": "D26",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "ID 93: x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D27",
+    "open": {
+     "issues": [],
+     "min": 12.7,
+     "minText": "γ=.1"
+    },
+    "states": []
+   },
+   {
+    "job": "D28",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "training only"
+    },
+    "states": []
+   },
+   {
+    "job": "D29",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "all training"
+    },
+    "states": []
+   },
+   {
+    "job": "D30",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "base C"
+    },
+    "states": []
+   },
+   {
+    "job": "D31",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "A (−1, 0)"
+    },
+    "states": []
+   },
+   {
+    "job": "D32",
+    "open": {
+     "issues": [],
+     "min": 12.7,
+     "minText": "target units"
+    },
+    "states": []
+   },
+   {
+    "job": "D34",
+    "open": {
+     "issues": [],
+     "min": 12.7,
+     "minText": "original units"
+    },
+    "states": []
+   },
+   {
+    "job": "D33",
+    "open": {
+     "issues": [],
+     "min": 12.7,
+     "minText": "ε-insensitive loss, ε = .2"
+    },
+    "states": []
+   },
+   {
+    "job": "D35",
+    "open": {
+     "issues": [],
+     "min": 13,
+     "minText": "AC"
+    },
+    "states": []
+   },
+   {
+    "job": "D36",
+    "open": {
+     "issues": [],
+     "min": 18.7,
+     "minText": "full Gram, n × n"
+    },
+    "states": []
+   },
+   {
+    "job": "D37",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "hand ω₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D38",
+    "open": {
+     "issues": [],
+     "min": 13.3,
+     "minText": "B for IDs 0, 1"
+    },
+    "states": []
+   },
+   {
+    "job": "D42",
+    "open": {
+     "issues": [],
+     "min": 12.7,
+     "minText": "4"
+    },
+    "states": []
+   }
+  ],
+  "errors": []
+ },
+ {
+  "w": 768,
+  "fontPx": "32px",
+  "bodyOverflow": 0,
+  "drawings": [
+   {
+    "job": "D01",
+    "open": {
+     "issues": [],
+     "min": 14.9,
+     "minText": "input x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D02",
+    "open": {
+     "issues": [],
+     "min": 25.6,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D03",
+    "open": {
+     "issues": [],
+     "min": 26.9,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D04",
+    "open": {
+     "issues": [],
+     "min": 26.3,
+     "minText": "score"
+    },
+    "states": []
+   },
+   {
+    "job": "D05",
+    "open": {
+     "issues": [],
+     "min": 25.6,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D06",
+    "open": {
+     "issues": [],
+     "min": 25.1,
+     "minText": "old fit: w=1, b=0"
+    },
+    "states": []
+   },
+   {
+    "job": "D07",
+    "open": {
+     "issues": [],
+     "min": 26.9,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D39",
+    "open": {
+     "issues": [],
+     "min": 25.6,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D08",
+    "open": {
+     "issues": [],
+     "min": 25.1,
+     "minText": "m=1.7"
+    },
+    "states": []
+   },
+   {
+    "job": "D09",
+    "open": {
+     "issues": [],
+     "min": 25.1,
+     "minText": "loss"
+    },
+    "states": []
+   },
+   {
+    "job": "D10",
+    "open": {
+     "issues": [],
+     "min": 15.6,
+     "minText": "w"
+    },
+    "states": []
+   },
+   {
+    "job": "D11",
+    "open": {
+     "issues": [],
+     "min": 25.1,
+     "minText": "x"
+    },
+    "states": []
+   },
+   {
+    "job": "D12",
+    "open": {
+     "issues": [],
+     "min": 14.6,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D13",
+    "open": {
+     "issues": [],
+     "min": 25.1,
+     "minText": "α=(0, 0), w=0: D=0, P=0.5"
+    },
+    "states": []
+   },
+   {
+    "job": "D14",
+    "open": {
+     "issues": [],
+     "min": 32,
+     "minText": "weight: ½w² − .2w"
+    },
+    "states": []
+   },
+   {
+    "job": "D15",
+    "open": {
+     "issues": [],
+     "min": 25.7,
+     "minText": "label-signed score m"
+    },
+    "states": []
+   },
+   {
+    "job": "D16",
+    "open": {
+     "issues": [],
+     "min": 25.1,
+     "minText": "row 0: 0.5"
+    },
+    "states": []
+   },
+   {
+    "job": "D17",
+    "open": {
+     "issues": [],
+     "min": 14.6,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D40",
+    "open": {
+     "issues": [],
+     "min": 14.6,
+     "minText": "input (x₁, x₂)"
+    },
+    "states": []
+   },
+   {
+    "job": "D18",
+    "open": {
+     "issues": [],
+     "min": 25.1,
+     "minText": "0"
+    },
+    "states": []
+   },
+   {
+    "job": "D19",
+    "open": {
+     "issues": [],
+     "min": 15.8,
+     "minText": "ID 0"
+    },
+    "states": []
+   },
+   {
+    "job": "D21",
+    "open": {
+     "issues": [],
+     "min": 14.6,
+     "minText": "Δx₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D20",
+    "open": {
+     "issues": [],
+     "min": 14,
+     "minText": "query x"
+    },
+    "states": []
+   },
+   {
+    "job": "D22",
+    "open": {
+     "issues": [],
+     "min": 26.3,
+     "minText": "box 0 ≤ αᵢ, αⱼ ≤ C=1.2"
+    },
+    "states": []
+   },
+   {
+    "job": "D23",
+    "open": {
+     "issues": [],
+     "min": 25.1,
+     "minText": "dual gain gδ − ½qδ²"
+    },
+    "states": []
+   },
+   {
+    "job": "D41",
+    "open": {
+     "issues": [],
+     "min": 26.3,
+     "minText": "1 pick a pair"
+    },
+    "states": []
+   },
+   {
+    "job": "D24",
+    "open": {
+     "issues": [],
+     "min": 14.9,
+     "minText": "ID 0"
+    },
+    "states": []
+   },
+   {
+    "job": "D25",
+    "open": {
+     "issues": [],
+     "min": 25.1,
+     "minText": "objective"
+    },
+    "states": []
+   },
+   {
+    "job": "D26",
+    "open": {
+     "issues": [],
+     "min": 14.6,
+     "minText": "validation ID 93: x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D27",
+    "open": {
+     "issues": [],
+     "min": 25.1,
+     "minText": "γ=.1"
+    },
+    "states": []
+   },
+   {
+    "job": "D28",
+    "open": {
+     "issues": [],
+     "min": 14.6,
+     "minText": "training only"
+    },
+    "states": []
+   },
+   {
+    "job": "D29",
+    "open": {
+     "issues": [],
+     "min": 14.6,
+     "minText": "all training"
+    },
+    "states": []
+   },
+   {
+    "job": "D30",
+    "open": {
+     "issues": [],
+     "min": 14.6,
+     "minText": "base C"
+    },
+    "states": []
+   },
+   {
+    "job": "D31",
+    "open": {
+     "issues": [],
+     "min": 15.4,
+     "minText": "A (−1, 0)"
+    },
+    "states": []
+   },
+   {
+    "job": "D32",
+    "open": {
+     "issues": [],
+     "min": 20.9,
+     "minText": "target units"
+    },
+    "states": []
+   },
+   {
+    "job": "D34",
+    "open": {
+     "issues": [],
+     "min": 20.9,
+     "minText": "original units"
+    },
+    "states": []
+   },
+   {
+    "job": "D33",
+    "open": {
+     "issues": [],
+     "min": 14.6,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D35",
+    "open": {
+     "issues": [],
+     "min": 25.6,
+     "minText": "AC"
+    },
+    "states": []
+   },
+   {
+    "job": "D36",
+    "open": {
+     "issues": [],
+     "min": 32,
+     "minText": "full Gram, n × n"
+    },
+    "states": []
+   },
+   {
+    "job": "D37",
+    "open": {
+     "issues": [],
+     "min": 14.9,
+     "minText": "train-0 · ω0"
+    },
+    "states": []
+   },
+   {
+    "job": "D38",
+    "open": {
+     "issues": [],
+     "min": 14.6,
+     "minText": "B for IDs 0, 1"
+    },
+    "states": []
+   },
+   {
+    "job": "D42",
+    "open": {
+     "issues": [],
+     "min": 25.1,
+     "minText": "4"
+    },
+    "states": []
+   }
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "fontPx": "32px",
+  "bodyOverflow": 0,
+  "drawings": [
+   {
+    "job": "D01",
+    "open": {
+     "issues": [],
+     "min": 16.4,
+     "minText": "input x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D02",
+    "open": {
+     "issues": [],
+     "min": 25.6,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D03",
+    "open": {
+     "issues": [],
+     "min": 26.9,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D04",
+    "open": {
+     "issues": [],
+     "min": 26.9,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D05",
+    "open": {
+     "issues": [],
+     "min": 25.6,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D06",
+    "open": {
+     "issues": [],
+     "min": 27.6,
+     "minText": "old fit: w=1, b=0"
+    },
+    "states": []
+   },
+   {
+    "job": "D07",
+    "open": {
+     "issues": [],
+     "min": 26.9,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D39",
+    "open": {
+     "issues": [],
+     "min": 25.6,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D08",
+    "open": {
+     "issues": [],
+     "min": 27.6,
+     "minText": "m=1.7"
+    },
+    "states": []
+   },
+   {
+    "job": "D09",
+    "open": {
+     "issues": [],
+     "min": 27.6,
+     "minText": "loss"
+    },
+    "states": []
+   },
+   {
+    "job": "D10",
+    "open": {
+     "issues": [],
+     "min": 17.1,
+     "minText": "w"
+    },
+    "states": []
+   },
+   {
+    "job": "D11",
+    "open": {
+     "issues": [],
+     "min": 27.6,
+     "minText": "x"
+    },
+    "states": []
+   },
+   {
+    "job": "D12",
+    "open": {
+     "issues": [],
+     "min": 16,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D13",
+    "open": {
+     "issues": [],
+     "min": 27.6,
+     "minText": "α=(0, 0), w=0: D=0, P=0.5"
+    },
+    "states": []
+   },
+   {
+    "job": "D14",
+    "open": {
+     "issues": [],
+     "min": 18.4,
+     "minText": "weight: ½w² − .2w"
+    },
+    "states": []
+   },
+   {
+    "job": "D15",
+    "open": {
+     "issues": [],
+     "min": 28.3,
+     "minText": "label-signed score m"
+    },
+    "states": []
+   },
+   {
+    "job": "D16",
+    "open": {
+     "issues": [],
+     "min": 27.6,
+     "minText": "row 0: 0.5"
+    },
+    "states": []
+   },
+   {
+    "job": "D17",
+    "open": {
+     "issues": [],
+     "min": 16,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D40",
+    "open": {
+     "issues": [],
+     "min": 16,
+     "minText": "input (x₁, x₂)"
+    },
+    "states": []
+   },
+   {
+    "job": "D18",
+    "open": {
+     "issues": [],
+     "min": 27.6,
+     "minText": "0"
+    },
+    "states": []
+   },
+   {
+    "job": "D19",
+    "open": {
+     "issues": [],
+     "min": 17.4,
+     "minText": "ID 0"
+    },
+    "states": []
+   },
+   {
+    "job": "D21",
+    "open": {
+     "issues": [],
+     "min": 16,
+     "minText": "Δx₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D20",
+    "open": {
+     "issues": [],
+     "min": 15.4,
+     "minText": "query x"
+    },
+    "states": []
+   },
+   {
+    "job": "D22",
+    "open": {
+     "issues": [],
+     "min": 29,
+     "minText": "box 0 ≤ αᵢ, αⱼ ≤ C=1.2"
+    },
+    "states": []
+   },
+   {
+    "job": "D23",
+    "open": {
+     "issues": [],
+     "min": 21.9,
+     "minText": "q = 0, g > 0"
+    },
+    "states": []
+   },
+   {
+    "job": "D41",
+    "open": {
+     "issues": [],
+     "min": 29,
+     "minText": "1 pick a pair"
+    },
+    "states": []
+   },
+   {
+    "job": "D24",
+    "open": {
+     "issues": [],
+     "min": 16.4,
+     "minText": "ID 0"
+    },
+    "states": []
+   },
+   {
+    "job": "D25",
+    "open": {
+     "issues": [],
+     "min": 27.6,
+     "minText": "objective"
+    },
+    "states": []
+   },
+   {
+    "job": "D26",
+    "open": {
+     "issues": [],
+     "min": 16,
+     "minText": "validation ID 93: x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D27",
+    "open": {
+     "issues": [],
+     "min": 25.6,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D28",
+    "open": {
+     "issues": [],
+     "min": 16,
+     "minText": "training only"
+    },
+    "states": []
+   },
+   {
+    "job": "D29",
+    "open": {
+     "issues": [],
+     "min": 16,
+     "minText": "fold 1 held out"
+    },
+    "states": []
+   },
+   {
+    "job": "D30",
+    "open": {
+     "issues": [],
+     "min": 13.9,
+     "minText": "0"
+    },
+    "states": []
+   },
+   {
+    "job": "D31",
+    "open": {
+     "issues": [],
+     "min": 16.9,
+     "minText": "A (−1, 0)"
+    },
+    "states": []
+   },
+   {
+    "job": "D32",
+    "open": {
+     "issues": [],
+     "min": 20.9,
+     "minText": "target units"
+    },
+    "states": []
+   },
+   {
+    "job": "D34",
+    "open": {
+     "issues": [],
+     "min": 12.9,
+     "minText": "original units"
+    },
+    "states": []
+   },
+   {
+    "job": "D33",
+    "open": {
+     "issues": [],
+     "min": 16,
+     "minText": "x₁"
+    },
+    "states": []
+   },
+   {
+    "job": "D35",
+    "open": {
+     "issues": [],
+     "min": 28.1,
+     "minText": "AC"
+    },
+    "states": []
+   },
+   {
+    "job": "D36",
+    "open": {
+     "issues": [],
+     "min": 19,
+     "minText": "query → support rows"
+    },
+    "states": []
+   },
+   {
+    "job": "D37",
+    "open": {
+     "issues": [],
+     "min": 16.4,
+     "minText": "train-0 · ω0"
+    },
+    "states": []
+   },
+   {
+    "job": "D38",
+    "open": {
+     "issues": [],
+     "min": 16,
+     "minText": "B for IDs 0, 1"
+    },
+    "states": []
+   },
+   {
+    "job": "D42",
+    "open": {
+     "issues": [],
+     "min": 27.6,
+     "minText": "4"
+    },
+    "states": []
+   }
+  ],
+  "errors": []
+ }
+]

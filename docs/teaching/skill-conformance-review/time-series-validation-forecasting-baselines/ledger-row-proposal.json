@@ -1,0 +1,258 @@
+{
+ "topicId": "time-series-validation-forecasting-baselines",
+ "row": {
+  "revision": 4,
+  "deliveryMode": "full",
+  "record": "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/review.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-12-02T14:14:35.498530+00:00",
+   "manuscript": "src/learn/data/topics/time-series-validation-forecasting-baselines.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/TimeSeriesFigures.jsx",
+   "files": {
+    "src/learn/data/topics/time-series-validation-forecasting-baselines.jsx": "e2e3d12fec37070f09e5c156dcef9937982185443e7aed83418da0abadefed00",
+    "src/learn/components/lesson-labs/TimeSeriesFigures.jsx": "b28cf3de68534254b4b18124af44b8def34441c07e9f64379ff691f3c7d52531",
+    "src/learn/components/lesson-labs/TimeSeriesLabs.jsx": "02b0d74c173dec9a65cab3fc9f3e73248bf3cd0b9eaa39e32294f0905e0dd443",
+    "src/learn/components/lesson-labs/TimeSeriesShared.jsx": "6ab02fc4832c79687bc8072520fde9e6d1ced2d1c5c18c0f33b3cb57185acf14",
+    "src/learn/components/lesson-labs/TimeSeriesIntuitionFigures.jsx": "c0efce60b00582df44d0038ab452b70e01ce6de919eeec1c2db5e3866395eb38",
+    "src/learn/components/lesson-labs/timeseries-labs.css": "4f404919bcac1a840391af929318c9841b7d65db3a5c1f437009baa6e21d211d",
+    "src/learn/components/lesson-labs/timeseries-intuition.css": "76221d4cbda05b69638d8edc4f3d5c04765a2be0e68427aec246fbef49be6fad",
+    "src/learn/data/timeseries-examples.js": "d37afad20c1890530714603b5f466cdb8d2770388b84176c9302efa0c12ece87",
+    "src/learn/data/timeseries-data.js": "aae25dc393224fe29250f2eb96c0221ed692406d29616abf53e26f6d08c3e25e",
+    "src/learn/data/timeseries-models.js": "ac1a9576ec9d5e82a5e1fd42fda25e5c4ab0ac2b6c56a74e3a111dce6d85536a",
+    "public/learn-assets/time-series-validation/bike-sharing-daily.csv": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be",
+    "public/learn-assets/time-series-validation/forecast-experiments.py": "1e02adc17ada567426019d387ba8019c06c6f45febf467e8313bb508759d217c",
+    "public/learn-assets/time-series-validation/ATTRIBUTION.txt": "f36c21bcfc6fe746237e3f284d79e1175ebca6c246837860dacd7a3b393e37ce"
+   }
+  },
+  "implementation": {
+   "status": "in-progress",
+   "completedAt": "2026-09-26T16:12:08.199Z",
+   "reviewedFiles": {
+    "src/learn/data/topics/time-series-validation-forecasting-baselines.jsx": "f93e1d99646e4843876bcbbbae76d7131c7a7ddc5c7f91f5a7f1e739adfc6eb3",
+    "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/review.md": "5cf13f846c292aca5168e26f53a9b18e745811f0e80a06c30b1778e73cb98218",
+    "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/author-checks.json": "2adfd71b8715886b96b324e3f2400621ecbaa81bc8903917732ad4b138cf1528",
+    "src/learn/data/curriculum/blueprints/time-series-validation-forecasting-baselines.js": "fe8039d3c0e0e112e533dedb0e5f0684d44970d37515f72265fe8085b6e98d36",
+    "src/learn/data/timeseries-examples.js": "243d334f2a74391c7df8341800a64ce15e53ee2a08adfdf2463f48412052ace0",
+    "src/learn/components/lesson-labs/TimeSeriesIntuitionFigures.jsx": "c0efce60b00582df44d0038ab452b70e01ce6de919eeec1c2db5e3866395eb38",
+    "src/learn/components/lesson-labs/timeseries-intuition.css": "6bb5bd0f0c7c577763b2945843cd2064ba0346e4830e928295a11135ee07c922",
+    "src/learn/components/lesson-labs/TimeSeriesLabs.jsx": "67b8e84102be6cd1bcbc74b69c23919ab7f55412bd947005283e351cef948cdf",
+    "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/independent-checks.json": "ca153d370c6b12ffa31f24f3e7c0d9e228e7cf6aaf773d26d9eb111a978b9d6c",
+    "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/independent-review.md": "ea5cabf4255f8797500ea3433ed7f4f603713745906e9f1b5166dea98ed15fa7",
+    "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/browser-checks.json": "a06f4e9685734273e10dbcceefbfdbc87ba9f317f8e2253c3911ad166ad15eb6",
+    "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+    "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+    "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+    "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+    "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+    "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+    "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+    "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+    "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+    "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+    "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+    "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+    "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+    "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+    "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+    "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+    "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+   },
+   "evidence": {
+    "author": "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/author-checks.json",
+    "independent": "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/independent-checks.json",
+    "browser": "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/browser-checks.json",
+    "integration": "docs/teaching/concept-intuition/integration-checks.json"
+   },
+   "presentationReviews": [
+    "docs/teaching/lesson-navigation/presentation-review.json",
+    "docs/teaching/lesson-endings/presentation-review.json",
+    "docs/teaching/lesson-code-access/presentation-review.json",
+    "docs/teaching/lesson-code-access/copy-feedback-review.json"
+   ]
+  },
+  "nextAction": "Skill-conformance fixes applied (see docs/teaching/skill-conformance-review/time-series-validation-forecasting-baselines/review.md, Corrections); awaiting closure review.",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "content-first",
+    "record": "docs/teaching/CLASSICAL-FINAL-TIMESERIES-ENDTOEND-AUDIT.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "docs/teaching/drafts/time-series-validation-forecasting-baselines/lesson.md",
+     "visualSpecifications": "docs/teaching/drafts/time-series-validation-forecasting-baselines/visual-specifications.md",
+     "files": {
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/bike-sharing-daily.csv": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/calculated-inputs.json": "887d558d77cac477711a549f3f817c4aec151c11fee8588b6152580bb76c7844",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/data-provenance.md": "f8650c5640f9e24472364b354021da22c574746d37edcb3aa4e979757ee1496f",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/data-source.json": "f9527e97ca6a6dec61bd661e9f789a6f2573c1ab0e77330eca9d0745ca6213fa",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/design.md": "56fc95fe343fe4e63eab5139289d7ba198b62867267ac25fd8ed0b779c0de5fa",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/forecast-experiments.py": "dd2ac9ff03e226b43859524bb260f442ee1e1c87718928a30778f4d21df75ee6",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/lesson.md": "5e672c664079e62eaac0c33893bf95a2db90532fc1973f5128c463303e0baab6",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/source-description.txt": "b92c8628622948bf0828c43a1b315d1517c3d7fd63654730d0dea379b8e88175",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/visual-specifications.md": "d6a9f7bd89b04207bd62d394f112a643d661bf6a9ed2760578e751e837a1d008"
+     },
+     "completedAt": "2026-09-12T12:46:41.480Z",
+     "correctedAt": "2026-09-21T00:38:52.005828+00:00",
+     "corrections": "Phase two appended its implementation section and the disposition of the independent review to the design record. The manuscript, visual specifications, recorded calculations, provenance and dataset are unchanged."
+    },
+    "implementation": {
+     "status": "complete",
+     "reviewedFiles": {
+      "src/learn/data/topics/time-series-validation-forecasting-baselines.jsx": "b371b3569679548e6c51910c4fd24a03b0156e0785588ee042e0dd06ce374840",
+      "src/learn/data/timeseries-models.js": "ca43da610be05263b79a24b38509b22be81026fb4b690c1bc25afc7c0a48df18",
+      "src/learn/data/timeseries-data.js": "fee13a6bba9101d234993a55ddc48747460034ca1c43c002a9446dac16fd691d",
+      "src/learn/data/timeseries-examples.js": "52a67945accc52adf019c60dac7f83cd532340e00b0e42666b8d49043cd375e3",
+      "src/learn/components/lesson-labs/TimeSeriesShared.jsx": "4cc4bb9a4e745af8fd277d14c21d0a97eb92838cb0344dbf8b158052dadfaee3",
+      "src/learn/components/lesson-labs/TimeSeriesLabs.jsx": "29012d6be65cef405b0f77054e9f4e06843380855d303c258116ab106830e5ba",
+      "src/learn/components/lesson-labs/TimeSeriesFigures.jsx": "5dd72400f07b12b078bda3ef254b764208dad85b7da425d81c9c556f7f21058e",
+      "src/learn/components/lesson-labs/timeseries-labs.css": "c54a6fe11d21324dcb0efab9d4cefcb76bba403532696d656f723e540301deba",
+      "src/learn/data/curriculum/blueprints/time-series-validation-forecasting-baselines.js": "8cafe786f2fee809b1fd4fad84e14bf051fff3d6383ace91aaa0c631e4eab675",
+      "public/learn-assets/time-series-validation/ATTRIBUTION.txt": "2b9db071a8cd0a84e2c457d500a31aa2243a2b4aba319f0f2e0d710bd6f0df03",
+      "public/learn-assets/time-series-validation/bike-sharing-daily.csv": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be",
+      "public/learn-assets/time-series-validation/forecast-experiments.py": "dd2ac9ff03e226b43859524bb260f442ee1e1c87718928a30778f4d21df75ee6"
+     },
+     "completedAt": "2026-09-21T00:38:52.005828+00:00",
+     "evidence": [
+      "docs/teaching/evidence/timeseries-models.json",
+      "docs/teaching/evidence/timeseries-data.json",
+      "docs/teaching/evidence/timeseries-native.json",
+      "docs/teaching/evidence/timeseries-sources.json",
+      "docs/teaching/evidence/timeseries-render.json",
+      "docs/teaching/evidence/timeseries-browser.json",
+      "docs/teaching/evidence/timeseries-falsification.json",
+      "docs/teaching/TIME-SERIES-INDEPENDENT-REVIEW.md",
+      "docs/teaching/CLASSICAL-FINAL-TIMESERIES-ENDTOEND-AUDIT.md",
+      "docs/teaching/evidence/classical-final-audit-timeseries-endtoend.json",
+      "docs/teaching/evidence/classical-final-audit-integration.json",
+      "docs/teaching/CLASSICAL-FINAL-TOPICS-AUDIT.md"
+     ],
+     "verifiedAt": "2026-09-21T13:10:55.075Z"
+    },
+    "nextAction": "Both phases complete. Independent final audit and production integration passed on 21 September 2026. The paired audit links the preserved manuscript, specifications and original implementation record. Reuse source-matching evidence; user acceptance is separate. No next module is authorized by this audit."
+   },
+   {
+    "revision": 2,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:49.539Z",
+     "manuscript": "src/learn/data/topics/time-series-validation-forecasting-baselines.jsx",
+     "visualSpecifications": "docs/teaching/drafts/time-series-validation-forecasting-baselines/live-exploration.md",
+     "files": {
+      "src/learn/data/topics/time-series-validation-forecasting-baselines.jsx": "c15cbfaa4793ca9b2e7bd7c2f28b569d9cec72d59e001f424fa4889a6f3b6abb",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/live-exploration.md": "74ea17315b64bb45bd182aa961dd946d971f4aa220339ab146e8d80ba348f3c3",
+      "src/learn/data/curriculum/blueprints/time-series-validation-forecasting-baselines.js": "fcd55e8c5f41c574ba6c9e463f083b686c72e18dd88ebcd283cd6f0395c13554",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/bike-sharing-daily.csv": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/calculated-inputs.json": "887d558d77cac477711a549f3f817c4aec151c11fee8588b6152580bb76c7844",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/data-provenance.md": "f8650c5640f9e24472364b354021da22c574746d37edcb3aa4e979757ee1496f",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/data-source.json": "f9527e97ca6a6dec61bd661e9f789a6f2573c1ab0e77330eca9d0745ca6213fa",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/design.md": "2f910fdd8130db492fec6df3d071739021424919f4aec66c13073f0f0bec6f8e",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/forecast-experiments.py": "dd2ac9ff03e226b43859524bb260f442ee1e1c87718928a30778f4d21df75ee6",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/lesson.md": "50a5b05a4abb49ca7f5cc578881064fd22913b3a911df2efed9ae436dc3f7a63",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/source-description.txt": "b92c8628622948bf0828c43a1b315d1517c3d7fd63654730d0dea379b8e88175",
+      "docs/teaching/drafts/time-series-validation-forecasting-baselines/visual-specifications.md": "45bf15f16a9a09adb37e7ec4c7a8b1d703fe0314154f9fb39c410b4b763fc908",
+      "src/learn/data/timeseries-examples.js": "52a67945accc52adf019c60dac7f83cd532340e00b0e42666b8d49043cd375e3"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:49.548Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/time-series-validation-forecasting-baselines.jsx": "c15cbfaa4793ca9b2e7bd7c2f28b569d9cec72d59e001f424fa4889a6f3b6abb",
+      "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+      "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+      "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+      "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+      "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+      "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+      "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+      "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+      "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+      "src/learn/components/lesson-labs/TimeSeriesLabs.jsx": "5ee25fe3937620fb989e5a8ff62d2b74aecdbc4735aa4e4437c611834344da06",
+      "src/learn/components/lesson-labs/TimeSeriesShared.jsx": "e721b5a007d3c784f5cf892734cb60695321e231988afeb9d165a8529f068874",
+      "src/learn/components/lesson-labs/LiveInvestigationState.js": "6ab50dd99db7c00d09a0a36057f584f516e93958b5d935b0bcdada076b60dd16",
+      "src/learn/components/lesson-labs/timeseries-labs.css": "c54a6fe11d21324dcb0efab9d4cefcb76bba403532696d656f723e540301deba",
+      "src/learn/data/timeseries-models.js": "ca43da610be05263b79a24b38509b22be81026fb4b690c1bc25afc7c0a48df18",
+      "src/learn/data/timeseries-data.js": "fee13a6bba9101d234993a55ddc48747460034ca1c43c002a9446dac16fd691d",
+      "src/learn/components/lesson-labs/TimeSeriesFigures.jsx": "5dd72400f07b12b078bda3ef254b764208dad85b7da425d81c9c556f7f21058e",
+      "src/learn/data/timeseries-examples.js": "52a67945accc52adf019c60dac7f83cd532340e00b0e42666b8d49043cd375e3",
+      "src/learn/data/curriculum/blueprints/time-series-validation-forecasting-baselines.js": "fcd55e8c5f41c574ba6c9e463f083b686c72e18dd88ebcd283cd6f0395c13554"
+     }
+    },
+    "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+   },
+   {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/review.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:07:53.615Z",
+     "manuscript": "src/learn/data/topics/time-series-validation-forecasting-baselines.jsx",
+     "visualSpecifications": "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/review.md",
+     "files": {
+      "src/learn/data/topics/time-series-validation-forecasting-baselines.jsx": "f93e1d99646e4843876bcbbbae76d7131c7a7ddc5c7f91f5a7f1e739adfc6eb3",
+      "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/review.md": "5cf13f846c292aca5168e26f53a9b18e745811f0e80a06c30b1778e73cb98218",
+      "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/author-checks.json": "2adfd71b8715886b96b324e3f2400621ecbaa81bc8903917732ad4b138cf1528",
+      "src/learn/data/curriculum/blueprints/time-series-validation-forecasting-baselines.js": "fe8039d3c0e0e112e533dedb0e5f0684d44970d37515f72265fe8085b6e98d36",
+      "src/learn/data/timeseries-examples.js": "243d334f2a74391c7df8341800a64ce15e53ee2a08adfdf2463f48412052ace0",
+      "src/learn/components/lesson-labs/TimeSeriesIntuitionFigures.jsx": "c0efce60b00582df44d0038ab452b70e01ce6de919eeec1c2db5e3866395eb38",
+      "src/learn/components/lesson-labs/timeseries-intuition.css": "6bb5bd0f0c7c577763b2945843cd2064ba0346e4830e928295a11135ee07c922",
+      "src/learn/components/lesson-labs/TimeSeriesLabs.jsx": "67b8e84102be6cd1bcbc74b69c23919ab7f55412bd947005283e351cef948cdf"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:12:08.199Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/time-series-validation-forecasting-baselines.jsx": "f93e1d99646e4843876bcbbbae76d7131c7a7ddc5c7f91f5a7f1e739adfc6eb3",
+      "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/review.md": "5cf13f846c292aca5168e26f53a9b18e745811f0e80a06c30b1778e73cb98218",
+      "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/author-checks.json": "2adfd71b8715886b96b324e3f2400621ecbaa81bc8903917732ad4b138cf1528",
+      "src/learn/data/curriculum/blueprints/time-series-validation-forecasting-baselines.js": "fe8039d3c0e0e112e533dedb0e5f0684d44970d37515f72265fe8085b6e98d36",
+      "src/learn/data/timeseries-examples.js": "243d334f2a74391c7df8341800a64ce15e53ee2a08adfdf2463f48412052ace0",
+      "src/learn/components/lesson-labs/TimeSeriesIntuitionFigures.jsx": "c0efce60b00582df44d0038ab452b70e01ce6de919eeec1c2db5e3866395eb38",
+      "src/learn/components/lesson-labs/timeseries-intuition.css": "6bb5bd0f0c7c577763b2945843cd2064ba0346e4830e928295a11135ee07c922",
+      "src/learn/components/lesson-labs/TimeSeriesLabs.jsx": "67b8e84102be6cd1bcbc74b69c23919ab7f55412bd947005283e351cef948cdf",
+      "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/independent-checks.json": "ca153d370c6b12ffa31f24f3e7c0d9e228e7cf6aaf773d26d9eb111a978b9d6c",
+      "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/independent-review.md": "ea5cabf4255f8797500ea3433ed7f4f603713745906e9f1b5166dea98ed15fa7",
+      "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/browser-checks.json": "a06f4e9685734273e10dbcceefbfdbc87ba9f317f8e2253c3911ad166ad15eb6",
+      "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+      "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+      "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+      "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+      "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+      "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+     },
+     "evidence": {
+      "author": "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/author-checks.json",
+      "independent": "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/independent-checks.json",
+      "browser": "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/browser-checks.json",
+      "integration": "docs/teaching/concept-intuition/integration-checks.json"
+     },
+     "presentationReviews": [
+      "docs/teaching/lesson-navigation/presentation-review.json",
+      "docs/teaching/lesson-endings/presentation-review.json",
+      "docs/teaching/lesson-code-access/presentation-review.json",
+      "docs/teaching/lesson-code-access/copy-feedback-review.json"
+     ]
+    },
+    "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+   }
+  ]
+ }
+}

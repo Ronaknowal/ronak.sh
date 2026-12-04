@@ -1,0 +1,5968 @@
+{
+ "widths": {
+  "390": {
+   "html": "32px",
+   "column": 350,
+   "pageOverflow": false,
+   "mathScroll": [],
+   "rawHits": [
+    "ng program…  Download decision_tree_core.py  Postorder weake",
+    "ogram…  Download decision_tree_core.py  Postorder weakest-li",
+    "very terminal node satisfy min_samples_leaf, including a tem",
+    "minal node satisfy min_samples_leaf, including a tempting on",
+    "minimum leaf sizes 2 or 8, max_features='sqrt', seed 3 and o"
+   ],
+   "errors": [],
+   "figures": [
+    {
+     "name": "tree-basic-anatomy",
+     "min": 17.5,
+     "minText": "root",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-fit-versus-route",
+     "min": 17.5,
+     "minText": "X: 8 × 2",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-query-regions",
+     "min": 17.5,
+     "minText": "Measurement x₂ ↑",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-branching-object",
+     "min": 17.5,
+     "minText": "root",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-gini-pairs",
+     "min": 17.5,
+     "minText": "Second draw →",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-proper-losses",
+     "min": 17.5,
+     "minText": "class 0: frequency 0.75",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-split-operands",
+     "min": 17.5,
+     "minText": "yes: left",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-prefix-counts",
+     "min": 17.5,
+     "minText": "A: 0",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-brier-indicator-residuals",
+     "min": 13.3,
+     "minText": "class 0: [1,0]",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-xor-regions",
+     "min": 17.5,
+     "minText": "Measurement x₂ ↑",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-xor-branches",
+     "min": 17.5,
+     "minText": "p(1) = 0.5",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-midpoint-transform",
+     "min": 17.5,
+     "minText": "raw x",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-axis-oblique-categorical",
+     "min": 13.3,
+     "minText": "axis questions",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-regression-staircase",
+     "min": 15.6,
+     "minText": "−10",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-mean-median-objectives",
+     "min": 17.5,
+     "minText": "mean: squared loss",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-growth-regions",
+     "min": 17.5,
+     "minText": "Measurement x₂ ↑",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-growth-branches",
+     "min": 17.5,
+     "minText": "root",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-pruning-cost-lines",
+     "min": 14.7,
+     "minText": "0",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-pruning-selected-branches",
+     "min": 17.5,
+     "minText": "root",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-postorder-weakest-link",
+     "min": 17.5,
+     "minText": "root",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-forest-assembly",
+     "min": 13.3,
+     "minText": "training rows A–H",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-bootstrap-occurrences",
+     "min": 13.3,
+     "minText": "original row IDs",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-fresh-per-node-features",
+     "min": 13.3,
+     "minText": "root",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-member-probability-mean",
+     "min": 17,
+     "minText": "0.49",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-oob-mask",
+     "min": 13.3,
+     "minText": "row A: only absent members enter Σ",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-bootstrap-occurrences",
+     "min": 13.3,
+     "minText": "original row IDs",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-bootstrap-occurrences",
+     "min": 13.3,
+     "minText": "original row IDs",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-current-forest-member",
+     "min": 17.5,
+     "minText": "root",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-probabilities-versus-votes",
+     "min": 17,
+     "minText": "0.49",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-covariance-terms",
+     "min": 17.5,
+     "minText": "3 × 3 cutaway of the B × B sum",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-variance-curve",
+     "min": 17.5,
+     "minText": "0",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-vote-margin",
+     "min": 17.5,
+     "minText": "true class",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-held-out-protocol",
+     "min": 13.3,
+     "minText": "train: 341",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-category-encoding",
+     "min": 14,
+     "minText": "ordered code → three one-hot columns",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-missing-candidate-routes",
+     "min": 13.3,
+     "minText": "x=[0,1,6,missing], y=[0,0,1,1]",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-missing-prediction-routes",
+     "min": 13.3,
+     "minText": "missing seen in training",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-primary-surrogate-routes",
+     "min": 13.3,
+     "minText": "primary: x₁ ≤ 3 | surrogate: x₂ ≤ 3",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-weighted-leaf-mass",
+     "min": 17.5,
+     "minText": "class 0: three rows, weights 1 each",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-monotonic-actual-outputs",
+     "min": 13.3,
+     "minText": "unconstrained fit",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-mdi-credit",
+     "min": 13.3,
+     "minText": "root mass × gain for each question",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-permutation-donor-wires",
+     "min": 13.3,
+     "minText": "original x₁ | x₂ → changed x₁ | x₂",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-extra-threshold-search",
+     "min": 17.5,
+     "minText": "1.5",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-leaf-one-hot-proximity",
+     "min": 14,
+     "minText": "tree 1 slots | tree 2 slots",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-normalized-leaf-weights",
+     "min": 13.3,
+     "minText": "member 1 query leaf",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-bootstrap-leaf-weights",
+     "min": 13.3,
+     "minText": "member 1 query leaf",
+     "width": 350,
+     "issues": []
+    },
+    {
+     "name": "tree-honesty-separate-label-routes",
+     "min": 13.3,
+     "minText": "split x: 0,1,2,3; y: 0,0,1,1",
+     "width": 350,
+     "issues": []
+    }
+   ],
+   "states": [
+    {
+     "lab": "tree-partitions",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=0.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=1.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=2.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=3.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=4.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=5.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=0.3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=0.6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=0.9",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=1.2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=1.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=1.8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=2.1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=2.4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=2.7",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=3.3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=3.6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=3.9",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select0=gini",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select0=entropy",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select1=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select1=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select1=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select2=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select2=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select2=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select2=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-xor",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-xor",
+     "state": "select0=false",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-xor",
+     "state": "select0=true",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-xor",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=-10",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=-7.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=-5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=-2.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=2.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=7.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=10",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=12.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=15",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=17.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=20",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 15.6
+    },
+    {
+     "lab": "tree-growth",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select0=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select0=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select0=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select1=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select1=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select1=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth0 min1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth0 min2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth0 min3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth1 min1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth1 min2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth1 min3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth2 min1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth2 min2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth2 min3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth3 min1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth3 min2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth3 min3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-growth",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 14.7
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 14.7
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.03",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 14.7
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.06",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 14.7
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.09",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 14.7
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.12",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 14.7
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.15",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 14.7
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.18",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 14.7
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.21",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 14.7
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.24",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 14.7
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.27",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 14.7
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 14.7
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 14.7
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 14.7
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=7",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "select0=true",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "select0=false",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=7",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=9",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=10",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=11",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=12",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.08",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.16",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.24",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.32",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.48",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.56",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.64",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.72",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.88",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.96",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.08",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.16",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.24",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.32",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.48",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.56",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.64",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.72",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.88",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.96",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.08",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.16",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.24",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.32",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.48",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.56",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.64",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.72",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.88",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.96",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17
+    },
+    {
+     "lab": "tree-variance",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=18",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=35",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=52",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=69",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=86",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=103",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=120",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=137",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=154",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=171",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=188",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.7",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.9",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-variance",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 17.5
+    },
+    {
+     "lab": "tree-permutation",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-permutation",
+     "state": "select0=copy",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-permutation",
+     "state": "select0=used",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-permutation",
+     "state": "select0=group",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    },
+    {
+     "lab": "tree-permutation",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 13.3
+    }
+   ]
+  },
+  "768": {
+   "html": "32px",
+   "column": 691,
+   "pageOverflow": false,
+   "mathScroll": [],
+   "rawHits": [
+    "ng program…  Download decision_tree_core.py  Postorder weake",
+    "ogram…  Download decision_tree_core.py  Postorder weakest-li",
+    "very terminal node satisfy min_samples_leaf, including a tem",
+    "minal node satisfy min_samples_leaf, including a tempting on",
+    "minimum leaf sizes 2 or 8, max_features='sqrt', seed 3 and o"
+   ],
+   "errors": [],
+   "figures": [
+    {
+     "name": "tree-basic-anatomy",
+     "min": 16.6,
+     "minText": "yes: ≤",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-fit-versus-route",
+     "min": 32,
+     "minText": "X: 8 × 2",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-query-regions",
+     "min": 32,
+     "minText": "Measurement x₂ ↑",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-branching-object",
+     "min": 16.6,
+     "minText": "yes: ≤",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-gini-pairs",
+     "min": 32,
+     "minText": "Second draw →",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-proper-losses",
+     "min": 32,
+     "minText": "class 0: frequency 0.75",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-split-operands",
+     "min": 32,
+     "minText": "yes: left",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-prefix-counts",
+     "min": 32,
+     "minText": "A: 0",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-brier-indicator-residuals",
+     "min": 26.3,
+     "minText": "class 0: [1,0]",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-xor-regions",
+     "min": 32,
+     "minText": "Measurement x₂ ↑",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-xor-branches",
+     "min": 32,
+     "minText": "p(1) = 0.5",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-midpoint-transform",
+     "min": 32,
+     "minText": "raw x",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-axis-oblique-categorical",
+     "min": 26.3,
+     "minText": "axis questions",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-regression-staircase",
+     "min": 30.7,
+     "minText": "−10",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-mean-median-objectives",
+     "min": 32,
+     "minText": "mean: squared loss",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-growth-regions",
+     "min": 32,
+     "minText": "Measurement x₂ ↑",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-growth-branches",
+     "min": 16.6,
+     "minText": "yes: ≤",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-pruning-cost-lines",
+     "min": 29.1,
+     "minText": "0",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-pruning-selected-branches",
+     "min": 32,
+     "minText": "root",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-postorder-weakest-link",
+     "min": 32,
+     "minText": "root",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-forest-assembly",
+     "min": 26.3,
+     "minText": "training rows A–H",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-bootstrap-occurrences",
+     "min": 26.3,
+     "minText": "original row IDs",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-fresh-per-node-features",
+     "min": 26.3,
+     "minText": "root",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-member-probability-mean",
+     "min": 32,
+     "minText": "0.49",
+     "width": 660,
+     "issues": []
+    },
+    {
+     "name": "tree-oob-mask",
+     "min": 26.3,
+     "minText": "row A: only absent members enter Σ",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-bootstrap-occurrences",
+     "min": 26.3,
+     "minText": "original row IDs",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-bootstrap-occurrences",
+     "min": 26.3,
+     "minText": "original row IDs",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-current-forest-member",
+     "min": 16.6,
+     "minText": "yes: ≤",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-probabilities-versus-votes",
+     "min": 32,
+     "minText": "0.49",
+     "width": 660,
+     "issues": []
+    },
+    {
+     "name": "tree-covariance-terms",
+     "min": 32,
+     "minText": "3 × 3 cutaway of the B × B sum",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-variance-curve",
+     "min": 32,
+     "minText": "0",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-vote-margin",
+     "min": 32,
+     "minText": "true class",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-held-out-protocol",
+     "min": 26.3,
+     "minText": "train: 341",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-category-encoding",
+     "min": 27.6,
+     "minText": "ordered code → three one-hot columns",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-missing-candidate-routes",
+     "min": 26.3,
+     "minText": "x=[0,1,6,missing], y=[0,0,1,1]",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-missing-prediction-routes",
+     "min": 26.3,
+     "minText": "missing seen in training",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-primary-surrogate-routes",
+     "min": 26.3,
+     "minText": "primary: x₁ ≤ 3 | surrogate: x₂ ≤ 3",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-weighted-leaf-mass",
+     "min": 32,
+     "minText": "class 0: three rows, weights 1 each",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-monotonic-actual-outputs",
+     "min": 26.3,
+     "minText": "unconstrained fit",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-mdi-credit",
+     "min": 26.3,
+     "minText": "root mass × gain for each question",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-permutation-donor-wires",
+     "min": 26.3,
+     "minText": "original x₁ | x₂ → changed x₁ | x₂",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-extra-threshold-search",
+     "min": 32,
+     "minText": "1.5",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-leaf-one-hot-proximity",
+     "min": 27.6,
+     "minText": "tree 1 slots | tree 2 slots",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-normalized-leaf-weights",
+     "min": 26.3,
+     "minText": "member 1 query leaf",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-bootstrap-leaf-weights",
+     "min": 26.3,
+     "minText": "member 1 query leaf",
+     "width": 691,
+     "issues": []
+    },
+    {
+     "name": "tree-honesty-separate-label-routes",
+     "min": 26.3,
+     "minText": "split x: 0,1,2,3; y: 0,0,1,1",
+     "width": 691,
+     "issues": []
+    }
+   ],
+   "states": [
+    {
+     "lab": "tree-partitions",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=0.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=1.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=2.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=3.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=4.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=5.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=0.3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=0.6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=0.9",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=1.2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=1.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=1.8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=2.1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=2.4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=2.7",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=3.3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=3.6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=3.9",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select0=gini",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select0=entropy",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select1=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select1=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select1=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select2=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select2=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select2=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select2=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-xor",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-xor",
+     "state": "select0=false",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-xor",
+     "state": "select0=true",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-xor",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=-10",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=-7.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=-5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=-2.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=2.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=7.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=10",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=12.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=15",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=17.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=20",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 30.7
+    },
+    {
+     "lab": "tree-growth",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select0=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 24.7
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select0=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select0=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select1=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select1=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select1=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth0 min1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth0 min2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth0 min3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth1 min1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 24.7
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth1 min2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 24.7
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth1 min3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 24.7
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth2 min1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth2 min2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth2 min3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 24.7
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth3 min1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth3 min2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth3 min3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 24.7
+    },
+    {
+     "lab": "tree-growth",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29.1
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29.1
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.03",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29.1
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.06",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29.1
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.09",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29.1
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.12",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29.1
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.15",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29.1
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.18",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29.1
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.21",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29.1
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.24",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29.1
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.27",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29.1
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29.1
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29.1
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29.1
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=7",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "select0=true",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "select0=false",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=7",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=9",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=10",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=11",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=12",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 16.6
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.08",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.16",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.24",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.32",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.48",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.56",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.64",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.72",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.88",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.96",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.08",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.16",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.24",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.32",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.48",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.56",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.64",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.72",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.88",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.96",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.08",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.16",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.24",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.32",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.48",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.56",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.64",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.72",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.88",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.96",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=18",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=35",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=52",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=69",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=86",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=103",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=120",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=137",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=154",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=171",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=188",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.7",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.9",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-permutation",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-permutation",
+     "state": "select0=copy",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-permutation",
+     "state": "select0=used",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-permutation",
+     "state": "select0=group",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    },
+    {
+     "lab": "tree-permutation",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 26.3
+    }
+   ]
+  },
+  "1280": {
+   "html": "32px",
+   "column": 760,
+   "pageOverflow": false,
+   "mathScroll": [],
+   "rawHits": [
+    "ng program…  Download decision_tree_core.py  Postorder weake",
+    "ogram…  Download decision_tree_core.py  Postorder weakest-li",
+    "very terminal node satisfy min_samples_leaf, including a tem",
+    "minal node satisfy min_samples_leaf, including a tempting on",
+    "minimum leaf sizes 2 or 8, max_features='sqrt', seed 3 and o"
+   ],
+   "errors": [],
+   "figures": [
+    {
+     "name": "tree-basic-anatomy",
+     "min": 18.2,
+     "minText": "yes: ≤",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-fit-versus-route",
+     "min": 32,
+     "minText": "X: 8 × 2",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-query-regions",
+     "min": 32,
+     "minText": "Measurement x₂ ↑",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-branching-object",
+     "min": 18.2,
+     "minText": "yes: ≤",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-gini-pairs",
+     "min": 32,
+     "minText": "Second draw →",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-proper-losses",
+     "min": 32,
+     "minText": "class 0: frequency 0.75",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-split-operands",
+     "min": 32,
+     "minText": "yes: left",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-prefix-counts",
+     "min": 32,
+     "minText": "A: 0",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-brier-indicator-residuals",
+     "min": 29,
+     "minText": "class 0: [1,0]",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-xor-regions",
+     "min": 32,
+     "minText": "Measurement x₂ ↑",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-xor-branches",
+     "min": 32,
+     "minText": "p(1) = 0.5",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-midpoint-transform",
+     "min": 32,
+     "minText": "raw x",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-axis-oblique-categorical",
+     "min": 29,
+     "minText": "axis questions",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-regression-staircase",
+     "min": 32,
+     "minText": "−10",
+     "width": 720,
+     "issues": []
+    },
+    {
+     "name": "tree-mean-median-objectives",
+     "min": 32,
+     "minText": "mean: squared loss",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-growth-regions",
+     "min": 32,
+     "minText": "Measurement x₂ ↑",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-growth-branches",
+     "min": 18.2,
+     "minText": "yes: ≤",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-pruning-cost-lines",
+     "min": 32,
+     "minText": "0",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-pruning-selected-branches",
+     "min": 32,
+     "minText": "root",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-postorder-weakest-link",
+     "min": 32,
+     "minText": "root",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-forest-assembly",
+     "min": 29,
+     "minText": "training rows A–H",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-bootstrap-occurrences",
+     "min": 29,
+     "minText": "original row IDs",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-fresh-per-node-features",
+     "min": 29,
+     "minText": "root",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-member-probability-mean",
+     "min": 32,
+     "minText": "0.49",
+     "width": 660,
+     "issues": []
+    },
+    {
+     "name": "tree-oob-mask",
+     "min": 29,
+     "minText": "row A: only absent members enter Σ",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-bootstrap-occurrences",
+     "min": 29,
+     "minText": "original row IDs",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-bootstrap-occurrences",
+     "min": 29,
+     "minText": "original row IDs",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-current-forest-member",
+     "min": 18.2,
+     "minText": "yes: ≤",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-probabilities-versus-votes",
+     "min": 32,
+     "minText": "0.49",
+     "width": 660,
+     "issues": []
+    },
+    {
+     "name": "tree-covariance-terms",
+     "min": 32,
+     "minText": "3 × 3 cutaway of the B × B sum",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-variance-curve",
+     "min": 32,
+     "minText": "0",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-vote-margin",
+     "min": 32,
+     "minText": "true class",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-held-out-protocol",
+     "min": 29,
+     "minText": "train: 341",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-category-encoding",
+     "min": 30.4,
+     "minText": "ordered code → three one-hot columns",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-missing-candidate-routes",
+     "min": 29,
+     "minText": "x=[0,1,6,missing], y=[0,0,1,1]",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-missing-prediction-routes",
+     "min": 29,
+     "minText": "missing seen in training",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-primary-surrogate-routes",
+     "min": 29,
+     "minText": "primary: x₁ ≤ 3 | surrogate: x₂ ≤ 3",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-weighted-leaf-mass",
+     "min": 32,
+     "minText": "class 0: three rows, weights 1 each",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-monotonic-actual-outputs",
+     "min": 29,
+     "minText": "unconstrained fit",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-mdi-credit",
+     "min": 29,
+     "minText": "root mass × gain for each question",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-permutation-donor-wires",
+     "min": 29,
+     "minText": "original x₁ | x₂ → changed x₁ | x₂",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-extra-threshold-search",
+     "min": 32,
+     "minText": "1.5",
+     "width": 640,
+     "issues": []
+    },
+    {
+     "name": "tree-leaf-one-hot-proximity",
+     "min": 30.4,
+     "minText": "tree 1 slots | tree 2 slots",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-normalized-leaf-weights",
+     "min": 29,
+     "minText": "member 1 query leaf",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-bootstrap-leaf-weights",
+     "min": 29,
+     "minText": "member 1 query leaf",
+     "width": 760,
+     "issues": []
+    },
+    {
+     "name": "tree-honesty-separate-label-routes",
+     "min": 29,
+     "minText": "split x: 0,1,2,3; y: 0,0,1,1",
+     "width": 760,
+     "issues": []
+    }
+   ],
+   "states": [
+    {
+     "lab": "tree-partitions",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=0.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=1.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=2.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=3.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=4.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=5.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=0.3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=0.6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=0.9",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=1.2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=1.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=1.8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=2.1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=2.4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=2.7",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=3.3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=3.6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=3.9",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "range1=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-partitions",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select0=gini",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select0=entropy",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select1=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select1=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select1=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select2=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select2=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select2=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "select2=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-split-ledger",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-xor",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-xor",
+     "state": "select0=false",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-xor",
+     "state": "select0=true",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-xor",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=-10",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=-7.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=-5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=-2.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=2.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=7.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=10",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=12.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=15",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=17.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=20",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-regression-leaves",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select0=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 27.1
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select0=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select0=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select1=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select1=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "select1=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth0 min1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth0 min2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth0 min3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth1 min1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 27.1
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth1 min2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 27.1
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth1 min3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 27.1
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth2 min1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth2 min2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth2 min3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 27.1
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth3 min1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth3 min2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-growth",
+     "state": "depth3 min3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 27.1
+    },
+    {
+     "lab": "tree-growth",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.03",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.06",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.09",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.12",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.15",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.18",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.21",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.24",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.27",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=0.3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-pruning",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select0=7",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "select1=5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-bootstrap",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "select0=true",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "select0=false",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=7",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=9",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=10",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=11",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=12",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-forest-configuration",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 18.2
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.08",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.16",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.24",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.32",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.48",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.56",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.64",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.72",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.88",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=0.96",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.08",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.16",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.24",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.32",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.48",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.56",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.64",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.72",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.88",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=0.96",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range1=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.08",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.16",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.24",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.32",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.48",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.56",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.64",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.72",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.88",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=0.96",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "range2=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-averaging",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=18",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=35",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=52",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=69",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=86",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=103",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=120",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=137",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=154",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=171",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=188",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range0=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.2",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.3",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.4",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.5",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.6",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.7",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.8",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=0.9",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=1",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "range1=max",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-variance",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 32
+    },
+    {
+     "lab": "tree-permutation",
+     "state": "default",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-permutation",
+     "state": "select0=copy",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-permutation",
+     "state": "select0=used",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-permutation",
+     "state": "select0=group",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    },
+    {
+     "lab": "tree-permutation",
+     "state": "reset",
+     "bad": false,
+     "over": false,
+     "issues": [],
+     "min": 29
+    }
+   ]
+  }
+ }
+}

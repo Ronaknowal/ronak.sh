@@ -1,0 +1,89 @@
+{
+  "topicId": "code-documentation-type-hints-api-design",
+  "row": {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T10:05:57.326Z",
+      "manuscript": "src/learn/data/topics/code-documentation-type-hints-api-design.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ApiDesignFigures.jsx",
+      "files": {
+        "src/learn/data/topics/code-documentation-type-hints-api-design.jsx": "d0365d0dafd022c95c8d4ef5a3f539f41535fd389b84fcf9ba77195ca0059ac6",
+        "src/learn/components/lesson-labs/ApiDesignFigures.jsx": "e28a6f60984dcfb2ca56656c13018f6492eb30240d8fcabb04cad26cdbe6cae3",
+        "src/learn/components/lesson-labs/ApiDesignLabs.jsx": "634f500af7d62bdc508d0885ac520d3a92cb7235981af7ae8f23f6d660c1f817",
+        "src/learn/components/lesson-labs/api-design-drawing.jsx": "9123d3a86f4955f151ec6894c1eec58370470bd03bdb74b40975ae628f4c48e8",
+        "src/learn/components/lesson-labs/api-design.css": "7ed7ff5d9736011ce362922ee5179e0f56fc97fcb1f119ae08207d7e1c054780",
+        "src/learn/data/api-design-models.js": "f8d56ee5862e8ac7fa6aa75419419c510e40a3b547ae9abaec036a083d083caa",
+        "src/learn/data/api-design-examples.js": "65861992aaf67c43d2373a0343b1f0c31c7182ab2d401eabc2b339d6aceb806f",
+        "src/learn/data/api-practice-examples.js": "c47f1324dc28943633a5dbd557d4456a32b12cdc2db0101b897904788cec0de7"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "PROGRAMMING-MODULE-COMPLETION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.888Z",
+          "manuscript": "src/learn/data/topics/code-documentation-type-hints-api-design.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/code-documentation-type-hints-api-design.jsx": "196b574d0b6b29ed88c94827c9a6309ac650be4f66235d262009e10d7fffddb6",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/code-documentation-type-hints-api-design.js": "ae229889be9dbcaf07a71efe5693ac1723b48085422614aafc3001a6b2d55ac4",
+            "src/learn/data/api-design-examples.js": "0f427aedc53dde063196af0a8848a837bf23b734cf06e06ea94698fbaafbe5f5",
+            "src/learn/data/api-practice-examples.js": "e46a3d6bd08a8fec88816dc500f1d0bca812729c8591da83cadc40d01fa46865"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.890Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/code-documentation-type-hints-api-design.jsx": "196b574d0b6b29ed88c94827c9a6309ac650be4f66235d262009e10d7fffddb6",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+            "src/learn/data/api-design-examples.js": "0f427aedc53dde063196af0a8848a837bf23b734cf06e06ea94698fbaafbe5f5",
+            "src/learn/data/api-practice-examples.js": "e46a3d6bd08a8fec88816dc500f1d0bca812729c8591da83cadc40d01fa46865",
+            "src/learn/components/lesson-labs/ApiDesignLabs.jsx": "8fac3ac0d3077b0c27494076863dfda8f03001804dbe7161c744e3595c13e334",
+            "src/learn/components/lesson-labs/LabControls.jsx": "f8b51453dca386a9540f09369a28459077c754d2877989a89db8ad2d63b9b63b",
+            "src/learn/components/lesson-labs/LessonInvestigation.jsx": "0ade79e700801808e8b2de48818a5c9895ab04bdbf73251c0e13124ef0363bd5",
+            "src/learn/components/lesson-labs/lesson-investigations.css": "ea2d4645ec0cbaa96aa1833f9ff38d6f6b8c2f0d8882db8b6d76571bf7614c69",
+            "src/learn/data/api-design-models.js": "b017b23a57a5d80f4f69a3d7845534a64479dc3e4d4cb5bcb2b85d7604b9b576",
+            "src/learn/components/lesson-labs/reliability.css": "f514d223780fdf05bda2546b86ab0c728e3f3b1b3a8ffa8b95fd9c6ac645e72d",
+            "src/learn/components/lesson-labs/ApiDesignFigures.jsx": "a62ecc04bdd23a38c8ca0e3ff024b828e8205ec79f9048a29c0d86a0e54c9baa",
+            "src/learn/components/lesson-labs/workflow-figures.css": "5701223d90a1e4172d5e06edc5ae6c6cbbdbf9a0a20b79e4bd6dcbac7a5a3f34",
+            "src/learn/data/curriculum/blueprints/code-documentation-type-hints-api-design.js": "ae229889be9dbcaf07a71efe5693ac1723b48085422614aafc3001a6b2d55ac4"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      }
+    ],
+    "nextAction": "Closure follow-up applied (narrow contract anatomy recomposed into four fragments, compatibility exit curve, reader-key punctuation); awaiting closure recheck."
+  }
+}

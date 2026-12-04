@@ -10,7 +10,7 @@ const close = (a, b, tolerance = 1e-10) => assert.ok(Math.abs(a - b) < tolerance
 const id = 'landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet';
 const packet = JSON.parse(readFileSync(`docs/teaching/drafts/${id}/calculated-inputs.json`));
 const data = JSON.parse(readFileSync('src/learn/data/landmark-architecture-measurements.json'));
-const observations = JSON.parse(readFileSync(`public/learn-assets/${id}/recorded-feature-maps.json`));
+const observations = JSON.parse(readFileSync(`public/learn-assets/${id}/saved-feature-maps.json`));
 check('Both full source modules parse; all13sections and18practice disclosures preserved; draft links do not leak', () => {
   const body = readFileSync(`src/learn/data/topics/${id}.jsx`, 'utf8');
   parse(body, { sourceType: 'module', plugins: ['jsx'] }); parse(readFileSync('src/learn/components/lesson-labs/LandmarkArchitectureLabs.jsx', 'utf8'), { sourceType: 'module', plugins: ['jsx'] });

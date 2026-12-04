@@ -48,7 +48,7 @@ export default {
       title: 'Repeated DNA Sequences',
       slug: 'repeated-dna-sequences',
       difficulty: 'Medium',
-      focus: 'Report distinct length-10 windows that occur repeatedly in an A/C/G/T string. Overlapping occurrences count; each repeated word is returned once.',
+      focus: 'Reconstruct after reading: the lesson’s exact DNA-encoding program already solves this with width 10, so close the lesson and rebuild it from a blank file. Report distinct length-10 windows that occur repeatedly in an A/C/G/T string. Overlapping occurrences count; each repeated word is returned once.',
       hint: 'How much information is in ten base-4 digits? When is a rolling integer an exact encoding rather than a lossy fingerprint?',
       transfer: 'Generalize the width and define behavior for an unknown nucleotide. Separate the fixed-width machine-word cost from arbitrary-width integer arithmetic, and compare results with direct substring counting.'
     }]
@@ -63,7 +63,7 @@ export default {
       slug: 'shortest-palindrome',
       difficulty: 'Hard',
       prerequisite: 'Longest proper borders, a unique sentinel and the proof that the retained prefix must be palindromic.',
-      focus: 'Prepend the fewest symbols to make a palindrome; appending or inserting elsewhere is not permitted. The official statement permits an empty string.',
+      focus: 'Reconstruct after reading: the lesson’s palindrome program already solves this, so rebuild it from the border argument without looking. Prepend the fewest symbols to make a palindrome; appending or inserting elsewhere is not permitted. The official statement permits an empty string.',
       hint: 'If a suffix is going to be mirrored in front, what property must the part left in the middle satisfy? Compare the original prefix with a suffix of the reversed string.',
       transfer: 'Use input containing your first-choice separator. Replace a literal separator with a distinct object in a sequence. Derive the analogous append-only transformation; explain why longest palindromic substring solves a different problem.'
     }]

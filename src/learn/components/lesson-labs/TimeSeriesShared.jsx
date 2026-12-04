@@ -1,8 +1,58 @@
-import { useLiveInvestigation, useLiveResult, useLiveStages } from './LiveInvestigationState.js';
-import { cloneElement, isValidElement, useId, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import './timeseries-labs.css';
 
+/* Shared drawing, table and control primitives for the forecasting lesson.
+ *
+ * Every drawing is laid out in CSS pixels at its measured column width, so its
+ * labels keep a readable size (never below 13 px, growing with the reader's
+ * text size) instead of shrinking with a fixed viewBox.
+ *
+ * Colour roles, used the same way in every view of the lesson:
+ *   observed history (known at the issue time)   blue
+ *   not yet observed                             neutral hatching
+ *   issue time / cutoff                          light neutral rule
+ *   target day                                   amber outline (focus)
+ *   a label still in transit, or an input the
+ *   claimed issue time had not seen              rose, dashed
+ *   a chain's own prediction fed forward         violet
+ *   a newly observed outcome fed forward         cyan
+ *   naive rule                                   peach, squares
+ *   seasonal naive rule                          violet, triangles
+ *   direct ridge, expanding                      cyan, dots
+ * Every colour also has a shape, a dash pattern or a printed word. */
 
+export const ink = {
+  light: '#ece6da',
+  history: '#83abe0',
+  historyFill: '#1c2a3d',
+  historyEdge: '#5f86ba',
+  target: '#e0b16c',
+  targetFill: '#33281a',
+  late: '#d398b5',
+  lateFill: '#2c1a24',
+  prediction: '#b0a0df',
+  observed: '#7cc4d0',
+  peach: '#e3a983',
+  neutral: '#b0b4b8',
+  muted: '#8d9196',
+  axis: '#666b70',
+  grid: '#2c3034',
+  cell: '#141518',
+  cellEdge: '#4a4f55',
+  hatch: '#8d9196',
+  ground: '#050505',
+};
+
+export const methodInk = {
+  naive: ink.peach,
+  seasonal: ink.prediction,
+  ridge_expanding: ink.observed,
+  mean: ink.neutral,
+  drift: ink.late,
+  ridge_90: ink.history,
+};
+
+/* ------------------------------------------------------------ number text */
 
 const sign = text => String(text).replace('-', '−');
 
@@ -14,273 +64,260 @@ export const round = (value, digits = 6) => {
   return text === '-0' ? '0' : sign(text);
 };
 
-/** The canonical form for a COMPUTED value: every decimal place, always. This
- *  is the form the browser verifier looks for, so it must not be used for an
- *  input the learner typed or for a recorded count. */
+/** Every decimal place, for a column whose rows must line up. */
 export const fixed = (value, digits = 6) =>
   (Number.isFinite(value) ? sign(value.toFixed(digits)) : round(value));
 
-/** A short form for an INPUT the learner set, or a recorded count. Deliberately
- *  never six decimals. */
-export const asInput = value => (Number.isInteger(value) ? String(value) : sign(String(value)));
+/** Two decimals with an exact half rounded to the even neighbour, the way
+ *  NumPy's `np.round` prints. Used wherever a printed programme output and a
+ *  table show the same number, so 1750.125 reads 1750.12 in both. */
+export const fixedEven = (value, digits = 2) => {
+  if (!Number.isFinite(value)) return round(value);
+  const scale = 10 ** digits;
+  const scaled = value * scale;
+  const floor = Math.floor(scaled);
+  const remainder = scaled - floor;
+  let whole;
+  if (Math.abs(remainder - 0.5) < 1e-9) whole = floor % 2 === 0 ? floor : floor + 1;
+  else whole = Math.round(scaled);
+  return sign((whole / scale).toFixed(digits));
+};
 
-/** Rentals are whole bicycles. Grouped, because a five-figure count read as one
- *  run of digits at phone size is a count nobody can check. */
+/** A short form for a value the reader set, or a recorded count. */
+export const asInput = value => (Number.isInteger(value) ? sign(String(value)) : sign(String(value)));
+
+/** Rentals are whole bicycles, grouped by thousands. */
 export const rentals = value => (Number.isFinite(value)
   ? sign(Math.round(value).toLocaleString('en-US'))
   : '—');
 
-/* ========================================================== the SVG wrapper */
+/* ------------------------------------------------------------ geometry */
 
-const DIAGRAM_KINDS = { line: 'ts-line', plot: 'ts-plot', panel: 'ts-panel' };
-
-/**
- * The only place in this lesson that writes an `<svg>` element.
- *
- * `ts-diagram` is what the stylesheet's layout rule is scoped to; the kind
- * class carries the sizing appropriate to a timeline, a chart or a small panel.
- * Both are applied here so that a figure cannot forget them, and the hygiene
- * verifier refuses any other file that opens an svg tag.
- */
-export function Diagram({ kind = 'plot', width, height, title, describe, children, extraClass }) {
-  const titleId = useId();
-  const descriptionId = useId();
-  const layout = DIAGRAM_KINDS[kind];
-  if (!layout) throw new RangeError(`unknown diagram kind ${kind}`);
-  return <svg
-    className={`ts-diagram ${layout}${extraClass ? ` ${extraClass}` : ''}`}
-    viewBox={`0 0 ${width} ${height}`} role="img"
-    aria-labelledby={titleId} aria-describedby={descriptionId} style={{ maxWidth: `${width}px` }}>
-    <title id={titleId}>{title}</title>
-    <desc id={descriptionId}>{describe}</desc>
-    {children}
-  </svg>;
+export function useGeometry(maxWidth = Infinity) {
+  const ref = useRef(null);
+  const [size, setSize] = useState({ width: 600, rem: 16 });
+  useEffect(() => {
+    const update = () => {
+      if (!ref.current) return;
+      const width = Math.max(200, Math.min(maxWidth, ref.current.clientWidth));
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      setSize(previous => (previous.width === width && previous.rem === rem ? previous : { width, rem }));
+    };
+    const observer = new ResizeObserver(update);
+    if (ref.current) observer.observe(ref.current);
+    observer.observe(document.documentElement);
+    window.addEventListener('resize', update);
+    update();
+    return () => { observer.disconnect(); window.removeEventListener('resize', update); };
+  }, [maxWidth]);
+  return { ref, ...size };
 }
 
-/** A diagram with its caption below it, outside any scrolling box. */
-export function Plate({ caption, children }) {
-  return <figure className="ts-figure-inline">
-    {children}
-    {caption && <p className="ts-caption">{caption}</p>}
-  </figure>;
-}
+/** Label size in CSS pixels: never below 13 px, up to three quarters of the
+ *  reader's text size when the drawing is wide enough to hold it. */
+export const labelSize = (width, rem) => Math.max(13, Math.min(0.75 * rem, width / 24));
+/** Approximate advance of a monospace label. */
+export const textWidth = (text, px) => String(text).length * 0.62 * px + 2;
+export const clampX = (x, w, width, anchor = 'middle') => {
+  if (anchor === 'start') return Math.max(1, Math.min(width - w - 1, x));
+  if (anchor === 'end') return Math.min(width - 1, Math.max(w + 1, x));
+  return Math.min(width - w / 2 - 1, Math.max(w / 2 + 1, x));
+};
 
-/* ================================================================= controls */
-
-export function Investigation({ title, question, note, role, children, onReset }) {
-  const id = useId();
-  return <section className="ts-investigation" aria-labelledby={id}>
-    <header><h3 id={id}>{title}</h3><button type="button" onClick={onReset}>Reset</button></header>
-    {question && <p className="ts-question">{question}</p>}
-    {role && <p className={`ts-role${role.kind ? ` is-${role.kind}` : ''}`} role="status">{role.text}</p>}
-    {note && <p className="ts-note">{note}</p>}
-    {children}
-  </section>;
-}
-
-export function Field({ label, value, error, hint, children }) {
-  const id = useId();
-  const described = [error ? `${id}-error` : null, hint ? `${id}-hint` : null].filter(Boolean).join(' ');
-  const control = isValidElement(children) && typeof children.type === 'string'
-    ? cloneElement(children, { id, 'aria-describedby': described || undefined })
-    : children;
-  return <label className={`ts-field${error ? ' is-invalid' : ''}`} htmlFor={id}>
-    <span>{label}{value !== undefined && <output htmlFor={id}>{value}</output>}</span>
-    {control}
-    {hint && <span className="ts-caption" id={`${id}-hint`}>{hint}</span>}
-    {error && <span className="ts-field-error" id={`${id}-error`}>{error}</span>}
-  </label>;
-}
-
-/** A whole-number field that publishes only a valid value. An unparsable or
- *  out-of-range draft stays on screen with an explanation naming the field, and
- *  the model keeps its last good state rather than being handed a substitute.
- *
- *  Typed, not a slider: a rental count runs to five figures, and a slider that
- *  could not reach 1754 would put this lesson's own worked contrast out of
- *  reach inside its own lab. */
-export function NumberField({ label, value, onChange, min, max, suffix, hint, disabled = false, step = 1 }) {
-  const [draft, setDraft] = useState(null);
-  const shown = draft === null ? String(value) : draft;
-  const problem = (() => {
-    if (draft === null) return null;
-    const trimmed = draft.trim();
-    if (trimmed === '' || trimmed === '-' || trimmed === '−') return 'Type a whole number.';
-    const parsed = Number(trimmed);
-    if (!Number.isFinite(parsed)) return 'That is not a number.';
-    if (!Number.isInteger(parsed)) return 'Counts are whole bicycles, so use a whole number.';
-    if (parsed < min || parsed > max) return `Keep it between ${min} and ${max}.`;
-    return null;
-  })();
-  return <Field label={label} error={problem} value={suffix} hint={hint}>
-    <input type="number" inputMode="numeric" min={min} max={max} step={step} value={shown} disabled={disabled}
-      onChange={event => {
-        setDraft(event.target.value);
-        const parsed = Number(event.target.value);
-        if (event.target.value.trim() !== '' && Number.isInteger(parsed) && parsed >= min && parsed <= max) {
-          onChange(parsed);
-        }
-      }}
-      onBlur={() => setDraft(null)} aria-invalid={Boolean(problem)} />
-  </Field>;
-}
-
-export function Select({ label, value, onChange, options, hint, disabled = false }) {
-  return <Field label={label} hint={hint}>
-    <select value={value} disabled={disabled} onChange={event => onChange(event.target.value)}>
-      {options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
-    </select>
-  </Field>;
-}
-
-/** A set of origins the learner ticks. Keyboard-reachable by construction, and
- *  each box names its own day in words as well as its index. */
-export function OriginChecklist({ legend, origins, selected, onToggle, disabled = false, describe }) {
-  const name = useId();
-  return <fieldset className="ts-checklist">
-    <legend>{legend}</legend>
-    <div className="ts-checklist-options">
-      {origins.map(origin => (
-        <label key={origin} className={`ts-checkbox${selected.includes(origin) ? ' is-on' : ''}`}>
-          <input type="checkbox" name={name} value={origin} checked={selected.includes(origin)}
-            disabled={disabled} onChange={() => onToggle(origin)} />
-          <span>{describe ? describe(origin) : `origin ${origin}`}</span>
-        </label>
-      ))}
-    </div>
-  </fieldset>;
-}
-
-/** A table whose caption sits OUTSIDE the scroll box.
- *
- *  Below the narrow breakpoint every cell becomes its own labelled row, which
- *  needs `display: block`; that drops the implicit table roles, so they are
- *  restored explicitly. A `<caption>` inside a blockified table collapses to
- *  the width of its longest word, so the caption is a sibling paragraph. */
-export function Table({ caption, headings, rows, rowClass = () => undefined, footnote, wrap = [] }) {
-  const id = useId();
-  /* `wrap` names the column indices whose contents are PROSE rather than
-     values. Numeric cells keep `white-space: nowrap`, because a wrapped number
-     is a number a reader has to reassemble; prose columns must be allowed to
-     wrap or the table scrolls sideways at desktop and clips a column, which is
-     a table that has lost data rather than a table that scrolls. The browser
-     verifier fails on any table wider than its own box at 1366 px, and this
-     prop is how a wide prose column is admitted without that. */
-  const cellClass = column => (wrap.includes(column) ? 'is-wrap' : undefined);
-  return <div className="ts-table">
-    <p className="ts-caption" id={id}>{caption}</p>
-    <div className="ts-table-scroll" role="region" aria-labelledby={id} tabIndex={0}>
-      <table role="table">
-        <thead role="rowgroup"><tr role="row">
-          {headings.map((heading, column) => <th key={heading} role="columnheader" scope="col"
-            className={cellClass(column)}>{heading}</th>)}
-        </tr></thead>
-        <tbody role="rowgroup">{rows.map((row, index) => <tr key={index} role="row" className={rowClass(index)}>
-          {row.map((cell, column) => (column === 0
-            ? <th key={column} role="rowheader" scope="row" data-label={headings[column]}
-              className={cellClass(column)}>{cell}</th>
-            : <td key={column} role="cell" data-label={headings[column]}
-              className={cellClass(column)}>{cell}</td>))}
-        </tr>)}</tbody>
-      </table>
-    </div>
-    {footnote && <p className="ts-caption">{footnote}</p>}
+/** A drawing at its measured width. `height(width, fs)` and
+ *  `children({ width, height, fs })` lay out in CSS pixels; nothing is scaled. */
+export function Canvas({ label, height, children, maxWidth = 760 }) {
+  const { ref, width, rem } = useGeometry(maxWidth);
+  const fs = labelSize(width, rem);
+  const h = Math.max(1, Math.round(typeof height === 'function' ? height(width, fs) : height));
+  return <div ref={ref} className="ts-canvas">
+    <svg width={width} height={h} viewBox={`0 0 ${width} ${h}`} role="img" aria-label={label}
+      style={{ fontSize: `${fs}px` }}>
+      {children({ width, height: h, fs })}
+    </svg>
   </div>;
 }
 
-
-export const useInvestigation = useLiveInvestigation;
-
-
-
-
-
-export function LiveResult({ state, calculateInputs, blocked, describe }) {
-  const problem = useLiveResult(state, calculateInputs, blocked);
-  return <div data-live-exploration="result">
-    {problem ? <p role="status">{problem} The plots retain the last valid calculation; correct the inputs to update them.</p>
-      : <p role="status">Live calculation for the current controls. {describe}</p>}
-    <button type="button" disabled={Boolean(problem) || !state.result} onClick={state.snapshot}>Use current values as comparison baseline</button>
-  </div>;
+/** A label with a dark halo, so a nearby line never runs through its glyphs. */
+export function Label({ x, y, anchor = 'start', fill = ink.neutral, children, weight, size }) {
+  return <text className="ts-label" x={x} y={y} textAnchor={anchor}
+    style={{ fill, fontWeight: weight, fontSize: size ? `${size}px` : undefined }}>{children}</text>;
 }
 
-/* ====================================================== drawing conveniences */
-
-/** A plot frame: axes, ticks and their labels, with the drawing area left to
- *  the caller. The ticks come from the geometry so the verifier asserts the
- *  same positions the browser paints. */
-export function PlotFrame({
-  geometry, xLabel, yLabel, xTickText = String, yTickText = String, children, title, describe, caption,
-}) {
-  const { width, height, padding } = geometry;
-  return <Plate caption={caption}>
-    <Diagram kind="plot" width={width} height={height} title={title} describe={describe}>
-      {geometry.yTicks.map(tick => <g key={`y${tick.value}`}>
-        <line className="ts-grid" x1={padding.left} y1={tick.y} x2={width - padding.right} y2={tick.y} />
-        <text className="ts-small" x={padding.left - 5} y={tick.y + 3} textAnchor="end">{yTickText(tick.value)}</text>
-      </g>)}
-      {/* The first and last tick labels are anchored inward. Centring them put
-          the left one half outside the viewBox and the right one past its
-          edge. */}
-      {geometry.xTicks.map((tick, index) => <g key={`x${tick.value}`}>
-        <line className="ts-tick" x1={tick.x} y1={height - padding.bottom} x2={tick.x} y2={height - padding.bottom + 4} />
-        <text className="ts-small" x={tick.x} y={height - padding.bottom + 15}
-          textAnchor={index === 0 ? 'start' : index === geometry.xTicks.length - 1 ? 'end' : 'middle'}>
-          {xTickText(tick.value)}
-        </text>
-      </g>)}
-      <line className="ts-axis" x1={padding.left} y1={padding.top} x2={padding.left} y2={height - padding.bottom} />
-      <line className="ts-axis" x1={padding.left} y1={height - padding.bottom} x2={width - padding.right} y2={height - padding.bottom} />
-      {children}
-      <text className="ts-small ts-axis-title" x={width - padding.right} y={height - 3} textAnchor="end">{xLabel}</text>
-      {/* The y-axis title sits in its own band ABOVE the plot, anchored at the
-          left edge. End-anchored beside the axis it ran off the left of the
-          viewBox and collided with the topmost tick label. `padding.top` is
-          sized to keep that band clear. */}
-      <text className="ts-small ts-axis-title" x={2} y={10} textAnchor="start">{yLabel}</text>
-    </Diagram>
-  </Plate>;
+/** Diagonal hatching drawn as real lines, clipped to a cell. */
+export function Hatch({ x, y, width, height, colour = ink.hatch, step = 6 }) {
+  const lines = [];
+  for (let offset = -height; offset < width; offset += step) {
+    const x1 = x + Math.max(0, offset);
+    const y1 = y + height - Math.max(0, -offset);
+    const run = Math.min(width - Math.max(0, offset), height - Math.max(0, -offset));
+    if (run > 0.5) lines.push([x1, y1, x1 + run, y1 - run]);
+  }
+  return <g>{lines.map(([a, b, c, d], index) => <line key={index} x1={a} y1={b} x2={c} y2={d}
+    stroke={colour} strokeWidth="1" />)}</g>;
 }
 
-/** A polyline through computed points. Marks are drawn as well as the line so
- *  the individual values stay visible at phone width, and so a point shared by
- *  two methods can be given its own ring rather than being hidden underneath. */
-export function Series({ points, className, marker = 'dot', encoding }) {
-  /* `data-encoding` on the marks, not the line: the browser verifier asserts
-     that every encoding a legend NAMES is actually painted and not covered, and
-     a mark is the thing a reader looks for. */
-  return <g className={`ts-series ${className}`}>
-    <polyline className="ts-series-line"
-      points={points.map(point => `${point.x.toFixed(2)},${point.y.toFixed(2)}`).join(' ')} />
-    {points.map((point, index) => (marker === 'square'
-      ? <rect key={index} className="ts-series-mark" data-encoding={encoding}
-        x={point.x - 2.6} y={point.y - 2.6} width={5.2} height={5.2} />
-      : marker === 'triangle'
-        ? <polygon key={index} className="ts-series-mark" data-encoding={encoding}
-          points={`${point.x},${point.y - 3.2} ${point.x + 3.0},${point.y + 2.4} ${point.x - 3.0},${point.y + 2.4}`} />
-        : <circle key={index} className="ts-series-mark" data-encoding={encoding}
-          cx={point.x} cy={point.y} r={2.6} />))}
+/** A straight arrow with a filled head, from (x1, y1) to (x2, y2). */
+export function Arrow({ x1, y1, x2, y2, colour, width = 2, dash, head = 8 }) {
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  if (length < 1) return null;
+  const ux = (x2 - x1) / length;
+  const uy = (y2 - y1) / length;
+  const bx = x2 - ux * head;
+  const by = y2 - uy * head;
+  const px = -uy * head * 0.55;
+  const py = ux * head * 0.55;
+  return <g>
+    <line x1={x1} y1={y1} x2={bx} y2={by} stroke={colour} strokeWidth={width} strokeDasharray={dash} />
+    <path d={`M${x2},${y2} L${bx + px},${by + py} L${bx - px},${by - py} Z`} fill={colour} />
   </g>;
 }
 
-/** A reflowing key. The rows are named here rather than inside the drawing:
- *  labelling five rows in SVG would eat a third of a 300-unit line, and these
- *  names reflow. Each carries a shape or a pattern as well as a colour. */
-export function Legend({ entries }) {
-  return <div className="ts-legend">
-    {entries.map(entry => <span key={entry.key}>
-      <i className={`ts-swatch is-${entry.key}`} aria-hidden="true" />{entry.text}
-    </span>)}
+/** Round tick values covering [low, high]. */
+export function niceTicks(low, high, count = 4) {
+  const span = Math.max(1e-9, high - low);
+  const raw = span / count;
+  const power = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * power).find(m => m >= raw) ?? 10 * power;
+  const first = Math.ceil(low / step - 1e-9) * step;
+  const ticks = [];
+  for (let value = first; value <= high + 1e-9; value += step) ticks.push(Number(value.toFixed(10)));
+  return ticks;
+}
+
+/** The smallest step from `steps` whose labels fit between neighbouring ticks. */
+export function tickStep(pixelsPerUnit, labelWidth, steps = [1, 2, 5, 10, 20, 50, 100]) {
+  return steps.find(step => step * pixelsPerUnit >= labelWidth + 6) ?? steps.at(-1);
+}
+
+/* ------------------------------------------------------------ figure, key */
+
+export function Figure({ children, caption }) {
+  return <figure className="ts-figure">
+    {children}
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>;
+}
+
+/** A coloured key in HTML beside a drawing: line pattern, mark and name. */
+export function Key({ items }) {
+  return <p className="ts-key">{items.map((item, index) => <span key={index}>
+    <svg viewBox="0 0 30 14" width="30" height="14" aria-hidden="true">
+      {item.line !== false && item.mark !== 'cell' && item.mark !== 'hatch'
+        && <line x1="1" x2="29" y1="7" y2="7" stroke={item.colour} strokeWidth="2.4"
+          strokeDasharray={item.dash || undefined} />}
+      {item.mark === 'dot' && <circle cx="15" cy="7" r="4" fill={item.colour} />}
+      {item.mark === 'square' && <rect x="11" y="3" width="8" height="8" fill={item.colour} />}
+      {item.mark === 'triangle' && <path d="M15,2 L20,12 L10,12 Z" fill={item.colour} />}
+      {item.mark === 'diamond' && <path d="M15,1.5 L20.5,7 L15,12.5 L9.5,7 Z" fill={item.colour} />}
+      {item.mark === 'ring' && <circle cx="15" cy="7" r="5" fill="none" stroke={item.colour} strokeWidth="1.8" />}
+      {item.mark === 'cell' && <rect x="4" y="1.5" width="22" height="11" fill={item.fill ?? ink.cell}
+        stroke={item.colour} strokeWidth="1.6" />}
+      {item.mark === 'hatch' && <g>
+        <rect x="4" y="1.5" width="22" height="11" fill={ink.cell} stroke={item.colour} strokeWidth="1" />
+        {[[5, 12.5, 15, 2.5], [11, 12.5, 21, 2.5], [17, 12.5, 26, 3.5]].map(([a, b, c, d]) => <line key={a}
+          x1={a} y1={b} x2={c} y2={d} stroke={item.colour} strokeWidth="1" />)}
+      </g>}
+    </svg>{item.name}</span>)}</p>;
+}
+
+/* ------------------------------------------------------------ tables */
+
+const signature = rows => rows.map(row => row.map(cell => (typeof cell === 'object' ? '·' : String(cell))).join('|')).join('/');
+const isEmpty = cell => cell === '' || cell === null || cell === undefined;
+
+/** Cells wrap first; if the table still does not fit, every row becomes a
+ *  labelled card. Tables longer than `limit + 2` rows show the first `limit`
+ *  rows, a row count and a show-all button. */
+export function Table({ caption, headings, rows, limit = 12, rowClass = () => undefined }) {
+  const ref = useRef(null);
+  const [mode, setMode] = useState('table');
+  const [width, setWidth] = useState(0);
+  const [open, setOpen] = useState(false);
+  const long = rows.length > limit + 2;
+  const shown = long && !open ? rows.slice(0, limit) : rows;
+  const key = signature(shown);
+  useLayoutEffect(() => {
+    if (!ref.current) return undefined;
+    const observer = new ResizeObserver(() => setWidth(ref.current ? ref.current.clientWidth : 0));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  useLayoutEffect(() => { setMode('table'); }, [width, key]);
+  useLayoutEffect(() => {
+    if (mode !== 'table' || !ref.current) return;
+    const table = ref.current.querySelector('table');
+    if (table && table.scrollWidth > ref.current.clientWidth + 1) setMode('cards');
+  }, [mode, width, key]);
+  return <div ref={ref} className="ts-table-wrap">
+    {mode === 'table'
+      ? <table className="ts-table"><caption>{caption}</caption>
+        <thead><tr>{headings.map((heading, index) => <th key={index} scope="col">{heading}</th>)}</tr></thead>
+        <tbody>{shown.map((row, index) => <tr key={index} className={rowClass(index)}>
+          {row.map((cell, column) => (column === 0
+            ? <th key={column} scope="row">{isEmpty(cell) ? '—' : cell}</th>
+            : <td key={column}>{isEmpty(cell) ? '—' : cell}</td>))}
+        </tr>)}</tbody></table>
+      : <div className="ts-cards"><p className="ts-table-caption">{caption}</p>
+        <ul>{shown.map((row, index) => <li key={index} className={rowClass(index)}><dl>
+          {row.map((cell, column) => <div key={column}><dt>{headings[column]}</dt>
+            <dd>{isEmpty(cell) ? '—' : cell}</dd></div>)}
+        </dl></li>)}</ul></div>}
+    {long && <p className="ts-excerpt">
+      <span>{open ? `All ${rows.length} rows shown.` : `Showing ${limit} of ${rows.length} rows.`}</span>{' '}
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? `Show the first ${limit}` : `Show all ${rows.length}`}</button>
+    </p>}
   </div>;
 }
 
-/** A row of small labelled cells: a history strip, a forecast strip, an
- *  eligible-origin strip. Text, not geometry, so it reflows at phone width. */
-export function CellStrip({ cells, label }) {
-  return <div className="ts-strip" role="group" aria-label={label}>
-    {cells.map((cell, index) => <span key={index}
-      className={`ts-strip-cell${cell.highlight ? ' is-used' : ''}${cell.muted ? ' is-muted' : ''}`}>
-      <b>{cell.value}</b>{cell.label}
-    </span>)}
+/* ------------------------------------------------------------ controls */
+
+/** A whole-number slider with a typed twin. Only valid values reach the
+ *  drawing; an invalid draft stays visible with its reason. */
+export function Slider({ label, value, onChange, min, max, step = 1 }) {
+  const id = useId();
+  const [draft, setDraft] = useState(String(value));
+  const [error, setError] = useState('');
+  useEffect(() => { setDraft(String(value)); setError(''); }, [value]);
+  const apply = raw => {
+    setDraft(raw);
+    const text = raw.trim().replace('−', '-');
+    const parsed = text === '' ? NaN : Number(text);
+    if (!Number.isFinite(parsed)) setError(`Type a whole number from ${min} to ${max}.`);
+    else if (!Number.isInteger(parsed)) setError('Use a whole number.');
+    else if (parsed < min || parsed > max) setError(`Keep it from ${min} to ${max}.`);
+    else { setError(''); onChange(parsed); }
+  };
+  return <label className="ts-field" htmlFor={id}>
+    <span>{label}</span>
+    <span className="ts-field-pair">
+      <input aria-label={`${label} slider`} type="range" min={min} max={max} step={step} value={value}
+        onChange={event => apply(event.target.value)} />
+      <input id={id} type="number" inputMode="numeric" min={min} max={max} step={step} value={draft}
+        aria-invalid={Boolean(error)} onChange={event => apply(event.target.value)} />
+    </span>
+    {error && <span className="ts-field-error" role="alert">{error}</span>}
+  </label>;
+}
+
+export function Choice({ label, value, onChange, options }) {
+  const id = useId();
+  return <label className="ts-field" htmlFor={id}>
+    <span>{label}</span>
+    <select id={id} value={value} onChange={event => onChange(event.target.value)}>
+      {options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
+    </select>
+  </label>;
+}
+
+export function Controls({ children, onReset }) {
+  return <div className="ts-controls">
+    {children}
+    {onReset && <button type="button" className="ts-reset" onClick={onReset}>Reset</button>}
   </div>;
+}
+
+export function Readout({ children }) {
+  return <p className="ts-readout" aria-live="polite">{children}</p>;
 }

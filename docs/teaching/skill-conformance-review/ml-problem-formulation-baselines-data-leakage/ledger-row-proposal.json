@@ -1,0 +1,259 @@
+{
+  "topicId": "ml-problem-formulation-baselines-data-leakage",
+  "row": {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-02T04:56:58.263441+00:00",
+      "manuscript": "src/learn/data/topics/ml-problem-formulation-baselines-data-leakage.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/FormulationFigures.jsx",
+      "files": {
+        "src/learn/data/topics/ml-problem-formulation-baselines-data-leakage.jsx": "a2e600626bf1161acf4bbb3553e0484f848a35e024b7285578359b84d12ef394",
+        "src/learn/components/lesson-labs/FormulationFigures.jsx": "f2564de486717a0c18724498f555439916f1be932951290946d40adcb037a5e0",
+        "src/learn/components/lesson-labs/FormulationIntuitionFigures.jsx": "bc875b2d4705be684fbc4b2c8108e4cda376558fe6ac312e872ab1479409d143",
+        "src/learn/components/lesson-labs/FormulationLabs.jsx": "780315d19ff35efc2b4141f972236b1c7c181456df11d86d94f90dab417689a3",
+        "src/learn/components/lesson-labs/FormulationShared.jsx": "9e06faa4e2ba4d7181693b2d15d84b3f84d89707ebbb3e2282a7f182325c8c5a",
+        "src/learn/components/lesson-labs/formulation-labs.css": "efb13d01cea4754ea58152f26236054ef8901b44875c156693bb7474394ab144",
+        "src/learn/components/lesson-labs/formulation-intuition.css": "7e5344f26c86c73711273fc83d218222cbddbb2ba24a1de84ceb33fdf7b12343",
+        "src/learn/data/formulation-models.js": "f44c3e8b19eec393ad8594726e5e006b55d5e568097910314981e6445c16a8ff",
+        "src/learn/data/formulation-data.js": "fbcc066042d6d1a87bb31daaae76580fa4888ad9c51ebd85bc6adf28a86797a3",
+        "src/learn/data/formulation-examples.js": "6869acda2f0f46e5344d475ad963f8b7e588fb1e626344f14697da298c9ca11d",
+        "public/learn-assets/problem-formulation/bank-additional.csv": "7e59cf650004d65d1c9d6b08553bad2ee9a9ad70d594f536e3c584ee6ed5df50",
+        "public/learn-assets/problem-formulation/ATTRIBUTION.txt": "1e85dfb7d0a124b2b6a16f8129384f2cd3d5114cfae676992fcc3496a32c76dc",
+        "public/learn-assets/problem-formulation/bank-marketing-variable-description.txt": "10045462a4c026f858dffa159370c4270510230c1fc63c6c91ca51bba4b3df26",
+        "public/learn-assets/problem-formulation/formulation-calculations.py": "65c304e8d6b4f18286a42774de746410b3b881cec5e8b86bf2a90bc30cdc44ad"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "completedAt": "2026-09-26T16:12:08.175Z",
+      "reviewedFiles": {
+        "src/learn/data/topics/ml-problem-formulation-baselines-data-leakage.jsx": "d1569e0c53f452d5946be907129c0695ef0061d50821983f28010a24b7a17971",
+        "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/review.md": "03b3075edd210815c8015248b05db63fcf0a5c5f8567ec12e51c9fd03fd9072c",
+        "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/author-checks.json": "b500a94433841114dbab86e13c820bfed5854e179d307c58a4c00e9a744139f1",
+        "src/learn/data/curriculum/blueprints/ml-problem-formulation-baselines-data-leakage.js": "33b3f837297781f6c98fab715359b6945ddd79586768c0e5d9b3809459b5a377",
+        "src/learn/data/formulation-examples.js": "aaf3de6f66ae486367576a5fc9f81760daf5d66eb0ee6b095ebd5d175c19d94c",
+        "src/learn/components/lesson-labs/FormulationIntuitionFigures.jsx": "60be5082c4ff626d352d50fac3c3f61d1414c0c546ee13b4489d0a778d45940b",
+        "src/learn/components/lesson-labs/formulation-intuition.css": "24ee87ceec34f80987cc4b252acc06ed33909d777c1918168334c8c02c0975ab",
+        "src/learn/components/lesson-labs/FormulationLabs.jsx": "bd2a858d9cfc7ab421714460929b815eb13743fc9ba27208046ba4fdc056ebe6",
+        "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/independent-checks.json": "61cb24ab1b03df82c8d6061b63654c66fb4457fdfb1ba3586f41e9e73030fe9b",
+        "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/independent-review.md": "becf80d9a3b44d878e51a3ed24f287a1491e3a89127f93a84402ddd909d4f0be",
+        "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/browser-checks.json": "ec3337ad9e9299f5d802dd6829b1f081887f699ab3c5b4bb1793905c8bc44922",
+        "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+        "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+        "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+        "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+        "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+        "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+        "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+        "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+        "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+        "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+        "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+        "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+        "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+        "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+        "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+        "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+        "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+      },
+      "evidence": {
+        "author": "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/author-checks.json",
+        "independent": "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/independent-checks.json",
+        "browser": "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/browser-checks.json",
+        "integration": "docs/teaching/concept-intuition/integration-checks.json"
+      },
+      "presentationReviews": [
+        "docs/teaching/lesson-navigation/presentation-review.json",
+        "docs/teaching/lesson-endings/presentation-review.json",
+        "docs/teaching/lesson-code-access/presentation-review.json",
+        "docs/teaching/lesson-code-access/copy-feedback-review.json"
+      ]
+    },
+    "nextAction": "Skill-conformance reading-flow rework applied (labs inline, drawings at measured width, practice leaks closed); awaiting closure review of docs/teaching/skill-conformance-review/ml-problem-formulation-baselines-data-leakage/review.md.",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/CLASSICAL-FINAL-RADEMACHER-FORMULATION-AUDIT.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/author-calculations.py": "7a5f34931369f274e2de608c92c269fa40f0f215012a00409aadc0dace85dda0",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/bank-additional.csv": "7e59cf650004d65d1c9d6b08553bad2ee9a9ad70d594f536e3c584ee6ed5df50",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/calculated-inputs.json": "d694b6546ba00e7bc6d4592d21e973a4f7faa3d81551b252762b5b7d26b405a7",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/data-provenance.md": "50d9fd58e1204f3d343a5b0f6fd33409e1a4106451ff61a1c1a071aba215fd17",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/data-source.json": "78122b8a8cc8d1c06ff8e705846bb233fdc63a19ff51dd27c160ed67ce534904",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/design.md": "0981602928d9c301696935b3fbbc5e8aa976eb41210a46be996e0dd08994c02f",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/lesson.md": "1ff63549d7055024cdc8a4a982d1af05b6c575e305b824f88f90d8f0642b3139",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/source-description.txt": "10045462a4c026f858dffa159370c4270510230c1fc63c6c91ca51bba4b3df26",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/visual-specifications.md": "b11a6b4a77e67d3485f92d0588779b3cbfd16a2e4366e32dab4f6c4af87f0d5d"
+          },
+          "completedAt": "2026-09-12T12:19:56.052Z",
+          "correctedAt": "2026-09-20T23:22:23.295189+00:00",
+          "corrections": "Phase two appended its implementation section and the disposition of the independent review to the design record. The manuscript, visual specifications, recorded calculations, provenance and dataset are unchanged."
+        },
+        "implementation": {
+          "status": "complete",
+          "reviewedFiles": {
+            "src/learn/data/topics/ml-problem-formulation-baselines-data-leakage.jsx": "7523c32e31e15b1ea3324a71fa7c18a005b208f6b47a58e626b97d1604afcc88",
+            "src/learn/data/formulation-models.js": "fc6fbb3436db0a44de721e3ca7412fef02fce7bc2ccefbe50dfb2ad4febc7558",
+            "src/learn/data/formulation-data.js": "72ff276251e713ef6416ed8703b00de3a74404010dc3c298cdd1792823bdc1ae",
+            "src/learn/data/formulation-examples.js": "f4ee3741cab02b659abdecc6ec312ab058a4869ea341e435523842620f8b0f43",
+            "src/learn/components/lesson-labs/FormulationShared.jsx": "29b5754fdffea19f9c1ffb6a7fbe410e870f3c9e8fbc2f6a5bd520299aefb15b",
+            "src/learn/components/lesson-labs/FormulationLabs.jsx": "6c0cba949341337d25d9c105eab82181279f9b1a5150321e75033faadf397641",
+            "src/learn/components/lesson-labs/FormulationFigures.jsx": "70ac1916f25678e5540e65b01c93686234a5490616f93697cd8fbaef98c821a3",
+            "src/learn/components/lesson-labs/formulation-labs.css": "83474ebe65bb9a50b317969a82e9622801da013b37351ce237219b088910915f",
+            "src/learn/data/curriculum/blueprints/ml-problem-formulation-baselines-data-leakage.js": "6f90b8dad21372d9ba27e57bab7290e2ce844eb61fe7065da22f1187fab925fa",
+            "public/learn-assets/problem-formulation/ATTRIBUTION.txt": "110376a5d04c375d813a9804b7e7e4869c7443ad2ebee181d55066b46d73dae2",
+            "public/learn-assets/problem-formulation/bank-additional.csv": "7e59cf650004d65d1c9d6b08553bad2ee9a9ad70d594f536e3c584ee6ed5df50",
+            "public/learn-assets/problem-formulation/bank-marketing-variable-description.txt": "10045462a4c026f858dffa159370c4270510230c1fc63c6c91ca51bba4b3df26",
+            "public/learn-assets/problem-formulation/formulation-calculations.py": "7a5f34931369f274e2de608c92c269fa40f0f215012a00409aadc0dace85dda0"
+          },
+          "completedAt": "2026-09-20T23:22:23.295189+00:00",
+          "evidence": [
+            "docs/teaching/evidence/formulation-models.json",
+            "docs/teaching/evidence/formulation-data.json",
+            "docs/teaching/evidence/formulation-native.json",
+            "docs/teaching/evidence/formulation-sources.json",
+            "docs/teaching/evidence/formulation-browser.json",
+            "docs/teaching/evidence/formulation-falsification.json",
+            "docs/teaching/PROBLEM-FORMULATION-INDEPENDENT-REVIEW.md",
+            "docs/teaching/CLASSICAL-FINAL-RADEMACHER-FORMULATION-AUDIT.md",
+            "docs/teaching/evidence/classical-final-audit-rademacher-formulation.json",
+            "docs/teaching/evidence/classical-final-audit-integration.json",
+            "docs/teaching/CLASSICAL-FINAL-TOPICS-AUDIT.md"
+          ],
+          "verifiedAt": "2026-09-21T13:10:55.069Z"
+        },
+        "nextAction": "Both phases complete. Independent final audit and production integration passed on 21 September 2026. The paired audit links the preserved manuscript, specifications and original implementation record. Reuse source-matching evidence; user acceptance is separate. No next module is authorized by this audit."
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.490Z",
+          "manuscript": "src/learn/data/topics/ml-problem-formulation-baselines-data-leakage.jsx",
+          "visualSpecifications": "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/live-exploration.md",
+          "files": {
+            "src/learn/data/topics/ml-problem-formulation-baselines-data-leakage.jsx": "6e7f2dac2eb1c150a7b5ae87f6fc716e4db9a49f89a35aa66da2730c0e2fd4d3",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/live-exploration.md": "d0625f28ff17d6ca66a086d8f0bd9490ac3554261c6b01f8ea0c89daa072e8c4",
+            "src/learn/data/curriculum/blueprints/ml-problem-formulation-baselines-data-leakage.js": "ece214b372f1d160251231682390a10fa8fe572b989ed26a0959c73b6363650e",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/author-calculations.py": "7a5f34931369f274e2de608c92c269fa40f0f215012a00409aadc0dace85dda0",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/bank-additional.csv": "7e59cf650004d65d1c9d6b08553bad2ee9a9ad70d594f536e3c584ee6ed5df50",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/calculated-inputs.json": "d694b6546ba00e7bc6d4592d21e973a4f7faa3d81551b252762b5b7d26b405a7",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/data-provenance.md": "50d9fd58e1204f3d343a5b0f6fd33409e1a4106451ff61a1c1a071aba215fd17",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/data-source.json": "78122b8a8cc8d1c06ff8e705846bb233fdc63a19ff51dd27c160ed67ce534904",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/design.md": "a93ccf84d56888049f22e9b010ce74c396e6f57c6465969824dc0f86217d7b6d",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/lesson.md": "cdaf92e5ba0b3a3bb10a4589c4ab8bb7bc55466f06f4e6b3e5a6d888a07b2c58",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/source-description.txt": "10045462a4c026f858dffa159370c4270510230c1fc63c6c91ca51bba4b3df26",
+            "docs/teaching/drafts/ml-problem-formulation-baselines-data-leakage/visual-specifications.md": "9dbc60eddb1c66dcfa6e42f9daf2f59774f714b435bea8cb59789731d1a4e93a",
+            "src/learn/data/formulation-examples.js": "f4ee3741cab02b659abdecc6ec312ab058a4869ea341e435523842620f8b0f43"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.501Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/ml-problem-formulation-baselines-data-leakage.jsx": "6e7f2dac2eb1c150a7b5ae87f6fc716e4db9a49f89a35aa66da2730c0e2fd4d3",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/FormulationLabs.jsx": "fbfc267aac60cd3d2defdeb1b7ef3a7c268c0346d4bb2f7e1ad88bd8be4d5154",
+            "src/learn/components/lesson-labs/FormulationShared.jsx": "6dfe486e4cea07c4850445f297166531b296253d9961f1df7a74117811029757",
+            "src/learn/components/lesson-labs/LiveInvestigationState.js": "6ab50dd99db7c00d09a0a36057f584f516e93958b5d935b0bcdada076b60dd16",
+            "src/learn/components/lesson-labs/formulation-labs.css": "83474ebe65bb9a50b317969a82e9622801da013b37351ce237219b088910915f",
+            "src/learn/data/formulation-models.js": "fc6fbb3436db0a44de721e3ca7412fef02fce7bc2ccefbe50dfb2ad4febc7558",
+            "src/learn/data/formulation-data.js": "72ff276251e713ef6416ed8703b00de3a74404010dc3c298cdd1792823bdc1ae",
+            "src/learn/components/lesson-labs/FormulationFigures.jsx": "70ac1916f25678e5540e65b01c93686234a5490616f93697cd8fbaef98c821a3",
+            "src/learn/data/formulation-examples.js": "f4ee3741cab02b659abdecc6ec312ab058a4869ea341e435523842620f8b0f43",
+            "src/learn/data/curriculum/blueprints/ml-problem-formulation-baselines-data-leakage.js": "ece214b372f1d160251231682390a10fa8fe572b989ed26a0959c73b6363650e"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/review.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:07:53.607Z",
+          "manuscript": "src/learn/data/topics/ml-problem-formulation-baselines-data-leakage.jsx",
+          "visualSpecifications": "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/review.md",
+          "files": {
+            "src/learn/data/topics/ml-problem-formulation-baselines-data-leakage.jsx": "d1569e0c53f452d5946be907129c0695ef0061d50821983f28010a24b7a17971",
+            "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/review.md": "03b3075edd210815c8015248b05db63fcf0a5c5f8567ec12e51c9fd03fd9072c",
+            "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/author-checks.json": "b500a94433841114dbab86e13c820bfed5854e179d307c58a4c00e9a744139f1",
+            "src/learn/data/curriculum/blueprints/ml-problem-formulation-baselines-data-leakage.js": "33b3f837297781f6c98fab715359b6945ddd79586768c0e5d9b3809459b5a377",
+            "src/learn/data/formulation-examples.js": "aaf3de6f66ae486367576a5fc9f81760daf5d66eb0ee6b095ebd5d175c19d94c",
+            "src/learn/components/lesson-labs/FormulationIntuitionFigures.jsx": "60be5082c4ff626d352d50fac3c3f61d1414c0c546ee13b4489d0a778d45940b",
+            "src/learn/components/lesson-labs/formulation-intuition.css": "24ee87ceec34f80987cc4b252acc06ed33909d777c1918168334c8c02c0975ab",
+            "src/learn/components/lesson-labs/FormulationLabs.jsx": "bd2a858d9cfc7ab421714460929b815eb13743fc9ba27208046ba4fdc056ebe6"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:12:08.175Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/ml-problem-formulation-baselines-data-leakage.jsx": "d1569e0c53f452d5946be907129c0695ef0061d50821983f28010a24b7a17971",
+            "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/review.md": "03b3075edd210815c8015248b05db63fcf0a5c5f8567ec12e51c9fd03fd9072c",
+            "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/author-checks.json": "b500a94433841114dbab86e13c820bfed5854e179d307c58a4c00e9a744139f1",
+            "src/learn/data/curriculum/blueprints/ml-problem-formulation-baselines-data-leakage.js": "33b3f837297781f6c98fab715359b6945ddd79586768c0e5d9b3809459b5a377",
+            "src/learn/data/formulation-examples.js": "aaf3de6f66ae486367576a5fc9f81760daf5d66eb0ee6b095ebd5d175c19d94c",
+            "src/learn/components/lesson-labs/FormulationIntuitionFigures.jsx": "60be5082c4ff626d352d50fac3c3f61d1414c0c546ee13b4489d0a778d45940b",
+            "src/learn/components/lesson-labs/formulation-intuition.css": "24ee87ceec34f80987cc4b252acc06ed33909d777c1918168334c8c02c0975ab",
+            "src/learn/components/lesson-labs/FormulationLabs.jsx": "bd2a858d9cfc7ab421714460929b815eb13743fc9ba27208046ba4fdc056ebe6",
+            "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/independent-checks.json": "61cb24ab1b03df82c8d6061b63654c66fb4457fdfb1ba3586f41e9e73030fe9b",
+            "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/independent-review.md": "becf80d9a3b44d878e51a3ed24f287a1491e3a89127f93a84402ddd909d4f0be",
+            "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/browser-checks.json": "ec3337ad9e9299f5d802dd6829b1f081887f699ab3c5b4bb1793905c8bc44922",
+            "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+            "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+            "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+            "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+          },
+          "evidence": {
+            "author": "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/author-checks.json",
+            "independent": "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/independent-checks.json",
+            "browser": "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/browser-checks.json",
+            "integration": "docs/teaching/concept-intuition/integration-checks.json"
+          },
+          "presentationReviews": [
+            "docs/teaching/lesson-navigation/presentation-review.json",
+            "docs/teaching/lesson-endings/presentation-review.json",
+            "docs/teaching/lesson-code-access/presentation-review.json",
+            "docs/teaching/lesson-code-access/copy-feedback-review.json"
+          ]
+        },
+        "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "classical21-new-programme-execution/v1",
+  "at": "2026-12-01T17:56:49.276501+00:00",
+  "source": {
+    "file": "bootstrap_the_whole_statistic.py",
+    "bytes": 8955,
+    "sha256": "f098a8c95b220506ed6914c1be00b18b02933e6a4bfa6c07707f561279a42b7a"
+  },
+  "python": "C:\\Users\\ronak\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "command": [
+    "C:\\Users\\ronak\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "C:\\Personal Projects and files\\Portfolio\\Portfolio\\docs\\teaching\\classical-ml-reading-flow\\cross-validation-hyperparameter-tuning\\content-authoring\\programmes\\bootstrap_the_whole_statistic.py"
+  ],
+  "dependencies": [
+    {
+      "file": "fold_fitted_pipeline.py",
+      "bytes": 13464,
+      "sha256": "9a1fa248fdb4f90850fbebcaec5ed6859d9fa0ec845766928129ec422adbf3a5"
+    }
+  ],
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.4.4",
+    "scipy": "1.16.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "returncode": 0,
+  "stdout": {
+    "file": "bootstrap_the_whole_statistic.py.3.stdout.txt",
+    "bytes": 1705,
+    "sha256": "d543070506262447ff93b7ae178d88e86bd3fdc203415325ed3f45023bce8788"
+  },
+  "stderr": {
+    "file": "bootstrap_the_whole_statistic.py.3.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": "One new constructed educational programme; no retained science or checker execution"
+}

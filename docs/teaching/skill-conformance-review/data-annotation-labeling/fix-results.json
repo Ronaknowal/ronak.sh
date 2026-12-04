@@ -1,0 +1,173 @@
+{
+ "390": {
+  "rootFont": "32px",
+  "svgs": 5,
+  "minLabelPx": 14.58,
+  "pageIssues": [],
+  "errors": [],
+  "docScroll": 0,
+  "sidewaysScrollers": [
+   "PRE. 1603>348"
+  ],
+  "tables": [
+   "cards sw 350/350",
+   "cards sw 350/350"
+  ],
+  "selects": 0,
+  "wordBreaks": [],
+  "clipped": [],
+  "bannedWordHits": {},
+  "hyphenMinus": [],
+  "codeFileNames": [
+   "annotation_audit-output.txt"
+  ],
+  "lab": {
+   "states": 217,
+   "issues": [],
+   "controlDistance": {
+    "out": [
+     {
+      "c": "Message 1, checkout, r",
+      "toBoardBottom": 237,
+      "toAgreementBottom": 555
+     },
+     {
+      "c": "Message 1, checkout, r",
+      "toBoardBottom": 237,
+      "toAgreementBottom": 555
+     },
+     {
+      "c": "Message 6, feature, ra",
+      "toBoardBottom": 41,
+      "toAgreementBottom": 360
+     },
+     {
+      "c": "reset",
+      "fromBoardTop": 687,
+      "fromAgreementTop": 406
+     }
+    ],
+    "svg": [
+     "350x262",
+     "350x299"
+    ]
+   }
+  }
+ },
+ "768": {
+  "rootFont": "32px",
+  "svgs": 5,
+  "minLabelPx": 20,
+  "pageIssues": [],
+  "errors": [],
+  "docScroll": 0,
+  "sidewaysScrollers": [
+   "PRE. 1603>689"
+  ],
+  "tables": [
+   "table sw 691/691",
+   "table sw 691/691"
+  ],
+  "selects": 0,
+  "wordBreaks": [],
+  "clipped": [],
+  "bannedWordHits": {},
+  "hyphenMinus": [],
+  "codeFileNames": [
+   "annotation_audit-output.txt"
+  ],
+  "lab": {
+   "states": 217,
+   "issues": [],
+   "controlDistance": {
+    "out": [
+     {
+      "c": "Message 1, checkout, r",
+      "toBoardBottom": 298,
+      "toAgreementBottom": 728
+     },
+     {
+      "c": "Message 1, checkout, r",
+      "toBoardBottom": 298,
+      "toAgreementBottom": 728
+     },
+     {
+      "c": "Message 6, feature, ra",
+      "toBoardBottom": 53,
+      "toAgreementBottom": 483
+     },
+     {
+      "c": "reset",
+      "fromBoardTop": 869,
+      "fromAgreementTop": 518
+     }
+    ],
+    "svg": [
+     "480x332",
+     "480x411"
+    ]
+   }
+  }
+ },
+ "1280": {
+  "rootFont": "32px",
+  "svgs": 5,
+  "minLabelPx": 20,
+  "pageIssues": [],
+  "errors": [],
+  "docScroll": 0,
+  "sidewaysScrollers": [
+   "PRE. 1607>758"
+  ],
+  "tables": [
+   "table sw 760/760",
+   "table sw 760/760"
+  ],
+  "selects": 0,
+  "wordBreaks": [],
+  "clipped": [],
+  "bannedWordHits": {},
+  "hyphenMinus": [],
+  "codeFileNames": [
+   "annotation_audit-output.txt"
+  ],
+  "lab": {
+   "states": 217,
+   "issues": [],
+   "controlDistance": {
+    "out": [
+     {
+      "c": "Message 1, checkout, r",
+      "toBoardBottom": 298,
+      "toAgreementBottom": 728
+     },
+     {
+      "c": "Message 1, checkout, r",
+      "toBoardBottom": 298,
+      "toAgreementBottom": 728
+     },
+     {
+      "c": "Message 6, feature, ra",
+      "toBoardBottom": 53,
+      "toAgreementBottom": 483
+     },
+     {
+      "c": "reset",
+      "fromBoardTop": 869,
+      "fromAgreementTop": 518
+     }
+    ],
+    "svg": [
+     "480x332",
+     "480x411"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "lab sweep: all 210 reachable A x B count matrices (n = 0..6) + 3 C states + keyboard Enter/Space + reset, per width",
+  "literal \"undefined\" appears only in prose about the undefined kappa case, never in a readout or drawing",
+  "sideways scroller: the programme output pre (shared code-block follow-up)",
+  "reviewer scripts: closure/tsne labelcheck 0 issues at 390/768/1280; b2 wordbreak and boxedge clean; b2 arrowtext one hit on the visually hidden lab title (sr-only h3), not visible text"
+ ]
+}

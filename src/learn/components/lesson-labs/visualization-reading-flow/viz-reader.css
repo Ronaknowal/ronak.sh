@@ -1,0 +1,63 @@
+/* Visualization lesson: inline drawings, investigations and tables.
+   Neutral charcoal ground with the site amber for the followed observation and current value.
+   Colour roles are declared in VizShared.jsx; every colour also has a printed label. */
+
+.vz-lesson { min-width: 0; }
+.vz-lesson > * { min-width: 0; max-width: 100%; }
+.vz-lesson p, .vz-lesson li, .vz-lesson figcaption { overflow-wrap: break-word; }
+.vz-lesson a { overflow-wrap: anywhere; }
+.vz-lesson code { overflow-wrap: break-word; }
+
+/* Drawings: laid out in CSS pixels at their measured width. */
+.vz-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .6rem 0; contain: inline-size; overflow: hidden; }
+.vz-canvas svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.vz-lesson .vz-canvas svg { display: block; width: 100%; margin: 0; }
+.vz-lesson .vz-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; fill: #b0b4b8; }
+.vz-label { paint-order: stroke; stroke: #050505; stroke-width: 4px; stroke-linejoin: round; }
+.vz-axis { stroke: #666b70; stroke-width: 1.2; }
+.vz-guide { stroke: #2a2d31; stroke-width: 1; }
+
+/* Figures sit in the reading flow: no frame, no fill. */
+.vz-figure { margin: 2rem 0 1.6rem; padding: 0; border: 0; min-width: 0; max-width: 100%; color: #e6e6e6; }
+.vz-figure figcaption { margin: .8rem 0 1rem; line-height: 1.7; }
+
+.vz-key { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .3rem 0 .6rem; font-size: .85rem; line-height: 1.6; color: #c9ccd0; }
+.vz-key > span { display: inline-flex; align-items: center; gap: .4rem; }
+.vz-lesson .vz-key svg { flex: none; width: 30px; height: 12px; max-width: none; margin: 0; display: inline-block; }
+
+/* Controls directly under the drawing they change. */
+.vz-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .8rem 1.2rem; margin: .6rem 0 .9rem; max-width: 100%; }
+.vz-field { display: flex; flex-direction: column; gap: .35rem; flex: 1 1 13rem; max-width: 24rem; min-width: 0; line-height: 1.5; }
+.vz-field-pair { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.vz-field-pair input[type="range"] { flex: 1 1 auto; min-width: 0; accent-color: #e0b16c; min-height: 2.2rem; padding: 0; border: 0; background: none; }
+.vz-field-pair input[type="number"] { flex: 0 0 5.2em; width: 5.2em; }
+.vz-field-error { color: #edb195; line-height: 1.5; font-size: .9rem; }
+.vz-lesson :is(.vz-controls, .vz-excerpt) :is(button, select, input[type="number"]) {
+  font: inherit; color: #e5ddce; background: #151515; border: 1px solid #5a5f65; border-radius: 3px;
+  min-height: 2.75rem; padding: .4rem .6rem; max-width: 100%; box-sizing: border-box;
+}
+.vz-lesson .vz-controls select { width: 100%; }
+.vz-lesson :is(.vz-controls, .vz-excerpt) button { cursor: pointer; }
+.vz-lesson :is(.vz-controls, .vz-excerpt) :is(button, select, input):focus-visible { outline: 3px solid #e0b16c; outline-offset: 3px; }
+.vz-lesson .vz-controls input[aria-invalid="true"] { border-color: #edb195; }
+.vz-reset { flex: 0 0 auto; }
+.vz-controls--pair .vz-field { flex-basis: 10rem; }
+.vz-nowrap { white-space: nowrap; }
+.vz-readout { border-left: 2px solid #e0b16c; padding-left: .85rem; line-height: 1.75; margin: .6rem 0 1rem; }
+
+/* Tables: wrap first, then cards; long tables show a bounded excerpt. */
+.vz-table-wrap { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.vz-table { border-collapse: collapse; width: 100%; line-height: 1.55; }
+.vz-table caption, .vz-table-caption { text-align: left; font-weight: 500; padding: .4rem 0 .6rem; margin: 0; line-height: 1.55; }
+.vz-table :is(th, td) { border-bottom: 1px solid #3a3e43; padding: .5rem .6rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.vz-table th { font-weight: 500; }
+.vz-table thead th { color: #c9ccd0; }
+.vz-table code, .vz-cards code { overflow-wrap: break-word; }
+.vz-cards ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.vz-cards li { border-left: 2px solid #4a4f55; padding: .3rem 0 .3rem .8rem; }
+.vz-cards dl { margin: 0; display: grid; gap: .25rem; }
+.vz-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; }
+.vz-cards dt { color: #aeb3b8; }
+.vz-cards dt::after { content: ':'; }
+.vz-cards dd { margin: 0; overflow-wrap: break-word; min-width: 0; }
+.vz-excerpt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; line-height: 1.6; }

@@ -1,0 +1,171 @@
+{
+ "date": "2026-12-02",
+ "server": "vite preview of dist-fix-cv on 127.0.0.1:7020",
+ "browser": "Edge (Playwright channel msedge), persistent profile with default_font_size 32",
+ "widths": {
+  "390": {
+   "labelcheck": {
+    "svgs": 97,
+    "texts": 2083,
+    "pageIssues": 0,
+    "labs": 22,
+    "labStates": 357,
+    "labIssues": 0,
+    "labelsUnder12px": 0,
+    "consoleErrors": 0
+   },
+   "textclip": {
+    "scrollWidth": 390,
+    "clippedWords": 0
+   },
+   "selects": {
+    "count": 14,
+    "clipped": 0
+   },
+   "literalWordsInProse": [
+    [
+     "undefined",
+     7
+    ],
+    [
+     "null",
+     1
+    ]
+   ],
+   "leakKeyHits": [
+    [
+     "405",
+     4
+    ],
+    [
+     "238",
+     1
+    ],
+    [
+     "128",
+     1
+    ],
+    [
+     "100 ",
+     5
+    ]
+   ],
+   "controlsFigureLocal": {
+    "controls": 108,
+    "overOneScreen": 0,
+    "maxDistance": 835
+   },
+   "controlsAnyDrawing": {
+    "controls": 108,
+    "overOneScreen": 0,
+    "maxDistance": 739
+   }
+  },
+  "768": {
+   "labelcheck": {
+    "svgs": 97,
+    "texts": 2068,
+    "pageIssues": 0,
+    "labs": 22,
+    "labStates": 358,
+    "labIssues": 0,
+    "labelsUnder12px": 0,
+    "consoleErrors": 0
+   },
+   "textclip": {
+    "scrollWidth": 768,
+    "clippedWords": 0
+   },
+   "selects": {
+    "count": 14,
+    "clipped": 0
+   },
+   "literalWordsInProse": [
+    [
+     "undefined",
+     7
+    ],
+    [
+     "null",
+     1
+    ]
+   ],
+   "leakKeyHits": [
+    [
+     "405",
+     4
+    ],
+    [
+     "238",
+     1
+    ],
+    [
+     "128",
+     1
+    ],
+    [
+     "100 ",
+     5
+    ]
+   ]
+  },
+  "1280": {
+   "labelcheck": {
+    "svgs": 97,
+    "texts": 2068,
+    "pageIssues": 0,
+    "labs": 22,
+    "labStates": 358,
+    "labIssues": 0,
+    "labelsUnder12px": 0,
+    "consoleErrors": 0
+   },
+   "textclip": {
+    "scrollWidth": 1280,
+    "clippedWords": 0
+   },
+   "selects": {
+    "count": 14,
+    "clipped": 0
+   },
+   "literalWordsInProse": [
+    [
+     "undefined",
+     7
+    ],
+    [
+     "null",
+     1
+    ]
+   ],
+   "leakKeyHits": [
+    [
+     "405",
+     4
+    ],
+    [
+     "238",
+     1
+    ],
+    [
+     "128",
+     1
+    ],
+    [
+     "100 ",
+     5
+    ]
+   ],
+   "controlsFigureLocal": {
+    "controls": 108,
+    "overOneScreen": 0,
+    "maxDistance": 569
+   },
+   "controlsAnyDrawing": {
+    "controls": 108,
+    "overOneScreen": 0,
+    "maxDistance": 498
+   }
+  }
+ }
+}

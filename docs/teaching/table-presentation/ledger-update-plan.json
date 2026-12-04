@@ -1,0 +1,1264 @@
+{
+ "policy": "docs/teaching/LESSON-DELIVERY-LEDGER.md#presentation-only-follow-ups",
+ "record": {
+  "date": "2026-11-27",
+  "record": "docs/teaching/table-presentation/presentation-review.json",
+  "review": "docs/teaching/table-presentation/README.md",
+  "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+ },
+ "changedFiles": {
+  "src/learn/components/lesson-labs/LessonElements.jsx": {
+   "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+   "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+   "beforeLF": "e645f4f4b09932dee467c66d865d84c679d6221aae758f1c296741d146b5e6a6",
+   "afterLF": "da9240c157a3ebb5c2e43e00a79fc065e3db7bb98d496efd4ed8566da440cb0c",
+   "beforeIdentity": "working-tree bytes copied before editing; equal to the git HEAD blob after line-ending normalization (file was clean)",
+   "diff": [
+    "@@ -14,0 +15,32 @@ export function Checkpoint({ prompt, children }) {",
+    "+/** Plain text of a header or cell: the label a stacked table shows beside each value. With",
+    "+ * `props`, an element without text children counts its longest string prop (a formula or code",
+    "+ * passed as a prop), so the width estimate does not treat it as empty. */",
+    "+function nodeText(node, props = false) {",
+    "+  if (node == null || typeof node === \"boolean\") return \"\";",
+    "+  if (typeof node === \"string\" || typeof node === \"number\") return String(node);",
+    "+  if (Array.isArray(node)) return node.map(child => nodeText(child, props)).join(\"\");",
+    "+  const text = nodeText(node.props?.children, props);",
+    "+  if (text || !props || !node.props) return text;",
+    "+  return Object.values(node.props).filter(value => typeof value === \"string\").reduce((longest, value) => value.length > longest.length ? value : longest, \"\");",
+    "+}",
+    "+",
+    "+/** How a table reflows (lessons.css). A two-column table is compact. For three or more columns, the",
+    "+ * estimate of its single-line width, in rem, is 0.45rem per character of each column's longest entry",
+    "+ * plus 1rem of padding per column (fitted to the measured widths of every LessonTable at 390px).",
+    "+ * A compact (up to 20rem) or medium (up to 30rem) table stays a table in any column at least that",
+    "+ * wide; every other table stacks below 40rem. */",
+    "+function stackMode(headers, rows) {",
+    "+  const columns = headers.length;",
+    "+  if (columns < 2) return undefined;",
+    "+  if (columns === 2) return \"compact\";",
+    "+  let characters = 0;",
+    "+  for (let j = 0; j < columns; j++) {",
+    "+    characters += Math.max(nodeText(headers[j], true).length, ...rows.map(row => nodeText(row[j], true).length));",
+    "+  }",
+    "+  const estimate = 0.45 * characters + columns;",
+    "+  return estimate <= 20 ? \"compact\" : estimate <= 30 ? \"medium\" : \"\";",
+    "+}",
+    "+",
+    "+/** A table that stays a semantic table. In a narrow column (lessons.css), it shows each row as a",
+    "+ * block whose cells carry their column header as a label",
+    "+ * (data-label); explicit roles keep the table, row and header semantics when the display changes. */",
+    "@@ -16,3 +48,4 @@ export function LessonTable({ caption, headers, rows }) {",
+    "-  return <div className=\"lesson-table-wrap\" tabIndex={0} role=\"region\" aria-label={caption}>",
+    "-    <table><caption>{caption}</caption><thead><tr>{headers.map(h => <th scope=\"col\" key={h}>{h}</th>)}</tr></thead>",
+    "-      <tbody>{rows.map((row, i) => <tr key={i}>{row.map((v, j) => j === 0 ? <th scope=\"row\" key={j}>{v}</th> : <td key={j}>{v}</td>)}</tr>)}</tbody>",
+    "+  const labels = headers.map(header => nodeText(header));",
+    "+  return <div className=\"lesson-table-wrap lesson-table-wrap--reflow\" data-stack={stackMode(headers, rows)} tabIndex={0} role=\"region\" aria-label={caption}>",
+    "+    <table role=\"table\"><caption>{caption}</caption><thead role=\"rowgroup\"><tr role=\"row\">{headers.map(h => <th scope=\"col\" role=\"columnheader\" key={h}>{h}</th>)}</tr></thead>",
+    "+      <tbody role=\"rowgroup\">{rows.map((row, i) => <tr role=\"row\" key={i}>{row.map((v, j) => j === 0 ? <th scope=\"row\" role=\"rowheader\" data-label={labels[j]} key={j}>{v}</th> : <td role=\"cell\" data-label={labels[j]} key={j}>{v}</td>)}</tr>)}</tbody>"
+   ]
+  },
+  "src/learn/components/lesson-labs/lessons.css": {
+   "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+   "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+   "beforeLF": "5f7fa03327ed0feb95b726498d55fb71559883739fc177b4c5f2f64ce3e63e2e",
+   "afterLF": "19df2911ac14c8727566733d159eb9965139b7481b5622b0af3cfb91283056f2",
+   "beforeIdentity": "working-tree bytes copied before editing; equal to the git HEAD blob after line-ending normalization (file was clean)",
+   "diff": [
+    "@@ -37,0 +38,50 @@",
+    "+/* LessonTable (LessonElements.jsx). The wrapper is a size container, so the layout follows the table's",
+    "+   own column and the reader's text size, not the viewport. A table with three or more columns",
+    "+   (data-stack) shows one block per row when its column is narrower than 40rem (640px at the default",
+    "+   16px), and each cell shows its column header (data-label) before its value. A compact table, whose",
+    "+   estimated width is at most 20rem or 30rem (data-stack=\"compact\" or \"medium\"), stays a table until",
+    "+   its column is narrower than that; two-column tables are compact and otherwise keep their columns",
+    "+   and wrap. Text in a stacked cell wraps between words, even where a lesson sets nowrap, and a single",
+    "+   token breaks only if it is wider than the cell; a stacked table takes its column's width even where",
+    "+   a lesson sets a fixed table width. The label has empty alternative text (content: ... / \"\"), so",
+    "+   assistive technology reads the cell from the table's own header association, not twice. */",
+    "+.lesson-table-wrap--reflow { container-type: inline-size; }",
+    "+.lesson-table-wrap--reflow tbody tr > :is(th, td) { --lesson-table-label: min(12em, 38cqi); }",
+    "+@container (max-width: 40rem) {",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=\"\"]) :is(table, caption, tbody, tr) { display: block; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=\"\"]) table { width: auto; min-width: 0; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=\"\"]) thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=\"\"]) tbody tr { padding: 0.5em 0; border-bottom: 1px solid #333; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=\"\"]) tbody tr > :is(th, td) { display: flow-root; width: auto; padding: 0.2em 0 0.2em var(--lesson-table-label); border: 0; white-space: normal; overflow-wrap: break-word; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=\"\"]) tbody tr > :is(th, td)::before { content: attr(data-label); content: attr(data-label) / \"\"; float: left; box-sizing: border-box; width: var(--lesson-table-label); margin-left: calc(-1 * var(--lesson-table-label)); padding-right: 0.75em; color: #a3a3a3; font-weight: 400; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=\"\"]) :is(th, td) code { overflow-wrap: break-word; }",
+    "+}",
+    "+@container (max-width: 30rem) {",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=\"\"], [data-stack=\"medium\"]) :is(table, caption, tbody, tr) { display: block; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=\"\"], [data-stack=\"medium\"]) table { width: auto; min-width: 0; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=\"\"], [data-stack=\"medium\"]) thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=\"\"], [data-stack=\"medium\"]) tbody tr { padding: 0.5em 0; border-bottom: 1px solid #333; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=\"\"], [data-stack=\"medium\"]) tbody tr > :is(th, td) { display: flow-root; width: auto; padding: 0.2em 0 0.2em var(--lesson-table-label); border: 0; white-space: normal; overflow-wrap: break-word; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=\"\"], [data-stack=\"medium\"]) tbody tr > :is(th, td)::before { content: attr(data-label); content: attr(data-label) / \"\"; float: left; box-sizing: border-box; width: var(--lesson-table-label); margin-left: calc(-1 * var(--lesson-table-label)); padding-right: 0.75em; color: #a3a3a3; font-weight: 400; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=\"\"], [data-stack=\"medium\"]) :is(th, td) code { overflow-wrap: break-word; }",
+    "+}",
+    "+@container (max-width: 20rem) {",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) :is(table, caption, tbody, tr) { display: block; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) table { width: auto; min-width: 0; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) tbody tr { padding: 0.5em 0; border-bottom: 1px solid #333; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) tbody tr > :is(th, td) { display: flow-root; width: auto; padding: 0.2em 0 0.2em var(--lesson-table-label); border: 0; white-space: normal; overflow-wrap: break-word; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) tbody tr > :is(th, td)::before { content: attr(data-label); content: attr(data-label) / \"\"; float: left; box-sizing: border-box; width: var(--lesson-table-label); margin-left: calc(-1 * var(--lesson-table-label)); padding-right: 0.75em; color: #a3a3a3; font-weight: 400; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) :is(th, td) code { overflow-wrap: break-word; }",
+    "+}",
+    "+/* Too narrow for a label column: the label sits above its value. Size, letter-spacing and a trailing",
+    "+   colon mark it as a label (not colour alone), and each label/value pair has more space around it",
+    "+   than between its label and value, so a column of short numeric pairs still reads as pairs. */",
+    "+@container (max-width: 18rem) {",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow[data-stack] tbody tr > :is(th, td) { padding: 0.45em 0; }",
+    "+  .lesson-table-wrap.lesson-table-wrap--reflow[data-stack] tbody tr > :is(th, td)::before {",
+    "+    content: attr(data-label) \":\"; content: attr(data-label) \":\" / \"\";",
+    "+    float: none; display: block; width: auto; margin: 0 0 0.1em; padding-right: 0;",
+    "+    font-size: 0.8em; letter-spacing: 0.04em; line-height: 1.4;",
+    "+  }",
+    "+}"
+   ]
+  }
+ },
+ "counts": {
+  "refreshed": 45,
+  "leftUnchanged": 49,
+  "reasons": {
+   "content checkpoint already stale": 26,
+   "implementation checkpoint already stale": 49
+  }
+ },
+ "refreshed": {
+  "iterators-iterables-generators": {
+   "contentFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    }
+   },
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    }
+   }
+  },
+  "k-nearest-neighbors-knn": {
+   "contentFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   },
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "linear-logistic-regression": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "python-basics-types-control-flow-functions-modules": {
+   "contentFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    }
+   },
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    }
+   }
+  },
+  "perceptrons-neurons-activation-functions": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "loss-functions-ce-mse-focal-contrastive-triplet": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "batch-layer-group-rms-normalization": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "transfer-learning-fine-tuning-strategies": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "weight-initialization-xavier-kaiming-p": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "dropout-droppath-stochastic-depth": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "convolution-pooling-receptive-fields": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "capsule-networks": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "rnns-lstms-grus": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "self-attention-multi-head-attention": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "transformer-block-architecture": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "vision-transformers-vit-deit-swin-dinov2": {
+   "contentFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   },
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "mixture-of-experts-transformers-moe": {
+   "contentFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   },
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "boltzmann-machines-restricted-boltzmann-machines-rbm": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "spectral-normalization-gradient-penalty": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "modern-hopfield-networks": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "pytorch": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "jax": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "tensorflow-keras": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "experiment-tracking-tools-weights-biases-mlflow-neptune": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "training-acceleration": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "llm-fine-tuning-platforms": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "data-processing-loading": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "data-annotation-labeling": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "nlp-libraries": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "computer-vision-libraries": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "visualization": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "gpu-accelerated-computing": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "vector-databases": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "data-annotation-labeling-extended": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "llm-application-frameworks-langchain-llamaindex-haystack": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "agent-workflow-frameworks-crewai-autogen-langgraph": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "tensor-shapes-autograd-graphs-device-boundaries": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "dataset-loaders-checkpoints-exact-resume-contracts": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    },
+    "src/learn/components/lesson-labs/lessons.css": {
+     "form": "raw",
+     "before": "a0ff118cbf89720101324955012eb3866230277b97950d67b5315c86689268ab",
+     "after": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1"
+    }
+   }
+  },
+  "curriculum-learning-data-mixing-strategies": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    }
+   }
+  },
+  "fp8-training-low-precision-pre-training": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    }
+   }
+  },
+  "moe-training-expert-load-balancing": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    }
+   }
+  },
+  "multimodal-pre-training-vision-encoders-cross-modal-alignment": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    }
+   }
+  },
+  "data-curation-pipelines-curator-models-quality-filtering": {
+   "contentFiles": {},
+   "implementationFiles": {
+    "src/learn/components/lesson-labs/LessonElements.jsx": {
+     "form": "raw",
+     "before": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+     "after": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555"
+    }
+   }
+  }
+ },
+ "leftUnchanged": {
+  "algorithm-correctness-loop-invariants-termination": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "arrays-strings-hash-maps": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "backtracking-divide-and-conquer": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "binary-search-sorting-two-pointer-patterns": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "complexity-analysis-recursion": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "computational-geometry-robust-predicates-convex-hulls": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "disjoint-sets-union-find": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "dynamic-programming-states-transitions-optimization": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "external-memory-algorithms-b-trees-i-o-complexity": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "gradient-boosted-trees-xgboost-lightgbm-catboost": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "graphs-representations-bfs-dfs": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "greedy-algorithms-exchange-arguments": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "hashing-collision-resolution-amortized-analysis": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "heaps-priority-queues-tries": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "linked-lists-stacks-queues": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "network-flow-minimum-cuts-bipartite-matching": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "persistent-data-structures-structural-sharing-versioned-queries": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "randomized-algorithms-sampling-error-guarantees": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "reductions-p-np-computational-intractability": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "segment-trees-fenwick-trees-range-queries": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "shortest-paths-spanning-trees-topological-ordering": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "sql-relational-data-transactions-for-ml": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "string-matching-prefix-functions-rolling-hashes": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "trees-binary-search-trees": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "regularization-l1-l2-elastic-net-dropout": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "feature-selection-importance-shap-permutation-mutual-info": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "bias-variance-tradeoff-learning-curves": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "imbalanced-learning-smote-cost-sensitive-learning": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "automl-neural-architecture-search-nas": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "hidden-markov-models-hmm": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "bayesian-networks-causal-graphical-models": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "conditional-random-fields-crf": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "gaussian-processes-gp": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "semi-supervised-learning-label-propagation-self-training-co-training": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "active-learning": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "pac-learning-vc-dimension": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "calibration-conformal-prediction": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "rademacher-complexity-generalization-bounds": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "ml-problem-formulation-baselines-data-leakage": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "time-series-validation-forecasting-baselines": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "end-to-end-supervised-learning-error-analysis": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "message-passing-graph-convolutions-gcn-gat-graphsage": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "graph-transformers-geometric-deep-learning": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "neural-training-diagnostics-reproducible-experiments": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "content checkpoint already stale",
+    "implementation checkpoint already stale"
+   ]
+  },
+  "byte-pair-encoding-bpe-wordpiece-sentencepiece-unigram": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "byte-level-tokenization-token-free-models": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "vocabulary-design-multilingual-tokenization": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx",
+    "src/learn/components/lesson-labs/lessons.css"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  },
+  "grpo-rloo-kto-advanced-preference-methods": {
+   "boundChangedFiles": [
+    "src/learn/components/lesson-labs/LessonElements.jsx"
+   ],
+   "reasons": [
+    "implementation checkpoint already stale"
+   ]
+  }
+ }
+}

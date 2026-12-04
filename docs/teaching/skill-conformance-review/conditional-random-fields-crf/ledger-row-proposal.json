@@ -1,0 +1,310 @@
+{
+  "topicId": "conditional-random-fields-crf",
+  "row": {
+    "revision": 5,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/conditional-random-fields-crf/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-02T00:31:31.668996+00:00",
+      "manuscript": "src/learn/data/topics/conditional-random-fields-crf.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/CrfFigures.jsx",
+      "files": {
+        "src/learn/data/topics/conditional-random-fields-crf.jsx": "bcd30ec9e4931fa9527be593f07727513ed615d967c244712bb598b77c958b7d",
+        "src/learn/components/lesson-labs/CrfFigures.jsx": "471f2a4bedfb31bf98abc470e1f6e57b5479bd707c575fbb9bea6a4de45b5df4",
+        "src/learn/components/lesson-labs/CrfLabs.jsx": "4eaee67b121899c731facdd596eddb5af66e5c50117fcc91108266203c4e4228",
+        "src/learn/components/lesson-labs/CrfIntuition.jsx": "d6479de496f92dd758df15a053a388d7f3fa76f27357a0fb8ab3daede186845f",
+        "src/learn/components/lesson-labs/CrfShared.jsx": "a17606b9ae70750b4cb349c1047d696888bc513d280fc24c9e0fc9b08eed6cd2",
+        "src/learn/components/lesson-labs/crf.css": "fd2ea9b82d30b9d7f7752b47d78ff3ac984a9fbb80340d893dcba4459d59b15d",
+        "src/learn/data/crf-models.js": "e9464061389ee7d0e7be57b6b49b62838210862e0289b3e20de2b40544f87682",
+        "src/learn/data/crf-data.json": "c99ebcf36a52662d189050b893dd533b8295e1695d9bc499b590bc1393bccbc5",
+        "src/learn/data/crf-independent-dev.json": "63903cac27d782532e97ab2ebb308c4bc3fea5d2b024df89477c5e39755644e3",
+        "src/learn/data/crf-examples.js": "37198f3ca86dee7a46f26b5cc521a627df3ae9abb5fdf2fbc3d6f9120381c75e",
+        "src/learn/data/crf-mechanism-program.js": "badc7c8bb96e032ac0a722cae8cd0080fc0007fe15380b9ab0e0e9c79f7944ae",
+        "public/learn-assets/crf/crf_example.py": "ac67ed789be5a60dc4e31eafe92cf2aa629cc2aba0665f95a183b73808166608",
+        "public/learn-assets/crf/crfsuite-bridge.py": "7d9f8ce7261d53950b8fdbd166fb85f69f2f2b4728967b7ae50fd50363b66cff",
+        "public/learn-assets/crf/ewt-sequences.json": "e801e665c4e2a6fa002e04ebb52b00b4fbc1421c7f029494565c0ecbaa016a4d",
+        "public/learn-assets/crf/data-provenance.md": "5ce6ac478dfa6a16d42d42d8f923b6ef734ed88e2755e98b084586610a1d20f7",
+        "public/learn-assets/crf/data-sources.json": "823bc17d95f6bc22a80ce857b6c53841fb6872aa04c10769feb5521c3f5a032a"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "completedAt": "2026-09-26T16:12:07.954Z",
+      "reviewedFiles": {
+        "src/learn/data/topics/conditional-random-fields-crf.jsx": "003154289be7223525ce18fca3210892c9dff45487ad308153f765e10ac52ecd",
+        "docs/teaching/concept-intuition/conditional-random-fields-crf/review.md": "c1a87dc0a5954a62e52a454cf0ead119751f63d299bfaa7b55e58ac6347cdf69",
+        "docs/teaching/concept-intuition/conditional-random-fields-crf/author-checks.json": "bd13b37645e72560c0faa970c9a8f6b1728b6f58648f8741bfc64c287f69f799",
+        "src/learn/data/curriculum/blueprints/conditional-random-fields-crf.js": "c995dee59024a12f59be5568355921ae00845717f2d6f92292661c48b52a1c84",
+        "src/learn/data/crf-examples.js": "37198f3ca86dee7a46f26b5cc521a627df3ae9abb5fdf2fbc3d6f9120381c75e",
+        "public/learn-assets/crf/crfsuite-bridge.py": "7d9f8ce7261d53950b8fdbd166fb85f69f2f2b4728967b7ae50fd50363b66cff",
+        "src/learn/data/crf-mechanism-program.js": "badc7c8bb96e032ac0a722cae8cd0080fc0007fe15380b9ab0e0e9c79f7944ae",
+        "src/learn/components/lesson-labs/CrfIntuition.jsx": "459f435bb6a0214202c3dbbc5843bf62a7d1b82022e25fdb031c5170f9a48a0d",
+        "src/learn/components/lesson-labs/crf-intuition.css": "8a06649143b2c657b553f834b9093caac26d083c99f651cebefca8cf401190f3",
+        "src/learn/data/crf-models.js": "e9464061389ee7d0e7be57b6b49b62838210862e0289b3e20de2b40544f87682",
+        "docs/teaching/concept-intuition/conditional-random-fields-crf/independent-review.md": "3130102db8202a79c259f5b27e637a1622b724d03edd6b61b09f571460647f22",
+        "scripts/review-probabilistic-learning-intuition.mjs": "a49b42abfdb91cae81d578068628788f50b5b4f6e825ddca795e29ff19b4f106",
+        "docs/teaching/concept-intuition/conditional-random-fields-crf/independent-checks.json": "562696d2707abf7c30b5c2151fdbc705df7814728476ff08275a12d4f2b64798",
+        "docs/teaching/concept-intuition/conditional-random-fields-crf/browser-checks.json": "9a510c6e9201319339d0705f3acdaa8c2c8bc493c5099fce5b3211925acd4d1b",
+        "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+        "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+        "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+        "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+        "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+        "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+        "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+        "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+        "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+        "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+        "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+        "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+        "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+        "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+        "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+        "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+        "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+      },
+      "evidence": {
+        "author": "docs/teaching/concept-intuition/conditional-random-fields-crf/author-checks.json",
+        "independent": "docs/teaching/concept-intuition/conditional-random-fields-crf/independent-checks.json",
+        "browser": "docs/teaching/concept-intuition/conditional-random-fields-crf/browser-checks.json",
+        "integration": "docs/teaching/concept-intuition/integration-checks.json"
+      },
+      "presentationReviews": [
+        "docs/teaching/lesson-navigation/presentation-review.json",
+        "docs/teaching/lesson-endings/presentation-review.json",
+        "docs/teaching/lesson-code-access/presentation-review.json",
+        "docs/teaching/lesson-code-access/copy-feedback-review.json"
+      ]
+    },
+    "nextAction": "Closure review of the skill-conformance fixes (docs/teaching/skill-conformance-review/conditional-random-fields-crf/review.md, Corrections).",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/drafts/conditional-random-fields-crf/implementation.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/conditional-random-fields-crf/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/conditional-random-fields-crf/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/conditional-random-fields-crf/author-calculations.py": "23eae0753cfc211df2cd26c7f0d2fe99d33ee2e9c8b8dd681190c26765575bad",
+            "docs/teaching/drafts/conditional-random-fields-crf/checked-results.json": "a3c2d96692d44293d3d19375952448dd56f958ae858462165126fe82e2127bc5",
+            "docs/teaching/drafts/conditional-random-fields-crf/data-provenance.md": "d759405518153362d61b47138e528e0eb436a571e568737bfe15c4977c021e28",
+            "docs/teaching/drafts/conditional-random-fields-crf/data-sources.json": "823bc17d95f6bc22a80ce857b6c53841fb6872aa04c10769feb5521c3f5a032a",
+            "docs/teaching/drafts/conditional-random-fields-crf/design.md": "2aadbf71c32de3d75fe02ec9e20c91e9846e83099862d86ab145a39e544dc8b4",
+            "docs/teaching/drafts/conditional-random-fields-crf/ewt-sequences.json": "e801e665c4e2a6fa002e04ebb52b00b4fbc1421c7f029494565c0ecbaa016a4d",
+            "docs/teaching/drafts/conditional-random-fields-crf/lesson.md": "02ade00f0754a78310aa712b3dbe2c37e488cf9edaa86089fc5b7423e1a7bc8d",
+            "docs/teaching/drafts/conditional-random-fields-crf/visual-specifications.md": "3da013e00e4c0ab185a6b7117afc9ab4685da799cd1e5b15e23d1365e726c96e"
+          },
+          "completedAt": "2026-09-12T11:30:41.283Z"
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-19T10:18:41.484Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/conditional-random-fields-crf.jsx": "c7db23e3e58fae4ff4465e8a65ab4b651aaf3306037c1cb9fd14a997ddbdebfd",
+            "src/learn/data/curriculum/blueprints/conditional-random-fields-crf.js": "74c97bafb3347179386a5d8b9ef8dfec7787a9382f08b15bee1d916ad7944c28",
+            "src/learn/data/crf-models.js": "2537b99a5a9776ce2d9f70e14a99e8581281e6de8d3179ca7a9411df6cc82db9",
+            "src/learn/data/crf-examples.js": "37198f3ca86dee7a46f26b5cc521a627df3ae9abb5fdf2fbc3d6f9120381c75e",
+            "src/learn/data/crf-data.json": "c99ebcf36a52662d189050b893dd533b8295e1695d9bc499b590bc1393bccbc5",
+            "src/learn/components/lesson-labs/CrfFigures.jsx": "d83b5147298ca5bf513e272e260719d37fceee1b5726401af3693333c8741e3e",
+            "src/learn/components/lesson-labs/CrfLabs.jsx": "5e10894ba94dc24dfd87440def7345f0c7a21d252fd7dc43674f1f46fc0709f1",
+            "src/learn/components/lesson-labs/crf.css": "053bce79a5da995870141e71625ad93f477ea944173d5744d27d5bdb58eb11c6",
+            "public/learn-assets/crf/crf_example.py": "ac67ed789be5a60dc4e31eafe92cf2aa629cc2aba0665f95a183b73808166608",
+            "public/learn-assets/crf/ewt-sequences.json": "e801e665c4e2a6fa002e04ebb52b00b4fbc1421c7f029494565c0ecbaa016a4d",
+            "public/learn-assets/crf/data-provenance.md": "3b68ef95a2010b3bd2bd7549d089c1763261e57da94acf302cca97150b3af9c9",
+            "public/learn-assets/crf/data-sources.json": "823bc17d95f6bc22a80ce857b6c53841fb6872aa04c10769feb5521c3f5a032a"
+          },
+          "evidence": [
+            "docs/teaching/evidence/crf-author-review.json",
+            "docs/teaching/CRF-INDEPENDENT-REVIEW.md",
+            "docs/teaching/evidence/classical-query-evaluation-integration.json"
+          ]
+        },
+        "nextAction": "Both phases complete for the reviewed source. Reuse the implementation and independent-review records; user acceptance is separate."
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.110Z",
+          "manuscript": "src/learn/data/topics/conditional-random-fields-crf.jsx",
+          "visualSpecifications": "docs/teaching/drafts/conditional-random-fields-crf/live-exploration.md",
+          "files": {
+            "src/learn/data/topics/conditional-random-fields-crf.jsx": "58a16118eb35361bee81c5d9b89050d93245362bb749d17861cca6dff1a23b9d",
+            "docs/teaching/drafts/conditional-random-fields-crf/live-exploration.md": "86ac2f5442795f1be311856b7315adc37d7b319ee00a7edd53f771bda5d58576",
+            "src/learn/data/curriculum/blueprints/conditional-random-fields-crf.js": "01c610a488810be567f888dd867eae63b510c4347902fe3f0b0a39a93d9a7069",
+            "docs/teaching/drafts/conditional-random-fields-crf/author-calculations.py": "23eae0753cfc211df2cd26c7f0d2fe99d33ee2e9c8b8dd681190c26765575bad",
+            "docs/teaching/drafts/conditional-random-fields-crf/checked-results.json": "a3c2d96692d44293d3d19375952448dd56f958ae858462165126fe82e2127bc5",
+            "docs/teaching/drafts/conditional-random-fields-crf/data-provenance.md": "d759405518153362d61b47138e528e0eb436a571e568737bfe15c4977c021e28",
+            "docs/teaching/drafts/conditional-random-fields-crf/data-sources.json": "823bc17d95f6bc22a80ce857b6c53841fb6872aa04c10769feb5521c3f5a032a",
+            "docs/teaching/drafts/conditional-random-fields-crf/design.md": "5b77323ddc075fbaf66993742f10e11058bb67303a7cdfe7a016c207787475ac",
+            "docs/teaching/drafts/conditional-random-fields-crf/ewt-sequences.json": "e801e665c4e2a6fa002e04ebb52b00b4fbc1421c7f029494565c0ecbaa016a4d",
+            "docs/teaching/drafts/conditional-random-fields-crf/lesson.md": "7334fac898a3b9075e71bcc9529987d084ac7bc570e002c51c5c3563986557f5",
+            "docs/teaching/drafts/conditional-random-fields-crf/visual-specifications.md": "24a783f1b96bb08f9e66b56dd93cf89ab41dbaa68983f2331084fef37bf25b87",
+            "src/learn/data/crf-examples.js": "37198f3ca86dee7a46f26b5cc521a627df3ae9abb5fdf2fbc3d6f9120381c75e"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.120Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/conditional-random-fields-crf.jsx": "58a16118eb35361bee81c5d9b89050d93245362bb749d17861cca6dff1a23b9d",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/CrfFigures.jsx": "d83b5147298ca5bf513e272e260719d37fceee1b5726401af3693333c8741e3e",
+            "src/learn/data/crf-models.js": "2537b99a5a9776ce2d9f70e14a99e8581281e6de8d3179ca7a9411df6cc82db9",
+            "src/learn/data/crf-data.json": "c99ebcf36a52662d189050b893dd533b8295e1695d9bc499b590bc1393bccbc5",
+            "src/learn/components/lesson-labs/crf.css": "053bce79a5da995870141e71625ad93f477ea944173d5744d27d5bdb58eb11c6",
+            "src/learn/components/lesson-labs/CrfLabs.jsx": "a4f707d04da3c1b7a091f4147f421ad91f31c75bf9982f00b2433a5113fd3251",
+            "src/learn/data/crf-examples.js": "37198f3ca86dee7a46f26b5cc521a627df3ae9abb5fdf2fbc3d6f9120381c75e",
+            "src/learn/data/curriculum/blueprints/conditional-random-fields-crf.js": "01c610a488810be567f888dd867eae63b510c4347902fe3f0b0a39a93d9a7069"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/implementation-depth/CLASSICAL-REMEDIATION.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T20:08:18.598Z",
+          "manuscript": "src/learn/data/topics/conditional-random-fields-crf.jsx",
+          "visualSpecifications": "docs/teaching/drafts/conditional-random-fields-crf/live-exploration.md",
+          "files": {
+            "src/learn/data/topics/conditional-random-fields-crf.jsx": "1fa159f68bd3f2ccadd782124e7212cd8601f7792247ac80290ec79f579a3ab9",
+            "docs/teaching/drafts/conditional-random-fields-crf/live-exploration.md": "86ac2f5442795f1be311856b7315adc37d7b319ee00a7edd53f771bda5d58576",
+            "src/learn/data/curriculum/blueprints/conditional-random-fields-crf.js": "01c610a488810be567f888dd867eae63b510c4347902fe3f0b0a39a93d9a7069",
+            "docs/teaching/drafts/conditional-random-fields-crf/author-calculations.py": "23eae0753cfc211df2cd26c7f0d2fe99d33ee2e9c8b8dd681190c26765575bad",
+            "docs/teaching/drafts/conditional-random-fields-crf/checked-results.json": "a3c2d96692d44293d3d19375952448dd56f958ae858462165126fe82e2127bc5",
+            "docs/teaching/drafts/conditional-random-fields-crf/data-provenance.md": "d759405518153362d61b47138e528e0eb436a571e568737bfe15c4977c021e28",
+            "docs/teaching/drafts/conditional-random-fields-crf/data-sources.json": "823bc17d95f6bc22a80ce857b6c53841fb6872aa04c10769feb5521c3f5a032a",
+            "docs/teaching/drafts/conditional-random-fields-crf/design.md": "5b77323ddc075fbaf66993742f10e11058bb67303a7cdfe7a016c207787475ac",
+            "docs/teaching/drafts/conditional-random-fields-crf/ewt-sequences.json": "e801e665c4e2a6fa002e04ebb52b00b4fbc1421c7f029494565c0ecbaa016a4d",
+            "docs/teaching/drafts/conditional-random-fields-crf/lesson.md": "7334fac898a3b9075e71bcc9529987d084ac7bc570e002c51c5c3563986557f5",
+            "docs/teaching/drafts/conditional-random-fields-crf/visual-specifications.md": "24a783f1b96bb08f9e66b56dd93cf89ab41dbaa68983f2331084fef37bf25b87",
+            "src/learn/data/crf-examples.js": "37198f3ca86dee7a46f26b5cc521a627df3ae9abb5fdf2fbc3d6f9120381c75e",
+            "public/learn-assets/crf/crfsuite-bridge.py": "a50f5f2059ad1884678faebc839a749c400884434dc4cc1562db02b632a056a4",
+            "src/learn/data/crf-mechanism-program.js": "badc7c8bb96e032ac0a722cae8cd0080fc0007fe15380b9ab0e0e9c79f7944ae"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T20:08:18.644Z",
+          "reviewedFiles": {
+            "public/learn-assets/crf/crfsuite-bridge.py": "a50f5f2059ad1884678faebc839a749c400884434dc4cc1562db02b632a056a4",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/lesson-labs/CrfFigures.jsx": "d83b5147298ca5bf513e272e260719d37fceee1b5726401af3693333c8741e3e",
+            "src/learn/components/lesson-labs/CrfLabs.jsx": "a4f707d04da3c1b7a091f4147f421ad91f31c75bf9982f00b2433a5113fd3251",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/MechanismProgram.jsx": "347fde8eefd4ce624c0db36597d4a421412a7c70a60e4a553a708f30f4b9d920",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/crf.css": "053bce79a5da995870141e71625ad93f477ea944173d5744d27d5bdb58eb11c6",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/mechanism-program.css": "a2758dfc67cd54052aebf4f753b08fa66a054766da862bdb9aa6fa0c54e83316",
+            "src/learn/data/crf-data.json": "c99ebcf36a52662d189050b893dd533b8295e1695d9bc499b590bc1393bccbc5",
+            "src/learn/data/crf-examples.js": "37198f3ca86dee7a46f26b5cc521a627df3ae9abb5fdf2fbc3d6f9120381c75e",
+            "src/learn/data/crf-mechanism-program.js": "badc7c8bb96e032ac0a722cae8cd0080fc0007fe15380b9ab0e0e9c79f7944ae",
+            "src/learn/data/crf-models.js": "2537b99a5a9776ce2d9f70e14a99e8581281e6de8d3179ca7a9411df6cc82db9",
+            "src/learn/data/curriculum/blueprints/conditional-random-fields-crf.js": "01c610a488810be567f888dd867eae63b510c4347902fe3f0b0a39a93d9a7069",
+            "src/learn/data/topics/conditional-random-fields-crf.jsx": "1fa159f68bd3f2ccadd782124e7212cd8601f7792247ac80290ec79f579a3ab9",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+          }
+        },
+        "nextAction": "Scoped implementation-depth revision complete; retain source-bound evidence. User acceptance remains separate."
+      },
+      {
+        "revision": 4,
+        "deliveryMode": "full",
+        "record": "docs/teaching/concept-intuition/conditional-random-fields-crf/review.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:07:53.547Z",
+          "manuscript": "src/learn/data/topics/conditional-random-fields-crf.jsx",
+          "visualSpecifications": "docs/teaching/concept-intuition/conditional-random-fields-crf/review.md",
+          "files": {
+            "src/learn/data/topics/conditional-random-fields-crf.jsx": "003154289be7223525ce18fca3210892c9dff45487ad308153f765e10ac52ecd",
+            "docs/teaching/concept-intuition/conditional-random-fields-crf/review.md": "c1a87dc0a5954a62e52a454cf0ead119751f63d299bfaa7b55e58ac6347cdf69",
+            "docs/teaching/concept-intuition/conditional-random-fields-crf/author-checks.json": "bd13b37645e72560c0faa970c9a8f6b1728b6f58648f8741bfc64c287f69f799",
+            "src/learn/data/curriculum/blueprints/conditional-random-fields-crf.js": "c995dee59024a12f59be5568355921ae00845717f2d6f92292661c48b52a1c84",
+            "src/learn/data/crf-examples.js": "37198f3ca86dee7a46f26b5cc521a627df3ae9abb5fdf2fbc3d6f9120381c75e",
+            "public/learn-assets/crf/crfsuite-bridge.py": "7d9f8ce7261d53950b8fdbd166fb85f69f2f2b4728967b7ae50fd50363b66cff",
+            "src/learn/data/crf-mechanism-program.js": "badc7c8bb96e032ac0a722cae8cd0080fc0007fe15380b9ab0e0e9c79f7944ae",
+            "src/learn/components/lesson-labs/CrfIntuition.jsx": "459f435bb6a0214202c3dbbc5843bf62a7d1b82022e25fdb031c5170f9a48a0d",
+            "src/learn/components/lesson-labs/crf-intuition.css": "8a06649143b2c657b553f834b9093caac26d083c99f651cebefca8cf401190f3",
+            "src/learn/data/crf-models.js": "e9464061389ee7d0e7be57b6b49b62838210862e0289b3e20de2b40544f87682"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:12:07.954Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/conditional-random-fields-crf.jsx": "003154289be7223525ce18fca3210892c9dff45487ad308153f765e10ac52ecd",
+            "docs/teaching/concept-intuition/conditional-random-fields-crf/review.md": "c1a87dc0a5954a62e52a454cf0ead119751f63d299bfaa7b55e58ac6347cdf69",
+            "docs/teaching/concept-intuition/conditional-random-fields-crf/author-checks.json": "bd13b37645e72560c0faa970c9a8f6b1728b6f58648f8741bfc64c287f69f799",
+            "src/learn/data/curriculum/blueprints/conditional-random-fields-crf.js": "c995dee59024a12f59be5568355921ae00845717f2d6f92292661c48b52a1c84",
+            "src/learn/data/crf-examples.js": "37198f3ca86dee7a46f26b5cc521a627df3ae9abb5fdf2fbc3d6f9120381c75e",
+            "public/learn-assets/crf/crfsuite-bridge.py": "7d9f8ce7261d53950b8fdbd166fb85f69f2f2b4728967b7ae50fd50363b66cff",
+            "src/learn/data/crf-mechanism-program.js": "badc7c8bb96e032ac0a722cae8cd0080fc0007fe15380b9ab0e0e9c79f7944ae",
+            "src/learn/components/lesson-labs/CrfIntuition.jsx": "459f435bb6a0214202c3dbbc5843bf62a7d1b82022e25fdb031c5170f9a48a0d",
+            "src/learn/components/lesson-labs/crf-intuition.css": "8a06649143b2c657b553f834b9093caac26d083c99f651cebefca8cf401190f3",
+            "src/learn/data/crf-models.js": "e9464061389ee7d0e7be57b6b49b62838210862e0289b3e20de2b40544f87682",
+            "docs/teaching/concept-intuition/conditional-random-fields-crf/independent-review.md": "3130102db8202a79c259f5b27e637a1622b724d03edd6b61b09f571460647f22",
+            "scripts/review-probabilistic-learning-intuition.mjs": "a49b42abfdb91cae81d578068628788f50b5b4f6e825ddca795e29ff19b4f106",
+            "docs/teaching/concept-intuition/conditional-random-fields-crf/independent-checks.json": "562696d2707abf7c30b5c2151fdbc705df7814728476ff08275a12d4f2b64798",
+            "docs/teaching/concept-intuition/conditional-random-fields-crf/browser-checks.json": "9a510c6e9201319339d0705f3acdaa8c2c8bc493c5099fce5b3211925acd4d1b",
+            "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+            "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+            "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+            "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+          },
+          "evidence": {
+            "author": "docs/teaching/concept-intuition/conditional-random-fields-crf/author-checks.json",
+            "independent": "docs/teaching/concept-intuition/conditional-random-fields-crf/independent-checks.json",
+            "browser": "docs/teaching/concept-intuition/conditional-random-fields-crf/browser-checks.json",
+            "integration": "docs/teaching/concept-intuition/integration-checks.json"
+          },
+          "presentationReviews": [
+            "docs/teaching/lesson-navigation/presentation-review.json",
+            "docs/teaching/lesson-endings/presentation-review.json",
+            "docs/teaching/lesson-code-access/presentation-review.json",
+            "docs/teaching/lesson-code-access/copy-feedback-review.json"
+          ]
+        },
+        "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+      }
+    ]
+  }
+}

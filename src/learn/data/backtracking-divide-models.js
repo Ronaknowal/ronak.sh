@@ -76,7 +76,7 @@ export function traceSubsetChoices(values = [2, 4, 5], target = 5, prune = true)
     emit('return', `Return from index ${index}.`, prefix);
   }
   search(0, 0, 'r');
-  emit('done', `Finished: ${answers.length} answers; ${entered} entered calls. Path restored to empty.`, 'r');
+  emit('done', `Finished: ${answers.length} ${answers.length === 1 ? 'answer' : 'answers'}; ${entered} entered calls. Path restored to empty.`, 'r');
   return immutable({
     values,
     target,
@@ -88,7 +88,8 @@ export function traceSubsetChoices(values = [2, 4, 5], target = 5, prune = true)
 }
 export function subsetTree(values) {
   const nodes = [];
-  const width = Math.max(280, 2 ** values.length * 70);
+  // Fixed 340-unit width: the drawing scales to the column without sideways scrolling.
+  const width = 340;
   function visit(index, sum, prefix, low, high, parent) {
     nodes.push({
       id: prefix,
@@ -96,7 +97,7 @@ export function subsetTree(values) {
       depth: index,
       sum,
       x: (low + high) / 2,
-      y: 32 + index * 78
+      y: 22 + index * 70
     });
     if (index < values.length) {
       const middle = (low + high) / 2;
@@ -108,7 +109,7 @@ export function subsetTree(values) {
   return {
     nodes,
     width,
-    height: 74 + values.length * 78
+    height: 62 + values.length * 70
   };
 }
 export function queenConflicts(queens, row, column) {

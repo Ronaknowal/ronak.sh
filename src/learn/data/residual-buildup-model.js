@@ -49,7 +49,7 @@ export const degradationTable = [
 
 // He et al. 2016, Table 1: CIFAR-10 test error of ResNet-110 with the shortcut modified in every unit.
 export const shortcutTable = [
-  { variant: 'Identity shortcut (original)', shortcut: '1', branch: '1', error: '6.61' },
+  { variant: 'Identity shortcut', shortcut: '1', branch: '1', error: '6.61' },
   { variant: 'Constant scaling', shortcut: '0.5', branch: '1', error: 'fail' },
   { variant: 'Constant scaling', shortcut: '0.5', branch: '0.5', error: '12.35' },
   { variant: '1×1 convolution shortcut', shortcut: '1×1 conv', branch: '1', error: '12.22' },

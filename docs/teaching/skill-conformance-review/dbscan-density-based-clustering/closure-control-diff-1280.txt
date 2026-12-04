@@ -1,0 +1,35 @@
+width 1280 screen 900 controls 109 over one screen 0 changed no drawing 26 errors 0
+  NONE Step through the DBSCAN queue on the trail | Step 
+  NONE Step through the DBSCAN queue on the trail | Back 
+  NONE Step through the DBSCAN queue on the trail | Reset 
+  NONE Step through on-demand DBSCAN on five rows | Reset 
+  NONE Scaling one feature turns the disk into an ellipse | Scale s of feature 2 
+  NONE Scaling every coordinate and the radius together | Unit factor a 
+  NONE Indexed heap: decrease a key, then extract the min | Reset 
+  NONE OPTICS ordering of the trail, step by step | Reset 
+  NONE Why an earlier border stays noise in radius extrac | Reset 
+  NONE Steep regions and active down areas in the eleven- | Reset 
+  NONE Endpoint adjustment and the minimum cluster size | Reset 
+  NONE Endpoint adjustment and the minimum cluster size | Minimum cluster size (main graph) 
+  NONE Endpoint adjustment and the minimum cluster size | Reset 
+  NONE Predecessor correction for a point reached from ou | Reset 
+  NONE ξ intervals and the flat partition | Relative change ξ (fixed graph) 
+  NONE Extending a steep down region with a non-steep bud | Reset 
+  NONE Extending a steep down region with a non-steep bud | Reset 
+  NONE Extending a steep down region with a non-steep bud | Reset 
+  NONE Prim's algorithm with maintained keys | Reset 
+  NONE Equal-weight edges merge in one event | Reset 
+  NONE Condensation keeps a shrinking branch's identity | Minimum cluster size (same seven-row tre 
+  NONE A true split creates two branches | Reset 
+  NONE Parent versus children stability as the child exit | Child exit level x 
+  NONE Translating the right group changes DBCV | Reset 
+  NONE Duplicate rows as weighted representatives | Weight of the representative at 0 
+  NONE Halo reconciliation across two owners | Reset 
+  top Frozen-reference query along the line | Query position | 293 DIV.db-canvas
+  top Frozen-reference query along the line | Reset | 293 DIV.db-canvas
+  top Scaling one feature turns the disk into an ellipse | Reset | 272 DIV.db-canvas
+  top Duplicate rows as weighted representatives | Reset | 246 DIV.db-canvas
+  top Scaling every coordinate and the radius together | Reset | 237 DIV.db-canvas
+  top Neighbourhood counts against the minimum m | Self-inclusive minimum m (radius stays 1 | 219 DIV.db-canvas
+  top Neighbourhood counts against the minimum m | Reset | 219 DIV.db-canvas
+  top Condensation keeps a shrinking branch's identity | Reset | 219 DIV.db-canvas

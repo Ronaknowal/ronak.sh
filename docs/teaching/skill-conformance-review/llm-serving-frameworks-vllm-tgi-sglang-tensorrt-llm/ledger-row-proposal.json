@@ -1,0 +1,153 @@
+{
+ "topicId": "llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm",
+ "row": {
+  "revision": 2,
+  "deliveryMode": "full",
+  "record": "docs/teaching/core-frameworks/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/design.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-12-02T19:52:47.246027+00:00",
+   "manuscript": "src/learn/data/topics/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/serving-frameworks/SrvFigures.jsx",
+   "files": {
+    "src/learn/data/topics/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm.jsx": "4a9dbc028a11a30cc7cc5b2e94f41710dbde9810a45c823fd8127d23d399d57e",
+    "src/learn/components/lesson-labs/ServingFrameworkLabs.jsx": "f8a1b1c4f2b6dbaa21c864a806056b92b2e0a4c3eb482d3f8aa23bacefeaf0c5",
+    "src/learn/components/lesson-labs/serving-frameworks/SrvFigures.jsx": "68d25a63eef3846a71fa1f65b27674b100722426d9003df4dba7ef75fad48270",
+    "src/learn/components/lesson-labs/serving-frameworks/SrvShared.jsx": "60a3e88ee36dedeeab8c147cfff139a347032c283aebccf06f7434d54ae08c7d",
+    "src/learn/components/lesson-labs/serving-frameworks/srv-reader.css": "f5e6f66dbbf02d3e2b58994bdd8c472f87c5a3311d2d39b2cdd5f8f33946d74d",
+    "src/learn/data/serving-framework-models.js": "39de5f67f7adcdd7629a70234a89c0b5ae8f5bc15ce796c01ec011737e75f3c7",
+    "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/kv_cache_bridge.py": "8b1c85f381721547faffe6bdccd22e0602e16bc76c4c9907f68fe85ff2381809",
+    "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/serving_scheduler.py": "7e097f1ae91d234aa156d4f81626f7aafeadc003305ce8f81f53260bf2f31935",
+    "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/serving_client.py": "e6e0c97e659c9fa1fada0aaedb1eb06f0c1b8594a8e5ca495b960c18770722e9"
+   }
+  },
+  "implementation": {
+   "status": "in-progress",
+   "completedAt": "2026-09-28T06:02:23.676Z",
+   "reviewedFiles": {
+    "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/kv_cache_bridge.py": "8b1c85f381721547faffe6bdccd22e0602e16bc76c4c9907f68fe85ff2381809",
+    "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/serving_client.py": "e6e0c97e659c9fa1fada0aaedb1eb06f0c1b8594a8e5ca495b960c18770722e9",
+    "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/serving_scheduler.py": "7e097f1ae91d234aa156d4f81626f7aafeadc003305ce8f81f53260bf2f31935",
+    "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+    "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+    "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+    "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+    "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+    "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+    "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+    "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+    "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+    "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+    "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+    "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+    "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+    "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+    "src/learn/components/lesson-labs/ServingFrameworkLabs.jsx": "efe8b9fc40fc906abd8f1895d64fbe25cc006570730e3cd948c238fe60f0468e",
+    "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+    "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+    "src/learn/components/lesson-labs/neural-lesson-neutral.css": "d4273f8dee9703647c6e54762c7f0e79ccaf1d2e868a31a3f9f7a82aa2758063",
+    "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+    "src/learn/components/topic-content.css": "4826ddca9aa3f0c25afe5b8d0e2271b79d4ba99191fa04089608e991810a0ce6",
+    "src/learn/data/curriculum/blueprints/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm.js": "7f8e5daa6bf53008c16e12b01d8d4d5ef90dc545eae7f4a2309edb982a693abe",
+    "src/learn/data/serving-framework-models.js": "343349079f4aa60fea01b4b0108ef2166d1e21608590118603fbced10187314c",
+    "src/learn/data/topics/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm.jsx": "87b51bc00f21f134ae392c9e83583f2f38be52e1ad7092273cfe406facd6137f",
+    "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+   },
+   "presentationReviews": [
+    {
+     "date": "2026-10-22",
+     "record": "docs/teaching/reader-text-size/presentation-review.json",
+     "review": "docs/teaching/reader-text-size/README.md",
+     "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+    },
+    {
+     "date": "2026-11-27",
+     "record": "docs/teaching/table-presentation/presentation-review.json",
+     "review": "docs/teaching/table-presentation/README.md",
+     "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+    },
+    {
+     "date": "2026-11-27",
+     "record": "docs/teaching/code-presentation/presentation-review.json",
+     "review": "docs/teaching/code-presentation/README.md",
+     "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+    }
+   ]
+  },
+  "nextAction": "Independent closure review of the 2026-12-02 skill-conformance corrections and the 2026-12-03 closure round 2 (docs/teaching/skill-conformance-review/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/review.md, Corrections), then implementation verification and integration.",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/core-frameworks/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/design.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "src/learn/data/topics/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm.jsx",
+     "visualSpecifications": "docs/teaching/core-frameworks/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/design.md",
+     "files": {
+      "docs/teaching/core-frameworks/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/design.md": "a556758faa58be3b49d3033983cf84e2c9f48ebe978bc95208bd78e527cff322",
+      "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/kv_cache_bridge.py": "8b1c85f381721547faffe6bdccd22e0602e16bc76c4c9907f68fe85ff2381809",
+      "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/serving_client.py": "e6e0c97e659c9fa1fada0aaedb1eb06f0c1b8594a8e5ca495b960c18770722e9",
+      "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/serving_scheduler.py": "7e097f1ae91d234aa156d4f81626f7aafeadc003305ce8f81f53260bf2f31935",
+      "src/learn/data/topics/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm.jsx": "87b51bc00f21f134ae392c9e83583f2f38be52e1ad7092273cfe406facd6137f"
+     },
+     "completedAt": "2026-09-28T05:15:10.076Z"
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-28T06:02:23.676Z",
+     "reviewedFiles": {
+      "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/kv_cache_bridge.py": "8b1c85f381721547faffe6bdccd22e0602e16bc76c4c9907f68fe85ff2381809",
+      "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/serving_client.py": "e6e0c97e659c9fa1fada0aaedb1eb06f0c1b8594a8e5ca495b960c18770722e9",
+      "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/serving_scheduler.py": "7e097f1ae91d234aa156d4f81626f7aafeadc003305ce8f81f53260bf2f31935",
+      "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+      "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+      "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+      "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+      "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+      "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+      "src/learn/components/lesson-labs/ServingFrameworkLabs.jsx": "efe8b9fc40fc906abd8f1895d64fbe25cc006570730e3cd948c238fe60f0468e",
+      "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+      "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+      "src/learn/components/lesson-labs/neural-lesson-neutral.css": "d4273f8dee9703647c6e54762c7f0e79ccaf1d2e868a31a3f9f7a82aa2758063",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/components/topic-content.css": "4826ddca9aa3f0c25afe5b8d0e2271b79d4ba99191fa04089608e991810a0ce6",
+      "src/learn/data/curriculum/blueprints/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm.js": "7f8e5daa6bf53008c16e12b01d8d4d5ef90dc545eae7f4a2309edb982a693abe",
+      "src/learn/data/serving-framework-models.js": "343349079f4aa60fea01b4b0108ef2166d1e21608590118603fbced10187314c",
+      "src/learn/data/topics/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm.jsx": "87b51bc00f21f134ae392c9e83583f2f38be52e1ad7092273cfe406facd6137f",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+     },
+     "presentationReviews": [
+      {
+       "date": "2026-10-22",
+       "record": "docs/teaching/reader-text-size/presentation-review.json",
+       "review": "docs/teaching/reader-text-size/README.md",
+       "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+      },
+      {
+       "date": "2026-11-27",
+       "record": "docs/teaching/table-presentation/presentation-review.json",
+       "review": "docs/teaching/table-presentation/README.md",
+       "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+      },
+      {
+       "date": "2026-11-27",
+       "record": "docs/teaching/code-presentation/presentation-review.json",
+       "review": "docs/teaching/code-presentation/README.md",
+       "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+      }
+     ]
+    },
+    "nextAction": "None for this completed module request. Further work requires a new user request."
+   }
+  ]
+ }
+}

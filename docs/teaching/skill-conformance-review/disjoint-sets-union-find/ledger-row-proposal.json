@@ -1,0 +1,181 @@
+{
+  "revision": 4,
+  "deliveryMode": "full",
+  "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-11-27T20:34:41.572Z",
+    "manuscript": "src/learn/data/topics/disjoint-sets-union-find.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/UnionFindLabs.jsx",
+    "files": {
+      "src/learn/data/topics/disjoint-sets-union-find.jsx": "98ed7ee23cf3d057d35bc9d1d692e93674a319eac145a7c568400ff2a4ac97dc",
+      "src/learn/components/lesson-labs/UnionFindLabs.jsx": "7a135878e3e2933347f81e088c964a031bfa405029ae3ff8d2c397fe7b2b4cf4",
+      "src/learn/components/lesson-labs/union-find-labs.css": "b6f106ce71785a6519d983abfc1ff744fea05a482af455a1f0e424b7838801d0",
+      "src/learn/data/union-find-models.js": "b6d96621138d43e58d39f6ed497f9e44ae42ca6ee92122a3fb06644acae4513a",
+      "src/learn/data/union-find-examples.js": "4a4e7a53e5df367dd91ed2efd283f01ce5ea4c31d73b732f938df02cf3be142b",
+      "src/learn/data/practice/disjoint-sets-union-find.js": "1a29c333923232b111ba6ad92495c3f1149f6e2808f93d3d5bc194f5085914a6"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "nextAction": "Independent closure review of the 2026-11-28 corrections (leak-free exercises A/C/D, width-laid forests, inline labs, five new drawings), then mark implementation complete.",
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+        "status": "complete"
+      },
+      "implementation": {
+        "status": "complete"
+      },
+      "record": "docs/teaching/UNION-FIND-VERIFICATION.md",
+      "legacyReview": true
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.200Z",
+        "manuscript": "src/learn/data/topics/disjoint-sets-union-find.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/disjoint-sets-union-find.jsx": "6b21464bc42aa47b4f8283734cfb0a3bd77cecd7a04f86365bee170e67c10db7",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/disjoint-sets-union-find.js": "2ddcef9b9c831b1d55f8986578996814412c3d24f51e5df0d6ba5e1efcdf1c84",
+          "src/learn/data/union-find-examples.js": "3ce09e621188ca1ea5c8e6d9d1bcda82219bb888d78c09bf56e7afa1b0518cf1"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.202Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/disjoint-sets-union-find.jsx": "6b21464bc42aa47b4f8283734cfb0a3bd77cecd7a04f86365bee170e67c10db7",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/UnionFindLabs.jsx": "7498d26338577af4e66d8d993ee4e3522c43f3ad4b1e26e1dc6d8ef3374a1351",
+          "src/learn/data/union-find-models.js": "b7bc43b23f910ae42dffb1cf887d3432323955cb0b10351d801432c42bc3eea8",
+          "src/learn/components/lesson-labs/union-find-labs.css": "66bbb7e07a2ca1e8f577d9b60093cc4c9a41f145057a548a3ef9107c1068dac2",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/data/union-find-examples.js": "3ce09e621188ca1ea5c8e6d9d1bcda82219bb888d78c09bf56e7afa1b0518cf1",
+          "src/learn/data/practice/disjoint-sets-union-find.js": "10eeb917016bf6707312e5eb39b6044216b4025826d828443846aa8a96342e18",
+          "src/learn/data/curriculum/blueprints/disjoint-sets-union-find.js": "2ddcef9b9c831b1d55f8986578996814412c3d24f51e5df0d6ba5e1efcdf1c84"
+        }
+      },
+      "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+    },
+    {
+      "revision": 3,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T16:34:19.619Z",
+        "manuscript": "src/learn/data/topics/disjoint-sets-union-find.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/disjoint-sets-union-find.jsx": "6b21464bc42aa47b4f8283734cfb0a3bd77cecd7a04f86365bee170e67c10db7",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/disjoint-sets-union-find.js": "2ddcef9b9c831b1d55f8986578996814412c3d24f51e5df0d6ba5e1efcdf1c84",
+          "src/learn/data/union-find-examples.js": "3ce09e621188ca1ea5c8e6d9d1bcda82219bb888d78c09bf56e7afa1b0518cf1",
+          "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T16:34:19.619Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/disjoint-sets-union-find.jsx": "6b21464bc42aa47b4f8283734cfb0a3bd77cecd7a04f86365bee170e67c10db7",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/UnionFindLabs.jsx": "b64ad35a16eee6fb0bcd7f396f0b52fd895c5d5c4a5bd2ea48c8c4e14521e367",
+          "src/learn/data/union-find-models.js": "b7bc43b23f910ae42dffb1cf887d3432323955cb0b10351d801432c42bc3eea8",
+          "src/learn/components/lesson-labs/union-find-labs.css": "66bbb7e07a2ca1e8f577d9b60093cc4c9a41f145057a548a3ef9107c1068dac2",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/data/union-find-examples.js": "3ce09e621188ca1ea5c8e6d9d1bcda82219bb888d78c09bf56e7afa1b0518cf1",
+          "src/learn/data/practice/disjoint-sets-union-find.js": "10eeb917016bf6707312e5eb39b6044216b4025826d828443846aa8a96342e18",
+          "src/learn/data/curriculum/blueprints/disjoint-sets-union-find.js": "2ddcef9b9c831b1d55f8986578996814412c3d24f51e5df0d6ba5e1efcdf1c84"
+        }
+      },
+      "previousRevisions": [
+        {
+          "revision": 1,
+          "deliveryMode": "full",
+          "content": {
+            "status": "complete"
+          },
+          "implementation": {
+            "status": "complete"
+          },
+          "record": "docs/teaching/UNION-FIND-VERIFICATION.md",
+          "legacyReview": true
+        },
+        {
+          "revision": 2,
+          "deliveryMode": "full",
+          "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "content": {
+            "status": "complete",
+            "completedAt": "2026-09-21T15:16:50.200Z",
+            "manuscript": "src/learn/data/topics/disjoint-sets-union-find.jsx",
+            "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+            "files": {
+              "src/learn/data/topics/disjoint-sets-union-find.jsx": "6b21464bc42aa47b4f8283734cfb0a3bd77cecd7a04f86365bee170e67c10db7",
+              "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+              "src/learn/data/curriculum/blueprints/disjoint-sets-union-find.js": "2ddcef9b9c831b1d55f8986578996814412c3d24f51e5df0d6ba5e1efcdf1c84",
+              "src/learn/data/union-find-examples.js": "3ce09e621188ca1ea5c8e6d9d1bcda82219bb888d78c09bf56e7afa1b0518cf1"
+            }
+          },
+          "implementation": {
+            "status": "complete",
+            "completedAt": "2026-09-21T15:16:50.202Z",
+            "reviewedFiles": {
+              "src/learn/data/topics/disjoint-sets-union-find.jsx": "6b21464bc42aa47b4f8283734cfb0a3bd77cecd7a04f86365bee170e67c10db7",
+              "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+              "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+              "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+              "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+              "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+              "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+              "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+              "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+              "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+              "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+              "src/learn/components/lesson-labs/UnionFindLabs.jsx": "7498d26338577af4e66d8d993ee4e3522c43f3ad4b1e26e1dc6d8ef3374a1351",
+              "src/learn/data/union-find-models.js": "b7bc43b23f910ae42dffb1cf887d3432323955cb0b10351d801432c42bc3eea8",
+              "src/learn/components/lesson-labs/union-find-labs.css": "66bbb7e07a2ca1e8f577d9b60093cc4c9a41f145057a548a3ef9107c1068dac2",
+              "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+              "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+              "src/learn/data/union-find-examples.js": "3ce09e621188ca1ea5c8e6d9d1bcda82219bb888d78c09bf56e7afa1b0518cf1",
+              "src/learn/data/practice/disjoint-sets-union-find.js": "10eeb917016bf6707312e5eb39b6044216b4025826d828443846aa8a96342e18",
+              "src/learn/data/curriculum/blueprints/disjoint-sets-union-find.js": "2ddcef9b9c831b1d55f8986578996814412c3d24f51e5df0d6ba5e1efcdf1c84"
+            }
+          },
+          "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+        }
+      ],
+      "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+A writes first -> stage complete | receipt | counter 1
+B finishes first -> stage rejected | no receipt | counter 1

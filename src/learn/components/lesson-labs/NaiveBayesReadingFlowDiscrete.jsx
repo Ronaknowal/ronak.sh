@@ -2,103 +2,108 @@ import { ClassRoutes, DataRolePorts } from './NaiveBayesReadingFlowAnatomy.jsx';
 import { useState } from 'react';
 import { tokenEvidenceState, presenceEvidenceState, normalizeNaiveBayesScores } from '../../data/naive-bayes-models.js';
 import { words, wordColors, classColors, classCounts, sum, vector, alphaValue, countLaw, simplex, simplexContours, categorical } from '../../data/naive-bayes-reading-flow-models.js';
-import { Figure, Svg, Text, Arrow, Mark, ClassLegend, Table, Result, Probability, Field, Choice, Controls, useDraft, num, f } from './NaiveBayesReadingFlowElements.jsx';
+import { Figure, Svg, Text, Lines, Arrow, Mark, ClassLegend, Table, Result, Probability, Field, Choice, Controls, useDraft, num, f } from './NaiveBayesReadingFlowElements.jsx';
+const column = j => 130 + j * 68;
 export function Representation() {
   return <Figure title="Token positions become indexed measurements" caption="The two free positions share one column. Position, count and presence answer different questions.">
-    <Svg height={300} label="Three tokens mapping to five count and presence columns">
+    <Svg height={270} label="Three tokens mapping to five count and presence columns">
       {['free', 'free', 'money'].map((w, i) => <g key={i}>
-        <Text x={100 + i * 160} y={32} anchor="middle">position {i + 1}</Text>
-        <rect x={50 + i * 160} y={48} width={100} height={42} fill="none" stroke={wordColors[words.indexOf(w)]} />
-        <Text x={100 + i * 160} y={75} anchor="middle" color={wordColors[words.indexOf(w)]}>
+        <Text x={110 + i * 110} y={24} anchor="middle">position {i + 1}</Text>
+        <rect x={65 + i * 110} y={36} width={90} height={42} fill="none" stroke={wordColors[words.indexOf(w)]} />
+        <Text x={110 + i * 110} y={63} anchor="middle" color={wordColors[words.indexOf(w)]}>
           {w}
         </Text>
-        <Arrow x1={100 + i * 160} y1={94} x2={150 + words.indexOf(w) * 110} y2={147} color={wordColors[words.indexOf(w)]} />
+        <Arrow x1={110 + i * 110} y1={82} x2={column(words.indexOf(w))} y2={150} color={wordColors[words.indexOf(w)]} />
       </g>)}
       {words.map((w, j) => <g key={w}>
-        <Text x={150 + j * 110} y={175} anchor="middle" color={wordColors[j]}>
+        <Text x={column(j)} y={172} anchor="middle" color={wordColors[j]}>
           {w}
         </Text>
-        <Text x={150 + j * 110} y={213} anchor="middle">
+        <Text x={column(j)} y={212} anchor="middle">
           {[2, 1, 0, 0, 0][j]}
         </Text>
-        <Text x={150 + j * 110} y={254} anchor="middle">
+        <Text x={column(j)} y={252} anchor="middle">
           {[1, 1, 0, 0, 0][j]}
         </Text>
       </g>)}
-      <Text x={16} y={213}>count</Text>
-      <Text x={16} y={254}>presence</Text>
+      <Text x={12} y={212}>count</Text>
+      <Text x={12} y={252}>presence</Text>
     </Svg>
   </Figure>;
 }
 export function TwoRoutes() {
-  return <Figure title="A separating score or a class generation model" caption="A straight boundary does not identify the training objective. The plane is illustrative; the supplied toy table is built from counts in section 3.">
+  return <Figure title="A separating score or a class generation model" caption="The plane is illustrative; section 3 builds the fitted table from token counts. Each class column sums to 1, and word labels stay attached to their rows. Joint class likelihood, conditional logistic loss and an SVM margin are different fitting objectives.">
     <ClassRoutes />
     <ClassLegend />
   </Figure>;
 }
 export function DataRoles() {
-  return <Figure title="Only labelled training rows teach this table" caption="Small representative records are symbolic. Validation and test inspect the frozen workflow; a query arrives with an empty annotation slot.">
+  return <Figure title="Only labelled training rows teach this table" caption="Records are symbolic. Validation and test inspect the frozen workflow; a new query arrives with an empty target slot. Symbols denote fitted values, and a later row looks up θ by the same feature index.">
     <DataRolePorts />
   </Figure>;
 }
 export function ConditionalGraph() {
-  return <Figure title="The class is shared; features are independent given that class" caption="Edges specify probability factorization, not a claim that the class causes a word.">
-    <Svg height={320} label="Class parent and three presence observations">
-      {[0, 1].map(c => <g key={c}>
-        <ellipse cx={190 + c * 375} cy={55} rx={78} ry={28} fill="none" stroke={classColors[c]} />
-        <Text x={190 + c * 375} y={61} anchor="middle" color={classColors[c]}>class {c}</Text>
-        {['free = 1', 'money = 0', 'win = 1'].map((w, j) => <g key={w}>
-          <Arrow x1={190 + c * 375} y1={85} x2={80 + j * 110 + c * 375} y2={142} />
-          <circle cx={80 + j * 110 + c * 375} cy={170} r={38} fill="none" stroke={wordColors[j]} />
-          <Text x={80 + j * 110 + c * 375} y={176} anchor="middle" color={wordColors[j]}>
-            {w}
+  const factors = [['.2', '.8', '.2'], ['.8', '.2', '.8']];
+  return <Figure title="The class is shared; features are independent given that class" caption="Edges specify a probability factorization, not a claim that the class causes a word. With equal priors the posterior is .032 : .128 = .2 : .8.">
+    <Svg height={400} label="Class parent and three presence observations, drawn once for each class">
+      {[0, 1].map(c => {
+        const y = c * 200;
+        return <g key={c}>
+          <ellipse cx={220} cy={y + 34} rx={70} ry={24} fill="none" stroke={classColors[c]} />
+          <Text x={220} y={y + 40} anchor="middle" color={classColors[c]}>class {c}</Text>
+          {['free = 1', 'money = 0', 'win = 1'].map((w, j) => <g key={w}>
+            <Arrow x1={220} y1={y + 58} x2={80 + j * 140} y2={y + 82} />
+            <ellipse cx={80 + j * 140} cy={y + 110} rx={62} ry={26} fill="none" stroke={wordColors[j]} />
+            <Text x={80 + j * 140} y={y + 116} anchor="middle" color={wordColors[j]}>
+              {w}
+            </Text>
+            <Text x={80 + j * 140} y={y + 158} anchor="middle">P = {factors[c][j]}</Text>
+          </g>)}
+          <Text x={220} y={y + 186} anchor="middle">
+            {c === 0 ? 'likelihood .2 × .8 × .2 = .032' : 'likelihood .8 × .2 × .8 = .128'}
           </Text>
-        </g>)}
-        <Text x={190 + c * 375} y={242} anchor="middle">
-          {c === 0 ? '.2 × .8 × .2 = .032' : '.8 × .2 × .8 = .128'}
-        </Text>
-        <Text x={190 + c * 375} y={280} anchor="middle">equal prior × likelihood</Text>
-      </g>)}
+        </g>;
+      })}
     </Svg>
     <Probability values={[.2, .8]} />
   </Figure>;
 }
 export function PoolingAreas() {
   return <Figure title="Independent inside each class; dependent after pooling" caption="Each square is one conditional probability unit. Both classes have equal pooling weight.">
-    <Svg width={780} height={370} label="Equal-unit conditional intersection areas compared with pooled marginal multiplication">
+    <Svg height={450} label="Equal-unit conditional intersection areas compared with pooled marginal multiplication">
       {[.2, .8].map((p, c) => <g key={c}>
-        <Text x={20 + c * 240} y={25} color={classColors[c]}>class {c}: P(A)=P(B)={p}</Text>
-        <rect x={20 + c * 240} y={55} width={180} height={180} fill="none" stroke="#aaa" />
-        <rect x={20 + c * 240} y={55} width={180 * p} height={180} fill={classColors[c]} opacity={.18} />
-        <rect x={20 + c * 240} y={55} width={180} height={180 * p} fill={classColors[c]} opacity={.18} />
-        <rect x={20 + c * 240} y={55} width={180 * p} height={180 * p} fill={classColors[c]} opacity={.7} />
-        <Text x={20 + c * 240} y={267}>intersection area {f(p * p, 2)}</Text>
+        <Text x={12 + c * 220} y={22} color={classColors[c]}>class {c}</Text>
+        <Text x={12 + c * 220} y={44}>P(A) = P(B) = {p}</Text>
+        <rect x={12 + c * 220} y={58} width={150} height={150} fill="none" stroke="#aaa" />
+        <rect x={12 + c * 220} y={58} width={150 * p} height={150} fill={classColors[c]} opacity={.18} />
+        <rect x={12 + c * 220} y={58} width={150} height={150 * p} fill={classColors[c]} opacity={.18} />
+        <rect x={12 + c * 220} y={58} width={150 * p} height={150 * p} fill={classColors[c]} opacity={.7} />
+        <Text x={12 + c * 220} y={232}>intersection {f(p * p, 2)}</Text>
       </g>)}
-      <Text x={510} y={75}>pooled intersection</Text>
-      <rect x={510} y={95} width={180} height={180 * .34} fill="#c4c4ca" />
-      <rect x={510} y={95} width={180} height={180} fill="none" stroke="#aaa" />
-      <Text x={510} y={299}>½(.04 + .64) = .34</Text>
-      <Text x={20} y={338}>P(A)P(B) = .5 × .5 = .25 ≠ .34; common square area = 1</Text>
+      <Text x={12} y={276}>pooled intersection</Text>
+      <rect x={12} y={290} width={150} height={150 * .34} fill="#c4c4ca" />
+      <rect x={12} y={290} width={150} height={150} fill="none" stroke="#aaa" />
+      <Lines x={180} y={312} lines={['½(.04 + .64) = .34', 'P(A)P(B) = .5 × .5 = .25', '.25 ≠ .34', 'square area = 1']} gap={28} />
     </Svg>
   </Figure>;
 }
 export function BayesAreas() {
   const priors = [1 / 3, 2 / 3],
-    likelihood = [1 / 7, 4 / 11],
     weights = [1 / 21, 8 / 33],
     total = sum(weights);
-  return <Figure title="Keep joint mass before dividing by its shared total" caption="Each prior strip uses a common unit width; evidence retains only a fraction of that strip.">
-    <Svg height={300} label="Prior times conditional likelihood joint mass and normalized posterior">
+  return <Figure title="Keep joint mass before dividing by its shared total" caption="Each faint prior strip uses one common unit width; the evidence keeps only the solid fraction of that strip.">
+    <Svg height={280} label="Prior times conditional likelihood joint mass and normalized posterior">
       {priors.map((p, c) => <g key={c}>
-        <Text x={20} y={45 + c * 85} color={classColors[c]}>class {c}</Text>
-        <rect x={100} y={23 + c * 85} width={p * 420} height={28} fill={classColors[c]} opacity={.25} />
-        <rect x={100} y={23 + c * 85} width={weights[c] * 420} height={28} fill={classColors[c]} />
-        <Text x={430} y={43 + c * 85}>{f(p)} × {f(likelihood[c])} = {f(weights[c])}</Text>
+        <Text x={12} y={40 + c * 80} color={classColors[c]}>class {c}</Text>
+        <rect x={90} y={20 + c * 80} width={p * 330} height={28} fill={classColors[c]} opacity={.25} />
+        <rect x={90} y={20 + c * 80} width={weights[c] * 330} height={28} fill={classColors[c]} />
+        <Text x={90} y={72 + c * 80}>{c ? '2/3 × 4/11 = 8/33' : '1/3 × 1/7 = 1/21'}</Text>
       </g>)}
-      <Text x={100} y={208}>shared evidence mass = {f(total)}</Text>
-      <rect x={100} y={229} width={420 * weights[0] / total} height={27} fill={classColors[0]} />
-      <rect x={100 + 420 * weights[0] / total} y={229} width={420 * weights[1] / total} height={27} fill={classColors[1]} />
-      <Text x={100} y={288}>posterior width: 11/67 and 56/67; sum 1</Text>
+      <Text x={12} y={190}>shared evidence 1/21 + 8/33 = 67/231</Text>
+      <rect x={90} y={204} width={330 * weights[0] / total} height={27} fill={classColors[0]} />
+      <rect x={90 + 330 * weights[0] / total} y={204} width={330 * weights[1] / total} height={27} fill={classColors[1]} />
+      <Text x={12} y={222}>divide</Text>
+      <Text x={90} y={262}>posterior widths 11/67 and 56/67; sum 1</Text>
     </Svg>
     <Probability values={weights.map(x => x / total)} />
   </Figure>;
@@ -121,39 +126,36 @@ export function Normalization() {
   });
   const v = m.value,
     maximum = Math.max(...v.input),
+    supported = maximum !== -Infinity,
     shifted = v.input.map(x => x - maximum);
-  return <Figure title="Shift before exponentiating" caption="Subtract the same finite maximum from every score. All −∞ is a supported undefined posterior, not a uniform answer.">
-    <Svg width={880} height={100 + v.input.length * 45} label="Each score shifts, exponentiates, sums and divides">
-      <Text x={80} y={28}>score</Text>
-      <Text x={260} y={28}>subtract maximum</Text>
-      <Text x={480} y={28}>exp(shift)</Text>
-      <Text x={680} y={28}>divide by sum</Text>
-      {v.input.map((s, c) => <g key={c}>
-        <Text x={20} y={70 + c * 45}>c{c}</Text>
-        <Text x={80} y={70 + c * 45}>
-          {f(s)}
-        </Text>
-        <Arrow x1={205} y1={65 + c * 45} x2={245} y2={65 + c * 45} />
-        <Text x={260} y={70 + c * 45}>
-          {maximum === -Infinity ? 'undefined' : f(shifted[c])}
-        </Text>
-        <Arrow x1={410} y1={65 + c * 45} x2={465} y2={65 + c * 45} />
-        <Text x={480} y={70 + c * 45}>
-          {maximum === -Infinity ? 'undefined' : f(Math.exp(shifted[c]))}
-        </Text>
-        <Arrow x1={610} y1={65 + c * 45} x2={665} y2={65 + c * 45} />
-        <Text x={680} y={70 + c * 45}>
-          {v.probabilities ? f(v.probabilities[c]) : 'undefined'}
-        </Text>
-      </g>)}
+  return <Figure title="Shift before exponentiating" caption="Subtract the same finite maximum from every score. When every score is −∞ there is no finite maximum and no posterior; a uniform answer would invent a different model.">
+    <Svg height={24 + v.input.length * 58} label="Each score shifts, exponentiates, sums and divides">
+      {v.input.map((s, c) => {
+        const y = 30 + c * 58;
+        return <g key={c}>
+          <Text x={12} y={y}>c{c}</Text>
+          <Text x={44} y={y}>score {f(s)}</Text>
+          <Arrow x1={192} y1={y - 5} x2={214} y2={y - 5} />
+          <Text x={220} y={y}>shift {supported ? f(shifted[c]) : '—'}</Text>
+          <Text x={44} y={y + 24}>exp {supported ? f(Math.exp(shifted[c])) : '—'}</Text>
+          <Arrow x1={192} y1={y + 19} x2={214} y2={y + 19} />
+          <Text x={220} y={y + 24}>÷ sum = {v.probabilities ? f(v.probabilities[c]) : '—'}</Text>
+        </g>;
+      })}
     </Svg>
     <Controls model={m}>
       <Field label="Class score vector" value={m.draft.s} onChange={x => m.edit('s', x)} vector help="1–20 finite scores or -inf" />
     </Controls>
     <Result>
-      <p>Maximum {f(maximum)}; shifted exponential sum {maximum === -Infinity ? 'undefined' : f(sum(shifted.map(Math.exp)))}. Log normalizer {f(v.logNormalizer)}.</p>
+      <p>{supported ? <>Maximum {f(maximum)}; shifted exponential sum {f(sum(shifted.map(Math.exp)))}. Log normalizer {f(v.logNormalizer)}.</> : 'Every score is −∞: no finite maximum, no normalizer and no posterior.'}</p>
     </Result>
   </Figure>;
+}
+function logOddsTicks(limit) {
+  const step = [.5, 1, 2, 5, 10, 20, 50, 100].find(s => limit / s <= 2.5) || 200;
+  const ticks = [];
+  for (let k = -Math.floor(limit / step); k <= Math.floor(limit / step); k++) ticks.push(k * step);
+  return ticks;
 }
 export function OddsBars({
   staticOnly = false
@@ -184,21 +186,33 @@ export function OddsBars({
     value: Math.log(v.parameters.probabilities[1][words.indexOf(word)] / v.parameters.probabilities[0][words.indexOf(word)])
   }))];
   const finiteBars = contributions.filter(x => Number.isFinite(x.value)),
-    scale = 140 / Math.max(1, ...finiteBars.map(x => Math.abs(x.value)));
-  return <Figure title={staticOnly ? 'Three contributions make one log-odds comparison' : 'Trace a message through named word evidence'} caption="Word hue identifies the factor. Bar direction and signed length carry evidence, with one common numerical scale.">
-    <Svg width={760} height={90 + contributions.length * 46} label="Signed log odds contributions">
-      <line x1={350} y1={35} x2={350} y2={65 + contributions.length * 46} stroke="white" />
-      <Text x={350} y={23} anchor="middle">zero</Text>
-      {contributions.map((item, j) => <g key={j}>
-        <Text x={20} y={62 + j * 46} color={wordColors[words.indexOf(item.word)] || '#ddd'}>
-          {item.word}
-        </Text>
-        {Number.isFinite(item.value) ? <rect x={Math.min(350, 350 + scale * item.value)} y={44 + j * 46} width={Math.abs(scale * item.value)} height={24} fill={wordColors[words.indexOf(item.word)] || '#aaa'} /> : <Text x={370} y={62 + j * 46}>infinite factor</Text>}
-        <Text x={540} y={62 + j * 46}>
-          {f(item.value)}
-        </Text>
+    limit = Math.max(1, ...finiteBars.map(x => Math.abs(x.value))),
+    scale = 120 / limit,
+    zero = 300,
+    axisY = 30 + contributions.length * 44;
+  return <Figure title={staticOnly ? 'Three contributions make one log-odds comparison' : 'Trace a message through named word evidence'} caption="Word hue identifies the factor. Bar direction and signed length carry evidence on one log-odds axis; positive values favour spam.">
+    <Svg height={axisY + 58} label="Signed log odds contributions on a common log-odds axis">
+      <line x1={zero} y1={10} x2={zero} y2={axisY} stroke="white" />
+      {contributions.map((item, j) => {
+        const y = 36 + j * 44;
+        const color = wordColors[words.indexOf(item.word)] || '#ddd';
+        return <g key={j}>
+          <Text x={12} y={y} color={color}>
+            {item.word}
+          </Text>
+          <Text x={92} y={y}>
+            {f(item.value)}
+          </Text>
+          {Number.isFinite(item.value) ? <rect x={Math.min(zero, zero + scale * item.value)} y={y - 17} width={Math.abs(scale * item.value)} height={24} fill={wordColors[words.indexOf(item.word)] || '#aaa'} /> : <Arrow x1={zero} y1={y - 5} x2={item.value > 0 ? 430 : 172} y2={y - 5} color={color} dashed />}
+        </g>;
+      })}
+      <line x1={zero - 125} y1={axisY} x2={zero + 125} y2={axisY} stroke="#bbb" />
+      {logOddsTicks(limit).map(t => <g key={t}>
+        <line x1={zero + t * scale} y1={axisY} x2={zero + t * scale} y2={axisY + 5} stroke="#bbb" />
+        <Text x={zero + t * scale} y={axisY + 23} anchor="middle">{f(t, 2)}</Text>
       </g>)}
-      <Text x={20} y={79 + contributions.length * 46}>one unit = {f(scale, 2)} drawing pixels; positive supports spam</Text>
+      <Text x={12} y={axisY + 23}>log odds</Text>
+      <Text x={12} y={axisY + 50}>← favours ham · favours spam →</Text>
     </Svg>
     {!staticOnly && <Controls model={{
       ...m,
@@ -228,39 +242,56 @@ export function OddsBars({
         <p>Class scores at this prefix: {frame.scores.map(x => f(x)).join(', ')}. Log odds: {f(frame.logOdds)}.</p>
       </Result>
       <Probability values={frame.probabilities} />
-      <Table caption="Current class table in fixed word order" headers={['class', ...words]} rows={v.parameters.probabilities.map((row, c) => [c, ...row.map(x => f(x))])} />
+      <Table caption="Current class table, one row per word" headers={['word', 'class 0 (ham)', 'class 1 (spam)']} rows={words.map((w, j) => [w, f(v.parameters.probabilities[0][j]), f(v.parameters.probabilities[1][j])])} />
     </>}
   </Figure>;
 }
 export function ZeroSupport() {
-  return <Figure title="A known impossible event differs from an unknown word" caption="Zero smoothing leaves free meeting unsupported by both classes. An OOV token has no fitted column.">
-    <Svg height={220} label="Known zero likelihood and OOV prior routes">
-      <Text x={20} y={35}>known: free meeting</Text>
-      <Text x={20} y={75}>class 0: 0 × 1/2 = 0</Text>
-      <Text x={20} y={115}>class 1: 1/2 × 0 = 0</Text>
-      <Arrow x1={250} y1={90} x2={325} y2={90} />
-      <Text x={345} y={95}>0 / (0 + 0): undefined</Text>
-      <Text x={20} y={170}>unknown: turquoise</Text>
-      <Arrow x1={230} y1={165} x2={325} y2={165} />
-      <Text x={345} y={170}>no column → unchanged prior</Text>
+  return <Figure title="A known impossible event differs from an unknown word" caption="With zero smoothing, free meeting is unsupported by both classes. An out-of-vocabulary token has no fitted column at all.">
+    <Svg height={292} label="Known zero likelihood route and out-of-vocabulary prior route">
+      <Text x={12} y={22}>known words: free meeting (α = 0)</Text>
+      <Mark x={20} y={50} c={0} />
+      <Text x={36} y={56}>class 0: 0 × 1/2 = 0</Text>
+      <Mark x={20} y={84} c={1} />
+      <Text x={36} y={90}>class 1: 1/2 × 0 = 0</Text>
+      <Arrow x1={120} y1={102} x2={120} y2={126} />
+      <rect x={12} y={128} width={300} height={38} fill="none" stroke="#aaa" />
+      <Text x={24} y={153}>0 / (0 + 0): no posterior</Text>
+      <Text x={12} y={202}>unknown word: turquoise</Text>
+      <Arrow x1={120} y1={212} x2={120} y2={236} />
+      <rect x={12} y={238} width={300} height={38} fill="none" stroke="#aaa" />
+      <Text x={24} y={263}>no column → prior unchanged</Text>
     </Svg>
   </Figure>;
 }
 export function TokenPools() {
   const docs = [[2, 1, 0, 0, 0], [1, 1, 1, 0, 0], [0, 0, 0, 1, 1]];
-  return <Figure title="Documents estimate priors; token pools estimate compositions" caption="One ham document has two tokens. Two spam documents have six tokens. These denominators have different units.">
-    <Svg height={360} label="Three document rows connected to class raw token accumulators">
-      {docs.map((row, i) => <g key={i}>
-        <Mark x={25} y={45 + i * 65} c={i === 2 ? 0 : 1} />
-        <Text x={45} y={50 + i * 65}>row {i + 1}</Text>
-        {row.map((x, j) => <Text key={j} x={170 + j * 93} y={50 + i * 65} color={wordColors[j]}>{words[j]}: {x}</Text>)}
-        <Arrow x1={650} y1={45 + i * 65} x2={600} y2={i === 2 ? 255 : 300} color={classColors[i === 2 ? 0 : 1]} />
+  const x = j => 110 + j * 64;
+  const row = (values, y, stroke, key) => <g key={key}>
+    {values.map((value, j) => <g key={j}>
+      <rect x={x(j)} y={y} width={58} height={36} fill="none" stroke={stroke} />
+      <Text x={x(j) + 29} y={y + 24} anchor="middle" color={wordColors[j]}>{value}</Text>
+    </g>)}
+  </g>;
+  return <Figure title="Documents estimate priors; token pools estimate compositions" caption="Two spam documents supply six tokens; one ham document supplies two. Documents and tokens are different denominators.">
+    <Svg height={340} label="Document rows added column by column into class token pools">
+      {words.map((w, j) => <Text key={w} x={x(j) + 29} y={22} anchor="middle" color={wordColors[j]}>{w}</Text>)}
+      {[[0, 40], [1, 82]].map(([i, y]) => <g key={i}>
+        <Mark x={20} y={y + 18} c={1} />
+        <Text x={34} y={y + 24}>doc {i + 1}</Text>
+        {row(docs[i], y, '#757580', i)}
       </g>)}
-      {classCounts.map((row, c) => <g key={c}>
-        <Text x={20} y={265 + c * 45} color={classColors[c]}>class {c}: {c ? 2 : 1} documents</Text>
-        <rect x={235} y={242 + c * 45} width={380} height={34} fill="none" stroke={classColors[c]} />
-        <Text x={250} y={265 + c * 45}>{row.join(', ')} → {sum(row)} tokens</Text>
-      </g>)}
+      <line x1={110} y1={126} x2={424} y2={126} stroke={classColors[1]} strokeWidth={2} />
+      <Text x={12} y={158} color={classColors[1]}>spam pool</Text>
+      {row(classCounts[1], 134, classColors[1], 'spam')}
+      <Text x={110} y={194}>= 6 tokens from 2 documents</Text>
+      <Mark x={20} y={234} c={0} />
+      <Text x={34} y={240}>doc 3</Text>
+      {row(docs[2], 216, '#757580', 'ham-doc')}
+      <line x1={110} y1={260} x2={424} y2={260} stroke={classColors[0]} strokeWidth={2} />
+      <Text x={12} y={292} color={classColors[0]}>ham pool</Text>
+      {row(classCounts[0], 268, classColors[0], 'ham')}
+      <Text x={110} y={328}>= 2 tokens from 1 document</Text>
     </Svg>
   </Figure>;
 }
@@ -275,31 +306,32 @@ export function CountEvent() {
       integer: true
     }))),
     v = m.value;
-  return <Figure title="Many orders can describe one count event" caption="For two words, θ=(.8,.2). Changing vocabulary size declares a new uniform table, rather than silently padding this table.">
-    <Svg height={360} label="Ordered draw positions merge into a count event">
-      <Text x={20} y={35}>θ = [{v.theta.map(x => f(x)).join(', ')}]; N={v.n}; counts [{v.counts.join(', ')}]</Text>
-      {v.counts.length === 2 && v.counts[0] === 1 && v.counts[1] === 1 ? <>
+  const pair = v.counts.length === 2 && v.counts[0] === 1 && v.counts[1] === 1;
+  return <Figure title="Many orders can describe one count event" caption="For two words, θ = (.8, .2). Changing the vocabulary size declares a new uniform table rather than silently padding this one.">
+    <Svg height={pair ? 280 : 300} label="Ordered draw positions merge into a count event">
+      <Text x={12} y={22}>θ = [{v.theta.map(x => f(x)).join(', ')}]</Text>
+      <Text x={12} y={46}>N = {v.n}; counts [{v.counts.join(', ')}]</Text>
+      {pair ? <>
         {['AB', 'BA'].map((order, j) => <g key={order}>
           {[...order].map((letter, i) => <g key={i}>
-            <rect x={35 + i * 75} y={75 + j * 95} width={54} height={40} fill="none" stroke={letter === 'A' ? '#b79cff' : '#78d3ea'} />
-            <Text x={62 + i * 75} y={101 + j * 95} anchor="middle" color={letter === 'A' ? '#b79cff' : '#78d3ea'}>
+            <rect x={12 + i * 60} y={66 + j * 66} width={54} height={40} fill="none" stroke={letter === 'A' ? '#b79cff' : '#78d3ea'} />
+            <Text x={39 + i * 60} y={92 + j * 66} anchor="middle" color={letter === 'A' ? '#b79cff' : '#78d3ea'}>
               {letter}
             </Text>
           </g>)}
-          <Text x={210} y={101 + j * 95}>ordered mass 4/25</Text>
-          <Arrow x1={390} y1={95 + j * 95} x2={465} y2={140} />
+          <Text x={144} y={92 + j * 66}>ordered mass 4/25</Text>
+          <Arrow x1={330 + j * 40} y1={86 + j * 66} x2={330 + j * 40} y2={194} />
         </g>)}
-        <Text x={490} y={145}>one count event [1,1]</Text>
-        <Text x={490} y={180}>mass 8/25 = .32</Text>
+        <rect x={12} y={196} width={416} height={70} fill="none" stroke="#aaa" />
+        <Lines x={24} y={224} lines={['one count event [1, 1]', 'mass 4/25 + 4/25 = 8/25 = .32']} gap={26} />
       </> : <>
-        <Text x={20} y={105}>one order: ∏ θⱼˣʲ = {f(v.ordered)}</Text>
-        <Arrow x1={365} y1={100} x2={425} y2={100} />
-        <Text x={440} y={105}>{v.coefficient} equivalent orders</Text>
-        <Text x={20} y={190}>counts [{v.counts.join(', ')}]</Text>
-        <Arrow x1={365} y1={185} x2={425} y2={185} />
-        <Text x={440} y={190}>count mass {f(v.mass)}</Text>
+        <Text x={12} y={92}>one order: ∏ θⱼˣʲ = {f(v.ordered)}</Text>
+        <Arrow x1={120} y1={104} x2={120} y2={130} />
+        <Text x={12} y={156}>× {v.coefficient} equivalent orders</Text>
+        <Arrow x1={120} y1={168} x2={120} y2={194} />
+        <Text x={12} y={220}>count mass {f(v.mass)}</Text>
+        <Text x={12} y={278}>N! / ∏ xⱼ! = {v.coefficient}; all orders share one product</Text>
       </>}
-      <Text x={20} y={310}>N! / ∏ xⱼ! = {v.coefficient}; each order shares the same product likelihood</Text>
     </Svg>
     <Controls model={m}>
       <Field label="Count vector" value={m.draft.x} onChange={x => m.edit('x', x)} vector help="2–5 dimensions; integer total ≤10" />
@@ -316,25 +348,29 @@ export function Smoothing() {
     a = m.value;
   const maximum = 3 + a,
     scale = 180 / Math.max(1, maximum);
-  return <Figure title="Separate observed token mass from pseudo-count mass" caption="Alpha joins each vocabulary column once. Both classes use the same bar scale before row normalization.">
-    <Svg height={360} label="Observed counts plus alpha segments in each word column">
-      {classCounts.map((row, c) => <g key={c}>
-        <Text x={20} y={30 + c * 170} color={classColors[c]}>class {c}; total {sum(row)} + 5×{f(a)} = {f(sum(row) + 5 * a)}</Text>
-        {row.map((x, j) => <g key={j}>
-          <rect x={130 + j * 110} y={140 + c * 170 - x * scale / 2} width={42} height={x * scale / 2} fill={wordColors[j]} />
-          <rect x={130 + j * 110} y={140 + c * 170 - (x + a) * scale / 2} width={42} height={a * scale / 2} fill="none" stroke={wordColors[j]} strokeDasharray="4 3" />
-          <Text x={150 + j * 110} y={162 + c * 170} anchor="middle" color={wordColors[j]}>
-            {words[j]}
-          </Text>
-          <Text x={180 + j * 110} y={105 + c * 170}>{x}+{f(a, 3)}</Text>
-        </g>)}
-      </g>)}
+  return <Figure title="Separate observed token mass from pseudo-count mass" caption="Solid bars are observed counts; dashed boxes are the α pseudo-count added once to every vocabulary column. Both classes use the same bar scale before each row is normalized.">
+    <Svg height={350} label="Observed counts plus alpha segments in each word column">
+      {classCounts.map((row, c) => {
+        const top = c * 175,
+          base = top + 140;
+        return <g key={c}>
+          <Text x={12} y={top + 20} color={classColors[c]}>class {c}: total {sum(row)} + 5 × {f(a)} = {f(sum(row) + 5 * a)}</Text>
+          {row.map((x, j) => <g key={j}>
+            <rect x={column(j) - 18} y={base - x * scale / 2} width={36} height={x * scale / 2} fill={wordColors[j]} />
+            <rect x={column(j) - 18} y={base - (x + a) * scale / 2} width={36} height={a * scale / 2} fill="none" stroke={wordColors[j]} strokeDasharray="4 3" />
+            <Text x={column(j)} y={base - (x + a) * scale / 2 - 6} anchor="middle">{x}</Text>
+            <Text x={column(j)} y={base + 22} anchor="middle" color={wordColors[j]}>
+              {words[j]}
+            </Text>
+          </g>)}
+          <Text x={12} y={base - 4}>count</Text>
+        </g>;
+      })}
     </Svg>
     <Controls model={m}>
       <Field label="Alpha per column" value={m.draft.alpha} onChange={x => m.edit('alpha', x)} help="0 or 1e-8–10" />
     </Controls>
-    <Table caption="Divide each complete row by its own token + pseudo total" headers={['class', ...words]} rows={classCounts.map((row, c) => [c, ...row.map(x => f((x + a) / (sum(row) + 5 * a)))])} />
-    <p>Solid = observed count; dashed = pseudo-count. One count uses {f(scale / 2, 2)} pixels in both rows.</p>
+    <Table caption="Divide each class column by its own token + pseudo total" headers={['word', 'class 0', 'class 1']} rows={words.map((w, j) => [w, ...classCounts.map(row => f((row[j] + a) / (sum(row) + 5 * a)))])} />
   </Figure>;
 }
 const simplexSegments = simplexContours();
@@ -344,7 +380,7 @@ export function Simplex() {
       b: '.25'
     }, d => simplex(num(d.a), num(d.b))),
     v = m.value;
-  const xy = t => [80 + 440 * (t[1] + .5 * t[2]), 405 - 381 * t[2]];
+  const xy = t => [40 + 320 * (t[1] + .5 * t[2]), 330 - 277 * t[2]];
   const point = xy(v.theta);
   const cells = [];
   for (let i = 0; i <= 24; i++) for (let j = 0; j <= 24 - i; j++) {
@@ -355,34 +391,29 @@ export function Simplex() {
       ll
     });
   }
-  return <Figure title="A likelihood lives on a constrained composition triangle" caption="Coordinates sum to one. Darker neutral dots represent lower likelihood on the labelled common scale; coloured vertices identify words.">
-    <Svg width={720} height={480} label="Equilateral probability simplex with calculated likelihood field">
+  const shade = ll => Math.round(45 + 150 * Math.max(0, 1 + (Number.isFinite(ll) ? ll : -20) / 12));
+  return <Figure title="A likelihood lives on a constrained composition triangle" caption="Coordinates sum to one. Brighter neutral dots mark higher log likelihood on one common scale; coloured vertex labels identify words.">
+    <Svg height={470} label="Equilateral probability simplex with calculated likelihood field">
       {cells.map(({
         t,
         ll
       }, i) => {
         const [x, y] = xy(t);
-        return <circle key={i} cx={x} cy={y} r={4} fill={`rgb(${Math.round(45 + 150 * Math.max(0, 1 + (Number.isFinite(ll) ? ll : -20) / 12))},${Math.round(45 + 150 * Math.max(0, 1 + (Number.isFinite(ll) ? ll : -20) / 12))},${Math.round(45 + 150 * Math.max(0, 1 + (Number.isFinite(ll) ? ll : -20) / 12))})`} />;
+        return <circle key={i} cx={x} cy={y} r={3} fill={`rgb(${shade(ll)},${shade(ll)},${shade(ll)})`} />;
       })}
       {simplexSegments.map((segment, i) => {
         const a = xy(segment.points[0]),
           b = xy(segment.points[1]);
         return <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#e0e0e0" opacity={.7} />;
       })}
-      <path d="M80 405L520 405L300 24Z" fill="none" stroke="#999" />
+      <path d="M40 330L360 330L200 53Z" fill="none" stroke="#999" />
       {[[[1, 0, 0], 'A'], [[0, 1, 0], 'B'], [[0, 0, 1], 'C']].map(([t, name], j) => {
         const [x, y] = xy(t);
-        return <Text key={name} x={x} y={y + (j === 2 ? -2 : 28)} color={wordColors[j]} anchor="middle">{name}: 1</Text>;
+        return <Text key={name} x={x} y={y + (j === 2 ? -10 : 26)} color={wordColors[j]} anchor="middle">{name}: 1</Text>;
       })}
       <circle cx={point[0]} cy={point[1]} r={8} fill="none" stroke="white" strokeWidth={3} />
       <circle cx={xy([.5, .25, .25])[0]} cy={xy([.5, .25, .25])[1]} r={4} fill="#e7c37d" />
-      <Text x={555} y={80}>counts 2,1,1</Text>
-      <Text x={555} y={120}>white: query</Text>
-      <Text x={555} y={160}>gold: optimum</Text>
-      <Text x={555} y={200}>LL scale</Text>
-      <Text x={555} y={230}>−12 to 0</Text>
-      <Text x={555} y={280}>isolines −8, −6,</Text>
-      <Text x={555} y={308}>−5, −4.3</Text>
+      <Lines x={12} y={386} lines={['counts [2, 1, 1]; white ring: current θ', 'gold dot: optimum (.5, .25, .25)', 'brighter: higher log likelihood, −12 to 0', 'isolines at −8, −6, −5 and −4.3']} />
     </Svg>
     <Controls model={m}>
       <Field label="Probability A" value={m.draft.a} onChange={x => m.edit('a', x)} help="0–1" />
@@ -390,7 +421,7 @@ export function Simplex() {
     </Controls>
     <Result>
       <p>θ = [{v.theta.map(x => f(x)).join(', ')}]. Log likelihood = {f(v.logLikelihood)}. Count/θ gradient = [{v.gradient.map(x => f(x)).join(', ')}].</p>
-      <p>The constrained optimum is (.5,.25,.25); a positive-count zero coordinate gives −∞. The saved BFGS route reached (.5000000004,.2499999999,.2499999997) but returned success=False, status 2 (precision loss); its small gradient is not a success flag.</p>
+      <p>The constrained optimum is (.5,.25,.25); a positive-count zero coordinate gives −∞. The recorded BFGS run reached (.5000000004,.2499999999,.2499999997) but returned success=False, status 2 (precision loss); its small gradient is not a success flag.</p>
     </Result>
   </Figure>;
 }
@@ -406,25 +437,25 @@ export function Presence() {
     }))),
     v = m.value;
   return <Figure title="Presence keeps an absent factor for every fitted word" caption="Repeat a positive count: its binary event remains one. Empty text still observes every absence.">
-    <Svg height={270} label="Count to presence conversion and present or absent word branches">
+    <Svg height={216} label="Count to presence conversion and present or absent word factors">
       {words.map((w, j) => <g key={w}>
-        <Text x={100 + j * 130} y={30} color={wordColors[j]} anchor="middle">
+        <Text x={50 + j * 85} y={22} color={wordColors[j]} anchor="middle">
           {w}
         </Text>
-        <Text x={100 + j * 130} y={75} anchor="middle">count {v.counts[j]}</Text>
-        <Arrow x1={100 + j * 130} y1={90} x2={100 + j * 130} y2={130} />
-        <Text x={100 + j * 130} y={155} anchor="middle">z = {Number(v.counts[j] > 0)}</Text>
-        <Text x={100 + j * 130} y={203} anchor="middle">
+        <Text x={50 + j * 85} y={60} anchor="middle">count {v.counts[j]}</Text>
+        <Arrow x1={50 + j * 85} y1={72} x2={50 + j * 85} y2={100} />
+        <Text x={50 + j * 85} y={124} anchor="middle">z = {Number(v.counts[j] > 0)}</Text>
+        <Text x={50 + j * 85} y={164} anchor="middle" color={v.counts[j] > 0 ? 'white' : '#aaa'}>
           {v.counts[j] > 0 ? 'φ' : '1 − φ'}
         </Text>
-        <Text x={100 + j * 130} y={245} anchor="middle">observed factor</Text>
       </g>)}
+      <Text x={12} y={204}>every fitted word contributes one factor</Text>
     </Svg>
     <Controls model={m}>
       <Field label="Five word counts" value={m.draft.x} onChange={x => m.edit('x', x)} vector help="free,money,win,meeting,agenda; integers 0–20" />
     </Controls>
-    <Table caption="Smoothed presence rates" headers={['class', ...words]} rows={v.parameters.map((row, c) => [c, ...row.map(x => f(x))])} />
-    <Table caption="Actual selected log factors, including every observed absence" headers={['class', ...words, '+ log prior = score']} rows={v.terms.map((row, c) => [c, ...row.map(x => f(x)), f(v.bernoulli.scores[c])])} />
+    <Table caption="Smoothed presence rates" headers={['word', 'class 0', 'class 1']} rows={words.map((w, j) => [w, f(v.parameters[0][j]), f(v.parameters[1][j])])} />
+    <Table caption="Selected log factors, including every observed absence" headers={['word', 'class 0', 'class 1']} rows={[...words.map((w, j) => [w, f(v.terms[0][j]), f(v.terms[1][j])]), ['sum + log prior = score', f(v.bernoulli.scores[0]), f(v.bernoulli.scores[1])]]} />
     <p>Bernoulli posterior</p>
     <Probability values={v.bernoulli.probabilities} />
     <p>Multinomial posterior for these same counts</p>
@@ -445,20 +476,23 @@ export function Missing() {
       };
     }),
     v = m.value;
-  return <Figure title="Observed off and unobserved are different branches" caption="Missing is marginalized to factor one only under the stated ignorable observation assumption.">
-    <Svg width={820} height={370} label="Two class roots branch into on and off events; missing sums both">
-      {[0, 1].map(c => <g key={c}>
-        <Mark x={45} y={85 + c * 145} c={c} />
-        <Text x={65} y={90 + c * 145}>prior {c ? .2 : .8}</Text>
-        {[['on', c ? .8 : .4], ['off', c ? .2 : .6]].map(([state, p], j) => <g key={state}>
-          <Arrow x1={175} y1={85 + c * 145} x2={290} y2={50 + j * 75 + c * 145} color={v.state === state ? 'white' : classColors[c]} dashed={v.state === 'missing'} />
-          <Text x={310} y={55 + j * 75 + c * 145}>{state}: {p}</Text>
-          {(v.state === state || v.state === 'missing') && <Arrow x1={385} y1={50 + j * 75 + c * 145} x2={535} y2={85 + c * 145} dashed={v.state === 'missing'} />}
-        </g>)}
-        <Text x={555} y={82 + c * 145}>selected factor {f(v.likelihood[c])}</Text>
-        <Text x={555} y={110 + c * 145}>joint weight {f(v.weights[c])}</Text>
-      </g>)}
-      <Text x={45} y={340}>missing: P(on|c)+P(off|c)=1; observed off selects only its own branch</Text>
+  return <Figure title="Observed off and unobserved are different branches" caption="Missing sums both branches, P(on | class) + P(off | class) = 1; that factor of one is valid only under the stated ignorable-observation assumption. An observed off selects only its own branch.">
+    <Svg height={320} label="Two class roots branch into on and off events; missing sums both">
+      {[0, 1].map(c => {
+        const y = 20 + c * 150;
+        return <g key={c}>
+          <Mark x={20} y={y + 42} c={c} />
+          <Text x={36} y={y + 36} color={classColors[c]}>{c ? 'fault' : 'normal'}</Text>
+          <Text x={36} y={y + 60}>prior {c ? '.2' : '.8'}</Text>
+          {[['on', c ? '.8' : '.4'], ['off', c ? '.2' : '.6']].map(([state, p], j) => <g key={state}>
+            <Arrow x1={110} y1={y + 46} x2={164} y2={y + 14 + j * 64} color={v.state === state ? 'white' : classColors[c]} dashed={v.state === 'missing'} />
+            <Text x={170} y={y + 20 + j * 64} color={v.state === state ? 'white' : 'currentColor'}>{state}: {p}</Text>
+            {(v.state === state || v.state === 'missing') && <Arrow x1={232} y1={y + 14 + j * 64} x2={264} y2={y + 42} dashed={v.state === 'missing'} />}
+          </g>)}
+          <Text x={270} y={y + 36}>factor {f(v.likelihood[c])}</Text>
+          <Text x={270} y={y + 60}>weight {f(v.weights[c])}</Text>
+        </g>;
+      })}
     </Svg>
     <Controls model={m}>
       <Choice label="Alarm measurement" value={m.draft.state} onChange={x => m.edit('state', x)} options={['on', 'off', 'missing'].map(x => [x, x])} />
@@ -472,23 +506,22 @@ export function Categories() {
       link: '1'
     }, d => categorical(num(d.status), num(d.link))),
     v = m.value;
-  return <Figure title="Category lookup uses names and column support" caption="Reserved other has code 3. Code 4 lies outside this fitted schema. Two features have separate category denominators.">
-    <Table caption="Status: observed count + 1, denominator 4+4" headers={['class', 'idle', 'busy', 'offline', 'other']} rows={v.tables.map((cls, c) => [c, ...cls[0].map((x, j) => <span key={j} style={{
+  return <Figure title="Category lookup uses names and column support" caption="Reserved other has code 3. Code 4 lies outside this fitted schema. The two features have separate category denominators.">
+    <Table caption="Status: observed count + 1, denominator 4+4" headers={['status', 'class 0', 'class 1']} rows={['idle', 'busy', 'offline', 'other'].map((name, j) => [name, ...v.tables.map((cls, c) => <span key={c} style={{
       outline: j === v.status ? '1px solid white' : undefined
     }}>
-        {f(x)}
+        {f(cls[0][j])}
       </span>)])} />
-    <Table caption="Link: observed count + 1, denominator 4+2" headers={['class', 'wired', 'radio']} rows={v.tables.map((cls, c) => [c, ...cls[1].map((x, j) => <span key={j} style={{
+    <Table caption="Link: observed count + 1, denominator 4+2" headers={['link', 'class 0', 'class 1']} rows={['wired', 'radio'].map((name, j) => [name, ...v.tables.map((cls, c) => <span key={c} style={{
       outline: j === v.link ? '1px solid white' : undefined
     }}>
-        {f(x)}
+        {f(cls[1][j])}
       </span>)])} />
-    <Svg height={180} label="Two class-aligned selected categorical factors combine with one prior">
+    <Svg height={170} label="Two class-aligned selected categorical factors combine with one prior">
       {v.selected.map((row, c) => <g key={c}>
-        <Mark x={25} y={50 + c * 75} c={c} />
-        <Text x={50} y={55 + c * 75}>.5 × {f(row[0])} × {f(row[1])}</Text>
-        <Arrow x1={330} y1={50 + c * 75} x2={400} y2={50 + c * 75} />
-        <Text x={420} y={55 + c * 75}>log score {f(v.scores[c])}</Text>
+        <Mark x={20} y={24 + c * 76} c={c} />
+        <Text x={36} y={30 + c * 76}>.5 × {f(row[0])} × {f(row[1])}</Text>
+        <Text x={36} y={56 + c * 76}>→ log score {f(v.scores[c])}</Text>
       </g>)}
     </Svg>
     <Controls model={m}>

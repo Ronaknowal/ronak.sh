@@ -1,4 +1,4 @@
-"""N7: PSD kernel PCA with training-owned centering for future queries."""
+"""PSD kernel PCA with training-owned centering for future queries."""
 
 from dataclasses import dataclass
 import numpy as np

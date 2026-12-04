@@ -1,20 +1,37 @@
-paid round {'resource': 10, 'paid': [('A', 0.3), ('B', 0.4), ('C', 0.35), ('D', 0.45), ('E', 0.5), ('F', 0.55), ('G', 0.6), ('H', 0.65), ('I', 0.7)], 'survivors': ['A', 'C', 'B'], 'fresh_cost': 90, 'continuation_cost_if_real': 90}
-paid round {'resource': 30, 'paid': [('A', 0.25), ('C', 0.22), ('B', 0.2)], 'survivors': ['B'], 'fresh_cost': 90, 'continuation_cost_if_real': 60}
-paid round {'resource': 90, 'paid': [('B', 0.1)], 'survivors': ['B'], 'fresh_cost': 90, 'continuation_cost_if_real': 60}
-fresh total 270 continuation if real 210 all full 810
-slow starter paid ledger [{'resource': 10, 'paid': [('A', 0.3), ('B', 0.4)], 'survivors': ['A'], 'fresh_cost': 20, 'continuation_cost_if_real': 20}, {'resource': 30, 'paid': [('A', 0.25)], 'survivors': ['A'], 'fresh_cost': 30, 'continuation_cost_if_real': 20}, {'resource': 90, 'paid': [('A', 0.24)], 'survivors': ['A'], 'fresh_cost': 90, 'continuation_cost_if_real': 60}]
-separate supplied hindsight {'A': 0.24, 'B': 0.1}
-Hyperband 9 smax 2 B 27
-bracket {'s': 2, 'n': 9, 'r': Fraction(1, 1), 'rounds': [(9, Fraction(1, 1)), (3, Fraction(3, 1)), (1, Fraction(9, 1))], 'fresh': Fraction(27, 1), 'continuation_if_real': Fraction(21, 1)}
-bracket {'s': 1, 'n': 5, 'r': Fraction(3, 1), 'rounds': [(5, Fraction(3, 1)), (1, Fraction(9, 1))], 'fresh': Fraction(24, 1), 'continuation_if_real': Fraction(21, 1)}
-bracket {'s': 0, 'n': 3, 'r': Fraction(9, 1), 'rounds': [(3, Fraction(9, 1))], 'fresh': Fraction(27, 1), 'continuation_if_real': Fraction(27, 1)}
-bracket totals 78 69
-Hyperband 27 smax 3 B 108
-bracket {'s': 3, 'n': 27, 'r': Fraction(1, 1), 'rounds': [(27, Fraction(1, 1)), (9, Fraction(3, 1)), (3, Fraction(9, 1)), (1, Fraction(27, 1))], 'fresh': Fraction(108, 1), 'continuation_if_real': Fraction(81, 1)}
-bracket {'s': 2, 'n': 12, 'r': Fraction(3, 1), 'rounds': [(12, Fraction(3, 1)), (4, Fraction(9, 1)), (1, Fraction(27, 1))], 'fresh': Fraction(99, 1), 'continuation_if_real': Fraction(78, 1)}
-bracket {'s': 1, 'n': 6, 'r': Fraction(9, 1), 'rounds': [(6, Fraction(9, 1)), (2, Fraction(27, 1))], 'fresh': Fraction(108, 1), 'continuation_if_real': Fraction(90, 1)}
-bracket {'s': 0, 'n': 4, 'r': Fraction(27, 1), 'rounds': [(4, Fraction(27, 1))], 'fresh': Fraction(108, 1), 'continuation_if_real': Fraction(108, 1)}
-bracket totals 423 357
-actual mean extension 1 new observations 1 total 1.0 mean 1.0 fresh mean 1.0
-actual mean extension 3 new observations 2 total 6.0 mean 2.0 fresh mean 2.0
-actual mean extension 9 new observations 6 total 27.0 mean 3.0 fresh mean 3.0
+nine candidates, factor 3:
+  resource 10: paid
+    A 0.30, B 0.40, C 0.35, D 0.45, E 0.50
+    F 0.55, G 0.60, H 0.65, I 0.70
+    keep ['A', 'C', 'B']; fresh 90, resumed 90
+  resource 30: paid
+    A 0.25, C 0.22, B 0.20
+    keep ['B']; fresh 90, resumed 60
+  resource 90: paid
+    B 0.10
+    keep ['B']; fresh 90, resumed 60
+  totals: fresh 270, resumed 210, all at 90: 810
+slow starter, factor 2:
+  resource 10: paid
+    A 0.30, B 0.40
+    keep ['A']; fresh 20, resumed 20
+  resource 30: paid
+    A 0.25
+    keep ['A']; fresh 30, resumed 20
+  resource 90: paid
+    A 0.24
+    keep ['A']; fresh 90, resumed 60
+  never paid, hindsight only: B at 30: 0.20, 90: 0.10
+Hyperband R=9, eta=3: s_max 2, B 27
+  s=2: (9,1) (3,3) (1,9) fresh 27, resumed 21
+  s=1: (5,3) (1,9) fresh 24, resumed 21
+  s=0: (3,9) fresh 27, resumed 27
+  totals: fresh 78, resumed 69
+Hyperband R=27, eta=3: s_max 3, B 108
+  s=3: (27,1) (9,3) (3,9) (1,27) fresh 108, resumed 81
+  s=2: (12,3) (4,9) (1,27) fresh 99, resumed 78
+  s=1: (6,9) (2,27) fresh 108, resumed 90
+  s=0: (4,27) fresh 108, resumed 108
+  totals: fresh 423, resumed 357
+extend to 1: 1 new values, sum 1.0, mean 1.0, fresh mean 1.0
+extend to 3: 2 new values, sum 6.0, mean 2.0, fresh mean 2.0
+extend to 9: 6 new values, sum 27.0, mean 3.0, fresh mean 3.0

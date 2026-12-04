@@ -36,7 +36,7 @@ def fit_ball(x, y, radius):
     multiplier=max(0.,float(-gradient@w/(2*(w@w)))) if w@w else 0.
     residual=np.linalg.norm(gradient+2*multiplier*w)
     if residual>1e-5:
-        raise RuntimeError('KKT stationarity residual exceeds author tolerance')
+        raise RuntimeError('KKT stationarity residual exceeds tolerance')
     return w,{'iterations':int(result.nit),'objective':objective(w)[0],
              'norm':float(np.linalg.norm(w)), 'stationarity_residual':float(residual),
              'multiplier':multiplier}
@@ -55,7 +55,7 @@ def main():
     folder=Path(__file__).parent
     rows=list(csv.DictReader((folder/'banknote-subset.csv').open(encoding='utf-8')))
     features=['variance','skewness','curtosis','entropy']
-    # Inspect the retained CSV schema rather than infer class semantics.
+    # Inspect the CSV schema rather than infer class semantics.
     if 'curtosis' not in rows[0]:
         features=['variance','skewness','kurtosis','entropy']
     x=np.array([[float(r[c]) for c in features] for r in rows])

@@ -1,0 +1,83 @@
+{
+ "bfsLayers": {
+  "layers": [
+   [
+    "A"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "D"
+   ],
+   [
+    "E"
+   ]
+  ],
+  "queueAfterB": [
+   "C",
+   "D"
+  ],
+  "nonTree": "C-D"
+ },
+ "dfs": {
+  "framesWhenDEntered": [
+   "A next C",
+   "B next none",
+   "D next B"
+  ],
+  "times": {
+   "A": "1/10",
+   "B": "2/9",
+   "D": "3/8",
+   "C": "4/5",
+   "E": "6/7"
+  },
+  "nonTree": "A-C"
+ },
+ "directedCycle": {
+  "dagCD": "D finished (3/4) before C entered (6)",
+  "backEdge": "A, B, D active when D examines A"
+ },
+ "grid": {
+  "target": 8,
+  "isolatedReached": 1
+ },
+ "keyState": {
+  "movesWithFlag": 6,
+  "coordinateOnly": "unreachable"
+ },
+ "practiceA": {
+  "safe": 6,
+  "cornerCutting": 4,
+  "blocked2x2": -1
+ },
+ "practiceB": {
+  "reached": 1,
+  "edgesPlusOne": 8,
+  "rejectedConnected": "triangle",
+  "acceptedDisconnected": "two isolated vertices"
+ },
+ "practiceC": {
+  "times": "P 1/10, Q 2/7, S 3/6, T 4/5, R 8/9",
+  "TQ": "cycle, stack P Q S T",
+  "RQ": "no cycle"
+ },
+ "leakScan": {
+  "phrases": 19,
+  "sources": [
+   "body",
+   "labs",
+   "figures",
+   "clone",
+   "bridge",
+   "models",
+   "programmes",
+   "libraryOutput",
+   "downloads"
+  ],
+  "leaks": []
+ },
+ "download": "docstring header, no process language"
+}

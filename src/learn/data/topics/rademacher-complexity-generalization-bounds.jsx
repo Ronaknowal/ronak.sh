@@ -1,21 +1,21 @@
-import { Callout, H2, H3, Prose, Code, CodeBlock } from '../../components/content';
+import { Callout, H2, H3, Prose, Code } from '../../components/content';
+import { CodeBlock } from '../../components/content/Code.jsx';
 import { Math, MathBlock } from '../../components/content/Math.jsx';
-import { LessonIntro, LessonTable, Sources } from '../../components/lesson-labs/LessonElements.jsx';
+import { LessonIntro, Sources } from '../../components/lesson-labs/LessonElements.jsx';
 import { RunnableExample } from '../../components/lesson-labs/RunnableExample.jsx';
-import { ChainingCorrectionsFigure } from '../../components/lesson-labs/RademacherIntuitionFigures.jsx';
+import { Table } from '../../components/lesson-labs/rademacher-reading-flow/RademacherKit.jsx';
 import {
-  BestResponseLab, BoundedNormLab, MarginBoundLab, SignedGeometryLab,
-} from '../../components/lesson-labs/RademacherLabs.jsx';
+  BestResponseMatrixFigure, BoundComponentsFigure, BoundedDifferencesFigure, ChainingCorrectionsFigure,
+  DataRolesFigure, KernelGramFigure, L1VersusL2Figure, LossClassFigure, LossSlopesFigure, MassartFigure,
+  MonteCarloFigure, NestedClassesFigure, TheoremTermsFigure,
+} from '../../components/lesson-labs/rademacher-reading-flow/RademacherFigures.jsx';
 import {
-  BestResponseMatrixFigure, BoundComponentsFigure, ConvexHullFigure, DataRolesFigure, DirectionVersusEnergyFigure,
-  GhostSampleFigure, KernelGramFigure, L1VersusL2Figure, LossSlopesFigure, MarginDistributionFigure,
-  MonteCarloFigure, NestedClassesFigure, PredictorVersusLossFigure, RampFigure, SupportingPointFigure,
-  TheoremTermsFigure, ThresholdRestrictionFigure,
-} from '../../components/lesson-labs/RademacherFigures.jsx';
+  BallLab, BestResponseLab, BudgetLab, GhostSwapLab, HullLab, MarginRhoLab, ThresholdLab,
+} from '../../components/lesson-labs/rademacher-reading-flow/RademacherLabs.jsx';
 import { rademacherExcerpts, rademacherPrograms } from '../rademacher-examples.js';
 import {
-  duplicateFeatureGroups, experimentSettings, fittedModels, majorityBaseline, provenance, recordedFixtures,
-  recordedMonteCarlo, representation, selection,
+  duplicateFeatureGroups, experimentSettings, fittedModels, majorityBaseline, provenance, recordedMonteCarlo,
+  selection,
 } from '../rademacher-data.js';
 import {
   absoluteComplexity, empiricalComplexity, kernelComplexity, linearComplexity, massartSignBound, mistakeRows,
@@ -23,9 +23,7 @@ import {
 } from '../rademacher-models.js';
 
 /* `Math` in this module is the KaTeX component imported above, not the global
-   object: writing `Math.sqrt` here would resolve to that component and silently
-   yield `undefined` rather than a number. Nothing below reaches for the global
-   `Math`; every derived value comes from `rademacher-models.js`. */
+   object. Every derived value comes from `rademacher-models.js`. */
 /** Print a computed number with a typographic minus sign and no float dust. */
 const num = value => String(Number(value.toFixed(9))).replace('-', '−');
 /** A rounded decimal, at the precision the surrounding sentence claims. */
@@ -45,16 +43,19 @@ const parallel = linearComplexity([[1, 0], [1, 0]], 1);
 const perpendicular = linearComplexity([[1, 0], [0, 1]], 1);
 const oneSample = linearComplexity([[0]], 1);
 const twoSample = linearComplexity([[0], [1]], 1);
-const practiceGeometry = linearComplexity([[3, 0], [0, 4]], 2);
 const kernelAtZero = kernelComplexity([[1, 0], [0, 1]], 1);
 const kernelAtNine = kernelComplexity([[1, 0.9], [0.9, 1]], 1);
 const kernelAtOne = kernelComplexity([[1, 1], [1, 1]], 1);
-const practiceThresholds = empiricalComplexity(thresholdRows([2, 5]));
-const practiceThresholdsPlus = empiricalComplexity([...thresholdRows([2, 5]), [1, -1]]);
 const sauerExample = sauerCount(3, 100);
 
-const defaultRamp = rampLoss(recordedFixtures.scalarMargins, 0.5);
-const practiceRamp = rampLoss([-0.1, 0.2, 0.8], 0.4);
+/* Practice values: none of these setups is drawn, computed or reachable above. */
+const practiceDuplicateInputs = [1, 4, 4];
+const practiceOne = empiricalComplexity(thresholdRows(practiceDuplicateInputs));
+const practiceTwo = absoluteComplexity(thresholdRows(THREE));
+const practiceThree = linearComplexity([[1, 0], [1, 0], [0, 2]], 3);
+const practiceRamp = rampLoss([-0.05, 0.3, 0.45, 0.9], 0.8);
+
+const defaultRamp = rampLoss([-0.2, 0.1, 0.4, 1.2], 0.5);
 const selected = fittedModels.find(model => model.radius === selection.chosenRadius);
 const workedModel = fittedModels.find(model => model.radius === 2);
 const workedBound = workedModel.bounds[1];
@@ -83,21 +84,21 @@ function Program({ example, children }) {
   </section>;
 }
 
-function Excerpt({ excerpt, children }) {
-  return <section className="rad-excerpt">
-    <H3>{excerpt.title}</H3>
-    <CodeBlock language={excerpt.language}>{excerpt.code}</CodeBlock>
-    <Prose>Lifted out of <Code>{excerpt.file}</Code> by parsing it, so this is the code that actually
-      ran. {children}</Prose>
-  </section>;
+/** A function lifted out of one of the two programmes, shown under its own
+ * file name so it downloads as exactly what is displayed. */
+function Excerpt({ excerpt, name, children }) {
+  return <>
+    <CodeBlock language={excerpt.language} filename={name} title={excerpt.title}>{excerpt.code}</CodeBlock>
+    <Prose>{children}</Prose>
+  </>;
 }
 
-function Practice({ title, question, hint, revealLabel = 'Show the explained solution', children }) {
+function Practice({ title, question, hint, children }) {
   return <section className="rad-practice">
     <H3>{title}</H3>
     <Prose>{question}</Prose>
     {hint && <details><summary>Get a hint</summary><Prose>{hint}</Prose></details>}
-    <details><summary>{revealLabel}</summary>{children}</details>
+    <details><summary>Show the explained solution</summary>{children}</details>
   </section>;
 }
 
@@ -110,7 +111,7 @@ const rademacherContent = {
       prerequisites={<>Dot products, averages, and the idea of an expectation. <Math>{'\\sup'}</Math> means the largest
         achievable value — for the finite tables here it is an ordinary maximum, and the lesson says so again where it
         first matters. The preceding <a href="/learn/path/full-curriculum/pac-learning-vc-dimension?module=classical-ml">PAC
-        Learning &amp; VC Dimension</a> lesson supplies empirical risk, population risk and what a guarantee over
+        Learning &amp; VC Dimension</a> lesson introduces empirical risk, population risk and what a guarantee over
         repeated samples means; those are refreshed here rather than assumed.
         The <a href="/learn/path/full-curriculum/calibration-conformal-prediction?module=classical-ml">Calibration
         &amp; Conformal Prediction</a> lesson asked what a probability promises. This one asks what choosing a
@@ -122,17 +123,16 @@ const rademacherContent = {
       allowed rule can match them, and get exactly {num(thresholdModel.complexity)} for a threshold class on three
       points. Then you will turn that number into a risk bound, derive it geometrically for a norm ball, and run it on
       480 rows of real banknote measurements — where the classifier gets
-      to {selected.assessment.errors} mistakes out of 80 while every bound expression on the page stays
+      to {selected.assessment.errors} mistakes out of 80 while every bound expression stays
       above {to(smallestAtOne.bounds[1].rawUpper, 2)} and therefore says nothing at all. Both facts are true, and the
-      lesson is about why. Every investigation updates its topic-specific results from valid control changes, with no expected-answer input.
+      lesson is about why.
     </LessonIntro>
 
-    <div className="rad-route"><Prose opening="route"><strong>First pass.</strong> Read sections 1–8 and do practice 1–7. That route
-      gets you the exact calculation, the theorem it feeds, the geometry that makes it computable, the margin
-      construction that makes a hard classification analysable, and one real experiment you can judge. Run both
-      programs on the way: the first in section 7, the second in section 8. Section 9 is a deeper branch — convex
-      hulls, covering numbers and chaining, neural norm bounds, PAC-Bayes and stability — and is best read once the
-      small sums feel natural.</Prose></div>
+    <Prose><strong>First pass.</strong> Read sections 1–8 and do practice 1–7. That route gets you the exact
+      calculation, the theorem it feeds, the geometry that makes it computable, the margin construction that makes a
+      hard classification analysable, and one real experiment you can judge. Run both programs on the way: the first in
+      section 7, the second in section 8. Section 9 is a deeper branch — convex hulls, covering numbers and chaining,
+      neural norm bounds, PAC-Bayes and stability — and is best read once the small sums feel natural.</Prose>
 
     <Prose>Try a deliberately impossible prediction task: keep the inputs, replace the answers with independent coin
       flips, and ask how well the best allowed rule can match them. Repeat with new flips. A class with many ways to
@@ -158,53 +158,67 @@ const rademacherContent = {
     {/* ============================================================ §1 */}
     <H2 id={headingId(headings[0])}>{headings[0]}</H2>
     <Prose>Put three inputs in increasing order: <Math>{'-1, 0, 1'}</Math>. A <strong>positive threshold rule</strong>
-      {' '}predicts <Math>{'-1'}</Math> below a cutoff and <Math>{'+1'}</Math> at or above it. Whatever real cutoff we
-      choose, its predictions on these three inputs must be one of four rows.</Prose>
+      {' '}with cutoff <Math>{'t'}</Math> predicts <Math>{'+1'}</Math> at or above the cutoff
+      and <Math>{'-1'}</Math> below it. There are infinitely many cutoffs. How many different predictions can they make
+      on these three inputs? Slide the cutoff below and watch the row it produces.</Prose>
 
-    <ThresholdRestrictionFigure />
+    <ThresholdLab />
 
-    <Prose>The infinitely many cutoffs have only four distinct effects here. We must include both constant outcomes;
-      restricting cutoffs to observed values would miss the all-negative rule.</Prose>
+    <Prose>The infinitely many cutoffs have only four distinct effects here: the cutoff matters only through which
+      inputs it lies between. We must include both constant outcomes; restricting cutoffs to observed values would
+      miss the all-negative row, which needs a cutoff above 1.</Prose>
 
     <Prose>Now flip three fair coins. Represent their results by signs <Math>{'\\sigma=(+1,-1,+1)'}</Math>. For a
       prediction row <Math>{'h'}</Math>, calculate</Prose>
     {/* The three-term sum cannot wrap inside a \frac, so the division is
-        written as a leading 1/3 over a bracketed sum that can. Same
-        expression; it fits a 320px column. */}
+        written as a leading 1/3 over a bracketed sum that can. */}
     <MathBlock>{'\\begin{gathered}\\operatorname{match}(h,\\sigma)=\\\\[2pt]\\tfrac13\\bigl[\\sigma_1h(x_1)+\\sigma_2h(x_2)\\\\+\\;\\sigma_3h(x_3)\\bigr].\\end{gathered}'}</MathBlock>
     <Prose>Each agreement contributes <Math>{'+1'}</Math> and each disagreement contributes <Math>{'-1'}</Math>. The
       result is twice the fraction of agreements, minus one. For this sign pattern the best threshold agrees twice and
       disagrees once, giving <Math>{'1/3'}</Math>. No threshold can produce the alternating
       row <Math>{'(+1,-1,+1)'}</Math>.</Prose>
-    <Prose>There are eight equally likely sign patterns. For the four patterns that already <em>are</em> threshold
-      rows, the best match is 1. For the other four, it is <Math>{'1/3'}</Math>. The average best match is
-      therefore</Prose>
-    <MathBlock>{'\\frac{4(1)+4(1/3)}8=\\frac23.'}</MathBlock>
-    <Prose>That is the empirical Rademacher complexity of this threshold class on these three inputs, using the
-      convention developed below.</Prose>
 
-    <Prose><strong>The order of operations matters.</strong> For each new coin-flip pattern, choose its best rule; then
-      average those best scores. If you fix one rule first and average its correlation over fair signs, the answer
-      is {num(thresholdModel.maxAfterAveraging)}. Averaging before taking the maximum erases the freedom to adapt that
-      we are trying to measure.</Prose>
+    <Prose>There are eight equally likely sign patterns. The grid below scores every threshold row against every
+      pattern and outlines the best row in each column.</Prose>
 
     <BestResponseMatrixFigure />
 
+    <Prose>Read the bottom row of the grid. For the four patterns that already <em>are</em> threshold rows, the best
+      match is 1. For the other four, it is <Math>{'1/3'}</Math>. The average best match is therefore</Prose>
+    <MathBlock>{'\\frac{4(1)+4(1/3)}8=\\frac23.'}</MathBlock>
+    <Prose>That is the empirical Rademacher complexity of this threshold class on these three inputs, using the
+      convention developed in section 2.</Prose>
+
+    <Prose><strong>The order of operations matters.</strong> For each new coin-flip pattern, choose its best rule; then
+      average those best scores. The last column of the grid does it the other way: fix one rule first and average its
+      correlation over fair signs. Every such average is {num(thresholdModel.maxAfterAveraging)}. Averaging before
+      taking the maximum erases the freedom to adapt that we are trying to measure.</Prose>
+
+    <Prose>Which row wins depends on the pattern. Flip one sign at a time below: the outlined rows are the best
+      response to the current pattern, and the bars keep the best score for all eight patterns, so you can see which
+      bar the current pattern contributes to the average.</Prose>
+
     <BestResponseLab />
 
+    <Prose>Flip <Math>{'\\sigma_2'}</Math> from the starting pattern and the pattern becomes all <Math>{'+1'}</Math>,
+      which the all-positive row matches exactly. Flip it back and two rows tie at <Math>{'1/3'}</Math>: a tie is a
+      real feature of the class, and either row gives the same maximum. Nothing about the true labels enters this
+      game.</Prose>
+
     <H3>Compare classes without inventing a universal ranking</H3>
-    <Prose>On these same three distinct inputs, exact enumeration gives five nested answers.</Prose>
+    <Prose>On these same three distinct inputs, exact enumeration gives five nested answers, one per class. The bars
+      below are drawn on one scale.</Prose>
 
     <NestedClassesFigure />
 
-    <Prose>Reading the figure outward: the fixed all-positive rule alone gives {num(singletonModel.complexity)}, either
+    <Prose>Reading the bars downward: the fixed all-positive rule alone gives {num(singletonModel.complexity)}, either
       constant sign gives {num(constantModel.complexity)}, positive thresholds
       give {num(thresholdModel.complexity)}, thresholds in either orientation — all {bothOrientations.length} distinct
-      rows — give {num(bothOrientationsModel.complexity)}, and every possible sign row
+      rows — give {to(bothOrientationsModel.complexity, 4)} (exactly 5/6), and every possible sign row
       gives {num(cubeModel.complexity)}.</Prose>
     <Prose>Every row in one class is available in the next, so the best achievable match cannot decrease. This is a
-      justified comparison of nested classes on one sample. “Trees are always more complex than linear models” is not
-      justified without specifying outputs, constraints and inputs.</Prose>
+      justified comparison of nested classes on one sample. &ldquo;Trees are always more complex than linear
+      models&rdquo; is not justified without specifying outputs, constraints and inputs.</Prose>
     <Prose>The fixed all-positive predictor has complexity {num(singletonModel.complexity)} even if it predicts the
       real labels terribly. Complexity describes freedom to adapt, not whether the permitted predictions are
       appropriate. A broad class can also contain an excellent predictor: high capacity does not force the algorithm to
@@ -216,14 +230,15 @@ const rademacherContent = {
     <Prose>Let <Math>{'F'}</Math> be a nonempty class of real-valued functions.
       On inputs <Math>{'S=(x_1,\\ldots,x_n)'}</Math>, it produces a set of vectors</Prose>
     <MathBlock>{'\\begin{gathered}F|_S=\\\\\\{(f(x_1),\\ldots,f(x_n)):f\\in F\\}.\\end{gathered}'}</MathBlock>
-    <Prose>The vertical bar means “restricted to this sample.” We can study these vectors without deciding how each
+    <Prose>The vertical bar means &ldquo;restricted to this sample.&rdquo; The four rows from the cutoff drawing in
+      section 1 are exactly this set for the threshold class. We can study these vectors without deciding how each
       function behaves elsewhere. A <strong>Rademacher variable</strong> is a fair
       sign: <Math>{'P(\\sigma_i=-1)=P(\\sigma_i=+1)=1/2'}</Math>. Draw the <Math>{'n'}</Math> signs independently. Our
       convention is</Prose>
     <MathBlock>{'\\begin{gathered}\\widehat{\\mathfrak R}_S(F)\\\\=\\mathbb E_\\sigma\\left[\\sup_{f\\in F}\\frac1n\\sum_{i=1}^n\\sigma_i f(x_i)\\right].\\end{gathered}'}</MathBlock>
-    <Prose>“Supremum” means the largest achievable value, or its limiting value if the class approaches it without
-      attaining it. It becomes an ordinary maximum for our finite prediction table. The expectation is just the average
-      over all <Math>{'2^n'}</Math> sign patterns, or an approximation to that average when enumeration is too
+    <Prose>&ldquo;Supremum&rdquo; means the largest achievable value, or its limiting value if the class approaches it
+      without attaining it. It becomes an ordinary maximum for our finite prediction table. The expectation is just the
+      average over all <Math>{'2^n'}</Math> sign patterns, or an approximation to that average when enumeration is too
       large.</Prose>
     <Prose>During this calculation, hold fixed the <strong>sample, function class and output definition</strong>. Only
       the auxiliary signs change. The true target labels are not needed for complexity of a predictor class. They are
@@ -236,8 +251,8 @@ const rademacherContent = {
 
     <H3>Why a convention must accompany a number</H3>
     <Prose>Some references put an absolute value inside the supremum, multiply by 2, or both. These are useful related
-      definitions, but the constants and properties must follow the chosen version. The original Bartlett–Mendelson
-      paper uses an absolute-value, <Math>{'2/n'}</Math> normalization; the definition and theorem here
+      definitions, but the constants and properties must follow the chosen version. The Bartlett–Mendelson paper uses
+      an absolute-value, <Math>{'2/n'}</Math> normalization; the definition and theorem here
       follow <a href="https://cs.nyu.edu/~mohri/mls/lecture_3.pdf">Mohri&rsquo;s lecture on infinite hypothesis
       sets</a>.</Prose>
     <Prose>For our singleton all-positive rule, the displayed definition
@@ -252,16 +267,15 @@ const rademacherContent = {
       unrestricted real-valued scores there is no universal upper limit of 1; multiplying every output by 10 multiplies
       complexity by 10.</Prose>
 
-    <Prose>Several properties follow directly from the noise game. Each is an exact null you can reproduce in the
-      investigation above.</Prose>
-    <LessonTable caption="Properties of the quantity, and what each one means for the class"
-      headers={['Change to the class', 'Effect on the complexity', 'Why']}
+    <Prose>Several properties follow directly from the noise game. The last column says why each one holds.</Prose>
+    <Table caption="Properties of the quantity, and what each one means for the class"
+      headings={['Change to the class', 'Effect on the complexity', 'Why']}
       rows={[
         ['Enlarge the class', 'cannot decrease', 'every old row is still available for each pattern'],
         ['Duplicate a prediction vector', 'exactly unchanged', 'a second name for an option you already had'],
         ['Add the same fixed vector to every member', 'exactly unchanged', 'the shift changes each score by a common amount whose expectation is zero'],
         ['Multiply all outputs by c', 'multiplied by |c|', 'every correlation scales by the same factor'],
-        ['Add convex averages of existing vectors', 'exactly unchanged', 'an average correlation cannot exceed the largest original correlation'],
+        ['Add convex averages of existing vectors', 'exactly unchanged', 'an average correlation cannot exceed the largest correlation it averages'],
       ]} />
 
     <Prose>Adding the same <strong>fixed</strong> output shift is different from allowing the learner to choose any
@@ -291,14 +305,15 @@ const rademacherContent = {
       in <Math>{'[0,1]'}</Math>, and <Math>{'S'}</Math> consists of <Math>{'n'}</Math> independent and identically
       distributed observations from <Math>{'D'}</Math>. Under the usual measurability conditions, for
       any <Math>{'\\delta\\in(0,1)'}</Math>, with probability at least <Math>{'1-\\delta'}</Math>
-      over <Math>{'S'}</Math>, simultaneously for every <Math>{'f\\in F'}</Math>,</Prose>
+      {' '}over <Math>{'S'}</Math>, simultaneously for every <Math>{'f\\in F'}</Math>,</Prose>
     <MathBlock>{'\\begin{gathered}R(f)\\leq\\widehat R_S(f)+2\\widehat{\\mathfrak R}_S(G)\\\\[4pt]+\\;3\\sqrt{\\frac{\\ln(2/\\delta)}{2n}}.\\end{gathered}'}</MathBlock>
     <Prose>This is the empirical-complexity version. A separate expected-complexity version is</Prose>
     <MathBlock>{'\\begin{gathered}R(f)\\leq\\widehat R_S(f)+2\\mathfrak R_n(G)\\\\[4pt]+\\;\\sqrt{\\frac{\\ln(1/\\delta)}{2n}}.\\end{gathered}'}</MathBlock>
     <Prose>The first adapts to the observed sample but pays for that additional randomness — note the coefficient 3
       rather than 1. The second involves an expectation over datasets that is generally unknown. They are not
       interchangeable plug-in formulas. <a href="https://cs.nyu.edu/~mohri/mls/lecture_3.pdf">The two statements and
-      their proof appear on slides 6–9 of Mohri&rsquo;s lecture</a>.</Prose>
+      their proof appear on slides 6–9 of Mohri&rsquo;s lecture</a>. The drawing below traces where each of the three
+      terms of the first version comes from.</Prose>
 
     <TheoremTermsFigure />
 
@@ -306,21 +321,24 @@ const rademacherContent = {
       class has on the sample, and how rare an unusually unrepresentative sample we are willing to
       allow. <Math>{'\\delta=.05'}</Math> describes the probability of failure of the simultaneous statement over
       repeated datasets.</Prose>
-    <Prose>The word <strong>simultaneously</strong> lets us choose <Math>{'f'}</Math> using the training data. The
-      chosen model remains one of the members for which the event holds. It does not let us inspect the data, invent an
-      unrestricted new class containing only our chosen model, and claim its singleton complexity is zero. The class
-      was supposed to be fixed before the sample. A representation learned on an independent sample may be conditioned
-      on and frozen; one learned on the same observations requires an analysis covering that learning step.</Prose>
+    <Prose>The word <strong>simultaneously</strong> lets us choose <Math>{'f'}</Math> using the training data: the
+      chosen model remains one of the members for which the event holds. What it covers is the class that was fixed
+      before the sample. A representation learned on an independent sample may be conditioned on and frozen; one
+      learned on the same observations requires an analysis covering that learning step.</Prose>
 
     <H3>A useful exact shortcut for binary classification</H3>
     <Prose>If <Math>{'h(x)\\in\\{-1,+1\\}'}</Math>, <Math>{'y\\in\\{-1,+1\\}'}</Math>, and the loss is a classification
       mistake, then</Prose>
     <MathBlock>{'\\ell(h(x),y)=\\frac{1-yh(x)}2.'}</MathBlock>
-    <Prose>The fixed <Math>{'1/2'}</Math> term disappears after averaging over signs. Multiplying each fair sign by the
-      fixed <Math>{'-y_i'}</Math> produces another independent fair sign. Therefore</Prose>
-    <MathBlock>{'\\widehat{\\mathfrak R}_S(\\ell\\circ H)=\\tfrac12\\widehat{\\mathfrak R}_{X}(H).'}</MathBlock>
+    <Prose>Apply this to the four threshold rules from section 1, with target labels <Math>{'y=(+1,-1,+1)'}</Math>. Each
+      prediction row becomes a row of mistakes.</Prose>
 
-    <PredictorVersusLossFigure />
+    <LossClassFigure />
+
+    <Prose>Each mistake row is <Math>{'1/2'}</Math> minus <Math>{'y_ih(x_i)/2'}</Math>. The fixed <Math>{'1/2'}</Math>
+      {' '}term disappears after averaging over signs. Multiplying each fair sign by the fixed <Math>{'-y_i'}</Math>
+      {' '}produces another independent fair sign. Therefore</Prose>
+    <MathBlock>{'\\widehat{\\mathfrak R}_S(\\ell\\circ H)=\\tfrac12\\widehat{\\mathfrak R}_{X}(H).'}</MathBlock>
 
     <Prose>Our threshold example consequently has loss-class complexity {num(lossModel.complexity)} for any fixed
       binary target labels, compared with predictor complexity {num(thresholdModel.complexity)}. This exact identity
@@ -343,12 +361,16 @@ const rademacherContent = {
       expectation <Math>{'\\mathbb Eg'}</Math>. Allowing the choice of <Math>{'g'}</Math> to depend on the realized
       ghost sample can only increase the expected maximum, giving</Prose>
     <MathBlock>{'\\begin{gathered}\\mathbb E_S\\Phi(S)\\\\\\leq\\mathbb E_{S,S\'}\\sup_g\\frac1n\\sum_i\\bigl[g(z\'_i)-g(z_i)\\bigr].\\end{gathered}'}</MathBlock>
-    <Prose>Pair <Math>{'z_i'}</Math> with <Math>{'z\'_i'}</Math>. Since both are drawn independently from the same
-      distribution, swapping their positions does not change the joint distribution. Independently choose to swap each
-      pair using a fair sign. This gives the same expected supremum with each difference multiplied
-      by <Math>{'\\sigma_i'}</Math>.</Prose>
+    <Prose>Pair <Math>{'z_i'}</Math> with <Math>{'z\'_i'}</Math>. Below, three pairs of loss values sit in two lanes,
+      the ghost sample on top. What happens to each difference when a pair trades lanes?</Prose>
 
-    <GhostSampleFigure />
+    <GhostSwapLab />
+
+    <Prose>Since both members of a pair are drawn independently from the same distribution, swapping their positions
+      does not change the joint distribution. Independently choose to swap each pair using a fair sign. This gives the
+      same expected supremum with each difference multiplied by <Math>{'\\sigma_i'}</Math> — the toggles above are
+      exactly those signs. The drawing uses three fixed numbers; the statement the proof needs is about the
+      distribution of independent pairs, not about any particular three values.</Prose>
 
     <Prose>Now split one supremum into two:</Prose>
     <MathBlock>{'\\begin{gathered}\\sup_g\\sum_i\\sigma_i[g(z\'_i)-g(z_i)]\\\\\\leq\\sup_g\\sum_i\\sigma_i g(z\'_i)\\\\+\\sup_g\\sum_i(-\\sigma_i)g(z_i).\\end{gathered}'}</MathBlock>
@@ -356,18 +378,24 @@ const rademacherContent = {
       division by <Math>{'n'}</Math> and averaging, is the expected Rademacher complexity. Thus the expected largest
       generalization gap is at most twice the expected complexity of <Math>{'G'}</Math>. The factor 2 first appears
       here; it should not be inserted again at the ghost-sample step.</Prose>
-    <Prose>Finally use <strong>bounded differences</strong>. Replacing one observation changes the average of
-      a <Math>{'[0,1]'}</Math>-valued function by at most <Math>{'1/n'}</Math>. Taking a supremum preserves that bound,
-      so <Math>{'\\Phi(S)'}</Math> changes by at most <Math>{'1/n'}</Math>. McDiarmid&rsquo;s inequality then gives a
-      deviation above its expectation of at most <Math>{'\\sqrt{\\ln(1/\\delta)/(2n)}'}</Math>, except on an event of
-      probability <Math>{'\\delta'}</Math>.</Prose>
+    <Prose>One step remains: the expectation of <Math>{'\\Phi(S)'}</Math> is not its value on the sample we actually
+      drew. The tool is <strong>bounded differences</strong>: how far can an average move when one observation is
+      replaced?</Prose>
+
+    <BoundedDifferencesFigure />
+
+    <Prose>For a <Math>{'[0,1]'}</Math>-valued function, replacing one observation changes one of
+      the <Math>{'n'}</Math> terms by at most 1, so the average moves by at most <Math>{'1/n'}</Math>. Taking a
+      supremum preserves that bound, so <Math>{'\\Phi(S)'}</Math> changes by at most <Math>{'1/n'}</Math>.
+      McDiarmid&rsquo;s inequality then gives a deviation above its expectation of at
+      most <Math>{'\\sqrt{\\ln(1/\\delta)/(2n)}'}</Math>, except on an event of probability <Math>{'\\delta'}</Math>.</Prose>
     <Prose>The empirical complexity itself also changes by at most <Math>{'1/n'}</Math> when one observation changes.
       Apply a second concentration bound, allocating <Math>{'\\delta/2'}</Math> to each event. Replacing its population
       expectation by its observed value contributes two copies of the deviation term because the complexity is
       multiplied by 2; concentrating <Math>{'\\Phi'}</Math> contributes the third. That is where the empirical
       theorem&rsquo;s coefficient 3 comes from: two copies account for replacing expected complexity by its empirical
-      value, and one controls the remaining sample fluctuation. The coefficient 2 on complexity came earlier from
-      splitting the ghost-sample difference into two noise-matching problems.</Prose>
+      value, and one controls the remaining sample fluctuation. The coefficient 2 on complexity comes from splitting the
+      ghost-sample difference into two noise-matching problems, as shown above.</Prose>
     <Prose>The assumptions now have visible jobs. If samples have different distributions, pair swapping need not
       preserve the distribution. If the loss has no range or tail control, the <Math>{'1/n'}</Math> change argument
       fails. If the class changes with the sample, the same replacement proof does not automatically apply. Extensions
@@ -379,13 +407,16 @@ const rademacherContent = {
     <Prose>Consider real scores <Math>{'f_w(x)=w^Tx'}</Math> with <Math>{'\\|w\\|_2\\leq B'}</Math>. The Euclidean norm
       is the vector&rsquo;s length, and the dot product measures alignment. For one sign vector,</Prose>
     <MathBlock>{'\\begin{gathered}\\sup_{\\|w\\|_2\\leq B}\\frac1n\\sum_i\\sigma_i w^Tx_i\\\\[4pt]=\\frac1n\\sup_{\\|w\\|_2\\leq B}w^Tv=\\frac{B}{n}\\|v\\|_2,\\end{gathered}'}</MathBlock>
-    <Prose>where <Math>{'v=\\sum_i\\sigma_i x_i'}</Math>. The best vector points along <Math>{'v'}</Math> with
-      length <Math>{'B'}</Math>: <Math>{'w^*=Bv/\\|v\\|_2'}</Math> if <Math>{'v\\neq0'}</Math>.
-      If <Math>{'v=0'}</Math>, every allowed <Math>{'w'}</Math> gives zero. We have solved the inner optimization
-      exactly; training a classifier on artificial labels would be unnecessary and would generally solve a different
-      objective.</Prose>
+    <Prose>where <Math>{'v=\\sum_i\\sigma_i x_i'}</Math> is the <strong>signed sum</strong> of the inputs. Which
+      coefficient in the ball achieves that? Below, <Math>{'x_1=(1,0)'}</Math> is fixed, <Math>{'x_2'}</Math> is a unit
+      vector you can rotate, and <Math>{'B=1'}</Math>. Rotate it, flip the signs, and watch the best coefficient.</Prose>
 
-    <SupportingPointFigure />
+    <BallLab />
+
+    <Prose>The best vector points along <Math>{'v'}</Math> with length <Math>{'B'}</Math>: <Math>{'w^*=Bv/\\|v\\|_2'}</Math>
+      {' '}if <Math>{'v\\neq0'}</Math>. If <Math>{'v=0'}</Math> — set the angle to 0° with opposite signs — every
+      allowed <Math>{'w'}</Math> gives zero. We have solved the inner optimization exactly; training a classifier on
+      artificial labels would be unnecessary and would generally solve a different objective.</Prose>
 
     <Prose>Taking the average over signs gives the exact empirical
       quantity <Math>{'B\\,\\mathbb E\\|\\sum_i\\sigma_ix_i\\|_2/n'}</Math>. For a convenient upper bound, an average
@@ -399,17 +430,14 @@ const rademacherContent = {
       a bound on every future observation.</Prose>
 
     <H3>Same lengths, different directions</H3>
-    <Prose>Take <Math>{'B=1'}</Math> and two observations. If both are <Math>{'(1,0)'}</Math>, the signed sum has
-      length 2 for equal signs and zero for opposite signs. Complexity
-      is {num(parallel.complexity)} after dividing each sum by <Math>{'n=2'}</Math>.</Prose>
-    <Prose>If the observations are <Math>{'(1,0)'}</Math> and <Math>{'(0,1)'}</Math>, every signed sum has
-      length <Math>{'\\sqrt2'}</Math>. Complexity is {num(perpendicular.complexity)}. Both samples have the same
-      feature energy and the same energy upper bound {num(parallel.energyUpper)}. The exact quantity captures
-      directional geometry that this upper bound discards.</Prose>
-
-    <DirectionVersusEnergyFigure />
-
-    <SignedGeometryLab />
+    <Prose>In the drawing above, set the angle to 0°: both observations are <Math>{'(1,0)'}</Math>, and the signed sum
+      has length 2 for equal signs and zero for opposite signs. Complexity is {num(parallel.complexity)} after dividing
+      each sum by <Math>{'n=2'}</Math>.</Prose>
+    <Prose>Now set it to 90°: the observations are <Math>{'(1,0)'}</Math> and <Math>{'(0,1)'}</Math>, and every signed
+      sum has length <Math>{'\\sqrt2'}</Math>. Complexity is {to(perpendicular.complexity, 4)}. Both samples have the
+      same feature energy and the same energy upper bound {to(parallel.energyUpper, 4)}. The exact quantity captures
+      directional geometry that this upper bound discards. Rotating both inputs together would change nothing: every
+      length, and so the answer, is unchanged.</Prose>
 
     <Prose>A plot of model coefficients alone can mislead. Scaling all inputs by a positive <Math>{'c'}</Math> and
       scaling the entire coefficient budget by <Math>{'1/c'}</Math> leaves the set of possible predictions unchanged.
@@ -423,15 +451,18 @@ const rademacherContent = {
     <Prose>The trace is the sum of diagonal entries. It measures total feature-space squared length. We do not need to
       materialize an infinite feature vector. With an RBF kernel normalized so <Math>{'k(x,x)=1'}</Math>, this bound
       is <Math>{'B/\\sqrt n'}</Math>. Infinite feature dimension therefore does not itself imply an infinite
-      bounded-norm complexity.</Prose>
+      bounded-norm complexity. Here is the calculation for two feature vectors known only through their inner
+      product.</Prose>
 
     <KernelGramFigure />
 
     <Prose>For a two-point Gram matrix with diagonal 1 and off-diagonal
-      similarity <Math>{'r'}</Math>, <Math>{'r=0'}</Math> gives {num(kernelAtZero.complexity)}, <Math>{'r=.9'}</Math>
-      {' '}gives {num(kernelAtNine.complexity)}, and <Math>{'r=1'}</Math> gives {num(kernelAtOne.complexity)}
-      {' '}when <Math>{'B=1'}</Math>. The diagonal-based upper bound stays at {num(kernelAtZero.traceUpper)}
-      {' '}throughout. These are exact four-sign calculations, not measured SVM accuracies.</Prose>
+      similarity <Math>{'r'}</Math>, <Math>{'r=0'}</Math> gives {to(kernelAtZero.complexity, 4)}, <Math>{'r=.9'}</Math>
+      {' '}gives {to(kernelAtNine.complexity, 4)}, and <Math>{'r=1'}</Math> gives {num(kernelAtOne.complexity)}
+      {' '}when <Math>{'B=1'}</Math>. The diagonal-based upper bound stays at {to(kernelAtZero.traceUpper, 4)}
+      {' '}throughout. These are exact four-sign calculations, not measured SVM accuracies. Two unit vectors with inner
+      product <Math>{'r'}</Math> are the ball drawing&rsquo;s inputs at angle <Math>{'\\arccos r'}</Math>, so the
+      kernel route and the geometric route give the same numbers.</Prose>
     <Prose>The function space associated with the kernel is called a reproducing kernel Hilbert space, or RKHS. Its
       score family must include its constraints: allowing an unbounded norm has no such finite score bound. A free
       intercept is still a separate issue. A fitted kernel SVM&rsquo;s norm is obtained from its signed dual
@@ -443,9 +474,16 @@ const rademacherContent = {
       length at most <Math>{'A'}</Math>, <strong>Massart&rsquo;s finite-class bound</strong> is</Prose>
     <MathBlock>{'\\widehat{\\mathfrak R}_S(F)\\leq\\frac{A\\sqrt{2\\ln M}}n.'}</MathBlock>
     <Prose>For sign-valued functions <Math>{'A=\\sqrt n'}</Math>, so the familiar expression
-      is <Math>{'\\sqrt{2\\ln M/n}'}</Math>. Sixteen fixed binary rules on 100 observations give an upper bound
-      of {num(massartSignBound(16, 100))}. <Math>{'M=1'}</Math> gives {num(massartSignBound(1, 100))}. Counting
-      repeated copies separately only weakens this bound; the actual quantity is unchanged.</Prose>
+      is <Math>{'\\sqrt{2\\ln M/n}'}</Math>. How close is it to the exact values we already have? Three of the
+      section 1 classes are sign-valued with <Math>{'M=2'}</Math>, 4 and 8 distinct rows on <Math>{'n=3'}</Math>.</Prose>
+
+    <MassartFigure />
+
+    <Prose>The bound only counts rows, so it cannot tell a spread-out class from a clustered one, and at small{' '}
+      <Math>{'n'}</Math> it can exceed the trivial ceiling. It earns its keep at larger samples: sixteen fixed binary
+      rules on 100 observations give an upper bound of {to(massartSignBound(16, 100), 4)},
+      and <Math>{'M=1'}</Math> gives {num(massartSignBound(1, 100))}. Count distinct rows: counting repeated copies
+      separately only weakens this bound; the actual quantity is unchanged.</Prose>
     <Prose>One proof explains why a logarithm appears. The exponential of a maximum is at most the sum of
       exponentials. For a fixed vector <Math>{'a'}</Math>, independence of signs
       and <Math>{'\\cosh(u)\\leq\\exp(u^2/2)'}</Math> bound <Math>{'\\mathbb E\\exp(\\lambda\\sigma^Ta)'}</Math>
@@ -458,7 +496,7 @@ const rademacherContent = {
       by <Math>{'\\sum_{j=0}^dC(n,j)\\leq(en/d)^d'}</Math>. For <Math>{'d=3'}</Math> and <Math>{'n=100'}</Math> the
       exact count is {sauerExample.exactCount.toLocaleString('en-US')} and the simplified expression
       gives {sauerExample.simplified.toLocaleString('en-US', { maximumFractionDigits: 0 })}. Combining that count with
-      Massart recovers a bound <Math>{'\\sqrt{2d\\ln(en/d)/n}'}</Math>, here {num(sauerExample.bound)}.
+      Massart recovers a bound <Math>{'\\sqrt{2d\\ln(en/d)/n}'}</Math>, here {to(sauerExample.bound, 4)}.
       For <Math>{'d=0'}</Math> the nonempty class has only one prediction pattern on every sample, so its complexity is
       zero. When <Math>{'d>n'}</Math>, use the bound <Math>{'2^n'}</Math> on the number of labelings instead; do not
       apply the simplified Sauer expression outside its range. Rademacher and VC analyses connect through restrictions
@@ -467,6 +505,7 @@ const rademacherContent = {
     <Prose>For an <Math>{'\\ell_1'}</Math> coefficient budget <Math>{'\\|w\\|_1\\leq B'}</Math>, the inner optimum
       instead selects the largest absolute coordinate of <Math>{'v=\\sum_i\\sigma_ix_i'}</Math>:</Prose>
     <MathBlock>{'\\sup_{\\|w\\|_1\\leq B}w^Tv=B\\|v\\|_\\infty.'}</MathBlock>
+    <Prose>The drawing puts the two balls side by side for one signed sum.</Prose>
 
     <L1VersusL2Figure />
 
@@ -493,14 +532,15 @@ const rademacherContent = {
       coordinatewise proof is lemma 26.9 in Understanding Machine Learning</a>.</Prose>
     <Prose>For intuition, condition on every sign except one. The remaining fair sign compares the two best responses
       obtained by adding and subtracting one coordinate. A Lipschitz map cannot separate those alternatives more
-      than <Math>{'L'}</Math> times their original separation. Repeat this replacement coordinate by coordinate. This
+      than <Math>{'L'}</Math> times their separation before the map. Repeat this replacement coordinate by coordinate. This
       argument bounds a supremum over a class; it does not assert that the fitted model&rsquo;s losses individually
-      improve.</Prose>
+      improve. Which constant applies depends on which function you are composing with — the two panels below are
+      easily confused.</Prose>
 
     <LossSlopesFigure />
 
-    <LessonTable caption="Each map with its input stated, a valid Lipschitz constant, and what its range does to the [0, 1] risk theorem"
-      headers={['Map, with its input stated', 'Valid Lipschitz constant', 'Range issue for the [0,1] risk theorem']}
+    <Table caption="Each map with its input stated, a valid Lipschitz constant, and what its range does to the [0, 1] risk theorem"
+      headings={['Map, with its input stated', 'Valid Lipschitz constant', 'Range issue for the [0, 1] risk theorem']}
       rows={[
         ['Hinge margin loss max(0, 1 − m)', '1', 'unbounded as m → −∞; bound or truncate it before using that theorem'],
         ['Logistic margin loss ln(1 + exp(−m))', '1', 'also unbounded on unrestricted margins'],
@@ -519,26 +559,32 @@ const rademacherContent = {
     <Prose>For <Math>{'y\\in\\{-1,+1\\}'}</Math>, the <strong>margin</strong> <Math>{'m=yf(x)'}</Math> is positive when
       the score has the correct sign, negative when it has the wrong sign, and zero at the boundary. A large positive
       margin means more score change is needed to reverse the decision. Pick a fixed positive
-      threshold <Math>{'\\rho'}</Math> and define</Prose>
+      threshold <Math>{'\\rho'}</Math> and define the ramp loss</Prose>
     <MathBlock>{'\\begin{gathered}\\phi_\\rho(m)=\\\\\\begin{cases}1,&m\\leq0,\\\\1-m/\\rho,&0<m<\\rho,\\\\0,&m\\geq\\rho.\\end{cases}\\end{gathered}'}</MathBlock>
+    <Prose>It is <Math>{'1/\\rho'}</Math>-Lipschitz and lies in <Math>{'[0,1]'}</Math>, so contraction and the
+      empirical theorem give, simultaneously for <Math>{'f'}</Math> in the fixed score family,</Prose>
+    <MathBlock>{'\\begin{gathered}P(Yf(X)\\leq0)\\\\[2pt]\\leq\\frac1n\\sum_i\\phi_\\rho(y_i f(x_i))\\\\[4pt]+\\;\\frac{2}{\\rho}\\widehat{\\mathfrak R}_{X}(F)\\\\[4pt]+\\;3\\sqrt{\\frac{\\ln(2/\\delta)}{2n}}.\\end{gathered}'}</MathBlock>
+    <Prose>For a norm ball, substitute its geometric complexity bound, which turns the middle term
+      into <Math>{'2B\\sqrt{\\sum_i\\|x_i\\|^2}/(n\\rho)'}</Math>. How does the choice of <Math>{'\\rho'}</Math> move
+      the terms? Below are four constructed scalar observations with margins <Math>{'-.2,\\ .1,\\ .4,\\ 1.2'}</Math>
+      {' '}(coefficient <Math>{'w=1'}</Math>, budget <Math>{'B=1'}</Math>, <Math>{'\\delta=.05'}</Math>). The upper drawing
+      is the ramp with the four margins on it; the lower bar adds up the three terms.</Prose>
 
-    <RampFigure />
+    <MarginRhoLab />
 
-    <Prose>This ramp upper-bounds a classification error, including either consistent tie decision at score zero. It
-      also charges partially for correct predictions close to the boundary.
-      Margins <Math>{'[-.2,.1,.4,1.2]'}</Math> with <Math>{'\\rho=.5'}</Math> produce
+    <Prose>At the starting value <Math>{'\\rho=.5'}</Math> the four margins produce
       losses <Math>{'['}</Math>{defaultRamp.map(value => num(value)).join(', ')}<Math>{']'}</Math>, whose mean
       is {num(defaultRamp.reduce((sum, value) => sum + value, 0) / defaultRamp.length)}. Only one of the four is an
-      outright wrong sign, but two more are fragile at this chosen scale.</Prose>
-    <Prose>Contraction and the empirical theorem give, simultaneously for <Math>{'f'}</Math> in the fixed score
-      family,</Prose>
-    <MathBlock>{'\\begin{gathered}P(Yf(X)\\leq0)\\\\[2pt]\\leq\\frac1n\\sum_i\\phi_\\rho(y_i f(x_i))\\\\[4pt]+\\;\\frac{2}{\\rho}\\widehat{\\mathfrak R}_{X}(F)\\\\[4pt]+\\;3\\sqrt{\\frac{\\ln(2/\\delta)}{2n}}.\\end{gathered}'}</MathBlock>
-    <Prose>The event on the left counts all zero margins as errors, so it is an upper bound for a classifier with a
-      fixed tie rule. For a norm ball, substitute its geometric complexity bound.
-      Increasing <Math>{'\\rho'}</Math> makes more training observations count as small-margin cases but decreases
-      the <Math>{'1/\\rho'}</Math> complexity multiplier. The learner must balance both terms.</Prose>
-
-    <MarginBoundLab />
+      outright wrong sign, but two more are fragile at this chosen scale. The ramp upper-bounds the classification
+      error, including either consistent tie decision at score zero, which it charges in full; it also charges
+      partially for correct predictions close to the boundary.</Prose>
+    <Prose>Increasing <Math>{'\\rho'}</Math> makes more training observations count as small-margin cases (the
+      blue segment grows) but decreases the <Math>{'1/\\rho'}</Math> complexity multiplier (the violet segment
+      shrinks). The learner must balance both terms. With only four observations the rose confidence term is far above
+      1 on its own, so this example can never be informative; it is here to make each term visible. Scaling the
+      coefficient, the budget and <Math>{'\\rho'}</Math> together by the same factor leaves every ramp loss and the
+      ratio <Math>{'B/\\rho'}</Math> unchanged: multiplying the scores alone cannot manufacture a better normalised
+      guarantee.</Prose>
 
     <H3>Model selection needs its own accounting</H3>
     <Prose>If you predeclare <Math>{'K'}</Math> candidate combinations of norm budget and margin threshold, give each
@@ -573,12 +619,16 @@ const rademacherContent = {
         same number by a second route, and a sign that the convention held all the way through.</Prose>
     </Program>
 
-    <Excerpt excerpt={rademacherExcerpts.finiteComplexity}>
-      Every dot product, the maximum across hypotheses for each sign pattern, then the average. It deliberately
-      contains no <Code>abs</Code>: the convention is in the code, not only in the prose.
+    <Prose>The heart of <Code>complexity_calculations.py</Code> is one short function. It takes every dot product, the
+      maximum across hypotheses for each sign pattern, then the average:</Prose>
+    <Excerpt excerpt={rademacherExcerpts.finiteComplexity} name="finite_complexity.py">
+      This is the function exactly as it appears in the program. It deliberately contains no <Code>abs</Code>: the
+      convention is in the code, not only in the prose.
     </Excerpt>
 
-    <Excerpt excerpt={rademacherExcerpts.thresholdValues}>
+    <Prose>The threshold rows come from a second function in the same program, which builds every distinct
+      restriction:</Prose>
+    <Excerpt excerpt={rademacherExcerpts.thresholdValues} name="threshold_values.py">
       The two infinities are the point. Restricting cutoffs to observed values would drop the all-negative row, and
       the answer would come out wrong rather than merely incomplete. Equal inputs are grouped, because no threshold
       can separate two identical observations.
@@ -597,20 +647,28 @@ const rademacherContent = {
 
     <MonteCarloFigure />
 
+    <Table caption={`The sequence with seed ${recordedMonteCarlo.table[0].seed}, η = .05 for each row separately`}
+      headings={['Sign draws T', 'Estimate', 'One-sided correction', 'Upper endpoint']}
+      rows={recordedMonteCarlo.table.map(row => [
+        row.draws.toLocaleString('en-US'), to(row.estimate, 4), to(row.correction, 4), to(row.endpoint, 4),
+      ])} />
+
     <Prose>More draws shrink the deterministic correction but do not make a particular estimate
       approach {num(recordedMonteCarlo.exact)} monotonically. The displayed endpoint is a guarantee for each
       predeclared draw count separately. Inspecting many endpoints and reporting the most favourable one needs
-      simultaneous or sequential accounting.</Prose>
+      simultaneous or sequential accounting. A standard error of the sign simulation describes how much the
+      simulation wobbles; it says nothing about how well a model will do on new observations.</Prose>
     <Prose>If a risk theorem fails with probability <Math>{'\\delta'}</Math> and a separately computed Monte Carlo
       upper correction fails with probability <Math>{'\\eta'}</Math>, a union bound permits total failure
       allowance <Math>{'\\delta+\\eta'}</Math>. Omitting <Math>{'\\eta'}</Math> silently turns an estimate into an
       asserted upper bound. When an analytic upper bound is already smaller than the corrected Monte Carlo result, use
       the analytic one.</Prose>
-    <Prose>There is another source of error: the inner optimization. A fitted neural network that achieves
-      correlation .3 proves that the supremum is <strong>at least</strong> .3. Failure to optimize it further does not
-      prove that the class cannot achieve .9. Repeating imperfect optimization many times does not repair the
-      inequality direction. A certificate needs an exact supremum or a justified upper bound on it; an experiment with
-      random labels remains useful evidence about the particular training procedure.</Prose>
+    <Prose>There is another source of error: the inner optimization. When the supremum has no closed form, someone may
+      try to compute it by training a model on the random labels. Whatever correlation that training reaches is
+      achieved by some member of the class, so it is a <strong>lower</strong> estimate of the supremum; failing to
+      reach more does not show that the class cannot. A certificate needs an exact supremum or a justified upper
+      bound on it; an experiment with random labels remains useful evidence about the particular training
+      procedure.</Prose>
     <Prose>For dense linear scores, one sign draw costs <Math>{'O(nd)'}</Math>; <Math>{'T'}</Math> draws
       cost <Math>{'O(Tnd)'}</Math>. Process draws in bounded chunks for large matrices. A kernel Gram matrix
       requires <Math>{'O(n^2)'}</Math> storage if materialized and <Math>{'O(n^2)'}</Math> work per dense quadratic
@@ -622,23 +680,23 @@ const rademacherContent = {
     <H2 id={headingId(headings[7])}>{headings[7]}</H2>
     <Prose>We now use the <a href={provenance.doi}>UCI Banknote Authentication dataset</a>, attributed
       to {provenance.creator} and available under <a href={provenance.licenseUrl}>{provenance.license}</a>. Its four
-      inputs are wavelet-derived statistics; the target is a binary class code. The
-      retained <a href={provenance.file} download>{provenance.retainedRows}-row subset</a> preserves source row IDs. We
-      use it to compare constrained predictors and inspect a bound calculation, without inferring unverified
-      operational meaning from the class codes.</Prose>
+      inputs are wavelet-derived statistics; the target is a binary class code. The <a href={provenance.file} download>{provenance.retainedRows}-row
+      subset</a> keeps each row&rsquo;s source row ID. We use it to compare constrained predictors and inspect a bound
+      calculation, without inferring unverified operational meaning from the class codes.</Prose>
 
     <H3>Declare the information flow before fitting</H3>
+    <Prose>Every row gets exactly one role, by its position in the file, before anything is fitted.</Prose>
     <DataRolesFigure />
 
     <Prose>The file is the same fixed subset used in neighbouring lessons, but this experiment assigns four explicit
-      roles. The CSV&rsquo;s historical <Code>split</Code> labels remain in the file; the program&rsquo;s explicit
-      index allocation governs this experiment. A source row belongs to one role only.</Prose>
+      roles. The file&rsquo;s old <Code>split</Code> column plays no part; the program&rsquo;s explicit index
+      allocation governs this experiment. A source row belongs to one role only.</Prose>
     <Prose><strong>Distinct row IDs do not ensure distinct inputs.</strong> This subset
       has {duplicateFeatureGroups.length} pairs with identical feature
       vectors: {duplicateFeatureGroups.map(group => `rows ${group.sourceRows[0]} and ${group.sourceRows[1]} (${group.roles.join(' / ')})`).join('; ')}. The
-      validation result therefore includes two feature vectors already seen during fitting. We retain this declared
+      validation result therefore includes two feature vectors already seen during fitting. We keep this declared
       finite-corpus study to inspect its mathematics, without presenting the validation score as performance on wholly
-      new feature vectors. A new experiment intended to assess that question should group identical inputs before
+      unseen feature vectors. An experiment intended to assess that question should group identical inputs before
       assigning roles, as the AutoML lesson does.</Prose>
     <Prose>Freeze the representation fitted on the first 80 observations. For every
       later input, subtract each coordinate&rsquo;s fitted mean and divide by its fitted standard deviation, then
@@ -650,12 +708,14 @@ const rademacherContent = {
     <Prose>For each <Math>{'B'}</Math> in <Math>{'\\{.25,.5,1,2,4\\}'}</Math>, fit</Prose>
     <MathBlock>{'\\begin{gathered}\\min_{\\|w\\|_2\\leq B}\\;\\frac1{240}\\sum_i\\\\[2pt]\\ln(1+\\exp(-y_iw^T\\tilde x_i)).\\end{gathered}'}</MathBlock>
 
-    <Excerpt excerpt={rademacherExcerpts.fitBall}>
-      A numerical constrained optimizer for this convex objective, with an analytic gradient, a feasibility check and a
-      stationarity residual. The tiny inward projection repairs solver roundoff at the radius <em>before</em> the
-      objective is reported, so the number described is the number the returned model actually achieves. It optimizes
-      logistic loss but the bound <strong>evaluates the bounded ramp loss</strong>: contraction does not grant
-      unbounded logistic loss the <Math>{'[0,1]'}</Math> theorem for free.
+    <Prose>The fitting function in <Code>bounded_norm_experiment.py</Code> uses a numerical constrained optimizer and
+      then checks what it returned:</Prose>
+    <Excerpt excerpt={rademacherExcerpts.fitBall} name="fit_ball.py">
+      An analytic gradient, a feasibility check and a stationarity residual with a fixed tolerance of 10<sup>−5</sup>.
+      The tiny inward projection repairs solver roundoff at the radius <em>before</em> the objective is reported, so the
+      number described is the number the returned model actually achieves. It optimizes logistic loss but the bound
+      {' '}<strong>evaluates the bounded ramp loss</strong>: contraction does not grant unbounded logistic loss
+      the <Math>{'[0,1]'}</Math> theorem for free.
     </Excerpt>
 
     <Prose>Choose the candidate with the fewest validation classification errors, breaking ties by validation log loss
@@ -669,20 +729,28 @@ const rademacherContent = {
       <a href={provenance.file} download>banknote-subset.csv</a> into one directory. Then run:</Prose>
 
     <Program example={rademacherPrograms.runExperiment}>
-      <Prose>The author run used Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and scikit-learn 1.9.1. Small numerical
-        differences across versions are possible; the program checks the stated constraints rather than trusting
+      <Prose>We ran it with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and scikit-learn 1.9.1. Other versions can
+        differ in the last digits of some floats; the program checks the stated constraints rather than trusting
         formatted output.</Prose>
     </Program>
 
+    <Table caption="The five predeclared candidates: mistakes on each role"
+      headings={['Budget B', 'Fit mistakes / 240', 'Validation mistakes / 80', 'Assessment mistakes / 80']}
+      rowClass={index => (fittedModels[index].radius === selection.chosenRadius ? 'is-focus' : undefined)}
+      rows={fittedModels.map(model => [
+        String(model.radius), String(model.fit.errors), String(model.validation.errors), String(model.assessment.errors),
+      ])} />
+
+    <Prose>The validation rule selects <Math>{'B=' + selection.chosenRadius}</Math>, using the validation column only.
+      Its assessment error is {selected.assessment.errors}/80, compared
+      with {majorityBaseline.assessmentErrors}/80 for the majority class chosen from the fit set. Larger budgets improve
+      measured classification performance throughout this particular sweep. We do not manufacture a turn upward in the
+      error curve to make the regularization story look more familiar.</Prose>
+
+    <Prose>Now the bound. At <Math>{'\\rho=1'}</Math>, each budget&rsquo;s expression is a stack of the three terms,
+      drawn against the trivial ceiling.</Prose>
+
     <BoundComponentsFigure />
-
-    <Prose>The validation rule selects <Math>{'B=' + selection.chosenRadius}</Math>. Its assessment error
-      is {selected.assessment.errors}/80, compared with {majorityBaseline.assessmentErrors}/80 for the majority class
-      chosen from the fit set. Larger budgets improve measured classification performance throughout this particular
-      sweep. We do not manufacture a turn upward in the error curve to make the regularization story look more
-      familiar.</Prose>
-
-    <MarginDistributionFigure />
 
     <Prose>For <Math>{'B=2'}</Math> and <Math>{'\\rho=1'}</Math>, the calculation is completely inspectable:</Prose>
     <MathBlock>{'\\begin{gathered}\\underbrace{' + to(workedBound.empiricalRamp, 6) + '}_{\\text{training ramp}}\\\\+\\;\\underbrace{2(2)(' + to(experimentSettings.energyFactor, 7) + ')}_{\\text{complexity addend}}\\\\+\\;\\underbrace{' + to(experimentSettings.confidenceAddend, 6) + '}_{\\text{confidence},\\ K=10,\\ \\delta=.05}\\\\\\approx' + to(workedBound.rawUpper, 6) + '.\\end{gathered}'}</MathBlock>
@@ -693,7 +761,17 @@ const rademacherContent = {
       favours <Math>{'B=' + selection.chosenRadius}</Math>; an upper bound is not a prediction of the assessment
       error.</Prose>
 
-    <BoundedNormLab />
+    <Prose>Where does the training term come from, and why does it fall as the budget grows? Step through the five
+      budgets and both thresholds below. The histogram shows the 240 training margins of the fitted coefficients,
+      coloured by what the ramp charges them.</Prose>
+
+    <BudgetLab />
+
+    <Prose>A larger budget pushes margins to the right, past <Math>{'\\rho'}</Math>, so the blue training term falls;
+      the violet complexity term doubles with every doubling of <Math>{'B'}</Math>. At <Math>{'\\rho=.5'}</Math> the
+      smallest total moves to <Math>{'B=1'}</Math>. The margins and ramp means here are computed in your browser from
+      the served rows and the program&rsquo;s fitted coefficients, and agree with the program&rsquo;s printed values to
+      every digit shown.</Prose>
 
     <Prose>The data were sampled without replacement from a fixed source corpus. That finite-corpus design and any
       acquisition dependence are different from the iid population model of our stated theorem. The table evaluates its
@@ -701,10 +779,10 @@ const rademacherContent = {
       has a particular bound. A formal deployment certificate would need a justified sampling model and the matching
       theorem. Independently of that issue, these expressions are already numerically vacuous.</Prose>
     <Prose>The program also estimates the <strong>unit-ball</strong> empirical score complexity on the fixed fit
-      vectors: {num(recordedMonteCarlo.unitBall.estimate)} with{' '}
+      vectors: {to(recordedMonteCarlo.unitBall.estimate, 6)} with{' '}
       {recordedMonteCarlo.unitBall.draws.toLocaleString('en-US')} sign draws. Its conservative one-sided Monte Carlo
-      endpoint is {num(recordedMonteCarlo.unitBall.endpoint)}, while the analytic feature-energy upper bound
-      is {num(experimentSettings.energyFactor)}. The analytic result is better here. This comparison concerns the same
+      endpoint is {to(recordedMonteCarlo.unitBall.endpoint, 6)}, while the analytic feature-energy upper bound
+      is {to(experimentSettings.energyFactor, 6)}. The analytic result is better here. This comparison concerns the same
       fixed geometry; neither number is the model&rsquo;s assessment error.</Prose>
 
     {/* ============================================================ §9 */}
@@ -715,12 +793,15 @@ const rademacherContent = {
     <H3>Why averaging many learners can preserve score complexity</H3>
     <Prose>Suppose a boosting or voting score is a convex average of base
       predictions: <Math>{'f=\\sum_j\\alpha_jh_j'}</Math>, <Math>{'\\alpha_j\\geq0'}</Math>
-      and <Math>{'\\sum_j\\alpha_j=1'}</Math>. For any fixed noise signs, its correlation is a weighted average of the
-      base correlations and cannot exceed their maximum. Since each base learner is itself an allowed average, the two
-      suprema are equal. The convex hull has the same empirical score complexity as the base class.</Prose>
+      {' '}and <Math>{'\\sum_j\\alpha_j=1'}</Math>. For any fixed noise signs, a correlation is a projection onto one
+      direction. Can an average of base vectors project further along that direction than the best of them? Move the
+      weight and watch.</Prose>
 
-    <ConvexHullFigure />
+    <HullLab />
 
+    <Prose>The mixture&rsquo;s correlation is a weighted average of the base correlations and cannot exceed their
+      maximum. Since each base learner is itself an allowed average, the two suprema are equal: the convex hull has the
+      same empirical score complexity as the base class.</Prose>
     <Prose>This is an interesting reason to track margins rather than only the number of fitted components. A large
       ensemble can improve its margin distribution without automatically increasing the normalized score-class
       complexity. Thresholding the average into a hard label is discontinuous, so the same conclusion does not transfer
@@ -732,12 +813,12 @@ const rademacherContent = {
       the prediction vectors within a chosen distance. Coarse covers identify major distinctions; finer covers account
       for smaller residual differences. <strong>Chaining</strong> combines bounds over multiple scales instead of
       paying the finest-scale count for every distinction. This can sharpen a simple one-scale Massart/Sauer
-      analysis.</Prose>
+      analysis. The drawing approximates one target at three scales.</Prose>
     <ChainingCorrectionsFigure />
     <Prose>The distance here is the root-mean-square difference between two prediction vectors on the fixed sample,
       not the distance between their parameter files. The class contains infinitely many values of t, yet the three
-      displayed grids need only 3, 5 and 9 representatives. In the decomposition, the signed correlation with the target
-      is the sum of the signed correlations with the coarse approximation, successive corrections and final residual.
+      grids need only 3, 5 and 9 representatives. In the decomposition, the signed correlation with the target is the
+      sum of the signed correlations with the coarse approximation, successive corrections and final residual.
       Bounding those pieces separately lets a finer stage pay for a small correction instead of paying for the full
       prediction range again. A full chaining inequality must also bound the number of possible corrections and the
       residual; drawing a fine grid alone does not establish that inequality.</Prose>
@@ -748,9 +829,9 @@ const rademacherContent = {
       hypotheses after observing the sample is not a proof of
       localization. <a href="https://arxiv.org/abs/math/0508275">Bartlett, Bousquet and Mendelson&rsquo;s
       local-complexity paper</a> is a deeper route for this distinction.</Prose>
-    <Prose>To see what a fixed point buys, suppose an analysis has established the illustrative local envelope
+    <Prose>To see what a fixed point buys, suppose an analysis has established the illustrative local envelope{' '}
       <Math>{'\\psi(r)=c\\sqrt{r/n}'}</Math>, where r measures the size of the allowed excess-loss region.
-      A larger region admits more noise-fitting and therefore a larger envelope. The positive balance
+      A larger region admits more noise-fitting and therefore a larger envelope. The positive balance{' '}
       <Math>{'r=\\psi(r)'}</Math> occurs at <Math>{'r=c^2/n'}</Math>: below that scale the envelope exceeds the
       proposed radius, while above it the radius contains the envelope. This explains how a 1/n scale can arise.
       It is an algebraic illustration, not permission to replace every global bound by 1/n: the local envelope,
@@ -777,8 +858,8 @@ const rademacherContent = {
       Foster and Telgarsky&rsquo;s spectral-margin paper</a> makes this comparison on stated architectures and
       datasets. Its empirical associations do not prove that every increase in a trained network&rsquo;s norm causes
       worse future performance.</Prose>
-    <LessonTable caption="A scalar ReLU network can change its parameters without changing its function"
-      headers={['Parameterization', 'First-layer magnitude', 'Second-layer magnitude', 'Output for every x']}
+    <Table caption="A scalar ReLU network can change its parameters without changing its function"
+      headings={['Parameterization', 'First-layer magnitude', 'Second-layer magnitude', 'Output for every x']}
       rows={[
         ['3 ReLU(2x)', '2', '3', '6 ReLU(x)'],
         ['.3 ReLU(20x)', '20', '.3', '6 ReLU(x)'],
@@ -790,8 +871,8 @@ const rademacherContent = {
       network bound: the additional factors in the cited results still matter.</Prose>
 
     <H3>Compare frameworks by what they control</H3>
-    <LessonTable caption="Four frameworks, what each one constrains, and what an application of it must supply"
-      headers={['Framework', 'Object constrained', 'What must accompany an application']}
+    <Table caption="Four frameworks, what each one constrains, and what an application of it must supply"
+      headings={['Framework', 'Object constrained', 'What must accompany an application']}
       rows={[
         ['VC/growth analysis', 'possible binary prediction patterns', 'defined class, sampling assumptions and the applicable finite-sample result'],
         ['Rademacher analysis', 'average best noise correlation of score or loss classes', 'exact convention, class constraints, loss range and justified computation'],
@@ -808,8 +889,8 @@ const rademacherContent = {
       estimating the randomized classifier&rsquo;s empirical
       loss. <a href="https://arxiv.org/pdf/1703.11008">Sections 3.1–3.3 describe those separate steps</a>. Merely
       moving a prior onto a trained network and declaring the KL small is not valid.</Prose>
-    <LessonTable caption="Same parameter mean, different information relative to a fixed prior"
-      headers={['Distribution over parameters −1, 0, +1', 'Mean parameter', 'KL(Q ∥ P), natural-log units']}
+    <Table caption="Same parameter mean, different information relative to a fixed prior"
+      headings={['Distribution over parameters −1, 0, +1', 'Mean parameter', 'KL(Q ∥ P), natural-log units']}
       rows={[
         ['P = (1/3, 1/3, 1/3)', '0', '0 when Q = P'],
         ['Q = (1/2, 0, 1/2)', '0', 'ln(3/2) ≈ .4055'],
@@ -837,59 +918,65 @@ const rademacherContent = {
     {/* ============================================================ §10 */}
     <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2 id={headingId(headings[9])}>{headings[9]}</H2>
 
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="1. Two inputs, three thresholds"
-      question={<>For inputs 2 and 5, the positive-threshold prediction rows
-        are <Math>{'(-1,-1)'}</Math>, <Math>{'(-1,+1)'}</Math>, <Math>{'(+1,+1)'}</Math>. Compute the exact empirical
-        complexity over all four sign patterns. Would adding <Math>{'(+1,-1)'}</Math> change it?</>}
-      hint={<>For each pattern, take the largest of the three normalized dot products. Do not average each
-        hypothesis&rsquo;s four values first.</>}>
-      <Prose>The maxima for signs <Math>{'(-,-)'}</Math>, <Math>{'(-,+)'}</Math>, <Math>{'(+,-)'}</Math>
-        , <Math>{'(+,+)'}</Math> are {practiceThresholds.maxima.map(value => num(value)).join(', ')}. Their average
-        is {num(practiceThresholds.complexity)}. Adding the missing prediction row makes every maximum 1, so complexity
-        becomes {num(practiceThresholdsPlus.complexity)}. Duplicating any existing row would
-        preserve {num(practiceThresholds.complexity)}.</Prose>
+    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="1. A sample with a repeated input"
+      question={<>The inputs are 1, 4 and 4: the last two observations share a value. Using positive thresholds
+        (predict <Math>{'+1'}</Math> at or above the cutoff), list every distinct prediction row on this sample and
+        compute the exact empirical complexity by enumerating all eight sign patterns.</>}
+      hint={<>Ask which cutoffs could ever separate the two observations at 4. For each sign pattern, take the best
+        row first; average only at the end.</>}>
+      <Prose>No cutoff can put one 4 on each side, so the observations at 4 always receive the same prediction. The
+        distinct rows are <Math>{'(-1,-1,-1)'}</Math>, <Math>{'(-1,+1,+1)'}</Math> and <Math>{'(+1,+1,+1)'}</Math>.
+        Three of the eight sign patterns are themselves rows and score 1. For each of the other five, the best row
+        agrees in two of the three positions and scores 1/3; four of those five split the two observations at 4,
+        which no row can do. The average is <Math>{'(3+5/3)/8'}</Math> = {to(practiceOne.complexity, 4)}, exactly
+        7/12, smaller than the 2/3 of three distinct inputs: the repeated input removes freedom.</Prose>
     </Practice></div>
 
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="2. A mysterious absolute value"
-      question={<>A colleague reports complexity {num(absoluteSingleton.complexity)} for a single fixed all-positive
-        rule on three observations. Your calculation gives {num(singletonModel.complexity)}. Explain how both numbers
-        might have been obtained, and why one cannot be pasted into the other&rsquo;s theorem without checking
-        conventions.</>}
-      hint={<>List the possible sums of three signs and ask whether the sign of that sum was retained.</>}>
-      <Prose>The ordinary expected signed sum is zero. The absolute sum has average 1.5,
-        giving {num(absoluteSingleton.complexity)} after division by 3. Taking the absolute value effectively permits
-        the rule&rsquo;s negative as well — which is why it returns the two-constant class&rsquo;s
-        value {num(constantModel.complexity)}. The definition has changed, so factors, centering properties and
-        associated risk statements must be checked rather than mixed.</Prose>
+    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="2. Translate a different convention"
+      question={<>A paper defines complexity
+        as <Math>{'\\mathbb E_\\sigma\\sup_{f\\in F}\\bigl|\\tfrac2n\\sum_i\\sigma_if(x_i)\\bigr|'}</Math>. Compute it for
+        the positive threshold class on the inputs −1, 0, 1. Why is the answer not simply twice this
+        lesson&rsquo;s {num(thresholdModel.complexity)}?</>}
+      hint={<>An absolute value lets each row count with either sign. Which class do the rows and their negatives
+        form together?</>}>
+      <Prose>With the absolute value, each row scores as well as its own negative would. The four threshold rows and
+        their negatives are exactly the six rows of thresholds in either orientation, whose value under this
+        lesson&rsquo;s convention is 5/6. The factor 2 then gives {to(2 * practiceTwo.complexity, 4)}, exactly 5/3 —
+        not 4/3. The paper&rsquo;s number measures a larger, symmetrised class and carries an extra factor, so its
+        theorem constants belong with its definition; neither number can be pasted into the other&rsquo;s
+        theorem.</Prose>
     </Practice></div>
 
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="3. Geometry with a different scale"
-      question={<>For <Math>{'x_1=(3,0)'}</Math>, <Math>{'x_2=(0,4)'}</Math>, and <Math>{'\\|w\\|_2\\leq2'}</Math>,
-        compute the exact score complexity and the feature-energy bound. Does an answer greater than 1 indicate a
-        bug?</>}
-      hint={<>Every signed sum has the same length. Include <Math>{'B'}</Math> and the division
-        by <Math>{'n'}</Math>.</>}>
-      <Prose>Every signed sum is <Math>{'(\\pm3,\\pm4)'}</Math>, length 5. The inner optimum
-        is <Math>{'2\\times5/2='}</Math>{num(practiceGeometry.maxima[0])} for every sign pattern, so the average
-        is {num(practiceGeometry.complexity)}. The energy bound is
-        also <Math>{'2\\sqrt{9+16}/2='}</Math>{num(practiceGeometry.energyUpper)}. These are unrestricted real scores,
-        not outputs constrained to <Math>{'[-1,1]'}</Math>; the unit ceiling does not apply. A risk theorem still
-        requires its stated loss range or a valid margin transformation.</Prose>
+    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="3. Three inputs in the plane"
+      question={<>For <Math>{'x_1=x_2=(1,0)'}</Math>, <Math>{'x_3=(0,2)'}</Math> and <Math>{'\\|w\\|_2\\leq3'}</Math>,
+        compute the exact score complexity, the feature-energy bound and the largest-row bound. Does an answer greater
+        than 1 indicate a bug?</>}
+      hint={<>There are eight sign patterns, but the signed sum depends only on whether the first two signs agree.
+        Include <Math>{'B'}</Math> and the division by <Math>{'n'}</Math>.</>}>
+      <Prose>The signed sum is <Math>{'((\\sigma_1+\\sigma_2),\\,2\\sigma_3)'}</Math>. When the first two signs agree
+        (half the patterns) its length is <Math>{'2\\sqrt2'}</Math>; when they disagree it is 2. The exact complexity
+        is <Math>{'3\\cdot\\tfrac12(2\\sqrt2+2)/3=\\sqrt2+1\\approx'}</Math>{to(practiceThree.complexity, 4)}. The
+        energy bound is <Math>{'3\\sqrt{1+1+4}/3=\\sqrt6\\approx'}</Math>{to(practiceThree.energyUpper, 4)}, and the
+        largest-row bound is <Math>{'3\\cdot2/\\sqrt3\\approx'}</Math>{to(practiceThree.maxRowUpper, 4)}. Values above
+        1 are expected: these are unrestricted real scores, not outputs constrained to <Math>{'[-1,1]'}</Math>. A risk
+        theorem still requires its stated loss range or a valid margin transformation.</Prose>
     </Practice></div>
 
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="4. Compare a finite-class bound correctly"
-      question={<>There are eight distinct sign-valued hypotheses on 200 observations. Compute Massart&rsquo;s bound.
-        If 1,000 duplicate copies of those same rows are added to the file, what changes?</>}
-      hint={<>Use natural logarithms and the number of distinct prediction vectors. Separate a bound from the exact
-        quantity.</>}>
-      <Prose>The bound is <Math>{'\\sqrt{2\\ln 8/200}\\approx'}</Math>{num(massartSignBound(8, 200))}. The exact
-        complexity may be smaller. Duplicate rows leave every maximum and the exact complexity unchanged. Counting
-        copies inside the logarithm would give {num(massartSignBound(1008, 200))} — a valid but unnecessarily looser
-        upper bound; deduplicating restores the original calculation.</Prose>
+    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="4. Symmetrising a finite class"
+      question={<>A finite class has six distinct sign-valued rules on 150 observations. Compute Massart&rsquo;s bound.
+        A colleague adds the negation of every rule, giving twelve distinct rules. What happens to the bound, and can
+        the exact complexity change?</>}
+      hint={<>Negations are not duplicates. Compare the new class with this lesson&rsquo;s absolute-value
+        convention.</>}>
+      <Prose>The bound is <Math>{'\\sqrt{2\\ln6/150}\\approx'}</Math>{to(massartSignBound(6, 150), 4)}, rising
+        to <Math>{'\\sqrt{2\\ln12/150}\\approx'}</Math>{to(massartSignBound(12, 150), 4)} with twelve rules. Unlike
+        duplicated rows, negations are genuinely new rows, so the exact complexity can increase: the class is
+        enlarged. It becomes exactly the absolute-value complexity of the original six rules, since each pattern now
+        scores the larger of a row&rsquo;s match and its negative&rsquo;s.</Prose>
     </Practice></div>
 
     <div className="lesson-exercise" data-lesson-exercise=""><Practice title="5. Repair a loss comparison"
-      question={<>Margins are <Math>{'[-.1,.2,.8]'}</Math> and <Math>{'\\rho=.4'}</Math>. Calculate the ramp loss, then
+      question={<>Margins are <Math>{'[-.05,.3,.45,.9]'}</Math> and <Math>{'\\rho=.8'}</Math>. Calculate the ramp loss, then
         explain what is wrong with &ldquo;logistic loss is 1/4-Lipschitz, therefore its classification guarantee is
         always four times better than hinge.&rdquo;</>}
       hint={<>Distinguish a sigmoid probability from <Math>{'\\ln(1+\\exp(-m))'}</Math>, and distinguish a gap bound
@@ -902,45 +989,53 @@ const rademacherContent = {
         term is not a universal classification comparison.</Prose>
     </Practice></div>
 
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="6. The apparently perfect singleton certificate"
-      question={<>An agent memorizes a training set with a flexible model, defines <Math>{'F'}</Math> afterward as just
-        that fitted function, computes complexity zero and claims that only the confidence term is needed. Identify the
-        missing condition and give two valid ways to proceed.</>}
-      hint={<>Ask when <Math>{'F'}</Math> was fixed relative to the sample used for the theorem.</>}>
-      <Prose>The class is sample-dependent, so the fixed-class proof does not apply. One option is to analyze a
-        predeclared class covering all possible selected models, with its actual complexity. Another is to freeze the
-        model and evaluate it on genuinely independent data with a fixed-predictor concentration result. An appropriate
-        theorem for data-dependent classes is a further route, but cannot be assumed from the ordinary
-        statement.</Prose>
+    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="6. A bound after cross-validation"
+      question={<>A team tunes an RBF kernel&rsquo;s bandwidth over 40 values by 5-fold cross-validation on all 2,000
+        observations. For the chosen bandwidth they set the RKHS radius to the fitted model&rsquo;s norm and report the
+        empirical-complexity bound with <Math>{'\\delta=.05'}</Math> and <Math>{'K=1'}</Math>, on the same 2,000
+        observations. What accounting is missing? Give two valid ways to proceed.</>}
+      hint={<>Count the choices made after looking at the data, and ask when each class was fixed.</>}>
+      <Prose>Two things were chosen with the data: the bandwidth (one of 40 classes) and the radius (set from the
+        fitted norm), yet the bound treats the final class as fixed in advance with <Math>{'K=1'}</Math>. One repair is
+        to predeclare the 40 bandwidths and a finite grid of radii — say 5 — and use the smallest grid radius covering
+        the fitted norm with allowance <Math>{'\\delta/200'}</Math>: the confidence term grows
+        from <Math>{'3\\sqrt{\\ln 40/4000}\\approx' + to(3 * globalThis.Math.sqrt(globalThis.Math.log(40) / 4000), 3)}</Math> (the
+        reported <Math>{'K=1'}</Math>) to <Math>{'3\\sqrt{\\ln 8000/4000}\\approx' + to(3 * globalThis.Math.sqrt(globalThis.Math.log(8000) / 4000), 3)}</Math>.
+        The other is to split the data: choose bandwidth and radius on one part, then compute the bound, or simply a
+        held-out estimate, on an independent part with <Math>{'K=1'}</Math>. Cross-validation itself is useful
+        evidence for the choice, but it is not a certificate.</Prose>
     </Practice></div>
 
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="7. Diagnose the real experiment"
-      question={<>The <Math>{'B=4'}</Math> candidate has {selected.assessment.errors}/80 assessment errors, but
-        its <Math>{'\\rho=1'}</Math> bound expression is about {to(fittedModels[4].bounds[1].rawUpper, 4)}. Does this
-        disprove the theorem? Should we choose <Math>{'B=2'}</Math> merely because its expression is smaller? Would
-        10,000 more sign draws solve the problem?</>}
-      hint={<>Distinguish the population assumptions, the raw upper expression, the declared validation rule and which
-        part uses Monte Carlo.</>}>
-      <Prose>No. An upper expression above 1 is uninformative, not contradicted by a small measured error; the real
-        fixed-corpus experiment also does not establish the iid deployment assumptions. The supplied selection rule
-        chooses <Math>{'B=' + selection.chosenRadius}</Math> by validation, and the bound is not a test-error
-        prediction. Its displayed value uses the analytic energy upper bound, so more sign draws would not alter that
-        calculation at all. A refined complexity analysis could change a bound, while better validation or additional
-        independent data could change the practical evidence; those are separate tasks.</Prose>
+    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="7. Is the theorem violated?"
+      question={<>A study trains on 2,000 iid observations and reports a margin-bound expression of 0.62
+        at <Math>{'\\delta=.05'}</Math> for its selected classifier. It then measures an error of 0.71 on 100 fresh
+        assessment observations. One reader says the theorem has been violated; another says the bound promised error
+        at most 0.62 on the deployment stream. Assess both claims.</>}
+      hint={<>The 0.71 is itself an estimate. Over what is the probability in the theorem taken, and what population
+        does it describe?</>}>
+      <Prose>Neither claim follows. The assessment error is a 100-row estimate of the risk; a one-sided Hoeffding bound
+        at 95% puts the risk at least <Math>{'0.71-\\sqrt{\\ln 20/200}\\approx'}</Math>{to(0.71 - globalThis.Math.sqrt(globalThis.Math.log(20) / 200), 3)},
+        so a risk at or below 0.62 is not excluded. Even if the risk did exceed 0.62, the theorem allows failure with
+        probability <Math>{'\\delta'}</Math> over the training draw, and it only applies when the classifier came from
+        the declared class with its comparisons accounted for. The second reader overstates it too: the bound concerns
+        the risk on the population that produced the training sample, with probability over that draw; it says nothing
+        about a deployment stream with a different distribution, nor about the error rate of any finite stretch of
+        it.</Prose>
     </Practice></div>
 
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="8. Audit a random-label “upper bound”"
-      question={<>A neural optimizer reaches mean signed correlation .35 over 200 random-label fits. Its author
-        calls .35 an upper bound on the whole architecture&rsquo;s Rademacher complexity and inserts it into a 95% risk
-        bound. Name the two distinct issues, even if the underlying sample were iid.</>}
-      hint={<>One issue is the direction of inner optimization error. The other is finite simulation
-        uncertainty.</>}>
-      <Prose>The achieved correlation is no larger than the supremum; an imperfect optimizer supplies lower evidence
-        about capacity, not a certified upper value. Even if the supremum were exact, averaging only 200 random-sign
-        draws would estimate empirical complexity and need a justified upper correction with its own failure allowance.
-        The class, output bounds and loss transformation must also match the theorem. Increasing the number of
-        imperfect fits addresses neither the missing optimization certificate nor the loss-class distinction
-        automatically.</Prose>
+    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="8. Audit a Gaussian-complexity estimate"
+      question={<>A report estimates the Gaussian complexity of a unit-ball linear class on a fixed sample by averaging
+        {' '}<Math>{'\\|\\sum_ig_ix_i\\|/n'}</Math> over 500 draws of independent standard-normal <Math>{'g_i'}</Math>,
+        gets 0.21, and inserts <Math>{'2\\times0.21'}</Math> as the complexity term of this lesson&rsquo;s empirical
+        theorem. Name two distinct problems, even if the sample were iid.</>}
+      hint={<>One problem is which quantity the theorem needs. The other is finite simulation.</>}>
+      <Prose>First, the theorem needs the Rademacher complexity, and Gaussian complexity is a different quantity. In
+        this normalization, Jensen&rsquo;s inequality gives Rademacher
+        ≤ <Math>{'\\sqrt{\\pi/2}'}</Math> × Gaussian, so even an exact 0.21 only licenses a term
+        of <Math>{'2\\sqrt{\\pi/2}\\,(0.21)\\approx'}</Math>{to(2 * globalThis.Math.sqrt(globalThis.Math.PI / 2) * 0.21, 3)}, not 0.42.
+        Second, 0.21 is a 500-draw estimate, not the expectation: it needs a justified upper correction with its own
+        failure allowance added to <Math>{'\\delta'}</Math>, and because Gaussian draws are unbounded the bounded-range
+        Hoeffding correction of section 7 does not apply as written.</Prose>
     </Practice></div>
 
     {/* ============================================================ §11 */}</section>
@@ -950,25 +1045,26 @@ const rademacherContent = {
       derive a norm-ball best response, choose a margin threshold and account for the comparisons you made, and look at
       a vacuous number and say precisely what it does and does not rule out.</Prose>
 
-    <LessonTable caption="Readiness check"
-      headers={['you should be able to', 'where it was taught']}
+    <Table caption="Readiness check"
+      headings={['You should be able to', 'Where it was taught']}
       rows={[
-        ['Compute an exact empirical complexity by enumerating sign patterns', 'Section 1, figures 1–2, investigation 1'],
-        ['Explain why maximum-then-average differs from average-then-maximum', 'Section 1, figure 2'],
-        ['Reproduce the duplicate, translation, convex-average and scaling nulls', 'Section 2, investigation 1'],
-        ['State the convention in force, and what an absolute value changes', 'Section 2, figure 3, practice 2'],
-        ['Build a loss class and use the exact one-half identity for binary hypotheses', 'Section 3, figure 5, practice 5'],
-        ['Say what 1 − δ ranges over, and what "simultaneously" licenses', 'Section 3, figure 4'],
-        ['Follow the pair-swap argument and locate where the factor 2 enters', 'Section 4, figure 6'],
-        ['Derive the norm-ball best response and its two upper bounds', 'Section 5, figures 7–8, investigation 2'],
-        ['Compute a kernel complexity from inner products alone', 'Section 5, figure 9, investigation 2'],
-        ['Apply Massart and Sauer inside their stated ranges', 'Section 5, practice 4'],
-        ['Distinguish a margin loss from a probability map, and use the right constant', 'Section 6, figure 11'],
-        ['Assemble a margin bound term by term and see the scale null', 'Section 6, figure 12, investigation 3'],
-        ['Account for K predeclared comparisons with a union bound', 'Section 6, investigation 3'],
-        ['Correct a Monte Carlo estimate, and say which failure allowance it spends', 'Section 7, figure 13, practice 8'],
-        ['Apply a declared selection rule before looking at assessment', 'Section 8, investigation 4'],
-        ['Report a vacuous bound honestly beside a model that works', 'Section 8, figures 15–16, practice 7'],
+        ['Compute an exact empirical complexity by enumerating sign patterns', 'Section 1, the cutoff and best-row drawings; practice 1'],
+        ['Explain why maximum-then-average differs from average-then-maximum', 'Section 1, the best-response grid'],
+        ['Use the duplicate, translation, convex-average and scaling properties', 'Section 2, the properties table'],
+        ['State the convention in force, and what an absolute value changes', 'Section 2; practice 2'],
+        ['Build a loss class and use the exact one-half identity for binary hypotheses', 'Section 3, the mistake-row drawing'],
+        ['Say what 1 − δ ranges over, and what "simultaneously" licenses', 'Section 3, the three-term drawing'],
+        ['Follow the pair-swap argument and locate where the factor 2 enters', 'Section 4, the swap drawing'],
+        ['Explain the 1/n bounded-differences step behind the confidence term', 'Section 4, the replaced-observation drawing'],
+        ['Derive the norm-ball best response and its two upper bounds', 'Section 5, the ball drawing; practice 3'],
+        ['Compute a kernel complexity from inner products alone', 'Section 5, the Gram drawing'],
+        ['Apply Massart and Sauer inside their stated ranges', 'Section 5, the Massart bars; practice 4'],
+        ['Distinguish a margin loss from a probability map, and use the right constant', 'Section 6, the two loss panels; practice 5'],
+        ['Assemble a margin bound term by term', 'Section 6, the ρ drawing'],
+        ['Account for K predeclared comparisons with a union bound', 'Section 6; practice 6'],
+        ['Correct a Monte Carlo estimate, and say which failure allowance it spends', 'Section 7; practice 8'],
+        ['Apply a declared selection rule before looking at assessment', 'Section 8, the candidates table'],
+        ['Report a vacuous bound honestly beside a model that works', 'Section 8, the budget drawings; practice 7'],
       ]} /></section>
 
     <Sources alternatives={<><Prose>Use these after the core route. The lesson is self-contained; each of these offers
@@ -1003,7 +1099,7 @@ const rademacherContent = {
         with the question you want answered rather than treating them as interchangeable certificates.</li>
       <li><a href={provenance.doi}>UCI Banknote Authentication</a>, {provenance.creator}, licensed{' '}
         <a href={provenance.licenseUrl}>{provenance.license}</a> — the actual observations. This page serves{' '}
-        <a href={provenance.file} download>its own unchanged copy</a>, {provenance.bytes.toLocaleString('en-US')} bytes,
+        <a href={provenance.file} download>its own unmodified copy</a>, {provenance.bytes.toLocaleString('en-US')} bytes,
         SHA-256 <Code>{provenance.sha256}</Code>, beside its <a href={provenance.attribution}>attribution</a>, which
         records the extraction, the added columns and what the source record does not supply. It also
         serves <a href={provenance.calculationProgram} download>complexity_calculations.py</a> and{' '}
@@ -1017,14 +1113,13 @@ const rademacherContent = {
       sophisticated complexity calculation cannot repair a mislabeled target, a leaked feature or a test population
       different from the one named in the claim.</Prose>
 
-    <Prose>Sections 1–7 use constructed inputs: the small sign tables are exactly enumerated, while section 7's
+    <Prose>Sections 1–7 use constructed inputs: the small sign tables are exactly enumerated, while section 7&rsquo;s
       Monte Carlo table records seeded estimates and their upper corrections. Both are reproducible by the program above.
       Section 8&rsquo;s numbers are measurements on the identified real dataset under one declared protocol, with
       the {experimentSettings.radii.length} budgets and {experimentSettings.rhoValues.length} margin thresholds fixed
-      before the run and the {80} assessment rows scored after the selection was committed. The tables in figures 15
-      and 16 are recomputed in your browser from the served rows and the recorded coefficients, and reproduce the
-      program&rsquo;s own numbers exactly; they are not a second experiment. None of this is a benchmark, and none of
-      it is a certificate about any future dataset.</Prose>
+      before the run and the 80 assessment rows scored after the selection was committed. The section 8 drawings
+      recompute margins and ramp means in your browser from the served rows and the program&rsquo;s coefficients. None
+      of this is a benchmark, and none of it is a certificate about any future dataset.</Prose>
   </div>,
 };
 

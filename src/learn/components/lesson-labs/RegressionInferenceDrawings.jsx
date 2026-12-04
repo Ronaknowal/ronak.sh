@@ -1,17 +1,19 @@
-import { RegressionDrawing as Drawing, RegressionLabel as Label, RegressionValue as Value, RegressionWire as Wire, RegressionOperation as Operation, RegressionPath, RegressionPlot, RegressionSeriesLabel } from './LinearLogisticDrawings.jsx';
+import { PlotText, RegressionDrawing as Drawing, RegressionLabel as Label, RegressionValue as Value, RegressionWire as Wire, RegressionOperation as Operation, RegressionPlot, plotLayout } from './LinearLogisticDrawings.jsx';
 export function HeldOutDifferenceDrawing() {
   const rows = [['prior', .647514], ['logistic', .646604]];
-  return <RegressionPlot name="regression-tiny-held-out-gain" description="Recorded test log losses from the unchanged synthetic programme differ by only 0.000910 after rounding" xDomain={[0, 3]} yDomain={[.645, .650]} xLabel="Same 60 test rows, two frozen rules" yLabel="Test log loss (magnified vertical range)" yTickDigits={6} caption="Recorded, not live training. The y-axis deliberately starts at 0.645; these are points, not zero-based bars. The mean-loss improvement is 0.000910 using the printed six-decimal outputs.">
-    {({
-      xScale,
-      yScale,
-      left
-    }) => <>
-      {rows.map(([name, value], index) => <g key={name}>
-        <circle cx={xScale(index + 1)} cy={yScale(value)} r={6} fill={index ? '#bb9aec' : '#eeeae3'} />
-        <RegressionSeriesLabel target={[xScale(index + 1), yScale(value)]} position={[left + 4, index ? 230 : 48]} color={index ? '#bb9aec' : '#eeeae3'}>{name} {value}</RegressionSeriesLabel>
-      </g>)}
-    </>}
+  return <RegressionPlot name="regression-tiny-held-out-gain" description="Recorded test log losses from the unchanged synthetic programme differ by only 0.000910 after rounding" xDomain={[0, 3]} xTicks={[1, 2]} yDomain={[.645, .650]} xLabel="Same 60 test rows: prior rule (1) and logistic rule (2)" yLabel="Test log loss (magnified vertical range)" yTickDigits={6} caption="Recorded, not live training. The y-axis deliberately starts at 0.645; these are points, not zero-based bars. The mean-loss improvement is 0.000910 using the printed six-decimal outputs.">
+    {scales => {
+      const { xScale, yScale } = scales;
+      const layout = plotLayout(scales);
+      rows.forEach(([, value], index) => layout.dot(xScale(index + 1), yScale(value), 8));
+      const labels = rows.map(([name, value], index) => layout.place(`${name} ${value}`, layout.near(xScale(index + 1), yScale(value), 11, index ? ['below', 'belowLeft', 'left', 'above'] : ['above', 'aboveRight', 'right', 'below'])));
+      return <>
+        {rows.map(([name, value], index) => <g key={name}>
+          <circle cx={xScale(index + 1)} cy={yScale(value)} r={6} fill={index ? '#bb9aec' : '#eeeae3'} />
+          <PlotText at={labels[index]} color={index ? '#bb9aec' : '#eeeae3'}>{name} {value}</PlotText>
+        </g>)}
+      </>;
+    }}
   </RegressionPlot>;
 }
 export function RealDataSplitDrawing() {
@@ -49,16 +51,21 @@ export function GaussianErrorDrawing() {
   const outcomes = Array.from({
     length: 121
   }, (_, index) => -1 + index * .05);
-  return <RegressionPlot name="regression-gaussian-errors" description="At a fixed feature input, a unit-variance Gaussian model centers its outcome density at the predicted mean 2; moving a target farther away increases squared residual and negative log density" xDomain={[-1, 5]} yDomain={[0, .45]} xLabel="Outcome y, for one fixed input x" yLabel="Conditional density (not probability mass)" caption="Separate assumed-noise illustration: mean 2, σ=1. Density is exp(−(y−2)²/2)/√(2π). Areas under intervals are probabilities; the curve height itself is a density.">
-    {({
-      xScale,
-      yScale,
-      left
-    }) => <>
-      <RegressionPath points={outcomes.map(y => [y, Math.exp(-((y - 2) ** 2) / 2) / Math.sqrt(2 * Math.PI)])} xScale={xScale} yScale={yScale} />
-      <line x1={xScale(2)} x2={xScale(2)} y1={yScale(0)} y2={yScale(1 / Math.sqrt(2 * Math.PI))} stroke="#eeeae3" strokeDasharray="4 4" />
-      <RegressionSeriesLabel target={[xScale(1.4), yScale(Math.exp(-(.6 ** 2) / 2) / Math.sqrt(2 * Math.PI))]} position={[left + 4, 48]}>assumed density</RegressionSeriesLabel>
-    </>}
+  return <RegressionPlot name="regression-gaussian-errors" description="At a fixed feature input, a unit-variance Gaussian model centers its outcome density at the predicted mean 2; moving a target farther away increases squared residual and negative log density" xDomain={[-1, 5]} xTicks={[-1, 0, 1, 2, 3, 4, 5]} yDomain={[0, .45]} yTicks={[0, .2, .4]} xLabel="Outcome y, for one fixed input x" yLabel="Conditional density (not probability mass)" caption="Separate assumed-noise illustration: mean 2 (white dashed line), σ=1. Density is exp(−(y−2)²/2)/√(2π). Areas under intervals are probabilities; the curve height itself is a density.">
+    {scales => {
+      const { xScale, yScale } = scales;
+      const layout = plotLayout(scales);
+      const density = y => Math.exp(-((y - 2) ** 2) / 2) / Math.sqrt(2 * Math.PI);
+      const points = outcomes.map(y => [xScale(y), yScale(density(y))]);
+      const centre = [[xScale(2), yScale(0)], [xScale(2), yScale(density(2))]];
+      layout.line(points).line(centre);
+      const at = layout.place('assumed density', layout.along(points.slice(70, 115), 8, 10));
+      return <>
+        <polyline points={points.map(point => point.join(',')).join(' ')} fill="none" stroke="#bb9aec" strokeWidth={2} />
+        <line x1={centre[0][0]} x2={centre[1][0]} y1={centre[0][1]} y2={centre[1][1]} stroke="#eeeae3" strokeDasharray="4 4" />
+        <PlotText at={at} color="#bb9aec">assumed density</PlotText>
+      </>;
+    }}
   </RegressionPlot>;
 }
 export function SparseDesignDrawing() {
@@ -93,20 +100,20 @@ export function GeneralizedLinearDrawing() {
     <Operation x={245} y={201} label="σ" />
     <Wire points={[[75, 225], [75, 276]]} />
     <Wire points={[[245, 225], [245, 276]]} />
-    <Value x={75} y={299} label="mean hours" value="xᵀβ" width={126} />
-    <Value x={245} y={299} label="probability" value="σ(xᵀβ)" width={126} />
-    <Label x={75} y={377}>Gaussian noise</Label>
-    <Label x={245} y={377}>Bernoulli labels</Label>
+    <Value x={75} y={299} label="mean hours" value="xᵀβ" width={126} labelPosition="below" />
+    <Value x={245} y={299} label="probability" value="σ(xᵀβ)" width={126} labelPosition="below" />
+    <Label x={75} y={390}>Gaussian noise</Label>
+    <Label x={245} y={390}>Bernoulli labels</Label>
   </Drawing>;
 }
 export function DecisionCostDrawing() {
-  return <Drawing name="regression-action-costs" height={642} description="One probability branches to expected cost of warning and remaining quiet; false-warning cost times one minus probability competes with missed-deadline cost times probability" caption="Separate calibrated-probability illustration: p=0.3, false-warning cost 1, missed-deadline cost 4. Compare expected costs 0.7 and 1.2; warning is cheaper. This is a decision calculation, not another model fit.">
+  return <Drawing name="regression-action-costs" height={642} description="One probability branches to expected cost of warning and remaining quiet; false-warning cost times one minus probability competes with missed-deadline cost times probability" caption="Separate calibrated-probability illustration: p=0.3, false-warning cost 1, missed-deadline cost 4. The two lower boxes are expected costs: 0.7 if a warning is issued and 1.2 if not, so warning is cheaper. This is a decision calculation, not another model fit.">
     <Value x={160} y={60} label="missed-deadline probability" value="p = 0.3" />
-    <Wire points={[[160, 83], [160, 111], [75, 111], [75, 161]]} />
-    <Wire points={[[160, 83], [160, 111], [245, 111], [245, 161]]} />
-    <Value x={75} y={184} label="on-time probability" value="1−p = 0.7" width={140} />
-    <Value x={245} y={184} label="miss probability" value="p = 0.3" width={140} />
-    <Wire points={[[75, 207], [8, 207], [8, 343], [56, 343]]} />
+    <Wire points={[[160, 83], [160, 111], [125, 111], [125, 161]]} />
+    <Wire points={[[160, 83], [160, 111], [195, 111], [195, 161]]} />
+    <Value x={75} y={184} label="on time" value="1−p = 0.7" width={140} />
+    <Value x={245} y={184} label="missed" value="p = 0.3" width={140} />
+    <Wire points={[[75, 207], [2, 207], [2, 343], [56, 343]]} />
     <Wire points={[[245, 207], [319, 207], [319, 343], [264, 343]]} />
     <Value x={80} y={280} label="false-warning cost" value="1" role="input" width={70} />
     <Value x={240} y={280} label="miss cost" value="4" role="input" width={70} />
@@ -114,10 +121,10 @@ export function DecisionCostDrawing() {
     <Wire points={[[240, 303], [240, 319]]} />
     <Operation x={80} y={343} label="×" />
     <Operation x={240} y={343} label="×" />
-    <Wire points={[[80, 367], [8, 367], [8, 442], [17, 442]]} />
+    <Wire points={[[80, 367], [2, 367], [2, 442], [17, 442]]} />
     <Wire points={[[240, 367], [319, 367], [319, 442], [303, 442]]} />
-    <Value x={80} y={442} label="warn: expected cost" value="0.7" width={126} />
-    <Value x={240} y={442} label="quiet cost" value="1.2" width={126} />
+    <Value x={80} y={442} label="cost if warned" value="0.7" width={126} />
+    <Value x={240} y={442} label="cost if quiet" value="1.2" width={126} />
     <Wire points={[[80, 465], [80, 540], [136, 540]]} />
     <Wire points={[[240, 465], [240, 540], [184, 540]]} />
     <Operation x={160} y={540} label="≤" />
@@ -158,22 +165,23 @@ export function RobustLossDrawing() {
     color: '#e99a61',
     evaluate: residual => Math.abs(residual) <= 1 ? residual ** 2 / 2 : Math.abs(residual) - .5
   }];
-  return <>{losses.map(loss => <RegressionPlot key={loss.name} name={'regression-robust-' + (loss.name.startsWith('Huber') ? 'huber' : 'square')} description={loss.name + ' loss uses the same residual and vertical scales as the comparison'} xDomain={[-3, 3]} yDomain={[0, 5]} xLabel="Residual e = observed − estimated" yLabel={loss.name + ' loss'} caption={loss.name.startsWith('Huber') ? 'Near zero this is the same quadratic. Beyond |e|=1 its slope has magnitude 1, so large vertical errors no longer produce ever-growing score derivatives.' : 'At |e|=3 the loss is 4.5. Its derivative magnitude is |e|, so a large residual exerts greater vertical influence.'}>
-    {({
-        xScale,
-        yScale
-      }) => <>
-      <RegressionPath points={Array.from({
-          length: 121
-        }, (_, index) => {
-          const residual = -3 + index / 20;
-          return [residual, loss.evaluate(residual)];
-        })} xScale={xScale} yScale={yScale} color={loss.color} />
-      <RegressionSeriesLabel target={[xScale(2), yScale(loss.evaluate(2))]}
-        position={[xScale(1), yScale(4.2) - 8]} color={loss.color} anchor="middle">
-        {loss.name}
-      </RegressionSeriesLabel>
-    </>}
+  return <>{losses.map(loss => <RegressionPlot key={loss.name} name={'regression-robust-' + (loss.name.startsWith('Huber') ? 'huber' : 'square')} description={loss.name + ' loss uses the same residual and vertical scales as the comparison'} xDomain={[-3, 3]} xTicks={[-3, -2, -1, 0, 1, 2, 3]} yDomain={[0, 5]} yTicks={[0, 2.5, 5]} xLabel="Residual e = observed − estimated" yLabel={loss.name + ' loss'} caption={loss.name.startsWith('Huber') ? 'Near zero this is the same quadratic. Beyond |e|=1 its slope has magnitude 1, so large vertical errors no longer produce ever-growing score derivatives.' : 'At |e|=3 the loss is 4.5. Its derivative magnitude is |e|, so a large residual exerts greater vertical influence.'}>
+    {scales => {
+      const { xScale, yScale } = scales;
+      const layout = plotLayout(scales);
+      const points = Array.from({
+        length: 121
+      }, (_, index) => {
+        const residual = -3 + index / 20;
+        return [xScale(residual), yScale(loss.evaluate(residual))];
+      });
+      layout.line(points);
+      const at = layout.place(loss.name, [...layout.near(xScale(0), yScale(4.2), 0, ['above']), ...layout.along(points.slice(70, 115), 8, 10)]);
+      return <>
+        <polyline points={points.map(point => point.join(',')).join(' ')} fill="none" stroke={loss.color} strokeWidth={2} />
+        <PlotText at={at} color={loss.color}>{loss.name}</PlotText>
+      </>;
+    }}
   </RegressionPlot>)}</>;
 }
 export function StreamingUpdateDrawing() {
@@ -187,12 +195,12 @@ export function StreamingUpdateDrawing() {
     <Wire points={[[72, 155], [72, 219], [136, 219]]} />
     <Wire points={[[243, 118], [243, 219], [184, 219]]} />
     <Operation x={160} y={219} label="∇" />
-    <Label x={160} y={276} role="computed">Batch objective gradient</Label>
+    <Label x={152} y={276} role="computed" anchor="end">batch gradient</Label>
     <Wire points={[[160, 243], [160, 311]]} />
     <Wire points={[[310, 95], [315, 95], [315, 335], [184, 335]]} />
     <Operation x={160} y={335} label="−η∇" />
     <Wire points={[[160, 359], [160, 401]]} />
-    <Value x={160} y={424} label="next β" value="updated coefficients" role="parameter" width={194} />
+    <Value x={160} y={424} label="next β" value="updated coefficients" role="parameter" width={194} labelPosition="right" />
     <Label x={160} y={497}>Next batch reuses this saved state</Label>
   </Drawing>;
 }
@@ -247,20 +255,23 @@ export function CurvatureWorkDrawing() {
     <Label x={160} y={578} role="computed">Hv = [0.25, 0.475]</Label>
   </Drawing>;
 }
+
 export function QuasiSeparationDrawing() {
-  return <RegressionPlot name="regression-quasi-separation" description="A fixed four-row example has label zero at minus one, both labels at zero, and label one at plus one; increasing the slope can improve the outside rows while the coincident conflicting rows stay at probability one half" xDomain={[-1.5, 1.5]} yDomain={[-2.5, 2.5]} xLabel="New fixed feature fixture" yLabel="Score at w=2, b=0" caption="The single center mark represents two observations with the same feature and different labels. No point is displaced to suggest different scores. Increasing w improves the outside likelihood terms while both center terms remain log(2).">
-    {({
-      xScale,
-      yScale,
-      left,
-      right
-    }) => <>
-      <line x1={left} x2={right} y1={yScale(0)} y2={yScale(0)} stroke="#969b9f" strokeDasharray="4 4" />
-      <RegressionPath points={[[-1, -2], [1, 2]]} xScale={xScale} yScale={yScale} />
-      {[-1, 0, 1].map(input => <circle key={input} cx={xScale(input)} cy={yScale(2 * input)} r={5} fill="#bb9aec" />)}
-      <Label x={xScale(-1)} y={yScale(-2) - 16} role="target">y=0</Label>
-      <Label x={xScale(1)} y={yScale(2) - 16} role="target">y=1</Label>
-      <RegressionSeriesLabel target={[xScale(0), yScale(0)]} position={[left + 4, 235]} color="#eeeae3">same x: y=0 and y=1</RegressionSeriesLabel>
-    </>}
+  return <RegressionPlot name="regression-quasi-separation" description="A fixed four-row example has label zero at minus one, both labels at zero, and label one at plus one; increasing the slope can improve the outside rows while the coincident conflicting rows stay at probability one half" xDomain={[-1.5, 1.5]} xTicks={[-1, 0, 1]} yDomain={[-3, 3.5]} yTicks={[-2, 0, 2]} xLabel="New fixed feature fixture" yLabel="Score at w=2, b=0" caption="The single center mark stands for two observations with the same feature value x=0 and different labels, y=0 and y=1. No point is displaced to suggest different scores. Increasing w improves the outside likelihood terms while both center terms remain log(2). The dashed gray line is score 0.">
+    {scales => {
+      const { xScale, yScale, left, right } = scales;
+      const layout = plotLayout(scales);
+      const zero = [[left, yScale(0)], [right, yScale(0)]];
+      const line = [[xScale(-1), yScale(-2)], [xScale(1), yScale(2)]];
+      layout.line(zero).line(line);
+      [-1, 0, 1].forEach(input => layout.dot(xScale(input), yScale(2 * input), 7));
+      const labels = [[-1, 'y=0', ['belowRight', 'right', 'below', 'left']], [0, 'y=0, y=1', ['belowRight', 'aboveLeft', 'below', 'above']], [1, 'y=1', ['aboveLeft', 'left', 'above', 'right']]].map(([input, text, order]) => [input, text, layout.place(text, layout.near(xScale(input), yScale(2 * input), 10, order))]);
+      return <>
+        <line x1={left} x2={right} y1={yScale(0)} y2={yScale(0)} stroke="#969b9f" strokeDasharray="4 4" />
+        <polyline points={line.map(point => point.join(',')).join(' ')} fill="none" stroke="#bb9aec" strokeWidth={2} />
+        {[-1, 0, 1].map(input => <circle key={input} cx={xScale(input)} cy={yScale(2 * input)} r={5} fill="#bb9aec" />)}
+        {labels.map(([input, text, at]) => <PlotText key={input} at={at}>{text}</PlotText>)}
+      </>;
+    }}
   </RegressionPlot>;
 }

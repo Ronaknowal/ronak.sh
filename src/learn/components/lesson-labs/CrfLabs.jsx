@@ -1,89 +1,167 @@
-import { useMemo, useState } from 'react';
-import { LessonTable } from './LessonElements.jsx';
-import { CrfBar, CrfPathLedger, number } from './CrfFigures.jsx';
-import { chainDistribution, factorPresets, independentDistribution, initialFactors, normalizationBranches, sameWinners, validFactors } from '../../data/crf-models.js';
+import { useState } from 'react';
+import { chainDistribution, normalizationBranches } from '../../data/crf-models.js';
+import { Investigation } from './LessonInvestigation.jsx';
+import { TrellisBody, PathBars, trellisLayout } from './CrfFigures.jsx';
+import { Canvas, Key, Label, NumberSlider, Table, ink, round, signed, textWidth, trim } from './CrfShared.jsx';
 
-function Trellis({ model, selected }) {
-  const selectedPath = model.paths.find(path => path.name === selected);
-  return <div>
-    <svg className="crf-trellis" viewBox="0 0 280 220" role="img" aria-label={`Two-position trellis, selected path ${selected}. Four pair edges connect the two A/B rows.`}>
-      <text x="22" y="20">Position 1</text><text x="22" y="205">Position 2</text>
-      {model.paths.map(path => <line key={path.name} x1={path.i ? 210 : 70} y1="60" x2={path.j ? 210 : 70} y2="160" style={{ stroke: selected === path.name ? '#e2bb5c' : '#647468', strokeWidth: selected === path.name ? 3 : 1, strokeDasharray: selected === path.name ? undefined : '5 5' }} />)}
-      {[0, 1].flatMap(position => ['A', 'B'].map((label, index) => <g key={`${position}${label}`}><circle cx={index ? 210 : 70} cy={position ? 160 : 60} r="23" /><text x={index ? 210 : 70} y={position ? 165 : 65} textAnchor="middle">{label}</text></g>))}
-    </svg>
-    <p>Selected path <strong>{selected}</strong>: first input {number(selectedPath.factors[0])} × pair {number(selectedPath.factors[1])} × second input {number(selectedPath.factors[2])} = <strong>{number(selectedPath.mass)}</strong>. Gold solid edge is selected; dashed edges are alternatives.</p>
-  </div>;
-}
+/* ============================================================ §3 · can a pair preference reverse a local choice? */
+
+const trellisStart = { second: 1, pair: 4 };
+const close = (a, b) => Math.abs(a - b) <= 1e-12 * Math.max(Math.abs(a), Math.abs(b));
+/** Labels an independent decoder picks at one position (ties keep both). */
+const localWinners = (a, b) => (close(a, b) ? [0, 1] : a > b ? [0] : [1]);
 
 export function CrfTrellisLab() {
-  const initial = initialFactors.map(String);
-  const [draft, setDraft] = useState(initial);
-  
-  
-  
-  
-  const [selected, setSelected] = useState('AB');
-  
-  const valid = validFactors(draft);
-  const result = useMemo(() => valid ? { model: chainDistribution(draft), independent: independentDistribution(draft) } : null, [draft, valid]);
-  const model = result?.model;
-
-  const edit = setDraft;
-  
-  return <section className="crf-lab" data-live-exploration="crf" data-crf-lab="trellis" aria-label="Edit a CRF trellis">
-    <h3>Investigate: can a pair preference reverse a local choice?</h3>
-    <p>Change dimensionless factors in [0.125, 16]. The independent comparison uses the same four input factors and pair factors 1. Compare the <strong>full sets of highest-scoring paths</strong>, including ties. Numerical ties use relative tolerance 10⁻¹².</p>
-    <p>Change the factors and compare the two mechanisms live. Presets provide useful starting points for your own edits.</p>
-    <div className="crf-controls">{Object.entries(factorPresets).map(([name, factors]) => <button type="button" key={name} onClick={() => edit(factors.map(String))}>{name}</button>)}</div>
-    <fieldset><legend>Draft input factors</legend><div className="crf-factor-inputs">{['Position 1 · A', 'Position 1 · B', 'Position 2 · A', 'Position 2 · B'].map((name, index) => <label key={name}>{name}<input type="number" min="0.125" max="16" step="any" value={draft[index]} aria-invalid={!validFactors([draft[index]])} onChange={event => edit(draft.map((value, i) => i === index ? event.target.value : value))} />{!validFactors([draft[index]]) && <span className="crf-error">Enter a factor from 0.125 to 16.</span>}</label>)}</div></fieldset>
-    <fieldset><legend>Draft pair factors · previous → current</legend><div className="crf-factor-inputs">{['A → A', 'A → B', 'B → A', 'B → B'].map((name, index) => <label key={name}>{name}<input type="number" min="0.125" max="16" step="any" value={draft[index + 4]} aria-invalid={!validFactors([draft[index + 4]])} onChange={event => edit(draft.map((value, i) => i === index + 4 ? event.target.value : value))} />{!validFactors([draft[index + 4]]) && <span className="crf-error">Enter a factor from 0.125 to 16.</span>}</label>)}</div></fieldset>
-    
-    <button type="button" onClick={() => { setDraft(initial); }}>Reset</button>
-    
-    <p role="status">{valid ? "The trellis and probabilities update with every valid factor edit." : "Correct the marked inputs; no calculation is shown for invalid factors."}</p>
-    {result && <div className="crf-result"><strong>Applied factors</strong>
-      <p>Independent winners: <strong>{result.independent.winners.join(', ')}</strong> (Z = {number(result.independent.partition)}). Chain winners: <strong>{model.winners.join(', ')}</strong> (Z = {number(model.partition)}). {sameWinners(model, result.independent) ? 'The largest-path sets agree; compare their probabilities separately.' : 'The pair contributions change which complete paths have the largest product.'}</p>
-      <Trellis model={model} selected={selected} /><CrfPathLedger model={model} selected={selected} onSelect={setSelected} />
-      <LessonTable caption="Incoming masses: summation and maximization answer different questions" headers={['Final label', 'Forward sum', 'Largest mass', 'Best predecessor(s)']} rows={['A', 'B'].map((label, index) => [label, number(model.forward[index]), number(model.maximum[index]), model.parents[index]])} />
-      <p>Adding forward cells gives Z = {number(model.partition)}. Adding largest incoming masses gives {number(model.maximum[0] + model.maximum[1])}; it discards all other prefixes.</p>
-    </div>}
-    <details><summary>Independent transfer: reverse the disagreement</summary><p>Construct a case where independent decoding prefers BA but the chain prefers BB. Use your own factors and compare the winning paths. Alternatively, deliberately create a tie: first decide whether the two full maximizing sets should agree. A tie alone does not require them to differ.</p><details><summary>One construction, after trying</summary><p>First inputs [1,3], second [2,1], and BB pair factor 16 with all other pair factors 1: independent BA mass 6; structured BB mass 48.</p></details></details>
-  </section>;
+  const [second, setSecond] = useState(trellisStart.second);
+  const [pair, setPair] = useState(trellisStart.pair);
+  const model = chainDistribution([3, 1, second, 2, 1, pair, 1, 1]);
+  const first = localWinners(3, 1), later = localWinners(second, 2);
+  const rings = [...first.map(label => [0, label]), ...later.map(label => [1, label])];
+  const independentPaths = first.flatMap(i => later.map(j => 'AB'[i] + 'AB'[j]));
+  const agree = independentPaths.join(',') === model.winners.join(',');
+  const side = ['×16', '×0.25'];
+  const best = model.winners;
+  const onBest = (position, label) => best.some(name => name[position] === 'AB'[label]);
+  const describe = `Two-position trellis. Input factors: t = 1 A ×3, B ×1; t = 2 A ×${round(second, 3)}, B ×2. Pair factors A→A ×1, A→B ×${round(pair, 3)}, B→A ×1, B→B ×1. Highest-mass path${best.length > 1 ? 's' : ''}: ${best.join(', ')} (amber). Independent per-position choice${independentPaths.length > 1 ? 's' : ''}: ${independentPaths.join(', ')} (blue rings).`;
+  return <Investigation id="crf-trellis" kicker="Investigation" title="Can a pair preference reverse a local choice?">
+    <Key items={[
+      { name: 'highest-mass path', colour: ink.focus, line: true, width: 3.6 },
+      { name: 'independent choice', colour: ink.blue, mark: 'ring' },
+      { name: 'input factor', colour: ink.peach, mark: 'block' },
+      { name: 'pair factor', colour: ink.violet, mark: 'block' },
+    ]} />
+    <Canvas label={describe} height={(W, fs) => { const L = trellisLayout(W, fs, side); return L.yB + L.r + 1.6 * fs + 4; }}>
+      {({ width: W, fs }) => {
+        const L = trellisLayout(W, fs, side);
+        const inputs = [[3, 1], [second, 2]];
+        return <>
+          <TrellisBody L={L} fs={fs} model={model} pairLabels rings={rings}
+            edgeStyle={name => (best.includes(name) ? { stroke: ink.focus, width: 3.6 } : { stroke: ink.edge, width: 1.6 })}
+            nodeStroke={(position, label) => (onBest(position, label) ? ink.focus : ink.neutral)} />
+          {[0, 1].map(position => [0, 1].map(label => <Label key={`${position}${label}`}
+            x={position ? L.x2 + L.sideGap : L.x1 - L.sideGap} y={(label ? L.yB : L.yA) + 0.35 * fs}
+            anchor={position ? 'start' : 'end'} fill={ink.peach}>×{round(inputs[position][label], 3)}</Label>))}
+        </>;
+      }}
+    </Canvas>
+    <PathBars model={model} highlight={best} />
+    <div className="crf-controls">
+      <NumberSlider label="t = 2 input factor for A" value={second} onChange={setSecond} min={0.25} max={16} step={0.25} decimals={3} />
+      <NumberSlider label="A → B pair factor" value={pair} onChange={setPair} min={0.25} max={16} step={0.25} decimals={3} />
+      <button type="button" className="crf-reset" onClick={() => { setSecond(trellisStart.second); setPair(trellisStart.pair); }}>Reset</button>
+    </div>
+    <p className="crf-readout" aria-live="polite">
+      Position by position, the larger input factor picks {independentPaths.join(' or ')}. With the pair factors included, the
+      largest complete mass is {round(model.paths.find(path => path.name === best[0]).mass, 4)} for {best.join(' and ')}, probability {round(model.paths.find(path => path.name === best[0]).probability, 4)} of
+      Z = {round(model.partition, 4)}. {agree
+        ? 'The pair factors leave the per-position choice in place.'
+        : `The pair factors change the answer: the chain prefers ${best.join(' and ')}, not ${independentPaths.join(' or ')}.`}
+    </p>
+    <Table caption="Paths ending at each label at t = 2: summing keeps every prefix, maximizing keeps one"
+      headings={['Label at t = 2', 'Forward sum α₂', 'Largest incoming mass', 'Best predecessor']}
+      rows={[0, 1].map(label => ['AB'[label], round(model.forward[label], 4), round(model.maximum[label], 4), model.parents[label]])} />
+  </Investigation>;
 }
 
-export function CrfLabelBiasLab() {
-  const initial = ['.5', '.01', '1'];
-  const [draft, setDraft] = useState(initial);
-  
-  
-  
-  
-  
+/* ============================================================ §5 · where does later evidence disappear? */
 
-  const valid = validFactors([draft[0]], .05, .95) && validFactors(draft.slice(1), .001, 10);
-  const edit = setDraft;
-  
-  const result = useMemo(() => valid ? { model: normalizationBranches(...draft), factors: draft.map(Number) } : null, [draft, valid]);
-  const model = result?.model;
-  const [p, a, b] = result?.factors ?? initial.map(Number);
-  return <section className="crf-lab" data-live-exploration="crf" data-crf-lab="bias" aria-label="Local and global normalization investigation">
-    <h3>Investigate: where does the later evidence disappear?</h3>
-    <p>Each branch has one exit. Keep the first classifier fixed while changing later compatibility. Observe route A’s probability when moving from local to global normalization.</p>
-    <p>Change the factors and compare the two mechanisms live. Presets provide useful starting points for your own edits.</p>
-    <div className="crf-controls"><button type="button" onClick={() => edit(['.5', '1', '.01'])}>Reverse evidence</button><button type="button" onClick={() => edit(['.5', '1', '1'])}>Equal evidence</button><button type="button" onClick={() => edit(['.3', '1', '1'])}>Equal evidence, changed prior</button></div>
-    <div className="crf-factor-inputs">{['First-branch probability p', 'Later A factor', 'Later B factor'].map((label, index) => {
-      const minimum = index ? .001 : .05, maximum = index ? 10 : .95;
-      return <label key={label}>{label}<input type="number" min={minimum} max={maximum} step="any" value={draft[index]} aria-invalid={!validFactors([draft[index]], minimum, maximum)} onChange={event => edit(draft.map((value, i) => i === index ? event.target.value : value))} />{!validFactors([draft[index]], minimum, maximum) && <span className="crf-error">Use {minimum} to {maximum}.</span>}</label>;
-    })}</div>
-    
-    <button type="button" onClick={() => { setDraft(initial); }}>Reset</button>
-    
-    <p role="status">{valid ? "The trellis and probabilities update with every valid factor edit." : "Correct the marked inputs; no calculation is shown for invalid factors."}</p>
-    {result && <div className="crf-result"><strong>Applied routes</strong>
-      <div className="crf-two-panel"><div><h4>Private denominators</h4><div className="crf-route-formula">A: {number(p)} × ({number(a)} / {number(a)}) = {number(model.local[0])}</div><div className="crf-route-formula">B: {number(1 - p)} × ({number(b)} / {number(b)}) = {number(model.local[1])}</div><CrfBar label="Local route A" value={model.local[0]} /><CrfBar label="Local route B" value={model.local[1]} /></div><div><h4>One shared denominator</h4><div className="crf-route-formula">A: {number(p)} × {number(a)} = {number(model.masses[0])}</div><div className="crf-route-formula">B: {number(1 - p)} × {number(b)} = {number(model.masses[1])}</div><p>Z = {number(model.partition)}</p><CrfBar label="Global route A" value={model.global[0]} /><CrfBar label="Global route B" value={model.global[1]} /></div></div>
-      <p>Change in route A: <strong>{(model.global[0] - model.local[0]).toPrecision(6)}</strong>. Probability labels are rounded to six decimal places; changes within 10⁻¹⁰ count as unchanged.</p>
-      <p>All bars use probability 0–1. At a private one-exit denominator, its compatibility cancels. At the shared denominator, the two complete path masses compete. Equal compatibility preserves the prior.</p>
-    </div>}
-    <details><summary>Independent transfer: restore a 50–50 outcome</summary><p>Set p = 0.25. Find valid compatibility factors giving global route A probability 0.5, while its local probability stays 0.25. Apply your own values and inspect the two results.</p><details><summary>Reveal the relation</summary><p>0.25a = 0.75b, so a = 3b; a = 3 and b = 1 is one solution.</p></details></details>
-  </section>;
+const biasStart = { p: 0.5, a: 0.01, b: 1 };
+
+function branchLayout(W, fs, sideText) {
+  const r = Math.max(11, 0.85 * fs);
+  const endR = Math.max(6, 0.4 * fs);
+  const sideW = Math.max(...sideText.map(text => textWidth(text, fs)));
+  const xS = r + 2;
+  const xM = Math.max(xS + r + sideW * 0.5 + 2.2 * fs, 0.34 * W);
+  const xE = W - endR - 0.6 * fs - 4;
+  return { r, endR, xS, xM, xE };
+}
+
+/** One normalization panel: start → A/B → one exit each. `local` draws two private
+ * denominators; otherwise one shared Z box encloses both exits. */
+function BranchPanel({ local, p, a, b, model, fs, W, top }) {
+  const G = branchLayout(W, fs, ['1 − p = 0.95']);
+  const yTop = top + 1.4 * fs + 3.4 * fs;
+  const yBot = yTop + 4.4 * fs;
+  const yMid = (yTop + yBot) / 2;
+  const boxLeft = G.xM + G.r + 0.4 * fs;
+  const mid = (boxLeft + W - 2) / 2;
+  const values = [[p, a, model.local[0], model.masses[0]], [1 - p, b, model.local[1], model.masses[1]]];
+  const rows = [yTop, yBot];
+  return <g>
+    <Label x={2} y={top + fs} fill={ink.text} weight="600">{local ? 'Local normalization' : 'Global normalization'}</Label>
+    {rows.map((y, index) => <line key={`s${index}`} {...trim(G.xS, yMid, G.xM, y, G.r, G.r, 2)} stroke={ink.neutral} strokeWidth="1.6" />)}
+    {rows.map((y, index) => <line key={`e${index}`} x1={G.xM + G.r + 2} y1={y} x2={G.xE - G.endR - 2} y2={y} stroke={ink.neutral} strokeWidth="1.6" />)}
+    {local
+      ? rows.map((y, index) => <rect key={`box${index}`} x={boxLeft} y={index ? y - G.endR - 0.5 * fs : y - 3.2 * fs} width={W - 2 - boxLeft}
+        height={3.2 * fs + G.endR + 0.5 * fs} fill="none" stroke={ink.violet} strokeWidth="1.4" strokeDasharray="5 4" />)
+      : <rect x={boxLeft} y={yTop - 3.2 * fs} width={W - 2 - boxLeft} height={yBot - yTop + 6.4 * fs} fill="none" stroke={ink.violet} strokeWidth="1.4" strokeDasharray="5 4" />}
+    {rows.map((y, index) => {
+      const [prior, factor, localProbability, mass] = values[index];
+      const above = index === 0;
+      const near = above ? y - 0.6 * fs : y + 1.3 * fs;
+      const far = above ? y - 2.1 * fs : y + 2.8 * fs;
+      return <g key={`t${index}`}>
+        <Label x={G.xM - 0.2 * G.r} y={above ? y - G.r - 0.35 * fs : y + G.r + 1.05 * fs} anchor="end" fill={ink.neutral}>{above ? `p = ${round(prior, 3)}` : `1 − p = ${round(prior, 3)}`}</Label>
+        {local
+          ? <>
+            <Label x={mid} y={far} anchor="middle" fill={ink.violet}>{round(factor, 4)} ÷ {round(factor, 4)}</Label>
+            <Label x={mid} y={near} anchor="middle" fill={ink.text}>exit 1 · path {round(localProbability, 4)}</Label>
+          </>
+          : <>
+            <Label x={mid} y={far} anchor="middle" fill={ink.text}>path mass {round(mass, 4)}</Label>
+            <Label x={mid} y={near} anchor="middle" fill={ink.peach}>× {round(factor, 4)}</Label>
+          </>}
+      </g>;
+    })}
+    {!local && <Label x={mid} y={yMid + 0.35 * fs} anchor="middle" fill={ink.violet}>÷ Z = {round(model.partition, 4)}</Label>}
+    <circle cx={G.xS} cy={yMid} r={G.r} fill={ink.ground} stroke={ink.neutral} strokeWidth="1.6" />
+    <Label x={G.xS} y={yMid + 0.35 * fs} anchor="middle" fill={ink.text}>s</Label>
+    {rows.map((y, index) => <g key={`n${index}`}>
+      <circle cx={G.xM} cy={y} r={G.r} fill={ink.ground} stroke={ink.neutral} strokeWidth="1.6" />
+      <Label x={G.xM} y={y + 0.35 * fs} anchor="middle" fill={ink.text}>{'AB'[index]}</Label>
+      <circle cx={G.xE} cy={y} r={G.endR} fill={ink.neutral} />
+    </g>)}
+  </g>;
+}
+
+const panelHeight = fs => 1.4 * fs + 3.4 * fs + 4.4 * fs + 3.3 * fs + 0.4 * fs;
+
+export function CrfLabelBiasLab() {
+  const [p, setP] = useState(biasStart.p);
+  const [a, setA] = useState(biasStart.a);
+  const [b, setB] = useState(biasStart.b);
+  const model = normalizationBranches(p, a, b);
+  const change = model.global[0] - model.local[0];
+  const describe = `Two copies of the same branching graph. From start s, branch A has first-step probability ${round(p, 3)} and branch B ${round(1 - p, 3)}; each has one exit with later compatibility ${round(a, 4)} for A and ${round(b, 4)} for B. Local normalization divides each exit by its own total, so both exits become 1 and the paths keep probabilities ${round(model.local[0], 4)} and ${round(model.local[1], 4)}. Global normalization multiplies to path masses ${round(model.masses[0], 4)} and ${round(model.masses[1], 4)} and divides both by one Z = ${round(model.partition, 4)}, giving ${round(model.global[0], 4)} and ${round(model.global[1], 4)}.`;
+  return <Investigation id="crf-label-bias" kicker="Investigation" title="Where does the later evidence disappear?">
+    <Key items={[
+      { name: 'denominator (dashed box)', colour: ink.violet, line: true, dash: '5 4', width: 1.4 },
+      { name: 'later compatibility', colour: ink.peach, mark: 'block' },
+    ]} />
+    <Canvas label={describe} height={(W, fs) => 2 * panelHeight(fs) + 0.8 * fs}>
+      {({ width: W, fs }) => <>
+        <BranchPanel local p={p} a={a} b={b} model={model} fs={fs} W={W} top={0} />
+        <BranchPanel p={p} a={a} b={b} model={model} fs={fs} W={W} top={panelHeight(fs) + 0.8 * fs} />
+      </>}
+    </Canvas>
+    <div className="crf-controls">
+      <NumberSlider label="First-step probability p of A" value={p} onChange={setP} min={0.05} max={0.95} step={0.05} decimals={3} />
+      <NumberSlider label="Later compatibility for A" value={a} onChange={setA} min={0.001} max={10} log decimals={4} />
+      <NumberSlider label="Later compatibility for B" value={b} onChange={setB} min={0.001} max={10} log decimals={4} />
+      <button type="button" className="crf-reset" onClick={() => { setP(biasStart.p); setA(biasStart.a); setB(biasStart.b); }}>Reset</button>
+    </div>
+    <p className="crf-readout" aria-live="polite">
+      Local normalization keeps route A at {round(model.local[0], 4)} whatever the later evidence says. With one shared denominator
+      route A becomes {round(model.global[0], 6)}, a change of {signed(change, 6)}.{' '}
+      {model.direction === 'unchanged'
+        ? 'The two compatibilities are equal, so global normalization also keeps the first-step probabilities.'
+        : model.direction === 'decrease'
+          ? 'The later evidence favours B, and only the shared denominator lets it pull probability away from A.'
+          : 'The later evidence favours A, and only the shared denominator lets it pull probability toward A.'}
+    </p>
+    <Table caption="The two routes under each normalization"
+      headings={['Route', 'Local probability', 'Global path mass', 'Global probability']}
+      rows={[0, 1].map(index => ['AB'[index], round(model.local[index], 6), round(model.masses[index], 6), round(model.global[index], 6)])} />
+  </Investigation>;
 }

@@ -4,6 +4,8 @@ import { FlowControls, FlowReadout, MultiLabelCanvas, MultiLabelFigure, MultiLab
 const colors = ['#f0b45b', '#75adff'];
 const names = ['Temperature', 'Energy'];
 const reference = [[0, 0, 2, 2], [0, 100, 100, 100]];
+// Narrow columns read the two output plots, then each vector leaf, as separate bands.
+const sharedBands = [[-12, 45, 342, 255], [330, 45, 400, 255], [75, 318, 300, 192], [424, 318, 300, 192]];
 function PlotAndLeaves({
   values,
   candidate,
@@ -42,7 +44,7 @@ function PlotAndLeaves({
     </text>
     {[.5, 1.5, 2.5].map(threshold => <g key={threshold}>
       <path
-        d={'M' + (x + 50 + threshold * 62) + ',' + (y + 36) + ' V' + (y + 218)}
+        d={'M' + (x + 50 + threshold * 62) + ',' + (y + 36) + ' V' + (y + 210)}
         stroke={threshold === candidate.threshold ? '#fff' : '#6b596f'}
         strokeDasharray="5 4"
       />
@@ -84,7 +86,7 @@ function SharedVectorLeaves({
   divisor = 1
 }) {
   return <g>
-    <text x={368} y={341} textAnchor="middle">One shared split: x ≤ {candidate.threshold}</text>
+    <text x={352} y={350} textAnchor="end">shared split x ≤ {candidate.threshold}</text>
     <path d="M368,355 L195,393 M368,355 L544,393" stroke="#d1bddb" fill="none" />
     {[0, 1].map(side => {
       const x = side ? 434 : 85;
@@ -169,12 +171,13 @@ export function SharedScaleSplitFigure() {
     job="D46"
     description="Actual midpoint cuts and vector leaf means show the selected inspection partition beside the minimum of the two-output scaled SSE objective"
   >
+    <p>The white dashed cut is the inspected cut {threshold}; the objective's best common cut is {state.shared.threshold}. A circle is an observed value and a square its leaf prediction.</p>
     <MultiLabelCanvas
       width={736}
-      height={562}
+      height={515}
+      bands={sharedBands}
       title="Same four observations, one inspected boundary and actual two-coordinate leaves; circle observed, square predicted"
     >
-      <text x={16} y={30}>White cut: inspected {threshold}; objective's best common cut: {state.shared.threshold}.</text>
       {[0, 1].map(output => <PlotAndLeaves
         key={output}
         values={reference[output]}
@@ -187,8 +190,8 @@ export function SharedScaleSplitFigure() {
         drawTree={false}
       />)}
       <SharedVectorLeaves candidate={candidate} divisor={divisor} />
-      <text x={16} y={545}>Raw SSE: [{candidate.outputs.map(row => number(row.sse)).join(', ')}]; scaled total {number(candidate.scaledSse)}.</text>
     </MultiLabelCanvas>
+    <p>Raw SSE at the inspected cut: [{candidate.outputs.map(row => number(row.sse)).join(', ')}]; scaled total {number(candidate.scaledSse)}.</p>
     <FlowControls>
       <MultiLabelQuantity
         label="Energy divisor"
@@ -235,14 +238,13 @@ export function EditedSharedSeparateFigure() {
     job="D47"
     description="One four-row target edit surface changes actual shared/separate stump boundaries and leaf means, retaining original model domains and unsupported drafts"
   >
+    {state && <p>{mode === 'shared' ? 'Shared vector-leaf partition: both outputs use cut ' + state.shared.threshold + '.' : 'Separate scalar partitions: cuts ' + state.separate.map(row => row.threshold).join(' and ') + '.'} Each leaf pair restores the same original row order, and every tie chooses the first midpoint cut.</p>}
     {state ? <MultiLabelCanvas
       width={736}
-      height={606}
+      height={515}
+      bands={mode === 'shared' ? sharedBands : [[0, 40, 372, 415], [365, 40, 372, 415]]}
       title="Same valid edited observations feed one common vector-leaf tree or two independently chosen scalar trees"
     >
-      <text x={16} y={30}>
-        {mode === 'shared' ? 'Shared vector-leaf partition: both cuts are ' + state.shared.threshold : 'Separate scalar partitions: cuts ' + state.separate.map(row => row.threshold).join(' / ')}
-      </text>
       {[0, 1].map(column => <PlotAndLeaves
         key={column}
         values={targets[column]}
@@ -253,10 +255,6 @@ export function EditedSharedSeparateFigure() {
         drawTree={mode === 'separate'}
       />)}
       {mode === 'shared' && <SharedVectorLeaves candidate={state.shared} />}
-      <text x={16} y={552}>
-        <tspan x={16}>{'Each leaf pair restores the same original row order. '}</tspan>
-        <tspan x={16} dy={26}>All ties choose the first midpoint cut.</tspan>
-      </text>
     </MultiLabelCanvas> : <p role="status">Unsupported target draft. Enter four finite values within the labelled bounds before calculating a partition.</p>}
     <FlowControls>
       <label>Edited output<select

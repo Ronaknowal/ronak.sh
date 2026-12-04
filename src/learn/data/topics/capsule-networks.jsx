@@ -1,9 +1,8 @@
 import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as InlineMath, MathBlock } from '../../components/content/Math.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { NeuralTable } from '../../components/lesson-labs/NeuralLessonElements.jsx';
 import { CapsuleGrouping, CapsuleInitialSum, CapsuleVoteLab, CapsuleSquashLab, CapsuleEvidenceLab, CapsuleFrozenInvestigation, CapsuleGeometryFigure, CapsuleEMLab, CapsuleMarginLab, CapsuleSensitivityLab, CapsuleTemperatureLab } from '../../components/lesson-labs/CapsuleFlowLabs.jsx';
-import { CapsuleAnatomy, CapsuleLifetimeDrawing, CapsulePartWholeDrawing, CapsuleVoteDrawing, CapsuleClassifierDrawing, CapsuleDecoderDrawing, CapsuleObjectiveDrawing, CapsuleGradientDrawing, CapsuleFrameDrawing, CapsuleEMProcessDrawing, CapsulePriorDrawing, CapsuleGateDrawing, CapsuleMarginDrawing, CapsuleCoordinateAdditionDrawing, CapsuleDensityDrawing } from '../../components/lesson-labs/CapsuleDrawings.jsx';
+import { CapsuleTable, CapsuleAnatomy, CapsuleLifetimeDrawing, CapsulePartWholeDrawing, CapsuleVoteDrawing, CapsuleClassifierDrawing, CapsuleDecoderDrawing, CapsuleObjectiveDrawing, CapsuleGradientDrawing, CapsuleFrameDrawing, CapsuleEMProcessDrawing, CapsulePriorDrawing, CapsuleGateDrawing, CapsuleMarginDrawing, CapsuleCoordinateAdditionDrawing, CapsuleDensityDrawing } from '../../components/lesson-labs/CapsuleDrawings.jsx';
 import { CapsuleProgram, capsuleAsset } from '../../components/lesson-labs/CapsuleLabs.jsx';
 export default {
  title: 'Capsule Networks',
@@ -46,13 +45,13 @@ export default {
 <Prose>The hat names the predicted parent vector; the index <InlineMath>{"j|i"}</InlineMath> means “for parent j, from child i.” Comparing an untransformed child with every parent would omit the learned relationship.</Prose>
 <H3>{"How do several votes become one parent input?"}</H3>
 <Prose>We will now use two coordinates rather than eight so that every sum can be worked by hand. Keep this constructed three-child, two-parent example throughout the routing explanation.</Prose>
-<NeuralTable caption="The running fixture: six abstract votes, not measured image features" headers={['Child', 'Vote for A', 'Vote for B']} rows={[[1,'(2,0)','(0,1)'],[2,'(2,0)','(0,−1)'],[3,'(0,1)','(0,2)']]} />
-<Prose>Initially each child sends half of its vote to each parent. The next two planes place the resulting contributions head-to-tail; the last arrow's endpoint is their sum. Both planes use the same fixed axes, −6 to 6.</Prose>
+<CapsuleTable caption="The running example: six abstract votes, not measured image features" headers={['Child', 'Vote for A', 'Vote for B']} rows={[[1,'(2,0)','(0,1)'],[2,'(2,0)','(0,−1)'],[3,'(0,1)','(0,2)']]} />
+<Prose>Initially each child sends half of its vote to each parent. The next two planes place the resulting contributions head-to-tail; the last arrow's endpoint is their sum. Both planes share one scale, chosen so that the longest partial sum fits.</Prose>
 <CapsuleInitialSum />
-<Prose>For A, child 1 contributes (1,0), child 2 adds (1,0), and child 3 adds (0,0.5). The final endpoint is (2,0.5). For B, (0,0.5) and (0,−0.5) cancel, leaving child 3's (0,1). The three series colours identify children 1,2,3 in these coordinate plots; the dashed neutral arrow is the total.</Prose>
+<Prose>For A, child 1 contributes (1,0), child 2 adds (1,0), and child 3 adds (0,0.5). The final endpoint is (2,0.5). For B, (0,0.5) and (0,−0.5) cancel, leaving child 3's (0,1). The three series colours identify children 1, 2 and 3 in these coordinate plots; the dashed neutral arrow is the total.</Prose>
 <Prose>Call a child's assigned fraction <InlineMath>{"c_{ij}"}</InlineMath> and a parent's summed input <InlineMath>{"s_j"}</InlineMath>. We have just performed a <strong>weighted sum</strong>:</Prose>
 <div className="neural-equation"><MathBlock>{"s_j=\\sum_i c_{ij}\\widehat u_{j|i},\\qquad\n\\sum_j c_{ij}=1\\quad\\text{for each child }i."}</MathBlock></div>
-<Prose>Each child divides its own contribution across parents. A parent's incoming fractions need not sum to one: there is no division by their total. Two agreeing children can therefore supply more evidence than one. This is not an incoming weighted average.</Prose>
+<Prose>Each child divides its own contribution across parents. A parent's incoming fractions need not sum to one: there is no division by their total. Two agreeing children can therefore provide more evidence than one. This is not an incoming weighted average.</Prose>
 <H3>{"Keeping the output length below one"}</H3>
 <Prose>The sum tells us both a direction and a strength, but its length can grow without bound. Can we keep the direction while mapping strength into a bounded score? The violet arrow is a shortened version of the cyan input; the curve shows how its length changes.</Prose>
 <CapsuleSquashLab />
@@ -65,11 +64,11 @@ export default {
 <Prose>A dot product measures the agreement of a vote with its current parent vector: multiply matching coordinates and add. For child 2 and A this is <InlineMath>{"(2,0)\\cdot(0.78535,0.19634)\\approx1.5707"}</InlineMath>. For child 2 and B it is <InlineMath>{"(0,-1)\\cdot(0,0.5)=-0.5"}</InlineMath>. The child's A vote reinforces its parent; its B vote points against B.</Prose>
 <Prose>Keep one running score, called a <strong>logit</strong>, for each child–parent pair. All start at zero. A parent-axis <strong>softmax</strong> turns each child's logits into positive fractions that add to one: the larger relative logit receives the larger share. Read one routing step downward, then use its dot agreements to form the next step's logits.</Prose>
 <CapsuleVoteLab />
-<Prose>The three numbered circles are children, each with two outgoing shares. Follow the shares into each parent's sum and squash. Then compare each original vote with its parent's output and add the dot product to that pair's logit. The “next step” arrow describes the next chronological update; the table gives the current step's input logits, not future ones. Moving the step control inspects a computed state, while editing child 2's A vote reruns all states from zero.</Prose>
+<Prose>The two planes show the current step's contributions head-to-tail, and the sliders directly under them edit child 2's vote for A. Below them, the three numbered circles are the children, each with two outgoing shares. Follow the shares into each parent's sum and squash. Then compare each child's vote with its parent's output and add the dot product to that pair's logit. The step slider under that drawing inspects a computed state; the table gives the current step's input logits, not future ones. Editing child 2's vote reruns every step from zero logits.</Prose>
 <div className="neural-equation"><MathBlock>{"b_{ij}=0\\text{ initially},\\qquad\nc_{ij}=\\frac{\\exp(b_{ij})}{\\sum_k\\exp(b_{ik})},\\quad\ns_j=\\sum_i c_{ij}\\widehat u_{j|i},\\quad v_j=\\operatorname{squash}(s_j),\\quad\nb_{ij}\\leftarrow b_{ij}+\\widehat u_{j|i}^{\\mathsf T}v_j\\quad\\text{if another step remains}."}</MathBlock></div>
 <Prose>Subtract each row's largest logit before exponentiating to obtain the same fractions with better numerical stability. The dot product depends on magnitude as well as direction; normalizing both vectors into a cosine similarity would define a different rule.</Prose>
-<Prose>In step 1, children 1,2,3 have A agreements 1.5707,1.5707,0.1963 and B agreements 0.5,−0.5,1.0. Adding them to zero logits makes child 2's next A share <InlineMath>{"\\exp(1.5707)/(\\exp(1.5707)+\\exp(-0.5))\\approx0.8880"}</InlineMath>. The other rows change by their own relative agreements.</Prose>
-<NeuralTable caption="Three actual routing states of the unchanged fixture" headers={['Step','Child 1 → A','Child 2 → A','Child 3 → A','A length','B length']} rows={[[1,'.5000','.5000','.5000','.8095','.5000'],[2,'.7447','.8880','.3092','.9150','.6993'],[3,'.8996','.9900','.1076','.9346','.7786']]} />
+<Prose>In step 1, children 1, 2 and 3 have A agreements 1.5707, 1.5707 and 0.1963, and B agreements 0.5, −0.5 and 1.0. Adding them to zero logits makes child 2's next A share <InlineMath>{"\\exp(1.5707)/(\\exp(1.5707)+\\exp(-0.5))\\approx0.8880"}</InlineMath>. The other rows change by their own relative agreements.</Prose>
+<CapsuleTable caption="The first three routing states of the running example" headers={['Step','Child 1 → A','Child 2 → A','Child 3 → A','A length','B length']} rows={[[1,'.5000','.5000','.5000','.8095','.5000'],[2,'.7447','.8880','.3092','.9150','.6993'],[3,'.8996','.9900','.1076','.9346','.7786']]} />
 <Prose>Each B share is one minus its A share. Both parents can have substantial lengths because different children support them. The fractions describe assignments, not class probabilities.</Prose>
 <H3>{"What changes when one part disagrees?"}</H3>
 <Prose>Set child 2's A vote to (−2,0), keeping its B vote unchanged. At the first step A's horizontal contributions cancel, leaving (0,0.5); B still sums to (0,1). Subsequent agreement moves more of child 3's support toward B. At step 3 the exact rerun gives A length 0.6491 and B length 0.8585. Moving only a part's vote can change both parents through the child's normalized fractions.</Prose>
@@ -78,7 +77,7 @@ export default {
 <H3>{"Where does learning happen?"}</H3>
 <Prose>The relations are learned across training examples; the fractions are computed afresh for one input. In the next drawing the same learned matrix serves both images, while each image gets new zero logits.</Prose>
 <CapsuleLifetimeDrawing />
-<Prose>Convolution weights, vote matrices and decoder weights are persistent parameters. Votes, logits, fractions and parent outputs are intermediate values. Our zero-initialized logits restart at every forward pass. The original vector paper also permits learned initial coupling priors tied to type/location; zero initial logits are this model's choice, not a compulsory rule for every capsule architecture.</Prose>
+<Prose>Convolution weights, vote matrices and decoder weights are persistent parameters. Votes, logits, fractions and parent outputs are intermediate values. Our zero-initialized logits restart at every forward pass. The vector-capsule paper also permits learned initial coupling priors tied to type/location; zero initial logits are this model's choice, not a compulsory rule for every capsule architecture.</Prose>
 <Prose>The finite chain of matrix products, softmax, sums and squash is differentiable. Backpropagation may flow through every routing step. Detaching intermediate agreements preserves forward numbers but changes the derivative used to learn weights; we will draw that distinction in section 7. In <a href="/learn/path/full-curriculum/rnns-lstms-grus?module=deep-learning-fundamentals">RNNs, LSTMs and GRUs</a>, repeated computation instead updates state as new observations arrive in time.</Prose>
 
 <H2>{"4. Build the classifier and its objective"}</H2>
@@ -87,9 +86,9 @@ export default {
 
 <CapsuleClassifierDrawing />
 <Prose>Read downward: the first convolution makes 32 channel maps without changing 8×8 size; the stride-two convolution makes 16 maps at 4×4. Group each location's sixteen values into four 4-vectors, giving 64 children. Learned transforms produce ten votes per child, routing combines them into ten 8-vectors, and their lengths give ten class scores. The last row is ten vectors, not a ten-coordinate vector. The table states every batch shape.</Prose>
-<NeuralTable caption={"Every stage of the same 8×8 classifier"} headers={[<>{"Stage"}</>,<>{"Output shape"}</>,<>{"Meaning"}</>]} rows={[[<>{"Image"}</>,<>{""}<InlineMath>{"B\\times1\\times8\\times8"}</InlineMath>{""}</>,<>{"Pixel intensities divided by 16"}</>],[<>{"Conv "}<InlineMath>{"3\\times3"}</InlineMath>{", padding 1; ReLU"}</>,<>{""}<InlineMath>{"B\\times32\\times8\\times8"}</InlineMath>{""}</>,<>{"Local scalar features"}</>],[<>{"Conv "}<InlineMath>{"3\\times3"}</InlineMath>{", stride 2, padding 1"}</>,<>{""}<InlineMath>{"B\\times16\\times4\\times4"}</InlineMath>{""}</>,<>{"Four capsule types, four coordinates each"}</>],[<>{"Regroup and squash"}</>,<>{""}<InlineMath>{"B\\times64\\times4"}</InlineMath>{""}</>,<>{""}<InlineMath>{"4\\cdot4"}</InlineMath>{" locations × 4 types"}</>],[<>{"Learned votes"}</>,<>{""}<InlineMath>{"B\\times64\\times10\\times8"}</InlineMath>{""}</>,<>{"Every child predicts all ten digit classes"}</>],[<>{"Routing and squash"}</>,<>{""}<InlineMath>{"B\\times10\\times8"}</InlineMath>{""}</>,<>{"One vector per class"}</>],[<>{"Vector lengths and argmax"}</>,<>{""}<InlineMath>{"B\\times10"}</InlineMath>{", then "}<InlineMath>{"B"}</InlineMath>{""}</>,<>{"Scores, then predicted digit"}</>]]} />
+<CapsuleTable caption={"Every stage of the same 8×8 classifier"} headers={['Stage', 'Output shape', 'Meaning']} rows={[[<>{"Image"}</>,<>{""}<InlineMath>{"B\\times1\\times8\\times8"}</InlineMath>{""}</>,<>{"Pixel intensities divided by 16"}</>],[<>{"Conv "}<InlineMath>{"3\\times3"}</InlineMath>{", padding 1; ReLU"}</>,<>{""}<InlineMath>{"B\\times32\\times8\\times8"}</InlineMath>{""}</>,<>{"Local scalar features"}</>],[<>{"Conv "}<InlineMath>{"3\\times3"}</InlineMath>{", stride 2, padding 1"}</>,<>{""}<InlineMath>{"B\\times16\\times4\\times4"}</InlineMath>{""}</>,<>{"Four capsule types, four coordinates each"}</>],[<>{"Regroup and squash"}</>,<>{""}<InlineMath>{"B\\times64\\times4"}</InlineMath>{""}</>,<>{""}<InlineMath>{"4\\cdot4"}</InlineMath>{" locations × 4 types"}</>],[<>{"Learned votes"}</>,<>{""}<InlineMath>{"B\\times64\\times10\\times8"}</InlineMath>{""}</>,<>{"Every child predicts all ten digit classes"}</>],[<>{"Routing and squash"}</>,<>{""}<InlineMath>{"B\\times10\\times8"}</InlineMath>{""}</>,<>{"One vector per class"}</>],[<>{"Vector lengths and argmax"}</>,<>{""}<InlineMath>{"B\\times10"}</InlineMath>{", then "}<InlineMath>{"B"}</InlineMath>{""}</>,<>{"Scores, then predicted digit"}</>]]} />
 
-<Prose>{"Regrouping must preserve the coordinate group. In the supplied program, the primary channels are ordered by capsule type, then coordinate. We reshape to "}<InlineMath>{"B\\times4_{\\text{type}}\\times4_{\\text{coord}}\\times4_H\\times4_W"}</InlineMath>{", permute to location–type–coordinate order, then flatten the child index. Flattening the original tensor indiscriminately could group coordinates from different locations."}</Prose>
+<Prose>{"Regrouping must preserve the coordinate group. In capsule-learning.py, the primary channels are ordered by capsule type, then coordinate. We reshape to "}<InlineMath>{"B\\times4_{\\text{type}}\\times4_{\\text{coord}}\\times4_H\\times4_W"}</InlineMath>{", permute to location–type–coordinate order, then flatten the child index. Flattening the convolution output indiscriminately could group coordinates from different locations."}</Prose>
 
 <Prose>{"For a true class "}<InlineMath>{"k"}</InlineMath>{", the margin objective encourages its length to reach at least .9 and other lengths to stay at most .1:"}</Prose>
 
@@ -103,21 +102,21 @@ export default {
 
 <Prose>{"The loss has a zero-penalty region, rather than continually pushing the true length to one. The factor .5 changes the cost of wrong-class activation. This is not cross-entropy, so do not feed the lengths into a cross-entropy API as though they were unconstrained logits."}</Prose>
 
-<H3>{"Reconstruction asks the vector to retain useful detail"}</H3>
+<H3>{"Reconstruction asks the vector to keep useful detail"}</H3>
 
 <Prose>Why add a decoder? Classification can succeed while discarding image details. A decoder asks the chosen class vector to describe enough to reconstruct pixels. In the next drawing class 4 is the example selected vector: dashed rows show the nine vectors zeroed before the 80 values are flattened. The class selector comes from the true label during training, or from the longest vector at ordinary inference.</Prose>
 <CapsuleDecoderDrawing />
-<Prose>The flattened vector still has 80 slots, with 72 of them zero. Learned dense layers turn those inputs into 64 sigmoid pixel intensities. Class labels do not enter the convolutional encoder: they select the training reconstruction mask and supply the classification target. That separation matters when evaluating the decoder.</Prose>
+<Prose>The flattened vector still has 80 slots, with 72 of them zero. Learned dense layers turn those inputs into 64 sigmoid pixel intensities. Class labels do not enter the convolutional encoder: they select the training reconstruction mask and provide the classification target. That separation matters when evaluating the decoder.</Prose>
 <Prose>{"Mask all class vectors except one, flatten the ten 8-vectors into 80 values, and decode through "}<InlineMath>{"80\\to64\\to128\\to64"}</InlineMath>{", using ReLU between layers and sigmoid on the final pixels. During training, select the "}<strong>{"true"}</strong>{" class vector for the auxiliary reconstruction objective:"}</Prose>
 
-<Prose>The complete training graph has two target routes. The true class supplies the margin target and selects the decoder mask; original pixels supply the reconstruction target. Trace the dashed target branches separately from the computed vector and decoder branches.</Prose>
+<Prose>The complete training graph has two target routes. The true class provides the margin target and selects the decoder mask; the input pixels provide the reconstruction target. Trace the dashed target branches separately from the computed vector and decoder branches.</Prose>
 <CapsuleObjectiveDrawing />
-<Prose>The encoder receives pixels alone. Its class-vector lengths meet the true class at margin loss. The decoder receives the masked vectors; its predicted pixels meet original pixels at reconstruction loss. The two losses are added with the stated coefficient.</Prose>
+<Prose>The encoder receives pixels alone. Its class-vector lengths meet the true class at margin loss. The decoder receives the masked vectors; its predicted pixels meet the input pixels at reconstruction loss. The two losses are added with the stated coefficient.</Prose>
 <div className="neural-equation"><MathBlock>{"L=L_{\\text{margin}}+.0005\\sum_{p=1}^{64}(\\widehat x_p-x_p)^2."}</MathBlock></div>
 
 <Prose>{"The squared errors are summed over pixels and averaged over images. On 64 pixels, this is equivalent to adding "}<InlineMath>{".032"}</InlineMath>{" times pixel-mean MSE. Accidentally using mean MSE with coefficient .0005 makes this term 64 times smaller."}</Prose>
 
-<Prose>{"The decoder is encouraged to retain image detail, but a reconstruction objective does not identify which latent axis must represent which physical factor. At classification time no label is needed: predict with the longest vector. For ordinary reconstruction at inference, mask using that predicted class. A reconstruction conditioned on the known true class is a separate diagnostic with extra information; we report it separately."}</Prose>
+<Prose>{"The decoder is encouraged to keep image detail, but a reconstruction objective does not identify which latent axis must represent which physical factor. At classification time no label is needed: predict with the longest vector. For ordinary reconstruction at inference, mask using that predicted class. A reconstruction conditioned on the known true class is a separate diagnostic with extra information; we report it separately."}</Prose>
 
 <Prose>{"This design has one class capsule for each digit. It cannot separately represent two different instances of the same digit in those ten slots. Representing an image containing two 3s would require additional instance capacity and an appropriate objective; selecting two different class slots does not solve that case."}</Prose>
 
@@ -131,17 +130,17 @@ export default {
 
 <Prose>{"Save "}<a href={"/learn-assets/capsule-networks/capsule-learning.py"}>{"capsule-learning.py"}</a>{" beside the CSV. The complete program includes model definitions, input validation, split, training, evaluation and JSON export. It does not download pretrained weights."}</Prose>
 
-<CapsuleProgram /><Prose>Save the CSV, import helper and mechanics program beside it to run the documented commands.</Prose><p><a href={capsuleAsset + "native-verification.json"}>Actual execution, environment and numerical checks</a> · <a href={capsuleAsset + "calculated-inputs.json"}>Complete measured record</a></p>
+<CapsuleProgram /><Prose>Save the CSV, import helper and mechanics program beside it to run the documented commands.</Prose><p><a href={capsuleAsset + "calculated-inputs.json"}>Measured results</a> · <a href={capsuleAsset + "numpy-reconstruction-results.json"}>NumPy reconstruction check</a></p>
 
-<CodeBlock language={"bash"}>{"python -m pip install numpy==2.3.5 scikit-learn==1.9.1 torch==2.14.0\npython capsule-learning.py"}</CodeBlock>
+<CodeBlock language={"bash"} filename="install-and-run.sh">{"python -m pip install numpy==2.3.5 scikit-learn==1.9.1 torch==2.14.0\npython capsule-learning.py"}</CodeBlock>
 
-<Prose>{"The recorded experiment used Python 3.12.14 and PyTorch 2.14.0+cpu, one CPU thread. Choose the CPU package source appropriate to your platform if the general package command offers a different accelerator build. Numerical results can vary with platform or future dependency changes; the saved arrays give an exact reference for this run."}</Prose>
+<Prose>{"The results below come from Python 3.12.14 and PyTorch 2.14.0+cpu on one CPU thread. Choose the CPU package source appropriate to your platform if the general package command offers a different accelerator build. Numerical results can vary with platform or future dependency changes; the saved arrays give an exact reference for this run."}</Prose>
 
 <Prose>{"There are six fits: seeds 1, 2 and 3, each with one or three routing steps. Every fit performs 600 Adam updates, learning rate .003, batch size 64 sampled with replacement. The vote matrices start from a normal distribution with standard deviation .1; other layers use PyTorch's defaults. No augmentation, early stopping or checkpoint selection is used. Both variants contain 47,184 parameters, including the decoder."}</Prose>
 
 <Prose>{"The central routing function is short enough to inspect. B is batch size, I is the number of children, J is the number of candidate parents, and D is each parent's vote width. Votes have shape "}<InlineMath>{"B,I,J,D"}</InlineMath>{"; the parent axis is 2:"}</Prose>
 
-<CodeBlock language={"python"}>{"def squash(vectors):\n    radius = torch.linalg.vector_norm(vectors, dim=-1, keepdim=True)\n    return vectors * radius / (1 + radius.square())\n\ndef route(votes, iterations=3):\n    logits = votes.new_zeros(votes.shape[:-1])\n    for step in range(iterations):\n        coupling = logits.softmax(dim=2)\n        sums = (coupling[..., None] * votes).sum(dim=1)\n        output = squash(sums)\n        if step < iterations - 1:\n            logits = logits + (votes * output[:, None]).sum(dim=-1)\n    return output"}</CodeBlock>
+<CodeBlock language={"python"} filename="routing-excerpt.py">{"def squash(vectors):\n    radius = torch.linalg.vector_norm(vectors, dim=-1, keepdim=True)\n    return vectors * radius / (1 + radius.square())\n\ndef route(votes, iterations=3):\n    logits = votes.new_zeros(votes.shape[:-1])\n    for step in range(iterations):\n        coupling = logits.softmax(dim=2)\n        sums = (coupling[..., None] * votes).sum(dim=1)\n        output = squash(sums)\n        if step < iterations - 1:\n            logits = logits + (votes * output[:, None]).sum(dim=-1)\n    return output"}</CodeBlock>
 
 <Prose>{"The downloaded program adds optional trace capture and an explicitly selected stop-gradient demonstration; training uses the full derivative. The displayed function is the same default computation, with those teaching options removed for readability."}</Prose>
 
@@ -160,7 +159,7 @@ export default {
 
 <H3>{"A different question: change routing after fitting"}</H3>
 
-<Prose>{"Hold each trained model fixed and evaluate it with different routing counts:"}</Prose>
+<Prose>{"Hold each trained model fixed and evaluate it with different routing counts. Does a fixed model's answer change when it routes more or fewer times than it was trained with? The grid marks every development prediction that differs from the model's training-time count."}</Prose>
 
 <CapsuleEvidenceLab intervention />
 
@@ -173,9 +172,9 @@ export default {
 
 <H2>{"6. Geometry, reconstruction and a useful failure"}</H2>
 
-<Prose>{"A system can recognize an object despite movement without retaining a predictable geometric representation. Conversely, a representation can move predictably while the final classifier still makes errors."}</Prose>
+<Prose>{"A system can recognize an object despite movement without keeping a predictable geometric representation. Conversely, a representation can move predictably while the final classifier still makes errors."}</Prose>
 
-<Prose>Think of moving a wheel while asking two different questions: its identity should remain “wheel,” but its estimated position should move with it. The supplied frame drawing below shows a part at(2,3) predicting a whole at(1,3); rotate the scene 90° and the whole moves to (−3,1). The tiny axes attached to each point are its local frame. These are constructed geometric meanings, not claims about a learned capsule coordinate.</Prose>
+<Prose>Think of moving a wheel while asking two different questions: its identity should remain “wheel,” but its estimated position should move with it. The frame drawing below shows a part at (2,3) predicting a whole at (1,3); rotate the scene 90° and the whole moves to (−3,1). The tiny axes attached to each point are its local frame. These are constructed geometric meanings, not claims about a learned capsule coordinate.</Prose>
 <CapsuleFrameDrawing />
 <Prose>The identity answer stays unchanged; the position answer transforms. Call the input transformation T, the chosen output function f, and the corresponding output transformation ρ(T). With those names, the two desired behaviors become:</Prose>
 <ul><li>{""}<strong>{"Invariance:"}</strong>{" "}<InlineMath>{"f(Tx)=f(x)"}</InlineMath>{". The chosen output does not change under transformation "}<InlineMath>{"T"}</InlineMath>{"."}</li><li>{""}<strong>{"Equivariance:"}</strong>{" "}<InlineMath>{"f(Tx)=\\rho(T)f(x)"}</InlineMath>{". The output changes according to a specified corresponding transformation "}<InlineMath>{"\\rho(T)"}</InlineMath>{"."}</li></ul>
@@ -186,11 +185,11 @@ export default {
 
 <H3>{"A shift test with no retraining"}</H3>
 
-<Prose>{"Shift every development image one pixel right or down, filling the exposed boundary with zero and discarding pixels that leave the frame. Evaluate with the routing count used for training."}</Prose>
+<Prose>{"Does the fixed model's answer survive a shift of one or two pixels? Shift the image right or down, filling the exposed boundary with zero and discarding pixels that leave the frame. Evaluate with the routing count used for training."}</Prose>
 
 <CapsuleFrozenInvestigation kind="shift" />
-<Prose>The two image grids show actual fixed-model input and shifted input. Changing a horizontal or vertical shift always starts from the original image, so returning both to zero is an exact null. The score bars compare current lengths with original ticks; their winner can change. The all-development comparison below applies the same one-pixel operation to every image, rather than inferring robustness from one example.</Prose>
-<NeuralTable caption={"Measured one-pixel shifts, all six fixed models"} headers={[<>{"Seed"}</>,<>{"Trained steps"}</>,<>{"Unchanged"}</>,<>{"One pixel right"}</>,<>{"One pixel down"}</>]} rows={[[<>{"1"}</>,<>{"1"}</>,<>{"117"}</>,<>{"69"}</>,<>{"75"}</>],[<>{"1"}</>,<>{"3"}</>,<>{"117"}</>,<>{"61"}</>,<>{"72"}</>],[<>{"2"}</>,<>{"1"}</>,<>{"117"}</>,<>{"66"}</>,<>{"72"}</>],[<>{"2"}</>,<>{"3"}</>,<>{"116"}</>,<>{"60"}</>,<>{"77"}</>],[<>{"3"}</>,<>{"1"}</>,<>{"117"}</>,<>{"72"}</>,<>{"76"}</>],[<>{"3"}</>,<>{"3"}</>,<>{"118"}</>,<>{"65"}</>,<>{"78"}</>]]} />
+<Prose>The two image grids show the fixed model's input and the shifted input, with the shift sliders directly under them. A shift always starts from the unshifted image, so returning both sliders to zero is an exact null. The score bars compare current lengths with ticks at the unshifted lengths; their winner can change. The all-development comparison below applies the same one-pixel operation to every image, rather than inferring robustness from one example.</Prose>
+<CapsuleTable caption={"Measured one-pixel shifts, all six fixed models; correct of 120"} headers={['Seed', 'Trained steps', 'No shift', 'One pixel right', 'One pixel down']} rows={[[<>{"1"}</>,<>{"1"}</>,<>{"117"}</>,<>{"69"}</>,<>{"75"}</>],[<>{"1"}</>,<>{"3"}</>,<>{"117"}</>,<>{"61"}</>,<>{"72"}</>],[<>{"2"}</>,<>{"1"}</>,<>{"117"}</>,<>{"66"}</>,<>{"72"}</>],[<>{"2"}</>,<>{"3"}</>,<>{"116"}</>,<>{"60"}</>,<>{"77"}</>],[<>{"3"}</>,<>{"1"}</>,<>{"117"}</>,<>{"72"}</>,<>{"76"}</>],[<>{"3"}</>,<>{"3"}</>,<>{"118"}</>,<>{"65"}</>,<>{"78"}</>]]} />
 
 <Prose>{"The model is highly sensitive to these shifts. The experiment uses small images, stride 2, location-specific vote matrices and no shift augmentation. Cropping can also remove meaningful strokes; inspect individual transformed inputs rather than assuming every transformation perfectly preserves the label. Zero shift reproduces the unchanged predictions."}</Prose>
 
@@ -203,10 +202,10 @@ export default {
 <Prose>Selecting a cell chooses the pixel slider's target; adjusting its intensity reruns the fixed model. The bar lengths and reconstruction come from those new pixels. This is an input intervention, which can alter encoder scores. We will now contrast it with a decoder-only intervention.</Prose>
 <H3>{"What can a latent-coordinate experiment tell us?"}</H3>
 
-<Prose>{"Choose one class vector, keep the decoder and mask fixed, and change one coordinate by "}<InlineMath>{"-.1,0,+.1"}</InlineMath>{". Compare the original reconstruction with the continuously edited one at the same intensity scale; the parallel masked-out edit tests what must remain unchanged. This probes how the "}<strong>{"learned decoder"}</strong>{" responds to that coordinate near that specimen."}</Prose>
+<Prose>{"Choose one class vector, keep the decoder and mask fixed, and change one coordinate by "}<InlineMath>{"-.1"}</InlineMath>{", 0 or "}<InlineMath>{"+.1"}</InlineMath>{". Compare the unedited reconstruction with the edited one at the same intensity scale; the parallel masked-out edit tests what must remain unchanged. This probes how the "}<strong>{"learned decoder"}</strong>{" responds to that coordinate near that specimen."}</Prose>
 
 <CapsuleFrozenInvestigation kind="latent" />
-<Prose>The fixed mask is the original predicted class. The selected-class edit changes only its chosen coordinate before decoding; the parallel masked-out edit applies the same delta to the next class but keeps the original mask. Those altered coordinates are zeroed, so that comparison remains exactly unchanged. The three controls select the actual source, coordinate and delta; no encoder score is recomputed from an edited decoder vector.</Prose>
+<Prose>The fixed mask is the predicted class. The bars show that class vector's eight coordinates, and the amber arrow is the edit; the controls under them choose the source image, the coordinate and the change. The selected-class edit changes only the chosen coordinate before decoding; the parallel masked-out edit applies the same change to the next class but keeps the mask. Those altered coordinates are zeroed, so that comparison stays exactly zero. No encoder score is recomputed from an edited decoder vector.</Prose>
 <Prose>{"It may alter several image properties at once. Even if a change resembles thickness in one image, call it a local observed effect until it recurs under broader controlled tests. A coordinate edit is not guaranteed to lie on the distribution of vectors the encoder actually produces."}</Prose>
 
 <Prose>{"There is also a precise null case: if the decoder mask selects class 4, changing only class 5's vector cannot affect the masked decoder input. Changing a caption's label without changing the actual mask cannot affect any arithmetic."}</Prose>
@@ -215,7 +214,7 @@ export default {
 
 <Prose>{"Why reconstruct one class at a time? In an image containing two different digits, two class capsules can condition two reconstructions. The auxiliary task asks each selected representation to account for a different component rather than the combined image."}</Prose>
 
-<Prose>{"This requires appropriate paired component targets and a multi-object objective; the single-digit model above was not trained for it. A careful experiment must build training composites from training specimens and held-out composites from held-out specimens. Millions of pairings of a smaller source set do not become millions of independent original specimens. The original capsule work explored this direction on overlapping digits. "}<a href={"https://arxiv.org/abs/1710.09829"}>{"Dynamic Routing Between Capsules"}</a>{""}</Prose>
+<Prose>{"This requires appropriate paired component targets and a multi-object objective; the single-digit model above was not trained for it. A careful experiment must build training composites from training specimens and held-out composites from held-out specimens. Millions of pairings of a smaller source set do not become millions of independent specimens. The vector-capsule paper explored this direction on overlapping digits. "}<a href={"https://arxiv.org/abs/1710.09829"}>{"Dynamic Routing Between Capsules"}</a>{""}</Prose>
 
 <Prose>{"The same part-to-whole question can arise in video: frame-level or local motion evidence may support an action occurring over a region and interval. The representation, instance capacity and evaluation unit must then include time. This is a reason to investigate capsules, not evidence that this digit model already solves action localization. The "}<a href={"https://www.crcv.ucf.edu/cvpr2019-tutorial/"}>{"UCF CVPR tutorial"}</a>{" includes a separate video-capsule session for that application."}</Prose>
 
@@ -246,13 +245,13 @@ export default {
 <CapsuleGradientDrawing />
 <Prose>Read the scalar analogy below with u as the input value and c(u) as a fraction computed from it. Both multiply at the output. Keeping c's forward number while stopping its backward route removes only its derivative, not the direct route through u.</Prose>
 <Prose>{"The missing path under detachment is easy to locate. The final parent receives a direct vote contribution, but an earlier vote also changes agreement, which changes the next coupling, which changes the final sum. If "}<InlineMath>{"s(u)=c(u)u"}</InlineMath>{" in a scalar illustration, its derivative is "}<InlineMath>{"c(u)+u c'(u)"}</InlineMath>{". Detaching the coupling keeps the first term and removes the second. For "}<InlineMath>{"c(u)=\\operatorname{sigmoid}(u)"}</InlineMath>{" at "}<InlineMath>{"u=1"}</InlineMath>{", both forward values are .73106, but the derivatives are .92767 and .73106. This illustrates the computation-graph choice; it is not a substitute for the full routing calculation above."}</Prose>
-<Prose>{"For the three-step routing fixture, differentiating the full computation agrees with central differences to about "}<InlineMath>{"1.2\\times10^{-10}"}</InlineMath>{". Detaching earlier routing calculations gives the same scalar loss but a gradient differing by up to .03752. Both can be coded; only the full derivative matches the stated full forward function's derivative."}</Prose>
+<Prose>{"For the three-step routing example, differentiating the full computation agrees with central differences to about "}<InlineMath>{"1.2\\times10^{-10}"}</InlineMath>{". Detaching earlier routing calculations gives the same scalar loss but a gradient differing by up to .03752. Both can be coded; only the full derivative matches the stated full forward function's derivative."}</Prose>
 
 <H3>{"Why explicit matrices can help—and what they do not guarantee"}</H3>
 
-<Prose>We have been testing learned vectors. For the next calculation switch deliberately to a supplied geometric frame, because explicit geometry lets us prove an exact identity instead of inferring it from a reconstruction.</Prose>
+<Prose>We have been testing learned vectors. For the next calculation switch deliberately to a stated geometric frame, because explicit geometry lets us prove an exact identity instead of inferring it from a reconstruction.</Prose>
 
-<Prose>Now give the geometric analogy explicit matrices. A part frame has origin (2,3), its relation shifts one unit toward the whole's origin (1,3), and G rotates the entire scene. The physical-frame picture below shows both transformation orders ending at the same point; the companion vector picture applies an unequal horizontal scale instead, which need not commute with rotation. Angle and horizontal scale act on only these supplied transformations.</Prose>
+<Prose>Now give the geometric analogy explicit matrices. A part frame has origin (2,3), its relation shifts one unit toward the whole's origin (1,3), and G rotates the entire scene. The physical-frame picture below shows both transformation orders ending at the same point; the companion vector picture applies an unequal horizontal scale instead, which need not commute with rotation. Angle and horizontal scale act on only these stated transformations.</Prose>
 <CapsuleGeometryFigure />
 <Prose>The matrices encode the attached coordinate axes and translated origins, with a final homogeneous coordinate 1. Right multiplication by W applies the relation in the part's frame; left multiplication by G moves the whole scene. The pictures do not assign these semantics to our learned digit vectors.</Prose>
 <div className="neural-equation"><MathBlock>{"M_i=\\begin{bmatrix}1&0&2\\\\0&1&3\\\\0&0&1\\end{bmatrix}"}</MathBlock></div>
@@ -267,7 +266,7 @@ export default {
 
 <Prose>{"Associativity gives "}<InlineMath>{"(GM_i)W_{ij}=G(M_iW_{ij})"}</InlineMath>{", so the predicted whole moves to "}<InlineMath>{"(-3,1)"}</InlineMath>{" consistently. The part–whole relation stays fixed while the viewing frame changes."}</Prose>
 
-<Prose>{"This is an exact calculation "}<strong>{"because"}</strong>{" these matrices have an explicitly supplied geometric meaning and transform by left multiplication. A learned encoder must still produce frames with the promised transformation behavior. A generic learned "}<InlineMath>{"4\\times4"}</InlineMath>{" array does not automatically become a rigid camera pose."}</Prose>
+<Prose>{"This is an exact calculation "}<strong>{"because"}</strong>{" these matrices have an explicitly stated geometric meaning and transform by left multiplication. A learned encoder must still produce frames with the promised transformation behavior. A generic learned "}<InlineMath>{"4\\times4"}</InlineMath>{" array does not automatically become a rigid camera pose."}</Prose>
 
 
 
@@ -288,12 +287,12 @@ export default {
 <Prose>Weighted votes give the parent's mean and spread. A coding-cost expression turns that spread and mass into parent activation; the density of each child vote under each parent, together with that activation, gives the next responsibilities. “Mean” is the weighted centre, “variance” measures weighted squared distance along a coordinate, and “diagonal” means we estimate these coordinate spreads separately rather than their cross-covariances.</Prose>
 <Prose>{"Instead of repeatedly adding dot-product agreement, a diagonal-Gaussian routing procedure estimates a mean and variance for the votes supporting each parent. Let "}<InlineMath>{"R_{ij}"}</InlineMath>{" be a child's normalized responsibility and "}<InlineMath>{"q_{ij}=a_iR_{ij}"}</InlineMath>{". Then"}</Prose>
 
-<Prose>Our three-child fixture uses activations 1,1,0.5 and separate transformed vote points for A and B. In round 1 every responsibility is 0.5, so each parent has effective mass 1.25. The mean markers and spread ellipses below are computed from those actual weights. The vertical coordinate of every vote is zero; its drawn spread comes from the declared variance floor 0.01, not measured variation. Changing child 3's activation or A vote exposes the difference between a vote and available evidence.</Prose>
+<Prose>Our three-child example uses activations 1, 1 and 0.5 and separate transformed vote points for A and B. In round 1 every responsibility is 0.5, so each parent has effective mass 1.25. The mean markers and spread ellipses below are computed from those actual weights. The vertical coordinate of every vote is zero; its drawn spread comes from the declared variance floor 0.01, not measured variation. Changing child 3's activation or A vote exposes the difference between a vote and available evidence.</Prose>
 <CapsuleEMLab />
 <Prose>Let R be a normalized responsibility, a the fixed child activation, and q their product. A parent's total mass n is the sum of q; divide weighted coordinates and squared deviations by that mass to obtain its mean μ and variance σ².</Prose>
 <div className="neural-equation"><MathBlock>{"n_j=\\sum_iq_{ij},\\quad\n\\mu_{jh}=\\frac{\\sum_iq_{ij}V_{ijh}}{n_j},\\quad\n\\sigma^2_{jh}=\\frac{\\sum_iq_{ij}(V_{ijh}-\\mu_{jh})^2}{n_j}."}</MathBlock></div>
 
-<Prose>{"The child activation scales its contribution. Each iteration recomputes "}<InlineMath>{"q=aR"}</InlineMath>{"; repeatedly multiplying a previously scaled "}<InlineMath>{"q"}</InlineMath>{" by "}<InlineMath>{"a"}</InlineMath>{" would incorrectly suppress children again and again. A parent with zero effective mass has no identified mean. A numerical denominator guard prevents a crash but does not create evidence; report the no-evidence case. A variance floor similarly prevents singular densities while changing the fitted spread."}</Prose>
+<Prose>{"The child activation scales its contribution. Each iteration recomputes "}<InlineMath>{"q=aR"}</InlineMath>{" from the current responsibilities and the fixed activations. A parent with zero effective mass has no identified mean. A numerical denominator guard prevents a crash but does not create evidence; report the no-evidence case. A variance floor similarly prevents singular densities while changing the fitted spread."}</Prose>
 
 <Prose>{"Estimate a parent activation from a coding-cost expression, then revise responsibilities using a Gaussian log density plus log parent activation, normalized over parents. Here βᵤ is a learned per-coordinate coding-cost offset, βₐ is a learned activation threshold, and positive λ controls how sharply the cost comparison becomes an activation; it is an inverse temperature. Our constructed demonstration fixes the two offsets at zero, rather than fitting them. Its expressions are"}</Prose>
 
@@ -311,7 +310,7 @@ export default {
 <CapsuleEMLab allEvidence />
 <Prose>There is one important density subtlety before comparing this with ordinary Gaussian-mixture EM. Switch briefly from vote clusters to a uniformly filled square containing probability mass 0.2. A horizontal scaling of 2 doubles the square's area but preserves its probability mass.</Prose>
 <CapsuleDensityDrawing />
-<Prose>Density is probability per coordinate area. In the original area 1 region it is 0.2; after stretching to area 2 it is 0.1. The same mass therefore has different density numbers in differently transformed coordinates. For an invertible change of variables this is the determinant correction: the absolute determinant of diag(2,1) is 2. Different parents' transformed vote densities are not automatically likelihoods in one common original child space. Matrix Capsules Appendix A.2 discusses this issue; transforms are held fixed during routing and learned discriminatively outside it, rather than inverted anew at each routing round. Our bounded diagonal-EM illustration does not add an original-space Jacobian correction.</Prose>
+<Prose>Density is probability per coordinate area. In the unscaled region of area 1 it is 0.2; after stretching to area 2 it is 0.1. The same mass therefore has different density numbers in differently transformed coordinates. For an invertible change of variables this is the determinant correction: the absolute determinant of diag(2,1) is 2. Different parents' transformed vote densities are not automatically likelihoods in one common child space. Matrix Capsules Appendix A.2 discusses this issue; transforms are held fixed during routing and learned discriminatively outside it, rather than inverted anew at each routing round. Our bounded diagonal-EM illustration does not add a child-space Jacobian correction.</Prose>
 <Prose>{"The resemblance to "}<a href={"/learn/path/full-curriculum/gaussian-mixture-models-gmm-em-algorithm?module=classical-ml"}>{"Gaussian-mixture EM"}</a>{" is useful, but each capsule parent sees a differently transformed version of the children, and parent activations do not sum to one. It is not ordinary maximum-likelihood fitting of one common observed dataset. The matrix-capsule paper discusses the change-of-variables issue when comparing densities in different transformed spaces. "}<a href={"https://www.cs.toronto.edu/~hinton/absps/EMcapsules.pdf"}>{"Matrix Capsules with EM Routing"}</a>{""}</Prose>
 
 <CapsuleProgram file="capsule-mechanics.py" title="Read the complete NumPy routing, derivative, geometry and EM program" />
@@ -320,15 +319,15 @@ export default {
 
 <Prose>{"The two programs implement complementary parts of the mechanism. "}<a href={"/learn-assets/capsule-networks/capsule-mechanics.py"}>{"capsule-mechanics.py"}</a>{" owns NumPy votes, stable softmax, squash, routing iterations and the bounded diagonal-EM illustration. "}<a href={"/learn-assets/capsule-networks/capsule-learning.py"}>{"capsule-learning.py"}</a>{" owns the differentiable Torch routing, "}<code>{"TinyCapsules"}</code>{", margin loss, reconstruction and complete fit. The Torch tensor implementation is the ordinary research route: there is no universal standard capsule layer whose import can replace specifying the routing algorithm. Reusing "}<code>{"einsum"}</code>{", linear layers and autograd does not hide routing; the code explicitly updates its coupling logits and sums weighted votes."}</Prose>
 
-<Prose>{"The paired route compares the same votes and iteration count, not two independently fitted classifiers. "}<code>{"author-checks.py"}</code>{" reconstructs saved encoder/routing/reconstruction outputs through a separate NumPy path. The lesson's gradient branch explains how gradients flow through the iterative computation. Detaching intermediate agreements would change that training algorithm even if its forward result stayed identical. Softmax runs over candidate "}<strong>{"parents for each child"}</strong>{"; moving that axis changes who competes for responsibility."}</Prose>
+<Prose>{"The paired route compares the same votes and iteration count, not two independently fitted classifiers. "}<code>{"numpy-reconstruction-check.py"}</code>{" recomputes the saved encoder, routing and reconstruction outputs through a separate NumPy path. The lesson's gradient branch explains how gradients flow through the iterative computation. Detaching intermediate agreements would change that training algorithm even if its forward result stayed identical. Softmax runs over candidate "}<strong>{"parents for each child"}</strong>{"; moving that axis changes who competes for responsibility."}</Prose>
 
-<CapsuleProgram file="author-checks.py" title="Read the independent NumPy encoder and saved-state comparison" />
+<CapsuleProgram file="numpy-reconstruction-check.py" title="Read the separate NumPy encoder and saved-state comparison" />
 
 <Prose>{"Dynamic routing with B examples, I child capsules, J parents, vote width D and R rounds uses O(BIJD·R) routing arithmetic and O(BIJD) vote storage, apart from the learned vote transforms. Parent-batched contractions are appropriate for the small inspected classifier; manufacturing an extra all-pairs child tensor is not. Diagonal EM has a different Gaussian/statistical meaning and stays explicitly a small illustrative calculation, not an implementation claim for the complete Matrix Capsules paper or its convolutional pose system."}</Prose>
 
 <Prose>One controllable modification is a positive softmax temperature τ. Divide input logits by τ before parent softmax: a smaller τ makes relative differences sharper. Keep agreement updates unchanged so that you change one defined part of the algorithm.</Prose>
 <CapsuleTemperatureLab />
-<Prose>{""}<strong>{"Implementation exercise:"}</strong>{" add a positive routing temperature τ by replacing "}<code>{"softmax(logits)"}</code>{" with "}<code>{"softmax(logits/τ)"}</code>{", leaving the agreement update unscaled. Compare τ0.5,1 and 2 with fixed votes and R. Do not divide both the logits and every agreement update unless you mean a different algorithm. The worked two-parent logits [0,2] give shares approximately[0.1192,0.8808] at τ1, [0.0180,0.9820] at τ0.5, and[0.2689,0.7311] at τ2. Check each child row sums to one and that a single candidate parent always receives share one. Trace actual vector outputs as well as shares; sharper assignments do not guarantee better classification. At finite nonzero votes this remains differentiable, while τ must remain strictly positive."}</Prose>
+<Prose>{""}<strong>{"Implementation exercise:"}</strong>{" add a positive routing temperature τ by replacing "}<code>{"softmax(logits)"}</code>{" with "}<code>{"softmax(logits/τ)"}</code>{", leaving the agreement update unscaled. Compare τ = 0.5, 1 and 2 with fixed votes and R. Do not divide both the logits and every agreement update unless you mean a different algorithm. The worked two-parent logits [0, 3] give shares of about [0.0474, 0.9526] at τ = 1, [0.0025, 0.9975] at τ = 0.5 and [0.1824, 0.8176] at τ = 2. Check each child row sums to one and that a single candidate parent always receives share one. Trace actual vector outputs as well as shares; sharper assignments do not guarantee better classification. At finite nonzero votes this remains differentiable, while τ must remain strictly positive."}</Prose>
 
 <H2>{"8. Architecture costs and alternative routing designs"}</H2>
 
@@ -341,7 +340,7 @@ export default {
 
 <Prose>{"Both convolutions have "}<InlineMath>{"9\\times9"}</InlineMath>{" kernels; the second has stride 2. There are 1,152 primary capsules. With a masked 160-value decoder input and decoder widths 512, 1,024 and 784, the parameter accounting is:"}</Prose>
 
-<NeuralTable caption={"The stated topology determines these quantities"} headers={[<>{"Component"}</>,<>{"Parameters"}</>]} rows={[[<>{"First convolution"}</>,<>{"20,992"}</>],[<>{"Primary-capsule convolution"}</>,<>{"5,308,672"}</>],[<>{"Vote transformations"}</>,<>{"1,474,560"}</>],[<>{"Reconstruction decoder"}</>,<>{"1,411,344"}</>],[<>{"Total"}</>,<>{"8,215,568"}</>]]} />
+<CapsuleTable caption={"The stated topology determines these quantities"} headers={['Component', 'Parameters']} rows={[[<>{"First convolution"}</>,<>{"20,992"}</>],[<>{"Primary-capsule convolution"}</>,<>{"5,308,672"}</>],[<>{"Vote transformations"}</>,<>{"1,474,560"}</>],[<>{"Reconstruction decoder"}</>,<>{"1,411,344"}</>],[<>{"Total"}</>,<>{"8,215,568"}</>]]} />
 
 <Prose>{"The primary convolution, not the vote matrices, owns the largest share here. Disabling the decoder removes its parameters. A decoder that receives only the selected 16-vector is another design with different counts; do not mix that count with the masked-160 implementation."}</Prose>
 
@@ -351,7 +350,7 @@ export default {
 
 <ul><li>{"Dense vote parameters and vote products scale with "}<InlineMath>{"IJdD"}</InlineMath>{"."}</li><li>{"Stored votes scale with "}<InlineMath>{"BIJD"}</InlineMath>{", where "}<InlineMath>{"B"}</InlineMath>{" is batch size."}</li><li>{"Weighted sums at all "}<InlineMath>{"r"}</InlineMath>{" steps plus agreements at the first "}<InlineMath>{"r-1"}</InlineMath>{" steps require "}<InlineMath>{"(2r-1)BIJD"}</InlineMath>{" scalar product-and-accumulate terms, excluding softmax, squash and other operations."}</li></ul>
 
-<Prose>{"At batch 32, the classic vote tensor alone occupies 23,592,960 bytes in float32, about 22.5 MiB. Backpropagation retains additional state. Arithmetic counts do not predict latency without measuring memory movement, kernels, hardware and backward computation."}</Prose>
+<Prose>{"At batch 32, the classic vote tensor alone occupies 23,592,960 bytes in float32, about 22.5 MiB. Backpropagation stores additional state. Arithmetic counts do not predict latency without measuring memory movement, kernels, hardware and backward computation."}</Prose>
 
 <Prose>{"Naively expanding the original valid-convolution topology to "}<InlineMath>{"224\\times224"}</InlineMath>{" gives a "}<InlineMath>{"104\\times104"}</InlineMath>{" primary grid, or 346,112 children. Fully connecting these to 1,000 parents with dimensions 8→16 would require 44,302,336,000 vote parameters. This is a warning about that particular expansion, not a lower bound for every capsule architecture. Local capsule receptive fields and shared type-to-type transforms change the scaling."}</Prose>
 
@@ -359,22 +358,22 @@ export default {
 
 <Prose>{"To see the restriction, take one row of the pose matrix. Right multiplication applies the same 4×4 relation to that row as to every other row; it does not arbitrarily mix entries from different pose rows. Likewise, sharing a type-to-type transformation across image positions reduces learned parameters, while every position still produces its own votes. Sharing alone does not eliminate the vote tensor's memory cost. Restricting each child to nearby parents is a separate change that also reduces the number of materialized connections."}</Prose>
 
-<Prose>Sharing a transformation across positions raises a new question: how does a parent's vote retain the location that generated it? The Matrix Capsules design uses <strong>coordinate addition</strong>. The next constructed 4×4 vote shows two selected entries in its last column; add the scaled receptive-field centre's row and column there.</Prose>
+<Prose>Sharing a transformation across positions raises a new question: how does a parent's vote keep track of the location that generated it? The Matrix Capsules design uses <strong>coordinate addition</strong>. The next constructed 4×4 vote shows two selected entries in its last column; add the scaled receptive-field centre's row and column there.</Prose>
 <CapsuleCoordinateAdditionDrawing />
-<Prose>In this illustration, last-column entries 0.1 and 0.2 become 0.35 and 0.7 when the scaled centre is (row 0.25, column 0.5). This is a supplied indexing example, not a fitted pose. In the paper's shared class-capsule transforms, the first two entries of the vote's rightmost column receive those scaled image-position coordinates. The local relation can be shared while the vote still identifies its receptive-field centre. Our tiny vector classifier uses location-specific transforms instead; it does not implement this matrix-capsule operation.</Prose>
+<Prose>In this illustration, last-column entries 0.1 and 0.2 become 0.35 and 0.7 when the scaled centre is (row 0.25, column 0.5). This is a constructed indexing example, not a fitted pose. In the paper's shared class-capsule transforms, the first two entries of the vote's rightmost column receive those scaled image-position coordinates. The local relation can be shared while the vote still identifies its receptive-field centre. Our tiny vector classifier uses location-specific transforms instead; it does not implement this matrix-capsule operation.</Prose>
 <Prose>{"Three alternative directions answer different shortcomings:"}</Prose>
 
-<NeuralTable caption={"The stated topology determines these quantities"} headers={[<>{"Direction"}</>,<>{"Mechanism"}</>,<>{"What to examine"}</>]} rows={[[<>{"Diagonal EM routing"}</>,<>{"Estimate vote clusters, spread and activation separately"}</>,<>{"Variance floors, negligible mass, log-domain numerics, local sharing"}</>],[<>{"Variational-Bayes routing"}</>,<>{"Maintain approximate uncertainty over mixture parameters and assignments with priors"}</>,<>{"Prior strength, approximation assumptions, whether variance-collapse behavior improves"}</>],[<>{"STAR-Caps"}</>,<>{"Use learned attentive coefficients and binary routing gates with a straight-through gradient estimator"}</>,<>{"Discrete forward choices versus surrogate gradients, actual sparse execution and measured cost"}</>]]} />
+<CapsuleTable caption={"Alternative routing designs"} headers={['Direction', 'Mechanism', 'What to examine']} rows={[[<>{"Diagonal EM routing"}</>,<>{"Estimate vote clusters, spread and activation separately"}</>,<>{"Variance floors, negligible mass, log-domain numerics, local sharing"}</>],[<>{"Variational-Bayes routing"}</>,<>{"Maintain approximate uncertainty over mixture parameters and assignments with priors"}</>,<>{"Prior strength, approximation assumptions, whether variance-collapse behavior improves"}</>],[<>{"STAR-Caps"}</>,<>{"Use learned attentive coefficients and binary routing gates with a straight-through gradient estimator"}</>,<>{"Discrete forward choices versus surrogate gradients, actual sparse execution and measured cost"}</>]]} />
 
 <Prose>{"The "}<a href={"https://ojs.aaai.org/index.php/AAAI/article/view/5785"}>{"AAAI 2020 variational-routing paper"}</a>{" and "}<a href={"https://karim-ahmed.github.io/publications/starcaps.pdf"}>{"NeurIPS 2019 STAR-Caps paper"}</a>{" are distinct algorithms, not extra loop counts for the vector-routing function above. STAR-Caps includes ImageNet experiments, so “capsules have never been tried on ImageNet” is incorrect. Historical results should be read with their architecture, data and training conditions, not used as an undated ranking."}</Prose>
 
 <Prose>A prior supplies a distribution of plausible means before seeing votes. The next constructed Gaussian curves compare that prior with the posterior after one or nine identical observations. Their narrowing shows reduced uncertainty; their centre shows the mean estimate moving toward the observations.</Prose>
 <CapsulePriorDrawing />
-<Prose>{"Two short bridges make those alternatives easier to approach. A point estimate can become overconfident about a parent supported by almost no mass; a distribution over its parameters can retain uncertainty and let a prior matter more when evidence is scarce. As a separate Gaussian illustration, a mean with prior "}<InlineMath>{"N(0,1)"}</InlineMath>{", known observation variance 1 and one observed vote 2 has posterior mean 1 and variance .5. Nine identical observed votes 2 move those to 1.8 and .1. This is not the complete variational capsule algorithm; it shows the role that posterior uncertainty adds beyond one fitted mean and spread. Read the variational paper for its actual priors and factorization."}</Prose>
+<Prose>{"Two short bridges make those alternatives easier to approach. A point estimate can become overconfident about a parent supported by almost no mass; a distribution over its parameters can keep uncertainty and let a prior matter more when evidence is scarce. As a separate Gaussian illustration, a mean with prior "}<InlineMath>{"N(0,1)"}</InlineMath>{", known observation variance 1 and one observed vote 2 has posterior mean 1 and variance .5. Nine identical observed votes 2 move those to 1.8 and .1. This is not the complete variational capsule algorithm; it shows the role that posterior uncertainty adds beyond one fitted mean and spread. Read the variational paper for its actual priors and factorization."}</Prose>
 
-<Prose>Hard routing gates are a different alternative to repeated fractions. The violet step below is the binary forward decision; the orange dashed curve is a deliberately supplied training derivative. They perform different roles, so agreement of a forward value says nothing about the chosen backward estimator.</Prose>
+<Prose>Hard routing gates are a different alternative to repeated fractions. The violet step below is the binary forward decision; the orange dashed curve is a chosen training derivative. They perform different roles, so agreement of a forward value says nothing about the chosen backward estimator.</Prose>
 <CapsuleGateDrawing />
-<Prose>{"A binary gate has a different problem: its hard forward decision has derivative zero away from its threshold and no ordinary derivative at the jump. A "}<strong>{"straight-through estimator"}</strong>{" deliberately supplies a surrogate backward derivative so parameters can change. For example, a forward rule "}<InlineMath>{"1[s>0]"}</InlineMath>{" at "}<InlineMath>{"s=1"}</InlineMath>{" returns 1; using a sigmoid derivative in backpropagation supplies about .1966 even though the hard rule's true derivative there is 0. That is a generic illustration, not a claim that STAR-Caps uses precisely this surrogate. When reading its estimator, keep three questions separate: which routes are active, which gradient is used to train them, and whether the runtime actually skips inactive work."}</Prose>
+<Prose>{"A binary gate has a different problem: its hard forward decision has derivative zero away from its threshold and no ordinary derivative at the jump. A "}<strong>{"straight-through estimator"}</strong>{" deliberately substitutes a surrogate backward derivative so parameters can change. For example, a forward rule "}<InlineMath>{"1[s>0]"}</InlineMath>{" at "}<InlineMath>{"s=1"}</InlineMath>{" returns 1; using a sigmoid derivative in backpropagation gives about .1966 even though the hard rule's true derivative there is 0. That is a generic illustration, not a claim that STAR-Caps uses precisely this surrogate. When reading its estimator, keep three questions separate: which routes are active, which gradient is used to train them, and whether the runtime actually skips inactive work."}</Prose>
 
 <Prose>{"For matrix capsules, "}<strong>{"spread loss"}</strong>{" is another objective:"}</Prose>
 
@@ -382,7 +381,7 @@ export default {
 <CapsuleMarginDrawing trueLength={.6} wrongLength={.3} spread />
 <div className="neural-equation"><MathBlock>{"L=\\sum_{i\\ne t}\\max(0,m-(a_t-a_i))^2."}</MathBlock></div>
 
-<Prose>{"It asks the true activation to exceed each wrong activation by a margin "}<InlineMath>{"m"}</InlineMath>{", often increased during training. Unlike the earlier independent thresholds .9 and .1, it penalizes a relative activation gap."}</Prose>
+<Prose>{"It asks the true activation to exceed each wrong activation by a margin "}<InlineMath>{"m"}</InlineMath>{", often increased during training. Unlike the margin loss's separate thresholds .9 and .1, it penalizes a relative activation gap."}</Prose>
 
 <Prose>{"For "}<InlineMath>{"m=.2"}</InlineMath>{", true/wrong activations (.6,.3) have gap .3 and zero spread penalty, while (.9,.8) have gap .1 and penalty .01. A high true score is therefore insufficient if a competitor is nearly as high. Adding the same .1 to both activations leaves this pairwise penalty unchanged whenever the values remain in range. The earlier separate .9/.1 targets do not have that translation property."}</Prose>
 
@@ -390,15 +389,15 @@ export default {
 
 <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>{"9. Practice: implement, explain and compare"}</H2>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Repeated evidence is not an average"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Sums can cancel"}</H3>
 
-<Prose>{"There are two identical children. Each sends "}<InlineMath>{"(1,0)"}</InlineMath>{" to both of two parents. What is each parent's length after one step? Add two more identical children. What changes, and will further routing break the symmetry?"}</Prose>
+<Prose>{"Three children each send the same vote to every one of three parents: child 1 sends "}<InlineMath>{"(1,0)"}</InlineMath>{", child 2 sends "}<InlineMath>{"(2,0)"}</InlineMath>{" and child 3 sends "}<InlineMath>{"(0,2)"}</InlineMath>{". What is each parent's length after one step? A fourth child then joins and sends "}<InlineMath>{"(-3,-2)"}</InlineMath>{" to every parent. What are the lengths now, and does a second routing step change any child's shares?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Each child splits its own contribution in half. Sum contributions at a parent before applying squash."}</Prose>
+<Prose>{"With three parents, each child's first share is one third. Add the weighted votes at a parent before applying squash."}</Prose>
 
 </details>
 
@@ -406,19 +405,19 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"Two children give "}<InlineMath>{"s=(1,0)"}</InlineMath>{", so the length is .5. Four give "}<InlineMath>{"s=(2,0)"}</InlineMath>{", so the length is .8. Both parents are identical at every step and each row remains "}<InlineMath>{"(.5,.5)"}</InlineMath>{". More evidence changes magnitude; it does not create a reason to prefer either parent."}</Prose>
+<Prose>{"Each parent receives "}<InlineMath>{"s=\\tfrac13\\big[(1,0)+(2,0)+(0,2)\\big]=(1,\\tfrac23)"}</InlineMath>{", so "}<InlineMath>{"r^2=\\tfrac{13}{9}"}</InlineMath>{" and the length is "}<InlineMath>{"r^2/(1+r^2)=\\tfrac{13}{22}\\approx.59091"}</InlineMath>{". With the fourth child every parent receives "}<InlineMath>{"\\tfrac13(0,0)=(0,0)"}</InlineMath>{", so every length is 0. Every agreement is then 0, each row keeps the shares "}<InlineMath>{"(\\tfrac13,\\tfrac13,\\tfrac13)"}</InlineMath>{" and the outputs stay zero. A further child adds a vector, not a positive count: opposing votes cancel in the sum."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"2. A positive agreement can still lose share"}</H3>
 
-<Prose>{"A child currently has logits "}<InlineMath>{"(0,0)"}</InlineMath>{". The next agreements are "}<InlineMath>{"(1,2)"}</InlineMath>{". Did the first parent gain or lose coupling, even though its agreement was positive?"}</Prose>
+<Prose>{"A child chooses among three parents and currently has logits "}<InlineMath>{"(0,0,0)"}</InlineMath>{". The next agreements are "}<InlineMath>{"(1,\\;2,\\;0.5)"}</InlineMath>{". Which parents gain coupling and which lose it, although every agreement is positive?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Softmax compares scores within the same row. Compute the first fraction from the updated logits."}</Prose>
+<Prose>{"Softmax compares the updated logits within the child's own row. Each share starts at one third."}</Prose>
 
 </details>
 
@@ -426,19 +425,19 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"Its coupling falls from .5 to "}<InlineMath>{"e^1/(e^1+e^2)=1/(1+e)\\approx.26894"}</InlineMath>{". A positive absolute update is not necessarily a relative gain."}</Prose>
+<Prose>{"The new shares are "}<InlineMath>{"e^1,\\;e^2,\\;e^{0.5}"}</InlineMath>{" divided by their total "}<InlineMath>{"e+e^2+e^{0.5}\\approx11.756"}</InlineMath>{": about .23122, .62853 and .14024. Only the second parent rises above one third. The first parent falls although its agreement is 1, and the third falls further. Each update counts only relative to the others in the same row."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"3. Change the loss convention correctly"}</H3>
 
-<Prose>{"A "}<InlineMath>{"16\\times16"}</InlineMath>{" reconstruction uses .0005 times summed squared error. Your API returns mean squared error over pixels. What coefficient preserves the objective? If the true class has length .8 and two wrong classes have lengths .2 and .4, compute the margin loss."}</Prose>
+<Prose>{"A "}<InlineMath>{"12\\times12"}</InlineMath>{" reconstruction uses .0005 times summed squared error. Your API returns mean squared error over pixels. What coefficient gives the same objective? If the true class has length .78, two wrong classes have lengths .24 and .46, and every other wrong length is at most .1, compute the margin loss."}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"There are 256 pixels. The true-class shortfall and the two wrong-class excesses use different weights."}</Prose>
+<Prose>{"There are 144 pixels. The true-class shortfall and the two wrong-class excesses use different weights."}</Prose>
 
 </details>
 
@@ -446,19 +445,19 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"Use "}<InlineMath>{".0005\\cdot256=.128"}</InlineMath>{" times pixel MSE. The margin terms are "}<InlineMath>{"(.9-.8)^2+.5(.2-.1)^2+.5(.4-.1)^2=.01+.005+.045=.06"}</InlineMath>{", assuming all other wrong lengths are at most .1."}</Prose>
+<Prose>{"Use "}<InlineMath>{".0005\\cdot144=.072"}</InlineMath>{" times pixel MSE. The margin terms are "}<InlineMath>{"(.9-.78)^2+.5(.24-.1)^2+.5(.46-.1)^2=.0144+.0098+.0648=.089"}</InlineMath>{"."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Repair a leaking reconstruction report"}</H3>
 
-<Prose>{"A program evaluates classification without labels, but reconstructs every development image using its known true class and labels the result “inference reconstruction.” Rewrite the protocol and specify which numbers to retain."}</Prose>
+<Prose>{"A program decodes every development image ten times, once with each class mask, and reports the smallest of the ten pixel MSEs as its reconstruction error at inference. It never reads the labels. What is wrong with this number, and what should the report contain instead?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Separate the decision available to the deployed model from an optional diagnostic that conditions on the answer."}</Prose>
+<Prose>{"Ask what the ten candidates were compared against when one was chosen, and which candidate a deployed model could choose without that comparison."}</Prose>
 
 </details>
 
@@ -466,7 +465,7 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"Select the longest class capsule to compute ordinary inference reconstruction. Retain the true-label-masked reconstruction under an explicit “label-conditioned diagnostic” label. Report both MSEs and classification errors if the distinction is useful. Neither reconstruction should change classification scores. Do not supply the true label to select a capsule in a claimed label-free system."}</Prose>
+<Prose>{"The choice among the ten masks uses the same pixels that the error is measured against. The minimum can never exceed the error of the mask a deployed model would pick, so it is biased low. At inference the mask must come from the encoder alone: the longest class vector. Report that predicted-mask MSE as the inference number. If the best of ten is useful, label it as an oracle diagnostic, report it beside the predicted-mask MSE, and count how often its chosen class differs from the predicted class. Neither reconstruction changes the classification scores."}</Prose>
 
 </details></div>
 
@@ -486,7 +485,7 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"One valid development investigation holds each of the six models fixed, applies a one-pixel left shift with zero fill, inspects label-preservation failures and compares paired one-step/three-step training configurations. Show the current computed result and its contributing terms immediately. The result is exploratory because the dataset and models have already been studied. A subsequent final claim needs a separately reserved, relevant evaluation set and a frozen protocol. The numeric left-shift result is intentionally not supplied: generate it, retain the changed inputs and explain both counts and disagreement cases."}</Prose>
+<Prose>{"Hold each of the six models fixed, shift every development image one pixel left with zero fill, inspect the images whose cropped stroke may no longer show the labelled digit, and compare the paired one-step and three-step models seed by seed. Report the correct counts and the images on which the paired models disagree. The result is exploratory because these images and models have already shaped the lesson's conclusions; a final claim needs a separately reserved evaluation set and a protocol fixed in advance. This solution states no left-shift count: run the program to obtain it, keep the shifted inputs, and explain both the counts and the disagreements."}</Prose>
 
 </details></div>
 
@@ -506,19 +505,19 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{""}<InlineMath>{"WRu=W(0,1)=(0,1)"}</InlineMath>{", while "}<InlineMath>{"RWu=R(3,0)=(0,3)"}</InlineMath>{". The diagram does not commute. Specify input/output group actions and constrain "}<InlineMath>{"W\\rho_{\\text{in}}=\\rho_{\\text{out}}W"}</InlineMath>{"; also verify the encoder, nonlinearities, routing and readout preserve the intended transformation contract."}</Prose>
+<Prose>{""}<InlineMath>{"WRu=W(0,1)=(0,1)"}</InlineMath>{", while "}<InlineMath>{"RWu=R(3,0)=(0,3)"}</InlineMath>{". The diagram does not commute. Specify input and output group actions and constrain "}<InlineMath>{"W\\rho_{\\text{in}}=\\rho_{\\text{out}}W"}</InlineMath>{"; also verify that the encoder, nonlinearities, routing and readout keep the intended transformation contract."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"7. A low-activation child and diagonal EM"}</H3>
 
-<Prose>{"For one parent, two scalar votes are 0 and 4. Responsibilities are both .5; child activations are 1 and .25. Calculate effective mass, mean and variance before a variance floor. Why is repeatedly multiplying the responsibilities by activation in place wrong?"}</Prose>
+<Prose>{"For one parent, two scalar votes are 1 and 4. Both responsibilities are .5; the child activations are .6 and .2. Calculate the effective mass, mean and variance before a variance floor. A faulty loop then updates the weights in place, multiplying the previous round's weights by the activations again instead of recomputing "}<InlineMath>{"aR"}</InlineMath>{". Holding the responsibilities at .5, what mean does it report in round 3, and why is that wrong?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Use effective weights .5 and .125. Variance measures squared distance from the weighted mean."}</Prose>
+<Prose>{"The correct weights are .3 and .1. In round k the faulty weights are "}<InlineMath>{".5\\,a^k"}</InlineMath>{"."}</Prose>
 
 </details>
 
@@ -526,19 +525,19 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"Mass is .625, mean is "}<InlineMath>{".125\\cdot4/.625=.8"}</InlineMath>{", and variance is "}<InlineMath>{"[.5(.8)^2+.125(3.2)^2]/.625=2.56"}</InlineMath>{". Repeated in-place multiplication would turn the second activation factor into .25², .25³ and so on, changing the specified model. Each iteration uses the new normalized "}<InlineMath>{"R"}</InlineMath>{" and multiplies by the unchanged "}<InlineMath>{"a"}</InlineMath>{" once."}</Prose>
+<Prose>{"Mass is .4, the mean is "}<InlineMath>{"(.3\\cdot1+.1\\cdot4)/.4=1.75"}</InlineMath>{", and the variance is "}<InlineMath>{"[.3(.75)^2+.1(2.25)^2]/.4=1.6875"}</InlineMath>{". The faulty round-3 weights are "}<InlineMath>{".5\\cdot.6^3=.108"}</InlineMath>{" and "}<InlineMath>{".5\\cdot.2^3=.004"}</InlineMath>{", so the mean becomes "}<InlineMath>{"(.108+.016)/.112\\approx1.1071"}</InlineMath>{". The second child's relative weight falls from 1/3 to 1/27: the loop raises the activation ratio to the third power instead of applying it once. The specified model multiplies each round's new normalized "}<InlineMath>{"R"}</InlineMath>{" by the fixed "}<InlineMath>{"a"}</InlineMath>{" exactly once."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"8. Explain a reconstruction edit without inventing semantics"}</H3>
 
-<Prose>{"Use either saved image and the fixed seed-1 three-step model. Change a selected class-vector coordinate by a value other than the demonstrated ±.1. Run the edit, explain what changes, and verify what remains invariant. What evidence would justify naming the coordinate “stroke thickness”?"}</Prose>
+<Prose>{"Use source 251 and the fixed seed-1 three-step model. Edit two coordinates of the selected class vector at once: add .15 to coordinate 2 and subtract .15 from coordinate 5. Is the decoded change the sum of the two single-coordinate changes? Which quantities must not change, and what evidence would justify naming either coordinate “stroke thickness”?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Separate encoder scores, decoder inputs, mask selection and visual interpretation."}</Prose>
+<Prose>{"Decode three edits: each coordinate alone and both together. Compare the joint difference with the sum of the two single differences, and keep encoder scores, decoder inputs and the mask apart."}</Prose>
 
 </details>
 
@@ -546,7 +545,7 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"A decoder-only edit leaves the original encoder's scores unchanged unless you explicitly recompute a score from the edited vector. Editing a masked-out class leaves reconstruction unchanged; editing the selected class can change it. Record the exact coordinate, delta, mask and image difference. Naming a physical factor requires consistent, controlled changes across relevant images and checks for confounded properties, not one appealing morph."}</Prose>
+<Prose>{"With the frozen weights the largest pixel change is about .0776 for coordinate 2 alone, .0404 for coordinate 5 alone and .1155 for the joint edit. The joint difference departs from the sum of the two single differences by up to about .0082: the decoder's ReLU and sigmoid layers make the effects nearly, but not exactly, additive. The encoder scores and the mask (class 4) stay unchanged, and the same two-coordinate edit applied to a masked-out class changes no pixel. Naming a coordinate needs consistent, controlled changes across many images and checks for confounded properties, not one appealing morph."}</Prose>
 
 </details>
 
@@ -559,10 +558,10 @@ export default {
 
 <H3>Learn another way</H3>
 
-<ul><li>{""}<a href={"https://www.cs.toronto.edu/~saaraa/CapsuleSlides.pdf"}>{"Introduction to Capsules — Sara Sabour's slides"}</a>{". A visual route through coordinate frames, agreement and assignment, especially slides 10–40. Some slides use cosine terminology; the implemented vector-routing agreement in this lesson is the dot product."}</li><li>{""}<a href={"https://www.crcv.ucf.edu/cvpr2019-tutorial/"}>{"Capsule Networks for Computer Vision — UCF CVPR 2019 tutorial"}</a>{". The historical university index links talks and slides (use the accessible author slides above if the historical index is unavailable), including Sabour's introduction, a survey, video capsules and segmentation. It is historical research teaching, with separate prerequisites for the application sessions."}</li><li><a href="https://sailab.diism.unisi.it/wp-content/uploads/2018/02/Capsule-Networks.pdf">University of Siena capsule lecture</a>. A second visual treatment of capsule components and transform–sum–squash. Compare its images with our exact grouping and routing axes.</li></ul>
+<ul><li>{""}<a href={"https://www.cs.toronto.edu/~saaraa/CapsuleSlides.pdf"}>{"Introduction to Capsules — Sara Sabour's slides"}</a>{". A visual route through coordinate frames, agreement and assignment, especially slides 10–40. Some slides use cosine terminology; the implemented vector-routing agreement in this lesson is the dot product."}</li><li>{""}<a href={"https://www.crcv.ucf.edu/cvpr2019-tutorial/"}>{"Capsule Networks for Computer Vision — UCF CVPR 2019 tutorial"}</a>{". The historical university index links talks and slides (use Sabour's slides above if the index is unavailable), including Sabour's introduction, a survey, video capsules and segmentation. It is historical research teaching, with separate prerequisites for the application sessions."}</li><li><a href="https://sailab.diism.unisi.it/wp-content/uploads/2018/02/Capsule-Networks.pdf">University of Siena capsule lecture</a>. A second visual treatment of capsule components and transform–sum–squash. Compare its images with our exact grouping and routing axes.</li></ul>
 <H3>Technical references</H3>
 <ul><li>{""}<a href={"https://arxiv.org/abs/1710.09829"}>{"Dynamic Routing Between Capsules — Sabour, Frosst and Hinton"}</a>{". Read the routing procedure with the child/parent axes beside it, then the reconstruction experiment. Its ordinary MNIST result and the separately trained affNIST-transfer model are different protocols; do not merge their scores."}</li><li>{""}<a href={"https://www.cs.toronto.edu/~hinton/absps/EMcapsules.pdf"}>{"Matrix Capsules with EM Routing"}</a>{". Follow the pose/activation distinction and algorithm, then Appendix A for why transforming Gaussian votes differ from fitting an ordinary mixture."}</li><li>{""}<a href={"https://proceedings.mlr.press/v101/paik19a.html"}>{"Capsule Networks Need an Improved Routing Algorithm"}</a>{". An alternative reading centered on controlled comparisons and assignment polarization. Its experiments are evidence under those configurations, not a universal impossibility theorem."}</li><li>{""}<a href={"https://ojs.aaai.org/index.php/AAAI/article/view/5785"}>{"Capsule Routing via Variational Bayes"}</a>{". A deeper probabilistic route; read after the local EM bridge and prior Gaussian-mixture material."}</li><li>{""}<a href={"https://karim-ahmed.github.io/publications/starcaps.pdf"}>{"STAR-Caps"}</a>{". Study the distinction between a discrete routing decision and its straight-through training gradient before attempting to reproduce this architecture."}</li><li><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.softmax.html">PyTorch softmax</a>, <a href="https://docs.pytorch.org/docs/stable/generated/torch.einsum.html">einsum</a> and <a href="https://docs.pytorch.org/docs/stable/generated/torch.Tensor.detach.html">detach</a>. Use the parent axis, contraction labels and gradient semantics from the implementation walkthrough when reading these APIs.</li></ul>
 <H3>Code and data</H3>
-<ul><li>{""}<a href={"/learn-assets/capsule-networks/data-provenance.md"}>{"Data and calculation provenance"}</a>{", "}<a href={"/learn-assets/capsule-networks/capsule-learning.py"}>{"complete learning program"}</a>{", "}<a href={"/learn-assets/capsule-networks/capsule-mechanics.py"}>{"constructed mechanics program"}</a>{" and its "}<a href={"/learn-assets/capsule-networks/capsule_learning_import.py"}>{"small import helper"}</a>{". The first trains the offline model; the second supplies exact routing, geometry, derivative and EM fixtures. No browser lab is required to inspect the underlying arithmetic."}</li><li><a href="/learn-assets/capsule-networks/digits-400.csv" download="digits-400.csv">Offline 400-digit dataset</a>. Save it beside the Python programs. The source IDs and split remain part of the experiment, not new random samples each run.</li></ul></section>
+<ul><li>{""}<a href={"/learn-assets/capsule-networks/data-provenance.md"}>{"Data and calculation provenance"}</a>{", "}<a href={"/learn-assets/capsule-networks/capsule-learning.py"}>{"complete learning program"}</a>{", "}<a href={"/learn-assets/capsule-networks/capsule-mechanics.py"}>{"constructed mechanics program"}</a>{", its "}<a href={"/learn-assets/capsule-networks/capsule_learning_import.py"}>{"small import helper"}</a>{" and the "}<a href={"/learn-assets/capsule-networks/numpy-reconstruction-check.py"}>{"NumPy reconstruction check"}</a>{". The first trains the offline model; the second computes the exact routing, geometry, derivative and EM examples. No browser lab is required to inspect the underlying arithmetic."}</li><li><a href="/learn-assets/capsule-networks/digits-400.csv" download="digits-400.csv">Offline 400-digit dataset</a>. Save it beside the Python programs. The source IDs and split remain part of the experiment, not new random samples each run.</li></ul></section>
 </div>
 };

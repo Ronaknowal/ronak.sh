@@ -17,7 +17,7 @@
 .neuron-circuit .neuron-node--computed circle { stroke: #c7a5ee; }
 .neuron-circuit .neuron-node--operation rect { stroke: #f3eee2; }
 .neuron-circuit .neuron-value { font-weight: 650; }
-.neuron-circuit .neuron-detail { fill: #b9b5af; font-size: 13px; }
+.neuron-circuit .neuron-detail { fill: #b9b5af; font-size: 14.5px; }
 .neuron-circuit .neuron-boundary { fill: none; stroke: #5a5650; stroke-dasharray: 6 5; }
 .neuron-circuit .neuron-activation-text { fill: #f3eee2; font-size: 15px; paint-order: stroke; stroke: #111; stroke-width: 5px; stroke-linejoin: round; }
 
@@ -50,7 +50,7 @@
 @container (max-width: 34em) {
   .neuron-loop li { grid-template-columns: minmax(0, 1fr); }
 }
-@container (max-width: 600px) {
+@container (max-width: 640px) {
   .neuron-circuit--wide { display: none; }
   .neuron-circuit--compact { display: block; }
 }

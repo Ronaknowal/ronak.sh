@@ -1,702 +1,682 @@
 import { useState } from 'react';
 import {
-  barScale, duplicateColumns, explainPolynomial, explainTreeInstance, impurityImportance,
-  maskMatrix, sizePoints, treeDecision, waterfall, xorWorld,
+  dependentGames, explainPolynomial, impurityImportance, informationFromCounts, maskMatrix, xorWorld, duplicateColumns,
 } from '../../data/selection-models';
 import {
   candidates, explainedCases, featureLabels, fourFieldModel, majorityBaseline, permutationRecords,
-  provenance, selectedModel, split, backgroundIds, backgroundRows,
+  selectedModel, split,
 } from '../../data/selection-data';
-import { Folded, Table, TreeDiagram, Waterfall, fixed, round, settled, signed, unsigned } from './SelectionShared.jsx';
-import { ScrollRegion } from './SelectionShared.jsx';
-import './selection-labs.css';
+import {
+  Arrow, Bars, C, Canvas, Choice, Controls, Figure, Lab, Readout, Sub, T, Table, Waterfall, fixed, round, signed,
+  textWidth,
+} from './SelectionShared.jsx';
 
 const SMALL_LABELS = fourFieldModel.labels;
-const SHORT_LABELS = ['alcohol', 'malic', 'flavan.', 'proline'];
-const TREE = fourFieldModel.tree;
 
-/* ------------------------------------------------------------- §1 · F1 */
+/* ============================================================ §1 · question map */
 
-/** `short` is the label inside the diagram, kept inside the lane's own width;
- * `title` is the full question, which lives in the text table below it. */
-const ROUTES = [
-  {
-    key: 'information',
-    short: 'Information in the data',
-    title: 'What does this measurement reveal on its own?',
-    stages: ['count the observed pairs', 'entropy difference, in bits'],
-    fits: false,
-    fixed: 'the observed distribution and the variable definitions',
-    starting: 'mutual information or another univariate statistic',
+const ROUTES = {
+  information: {
+    name: 'What does this measurement reveal on its own?',
+    short: 'information',
+    steps: [['count the pairs (Xⱼ, Y)', 'move'], ['entropy difference, in bits', 'fixed']],
+    model: null,
+    sentence: 'Information in the data: only the measurement column Xⱼ and the label column Y are read. Nothing is fitted; the observed rows and the variable definitions stay fixed.',
   },
-  {
-    key: 'subset',
-    short: 'Remove it and refit',
-    title: 'Could we train a useful model without it?',
-    stages: ['choose candidate subsets', 'fit the procedure', 'assess it'],
-    fits: true,
-    fixed: 'the training and assessment procedure; the model is refitted',
-    starting: 'a subset comparison or a removal-and-refit experiment',
+  permutation: {
+    name: 'How much does this fitted model rely on Xⱼ?',
+    short: 'reliance',
+    steps: [['fitted model f, held fixed', 'state'], ['shuffle Xⱼ among the rows', 'move'], ['score again: loss increase', 'fixed']],
+    model: 'fitted once',
+    sentence: 'Reliance of a fixed model: the fitted model, the assessment rows, the labels and every other column stay fixed. Only the values of Xⱼ move between rows.',
   },
-  {
-    key: 'permutation',
-    short: 'Reliance of a fixed model',
-    title: 'How much does this fitted model rely on it?',
-    stages: ['keep the model fixed', 'shuffle one column with donors', 'score again'],
-    fits: false,
-    fixed: 'the model, the assessment rows and the performance metric',
-    starting: 'permutation importance',
+  refit: {
+    name: 'Could we train a useful model without Xⱼ?',
+    short: 'remove, refit',
+    steps: [['remove column Xⱼ', 'move'], ['fit another model f′', 'state'], ['assess f′ on held-out rows', 'fixed']],
+    model: 'fitted again',
+    sentence: 'Removal and refitting: the column is taken away and the learning procedure runs again, producing a different fitted model f′. The procedure and the assessment rows stay fixed.',
   },
-  {
-    key: 'attribution',
-    short: 'Allocation of one prediction',
-    title: 'How is this one prediction allocated?',
-    stages: ['one instance', 'a declared reference population', 'allocate the output'],
-    fits: false,
-    fixed: 'the model, the instance, the output scale and the missing-feature rule',
-    starting: 'a Shapley or SHAP attribution',
+  attribution: {
+    name: 'How is this one prediction allocated?',
+    short: 'allocation',
+    steps: [['instance x keeps the cells in S', 'move'], ['other cells from reference rows', 'reference'], ['average f: v(S), then split', 'state']],
+    model: 'fitted once',
+    sentence: 'Allocation of one prediction: the model, the instance x, the output scale and the reference rows stay fixed. What moves is which of x’s own cells are kept in each coalition S.',
   },
-  {
-    key: 'causal',
-    short: 'A causal question',
-    title: 'Would changing the real quantity change the outcome?',
-    stages: ['state a causal problem', 'evidence beyond these tools'],
-    fits: false,
-    fixed: 'a stated causal problem',
-    starting: 'causal assumptions and evidence these diagnostics do not supply',
+  causal: {
+    name: 'Would changing the real quantity change the outcome?',
+    short: 'causal effect',
+    steps: [['change the quantity in the world', 'causal'], ['observe the outcome', 'causal']],
+    model: null,
+    sentence: 'A causal question: it is about the world that produced the table, not about the table or a model fitted to it. None of the four routes above answers it without causal assumptions and further evidence.',
   },
-];
+};
+const ROLE = {
+  move: { stroke: C.focus, label: 'amber moves' },
+  fixed: { stroke: C.neutral, label: 'grey fixed' },
+  state: { stroke: C.blue, label: 'blue fitted model' },
+  reference: { stroke: C.cyan, label: 'cyan reference' },
+  causal: { stroke: C.rose, label: 'outside' },
+};
 
-/** F1 — one dataset, different questions. */
-export function QuestionRoutesFigure() {
-  // Each lane is sized from its own contents: a title line, one line per stage,
-  // and a badge line of its own. Nothing shares a line with anything else, which
-  // is what keeps a long label from landing on top of its neighbour.
-  const laneHeight = route => 18 + route.stages.length * 15 + 16;
-  const tops = [];
-  let running = 8;
-  ROUTES.forEach(route => { tops.push(running); running += laneHeight(route) + 8; });
-  const height = running;
-  const middle = height / 2;
-  return <figure className="fs-figure">
-    <figcaption>
-      <strong>Figure 1 — One dataset, different questions.</strong> The same measurements enter five different experiments.
-      What separates them is which objects are held fixed and which are allowed to change, not which one produces a prettier
-      ranking. This is an information-flow diagram; the five routes are not interchangeable bars on one chart.
-    </figcaption>
-    <div className="fs-svg-frame">
-    <ScrollRegion><svg viewBox={`0 0 340 ${height}`} role="img"
-      aria-label={`A route map. One card of thirteen measurements and a cultivar label feeds five routes. ${ROUTES.map(route => `${route.title} goes through ${route.stages.join(', then ')}, and ${route.fits ? 'refits a model' : 'fits nothing'}`).join('. ')}. The causal route is drawn separately because it needs assumptions and evidence these diagnostics do not supply.`}>
-      <rect className="fs-lane" x="4" y={middle - 30} width="72" height="60" rx="3" />
-      <text className="is-small" x="40" y={middle - 12} textAnchor="middle">thirteen</text>
-      <text className="is-small" x="40" y={middle + 2} textAnchor="middle">measurements</text>
-      <text className="is-small" x="40" y={middle + 16} textAnchor="middle">+ a label</text>
-      {ROUTES.map((route, index) => {
-        const y = tops[index];
-        const box = laneHeight(route);
-        const causal = route.key === 'causal';
-        return <g key={route.key}>
-          <path className={causal ? 'fs-flow is-causal' : 'fs-flow'}
-            d={`M78,${middle} C100,${middle} 104,${y + box / 2} 122,${y + box / 2}`} />
-          <rect className={causal ? 'fs-lane is-closed' : route.fits ? 'fs-lane is-refit' : 'fs-lane is-fixed'}
-            x="124" y={y} width="212" height={box} rx="3" />
-          <text className="is-small" x="132" y={y + 13}>{route.short}</text>
-          {route.stages.map((stage, position) => (
-            <text key={stage} className="is-small" x="138" y={y + 28 + position * 15}
-              style={{ fill: causal ? '#d8a9a0' : '#b5bfbb' }}>· {stage}</text>
-          ))}
-          <text className="is-small" x="330" y={y + box - 5} textAnchor="end"
-            style={{ fill: route.fits ? '#e7b94a' : causal ? '#cf9191' : '#8eb9a5' }}>
-            {causal ? 'outside these tools' : route.fits ? 'refits a model' : 'fits nothing'}
-          </text>
-        </g>;
-      })}
-    </svg></ScrollRegion>
-    </div>
-    <p className="fs-caption">
-      Gold outline: the route refits a model. Green outline: the route reads a fitted model or the data without fitting anything.
-      Red dashed: the causal question, drawn apart because none of the other four answers it. The labels in the diagram are short
-      names; each route&rsquo;s full question is the first column of the table below. A measurement badged “selected” by any of
-      these routes has not been shown to be causally necessary.
-    </p>
-    <Table caption="The same five routes as text: what each question holds fixed, and where it starts" wrap
-      headings={['question', 'what stays fixed', 'suitable starting point', 'does it refit?']}
-      rows={ROUTES.map(route => [route.title, route.fixed, route.starting, route.fits ? 'yes, the model is refitted' : 'no'])} />
-    <p>
-      The practical question this figure answers is what must change to answer a request to stop paying for an assay. That is the
-      subset route: remove the measurement and refit, then assess the reduced recipe. A permutation score on the model you already
-      have answers a different question, and a large association can come from a measurement taken after the outcome was known.
-      Establish availability and the unit of prediction before ranking anything.
-    </p>
-  </figure>;
+function QuestionMapDrawing({ route }) {
+  const spec = ROUTES[route];
+  const target = 6; // the measurement in question: flavanoids, column 7 of 13
+  return <Canvas label={`The 178 by 13 Wine table with its label column. ${spec.sentence}`} draw={({ width, fs }) => {
+    const idW = textWidth('r178', fs) + 0.6 * fs;
+    const shownRows = ['r1', 'r2', 'r3', 'r4', 'r5'];
+    const columns = 13;
+    const cell = Math.max(0.95 * fs, Math.min(1.5 * fs, (Math.min(width, 26 * fs) - idW - 0.8 * fs) / (columns + 1.6)));
+    const gridW = idW + cell * columns + 0.6 * cell + cell;
+    const processW = Math.max(...Object.values(ROUTES).flatMap(r => r.steps.map(s => textWidth(s[0], fs)))) + 1.4 * fs;
+    const side = width >= gridW + processW + 4 * fs;
+    const top = 2.6 * fs;
+    const rowH = 1.15 * cell;
+    const gridX = 0;
+    const cellX = column => gridX + idW + column * cell;
+    const yX = cellX(columns) + 0.6 * cell;
+    const rowY = row => top + row * rowH;
+    const instanceRow = 1;
+    const parts = [];
+    parts.push(<T key="h1" x={cellX(0)} y={0.9 * fs} fill={C.muted}>13 measurements</T>);
+    parts.push(<T key="h2" x={yX + cell / 2} y={0.9 * fs} anchor="middle" fill={C.violet}>Y</T>);
+    parts.push(<T key="hj" x={cellX(target) + cell / 2} y={2.05 * fs} anchor="middle" fill={route === 'causal' ? C.muted : C.focus}>Xⱼ</T>);
+    shownRows.forEach((id, row) => {
+      const y = rowY(row);
+      const isInstance = route === 'attribution' && row === instanceRow;
+      const isReference = route === 'attribution' && row !== instanceRow;
+      parts.push(<T key={`id${row}`} x={idW - 0.4 * fs} y={y + 0.5 * rowH + 0.35 * fs} anchor="end"
+        fill={isInstance ? C.focus : isReference ? C.cyan : C.muted}>{id}</T>);
+      for (let column = 0; column < columns; column += 1) {
+        let stroke = C.faint; let fill = 'none'; let dash;
+        if (route === 'information' && column === target) { stroke = C.focus; fill = 'rgba(224,177,108,.18)'; }
+        if (route === 'permutation' && column === target) { stroke = C.focus; fill = (row * 3) % 5 < 2 ? 'rgba(224,177,108,.45)' : 'rgba(224,177,108,.15)'; }
+        if (route === 'refit' && column === target) { stroke = C.line; dash = '3 3'; }
+        if (isInstance) { stroke = C.focus; fill = (column % 3 === 0) ? 'rgba(224,177,108,.35)' : 'none'; }
+        if (isReference) { stroke = C.cyan; fill = (column % 3 === 0) ? 'none' : 'rgba(124,199,207,.18)'; }
+        if (route === 'causal') stroke = '#2c3136';
+        parts.push(<rect key={`c${row}-${column}`} x={cellX(column) + 1} y={y + 1} width={cell - 2} height={rowH - 2}
+          fill={fill} stroke={stroke} strokeWidth="1" strokeDasharray={dash} />);
+      }
+      parts.push(<rect key={`y${row}`} x={yX + 1} y={y + 1} width={cell - 2} height={rowH - 2}
+        fill={route === 'information' ? 'rgba(176,160,223,.3)' : 'none'} stroke={route === 'causal' ? '#2c3136' : C.violet} strokeWidth="1" />);
+    });
+    const tableBottom = rowY(shownRows.length);
+    parts.push(<T key="more" x={idW - 0.4 * fs} y={tableBottom + 1.1 * fs} anchor="end" fill={C.muted}>⋮</T>);
+    parts.push(<T key="count" x={cellX(0)} y={tableBottom + 1.1 * fs} fill={C.muted}>178 rows in all</T>);
+    if (route === 'refit') {
+      const x0 = cellX(target); const y0 = top; const y1 = tableBottom;
+      parts.push(<line key="x1" x1={x0 + 2} y1={y0 + 2} x2={x0 + cell - 2} y2={y1 - 2} stroke={C.focus} strokeWidth="2" />);
+      parts.push(<line key="x2" x1={x0 + cell - 2} y1={y0 + 2} x2={x0 + 2} y2={y1 - 2} stroke={C.focus} strokeWidth="2" />);
+    }
+    // The process: a vertical chain of operations, to the side or underneath.
+    const px = side ? gridW + 3 * fs : 0;
+    const py = side ? top : tableBottom + (spec.model ? 3.8 : 2.4) * fs;
+    const boxW = processW;
+    const boxH = 1.9 * fs;
+    const step = boxH + 1.6 * fs;
+    if (spec.model && side) {
+      const ax = gridW + 0.4 * fs;
+      const ay = top + 0.5 * boxH;
+      parts.push(<T key="fitlabel" x={ax} y={ay - 0.75 * fs} fill={C.blue}>{spec.model}</T>);
+      parts.push(<Arrow key="fit" x1={ax} y1={ay} x2={px - 0.2 * fs} y2={ay} color={C.blue} />);
+    }
+    if (spec.model && !side) parts.push(<T key="fitlabel" x={0} y={tableBottom + 2.6 * fs} fill={C.blue}>{spec.model} ↓</T>);
+    spec.steps.forEach(([text, role], index) => {
+      const y = py + index * step;
+      const { stroke } = ROLE[role];
+      parts.push(<rect key={`b${index}`} x={px + 1} y={y} width={boxW - 2} height={boxH} rx="3" fill={C.paper}
+        stroke={stroke} strokeWidth="1.6" strokeDasharray={role === 'causal' ? '5 4' : undefined} />);
+      parts.push(<T key={`t${index}`} x={px + 0.6 * fs} y={y + 0.5 * boxH + 0.35 * fs} fill={stroke === C.neutral ? C.text : stroke}>{text}</T>);
+      if (index > 0) parts.push(<Arrow key={`a${index}`} x1={px + boxW / 2} y1={y - step + boxH} x2={px + boxW / 2} y2={y - 0.15 * fs}
+        color={role === 'causal' ? C.rose : C.neutral} dashed={role === 'causal'} />);
+    });
+    const bottom = py + spec.steps.length * step - 1.6 * fs;
+    let keyY = bottom + 1.6 * fs;
+    const used = [...new Set(spec.steps.map(s => s[1]))];
+    const keyX = side ? px : 0;
+    const keyText = route === 'causal' ? ['dashed rose: outside this table'] : ['outlines:', ...used.map(role => ROLE[role].label)];
+    const keyLines = [];
+    keyText.forEach(word => {
+      const last = keyLines[keyLines.length - 1];
+      if (last && textWidth(`${last.join(' · ')} · ${word}`, fs) <= width - keyX - 2) last.push(word); else keyLines.push([word]);
+    });
+    keyLines.forEach((line, index) => parts.push(<T key={`key${index}`} x={keyX} y={keyY + index * 1.3 * fs} fill={C.muted}>{line.join(' · ').replace(': ·', ':')}</T>));
+    keyY += (keyLines.length - 1) * 1.3 * fs + 0.6 * fs;
+    return { height: Math.max(keyY, tableBottom + 1.6 * fs), content: parts };
+  }} />;
 }
 
-/* ------------------------------------------------------------- §2 · F2 */
+/** F1 — one table, five questions. The drawing shows what each question holds
+ * fixed and what it moves; the route is chosen directly beneath it. */
+export function QuestionMapLab() {
+  const [route, setRoute] = useState('information');
+  return <Lab name="One table, five questions: what each holds fixed and what it moves">
+    <QuestionMapDrawing route={route} />
+    <Controls>
+      <Choice label="Question" value={route} onChange={setRoute}
+        options={Object.entries(ROUTES).map(([key, spec]) => [key, spec.short])} />
+    </Controls>
+    <Readout><strong>{ROUTES[route].name}</strong> {ROUTES[route].sentence}</Readout>
+  </Lab>;
+}
 
-/** F2 — the XOR square and its projections. */
+/* ============================================================ §2 · XOR square */
+
+function Mark({ x, y, target, size }) {
+  return target === 0
+    ? <circle cx={x} cy={y} r={size * 0.55} fill={C.blue} stroke={C.paper} strokeWidth="1.5" />
+    : <rect x={x - size * 0.5} y={y - size * 0.5} width={size} height={size} fill={C.rose} stroke={C.paper} strokeWidth="1.5" />;
+}
+
+/** F2 — the XOR square and what each single input keeps. */
 export function XorSquareFigure() {
   const world = xorWorld();
   const duplicate = duplicateColumns();
-  const size = 150;
-  const place = value => 46 + value * size;
-  // The plot starts below the legend line, so a corner marker at B = 1 cannot
-  // collide with the legend text above it.
-  const lift = value => 40 + (1 - value) * size;
-  return <figure className="fs-figure">
-    <figcaption>
-      <strong>Figure 2 — The XOR square and its projections.</strong> Four equally likely states, coloured and labelled by their
-      target. Each one-dimensional projection combines two states with opposite targets and leaves a half/half split; the joint
-      square separates all four. Nothing here was trained: these are exact information quantities over a declared world.
-    </figcaption>
-    <div className="fs-panels is-pair">
-      <div className="fs-panel">
-        <h4>The square, and what each axis keeps</h4>
-        <ScrollRegion><svg viewBox="0 0 250 246" role="img"
-          aria-label={`Four points at A and B equal to 0,0 target 0; 0,1 target 1; 1,0 target 1; 1,1 target 0. Projecting onto A, each value of A carries one target 0 and one target 1, so the information is ${world.projections[0].information} bits. The same holds for B. The joint pair carries ${world.jointInformation} bit.`}>
-          <line className="fs-axis" x1={place(0)} x2={place(1)} y1={lift(0)} y2={lift(0)} />
-          <line className="fs-axis" x1={place(0)} x2={place(0)} y1={lift(1)} y2={lift(0)} />
-          {world.points.map(point => (
-            <g key={point.index}>
-              {point.target === 0
-                ? <circle className="fs-target-0" cx={place(point.a)} cy={lift(point.b)} r="9" />
-                : <rect className="fs-target-1" x={place(point.a) - 8} y={lift(point.b) - 8} width="16" height="16" />}
-              <text className="is-small" x={place(point.a)} y={lift(point.b) + 4} textAnchor="middle"
-                style={{ fill: '#10150f' }}>{point.target}</text>
-            </g>
-          ))}
-          {[0, 1].map(value => <g key={`a${value}`}>
-            <text className="is-small" x={place(value)} y={lift(0) + 18} textAnchor="middle">A = {value}</text>
-            <text className="is-small" x={place(0) - 14} y={lift(value) + 4} textAnchor="end">B = {value}</text>
-          </g>)}
-          {world.projections[0].values.map(entry => (
-            <g key={`pa${entry.value}`}>
-              <text className="is-small" x={place(entry.value)} y={lift(0) + 34} textAnchor="middle">
-                {entry.counts[0]} of target 0
-              </text>
-              <text className="is-small" x={place(entry.value)} y={lift(0) + 46} textAnchor="middle">
-                {entry.counts[1]} of target 1
-              </text>
-            </g>
-          ))}
-          <text className="is-small" x="6" y="14">circle = target 0 · square = target 1</text>
-        </svg></ScrollRegion>
-        <p>
-          Projecting onto A leaves one of each target at every value of A, and the same holds for B. The counts under each
-          axis value are the actual projected states, not a fitted decision boundary: nothing here was trained.
-        </p>
-      </div>
-      <div className="fs-panel">
-        <h4>Three exact quantities</h4>
-        <Table caption="Computed from the declared four-state distribution, in bits"
-          headings={['quantity', 'bits']}
-          rows={[
-            ['I(A; Y)', round(world.projections[0].information, 6)],
-            ['I(B; Y)', round(world.projections[1].information, 6)],
-            ['I((A, B); Y)', round(world.jointInformation, 6)],
-          ]} />
-        <p>
-          A ranking that discarded every zero-information individual input would discard both essential parts of this mechanism.
-          That is a limitation of the <em>question</em> a univariate filter asks, not a proof that every criterion computed
-          without a model ignores interactions: a filter is free to evaluate joint or conditional information.
-        </p>
-      </div>
-    </div>
-    <div className="fs-panel">
-      <h4>The opposite problem: two exact copies</h4>
-      <Table caption="Two identical measurements each reveal the same single bit"
-        headings={['quantity', 'bits']}
-        rows={[
-          ['I(A; Y) for the first copy', round(duplicate.first, 6)],
-          ['I(B; Y) for the second copy', round(duplicate.second, 6)],
-          ['their sum, if you added the two rankings', round(duplicate.sum, 6)],
-          ['I((A, B); Y), what the pair actually reveals', round(duplicate.joint, 6)],
-        ]}
-        rowClass={index => (index === 2 ? 'is-zero' : undefined)} />
-      <p>
-        Summing individual scores double counts the shared bit. This table sits beside the XOR square on purpose, and only after
-        it: “correlated” and “jointly useful” are different questions, and neither one is settled by the other. Slightly
-        correlated measurements are subtler still — they can carry complementary signal or independent measurement noise, so a
-        correlation threshold alone does not prove one is safe to discard.
-      </p>
-    </div>
-  </figure>;
+  return <Figure name="The XOR square and its projections onto A and onto B"
+    caption={<>Blue circles are states with target Y=0 and rose squares are states with Y=1. Each projection keeps only one
+      coordinate, so every value of A (or of B) holds one state of each target: a half/half split that carries no
+      information. The square itself separates all four. Nothing is trained here; these are exact quantities over a
+      declared four-state world.</>}
+    after={<Table caption="Two identical measurements each reveal the same single bit; summing them double counts it"
+      headers={['quantity', 'bits']} rows={[
+        ['I(A; Y), first copy', round(duplicate.first, 6)],
+        ['I(B; Y), second copy', round(duplicate.second, 6)],
+        ['sum of the two rankings', round(duplicate.sum, 6)],
+        ['I((A, B); Y), the pair', round(duplicate.joint, 6)],
+      ]} />}>
+    <Canvas label={`Four points: A,B = 0,0 with Y 0; 0,1 with Y 1; 1,0 with Y 1; 1,1 with Y 0. Projected onto A or onto B, each value keeps one point of each target, so I(A;Y) = I(B;Y) = ${world.projections[0].information} bits, while the pair gives ${world.jointInformation} bit.`}
+      draw={({ width, fs }) => {
+        const labelW = textWidth('A and B', fs) + 0.8 * fs;
+        const valueW = textWidth('0 bits', fs) + 0.6 * fs;
+        const sq = Math.min(9 * fs, width - labelW - valueW - 2 * fs);
+        const x0 = labelW + 1.6 * fs;
+        const place = value => x0 + value * sq;
+        const top = 2.4 * fs;
+        const lift = value => top + (1 - value) * sq;
+        const mark = 1.1 * fs;
+        const parts = [];
+        // square: the frame is the data range, ticks sit outside it
+        parts.push(<rect key="frame" x={place(0)} y={lift(1)} width={sq} height={sq} fill="none" stroke={C.line} strokeWidth="1" />);
+        world.points.forEach(point => parts.push(<Mark key={point.index} x={place(point.a)} y={lift(point.b)} target={point.target} size={mark} />));
+        [0, 1].forEach(value => {
+          parts.push(<T key={`ax${value}`} x={place(value)} y={lift(0) + 1.9 * fs} anchor="middle" fill={C.muted}>{value}</T>);
+          parts.push(<T key={`ay${value}`} x={place(0) - 1.2 * fs} y={lift(value) + 0.35 * fs} anchor="end" fill={C.muted}>{value}</T>);
+        });
+        parts.push(<T key="la" x={place(0.5)} y={lift(0) + 1.9 * fs} anchor="middle" fill={C.muted}>A</T>);
+        parts.push(<T key="lb" x={place(0) - 1.2 * fs} y={lift(0.5) + 0.35 * fs} anchor="end" fill={C.muted}>B</T>);
+        parts.push(<T key="lab" x={0} y={1.1 * fs}>A and B together</T>);
+        parts.push(<T key="vab" x={width} y={1.1 * fs} anchor="end">{round(world.jointInformation, 6)} bit</T>);
+        // projections onto one coordinate
+        const strips = [['A alone', 0], ['B alone', 1]];
+        strips.forEach(([name, axis], index) => {
+          const y = lift(0) + 3.6 * fs + index * 2.6 * fs;
+          parts.push(<line key={`sl${index}`} x1={place(0)} x2={place(1)} y1={y} y2={y} stroke={C.line} strokeWidth="1" />);
+          world.projections[axis].values.forEach(entry => {
+            const cx = place(entry.value);
+            parts.push(<Mark key={`m${index}${entry.value}0`} x={cx - 0.7 * fs} y={y} target={0} size={mark * 0.9} />);
+            parts.push(<Mark key={`m${index}${entry.value}1`} x={cx + 0.7 * fs} y={y} target={1} size={mark * 0.9} />);
+          });
+          parts.push(<T key={`sn${index}`} x={0} y={y + 0.35 * fs}>{name}</T>);
+          parts.push(<T key={`sv${index}`} x={width} y={y + 0.35 * fs} anchor="end">{round(world.projections[axis].information, 6)} bits</T>);
+        });
+        return { height: lift(0) + 3.6 * fs + 2.6 * fs + 1.2 * fs, content: parts };
+      }} />
+  </Figure>;
 }
 
-/* ------------------------------------------------------------- §5 · F3 */
+/* ============================================================ §5 · coalitions */
+
+const COALITION_NAMES = ['{ }', '{A}', '{B}', '{A, B}'];
+
+/** The four coalitions of two players as a diamond: the empty coalition at the
+ * bottom, the full one at the top. One path is the order "A arrives first"
+ * (violet), the other "B arrives first" (peach); each edge carries the
+ * arriving player and its increment. */
+export function CoalitionDiamond({ values, inputs, label }) {
+  return <Canvas label={label} draw={({ width, fs }) => {
+    const lines = mask => [inputs ? `${COALITION_NAMES[mask]} ${inputs[mask]}` : COALITION_NAMES[mask], `v = ${round(values[mask], 4)}`];
+    const boxW = Math.max(...[0, 1, 2, 3].flatMap(mask => lines(mask).map(text => textWidth(text, fs)))) + 1.2 * fs;
+    const boxH = 2.6 * fs;
+    const edgeLabels = [
+      { from: 0, to: 1, player: 'A', side: -1, colour: C.violet },
+      { from: 1, to: 3, player: 'B', side: -1, colour: C.violet },
+      { from: 0, to: 2, player: 'B', side: 1, colour: C.peach },
+      { from: 2, to: 3, player: 'A', side: 1, colour: C.peach },
+    ].map(edge => ({ ...edge, text: `${edge.player} ${signed(values[edge.to] - values[edge.from], 4)}` }));
+    const labelW = Math.max(...edgeLabels.map(edge => textWidth(edge.text, fs)));
+    const cx = width / 2;
+    const dx = Math.min(Math.max(0.62 * boxW, 0.5 * boxW + 0.8 * fs), (width - boxW) / 2 - 1);
+    const level = boxH + 2.8 * fs;
+    const y = { 3: 0.3 * fs + boxH / 2, 1: 0.3 * fs + boxH / 2 + level, 2: 0.3 * fs + boxH / 2 + level, 0: 0.3 * fs + boxH / 2 + 2 * level };
+    const x = { 0: cx, 3: cx, 1: cx - dx, 2: cx + dx };
+    const parts = [];
+    edgeLabels.forEach((edge, index) => {
+      const x1 = x[edge.from]; const y1 = y[edge.from] - boxH / 2;
+      const x2 = x[edge.to]; const y2 = y[edge.to] + boxH / 2;
+      parts.push(<Arrow key={`e${index}`} x1={x1} y1={y1} x2={x2} y2={y2 + 0.15 * fs} color={edge.colour} width={2} />);
+      const mx = (x1 + x2) / 2; const my = (y1 + y2) / 2;
+      const slope = Math.abs((x2 - x1) / (y2 - y1));
+      const gap = 0.5 * fs + slope * 0.55 * fs;
+      const tx = edge.side < 0 ? Math.max(labelW + 1, mx - gap) : Math.min(width - labelW - 1, mx + gap);
+      parts.push(<T key={`l${index}`} x={tx} y={my + 0.35 * fs} anchor={edge.side < 0 ? 'end' : 'start'} fill={edge.colour}>{edge.text}</T>);
+    });
+    [0, 1, 2, 3].forEach(mask => {
+      const [first, second] = lines(mask);
+      parts.push(<g key={`b${mask}`}>
+        <rect x={x[mask] - boxW / 2} y={y[mask] - boxH / 2} width={boxW} height={boxH} rx="3" fill={C.paper}
+          stroke={mask === 3 ? C.focus : C.neutral} strokeWidth={mask === 3 ? 2 : 1.3} />
+        <T x={x[mask]} y={y[mask] - 0.2 * fs} anchor="middle">{first}</T>
+        <T x={x[mask]} y={y[mask] + 0.95 * fs} anchor="middle" fill={C.muted}>{second}</T>
+      </g>);
+    });
+    return { height: y[0] + boxH / 2 + 0.4 * fs, content: parts };
+  }} />;
+}
 
 /** F3 — two arrival orders, one allocation. */
 export function ArrivalOrderFigure() {
-  const [step, setStep] = useState(2);
   const explanation = explainPolynomial({ instance: [2, 3], background: [[0, 0]], gamma: 1 });
-  const chart = waterfall(explanation.baseline, explanation.phi);
-  const names = ['A', 'B'];
-  return <figure className="fs-figure">
-    <figcaption>
-      <strong>Figure 3 — Two arrival orders, one allocation.</strong> f(a, b) = a + b + ab, the instance (2, 3) and the declared
-      reference (0, 0). Each order is walked with its actual intermediate input and output; averaging the matching increments
-      gives the allocation. Nothing here implies that 5 is the physical effect of manipulating A.
-    </figcaption>
-    <div className="fs-controls">
-      <label className="fs-field"><span>Show the paths up to</span>
-        <select value={step} onChange={event => setStep(Number(event.target.value))}>
-          <option value={0}>the empty coalition only</option>
-          <option value={1}>the first arrival</option>
-          <option value={2}>both arrivals</option>
-        </select>
-      </label>
-    </div>
-    <p className="fs-caption">
-      The step control is optional: every value is in the table below at all times, and no animation is needed to read the result.
-    </p>
-    <div className="fs-panels is-pair">
-      {explanation.paths.paths.map(path => (
-        <div className="fs-panel" key={path.order.join('')}>
-          <h4>{path.order.map(player => names[player]).join(' arrives, then ')} arrives</h4>
-          <ScrollRegion><svg viewBox="0 0 300 130" role="img"
-            aria-label={`${path.order.map(player => names[player]).join(' then ')}: starting from the reference input with value ${round(explanation.values[0], 6)}, ${path.steps.map(stepEntry => `adding ${names[stepEntry.player]} moves the evaluated input to value ${round(stepEntry.to, 6)}, an increment of ${round(stepEntry.increment, 6)}`).join('; ')}.`}>
-            {[{ from: null, to: path.steps[0].before }, ...path.steps.map(entry => ({ from: entry.before, to: entry.after, entry }))]
-              .map((node, index) => {
-                const x = 14 + index * 96;
-                const visible = index <= step;
-                const inputs = explanation.masks[node.to].rows[0];
-                return <g key={index} opacity={visible ? 1 : 0.25}>
-                  {index > 0 && <path className="fs-flow" d={`M${x - 14},44 L${x - 2},44`} />}
-                  <rect className={`fs-lane${index === 2 ? ' is-refit' : ''}`} x={x} y="24" width="86" height="42" rx="3" />
-                  <text className="is-small" x={x + 43} y="40" textAnchor="middle">({inputs.map(value => round(value, 4)).join(', ')})</text>
-                  <text className="is-small" x={x + 43} y="56" textAnchor="middle">v = {round(explanation.values[node.to], 4)}</text>
-                  {node.entry && <text className="is-small" x={x + 43} y="86" textAnchor="middle"
-                    style={{ fill: '#8eb9a5' }}>
-                    {names[node.entry.player]} adds {signed(node.entry.increment, 4)}
-                  </text>}
-                </g>;
-              })}
-            <text className="is-small" x="14" y="16">evaluated input, then v(S)</text>
-            <text className="is-small" x="14" y="118">both orders end at v = {round(explanation.prediction, 4)}</text>
-          </svg></ScrollRegion>
-          <p>
-            Each box is the input actually evaluated at that point and the coalition value it produces. The increment under an
-            arrow is what the arriving feature added.
-          </p>
-        </div>
-      ))}
-    </div>
-    <div className="fs-panels is-pair">
-      <div className="fs-panel">
-        <h4>The complete coalition table</h4>
-        <Table caption="Bitmask order: none, A, B, then A and B"
-          headings={['retained', 'evaluated input', 'v(S)']}
-          rows={explanation.masks.map(entry => [
-            entry.mask === 0 ? 'none' : entry.mask === 1 ? 'A' : entry.mask === 2 ? 'B' : 'A and B',
-            `(${entry.rows[0].map(value => round(value, 4)).join(', ')})`,
-            round(entry.value, 6),
-          ])} />
-      </div>
-      <div className="fs-panel">
-        <h4>Averaging the two orders</h4>
-        <Waterfall model={chart} names={['φ_A', 'φ_B']} baselineLabel="baseline v(∅)" totalLabel="reconstructed"
-          unit="output units" digits={6}
-          describe={`A waterfall starting at ${round(chart.baseline, 6)}, adding ${round(chart.segments[0].value, 6)} for A and ${round(chart.segments[1].value, 6)} for B, ending at ${round(chart.reconstruction, 6)}.`} />
-        <p>
-          A receives (2 + 8) ÷ 2 = {round(explanation.phi[0], 6)} and B receives (3 + 9) ÷ 2 = {round(explanation.phi[1], 6)}.
-          Each takes its standalone contribution plus half of the interaction, which is six here. They sum to
-          {' '}{round(settled(chart.reconstruction), 6)}, the difference from the reference. The model is still nonlinear; the
-          additive accounting belongs to this instance and this reference.
-        </p>
-      </div>
-    </div>
-  </figure>;
+  const inputs = explanation.masks.map(entry => `(${entry.rows[0].map(value => round(value, 4)).join(', ')})`);
+  return <Figure name="Two arrival orders through the four coalitions of f(a, b) = a + b + ab at (2, 3), reference (0, 0)"
+    caption={<>Each box is a coalition: the input actually evaluated, with the kept instance values and the reference
+      values elsewhere, and its value v. The violet path is the order in which A arrives first; the peach path is the order in
+      which B arrives first. Each arrow carries the arriving player and what it adds. Averaging A’s two increments,
+      (2 + 8) ÷ 2, gives φ<sub>A</sub> = {round(explanation.phi[0], 6)}; averaging B’s, (3 + 9) ÷ 2, gives
+      φ<sub>B</sub> = {round(explanation.phi[1], 6)}. The waterfall starts at v(∅) and adds them, blue for a contribution that raises the
+      output; nothing in it says that 5 is the physical effect of changing A.</>}>
+    <CoalitionDiamond values={explanation.values} inputs={inputs}
+      label="Coalition diamond: none (0,0) v 0; A (2,0) v 2; B (0,3) v 3; A and B (2,3) v 11. A first adds 2 then B adds 9; B first adds 3 then A adds 8." />
+    <Waterfall baseline={explanation.baseline} contributions={explanation.phi} names={[['φ', 'A'], ['φ', 'B']]}
+      baselineLabel="v(∅)" totalLabel="f(x)" digits={6}
+      label={`Waterfall: v of the empty coalition ${round(explanation.baseline, 6)}, plus φ A ${round(explanation.phi[0], 6)}, plus φ B ${round(explanation.phi[1], 6)}, reaches ${round(explanation.prediction, 6)}.`} />
+  </Figure>;
 }
 
-/* ------------------------------------------------------------- §6 · F4 */
+/** Gap 2 — conditional versus replacement games on one duplicated pair. */
+export function DependentGamesFigure() {
+  const games = dependentGames();
+  const panel = conditional => <div>
+    <h4>{conditional ? 'Condition on X₂ = 1' : 'Replace X₁ from reference rows'}</h4>
+    <Canvas label={conditional
+      ? 'Unit square with data only on the diagonal at (0,0) and (1,1). Keeping X2 = 1 and conditioning leaves only (1,1), so v({X2}) = 1.'
+      : 'Unit square with data on the diagonal. Keeping X2 = 1 and filling X1 from the two reference rows gives hybrids (0,1) and (1,1); (0,1) never occurs in the data. v({X2}) = 1/2.'}
+      draw={({ width, fs }) => {
+        const sq = Math.min(8 * fs, width - 4 * fs);
+        const x0 = 2.4 * fs;
+        const top = 2.6 * fs;
+        const place = value => x0 + value * sq;
+        const lift = value => top + (1 - value) * sq;
+        const parts = [<rect key="f" x={place(0)} y={lift(1)} width={sq} height={sq} fill="none" stroke={C.line} strokeWidth="1" />];
+        [0, 1].forEach(value => {
+          parts.push(<T key={`x${value}`} x={place(value)} y={lift(0) + 1.8 * fs} anchor="middle" fill={C.muted}>{value}</T>);
+          parts.push(<T key={`y${value}`} x={place(0) - 1.1 * fs} y={lift(value) + 0.35 * fs} anchor="end" fill={C.muted}>{value}</T>);
+        });
+        parts.push(<T key="ax" x={place(0.5)} y={lift(0) + 1.8 * fs} anchor="middle" fill={C.muted}>X₁</T>);
+        parts.push(<T key="ay" x={place(0) - 1.1 * fs} y={lift(0.5) + 0.35 * fs} anchor="end" fill={C.muted}>X₂</T>);
+        [[0, 0], [1, 1]].forEach(([a, b]) => parts.push(<circle key={`d${a}`} cx={place(a)} cy={lift(b)} r={0.32 * fs} fill={C.neutral} />));
+        const hybrids = conditional ? [[1, 1]] : [[0, 1], [1, 1]];
+        hybrids.forEach(([a, b]) => parts.push(<rect key={`h${a}`} x={place(a) - 0.7 * fs} y={lift(b) - 0.7 * fs} width={1.4 * fs} height={1.4 * fs}
+          fill="none" stroke={C.cyan} strokeWidth="2" />));
+        const s = 0.75 * fs;
+        parts.push(<path key="x" d={`M${place(1)},${lift(1) - s} L${place(1) + s},${lift(1)} L${place(1)},${lift(1) + s} L${place(1) - s},${lift(1)} Z`}
+          fill="none" stroke={C.violet} strokeWidth="2" />);
+        if (!conditional) parts.push(<T key="never" x={place(0) - 0.7 * fs} y={lift(1) - 1.1 * fs} fill={C.cyan}>(0, 1): never observed</T>);
+        parts.push(<T key="v" x={0} y={lift(0) + 3.4 * fs}>v({'{'}X₂{'}'}) = {conditional ? '1' : '1/2'}</T>);
+        return { height: lift(0) + 4 * fs, content: parts };
+      }} />
+    <Bars label={`Allocation: phi 1 ${(conditional ? games.conditional : games.replacement).phi[0]}, phi 2 ${(conditional ? games.conditional : games.replacement).phi[1]}`}
+      color={C.blue} extent={0.5} digits={4}
+      rows={[0, 1].map(index => ({ name: `φ for X${index === 0 ? '₁' : '₂'}`, value: (conditional ? games.conditional : games.replacement).phi[index] }))} />
+  </div>;
+  return <Figure name="Conditional and replacement games for a duplicated pair X1 = X2 with f(x) = x1"
+    caption={<>Grey dots are the only two states that occur, (0, 0) and (1, 1), each with probability ½. The violet diamond is
+      the explained point x = (1, 1). Cyan squares are the inputs each rule evaluates for the coalition that keeps
+      X₂ = 1. Conditioning stays on the diagonal; replacement fills X₁ from each reference row and so evaluates (0, 1), an
+      input the stated dependence makes impossible. The bars are the resulting allocations, from the same model and the
+      same instance.</>}>
+    <div className="fs-pair">{panel(true)}{panel(false)}</div>
+  </Figure>;
+}
 
-/** F4 — selection changes a set, not just a score. */
-export function SelectionProcedureFigure() {
-  const [inspected, setInspected] = useState(6);
-  const points = sizePoints(candidates);
-  const row = candidates.find(entry => entry.k === inspected);
+/* ============================================================ §6 · the Wine study */
+
+/** The row partition: one bar of 178 rows, cut by the two seeded splits and the
+ * three inner folds. Reserved rows are hatched and never scored. */
+export function RowPartitionFigure() {
+  const fitting = split.fitting; const inspection = split.inspection; const reserved = split.reserved;
+  const folds = [0, 1, 2].map(fold => candidates[0].folds[fold].total);
+  return <Figure name="How the 178 Wine rows are partitioned"
+    caption={<>One bar of all {split.total} rows. Blue: the {fitting} fitting rows, cut into three stratified inner folds
+      ({folds.join(', ')} rows) with seed {split.foldSeed}; the selector and the tree are fitted inside each fold. Cyan: the
+      {' '}{inspection} inspection rows, split from development with seed {split.innerSeed}; they never choose the kept size.
+      Hatched rose: the {reserved} reserved rows, split first with seed {split.splitSeed}; they receive no prediction and no
+      score here. Every split is stratified by cultivar. A row split is not an assessment of another region, vineyard,
+      laboratory or measurement process.</>}>
+    <Canvas label={`Partition bar: ${fitting} fitting rows in three folds, ${inspection} inspection rows, ${reserved} reserved rows; development is the first ${split.development}.`}
+      draw={({ width, fs }) => {
+        const scale = width / split.total;
+        const top = 2.2 * fs;
+        const barH = 2 * fs;
+        const parts = [];
+        let x = 0;
+        const segments = [
+          ...folds.map((size, index) => ({ size, colour: C.blue, text: `fold ${index + 1}`, short: `${index + 1}` })),
+          { size: inspection, colour: C.cyan, text: `inspection ${inspection}`, short: `${inspection}` },
+          { size: reserved, colour: C.rose, text: `reserved ${reserved}`, short: `${reserved}`, hatched: true },
+        ];
+        parts.push(<defs key="defs"><pattern id="fs-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="6" stroke={C.rose} strokeWidth="2" /></pattern></defs>);
+        const legend = [];
+        segments.forEach((segment, index) => {
+          const w = segment.size * scale;
+          parts.push(<rect key={`s${index}`} x={x} y={top} width={w} height={barH}
+            fill={segment.hatched ? 'url(#fs-hatch)' : segment.colour} opacity={segment.hatched ? 1 : 0.55} stroke={C.paper} strokeWidth="1.5" />);
+          const label = textWidth(segment.text, fs) + 0.6 * fs <= w ? segment.text : textWidth(segment.short, fs) + 0.4 * fs <= w ? segment.short : null;
+          if (label) parts.push(<T key={`t${index}`} x={x + w / 2} y={top + barH / 2 + 0.35 * fs} anchor="middle">{label}</T>);
+          if (label !== segment.text && index >= 3) legend.push(segment);
+          x += w;
+        });
+        // development bracket above the first two kinds of rows
+        const devW = split.development * scale;
+        parts.push(<path key="dev" d={`M1,${top - 0.3 * fs} V${top - 0.8 * fs} H${devW - 1} V${top - 0.3 * fs}`} fill="none" stroke={C.neutral} strokeWidth="1.3" />);
+        const devText = textWidth(`development ${split.development}`, fs) <= devW ? `development ${split.development}` : `dev. ${split.development}`;
+        parts.push(<T key="devt" x={devW / 2} y={top - 1.15 * fs} anchor="middle" fill={C.muted}>{devText}</T>);
+        parts.push(<T key="fit" x={0} y={top + barH + 1.4 * fs} fill={C.blue}>fitting {fitting}: three folds</T>);
+        legend.forEach((segment, index) => parts.push(<T key={`lg${index}`} x={0} y={top + barH + (2.7 + 1.3 * index) * fs} fill={segment.colour}>{segment.text}</T>));
+        return { height: top + barH + (1.9 + 1.3 * legend.length) * fs, content: parts };
+      }} />
+  </Figure>;
+}
+
+/** Horizontal grid lines broken wherever a label sits on them. */
+function gridSegments(y, x1, x2, boxes, fs) {
+  const cuts = boxes.filter(box => Math.abs(box.y - y) < 0.75 * fs).sort((a, b) => a.left - b.left);
+  const segments = [];
+  let start = x1;
+  cuts.forEach(box => { if (box.left > start) segments.push([start, box.left - 0.3 * fs]); start = Math.max(start, box.right + 0.3 * fs); });
+  if (start < x2) segments.push([start, x2]);
+  return segments;
+}
+
+/** The three evaluated sizes: fold accuracies and their mean. */
+export function FoldAccuracyFigure() {
+  const all = candidates.flatMap(entry => entry.folds.map(fold => fold.accuracy));
+  const low = 0.74; const high = 0.9;
+  return <Figure name="Inner-fold accuracy for the three evaluated kept sizes"
+    caption={<>Vertical axis: accuracy on an inner validation fold. Small grey dots are the three folds; the larger mark is
+      their mean, printed beside it. Only k = 3, 6 and 13 were fitted, so no line joins them: there is nothing to read in
+      between. The filled amber mark is the selected size, {selectedModel.k}; the rule prefers the smaller size on an exact
+      tie. These differences are small, and this experiment does not make them decisive.</>}
+    after={<Table caption="Correct counts in each inner validation fold, and the mean accuracy"
+      headers={['kept size k', 'fold 1', 'fold 2', 'fold 3', 'mean accuracy']}
+      rows={candidates.map(entry => [entry.k, ...entry.folds.map(fold => `${fold.correct}/${fold.total}`), fixed(entry.meanAccuracy, 6)])}
+      highlight={index => candidates[index].k === selectedModel.k} />}>
+    <Canvas label={`Mean inner-fold accuracy: ${candidates.map(entry => `k ${entry.k} gives ${round(entry.meanAccuracy, 4)}`).join('; ')}. Fold accuracies range from ${round(Math.min(...all), 4)} to ${round(Math.max(...all), 4)}.`}
+      draw={({ width, fs }) => {
+        const left = textWidth('0.88', fs) + 0.8 * fs;
+        const right = width - 0.5 * fs;
+        const top = 0.6 * fs;
+        const plotH = 11 * fs;
+        const placeX = k => left + 1.5 * fs + (right - left - 3 * fs) * (k - 3) / 10;
+        const placeY = value => top + plotH * (high - value) / (high - low);
+        const labels = candidates.map(entry => {
+          const text = round(entry.meanAccuracy, 4);
+          const w = textWidth(text, fs);
+          const x = placeX(entry.k);
+          const toLeft = x + 0.8 * fs + w > right;
+          const lx = toLeft ? x - 0.8 * fs - w : x + 0.8 * fs;
+          return { entry, text, left: lx, right: lx + w, y: placeY(entry.meanAccuracy), anchorX: lx };
+        });
+        const parts = [];
+        [0.76, 0.80, 0.84, 0.88].forEach(value => {
+          const y = placeY(value);
+          gridSegments(y, left, right, labels, fs).forEach(([a, b], index) => parts.push(<line key={`g${value}${index}`} x1={a} x2={b} y1={y} y2={y} stroke="#2b3035" strokeWidth="1" />));
+          parts.push(<T key={`gt${value}`} x={left - 0.5 * fs} y={y + 0.35 * fs} anchor="end" fill={C.muted}>{value.toFixed(2)}</T>);
+        });
+        parts.push(<line key="axis" x1={left} x2={right} y1={top + plotH} y2={top + plotH} stroke={C.line} strokeWidth="1.2" />);
+        candidates.forEach(entry => {
+          const x = placeX(entry.k);
+          entry.folds.forEach(fold => parts.push(<circle key={`f${entry.k}${fold.fold}`} cx={x} cy={placeY(fold.accuracy)} r={0.22 * fs} fill="#7b8288" />));
+          const chosen = entry.k === selectedModel.k;
+          parts.push(<circle key={`m${entry.k}`} cx={x} cy={placeY(entry.meanAccuracy)} r={0.42 * fs} fill={chosen ? C.focus : C.paper} stroke={C.focus} strokeWidth="2" />);
+          parts.push(<T key={`k${entry.k}`} x={x} y={top + plotH + 1.4 * fs} anchor="middle" fill={C.muted}>k = {entry.k}</T>);
+        });
+        labels.forEach(label => parts.push(<T key={`l${label.entry.k}`} x={label.anchorX} y={label.y + 0.35 * fs}>{label.text}</T>));
+        return { height: top + plotH + 2 * fs, content: parts };
+      }} />
+  </Figure>;
+}
+
+const NARROW_NAMES = { 'nonflavanoid phenols': 'nonflav. phenols', 'alkalinity of ash': 'alkalinity ash', proanthocyanins: 'proanthocyan.', 'color intensity': 'color intens.' };
+
+/** Which fields each fold's selector kept, beside the final refit. */
+export function FoldMembershipLab() {
+  const [size, setSize] = useState(6);
+  const row = candidates.find(entry => entry.k === size);
   const masks = maskMatrix(row.folds, featureLabels.length);
-  const importance = impurityImportance(TREE, 4);
-  const permutationScale = barScale(permutationRecords.flatMap(entry => [entry.mean, ...entry.drops]));
-  const impurityScale = barScale(importance.normalized);
-  const plotLow = 0.78;
-  const plotHigh = 0.87;
-  const place = k => 46 + 250 * (k - 3) / 10;
-  const lift = value => 126 - 100 * (value - plotLow) / (plotHigh - plotLow);
-  return <figure className="fs-figure">
-    <figcaption>
-      <strong>Figure 4 — Selection changes a set, not just a score.</strong> The recorded study: three retained sizes, three
-      inner folds, eleven fits in total. The size is one hyperparameter; each fitted selector still learns its own subset from
-      its own rows, and those subsets are not identical.
-    </figcaption>
-
-    <div className="fs-panel">
-      <h4>Where every row went, and which rows were never scored</h4>
-      <ScrollRegion><svg viewBox="0 0 340 180" role="img"
-        aria-label={`A boundary diagram. All ${split.total} source rows split into ${split.development} development rows and ${split.reserved} reserved rows with seed ${split.splitSeed}. The development rows split into ${split.fitting} fitting rows and ${split.inspection} inspection rows with seed ${split.innerSeed}. Three stratified folds with seed ${split.foldSeed} sit inside the fitting rows. The reserved rows receive no prediction and no score in this lesson.`}>
-        <rect className="fs-lane" x="4" y="8" width="94" height="30" rx="3" />
-        <text className="is-small" x="51" y="21" textAnchor="middle">all {split.total} rows</text>
-        <text className="is-small" x="51" y="33" textAnchor="middle">source order kept</text>
-        <path className="fs-flow" d="M98,23 C114,23 118,60 134,60" />
-        <path className="fs-flow is-causal" d="M98,23 C114,23 118,150 134,150" />
-        <rect className="fs-lane" x="136" y="44" width="96" height="30" rx="3" />
-        <text className="is-small" x="184" y="57" textAnchor="middle">development</text>
-        <text className="is-small" x="184" y="69" textAnchor="middle">{split.development} rows</text>
-        <rect className="fs-lane is-closed" x="136" y="136" width="200" height="30" rx="3" />
-        <text className="is-small" x="144" y="149" style={{ fill: '#d8a9a0' }}>reserved {split.reserved} rows —</text>
-        <text className="is-small" x="144" y="161" style={{ fill: '#d8a9a0' }}>never predicted, never scored</text>
-        <path className="fs-flow" d="M232,59 C246,59 250,26 264,26" />
-        <path className="fs-flow" d="M232,59 C246,59 250,96 264,96" />
-        <rect className="fs-lane is-refit" x="266" y="10" width="70" height="32" rx="3" />
-        <text className="is-small" x="301" y="24" textAnchor="middle">fitting {split.fitting}</text>
-        <text className="is-small" x="301" y="36" textAnchor="middle">3 inner folds</text>
-        <rect className="fs-lane is-fixed" x="266" y="80" width="70" height="32" rx="3" />
-        <text className="is-small" x="301" y="94" textAnchor="middle">inspection</text>
-        <text className="is-small" x="301" y="106" textAnchor="middle">{split.inspection} rows</text>
-        <text className="is-small" x="4" y="96">seeds {split.splitSeed}, {split.innerSeed}, {split.foldSeed}</text>
-        <text className="is-small" x="4" y="110">stratified by cultivar</text>
-      </svg></ScrollRegion>
-      <p>
-        The three inner folds occur entirely inside the {split.fitting} fitting rows: the selector and the tree are fitted
-        separately in each of them. The {split.inspection} inspection rows did not choose the retained size, and the
-        {' '}{split.reserved} reserved rows were never predicted. A row split is not an outer assessment of a new region,
-        vineyard, laboratory or measurement process, and no grouping metadata here would support one.
-      </p>
-    </div>
-
-    <div className="fs-panels is-pair">
-      <div className="fs-panel">
-        <h4>The three sizes that were actually evaluated</h4>
-        <ScrollRegion><svg viewBox="0 0 340 168" role="img"
-          aria-label={`Mean inner-fold accuracy against the retained size, for the three evaluated sizes only. ${candidates.map(entry => `size ${entry.k} gives ${entry.meanAccuracy}`).join('; ')}. The individual fold accuracies are also plotted. No size between the three was fitted.`}>
-          <line className="fs-axis" x1="46" x2="308" y1="126" y2="126" />
-          <line className="fs-axis" x1="46" x2="46" y1="14" y2="126" />
-          {[0.78, 0.82, 0.86].map(value => <g key={value}>
-            <line className="fs-grid" x1="46" x2="308" y1={lift(value)} y2={lift(value)} />
-            <text className="is-small" x="42" y={lift(value) + 4} textAnchor="end">{value.toFixed(2)}</text>
-          </g>)}
-          {candidates.map(entry => <text key={entry.k} className="is-small" x={place(entry.k)} y="144" textAnchor="middle">k = {entry.k}</text>)}
-          <polyline className="fs-curve is-faint"
-            points={candidates.map(entry => `${place(entry.k)},${lift(entry.meanAccuracy)}`).join(' ')} />
-          {candidates.flatMap(entry => entry.folds.map(fold => (
-            <circle key={`${entry.k}-${fold.fold}`} cx={place(entry.k)} cy={lift(fold.accuracy)} r="2.4" fill="#5c6b64" />
-          )))}
-          {candidates.map(entry => (
-            <g key={`m${entry.k}`}>
-              <circle className={entry.k === selectedModel.k ? 'fs-mark' : 'fs-mark is-hollow'}
-                cx={place(entry.k)} cy={lift(entry.meanAccuracy)} r="5" />
-              {/* The first point sits against the axis, so its value label is
-                  anchored to the right of it rather than centred on the ticks. */}
-              <text className="is-small" x={place(entry.k) + (entry.k === points.lowSize ? 10 : 0)}
-                y={lift(entry.meanAccuracy) - 10}
-                textAnchor={entry.k === points.lowSize ? 'start' : 'middle'}>
-                {round(entry.meanAccuracy, 4)}
-              </text>
-            </g>
-          ))}
-        </svg></ScrollRegion>
-        <p>
-          Vertical axis: mean inner-fold accuracy. Only k = {points.sizes.join(', ')} were fitted.
-        </p>
-        <p>
-          The dashed line joins the three evaluated points and nothing else: no intermediate size was fitted, so there is no
-          curve to read between them, no smoothing and no interval. Grey dots are the individual fold accuracies. The rule
-          selects k = {points.chosen}, preferring the first and smaller size on an exact tie. The differences here are small and
-          this experiment does not make them decisive.
-        </p>
-      </div>
-      <div className="fs-panel">
-        <h4>The fold results behind those means</h4>
-        <Table caption="Correct counts in each inner validation fold, and the mean they average to" wrap
-          headings={['retained size', 'fold 1', 'fold 2', 'fold 3', 'mean accuracy']}
-          rows={candidates.map(entry => [
-            entry.k, ...entry.folds.map(fold => `${fold.correct}/${fold.total}`), fixed(entry.meanAccuracy, 6),
-          ])}
-          rowClass={index => (candidates[index].k === selectedModel.k ? 'is-selected' : undefined)} />
-      </div>
-    </div>
-
-    <div className="fs-panel">
-      <h4>The retained sets, fold by fold</h4>
-      <div className="fs-controls">
-        <label className="fs-field"><span>Retained size to inspect</span>
-          <select value={inspected} onChange={event => setInspected(Number(event.target.value))}>
-            {candidates.map(entry => <option key={entry.k} value={entry.k}>k = {entry.k}</option>)}
-          </select>
-        </label>
-      </div>
-      <Table caption={`Which of the thirteen fields each fold's own selector kept at k = ${inspected}, beside the set the final refit kept at k = ${selectedModel.k}`}
-        headings={['field', ...masks.map(entry => `fold ${entry.fold + 1}`), `final refit (k = ${selectedModel.k})`]}
-        rows={featureLabels.map((label, column) => [
-          label,
-          ...masks.map(entry => (entry.membership[column] ? 'kept' : '—')),
-          selectedModel.columns.includes(column) ? 'kept' : '—',
-        ])}
-        rowClass={column => (selectedModel.columns.includes(column) ? 'is-selected' : undefined)} />
-      <p>
-        At k = {inspected} the three folds kept {masks.map(entry => `{${entry.selected.map(column => featureLabels[column]).join(', ')}}`).join(', ')}.
-        The final refit on all {split.fitting} fitting rows kept {selectedModel.labels.join(', ')}. The column count is one
-        hyperparameter; the identities are learned separately by every selector, which is why subset stability and prediction
-        quality are separate questions.
-      </p>
-    </div>
-
-    <div className="fs-panel">
-      <h4>What each model got right on the inspection rows</h4>
-      <Table caption="Three separately declared predictors on the same 38 inspection rows. None of them was chosen by this score." wrap
-        headings={['model', 'inputs', 'correct', 'accuracy']}
-        rows={[
-          [`MI-selected tree, k = ${selectedModel.k}`, selectedModel.labels.join(', '),
-            `${selectedModel.correct}/${selectedModel.total}`, fixed(selectedModel.accuracy, 6)],
-          ['predeclared four-field tree', fourFieldModel.labels.join(', '),
-            `${fourFieldModel.correct}/${fourFieldModel.total}`, fixed(fourFieldModel.accuracy, 6)],
-          [`training-majority baseline (cultivar ${majorityBaseline.class})`, 'none',
-            `${majorityBaseline.correct}/${majorityBaseline.total}`, fixed(majorityBaseline.accuracy, 6)],
-        ]} />
-      <p>
-        The selected model and the separately declared four-field model are both correct on {fourFieldModel.correct} of
-        {' '}{fourFieldModel.total}. That demonstrates the protocol and a possible measurement reduction. It does not prove these
-        are the best six assays, that the two models are equivalent, or that the small cross-validation difference is decisive.
-      </p>
-    </div>
-
-    <div className="fs-panels is-pair">
-      <div className="fs-panel">
-        <h4>Permutation: mean accuracy decrease</h4>
-        <ScrollRegion><svg viewBox="0 0 300 172" role="img"
-          aria-label={`Accuracy decrease for the four fields of the predeclared tree, with all twenty donor repeats shown as dots. ${permutationRecords.map(entry => `${entry.label} has mean ${round(entry.mean, 6)} and population standard deviation ${round(entry.sd, 6)}`).join('; ')}.`}>
-          <line className="fs-axis" x1="86" x2="292" y1="150" y2="150" />
-          {permutationRecords.map((entry, index) => {
-            const y = 20 + index * 32;
-            const width = 200 * (entry.mean / Math.max(permutationScale.extent, 1e-9));
-            return <g key={entry.name}>
-              <text className="is-small" x="82" y={y + 14} textAnchor="end">{entry.label}</text>
-              <rect className="fs-lane" x="86" y={y} width="206" height="20" rx="2" />
-              {entry.mean === 0
-                ? <text className="is-small" x="92" y={y + 14} style={{ fill: '#da9c86' }}>exactly 0</text>
-                : <rect x="87" y={y + 2} width={Math.max(width, 1).toFixed(1)} height="16" fill="#8eb9a5" />}
-              {entry.drops.map((drop, position) => (
-                <circle key={position} cx={87 + 200 * (drop / Math.max(permutationScale.extent, 1e-9))}
-                  cy={y + 10} r="1.8" fill="#0b0f10" fillOpacity="0.85" />
-              ))}
-            </g>;
-          })}
-          <text className="is-small" x="86" y="164">accuracy decrease →</text>
-        </svg></ScrollRegion>
-        <p>Each dot is one of the twenty donor orderings; the bar is their mean.</p>
-        <Table caption="Exact means and population standard deviations over the twenty donor orderings"
-          headings={['field', 'mean accuracy decrease', 'SD across 20 repeats']}
-          rows={permutationRecords.map(entry => [entry.label, fixed(entry.mean, 6), fixed(entry.sd, 6)])} />
-        <p>
-          Accuracy decrease is a proportion: {fixed(permutationRecords[0].mean, 6)} is about
-          {' '}{(100 * permutationRecords[0].mean).toFixed(1)} percentage points under this averaging scheme. The spread describes
-          donor randomization at a fixed model and fixed assessment rows. It is not uncertainty from a new training sample, a
-          different model, other assessment cases or a changed population.
-        </p>
-      </div>
-      <div className="fs-panel">
-        <h4>Impurity: a different quantity, on its own axis</h4>
-        <ScrollRegion><svg viewBox="0 0 300 140" role="img"
-          aria-label={`Normalized training-impurity decrease for the same four fields: ${SMALL_LABELS.map((label, index) => `${label} ${round(importance.normalized[index], 6)}`).join('; ')}. This axis is not the accuracy-decrease axis beside it.`}>
-          <line className="fs-axis" x1="86" x2="292" y1="122" y2="122" />
-          {SMALL_LABELS.map((label, index) => {
-            const y = 14 + index * 26;
-            const width = 200 * (importance.normalized[index] / Math.max(impurityScale.extent, 1e-9));
-            return <g key={label}>
-              <text className="is-small" x="82" y={y + 13} textAnchor="end">{label}</text>
-              <rect className="fs-lane" x="86" y={y} width="206" height="18" rx="2" />
-              {importance.normalized[index] === 0
-                ? <text className="is-small" x="92" y={y + 13} style={{ fill: '#da9c86' }}>exactly 0</text>
-                : <rect x="87" y={y + 2} width={Math.max(width, 1).toFixed(1)} height="14" fill="#91aecf" />}
-            </g>;
-          })}
-          <text className="is-small" x="86" y="136">impurity decrease →</text>
-        </svg></ScrollRegion>
-        <p className="fs-caption">
-          Normalized training-impurity decrease. This axis is <strong>not</strong> the accuracy-decrease axis beside it.
-        </p>
-        <Table caption="Recomputed from the saved tree's weighted impurity decreases and normalised as the estimator does"
-          headings={['field', 'weighted decrease', 'normalized']}
-          rows={SMALL_LABELS.map((label, index) => [label, fixed(importance.raw[index], 6), fixed(importance.normalized[index], 6)])} />
-        <p>
-          The two panels use two axes because they measure two things: one is a change in held-out accuracy when a column is
-          disturbed, the other is how this fitted tree partitioned its training criterion. Normalising both to a common-looking
-          scale would disguise that. Many candidate splits can favour chance reductions, so a high-cardinality measurement can
-          collect excessive training importance.
-        </p>
-      </div>
-    </div>
-    <p>
-      Malic acid is exactly zero in both panels. The saved tree never splits on it, so changing that coordinate cannot change
-      its prediction function. That is a verified property of this fitted tree, and not a statement that malic acid has no
-      association with cultivar or that no other model could use it.
-    </p>
-    <Folded summary="All eighty recorded accuracy decreases, twenty donor orderings per field">
-      <Table caption="Each donor ordering's accuracy decrease, seeds 56 to 75" scroll
-        headings={['repeat', ...permutationRecords.map(entry => entry.label)]}
-        rows={Array.from({ length: split.donorRepeats }, (_, repeat) => [
-          `seed ${split.donorSeedBase + repeat}`,
-          ...permutationRecords.map(entry => fixed(entry.drops[repeat], 6)),
-        ])} />
-    </Folded>
-    <p className="fs-caption">
-      Source: {provenance.name}, {provenance.creator}, licensed {provenance.license}. {split.total} rows, {split.development}
-      {' '}development and {split.reserved} reserved with seed {split.splitSeed}; {split.fitting} fitting and {split.inspection}
-      {' '}inspection with seed {split.innerSeed}; three stratified folds with seed {split.foldSeed}.
-      {' '}{split.fits.total} fits in total: {split.fits.selectionCv} inner candidates, {split.fits.selectedRefit} selected refit
-      and {split.fits.fourFieldRefit} predeclared four-field refit. No reserved row was predicted or scored.
-    </p>
-  </figure>;
+  return <Lab name="Fields kept by each inner fold's selector and by the final refit">
+    <Canvas label={`At k = ${size}, fold selectors kept: ${masks.map(entry => entry.selected.map(column => featureLabels[column]).join(', ')).join('; ')}. The final refit at k = ${selectedModel.k} kept ${selectedModel.labels.join(', ')}.`}
+      draw={({ width, fs }) => {
+        const full = Math.max(...featureLabels.map(name => textWidth(name, fs))) + 0.8 * fs;
+        // Full column headings need room for 'fold 1' in each of four columns.
+        const narrow = Math.min(4.2 * fs, (width - full) / 4) < textWidth('fold 1', fs) + 0.6 * fs;
+        const nameOf = name => (narrow ? NARROW_NAMES[name] ?? name : name);
+        const nameW = Math.max(...featureLabels.map(name => textWidth(nameOf(name), fs))) + 0.8 * fs;
+        const colW = Math.min(4.2 * fs, (width - nameW) / 4);
+        const top = (narrow ? 3.4 : 2.6) * fs;
+        const rowH = 1.55 * fs;
+        const parts = [];
+        const heads = narrow ? ['1', '2', '3', 'all'] : ['fold 1', 'fold 2', 'fold 3', 'final'];
+        heads.forEach((head, index) => parts.push(<T key={`h${index}`} x={nameW + colW * (index + 0.5)} y={top - 0.7 * fs} anchor="middle"
+          fill={index === 3 ? C.focus : C.muted}>{head}</T>));
+        if (narrow) parts.push(<T key="folds" x={nameW + colW * 1.5} y={top - 1.95 * fs} anchor="middle" fill={C.muted}>folds</T>);
+        featureLabels.forEach((name, column) => {
+          const y = top + column * rowH + rowH / 2;
+          parts.push(<T key={`n${column}`} x={0} y={y + 0.35 * fs} fill={selectedModel.columns.includes(column) ? C.text : C.muted}>{nameOf(name)}</T>);
+          [...masks.map(entry => entry.membership[column]), selectedModel.columns.includes(column)].forEach((kept, index) => {
+            const cx = nameW + colW * (index + 0.5);
+            parts.push(kept
+              ? <circle key={`c${column}-${index}`} cx={cx} cy={y} r={0.36 * fs} fill={index === 3 ? C.focus : C.blue} />
+              : <circle key={`c${column}-${index}`} cx={cx} cy={y} r={0.16 * fs} fill="#555b61" />);
+          });
+        });
+        return { height: top + featureLabels.length * rowH + 0.3 * fs, content: parts };
+      }} />
+    <Controls>
+      <Choice label="Kept size k in each inner fold" value={size} onChange={value => setSize(Number(value))}
+        options={candidates.map(entry => [entry.k, `k = ${entry.k}`])} />
+    </Controls>
+    <Readout>At k = {size}, the three inner selectors kept{' '}
+      {masks.map(entry => `{${entry.selected.map(column => featureLabels[column].replace('/', '/​')).join(', ')}}`).join(', ')}.
+      The amber column is the final refit on all {split.fitting} fitting rows at k = {selectedModel.k}:{' '}
+      {selectedModel.labels.join(', ').replace('/', '/​')}. Blue: kept by that fold’s own selector; small grey dot: not kept.</Readout>
+  </Lab>;
 }
 
-/* ------------------------------------------------------------- §6 · F5 */
-
-/** F5 — from a hybrid row to a probability waterfall. */
-export function TreeExplanationFigure() {
-  const [mask, setMask] = useState(4);
-  const [feature, setFeature] = useState(0);
-  const explained = explainedCases[0];
-  const explanation = explainTreeInstance({
-    tree: TREE, instance: explained.input, background: backgroundRows,
-    classIndex: fourFieldModel.classIndex, keepHybrids: true,
-  });
-  const chart = waterfall(explanation.baseline, explanation.phi);
-  const tally = explanation.leafTally[mask];
-  const retained = SMALL_LABELS.filter((_, index) => (mask & (1 << index)) !== 0);
-  const values = explainedCases.map(entry => entry.phi[feature]);
-  const extent = Math.max(...explainedCases.flatMap(entry => entry.phi.map(Math.abs)), 1e-9);
-  // Leave room for the outermost tick labels inside the viewBox: a point at the
-  // extreme sits at 290, and its label is centred there.
-  const place = value => 160 + 130 * value / extent;
-  return <figure className="fs-figure">
-    <figcaption>
-      <strong>Figure 5 — From a hybrid row to a probability waterfall.</strong> The saved four-field tree, one coalition's
-      hundred actual hybrid rows, the leaves they reach, and the class-1 probability they average to. The output is a leaf
-      proportion in probability units: not a log-odds value and not a quality score.
-    </figcaption>
-
-    <div className="fs-panels is-pair">
-      <div className="fs-panel">
-        <h4>The saved tree, with source row {explained.sourceId}'s route</h4>
-        <TreeDiagram tree={TREE} shortLabels={SHORT_LABELS} controls={fourFieldModel.limits}
-          decision={explanation.decision} classIndex={fourFieldModel.classIndex}
-          describe={`The saved nine-node tree from the predeclared four-field fit. Node 0 splits alcohol at ${TREE.threshold[0]}; its left child splits flavanoids at ${TREE.threshold[1]}; the right subtree splits flavanoids at ${TREE.threshold[4]} and then proline at ${TREE.threshold[6]}. Source row ${explained.sourceId} takes the highlighted route to leaf ${explanation.decision.leaf}, whose class-1 probability is ${round(explanation.prediction, 6)}.`} />
-        <p>
-          Gold boxes are the route this sample takes. A drawn threshold is the largest value the investigation's controls can
-          hold that still takes the left branch, so the drawn rule and the applied rule agree at every enterable value; the
-          stored thresholds are longer and are given exactly in the table beside this one. Solid edges are taken, dashed are not.
-        </p>
-      </div>
-    </div>
-
-    <div className="fs-panel">
-      <h4>Every node, exactly</h4>
-      <Table caption="The saved tree at full precision, with the fitted row counts behind each leaf" scroll
-        headings={['node', 'split field', 'exact threshold', 'left', 'right', 'fitted rows', 'class distribution 1 / 2 / 3']}
-        rows={TREE.childrenLeft.map((left, node) => [
-          node,
-          left === -1 ? 'leaf' : SMALL_LABELS[TREE.feature[node]],
-          left === -1 ? '—' : String(TREE.threshold[node]),
-          left === -1 ? '—' : TREE.childrenLeft[node],
-          left === -1 ? '—' : TREE.childrenRight[node],
-          TREE.samples[node],
-          TREE.value[node].map(value => round(value, 4)).join(' / '),
-        ])}
-        rowClass={node => (explanation.decision.path.some(entry => entry.node === node) || node === explanation.decision.leaf ? 'is-selected' : undefined)} />
-    </div>
-
-    <div className="fs-panel">
-      <h4>One coalition, its hundred hybrid rows and the average they produce</h4>
-      <div className="fs-controls">
-        <label className="fs-field"><span>Coalition to inspect</span>
-          <select value={mask} onChange={event => setMask(Number(event.target.value))}>
-            {explanation.masks.map(entry => (
-              <option key={entry.mask} value={entry.mask}>
-                retain {entry.mask === 0 ? 'nothing' : SMALL_LABELS.filter((_, index) => (entry.mask & (1 << index)) !== 0).join(' + ')}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      <Table caption={`The first eight of ${backgroundRows.length} hybrid rows: retained fields take source row ${explained.sourceId}'s values, the rest come from the same donor row`}
-        headings={['donor', ...SMALL_LABELS, 'leaf', 'class-1 probability']}
-        rows={explanation.masks[mask].rows.slice(0, 8).map((row, index) => {
-          const decision = treeDecision(TREE, row);
-          return [
-            `source row ${backgroundIds[index]}`,
-            ...row.map((value, column) => ((mask & (1 << column)) !== 0 ? `${round(value, 4)} ←` : round(value, 4))),
-            decision.leaf, round(decision.probabilities[fourFieldModel.classIndex], 4),
-          ];
-        })} />
-      <Table caption={`Where all ${backgroundRows.length} hybrid rows land`}
-        headings={['leaf', 'hybrid rows', 'its class-1 probability', 'contribution to v(S)']}
-        rows={tally.leaves.map(entry => [
-          entry.leaf, entry.count, round(entry.probability, 4),
-          round(entry.count * entry.probability / backgroundRows.length, 6),
-        ])} />
-      <p>
-        v(retain {retained.length === 0 ? 'nothing' : retained.join(' + ')}) = <strong>{round(tally.value, 6)}</strong>. The
-        alcohol-only coalition has value {round(explanation.values[1], 4)}; flavanoids-only {round(explanation.values[4], 4)};
-        proline-only {round(explanation.values[8], 4)}; flavanoids and proline together {round(explanation.values[12], 4)}. Every
-        coalition that retains this sample's alcohol has value {round(explanation.values[1], 4)} in the saved tree.
-      </p>
-    </div>
-
-    <div className="fs-panels is-pair">
-      <div className="fs-panel">
-        <h4>The waterfall over all 100 fitting rows</h4>
-        <Waterfall model={chart} names={SMALL_LABELS} baselineLabel="background mean"
-          totalLabel="reconstructed" unit="probability units" digits={6}
-          describe={`A waterfall from the background class-1 mean ${round(chart.baseline, 4)} through ${SMALL_LABELS.map((label, index) => `${label} ${round(chart.segments[index].value, 4)}`).join(', ')} to ${round(settled(chart.reconstruction), 4)}.`} />
-        <p>
-          A negative contribution can be larger in magnitude than the baseline, because positive contributions offset part of it.
-          An individual attribution is not a probability and need not lie between zero and one; the reconstructed output does.
-          Reconstruction error here is {round(Math.abs(explanation.efficiencyError), 12)}.
-        </p>
-      </div>
-      <div className="fs-panel">
-        <h4>The twelve explained cases, one point each</h4>
-        <div className="fs-controls">
-          <label className="fs-field"><span>Field</span>
-            <select value={feature} onChange={event => setFeature(Number(event.target.value))}>
-              {SMALL_LABELS.map((label, index) => <option key={label} value={index}>{label}</option>)}
-            </select>
-          </label>
-        </div>
-        <ScrollRegion><svg viewBox="0 0 316 132" role="img"
-          aria-label={`Twelve points, one per explained inspection row, showing the ${SMALL_LABELS[feature]} attribution in probability units. ${explainedCases.map(entry => `source row ${entry.sourceId} contributes ${round(entry.phi[feature], 6)}`).join('; ')}. Vertical placement is decorative jitter only.`}>
-          <line className="fs-axis" x1="24" x2="296" y1="96" y2="96" />
-          <line className="fs-grid" x1={place(0)} x2={place(0)} y1="14" y2="96" />
-          {[-extent, 0, extent].map(value => (
-            <text key={value} className="is-small" x={place(value)} y="112" textAnchor="middle">{round(value, 3)}</text>
-          ))}
-          {explainedCases.map((entry, index) => (
-            <g key={entry.sourceId} tabIndex={0}>
-              <title>{`source row ${entry.sourceId}, cultivar ${entry.actualClass}: ${SMALL_LABELS[feature]} contributes ${round(entry.phi[feature], 6)} probability units`}</title>
-              <circle className={entry.phi[feature] === 0 ? 'fs-mark is-hollow' : 'fs-mark'}
-                cx={place(entry.phi[feature])} cy={30 + (index % 6) * 10} r="3.6" />
-            </g>
-          ))}
-          <text className="is-small" x="24" y="128">n = 12 · probability units</text>
-        </svg></ScrollRegion>
-        <p className="fs-caption">
-          One point per explained inspection row. The vertical spread is decorative spacing so that coincident points stay
-          countable; it encodes nothing.
-        </p>
-        <Table caption={`Every explained case's ${SMALL_LABELS[feature]} measurement and its attribution`} scroll wrap
-          headings={['source row', 'cultivar', `${SMALL_LABELS[feature]} value`, 'attribution', 'class-1 probability']}
-          rows={explainedCases.map(entry => [
-            entry.sourceId, entry.actualClass, round(entry.input[feature], 4),
-            entry.phi[feature] === 0 ? 'exactly 0' : signed(entry.phi[feature], 6), round(entry.prediction, 4),
-          ])} />
-        <p>
-          These are twelve actual explained rows, not a hundred invented dots. The spread across them measures variation between
-          cases. It is not a confidence interval over new training fits, and not the spread across permutation repeats in the
-          figure above: those are three different distributions.
-          {values.every(value => value === 0)
-            ? ` Every attribution for ${SMALL_LABELS[feature]} is exactly zero across all twelve, because the saved tree never splits on it.`
-            : ''}
-        </p>
-      </div>
-    </div>
-  </figure>;
+/** Inspection-row accuracy of the three declared predictors. */
+export function InspectionTable() {
+  return <Table caption={`Three separately declared predictors on the same ${split.inspection} inspection rows; none was chosen by this score`}
+    headers={['model', 'inputs', 'correct', 'accuracy']}
+    rows={[
+      [`MI-selected tree, k = ${selectedModel.k}`, selectedModel.labels.join(', '), `${selectedModel.correct}/${selectedModel.total}`, fixed(selectedModel.accuracy, 6)],
+      ['four-field tree, declared before fitting', fourFieldModel.labels.join(', '), `${fourFieldModel.correct}/${fourFieldModel.total}`, fixed(fourFieldModel.accuracy, 6)],
+      [`training-majority baseline (cultivar ${majorityBaseline.class})`, 'none', `${majorityBaseline.correct}/${majorityBaseline.total}`, fixed(majorityBaseline.accuracy, 6)],
+    ]} />;
 }
+
+/** Permutation and impurity importance, on two separate axes. */
+export function ImportanceFigure() {
+  const importance = impurityImportance(fourFieldModel.tree, 4);
+  return <Figure name="Permutation accuracy decrease and impurity importance for the four-field tree, on separate axes"
+    caption={<>Two quantities on two axes. Blue, first: the mean accuracy decrease over twenty donor orderings on the
+      {' '}{split.inspection} inspection rows, with each ordering as a light dot on its bar; it is a proportion of rows. Violet, second:
+      the tree’s normalized training impurity decrease, a different mechanism in different units. Malic acid is exactly
+      zero in both, because the saved tree never splits on it.</>}
+    after={<>
+      <Table caption="Mean accuracy decrease, its spread over the twenty orderings, and impurity importance"
+        headers={['field', 'mean accuracy decrease', 'SD over 20 orderings', 'normalized impurity decrease']}
+        rows={permutationRecords.map((entry, index) => [entry.label, fixed(entry.mean, 6), fixed(entry.sd, 6), fixed(importance.normalized[index], 6)])} />
+      <Table caption={`Each donor ordering’s accuracy decrease, seeds ${split.donorSeedBase} to ${split.donorSeedBase + split.donorRepeats - 1}`}
+        headers={['ordering', ...permutationRecords.map(entry => entry.label)]} limit={6}
+        rows={Array.from({ length: split.donorRepeats }, (_, repeat) => [`seed ${split.donorSeedBase + repeat}`, ...permutationRecords.map(entry => fixed(entry.drops[repeat], 6))])} />
+    </>}>
+    <div className="fs-pair">
+      <div><h4>Accuracy decrease when one field is shuffled</h4>
+        <Bars label={`Mean accuracy decrease: ${permutationRecords.map(entry => `${entry.label} ${round(entry.mean, 6)}`).join('; ')}.`}
+          color={C.blue} digits={4}
+          rows={permutationRecords.map(entry => ({ name: entry.label, value: entry.mean, dots: entry.drops }))} /></div>
+      <div><h4>Normalized impurity decrease in training</h4>
+        <Bars label={`Normalized impurity decrease: ${SMALL_LABELS.map((label, index) => `${label} ${round(importance.normalized[index], 6)}`).join('; ')}.`}
+          color={C.violet} digits={4}
+          rows={SMALL_LABELS.map((label, index) => ({ name: label, value: importance.normalized[index] }))} /></div>
+    </div>
+  </Figure>;
+}
+
+/** Twelve explained cases, one point each, for a chosen field. */
+export function ExplainedCasesLab() {
+  const [field, setField] = useState(0);
+  const extent = Math.max(...explainedCases.flatMap(entry => entry.phi.map(Math.abs)));
+  return <Lab name="One field's attribution across the twelve explained inspection rows">
+    <Canvas label={`Twelve points, one per explained row, for the ${SMALL_LABELS[field]} attribution in probability units: ${explainedCases.map(entry => `row ${entry.sourceId} ${round(entry.phi[field], 4)}`).join('; ')}.`}
+      draw={({ width, fs }) => {
+        const left = textWidth('−0.45', fs) / 2 + 0.3 * fs;
+        const right = width - left;
+        const place = value => left + (right - left) * (value + extent) / (2 * extent);
+        const top = 0.6 * fs;
+        const plotH = 7 * fs;
+        const parts = [<line key="z" x1={place(0)} x2={place(0)} y1={top} y2={top + plotH} stroke={C.line} strokeWidth="1" strokeDasharray="3 3" />,
+          <line key="a" x1={left} x2={right} y1={top + plotH} y2={top + plotH} stroke={C.line} strokeWidth="1.2" />];
+        explainedCases.forEach((entry, index) => {
+          const value = entry.phi[field];
+          parts.push(<circle key={entry.sourceId} cx={place(value)} cy={top + 0.6 * fs + (index % 6) * 1.1 * fs} r={0.3 * fs}
+            fill={value === 0 ? C.paper : value > 0 ? C.blue : C.rose} stroke={value === 0 ? C.neutral : 'none'} strokeWidth="1.5" />);
+        });
+        [-extent, 0, extent].forEach(value => parts.push(<T key={`t${value}`} x={place(value)} y={top + plotH + 1.4 * fs} anchor="middle" fill={C.muted}>{round(value, 2)}</T>));
+        return { height: top + plotH + 2 * fs, content: parts };
+      }} />
+    <Controls>
+      <Choice label="Field" value={field} onChange={value => setField(Number(value))} options={SMALL_LABELS.map((label, index) => [index, label])} />
+    </Controls>
+    <Readout>Each point is one of the twelve explained inspection rows: blue raises the class‑1 probability, rose lowers it,
+      a hollow point is exactly zero. Vertical spacing only keeps coincident points countable.
+      {explainedCases.every(entry => entry.phi[field] === 0)
+        ? ` Every ${SMALL_LABELS[field]} attribution is exactly zero, because the saved tree never splits on it.`
+        : ` ${SMALL_LABELS[field]} ranges from ${signed(Math.min(...explainedCases.map(entry => entry.phi[field])), 4)} to ${signed(Math.max(...explainedCases.map(entry => entry.phi[field])), 4)} probability units across these rows.`}
+      {' '}This spread is variation between cases, not a confidence interval over training fits.</Readout>
+    <Table caption={`Each explained row’s ${SMALL_LABELS[field]} value and attribution`}
+      headers={['source row', 'cultivar', `${SMALL_LABELS[field]} value`, 'attribution', 'class‑1 probability']}
+      rows={explainedCases.map(entry => [entry.sourceId, entry.actualClass, round(entry.input[field], 4),
+        entry.phi[field] === 0 ? 'exactly 0' : signed(entry.phi[field], 6), round(entry.prediction, 4)])} limit={6} />
+  </Lab>;
+}
+
+/* ============================================================ §7 · deeper */
+
+const WORLDS = [
+  { name: 'copy: B = A, Y = A', states: [[0, 0, 0], [1, 1, 1]] },
+  { name: 'XOR: Y = A ⊕ B', states: [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]] },
+  { name: 'AND: Y = A · B', states: [[0, 0, 0], [0, 1, 0], [1, 0, 0], [1, 1, 1]] },
+  { name: 'noisy: Y≈A, B independent', states: [0, 1].flatMap(a => [0, 1].flatMap(b => [[a, b, a], [a, b, a], [a, b, a], [a, b, 1 - a]])) },
+];
+/** H(Y), I(A;Y) and I(B;Y|A) for an equally weighted list of (a, b, y) states. */
+function informationParts(states) {
+  const counts = [[0, 0], [0, 0]];
+  states.forEach(([a, , y]) => { counts[a][y] += 1; });
+  const first = informationFromCounts(counts);
+  const pairCounts = [[0, 0], [0, 0], [0, 0], [0, 0]];
+  states.forEach(([a, b, y]) => { pairCounts[2 * a + b][y] += 1; });
+  const joint = informationFromCounts(pairCounts);
+  return { total: first.targetEntropy, a: first.mutualInformation, bGivenA: joint.mutualInformation - first.mutualInformation, left: joint.conditionalEntropy };
+}
+
+/** Gap 3a — information bars for three two-input worlds. */
+export function ConditionalInformationFigure() {
+  const parts = WORLDS.map(world => ({ ...world, ...informationParts(world.states) }));
+  return <Figure name="Target uncertainty split into what A reveals and what B adds once A is known, for four worlds"
+    caption={<>Each bar is the target’s uncertainty H(Y) in bits. Blue: I(A; Y), what A reveals alone. Rose: I(B; Y | A),
+      what B adds once A is known. Grey: H(Y | A, B), what neither removes. In the copy world B adds nothing after A; in
+      XOR A alone reveals nothing and B gives the whole bit once A is known; in AND both parts are present; in the noisy
+      copy, Y equals A three times in four and B is an independent fair bit, so most of the bit is left over: neither input
+      removes the noise.</>}>
+    <Canvas label={parts.map(world => `${world.name}: H(Y) ${round(world.total, 4)}, I(A;Y) ${round(world.a, 4)}, I(B;Y|A) ${round(world.bGivenA, 4)}`).join('. ')}
+      draw={({ width, fs }) => {
+        const scale = (width - 2) / 1;
+        const rowH = 4.6 * fs;
+        const content = [];
+        parts.forEach((world, index) => {
+          const y = index * rowH;
+          content.push(<T key={`n${index}`} x={0} y={y + 1 * fs}>{world.name}</T>);
+          const barY = y + 1.5 * fs; const barH = 1.1 * fs;
+          let x = 1;
+          [[world.a, C.blue], [world.bGivenA, C.rose], [world.left, '#5b6167']].forEach(([value, colour], k) => {
+            if (value > 1e-12) content.push(<rect key={`r${index}${k}`} x={x} y={barY} width={value * scale} height={barH} fill={colour} stroke={C.paper} strokeWidth="1" />);
+            x += value * scale;
+          });
+          content.push(<T key={`v${index}`} x={0} y={barY + barH + 1.2 * fs} fill={C.muted}>
+            {`A ${round(world.a, 3)} · B|A ${round(world.bGivenA, 3)} · left ${round(world.left, 3)} of ${round(world.total, 3)} bit${world.total === 1 ? '' : 's'}`}</T>);
+        });
+        return { height: parts.length * rowH, content };
+      }} />
+  </Figure>;
+}
+
+/** Gap 3b — a Markov blanket in a small directed graph. */
+export function MarkovBlanketFigure() {
+  const nodes = {
+    Z: [0.12, 0.12], P1: [0.32, 0.38], P2: [0.68, 0.38], Y: [0.5, 0.62], S: [0.88, 0.62], Ch: [0.68, 0.86], D: [0.32, 0.86],
+  };
+  const edges = [['Z', 'P1'], ['P1', 'Y'], ['P2', 'Y'], ['Y', 'Ch'], ['S', 'Ch'], ['Ch', 'D']];
+  const blanket = new Set(['P1', 'P2', 'Ch', 'S']);
+  const names = { Ch: 'C' };
+  return <Figure name="A small directed graph with the Markov blanket of Y ringed"
+    caption={<>An arrow points from a cause to its effect in this stated graph. The amber-ringed nodes are the Markov blanket
+      of Y: its parents P1 and P2, its child C, and S, the other parent of that child. Given those four, Y is conditionally
+      independent of Z and of D, even though Z influences P1 and D depends on C. Leaving out S would break this: once C is
+      known, S carries information about Y.</>}>
+    <Canvas label="Directed graph: Z to P1, P1 to Y, P2 to Y, Y to C, S to C, C to D. The blanket of Y is P1, P2, C and S."
+      maxWidth={fs => 26 * fs}
+      draw={({ width, fs }) => {
+        const height = Math.min(0.85 * width, 17 * fs);
+        const r = 1.15 * fs;
+        const at = key => [r + 2 + nodes[key][0] * (width - 2 * r - 4), r + 2 + nodes[key][1] * (height - 2 * r - 4)];
+        const content = [];
+        edges.forEach(([from, to]) => {
+          const [x1, y1] = at(from); const [x2, y2] = at(to);
+          const d = Math.hypot(x2 - x1, y2 - y1);
+          const ux = (x2 - x1) / d; const uy = (y2 - y1) / d;
+          content.push(<Arrow key={`${from}${to}`} x1={x1 + ux * r} y1={y1 + uy * r} x2={x2 - ux * (r + 2)} y2={y2 - uy * (r + 2)} color={C.neutral} />);
+        });
+        Object.keys(nodes).forEach(key => {
+          const [x, y] = at(key);
+          const ring = blanket.has(key);
+          content.push(<g key={key}>
+            <circle cx={x} cy={y} r={r} fill={key === 'Y' ? 'rgba(176,160,223,.3)' : C.paper} stroke={ring ? C.focus : key === 'Y' ? C.violet : C.line} strokeWidth={ring ? 2.6 : 1.5} />
+            <T x={x} y={y + 0.35 * fs} anchor="middle">{names[key] ?? key}</T>
+          </g>);
+        });
+        return { height, content };
+      }} />
+  </Figure>;
+}
+
+/** The unanimity game's arrival orders, separate players against a grouped player. */
+export function GroupOrdersFigure() {
+  const orders = ['ABC', 'ACB', 'BAC', 'BCA', 'CAB', 'CBA'];
+  return <Figure name="Arrival orders in the three-player unanimity game, separately and with A and B grouped"
+    caption={<>The last arrival completes the coalition and receives the unit. With three separate players there are six
+      orders, and A or B arrives last in four of them: their summed allocation is 4/6 = 2/3. With G = {'{A, B}'} as one player
+      there are two orders and G is last in one: 1/2. Both games return one when everyone is present; the allocation changed
+      because the players and the averaging changed.</>}>
+    <div className="fs-orders">
+      <div><h4>Three separate players: six orders</h4>
+        {orders.map(order => <p key={order}>{order[0]} → {order[1]} → <span className="is-last">{order[2]}</span> receives 1</p>)}</div>
+      <div><h4>G = {'{A, B}'} and C: two orders</h4>
+        <p>G → <span className="is-last">C</span> receives 1</p><p>C → <span className="is-last">G</span> receives 1</p></div>
+    </div>
+  </Figure>;
+}
+
+export { Sub };

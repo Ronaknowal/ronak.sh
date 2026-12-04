@@ -342,16 +342,23 @@ export function duplicateAnalysis(strength, ratio, association = 2) {
   const lassoSum = softThreshold(association, strength * ratio) / (1 + strength * (1 - ratio) / 2);
   const balanced = lassoSum / 2;
   const pure = ratio === 1;
+  // With no penalty at all every pair on the line w1 + w2 = association
+  // minimizes, whatever the mixing fraction: the strictly convex part needs a
+  // positive strength to pick the balanced point.
+  const unpenalized = strength === 0;
+  const tied = pure || unpenalized;
   return {
     strength, ratio, association,
     sum: lassoSum,
     balanced: [balanced, balanced],
     endpoints: [[lassoSum, 0], [0, lassoSum]],
-    // Every nonnegative allocation of the sum ties only when the penalty has no
-    // strictly convex part. Otherwise the balanced point is the unique answer.
-    segment: pure,
-    unique: !pure,
-    minimizers: pure ? [[lassoSum, 0], [lassoSum / 2, lassoSum / 2], [0, lassoSum]] : [[balanced, balanced]],
+    // Every nonnegative allocation of the sum ties when the penalty has no
+    // strictly convex part; at strength 0 the whole line ties, negative
+    // allocations included. Otherwise the balanced point is the unique answer.
+    segment: tied,
+    wholeLine: unpenalized,
+    unique: !tied,
+    minimizers: tied ? [[lassoSum, 0], [lassoSum / 2, lassoSum / 2], [0, lassoSum]] : [[balanced, balanced]],
     objective: allocation => {
       const [first, second] = allocation;
       const data = 0.5 * (first + second - association) ** 2;

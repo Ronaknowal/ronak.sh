@@ -1,0 +1,382 @@
+{
+ "390": {
+  "rootFs": "32px / p 23.04px",
+  "pageIssues": [],
+  "minLabelPx": [
+   [
+    "A checkpoint taken after updat",
+    14.6
+   ],
+   [
+    "Checkpoint after update 3: w 1",
+    14.6
+   ],
+   [
+    "The scalar model's generator d",
+    14.6
+   ],
+   [
+    "One training update drawn as a",
+    14.6
+   ],
+   [
+    "Twelve records, IDs 0 to 11, i",
+    14.6
+   ]
+  ],
+  "controls": [
+   {
+    "id": "exact-resume-state",
+    "label": "Stop after update 3",
+    "distance": 78,
+    "span": 780
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Momentum μ 0.8",
+    "distance": 234,
+    "span": 935
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Nothing",
+    "distance": 389,
+    "span": 1108
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Momentum v",
+    "distance": 490,
+    "span": 1241
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Cursor",
+    "distance": 590,
+    "span": 1341
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Generator",
+    "distance": 691,
+    "span": 1442
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Clock",
+    "distance": 691,
+    "span": 1442
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Reset",
+    "distance": 805,
+    "span": 1524
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Completed updates 3",
+    "distance": 78,
+    "span": 371
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Prefetched batches 2",
+    "distance": 234,
+    "span": 526
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Issued cursor only",
+    "distance": 389,
+    "span": 699
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Committed cursor",
+    "distance": 490,
+    "span": 800
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Saved queue",
+    "distance": 590,
+    "span": 900
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Reset",
+    "distance": 704,
+    "span": 1014
+   }
+  ],
+  "labStates": 422,
+  "labMinPx": 14.5833,
+  "labIssues": [],
+  "errors": [],
+  "clipped": [],
+  "pageWidth": [
+   390,
+   390
+  ],
+  "scrollers": [
+   "PRE. 542/348",
+   "PRE. 870/348",
+   "PRE. 839/348",
+   "PRE. 1135/322"
+  ]
+ },
+ "768": {
+  "rootFs": "32px / p 23.04px",
+  "pageIssues": [],
+  "minLabelPx": [
+   [
+    "A checkpoint taken after updat",
+    24
+   ],
+   [
+    "Checkpoint after update 3: w 1",
+    24
+   ],
+   [
+    "The scalar model's generator d",
+    26.8
+   ],
+   [
+    "One training update drawn as a",
+    24.4
+   ],
+   [
+    "Twelve records, IDs 0 to 11, i",
+    24
+   ]
+  ],
+  "controls": [
+   {
+    "id": "exact-resume-state",
+    "label": "Stop after update 3",
+    "distance": 78,
+    "span": 1180
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Momentum μ 0.8",
+    "distance": 234,
+    "span": 1335
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Nothing",
+    "distance": 389,
+    "span": 1508
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Momentum v",
+    "distance": 389,
+    "span": 1508
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Cursor",
+    "distance": 490,
+    "span": 1609
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Generator",
+    "distance": 490,
+    "span": 1609
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Clock",
+    "distance": 490,
+    "span": 1609
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Reset",
+    "distance": 490,
+    "span": 1609
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Completed updates 3",
+    "distance": 78,
+    "span": 510
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Prefetched batches 2",
+    "distance": 234,
+    "span": 665
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Issued cursor only",
+    "distance": 389,
+    "span": 838
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Committed cursor",
+    "distance": 490,
+    "span": 939
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Saved queue",
+    "distance": 590,
+    "span": 1039
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Reset",
+    "distance": 590,
+    "span": 1039
+   }
+  ],
+  "labStates": 422,
+  "labMinPx": 24.00727146814404,
+  "labIssues": [],
+  "errors": [],
+  "clipped": [],
+  "pageWidth": [
+   768,
+   768
+  ],
+  "scrollers": [
+   "PRE. 870/689",
+   "PRE. 839/689",
+   "PRE. 1135/663"
+  ]
+ },
+ "1280": {
+  "rootFs": "32px / p 23.04px",
+  "pageIssues": [],
+  "minLabelPx": [
+   [
+    "A checkpoint taken after updat",
+    24
+   ],
+   [
+    "Checkpoint after update 3: w 1",
+    25.3
+   ],
+   [
+    "The scalar model's generator d",
+    29.4
+   ],
+   [
+    "One training update drawn as a",
+    26.8
+   ],
+   [
+    "Twelve records, IDs 0 to 11, i",
+    24
+   ]
+  ],
+  "controls": [
+   {
+    "id": "exact-resume-state",
+    "label": "Stop after update 3",
+    "distance": 78,
+    "span": 1237
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Momentum μ 0.8",
+    "distance": 234,
+    "span": 1392
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Nothing",
+    "distance": 389,
+    "span": 1565
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Momentum v",
+    "distance": 389,
+    "span": 1565
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Cursor",
+    "distance": 490,
+    "span": 1666
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Generator",
+    "distance": 490,
+    "span": 1666
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Clock",
+    "distance": 490,
+    "span": 1666
+   },
+   {
+    "id": "exact-resume-state",
+    "label": "Reset",
+    "distance": 490,
+    "span": 1666
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Completed updates 3",
+    "distance": 78,
+    "span": 323
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Prefetched batches 2",
+    "distance": 234,
+    "span": 478
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Issued cursor only",
+    "distance": 389,
+    "span": 651
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Committed cursor",
+    "distance": 490,
+    "span": 752
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Saved queue",
+    "distance": 590,
+    "span": 852
+   },
+   {
+    "id": "exact-resume-prefetch",
+    "label": "Reset",
+    "distance": 590,
+    "span": 852
+   }
+  ],
+  "labStates": 422,
+  "labMinPx": 24,
+  "labIssues": [],
+  "errors": [],
+  "clipped": [],
+  "pageWidth": [
+   1280,
+   1280
+  ],
+  "scrollers": [
+   "PRE. 874/758",
+   "PRE. 843/758",
+   "PRE. 1139/724"
+  ]
+ },
+ "build": "dist-fix-rsm on http://localhost:7057 (closure round 2), Edge profile with default_font_size 32"
+}

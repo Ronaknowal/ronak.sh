@@ -1,0 +1,89 @@
+{
+ "date": "2026-11-28",
+ "profile": "Edge persistent profile, default_font_size 32 (computed html 32px)",
+ "checks": "per state: smallest SVG label, any stroke through text, overlapping SVG labels, marks outside the drawing, text outside its page box, literal undefined/NaN/null/Infinity, page overflow",
+ "stateSweep": {
+  "390": {
+   "states": 1482,
+   "issues": [
+    "bplus-range capacity 2 or 4, fan-out 2, ranges [40,40] and [35,40], step 2: literal undefined (fixed afterwards)"
+   ],
+   "smallestSvgLabelPx": {
+    "figure-0 height": 14,
+    "figure-1 split": 16,
+    "btree-repairs": 12,
+    "figure-2 borrow": 16,
+    "figure-3 merge": 20,
+    "figure-4 contrast": 20,
+    "bplus-range": 14,
+    "figure-5 frontier": 15,
+    "shadow-commit": 13.5
+   },
+   "note": "transcribed from the console summary; the JSON of this run was overwritten by the 768/1280 run"
+  },
+  "768": {
+   "states": 1482,
+   "issues": [
+    "bplus-range 2,2 [40,40] step1: literal:undefined",
+    "bplus-range 2,2 [35,40] step1: literal:undefined",
+    "bplus-range 4,2 [40,40] step1: literal:undefined",
+    "bplus-range 4,2 [35,40] step1: literal:undefined"
+   ],
+   "smallestSvgLabelPx": {
+    "page-buffer": null,
+    "figure-0": 16,
+    "figure-1": 16,
+    "btree-repairs": 16,
+    "figure-2": 16,
+    "figure-3": 20,
+    "figure-4": 20,
+    "bplus-range": 16,
+    "figure-5": 16,
+    "external-merge": null,
+    "shadow-commit": 16
+   }
+  },
+  "1280": {
+   "states": 1482,
+   "issues": [
+    "bplus-range 2,2 [40,40] step1: literal:undefined",
+    "bplus-range 2,2 [35,40] step1: literal:undefined",
+    "bplus-range 4,2 [40,40] step1: literal:undefined",
+    "bplus-range 4,2 [35,40] step1: literal:undefined"
+   ],
+   "smallestSvgLabelPx": {
+    "page-buffer": null,
+    "figure-0": 16,
+    "figure-1": 16,
+    "btree-repairs": 16,
+    "figure-2": 16,
+    "figure-3": 20,
+    "figure-4": 20,
+    "bplus-range": 16,
+    "figure-5": 16,
+    "external-merge": null,
+    "shadow-commit": 16
+   }
+  }
+ },
+ "stateSweepNote": "The undefined hits (bulk-built B+ guide page with a single child, fan-out 2) were fixed in the model after this sweep; the rebuilt text dump and the reviewer word-break rerun show no literal undefined.",
+ "pageOverflowAllDisclosuresOpen": {
+  "390": 0,
+  "768": 0,
+  "1280": 0
+ },
+ "literalsInText390": [],
+ "consoleErrors": [],
+ "reviewerChecks": {
+  "wordbreak": "first run: next-leaf broken at its hyphen (contrast caption, B+ live sentence) -> non-breaking hyphen; rerun on the rebuilt page: no broken words",
+  "boxedge": "no text crossing box edges",
+  "arrowtext": "no stroke-through-text hits",
+  "minfont": "no text below 12 px at 390/768/1280; smallest 13.5 px (390, shadow lab)"
+ },
+ "screenshots": [
+  "fix-split-figure-1280-32px.png",
+  "fix-bplus-lab-768-32px.png",
+  "fix-btree-sideways-search-390-32px.png",
+  "fix-shadow-root-first-768-32px.png"
+ ]
+}

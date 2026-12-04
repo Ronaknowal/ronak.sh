@@ -1,0 +1,92 @@
+/* Testing, debugging and dependency lesson: drawings and labs sit in the reading flow (no card frame).
+   Sizes are in em of the reader's prose size, so they follow the reader's text setting.
+   Palette: neutral charcoal structure; amber for the active line, the path taken, a warning or what changed;
+   grey dashes for things that are skipped, replaced or never reached. No green or olive. */
+.testing-lesson .tdd-fig,
+.testing-lesson .tdd-lab { margin: 1.6em 0 1.9em; font-size: clamp(1rem, 1.25vw, 1.08rem); color: #d8d3c6; line-height: 1.6; }
+.testing-lesson p { overflow-wrap: break-word; }
+.testing-lesson p code { overflow-wrap: anywhere; }
+
+/* SVG drawings: width in em so 14-unit labels render near 0.9em of prose, capped by the column. */
+.testing-lesson .tdd-svg { display: block; width: min(100%, var(--tdd-w, 22em)); height: auto; margin: 0 auto; overflow: visible; }
+.testing-lesson .tdd-svg text { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; fill: #ece6d6; font-variant-ligatures: none; }
+.testing-lesson .tdd-svg .tdd-t-s { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: #b9b3a4; }
+.testing-lesson .tdd-svg .tdd-t-b { font-weight: 600; fill: #f3ede0; }
+.testing-lesson .tdd-svg .tdd-t-amber { fill: #e9bf68; }
+.testing-lesson .tdd-svg .tdd-t-dim { fill: #8a867c; }
+.tdd-ln { fill: none; stroke-width: 1.7; }
+.tdd-ln--n { stroke: #bdb6a6; }
+.tdd-ln--a { stroke: #e2b55a; stroke-width: 2.2; }
+.tdd-ln--d { stroke: #77726a; }
+.tdd-dash { stroke-dasharray: 5 4; }
+.tdd-head { fill: #bdb6a6; }
+.tdd-head--a { fill: #e2b55a; }
+.tdd-head--d { fill: #77726a; }
+.tdd-box rect { fill: #1d1c19; stroke: #7d776b; stroke-width: 1.2; }
+.tdd-box.is-active rect { fill: #2c2517; stroke: #e2b55a; stroke-width: 2; }
+.tdd-box.is-skipped rect { fill: none; stroke: #5f5b52; stroke-dasharray: 4 3; }
+.tdd-box.is-skipped text { fill: #8a867c; }
+.tdd-shelf rect { fill: #151412; stroke: #5d584e; stroke-width: 1.1; }
+.tdd-chip rect { fill: #262420; stroke: #8f8676; stroke-width: 1.2; }
+.tdd-chip.is-active rect { fill: #3a2f19; stroke: #e2b55a; stroke-width: 1.6; }
+.tdd-chip.is-active text { fill: #f6d58f; }
+.tdd-cell rect { fill: #262420; stroke: #5d584e; }
+.tdd-cell.is-yes rect { fill: #2a2822; stroke: #bdb6a6; }
+.tdd-cell.is-both rect { fill: #3a2f19; stroke: #e2b55a; stroke-width: 1.8; }
+.tdd-cell.is-both text { fill: #f6d58f; }
+.tdd-cell.is-no rect { fill: none; stroke: #5f5b52; stroke-dasharray: 4 3; }
+.tdd-cell.is-no text { fill: #8a867c; }
+.tdd-cell.is-unread rect { fill: none; stroke: #77726a; stroke-dasharray: 4 3; }
+.tdd-cell.is-unread text { fill: #9a958a; }
+
+.tdd-note { margin: .5em 0 0; text-align: center; font-size: .9em; color: #b9b3a4; }
+.tdd-console { margin: 1em 0 0; padding: .6em .8em; background: #121210; border-left: 2px solid #3d3a33; color: #e2dccb; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .82em; line-height: 1.7; white-space: pre; overflow-x: auto; }
+
+/* Lab layout: the drawing, then one row of controls under it, then a live sentence. */
+.tdd-lab-visual { display: flex; flex-wrap: wrap; gap: 1.1em 1.6em; align-items: flex-start; }
+.tdd-lab-visual > .tdd-code { flex: 1 1 15em; min-width: 0; }
+.testing-lesson .tdd-lab-visual > .tdd-svg { flex: 1 1 14em; width: auto; max-width: var(--tdd-w); margin: 0 auto; }
+.tdd-code { overflow-x: auto; padding: .6em 0; background: #121210; border-left: 2px solid #3d3a33; font-size: .82em; line-height: 1.8; }
+.tdd-code > div { display: flex; min-width: max-content; padding: 0 .8em 0 0; border-left: 3px solid transparent; }
+.tdd-code > div > span { color: #85817a; width: 2.2em; flex: 0 0 2.2em; text-align: center; }
+.tdd-code code { display: flex; font-variant-ligatures: none; white-space: pre; background: none; color: #dedacc; padding: 0; font-size: inherit; }
+.tdd-indent { display: inline-block; width: 4ch; align-self: stretch; border-left: 2px solid #4d4a42; box-sizing: border-box; }
+.tdd-indent.is-loop { border-left: 3px solid #e2b55a; }
+.tdd-code > .is-active { background: #322a1b; border-left-color: #e2b55a; }
+.tdd-code > .is-active > span { color: #eac77e; }
+.tdd-code-key { margin: .4em 0 0; padding: 0 .8em; font-size: .85em; color: #b4afa2; }
+.tdd-code-key strong { color: #f0cd84; font-weight: 600; }
+.tdd-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .55em .7em; margin: .9em 0 .2em; }
+.tdd-select { display: grid; gap: .25em; font-size: .85em; color: #c9c3b4; flex: 1 1 11em; min-width: 0; }
+.testing-lesson .tdd-lab .tdd-select select { width: 100%; min-height: 2.6em; padding: .35em .5em; color: #eee8dd; background: #1e1d1a; border: 1px solid #6b5a38; border-radius: 4px; font: inherit; }
+.testing-lesson .tdd-lab .tdd-row button { min-height: 2.6em; border: 1px solid #6b5837; border-radius: 4px; background: #24211a; color: #f0deaf; padding: .4em .8em; font: inherit; font-size: .85em; cursor: pointer; }
+.testing-lesson .tdd-lab .tdd-row button:disabled { opacity: .45; cursor: default; }
+.tdd-count { font-size: .8em; font-variant-numeric: tabular-nums; color: #b4afa2; margin-left: auto; align-self: center; }
+.testing-lesson :is(.tdd-row button, .tdd-select select, .tdd-code, .tdd-checks input):focus-visible { outline: 2px solid #efd492; outline-offset: 3px; }
+.tdd-live { margin: .6em 0; padding-left: .8em; border-left: 2px solid #b5975d; min-height: 3.2em; font-size: .95em; }
+.tdd-live code, .tdd-files code { color: #ecd49a; background: none; padding: 0; font-size: .95em; overflow-wrap: anywhere; }
+
+/* Discrimination lab: one row per implementation; the verdict carries a word and a shape, not a hue alone. */
+.tdd-candidates { list-style: none; margin: 0; padding: 0; display: grid; gap: .55em; }
+.tdd-candidates > li { display: grid; gap: .35em; padding: .55em .7em; border: 1px solid #3f3b34; border-radius: 4px; }
+.tdd-candidates > li.is-survives { border: 2px solid #e2b55a; background: #241f15; }
+.tdd-candidates > li.is-none { border-style: dashed; }
+.tdd-candidate-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2em .8em; align-items: baseline; }
+.tdd-candidate-head code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .95em; color: #efe9dc; background: none; padding: 0; }
+.tdd-verdict { font-size: .85em; font-weight: 600; letter-spacing: .02em; color: #d8d3c6; }
+.is-survives .tdd-verdict { color: #f0cd84; }
+.is-none .tdd-verdict { color: #9a958a; font-weight: 500; }
+.tdd-results { display: flex; flex-wrap: wrap; gap: .35em; margin: 0; padding: 0; list-style: none; }
+.tdd-results > li { font-size: .8em; padding: .15em .5em; border: 1px solid #55514a; border-radius: 3px; color: #cfc9ba; }
+.tdd-results > li.is-fail { border-color: #bdb6a6; color: #f1ebdd; font-weight: 600; }
+.tdd-checks { border: 0; margin: .9em 0 .2em; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11em, 100%), 1fr)); gap: .2em .9em; font-size: .9em; }
+.tdd-checks legend { padding: 0; margin-bottom: .3em; color: #c9c3b4; font-size: .95em; }
+.tdd-checks label { display: flex; align-items: center; gap: .55em; min-height: 2.4em; }
+.testing-lesson .tdd-lab .tdd-checks input { width: 1.15em; height: 1.15em; min-height: 0; flex: none; accent-color: #e5b757; padding: 0; }
+
+/* Dependency lab: declaration and snapshot side by side, stacking when narrow. */
+.tdd-files { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12em, 100%), 1fr)); gap: .8em 1.2em; margin: 1em 0 .2em; }
+.tdd-files > div { min-width: 0; }
+.tdd-files p { margin: 0 0 .25em; font-size: .85em; color: #b9b3a4; }
+.tdd-files pre { margin: 0; padding: .5em .7em; background: #121210; border-left: 2px solid #3d3a33; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .82em; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; color: #e2dccb; font-variant-ligatures: none; }
+.tdd-files pre .is-tool { color: #9a958a; }

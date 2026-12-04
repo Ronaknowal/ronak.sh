@@ -46,11 +46,31 @@
 .lf-bar-cell { display: flex; align-items: center; min-width: 0; }
 .lf-bar-cell .lf-bar { max-width: calc(100% - 4.5rem); }
 
-/* Plots with labels on the curves. */
-.lf-plot { display: block; width: min(100%, 34rem); height: auto; overflow: visible; }
+/* Drawings measure their column and draw in CSS pixels; labels carry a dark halo. */
+.lf-drawing { width: 100%; min-width: 0; }
+.lf-svg { display: block; max-width: 100%; height: auto; }
+.lf-svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 .lf-plot-axis { stroke: #77736a; }
-.lf-plot-tick, .lf-plot-axis-label { fill: #c9c5bd; font: 14px system-ui, sans-serif; }
-.lf-plot-series, .lf-plot-point { font: 600 14px system-ui, sans-serif; paint-order: stroke; stroke: #111; stroke-width: 5px; stroke-linejoin: round; }
+.lf-svg-tick { fill: #c9c5bd; paint-order: stroke; stroke: #111; stroke-width: 4px; stroke-linejoin: round; }
+.lf-svg-label { paint-order: stroke; stroke: #111; stroke-width: 4px; stroke-linejoin: round; }
+.lf-svg-cell { font-variant-numeric: tabular-nums; }
+.lf-figure .lf-drawing + .lf-drawing { margin-top: .9rem; }
+.lf-figure .lf-drawing + .lf-penalty { margin-top: .9rem; }
+
+/* Tables that turn into one card per row when their columns would not fit. */
+.lf-table { margin: 1.25rem 0; min-width: 0; }
+.lf-table-caption { color: var(--lf-muted); font-size: .9rem; margin: 0 0 .4rem; }
+.lf-table table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.5; }
+.lf-table th, .lf-table td { text-align: left; vertical-align: top; padding: .4rem .5rem; border-bottom: 1px solid var(--lf-rule); overflow-wrap: normal; word-break: normal; }
+.lf-table thead th { color: var(--lf-muted); font-weight: 500; }
+.lf-table tbody th { font-weight: 600; color: #ecebe6; }
+.lf-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.lf-cards li { border-bottom: 1px solid var(--lf-rule); padding: .2rem 0 .5rem; }
+.lf-cards dl { margin: 0; display: grid; gap: .25rem; }
+.lf-cards dl > div { display: grid; gap: .05rem; min-width: 0; }
+.lf-cards dt { color: var(--lf-muted); font-size: .82rem; }
+.lf-cards dd { margin: 0; font-size: .92rem; overflow-wrap: break-word; min-width: 0; }
+.lf-cards dl > div:first-child dd { font-weight: 600; color: #ecebe6; }
 
 /* Count versus loss. */
 .lf-count, .lf-penalty, .lf-softmax, .lf-focal, .lf-shares { display: grid; gap: .3rem; font-variant-numeric: tabular-nums; }
@@ -118,18 +138,9 @@
 .lf-pair-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 .lf-image-branch { display: grid; gap: .2rem; min-width: 0; }
 
-/* Candidate masks. */
-.lf-mask-wrap { overflow-x: auto; margin: .4rem 0; }
-.lf-mask { border-collapse: collapse; font-size: .85rem; width: 100%; }
-.lf-mask th, .lf-mask td { border: 1px solid #3c3a35; padding: .3rem .4rem; text-align: center; white-space: nowrap; }
-.lf-mask th { color: var(--lf-muted); font-weight: 500; }
-.lf-mask-positive { background: #3a2f14; color: #f0cd7c; font-weight: 600; }
-.lf-mask-negative { background: #17212c; color: #9cc3ee; }
-.lf-mask-self { color: #8a857a; text-decoration: line-through; }
-/* Short cell labels (pos / neg / self) are always used so the 2N × 2N table fits its column; the key spells them out and screen readers get the long words. */
-.lf-mask-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.lf-mask-short { display: inline; }
-.lf-mask-pair > div { min-width: 0; overflow-x: auto; }
+/* Candidate masks are drawn (MaskMatrix); the pair of them stacks by width. */
+.lf-mask-pair > div { min-width: 0; }
+.lf-figure .lf-drawing + .lf-figure-note { margin-top: .4rem; }
 
 .lf-angle { display: block; width: min(100%, 24rem); height: auto; }
 .lf-angle text { fill: #dedbd3; font: 13px system-ui, sans-serif; }
@@ -161,8 +172,6 @@
   .lf-quantile-votes { gap: .25rem; font-size: .84rem; }
   .lf-pair-images { gap: .5rem; }
   .lf-node { padding: .4rem .45rem; font-size: .84rem; }
-  .lf-mask { font-size: .78rem; }
-  .lf-mask th, .lf-mask td { padding: .25rem .3rem; }
 }
 @container lf-figure (max-width: 22rem) {
   .lf-row, .lf-pair-images { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }

@@ -1,0 +1,9 @@
+{
+  "unstageOne": "rate: 2\ndraft\nfinal\n M notes.md\n",
+  "fastForward": "0\t2\nexit 0\nv3\n M plot.py\nerror: Your local changes to the following files would be overwritten by merge:\nexit 1\nb\n",
+  "stopTracking": "D  metrics.csv\nstatus:[]\non disk\n2\n1\n.gitignore\n",
+  "bisect": "tested commit 3 value 12\ntested commit 5 value 99\ntested commit 4 value 99\nfirst bad commit 4\n",
+  "leaks": [],
+  "labStates": 46,
+  "git": "git version 2.48.1.windows.1"
+}

@@ -1,37 +1,65 @@
-import { formatLabValue, LabChoices, LabFeedback } from "./LabControls.jsx";
 import { useState } from "react";
-import { Investigation } from "./LessonInvestigation.jsx";
-import { initialNotebook, notebookAction, randomConsumers, provenanceModel } from "../../data/notebook-models.js";
-import './reliability.css';
+import { MechanismLab } from "./MechanismLab.jsx";
+import { staleNotebook, notebookAction, notebookView, randomConsumers, provenanceModel, DATA_SHA256 } from "../../data/notebook-models.js";
+import { KernelChainDrawing, RandomStreamDrawing, ProvenanceDrawing } from "./NotebookDrawings.jsx";
+
+/* Each lab draws its state first, then one row of controls, then one live sentence. */
+
 export function NotebookKernelLab() {
-  const [notebookState, setNotebookState] = useState(initialNotebook);
-  const executeNotebookAction = (a, v) => setNotebookState(x => notebookAction(x, a, v));
-  return <Investigation id="notebook-kernel" kicker="Document ≠ live memory ≠ saved output" title="Change the source without changing the answer">
- <p className="lesson-note">Run all, change offset to 5 and run only Display. Inspect stored values, then rerun the dependency that recomputes the result.</p><div className="nt-controls"><LabChoices label="Offset written in input cell" value={notebookState.sourceOffset} onChange={v => executeNotebookAction('edit', Number(v))} items={[[2, '2 ms'], [5, '5 ms']]} /></div>
- <div className="rel-notebook"><div><h4>Document cells</h4>{[['inputs', `values = [10,20,30]; offset = ${notebookState.sourceOffset}`], ['calculate', 'mean = sum(values) / len(values) - offset'], ['display', 'print(mean)']].map(([a, code], i) => <div className="rel-cell" key={a}><span>In [{notebookState.counts[i] ?? ' '}]</span><code>{code}</code><button type="button" onClick={() => executeNotebookAction(a)}>Run {['Inputs', 'Calculate', 'Display'][i]}</button></div>)}</div><div className="rel-memory"><h4>Kernel stores</h4><dl><dt>offset</dt><dd>{formatLabValue(notebookState.rate)}</dd><dt>mean</dt><dd>{formatLabValue(notebookState.mean)}</dd></dl><h4>Saved display output</h4><output>{notebookState.output === null ? 'no output' : notebookState.output}</output></div></div>
- <LabFeedback>{notebookState.note}</LabFeedback><div className="nt-stepper"><button type="button" onClick={() => executeNotebookAction('all')}>Run all</button><button type="button" onClick={() => executeNotebookAction('restart')}>Restart kernel</button><button type="button" onClick={() => setNotebookState(initialNotebook())}>Reset investigation</button></div><p className="lesson-note">Three fixed cells, no arbitrary Python. Restart intentionally retains saved output so you can see why a screenshot is historical evidence. Transfer: restart, then Calculate before Inputs; explain the failure.</p></Investigation>;
+  const [state, setState] = useState(staleNotebook);
+  const act = (action, value) => setState(s => notebookAction(s, action, value));
+  const view = notebookView(state);
+  return <MechanismLab id="notebook-kernel" title="Which cells must rerun after this edit?">
+    <figure className="nbd-figure"><KernelChainDrawing state={state} view={view} /></figure>
+    <div className="nbd-controls">
+      <button type="button" onClick={() => act("inputs")}>Run inputs</button>
+      <button type="button" onClick={() => act("calculate")}>Run calculate</button>
+      <button type="button" onClick={() => act("display")}>Run display</button>
+      <button type="button" onClick={() => act("restart")}>Restart kernel</button>
+      <label>Offset in the source <select value={state.sourceOffset} onChange={e => act("edit", Number(e.target.value))}><option value={2}>2</option><option value={5}>5</option></select></label>
+      <button type="button" onClick={() => setState(staleNotebook())}>Reset</button>
+    </div>
+    <p className="nbd-readout" aria-live="polite">{state.note}</p>
+  </MechanismLab>;
 }
+
 export function RandomStreamLab() {
-  const [separate, setSeparate] = useState(false),
-    [extra, setExtra] = useState(false),
-    streamModel = randomConsumers(separate, extra);
-  return <Investigation id="notebook-streams" kicker="Random generators remember consumption" title="Can an extra draw change a different experiment?">
- <p className="lesson-note">Give preprocessing one extra random draw and compare the model input. Switch to independent streams to separate unrelated consumers.</p><div className="nt-controls"><LabChoices label="Generator ownership" value={String(separate)} onChange={v => setSeparate(v === 'true')} items={[["false", "One shared stream"], ["true", "Separate child streams"]]} /><LabChoices label="Preprocessing draws" value={String(extra)} onChange={v => setExtra(v === 'true')} items={[["false", "One draw"], ["true", "Two draws"]]} /></div>
- <div className="rel-stream"><strong>{separate ? 'Preprocessing stream' : 'Shared stream'}</strong><div className="rel-tokens">{streamModel.splitTape.map((v, i) => <span key={i} data-active={i < streamModel.split.length}>{v}<small>{i < streamModel.split.length ? 'preprocess' : !separate && i === streamModel.modelIndex ? 'model' : 'unread'}</small></span>)}</div>{separate && <><strong>Model stream</strong><div className="rel-tokens">{streamModel.modelTape.map((v, i) => <span key={i} data-active={i === 0}>{v}<small>{i === 0 ? 'model' : 'unread'}</small></span>)}</div></>}<p>Preprocessing receives {streamModel.split.join(', ')} → model receives <strong>{streamModel.model}</strong>.</p></div>
- <LabFeedback>{separate ? 'Preprocessing advances only its own cursor. Its extra draw leaves the model at 7.' : 'Both consumers advance one cursor. An extra preprocessing draw shifts which tape value reaches the model.'}</LabFeedback><button type="button" onClick={() => {
-      setSeparate(false);
-      setExtra(false);
-    }}>Reset</button><p className="lesson-note">The numbers form an invented deterministic tape; they are not NumPy samples, statistical independence evidence or a random-number algorithm. The native NumPy example below uses SeedSequence.spawn and checks real generator state.</p></Investigation>;
+  const [separate, setSeparate] = useState(false), [extra, setExtra] = useState(false);
+  const model = randomConsumers(separate, extra);
+  const sentence = separate
+    ? `Preprocessing reads ${model.split.join(" and ")} from its own stream; the model still receives ${model.model}, because its cursor never moved.`
+    : `Preprocessing reads ${model.split.join(" and ")}, so the model receives ${model.model}: one cursor serves both.`;
+  return <MechanismLab id="notebook-streams" title="Can an extra draw change a different part of the experiment?">
+    <figure className="nbd-figure"><RandomStreamDrawing model={model} /></figure>
+    <div className="nbd-controls">
+      <label>Generators <select value={String(separate)} onChange={e => setSeparate(e.target.value === "true")}><option value="false">one shared</option><option value="true">spawned children</option></select></label>
+      <label>Preprocessing draws <select value={String(extra)} onChange={e => setExtra(e.target.value === "true")}><option value="false">one</option><option value="true">two</option></select></label>
+      <button type="button" onClick={() => { setSeparate(false); setExtra(false); }}>Reset</button>
+    </div>
+    <p className="nbd-readout" aria-live="polite">{sentence}</p>
+  </MechanismLab>;
 }
+
+const CHANGES = [["none", "identical inputs"], ["sameMean", "data [9,20,31]"], ["data", "data [10,20,60]"], ["offset", "offset 5"], ["code", "code revision v2"]];
+
 export function ProvenanceLab() {
-  const [change, setChange] = useState('none'),
-    [complete, setComplete] = useState(false),
-    provenance = provenanceModel(change, complete);
-  return <Investigation id="notebook-provenance" kicker="Trace the identity of a result" title="Does the same filename mean the same experiment?">
- <p className="lesson-note">Compare data [10,20,30] with [9,20,31]. Inspect both the unchanged mean and the changed data identity.</p><div className="nt-controls"><LabChoices label="New run" value={change} onChange={setChange} items={[["none", "Identical inputs"], ["sameMean", "Different data, same mean"], ["data", "Different data and mean"], ["offset", "Offset becomes 5"], ["code", "Code revision changes"]]} /><LabChoices label="Cache key ingredients" value={String(complete)} onChange={v => setComplete(v === 'true')} items={[["false", "Filename only"], ["true", "Bytes + config + code + fixed environment"]]} /></div>
- <div className="rel-pipeline"><div><strong>Current ingredients</strong><code>{provenance.current.data}</code><p>offset {provenance.current.offset} · {provenance.current.code}</p></div><b aria-hidden="true">→</b><div><strong>Lookup decision</strong><output>{provenance.hit ? 'REUSE 18' : 'RECOMPUTE'}</output></div><b aria-hidden="true">→</b><div><strong>Fresh result</strong><output>{provenance.result}</output></div></div>
- <LabFeedback>{provenance.hit ? provenance.result !== 18 ? 'Wrong reuse: the weak key selects 18 even though the current run produces ' + provenance.result + '.' : provenance.sameBytes && change === 'none' ? 'The recorded ingredients match in this fixed example.' : 'The reused number happens to agree. That does not establish that the recorded inputs or code match.' : 'The declared identity changed. Recompute and save a new manifest, even when the numeric answer happens to agree.'}</LabFeedback><button type="button" onClick={() => {
-      setChange('none');
-      setComplete(false);
-    }}>Reset</button><p className="lesson-note">This model compares complete ingredient strings, not browser-computed hashes. The Python manifest hashes actual bytes. The environment is held fixed; external services, nondeterminism and undeclared inputs need their own policies.</p></Investigation>;
+  const [change, setChange] = useState("sameMean"), [complete, setComplete] = useState(false);
+  const model = provenanceModel(change, complete);
+  const differs = model.differs.length ? model.differs.map(k => k === "data" ? "data bytes" : k === "code" ? "code revision" : k).join(" and ") : "nothing";
+  const sentence = model.hit
+    ? model.result !== 18
+      ? `Wrong reuse: ${differs} changed, but the key ignores it, so 18 is reported while a fresh run gives ${model.result}.`
+      : model.differs.length
+        ? `The key ignores the change to ${differs}, so 18 is reused. It happens to equal a fresh result, but the run is not the one the manifest describes.`
+        : "Every recorded ingredient matches, so reusing 18 is justified."
+    : `The ${differs === "nothing" ? "key" : differs} differs, so the lookup recomputes and gives ${model.result}; save a new manifest for this run.`;
+  return <MechanismLab id="notebook-provenance" title="Does the same filename mean the same experiment?">
+    <figure className="nbd-figure"><ProvenanceDrawing model={model} hashes={DATA_SHA256} /></figure>
+    <div className="nbd-controls">
+      <label>Current run <select value={change} onChange={e => setChange(e.target.value)}>{CHANGES.map(([k, name]) => <option key={k} value={k}>{name}</option>)}</select></label>
+      <label>Cache key <select value={String(complete)} onChange={e => setComplete(e.target.value === "true")}><option value="false">file name only</option><option value="true">all ingredients</option></select></label>
+      <button type="button" onClick={() => { setChange("sameMean"); setComplete(false); }}>Reset</button>
+    </div>
+    <p className="nbd-readout" aria-live="polite">{sentence}</p>
+  </MechanismLab>;
 }

@@ -1,0 +1,43 @@
+{
+ "build": "dist-fix-ens, port 7007, Edge profile default_font_size 32",
+ "widths": {
+  "390": {
+   "pageOverflow": 16,
+   "consoleErrors": [],
+   "figures": 47,
+   "states": 264,
+   "minSvgLabelPx": 13,
+   "issues": {}
+  },
+  "768": {
+   "pageOverflow": 0,
+   "consoleErrors": [],
+   "figures": 47,
+   "states": 264,
+   "minSvgLabelPx": 17.5,
+   "issues": {}
+  },
+  "1280": {
+   "pageOverflow": 0,
+   "consoleErrors": [],
+   "figures": 47,
+   "states": 264,
+   "minSvgLabelPx": 19.2,
+   "issues": {}
+  }
+ },
+ "textscan": {
+  "practiceLeaksOutsidePractice": [],
+  "processWords": [
+   "retained ×1: or_ties': 'row-ID tie convention; divergences are retained, measured outcomes stay library outcomes'",
+   "original ×7: ts no missing values and a CC BY 4.0 licence. The original labels, 0 malignant and 1 benign, are inv"
+  ],
+  "rawNotationNotInCode": "all remaining hits are code identifiers or program output (see scratchpad ens/textscan.json)"
+ },
+ "closure": {
+  "wordbreak": "breaks only at hyphens/dashes or inside 64-character hashes",
+  "boxedge": "no text crossing box edges",
+  "arrowtext": "no stroke-through-text hits (after fixes)"
+ },
+ "equationsScrollPx390": "all 0 except 1px rounding on the variance equation"
+}

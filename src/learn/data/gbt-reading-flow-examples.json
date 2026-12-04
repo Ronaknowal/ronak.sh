@@ -1,11 +1,11 @@
 {
   "residual-ensemble.py": {
-    "dependencies": "Python3.12 and NumPy; supplied regression-tree.py in the same folder, plus sklearn for the declared ordinary comparison.",
+    "dependencies": "Python 3.12 and NumPy; supplied regression-tree.py in the same folder, plus sklearn for the declared ordinary comparison.",
     "output": "mean intercept: 5.0\nMSE at prefixes 0, 1, 2: [7.333333, 2.0, 0.666667]\nsaved query predictions: [3.0, 3.0, 7.0, 7.0]\nordinary query predictions: [3.0, 3.0, 7.0, 7.0]\nmaximum comparison difference: 0.0\n",
     "artifact": false
   },
   "loss-specific-leaves.py": {
-    "dependencies": "NumPy, SciPy and sklearn. Fixedδ and native adaptive Huber objectives are explicitly different.",
+    "dependencies": "NumPy, SciPy and sklearn. Fixed-δ and native adaptive Huber objectives are explicitly different.",
     "output": "residuals / fixed delta: [-2.0, -1.0, 10.0] 2.0\ndesired LAD / Huber change: [-1.0, -1.0, 1.0] [-2.0, -1.0, 2.0]\nsquare / absolute / fixed-Huber leaves: 2.3333333333333335 -1.0 -0.5\nachieved Huber objectives: 20.25 20.25\nresiduals / fixed delta: [-4.0, 0.0, 7.0] 2.0\ndesired LAD / Huber change: [-1.0, 0.0, 1.0] [-2.0, 0.0, 2.0]\nsquare / absolute / fixed-Huber leaves: 1.0 0.0 -0.0\nachieved Huber objectives: 18.0 18.0\nresiduals / fixed delta: [-4.0, 4.0] 1.0\ndesired LAD / Huber change: [-1.0, 1.0] [-1.0, 1.0]\nsquare / absolute / fixed-Huber leaves: 0.0 0.0 0.0\nachieved Huber objectives: 7.0 7.0\nordinary absolute_error two-tree predictions: [1.625, 1.625, 1.625, 5.375, 5.375, 5.375]\nordinary huber two-tree predictions: [2.075, 2.075, 2.075, 5.308333, 5.308333, 13.908333]\n",
     "artifact": false
   },

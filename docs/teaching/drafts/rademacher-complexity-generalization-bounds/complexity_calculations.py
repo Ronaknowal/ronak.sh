@@ -111,7 +111,7 @@ def main():
     assert np.isclose(kernel_complexity([[1,-.9],[-.9,1]])['complexity'],kernel_complexity([[1,.9],[.9,1]])['complexity'])
     margin_inputs=np.array([-.2,.1,.4,1.2])
     margin_energy=float(np.linalg.norm(margin_inputs)/4)
-    scalar_margin_fixture={'x':margin_inputs.tolist(),'labels':[1,1,1,1],'w':1,'budget':1,
+    scalar_margin_example={'x':margin_inputs.tolist(),'labels':[1,1,1,1],'w':1,'budget':1,
         'energy':margin_energy,'default_ramp':ramp(margin_inputs,.5).tolist(),
         'smaller_rho_ramp':ramp(margin_inputs,.25).tolist(),
         'edited_first_ramp':ramp([.2,.1,.4,1.2],.5).tolist(),
@@ -145,12 +145,12 @@ def main():
                     'ramp':ramp([-.2,.1,.4,1.2],.5).tolist(),
                     'ramp_mean':float(ramp([-.2,.1,.4,1.2],.5).mean()),
                     'scaled_ramp':ramp(3*np.array([-.2,.1,.4,1.2]),1.5).tolist()},
-        'scalar_margin_fixture':scalar_margin_fixture,
+        'scalar_margin_example':scalar_margin_example,
         'finite_population_proof':{'population':[0,1],'probabilities':[.5,.5],
             'loss_functions':population_functions.tolist(),'samples':samples,
             'expected_largest_gap':expected_gap,'expected_ghost_supremum':expected_ghost,
             'expected_rademacher':expected_rad,'twice_expected_rademacher':2*expected_rad},
-        'practice': {'thresholds_n2':finite_complexity(threshold_values([2,5])),
+        'further_examples': {'thresholds_n2':finite_complexity(threshold_values([2,5])),
                      'linear_3_4':linear_complexity([[3,0],[0,4]],2),
                      'massart_M8_n200':math.sqrt(2*math.log(8)/200),
                      'ramp':ramp([-.1,.2,.8],.4).tolist()},

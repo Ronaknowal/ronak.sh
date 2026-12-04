@@ -1,0 +1,94 @@
+/* Drawings and labs for the Pandas wrangling lesson. Sizes are in em so everything follows the reader's
+   text. Hue follows identity: join keys C1 blue, C2 violet, C3 pink, C9 amber; index labels a / b / c
+   blue / violet / amber; regions North blue, South violet, missing region neutral. Cream marks structure
+   (index, column labels, dtypes). Rose marks an error or a removed row. Hatching marks a missing value.
+   No green or olive. */
+.pdd-figure { margin: 1.6em 0 1.2em; min-width: 0; max-width: 100%; }
+.pdd-figure figcaption { margin-top: .7em; color: #c9c3b5; font-size: .9em; line-height: 1.6; }
+.pdd-svg { display: block; max-width: 100%; height: auto; overflow: visible; margin: 0 auto 0 0; }
+
+.pdd-svg .pdd-t { fill: #d6cfbf; }
+.pdd-svg .pdd-t.is-ink { fill: #ece5d5; }
+.pdd-svg .pdd-t.is-dim { fill: #b3ab9c; }
+.pdd-svg .pdd-t.is-cream { fill: #fff1cf; }
+.pdd-svg .pdd-t.is-amber { fill: #f0c978; }
+.pdd-svg .pdd-t.is-rose { fill: #f29a8b; }
+.pdd-svg .pdd-t.is-blue { fill: #9cc4ef; }
+.pdd-svg .pdd-t.is-violet { fill: #c8b8f2; }
+.pdd-svg .pdd-t.is-pink { fill: #f3a9d4; }
+
+.pdd-svg .pdd-box { fill: #141416; stroke: #8e8778; stroke-width: .06; }
+.pdd-svg .pdd-box.is-cell { fill: #141416; stroke: #6f6a60; }
+.pdd-svg .pdd-box.is-partial { fill: #141416; stroke: #8e8778; stroke-dasharray: .3 .18; }
+.pdd-svg .pdd-box.is-head { fill: #1d1b16; stroke: #b9ae95; }
+.pdd-svg .pdd-box.is-index { fill: #24211a; stroke: #b9ae95; }
+.pdd-svg .pdd-box.is-pick { fill: none; stroke: #e8b85c; stroke-width: .12; }
+.pdd-svg .pdd-box.is-neutral { fill: #18171a; stroke: #b9b2a3; }
+.pdd-svg .pdd-box.is-blue { fill: #121a24; stroke: #7fa9d8; }
+.pdd-svg .pdd-box.is-violet { fill: #1a1724; stroke: #a995e6; }
+.pdd-svg .pdd-box.is-pink { fill: #23141d; stroke: #e08cbd; }
+.pdd-svg .pdd-box.is-amber { fill: #221c11; stroke: #e8b85c; }
+.pdd-svg .pdd-box.is-kept { fill: #2a2214; stroke: #e8b85c; stroke-width: .08; }
+.pdd-svg .pdd-box.is-dropped { fill: none; stroke: #6f6a60; stroke-dasharray: .25 .18; }
+.pdd-svg .pdd-box.is-removed { fill: #1d1414; stroke: #e07f70; stroke-dasharray: .25 .15; }
+.pdd-svg .pdd-box.is-rose { fill: #2a1714; stroke: #e07f70; stroke-width: .08; }
+
+.pdd-svg .pdd-hatch { fill: none; stroke: #b3ab9c; stroke-width: .06; }
+.pdd-svg .pdd-axis { stroke: #8e8778; stroke-width: .07; }
+.pdd-svg .pdd-window { fill: rgba(232, 184, 92, .16); stroke: none; }
+.pdd-svg .pdd-mark.is-amber { fill: #e8b85c; }
+.pdd-svg .pdd-mark.is-rose { fill: none; stroke: #f29a8b; stroke-width: .08; }
+.pdd-svg .pdd-dot.is-blue { fill: #9cc4ef; }
+
+.pdd-svg .pdd-wire__line { fill: none; stroke: #b9b2a3; stroke-width: .08; }
+.pdd-svg .pdd-wire__head { fill: #b9b2a3; }
+.pdd-svg .pdd-wire.is-blue .pdd-wire__line { stroke: #8fbbec; }
+.pdd-svg .pdd-wire.is-blue .pdd-wire__head { fill: #8fbbec; }
+.pdd-svg .pdd-wire.is-violet .pdd-wire__line { stroke: #b9a7ee; }
+.pdd-svg .pdd-wire.is-violet .pdd-wire__head { fill: #b9a7ee; }
+.pdd-svg .pdd-wire.is-pink .pdd-wire__line { stroke: #ea9cc8; }
+.pdd-svg .pdd-wire.is-pink .pdd-wire__head { fill: #ea9cc8; }
+.pdd-svg .pdd-wire.is-amber .pdd-wire__line { stroke: #e8b85c; }
+.pdd-svg .pdd-wire.is-amber .pdd-wire__head { fill: #e8b85c; }
+.pdd-svg .pdd-wire.is-neutral .pdd-wire__line { stroke: #d6cfbf; }
+.pdd-svg .pdd-wire.is-neutral .pdd-wire__head { fill: #d6cfbf; }
+.pdd-svg .pdd-wire.is-rose .pdd-wire__line { stroke: #f29a8b; }
+.pdd-svg .pdd-wire.is-rose .pdd-wire__head { fill: #f29a8b; }
+.pdd-svg .pdd-wire.is-dashed .pdd-wire__line { stroke-dasharray: .3 .2; }
+
+/* Labs: drawing first, then one wrapping row of controls, then one live sentence. */
+.wc-lab[data-investigation^="pandas-"] :is(button, select) { min-height: 44px; }
+.pdd-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5em .9em; margin: .9em 0 .6em; }
+.wc-lab .pdd-controls label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .45em; margin: 0; max-width: 100%; min-width: 0; }
+.wc-lab .pdd-controls input[type="checkbox"] { width: 1.15em; height: 1.15em; margin: 0; accent-color: #e0b853; }
+.pdd-controls select { max-width: 100%; }
+.pdd-readout { margin: .4em 0 0; color: #ddd6c8; line-height: 1.6; overflow-wrap: break-word; }
+
+/* Pivot lab: long records (a list) and the wide grid they land in, as reflowing HTML. */
+.pdp-layout { display: grid; grid-template-columns: minmax(0, 1fr) 1.6em minmax(0, 1fr); gap: .8em; align-items: center; margin: 1.2em 0 .4em; }
+.pdp-layout h4 { font-size: .9em; font-weight: 600; color: #ece5d5; margin: 0 0 .7em; }
+.pdp-records { list-style: none; padding: 0; margin: 0; display: grid; gap: .4em; }
+.pdp-records li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .5em; align-items: baseline; padding: .5em .6em; border: 1px solid #4a453b; font-family: "JetBrains Mono", "Fira Code", "Cascadia Mono", Consolas, monospace; font-size: .85em; }
+.pdp-records li.is-linked { border: 2px solid #e8b85c; background: #2a2214; }
+.pdp-records li small { grid-column: 1 / -1; font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: .9em; color: #f0c978; }
+.pdp-records .is-north { color: #9cc4ef; }
+.pdp-records .is-south { color: #c8b8f2; }
+.pdp-arrow { color: #e8b85c; font-size: 1.4em; text-align: center; }
+.pdp-grid { display: grid; grid-template-columns: auto repeat(2, minmax(0, 1fr)); gap: .4em; align-items: stretch; }
+.pdp-grid > span, .pdp-grid > strong, .pdp-grid-row > strong { padding: .3em .2em 0 0; font-size: .8em; align-self: center; color: #fff1cf; }
+.pdp-grid > strong { text-align: center; }
+.pdp-grid-row { display: contents; }
+.pdp-grid-row > strong.is-north { color: #9cc4ef; }
+.pdp-grid-row > strong.is-south { color: #c8b8f2; }
+.wc-lab .pdp-grid button { display: grid; place-content: center; gap: .15em; padding: .5em .2em; min-height: 4.2em; background: #18171a; color: #ece5d5; border: 1px solid #8e8778; border-radius: 3px; font: inherit; cursor: pointer; }
+.wc-lab .pdp-grid button[aria-pressed="true"] { border: 2px solid #e8b85c; background: #2a2214; }
+.wc-lab .pdp-grid button.is-conflict { border-color: #e07f70; background: #2a1714; }
+.pdp-grid button b { font-size: 1.15em; font-family: "JetBrains Mono", "Fira Code", "Cascadia Mono", Consolas, monospace; }
+.pdp-grid button small { font-size: .8em; color: #c9c3b5; }
+/* Side by side only when the lab itself is wide enough (in the reader's own text size); otherwise the
+   grid sits below the records. */
+.wc-lab[data-investigation="pandas-pivot"] { container-type: inline-size; }
+@container (max-width: 40em) {
+  .pdp-layout { grid-template-columns: minmax(0, 1fr); }
+  .pdp-arrow { transform: rotate(90deg); }
+}

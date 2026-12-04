@@ -59,13 +59,14 @@ stat -c '%a %n' new.txt new-dir`, "640 -rw-r-----\ndirectory traversal denied\ni
   links: linux(`printf 'record\\n' > record.txt
 ln record.txt hard.txt
 ln -s record.txt shortcut.txt
+stat -c '%h %F %n' record.txt hard.txt shortcut.txt
 test record.txt -ef hard.txt && printf 'hard links share one file\\n'
 readlink shortcut.txt
 mv -- record.txt renamed.txt
 cat hard.txt
 if test -L shortcut.txt && test ! -e shortcut.txt; then
     printf 'symbolic link is now dangling\\n'
-fi`, "hard links share one file\nrecord.txt\nrecord\nsymbolic link is now dangling"),
+fi`, "2 regular file record.txt\n2 regular file hard.txt\n1 symbolic link shortcut.txt\nhard links share one file\nrecord.txt\nrecord\nsymbolic link is now dangling"),
   environment: linux(`unset LESSON_MODE
 LESSON_MODE=local
 bash --noprofile --norc -c 'printf "child before export: %s\\n" "\${LESSON_MODE-unset}"'

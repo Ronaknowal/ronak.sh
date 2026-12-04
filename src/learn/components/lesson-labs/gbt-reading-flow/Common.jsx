@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { foundationalModel, parseTargets, valid } from '../../../data/gbt-reading-flow-model.js';
 import {validationInvestigation} from '../../../data/gradient-boosted-trees-models.js';
 import './reading-flow.css';
@@ -63,12 +63,22 @@ export function Scroll({ label, className = '', children }) {
 export function Equation({children}){return <Scroll className="neural-equation" label="Displayed equation in mathematical notation">{children}</Scroll>;}
 export function Scene({ label, width = 272, height = 220, children }) {
   const id = useId();
-  return <Scroll className="gbf-scene" label={label}>
-    <svg viewBox={`0 0 ${width} ${height}`} style={{ width: width / 16 + 'rem' }} role="img" aria-labelledby={id}><title id={id}>{label}</title>{children}</svg>
-  </Scroll>;
+  return <div className="gbf-scene" style={{ flexBasis: width / 16 + 'rem' }}>
+    <svg viewBox={`0 0 ${width} ${height}`} style={{ width: '100%', maxWidth: width / 16 + 'rem' }} role="img" aria-labelledby={id}><title id={id}>{label}</title>{children}</svg>
+  </div>;
 }
+// A table keeps its columns while they fit; when the column is too narrow it becomes one labelled card per row.
 export function Table({ headers, rows, caption }) {
-  return <Scroll label={caption}><table><caption>{caption}</caption><thead><tr>{headers.map((v, i) => <th key={i} scope="col">{v}</th>)}</tr></thead><tbody>{rows.map((row, i) => <tr key={i}>{row.map((value, j) => <td key={j}>{value}</td>)}</tr>)}</tbody></table></Scroll>;
+  const wrap = useRef(null), table = useRef(null), [stacked, setStacked] = useState(false);
+  const measure = () => {
+    const element = table.current, box = wrap.current; if (!element || !box) return;
+    const was = element.classList.contains('gbf-stacked'); if (was) element.classList.remove('gbf-stacked');
+    const needed = element.offsetWidth; if (was) element.classList.add('gbf-stacked');
+    setStacked(needed > box.clientWidth + 1);
+  };
+  useLayoutEffect(measure);
+  useEffect(() => { const observer = new ResizeObserver(measure); observer.observe(wrap.current); return () => observer.disconnect(); }, []);
+  return <div ref={wrap} className="gbf-table"><table ref={table} className={stacked ? 'gbf-stacked' : ''}><caption>{caption}</caption><thead><tr>{headers.map((v, i) => <th key={i} scope="col">{v}</th>)}</tr></thead><tbody>{rows.map((row, i) => <tr key={i}>{row.map((value, j) => <td key={j}>{stacked && <span className="gbf-cell-label">{headers[j]}: </span>}{value}</td>)}</tr>)}</tbody></table></div>;
 }
 export function Numeric({ label, value, onChange, min, max, integer = false, step = .25, resetKey = 0, entityKey = '' }) {
   const id = useId(), [draft, setDraft] = useState(String(value)), [invalid, setInvalid] = useState(false);
@@ -81,26 +91,28 @@ export function Numeric({ label, value, onChange, min, max, integer = false, ste
     const next = Math.max(min, Math.min(max, value + delta));
     setDraft(String(next)); setInvalid(false); onChange(next);
   }
-  return <div className="gbf-number"><label htmlFor={id}>{label} ({min}…{max}{integer ? ', integer' : ''})</label><div className="gbf-number-row">
-    <button type="button" aria-label={'Decrease ' + label} onClick={() => navigate(-step)}>−</button>
-    <input id={id} type="number" step="any" value={draft} aria-invalid={invalid} aria-describedby={id + '-status'} onChange={event => input(event.target.value)} />
-    <button type="button" aria-label={'Increase ' + label} onClick={() => navigate(step)}>+</button></div>
-    <span id={id + '-status'} className={invalid ? 'gbf-error' : 'gbf-valid'}>{invalid ? 'Invalid draft; retaining ' : 'Current: '}{String(value)}</span></div>;
+  const fmt = v => String(v).replace('-', '−'), range = fmt(min) + ' to ' + fmt(max);
+  return <div className="gbf-number"><label htmlFor={id}>{label} <span className="gbf-range">({range}{integer ? ', whole numbers' : ''})</span></label><div className="gbf-number-row">
+    <button type="button" aria-label={'Decrease ' + label} onClick={() => navigate(-step)} disabled={value <= min}>−</button>
+    <input id={id} type="number" min={min} max={max} step={integer ? 1 : 'any'} value={draft} aria-invalid={invalid} aria-describedby={id + '-status'} onChange={event => input(event.target.value)} />
+    <button type="button" aria-label={'Increase ' + label} onClick={() => navigate(step)} disabled={value >= max}>+</button></div>
+    <span id={id + '-status'} className="gbf-error" role="status">{invalid ? 'Not used: enter ' + (integer ? 'a whole number' : 'a number') + ' from ' + range + '. The drawing keeps ' + fmt(value) + '.' : ''}</span></div>;
 }
 export function Choice({ label, value, onChange, options }) {
   const id = useId();
   return <label className="gbf-choice" htmlFor={id}>{label}<select id={id} value={value} onChange={event => onChange(event.target.value)}>{options.map(([key, text]) => <option value={key} key={key}>{text}</option>)}</select></label>;
 }
+const resetText = { found: 'Reset the six-row example', loss: 'Reset the loss examples', newton: 'Reset the five-row Newton example', hist: 'Reset the histogram example', bundle: 'Reset the bundle rows', category: 'Reset the category example', validation: 'Reset the validation curve', diagnostic: 'Reset the diagnostic query', study: 'Reset the Concrete inspection' };
 export function Controls({ group, children }) {
   const { reset } = useReading();
-  return <div className="gbf-controls">{children}<button type="button" onClick={() => reset(group)}>Reset connected {group === 'found' ? 'correction' : group} state</button></div>;
+  return <div className="gbf-controls">{children}<button type="button" onClick={() => reset(group)}>{resetText[group] || 'Reset this example'}</button></div>;
 }
 export function Targets() {
   const { state, update, resets } = useReading(), [draft, setDraft] = useState(state.found.targets.join(', ')), [error, setError] = useState('');
   const id = useId();
   useEffect(() => { setDraft(state.found.targets.join(', ')); setError(''); }, [state.found.targets, resets.found]);
   function apply() { try { update('found', { targets: parseTargets(draft) }); setError(''); } catch (failure) { setError(failure.message); } }
-  return <div className="gbf-targets"><label htmlFor={id}>Six training targets (−30…30; decimal/exponent)</label><textarea id={id} value={draft} aria-invalid={Boolean(error)} aria-describedby={id + '-status'} onChange={event => setDraft(event.target.value)} /><button type="button" onClick={apply}>Apply targets together</button><span id={id + '-status'} role={error ? 'alert' : 'status'}>{error || 'Current model targets: ' + state.found.targets.join(', ')}</span></div>;
+  return <div className="gbf-targets"><label htmlFor={id}>Six training targets <span className="gbf-range">(each −30 to 30)</span></label><textarea id={id} value={draft} aria-invalid={Boolean(error)} aria-describedby={id + '-status'} onChange={event => setDraft(event.target.value)} /><button type="button" onClick={apply}>Apply targets together</button><span id={id + '-status'} role={error ? 'alert' : 'status'}>{error || 'Fitted targets: ' + state.found.targets.join(', ').replaceAll('-', '−')}</span></div>;
 }
 export function Arrow({ x1, y1, x2, y2, active = false, label }) {
   const dx = x2 - x1, dy = y2 - y1, length = Math.hypot(dx, dy);

@@ -1,0 +1,89 @@
+{
+  "topicId": "decorators-context-managers",
+  "row": {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T08:31:43.345Z",
+      "manuscript": "src/learn/data/topics/decorators-context-managers.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/DecoratorContextFigures.jsx",
+      "files": {
+        "src/learn/data/topics/decorators-context-managers.jsx": "d0efbfa77e4dd943c26e4ecb6e3ba31edb9eedf631c3e9a21b8e2216d3997715",
+        "src/learn/components/lesson-labs/DecoratorContextFigures.jsx": "84ae9e59268d6ebf1c265deb710dfe9597f4c1c616553064a5cadbf49cb94f66",
+        "src/learn/components/lesson-labs/DecoratorContextLabs.jsx": "13b89e8b98751a8b1c25fcb81264bdaabede92d807630e7fa69612853bd18156",
+        "src/learn/components/lesson-labs/decorator-drawing.jsx": "facf1f7f9817acbbc4e2b4b4574a0fc745ec251fdeae576b12b35abde97ba78f",
+        "src/learn/components/lesson-labs/decorator-drawing.css": "eb090333f6f90cea0c8777c453b7ca49f14a84b05b66f5a130b9e84a6624adf8",
+        "src/learn/components/lesson-labs/decorator-context.css": "6b3233cc1802d458bef0f8dd4a911a2f196770efc52f87b90bd73dc0ef93aa1b",
+        "src/learn/data/decorator-context-models.js": "79bc587e6f43e10388fa20e73bcfd4f2260b0ca5b1a686f77c39713d667907d4",
+        "src/learn/data/decorator-examples.js": "e51955c9c68342d8f069b84493395293e3c9a45f5ca23e38f1c2c0758e5454d7",
+        "src/learn/data/decorator-core-examples.js": "f698d5663ead19d506daaf19594aa4ead0f06c6e65a3d4b6349b4e46f34b5bc0"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "PROGRAMMING-MODULE-COMPLETION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.686Z",
+          "manuscript": "src/learn/data/topics/decorators-context-managers.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/decorators-context-managers.jsx": "5f3a7c81dcb1b56842c741728c07cf28eea4575c4d4d4aae95a6fb271c01079e",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/decorators-context-managers.js": "784cb938d5a083a4a9032e6d39236105f9e54242ebdc5a3a3da9112f21615912",
+            "src/learn/data/decorator-examples.js": "255efa15bd68c51a3dc1bde72bef25c5e3d97f7e69e8a6b52474c4ce2aa241f0",
+            "src/learn/data/decorator-core-examples.js": "7601262d4d890f926aae01a89bc024773117a5185102748a5e3b4999aa3f4487"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.688Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/decorators-context-managers.jsx": "5f3a7c81dcb1b56842c741728c07cf28eea4575c4d4d4aae95a6fb271c01079e",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+            "src/learn/components/lesson-labs/DecoratorContextLabs.jsx": "b5bd10c9545bf1fa1f32831348f9d3fb5d39a4012e8d926d1bc1be9ab880b25a",
+            "src/learn/components/lesson-labs/LessonInvestigation.jsx": "0ade79e700801808e8b2de48818a5c9895ab04bdbf73251c0e13124ef0363bd5",
+            "src/learn/components/lesson-labs/lesson-investigations.css": "ea2d4645ec0cbaa96aa1833f9ff38d6f6b8c2f0d8882db8b6d76571bf7614c69",
+            "src/learn/data/decorator-context-models.js": "ec25bf13a9a0e4c3e50025c298d63b81658bdf887a2631f6f6c2f62a97f73921",
+            "src/learn/components/lesson-labs/iteration-decorators.css": "b8d18d6ec88921c7af8a520d493170db88fc4ef4d0414e8d5cc4fc5a6faffea9",
+            "src/learn/components/lesson-labs/DecoratorContextFigures.jsx": "ecc5a918301101ccbb3355b6778e72d8cef7cbcddd78cfd289c579f1455fa18b",
+            "src/learn/components/lesson-labs/python-mechanism-figures.css": "86cdc9aa290bf50e8095d8c62949d5fed064cdda54284d7d345aad1614d97e13",
+            "src/learn/data/decorator-examples.js": "255efa15bd68c51a3dc1bde72bef25c5e3d97f7e69e8a6b52474c4ce2aa241f0",
+            "src/learn/data/decorator-core-examples.js": "7601262d4d890f926aae01a89bc024773117a5185102748a5e3b4999aa3f4487",
+            "src/learn/data/curriculum/blueprints/decorators-context-managers.js": "784cb938d5a083a4a9032e6d39236105f9e54242ebdc5a3a3da9112f21615912"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      }
+    ],
+    "nextAction": "Skill-conformance fixes applied (see the review record Corrections); awaiting closure review of the redrawn figures, labs and replaced practice checkpoints."
+  }
+}

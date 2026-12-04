@@ -1,0 +1,4666 @@
+{
+ "font": 32,
+ "widths": {
+  "390": {
+   "htmlFont": "32px",
+   "proseFont": "32px",
+   "states": {
+    "api-checking-paths": {
+     "problems": [],
+     "sizes": {
+      "controls": null,
+      "code": [
+       13.4,
+       13.4
+      ],
+      "titles": [
+       12,
+       12
+      ],
+      "readout": null
+     }
+    },
+    "api-contract-anatomy": {
+     "problems": [],
+     "sizes": {
+      "controls": null,
+      "code": [
+       9.3,
+       9.3
+      ],
+      "titles": [
+       8.3,
+       8.3
+      ],
+      "readout": null
+     }
+    },
+    "api-protocol-match": {
+     "problems": [],
+     "sizes": {
+      "controls": null,
+      "code": [
+       17,
+       17
+      ],
+      "titles": [
+       15.3,
+       15.3
+      ],
+      "readout": null
+     }
+    },
+    "api-loader-stages": {
+     "problems": [],
+     "sizes": {
+      "controls": null,
+      "code": [
+       17.6,
+       17.6
+      ],
+      "titles": [
+       15.8,
+       15.8
+      ],
+      "readout": null
+     }
+    },
+    "own-shared-2": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       18.5,
+       29.4
+      ],
+      "titles": [
+       16.7,
+       16.7
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-shared-1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       18.5,
+       29.4
+      ],
+      "titles": [
+       16.7,
+       16.7
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-shared-0": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       18.5,
+       29.4
+      ],
+      "titles": [
+       16.7,
+       16.7
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-mutate-2": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       21,
+       21
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-mutate-1": {
+     "problems": [
+      "outside lab: apid__grid 20-371 vs 20-370"
+     ],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       16.2,
+       16.2
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-mutate-0": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-copy-2": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-copy-1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       22.7,
+       22.7
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-copy-0": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-nested-2": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       12.8,
+       12.8
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-nested-1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       12.8,
+       12.8
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-nested-0": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       19.6,
+       19.6
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       15.5,
+       29.4
+      ],
+      "titles": [
+       13.9,
+       13.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       17.6
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       19.8,
+       19.8
+      ],
+      "titles": [
+       17.8,
+       17.8
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       29.4
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       17.6
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       19.8,
+       19.8
+      ],
+      "titles": [
+       17.8,
+       17.8
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       29.4
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       17.6
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       19.8,
+       19.8
+      ],
+      "titles": [
+       17.8,
+       17.8
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       15.9,
+       29.4
+      ],
+      "titles": [
+       14.3,
+       14.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       17.6
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       29.4
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       17.6
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       29.4
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       17.6
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       29.4
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       17.6
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       29.4
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       17.6
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       29.4
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       17.6
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       15.5,
+       15.5
+      ],
+      "titles": [
+       13.9,
+       13.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       17.6
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       15.5,
+       15.5
+      ],
+      "titles": [
+       13.9,
+       13.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       17.6
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       15.5,
+       15.5
+      ],
+      "titles": [
+       13.9,
+       13.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       17.6,
+       17.6
+      ],
+      "titles": [
+       15.9,
+       15.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       15.5,
+       15.5
+      ],
+      "titles": [
+       13.9,
+       13.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       15.5,
+       15.5
+      ],
+      "titles": [
+       13.9,
+       13.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       15.5,
+       15.5
+      ],
+      "titles": [
+       13.9,
+       13.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       15.5,
+       15.5
+      ],
+      "titles": [
+       13.9,
+       13.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       15.5,
+       15.5
+      ],
+      "titles": [
+       13.9,
+       13.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       15.5,
+       15.5
+      ],
+      "titles": [
+       13.9,
+       13.9
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       20.4,
+       20.4
+      ],
+      "titles": [
+       18.3,
+       18.3
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "cmp-same": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       13.8,
+       13.8
+      ],
+      "titles": [
+       12.4,
+       12.4
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "cmp-rename": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       13.8,
+       13.8
+      ],
+      "titles": [
+       12.4,
+       12.4
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "cmp-exclusive": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       13.8,
+       13.8
+      ],
+      "titles": [
+       12.4,
+       12.4
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "cmp-units": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       13.8,
+       13.8
+      ],
+      "titles": [
+       12.4,
+       12.4
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    }
+   },
+   "tables": [
+    {
+     "stacked": "true",
+     "scroll": 0
+    },
+    {
+     "stacked": "true",
+     "scroll": 0
+    },
+    {
+     "stacked": "true",
+     "scroll": 0
+    }
+   ],
+   "pageOverflow": 0,
+   "errors": [],
+   "problemCount": 1
+  },
+  "768": {
+   "htmlFont": "32px",
+   "proseFont": "32px",
+   "states": {
+    "api-checking-paths": {
+     "problems": [],
+     "sizes": {
+      "controls": null,
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": null
+     }
+    },
+    "api-contract-anatomy": {
+     "problems": [],
+     "sizes": {
+      "controls": null,
+      "code": [
+       18.3,
+       18.3
+      ],
+      "titles": [
+       16.5,
+       16.5
+      ],
+      "readout": null
+     }
+    },
+    "api-protocol-match": {
+     "problems": [],
+     "sizes": {
+      "controls": null,
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": null
+     }
+    },
+    "api-loader-stages": {
+     "problems": [],
+     "sizes": {
+      "controls": null,
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": null
+     }
+    },
+    "own-shared-2": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-shared-1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-shared-0": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-mutate-2": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-mutate-1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-mutate-0": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-copy-2": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-copy-1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-copy-0": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-nested-2": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-nested-1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-nested-0": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "cmp-same": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "cmp-rename": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "cmp-exclusive": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "cmp-units": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    }
+   },
+   "tables": [
+    {
+     "stacked": "true",
+     "scroll": 0
+    },
+    {
+     "stacked": "false",
+     "scroll": 0
+    },
+    {
+     "stacked": "false",
+     "scroll": 0
+    }
+   ],
+   "pageOverflow": 0,
+   "errors": [],
+   "problemCount": 0
+  },
+  "1280": {
+   "htmlFont": "32px",
+   "proseFont": "32px",
+   "states": {
+    "api-checking-paths": {
+     "problems": [],
+     "sizes": {
+      "controls": null,
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": null
+     }
+    },
+    "api-contract-anatomy": {
+     "problems": [],
+     "sizes": {
+      "controls": null,
+      "code": [
+       20.1,
+       20.1
+      ],
+      "titles": [
+       18.1,
+       18.1
+      ],
+      "readout": null
+     }
+    },
+    "api-protocol-match": {
+     "problems": [],
+     "sizes": {
+      "controls": null,
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": null
+     }
+    },
+    "api-loader-stages": {
+     "problems": [],
+     "sizes": {
+      "controls": null,
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": null
+     }
+    },
+    "own-shared-2": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-shared-1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-shared-0": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-mutate-2": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-mutate-1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-mutate-0": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-copy-2": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-copy-1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-copy-0": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-nested-2": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-nested-1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "own-nested-0": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       29.4,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-ordinary-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-zero-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       29.4
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-equal-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-invalid-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-boolean-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0.85-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0.85-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-0.85-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-1-end": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-1-back1": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "bnd-nan-1-start": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "cmp-same": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "cmp-rename": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "cmp-exclusive": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    },
+    "cmp-units": {
+     "problems": [],
+     "sizes": {
+      "controls": [
+       28.2,
+       28.2
+      ],
+      "code": [
+       25.6,
+       25.6
+      ],
+      "titles": [
+       23,
+       23
+      ],
+      "readout": [
+       32,
+       32
+      ]
+     }
+    }
+   },
+   "tables": [
+    {
+     "stacked": "true",
+     "scroll": 0
+    },
+    {
+     "stacked": "false",
+     "scroll": 0
+    },
+    {
+     "stacked": "false",
+     "scroll": 0
+    }
+   ],
+   "pageOverflow": 0,
+   "errors": [],
+   "problemCount": 0
+  }
+ }
+}

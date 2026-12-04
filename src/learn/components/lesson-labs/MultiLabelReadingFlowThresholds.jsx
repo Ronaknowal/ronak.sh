@@ -77,7 +77,7 @@ export function PooledCutoffsFigure() {
         {evaluation === 'macro' && <><text x={435} y={53 + 105 * output}>F1 {number(column.f1)}</text><path d={`M584,${47 + 105 * output} H653 V98`} stroke={labelIdentities[output].color} fill="none" /></>}
       </g>)}
       <circle cx={evaluation === 'micro' ? 439 : 653} cy={98} r={20} stroke="#eee8f1" fill="#111114" />
-      <text x={evaluation === 'micro' ? 439 : 653} y={104} textAnchor="middle">{evaluation === 'micro' ? 'Σ' : '÷2'}</text>
+      <text x={evaluation === 'micro' ? 439 : 653} y={104} textAnchor="middle" style={{ paintOrder: 'stroke', stroke: '#050505', strokeWidth: 7, strokeLinejoin: 'round' }}>{evaluation === 'micro' ? 'Σ' : '÷2'}</text>
       <text x={16} y={232}>{evaluation === 'micro' ? `pooled TP ${state.total.tp}, FP ${state.total.fp}, FN ${state.total.fn} → 2TP/(2TP+FP+FN)` : 'two per-output F1 values receive equal weight'} = {number(state.f1)}</text>
     </MultiLabelCanvas>
     <FlowControls>
@@ -104,7 +104,7 @@ export function WeightedOddsFigure() {
       <path d="M484,239 H554 V94 H625" stroke="#75adff" fill="none" />
       <circle cx={650} cy={94} r={24} stroke="#75adff" fill="#111114" /><text x={650} y={100} textAnchor="middle">q</text>
       <text x={690} y={102}>{number(state.q)}</text>
-      <text x={574} y={172}>q = cp/(1−p+cp)</text>
+      <text x={668} y={172}>q = cp/(1−p+cp)</text>
       <path d="M650,119 V270 H545" stroke="#75adff" fill="none" />
       <text x={574} y={302}>inverse → p={number(state.recovered)}</text>
       <text x={15} y={334}>ideal weighted-risk optimum; a cost decision threshold is a later operation</text>

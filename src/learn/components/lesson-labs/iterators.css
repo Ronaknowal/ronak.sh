@@ -1,0 +1,87 @@
+/* Iterators lesson: drawings and labs sit in the reading flow, with no card frame.
+   Sizes are in em of the prose size, so they follow the reader's text setting.
+   Palette: neutral charcoal structure; amber for cursor A, the current step and the path taken;
+   blue-grey with dashes for cursor B; grey dashes for finished, discarded or unread things. */
+.iterators-lesson .itg-fig,
+.iterators-lesson .itg-lab { margin: 1.6em 0 1.9em; font-size: clamp(1rem, 1.25vw, 1.08rem); color: #d8d3c6; line-height: 1.6; }
+
+/* SVG drawings: width in em so 14-unit labels render near 0.9em of prose, capped by the column. */
+.itg-svg { display: block; width: min(100%, var(--itg-w, 22em)); height: auto; margin: 0 auto; overflow: visible; }
+.itg-svg text { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; fill: #ece6d6; font-variant-ligatures: none; }
+.itg-svg .itg-t-s { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: #b9b3a4; }
+.itg-svg .itg-t-m { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13px; }
+.itg-svg .itg-t-code { font-size: 13px; white-space: pre; }
+.itg-svg .itg-t-num { fill: #85817a; }
+.itg-svg .itg-t-amber { fill: #e9bf68; }
+.itg-svg .itg-t-dim { fill: #8a867c; }
+.itg-svg .itg-t-region { fill: #a99a78; }
+.itg-ln { fill: none; stroke-width: 1.7; }
+.itg-ln--n { stroke: #bdb6a6; }
+.itg-ln--a { stroke: #e2b55a; stroke-width: 2.2; }
+.itg-ln--b { stroke: #9fb4cc; stroke-width: 2; }
+.itg-ln--d { stroke: #6c685f; stroke-dasharray: 4 3; }
+.itg-dash { stroke-dasharray: 5 4; }
+.itg-head--n { fill: #bdb6a6; }
+.itg-head--a { fill: #e2b55a; }
+.itg-head--b { fill: #9fb4cc; }
+.itg-head--d { fill: #6c685f; }
+.itg-rule { stroke: #3d3a33; stroke-width: 1; fill: none; }
+.itg-dot { fill: #e2b55a; }
+
+.itg-name rect { fill: #24221d; stroke: #8f8676; stroke-width: 1.2; }
+.itg-name--a rect { stroke: #e2b55a; }
+.itg-name--b rect { stroke: #9fb4cc; stroke-dasharray: 5 3; }
+.itg-node rect { fill: #1d1c19; stroke: #7d776b; stroke-width: 1.2; }
+.itg-node--end rect { fill: none; stroke-dasharray: 5 4; }
+.itg-node.is-active rect { fill: #2c2517; stroke: #e2b55a; stroke-width: 2; }
+.itg-node.is-error rect { fill: #2c2517; stroke: #e2b55a; stroke-width: 2; stroke-dasharray: 6 3; }
+.itg-cell rect { fill: #262420; stroke: #5d584e; }
+.itg-cell--end rect { fill: none; stroke: #8a867c; stroke-dasharray: 4 3; }
+.itg-cell--end text { fill: #b9b3a4; }
+.itg-cell.is-held rect { fill: #2e2618; stroke: #b8913f; }
+.itg-cursor rect { fill: #1d1c19; stroke-width: 1.6; }
+.itg-cursor--a rect { stroke: #e2b55a; }
+.itg-cursor--b rect { stroke: #9fb4cc; stroke-dasharray: 6 3; }
+.itg-frame rect { fill: none; stroke: #6f695e; stroke-width: 1.2; }
+.itg-frame.is-live rect { stroke: #a8925f; }
+.itg-frame.is-closed rect { stroke: #5f5b52; stroke-dasharray: 5 4; }
+.itg-region { fill: #221f19; stroke: #5a5040; stroke-dasharray: 4 3; }
+.itg-line rect { fill: none; }
+.itg-line.is-here rect { fill: #3a2f19; stroke: #e2b55a; stroke-width: 1.4; }
+.itg-line.is-ran rect { fill: #2c2517; stroke: #b8913f; stroke-width: 1.2; }
+.itg-line.is-raised rect { stroke: #e2b55a; stroke-dasharray: 4 3; }
+.itg-marker { fill: #e2b55a; }
+.itg-marker.is-waiting { fill: none; stroke: #8a867c; stroke-dasharray: 2 2; }
+.itg-tag rect { fill: #24221d; stroke: #8f8676; }
+.itg-tag text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+.itg-tag.is-live rect { fill: #3a2f19; stroke: #e2b55a; }
+.itg-tag.is-live text { fill: #f6d58f; }
+.itg-tag.is-closed rect { fill: none; stroke: #6c685f; stroke-dasharray: 4 3; }
+.itg-tag.is-closed text { fill: #a29d91; }
+.itg-srow rect { fill: #1d1c19; stroke: #6c675c; }
+.itg-srow.is-unread rect { fill: none; stroke: #5f5b52; stroke-dasharray: 4 3; }
+.itg-srow.is-current rect { fill: #2c2517; stroke: #e2b55a; stroke-width: 2; }
+
+/* Two-state figures sit side by side when there is room and stack otherwise. */
+.itg-panels { display: flex; flex-wrap: wrap; gap: 1.2em 2em; justify-content: center; }
+.itg-panel { flex: 1 1 16em; min-width: 0; max-width: 100%; }
+.itg-state { margin: 0 0 .5em; text-align: center; font-size: .85em; color: #c9c3b4; }
+.itg-state code, .itg-live code, .itg-calls code { color: #ecd49a; background: none; padding: 0; font-size: .95em; }
+
+/* Lab controls: one row directly under the drawing. */
+.itg-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .55em .7em; margin: .9em 0 .2em; }
+.itg-select { display: grid; gap: .25em; font-size: .85em; color: #c9c3b4; flex: 1 1 16em; min-width: 0; }
+.itg-select select { width: 100%; min-height: 2.6em; padding: .35em .5em; color: #eee8dd; background: #1e1d1a; border: 1px solid #6b5a38; border-radius: 4px; font: inherit; }
+.itg-lab button { min-height: 2.6em; border: 1px solid #6b5837; border-radius: 4px; background: #24211a; color: #f0deaf; padding: .4em .8em; font: inherit; font-size: .85em; cursor: pointer; }
+.itg-lab button:disabled { opacity: .45; cursor: default; }
+.itg-count { font-size: .85em; font-variant-numeric: tabular-nums; color: #b4afa2; margin-left: auto; align-self: center; }
+.iterators-lesson :is(.itg-lab button, .itg-select select):focus-visible { outline: 2px solid #efd492; outline-offset: 3px; }
+.itg-live { margin: .6em 0; padding-left: .8em; border-left: 2px solid #b5975d; min-height: 3.2em; font-size: .95em; }
+
+/* Calls made so far in the cursor lab. */
+.itg-calls { list-style: none; display: flex; flex-wrap: wrap; gap: .4em; margin: .8em 0 0; padding: 0; font-size: .85em; }
+.itg-calls li { padding: .2em .55em; border: 1px solid #5d584e; border-radius: 4px; }
+.itg-calls li.is-a { border-color: #b8913f; }
+.itg-calls li.is-b { border-color: #9fb4cc; border-style: dashed; }
+.itg-calls li.is-none { color: #8a867c; border-style: dashed; }
+.itg-calls strong { font-family: "JetBrains Mono", ui-monospace, monospace; color: #efe9dc; font-weight: 600; }

@@ -1,4 +1,4 @@
-"""N4: legal algebraic queries of saved Wine compression state; no fitting."""
+"""Legal algebraic queries of saved Wine compression state; no fitting."""
 
 import json
 from pathlib import Path

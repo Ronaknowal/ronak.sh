@@ -1,0 +1,83 @@
+{
+ "checkedAt": "2026-11-27T21:49:41.455Z",
+ "server": "vite preview of dist-fix-rand on 5996",
+ "profile": "Edge persistent, default_font_size 32",
+ "pages": {
+  "390": {
+   "htmlFont": 32,
+   "overflow": 0,
+   "wide": [
+    "TH:What must hold?",
+    "TH:Concrete answer to record"
+   ],
+   "overflowAfterSweep": 0,
+   "errors": []
+  },
+  "768": {
+   "htmlFont": 32,
+   "overflow": 0,
+   "wide": [],
+   "overflowAfterSweep": 0,
+   "errors": []
+  },
+  "1280": {
+   "htmlFont": 32,
+   "overflow": 0,
+   "wide": [],
+   "overflowAfterSweep": 0,
+   "errors": []
+  }
+ },
+ "statesChecked": 2085,
+ "issues": [],
+ "smallestLabelPx": {
+  "390:probability-tree": 13.381917317708332,
+  "390:retry-chain": 13.381874999999999,
+  "390:weighted-tickets": 27.2,
+  "390:fisher-yates-tree": 13.381377551020408,
+  "390:reservoir-lanes": 13.38229658018868,
+  "390:subset-counterexample": 13.382068452380953,
+  "390:repeated-probes": 13.381571261682243,
+  "390:majority-errors": 28.8,
+  "390:replay-state": 13.38219572368421,
+  "390:uniform": 25.6,
+  "390:shuffle": 13.381678427419354,
+  "390:reservoir": 13.381584821428572,
+  "390:selection": 13.380859375,
+  "390:verification": 13.381734913793103,
+  "390:budget": 13.381799768518519,
+  "768:probability-tree": 26.428466796875,
+  "768:retry-chain": 26.4281875,
+  "768:weighted-tickets": 27.2,
+  "768:fisher-yates-tree": 26.428013392857142,
+  "768:reservoir-lanes": 26.428287146226417,
+  "768:subset-counterexample": 26.428497023809523,
+  "768:repeated-probes": 26.428081191588785,
+  "768:majority-errors": 28.8,
+  "768:replay-state": 26.428522478070175,
+  "768:uniform": 25.6,
+  "768:shuffle": 26.427545362903224,
+  "768:reservoir": 25.6,
+  "768:selection": 26.42702414772727,
+  "768:verification": 26.428138469827587,
+  "768:budget": 26.428819444444446,
+  "1280:probability-tree": 27.737141927083336,
+  "1280:retry-chain": 27.737125,
+  "1280:weighted-tickets": 27.2,
+  "1280:fisher-yates-tree": 27.736926020408163,
+  "1280:reservoir-lanes": 27.73710200471698,
+  "1280:subset-counterexample": 27.737202380952382,
+  "1280:repeated-probes": 27.737003504672895,
+  "1280:majority-errors": 28.8,
+  "1280:replay-state": 27.737253289473685,
+  "1280:uniform": 25.6,
+  "1280:shuffle": 27.73639112903226,
+  "1280:reservoir": 25.6,
+  "1280:selection": 27.735795454545453,
+  "1280:verification": 27.737068965517246,
+  "1280:budget": 27.736906828703702
+ },
+ "practiceLeakCheck": "check_practice_leaks.py: no leaks; answers recompute",
+ "libraryOutput": "sampling_library.py rerun on CPython 3.12 matches randomized-algorithm-library-output.json",
+ "jsxCommaText": "clean on 4 files"
+}

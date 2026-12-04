@@ -1,0 +1,271 @@
+{
+ "build": "dist-fix-flow (vite build of the working tree, 2026-11-28), served by vite preview on 127.0.0.1:5992",
+ "browser": "Edge, persistent profile with default_font_size 32 (computed html 32px)",
+ "perWidth": {
+  "390": {
+   "pageOverflowPx": 0,
+   "consoleErrors": 0,
+   "drawings": [
+    {
+     "drawing": "flow-conservation",
+     "smallestLabelPx": 15.6,
+     "issues": []
+    },
+    {
+     "drawing": "residual-pair",
+     "smallestLabelPx": 23.3,
+     "issues": []
+    },
+    {
+     "drawing": "residual-pair",
+     "smallestLabelPx": 23.3,
+     "issues": []
+    },
+    {
+     "drawing": "residual-pair",
+     "smallestLabelPx": 23.3,
+     "issues": []
+    },
+    {
+     "drawing": "residual-network-first",
+     "smallestLabelPx": 15.6,
+     "issues": []
+    },
+    {
+     "drawing": "residual-augmentation",
+     "smallestLabelPx": 15.6,
+     "issues": []
+    },
+    {
+     "drawing": "residual-network-final",
+     "smallestLabelPx": 15.6,
+     "issues": []
+    },
+    {
+     "drawing": "matching-cover",
+     "smallestLabelPx": 18.7,
+     "issues": []
+    },
+    {
+     "drawing": "konig-cover",
+     "smallestLabelPx": 18.7,
+     "issues": []
+    },
+    {
+     "drawing": "node-split",
+     "smallestLabelPx": 18.7,
+     "issues": []
+    },
+    {
+     "drawing": "node-split",
+     "smallestLabelPx": 18.7,
+     "issues": []
+    },
+    {
+     "drawing": "lower-bound-circulation",
+     "smallestLabelPx": 16.5,
+     "issues": []
+    },
+    {
+     "drawing": "label-cut-graph",
+     "smallestLabelPx": 15.6,
+     "issues": []
+    },
+    {
+     "drawing": "karger-contraction",
+     "smallestLabelPx": 30.2,
+     "issues": []
+    },
+    {
+     "drawing": "karger-contraction",
+     "smallestLabelPx": 25.5,
+     "issues": []
+    }
+   ]
+  },
+  "768": {
+   "pageOverflowPx": 0,
+   "consoleErrors": 0,
+   "drawings": [
+    {
+     "drawing": "flow-conservation",
+     "smallestLabelPx": 30.7,
+     "issues": []
+    },
+    {
+     "drawing": "residual-pair",
+     "smallestLabelPx": 42.7,
+     "issues": []
+    },
+    {
+     "drawing": "residual-pair",
+     "smallestLabelPx": 42.7,
+     "issues": []
+    },
+    {
+     "drawing": "residual-pair",
+     "smallestLabelPx": 42.7,
+     "issues": []
+    },
+    {
+     "drawing": "residual-network-first",
+     "smallestLabelPx": 30.7,
+     "issues": []
+    },
+    {
+     "drawing": "residual-augmentation",
+     "smallestLabelPx": 30.7,
+     "issues": []
+    },
+    {
+     "drawing": "residual-network-final",
+     "smallestLabelPx": 30.7,
+     "issues": []
+    },
+    {
+     "drawing": "matching-cover",
+     "smallestLabelPx": 36.9,
+     "issues": []
+    },
+    {
+     "drawing": "konig-cover",
+     "smallestLabelPx": 36.9,
+     "issues": []
+    },
+    {
+     "drawing": "node-split",
+     "smallestLabelPx": 34.1,
+     "issues": []
+    },
+    {
+     "drawing": "node-split",
+     "smallestLabelPx": 34.1,
+     "issues": []
+    },
+    {
+     "drawing": "lower-bound-circulation",
+     "smallestLabelPx": 32.5,
+     "issues": []
+    },
+    {
+     "drawing": "label-cut-graph",
+     "smallestLabelPx": 30.7,
+     "issues": []
+    },
+    {
+     "drawing": "karger-contraction",
+     "smallestLabelPx": 55.3,
+     "issues": []
+    },
+    {
+     "drawing": "karger-contraction",
+     "smallestLabelPx": 46.5,
+     "issues": []
+    }
+   ]
+  },
+  "1280": {
+   "pageOverflowPx": 0,
+   "consoleErrors": 0,
+   "drawings": [
+    {
+     "drawing": "flow-conservation",
+     "smallestLabelPx": 33.8,
+     "issues": []
+    },
+    {
+     "drawing": "residual-pair",
+     "smallestLabelPx": 42.7,
+     "issues": []
+    },
+    {
+     "drawing": "residual-pair",
+     "smallestLabelPx": 42.7,
+     "issues": []
+    },
+    {
+     "drawing": "residual-pair",
+     "smallestLabelPx": 42.7,
+     "issues": []
+    },
+    {
+     "drawing": "residual-network-first",
+     "smallestLabelPx": 33.8,
+     "issues": []
+    },
+    {
+     "drawing": "residual-augmentation",
+     "smallestLabelPx": 33.8,
+     "issues": []
+    },
+    {
+     "drawing": "residual-network-final",
+     "smallestLabelPx": 33.8,
+     "issues": []
+    },
+    {
+     "drawing": "matching-cover",
+     "smallestLabelPx": 40.5,
+     "issues": []
+    },
+    {
+     "drawing": "konig-cover",
+     "smallestLabelPx": 37.5,
+     "issues": []
+    },
+    {
+     "drawing": "node-split",
+     "smallestLabelPx": 34.1,
+     "issues": []
+    },
+    {
+     "drawing": "node-split",
+     "smallestLabelPx": 34.1,
+     "issues": []
+    },
+    {
+     "drawing": "lower-bound-circulation",
+     "smallestLabelPx": 35.8,
+     "issues": []
+    },
+    {
+     "drawing": "label-cut-graph",
+     "smallestLabelPx": 33.8,
+     "issues": []
+    },
+    {
+     "drawing": "karger-contraction",
+     "smallestLabelPx": 55.3,
+     "issues": []
+    },
+    {
+     "drawing": "karger-contraction",
+     "smallestLabelPx": 46.5,
+     "issues": []
+    }
+   ]
+  }
+ },
+ "labSweep390": {
+  "states": 44,
+  "smallestLabelPx": 15.6,
+  "maxPageOverflowPx": 0,
+  "consoleErrors": [],
+  "statesWithIssues": 0,
+  "minimumCutByPenalty": [
+   "penalty 0: 2",
+   "penalty 1: 5",
+   "penalty 2: 8",
+   "penalty 3: 11",
+   "penalty 4: 13",
+   "penalty 5: 15"
+  ]
+ },
+ "reviewerScripts": {
+  "wordbreak": "no broken words",
+  "boxedge": "no text crossing box edges",
+  "arrowtext": "no stroke-through-text hits",
+  "note": "run at 1280, 390 and 768 on every figure and lab, all disclosures open; select controls varied one at a time plus all-at-maximum"
+ },
+ "renderedTextScan": "every disclosure open; only flag: ln(1/δ) (a function call)"
+}

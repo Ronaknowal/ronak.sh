@@ -1,0 +1,567 @@
+{
+ "build": "dist-fix-dax on http://localhost:7052 (closure round 2 rebuild), Edge persistent profile (32 px default font unless font=16)",
+ "runs": [
+  {
+   "width": 390,
+   "font": "32",
+   "rootFontSize": "32px",
+   "drawings": [
+    {
+     "name": "Six items judged by workers A, B and C, ",
+     "w": 350,
+     "h": 659,
+     "minFont": 14.5833,
+     "issues": []
+    },
+    {
+     "name": "Prior one half for each class. Worker A,",
+     "w": 350,
+     "h": 718,
+     "minFont": 14.5833,
+     "issues": []
+    },
+    {
+     "name": "A said 1 with sensitivity and specificit",
+     "w": 350,
+     "h": 718,
+     "minFont": 14.5833,
+     "issues": []
+    },
+    {
+     "name": "Five annotation triples with each task's",
+     "w": 350,
+     "h": 726,
+     "minFont": 14.5833,
+     "issues": []
+    },
+    {
+     "name": "A worker–task graph. Connected block: ta",
+     "w": 350,
+     "h": 473,
+     "minFont": 14.5833,
+     "issues": []
+    },
+    {
+     "name": "Release: 80% easy, 20% difficult. Audit:",
+     "w": 350,
+     "h": 373,
+     "minFont": 14.5833,
+     "issues": []
+    }
+   ],
+   "page": {
+    "W": 390,
+    "sw": 390,
+    "clipped": [],
+    "nclipped": 0,
+    "scrollers": [],
+    "scans": {
+     "raw": 8,
+     "literal": [],
+     "banned": [],
+     "runon": [
+      ",k",
+      ",w",
+      ",o",
+      ",k",
+      ",w",
+      ",o",
+      ",3",
+      ",7",
+      ",5",
+      "mPy",
+      ",4",
+      ",7",
+      "mPy",
+      "mPy",
+      ",3"
+     ],
+     "leftright": 1
+    },
+    "tables": [],
+    "cards": 1
+   },
+   "labs": [
+    {
+     "id": "annotation-worker-evidence",
+     "states": 722,
+     "issues": {},
+     "minFont": 14.5833,
+     "gap": [
+      78,
+      234,
+      437,
+      437,
+      550
+     ],
+     "drawingH": 718,
+     "ctrl": [
+      {
+       "control": "B's sensitivity .95",
+       "changesDrawing": true
+      },
+      {
+       "control": "B's specificity .95",
+       "changesDrawing": true
+      },
+      {
+       "control": "No",
+       "changesDrawing": false
+      },
+      {
+       "control": "Count again",
+       "changesDrawing": true
+      }
+     ],
+     "readoutBad": []
+    },
+    {
+     "id": "annotation-stratified-audit",
+     "states": 909,
+     "issues": {},
+     "minFont": 14.5833,
+     "gap": [
+      126,
+      330,
+      426
+     ],
+     "drawingH": 373,
+     "ctrl": [
+      {
+       "control": "Difficult share of the release 100%",
+       "changesDrawing": true
+      },
+      {
+       "control": "Difficult items audited 40",
+       "changesDrawing": true
+      }
+     ],
+     "readoutBad": []
+    }
+   ],
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "font": "32",
+   "rootFontSize": "32px",
+   "drawings": [
+    {
+     "name": "Six items judged by workers A, B and C, ",
+     "w": 691,
+     "h": 1085,
+     "minFont": 24,
+     "issues": []
+    },
+    {
+     "name": "Prior one half for each class. Worker A,",
+     "w": 680,
+     "h": 1181,
+     "minFont": 24,
+     "issues": []
+    },
+    {
+     "name": "A said 1 with sensitivity and specificit",
+     "w": 680,
+     "h": 1181,
+     "minFont": 24,
+     "issues": []
+    },
+    {
+     "name": "Five annotation triples with each task's",
+     "w": 620,
+     "h": 1195,
+     "minFont": 24,
+     "issues": []
+    },
+    {
+     "name": "A worker–task graph. Connected block: ta",
+     "w": 691,
+     "h": 778,
+     "minFont": 24,
+     "issues": []
+    },
+    {
+     "name": "Release: 80% easy, 20% difficult. Audit:",
+     "w": 640,
+     "h": 613,
+     "minFont": 24,
+     "issues": []
+    }
+   ],
+   "page": {
+    "W": 768,
+    "sw": 768,
+    "clipped": [],
+    "nclipped": 0,
+    "scrollers": [],
+    "scans": {
+     "raw": 8,
+     "literal": [],
+     "banned": [],
+     "runon": [
+      ",k",
+      ",w",
+      ",o",
+      ",k",
+      ",w",
+      ",o",
+      ",3",
+      ",7",
+      ",5",
+      "mPy",
+      ",4",
+      ",7",
+      "mPy",
+      "mPy",
+      ",3"
+     ],
+     "leftright": 1
+    },
+    "tables": [],
+    "cards": 1
+   },
+   "labs": [
+    {
+     "id": "annotation-worker-evidence",
+     "states": 722,
+     "issues": {},
+     "minFont": 24,
+     "gap": [
+      78,
+      234,
+      389,
+      389,
+      389
+     ],
+     "drawingH": 1181,
+     "ctrl": [
+      {
+       "control": "B's sensitivity .95",
+       "changesDrawing": true
+      },
+      {
+       "control": "B's specificity .95",
+       "changesDrawing": true
+      },
+      {
+       "control": "No",
+       "changesDrawing": false
+      },
+      {
+       "control": "Count again",
+       "changesDrawing": true
+      }
+     ],
+     "readoutBad": []
+    },
+    {
+     "id": "annotation-stratified-audit",
+     "states": 909,
+     "issues": {},
+     "minFont": 24,
+     "gap": [
+      78,
+      234,
+      216
+     ],
+     "drawingH": 613,
+     "ctrl": [
+      {
+       "control": "Difficult share of the release 100%",
+       "changesDrawing": true
+      },
+      {
+       "control": "Difficult items audited 40",
+       "changesDrawing": true
+      }
+     ],
+     "readoutBad": []
+    }
+   ],
+   "consoleErrors": []
+  },
+  {
+   "width": 1280,
+   "font": "32",
+   "rootFontSize": "32px",
+   "drawings": [
+    {
+     "name": "Six items judged by workers A, B and C, ",
+     "w": 760,
+     "h": 1085,
+     "minFont": 24,
+     "issues": []
+    },
+    {
+     "name": "Prior one half for each class. Worker A,",
+     "w": 680,
+     "h": 1181,
+     "minFont": 24,
+     "issues": []
+    },
+    {
+     "name": "A said 1 with sensitivity and specificit",
+     "w": 680,
+     "h": 1181,
+     "minFont": 24,
+     "issues": []
+    },
+    {
+     "name": "Five annotation triples with each task's",
+     "w": 620,
+     "h": 1195,
+     "minFont": 24,
+     "issues": []
+    },
+    {
+     "name": "A worker–task graph. Connected block: ta",
+     "w": 720,
+     "h": 778,
+     "minFont": 24,
+     "issues": []
+    },
+    {
+     "name": "Release: 80% easy, 20% difficult. Audit:",
+     "w": 640,
+     "h": 613,
+     "minFont": 24,
+     "issues": []
+    }
+   ],
+   "page": {
+    "W": 1280,
+    "sw": 1280,
+    "clipped": [],
+    "nclipped": 0,
+    "scrollers": [],
+    "scans": {
+     "raw": 8,
+     "literal": [],
+     "banned": [],
+     "runon": [
+      ",k",
+      ",w",
+      ",o",
+      ",k",
+      ",w",
+      ",o",
+      ",3",
+      ",7",
+      ",5",
+      "mPy",
+      ",4",
+      ",7",
+      "mPy",
+      "mPy",
+      ",3"
+     ],
+     "leftright": 1
+    },
+    "tables": [],
+    "cards": 1
+   },
+   "labs": [
+    {
+     "id": "annotation-worker-evidence",
+     "states": 722,
+     "issues": {},
+     "minFont": 24,
+     "gap": [
+      78,
+      234,
+      389,
+      389,
+      389
+     ],
+     "drawingH": 1181,
+     "ctrl": [
+      {
+       "control": "B's sensitivity .95",
+       "changesDrawing": true
+      },
+      {
+       "control": "B's specificity .95",
+       "changesDrawing": true
+      },
+      {
+       "control": "No",
+       "changesDrawing": false
+      },
+      {
+       "control": "Count again",
+       "changesDrawing": true
+      }
+     ],
+     "readoutBad": []
+    },
+    {
+     "id": "annotation-stratified-audit",
+     "states": 909,
+     "issues": {},
+     "minFont": 24,
+     "gap": [
+      78,
+      234,
+      216
+     ],
+     "drawingH": 613,
+     "ctrl": [
+      {
+       "control": "Difficult share of the release 100%",
+       "changesDrawing": true
+      },
+      {
+       "control": "Difficult items audited 40",
+       "changesDrawing": true
+      }
+     ],
+     "readoutBad": []
+    }
+   ],
+   "consoleErrors": []
+  },
+  {
+   "width": 1280,
+   "font": "16",
+   "rootFontSize": "16px",
+   "drawings": [
+    {
+     "name": "Six items judged by workers A, B and C, ",
+     "w": 760,
+     "h": 348,
+     "minFont": 13,
+     "issues": []
+    },
+    {
+     "name": "Prior one half for each class. Worker A,",
+     "w": 680,
+     "h": 458,
+     "minFont": 13,
+     "issues": []
+    },
+    {
+     "name": "A said 1 with sensitivity and specificit",
+     "w": 680,
+     "h": 458,
+     "minFont": 13,
+     "issues": []
+    },
+    {
+     "name": "Five annotation triples with each task's",
+     "w": 620,
+     "h": 647,
+     "minFont": 13,
+     "issues": []
+    },
+    {
+     "name": "A worker–task graph. Connected block: ta",
+     "w": 720,
+     "h": 204,
+     "minFont": 13,
+     "issues": []
+    },
+    {
+     "name": "Release: 80% easy, 20% difficult. Audit:",
+     "w": 640,
+     "h": 297,
+     "minFont": 13,
+     "issues": []
+    }
+   ],
+   "page": {
+    "W": 1280,
+    "sw": 1280,
+    "clipped": [],
+    "nclipped": 0,
+    "scrollers": [],
+    "scans": {
+     "raw": 8,
+     "literal": [],
+     "banned": [],
+     "runon": [
+      ",k",
+      ",w",
+      ",o",
+      ",k",
+      ",w",
+      ",o",
+      ",3",
+      ",7",
+      ",5",
+      "mPy",
+      ",4",
+      ",7",
+      "mPy",
+      "mPy",
+      ",3"
+     ],
+     "leftright": 1
+    },
+    "tables": [
+     "760/760"
+    ],
+    "cards": 0
+   },
+   "labs": [
+    {
+     "id": "annotation-worker-evidence",
+     "states": 722,
+     "issues": {},
+     "minFont": 13,
+     "gap": [
+      48,
+      48,
+      39,
+      39,
+      39
+     ],
+     "drawingH": 458,
+     "ctrl": [
+      {
+       "control": "B's sensitivity .95",
+       "changesDrawing": true
+      },
+      {
+       "control": "B's specificity .95",
+       "changesDrawing": true
+      },
+      {
+       "control": "No",
+       "changesDrawing": false
+      },
+      {
+       "control": "Count again",
+       "changesDrawing": true
+      }
+     ],
+     "readoutBad": []
+    },
+    {
+     "id": "annotation-stratified-audit",
+     "states": 909,
+     "issues": {},
+     "minFont": 13,
+     "gap": [
+      39,
+      39,
+      30
+     ],
+     "drawingH": 297,
+     "ctrl": [
+      {
+       "control": "Difficult share of the release 100%",
+       "changesDrawing": true
+      },
+      {
+       "control": "Difficult items audited 40",
+       "changesDrawing": true
+      }
+     ],
+     "readoutBad": []
+    }
+   ],
+   "consoleErrors": []
+  }
+ ]
+}

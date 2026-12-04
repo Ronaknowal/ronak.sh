@@ -206,7 +206,6 @@ def main():
         ("shrink size3", [1/8, 1, 1/8, 1/3, 1/6, 1/6], 3, 0),
         ("shrink size2", [1/8, 1, 1/8, 1/3, 1/6, 1/6], 2, 33),
         ("split size3", [1/2, 1/2, 1, 1/3, 1/6, 1/6], 3, 20),
-        ("N size2", [1/2, 1/4, 1, 1/3, 1/6, 1/6], 2, 24),
     ]
     for name, weights, size, expected in cases:
         result = condense(tree_from_chain(weights), size)

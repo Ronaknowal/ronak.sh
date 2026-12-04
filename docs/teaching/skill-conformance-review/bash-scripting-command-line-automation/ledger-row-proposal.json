@@ -1,0 +1,129 @@
+{
+  "topicId": "bash-scripting-command-line-automation",
+  "row": {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/bash-scripting-command-line-automation/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T08:32:26.928Z",
+      "manuscript": "src/learn/data/topics/bash-scripting-command-line-automation.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/BashDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/bash-scripting-command-line-automation.jsx": "f37b26871b4647bbb236323c473f28e90b2861952e0bbaceed42be87cec2f432",
+        "src/learn/components/lesson-labs/BashDrawings.jsx": "d479331480a5fa00650e0720c54711b7cd2e15119f08c1c40063f0859218d51e",
+        "src/learn/components/lesson-labs/bash-drawing.css": "b02d418b680eb1aceee344320ffb3175bd1c781a761beb2104a9bebddfec9b7a",
+        "src/learn/components/lesson-labs/BashWorkflowLabs.jsx": "567db837970967e2cd4472b88962b3ed3c0e516522d0e9378c54c30001127b0d",
+        "src/learn/data/bash-workflow-models.js": "6e1b60bfabb684ffd3a484435db68df0b16862d484abfe8ed1f9470d185bcf88",
+        "src/learn/data/bash-workflow-examples.js": "f009c6b4db059b929fc9654d244ae7b5533d5128ad4aad4607417c466ada0f2e"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "PROGRAMMING-MODULE-COMPLETION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.966Z",
+          "manuscript": "src/learn/data/topics/bash-scripting-command-line-automation.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/bash-scripting-command-line-automation.jsx": "acef30d9d4207ea68787253000c918dce459ddac8fdee41e547a7e9bae690ec3",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/bash-scripting-command-line-automation.js": "ae33f69af9da7262d0439d35cfd19649b4e9294b467ff521691ba8d2ddbc0b24",
+            "src/learn/data/bash-workflow-examples.js": "c04fcc49bf02fedd22705480cf251fe5d822c33c46a037ccb955ad91642112aa"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.967Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/bash-scripting-command-line-automation.jsx": "acef30d9d4207ea68787253000c918dce459ddac8fdee41e547a7e9bae690ec3",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/LessonInvestigation.jsx": "0ade79e700801808e8b2de48818a5c9895ab04bdbf73251c0e13124ef0363bd5",
+            "src/learn/components/lesson-labs/lesson-investigations.css": "ea2d4645ec0cbaa96aa1833f9ff38d6f6b8c2f0d8882db8b6d76571bf7614c69",
+            "src/learn/components/lesson-labs/BashWorkflowLabs.jsx": "b0c4e0a85180d3cd6bb8d57dacc5179d7991989ed46992da46924f99e15ef37f",
+            "src/learn/components/lesson-labs/MechanismLab.jsx": "30087adaf7e489079f2f0feaa6adbd7456b4f4756202ccca6ecc893cc3b04fb3",
+            "src/learn/components/lesson-labs/workflow-labs.css": "b379f4f3ffca6f7443a0639970dcd52a55c8ce3e0a15145cc3b57216c170a3cb",
+            "src/learn/data/bash-workflow-models.js": "393dd19c03e40e9dcf318d3924651f2b24d9470f57389237251abddfda53108a",
+            "src/learn/components/lesson-labs/BashFigures.jsx": "25fdf5d0ae386d1f62efda7a19e1143aae884b3c72044682897411f289ad8529",
+            "src/learn/components/lesson-labs/workflow-figures.css": "5701223d90a1e4172d5e06edc5ae6c6cbbdbf9a0a20b79e4bd6dcbac7a5a3f34",
+            "src/learn/data/bash-workflow-examples.js": "c04fcc49bf02fedd22705480cf251fe5d822c33c46a037ccb955ad91642112aa",
+            "src/learn/data/curriculum/blueprints/bash-scripting-command-line-automation.js": "ae33f69af9da7262d0439d35cfd19649b4e9294b467ff521691ba8d2ddbc0b24"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "manuscript": "src/learn/data/topics/bash-scripting-command-line-automation.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/bash-scripting-command-line-automation.jsx": "acef30d9d4207ea68787253000c918dce459ddac8fdee41e547a7e9bae690ec3",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/bash-scripting-command-line-automation.js": "ae33f69af9da7262d0439d35cfd19649b4e9294b467ff521691ba8d2ddbc0b24",
+            "src/learn/data/bash-workflow-examples.js": "c04fcc49bf02fedd22705480cf251fe5d822c33c46a037ccb955ad91642112aa",
+            "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/bash-scripting-command-line-automation.jsx": "acef30d9d4207ea68787253000c918dce459ddac8fdee41e547a7e9bae690ec3",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/LessonInvestigation.jsx": "0ade79e700801808e8b2de48818a5c9895ab04bdbf73251c0e13124ef0363bd5",
+            "src/learn/components/lesson-labs/lesson-investigations.css": "ea2d4645ec0cbaa96aa1833f9ff38d6f6b8c2f0d8882db8b6d76571bf7614c69",
+            "src/learn/components/lesson-labs/BashWorkflowLabs.jsx": "b0c4e0a85180d3cd6bb8d57dacc5179d7991989ed46992da46924f99e15ef37f",
+            "src/learn/components/lesson-labs/MechanismLab.jsx": "30087adaf7e489079f2f0feaa6adbd7456b4f4756202ccca6ecc893cc3b04fb3",
+            "src/learn/components/lesson-labs/workflow-labs.css": "b379f4f3ffca6f7443a0639970dcd52a55c8ce3e0a15145cc3b57216c170a3cb",
+            "src/learn/data/bash-workflow-models.js": "393dd19c03e40e9dcf318d3924651f2b24d9470f57389237251abddfda53108a",
+            "src/learn/components/lesson-labs/BashFigures.jsx": "bd15e4ac4e8fc6b825fbbaabd0b10c63923d4cde1f76d1ddc3ad7695c7661b2c",
+            "src/learn/components/lesson-labs/workflow-figures.css": "5701223d90a1e4172d5e06edc5ae6c6cbbdbf9a0a20b79e4bd6dcbac7a5a3f34",
+            "src/learn/data/bash-workflow-examples.js": "c04fcc49bf02fedd22705480cf251fe5d822c33c46a037ccb955ad91642112aa",
+            "src/learn/data/curriculum/blueprints/bash-scripting-command-line-automation.js": "ae33f69af9da7262d0439d35cfd19649b4e9294b467ff521691ba8d2ddbc0b24"
+          }
+        },
+        "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+      }
+    ],
+    "nextAction": "Skill-conformance fixes applied (argv, descriptor, process-scope and staging drawings; labs inline with controls under drawings; three checkpoints replaced); independent re-review of the drawings and new checkpoints is next."
+  }
+}

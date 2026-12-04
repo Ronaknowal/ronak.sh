@@ -1,218 +1,203 @@
 import { useState } from 'react';
 import { boundaryTrace, initialMergeState, mergeChoice, mergeRecords, pairTrace, windowTrace, rateState, rateSearch, rateJobs } from '../../data/ordered-pattern-models.js';
+import { Stepper } from './LessonInvestigation.jsx';
+import { Bracket, Cell, Drawing, Markers, Strike, Tag, fmt } from './OrderedPatternFigures.jsx';
 import './ordered-pattern-labs.css';
 
-function TraceControls({ step, length, setStep, noun = 'comparison' }) {
-  return <div className="lesson-controls ordered-trace-controls">
-    <button disabled={step === 0} onClick={() => setStep(step - 1)}>Previous {noun}</button>
-    <button disabled={step === length - 1} onClick={() => setStep(step + 1)}>Next {noun}</button>
-    <button onClick={() => setStep(0)}>Restart trace</button>
-    <span>State {step + 1} of {length}</span>
-  </div>;
+export { PartitionRegionsFigure, CompactionFigure, IntervalUnionFigure, PrefixCancellationFigure } from './OrderedPatternFigures.jsx';
+
+const BOUNDARY_ARRAYS = {
+  duplicates: { label: '[2, 4, 4, 4, 7, 9]', values: [2, 4, 4, 4, 7, 9] },
+  empty: { label: 'empty []', values: [] },
+  single: { label: '[5]', values: [5] },
+  long: { label: '16 values, −9 to 19', values: [-9, -6, -6, -2, 0, 1, 3, 3, 3, 5, 8, 11, 12, 14, 17, 19] },
+};
+const PER_ROW = 8;
+const ROW_HEIGHT = 150;
+
+/** The sorted array as cells with numbered gaps; long arrays wrap into rows of eight. */
+function BoundaryStrip({ values, state, target, side }) {
+  const id = 'boundary';
+  const n = values.length;
+  const rows = Math.max(1, Math.ceil(n / PER_ROW));
+  const gapRow = gap => (gap === 0 ? 0 : Math.min(rows - 1, Math.floor((gap - 1) / PER_ROW)));
+  const gapX = gap => 10 + (gap - gapRow(gap) * PER_ROW) * 40;
+  const cellRow = index => Math.floor(index / PER_ROW);
+  const cellX = index => 10 + (index - cellRow(index) * PER_ROW) * 40 + 3;
+  const before = side === 'left' ? '<' : '≤';
+  const after = side === 'left' ? '≥' : '>';
+  const meets = state.low === state.high;
+  const runs = [];
+  for (let row = 0; row < rows; row += 1) {
+    const start = row * PER_ROW;
+    const stop = Math.min(n, start + PER_ROW);
+    const beforeStop = Math.min(stop, state.low);
+    if (beforeStop > start) runs.push([start, beforeStop - 1, `${before} ${fmt(target)}`, 'sand']);
+    const afterStart = Math.max(start, state.high);
+    if (stop > afterStart) runs.push([afterStart, stop - 1, `${after} ${fmt(target)}`, 'blue']);
+  }
+  const label = `${n ? `Values ${values.map(fmt).join(', ')}` : 'An empty array with the single gap 0'}. ${meets ? `Low and high meet at gap ${state.low}.` : `Low is gap ${state.low} and high is gap ${state.high}; gaps ${state.low} to ${state.high} can still be the answer. The middle cell is index ${state.middle}, value ${fmt(values[state.middle])}.`}`;
+  return <Drawing w={340} h={rows * ROW_HEIGHT} label={label}>
+    <Markers id={id} />
+    {Array.from({ length: n + 1 }, (_, gap) => {
+      const y = gapRow(gap) * ROW_HEIGHT;
+      const open = gap >= state.low && gap <= state.high;
+      return <g key={`gap-${gap}`}>
+        <line x1={gapX(gap)} x2={gapX(gap)} y1={y + 46} y2={y + 92} className={`op-tick${open ? ' is-open' : ''}`} />
+        <text x={gapX(gap)} y={y + 108} textAnchor="middle" className={`t13 ${open ? 'is-amber is-bold' : 'is-faint'}`}>{gap}</text>
+      </g>;
+    })}
+    {values.map((value, index) => {
+      const y = cellRow(index) * ROW_HEIGHT;
+      const proved = index < state.low || index >= state.high;
+      return <Cell key={`cell-${index}`} x={cellX(index)} y={y + 52} w={34} h={34} value={fmt(value)} valueClass="t15" state={index === state.middle ? 'active' : proved ? 'proved' : ''} />;
+    })}
+    {runs.map(([first, last, text, hue]) => {
+      const y = cellRow(first) * ROW_HEIGHT;
+      return <Bracket key={`run-${first}`} x1={cellX(first) + 1} x2={cellX(last) + 33} y={y + 116} label={text} hue={hue} />;
+    })}
+    {state.middle !== null && <Tag cx={cellX(state.middle) + 17} y={cellRow(state.middle) * ROW_HEIGHT + 114} text="mid" toY={cellRow(state.middle) * ROW_HEIGHT + 87} />}
+    {meets
+      ? <Tag cx={gapX(state.low)} y={gapRow(state.low) * ROW_HEIGHT + 4} text="L = H" toY={gapRow(state.low) * ROW_HEIGHT + 46} />
+      : <>
+        <Tag cx={gapX(state.low)} y={gapRow(state.low) * ROW_HEIGHT + 4} text="L" toY={gapRow(state.low) * ROW_HEIGHT + 46} />
+        <Tag cx={gapX(state.high)} y={gapRow(state.high) * ROW_HEIGHT + 4} text="H" hue="blue" toY={gapRow(state.high) * ROW_HEIGHT + 46} />
+      </>}
+  </Drawing>;
 }
 
 export function BoundarySearchLab() {
-  const [draft, setDraft] = useState('2, 4, 4, 4, 7, 9');
-  const [values, setValues] = useState([2, 4, 4, 4, 7, 9]);
+  const [arrayName, setArrayName] = useState('duplicates');
   const [target, setTarget] = useState(4);
   const [side, setSide] = useState('left');
   const [step, setStep] = useState(0);
-  const [error, setError] = useState('');
+  const values = BOUNDARY_ARRAYS[arrayName].values;
   const model = boundaryTrace(values, target, side);
-  const state = model.steps[step];
-  const beforeRelation = side === 'left' ? '<' : '≤';
-  const afterRelation = side === 'left' ? '≥' : '>';
-  function apply(event) {
-    event.preventDefault();
-    try {
-      const parsed = draft.trim() === '' ? [] : draft.split(',').map(part => {
-        if (!/^\s*-?\d+\s*$/.test(part)) throw new RangeError('Use comma-separated integers; leave empty for an empty array.');
-        return Number(part);
-      });
-      boundaryTrace(parsed, target, side);
-      setValues(parsed);
-      setStep(0);
-      setError('');
-    } catch (failure) {
-      setError(failure.message);
-    }
-  }
-  function reset() {
-    setDraft('2, 4, 4, 4, 7, 9');
-    setValues([2, 4, 4, 4, 7, 9]);
-    setTarget(4);
-    setSide('left');
-    setStep(0);
-    setError('');
-  }
-  return <section className="lesson-lab ordered-lab" aria-label="Boundary search investigation">
-    <p className="lesson-eyebrow">BINARY SEARCH · LOCATE A GAP</p>
-    <h3>Which boundary still might be the answer?</h3>
-    <p>Inspect the next low and high before advancing. Values outside the unresolved interval have a proved relation to the target. The answer is one of the gaps 0 through n.</p>
-    <form className="lesson-controls" onSubmit={apply}>
-      <label>Sorted integers<input aria-label="Boundary sorted values" value={draft} onChange={event => setDraft(event.target.value)} /></label>
-      <button type="submit">Apply array</button>
-      <button type="button" onClick={reset}>Reset boundaries</button>
-    </form>
-    {error && <p role="alert">{error} The active array is unchanged.</p>}
-    <div className="lesson-controls">
-      <label>Target: {target}<input aria-label="Boundary target" type="range" min="-10" max="20" value={target} onChange={event => { setTarget(Number(event.target.value)); setStep(0); }} /></label>
-      <label>Boundary rule<select aria-label="Boundary rule" value={side} onChange={event => { setSide(event.target.value); setStep(0); }}><option value="left">First value ≥ target</option><option value="right">First value &gt; target</option></select></label>
-    </div>
-    <div className="ordered-scroll" tabIndex={0} role="region" aria-label="Array values and insertion gaps">
-      <div className="ordered-boundary-strip">
-        {Array.from({ length: values.length + 1 }, (_, index) => <div className="ordered-gap-group" key={index}>
-          <div className={`ordered-gap ${index >= state.low && index <= state.high ? 'possible-gap' : ''}`}>
-            <small><span className="ordered-wide-label">gap </span><span className="ordered-narrow-label">g</span>{index}</small><strong>{index === state.low && index === state.high ? 'L=H' : index === state.low ? 'L' : index === state.high ? 'H' : '│'}</strong>
-          </div>
-          {index < values.length && <div className={`ordered-value ${index < state.low ? 'proved-before' : index >= state.high ? 'proved-after' : 'unresolved'} ${index === state.middle ? 'is-middle' : ''}`}>
-            <small><span className="ordered-wide-label">index </span><span className="ordered-narrow-label">i</span>{index}</small><strong>{values[index]}</strong><small>{index === state.middle ? 'mid' : index < state.low ? `${beforeRelation} ${target}` : index >= state.high ? `${afterRelation} ${target}` : '?'}</small>
-          </div>}
-        </div>)}
-      </div>
-    </div>
-    <p className="ordered-readout" aria-live="polite" data-boundary={state.done ? model.boundary : ''}>
-      {state.done ? `Low = high = ${model.boundary}. This is the insertion boundary${model.boundary === values.length ? '; no value lies to its right' : `; its right-hand value is ${values[model.boundary]}`}.` : `Search values in [${state.low},${state.high}). Mid = ${state.middle}, value ${values[state.middle]}: ${state.belongsBefore ? `discard through mid; next low = ${state.nextLow}` : `keep mid as a boundary candidate; next high = ${state.nextHigh}`}.`}
+  const state = model.steps[Math.min(step, model.steps.length - 1)];
+  const reset = () => { setArrayName('duplicates'); setTarget(4); setSide('left'); setStep(0); };
+  return <section className="op-lab nt-lab" aria-label="Boundary search investigation">
+    <BoundaryStrip values={values} state={state} target={target} side={side} />
+    <p className="op-readout" aria-live="polite" data-boundary={state.done ? model.boundary : ''}>
+      {state.done
+        ? `Low = high = ${model.boundary}. This is the insertion boundary${model.boundary === values.length ? '; no value lies to its right' : `; the value to its right is ${fmt(values[model.boundary])}`}.`
+        : `Unresolved indices [${state.low},${state.high}). Mid = ${state.middle}, value ${fmt(values[state.middle])}: ${state.belongsBefore ? `it belongs before the boundary, so low = ${state.nextLow}` : `it belongs at or after the boundary, so high = ${state.nextHigh}`}.`}
     </p>
-    <TraceControls step={step} length={model.steps.length} setStep={setStep} />
-    <p className="lesson-note">Exact index trace; at most 16 sorted integers from −1000 to 1000. The target control covers −10 to 20. Gaps (g) are inclusive candidates [low,high]; unresolved element indices (i) are half-open [low,high). Longer strips scroll horizontally. Validating the input is separate from the logarithmic search cost.</p>
+    <Stepper step={Math.min(step, model.steps.length - 1)} count={model.steps.length} setStep={setStep} onReset={reset} />
+    <div className="op-controls">
+      <label>Sorted array<select aria-label="Boundary array" value={arrayName} onChange={event => { setArrayName(event.target.value); setStep(0); }}>{Object.entries(BOUNDARY_ARRAYS).map(([name, option]) => <option key={name} value={name}>{option.label}</option>)}</select></label>
+      <label>Target: {fmt(target)}<input aria-label="Boundary target" type="range" min="-10" max="20" value={target} onChange={event => { setTarget(Number(event.target.value)); setStep(0); }} /></label>
+      <label>Boundary<select aria-label="Boundary rule" value={side} onChange={event => { setSide(event.target.value); setStep(0); }}><option value="left">≥ target</option><option value="right">&gt; target</option></select></label>
+    </div>
   </section>;
 }
+
+const MERGE_HUE = { B: 'blue', C: 'violet', E: 'rose' };
 
 export function StableMergeLab() {
   const [state, setState] = useState(initialMergeState);
-  const complete = state.output.length === mergeRecords.left.length + mergeRecords.right.length;
-  return <section className="lesson-lab ordered-lab" aria-label="Stable merge investigation">
-    <p className="lesson-eyebrow">MERGE · CHOOSE THE NEXT RECORD</p>
-    <h3>Sorted keys do not settle what happens to ties</h3>
-    <p>These are two already sorted halves of one original sequence. A, B and C originally preceded D, E and F. Move a smallest head into the output. At equal keys, try each choice and inspect the consequences.</p>
-    <div className="ordered-merge-lanes">
-      {['left', 'right'].map(lane => <div className="ordered-merge-lane" key={lane}>
-        <strong>{lane === 'left' ? 'Earlier half' : 'Later half'}</strong>
-        <div className="ordered-records">{mergeRecords[lane].map((record, index) => <span className={`${index < state[lane] ? 'is-consumed' : ''} ${index === state[lane] ? 'is-head' : ''}`} key={record.id}><strong>{record.key}</strong><small>ID {record.id}</small><small>{index === state[lane] ? 'head' : index < state[lane] ? 'moved' : 'waiting'}</small></span>)}</div>
-        <button disabled={state[lane] === mergeRecords[lane].length} onClick={() => setState(mergeChoice(state, lane))}>Take {lane} head</button>
-      </div>)}
+  const total = mergeRecords.left.length + mergeRecords.right.length;
+  const complete = state.output.length === total;
+  const laneName = { left: 'earlier half', right: 'later half' };
+  const describeLane = lane => `${laneName[lane]}: ${mergeRecords[lane].map((record, index) => `${record.key}${record.id}${index < state[lane] ? ' moved' : index === state[lane] ? ' head' : ''}`).join(', ')}`;
+  const label = `${describeLane('left')}; ${describeLane('right')}; output ${state.output.length ? state.output.map(record => `${record.key}${record.id}`).join(', ') : 'empty'}.`;
+  return <section className="op-lab nt-lab" aria-label="Stable merge investigation">
+    <Drawing w={340} h={256} label={label}>
+      {['left', 'right'].map((lane, laneIndex) => {
+        const y = laneIndex * 92;
+        return <g key={lane}>
+          <text x="0" y={y + 52} className="t14 is-dim">{lane === 'left' ? 'earlier' : 'later'}</text>
+          <text x="0" y={y + 70} className="t14 is-dim">half</text>
+          {mergeRecords[lane].map((record, index) => <Cell key={record.id} x={84 + index * 56} y={y + 32} w={48} h={48} value={record.key} valueClass="t17" sub={record.id} hue={MERGE_HUE[record.id] || 'sand'} state={index === state[lane] ? 'active' : ''} lost={index < state[lane]} />)}
+          {state[lane] < mergeRecords[lane].length && <Tag cx={108 + state[lane] * 56} y={y + 4} text="head" hue={lane === 'left' ? 'amber' : 'blue'} toY={y + 31} />}
+        </g>;
+      })}
+      <text x="0" y="226" className="t14 is-dim">output</text>
+      {state.output.map((record, index) => <Cell key={record.id} x={84 + index * 42} y={196} w={38} h={48} value={record.key} valueClass="t17" sub={record.id} hue={MERGE_HUE[record.id] || 'sand'} />)}
+      {!complete && <Cell x={84 + state.output.length * 42} y={196} w={38} h={48} state="empty" />}
+    </Drawing>
+    <p className="op-readout" aria-live="polite">{state.feedback} {complete ? `Complete: sorted keys; ${state.stable ? 'original tie order B, C, E preserved' : 'original tie order changed'}.` : ''}</p>
+    <div className="op-controls">
+      <button type="button" disabled={state.left === mergeRecords.left.length} onClick={() => setState(mergeChoice(state, 'left'))}>Take earlier head</button>
+      <button type="button" disabled={state.right === mergeRecords.right.length} onClick={() => setState(mergeChoice(state, 'right'))}>Take later head</button>
+      <button type="button" onClick={() => setState(initialMergeState())}>Reset</button>
     </div>
-    <div className="ordered-output" aria-label="Merged output">
-      <strong>Output →</strong><div className="ordered-records">{state.output.map(record => <span key={record.id}><strong>{record.key}</strong><small>ID {record.id}</small></span>)}{!state.output.length && <span>empty</span>}</div>
-    </div>
-    <p className="ordered-readout" aria-live="polite">{state.feedback} {complete ? `Complete: sorted keys; ${state.stable ? 'original tie order preserved' : 'original tie order changed'}.` : ''}</p>
-    <button onClick={() => setState(initialMergeState())}>Reset merge</button>
-    <p className="lesson-note">This is a head-choice investigation, not unrestricted record dragging. Larger-head moves are rejected. Choosing a later equal key is allowed so you can observe a sorted but unstable result. A stable forward merge chooses the earlier half on a tie.</p>
   </section>;
 }
 
-export function PartitionRegionsFigure() {
-  const states = [
-    { label: 'Before: scan=3, greater=7', groups: [['< pivot', '[0,1)', '1'], ['= pivot', '[1,3)', '4  4'], ['unknown', '[3,7)', '6  2  4  1'], ['> pivot', '[7,7)', 'empty']] },
-    { label: 'After: scan=3, greater=6', groups: [['< pivot', '[0,1)', '1'], ['= pivot', '[1,3)', '4  4'], ['unknown', '[3,6)', '1  2  4'], ['> pivot', '[6,7)', '6']] },
-  ];
-  return <figure className="ordered-inline" aria-label="Three-way partition swaps a large value out without advancing the scan">
-    <figcaption>Pivot 4: a value arriving from the unknown tail must still be inspected.</figcaption>
-    {states.map(state => <div className="ordered-partition-state" key={state.label}>
-      <strong>{state.label}</strong>
-      <div className="ordered-partition-regions">{state.groups.map(([label, range, values]) => <div key={label} className={label === 'unknown' ? 'is-unknown' : ''}><strong>{label}</strong><small>{range}</small><span>{values}</span></div>)}</div>
-    </div>)}
-    <p>The array starts this step as [1,4,4,6,2,4,1]. Swap the scanned 6 with the last unknown 1, producing [1,4,4,1,2,4,6]. The 6 is settled; the incoming 1 is not. Advancing scan now would incorrectly treat that 1 as equal to the pivot.</p>
-  </figure>;
-}
+const PAIR_VALUES = [1, 2, 4, 5, 7, 9];
 
 export function PairEliminationLab() {
-  const values = [1, 2, 4, 5, 7, 9];
   const [target, setTarget] = useState(11);
   const [step, setStep] = useState(0);
-  const model = pairTrace(values, target);
-  const state = model.steps[step];
-  return <section className="lesson-lab ordered-lab" aria-label="Pair elimination investigation">
-    <p className="lesson-eyebrow">TWO POINTERS · ELIMINATE PARTNERS</p>
-    <h3>One comparison rules out a whole edge of candidates</h3>
-    <p>Rows select index i and columns select j. Only i &lt; j is allowed. Each cell is values[i] + values[j]. The outlined cell is the current left/right pair; × marks a pair already eliminated by a proved pointer move.</p>
-    <div className="lesson-controls"><label>Pair target: {target}<input aria-label="Pair target" type="range" min="0" max="20" value={target} onChange={event => { setTarget(Number(event.target.value)); setStep(0); }} /></label><button onClick={() => { setTarget(11); setStep(0); }}>Reset pairs</button></div>
-    <div className="ordered-pair-grid" role="table" aria-label="Candidate pair sums">
-      <div role="row"><span role="columnheader">i / j</span>{values.map((value, index) => <span role="columnheader" key={index}><small>{index}</small>{value}</span>)}</div>
-      {values.map((value, row) => <div role="row" key={row}>
-        <span role="rowheader"><small>{row}</small>{value}</span>
-        {values.map((other, column) => {
-          const allowed = row < column;
-          const active = allowed && row >= state.left && column <= state.right;
-          const selected = allowed && row === state.left && column === state.right;
-          return <span role="cell" aria-label={`Indices ${row},${column}: ${!allowed ? 'excluded because i must be less than j' : `${value + other}${active ? ', candidate' : ', eliminated'}${selected ? ', current' : ''}`}`} className={`${active ? 'is-candidate' : ''} ${selected ? 'is-current-pair' : ''}`} key={column}>{!allowed ? '—' : active ? value + other : '×'}</span>;
-        })}
-      </div>)}
-    </div>
-    <p className="ordered-readout" aria-live="polite" data-pair-action={state.action}>
-      {state.action === 'absent' ? 'The pointers met. No pair of distinct remaining indices exists.' : `left=${state.left} (${values[state.left]}), right=${state.right} (${values[state.right]}): sum ${state.sum}. `}
-      {state.action === 'left' && `Even its largest remaining partner is too small. Every pair using left=${state.left} fails, so discard that row.`}
-      {state.action === 'right' && `Even its smallest remaining partner is too large. Every pair using right=${state.right} fails, so discard that column.`}
+  const model = pairTrace(PAIR_VALUES, target);
+  const state = model.steps[Math.min(step, model.steps.length - 1)];
+  const X0 = 64;
+  const Y0 = 48;
+  const C = 44;
+  const label = `Candidate pairs i < j for values ${PAIR_VALUES.join(', ')} and target ${target}. ${state.action === 'absent' ? 'Every pair is eliminated.' : `Current pair i = ${state.left}, j = ${state.right}, sum ${state.sum}.`}`;
+  return <section className="op-lab nt-lab" aria-label="Pair elimination investigation">
+    <Drawing w={340} h={316} label={label}>
+      <text x="44" y="16" textAnchor="middle" className="t13 is-dim">j</text>
+      <text x="16" y="38" textAnchor="middle" className="t13 is-dim">i</text>
+      {PAIR_VALUES.map((value, index) => <g key={`col-${index}`}>
+        <text x={X0 + index * C + C / 2} y="16" textAnchor="middle" className="t13 is-faint">{index}</text>
+        <text x={X0 + index * C + C / 2} y="38" textAnchor="middle" className={`t15 is-bold${index === state.right && state.action !== 'absent' ? ' is-blue' : ''}`}>{value}</text>
+        <text x="16" y={Y0 + index * C + 27} textAnchor="middle" className="t13 is-faint">{index}</text>
+        <text x="44" y={Y0 + index * C + 27} textAnchor="middle" className={`t15 is-bold${index === state.left && state.action !== 'absent' ? ' is-amber' : ''}`}>{value}</text>
+      </g>)}
+      {PAIR_VALUES.flatMap((value, row) => PAIR_VALUES.map((other, column) => {
+        if (row >= column) return null;
+        const x = X0 + column * C + 2;
+        const y = Y0 + row * C + 2;
+        const candidate = row >= state.left && column <= state.right && state.action !== 'absent';
+        const current = candidate && row === state.left && column === state.right;
+        return <g key={`${row}-${column}`}>
+          <rect x={x} y={y} width={C - 4} height={C - 4} rx="3" className={`op-cell${current ? ' is-active' : candidate ? '' : ' is-proved'}`} />
+          {candidate ? <text x={x + (C - 4) / 2} y={y + 25} textAnchor="middle" className={`t14${current ? ' is-bold is-amber' : ''}`}>{value + other}</text> : <Strike cx={x + (C - 4) / 2} cy={y + (C - 4) / 2} />}
+        </g>;
+      }))}
+    </Drawing>
+    <p className="op-readout" aria-live="polite" data-pair-action={state.action}>
+      {state.action === 'absent' ? 'The pointers met. No pair of distinct remaining indices exists.' : `left = ${state.left} (${PAIR_VALUES[state.left]}), right = ${state.right} (${PAIR_VALUES[state.right]}): sum ${state.sum}. `}
+      {state.action === 'left' && `Even its largest remaining partner is too small, so every pair in row ${state.left} fails: discard that row.`}
+      {state.action === 'right' && `Even its smallest remaining partner is too large, so every pair in column ${state.right} fails: discard that column.`}
       {state.action === 'found' && 'A matching pair is found. The task asks for one pair, so we stop.'}
     </p>
-    <TraceControls step={step} length={model.steps.length} setStep={setStep} noun="pair" />
-    <p className="lesson-note">Exact candidate sums, not a runtime heatmap. The picture has quadratic cells only to expose the proof; the actual algorithm stores two indices and never constructs this grid.</p>
+    <Stepper step={Math.min(step, model.steps.length - 1)} count={model.steps.length} setStep={setStep} onReset={() => { setTarget(11); setStep(0); }} />
+    <div className="op-controls"><label>Target sum: {target}<input aria-label="Pair target" type="range" min="0" max="20" value={target} onChange={event => { setTarget(Number(event.target.value)); setStep(0); }} /></label></div>
   </section>;
 }
 
-export function CompactionFigure() {
-  const rows = [
-    { label: 'Before reading index 4', values: ['1', '2', '2', '2', '5'], write: 2, read: 4, kept: 2 },
-    { label: 'After writing 5 to index 2', values: ['1', '2', '5', '2', '5'], write: 3, read: 5, kept: 3 },
-  ];
-  return <figure className="ordered-inline" aria-label="Read/write compaction preserves an unread suffix">
-    <figcaption>The read pointer inspects the source; the write pointer marks the next output slot.</figcaption>
-    {rows.map(row => <div className="ordered-compaction-row" key={row.label}><strong>{row.label}</strong><div className="ordered-records">{row.values.map((value, index) => <span className={index < row.kept ? 'is-kept' : ''} key={index}><small>index {index}</small><strong>{value}</strong><small>{index === row.read ? 'read' : index === row.write ? 'write' : index < row.kept ? 'kept' : 'ignored'}</small></span>)}</div></div>)}
-    <p>The illustration begins partway through [1,1,2,2,5], after the first 2 has been copied left. The final logical result is the first three cells [1,2,5]; the physical list still has five cells. No unread source value was overwritten.</p>
-  </figure>;
-}
-
-export function IntervalUnionFigure() {
-  const rows = [['input', 1, 4], ['input', 2, 3], ['input', 4, 5], ['union', 1, 5], ['separate', 6, 8]];
-  return <figure className="ordered-inline" aria-label="Closed interval union from one through five; six through eight is separate">
-    <figcaption>Closed endpoints: [1,4] touches [4,5], so both share the point 4.</figcaption>
-    <div className="ordered-scroll" tabIndex={0} role="region" aria-label="Closed intervals on a common axis; scroll horizontally to inspect every endpoint">
-    <svg className="ordered-interval-svg" viewBox="0 0 360 220" role="img" aria-label="Exact closed intervals and merged coverage on a common 0 to 9 axis">
-      {Array.from({ length: 10 }, (_, index) => <g key={index}><line x1={65 + index * 31} x2={65 + index * 31} y1="20" y2="185" stroke="#494237" /><text x={65 + index * 31} y="210" textAnchor="middle" fill="currentColor">{index}</text></g>)}
-      {rows.map(([label, start, stop], index) => <g key={index}><text x="0" y={36 + index * 34} fill="currentColor">{label}</text><line x1={65 + start * 31} x2={65 + stop * 31} y1={30 + index * 34} y2={30 + index * 34} stroke={label === 'union' ? '#9fc6a3' : '#e2ba68'} strokeWidth={label === 'union' ? 7 : 4} /><circle cx={65 + start * 31} cy={30 + index * 34} r="5" fill="#e2ba68" /><circle cx={65 + stop * 31} cy={30 + index * 34} r="5" fill="#e2ba68" /></g>)}
-    </svg>
-    </div>
-    <p>Nested [2,3] adds no new coverage. A start at 6 leaves a gap after 5. These are continuous coordinates, so [1,5] and [6,8] do not touch merely because 5 and 6 are consecutive integers.</p>
-  </figure>;
-}
+const WINDOW_INPUTS = { positive: { label: '[2, 1, 3, 2, 4]', values: [2, 1, 3, 2, 4] }, zeros: { label: '[0, 0, 5]', values: [0, 0, 5] }, empty: { label: 'empty []', values: [] } };
 
 export function MovingWindowLab() {
-  const presets = { positive: [2, 1, 3, 2, 4], zeros: [0, 0, 5], empty: [] };
-  const [preset, setPreset] = useState('positive');
+  const [input, setInput] = useState('positive');
   const [target, setTarget] = useState(6);
   const [step, setStep] = useState(0);
-  const model = windowTrace(presets[preset], target);
-  const state = model.steps[step];
-  return <section className="lesson-lab ordered-lab" aria-label="Moving window investigation">
-    <p className="lesson-eyebrow">WINDOW · GROW, QUALIFY, SHRINK</p>
-    <h3>Why can the left boundary keep moving forward?</h3>
-    <p>Find a shortest nonempty interval whose sum reaches the target. Inspect whether the next event adds a value, records a qualifying interval, or removes a value. Every value here is nonnegative.</p>
-    <div className="lesson-controls">
-      <label>Window input<select aria-label="Window input" value={preset} onChange={event => { setPreset(event.target.value); setStep(0); }}><option value="positive">[2,1,3,2,4]</option><option value="zeros">[0,0,5]</option><option value="empty">Empty []</option></select></label>
+  const model = windowTrace(WINDOW_INPUTS[input].values, target);
+  const state = model.steps[Math.min(step, model.steps.length - 1)];
+  const G = gap => 30 + gap * 56;
+  const meets = state.left === state.right;
+  const label = `${model.values.length ? `Values ${model.values.join(', ')}` : 'An empty array'}. Window [${state.left},${state.right}) with sum ${state.total}.`;
+  return <section className="op-lab nt-lab" aria-label="Moving window investigation">
+    <Drawing w={340} h={150} label={label}>
+      {Array.from({ length: model.values.length + 1 }, (_, gap) => <g key={gap}>
+        <line x1={G(gap)} x2={G(gap)} y1="46" y2="98" className={`op-tick${gap === state.left ? ' is-open' : gap === state.right ? ' is-blue' : ''}`} />
+        <text x={G(gap)} y="114" textAnchor="middle" className="t13 is-faint">{gap}</text>
+      </g>)}
+      {model.values.map((value, index) => <Cell key={index} x={G(index) + 3} y={50} w={50} h={44} value={value} state={index >= state.left && index < state.right ? 'window' : index < state.left ? 'proved' : ''} />)}
+      {!meets && <Bracket x1={G(state.left) + 4} x2={G(state.right) - 4} y={122} label={`sum ${state.total}`} hue="amber" />}
+      {meets
+        ? <Tag cx={G(state.left)} y={4} text="left = right" toY={46} />
+        : <><Tag cx={G(state.left)} y={4} text="left" toY={46} /><Tag cx={G(state.right)} y={4} text="right" hue="blue" toY={46} /></>}
+    </Drawing>
+    <p className="op-readout" aria-live="polite" data-window-step={step}>{model.values.length ? state.note : 'Empty input: there is no nonempty candidate.'} Sum {state.total}. Best so far: {state.best ? `[${state.best[0]},${state.best[1]}), length ${state.best[1] - state.best[0]}` : 'none'}.</p>
+    <Stepper step={Math.min(step, model.steps.length - 1)} count={model.steps.length} setStep={setStep} onReset={() => { setInput('positive'); setTarget(6); setStep(0); }} />
+    <div className="op-controls">
+      <label>Values<select aria-label="Window input" value={input} onChange={event => { setInput(event.target.value); setStep(0); }}>{Object.entries(WINDOW_INPUTS).map(([name, option]) => <option key={name} value={name}>{option.label}</option>)}</select></label>
       <label>Required sum: {target}<input aria-label="Window target" type="range" min="1" max="15" value={target} onChange={event => { setTarget(Number(event.target.value)); setStep(0); }} /></label>
-      <button onClick={() => { setPreset('positive'); setTarget(6); setStep(0); }}>Reset window</button>
     </div>
-    <div className="ordered-window" aria-label={`Window [${state.left},${state.right}), sum ${state.total}`}>
-      {model.values.map((value, index) => <div className={index >= state.left && index < state.right ? 'in-window' : ''} key={index}><small>{index}</small><div className="ordered-window-bar"><i style={{ height: `${value * 18}px` }} /></div><strong>{value}</strong><small>{index >= state.left && index < state.right ? 'inside' : 'outside'}</small></div>)}
-      {!model.values.length && <p>Empty input: there is no nonempty candidate.</p>}
-    </div>
-    <p className="ordered-readout" aria-live="polite" data-window-step={step}>{state.note} Current sum: <strong>{state.total}</strong>. Best so far: {state.best ? `[${state.best[0]},${state.best[1]}), length ${state.best[1] - state.best[0]}` : 'none'}.</p>
-    <TraceControls step={step} length={model.steps.length} setStep={setStep} noun="event" />
-    <p className="lesson-note">Exact uninstrumented-algorithm state with separate observation events. Bar height encodes the integer value, 18 pixels per unit; the text values are authoritative. Trace storage belongs to the teaching tool, not the O(1)-auxiliary-space algorithm.</p>
   </section>;
-}
-
-export function PrefixCancellationFigure() {
-  return <figure className="ordered-inline" aria-label="Range sum is the difference between two boundary prefix totals">
-    <figcaption>Prefix totals live at boundaries. P[r] − P[l] cancels everything before l.</figcaption>
-    <div className="ordered-prefix-grid">
-      <strong>boundary</strong>{[0, 1, 2, 3, 4].map(value => <span key={value}>{value}</span>)}
-      <strong>P</strong>{[0, 4, 2, 5, 6].map((value, index) => <span className={index === 1 || index === 3 ? 'is-prefix-end' : ''} key={index}>{value}</span>)}
-      <strong>next value</strong>{[4, -2, 3, 1, 'end'].map((value, index) => <span className={index === 1 || index === 2 ? 'is-kept' : ''} key={index}>{value}</span>)}
-    </div>
-    <p>[1,3) contains −2 and 3. P[3]=4−2+3=5; subtract P[1]=4 to get 1. P decreases from 4 to 2, so a signed prefix sequence is not necessarily suitable for binary search.</p>
-  </figure>;
 }
 
 export function FeasibleRateLab() {
@@ -220,14 +205,31 @@ export function FeasibleRateLab() {
   const [budget, setBudget] = useState(6);
   const state = rateState(speed, budget);
   const search = rateSearch(budget);
-  return <section className="lesson-lab ordered-lab" aria-label="Feasible rate investigation">
-    <p className="lesson-eyebrow">ANSWER SEARCH · TEST A CANDIDATE</p>
-    <h3>Find the first rate that fits the work budget</h3>
-    <p>Jobs contain 3, 6 and 7 units. One time slot works on one job at up to the chosen rate; unused room in its final slot cannot be shared with the next job. Choose a rate to compare its total slots with the available budget.</p>
-    <div className="lesson-controls"><label>Available slots: {budget}<input aria-label="Rate budget" type="range" min="2" max="10" value={budget} onChange={event => setBudget(Number(event.target.value))} /></label><button onClick={() => { setSpeed(3); setBudget(6); }}>Reset rates</button></div>
-    <div className="ordered-rate-options" aria-label="Rate feasibility choices">{search.options.map(option => <button key={option.speed} aria-pressed={speed === option.speed} onClick={() => setSpeed(option.speed)}><strong>{option.speed} / slot</strong><span>{option.feasible ? 'fits' : 'too slow'}</span></button>)}</div>
-    <div className="ordered-rate-jobs">{rateJobs.map((job, index) => <div key={index}><strong>Job {index + 1}: {job} units</strong><div>{Array.from({ length: state.slots[index] }, (_, slot) => <span key={slot}><strong>{Math.min(speed, job - slot * speed)}</strong><small>of {speed}</small></span>)}</div><span>{state.slots[index]} {state.slots[index] === 1 ? 'slot' : 'slots'}</span></div>)}</div>
-    <p className="ordered-readout" aria-live="polite" data-rate-total={state.total}>Rate {speed}: {state.slots.join(' + ')} = {state.total} slots. {state.feasible ? 'Fits' : 'Exceeds'} budget {budget}. Smallest feasible rate: {search.answer ?? 'none; each job needs at least one slot'}.</p>
-    <p className="lesson-note">Exact integer scheduling scenario. Buttons enumerate this tiny domain to expose monotonicity; the Python binary search evaluates only logarithmically many rates. This models serial, indivisible slots and fixed jobs, not a measured processor or general scheduling system.</p>
+  const U = 24;
+  const label = `Rate ${speed} units per slot. ${rateJobs.map((job, index) => `Job ${index + 1}, ${job} units, needs ${state.slots[index]} ${state.slots[index] === 1 ? 'slot' : 'slots'}`).join('; ')}.`;
+  return <section className="op-lab nt-lab" aria-label="Feasible rate investigation">
+    <Drawing w={340} h={216} label={label}>
+      <defs><pattern id="op-idle-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#6f6552" strokeWidth="1.4" /></pattern></defs>
+      {rateJobs.map((job, row) => {
+        const y = row * 72;
+        const count = state.slots[row];
+        return <g key={row}>
+          <text x="4" y={y + 16} className="t14 is-dim">Job {row + 1}: {job} units → {count} {count === 1 ? 'slot' : 'slots'}</text>
+          {Array.from({ length: count }, (_, slot) => {
+            const used = Math.min(speed, job - slot * speed);
+            const x = 4 + slot * speed * U;
+            return <g key={slot}>
+              <rect x={x} y={y + 24} width={used * U - (used === speed ? 4 : 0)} height="34" className="op-used" />
+              {used < speed && <rect x={x + used * U} y={y + 24} width={(speed - used) * U - 4} height="34" fill="url(#op-idle-hatch)" className="op-idle" />}
+              <rect x={x} y={y + 24} width={speed * U - 4} height="34" rx="2" className="op-slot" />
+              <text x={x + (used * U - (used === speed ? 4 : 0)) / 2} y={y + 46} textAnchor="middle" className="t14 is-bold is-amber">{used}</text>
+            </g>;
+          })}
+        </g>;
+      })}
+    </Drawing>
+    <p className="op-readout" aria-live="polite" data-rate-total={state.total}>Rate {speed}: {state.slots.join(' + ')} = {state.total} slots, which {state.feasible ? 'fits' : 'exceeds'} the budget of {budget}. Smallest rate that fits: {search.answer ?? 'none; each job needs at least one slot'}.</p>
+    <div className="op-rates" role="group" aria-label="Candidate rates">{search.options.map(option => <button type="button" key={option.speed} aria-pressed={speed === option.speed} onClick={() => setSpeed(option.speed)}><strong>{option.speed}</strong><span>{option.feasible ? 'fits' : 'too slow'}</span></button>)}</div>
+    <div className="op-controls"><label>Available slots: {budget}<input aria-label="Rate budget" type="range" min="2" max="10" value={budget} onChange={event => setBudget(Number(event.target.value))} /></label></div>
   </section>;
 }

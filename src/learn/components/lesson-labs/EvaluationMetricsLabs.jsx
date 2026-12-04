@@ -1,57 +1,189 @@
-import { useId, useState } from 'react';
-import { METRIC_ROWS, RESIDUAL_ROWS, DOCUMENT_ROWS, binaryMetrics, rankingMetrics, regressionMetrics, retrievalMetrics, displayMetric as fmt } from '../../data/evaluation-metrics-models';
-import { ScoreBlocks, ConfusionBins, CurveViews, PairGrid, ResidualGeometry, RetrievalShelves, MetricTable } from './EvaluationMetricsFigures';
+import { useState } from 'react';
+import { METRIC_ROWS, RESIDUAL_ROWS, DOCUMENT_ROWS, binaryMetrics, rankingMetrics, regressionMetrics, retrievalMetrics } from '../../data/evaluation-metrics-models';
+import { Investigation } from './LessonInvestigation.jsx';
+import { Canvas, Key, Label, Slider, clampX, ink, round, textWidth } from './EvaluationMetricsShared.jsx';
+import { CurvePanel, ShelfDrawing, ThresholdDrawing, itemKey } from './EvaluationMetricsFigures.jsx';
 import './evaluation-metrics.css';
 
-const copy = rows => rows.map(r => ({ ...r }));
-const numeric = event => event.target.value === '' ? '' : Number(event.target.value);
-const finite = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
-const validRows = rows => rows.length >= 4 && rows.length <= 16 && rows.every(r => [0, 1].includes(r.y) && finite(r.score, -10, 10));
+const ratioText = (numerator, denominator, digits = 3) => (denominator === 0 ? `${numerator}/0, undefined` : `${numerator}/${denominator} = ${round(numerator / denominator, digits)}`);
 
+/* ============================================================ §2 · move the threshold */
 
-
-function NumericField({ label, value, onChange, min, max, step = 'any' }) { return <label className="metric-field">{label}<input type="number" min={min} max={max} step={step} value={value} onChange={e => onChange(numeric(e))}/></label>; }
-function BinaryEditor({ rows, setRows }) {
-  const nextId = () => `X${Math.max(0, ...rows.map(r => Number(r.id.slice(1)) || 0)) + 1}`;
-  return <details><summary>Edit the actual items ({rows.length}/16)</summary><p>Scores can be signed, from −10 to 10; they need not be probabilities. Labels are observed 0 or 1. Every valid edit updates the calculations.</p>{rows.map((row, index) => <div className="metric-editor" key={row.id}><strong>{row.id}</strong><NumericField label={`${row.id} score`} min={-10} max={10} value={row.score} onChange={score => setRows(rows.map((r, i) => i === index ? { ...r, score } : r))}/><label className="metric-field">{row.id} observed class<select aria-label={`${row.id} observed class`} value={row.y} onChange={e => setRows(rows.map((r, i) => i === index ? { ...r, y: Number(e.target.value) } : r))}><option value={0}>0: negative</option><option value={1}>1: positive</option></select></label><button disabled={rows.length <= 4} aria-label={`Remove item ${row.id}`} onClick={() => setRows(rows.filter((_, i) => i !== index))}>Remove</button></div>)}<div className="metric-actions"><button disabled={rows.length >= 16} onClick={() => setRows([...rows, { id: nextId(), y: 0, score: 0 }])}>Add item</button></div></details>;
-}
-function Feedback({ children, live = true }) { return <div className="metric-status" role={live ? "status" : undefined}>{children}</div>; }
-
-export function ThresholdGateLab() {
-  const title = useId();
-  const [rows, setRows] = useState(copy(METRIC_ROWS)), [current, setCurrent] = useState(0.8), [proposed, setProposed] = useState(0.5), [noAlerts, setNoAlerts] = useState(false), [fpCost, setFpCost] = useState(1), [fnCost, setFnCost] = useState(3), [beta, setBeta] = useState(1), [highlight, setHighlight] = useState('precision');
-  const valid = validRows(rows) && finite(current, -11, 11) && finite(proposed, -11, 11) && finite(fpCost, 0, 20) && finite(fnCost, 0, 20) && fpCost + fnCost > 0 && finite(beta, 0.1, 10);
-    const before = valid ? binaryMetrics(rows, current, beta, fpCost, fnCost) : null, after = valid ? binaryMetrics(rows, noAlerts ? Infinity : proposed, beta, fpCost, fnCost) : null;
-  const moved = valid ? rows.filter(r => (r.score >= current) !== (r.score >= (noAlerts ? Infinity : proposed))).map(r => r.id).sort() : [];
-  const reset = () => { setRows(copy(METRIC_ROWS)); setCurrent(0.8); setProposed(0.5); setNoAlerts(false); setFpCost(1); setFnCost(3); setBeta(1);  };
-  return <section className="metric-lab" data-live-exploration="evaluation-metrics" data-metric-lab="threshold" aria-labelledby={title}><h3 id={title}>Investigation · move a decision gate</h3><p>Keep the same observations while changing the rule. Watch which named items cross and how the two denominators change.</p><div className="metric-paired"><NumericField label="Current threshold" min={-11} max={11} value={current} onChange={setCurrent}/><NumericField label="Proposed threshold" min={-11} max={11} value={proposed} onChange={setProposed}/></div><label><input type="checkbox" checked={noAlerts} onChange={e => setNoAlerts(e.target.checked)}/> Proposed rule: above the maximum score (no alerts)</label><BinaryEditor rows={rows} setRows={setRows}/><details><summary>Cost and Fβ settings</summary><div className="metric-paired"><NumericField label="False-positive cost" value={fpCost} onChange={setFpCost} min={0} max={20}/><NumericField label="False-negative cost" value={fnCost} onChange={setFnCost} min={0} max={20}/><NumericField label="Beta" value={beta} onChange={setBeta} min={0.1} max={10}/></div><p>At least one cost must be positive. Fβ and operational cost remain distinct calculations.</p></details>{valid ? <><h4>Current rule: s ≥ {fmt(current)}</h4><ScoreBlocks rows={rows} threshold={current}/><ConfusionBins result={before} highlight={highlight}/></> : <p className="metric-input-error" role="alert">Enter finite scores −10…10, thresholds −11…11, costs 0…20 (one positive), and β 0.1…10. No result is computed from invalid input.</p>}{valid ? <div className="metric-response"><Feedback   ><p>Moved: {moved.join(', ') || 'none'}. Precision {fmt(before.precision)} → {fmt(after.precision)}; recall {fmt(before.recall)} → {fmt(after.recall)}.</p></Feedback><ScoreBlocks rows={rows} threshold={noAlerts ? Infinity : proposed}/><ConfusionBins result={after} highlight={highlight}/><label className="metric-field">Inspect the denominator<select aria-label="Inspect the denominator" value={highlight} onChange={e => setHighlight(e.target.value)}><option value="precision">Precision: predicted positives</option><option value="recall">Recall: actual positives</option><option value="fpr">FPR: actual negatives</option><option value="none">None</option></select></label><MetricTable label="Gate comparison" headings={['Rule', 'Precision', 'Recall', 'F1', `Fβ (β=${beta})`, 'FPR', 'Cost']} rows={[[`Current ${current}`, before], [noAlerts ? 'No alerts' : `Proposed ${proposed}`, after]].map(([name, r]) => [name, ...['precision', 'recall', 'f1', 'fbeta', 'fpr', 'cost'].map(k => fmt(r[k]))])}/>{after.precision === null && <p>Precision undefined: there are no predicted positives. {after.recall === null ? 'Recall is also undefined because no observed positives exist.' : 'Recall is still determined by the actual-positive denominator.'}</p>}</div> : <p className="metric-status"> Correct the invalid inputs to resume the live comparison.</p>}<div className="metric-actions"><button onClick={reset}>Reset gate investigation</button></div><p className="metric-transfer"><strong>Transfer:</strong> try 0.5 → 0.3, then 0.70 → 0.75. Explain why the first can improve both precision and recall and the second changes neither. Edit a label and repeat.</p></section>;
-}
-
-export function RankingBlocksLab() {
-  const title = useId();
-  const [rows, setRows] = useState(copy(METRIC_ROWS)), [step, setStep] = useState(1), [fullRanking, setFullRanking] = useState(null);
-  const valid = validRows(rows), model = valid ? rankingMetrics(rows) : null;
-  const fullRankingKey = JSON.stringify([...rows].sort((a, b) => a.id.localeCompare(b.id)));
-  const currentIndex = model ? Math.min(step, model.groups.length - 1) : 0;
-  const current = model?.points[currentIndex], next = model?.points[currentIndex + 1], group = model?.groups[currentIndex];
-    const updateRows = newRows => { setRows(newRows); setStep(1); setFullRanking(null); };
-  return <section className="metric-lab" data-live-exploration="evaluation-metrics" data-metric-lab="ranking" aria-labelledby={title}><h3 id={title}>Investigation · admit one score block</h3><p>One threshold admits every item tied at that score. Inspect the added counts and the new ROC coordinates; do not invent an ordering inside a tied block.</p><BinaryEditor rows={rows} setRows={updateRows}/><div className="metric-actions"><button onClick={() => { const order = [...rows]; const a = order.findIndex(r => r.id === 'B'), b = order.findIndex(r => r.id === 'C'); if (a >= 0 && b >= 0) [order[a], order[b]] = [order[b], order[a]]; updateRows(order); }}>Swap B/C display order</button><button onClick={() => updateRows(rows.map(r => ({ ...r, score: 0.5 })))}>Make every score 0.5</button><button onClick={() => updateRows(rows.map(r => ({ ...r, y: 0 })))}>No observed positives</button><button onClick={() => { setRows(copy(METRIC_ROWS)); setStep(1); setFullRanking(null);  }}>Reset ranking investigation</button></div>{valid ? <><ScoreBlocks rows={rows} threshold={current.threshold} activeIds={group.rows.map(r => r.id)}/><p>Current admitted counts: TP {current.tp}, FP {current.fp}. Next group: <strong>{group.rows.map(r => r.id).join(' + ')}</strong>, score {fmt(group.score)}.</p><p>Observed class totals: {model.positives.length} positive, {model.negatives.length} negative. Undefined metrics identify an absent denominator.</p></> : <p className="metric-input-error" role="alert">Use 4–16 items with finite scores in −10…10.</p>}{valid ? <div className="metric-response"><Feedback   ><p>Added TP {next.tp - current.tp}, FP {next.fp - current.fp}; next (FPR, TPR) = ({fmt(next.fpr)}, {fmt(next.recall)}). Precision {fmt(next.precision)}.</p></Feedback><CurveViews rows={rows} pointCount={currentIndex + 2}/><button onClick={() => { setFullRanking(fullRankingKey); }}>Show the complete ranking</button>{fullRanking === fullRankingKey && <div><p>Full-ranking exploration: all remaining coordinates and contributions are now visible. Change a score or label to update the complete ranking.</p><CurveViews rows={rows}/><PairGrid rows={rows}/></div>}{currentIndex + 1 < model.groups.length && <button onClick={() => { setStep(currentIndex + 1);  }}>Use this point; inspect the next block</button>}</div> : <p className="metric-status">Correct the invalid inputs to resume the ranking.</p>}<p className="metric-transfer"><strong>Transfer:</strong> move C from 0.8 to 0.45 and trace which positive-negative comparisons lose credit. With all scores tied, only two endpoint decisions remain. If a class disappears, explain which denominator disappears with it.</p></section>;
+export function ThresholdLab() {
+  const [threshold, setThreshold] = useState(0.8);
+  const r = binaryMetrics(METRIC_ROWS, threshold);
+  const flaggedIds = [...r.cells.tp, ...r.cells.fp].sort();
+  return <Investigation id="threshold-gate" kicker="Investigation" title="Move the threshold; follow each item into its cell">
+    <Key items={itemKey} />
+    <ThresholdDrawing threshold={threshold} />
+    <div className="em-controls">
+      <Slider label="Threshold t" value={threshold} min={0} max={1} step={0.05} onChange={setThreshold} format={v => round(v, 2)} />
+      <div className="em-buttons"><button type="button" onClick={() => setThreshold(0.8)}>Reset to 0.8</button></div>
+    </div>
+    <p className="em-readout" aria-live="polite">
+      Flagged: {flaggedIds.length ? flaggedIds.join(', ') : 'nothing'}. TP {r.tp}, FP {r.fp}, FN {r.fn}, TN {r.tn}.{' '}
+      Precision {r.precision === null ? 'is undefined: no predicted positives (0/0)' : `= ${ratioText(r.tp, r.tp + r.fp)}`};{' '}
+      recall = {ratioText(r.tp, r.tp + r.fn)}; false positive rate = {ratioText(r.fp, r.fp + r.tn)};{' '}
+      F1 = {ratioText(2 * r.tp, 2 * r.tp + r.fp + r.fn)}.
+    </p>
+  </Investigation>;
 }
 
-export function ResidualComparisonLab() {
-  const title = useId();
-  const [rows, setRows] = useState(copy(RESIDUAL_ROWS)), [unit, setUnit] = useState(1), [trainingMean, setTrainingMean] = useState(3);
-  const valid = rows.length >= 3 && rows.length <= 12 && rows.every(r => ['y', 'a', 'b'].every(k => finite(r[k], -100, 100))) && finite(trainingMean, -100, 100);
-    const a = valid ? regressionMetrics(rows, 'a', unit) : null, b = valid ? regressionMetrics(rows, 'b', unit) : null;
-  return <section className="metric-lab" data-live-exploration="evaluation-metrics" data-metric-lab="regression" aria-labelledby={title}><h3 id={title}>Investigation · compare error lengths with areas</h3><p>Edit numerical observations and predictions, then decide which model each loss should prefer. Inputs below are always in base minutes; the unit switch transforms every displayed observation, prediction and error together.</p>{rows.map((row, index) => <div className="metric-editor" key={row.id}><strong>{row.id}</strong>{[['y', 'Observed'], ['a', 'A'], ['b', 'B']].map(([key, label]) => <NumericField key={key} label={`${row.id} ${label}`} min={-100} max={100} value={row[key]} onChange={value => setRows(rows.map((r, i) => i === index ? { ...r, [key]: value } : r))}/>)}<button disabled={rows.length <= 3} aria-label={`Remove task ${row.id}`} onClick={() => setRows(rows.filter((_, i) => i !== index))}>Remove</button></div>)}<div className="metric-actions"><button disabled={rows.length >= 12} onClick={() => { const next = Math.max(...rows.map(r => Number(r.id.slice(1)))) + 1; setRows([...rows, { id: `T${next}`, y: 0, a: 0, b: 0 }]); }}>Add task</button><button onClick={() => setRows(rows.map(r => ({ ...r, a: r.y, b: r.y })))}>Copy targets to both predictions</button><button onClick={() => setRows(rows.map(r => ({ ...r, y: 4, a: 4, b: 4 })))}>All targets and predictions = 4</button></div><div className="metric-paired"><label className="metric-field">Display unit<select aria-label="Display unit" value={unit} onChange={e => setUnit(Number(e.target.value))}><option value={1}>Minutes</option><option value={60}>Seconds (×60)</option></select></label><NumericField label="Fitted training-mean baseline (minutes)" value={trainingMean} onChange={setTrainingMean} min={-100} max={100}/></div>{!valid && <p className="metric-input-error" role="alert">Use 3–12 tasks and finite values from −100 to 100 base minutes.</p>}{valid ? <div className="metric-response"><Feedback live={false}><p>MAE: A {fmt(a.mae)}, B {fmt(b.mae)}. RMSE: A {fmt(a.rmse)}, B {fmt(b.rmse)}.</p><p>A minus B: MAE {(a.mae - b.mae).toExponential(6)}; RMSE {(a.rmse - b.rmse).toExponential(6)}. Negative differences mean A has less error; positive differences mean B has less error. Converting minutes to seconds scales both differences by 60 without changing their signs.</p></Feedback><ResidualGeometry rows={rows} unit={unit} trainingMean={trainingMean} onForecastChange={(id, key, value) => setRows(current => current.map(row => row.id === id ? { ...row, [key]: value } : row))}/></div> : <p className="metric-status">Correct the invalid inputs to resume the residual geometry and scores.</p>}<div className="metric-actions"><button onClick={() => { setRows(copy(RESIDUAL_ROWS)); setUnit(1); setTrainingMean(3);  }}>Reset residual investigation</button></div><p className="metric-transfer"><strong>Transfer:</strong> change A’s fifth prediction from 4 to 8, then change an observed target. Explain the changed preference. Switch minutes to seconds and identify which metrics scale linearly, quadratically, or not at all.</p></section>;
+/* ============================================================ §4 · admit one score block at a time */
+
+const scoreSets = {
+  given: { name: 'Scores as given', rows: METRIC_ROWS },
+  lowered: { name: 'C lowered to 0.45', rows: METRIC_ROWS.map(row => (row.id === 'C' ? { ...row, score: 0.45 } : row)) },
+  equal: { name: 'Every score 0.5', rows: METRIC_ROWS.map(row => ({ ...row, score: 0.5 })) },
+};
+
+export function RankingStepLab() {
+  const [set, setSet] = useState('given');
+  const [step, setStep] = useState(1);
+  const rows = scoreSets[set].rows;
+  const model = rankingMetrics(rows);
+  const last = model.points.length - 1;
+  const k = Math.min(step, last);
+  const point = model.points[k], previous = model.points[Math.max(0, k - 1)];
+  const admitted = model.groups[k - 1];
+  const gain = k ? point.recall - previous.recall : 0;
+  const choose = value => { setSet(value); setStep(1); };
+  return <Investigation id="ranking-blocks" kicker="Investigation" title="Lower the threshold one score block at a time">
+    <Key items={[...itemKey, { name: 'current point', colour: ink.focus, mark: 'circle' }]} />
+    <ThresholdDrawing rows={rows} threshold={k ? point.threshold : Infinity} quadrants={false} />
+    <div className="em-controls">
+      <label className="em-field"><span>Score set</span>
+        <select value={set} onChange={event => choose(event.target.value)}>
+          {Object.entries(scoreSets).map(([key, value]) => <option key={key} value={key}>{value.name}</option>)}
+        </select>
+      </label>
+    </div>
+    <div className="em-pair"><CurvePanel rows={rows} kind="roc" upTo={k} /><CurvePanel rows={rows} kind="pr" upTo={k} /></div>
+    <div className="em-controls">
+      <div className="em-buttons">
+        <button type="button" disabled={k === 0} onClick={() => setStep(k - 1)}>Back</button>
+        <button type="button" disabled={k === last} onClick={() => setStep(k + 1)}>Admit the next block</button>
+        <button type="button" onClick={() => setStep(1)}>Reset</button>
+      </div>
+    </div>
+    <p className="em-readout" aria-live="polite">
+      {k === 0
+        ? <>Threshold above every score: nothing is flagged, so the curves start at recall 0 and precision is undefined.</>
+        : <>Block {k} of {last} admits {admitted.rows.map(row => row.id).join(' and ')} at score {round(admitted.score, 2)}: TP {point.tp}, FP {point.fp}.{' '}
+          ROC point ({round(point.fpr, 3)}, {round(point.recall, 3)}); precision {ratioText(point.tp, point.tp + point.fp)}.{' '}
+          {gain > 0 ? <>AP term: recall gain {round(gain, 3)} × precision {round(point.precision, 3)} = {round(gain * point.precision, 4)}.</> : <>No recall gain, so no AP term.</>}</>}
+      {k === last && <> Every block is in: ROC-AUC {round(model.auc, 6)}, AP {round(model.ap, 6)}.</>}
+    </p>
+  </Investigation>;
 }
 
-export function RetrievalOrderLab() {
-  const title = useId();
-  const [rows, setRows] = useState(copy(DOCUMENT_ROWS)), [baseline, setBaseline] = useState(copy(DOCUMENT_ROWS)), [cutoff, setCutoff] = useState(3), [gain, setGain] = useState('exponential');
-  const valid = rows.length >= 3 && rows.length <= 10 && rows.every(r => Number.isInteger(r.grade) && r.grade >= 0 && r.grade <= 5);
-    const before = valid ? retrievalMetrics(baseline, cutoff, gain) : null, after = valid ? retrievalMetrics(rows, cutoff, gain) : null;
-  const move = (index, offset, control) => { const next = [...rows]; [next[index], next[index + offset]] = [next[index + offset], next[index]]; setRows(next); requestAnimationFrame(() => { if (control?.isConnected) (control.disabled ? control.closest('li').querySelector('button:not(:disabled)') : control)?.focus(); }); };
-  const reset = () => { setRows(copy(DOCUMENT_ROWS)); setBaseline(copy(DOCUMENT_ROWS)); setCutoff(3); setGain('exponential');  };
-  return <section className="metric-lab" data-live-exploration="evaluation-metrics" data-metric-lab="retrieval" aria-labelledby={title}><h3 id={title}>Investigation · reorder a judged document shelf</h3><p>Current reference order: <strong>{baseline.map(r => `${r.id}:${r.grade}`).join(' · ')}</strong>. Propose a new order or grade below. Up and Down buttons work by keyboard and keep focus on the same document control; no dragging is required.</p><ol className="metric-draft-order">{rows.map((row, index) => <li key={row.id}><strong>#{index + 1} {row.id}</strong><NumericField label={`${row.id} relevance grade`} value={row.grade} min={0} max={5} step={1} onChange={grade => setRows(rows.map(r => r.id === row.id ? { ...r, grade } : r))}/><button disabled={index === 0} aria-label={`Move ${row.id} up`} onClick={event => move(index, -1, event.currentTarget)}>↑ Up</button><button disabled={index === rows.length - 1} aria-label={`Move ${row.id} down`} onClick={event => move(index, 1, event.currentTarget)}>↓ Down</button><button disabled={rows.length <= 3} aria-label={`Remove document ${row.id}`} onClick={() => { setRows(rows.filter(r => r.id !== row.id)); setBaseline(baseline.filter(r => r.id !== row.id)); setCutoff(Math.min(cutoff, rows.length - 1)); }}>Remove</button></li>)}</ol><div className="metric-actions"><button disabled={rows.length >= 10} onClick={() => { const id = `D${Math.max(...rows.map(r => Number(r.id.slice(1)))) + 1}`, row = { id, grade: 0 }; setRows([...rows, row]); setBaseline([...baseline, { ...row }]); }}>Add grade-zero document</button><button onClick={() => setRows(rows.map(r => ({ ...r, grade: 0 })))}>Set all proposed grades to zero</button><button onClick={reset}>Reset retrieval investigation</button></div><p>Adding or removing a document changes the declared candidate set in both reference and proposal. Grade 0 is an explicit constructed nonrelevance judgment here; it must not stand in for an unknown judgment in real evaluation.</p><div className="metric-paired"><label className="metric-field">Cutoff K<select aria-label="Cutoff K" value={cutoff} onChange={e => setCutoff(Number(e.target.value))}>{rows.map((_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}</select></label><label className="metric-field">Gain convention<select aria-label="Gain convention" value={gain} onChange={e => setGain(e.target.value)}><option value="exponential">Exponential: 2^grade − 1</option><option value="linear">Linear: grade</option></select></label></div>{!valid && <p className="metric-input-error" role="alert">Enter integer relevance grades 0–5 for 3–10 documents.</p>}{valid ? <div className="metric-response"><Feedback   ><p>{['precision', 'rr', 'ap', 'ndcg'].map(key => `${key}: ${fmt(before[key])} → ${fmt(after[key])}`).join(' · ')}</p></Feedback><RetrievalShelves rows={rows} cutoff={cutoff} gain={gain}/><button onClick={() => { setBaseline(copy(rows));  }}>Use this shelf as the next reference</button></div> : <p className="metric-status">Correct the invalid inputs to resume the retrieval comparison.</p>}<p className="metric-transfer"><strong>Transfer:</strong> first move D2 above D1. Then swap the two grade-zero documents and explain the null result. Finally change one grade and compare linear with exponential gains; rebuild the ideal shelf from the same candidates.</p></section>;
+/* ============================================================ §6 · move one forecast */
+
+function residualLayout(W, fs, n) {
+  const labelW = textWidth('T5 y=10', fs) + 8;
+  const rowH = Math.max(2.2 * fs, 36);
+  const top = 6;
+  const axisY = top + n * rowH + 4;
+  const tickY = axisY + 8 + fs;
+  const barTitle = tickY + 1.8 * fs;
+  const barRow = 1.6 * fs + 6;
+  return { labelW, rowH, top, axisY, tickY, barTitle, barRow, height: barTitle + 4 * barRow + 0.6 * fs };
+}
+
+function ResidualDrawing({ rows }) {
+  const a = regressionMetrics(rows, 'a'), b = regressionMetrics(rows, 'b');
+  const describe = `Five tasks on a minutes ruler from −2 to 12. ${rows.map(r => `${r.id}: observed ${r.y}, A ${r.a}, B ${r.b}`).join('; ')}. MAE A ${round(a.mae, 3)}, B ${round(b.mae, 3)}; RMSE A ${round(a.rmse, 3)}, B ${round(b.rmse, 3)}.`;
+  return <Canvas label={describe} maxWidth={760} height={(W, fs) => residualLayout(W, fs, rows.length).height}>{({ width: W, fs }) => {
+    const g = residualLayout(W, fs, rows.length);
+    const L = g.labelW + 6, R = W - 12;
+    const x = v => L + (R - L) * (v + 2) / 14;
+    const valueW = textWidth('5.367', fs) + 10;
+    const nameW = textWidth('RMSE B', fs) + 10;
+    const bx = nameW, scale = v => (W - valueW - bx) * v / 6;
+    const bars = [['MAE A', a.mae, ink.cyan], ['MAE B', b.mae, ink.violet], ['RMSE A', a.rmse, ink.cyan], ['RMSE B', b.rmse, ink.violet]];
+    return <>
+      {rows.map((r, i) => {
+        const cy = g.top + i * g.rowH + g.rowH / 2;
+        return <g key={r.id}>
+          <Label x={2} y={cy + 0.35 * fs} fill={ink.light}>{r.id} y={round(r.y)}</Label>
+          <line className="em-guide" x1={L} x2={R} y1={cy} y2={cy} />
+          <line x1={x(r.y)} x2={x(r.a)} y1={cy - 8} y2={cy - 8} stroke={ink.cyan} strokeWidth="3" />
+          <line x1={x(r.y)} x2={x(r.b)} y1={cy + 8} y2={cy + 8} stroke={ink.violet} strokeWidth="3" />
+          <path d={`M${x(r.a)} ${cy - 14}l6 6 -6 6 -6 -6Z`} fill={ink.cyan} />
+          <path d={`M${x(r.b)} ${cy + 2}l6 6 -6 6 -6 -6Z`} fill={ink.violet} />
+          <circle cx={x(r.y)} cy={cy} r="4.5" fill={ink.light} stroke={ink.ground} />
+        </g>;
+      })}
+      <line className="em-axis" x1={L} x2={R} y1={g.axisY} y2={g.axisY} />
+      {[-2, 0, 4, 8, 12].map(v => <g key={v}>
+        <line className="em-axis" x1={x(v)} x2={x(v)} y1={g.axisY} y2={g.axisY + 5} />
+        <text className="em-tick" x={clampX(x(v), textWidth(round(v), fs), W)} y={g.tickY} textAnchor="middle">{round(v)}</text>
+      </g>)}
+      <Label x={2} y={g.barTitle} fill={ink.light}>error size, minutes (0–6 scale)</Label>
+      {bars.map(([name, value, colour], k) => {
+        const cy = g.barTitle + 0.6 * fs + k * g.barRow + g.barRow / 2;
+        return <g key={name}>
+          <Label x={2} y={cy + 0.35 * fs} fill={colour}>{name}</Label>
+          <rect x={bx} y={cy - 0.3 * fs} width={Math.max(1, scale(value))} height={0.6 * fs} fill={colour} />
+          <Label x={bx + scale(value) + 6} y={cy + 0.35 * fs} fill={colour}>{round(value, 3)}</Label>
+        </g>;
+      })}
+    </>;
+  }}</Canvas>;
+}
+
+export function ResidualLab() {
+  const [forecast, setForecast] = useState(4);
+  const rows = RESIDUAL_ROWS.map(row => (row.id === 'T5' ? { ...row, a: forecast } : row));
+  const a = regressionMetrics(rows, 'a'), b = regressionMetrics(rows, 'b');
+  const verdict = (x, y) => (Math.abs(x - y) < 1e-12 ? 'tie' : x < y ? 'A' : 'B');
+  const maeWinner = verdict(a.mae, b.mae), rmseWinner = verdict(a.rmse, b.rmse);
+  return <Investigation id="residual-forecast" kicker="Investigation" title="Shrink A's one large miss and watch which score changes its verdict">
+    <Key items={[{ name: 'observed', colour: ink.light, mark: 'circle' }, { name: 'A forecast and error', colour: ink.cyan, mark: 'diamond' }, { name: 'B forecast and error', colour: ink.violet, mark: 'diamond' }]} />
+    <ResidualDrawing rows={rows} />
+    <div className="em-controls">
+      <Slider label="A's forecast for T5, minutes" value={forecast} min={-2} max={12} step={0.25} onChange={setForecast} format={v => round(v, 2)} />
+      <div className="em-buttons"><button type="button" onClick={() => setForecast(4)}>Reset to 4</button></div>
+    </div>
+    <p className="em-readout" aria-live="polite">
+      A's errors are [0, 0, 0, 0, {round(10 - forecast, 2)}]; B's stay [2, 2, 2, 2, 2].{' '}
+      MAE: A {round(a.mae, 3)}, B {round(b.mae, 3)}, so {maeWinner === 'tie' ? 'they tie' : `${maeWinner} is lower`}.{' '}
+      RMSE: A {round(a.rmse, 3)}, B {round(b.rmse, 3)}, so {rmseWinner === 'tie' ? 'they tie' : `${rmseWinner} is lower`}.
+    </p>
+  </Investigation>;
+}
+
+/* ============================================================ §7 · reorder the shelf */
+
+const swaps = [1, 2, 3, 4];
+
+export function RetrievalSwapLab() {
+  const [order, setOrder] = useState(DOCUMENT_ROWS);
+  const [pick, setPick] = useState(1);
+  const result = retrievalMetrics(order, 3);
+  const swap = () => setOrder(current => {
+    const next = [...current];
+    [next[pick - 1], next[pick]] = [next[pick], next[pick - 1]];
+    return next;
+  });
+  return <Investigation id="retrieval-shelf" kicker="Investigation" title="Swap two neighbouring documents and read every metric again">
+    <Key items={[{ name: 'discounted gain counted in DCG@3', colour: ink.cyan, mark: 'block' }, { name: 'cutoff K = 3', colour: ink.focus, line: true, dash: '5 4' }]} />
+    <ShelfDrawing order={order} cutoff={3} />
+    <div className="em-controls">
+      <label className="em-field"><span>Ranks to swap</span>
+        <select value={pick} onChange={event => setPick(Number(event.target.value))}>
+          {swaps.map(r => <option key={r} value={r}>{r} and {r + 1}</option>)}
+        </select>
+      </label>
+      <div className="em-buttons">
+        <button type="button" onClick={swap}>Swap</button>
+        <button type="button" onClick={() => setOrder(DOCUMENT_ROWS)}>Reset</button>
+      </div>
+    </div>
+    <p className="em-readout" aria-live="polite">
+      Order {order.map(r => `${r.id} (rel ${r.grade})`).join(', ')}. Precision@3 = {ratioText(Math.round(result.precision * 3), 3)};{' '}
+      reciprocal rank = {round(result.rr, 3)}; AP = {round(result.ap, 6)};{' '}
+      DCG@3 = {round(result.dcg, 6)} of ideal {round(result.idcg, 6)}, so NDCG@3 = {round(result.ndcg, 6)}.
+    </p>
+  </Investigation>;
 }

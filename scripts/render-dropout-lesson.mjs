@@ -17,7 +17,7 @@ const { jsx, sections } = renderPreparedLesson(manuscript, { preserveOpeningFrom
     ['For a sampled branch bit,', '<DropoutBranchLab />'],
     ['In the expression', '<DropoutDepthLab />'],
     ['For MC dropout,', '<DropoutModeLab />'],
-    ['Read `mask_values`', '<DropoutProgram title="Read the scratch mask and its axis contract" start="def mask_values" end="def fixtures" />'],
+    ['Read `mask_values`', '<DropoutProgram title="Read the scratch mask and its axis contract" start="def mask_values" end="def worked_examples" />'],
     ['This standalone code needs compatible', '<DropoutProgram file="dropout-library-checks.py" title="Read the matched library checks and locked-feature solution" />'],
     ['The recorded run used', '<DropoutProgram />'],
     ['**Investigate:**', '<DropoutMeasuredLab />'],

@@ -10,55 +10,44 @@ const colour=[LEFT,RIGHT],number=v=>flowNumber(v,9);
 export function GaussianTrialBoundLab() {
   const [share,setShare]=useState(0.5),state=trialBound(share);
   return <FlowLab id="gmm-d52" label="Change auxiliary trial membership while keeping the observed joint contributions fixed">
-    <GaussianDrawing id="D52" title="Trial shares multiply fixed log joints and their own negative logarithms" width={820} height={1120} adaptive
-      description={`Trial Left share ${share}, Right share ${1-share}; fixed joint densities point3/point1. Expected log joint Q ${state.Q}, entropy H ${state.H}, F Q plus H ${state.F}. Observed log density ell ${state.ell}; KL gap ${state.gap}. Trial q is not a mixture weight. Zero shares contribute zero by a limit. Separate unsupported positive mass on zero joint gives an infinite bound loss.`}>
+    <GaussianDrawing id="D52" title="Trial shares multiply fixed log joints and their own negative logarithms" width={820} height={575}
+      description={`Trial Left share ${number(share)}, Right share ${number(1-share)}; fixed joint densities 0.3 and 0.1. Expected log joint Q ${number(state.Q)}, entropy H ${number(state.H)}, F = Q + H = ${number(state.F)}. Observed log density ℓ ${number(state.ell)}; gap ${number(state.gap)}. Trial q is not a mixture weight; a zero share contributes zero by a limit.`}>
       {width=>{
         const barWidth=width-70,x=value=>60+(value+3)*(width-90)/3;
         return <>
           <text x="20" y="25">Trial q; fixed joint = (0.3, 0.1)</text>
           <text x="20" y="54" fill={LEFT}>Left q = {number(share)}</text><text x="20" y="82" fill={RIGHT}>Right q = {number(1-share)}</text>
-          <rect x="35" y="101" width={barWidth*share} height="16" fill={LEFT}/><rect x={35+barWidth*share} y="101" width={barWidth*(1-share)} height="16" fill={RIGHT}/>
-          <text x="20" y="146">One unit of auxiliary membership</text>
+          <rect x="35" y="99" width={barWidth*share} height="16" fill={LEFT}/><rect x={35+barWidth*share} y="99" width={barWidth*(1-share)} height="16" fill={RIGHT}/>
           {state.terms.map((term,k)=>{
-            const y=184+k*222;
+            const y=158+k*100;
             return <g key={term.id} data-bound-term={term.id} data-bound-share={term.share} data-bound-qterm={term.expectedJoint} data-bound-hterm={term.entropy}>
-              <text x="20" y={y} fill={colour[k]}>{term.id}: q = {number(term.share)}</text>
-              <text x="20" y={y+30}>× log joint {number(term.logJoint)}</text>
-              <MixtureArrow points={[[width/2,y+41],[width/2,y+65]]} color={colour[k]}/>
-              <text x="20" y={y+93} fill={colour[k]}>Q contribution: {number(term.expectedJoint)}</text>
-              <text x="20" y={y+128}>−q × log q</text>
-              <MixtureArrow points={[[width/2,y+139],[width/2,y+160]]} color={colour[k]}/>
-              <text x="20" y={y+190} fill={colour[k]}>H contribution: {number(term.entropy)}</text>
+              <text x="20" y={y} fill={colour[k]}>{term.id} · log joint {flowNumber(term.logJoint,6)}</text>
+              <text x="20" y={y+28}>q × log joint = {number(term.expectedJoint)}</text>
+              <text x="20" y={y+56}>−q × log q = {number(term.entropy)}</text>
             </g>;
           })}
-          <text x="20" y="638">Sum Q terms: {number(state.Q)}</text><text x="20" y="669">Sum H terms: {number(state.H)}</text>
-          <MixtureArrow points={[[width/2,681],[width/2,705]]}/>
-          <text x="20" y="737" fill={SUM}>F = Q + H = {number(state.F)}</text>
-          <text x="20" y="775">Common linear log-density ruler</text>
-          <line x1={x(-3)} x2={x(0)} y1="835" y2="835" stroke={REFERENCE}/>
-          {[-3,-2,-1,0].map(v=><text key={v} x={x(v)} y="867" textAnchor="middle">{v}</text>)}
-          <circle data-bound-f={state.F} cx={x(state.F)} cy="835" r="5" fill={SUM}/>
-          <circle data-bound-ell={state.ell} cx={x(state.ell)} cy="835" r="7" fill="none" stroke={INK} strokeWidth="2"/>
-          <path d={`M${x(state.F)},805 v-10 H${x(state.ell)} v10`} fill="none" stroke={SUM}/>
-          <text x="20" y="907" fill={SUM}>Filled point F: {number(state.F)}</text>
-          <text x="20" y="937">Open point ℓ: {number(state.ell)}</text>
-          <text data-bound-gap={state.gap} x="20" y="967">Bracket gap ℓ − F: {number(state.gap)}</text>
-          <text x="20" y="1005">q = 0: its Q and H terms are 0.</text>
-          <text x="20" y="1044">Separate unsupported example:</text>
-          <text x="20" y="1073">qRight = 0.5, jointRight = 0</text>
-          <text x="20" y="1102">Q = −∞, F = −∞; no finite point</text>
+          <text x="20" y="372">Q = {number(state.Q)} · H = {number(state.H)}</text>
+          <text x="20" y="402" fill={SUM}>F = Q + H = {number(state.F)}</text>
+          <path d={`M${x(state.F)},438 v-10 H${x(state.ell)} v10`} fill="none" stroke={SUM}/>
+          <line x1={x(-3)} x2={x(0)} y1="465" y2="465" stroke={REFERENCE}/>
+          {[-3,-2,-1,0].map(v=><g key={v}><line x1={x(v)} x2={x(v)} y1="465" y2="470" stroke={REFERENCE}/><text x={x(v)} y="494" textAnchor="middle">{v}</text></g>)}
+          <circle data-bound-f={state.F} cx={x(state.F)} cy="465" r="5" fill={SUM}/>
+          <circle data-bound-ell={state.ell} cx={x(state.ell)} cy="465" r="7" fill="none" stroke={INK} strokeWidth="2"/>
+          <text x="20" y="530">● F · ○ ℓ = {number(state.ell)} · log units</text>
+          <text data-bound-gap={state.gap} x="20" y="560">Gap ℓ − F = {number(state.gap)}</text>
         </>;
       }}
     </GaussianDrawing>
     <FlowControls><FlowSlider name="Trial Left membership q" value={share} onChange={setShare} min={0} max={1} step={0.01}/><button type="button" onClick={()=>setShare(0.5)}>Reset</button></FlowControls>
     <FlowReadout>Trial membership <strong>{number(share)}</strong> gives bound <strong>{number(state.F)}</strong> and gap <strong>{number(state.gap)}</strong>; the observed log density stays <strong>{number(state.ell)}</strong> because its joint contributions have not changed.</FlowReadout>
+    <p>A zero share contributes zero to both Q and H, by the limit 0 log 0 = 0. A separate unsupported case is different: trial share 0.5 on a joint contribution of exactly 0 gives Q = −∞ and F = −∞, with no finite point on the ruler.</p>
   </FlowLab>;
 }
 
 export function GaussianTouchingBoundLadder() {
   const state=touchingCycle(),stages=[{name:'Old touching state',...state.old},{name:'M: old q stays fixed',...state.afterM},{name:'E: new θ stays fixed',...state.afterE}];
   return <GaussianDrawing id="D53" title="Old touching bound, M improvement and E touching equality on one numerical scale" width={900} height={width=>width<750?2215:985} adaptive
-    description={`Actual four-row cycle: old Q ${state.old.Q}, H ${state.old.H}, F equals ell ${state.old.ell}; M with old q Q ${state.afterM.Q}, H ${state.afterM.H}, F ${state.afterM.F}, ell ${state.afterM.ell}; fresh E Q ${state.afterE.Q}, H ${state.afterE.H}, F equals same new ell. All marks use linear vertical nats from minus9 to2. Bound gain ${state.boundGain}, likelihood gain ${state.likelihoodGain}, remaining gap ${state.gap}.`}>
+    description={`Actual four-row cycle: old Q ${state.old.Q}, H ${state.old.H}, F equals ell ${state.old.ell}; M with old q Q ${state.afterM.Q}, H ${state.afterM.H}, F ${state.afterM.F}, ell ${state.afterM.ell}; fresh E Q ${state.afterE.Q}, H ${state.afterE.H}, F equals same new ell. All marks use linear vertical nats from −9 to 2. Bound gain ${state.boundGain}, likelihood gain ${state.likelihoodGain}, remaining gap ${state.gap}.`}>
     {width=>{
       const stacked=width<750,panelWidth=stacked?width:width/3;
       return <>
@@ -102,7 +91,7 @@ export function GaussianTouchingBoundLadder() {
 export function GaussianJensenGeometry() {
   const state=jensenWitness();
   return <GaussianDrawing id="D54" title="The logarithm of an average sits above the chord's weighted log height" width={820} height={655} adaptive
-    description={`Fixed joint contributions point3 and point1, trial shares one half each, ratios point6 and point2. The chord midpoint at coordinate point4 has height ${state.weightedLogs}; log point4 is ${state.logAverage}. Their vertical gap is ${state.gap}. The log curve is concave; this does not claim global mixture-parameter concavity. Zero q terms are limits outside the finite-ratio picture.`}>
+    description={`Fixed joint contributions 0.3 and 0.1, trial shares one half each, ratios 0.6 and 0.2. The chord midpoint at coordinate 0.4 has height ${state.weightedLogs}; log 0.4 is ${state.logAverage}. Their vertical gap is ${state.gap}. The log curve is concave; this does not claim global mixture-parameter concavity. Zero q terms are limits outside the finite-ratio picture.`}>
     {width=>{
       const x=v=>70+(v-0.1)*(width-110)/0.6,y=v=>335-(v+2.5)*225/2.25;
       const curve=Array.from({length:91},(_,i)=>{const value=0.1+i*0.6/90;return `${i?'L':'M'}${x(value)},${y(Math.log(value))}`;}).join(' ');
@@ -118,8 +107,8 @@ export function GaussianJensenGeometry() {
         <line data-jensen-gap={state.gap} x1={x(0.4)} x2={x(0.4)} y1={y(state.weightedLogs)} y2={y(state.logAverage)} stroke={SUM} strokeWidth="3"/>
         <text x="20" y="407">Horizontal: joint / q · linear</text><text x="20" y="437">Vertical: natural log · linear</text>
         <text x="20" y="476" fill={INK}>Light curve: log of the coordinate</text>
-        <text x="20" y="506" fill={RIGHT}>Blue chord: average log {number(state.weightedLogs)}</text>
-        <text x="20" y="536" fill={SUM}>Amber: log average {number(state.logAverage)}</text>
+        <text x="20" y="506" fill={RIGHT}>Chord: mean log {flowNumber(state.weightedLogs,6)}</text>
+        <text x="20" y="536" fill={SUM}>Amber: log mean {flowNumber(state.logAverage,6)}</text>
         <text x="20" y="566">Vertical gap: {number(state.gap)}</text>
         <text x="20" y="605">Posterior q: both ratios become 0.4.</text>
         <text x="20" y="634">q = 0 uses a limit, not a finite ratio.</text>

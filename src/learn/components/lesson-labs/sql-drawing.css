@@ -1,0 +1,85 @@
+/* Drawings, labs and lesson-level rules for the SQL, relational data and transactions lesson.
+   Sizes are in em so everything follows the reader's text. Hue follows identity: sensor A blue,
+   sensor B violet, sensor C pink (the Pandas lesson uses the same three hues for its join keys).
+   Cream marks structure (table names, column headers, PK/FK tags). Amber marks the selected or
+   current item and committed credits; hatched amber marks a pending (uncommitted) value. Rose marks
+   a row that a filter removed, a failed statement or a broken invariant. A hatched band marks NULL.
+   No green or olive. */
+
+/* Lesson-level rules (formerly taken from the shared data-foundations stylesheet). */
+.sql-lesson .sql-deeper { border-top: 1px solid #383229; margin: 1.75em 0; padding-top: .6em; }
+.sql-lesson details.sql-deeper > summary { color: #e2b55a; cursor: pointer; padding: .75em 0; }
+
+/* Figures sit on the page background: no frame, fill or title. */
+.sqd-figure { margin: 1.6em 0 1.2em; min-width: 0; max-width: 100%; }
+.sqd-figure > .sqd-svg + .sqd-svg { margin-top: 1.4em; }
+.sqd-figure figcaption { margin-top: .7em; color: #c9c3b5; font-size: .9em; line-height: 1.6; }
+.sqd-svg { display: block; max-width: 100%; height: auto; overflow: visible; margin: 0 auto 0 0; }
+
+.sqd-svg .sqd-t { fill: #d6cfbf; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+.sqd-svg .sqd-t.is-ink { fill: #ece5d5; }
+.sqd-svg .sqd-t.is-dim { fill: #aaa293; }
+.sqd-svg .sqd-t.is-cream { fill: #fff1cf; }
+.sqd-svg .sqd-t.is-amber { fill: #f0c978; }
+.sqd-svg .sqd-t.is-rose { fill: #f29a8b; }
+.sqd-svg .sqd-t.is-a { fill: #9cc4ef; }
+.sqd-svg .sqd-t.is-b { fill: #c8b8f2; }
+.sqd-svg .sqd-t.is-c { fill: #f3a9d4; }
+
+.sqd-svg .sqd-box { fill: #141416; stroke: #6f6a60; stroke-width: .06; }
+.sqd-svg .sqd-box.is-head { fill: #1d1b16; stroke: #b9ae95; }
+.sqd-svg .sqd-box.is-tag { fill: #1d1b16; stroke: #e6dcc4; stroke-width: .07; }
+.sqd-svg .sqd-box.is-a { fill: #121a24; stroke: #7fa9d8; }
+.sqd-svg .sqd-box.is-b { fill: #1a1724; stroke: #a995e6; }
+.sqd-svg .sqd-box.is-c { fill: #23141d; stroke: #e08cbd; }
+.sqd-svg .sqd-box.is-copy { stroke-dasharray: .3 .16; stroke-width: .08; }
+.sqd-svg .sqd-box.is-partial { stroke-dasharray: .3 .18; }
+.sqd-svg .sqd-box.is-removed { fill: #1a1414; stroke: #e07f70; stroke-dasharray: .25 .15; stroke-width: .07; }
+.sqd-svg .sqd-box.is-lost { fill: none; stroke: #e07f70; stroke-dasharray: .25 .15; stroke-width: .07; }
+.sqd-svg .sqd-box.is-kept { fill: #2a2214; stroke: #e8b85c; stroke-width: .1; }
+.sqd-svg .sqd-box.is-pick { fill: none; stroke: #f0c978; stroke-width: .16; }
+.sqd-svg .sqd-box.is-future { fill: none; stroke: #5f5a51; stroke-dasharray: .25 .18; }
+.sqd-svg .sqd-box.is-done { fill: #18171a; stroke: #8e8778; }
+.sqd-svg .sqd-box.is-fail { fill: #2a1714; stroke: #e07f70; stroke-width: .08; }
+.sqd-svg .sqd-box.is-gate { fill: #2a2214; stroke: #e8b85c; stroke-width: .08; }
+.sqd-svg .sqd-box.is-track { fill: #23211c; stroke: none; }
+.sqd-svg .sqd-bar { fill: #e8b85c; }
+.sqd-svg .sqd-bar.is-pending { fill: url(#sqd-pending); stroke: #e8b85c; stroke-width: .07; }
+
+.sqd-svg .sqd-hatch { fill: none; stroke: #b3ab9c; stroke-width: .06; }
+.sqd-svg .sqd-tick { fill: none; stroke: #f0c978; stroke-width: .11; stroke-linecap: round; stroke-linejoin: round; }
+.sqd-svg .sqd-rule { fill: none; stroke: #8e8778; stroke-width: .07; }
+.sqd-svg .sqd-rule.is-amber { stroke: #e8b85c; stroke-width: .1; }
+.sqd-svg .sqd-rule.is-cream { stroke: #e6dcc4; stroke-width: .09; }
+
+.sqd-svg .sqd-wire__line { fill: none; stroke: #b9b2a3; stroke-width: .08; }
+.sqd-svg .sqd-wire__head { fill: #b9b2a3; }
+.sqd-svg .sqd-wire.is-a .sqd-wire__line { stroke: #8fbbec; }
+.sqd-svg .sqd-wire.is-a .sqd-wire__head { fill: #8fbbec; }
+.sqd-svg .sqd-wire.is-b .sqd-wire__line { stroke: #b9a7ee; }
+.sqd-svg .sqd-wire.is-b .sqd-wire__head { fill: #b9a7ee; }
+.sqd-svg .sqd-wire.is-c .sqd-wire__line { stroke: #ea9cc8; }
+.sqd-svg .sqd-wire.is-c .sqd-wire__head { fill: #ea9cc8; }
+.sqd-svg .sqd-wire.is-amber .sqd-wire__line { stroke: #e8b85c; }
+.sqd-svg .sqd-wire.is-amber .sqd-wire__head { fill: #e8b85c; }
+.sqd-svg .sqd-wire.is-neutral .sqd-wire__line { stroke: #d6cfbf; }
+.sqd-svg .sqd-wire.is-neutral .sqd-wire__head { fill: #d6cfbf; }
+.sqd-svg .sqd-wire.is-faint { opacity: .38; }
+.sqd-svg .sqd-wire.is-strong .sqd-wire__line { stroke-width: .15; }
+
+/* Selectable result rows in the join lab. */
+.sqd-svg .sqd-row { cursor: pointer; }
+.sqd-svg .sqd-row:focus { outline: none; }
+.sqd-svg .sqd-row:focus-visible .sqd-focus { stroke: #fff1cf; stroke-width: .1; stroke-dasharray: .2 .14; fill: none; }
+.sqd-svg .sqd-focus { fill: none; stroke: none; }
+.sqd-svg .sqd-hit { fill: transparent; }
+
+/* Labs: drawing first, then one wrapping row of controls, then one live sentence. */
+.wc-lab[data-investigation^="sql-"] :is(button, select) { min-height: 44px; }
+.sqd-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5em .9em; margin: .9em 0 .6em; }
+.wc-lab .sqd-controls label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .45em; margin: 0; max-width: 100%; min-width: 0; }
+.wc-lab .sqd-controls input[type="checkbox"] { width: 1.15em; height: 1.15em; margin: 0; accent-color: #e0b853; }
+.sqd-controls select { max-width: 100%; }
+.sqd-controls .sqd-step { white-space: nowrap; color: #d7d3c3; }
+.sqd-readout { margin: .4em 0 0; color: #ddd6c8; line-height: 1.6; overflow-wrap: break-word; }
+.sqd-readout strong { color: #f0c978; }

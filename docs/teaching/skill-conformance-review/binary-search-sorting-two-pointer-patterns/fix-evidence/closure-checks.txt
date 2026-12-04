@@ -1,0 +1,4 @@
+wordbreak (final build):
+no broken words
+boxedge: no text crossing box edges
+arrowtext: no stroke-through-text hits

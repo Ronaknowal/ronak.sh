@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useId, useState } from 'react';
+import React, { createContext, useContext, useId, useLayoutEffect, useRef, useState } from 'react';
 import { FlowControls, FlowReadout } from '../LessonFlow.jsx';
 import { NeuralNumber, NeuralSelect } from '../NeuralLessonElements.jsx';
 import { direction, subtract, IDS, ORDER } from './ica-models.mjs';
@@ -32,8 +32,39 @@ export function Numeric({ label, value, onChange, min, max, step = 'any', intege
 export { FlowReadout as Readout, NeuralSelect as Select };
 export function Panels({ children }) { return <div className="ica-panels">{children}</div>; }
 export function Key({ entries }) { return <ul className="ica-key">{entries.map(([label, color]) => <li key={label}><span style={{ borderColor: color }} />{label}</li>)}</ul>; }
-export function Matrix({ name, rows, headers, rowLabels, colors, selectedRow }) {
-  return <div className="ica-matrix"><p>{name}</p><div tabIndex={0} role="region" aria-label={`${name}; scroll when needed`} className="ica-table-scroll"><table><thead>{headers && <tr><th scope="col">{rowLabels ? 'row' : ''}</th>{headers.map((text, i) => <th key={i} scope="col">{text}</th>)}</tr>}</thead><tbody>{rows.map((row, i) => <tr key={i} className={i === selectedRow ? 'ica-selected' : ''}><th scope="row">{rowLabels?.[i] ?? i + 1}</th>{row.map((value, j) => <td key={j} style={{ color: colors?.[j] }}>{typeof value === 'number' || value === null ? number(value) : value}</td>)}</tr>)}</tbody></table></div></div>;
+const textOf = node => node === null || node === undefined || typeof node === 'boolean' ? '' : typeof node === 'string' || typeof node === 'number' ? String(node) : Array.isArray(node) ? node.map(textOf).join('') : textOf(node.props?.children);
+// Cells wrap at word boundaries; when a table still does not fit its column, each row becomes a labelled card.
+export function useFitTable() {
+  const wrap = useRef(null), measure = useRef(null);
+  useLayoutEffect(() => {
+    const el = wrap.current; if (!el) return undefined;
+    let width = -1;
+    const check = force => { if (!force && el.clientWidth === width) return; width = el.clientWidth; el.dataset.cards = 'false'; el.dataset.measure = 'true'; const wide = el.scrollWidth > el.clientWidth + 1; delete el.dataset.measure; el.dataset.cards = wide ? 'true' : 'false'; };
+    measure.current = () => check(true);
+    check(true);
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => check(false));
+    observer?.observe(el);
+    document.fonts?.ready?.then(() => check(true));
+    return () => observer?.disconnect();
+  }, []);
+  // Cell contents change with lab state, so measure again after every render.
+  useLayoutEffect(() => { measure.current?.(); });
+  return wrap;
+}
+const cell = value => typeof value === 'number' || value === null ? number(value) : value === undefined || value === '' ? '—' : value;
+// A table of exact values. Tables longer than limit+2 rows show an excerpt, the row count and a show-all button.
+export function Matrix({ name, rows, headers, rowLabels, colors, selectedRow, limit = 12 }) {
+  const wrap = useFitTable(), [open, setOpen] = useState(false);
+  const long = rows.length > limit + 2, shown = long && !open ? rows.slice(0, limit) : rows;
+  const labels = (headers || []).map(textOf);
+  return <div className="ica-matrix"><p>{name}{long ? ` — ${rows.length} rows${open ? '' : `, first ${limit} shown`}` : ''}</p><div className="ica-table-wrap" ref={wrap} data-cards="false"><table><thead>{headers && <tr><th scope="col">{rowLabels ? 'row' : ''}</th>{headers.map((text, i) => <th key={i} scope="col">{text}</th>)}</tr>}</thead><tbody>{shown.map((row, i) => <tr key={i} className={i === selectedRow ? 'ica-selected' : ''}><th scope="row">{rowLabels?.[i] ?? i + 1}</th>{row.map((value, j) => <td key={j} data-label={labels[j] || ''} style={{ color: colors?.[j] }}>{cell(value)}</td>)}</tr>)}</tbody></table></div>{long && <button type="button" className="ica-table-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? `Show the first ${limit} rows only` : `Show all ${rows.length} rows`}</button>}</div>;
+}
+// Plain text table for the lesson body (no row-header column).
+export function IcaTable({ caption, headers, rows, limit = 12 }) {
+  const wrap = useFitTable(), [open, setOpen] = useState(false);
+  const long = rows.length > limit + 2, shown = long && !open ? rows.slice(0, limit) : rows;
+  const labels = headers.map(textOf);
+  return <div className="ica-matrix ica-lesson-table"><div className="ica-table-wrap" ref={wrap} data-cards="false"><table><caption>{caption}{long ? ` — ${rows.length} rows${open ? '' : `, first ${limit} shown`}` : ''}</caption><thead><tr>{headers.map((text, i) => <th key={i} scope="col">{text}</th>)}</tr></thead><tbody>{shown.map((row, i) => <tr key={i}>{row.map((value, j) => <td key={j} data-label={labels[j]}>{cell(value)}</td>)}</tr>)}</tbody></table></div>{long && <button type="button" className="ica-table-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? `Show the first ${limit} rows only` : `Show all ${rows.length} rows`}</button>}</div>;
 }
 export function Mark({ x, y, id, color = C.neutral, focus = false, size = 4 }) {
   const common = { fill: color, stroke: focus ? C.focus : color, strokeWidth: focus ? 2 : 1 };
@@ -85,13 +116,16 @@ export function Curve({ label, values, xDomain, yDomain, color = C.neutral, sele
   </svg></div>;
 }
 export function ProbabilityGrid({ label, rows, rowLabels, columnLabels }) {
-  return <div className="ica-probability"><p>{label}</p><div className="ica-table-scroll" tabIndex={0} role="region" aria-label={label}><table><thead><tr><th scope="col">joint event</th>{columnLabels.map(v=><th key={v} scope="col">{v}</th>)}<th scope="col">row mass</th></tr></thead><tbody>{rows.map((row,i)=><tr key={i}><th scope="row">{rowLabels[i]}</th>{row.map((mass,j)=><td key={j}><svg viewBox="0 0 60 60" aria-hidden="true"><rect x={30-25*Math.sqrt(mass)} y={30-25*Math.sqrt(mass)} width={50*Math.sqrt(mass)} height={50*Math.sqrt(mass)} fill={C.residual}/>{mass===0&&<path d="M25,25 L35,35 M25,35 L35,25" stroke={C.dim}/>}</svg><span>{number(mass,6)}</span></td>)}<td>{number(row.reduce((a,b)=>a+b,0),6)}</td></tr>)}</tbody></table></div><p className="ica-axis">Cell area ∝ probability; zero cells have no mass. Column masses {columnLabels.map((_,j)=>number(rows.reduce((sum,row)=>sum+row[j],0),6)).join(', ')}.</p></div>;
+  const wrap = useFitTable();
+  return <div className="ica-probability"><p>{label}</p><div className="ica-table-wrap" ref={wrap} data-cards="false"><table><thead><tr><th scope="col">joint event</th>{columnLabels.map(v=><th key={v} scope="col">{v}</th>)}<th scope="col">row mass</th></tr></thead><tbody>{rows.map((row,i)=><tr key={i}><th scope="row">{rowLabels[i]}</th>{row.map((mass,j)=><td key={j} data-label={columnLabels[j]}><svg viewBox="0 0 60 60" aria-hidden="true"><rect x={30-25*Math.sqrt(mass)} y={30-25*Math.sqrt(mass)} width={50*Math.sqrt(mass)} height={50*Math.sqrt(mass)} fill={C.residual}/>{mass===0&&<path d="M25,25 L35,35 M25,35 L35,25" stroke={C.dim}/>}</svg><span>{number(mass,6)}</span></td>)}<td data-label="row mass">{number(row.reduce((a,b)=>a+b,0),6)}</td></tr>)}</tbody></table></div><p className="ica-axis">Cell area ∝ probability; zero cells have no mass. Column masses {columnLabels.map((_,j)=>number(rows.reduce((sum,row)=>sum+row[j],0),6)).join(', ')}.</p></div>;
 }
 export function Atoms({ label, atoms, domain = [-2,2] }) {
   const x = value => 44 + 240*(value-domain[0])/(domain[1]-domain[0]);
+  // Labels of atoms closer than 50 drawing units alternate between two rows.
+  const row=[]; atoms.forEach((atom,i)=>{row[i]=i>0&&Math.abs(x(atom.value)-x(atoms[i-1].value))<50&&!row[i-1];});
   return <div><p>{label}</p><svg viewBox="0 0 328 214" role="img" aria-label={`${label}; ${atoms.map(atom=>`${number(atom.value)} mass ${number(atom.mass)}`).join('; ')}`}>
     <line x1="44" x2="284" y1="158" y2="158" stroke={C.dim}/>
-    {atoms.map((atom,i)=><g key={i}><line x1={x(atom.value)} x2={x(atom.value)} y1="158" y2={158-atom.mass*160} stroke={C.neutral} strokeWidth="3"/><circle cx={x(atom.value)} cy={158-atom.mass*160} r="4" fill={C.neutral}/><text x={x(atom.value)} y={146-atom.mass*160} textAnchor="middle">{number(atom.mass,3)}</text><text x={x(atom.value)} y="182" textAnchor="middle">{number(atom.value,3)}</text></g>)}
+    {atoms.map((atom,i)=>{const lift=row[i]?18:0;return <g key={i}><line x1={x(atom.value)} x2={x(atom.value)} y1="158" y2={158-atom.mass*160} stroke={C.neutral} strokeWidth="3"/><circle cx={x(atom.value)} cy={158-atom.mass*160} r="4" fill={C.neutral}/><text x={x(atom.value)} y={146-atom.mass*160-lift} textAnchor="middle">{number(atom.mass,3)}</text><text x={x(atom.value)} y={182+lift} textAnchor="middle">{number(atom.value,3)}</text></g>;})}
   </svg><p className="ica-axis">Horizontal: projected value; vertical stick height: probability mass.</p></div>;
 }
 export const samplePoints = rows => rows.map((value,i)=>({value,id:IDS[i]}));

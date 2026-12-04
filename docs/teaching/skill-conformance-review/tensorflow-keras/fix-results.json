@@ -1,0 +1,218 @@
+{
+ "build": "dist-fix-tf on port 7041, Edge profile with 32 px default font (html 32 px at 390/768/1280)",
+ "labelcheck_fill_390": {
+  "svgs": 15,
+  "texts": 200,
+  "pageIssues": [],
+  "labs": {
+   "tensorflow-tape": {
+    "states": 16,
+    "issues": 0,
+    "errors": []
+   },
+   "tensorflow-metric": {
+    "states": 600,
+    "issues": 0,
+    "errors": []
+   }
+  }
+ },
+ "labelcheck_fill_768": {
+  "svgs": 15,
+  "texts": 200,
+  "pageIssues": [],
+  "labs": {
+   "tensorflow-tape": {
+    "states": 16,
+    "issues": 0,
+    "errors": []
+   },
+   "tensorflow-metric": {
+    "states": 600,
+    "issues": 0,
+    "errors": []
+   }
+  }
+ },
+ "labelcheck_fill_1280": {
+  "svgs": 15,
+  "texts": 200,
+  "pageIssues": [],
+  "labs": {
+   "tensorflow-tape": {
+    "states": 16,
+    "issues": 0,
+    "errors": []
+   },
+   "tensorflow-metric": {
+    "states": 600,
+    "issues": 0,
+    "errors": []
+   }
+  }
+ },
+ "control_distance_390": {
+  "screen": 844,
+  "controls": [
+   {
+    "label": "Weight w slider",
+    "type": "range",
+    "px": 87
+   },
+   {
+    "label": "Weight w",
+    "type": "number",
+    "px": 78
+   },
+   {
+    "label": "Connected",
+    "type": "button",
+    "px": null
+   },
+   {
+    "label": "Detached: stop_gradient",
+    "type": "button",
+    "px": 355
+   },
+   {
+    "label": "Reset",
+    "type": "button",
+    "px": 504
+   },
+   {
+    "label": "Batch A examples slider",
+    "type": "range",
+    "px": 87
+   },
+   {
+    "label": "Batch A examples",
+    "type": "number",
+    "px": 78
+   },
+   {
+    "label": "Batch A loss slider",
+    "type": "range",
+    "px": 260
+   },
+   {
+    "label": "Batch A loss",
+    "type": "number",
+    "px": 251
+   },
+   {
+    "label": "Batch B examples slider",
+    "type": "range",
+    "px": 433
+   },
+   {
+    "label": "Batch B examples",
+    "type": "number",
+    "px": null
+   },
+   {
+    "label": "Batch B loss slider",
+    "type": "range",
+    "px": 660
+   },
+   {
+    "label": "Batch B loss",
+    "type": "number",
+    "px": 651
+   },
+   {
+    "label": "Reset",
+    "type": "button",
+    "px": 765
+   }
+  ]
+ },
+ "control_distance_1280": {
+  "screen": 900,
+  "controls": [
+   {
+    "label": "Weight w slider",
+    "type": "range",
+    "px": 87
+   },
+   {
+    "label": "Weight w",
+    "type": "number",
+    "px": 78
+   },
+   {
+    "label": "Connected",
+    "type": "button",
+    "px": null
+   },
+   {
+    "label": "Detached: stop_gradient",
+    "type": "button",
+    "px": 355
+   },
+   {
+    "label": "Reset",
+    "type": "button",
+    "px": 355
+   },
+   {
+    "label": "Batch A examples slider",
+    "type": "range",
+    "px": 87
+   },
+   {
+    "label": "Batch A examples",
+    "type": "number",
+    "px": 78
+   },
+   {
+    "label": "Batch A loss slider",
+    "type": "range",
+    "px": 260
+   },
+   {
+    "label": "Batch A loss",
+    "type": "number",
+    "px": 251
+   },
+   {
+    "label": "Batch B examples slider",
+    "type": "range",
+    "px": 433
+   },
+   {
+    "label": "Batch B examples",
+    "type": "number",
+    "px": null
+   },
+   {
+    "label": "Batch B loss slider",
+    "type": "range",
+    "px": 660
+   },
+   {
+    "label": "Batch B loss",
+    "type": "number",
+    "px": 651
+   },
+   {
+    "label": "Reset",
+    "type": "button",
+    "px": 651
+   }
+  ]
+ },
+ "min_label_px": {
+  "390": 14.6,
+  "768": 24.0,
+  "1280": 24.0
+ },
+ "textclip": "only the shared wrapper's visually hidden lab kicker/title at 390, 768, 1280",
+ "boxedge": "no text crossing box edges",
+ "arrowtext": "only the visually hidden lab titles",
+ "wordbreak": "hyphen wraps and long code identifiers wrapping in prose at 390/32 and 768/32; no drawing label",
+ "find_jsx_comma_text": "clean on all four changed .jsx files",
+ "programme_ast_check": [
+  "structure identical apart from string constants: True",
+  "changed string constants: [(48, 'fixture_evaluation', 'evaluation')]"
+ ]
+}

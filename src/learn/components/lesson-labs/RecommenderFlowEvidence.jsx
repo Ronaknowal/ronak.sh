@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import { evidenceLoss, pairEvidence, neighborhoodFlow, shrunkItem, clusterEvidence,
   sum, mean } from '../../data/recommender-flow-evidence-models.js';
 import { RecFigure, RecMatrix, RecOperands, RecQuantity, RecSelect, RecExactObject,
   useRecEvidence, formatRec as n, itemHue } from './RecommenderFlowControls.jsx';
 import './recommender-flow-evidence.css';
-import { RecBars } from './RecommenderFlowDrawing.jsx';
+import { RecBars, RecKey } from './RecommenderFlowDrawing.jsx';
 
 const ids = (length, prefix) => Array.from({ length }, (_, index) => [index, `${prefix}${index}`]);
 const rules = [['raw', 'Raw cosine'], ['adjusted', 'Full-user-mean adjusted'], ['pair', 'Pair-overlap Pearson']];
@@ -122,18 +123,24 @@ export function MaskLossFigure() {
 
 function EventAxis({ state }) {
   const extent = Math.max(31, state.request, ...state.events.map(event => event.tick), ...state.releases);
-  const x = tick => 65 + 700 * tick / extent;
-  return <div className="rec-flow-pan" role="region" tabIndex={0} aria-label="Numeric event-time axis: local scroll">
-    <svg className="rec-flow-timeline" viewBox="0 0 850 220" role="img" aria-label={`All event positions; request ${state.request}; numeric axis 0 to ${extent}`}>
-      <line x1="65" y1="145" x2="765" y2="145" stroke="#aaa" />
-      {Array.from({ length: 5 }, (_, index) => extent * index / 4).map(tick => <g key={tick}>
-        <line x1={x(tick)} y1="140" x2={x(tick)} y2="150" stroke="#aaa" /><text x={x(tick)} y="178" textAnchor="middle">{n(tick)}</text></g>)}
-      {state.events.map((event, index) => <circle key={event.id} cx={x(event.tick)} cy={index < 20 ? 40 : index < 25 ? 80 : 115}
-        r="5" fill={itemHue(event.item)} stroke={event.tick <= state.request ? '#eee' : '#777'} strokeWidth="2"
-        strokeDasharray={event.tick <= state.request ? undefined : '2 2'}><title>{event.id}: U{event.user}/I{event.item}, tick {event.tick}, {event.tick <= state.request ? 'available' : 'future'}</title></circle>)}
-      <line x1={x(state.request)} y1="15" x2={x(state.request)} y2="145" stroke="#e8b44a" strokeWidth="2" />
-      <text x="65" y="208">Invented event tick; rows: original train / choice / assessment</text>
+  const left = 14, right = 346;
+  const x = tick => left + (right - left) * tick / extent;
+  const step = extent <= 40 ? 10 : extent <= 80 ? 20 : 25;
+  const ticks = Array.from({ length: Math.floor(extent / step) + 1 }, (_, index) => index * step);
+  const rowOf = index => index < 20 ? 0 : index < 25 ? 1 : 2;
+  const later = state.events.filter(event => event.tick > state.request).length;
+  return <div className="rec-flow-plot">
+    <svg className="rec-flow-timeline" viewBox="0 0 360 132" role="img" aria-label={`All ${state.events.length} event positions on an integer tick axis from 0 to ${n(extent)}; request at tick ${n(state.request)}`}>
+      {[0, 1, 2].map(row => <line key={row} x1={left} y1={22 + row * 26} x2={right} y2={22 + row * 26} stroke="#333" />)}
+      {state.events.map((event, index) => <circle key={event.id} cx={x(event.tick)} cy={22 + rowOf(index) * 26}
+        r="5" fill={event.tick <= state.request ? itemHue(event.item) : '#080808'} stroke={itemHue(event.item)} strokeWidth="2"
+        strokeDasharray={event.tick <= state.request ? undefined : '2 2'}><title>{event.id}: U{event.user}/I{event.item}, tick {event.tick}, {event.tick <= state.request ? 'available' : 'later'}</title></circle>)}
+      <line x1={left} y1="96" x2={right} y2="96" stroke="#aaa" />
+      {ticks.map(tick => <g key={tick}><line x1={x(tick)} y1="92" x2={x(tick)} y2="100" stroke="#aaa" />
+        <text x={x(tick)} y="118" textAnchor={tick === 0 ? 'start' : 'middle'}>{tick}</text></g>)}
+      <line x1={x(state.request)} y1="6" x2={x(state.request)} y2="100" stroke="#e8b44a" strokeWidth="2.5" />
     </svg>
+    <p className="rec-flow-drawing-note">Integer event ticks. Upper row: events used to fit parameters; middle row: events that choose settings; lower row: assessment events. The amber line is the request at tick {n(state.request)}; filled dots are available to it, and the {later} hollow dashed dots come later.</p>
   </div>;
 }
 
@@ -203,6 +210,87 @@ export function ArtifactPermissionFigure() {
   </RecFigure>;
 }
 
+// Users and items as nodes, observed ratings as edges. One fixed declared neighbor rule keeps the
+// opening picture stable while the later figures open each choice in that rule.
+const graphRule = { mode: 'item', rule: 'adjusted', minimum: 1, shrinkage: 0, signed: true, k: 3 };
+const three = value => { const v = Number(value.toFixed(3)); return v < 0 ? `−${Math.abs(v)}` : String(v); };
+const paren = value => value < 0 ? `(${three(value)})` : three(value);
+const signed3 = value => `${value > 0 ? '+' : ''}${three(value)}`;
+
+export function NeighborGraphFigure() {
+  const state = useRecEvidence();
+  const users = state.matrix.length, items = state.matrix[0].length;
+  const target = state.item, user = state.user;
+  const [chosen, setChosen] = useState(3);
+  const neighbor = chosen === target || chosen >= items ? (target + 1) % items : chosen;
+  const pair = pairEvidence(state.matrix, target, neighbor, graphRule);
+  const flow = neighborhoodFlow(state.matrix, { ...state, ...graphRule });
+  const coRaters = items > 1 ? pair.pairs.map(entry => entry.position) : [];
+  const drawable = users <= 8 && items <= 10 && items > 1;
+  const height = 52 + (items - 1) * 44;
+  const itemY = item => 26 + item * 44;
+  const userGap = Math.min(60, (height - 52) / Math.max(1, users - 1));
+  const userY = index => height / 2 + (index - (users - 1) / 2) * userGap;
+  const ux = 46, ix = 232;
+  const fanHeight = 24 + Math.max(1, flow.selected.length) * 64;
+  const centre = fanHeight / 2;
+  const maxWeight = Math.max(1e-9, ...flow.selected.map(entry => Math.abs(entry.pair.weight)));
+  const missing = state.matrix[user][target] === null;
+  const equation = flow.fallback ? `no neighbor passes this rule, so the score falls back to U${user}'s mean ${n(flow.baseline)}.`
+    : `${three(flow.baseline)} + (${flow.selected.map(entry => `${paren(entry.pair.weight)} × ${paren(entry.signal)}`).join(' + ')}) ÷ (${flow.selected.map(entry => three(Math.abs(entry.pair.weight))).join(' + ')}) = ${three(flow.score)}.`;
+  return <RecFigure id="D07a" label="Users and items as a graph: shared raters, item similarity and signed residual aggregation"
+    controls={items > 1 && <RecSelect label="Compared neighbor item" value={neighbor} options={ids(items, 'I').filter(([item]) => item !== target)}
+      onChange={value => setChosen(Number(value))} />}
+    result={`Target U${user}/I${target} ${missing ? 'has no rating' : `has an observed rating ${n(state.matrix[user][target])}, so it is not a prediction target`}. I${target} and I${neighbor} share ${coRaters.length ? `co-raters ${coRaters.map(position => `U${position}`).join(', ')}` : 'no co-rater'}; their adjusted cosine is ${pair.raw === null ? 'unavailable' : three(pair.raw)}. Prediction: ${equation}`}>
+    {drawable ? <div className="rec-flow-plot">
+      <svg className="rec-flow-drawing" viewBox={`0 0 360 ${height}`} role="img"
+        aria-label={`Bipartite rating graph: ${users} users, ${items} items, one edge per observed rating. Co-raters of I${target} and I${neighbor}: ${coRaters.map(position => `U${position}`).join(', ') || 'none'}.`}>
+        {state.matrix.flatMap((row, u) => row.map((rating, item) => {
+          if (rating === null) return null;
+          const strong = coRaters.includes(u) && (item === target || item === neighbor);
+          return <line key={`${u}-${item}`} x1={ux + 14} y1={userY(u)} x2={ix - 15} y2={itemY(item)}
+            stroke={strong ? itemHue(item) : '#4a4a4a'} strokeWidth={strong ? 3 : 1.5} />;
+        }))}
+        {missing && <line x1={ux + 14} y1={userY(user)} x2={ix - 15} y2={itemY(target)} stroke="#e8b44a" strokeWidth="2.5" strokeDasharray="6 5" />}
+        <path d={`M${ix + 15} ${itemY(target)} C ${ix + 70} ${itemY(target)}, ${ix + 70} ${itemY(neighbor)}, ${ix + 15} ${itemY(neighbor)}`} fill="none" stroke="#e8b44a" strokeWidth="2" />
+        <text x={ix + 72} y={(itemY(target) + itemY(neighbor)) / 2 + 5}>{pair.raw === null ? '—' : three(pair.raw)}</text>
+        {state.matrix.map((_, u) => <g key={u}>
+          <circle cx={ux} cy={userY(u)} r="14" fill="#080808" stroke={coRaters.includes(u) ? '#e8b44a' : u === user ? '#eee' : '#8a8a8a'} strokeWidth={coRaters.includes(u) || u === user ? 3 : 1.5} />
+          <text x={ux} y={userY(u) + 5} textAnchor="middle">U{u}</text></g>)}
+        {state.matrix[0].map((_, item) => <g key={item}>
+          <rect x={ix - 15} y={itemY(item) - 13} width="30" height="26" rx="4" fill="#080808" stroke={itemHue(item)} strokeWidth={item === target || item === neighbor ? 3 : 1.5} />
+          <text x={ix} y={itemY(item) + 5} textAnchor="middle">I{item}</text></g>)}
+      </svg>
+      <RecKey items={[{ label: 'observed rating', hue: '#6a6a6a' }, { label: `ratings by shared raters of I${target} and I${neighbor}`, hue: itemHue(neighbor) },
+        { label: `missing target U${user}/I${target}`, hue: '#e8b44a', dashed: true }, { label: 'shared rater', hue: '#e8b44a', shape: 'ring' },
+        { label: 'similarity arc and its value', hue: '#e8b44a' }]} />
+    </div> : <p>The graph view draws up to 8 users and 10 items; the tables in the next figures cover the current larger matrix.</p>}
+    {flow.selected.length ? <div className="rec-flow-plot">
+      <svg className="rec-flow-drawing" viewBox={`0 0 360 ${fanHeight}`} role="img"
+        aria-label={`U${user}'s accepted neighbor items send weighted residuals to the I${target} prediction: ${flow.selected.map(entry => `I${entry.id} weight ${three(entry.pair.weight)} residual ${three(entry.signal)}`).join('; ')}`}>
+        <defs><marker id="rec-fan-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10" fill="#bdbdbd" /></marker></defs>
+        {flow.selected.map((entry, index) => {
+          const y = 44 + index * 64;
+          const above = y <= centre;
+          const hue = entry.pair.weight >= 0 ? '#84b8ef' : '#ef9fae';
+          return <g key={entry.id}>
+            <rect x="14" y={y - 13} width="30" height="26" rx="4" fill="#080808" stroke={itemHue(entry.id)} strokeWidth="2" />
+            <text x="29" y={y + 5} textAnchor="middle">I{entry.id}</text>
+            <text x="54" y={y - 4}>rated {n(entry.rating)}</text>
+            <text x="54" y={y + 14}>residual {signed3(entry.signal)}</text>
+            <line x1="176" y1={y} x2="300" y2={centre} stroke={hue} strokeWidth={1.5 + 2.5 * Math.abs(entry.pair.weight) / maxWeight} markerEnd="url(#rec-fan-head)" />
+            <text x="182" y={above ? y - 10 : y + 22}>w {three(entry.pair.weight)}</text>
+          </g>;
+        })}
+        <circle cx="322" cy={centre} r="18" fill="#080808" stroke={itemHue(target)} strokeWidth="3" />
+        <text x="322" y={centre + 5} textAnchor="middle">I{target}</text>
+      </svg>
+      <RecKey items={[{ label: 'positive weight', hue: '#84b8ef' }, { label: 'negative weight', hue: '#ef9fae' }]} />
+      <p className="rec-flow-drawing-note">Rule in this picture: adjusted cosine with at least one shared rater, no shrinkage, signs kept, up to {graphRule.k} neighbors. Each residual subtracts U{user}'s mean {three(flow.baseline)}; line width follows |w|.</p>
+    </div> : <p>No neighbor of I{target} rated by U{user} passes this rule; the score is U{user}'s mean.</p>}
+  </RecFigure>;
+}
+
 export function CoRaterFigure() {
   const state = useRecEvidence();
   const cols = state.pair.map(item => state.matrix.map(row => row[item]));
@@ -210,7 +298,7 @@ export function CoRaterFigure() {
     controls={<PairControl state={state} />}
     result={`Only rows observed in both I${state.pair[0]} and I${state.pair[1]} enter products and both norms. Private observations remain excluded.`}>
     <RecMatrix
-      columnHues={state.pair.map(itemHue)} label="Original columns before intersection" columns={state.pair.map(item => `I${item}`)}
+      columnHues={state.pair.map(itemHue)} label="Both item columns before intersection" columns={state.pair.map(item => `I${item}`)}
       rowNames={ids(state.matrix.length, 'U').map(([, label]) => label)} rows={state.matrix.map((_, user) => cols.map(col => col[user]))} />
     <CurrentPair state={state} centering="raw" minimum={1} shrinkage={0} />
   </RecFigure>;
@@ -284,6 +372,8 @@ export function UserItemDualFigure() {
     controls={<><RecSelect label="Active orientation" value={state.mode} options={[["item", 'Item-based'], ["user", 'User-based']]}
       onChange={mode => state.patch({ mode })} /><TargetControl state={state} /></>}
     result={`Same edited matrix and target: item route ${n(item.score)}, user route ${n(user.score)}. Their intersections, residual source and centering means differ.`}>
+    <RecOperands label={`U${state.user}/I${state.item}: the two routes on the same matrix`} headers={['Route', 'Neighbors used', 'Baseline', 'Score']}
+      rows={[['Item-based', item.selected.map(entry => `I${entry.id}`).join(', ') || 'none', item.baseline, item.score], ['User-based', user.selected.map(entry => `U${entry.id}`).join(', ') || 'none', user.baseline, user.score]]} />
     <div className="rec-flow-parallel"><div><strong>Item CF: common users; target user’s rated items</strong>
       <PredictionCircuit result={item} state={{ ...state, mode: 'item' }} label="Item route: subtract target-user mean" /></div>
       <div><strong>User CF: common items; other users’ target ratings</strong>
@@ -304,6 +394,9 @@ export function NeighborhoodConventionFigure() {
     controls={<><RecSelect label="Compared orientation" value={state.mode} options={[["item", 'Item rows in ordinary rule'], ["user", 'User rows in ordinary rule']]}
       onChange={mode => state.patch({ mode })} /><PairControl state={state} /></>}
     result={`Declared scratch ${state.rule}/${state.signed ? 'signed' : 'positive'}: ${n(scratch.score)}. Surprise-style WithMeans pair-Pearson/positive route: ${n(ordinary.score)}. This is direct formula evaluation, not a new library fit.`}>
+    <RecOperands label={`U${state.user}/I${state.item}: scratch rule against the library convention`} headers={['Rule', 'Neighbors used', 'Baseline', 'Score']}
+      rows={[[`Scratch ${state.rule}, ${state.signed ? 'signed' : 'positive'}`, scratch.selected.map(entry => `${state.mode === 'item' ? 'I' : 'U'}${entry.id}`).join(', ') || 'none', scratch.baseline, scratch.score],
+        ['Surprise pair-Pearson, positive', ordinary.selected.map(entry => `${state.mode === 'item' ? 'I' : 'U'}${entry.id}`).join(', ') || 'none', ordinary.baseline, ordinary.score]]} />
     <div className="rec-flow-parallel"><div><strong>Separate item-pair centering contrast</strong><CurrentPair state={state} />
       <p>The compared item columns above retain their own IDs; the score below uses the selected target orientation.</p>
       <PredictionCircuit result={scratch} state={state} label="Scratch score operands" /></div>
@@ -315,3 +408,5 @@ export function NeighborhoodConventionFigure() {
       rows={cluster.map((entry, item) => [`I${item}`, entry.sum, entry.count, entry.mean])} />
   </RecFigure>;
 }
+
+EventAxis.recDrawing = true;

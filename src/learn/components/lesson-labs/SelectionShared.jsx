@@ -1,9 +1,17 @@
-import { useLiveInvestigation, useLiveResult, useLiveStages } from './LiveInvestigationState.js';
-import { cloneElement, isValidElement, useEffect, useId, useRef, useState } from 'react';
-import { drawnThreshold } from '../../data/selection-models';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { drawnThreshold, waterfall as waterfallModel } from '../../data/selection-models';
+import './lesson-flow.css';
 import './selection-labs.css';
 
-
+/* Colour roles for this lesson. Each is declared beside the drawing that uses it.
+ * blue / rose: the two target classes, or a positive / negative contribution;
+ * violet: uncertainty about the target; cyan: reference rows; amber: the part that
+ * moves, the learner's focus or the route taken; grey: what stays fixed. */
+export const C = {
+  blue: '#83abe0', rose: '#d398b5', violet: '#b0a0df', cyan: '#7cc7cf', peach: '#e3a983',
+  focus: '#e0b16c', line: '#6b7279', faint: '#3d4349', neutral: '#b0b4b8', text: '#e4e6e8',
+  muted: '#aeb3b8', paper: '#111111',
+};
 
 /** Every printed number uses a typographic minus sign, matching the prose. */
 const sign = text => text.replace('-', '−');
@@ -20,343 +28,375 @@ export const round = (value, digits = 6) => {
   const text = value.toFixed(digits).replace(/0+$/, '').replace(/\.$/, '');
   return text === '-0' ? '0' : sign(text);
 };
-/** Keep every decimal place, for a column whose rows must line up and for a
- * value the prose quotes exactly. */
+/** Keep every decimal place, for a column whose rows must line up. */
 export const fixed = (value, digits = 6) => (Number.isFinite(value) ? sign(value.toFixed(digits)) : round(value));
-export const signed = (value, digits = 6) => (value >= 0 ? `+${round(value, digits)}` : round(value, digits));
-/** An exact zero is said, not shaded. A tiny nonzero value is never printed as 0. */
-export const exactly = (value, digits = 6) => (value === 0 ? 'exactly 0' : round(value, digits));
-/** A negative zero displays as 0 without changing the stored value. */
-export const unsigned = value => (Object.is(value, -0) ? 0 : value);
+export const signed = (value, digits = 6) => (value > 0 ? `+${round(value, digits)}` : round(value, digits));
 /** Floating-point dust from an exact-arithmetic identity displays as the zero it
- * represents. The stored value is untouched, and the actual residual is always
- * printed separately beside it rather than hidden. */
+ * represents; the residual is always printed separately beside it. */
 export const settled = (value, tolerance = 1e-10) => (Math.abs(value) <= tolerance ? 0 : value);
-export const percent = (value, digits = 1) => `${sign((100 * value).toFixed(digits))}%`;
 
-export function Investigation({ title, question, note, children, onReset }) {
-  const id = useId();
-  return <section className="fs-investigation" aria-labelledby={id}>
-    <header><h3 id={id}>{title}</h3><button type="button" onClick={onReset}>Reset</button></header>
-    {question && <p className="fs-question">{question}</p>}
-    {note && <p className="fs-note">{note}</p>}
-    {children}
-  </section>;
+/* ------------------------------------------------------------ geometry */
+
+/** Width of the drawing box in CSS pixels and the root font size. Drawings are
+ * laid out in real pixels, so a label's font size is its rendered size. */
+export function useGeometry() {
+  const ref = useRef(null);
+  const [size, setSize] = useState({ width: 600, rem: 16 });
+  useEffect(() => {
+    const update = () => {
+      if (!ref.current) return;
+      const width = Math.max(200, ref.current.clientWidth);
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      setSize(previous => (previous.width === width && previous.rem === rem ? previous : { width, rem }));
+    };
+    const observer = new ResizeObserver(update);
+    if (ref.current) observer.observe(ref.current);
+    window.addEventListener('resize', update);
+    update();
+    return () => { observer.disconnect(); window.removeEventListener('resize', update); };
+  }, []);
+  return { ref, ...size };
 }
 
-/** A labelled control. The id is explicit so the label describes the control
- * rather than the output that echoes its value. */
-export function Field({ label, value, error, children }) {
+/** Label size: three quarters of the reading size, never below 12px, and small
+ * enough that a narrow column still holds about 22 characters per line. */
+export const labelSize = (width, rem) => Math.max(12, Math.min(0.75 * rem, width / 22));
+/** Monospace advance: every label uses the monospace family, so its width is known. */
+export const textWidth = (text, size) => String(text).length * 0.61 * size;
+
+/** An SVG drawn at the width of its column. `draw` receives the width and label
+ * size and returns { height, content }. */
+export function Canvas({ label, draw, maxWidth }) {
+  const { ref, width, rem } = useGeometry();
+  const usable = maxWidth ? Math.min(width, maxWidth(labelSize(width, rem))) : width;
+  const fs = labelSize(width, rem);
+  const { height, content } = draw({ width: usable, fs, rem });
+  return <div ref={ref} className="fs-canvas">
+    <svg width={usable} height={height} viewBox={`0 0 ${usable} ${height}`} role="img" aria-label={label}
+      style={{ fontSize: `${fs}px` }}>{content}</svg>
+  </div>;
+}
+
+/** A drawing label with a dark halo, so a nearby mark never reduces its contrast. */
+export function T({ x, y, children, anchor = 'start', fill = C.text, size, weight }) {
+  return <text x={x} y={y} textAnchor={anchor} fill={fill} className="fs-label"
+    style={size ? { fontSize: `${size}px`, fontWeight: weight } : (weight ? { fontWeight: weight } : undefined)}>{children}</text>;
+}
+/** A lowered subscript inside a drawing label, never smaller than 12px. */
+export function Sub({ children, fs }) {
+  const size = Math.max(12, 0.78 * fs);
+  return <><tspan dy={0.28 * fs} style={{ fontSize: `${size}px` }}>{children}</tspan><tspan dy={-0.28 * fs}>{' '}</tspan></>;
+}
+
+export function Arrow({ x1, y1, x2, y2, color = C.neutral, dashed = false, width = 1.6, curve = 0 }) {
+  const id = useId().replaceAll(':', '');
+  const mx = (x1 + x2) / 2 + curve * (y2 - y1);
+  const my = (y1 + y2) / 2 - curve * (x2 - x1);
+  return <g>
+    <defs><marker id={id} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0L8,4L0,8Z" fill={color} /></marker></defs>
+    <path d={curve ? `M${x1},${y1} Q${mx},${my} ${x2},${y2}` : `M${x1},${y1} L${x2},${y2}`} fill="none" stroke={color}
+      strokeWidth={width} strokeDasharray={dashed ? '5 4' : undefined} markerEnd={`url(#${id})`} />
+  </g>;
+}
+
+/* ------------------------------------------------------------- framing */
+
+/** A static drawing in the reading flow: no frame, caption as prose below it. */
+export function Figure({ name, caption, children, after }) {
+  return <>
+    <figure className="fs-figure" aria-label={name}>
+      {children}
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+    {after && <div className="fs-after">{after}</div>}
+  </>;
+}
+
+/** A live investigation: drawing, then its controls, then the live readout, then
+ * any tables. Its question is the lead sentence in the prose just before it. */
+export function Lab({ name, children }) {
+  return <section className="flow-lab fs-lab" aria-label={name}>{children}</section>;
+}
+
+export function Controls({ children }) {
+  return <div className="flow-controls fs-controls">{children}</div>;
+}
+
+export function Readout({ children }) {
+  return <p className="flow-readout fs-readout" aria-live="polite">{children}</p>;
+}
+
+export function Choice({ label, value, options, onChange }) {
   const id = useId();
-  const control = isValidElement(children) && typeof children.type === 'string'
-    ? cloneElement(children, { id, 'aria-describedby': error ? `${id}-error` : undefined })
-    : children;
-  return <label className={`fs-field${error ? ' is-invalid' : ''}`} htmlFor={id}>
-    <span>{label}{value !== undefined && <output htmlFor={id}>{value}</output>}</span>
-    {control}
-    {error && <span className="fs-field-error" id={`${id}-error`}>{error}</span>}
+  return <label className="fs-field" htmlFor={id}><span>{label}</span>
+    <select id={id} value={value} onChange={event => onChange(event.target.value)}>
+      {options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
+    </select>
   </label>;
 }
 
-/** A number field that publishes only a valid value. An unparsable, blank or
- * out-of-range draft stays on screen with its local reason, and the model keeps
- * its last committed state instead of being handed a silent substitute. Blank
- * text is never coerced to zero. */
-export function NumberField({ label, value, onChange, min, max, step = 'any', decimals = 2, integer = false, suffix, disabled = false }) {
+export function Slider({ label, value, min, max, step, onChange, format = v => round(v, 4) }) {
+  const id = useId();
+  return <label className="fs-field fs-slider" htmlFor={id}>
+    <span>{label}<output htmlFor={id}>{format(value)}</output></span>
+    <input id={id} type="range" min={min} max={max} step={step} value={value}
+      onChange={event => onChange(Number(event.target.value))} />
+  </label>;
+}
+
+/** A whole-number field that publishes only a valid value; an invalid draft
+ * stays on screen with its reason and the drawing keeps its last valid state. */
+export function CountField({ label, value, min, max, onChange }) {
+  const id = useId();
   const [draft, setDraft] = useState(null);
+  useEffect(() => { setDraft(null); }, [value]);
   const shown = draft === null ? String(value) : draft;
   const problem = (() => {
     if (draft === null) return null;
     const trimmed = draft.trim();
-    if (trimmed === '' || trimmed === '-' || trimmed === '−') return 'Type a number; a blank field is not zero.';
+    if (trimmed === '') return 'Type a whole number; a blank field is not zero.';
     const parsed = Number(trimmed);
-    if (!Number.isFinite(parsed)) return 'That is not a finite number.';
-    if (integer && !Number.isInteger(parsed)) return 'Use a whole number.';
-    if (parsed < min || parsed > max) return `Keep it between ${min} and ${max}.`;
-    if (!integer && Math.abs(parsed * 10 ** decimals - Math.round(parsed * 10 ** decimals)) > 1e-9) {
-      return `Use at most ${decimals} decimal place${decimals === 1 ? '' : 's'}.`;
-    }
+    if (!Number.isInteger(parsed)) return 'Use a whole number.';
+    if (parsed < min || parsed > max) return `Keep it between ${min} and ${max.toLocaleString('en-US')}.`;
     return null;
   })();
-  return <Field label={label} error={problem} value={suffix}>
-    <input type="number" inputMode={integer ? 'numeric' : 'decimal'} min={min} max={max} step={step}
-      value={shown} disabled={disabled}
+  return <label className={`fs-field fs-count${problem ? ' is-invalid' : ''}`} htmlFor={id}>
+    <span>{label}</span>
+    <input id={id} type="number" inputMode="numeric" min={min} max={max} step="1" value={shown}
+      aria-invalid={Boolean(problem)} aria-describedby={problem ? `${id}-e` : undefined}
       onChange={event => {
-        setDraft(event.target.value);
-        const trimmed = event.target.value.trim();
-        const parsed = Number(trimmed);
-        if (trimmed !== '' && Number.isFinite(parsed) && parsed >= min && parsed <= max
-          && (!integer || Number.isInteger(parsed))
-          && (integer || Math.abs(parsed * 10 ** decimals - Math.round(parsed * 10 ** decimals)) <= 1e-9)) {
-          onChange(integer ? parsed : Number(parsed.toFixed(decimals)));
-        }
+        const text = event.target.value;
+        setDraft(text);
+        const parsed = Number(text.trim());
+        if (text.trim() !== '' && Number.isInteger(parsed) && parsed >= min && parsed <= max) onChange(parsed);
       }}
-      onBlur={() => setDraft(null)} aria-invalid={Boolean(problem)} />
-  </Field>;
+      onBlur={() => setDraft(null)} />
+    {problem && <span className="fs-error" id={`${id}-e`} role="alert">{problem}</span>}
+  </label>;
 }
 
-/** Expose actual horizontal overflow without shading instructional content.
- * ResizeObserver follows the frame and its content; no scroll polling is used. */
-export function ScrollRegion({ children, className = '', label = 'Diagram' }) {
+export function Reset({ onClick }) {
+  return <button type="button" className="fs-reset" onClick={onClick}>Reset</button>;
+}
+
+/* -------------------------------------------------------------- tables */
+
+const signature = rows => rows.map(row => row.map(cell => (typeof cell === 'object' ? '·' : String(cell))).join('|')).join('/');
+const shownCell = value => (value === '' || value === null || value === undefined ? '—' : value);
+
+/** Topic table: cells wrap first; when the table still does not fit, each row
+ * becomes a labelled card. A table longer than `limit + 2` rows shows the first
+ * `limit` rows, a row count and a show-all button. */
+export function Table({ caption, headers, rows, limit = 12, highlight = () => false }) {
   const ref = useRef(null);
-  const hintId = useId();
-  const [overflows, setOverflows] = useState(false);
-  useEffect(() => {
-    const frame = ref.current;
-    if (!frame) return undefined;
-    const measure = () => setOverflows(frame.scrollWidth > frame.clientWidth + 1);
-    const observer = new ResizeObserver(measure);
-    observer.observe(frame);
-    if (frame.firstElementChild) observer.observe(frame.firstElementChild);
-    measure();
+  const [mode, setMode] = useState('table');
+  const [width, setWidth] = useState(0);
+  const [open, setOpen] = useState(false);
+  const long = rows.length > limit + 2;
+  const shown = long && !open ? rows.slice(0, limit) : rows;
+  const key = signature(shown);
+  useLayoutEffect(() => {
+    if (!ref.current) return undefined;
+    const observer = new ResizeObserver(() => setWidth(ref.current ? ref.current.clientWidth : 0));
+    observer.observe(ref.current);
     return () => observer.disconnect();
-  }, [children]);
-  return <div className="fs-scroll-group">
-    <p id={hintId} className="fs-scroll-hint" hidden={!overflows}>↔ Scroll sideways for the full {label === 'Diagram' ? 'diagram' : 'table'}. Keyboard: focus the region and use the arrow keys.</p>
-    <div ref={ref} className={`fs-scroll-content ${className}`} role="region" aria-label={label}
-      aria-describedby={overflows ? hintId : undefined} tabIndex={overflows ? 0 : undefined}>{children}</div>
+  }, []);
+  useLayoutEffect(() => { setMode('table'); }, [width, key]);
+  useLayoutEffect(() => {
+    if (mode !== 'table' || !ref.current) return;
+    const table = ref.current.querySelector('table');
+    if (table && table.scrollWidth > ref.current.clientWidth + 1) setMode('cards');
+  }, [mode, width, key]);
+  return <div ref={ref} className="fs-table-wrap">
+    {mode === 'table'
+      ? <table className="fs-table"><caption>{caption}</caption>
+        <thead><tr>{headers.map((heading, index) => <th key={index} scope="col">{heading}</th>)}</tr></thead>
+        <tbody>{shown.map((row, index) => <tr key={index} className={highlight(index) ? 'is-selected' : undefined}>
+          {row.map((cell, column) => <td key={column}>{shownCell(cell)}</td>)}</tr>)}</tbody></table>
+      : <div className="fs-cards"><p className="fs-table-caption">{caption}</p><ul>
+        {shown.map((row, index) => <li key={index} className={highlight(index) ? 'is-selected' : undefined}><dl>
+          {row.map((cell, column) => <div key={column}><dt>{headers[column]}</dt><dd>{shownCell(cell)}</dd></div>)}
+        </dl></li>)}</ul></div>}
+    {long && <p className="fs-excerpt"><span>{open ? `All ${rows.length} rows shown.` : `Showing ${limit} of ${rows.length} rows.`}</span>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? `Show the first ${limit}` : `Show all ${rows.length}`}</button></p>}
   </div>;
 }
 
-/** A data table whose caption sits outside the scrolling box.
- *
- * A <caption> inside a horizontally scrolling table takes the TABLE's width,
- * not the container's, so a long one is clipped mid-word instead of wrapping.
- * The caption is therefore an ordinary paragraph above it, and the scroll
- * region keeps it as its accessible name. */
-export function Table({ caption, headings, rows, rowClass = () => undefined, scroll = false, stack = true, wrap = false }) {
-  return <>
-    <p className="fs-table-caption">{caption}</p>
-    <ScrollRegion className={`fs-table-scroll${scroll ? ' fs-rows' : ''}${stack ? ' is-stackable' : ''}${wrap ? ' is-wrapping' : ''}`}
-      label={caption}>
-      <table>
-        <thead><tr>{headings.map(heading => <th key={heading} scope="col">{heading}</th>)}</tr></thead>
-        <tbody>{rows.map((row, index) => <tr key={index} className={rowClass(index)}>
-          {row.map((cell, column) => <td key={column} data-heading={headings[column]}>{cell}</td>)}
-        </tr>)}</tbody>
-      </table>
-    </ScrollRegion>
-  </>;
+/* --------------------------------------------------------- bar drawings */
+
+/** Horizontal bars on one named scale from zero. Each row has a name, a bar
+ * and its value; in a narrow column the name and value share a line above the
+ * bar. `dots` draws individual repeats on the bar. An exact zero is said in words. */
+export function Bars({ label, rows, color, unit = '', digits = 6, extent }) {
+  return <Canvas label={label} draw={({ width, fs }) => {
+    const nameW = Math.max(...rows.map(row => textWidth(row.name, fs))) + 0.6 * fs;
+    const valueW = Math.max(...rows.map(row => textWidth(row.value === 0 ? 'exactly 0' : round(row.value, digits) + unit, fs))) + 0.5 * fs;
+    const wide = width - nameW - valueW >= 9 * fs;
+    const top = 0.4 * fs;
+    const rowH = wide ? 2 * fs : 2.9 * fs;
+    const left = wide ? nameW : 1;
+    const right = wide ? width - valueW : width - 1;
+    const max = extent ?? Math.max(1e-12, ...rows.flatMap(row => [Math.abs(row.value), ...(row.dots ?? []).map(Math.abs)]));
+    const place = value => left + (right - left) * Math.max(0, value) / max;
+    const content = rows.map((row, index) => {
+      const y = top + index * rowH;
+      const barY = wide ? y + 0.45 * fs : y + 1.45 * fs;
+      const barH = 0.95 * fs;
+      const textY = wide ? barY + 0.73 * fs : y + 1.05 * fs;
+      const value = row.value === 0 ? 'exactly 0' : `${round(row.value, digits)}${unit}`;
+      return <g key={row.name}>
+        <T x={0} y={textY}>{row.name}</T>
+        <line x1={left} x2={left} y1={barY - 0.15 * fs} y2={barY + barH + 0.15 * fs} stroke={C.line} strokeWidth="1.2" />
+        {row.value > 0 && <rect x={left} y={barY} width={Math.max(1, place(row.value) - left)} height={barH} fill={color} />}
+        {(row.dots ?? []).map((dot, position) => <circle key={position} cx={place(dot)} cy={barY + barH / 2}
+          r={Math.max(2, 0.14 * fs)} fill={C.text} opacity="0.85" />)}
+        <T x={width - 1} y={textY} anchor="end" fill={row.value === 0 ? C.rose : C.text}>{value}</T>
+      </g>;
+    });
+    return { height: top + rows.length * rowH + 0.2 * fs, content };
+  }} />;
 }
 
-
-export const useInvestigation = useLiveInvestigation;
-
-
-
-
-
-export function LiveResult({ state, calculateInputs, blocked, describe }) {
-  const problem = useLiveResult(state, calculateInputs, blocked);
-  return <div data-live-exploration="result">
-    {problem ? <p role="status">{problem} The plots retain the last valid calculation; correct the inputs to update them.</p>
-      : <p role="status">Live calculation for the current controls. {describe}</p>}
-    <button type="button" disabled={Boolean(problem) || !state.result} onClick={state.snapshot}>Use current values as comparison baseline</button>
-  </div>;
-}
-
-/** A framed plot with one shared scale for everything drawn on it. The viewBox
- * matches the rendered width, so a 12px label renders at 12px. */
-export function Plot({
-  caption, describe, width = 340, height = 200,
-  padding = { left: 46, right: 14, top: 16, bottom: 32 },
-  domain, range, ticks, valueTicks, formatTick = value => round(value, 2),
-  formatValueTick = value => round(value, 3), children,
-}) {
-  const scaleX = value => padding.left + (width - padding.left - padding.right) * (value - domain[0]) / (domain[1] - domain[0]);
-  const scaleY = value => height - padding.bottom - (height - padding.top - padding.bottom) * (value - range[0]) / (range[1] - range[0]);
-  const marks = ticks ?? Array.from({ length: 5 }, (_, index) => domain[0] + (domain[1] - domain[0]) * index / 4);
-  const sideMarks = valueTicks ?? [range[0], (range[0] + range[1]) / 2, range[1]];
-  return <figure className="fs-plot">
-    {caption && <figcaption>{caption}</figcaption>}
-    <ScrollRegion><svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={describe}>
-      {marks.map(value => <g key={`x${value}`}>
-        <line className="fs-grid" x1={scaleX(value)} x2={scaleX(value)} y1={padding.top} y2={height - padding.bottom} />
-        <text x={scaleX(value)} y={height - padding.bottom + 18} textAnchor="middle">{formatTick(value)}</text>
-      </g>)}
-      {sideMarks.map(value => <text key={`y${value}`} x={padding.left - 6} textAnchor="end"
-        y={Math.min(Math.max(scaleY(value) + 4, padding.top + 9), height - padding.bottom - 2)}>{formatValueTick(value)}</text>)}
-      <line className="fs-axis" x1={padding.left} x2={width - padding.right} y1={height - padding.bottom} y2={height - padding.bottom} />
-      <line className="fs-axis" x1={padding.left} x2={padding.left} y1={padding.top} y2={height - padding.bottom} />
-      {children(scaleX, scaleY)}
-    </svg></ScrollRegion>
-  </figure>;
-}
-
-/** Signed bars around a common zero line, on ONE named scale. Two quantities
- * that are not in the same units must use two of these and say so. A value that
- * is exactly zero gets its own mark and its own word. */
-export function SignedBars({ caption, describe, items, unit = '', digits = 6, highlight = () => false }) {
-  const extent = Math.max(...items.map(item => Math.abs(item.value))) || 1;
-  return <div className="fs-bars" role="img" aria-label={describe}>
-    <p className="fs-caption">{caption}</p>
-    {items.map((item, index) => {
-      const share = 50 * Math.abs(item.value) / extent;
-      const zero = item.value === 0;
-      return <div className={`fs-bar-row${highlight(index) ? ' is-highlight' : ''}`} key={item.name}>
-        <span className="fs-bar-name">{item.name}</span>
-        <span className="fs-bar-track">
-          <span className="fs-bar-zero" />
-          {zero
-            ? <span className="fs-bar-exact-zero" aria-hidden="true">0</span>
-            : <span className={`fs-bar-fill ${item.value > 0 ? 'is-positive' : 'is-negative'}`}
-              style={item.value > 0
-                ? { left: '50%', width: `${share}%` }
-                : { right: '50%', width: `${share}%` }} />}
-        </span>
-        <span className="fs-bar-value">{zero ? 'exactly 0' : `${signed(item.value, digits)}${unit}`}</span>
-      </div>;
-    })}
-  </div>;
-}
-
-/** A waterfall drawn from computed segment endpoints. `model` is the result of
- * selection-models' waterfall(): its last segment's end IS the reconstructed
- * output, so the closing bar is arithmetic rather than a placed rectangle. */
-/** A waterfall drawn from computed segment endpoints.
- *
- * Three columns that never overlap: a name, the bar track, and the value. The
- * caption is HTML below the drawing, because a sentence inside a 340-unit
- * viewBox runs past its right edge and is clipped mid-word. */
-export function Waterfall({ model, names, baselineLabel = 'baseline', totalLabel = 'reconstructed output', unit = '', digits = 6, describe }) {
-  const width = 340;
-  const rowHeight = 26;
-  const height = 16 + rowHeight * (model.segments.length + 2);
-  const left = 120;
-  const right = 276;
-  const span = (model.maximum - model.minimum) || 1;
-  const place = value => left + (right - left) * (value - model.minimum) / span;
-  const bars = [
-    { name: baselineLabel, low: Math.min(model.minimum, model.baseline), high: model.baseline, kind: 'base', value: model.baseline },
-    ...model.segments.map((segment, index) => ({
-      name: names[index], low: segment.low, high: segment.high,
-      kind: segment.sign > 0 ? 'up' : segment.sign < 0 ? 'down' : 'zero', value: segment.value,
-    })),
-    { name: totalLabel, low: Math.min(model.minimum, model.reconstruction), high: model.reconstruction, kind: 'base', value: settled(model.reconstruction) },
+/** A waterfall from a baseline through signed contributions to the output.
+ * The first and last rows are levels drawn from zero in grey; each contribution
+ * floats from where the previous one finished, blue when it raises the output and
+ * rose when it lowers it. `names` may hold [base, subscript] pairs. */
+export function Waterfall({ baseline, contributions, names, baselineLabel = 'baseline', totalLabel = 'output', digits = 6, label }) {
+  const chart = waterfallModel(baseline, contributions);
+  const rows = [
+    { name: baselineLabel, low: Math.min(0, chart.baseline), high: Math.max(0, chart.baseline), kind: 'level', value: chart.baseline },
+    ...chart.segments.map((segment, index) => ({ name: names[index], low: segment.low, high: segment.high, kind: segment.sign > 0 ? 'up' : segment.sign < 0 ? 'down' : 'zero', value: segment.value })),
+    { name: totalLabel, low: Math.min(0, settled(chart.reconstruction)), high: Math.max(0, settled(chart.reconstruction)), kind: 'level', value: settled(chart.reconstruction) },
   ];
-  return <div className="fs-waterfall">
-    <ScrollRegion><svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={describe}>
-      <line className="fs-grid" x1={place(model.baseline)} x2={place(model.baseline)} y1="6" y2={height - 8} />
-      {bars.map((bar, index) => {
-        const y = 8 + index * rowHeight;
-        const start = place(bar.low);
-        const barWidth = Math.max(place(bar.high) - start, 0);
-        return <g key={bar.name}>
-          <text className="is-small" x="4" y={y + 14}>{bar.name}</text>
-          {bar.kind === 'zero'
-            ? <text className="fs-zero-text is-small" x={place(bar.low)} y={y + 15} textAnchor="middle">0</text>
-            : <rect className={`fs-wf-bar is-${bar.kind}`} x={start} y={y + 4} width={barWidth} height={rowHeight - 12} />}
-          <text className="is-small" x="336" y={y + 14} textAnchor="end">
-            {bar.kind === 'base' ? round(unsigned(bar.value), digits) : (bar.value === 0 ? 'exactly 0' : signed(bar.value, digits))}
-          </text>
-        </g>;
-      })}
-    </svg></ScrollRegion>
-    <p className="fs-caption">
-      Values in {unit || 'output units'}; the dotted vertical line is the baseline. The two outer bars are levels, drawn from
-      the axis floor: the first is the baseline and the last is the reconstructed output. Each contribution between them is a
-      floating bar that starts where the one above it finished, so the closing level is the running total rather than a placed
-      rectangle. A bar's length is the distance it spans on the axis, so an outer level and a contribution can happen to be the
-      same length without meaning the same thing; the number beside each bar is the value.
-    </p>
-  </div>;
+  const plain = name => (Array.isArray(name) ? `${name[0]}${name[1]}` : name);
+  const shown = name => (Array.isArray(name) ? null : name);
+  const printed = row => (row.kind === 'level' ? round(row.value, digits) : row.value === 0 ? 'exactly 0' : signed(row.value, digits));
+  return <Canvas label={label} draw={({ width, fs }) => {
+    const nameW = Math.max(...rows.map(row => textWidth(plain(row.name), fs))) + 0.8 * fs;
+    const valueW = Math.max(...rows.map(row => textWidth(printed(row), fs))) + 0.6 * fs;
+    const wide = width - nameW - valueW >= 10 * fs;
+    const low = Math.min(0, chart.minimum);
+    const high = Math.max(0, chart.maximum);
+    const span = (high - low) || 1;
+    // Pad by the zero ring's radius so a ring at either end of the axis stays inside the drawing.
+    const pad = 0.22 * fs + 2;
+    const left = (wide ? nameW : 0) + pad;
+    const right = (wide ? width - valueW : width) - pad;
+    const place = value => left + (right - left) * (value - low) / span;
+    const top = 0.3 * fs;
+    const rowH = wide ? 2 * fs : 2.9 * fs;
+    const content = rows.map((row, index) => {
+      const y = top + index * rowH;
+      const barY = wide ? y + 0.45 * fs : y + 1.45 * fs;
+      const barH = 0.95 * fs;
+      const textY = wide ? barY + 0.73 * fs : y + 1.05 * fs;
+      const fill = row.kind === 'level' ? C.neutral : row.kind === 'up' ? C.blue : C.rose;
+      return <g key={index}>
+        <T x={0} y={textY}>{shown(row.name) ?? <>{row.name[0]}<Sub fs={fs}>{row.name[1]}</Sub></>}</T>
+        <line x1={place(0)} x2={place(0)} y1={barY - 0.2 * fs} y2={barY + barH + 0.2 * fs} stroke={C.line} strokeWidth="1.2" />
+        {row.kind === 'zero'
+          ? <circle cx={place(row.low)} cy={barY + barH / 2} r={0.22 * fs} fill="none" stroke={C.rose} strokeWidth="1.6" />
+          : <rect x={place(row.low)} y={barY} width={Math.max(1.5, place(row.high) - place(row.low))} height={barH} fill={fill}
+            opacity={row.kind === 'level' ? 0.7 : 1} />}
+        <T x={width - 1} y={textY} anchor="end">{printed(row)}</T>
+      </g>;
+    });
+    return { height: top + rows.length * rowH + 0.2 * fs, content };
+  }} />;
 }
 
-/** A closed detail block. Hints and worked explanations start closed and never
- * select the learner's answer. */
-export function Folded({ summary, children }) {
-  return <section className="fs-folded lesson-teaching-section" data-lesson-teaching=""><h4 className="lesson-teaching-section__title">{summary}</h4>{children}</section>;
-}
+/* ------------------------------------------------------------ the tree */
 
-/* ------------------------------------------------------ the saved tree */
-
-/** Place the saved tree's nodes: leaves take equally spaced slots in visiting
- * order and an internal node sits at the mean of its two children. The layout
- * is drawing arithmetic; every label it carries — the split field, the exact
- * threshold, the leaf distribution and the fitted row count — is read from the
- * saved tree, and the highlighted path is computed by treeDecision. */
-export function treeLayout(tree, { slot = 68, left = 34, top = 12, level = 50 } = {}) {
-  const depth = new Array(tree.childrenLeft.length).fill(0);
-  const order = [];
-  const walk = (node, level_) => {
-    depth[node] = level_;
-    if (tree.childrenLeft[node] === -1) { order.push(node); return; }
-    walk(tree.childrenLeft[node], level_ + 1);
-    walk(tree.childrenRight[node], level_ + 1);
-  };
-  walk(0, 0);
-  const x = new Array(tree.childrenLeft.length).fill(0);
-  order.forEach((node, index) => { x[node] = left + index * slot; });
-  const settle = node => {
-    if (tree.childrenLeft[node] === -1) return x[node];
-    x[node] = (settle(tree.childrenLeft[node]) + settle(tree.childrenRight[node])) / 2;
-    return x[node];
-  };
-  settle(0);
-  return {
-    nodes: x.map((position, node) => ({
-      node, x: position, y: top + depth[node] * level, depth: depth[node],
-      leaf: tree.childrenLeft[node] === -1,
-    })),
-    leafOrder: order,
-    width: left * 2 + (order.length - 1) * slot,
-    height: top + Math.max(...depth) * level + 36 + 10,
-  };
-}
-
-/** The label for a split in the drawing.
- *
- * NOT a rounding of the stored threshold. Rounding produces a rule that can
- * disagree with the tree at a value the learner can type — 1.5899999737739563
- * rounds to 1.59, and 1.59 takes the OTHER branch. The label is instead the
- * largest value on that control's own grid which the tree still sends left, so
- * the drawn rule and the applied rule agree at every enterable value. Where no
- * control is supplied there is no grid to be equivalent on, and the exact
- * stored double is shown. */
-function thresholdLabel(threshold, control) {
+/** The label for a split: the largest value on the control's own grid that the
+ * tree still sends left, so the drawn rule and the applied rule agree at every
+ * value a learner can enter. Without a control the stored double is shown. */
+export function thresholdLabel(threshold, control) {
   if (!control) return String(threshold);
   const drawn = drawnThreshold(threshold, control);
   if (drawn === null) return String(threshold);
   return drawn.value.toFixed(drawn.decimals);
 }
 
-/** The saved four-field tree, with one row's actual route highlighted.
- *
- * Both lines inside a node box are placed far enough apart that their glyph
- * boxes do not touch, and the branch labels sit under the parent rather than
- * midway, where they would land on the child's own text. */
-export function TreeDiagram({ tree, shortLabels, controls, decision, classIndex = 0, describe, boxWidth = 64, boxHeight = 36 }) {
-  const layout = treeLayout(tree);
+/** The saved four-field tree, compact: one line per split, a square per leaf with
+ * only what differs between leaves (its class-1 proportion and fitted rows), and
+ * the route of one sample in amber. Leaves take equal columns; an internal node
+ * sits above the mean of its children. */
+export function TreeDrawing({ tree, shortLabels, controls, decision, classIndex = 0, label, focusField = -1 }) {
   const onPath = new Set(decision ? [...decision.path.map(step => step.node), decision.leaf] : []);
-  const takenEdge = new Set(decision ? decision.path.map(step => `${step.node}-${step.next}`) : []);
-  const width = 340;
-  return <ScrollRegion><svg viewBox={`0 0 ${width} ${layout.height}`} role="img" aria-label={describe}>
-    {layout.nodes.filter(item => !item.leaf).flatMap(item => [tree.childrenLeft[item.node], tree.childrenRight[item.node]]
-      .map(child => {
-        const target = layout.nodes[child];
-        const taken = takenEdge.has(`${item.node}-${child}`);
-        const isLeft = child === tree.childrenLeft[item.node];
-        return <g key={`${item.node}-${child}`}>
-          <path className={taken ? 'fs-flow' : 'fs-flow is-alt'}
-            d={`M${item.x},${item.y + boxHeight} C${item.x},${item.y + boxHeight + 10} ${target.x},${target.y - 10} ${target.x},${target.y}`} />
-          <text className="is-small" x={item.x + (isLeft ? -13 : 13)} y={item.y + boxHeight + 11} textAnchor="middle">
-            {isLeft ? '≤' : '>'}
-          </text>
-        </g>;
-      }))}
-    {layout.nodes.map(item => {
-      const highlighted = onPath.has(item.node);
-      const probability = tree.value[item.node][classIndex];
-      return <g key={item.node}>
-        <rect className={`fs-lane${highlighted ? ' is-refit' : ''}`} x={item.x - boxWidth / 2} y={item.y}
-          width={boxWidth} height={boxHeight} rx="3" />
-        <text className="is-small" x={item.x} y={item.y + 14} textAnchor="middle">
-          {item.leaf ? `P₁ ${round(probability, 3)}` : shortLabels[tree.feature[item.node]]}
-        </text>
-        <text className="is-small" x={item.x} y={item.y + 29} textAnchor="middle">
-          {item.leaf ? `n ${tree.samples[item.node]}` : `≤ ${thresholdLabel(tree.threshold[item.node], controls && controls[tree.feature[item.node]])}`}
-        </text>
-      </g>;
-    })}
-  </svg></ScrollRegion>;
+  const taken = new Set(decision ? decision.path.map(step => `${step.node}-${step.next}`) : []);
+  return <Canvas label={label} draw={({ width, fs }) => {
+    const depth = [];
+    const leaves = [];
+    const walk = (node, level) => {
+      depth[node] = level;
+      if (tree.childrenLeft[node] === -1) { leaves.push(node); return; }
+      walk(tree.childrenLeft[node], level + 1);
+      walk(tree.childrenRight[node], level + 1);
+    };
+    walk(0, 0);
+    const column = Math.min(width / leaves.length, 7 * fs);
+    const offset = (width - column * leaves.length) / 2;
+    const x = [];
+    leaves.forEach((node, index) => { x[node] = offset + column * (index + 0.5); });
+    const settle = node => {
+      if (tree.childrenLeft[node] === -1) return x[node];
+      x[node] = (settle(tree.childrenLeft[node]) + settle(tree.childrenRight[node])) / 2;
+      return x[node];
+    };
+    settle(0);
+    const level = 4.7 * fs;
+    const top = 1.1 * fs;
+    const nodeY = node => top + 1.5 * fs + depth[node] * level; // centre of the node glyph
+    const radius = 0.42 * fs;
+    const splitText = node => `${shortLabels[tree.feature[node]]} ≤ ${thresholdLabel(tree.threshold[node], controls && controls[tree.feature[node]])}`;
+    const textBox = node => {
+      const w = textWidth(splitText(node), fs);
+      const cx = Math.min(Math.max(x[node], w / 2 + 1), width - w / 2 - 1);
+      return { cx, w };
+    };
+    const parts = [];
+    tree.childrenLeft.forEach((left, node) => {
+      if (left === -1) return;
+      [left, tree.childrenRight[node]].forEach((child, side) => {
+        const isTaken = taken.has(`${node}-${child}`);
+        const x1 = x[node]; const y1 = nodeY(node) + radius;
+        const x2 = x[child];
+        const y2 = tree.childrenLeft[child] === -1 ? nodeY(child) - 0.6 * fs : nodeY(child) - 2.1 * fs;
+        parts.push(<line key={`e${node}-${child}`} x1={x1} y1={y1} x2={x2} y2={y2}
+          stroke={isTaken ? C.focus : C.line} strokeWidth={isTaken ? 2.6 : 1.4} />);
+        // The branch sign sits beside its edge, outside it, at 45% of the way down.
+        const t = 0.45;
+        const px = x1 + t * (x2 - x1); const py = y1 + t * (y2 - y1);
+        const slope = Math.abs((x2 - x1) / Math.max(1, y2 - y1));
+        const gap = 0.45 * fs + slope * 0.45 * fs;
+        parts.push(<T key={`s${node}-${child}`} x={side === 0 ? px - gap : px + gap} y={py + 0.35 * fs}
+          anchor={side === 0 ? 'end' : 'start'} fill={isTaken ? C.focus : C.muted}>{side === 0 ? '≤' : '>'}</T>);
+      });
+    });
+    tree.childrenLeft.forEach((left, node) => {
+      const highlighted = onPath.has(node);
+      const stroke = highlighted ? C.focus : C.neutral;
+      if (left !== -1) {
+        const { cx } = textBox(node);
+        parts.push(<g key={`n${node}`}>
+          <T x={cx} y={nodeY(node) - 0.95 * fs} anchor="middle" fill={highlighted ? C.focus : C.text}>{splitText(node)}</T>
+          <circle cx={x[node]} cy={nodeY(node)} r={radius} fill={C.paper} stroke={stroke} strokeWidth={highlighted ? 2.4 : 1.4} />
+          {tree.feature[node] === focusField && <circle cx={x[node]} cy={nodeY(node)} r={radius + 0.3 * fs} fill="none" stroke={C.cyan} strokeWidth="1.6" strokeDasharray="3 2" />}
+        </g>);
+      } else {
+        const probability = tree.value[node][classIndex];
+        const s = 0.9 * fs;
+        parts.push(<g key={`n${node}`}>
+          <rect x={x[node] - s / 2} y={nodeY(node) - 0.5 * fs} width={s} height={s} fill={highlighted ? C.focus : C.paper}
+            stroke={stroke} strokeWidth={highlighted ? 2.4 : 1.4} />
+          <T x={x[node]} y={nodeY(node) + 1.55 * fs} anchor="middle" fill={highlighted ? C.focus : C.text}>
+            P<Sub fs={fs}>1</Sub> {round(probability, 2)}</T>
+          <T x={x[node]} y={nodeY(node) + 3.05 * fs} anchor="middle" fill={C.muted}>n {tree.samples[node]}</T>
+        </g>);
+      }
+    });
+    const deepest = Math.max(...depth);
+    return { height: nodeY(leaves.find(node => depth[node] === deepest)) + 3.5 * fs, content: parts };
+  }} />;
 }

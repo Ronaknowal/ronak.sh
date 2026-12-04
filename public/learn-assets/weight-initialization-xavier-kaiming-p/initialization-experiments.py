@@ -194,7 +194,7 @@ def width_fits(train_pixels, train_labels, validation_pixels, validation_labels)
     return records
 
 
-def exact_fixtures():
+def exact_calculations():
     dtype = torch.float64
     values = torch.tensor([-2., -1., 1., 2.], dtype=dtype)
     relu = F.relu(values)
@@ -272,7 +272,7 @@ def run():
     output = {"versions": {"torch": torch.__version__, "numpy": np.__version__},
               "training_source_ids": data["source_id"][training].tolist(),
               "validation_source_ids": data["source_id"][validation].tolist(),
-              "fixtures": exact_fixtures(), "propagation": signal_propagation(),
+              "fixtures": exact_calculations(), "propagation": signal_propagation(),
               "digit_fits": digit_fits(*arguments), "width_fits": width_fits(*arguments)}
     (directory/"calculated-inputs.json").write_text(json.dumps(output, indent=2)+"\n", encoding="utf-8")
     for row in output["digit_fits"]:

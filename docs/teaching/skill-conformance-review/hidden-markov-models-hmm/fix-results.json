@@ -1,0 +1,119 @@
+{
+ "topic": "hidden-markov-models-hmm",
+ "date": "2026-12-02",
+ "build": "dist-fix-hmm on port 7026, Edge with default font 32 px (html 32 px at every width)",
+ "pageOverflow": {
+  "390": "scrollWidth 390",
+  "768": "scrollWidth 768",
+  "1280": "scrollWidth 1280"
+ },
+ "drawings": {
+  "count": 21,
+  "scrolling": 0,
+  "minLabelPx": {
+   "390": 14.58,
+   "768": 21.67,
+   "1280": 21.67
+  }
+ },
+ "tables": {
+  "count": 20,
+  "overflowing": 0,
+  "cards": {
+   "390": 20,
+   "768": 12,
+   "1280": 9
+  }
+ },
+ "labelcheckGrid": {
+  "statesPerWidth": 87,
+  "issues": {
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "pageErrors": 0
+ },
+ "controls": {
+  "390": {
+   "controls": 12,
+   "maxDistancePx": 288,
+   "overOneScreen": 0,
+   "unchangedAtDefault": [
+    "hmm-path-product: Reset to all Rainy",
+    "hmm-evidence-later: Reset",
+    "hmm-legal-path: Start probability of A (B gets 0.75 minu"
+   ]
+  },
+  "1280": {
+   "controls": 12,
+   "maxDistancePx": 135,
+   "overOneScreen": 0,
+   "unchangedAtDefault": [
+    "hmm-path-product: Reset to all Rainy",
+    "hmm-evidence-later: Reset"
+   ]
+  },
+  "drawingToControlGapPx": 19
+ },
+ "textclipOutsideHiddenLabTitles": 0,
+ "selectOptionsClipped": 0,
+ "wordbreak": "line breaks at hyphens only",
+ "boxedge": "no text crossing box edges",
+ "arrowtext": "no stroke-through-text hits",
+ "consoleErrors": 0,
+ "leak": {
+  "states": 194,
+  "practiceHits": [
+   {
+    "task": "2",
+    "phrase": "0.0945",
+    "where": "lab4 9",
+    "context": "397 0.0331 0.9273 I i 0.1074 0.0953 0.7973 0.1607 0.0945 0.7448 know know 0.1727 0.6135 0.2138 0.1793 0.69"
+   },
+   {
+    "task": "2",
+    "phrase": "0.096",
+    "where": "body",
+    "context": "iny: Rainy 0.06 × 0.7 = 0.042; Sunny 0.24 × 0.4 = 0.096. Their sum is 0.138 × emission 0.4 = 0.0552. Sunn"
+   },
+   {
+    "task": "2",
+    "phrase": "0.096",
+    "where": "lab5  range=0.40",
+    "context": "ation of nine or more D = 1 0.6 D = 2 0.24 D = 3 0.096 D = 4 0.0384 D = 5 0.0154 D = 6 0.0061 D = 7 0.00"
+   },
+   {
+    "task": "2",
+    "phrase": "0.135",
+    "where": "lab4 6",
+    "context": "23 0.8945 've unknown 0.4518 0.1641 0.3841 0.5176 0.1358 0.3465 moved unknown 0.4518 0.1641 0.3841 0.4189"
+   },
+   {
+    "task": "6",
+    "phrase": "0.02",
+    "where": "body",
+    "context": " = 2 Clean t = 3 0.06 0.24 0.0552 0.0486 0.005808 0.027432 0.0075192 0.00182016 Each node holds a joint "
+   },
+   {
+    "task": "6",
+    "phrase": "0.02",
+    "where": "lab2  range=0.05",
+    "context": "e A B C same t = 0 same t = 1 0.05 0.7 0.25 0.95 0.025 0.025 Start probability of A (B gets 0.75 minus "
+   }
+  ],
+  "revisionWords": [],
+  "rawText": [
+   "runon? 0after 1after :: Recording boundarynoneafter t = 0after t = 1after t = 2",
+   "runon? 3seed 7seed 9uniform :: seed 3seed 7seed 19uniform startgenerating parameters, −393.562196",
+   "runon? t6 :: Repeated multiplication can underflow even when the mathematical probability is positive. In float64,  ≈ 5.153775 × 10⁻⁵",
+   "runon? t6 :: ordinary float64 product",
+   "runon? t6 :: The second row of the first table is 10⁻⁸⁰⁰, which float64 cannot hold, so the ordinary product rounds it to zero while ",
+   "runon? r2 :: The sentences come from the Universal Dependencies English Web Treebank, release r2.16, published May 2025, annotations ",
+   "runon? e0 :: Development sentence0: From the …1: A la …2: The US …3: Read the …4: US …5: In …6: We 've …7: We 've …8: Now , …9: That ",
+   "runon? 8every :: P(D = d), d = 1 to 8every duration of nine or more",
+   "runon? r2 :: Universal Dependencies English EWT and its r2.16 source and rights notice — the annotations themselves. This page serves"
+  ]
+ },
+ "practiceCheck": "practice-check.py"
+}

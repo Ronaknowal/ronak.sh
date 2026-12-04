@@ -1,0 +1,223 @@
+{
+  "height": {
+    "keys": 17,
+    "formula": "2*3^2-1 = 17"
+  },
+  "split": [
+    "Split the full page [5, 10, 20]: 10 moves up into the parent [10, 30], leaving [5] and [20]",
+    "Insert 6: the leaf becomes [5, 6]"
+  ],
+  "borrow": [
+    "Borrow through the parent: separator 20 moves down into [10, 20] and 30 moves up from its right sibling",
+    "Remove 10: the leaf becomes [20]"
+  ],
+  "merge": [
+    "Merge [10], separator 30 and [40] into [10, 30, 40]; the parent loses 30 and one child pointer",
+    "Remove 10: the leaf becomes [30, 40]",
+    "The root is empty: its only child [30, 40] becomes the root, and every leaf moves up one level"
+  ],
+  "checkpoint": [
+    "Replace internal 10 by its successor 20; the leaf copy of 20 is removed next",
+    "Remove 20: the leaf becomes [30]"
+  ],
+  "exercise3": {
+    "borrow": {
+      "keys": [
+        5
+      ],
+      "children": [
+        {
+          "keys": [
+            2
+          ]
+        },
+        {
+          "keys": [
+            10
+          ]
+        }
+      ]
+    },
+    "merge": {
+      "keys": [
+        5,
+        10
+      ]
+    }
+  },
+  "exercise4": {
+    "15-15": {
+      "pages": [
+        [
+          15
+        ],
+        [
+          21
+        ],
+        [
+          15,
+          18
+        ]
+      ],
+      "reads": 3,
+      "result": [
+        15
+      ]
+    },
+    "12-12": {
+      "pages": [
+        [
+          15
+        ],
+        [
+          9
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          15,
+          18
+        ]
+      ],
+      "reads": 4,
+      "result": [
+        12
+      ]
+    },
+    "25-30": {
+      "pages": [
+        [
+          15
+        ],
+        [
+          21
+        ],
+        [
+          21,
+          24
+        ]
+      ],
+      "reads": 3,
+      "result": []
+    }
+  },
+  "exercise5": {
+    "p4": [
+      [
+        [
+          16,
+          16,
+          16,
+          2
+        ],
+        13,
+        13
+      ],
+      [
+        [
+          48,
+          2
+        ],
+        13,
+        13
+      ],
+      [
+        [
+          50
+        ],
+        13,
+        13
+      ]
+    ],
+    "p3": [
+      [
+        [
+          12,
+          12,
+          12,
+          12,
+          2
+        ],
+        13,
+        13
+      ],
+      [
+        [
+          24,
+          24,
+          2
+        ],
+        13,
+        13
+      ],
+      [
+        [
+          48,
+          2
+        ],
+        13,
+        13
+      ],
+      [
+        [
+          50
+        ],
+        13,
+        13
+      ]
+    ]
+  },
+  "frontier": {
+    "emitted": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "buffers": [
+      [
+        2,
+        6
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        3,
+        9
+      ]
+    ],
+    "heads": [
+      6,
+      7,
+      9
+    ]
+  },
+  "shadow": {
+    "safe": [
+      "recover 5",
+      "recover 5",
+      "recover 5",
+      "recover 5",
+      "recover 9",
+      "recover 9"
+    ],
+    "early": [
+      "recover 5",
+      "recover 5",
+      "missing newRoot",
+      "missing newRoot",
+      "recover 9",
+      "recover 9"
+    ]
+  },
+  "labStart": {
+    "step": 11,
+    "of": 27,
+    "action": "Insert 6: search leaf [5, 10, 20]: no 6"
+  },
+  "leaks": []
+}

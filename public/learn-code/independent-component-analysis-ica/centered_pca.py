@@ -1,4 +1,4 @@
-"""Centered PCA assembly using a maintained dense SVD primitive, N1."""
+"""Centered PCA built on a dense SVD; shared with the PCA lesson."""
 
 from dataclasses import dataclass
 import numpy as np

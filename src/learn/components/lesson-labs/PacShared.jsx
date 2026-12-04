@@ -1,9 +1,39 @@
-import { useLiveInvestigation, useLiveResult, useLiveStages } from './LiveInvestigationState.js';
-import { cloneElement, isValidElement, useId, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import './pac-labs.css';
-import { linearScale } from '../../data/pac-models.js';
 
+/* Shared drawing, control and table primitives for the PAC/VC lesson.
+ *
+ * Every drawing is laid out in CSS pixels at its measured column width, so its
+ * labels keep a readable size at every width and text size instead of shrinking
+ * with a viewBox. Colour roles, used the same way in every view:
+ *   target region and label 1 (positive)   blue, filled circle
+ *   label 0 (negative)                     neutral, open square
+ *   fitted rule / witness / separator      violet
+ *   where a rule is wrong, over ε          rose, hatched
+ *   ε/2 coverage strips, threshold count   cyan, stippled
+ *   ghost sample, every binary pattern     peach
+ *   focus, ε cut-off, current selection    amber
+ * Every colour also carries a shape, a pattern or a printed label. */
 
+export const ink = {
+  text: '#ece6da',
+  blue: '#83abe0',
+  blueFill: '#1d2a3c',
+  violet: '#b0a0df',
+  violetFill: '#2a2540',
+  rose: '#d398b5',
+  roseFill: '#3a2330',
+  cyan: '#7cc4d0',
+  cyanFill: '#16302f',
+  peach: '#e3a983',
+  amber: '#e0b16c',
+  neutral: '#b0b4b8',
+  muted: '#8d9196',
+  axis: '#666b70',
+  grid: '#33373b',
+  ground: '#050505',
+  cell: '#15171a',
+};
 
 const sign = text => String(text).replace('-', '−');
 
@@ -21,299 +51,240 @@ export const round = (value, digits = 6) => {
   return text === '-0' ? '0' : sign(text);
 };
 
-/** The canonical form for a COMPUTED value: every decimal place, always. This
- *  is the form the browser verifier looks for, so it must not be used for an
- *  input the learner typed. */
+/** Every decimal place, for a computed value whose digits are quoted. */
 export const fixed = (value, digits = 6) =>
   (Number.isFinite(value) ? sign(value.toFixed(digits)) : round(value));
 
-/** A short form for an INPUT the learner set. Deliberately never six decimals. */
+/** A short form for an input value: never padded with zeros. */
 export const asInput = value => (Number.isInteger(value) ? String(value) : sign(String(value)));
 
-export function Investigation({ title, question, note, role, children, onReset }) {
-  const id = useId();
-  return <section className="pac-investigation" aria-labelledby={id}>
-    <header><h3 id={id}>{title}</h3><button type="button" onClick={onReset}>Reset</button></header>
-    {question && <p className="pac-question">{question}</p>}
-    {role && <p className={`pac-role${role.kind ? ` is-${role.kind}` : ''}`} role="status">{role.text}</p>}
-    {note && <p className="pac-note">{note}</p>}
-    {children}
-  </section>;
+/* ------------------------------------------------------------ geometry */
+
+export function useGeometry(maxWidth = Infinity) {
+  const ref = useRef(null);
+  const [size, setSize] = useState({ width: 600, rem: 16 });
+  useEffect(() => {
+    const update = () => {
+      if (!ref.current) return;
+      const width = Math.max(200, Math.min(maxWidth, ref.current.clientWidth));
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      setSize(previous => (previous.width === width && previous.rem === rem ? previous : { width, rem }));
+    };
+    const observer = new ResizeObserver(update);
+    if (ref.current) observer.observe(ref.current);
+    observer.observe(document.documentElement);
+    window.addEventListener('resize', update);
+    update();
+    return () => { observer.disconnect(); window.removeEventListener('resize', update); };
+  }, [maxWidth]);
+  return { ref, ...size };
 }
 
-export function Field({ label, value, error, hint, children }) {
-  const id = useId();
-  const described = [error ? `${id}-error` : null, hint ? `${id}-hint` : null].filter(Boolean).join(' ');
-  const control = isValidElement(children) && typeof children.type === 'string'
-    ? cloneElement(children, { id, 'aria-describedby': described || undefined })
-    : children;
-  return <label className={`pac-field${error ? ' is-invalid' : ''}`} htmlFor={id}>
-    <span>{label}{value !== undefined && <output htmlFor={id}>{value}</output>}</span>
-    {control}
-    {hint && <span className="pac-caption" id={`${id}-hint`}>{hint}</span>}
-    {error && <span className="pac-field-error" id={`${id}-error`}>{error}</span>}
-  </label>;
-}
+/** Label size in CSS pixels: never below 13 px, up to three quarters of the
+ *  reader's text size when the drawing is wide enough to hold it. */
+export const labelSize = (width, rem) => Math.max(13, Math.min(0.75 * rem, width / 24));
+/** Approximate advance of a monospace label. */
+export const textWidth = (text, px) => String(text).length * 0.62 * px + 2;
+export const clampX = (x, w, width, anchor = 'middle') => {
+  if (anchor === 'start') return Math.max(1, Math.min(width - w - 1, x));
+  if (anchor === 'end') return Math.min(width - 1, Math.max(w + 1, x));
+  return Math.min(width - w / 2 - 1, Math.max(w / 2 + 1, x));
+};
 
-/** A number field that publishes only a valid value. An unparsable or
- *  out-of-range draft stays on screen with an explanation naming the field, and
- *  the model keeps its last good state rather than being handed a substitute.
- *
- *  Typed, not a slider: this lesson's coordinates go to three decimals and a
- *  slider that could not reach .31 would make its own worked example
- *  unreachable inside its own lab. */
-export function NumberField({
-  label, value, onChange, min, max, step = 'any', decimals = 3, suffix, hint, disabled = false, placeholder,
-}) {
-  const [draft, setDraft] = useState(null);
-  const shown = draft === null ? String(value) : draft;
-  const scale = 10 ** decimals;
-  const problem = (() => {
-    if (draft === null) return null;
-    const trimmed = draft.trim();
-    if (trimmed === '' || trimmed === '-' || trimmed === '−') return 'Type a number.';
-    const parsed = Number(trimmed);
-    if (!Number.isFinite(parsed)) return 'That is not a number.';
-    if (parsed < min || parsed > max) return `Keep it between ${min} and ${max}.`;
-    if (Math.abs(parsed * scale - Math.round(parsed * scale)) > 1e-9) {
-      return `Use at most ${decimals} decimal place${decimals === 1 ? '' : 's'}.`;
-    }
-    return null;
-  })();
-  return <Field label={label} error={problem} value={suffix} hint={hint}>
-    <input type="number" inputMode="decimal" min={min} max={max} step={step} value={shown} disabled={disabled}
-      placeholder={placeholder}
-      onChange={event => {
-        setDraft(event.target.value);
-        const parsed = Number(event.target.value);
-        if (event.target.value.trim() !== '' && Number.isFinite(parsed) && parsed >= min && parsed <= max
-          && Math.abs(parsed * scale - Math.round(parsed * scale)) <= 1e-9) {
-          onChange(Number(parsed.toFixed(decimals)));
-        }
-      }}
-      onBlur={() => setDraft(null)} aria-invalid={Boolean(problem)} />
-  </Field>;
-}
-
-export function Select({ label, value, onChange, options, hint, disabled = false }) {
-  return <Field label={label} hint={hint}>
-    <select value={value} disabled={disabled} onChange={event => onChange(event.target.value)}>
-      {options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
-    </select>
-  </Field>;
-}
-
-/** A 0/1 label switch for one named point. Two states, both named in words as
- *  well as digits, because "1" alone does not say positive. */
-export function LabelChoice({ label, value, onChange, disabled = false }) {
-  const name = useId();
-  return <div className="pac-label-choice">
-    <span className="pac-label-name">{label}</span>
-    <span className="pac-label-options">
-      {[[0, '0 · negative'], [1, '1 · positive']].map(([key, text]) => (
-        <label key={key}>
-          <input type="radio" name={name} value={key} checked={value === key} disabled={disabled}
-            onChange={() => onChange(key)} />
-          <span>{text}</span>
-        </label>
-      ))}
-    </span>
-  </div>;
-}
-
-/** A table whose caption sits OUTSIDE the scroll box.
- *
- *  Below the narrow breakpoint every cell becomes its own labelled row, which
- *  needs `display: block`; that drops the implicit table roles, so they are
- *  restored explicitly. A `<caption>` inside a blockified table collapses to
- *  the width of its longest word, so the caption is a sibling paragraph. */
-export function Table({ caption, headings, rows, rowClass = () => undefined, footnote }) {
-  const id = useId();
-  return <div className="pac-table">
-    <p className="pac-caption" id={id}>{caption}</p>
-    <div className="pac-table-scroll" role="region" aria-labelledby={id} tabIndex={0}>
-      <table role="table">
-        <thead role="rowgroup"><tr role="row">
-          {headings.map(heading => <th key={heading} role="columnheader" scope="col">{heading}</th>)}
-        </tr></thead>
-        <tbody role="rowgroup">{rows.map((row, index) => <tr key={index} role="row" className={rowClass(index)}>
-          {row.map((cell, column) => (column === 0
-            ? <th key={column} role="rowheader" scope="row" data-label={headings[column]}>{cell}</th>
-            : <td key={column} role="cell" data-label={headings[column]}>{cell}</td>))}
-        </tr>)}</tbody>
-      </table>
-    </div>
-    {footnote && <p className="pac-caption">{footnote}</p>}
-  </div>;
-}
-
-
-export const useInvestigation = useLiveInvestigation;
-
-
-
-
-
-export function LiveResult({ state, calculateInputs, blocked, describe }) {
-  const problem = useLiveResult(state, calculateInputs, blocked);
-  return <div data-live-exploration="result">
-    {problem ? <p role="status">{problem} The plots retain the last valid calculation; correct the inputs to update them.</p>
-      : <p role="status">Live calculation for the current controls. {describe}</p>}
-    <button type="button" disabled={Boolean(problem) || !state.result} onClick={state.snapshot}>Use current values as comparison baseline</button>
-  </div>;
-}
-
-/* ================================================== shared drawing primitives */
-
-/**
- * One labelled axis from 0 to 1 (or any stated domain) carrying bands, strips
- * and points.
- *
- * Every x position comes from the passed scale, which comes from
- * `pac-models.js`. Bands state their own fill in CSS rather than relying on a
- * presentation attribute, because a CSS `fill` rule beats an attribute and that
- * is how a figure's bands once became invisible while every assertion passed.
- */
-/** Vertical stipple inside a band. Drawn as real line elements rather than a
- *  `url(#pattern)` fill: a pattern reference that does not resolve fails
- *  silently and leaves the band unpainted. */
-function stipple(band, y, height, kind, step = 4) {
-  const marks = [];
-  for (let offset = step / 2; offset < band.width; offset += step) marks.push(band.x + offset);
-  return marks.map((x, index) => <line key={`${kind}-${index}`} className={`pac-hatch-line is-${kind}`}
-    x1={x} y1={y} x2={x} y2={y + height} />);
-}
-
-export function NumberLine({ geometry, caption, describe, showStrips = false, pointLabels = true }) {
-  const titleId = useId();
-  const descriptionId = useId();
-  const { width, height, rows, inset } = geometry;
-  /* Every row's x comes from the shared scale, so the rows line up vertically by
-     construction; only the y offsets live here, and they come from the model so
-     the verifier asserts the same ones the browser paints. */
-  return <figure className="pac-figure-inline">
-    <svg className="pac-line" viewBox={`0 0 ${width} ${height}`} role="img"
-      aria-labelledby={titleId} aria-describedby={descriptionId} style={{ maxWidth: `${width}px` }}>
-      <title id={titleId}>{caption}</title>
-      <desc id={descriptionId}>{describe}</desc>
-
-      {/* 1 · what was observed */}
-      {geometry.points.map((point, index) => <g key={`p${index}`}
-        className={`pac-point${point.label === 1 ? ' is-positive' : ''}`}>
-        {point.label === 1
-          ? <circle cx={point.position} cy={rows.markY} r={3.4} />
-          : <rect x={point.position - 3} y={rows.markY - 3} width={6} height={6} />}
-        {pointLabels && point.labelRow !== null && <text className="pac-small" x={point.position}
-          y={rows.pointLabelY - point.labelRow * rows.pointLabelRowGap} textAnchor="middle">
-          {point.x}
-        </text>}
-      </g>)}
-
-      {/* 2 · the target */}
-      <rect className="pac-band is-target" x={geometry.target.x} y={rows.targetY}
-        width={Math.max(geometry.target.width, 0.6)} height={rows.targetHeight} />
-
-      {/* 3 · where a sample would have to land to force risk at most epsilon */}
-      {showStrips && geometry.strips.map((strip, index) => <g key={`strip${index}`}>
-        <rect className="pac-band is-coverage"
-          x={strip.x} y={rows.stripY} width={Math.max(strip.width, 0.6)} height={rows.stripHeight} />
-        {stipple(strip, rows.stripY, rows.stripHeight, 'coverage', 5)}
-      </g>)}
-
-      {/* 4 · where the fit is wrong */}
-      {geometry.segments.map((segment, index) => <g key={`seg${index}`}>
-        <rect className={`pac-band is-${segment.kind}`}
-          x={segment.x} y={rows.segmentY} width={Math.max(segment.width, 0.6)} height={rows.segmentHeight} />
-        {stipple(segment, rows.segmentY, rows.segmentHeight, segment.kind, 3)}
-      </g>)}
-
-      {/* 5 · what was fitted */}
-      {geometry.fitted && <rect className="pac-band is-fitted" x={geometry.fitted.x} y={rows.fittedY}
-        width={Math.max(geometry.fitted.width, 0.6)} height={rows.fittedHeight} />}
-
-      {/* 6 · one shared axis, below everything it indexes */}
-      <line className="pac-axis" x1={inset} y1={rows.axisY} x2={width - inset} y2={rows.axisY} />
-      {geometry.ticks.map((tick, index) => <g key={tick.value}>
-        <line className="pac-tick" x1={tick.x} y1={rows.axisY} x2={tick.x} y2={rows.tickY} />
-        <text className="pac-small" x={tick.x} y={rows.tickLabelY}
-          textAnchor={index === 0 ? 'start' : index === geometry.ticks.length - 1 ? 'end' : 'middle'}>
-          {tick.value}
-        </text>
-      </g>)}
+/** A drawing at its measured width. `height(width, fs)` and `children({width,
+ *  height, fs})` lay out in CSS pixels; nothing is scaled. */
+export function Canvas({ label, height, children, maxWidth = Infinity, className = '' }) {
+  const { ref, width, rem } = useGeometry(maxWidth);
+  const fs = labelSize(width, rem);
+  const h = Math.max(1, Math.round(typeof height === 'function' ? height(width, fs) : height));
+  return <div ref={ref} className={`pac-canvas ${className}`}>
+    <svg width={width} height={h} viewBox={`0 0 ${width} ${h}`} role="img" aria-label={label} style={{ fontSize: `${fs}px` }}>
+      {children({ width, height: h, fs })}
     </svg>
-    {/* The rows are named here rather than inside the drawing: labelling five
-        rows in SVG would eat a third of a 300-unit line, and these names reflow.
-        Each carries a shape or pattern as well as a colour. */}
-    <div className="pac-legend">
-      <span><i className="pac-swatch is-observed-positive" aria-hidden="true" />positive observation</span>
-      <span><i className="pac-swatch is-observed-negative" aria-hidden="true" />negative observation</span>
-      <span><i className="pac-swatch is-target-row" aria-hidden="true" />target region</span>
-      {showStrips && <span><i className="pac-swatch is-coverage-row" aria-hidden="true" />ε/2 coverage strips</span>}
-      <span><i className="pac-swatch is-missed-row" aria-hidden="true" />where the fit is wrong</span>
-      <span><i className="pac-swatch is-fitted-row" aria-hidden="true" />fitted region</span>
-    </div>
-    <p className="pac-caption">{caption}</p>
-  </figure>;
+  </div>;
 }
 
-/** A plot frame: axes, ticks and their labels, with the drawing area left to
- *  the caller. The ticks come from the geometry so the verifier asserts the
- *  same positions the browser paints. */
-export function PlotFrame({ geometry, xLabel, yLabel, xTickText = value => String(value), yTickText = value => String(value), children, caption, describe }) {
-  const titleId = useId();
-  const descriptionId = useId();
-  const { width, height, padding } = geometry;
-  return <figure className="pac-figure-inline">
-    <svg className="pac-plot" viewBox={`0 0 ${width} ${height}`} role="img"
-      aria-labelledby={titleId} aria-describedby={descriptionId} style={{ maxWidth: `${width}px` }}>
-      <title id={titleId}>{caption}</title>
-      <desc id={descriptionId}>{describe}</desc>
-      {geometry.yTicks.map(tick => <g key={`y${tick.value}`}>
-        <line className="pac-grid" x1={padding.left} y1={tick.y} x2={width - padding.right} y2={tick.y} />
-        <text className="pac-small" x={padding.left - 5} y={tick.y + 3} textAnchor="end">{yTickText(tick.value)}</text>
-      </g>)}
-      {/* The first and last tick labels are anchored inward. Centring them put
-          "0" half outside the left edge and "100,000" a clear four pixels past
-          the right one, which the layout inspector found before a reader did. */}
-      {geometry.xTicks.map((tick, index) => <g key={`x${tick.value}`}>
-        <line className="pac-tick" x1={tick.x} y1={height - padding.bottom} x2={tick.x} y2={height - padding.bottom + 4} />
-        <text className="pac-small" x={tick.x} y={height - padding.bottom + 15}
-          textAnchor={index === 0 ? 'start' : index === geometry.xTicks.length - 1 ? 'end' : 'middle'}>
-          {xTickText(tick.value)}
-        </text>
-      </g>)}
-      <line className="pac-axis" x1={padding.left} y1={padding.top} x2={padding.left} y2={height - padding.bottom} />
-      <line className="pac-axis" x1={padding.left} y1={height - padding.bottom} x2={width - padding.right} y2={height - padding.bottom} />
-      {children}
-      <text className="pac-small pac-axis-title" x={width - padding.right} y={height - 3} textAnchor="end">{xLabel}</text>
-      {/* The y-axis title sits in its own band ABOVE the plot, anchored at the
-          left edge. End-anchored beside the axis it ran off the left of the
-          viewBox and collided with the topmost tick label. `padding.top` is
-          sized to keep that band clear. */}
-      <text className="pac-small pac-axis-title" x={2} y={10} textAnchor="start">{yLabel}</text>
-    </svg>
-    <p className="pac-caption">{caption}</p>
-  </figure>;
+/** A label with a dark halo, so a nearby line never runs through its glyphs. */
+export function Label({ x, y, anchor = 'start', fill = ink.neutral, children, weight }) {
+  return <text className="pac-label" x={x} y={y} textAnchor={anchor} style={{ fill, fontWeight: weight }}>{children}</text>;
 }
 
-/** A polyline through computed points. Marks are drawn as well as the line so
- *  the individual values stay visible at phone width. */
-export function Series({ points, className, marker = 'dot' }) {
-  return <g className={`pac-series ${className}`}>
-    <polyline className="pac-series-line"
-      points={points.map(point => `${point.x.toFixed(2)},${point.y.toFixed(2)}`).join(' ')} />
-    {points.map((point, index) => (marker === 'square'
-      ? <rect key={index} className="pac-series-mark" x={point.x - 2.6} y={point.y - 2.6} width={5.2} height={5.2} />
-      : <circle key={index} className="pac-series-mark" cx={point.x} cy={point.y} r={2.6} />))}
+/** Round tick values covering [low, high]. */
+export function niceTicks(low, high, count = 4) {
+  const span = Math.max(1e-9, high - low);
+  const raw = span / count;
+  const power = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * power).find(m => m >= raw) ?? 10 * power;
+  const first = Math.ceil(low / step - 1e-9) * step;
+  const ticks = [];
+  for (let value = first; value <= high + 1e-9; value += step) ticks.push(Number(value.toFixed(10)));
+  return ticks;
+}
+
+/** A linear or logarithmic map from a domain onto a pixel range. */
+export function axisScale(domain, range, log = false) {
+  const f = value => (log ? Math.log10(value) : value);
+  return value => range[0] + (range[1] - range[0]) * (f(value) - f(domain[0])) / (f(domain[1]) - f(domain[0]));
+}
+
+/** Axes with ticks and labels outside the plot box. */
+export function Axes({ box, sx, sy, xTicks, yTicks, fs, formatX = v => round(v, 2), formatY = v => round(v, 2), width, xTitle, yTitle }) {
+  return <g>
+    <line className="pac-axis" x1={box.left} x2={box.right} y1={box.bottom} y2={box.bottom} />
+    <line className="pac-axis" x1={box.left} x2={box.left} y1={box.top} y2={box.bottom} />
+    {xTicks.map(value => {
+      const text = formatX(value);
+      return <g key={`x${value}`}>
+        <line className="pac-axis" x1={sx(value)} x2={sx(value)} y1={box.bottom} y2={box.bottom + 5} />
+        <text className="pac-tick" x={clampX(sx(value), textWidth(text, fs), width)} y={box.bottom + 9 + fs} textAnchor="middle">{text}</text>
+      </g>;
+    })}
+    {yTicks.map(value => {
+      const text = formatY(value);
+      return <g key={`y${value}`}>
+        <line className="pac-axis" x1={box.left - 5} x2={box.left} y1={sy(value)} y2={sy(value)} />
+        <text className="pac-tick" x={box.left - 8} y={Math.min(sy(value) + fs * 0.35, box.bottom - 0.1 * fs)} textAnchor="end">{text}</text>
+      </g>;
+    })}
+    {xTitle && <text className="pac-tick" x={box.right} y={box.bottom + 2.3 * fs + 16} textAnchor="end">{xTitle}</text>}
+    {yTitle && <text className="pac-tick" x={2} y={box.top - 1.1 * fs}>{yTitle}</text>}
   </g>;
 }
 
-/** A row of bits with an accessible text equivalent beside it. */
-export function BitRow({ bits, highlight = [], title }) {
-  return <span className="pac-bits" title={title}>
+/** Height a plot needs below its box for tick labels and an x title. */
+export const axisFoot = fs => 2.7 * fs + 22;
+/** Height a plot needs above its box for a y title. */
+export const axisHead = fs => 1.1 * fs + fs + 6;
+
+/** A polyline through [x, y] pairs already in pixels. */
+export const polyline = pairs => pairs.map(([a, b]) => `${a.toFixed(2)},${b.toFixed(2)}`).join(' ');
+
+/* ------------------------------------------------------------ marks */
+
+/** Label 1: filled blue circle. Label 0: open neutral square. */
+export function LabelMark({ x, y, label, r = 6 }) {
+  return label === 1
+    ? <circle cx={x} cy={y} r={r} fill={ink.blue} stroke={ink.ground} strokeWidth="1.2" />
+    : <rect x={x - r + 0.6} y={y - r + 0.6} width={2 * r - 1.2} height={2 * r - 1.2} fill={ink.ground} stroke={ink.neutral} strokeWidth="1.8" />;
+}
+
+/** Vertical hatching inside a band, drawn as real lines. */
+export function Hatch({ x, y, width, height, colour, step = 5 }) {
+  const marks = [];
+  for (let offset = step / 2; offset < width; offset += step) marks.push(x + offset);
+  return <g>{marks.map((mx, index) => <line key={index} x1={mx} x2={mx} y1={y} y2={y + height} stroke={colour} strokeWidth="1" />)}</g>;
+}
+
+/* ------------------------------------------------------------ tables */
+
+const signature = rows => rows.map(row => row.map(cell => (typeof cell === 'object' ? '·' : String(cell))).join('|')).join('/');
+const isEmpty = cell => cell === '' || cell === null || cell === undefined;
+
+/** Topic table: cells wrap first; if the table still does not fit, every row
+ *  becomes a labelled card. Tables longer than `limit + 2` rows show the first
+ *  `limit` rows, a row count and a show-all button. */
+export function Table({ caption, headings, rows, limit = 12, rowClass = () => undefined }) {
+  const ref = useRef(null);
+  const [mode, setMode] = useState('table');
+  const [width, setWidth] = useState(0);
+  const [open, setOpen] = useState(false);
+  const long = rows.length > limit + 2;
+  const shown = long && !open ? rows.slice(0, limit) : rows;
+  const key = signature(shown);
+  useLayoutEffect(() => {
+    if (!ref.current) return undefined;
+    const observer = new ResizeObserver(() => setWidth(ref.current ? ref.current.clientWidth : 0));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  useLayoutEffect(() => { setMode('table'); }, [width, key]);
+  useLayoutEffect(() => {
+    if (mode !== 'table' || !ref.current) return;
+    const table = ref.current.querySelector('table');
+    if (table && table.scrollWidth > ref.current.clientWidth + 1) setMode('cards');
+  }, [mode, width, key]);
+  return <div ref={ref} className="pac-table-wrap">
+    {mode === 'table'
+      ? <table className="pac-table"><caption>{caption}</caption>
+        <thead><tr>{headings.map((heading, index) => <th key={index} scope="col">{heading}</th>)}</tr></thead>
+        <tbody>{shown.map((row, index) => <tr key={index} className={rowClass(index)}>
+          {row.map((cell, column) => (column === 0
+            ? <th key={column} scope="row">{isEmpty(cell) ? '—' : cell}</th>
+            : <td key={column}>{isEmpty(cell) ? '—' : cell}</td>))}
+        </tr>)}</tbody></table>
+      : <div className="pac-cards"><p className="pac-table-caption">{caption}</p>
+        <ul>{shown.map((row, index) => <li key={index} className={rowClass(index)}><dl>
+          {row.map((cell, column) => <div key={column}><dt>{headings[column]}</dt><dd>{isEmpty(cell) ? '—' : cell}</dd></div>)}
+        </dl></li>)}</ul></div>}
+    {long && <p className="pac-excerpt">
+      <span>{open ? `All ${rows.length} rows shown.` : `Showing ${limit} of ${rows.length} rows.`}</span>{' '}
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? `Show the first ${limit}` : `Show all ${rows.length}`}</button>
+    </p>}
+  </div>;
+}
+
+/* ------------------------------------------------------------ controls */
+
+/** A slider with a typed twin. Only valid values reach the drawing; an invalid
+ *  draft stays visible with its reason and the last valid drawing remains. */
+export function NumberSlider({ label, value, onChange, min, max, step, decimals = 2 }) {
+  const id = useId();
+  const [draft, setDraft] = useState(String(value));
+  const [error, setError] = useState('');
+  useEffect(() => { setDraft(String(value)); setError(''); }, [value]);
+  const apply = raw => {
+    setDraft(raw);
+    const text = raw.trim().replace('−', '-');
+    const parsed = text === '' ? NaN : Number(text);
+    const scaled = parsed * 10 ** decimals;
+    if (!Number.isFinite(parsed)) setError(`Type a number from ${round(min)} to ${round(max)}.`);
+    else if (parsed < min || parsed > max) setError(`Keep it from ${round(min)} to ${round(max)}.`);
+    else if (Math.abs(scaled - Math.round(scaled)) > 1e-9) setError(`Use at most ${decimals} decimal place${decimals === 1 ? '' : 's'}.`);
+    else { setError(''); onChange(Number(parsed.toFixed(decimals))); }
+  };
+  return <label className="pac-field" htmlFor={id}>
+    <span>{label}</span>
+    <span className="pac-field-pair">
+      <input aria-label={`${label} slider`} type="range" min={min} max={max} step={step} value={value}
+        onChange={event => apply(event.target.value)} />
+      <input id={id} type="number" inputMode="decimal" min={min} max={max} step={step} value={draft}
+        aria-invalid={Boolean(error)} onChange={event => apply(event.target.value)} />
+    </span>
+    {error && <span className="pac-field-error" role="alert">{error}</span>}
+  </label>;
+}
+
+/** A labelled select whose options are short enough to show whole. */
+export function Choice({ label, value, onChange, options }) {
+  const id = useId();
+  return <label className="pac-field pac-choice" htmlFor={id}>
+    <span>{label}</span>
+    <select id={id} value={value} onChange={event => onChange(event.target.value)}>
+      {options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
+    </select>
+  </label>;
+}
+
+/** A coloured key in HTML beside a drawing: line pattern, mark and name. */
+export function Key({ items }) {
+  return <p className="pac-key">{items.map((item, index) => <span key={index}>
+    <svg viewBox="0 0 30 14" width="30" height="14" aria-hidden="true">
+      {item.line !== false && !item.mark && <line x1="1" x2="29" y1="7" y2="7" stroke={item.colour} strokeWidth="2.4" strokeDasharray={item.dash || undefined} />}
+      {item.line !== false && item.mark && item.mark !== 'block' && item.mark !== 'hatch' && item.mark !== 'ring' && item.mark !== 'diamond' && <line x1="1" x2="29" y1="7" y2="7" stroke={item.colour} strokeWidth="2" strokeDasharray={item.dash || undefined} />}
+      {item.mark === 'dot' && <circle cx="15" cy="7" r="5" fill={item.colour} />}
+      {item.mark === 'ring' && <circle cx="15" cy="7" r="4.6" fill={ink.ground} stroke={item.colour} strokeWidth="2" />}
+      {item.mark === 'diamond' && <path d="M15 1.5 L20.5 7 L15 12.5 L9.5 7 Z" fill={item.colour} />}
+      {item.mark === 'square' && <rect x="10" y="2" width="10" height="10" fill={ink.ground} stroke={item.colour} strokeWidth="1.8" />}
+      {item.mark === 'block' && <rect x="2" y="2" width="26" height="10" fill={item.fill || item.colour} stroke={item.colour} strokeWidth="1" />}
+      {item.mark === 'hatch' && <g><rect x="2" y="2" width="26" height="10" fill={item.fill || ink.ground} stroke={item.colour} strokeWidth="1" />
+        {[5, 10, 15, 20, 25].map(x => <line key={x} x1={x} x2={x} y1="2" y2="12" stroke={item.colour} strokeWidth="1" />)}</g>}
+    </svg>{item.name}</span>)}</p>;
+}
+
+/** A row of bits in HTML, wrong bits outlined in rose. */
+export function BitRow({ bits, highlight = [] }) {
+  return <span className="pac-bits">
     {bits.map((bit, index) => <span key={index}
       className={`pac-bit${highlight.includes(index) ? ' is-wrong' : ''}`}>{bit}</span>)}
   </span>;
 }
-
-export { linearScale };

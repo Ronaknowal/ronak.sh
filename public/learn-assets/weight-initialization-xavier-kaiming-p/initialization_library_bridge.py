@@ -1,7 +1,6 @@
 """Same-state initialization bridges; run beside initialization-experiments.py.
 
 Python 3.12 and PyTorch; `--mup` also needs Microsoft's `mup` package.
-Verified with PyTorch 2.14.0+cpu and mup 1.0.0; see native-verification.json.
 """
 import argparse
 import math

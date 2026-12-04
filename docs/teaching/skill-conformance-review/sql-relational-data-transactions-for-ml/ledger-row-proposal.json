@@ -1,0 +1,101 @@
+{
+ "sql-relational-data-transactions-for-ml": {
+  "revision": 3,
+  "deliveryMode": "full",
+  "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-11-27T15:07:42.640Z",
+   "manuscript": "src/learn/data/topics/sql-relational-data-transactions-for-ml.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/SqlDrawings.jsx",
+   "files": {
+    "src/learn/data/topics/sql-relational-data-transactions-for-ml.jsx": "6aafc17c9174e8bc570fdb5228664a87b88f1dfa12bded8985c3da14101ea889",
+    "src/learn/components/lesson-labs/SqlLabs.jsx": "ca5f8c84ffcf9ef9743d11acf736007f0e30a50bf3d24cc5d09c7e61b8acd80d",
+    "src/learn/components/lesson-labs/SqlFigures.jsx": "f20a3abb58bb57fcae90ca43234485f112e09316bb04fdba5213a0441567d7c5",
+    "src/learn/components/lesson-labs/SqlDrawings.jsx": "8994f705173461aec1ebc4bc286b39a88fb7ca9796fb8171f401c24442d921fa",
+    "src/learn/components/lesson-labs/sql-drawing.css": "4ccd3de2bcebff7d3d6197b3c819f7c7d19df3e21c932c5a7788a4a2e7c8b0a6",
+    "src/learn/data/sql-models.js": "d23d95810c6073531a535a58fbdd1bcba2edfc45469c685b532a8167caec0022",
+    "src/learn/data/sql-examples.js": "6c38dca2b451fc32fc086083fca0bd76741f6cddfcc04d2bb09e167f22c3c833",
+    "src/learn/components/lesson-labs/MechanismLab.jsx": "4c372ba0ca68b566123136f5db1b59e4bd3fecfc64d9b528005e1625cd11a831",
+    "src/learn/components/lesson-labs/workflow-labs.css": "fa151538c065b1a1cc4872d366086b48051bfd20aaa5161b23bec897ed8974aa",
+    "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+    "src/learn/components/lesson-labs/PythonExample.jsx": "2391a0e88df62b57d5df8e8136f5424455c5bc580f403a4a712996c0c0fc526d"
+   }
+  },
+  "implementation": {
+   "status": "in-progress"
+  },
+  "nextAction": "Skill-conformance fixes applied (see docs/teaching/skill-conformance-review/sql-relational-data-transactions-for-ml/review.md Corrections); awaiting independent closure review.",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "full",
+    "content": {
+     "status": "complete"
+    },
+    "implementation": {
+     "status": "complete"
+    },
+    "record": "FIRST-FIVE-REIMPLEMENTATION.md",
+    "legacyReview": true
+   },
+   {
+    "revision": 2,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:49.790Z",
+     "manuscript": "src/learn/data/topics/sql-relational-data-transactions-for-ml.jsx",
+     "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+     "files": {
+      "src/learn/data/topics/sql-relational-data-transactions-for-ml.jsx": "429fe40bb1517e76562d8039f3586f422b664633932abe5e23bc0c89f27533c7",
+      "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+      "src/learn/data/curriculum/blueprints/sql-relational-data-transactions-for-ml.js": "ba97606da2f82c2965684ee3dd38d4929b7ecacd1174cd610fab93cb52b6e66d",
+      "src/learn/data/sql-examples.js": "d5955e981b5c2afb7cd30bcfacb0cab8720c86d8d0fd8d9801e658f58b40c686"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:49.791Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/sql-relational-data-transactions-for-ml.jsx": "429fe40bb1517e76562d8039f3586f422b664633932abe5e23bc0c89f27533c7",
+      "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+      "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+      "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+      "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+      "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+      "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+      "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+      "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+      "src/learn/components/lesson-labs/SqlLabs.jsx": "9ebc299de9f51c7a6964537dccc1576e6b6925a210bfffd5dc114195211253dd",
+      "src/learn/components/lesson-labs/DataLabControls.jsx": "37057aef8e48bcc01bcad98e422966c1524a6da1d5c55e5eac027b9a8e620689",
+      "src/learn/data/sql-models.js": "264d003eeb967d6fb39c341f56a39173928e95f489bfabb156e39a7dc7f8f8f9",
+      "src/learn/components/lesson-labs/data-foundations.css": "40fcb47228ba42ffa2aa393ac44b2d2027c6a9cd083c087f26788025e9a00b5b",
+      "src/learn/components/lesson-labs/scientific-concept-visuals.css": "6ee7e1cee6f26992fa7cc4457573d982661478a156a1d3fd1fd38299499f45ea",
+      "src/learn/components/lesson-labs/SqlFigures.jsx": "369aa91c13b0d0322d069c235248e87332268a026bd9885b05014f1c6fd3176f",
+      "src/learn/data/sql-examples.js": "d5955e981b5c2afb7cd30bcfacb0cab8720c86d8d0fd8d9801e658f58b40c686",
+      "src/learn/data/curriculum/blueprints/sql-relational-data-transactions-for-ml.js": "ba97606da2f82c2965684ee3dd38d4929b7ecacd1174cd610fab93cb52b6e66d"
+     }
+    },
+    "previousRevisions": [
+     {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+       "status": "complete"
+      },
+      "implementation": {
+       "status": "complete"
+      },
+      "record": "FIRST-FIVE-REIMPLEMENTATION.md",
+      "legacyReview": true
+     }
+    ],
+    "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+   }
+  ]
+ }
+}

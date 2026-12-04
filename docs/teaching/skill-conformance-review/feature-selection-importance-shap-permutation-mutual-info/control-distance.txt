@@ -1,0 +1,105 @@
+width 390 (screen 844): 81 controls, 48 over one screen, 33 changed no drawing
+  Change a count, change the information: 12 controls; over 8; none 4; max 4933; min 1824
+      Reset 4933
+      X=0, Y=0 3577
+      Baseline: 3/1/1/3 2770
+      Contrast: 4/0/0/4 2607
+      Null for association: 2/2/2/2 2398
+      Null for the estimate: every count × 3 2247
+      Practice 1: 2/0/0/6 2090
+      A target with no uncertainty: 4/0/4/0 1824
+  Traverse the subset lattice: 13 controls; over 6; none 7; max 5641; min 2254
+      Reset 5641
+      Search policyadd only on a strictly high 3325
+      Contrast: Y = A, labels 0, 0, 1, 1 2777
+      Null: every label 0 2672
+      Policy change: XOR with two forced addit 2463
+      Null: the same world displayed bottom-up 2254
+  Follow the donor rows: 27 controls; over 14; none 13; max 8406; min 2300
+      Reset 8406
+      row 0 sensor 1 6895
+      row 0 sensor 2 6727
+      row 1 sensor 1 6193
+      row 1 sensor 2 6025
+      row 2 sensor 1 5376
+      row 2 sensor 2 5208
+      row 3 sensor 1 4616
+      row 3 sensor 2 4448
+      What to permutethe first sensorthe secon 3568
+      Baseline: the first-sensor model 3285
+      Null: the identity donor map 2711
+      Null: shuffle a column the model never r 2451
+      Practice 3: average model, donor 0, 2, 1 2300
+  Rebuild a coalition from its donor inputs: 16 controls; over 12; none 4; max 12212; min 8106
+      Reset 12212
+      Explained a 10615
+      Explained b 10435
+      Interaction γ 10254
+      reference 0 a 9550
+      reference 0 b 9382
+      Baseline: reference (0, 0) 8965
+      Contrast: reference (0, 0) and (1, 1) 9189
+      Baseline: reference (0, 0) 8965
+      Practice 4: x = (1, 2), γ = 2, reference 8391
+      Null: change only the observed target 8182
+      The instance equals its only reference r 8106
+  A changed sample takes a different tree path: 13 controls; over 8; none 5; max 18996; min 2514
+      Reset 6060
+      flavanoids (raw source scale) 3619
+      proline (raw source scale) 18996
+      Explained samplesource row 104 (actual c 3220
+      Reference populationall 100 fitting rows 18552
+      Contrast: alcohol 12.51 → 13.5 2614
+      Null: malic acid 1.73 → 4.1 2514
+      Reference contrast: the class-3 cohort 17857
+width 1280 (screen 900): 81 controls, 44 over one screen, 33 changed no drawing
+  Change a count, change the information: 12 controls; over 6; none 4; max 2019; min 767
+      Reset 2019
+      X=0, Y=0 1389
+      Baseline: 3/1/1/3 1187
+      Contrast: 4/0/0/4 1130
+      Null for association: 2/2/2/2 1025
+      Null for the estimate: every count × 3 977
+  Traverse the subset lattice: 13 controls; over 5; none 7; max 2298; min 821
+      Reset 2298
+      Search policyadd only on a strictly high 1428
+      Contrast: Y = A, labels 0, 0, 1, 1 1136
+      Null: every label 0 1031
+      Policy change: XOR with two forced addit 926
+  Follow the donor rows: 27 controls; over 13; none 13; max 3252; min 815
+      Reset 3252
+      row 0 sensor 1 2542
+      row 0 sensor 2 2542
+      row 1 sensor 1 2542
+      row 1 sensor 2 2542
+      row 2 sensor 1 2001
+      row 2 sensor 2 2001
+      row 3 sensor 1 2001
+      row 3 sensor 2 2001
+      What to permutethe first sensorthe secon 1533
+      Baseline: the first-sensor model 1340
+      Null: the identity donor map 1025
+      Null: shuffle a column the model never r 920
+  Rebuild a coalition from its donor inputs: 16 controls; over 12; none 4; max 4515; min 2532
+      Reset 4515
+      Explained a 3847
+      Explained b 3847
+      Interaction γ 3847
+      reference 0 a 3259
+      reference 0 b 3259
+      Baseline: reference (0, 0) 3057
+      Contrast: reference (0, 0) and (1, 1) 3083
+      Baseline: reference (0, 0) 3057
+      Practice 4: x = (1, 2), γ = 2, reference 2742
+      Null: change only the observed target 2637
+      The instance equals its only reference r 2532
+  A changed sample takes a different tree path: 13 controls; over 8; none 5; max 6408; min 978
+      Reset 2485
+      flavanoids (raw source scale) 1476
+      proline (raw source scale) 6408
+      Explained samplesource row 104 (actual c 1309
+      Reference populationall 100 fitting rows 6241
+      Contrast: alcohol 12.51 → 13.5 1083
+      Null: malic acid 1.73 → 4.1 978
+      Reference contrast: the class-3 cohort 5805
+

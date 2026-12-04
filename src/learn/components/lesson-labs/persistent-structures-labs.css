@@ -1,268 +1,95 @@
-.persistent-lab,.persistent-visual {
-  margin: 2rem 0;
-  padding: 1.2rem;
-  border: 1px solid #343a3e;
-  background: #0b1014;
-  color: #d9e0e5;
-  border-radius: 5px;
-  min-width: 0
-}
-.persistent-lab h3 {
-  margin: 0 0 1rem;
-  font-size: 1.2rem;
-  color: #f0f2f3
-}
-.persistent-lab p,.persistent-visual figcaption {
-  font-size: .98rem;
-  line-height: 1.7
-}
-.persistent-controls {
-  display: flex;
-  gap: .9rem;
-  flex-wrap: wrap;
-  align-items: end;
-  margin: 1rem 0
-}
-.persistent-lab label {
-  display: flex;
-  flex-direction: column;
-  gap: .4rem;
-  flex: 1;
-  min-width: 135px;
-  font-size: .9rem
-}
-.persistent-lab input,.persistent-lab select,.persistent-lab button {
-  font: inherit;
-  color: #edf0f2;
-  background: #11191e;
-  border: 1px solid #606d75;
-  border-radius: 4px;
-  min-height: 44px;
-  padding: .5rem .65rem;
-  max-width: 100%;
-  box-sizing: border-box
-}
-.persistent-lab label input {
-  width: 100%
-}
-.persistent-lab button {
-  cursor: pointer;
-  color: #f6c763;
-  margin: .3rem .4rem .3rem 0
-}
-.persistent-lab button:disabled {
-  opacity: .5;
-  cursor: default
-}
-.persistent-lab :focus-visible {
-  outline: 2px solid #ffd376;
-  outline-offset: 3px
-}
-.persistent-lab [role=alert] {
-  border-left: 3px solid #ff967b;
-  padding: .6rem;
-  color: #ffc5b5
-}
-.persistent-result {
-  border-left: 3px solid #79c9a6;
-  padding: .7rem;
-  background: #12201a
-}
-.persistent-scroll {
-  max-width: 100%;
-  overflow: auto;
-  margin: 1rem 0;
-  overscroll-behavior-inline: contain
-}
-.persistent-dag {
-  max-width: none;
-  display: block;
-  height: auto
-}
-.persistent-lab svg text,.persistent-visual svg text {
-  fill: #e0e7eb;
-  font-family: ui-monospace,monospace;
-  font-size: 18px;
-  text-anchor: middle
-}
-.persistent-lab svg path,.persistent-visual svg path {
-  stroke: #a7b9c5;
-  stroke-width: 2;
-  fill: none
-}
-.persistent-lab svg marker path,.persistent-visual svg marker path {
-  fill: #a7b9c5;
-  stroke: none
-}
-.persistent-lab svg rect,.persistent-visual svg rect {
-  fill: #16232c;
-  stroke: #8ca1b0;
-  stroke-width: 2
-}
-.persistent-lab svg .new-node rect {
-  stroke: #f2bf59;
-  stroke-width: 3
-}
-.persistent-lab svg rect.query-node {
-  stroke: #75d3a3;
-  stroke-width: 5
-}
-.persistent-lab svg text.interval {
-  font-size: 16px
-}
-.persistent-stack svg {
-  display: block;
-  max-width: 360px;
-  width: 100%;
-  margin: auto
-}
-.persistent-copy-figure svg {
-  display: block;
-  max-width: 400px;
-  width: 100%;
-  margin: auto
-}
-.persistent-copy-figure svg rect.copied {
-  stroke: #f2bf59;
-  stroke-width: 3
-}
-.persistent-copy-figure svg text.shared-label {
-  font-size: 16px;
-  fill: #a6ddc2
-}
-.persistent-visual svg rect.shared {
-  fill: #143126;
-  stroke: #7fd2a5
-}
-.persistent-lab table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: .9rem;
-  line-height: 1.5
-}
-.persistent-lab td,.persistent-lab th {
-  text-align: left;
-  padding: .6rem;
-  border-bottom: 1px solid #344149;
-  white-space: nowrap
-}
-.persistent-lab caption {
-  text-align: left;
-  white-space: normal;
-  margin-bottom: .7rem;
-  color: #bdcbd4
-}
-.persistent-lab details {
-  padding: .8rem 0;
-  border-top: 1px solid #344149;
-  margin-top: 1rem
-}
-.persistent-lab summary {
-  cursor: pointer;
-  line-height: 1.7;
-  min-height: 35px;
-  color: #f0d39b
-}
-.persistent-lab ol,.persistent-lab ul {
-  padding-inline-start: 1.4rem;
-  margin-inline: 0;
-}
-.persistent-handles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .8rem
-}
-.persistent-lab .persistent-handles label {
-  flex: 0 0 104px;
-  min-width: 104px;
-  min-height: 44px;
-  flex-direction: row;
-  align-items: center
-}
-.persistent-handles input {
-  width: 22px!important;
-  min-height: 22px;
-  flex-shrink: 0
-}
-.persistent-allocation {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-  margin: 1rem 0
-}
-.persistent-allocation span {
-  font: .85rem ui-monospace,monospace;
-  border: 1px solid #4c7967;
-  padding: .45rem;
-  border-radius: 4px
-}
-.persistent-allocation .live {
-  background: #183429;
-  color: #c5efda
-}
-.persistent-allocation .released {
-  border-style: dashed;
-  color: #a9b1b7
-}
-.persistent-timeline {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  border-bottom: 2px solid #6f808b;
-  padding: 1rem 0
-}
-.persistent-timeline>div {
-  border: 1px solid #6e7a82;
-  padding: .8rem;
-  display: flex;
-  flex-direction: column;
-  gap: .4rem;
-  flex: 1;
-  min-width: 105px
-}
-.persistent-timeline strong {
-  font-size: 1.5rem;
-  color: #e8edf0
-}
-.persistent-timeline .chosen {
-  border: 3px solid #f2bf59;
-  background: #2b2518
-}
-.persistent-timeline .future {
-  border-style: dashed;
-  color: #acb2b7
-}
-.persistent-histogram td {
-  text-align: center
-}
-.persistent-histogram td span {
-  display: block;
-  color: #8ddbbb;
-  letter-spacing: 2px;
-  min-height: 24px
-}
-.persistent-histogram td.active-bucket {
-  background: #263125;
-  border-top: 2px solid #e9bd69
-}
-@media(max-width:500px) {
-  .persistent-lab,.persistent-visual {
-    padding: .8rem
-  }
-  .persistent-controls {
-    display: grid;
-    grid-template-columns: 1fr
-  }
-  .persistent-lab label {
-    min-width: 0
-  }
-  .persistent-lab table {
-    font-size: .85rem
-  }
-  .persistent-lab td,.persistent-lab th {
-    padding: .45rem
-  }
-  .persistent-timeline {
-    gap: .6rem
-  }
-}
+/* Persistent Data Structures: drawings and labs sit inline in the reading flow, with no frame,
+   fill or banner, and controls directly under the drawing they change. Section vocabulary:
+   docs/teaching/algorithms-data-structures/visual-vocabulary.md. Version identity hues: v0 sand,
+   v1 rose, v2 violet, v3 cream, v4 blue. Amber marks the node being read; blue outlines a query's
+   partial-cover path; dimmed dashed nodes are unreachable. No green or olive.
+   SVG text sizes are explicit classes so the shared narrow-width SVG rules do not override them. */
+.ps-figure, .ps-lab { margin: 1.6em 0 1.8em; padding: 0; min-width: 0; max-width: 100%; color: #ddd5c6; }
+.ps-figure figcaption { margin: .3em 0 0; color: #cfc6b6; line-height: 1.65; }
+.ps-panel-title { margin: .8em 0 .1em; color: #cfc6b6; font-size: .9em; line-height: 1.5; }
+.ps-svg { display: block; width: 100%; max-width: 26em; height: auto; margin: .4em 0; overflow: visible; }
+.ps-svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; fill: #e6dccb; }
+.ps-svg .t13 { font-size: 13px; }
+.ps-svg .t14 { font-size: 14px; }
+.ps-svg .t15 { font-size: 15px; }
+.ps-svg .t16 { font-size: 16px; }
+.ps-svg .t17 { font-size: 17px; }
+.ps-svg .is-bold { font-weight: 700; }
+.ps-svg .is-soft { fill: #c4b9a5; }
+.ps-svg .is-amber { fill: #eec06a; }
+
+/* References and marks */
+.ps-svg .ps-ref { fill: none; stroke-width: 1.8; }
+.ps-svg .ps-ref.is-sand { stroke: #b8a988; }
+.ps-svg .ps-ref.is-amber { stroke: #eec06a; stroke-width: 2.6; }
+.ps-svg .ps-ref.is-blue { stroke: #8dbcf0; stroke-width: 2.4; }
+.ps-svg .ps-ref.is-faint { stroke: #6f6552; }
+.ps-svg .ps-ref.is-dashed { stroke-dasharray: 5 4; }
+.ps-svg .ps-none { fill: none; stroke: #bfb39c; stroke-width: 2; stroke-linecap: round; }
+.ps-svg .ps-divider { stroke: #6f6552; stroke-width: 1.2; }
+.ps-svg .ps-dot { fill: #e8dcc0; }
+.ps-svg .ps-bracket { fill: none; stroke: #b8a988; stroke-width: 1.6; }
+.ps-svg .ps-bracket.is-amber { stroke: #eec06a; stroke-width: 2.2; }
+.ps-svg .ps-axis { stroke: #8f8064; stroke-width: 1.4; }
+.ps-svg .ps-rule { fill: none; stroke: #3d372d; stroke-width: 1; }
+.ps-svg .ps-cursor { fill: none; stroke: #eec06a; stroke-width: 2.2; stroke-dasharray: 6 4; }
+
+/* Nodes: charcoal box outlined in the hue of the version that allocated it */
+.ps-svg .ps-node rect { fill: #1d1a15; stroke: #b8a988; stroke-width: 2; }
+.ps-svg .ps-node.is-rose rect { stroke: #ee9f8d; stroke-width: 2.6; }
+.ps-svg .ps-node.is-violet rect { stroke: #c6b0f0; stroke-width: 2.6; }
+.ps-svg .ps-node.is-cream rect { stroke: #f3ead2; stroke-width: 2.6; }
+.ps-svg .ps-node.is-blue rect { stroke: #8dbcf0; stroke-width: 2.6; }
+.ps-svg .ps-node.is-dashed rect { stroke-dasharray: 5 3; }
+.ps-svg .ps-node.is-path rect { stroke: #8dbcf0; stroke-width: 3; }
+.ps-svg .ps-node.is-path-amber rect { stroke: #eec06a; stroke-width: 2.4; }
+.ps-svg .ps-node.is-read rect { fill: #3b2e16; stroke: #eec06a; stroke-width: 3.2; }
+.ps-svg .ps-node.is-lost { opacity: .45; }
+.ps-svg .ps-node.is-lost rect { stroke-dasharray: 5 4; }
+
+/* Version circles and tags */
+.ps-svg .ps-version circle { fill: #1d1a15; stroke: #b8a988; stroke-width: 2; }
+.ps-svg .ps-version.is-rose circle { stroke: #ee9f8d; stroke-width: 2.6; }
+.ps-svg .ps-version.is-violet circle { stroke: #c6b0f0; stroke-width: 2.6; }
+.ps-svg .ps-version.is-cream circle { stroke: #f3ead2; stroke-width: 2.6; }
+.ps-svg .ps-version.is-blue circle { stroke: #8dbcf0; stroke-width: 2.6; }
+.ps-svg .ps-version.is-source circle { fill: #3b2e16; }
+.ps-svg .ps-version.is-fresh circle { stroke-width: 3.6; }
+.ps-svg .ps-tag rect { fill: #1d1a15; stroke: #b8a988; stroke-width: 1.6; }
+.ps-svg .ps-tag line { stroke: #b8a988; stroke-width: 1.6; }
+.ps-svg .ps-tag text { fill: #e6dccb; }
+.ps-svg .ps-tag.is-rose rect, .ps-svg .ps-tag.is-rose line { stroke: #ee9f8d; }
+.ps-svg .ps-tag.is-rose text { fill: #ee9f8d; }
+.ps-svg .ps-tag.is-violet rect, .ps-svg .ps-tag.is-violet line { stroke: #c6b0f0; }
+.ps-svg .ps-tag.is-violet text { fill: #c6b0f0; }
+.ps-svg .ps-tag.is-cream rect, .ps-svg .ps-tag.is-cream line { stroke: #f3ead2; }
+.ps-svg .ps-tag.is-cream text { fill: #f3ead2; }
+.ps-svg .ps-tag.is-blue rect, .ps-svg .ps-tag.is-blue line { stroke: #8dbcf0; }
+.ps-svg .ps-tag.is-blue text { fill: #8dbcf0; }
+.ps-svg .ps-tag.is-dim { opacity: .45; }
+.ps-svg .ps-tag.is-dim rect, .ps-svg .ps-tag.is-dim line { stroke-dasharray: 4 3; }
+
+/* Snapshot timeline steps */
+.ps-svg .ps-step { fill: #24201a; stroke: #8f8064; stroke-width: 1.4; }
+.ps-svg .ps-step.is-path { stroke: #8dbcf0; stroke-width: 2.6; }
+.ps-svg .ps-step.is-read { fill: #3b2e16; stroke: #eec06a; stroke-width: 3; }
+.ps-svg .ps-step.is-late { fill: #17140f; stroke: #6f6552; stroke-dasharray: 5 4; }
+.ps-svg .ps-probe circle { fill: #14202c; stroke: #8dbcf0; stroke-width: 1.6; }
+.ps-svg .ps-probe text { fill: #8dbcf0; }
+
+/* Controls sit under the drawing as one compact row; text follows the reader's size. */
+.ps-controls { display: flex; flex-wrap: wrap; gap: .6em 1em; align-items: end; margin: .4em 0 .6em; }
+.ps-controls label { display: grid; gap: .25em; flex: 1 1 8em; min-width: 0; font-size: .9em; color: #d8cfbf; }
+.ps-controls label.is-inline { display: flex; align-items: center; gap: .45em; flex: 0 1 auto; min-height: 44px; }
+.ps-lab :is(input, select, button) { font: inherit; font-size: .95em; color: #eaddbd; background: #1d1a15; border: 1px solid #6f634b; border-radius: 3px; min-height: 44px; padding: .3em .6em; max-width: 100%; box-sizing: border-box; }
+.ps-controls label :is(input, select) { width: 100%; }
+.ps-controls label.is-inline input { width: 1.3em; height: 1.3em; min-height: 0; flex-shrink: 0; accent-color: #eec06a; }
+.ps-lab button { cursor: pointer; color: #eec06a; }
+.ps-lab button:disabled { opacity: .5; cursor: default; }
+.ps-lab :focus-visible { outline: 2px solid #ffd376; outline-offset: 3px; }
+.ps-step-count { align-self: center; color: #cfc6b6; font-size: .9em; }
+.ps-readout { margin: .3em 0 0; color: #e3dac9; line-height: 1.65; }
+.ps-alert { margin: .4em 0 0; padding-left: .7em; border-left: 3px solid #ee9f8d; color: #f1c3b6; line-height: 1.6; }
+
+/* The download link may break at underscores rather than widen the page. */
+.ps-break { overflow-wrap: anywhere; }

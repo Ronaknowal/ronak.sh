@@ -1,10 +1,10 @@
-// Source: retained calculated-inputs.json; complete CPU teaching-engine runs.
+// Source: gradient-checks-output.json (xorTraining, digitTraining), written by CPU runs of teaching-autodiff.py.
 export const backpropTraining = {
   "versions": {
-    "python": "3.12.14",
-    "numpy": "2.3.5",
-    "torch": "2.14.0+cpu",
-    "sklearn": "1.9.1"
+    "python": "3.12.8",
+    "numpy": "2.4.4",
+    "torch": "2.6.0+cu124",
+    "sklearn": "1.7.2"
   },
   "xorTraining": [
     {

@@ -1,0 +1,20 @@
+Task 5 equal predictions: 4.6 4.6 penalties: 0.3416 4.34 nonzeros before/after centring: 3 12
+Task 7 columns: ['@missing', '@rare', 'x', 'y'] rows z, w, missing, y: [[0.0, 1.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0]]
+Task 7 minimum count 3: ['@missing', '@rare', 'x'] [[0.0, 1.0, 0.0]]
+Task 8 squared distances: [20.0, 4.0, 16.0, 1.333333] fill: [[4.0, 20.0, 1.0, 80.0]] after E3 a is missing: [[4.0, 20.0, 1.0, 60.0]]
+Task 9 squared distances: [2.0, 10.0, 8.0, 32.0] recorded-query route: [[1.0, 5.0, 0.0, 200.0]] feedback route: [[1.0, 5.0, 0.0, 100.0]]
+Task 10 robust centre/scale: [20.0, 300.0, 7.0] [5.0, 100.0, 1.0] row: [[0.0, -2.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0]]
+Task 11 medians: [45.0, 17.3, 197.0, 4000.0] numeric coordinates: [0.5684, 0.1036, 1.0078, 0.3521]
+Task 15 Yeo-Johnson lambda .5: [11.999999999999998, -227.9999999999999] lambda 2: [-3.89182] lambda 0: [-1199.9999999999995]
+Task 16 near-zero/inverse: [3.912023013080108] [49.99999999999999]
+Task 17 quantile of 10, 12, 500: [0.375, 0.55, 1.0] inverse of 1: [80.0] edges: [5.0, 10.0, 20.0, 80.0] bin of 10: [1]
+Task 18 products: [[1.0, 3.0, -1.0, 9.0, -3.0, 1.0]] basis: [[0.0, 0.75, 0.25]] response: -0.25 months 2 and 4: [[0.5, 0.866025], [-0.5, 0.866025]]
+Task 19 codes before/after: [[0.222222, 0.875, 0.555556, 0.5, 0.222222, 0.833333, 0.222222], [0.222222, 0.75, 0.555556, 0.333333, 0.222222, 0.333333, 0.222222]]
+Task 20 full fit A,B,A,C,B,A,C,D / out of fold: [[0.666667, 0.5, 0.666667, 0.5, 0.5, 0.666667, 0.5, 0.571429], [0.5, 0.5, 1.0, 0.666667, 0.5, 1.0, 0.666667]]
+Task 22 buckets X, Y, Y with plum: [[1.0, 2.0], [1.0, 2.0], [1.0, 1.0]]
+Task 23 models: [(0, 0.4973166369, -0.343470483), (1, 1.9392660185, 1.2928463813)]
+Task 23 completed/later: [[2.0, 5.0], [4.0, 9.0], [6.0, 12.9284424925], [7.1162790698, 15.0], [10.0, 21.0]] [[6.1216457961, 13.0]]
+Task 24 pooled: {'m': 4, 'estimate': 10.0, 'within': 1.0, 'between': 2.6666666666666665, 'simulation': 0.6666666666666666, 'total': 4.333333333333333, 'standard_error': 2.0816659994661326}
+Task 25 delta: -5.0 6.686461347735441
+Task 25 delta: 3.5 10.08646134773544
+Task 26 columns: ('amount', 'cos_direction', 'sin_direction', 'grade', '@missing', '@rare', 'a', 'amount_missing') rows: [[0.688247, 0.999848, -0.017452, 1.0, 0.0, 1.0, 0.0, 0.0], [-0.229416, 0.999848, 0.017452, -1.0, 1.0, 0.0, 0.0, 1.0]]

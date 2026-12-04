@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { FlowLab, FlowControls, FlowChoice, FlowReadout } from './LessonFlow.jsx';
 import { dropoutNetwork, networkPass, thinnedNetworks, passDisagreement } from '../../data/dropout-network.js';
 import { formatDropout as fmt } from '../../data/dropout-models.js';
+import { ReluForkDrawing, VarianceShiftDrawing } from './DropoutDrawings.jsx';
 import './dropout-structure.css';
 
 // Colours follow docs/teaching/deep-learning-beginner/visual-vocabulary.md: cyan supplied inputs,
@@ -51,6 +52,14 @@ function NetworkDrawing({ compact, inputs, result, mask, training, probability, 
     return [[a[0] + dx * ra / d, a[1] + dy * ra / d], [b[0] - dx * rb / d, b[1] - dy * rb / d]];
   };
   const along = (a, b, t, shift = [0, 0]) => [a[0] + (b[0] - a[0]) * t + shift[0], a[1] + (b[1] - a[1]) * t + shift[1]];
+  const beside = (a, b, t, side, text) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
+    const n = [-dy / d * side, dx / d * side];
+    const w = String(text).length * (compact ? 9.5 : 9), h = compact ? 17 : 16;
+    const push = Math.abs(n[0]) * w / 2 + Math.abs(n[1]) * h / 2 + 7;
+    const [px, py] = along(a, b, t);
+    return [px + n[0] * push, py + n[1] * push + 5];
+  };
   const g = result;
   const gateW = compact ? 118 : 150, gateHalf = gateW / 2;
   const tone = showGradients ? 'gradient' : 'weight';
@@ -61,8 +70,9 @@ function NetworkDrawing({ compact, inputs, result, mask, training, probability, 
     {[0, 1].flatMap(i => [0, 1].map(j => {
       const [a, b] = edge(P.x[i], P.h[j]);
       const straight = i === j;
-      const shift = compact ? (straight ? [i ? 18 : -18, 0] : [i ? -14 : 14, -4]) : (straight ? [0, -10] : (i ? [14, 16] : [14, -10]));
-      return <Wire key={`${i}${j}`} from={a} to={b} marker={marker} tone={tone} off={showGradients && g.firstWeightGradient[j][i] === 0} label={firstLabel(j, i)} at={along(a, b, .74, shift)} />;
+      const side = compact ? (straight ? (i ? -1 : 1) : (i ? 1 : -1)) : (straight ? -1 : (i ? 1 : -1));
+      const text = firstLabel(j, i);
+      return <Wire key={`${i}${j}`} from={a} to={b} marker={marker} tone={tone} off={showGradients && g.firstWeightGradient[j][i] === 0} label={text} at={beside(a, b, straight ? .62 : .74, side, text)} />;
     }))}
     {[0, 1].map(j => {
       const [hx, hy] = P.h[j], [gx, gy] = P.g[j];
@@ -74,7 +84,7 @@ function NetworkDrawing({ compact, inputs, result, mask, training, probability, 
       const start = compact ? [gx, gy + 18] : [gx + gateHalf, gy];
       const [, b] = edge(start, P.y, 0, 34);
       const label = showGradients ? num(g.outputWeightGradient[j]) : '×' + num(v[j]);
-      const at = compact ? along(start, b, .45, [j ? 26 : -26, 0]) : along(start, b, .42, [j ? -18 : -8, j ? 30 : -14]);
+      const at = beside(start, b, compact ? .45 : .5, compact ? (j ? -1 : 1) : (j ? 1 : -1), label);
       return <Wire key={'gy' + j} from={start} to={b} marker={marker} tone={tone} off={off[j] || (showGradients && g.outputWeightGradient[j] === 0)} label={label} at={at} />;
     })}
     {P.x.map(([x, y], i) => <Node key={'x' + i} x={x} y={y} label={'x' + '₁₂'[i]} value={num(inputs[i])} kind="input" />)}
@@ -142,7 +152,14 @@ function MiniNet({ sources, targets, edges, label }) {
       const a = [52, sy(from)], b = [168, ty(to)];
       const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
       const s = [a[0] + (b[0] - a[0]) * 24 / d, a[1] + (b[1] - a[1]) * 24 / d], e = [b[0] - (b[0] - a[0]) * 26 / d, b[1] - (b[1] - a[1]) * 26 / d];
-      return <Wire key={k} from={s} to={e} marker={id} off={!kept} tone="weight" label={text} at={[a[0] + (b[0] - a[0]) * .5, a[1] + (b[1] - a[1]) * .5 + (b[1] < a[1] ? 18 : -6)]} />;
+      // Label beside the arrow's midpoint, pushed along the normal on the outer side until its box clears the stroke.
+      const side = b[1] > a[1] ? -1 : 1;
+      const se = Math.hypot(e[0] - s[0], e[1] - s[1]);
+      const n = [-(e[1] - s[1]) / se * side, (e[0] - s[0]) / se * side];
+      const w = String(text || '').length * 9.5, h = 17;
+      const push = Math.abs(n[0]) * w / 2 + Math.abs(n[1]) * h / 2 + 7;
+      const mid = [(s[0] + e[0]) / 2, (s[1] + e[1]) / 2];
+      return <Wire key={k} from={s} to={e} marker={id} off={!kept} tone="weight" label={text} at={[mid[0] + n[0] * push, mid[1] + n[1] * push + 5]} />;
     })}
     {sources.map((node, i) => <Node key={'s' + i} x={30} y={sy(i)} r={22} label={node.label} kind="computed" off={node.off} />)}
     {targets.map((node, i) => <Node key={'t' + i} x={192} y={ty(i)} r={22} label={node.label} kind="computed" />)}
@@ -162,22 +179,9 @@ export function ThinnedNetworksFigure() {
   </figure>;
 }
 
-// Same four masks, now feeding signed contributions [1, −1] into a sum followed by ReLU.
+// Same four masks, now feeding signed contributions [1, −1] into a sum followed by ReLU, drawn on axes.
 export function ReluForkFigure() {
-  const contributions = [1, -1];
-  const rows = [[0, 0], [0, 1], [1, 0], [1, 1]].map(mask => {
-    const kept = contributions.map((c, j) => c * mask[j] * 2);
-    const sum = kept[0] + kept[1];
-    return { mask, kept, sum, relu: Math.max(0, sum) };
-  });
-  const mean = rows.reduce((total, row) => total + row.relu, 0) / rows.length;
-  return <figure className="dx-figure" data-figure="dropout-relu-fork">
-    <table className="dx-fork">
-      <thead><tr><th scope="col">Mask</th><th scope="col">Masked contributions</th><th scope="col">Sum</th><th scope="col">ReLU(sum)</th></tr></thead>
-      <tbody>{rows.map(row => <tr key={row.mask.join('')}><th scope="row">{vec(row.mask)}</th><td>{vec(row.kept)}</td><td>{num(row.sum)}</td><td><strong>{num(row.relu)}</strong></td></tr>)}</tbody>
-    </table>
-    <figcaption>Each mask has probability 0.25. The four ReLU outputs average to <strong>{num(mean)}</strong>, while the unmasked network computes ReLU(1 − 1) = 0. The masked sums still average to 0; only the clipping after them breaks the agreement.</figcaption>
-  </figure>;
+  return <ReluForkDrawing />;
 }
 
 export function DropConnectNetworkViews() {
@@ -233,36 +237,8 @@ export function ResidualBranchDiagram({ placement, factor, input, correction, ou
   return <div className="dx-drawing" data-figure="dropout-residual-branch">{wide}{compact}</div>;
 }
 
-// A row of residual blocks drawn as one chain. Clicking a block flips its sampled bit.
-export function DepthStackStrip({ rates, active, onToggle }) {
-  const fixed = rate => rate === 0 ? 'always on (rate 0)' : rate === 1 ? 'always off (rate 1)' : null;
-  const path = ['H₀', ...active.map((on, index) => on ? 'F' + (index + 1) : 'skip'), 'output'].join(' → ');
-  const depth = active.filter(Boolean).length;
-  return <div className="dx-stack-figure" data-figure="dropout-depth-stack">
-    <ol className="dx-stack" aria-label="Residual blocks in order; select a block to flip its sampled bit">
-      <li className="dx-stack-tile dx-stack-tile--end"><strong>H₀</strong><span>block input</span></li>
-      {rates.map((rate, index) => <li key={index} className={'dx-stack-tile' + (active[index] ? '' : ' is-off')}>
-        <button type="button" aria-pressed={active[index]} disabled={Boolean(fixed(rate))} onClick={() => onToggle(index)} aria-label={`Block ${index + 1}: drop rate ${fmt(rate, 3)}, branch ${active[index] ? 'active' : 'dropped'}. ${fixed(rate) ? fixed(rate) + '.' : 'Select to flip.'}`}>
-          <svg viewBox="0 0 120 64" aria-hidden="true"><path className="dx-skip" d="M 0 52 L 120 52" /><path className={'dx-tile-branch' + (active[index] ? '' : ' is-off')} d="M 14 52 L 14 14 L 36 14 M 84 14 L 106 14 L 106 52" /><rect className={'dx-tile-box' + (active[index] ? '' : ' is-off')} x="36" y="3" width="48" height="22" rx="4" /><text x="60" y="19" textAnchor="middle">F{index + 1}</text><circle className="dx-tile-sum" cx="106" cy="52" r="6" /></svg>
-          <strong>Block {index + 1}</strong>
-          <span>drop {fmt(rate, 3)}</span>
-          <span>{fixed(rate) || (active[index] ? 'branch on' : 'skip only ×')}</span>
-        </button>
-      </li>)}
-      <li className="dx-stack-tile dx-stack-tile--end dx-stack-tile--output"><strong>Output</strong><span>after block {rates.length}</span></li>
-    </ol>
-    <p className="dx-stack-path">This pass: {path}. It uses {depth} of {rates.length} corrections, so the example sees a network {depth} blocks deep.</p>
-  </div>;
-}
-
 export function VarianceShiftFigure() {
-  return <figure className="dx-figure" data-figure="dropout-variance-shift">
-    <div className="dx-flows flow-columns-2">
-      <section><h5>Training</h5><ol className="dx-flow"><li className="is-input"><b>X</b><span>1 or 3 · mean 2 · variance 1</span></li><li className="dx-flow-mask"><b>dropout × m/q</b><span>each value dropped to 0 or kept and doubled (2 or 6)</span></li><li><b>X̃</b><span>mean 2 · variance 6</span></li><li><b>BatchNorm</b><span>normalizes with the batch it sees and stores a running variance that tracks the noisy 6</span></li></ol></section>
-      <section><h5>Evaluation</h5><ol className="dx-flow"><li className="is-input"><b>X</b><span>1 or 3 · mean 2 · variance 1</span></li><li className="dx-flow-mask is-identity"><b>dropout off</b><span>identity: values pass unchanged</span></li><li><b>X</b><span>mean 2 · variance 1</span></li><li><b>BatchNorm</b><span>divides by the <em>stored</em> noisy spread, so clean values come out narrower than ±1</span></li></ol></section>
-    </div>
-    <figcaption>Dropout sits directly before BatchNorm, with q = 0.5. The mean reaching BatchNorm is 2 in both modes; the spread is not.</figcaption>
-  </figure>;
+  return <VarianceShiftDrawing />;
 }
 
 export function MonteCarloPassesFigure() {

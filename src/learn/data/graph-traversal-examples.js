@@ -343,6 +343,51 @@ print("empty:", two_color({}))
 `,
     expected: "square: {'A': 0, 'B': 1, 'D': 1, 'C': 0}\ntriangle: None\nempty: {}",
   },
+  cornerSafePractice: {
+    title: 'Solution: diagonal moves that cannot cut a blocked corner',
+    code: `from collections import deque
+
+def shortest_safe_cell_path(grid):
+    # Rectangular 0/1 grid: 0 open, 1 blocked. A diagonal move needs both
+    # side cells it passes between to be open, so it cannot cut a corner.
+    if not grid or not grid[0]:
+        return -1
+    rows, columns = len(grid), len(grid[0])
+    if any(len(row) != columns for row in grid):
+        raise ValueError("grid must be rectangular")
+    if any(cell not in (0, 1) for row in grid for cell in row):
+        raise ValueError("cells must be 0 or 1")
+    if grid[0][0] or grid[-1][-1]:
+        return -1
+    queue = deque([(0, 0)])
+    distance = {(0, 0): 1}  # count the starting cell, not zero edges
+    directions = [(dr, dc) for dr in (-1, 0, 1) for dc in (-1, 0, 1)
+                  if (dr, dc) != (0, 0)]
+    while queue:
+        row, column = queue.popleft()
+        if (row, column) == (rows - 1, columns - 1):
+            return distance[row, column]
+        for dr, dc in directions:
+            r, c = row + dr, column + dc
+            if not (0 <= r < rows and 0 <= c < columns) or grid[r][c]:
+                continue
+            if dr and dc and (grid[row][c] or grid[r][column]):
+                continue  # one of the two side cells is blocked
+            if (r, c) not in distance:
+                distance[r, c] = distance[row, column] + 1
+                queue.append((r, c))
+    return -1
+
+print(shortest_safe_cell_path([[0, 0, 1, 0],
+                               [1, 0, 0, 1],
+                               [1, 1, 0, 0]]))
+print(shortest_safe_cell_path([[0, 1], [1, 0]]))
+print(shortest_safe_cell_path([[0, 0], [0, 0]]))
+print(shortest_safe_cell_path([[0]]))
+print(shortest_safe_cell_path([[1]]))
+`,
+    expected: '6\n-1\n2\n1\n-1',
+  },
   diagonalPractice: {
     title: 'Solution: allow diagonal moves and count visited cells',
     code: `from collections import deque

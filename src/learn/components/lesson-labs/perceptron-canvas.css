@@ -1,0 +1,35 @@
+/* Neuron lesson drawings laid out in CSS pixels (PerceptronCanvas.jsx). Scoped to the
+   lesson's own drawings; KaTeX svg is never touched. */
+.pn-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .5rem 0; overflow: hidden; }
+.perceptron-lesson .pn-canvas > svg { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; overflow: visible; }
+.perceptron-lesson .pn-canvas > svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: inherit; fill: #e2ded6; }
+.pn-label { paint-order: stroke; stroke: #111111; stroke-width: 4px; stroke-linejoin: round; }
+.pn-axis { stroke: #8d8880; stroke-width: 1.2; fill: none; }
+.pn-zero { stroke: #55524c; stroke-width: 1; fill: none; }
+.pn-curve { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.pn-guide { stroke: #d8d3cc; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+.pn-leader { stroke-width: 1.2; fill: none; }
+.pn-dot { fill: #f3d48f; stroke: #111111; stroke-width: 1.5; }
+
+/* Tables: cells wrap first, then every row becomes a labelled card. */
+.pn-table-wrap { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.pn-table { border-collapse: collapse; width: 100%; font-size: .9rem; line-height: 1.55; }
+.pn-table caption, .pn-table-caption { text-align: left; color: #b9b5af; padding: 0 0 .5rem; margin: 0; font-size: .9rem; line-height: 1.55; }
+.pn-table :is(th, td) { border-bottom: 1px solid #333; padding: .45rem .6rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; font-variant-numeric: tabular-nums; }
+.pn-table th { color: #e8e3d8; font-weight: 600; }
+.pn-cards ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.pn-cards li { border-left: 2px solid #4a4f55; padding: .3rem 0 .3rem .8rem; }
+.pn-cards dl { margin: 0; display: grid; gap: .25rem; }
+.pn-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; }
+.pn-cards dt { color: #aeb3b8; }
+.pn-cards dt::after { content: ':'; }
+.pn-cards dd { margin: 0; overflow-wrap: break-word; min-width: 0; font-variant-numeric: tabular-nums; }
+.pn-excerpt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; line-height: 1.6; }
+.pn-excerpt button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; min-height: 2.25rem; padding: .3rem .7rem; cursor: pointer; }
+
+/* Small multiples: a grid of drawings that stacks by the figure's own width. */
+.pn-multiples { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 1.25rem 1.5rem; }
+.pn-multiples > div { min-width: 0; }
+.pn-panel-title { margin: 0; color: #e8e3d8; font-size: .9rem; line-height: 1.5; }
+.pn-panel-note { margin: .2rem 0 0; color: #d8d3cc; font-size: .9rem; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.pn-panel-note b { color: #f3d48f; font-weight: 600; }

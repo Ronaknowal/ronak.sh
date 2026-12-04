@@ -131,10 +131,10 @@ export function ReducedRankSolveFigure() {
           {j < rank ? 'retain' : 'discard'}
         </text>
       </g>)}
-      <text x={354} y={82}>Z_rank · U0 / U1</text>
+      <text x={354} y={66}>Z_rank · U0 / U1</text>
       <Matrix values={state.retained} x={354} y={110} labels={['U0', 'U1']} />
       <Wire from={[270, 172]} to={[354, 172]} label="mask" labelY={242} />
-      <text x={704} y={82}>W_rank · f0 / f1 rows</text>
+      <text x={704} y={66}>W_rank · f0 / f1 rows</text>
       <Matrix values={state.weights} x={704} y={110} labels={['U0', 'U1']} rowColors={featureColors} />
       <Wire from={[542, 172]} to={[704, 172]} label="R solve" />
       <text x={354} y={279}>R W_rank = Z_rank; intercept = [0, 0]</text>
@@ -224,7 +224,7 @@ export function RareLabelCompressionFigure() {
       <text x={354} y={357}>Retain direction 0: energy {number(state.retained)}</text>
       <text x={354} y={402}>Selected raw row</text>
       <Matrix values={[state.original]} x={354} y={440} labels={['common0', 'common1', 'rare']} />
-      <text x={354} y={526}>Centered common coordinate = {number(state.coordinate)}</text>
+      <text x={354} y={526}>common coordinate = {number(state.coordinate)}</text>
       <path d="M636,461 H655 V632 H643" stroke="#d5c3df" fill="none" />
       <text x={674} y={580}>project, inverse, + mean</text>
       <text x={354} y={575}>Rank-1 reconstructed row</text>
@@ -313,7 +313,7 @@ export function CompressedRecoveryFigure() {
         y={remainder[1] + 23}
         textAnchor="end"
         style={{
-          fill: '#ef8ca4'
+          fill: '#ef8ca4', paintOrder: 'stroke', stroke: '#050505', strokeWidth: 7, strokeLinejoin: 'round'
         }}
       >residual</text>
       <text x={16} y={550}>measurement axis 0 horizontal / 1 vertical</text>
@@ -357,16 +357,18 @@ export function CompressedRecoveryFigure() {
             height={38}
             colors={['#d5c3df']}
           />
-          <text x={719} y={249 + i * 217}>G c = rhs → c=[{step.local.map(value => number(value)).join(', ')}]</text>
+          <text x={719} y={249 + i * 217}>G c = rhs</text>
+          <text x={719} y={277 + i * 217}>c=[{step.local.map(value => number(value)).join(', ')}]</text>
         </g>}
-        <text x={390} y={286 + i * 217}>r ← z−A_active c = [{step.residualAfter.map(value => number(value)).join(', ')}]</text>
+        <text x={390} y={278 + i * 217}>r ← z−A_active c</text>
+        <text x={390} y={314 + i * 217}>= [{step.residualAfter.map(value => number(value)).join(', ')}]</text>
       </g>)}
       <text x={16} y={592}>Restored original label coordinates</text>
       <Matrix values={[state.coefficients]} x={16} y={625} labels={['A', 'B', 'C']} />
       <text x={390} y={560}>Residual norm {number(state.residualNorm)} · {state.status}</text>
-      <text x={390} y={608}>Selected atoms cannot repeat; exact ties use smaller original index.</text>
       <text x={16} y={705}>Unit columns; numerical active-rank check; tolerance 1e−10. A small residual does not prove unique recovery.</text>
     </MultiLabelCanvas>
+    <p>Selected atoms cannot repeat; an exact tie chooses the smaller original index.</p>
     <FlowControls>
       <MultiLabelQuantity
         label="Measurement z0"

@@ -59,28 +59,28 @@ export function NeuronComputationDiagram({ mode = 'forward' }) {
         <path d="M168 264 L168 184" /><path d="M148 300 L88 300" />
         <path d="M156 146 L94 108" /><path d="M204 146 L266 108" />
       </g>}
-      <ValueNode cx={80} cy={82} name="input x" value="2" role="supplied" sensitivity={backward ? `∂L/∂x = ${back.x}` : undefined} />
-      <ValueNode cx={280} cy={82} name="weight w" value="3" role="parameter" sensitivity={backward ? `∂L/∂w = ${back.w}` : undefined} />
+      <ValueNode cx={80} cy={82} name="input x" value="2" role="supplied" sensitivity={backward ? `∂L/⁠∂x = ${back.x}` : undefined} />
+      <ValueNode cx={280} cy={82} name="weight w" value="3" role="parameter" sensitivity={backward ? `∂L/⁠∂w = ${back.w}` : undefined} />
       <OperationNode x={150} y={136} width={60} height={44} lines={['×']} label="multiply" />
       <text className="bpc-readout" x="192" y="218">wx = 6</text>
-      {backward && <text className="bpc-sens-readout" x="192" y="242">∂L/∂(wx) = {back.wx}</text>}
-      <ValueNode cx={58} cy={288} name="bias b" value="−1" role="parameter" sensitivity={backward ? `∂L/∂b = ${back.b}` : undefined} />
+      {backward && <text className="bpc-sens-readout" x="192" y="242">∂L/⁠∂(wx) = {back.wx}</text>}
+      <ValueNode cx={58} cy={288} name="bias b" value="−1" role="parameter" sensitivity={backward ? `∂L/⁠∂b = ${back.b}` : undefined} />
       <OperationNode x={150} y={266} width={60} height={44} lines={['+']} label="add bias" />
       <text className="bpc-readout" x="192" y="338">z = 5</text>
-      {backward && <text className="bpc-sens-readout" x="192" y="362">∂L/∂z = {back.z}</text>}
+      {backward && <text className="bpc-sens-readout" x="192" y="362">∂L/⁠∂z = {back.z}</text>}
       <OperationNode x={115} y={378} width={130} height={54} lines={['ReLU', 'max(0, z)']} />
       <text className="bpc-readout" x="192" y="460">a = 5</text>
-      {backward && <text className="bpc-sens-readout" x="192" y="484">∂L/∂a = a − y = {back.a}</text>}
+      {backward && <text className="bpc-sens-readout" x="192" y="484">∂L/⁠∂a = a − y = {back.a}</text>}
       <path className="bpc-boundary" d="M8 496 H352" /><text className="bpc-boundary-label" x="352" y="512">neuron ends</text>
       <ValueNode cx={56} cy={542} name="target y" value="1" role="supplied" nameBelow />
       <OperationNode x={118} y={514} width={124} height={54} lines={['loss', '½(a − y)²']} />
       <ValueNode cx={180} cy={630} name="" value="8" role="computed" />
       <text className="bpc-operation-name" x="216" y="636">loss L</text>
-      {backward && <text className="bpc-sens-readout bpc-seed" x="180" y="690">seed ∂L/∂L = {back.seed}</text>}
+      {backward && <text className="bpc-sens-readout bpc-seed" x="180" y="690">seed ∂L/⁠∂L = {back.seed}</text>}
     </svg>
     <p className="bpc-reading-key">{backward
-      ? <><span className="bpc-key-sens">Orange</span> numbers are sensitivities of the loss, written ∂L/∂(value): how much L moves per unit change of that value. Each travels up a dashed orange arrow, against the grey forward arrow beside it. The <span className="bpc-key-value">cyan</span>, <span className="bpc-key-param">amber</span> and <span className="bpc-key-computed">violet</span> forward values stay where they were.</>
-      : <>Circles are values; rounded rectangles are operations. <span className="bpc-key-value">Cyan</span> values are supplied (the input and the target), <span className="bpc-key-param">amber</span> values are parameters that training can change, and <span className="bpc-key-computed">violet</span> values are computed from them. This is the <a href={perceptronsAnatomy}>Perceptrons neuron</a> with one input, drawn top to bottom so that each operation gets its own row.</>}</p>
+      ? <><span className="bpc-key-sens">Orange</span> numbers are sensitivities of the loss, written ∂L/⁠∂(value): how much L moves per unit change of that value. Each travels up a dashed orange arrow, against the grey forward arrow beside it. The <span className="bpc-key-value">cyan</span>, <span className="bpc-key-param">amber</span> and <span className="bpc-key-computed">violet</span> forward values stay where they were.</>
+      : <>Circles are values; rounded rectangles are operations. <span className="bpc-key-value">Cyan</span> values are given (the input and the target), <span className="bpc-key-param">amber</span> values are parameters that training can change, and <span className="bpc-key-computed">violet</span> values are computed from them. This is the <a href={perceptronsAnatomy}>Perceptrons neuron</a> with one input, drawn top to bottom so that each operation gets its own row.</>}</p>
   </BackpropFigure>;
 }
 
@@ -94,8 +94,8 @@ export function MultiplyPullbackDiagram() {
       <desc id={`${uid}-description`}>Forward, x equals 2 on the left and w equals 3 on the right enter multiplication, producing 6. Backward, the incoming sensitivity 4 arrives from below. It is multiplied by w equals 3 to give 12 for x, and by x equals 2 to give 8 for w.</desc>
       <defs><marker id={uid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path className="bpc-back-head" d="M0 0 10 5 0 10z" /></marker></defs>
       <g className="bpc-reverse" markerEnd={`url(#${uid})`}><path d="M180 262 L180 186" /><path d="M156 146 L100 108" /><path d="M204 146 L260 108" /></g>
-      <ValueNode cx={80} cy={82} name="input x" value="2" role="supplied" sensitivity="∂L/∂x = 12" />
-      <ValueNode cx={280} cy={82} name="weight w" value="3" role="parameter" sensitivity="∂L/∂w = 8" />
+      <ValueNode cx={80} cy={82} name="input x" value="2" role="supplied" sensitivity="∂L/⁠∂x = 12" />
+      <ValueNode cx={280} cy={82} name="weight w" value="3" role="parameter" sensitivity="∂L/⁠∂w = 8" />
       <OperationNode x={150} y={136} width={60} height={44} lines={['×']} />
       <text className="bpc-contribution" x="12" y="150">4 × w</text><text className="bpc-contribution" x="12" y="174">= 4 × 3</text>
       <text className="bpc-contribution" x="266" y="150">4 × x</text><text className="bpc-contribution" x="266" y="174">= 4 × 2</text>
@@ -103,7 +103,7 @@ export function MultiplyPullbackDiagram() {
       <text className="bpc-incoming" x="180" y="286">incoming sensitivity 4</text>
       <text className="bpc-incoming" x="180" y="308">from loss → ReLU → addition</text>
     </svg>
-    <figcaption>The multiplication remembers x = 2 and w = 3 from the forward pass, with x on the left and w on the right as in the neuron circuit. It receives sensitivity 4 from the loss, passed back through ReLU (slope 1) and the bias addition (which passes it unchanged). Reverse arrows carry sensitivities, not the original forward values; they do not undo the multiplication.</figcaption>
+    <figcaption>The multiplication remembers x = 2 and w = 3 from the forward pass, with x on the left and w on the right as in the neuron circuit. It receives sensitivity 4 from the loss, passed back through ReLU (slope 1) and the bias addition (which passes it on as it is). Reverse arrows carry sensitivities, not the forward values; they do not undo the multiplication.</figcaption>
   </BackpropFigure>;
 }
 
@@ -115,7 +115,7 @@ const f4 = value => value.toFixed(4).replace('-', '−');
 
 export function LocalRuleStrip() {
   const rules = [
-    { name: 'Addition', form: 'z = wx + b', rows: [['incoming', 'g = 4'], ['to wx', 'g = 4'], ['to b', 'g = 4']], note: 'Passes g unchanged to every input. Saves nothing from forward.' },
+    { name: 'Addition', form: 'z = wx + b', rows: [['incoming', 'g = 4'], ['to wx', 'g = 4'], ['to b', 'g = 4']], note: 'Passes g as it is to every input. Saves nothing from forward.' },
     { name: 'ReLU', form: 'a = max(0, z)', rows: [['z = 5 (on)', '4 × 1 = 4'], ['z = −0.5 (off)', '4 × 0 = 0']], note: 'Multiplies g by the slope, 1 or 0. Saves the on/off mask; §3’s unit 2 is the off case.' },
     { name: 'tanh', form: 'a = tanh(z)', rows: [['z = 0.5', `tanh = ${f4(tanhHalf)}`], ['slope', `1 − tanh² = ${f4(tanhSlope)}`], ['to z', `4 × ${f4(tanhSlope)} = ${f4(4 * tanhSlope)}`]], note: 'Multiplies g by a slope that is at most 1 (exactly 1 at z = 0) and never 0, so it can shrink the signal but never blocks it.' },
     { name: 'Fan-out', form: 'L = u + 2u', rows: [['from route 1', '1'], ['from route 2', '2'], ['total at u', '1 + 2 = 3']], note: 'A value used by several operations adds every contribution it receives before passing anything further back.' },

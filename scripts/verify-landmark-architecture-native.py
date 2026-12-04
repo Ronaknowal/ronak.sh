@@ -55,15 +55,15 @@ for family, builder in source['BUILDERS'].items():
                 assert type(a) is type(b)
                 assert {key: tuple(value.shape) for key, value in a.state_dict().items()} == {key: tuple(value.shape) for key, value in b.state_dict().items()}
         constructions.append({'family': family, 'parameters': count, 'output_shape': list(output.shape)})
-checks.append('Allfive full constructions run on meta tensors; four library counterparts match every copied component type/state shape and parameter count')
+checks.append('All five full constructions run on meta tensors; four library counterparts match every copied component type/state shape and parameter count')
 with torch.device('meta'):
-    changed = source['vgg16'](7)
-    changed.pool = nn.AdaptiveAvgPool2d(1)
-    changed.head = nn.Linear(512, 7)
-    assert sum(parameter.numel() for parameter in changed.head.parameters()) == 3591
+    changed = source['vgg16'](20)
+    changed.pool = nn.AdaptiveAvgPool2d(2)
+    changed.head = nn.Linear(512 * 2 * 2, 20)
+    assert sum(parameter.numel() for parameter in changed.head.parameters()) == 40980
     for side in (64, 96):
-        assert tuple(changed(torch.empty(2, 3, side, side)).shape) == (2, 7)
-checks.append('Seven-class GAP modification has3591head parameters and batch2x7output at both64and96pixel sizes')
+        assert tuple(changed(torch.empty(2, 3, side, side)).shape) == (2, 20)
+checks.append('Twenty-class 2 x 2 pooled head has 40,980 head parameters and a batch 2 x 20 output at both 64 and 96 pixel sizes')
 for probability in (-.1, 1.1, float('nan')):
     try:
         source['MobileBlock'](4, 4, 1, 3, 1, probability)
@@ -78,7 +78,7 @@ torch.testing.assert_close(output, inputs, atol=0, rtol=0)
 output.sum().backward()
 torch.testing.assert_close(inputs.grad, torch.ones_like(inputs), atol=0, rtol=0)
 assert all(parameter.grad is not None and torch.count_nonzero(parameter.grad) == 0 for parameter in block.parameters())
-checks.append('Drop probability1 gives exact finite identity/input gradient and zero branch parameter gradients; invalid probabilities reject')
+checks.append('Drop probability 1 gives exact finite identity/input gradient and zero branch parameter gradients; invalid probabilities reject')
 maximum_error = 0.
 for fit in data['fits']:
     if fit['seed'] != 1:
@@ -89,17 +89,17 @@ for fit in data['fits']:
             actual = sum(map(sum, explicit_map)) / 4 + fit['head_bias'][label]
             maximum_error = max(maximum_error, abs(actual - sample['logits'][label]))
             assert abs(actual - sample['logits'][label]) < 8e-6
-checks.append('Independent scalar-loop CAM reconstruction agrees with all80saved class logits within8e-6')
+checks.append('Independent scalar-loop CAM reconstruction agrees with all 80 saved class logits within 8e-6')
 maps = np.array([[[1., 2.], [0., 3.]], [[0., 1.], [2., 1.]]])
 weights, bias = np.array([2., -1.]), .5
 class_map = np.einsum('c,chw->hw', weights, maps)
 assert np.array_equal(class_map, [[2, 3], [-2, 5]])
 assert weights @ maps.mean(axis=(1, 2)) + bias == class_map.mean() + bias == 2.5
-checks.append('StandaloneCAMcode reproduces the exact map and both2.5score routes')
+checks.append('Standalone CAM code reproduces the exact map and both 2.5 score routes')
 record = {'passed': True, 'environment': {'python': platform.python_version(), 'torch': torch.__version__, 'torchvision': torchvision.__version__, 'numpy': np.__version__, 'sklearn': sklearn.__version__}, 'checks': checks, 'constructions': constructions, 'maximumDoubleCAMDifference': maximum_error,
           'sources': {str(file.relative_to(root)).replace('\\', '/'): hash_file(file) for file in [assets/'architecture-experiments.py', assets/'landmark_builders.py', assets/'digits-400.csv', assets/'calculated-inputs.json']},
-          'limits': ['This verifier reuses saved fits; full producer was executed separately22September', 'The four actual CPU pairedforward --compare invocations are recorded in the design; this command checks allfive constructions and component shapes on meta tensors', 'No pretrained ImageNet weights or photograph example executed; no hardware benchmark claim']}
+          'limits': ['This verifier reuses saved fits; the full producer is run separately', 'The four actual CPU paired forward --compare invocations are recorded in the design; this command checks all five constructions and component shapes on meta tensors', 'No pretrained ImageNet weights or photograph example executed; no hardware benchmark claim']}
 text = json.dumps(record, indent=2) + '\n'
 report_path.write_text(text, encoding='utf-8')
-(assets / 'native-verification.json').write_text(text, encoding='utf-8')
+(root / 'docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/native-verification.json').write_text(text, encoding='utf-8')
 print(json.dumps({'passed': True, 'checks': checks, 'constructions': constructions, 'maximumDoubleCAMDifference': maximum_error}, indent=2))

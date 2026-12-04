@@ -1,7 +1,7 @@
 export default {
   topicId: 'shortest-paths-spanning-trees-topological-ordering',
   verifiedOn: '2026-09-10',
-  introduction: 'Choose the question and weight assumptions before choosing an algorithm. These official statements were inspected directly; no judge submission or editorial access is claimed. Restate direction, index bases, impossible-result conventions and whether the output is a route, a value, a connecting tree or an order.',
+  introduction: 'Choose the question and weight assumptions before choosing an algorithm. Each problem links to its official statement. Restate direction, index bases, impossible-result conventions and whether the output is a route, a value, a connecting tree or an order.',
   groups: [
     {
       id: 'graph-objectives', title: 'Reconstruct the three core objectives',
@@ -36,5 +36,5 @@ export default {
     'Prove a tied-weight cut exchange preserves some compatible optimum, distinguish Prim from Dijkstra keys, and include isolated components.',
     'Return a complete dependency order or real cycle witness, separate blocked descendants and derive a critical-path schedule under explicit resource assumptions.',
   ],
-  localBridge: 'The local independent exercises cover finite route witnesses, target-specific negative-cycle influence, tied cut/cycle proofs, bottleneck certificates, reweighting counterexamples and scheduling assumptions. The seven selected statements exercise meaningful changed contracts; they do not claim exhaustive graph mastery. Close hints and reconstruct the reasoning later with a new input.',
+  localBridge: 'The local independent exercises cover finite route witnesses, target-specific negative-cycle influence, tied cut/cycle proofs, bottleneck certificates, weight-transformation counterexamples and scheduling assumptions. The seven selected statements exercise meaningful changed contracts; they do not claim exhaustive graph mastery. Close hints and reconstruct the reasoning later with a new input.',
 };

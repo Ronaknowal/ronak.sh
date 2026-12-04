@@ -42,6 +42,16 @@ function Dimensions({
     </text>
   </g>;
 }
+const superscripts = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
+const sup = value => String(value).split('').map(character => superscripts[character] || character).join('');
+// 2^L exactly while it is short; beyond that a power with three significant digits (2⁵⁰ ≈ 1.13 × 10¹⁵).
+function powerOfTwo(labels) {
+  if (labels <= 20) return String(2 ** labels);
+  const exponent = Math.floor(labels * Math.log10(2));
+  const mantissa = 2 ** labels / 10 ** exponent;
+  return `2${sup(labels)} ≈ ${mantissa.toFixed(2)} × 10${sup(exponent)}`;
+}
+
 export function LabelScaleObjectsFigure() {
   const [labels, setLabels] = useState(6);
   const [rows, setRows] = useState(100);
@@ -54,6 +64,7 @@ export function LabelScaleObjectsFigure() {
     <MultiLabelCanvas
       width={1044}
       height={1070}
+      bands={[[0, 60, 360, 255], [360, 60, 350, 255], [714, 60, 330, 155], [0, 320, 470, 330], [478, 320, 455, 350], [0, 740, 470, 230], [478, 740, 460, 230]]}
       title="Storage and operation dimensions for a fixed four-feature model; exact arithmetic counts, not measured runtimes"
     >
       <text x={16} y={30}>n={rows} observations; L={labels} labels; d=4 features. Cropped grids use explicit ellipses.</text>
@@ -76,7 +87,7 @@ export function LabelScaleObjectsFigure() {
         rowName="input features ↓"
         columnName="label columns"
       />
-      <text x={724} y={89}>One query score array: L={labels}</text>
+      <text x={724} y={89}>query scores · L={labels}</text>
       {Array.from({
         length: Math.min(labels, 7)
       }, (_, j) => <g key={j}>
@@ -109,7 +120,7 @@ export function LabelScaleObjectsFigure() {
         </text>
       </g>)}
       <text x={16} y={639}>{labels > 7 ? '… through stage ' + (labels - 1) + '; ' : ''}sum widths = {state.prefixCoordinates}</text>
-      <text x={487} y={345}>One row: R=2 relevant, L−R={labels - 2} irrelevant</text>
+      <text x={487} y={345}>R=2 relevant, L−R={labels - 2} not</text>
       {[0, 1].map(index => <g key={index}>
         <circle cx={525} cy={405 + index * 96} r={22} fill="#111114" stroke={colors[index]} />
         <text x={525} y={412 + index * 96} textAnchor="middle">+{index}</text>
@@ -133,8 +144,8 @@ export function LabelScaleObjectsFigure() {
           fill="none"
         />)}
       </g>)}
-      <text x={487} y={656}>Each + pairs with each −: {state.pairConstraints} constraints</text>
-      <text x={16} y={706}>Powerset upper bound 2ᴸ={state.powersetUpper}; occupied categories ≤min(n,2ᴸ)={state.occupiedUpper}.</text>
+      <text x={487} y={656}>+/− pairs: {state.pairConstraints}</text>
+      <text x={16} y={706}>Powerset upper bound 2ᴸ = {powerOfTwo(labels)}; occupied categories ≤ min(n, 2ᴸ) = {state.occupiedUpper}.</text>
       <Dimensions
         rows={3}
         columns={state.groupSize}
@@ -227,7 +238,7 @@ export function LabelScaleObjectsFigure() {
           <td>Possible powerset states</td>
           <td>2ᴸ</td>
           <td>
-            {String(state.powersetUpper)}
+            {powerOfTwo(labels)}
           </td>
         </tr>
         <tr>

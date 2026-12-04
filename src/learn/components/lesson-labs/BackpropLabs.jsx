@@ -1,6 +1,6 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { finiteDifference, fitDefaults, lineFit, sharedSquare } from '../../data/backprop-models.js';
-import { numberText as f } from './BackpropShared.jsx';
+import { Box, Canvas, Label, Markers, ink, numberText as f, textWidth } from './BackpropShared.jsx';
 import { FlowChoice, FlowControls, FlowLab, FlowReadout, FlowSlider } from './LessonFlow.jsx';
 
 // Investigation A: the gradient is fixed by the current line; only the step length changes.
@@ -13,72 +13,107 @@ export function BackpropFitLab() {
   const high = Math.max(...domainValues) + 1;
   const px = x => 60 + (x - 0.75) * 170;
   const py = y => 228 - (y - low) / (high - low) * 200;
-  // "after one step" stays at the end of its own dashed line. Each residual label sits right of
-  // its segment, at whichever of the segment's top, middle or bottom is furthest from that label.
-  const afterLabelY = py(model.rows[1].nextPrediction) + 4;
-  const residualLabelY = row => {
-    const top = Math.min(py(row.target), py(row.prediction)), bottom = Math.max(py(row.target), py(row.prediction));
-    return [top + 10, (top + bottom) / 2 + 4, bottom - 2].reduce((best, y) => Math.abs(y - afterLabelY) > Math.abs(best - afterLabelY) ? y : best);
-  };
+  // Each residual label sits right of the middle of its segment. "after one step" stays at
+  // the end of its own dashed line unless that would put it on the residual label; then it
+  // moves a line height away from it, staying inside the plot.
+  const residualLabelY = row => (py(row.target) + py(row.prediction)) / 2 + 5;
+  const afterLabelY = (() => {
+    const natural = py(model.rows[1].nextPrediction) + 5;
+    const residual = model.rows[1].residual !== 0 ? residualLabelY(model.rows[1]) : null;
+    if (residual === null || Math.abs(natural - residual) >= 18) return natural;
+    const below = residual + 18, above = residual - 18;
+    const preferBelow = natural >= residual;
+    const first = preferBelow ? below : above, second = preferBelow ? above : below;
+    return first >= 30 && first <= 226 ? first : second;
+  })();
   const verdict = rate === 0
     ? 'a zero step leaves the line where it is'
     : model.change === 'increased' ? 'this step overshoots: the loss rises even though the direction came from a correct derivative'
-      : model.change === 'decreased' ? 'this step lowers the loss' : 'the loss is unchanged';
+      : model.change === 'decreased' ? 'this step lowers the loss' : 'the loss stays the same';
   return <FlowLab id="investigation-a" label="Investigation A: one gradient-descent step on a two-point line fit">
     <svg className="backprop-svg backprop-fit-svg" viewBox="0 0 400 278" role="img" aria-label={`Targets at x = 1 and 2, the current line and the line after one step with learning rate ${rate}`} data-fit-result data-rate={rate} data-old-loss={model.loss} data-new-loss={model.nextLoss}>
-      <line x1="60" x2="320" y1="228" y2="228" className="bp-axis" />
+      <line x1="60" x2={px(2) + 4} y1="228" y2="228" className="bp-axis" />
       <line x1="60" x2="60" y1="28" y2="228" className="bp-axis" />
-      {[low, (low + high) / 2, high].map(value => <g key={value}><line x1="60" x2="320" y1={py(value)} y2={py(value)} className="bp-grid" /><text x="54" y={py(value) + 4} textAnchor="end">{f(Number(value.toPrecision(3)))}</text></g>)}
+      {[low, (low + high) / 2, high].map(value => <g key={value}><line x1="60" x2={px(2) - 4} y1={py(value)} y2={py(value)} className="bp-grid" /><text x="54" y={py(value) + 4} textAnchor="end">{f(Number(value.toPrecision(3)))}</text></g>)}
       <text x="60" y="16">target or prediction q</text>
       <line x1={px(1)} y1={py(model.rows[0].prediction)} x2={px(2)} y2={py(model.rows[1].prediction)} className="bp-current" />
       <text x={px(1) + 12} y={py(model.rows[0].prediction) + 20} className="bp-label-current">current line</text>
       <line x1={px(1)} y1={py(model.rows[0].nextPrediction)} x2={px(2)} y2={py(model.rows[1].nextPrediction)} className="bp-proposed" />
       <text x={px(2) + 10} y={afterLabelY}>after one step</text>
       {model.rows.map(row => <g key={row.x}><line x1={px(row.x)} x2={px(row.x)} y1={py(row.target)} y2={py(row.prediction)} className="bp-residual" /><circle cx={px(row.x)} cy={py(row.target)} r="5" className="bp-target" /><text x={px(row.x)} y="250" textAnchor="middle">x = {row.x}</text>{row.residual !== 0 && <text x={px(row.x) + 8} y={residualLabelY(row)} className="bp-label-residual">r = {f(row.residual)}</text>}</g>)}
-      <text x={px(2) - 10} y={py(model.rows[1].target) + 4} textAnchor="end" className="bp-label-target">target</text>
     </svg>
     <FlowControls><FlowSlider name="Learning rate η" value={rate} min={0} max={1} step={0.05} onChange={setRate} format={value => f(Number(value.toFixed(2)))} /></FlowControls>
     <FlowReadout>Gradients at the current line: g<sub>w</sub> = {model.rows.map(row => `(${f(row.residual)})(${row.x})`).join(' + ')} = <strong>{f(model.weightGradient)}</strong> and g<sub>b</sub> = <strong>{f(model.biasGradient)}</strong>. The step moves w to {f(model.nextWeight)} and b to {f(model.nextBias)}, and the mean squared error goes from <strong>{f(model.loss)}</strong> to <strong>{f(model.nextLoss)}</strong>: {verdict}.</FlowReadout>
   </FlowLab>;
 }
 
-// Shared reuse in u = x × x, L = u + c·u, read left to right. Values are circles (cyan x
-// supplied, violet computed u and L); operations are white rounded rectangles. Orange
-// numbers are backward contributions and travel against the grey arrows.
+// Shared reuse in u = x × x, L = u + c·u, read top to bottom like the §1 neuron circuit.
+// Values are boxes (cyan x supplied, violet computed u and L) holding the forward value and,
+// in orange, the loss sensitivity; operations are white-outlined boxes. Orange dashed arrows
+// run backward beside the grey forward wires, each labelled with the contribution it carries.
+function sharedLayout(W, fs) {
+  const u = fs;
+  const boxW = textWidth('∂L/⁠∂x = −9.625', fs) + 1.2 * u, boxH = 3.2 * u, opW = 3.0 * u, opWc = textWidth('× −2.75', fs) + 1.0 * u, opH = 1.7 * u;
+  const cxM = 6.6 * u + 4, cxR = cxM + boxW / 2 + 2.6 * u + opWc / 2;
+  const width = cxR + opWc / 2 + 1.0 * u;
+  const off = Math.max(0, (W - width) / 2);
+  return {
+    u, boxW, boxH, opW, opWc, opH, height: 24.1 * u,
+    xM: cxM + off, xR: cxR + off,
+    y: { x: 2.0 * u, mul1: 6.45 * u, u: 10.5 * u, scale: 14.6 * u, plus: 18.0 * u, L: 22.05 * u },
+  };
+}
+
 function SharedGraphDiagram({ x, c }) {
-  const uid = `backprop-shared-${useId().replace(/:/g, '')}`;
   const model = sharedSquare(x, c);
-  const op = (cx, cy, text, w = 46) => <g className="bpc-operation"><rect x={cx - w / 2} y={cy - 21} width={w} height="42" rx="10" /><text x={cx} y={cy + 6} className="bps-op-text">{text}</text></g>;
-  const value = (cx, cy, text, role) => <g className={`bpc-node bpc-${role}`}><circle cx={cx} cy={cy} r="24" /><text x={cx} y={cy + 6} className="bps-value-text">{text}</text></g>;
-  return <svg className="backprop-svg bpc-diagram bps-diagram" viewBox="0 0 480 244" role="img" aria-labelledby={`${uid}-d`}>
-    <desc id={`${uid}-d`}>{`x = ${f(x)} feeds both slots of a multiplication that gives u = ${f(model.square)}. u feeds the addition directly and through a multiply-by-c operation with c = ${f(c)}; the addition gives L = ${f(model.loss)}. Backward: L receives 1; u receives 1 from the direct route and ${f(c)} from the scaled route, total ${f(model.uGradient)}; each multiplication slot passes ${f(model.slotContribution)} to x, total ${f(model.gradient)}.`}</desc>
-    <defs><marker id={`${uid}-f`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" className="bpc-forward-head" /></marker><marker id={`${uid}-b`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" className="bpc-back-head" /></marker></defs>
-    <g className="bpc-wire" markerEnd={`url(#${uid}-f)`}>
-      <path d="M70 114 L106 114" /><path d="M70 136 L106 136" /><path d="M154 125 L182 125" />
-      <path d="M230 114 L314 76" /><path d="M230 138 L280 172" /><path d="M318 160 L336 94" /><path d="M364 68 L406 68" />
-    </g>
-    <g className="bpc-reverse" markerEnd={`url(#${uid}-b)`}>
-      <path d="M406 80 L368 80" /><path d="M317 82 L235 119" /><path d="M343 96 L326 158" /><path d="M284 166 L238 134" />
-      <path d="M181 135 L158 135" /><path d="M105 106 L75 106" /><path d="M105 144 L75 144" />
-    </g>
-    {value(48, 125, f(x), 'supplied')}
-    {op(130, 125, '×')}
-    {value(206, 125, f(model.square), 'computed')}
-    {op(340, 68, '+')}
-    {op(302, 190, `× ${f(c)}`, 56)}
-    {value(432, 68, f(model.loss), 'computed')}
-    <text x="48" y="92" className="bps-name">x</text>
-    <text x="206" y="168" className="bps-name">u = x × x</text>
-    <text x="476" y="112" className="bps-name bps-end">L = u + c·u</text>
-    <text x="88" y="96" className="bps-slot"><tspan className="bps-name">slot 1 </tspan><tspan className="bps-sens">{f(model.slotContribution)}</tspan></text>
-    <text x="88" y="162" className="bps-slot"><tspan className="bps-name">slot 2 </tspan><tspan className="bps-sens">{f(model.slotContribution)}</tspan></text>
-    <text x="262" y="82" className="bps-sens">1</text>
-    <text x="262" y="146" className="bps-sens">{f(c)}</text>
-    <text x="358" y="134" className="bps-sens">1</text>
-    <text x="432" y="30" className="bps-sens">∂L/∂L = 1</text>
-    <text x="190" y="194" className="bps-sens">∂L/∂u = 1 + {f(c)} = {f(model.uGradient)}</text>
-    <text x="6" y="230" className="bps-sens bps-start">∂L/∂x = {f(model.slotContribution)} + {f(model.slotContribution)} = {f(model.gradient)}</text>
-  </svg>;
+  const describe = `x = ${f(x)} feeds both slots of a multiplication that gives u = ${f(model.square)}. u feeds the addition directly and through a multiply-by-c operation with c = ${f(c)}; the addition gives L = ${f(model.loss)}. Backward: L receives 1; u receives 1 from the direct route and ${f(c)} from the scaled route, total ${f(model.uGradient)}; each multiplication slot passes ${f(model.slotContribution)} to x, total ${f(model.gradient)}.`;
+  return <Canvas label={describe} maxWidth={480} size={(width, rem) => Math.max(13, Math.min(17, 0.75 * rem, width / 21))} height={(W, fs) => sharedLayout(W, fs).height}>{({ width: W, fs }) => {
+    const G = sharedLayout(W, fs);
+    const { u, boxW, boxH, opW, opWc, opH, xM, xR, y } = G;
+    const top = key => y[key] - (key === 'x' || key === 'u' || key === 'L' ? boxH : opH) / 2;
+    const bottom = key => y[key] + (key === 'x' || key === 'u' || key === 'L' ? boxH : opH) / 2;
+    const value = (key, name, valueText, sensText, role) => {
+      const left = xM - boxW / 2;
+      return <g key={key}>
+        <rect x={left} y={top(key)} width={boxW} height={boxH} rx="6" fill={role === 'data' ? ink.dataFill : ink.computedFill} stroke={ink[role]} strokeWidth="1.8" />
+        <Label x={xM} y={y[key] - 0.3 * boxH + 0.35 * fs} anchor="middle" fill={ink[role]}>{`${name} = ${valueText}`}</Label>
+        <Label x={xM} y={y[key] + 0.25 * boxH + 0.35 * fs} anchor="middle" fill={ink.grad} weight={600}>{`∂L/⁠∂${name} = ${sensText}`}</Label>
+      </g>;
+    };
+    // Forward wires (grey) and their backward partners (orange, dashed, offset to one side).
+    const scaleLeft = xR - opWc / 2;
+    const wires = [
+      [xM - 0.9 * u, bottom('x'), xM - 0.9 * u, top('mul1')], [xM + 0.9 * u, bottom('x'), xM + 0.9 * u, top('mul1')],
+      [xM, bottom('mul1'), xM, top('u')],
+      [xM, bottom('u'), xM, top('plus')],
+      [xM + boxW / 2, y.u + 0.9 * u, scaleLeft + 0.2 * u, top('scale')],
+      [scaleLeft + 0.4 * u, bottom('scale'), xM + opW / 2, y.plus - 0.1 * u],
+      [xM, bottom('plus'), xM, top('L')],
+    ];
+    const parallel = ([x1, y1, x2, y2], shift) => {
+      const length = Math.hypot(x2 - x1, y2 - y1), nx = -(y2 - y1) / length, ny = (x2 - x1) / length;
+      return [x2 + shift * nx, y2 + shift * ny, x1 + shift * nx, y1 + shift * ny];
+    };
+    const backward = [
+      { line: [xM - 1.4 * u, top('mul1'), xM - 1.4 * u, bottom('x')], text: f(model.slotContribution), at: [xM - 1.8 * u - 4, (bottom('x') + top('mul1')) / 2 + 0.35 * fs], anchor: 'end' },
+      { line: [xM + 1.4 * u, top('mul1'), xM + 1.4 * u, bottom('x')], text: f(model.slotContribution), at: [xM + 1.8 * u + 4, (bottom('x') + top('mul1')) / 2 + 0.35 * fs], anchor: 'start' },
+      { line: [xM - 0.5 * u, top('plus'), xM - 0.5 * u, bottom('u')], text: '1', at: [xM - 0.9 * u, (bottom('u') + top('plus')) / 2 + 0.35 * fs], anchor: 'end' },
+      { line: parallel(wires[4], -0.5 * u), text: f(c), at: [(xM + boxW / 2 + scaleLeft) / 2 + 0.5 * u, (y.u + 0.9 * u + top('scale')) / 2 - 0.9 * u], anchor: 'start' },
+      { line: parallel(wires[5], 0.5 * u), text: '1', at: [(scaleLeft + xM + opW / 2) / 2 + 0.9 * u, (bottom('scale') + y.plus) / 2 + 1.2 * u], anchor: 'start' },
+    ];
+    return <g>
+      <Markers id="bp-shared" />
+      {wires.map(([x1, y1, x2, y2], i) => <line key={`w${i}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink.axis} strokeWidth="1.8" markerEnd="url(#bp-shared-fwd)" />)}
+      {backward.map(({ line: [x1, y1, x2, y2] }, i) => <line key={`b${i}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink.grad} strokeWidth="2" strokeDasharray="5 3" markerEnd="url(#bp-shared-grad)" />)}
+      {backward.map(({ text, at: [lx, ly], anchor }, i) => <Label key={`l${i}`} x={lx} y={ly} anchor={anchor} fill={ink.grad} weight={600}>{text}</Label>)}
+      <Box x={xM - opW / 2} y={top('mul1')} w={opW} h={opH} lines={['×']} fs={fs} />
+      <Box x={scaleLeft} y={top('scale')} w={opWc} h={opH} lines={[`× ${f(c)}`]} fs={fs} />
+      <Box x={xM - opW / 2} y={top('plus')} w={opW} h={opH} lines={['+']} fs={fs} />
+      {value('x', 'x', f(x), f(model.gradient), 'data')}
+      {value('u', 'u', f(model.square), f(model.uGradient), 'computed')}
+      {value('L', 'L', f(model.loss), '1', 'computed')}
+    </g>;
+  }}</Canvas>;
 }
 
 // Investigation B: change the shared input and the reused branch's coefficient.

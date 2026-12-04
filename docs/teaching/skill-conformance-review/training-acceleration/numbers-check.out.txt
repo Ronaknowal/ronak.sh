@@ -1,0 +1,33 @@
+ok   peak GB: 49/2
+ok   contributions: [Fraction(-3, 2), Fraction(2, 1), Fraction(3, 2), Fraction(-4, 1)]
+ok   full gradient: -1/2
+ok   full step: 11/20
+ok   buffer after mb1: 1/2
+ok   buffer after mb2: -1/2
+ok   mean of means: -5/3
+ok   mean-of-means step: 2/3
+ok   mb1 wrong add: 1/3
+ok   worker buffers: ([Fraction(-3, 4), Fraction(1, 4)], [Fraction(3, 4), Fraction(-5, 4)])
+ok   all-reduce average: -1/2
+ok   unequal local means: (Fraction(2, 3), Fraction(-4, 1))
+ok   unequal average: -5/3
+ok   global sum / count: -1/2
+ok   ordinary saved: 9
+ok   checkpoint peak: 5
+ok   ZeRO figure: [Fraction(16, 1), Fraction(10, 1), Fraction(7, 1), Fraction(4, 1)]
+ok   lab replicated: 24
+ok   lab recompute only: 20
+ok   lab ZeRO1: 18
+ok   lab ZeRO2: 15
+ok   lab ZeRO1+recompute: 14
+ok   practice contributions: [-2, -2, 0, -3, -6]
+ok   practice gradient: -13/5
+ok   practice step: 13/50
+ok   practice chunk means: [Fraction(-2, 1), Fraction(-3, 2), Fraction(-6, 1)]
+ok   practice mean of means: -19/6
+ok   practice wrong step: 19/60
+ok   practice memory: [Fraction(91, 2), Fraction(23, 1), Fraction(77, 4), Fraction(31, 2)]
+ok   practice stage1+recompute: 81/4
+ok   memory practice answers unreachable in lab: []
+ok   accumulation practice answers unreachable in lab: []
+all ok

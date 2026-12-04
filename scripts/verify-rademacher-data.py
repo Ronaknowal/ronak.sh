@@ -448,7 +448,7 @@ def main():
                     "ramp": ramp([-0.2, 0.1, 0.4, 1.2], 0.5),
                     "ramp_mean": sum(ramp([-0.2, 0.1, 0.4, 1.2], 0.5)) / 4,
                     "scaled_ramp": ramp([3 * v for v in [-0.2, 0.1, 0.4, 1.2]], 1.5)},
-        "practice": {
+        "further_examples": {
             "thresholds_n2": finite_block(threshold_rows([2, 5])),
             "linear_3_4": {"x": [[3, 0], [0, 4]], "radius": 2, **exact_linear([[3, 0], [0, 4]], 2)},
             "massart_M8_n200": math.sqrt(2 * math.log(8) / 200),
@@ -457,7 +457,7 @@ def main():
     }
     margin_inputs = [-0.2, 0.1, 0.4, 1.2]
     margin_energy = math.sqrt(sum(v * v for v in margin_inputs)) / 4
-    mine_checked["scalar_margin_fixture"] = {
+    mine_checked["scalar_margin_example"] = {
         "x": margin_inputs, "labels": [1, 1, 1, 1], "w": 1, "budget": 1,
         "energy": margin_energy,
         "default_ramp": ramp(margin_inputs, 0.5),
@@ -935,10 +935,10 @@ def build_module(*, dataset_sha, dataset_bytes, rows, source_ids, mean, scale, m
                                checked["kernels"]["1"]["complexity"]],
         "kernelTraceUpper": checked["kernels"]["0"]["trace_upper"],
         "massart16of100": checked["massart"]["M16_n100"],
-        "massart8of200": checked["practice"]["massart_M8_n200"],
-        "scalarMargins": checked["scalar_margin_fixture"]["x"],
-        "scalarRamp": checked["scalar_margin_fixture"]["default_ramp"],
-        "scalarEnergy": checked["scalar_margin_fixture"]["energy"],
+        "massart8of200": checked["further_examples"]["massart_M8_n200"],
+        "scalarMargins": checked["scalar_margin_example"]["x"],
+        "scalarRamp": checked["scalar_margin_example"]["default_ramp"],
+        "scalarEnergy": checked["scalar_margin_example"]["energy"],
         "finitePopulation": {
             "expectedGap": checked["finite_population_proof"]["expected_largest_gap"],
             "expectedGhost": checked["finite_population_proof"]["expected_ghost_supremum"],

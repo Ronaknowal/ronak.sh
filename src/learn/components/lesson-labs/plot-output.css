@@ -1,6 +1,5 @@
+/* Charts are saved 4.5 in (324 pt) wide with 13 pt text. Capping them at 30em keeps the text near prose
+   size on desktop; in a phone column they shrink to the column and the text stays above 12 CSS px. */
 .lesson-plot { margin: 28px 0; }
-.lesson-plot__scroll { overflow-x: auto; border: 1px solid #39332a; background: #000; border-radius: 6px; }
-.lesson-plot img { display: block; width: 100%; height: auto; }
-.lesson-plot__scroll.is-expanded img { min-width: 900px; }
-.lesson-plot__toggle { background: #181818; color: #efefef; border: 1px solid #666; border-radius: 4px; min-height: 44px; padding: 8px 12px; margin-bottom: 10px; font: inherit; cursor: pointer; }
-.lesson-plot figcaption { margin-top: 12px; font-size: 14px; line-height: 1.7; color: #bfbfbf; }
+.lesson-plot img { display: block; width: 100%; max-width: 30em; height: auto; }
+.lesson-plot figcaption { margin-top: 12px; line-height: 1.7; color: #bfbfbf; }

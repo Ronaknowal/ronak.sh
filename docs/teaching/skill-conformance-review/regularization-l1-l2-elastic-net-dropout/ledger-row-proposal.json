@@ -1,0 +1,188 @@
+{
+ "topicId": "regularization-l1-l2-elastic-net-dropout",
+ "row": {
+  "revision": 4,
+  "deliveryMode": "full",
+  "record": "docs/teaching/concept-intuition/regularization-l1-l2-elastic-net-dropout/review.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-12-02",
+   "manuscript": "src/learn/data/topics/regularization-l1-l2-elastic-net-dropout.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/RegularizationFigures.jsx",
+   "files": {
+    "src/learn/data/topics/regularization-l1-l2-elastic-net-dropout.jsx": "1c3d3bd47958e824a96a0c25924b34cf156a92070f441fb987293cd13cc40843",
+    "src/learn/components/lesson-labs/RegularizationFigures.jsx": "d3afc1c439b09cb691e4c6000f3fa8c09384cf03c07ad6ae41e1cf3c26f39d07",
+    "src/learn/components/lesson-labs/RegularizationLabs.jsx": "73150d3dbff92cba44f4b3ce112cbb1df8653dccd21bca50f683c765e91af0bd",
+    "src/learn/components/lesson-labs/RegularizationShared.jsx": "891922579ee579dc943d61b07a33a50e4d907fb53c80368faaa3e10e94bc903e",
+    "src/learn/components/lesson-labs/regularization-labs.css": "e4225e09573a12aae84d0bca5ebf1b79c4b2baec13bca42c1a5bbd51628b976f",
+    "src/learn/data/regularization-models.js": "05735c528e796652af8621c6f6e34fa0e27e0b24e33a03ad97f0d9d9608b4070",
+    "src/learn/data/regularization-data.js": "c27d5652c38b61e30cf238f59b3a7512754a65e663035a3fcb6844878785a500",
+    "src/learn/data/regularization-examples.js": "8caa777401320e2fd7220ae1d89d2f5664eec06b5a309e815ee86913db760ed7",
+    "public/learn-assets/regularization/airfoil-self-noise.dat": "74c75fd71783f1e6b71f8a622b993dc592897a97cd689c5090a07147a1b097b3",
+    "public/learn-assets/regularization/ATTRIBUTION.txt": "7e6b92eb46c70ae3bfab6e29077cb4526a3e191c4a680cc274f5f2e01375dcaa"
+   }
+  },
+  "implementation": {
+   "status": "in-progress"
+  },
+  "nextAction": "Independent closure recheck of the coordinate-lab fixes (review.md, Corrections closure round 2); the unreleased assessment-design redesign stays open and unauthored.",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "content-first",
+    "record": "docs/teaching/drafts/regularization-l1-l2-elastic-net-dropout/design.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "docs/teaching/drafts/regularization-l1-l2-elastic-net-dropout/lesson.md",
+     "visualSpecifications": "docs/teaching/drafts/regularization-l1-l2-elastic-net-dropout/visual-specifications.md",
+     "files": {
+      "docs/teaching/drafts/regularization-l1-l2-elastic-net-dropout/airfoil-self-noise.dat": "74c75fd71783f1e6b71f8a622b993dc592897a97cd689c5090a07147a1b097b3",
+      "docs/teaching/drafts/regularization-l1-l2-elastic-net-dropout/author-calculations.py": "b07cd981d88711db3a37773c1e2f0ca2c6ef514747f2893ba82eab330e5e2bda",
+      "docs/teaching/drafts/regularization-l1-l2-elastic-net-dropout/calculated-inputs.json": "efbfd554886fc36a8832b05e59510133babaa0be8106b8de9a82b983e363e465",
+      "docs/teaching/drafts/regularization-l1-l2-elastic-net-dropout/data-provenance.md": "d356adfa34c4b0c4e9b736f58a3126a6416432b306d4f7756d074fcf2951cb92",
+      "docs/teaching/drafts/regularization-l1-l2-elastic-net-dropout/design.md": "13274e7f876b925a832bcfc47034d2c603eaaf5a817ce96acc8632f39ce7e8ca",
+      "docs/teaching/drafts/regularization-l1-l2-elastic-net-dropout/lesson.md": "931a38af31e9a4dd199ac664633c28a9a5eb150aa433dc9d49bb169e66d7a095",
+      "docs/teaching/drafts/regularization-l1-l2-elastic-net-dropout/visual-specifications.md": "46c194a9d0ba96b75330349dc1888c54b9043cfec9e32abd77238d6fc9e7251b"
+     },
+     "completedAt": "2026-09-12T12:50:56.139Z",
+     "correctedAt": "2026-09-14T16:54:03.682620+00:00",
+     "corrections": "Phase two appended its implementation section and the disposition of the independent review to the design record. The manuscript, visual specifications, recorded calculations, provenance and dataset are unchanged."
+    },
+    "implementation": {
+     "status": "complete",
+     "reviewedFiles": {
+      "src/learn/data/topics/regularization-l1-l2-elastic-net-dropout.jsx": "4beba2cc9794d7a2a43ace68ce3b0c05bb3cfdf4052ba07aee61247513758367",
+      "src/learn/data/regularization-models.js": "ebaa342983bdda47941647f3bb2eae997d6e8e343fe232aa7982bb3111aa5aee",
+      "src/learn/data/regularization-data.js": "1c0f6b6f63a69c97a51c0d68b46c32ea1ae92da977690240ce4cf95ab9664609",
+      "src/learn/data/regularization-examples.js": "1ba29d70893361a5048139d44556fc056e2ff2a53ac0be497e030dd985b9f65e",
+      "src/learn/components/lesson-labs/RegularizationShared.jsx": "e2a51efd7f7ca4f0a3ef44a77486e1be02396ea6f52312a4c4c2a8430b4bc030",
+      "src/learn/components/lesson-labs/RegularizationLabs.jsx": "fdbafa3ab917373de262612c80671e0b50c5d9e88d13dd9ce2b3a8a5f535355d",
+      "src/learn/components/lesson-labs/RegularizationFigures.jsx": "4b05c391cb1ae435adfe9de768627f5315054a56f521303a1eb48857eec4d14a",
+      "src/learn/components/lesson-labs/regularization-labs.css": "16fb2c93dd8bf8e7100afd00a1077c6cd8b27e5c8464a6ffab8f6f784e9feba5",
+      "src/learn/data/curriculum/blueprints/regularization-l1-l2-elastic-net-dropout.js": "8bf4eade2a0c67fc2e62819df89ad98258e971ff195e6f05ac278d0b13071f3b",
+      "public/learn-assets/regularization/airfoil-self-noise.dat": "74c75fd71783f1e6b71f8a622b993dc592897a97cd689c5090a07147a1b097b3"
+     },
+     "completedAt": "2026-09-14T16:54:03.682620+00:00",
+     "evidence": [
+      "docs/teaching/evidence/regularization-models.json",
+      "docs/teaching/evidence/regularization-native.json",
+      "docs/teaching/evidence/regularization-data.json",
+      "docs/teaching/evidence/regularization-browser.json",
+      "docs/teaching/REGULARIZATION-INDEPENDENT-REVIEW.md"
+     ]
+    },
+    "nextAction": "Sequential implementation audit completed 16 September 2026; see docs/teaching/evidence/sequential-regularization-review.md. Reuse source-current checks."
+   },
+   {
+    "revision": 2,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-EARLY.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:48.702Z",
+     "manuscript": "src/learn/data/topics/regularization-l1-l2-elastic-net-dropout.jsx",
+     "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-EARLY.md",
+     "files": {
+      "src/learn/data/topics/regularization-l1-l2-elastic-net-dropout.jsx": "5d3a850e514f0d7e51593f5595b4f2e066c473137cdf03604e824ad7f334d78e",
+      "docs/teaching/LIVE-EXPLORATION-CLASSICAL-EARLY.md": "b43c3153ef520427188f57429a56fcbfcf9e3490956db35d72d9fea06d55dc90",
+      "src/learn/data/curriculum/blueprints/regularization-l1-l2-elastic-net-dropout.js": "498813a25cb6612a74fb7c4e62d85ea736d6decc7ee6135eff7326d26eb19201",
+      "docs/teaching/drafts/regularization-l1-l2-elastic-net-dropout/design.md": "2bea0139d5d9c417421014cd0301b56b94239c76fbb2baa7d331e91044c6c0ac",
+      "docs/teaching/drafts/regularization-l1-l2-elastic-net-dropout/visual-specifications.md": "3509ca843fe3211d1054eecb801c070f59bf225c7d73a14f70441325320bd450",
+      "src/learn/data/regularization-examples.js": "1ba29d70893361a5048139d44556fc056e2ff2a53ac0be497e030dd985b9f65e"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:48.706Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/regularization-l1-l2-elastic-net-dropout.jsx": "5d3a850e514f0d7e51593f5595b4f2e066c473137cdf03604e824ad7f334d78e",
+      "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+      "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+      "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+      "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+      "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+      "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+      "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+      "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+      "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+      "src/learn/components/lesson-labs/RegularizationLabs.jsx": "f856694df6be54a58030e67fba6630d7d851afe609b592c2249d177188e0adad",
+      "src/learn/data/regularization-models.js": "ebaa342983bdda47941647f3bb2eae997d6e8e343fe232aa7982bb3111aa5aee",
+      "src/learn/data/regularization-data.js": "1c0f6b6f63a69c97a51c0d68b46c32ea1ae92da977690240ce4cf95ab9664609",
+      "src/learn/components/lesson-labs/RegularizationShared.jsx": "18214392dd4fb1a5e6f1c7bd341738930a153111edfbb6da2dd65b6607d65795",
+      "src/learn/components/lesson-labs/regularization-labs.css": "16fb2c93dd8bf8e7100afd00a1077c6cd8b27e5c8464a6ffab8f6f784e9feba5",
+      "src/learn/components/lesson-labs/RegularizationFigures.jsx": "4b05c391cb1ae435adfe9de768627f5315054a56f521303a1eb48857eec4d14a",
+      "src/learn/data/regularization-examples.js": "1ba29d70893361a5048139d44556fc056e2ff2a53ac0be497e030dd985b9f65e",
+      "src/learn/data/curriculum/blueprints/regularization-l1-l2-elastic-net-dropout.js": "498813a25cb6612a74fb7c4e62d85ea736d6decc7ee6135eff7326d26eb19201"
+     }
+    },
+    "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+   },
+   {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/regularization-l1-l2-elastic-net-dropout/review.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:07:53.490Z",
+     "manuscript": "src/learn/data/topics/regularization-l1-l2-elastic-net-dropout.jsx",
+     "visualSpecifications": "docs/teaching/concept-intuition/regularization-l1-l2-elastic-net-dropout/review.md",
+     "files": {
+      "src/learn/data/topics/regularization-l1-l2-elastic-net-dropout.jsx": "ddaa376c258e40f96c4d8028cc45730c45a2d20d51ed2e2afc7ee74c1e59a950",
+      "docs/teaching/concept-intuition/regularization-l1-l2-elastic-net-dropout/review.md": "d4852ea95955c873c51a6088f0fe8ab3fc23928c0f891ceaf5e92dbc98425940",
+      "docs/teaching/concept-intuition/regularization-l1-l2-elastic-net-dropout/author-checks.json": "f1e6007fee057d9743b35cbc696dc7875166e70d06a8b79cb09c6bfa25be2edf",
+      "src/learn/data/curriculum/blueprints/regularization-l1-l2-elastic-net-dropout.js": "fb6a3f975ac2c1122ccfb8b3218b1f620e7dc25b6aeb9a0ba51caa5fba6a8161",
+      "src/learn/data/regularization-examples.js": "8b68d137d7c699dab0f4abf8fd5340c7ff869eca949b866b7867cf4ba5dc6a57",
+      "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:12:07.774Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/regularization-l1-l2-elastic-net-dropout.jsx": "ddaa376c258e40f96c4d8028cc45730c45a2d20d51ed2e2afc7ee74c1e59a950",
+      "docs/teaching/concept-intuition/regularization-l1-l2-elastic-net-dropout/review.md": "d4852ea95955c873c51a6088f0fe8ab3fc23928c0f891ceaf5e92dbc98425940",
+      "docs/teaching/concept-intuition/regularization-l1-l2-elastic-net-dropout/author-checks.json": "f1e6007fee057d9743b35cbc696dc7875166e70d06a8b79cb09c6bfa25be2edf",
+      "src/learn/data/curriculum/blueprints/regularization-l1-l2-elastic-net-dropout.js": "fb6a3f975ac2c1122ccfb8b3218b1f620e7dc25b6aeb9a0ba51caa5fba6a8161",
+      "src/learn/data/regularization-examples.js": "8b68d137d7c699dab0f4abf8fd5340c7ff869eca949b866b7867cf4ba5dc6a57",
+      "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92",
+      "docs/teaching/concept-intuition/regularization-l1-l2-elastic-net-dropout/independent-checks.json": "13cca9edb6907c277a0130eb085ff7c2f40a76f6e22e156ef971403b973a0867",
+      "docs/teaching/concept-intuition/regularization-l1-l2-elastic-net-dropout/independent-review.md": "6109ad8d0139ceac2ae186879a56ce7fce624a24ffe4fe52fa673efd232952d7",
+      "docs/teaching/concept-intuition/regularization-l1-l2-elastic-net-dropout/browser-checks.json": "a021a03625f6198d91882a88a88d45025dbfd0cb8d92807e7d7718d4b1104c6a",
+      "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+      "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+      "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+      "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+      "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+      "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+     },
+     "evidence": {
+      "author": "docs/teaching/concept-intuition/regularization-l1-l2-elastic-net-dropout/author-checks.json",
+      "independent": "docs/teaching/concept-intuition/regularization-l1-l2-elastic-net-dropout/independent-checks.json",
+      "browser": "docs/teaching/concept-intuition/regularization-l1-l2-elastic-net-dropout/browser-checks.json",
+      "integration": "docs/teaching/concept-intuition/integration-checks.json"
+     },
+     "presentationReviews": [
+      "docs/teaching/lesson-navigation/presentation-review.json",
+      "docs/teaching/lesson-endings/presentation-review.json",
+      "docs/teaching/lesson-code-access/presentation-review.json",
+      "docs/teaching/lesson-code-access/copy-feedback-review.json"
+     ]
+    },
+    "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+   }
+  ]
+ }
+}

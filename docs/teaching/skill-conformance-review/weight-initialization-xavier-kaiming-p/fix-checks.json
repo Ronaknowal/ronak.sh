@@ -1,0 +1,238 @@
+{
+ "build": "dist-fix-dl06 from working tree, 2026-12-03, served on port 7063; Edge with 32 px default font",
+ "labelcheck": {
+  "390": {
+   "page": [
+    "65",
+    "374",
+    "0"
+   ],
+   "labs": [
+    [
+     "0",
+     "7",
+     "0"
+    ],
+    [
+     "1",
+     "8",
+     "0"
+    ],
+    [
+     "2",
+     "7",
+     "0"
+    ],
+    [
+     "3",
+     "12",
+     "0"
+    ],
+    [
+     "4",
+     "9",
+     "0"
+    ],
+    [
+     "5",
+     "10",
+     "0"
+    ],
+    [
+     "6",
+     "13",
+     "0"
+    ],
+    [
+     "7",
+     "11",
+     "0"
+    ],
+    [
+     "8",
+     "5",
+     "0"
+    ],
+    [
+     "9",
+     "7",
+     "0"
+    ],
+    [
+     "10",
+     "12",
+     "0"
+    ]
+   ]
+  },
+  "1280": {
+   "page": [
+    "65",
+    "373",
+    "0"
+   ],
+   "labs": [
+    [
+     "0",
+     "7",
+     "0"
+    ],
+    [
+     "1",
+     "8",
+     "0"
+    ],
+    [
+     "2",
+     "7",
+     "0"
+    ],
+    [
+     "3",
+     "12",
+     "0"
+    ],
+    [
+     "4",
+     "9",
+     "0"
+    ],
+    [
+     "5",
+     "10",
+     "0"
+    ],
+    [
+     "6",
+     "13",
+     "0"
+    ],
+    [
+     "7",
+     "12",
+     "0"
+    ],
+    [
+     "8",
+     "5",
+     "0"
+    ],
+    [
+     "9",
+     "7",
+     "0"
+    ],
+    [
+     "10",
+     "13",
+     "0"
+    ]
+   ]
+  },
+  "768": {
+   "page": [
+    "65",
+    "372",
+    "0"
+   ],
+   "labs": [
+    [
+     "0",
+     "7",
+     "0"
+    ],
+    [
+     "1",
+     "8",
+     "0"
+    ],
+    [
+     "2",
+     "7",
+     "0"
+    ],
+    [
+     "3",
+     "12",
+     "0"
+    ],
+    [
+     "4",
+     "9",
+     "0"
+    ],
+    [
+     "5",
+     "10",
+     "0"
+    ],
+    [
+     "6",
+     "13",
+     "0"
+    ],
+    [
+     "7",
+     "12",
+     "0"
+    ],
+    [
+     "8",
+     "5",
+     "0"
+    ],
+    [
+     "9",
+     "7",
+     "0"
+    ],
+    [
+     "10",
+     "13",
+     "0"
+    ]
+   ]
+  }
+ },
+ "minfont": "390 prose 23.04\n   0 One layer: the weights into one output | min 14.6 (inputs x) median 14.6 | <12px: 0/58\n   1 One layer: how the weight scale s changes the outp | min 14.6 (inputs x) median 14.6 | <12px: 0/29\n   2 wi-figure | min 14.6 (0) median 14.6 | <12px: 0/14\n   3 wi-figure | min 14.6 (forward →) median 14.6 | <12px: 0/15\n   4 One layer run backward: the gradient reaching one  | min 14.6 (inputs x) median 14.6 | <12px: 0/34\n   5 Follow a signal forward and its gradient backward  | min 14.6 (forward: mean(h²)) median 14.6 | <12px: 0/26\n   6 Four values: distance from zero versus distance fr | min 14.6 (before the activation) median 14.6 | <12px: 0/44\n   7 wi-figure | min 14.6 (set to 0) median 14.6 | <12px: 0/9\n   8 wi-figure | min 14.6 (x₁) median 14.6 | <12px: 0/12\n   9 wi-figure | min 14.6 (radius 1) median 14.6 | <12px: 0/6\n   10 Repeat a matrix with one weak direction | min 14.6 (input) median 31.4 | <12px: 0/10\n   11 wi-figure | min 14.6 (10) median 14.6 | <12px: 0/18\n   12 wi-figure | min 14.6 (changes around) median 14.6 | <12px: 0/8\n   13 wi-figure | min 14.6 (A: Gaussian draw) median 14.6 | <12px: 0/33\n   14 Which parameter can learn on the first step? | min 14.6 (x) median 14.6 | <12px: 0/22\n   15 init-chain | min 25.6 (digit 0) median 27.2 | <12px: 0/17\n   16 Training and validation cross-entropy of one digit | min 14.6 (cross-entropy) median 14.6 | <12px: 0/18\n   17 init-update-intuition | min 14.6 (gradient update: Δwᵢ = η) median 14.6 | <12px: 0/53\n   18 The three matrices of the width experiment, drawn  | min 14.6 (input: 128 × 64) median 14.6 | <12px: 0/11\n   19 wi-figure | min 14.6 (+η) median 14.6 | <12px: 0/16\n   20 Width changes the forward path and the update toge | min 14.6 (input: 96 × 64) median 14.6 | <12px: 0/15\n   21 Coordinate check: one tensor's typical size at thr | min 14.6 (mean |output logits|) median 14.6 | <12px: 0/14\n   22 wi-figure | min 14.6 (−2σ) median 14.6 | <12px: 0/8\n768 prose 23.04\n   0 One layer: the weights into one output | min 24.0 (j) median 28.8 | <12px: 0/58\n   1 One layer: how the weight scale s changes the outp | min 27.6 (inputs x) median 27.6 | <12px: 0/29\n   2 wi-figure | min 26.8 (0) median 26.8 | <12px: 0/14\n   3 wi-figure | min 24.0 (forward →) median 24.0 | <12px: 0/15\n   4 One layer run backward: the gradient reaching one  | min 27.6 (inputs x) median 27.6 | <12px: 0/34\n   5 Follow a signal forward and its gradient backward  | min 28.8 (forward: mean(h²)) median 28.8 | <12px: 0/26\n   6 Four values: distance from zero versus distance fr | min 28.8 (Values) median 28.8 | <12px: 0/44\n   7 wi-figure | min 28.8 (set to 0) median 28.8 | <12px: 0/9\n   8 wi-figure | min 28.8 (x₁) median 28.8 | <12px: 0/12\n   9 wi-figure | min 24.0 (radius 1) median 24.0 | <12px: 0/6\n   10 Repeat a matrix with one weak direction | min 28.8 (Follow input direction) median 31.4 | <12px: 0/10\n   11 wi-figure | min 27.6 (10) median 27.6 | <12px: 0/18\n   12 wi-figure | min 24.0 (changes around) median 24.0 | <12px: 0/8\n   13 wi-figure | min 24.0 (A: Gaussian draw) median 24.0 | <12px: 0/33\n   14 Which parameter can learn on the first step? | min 26.8 (x) median 26.8 | <12px: 0/22\n   15 init-chain | min 25.6 (digit 0) median 27.2 | <12px: 0/17\n   16 Training and validation cross-entropy of one digit | min 28.8 (cross-entropy) median 28.8 | <12px: 0/18\n   17 init-update-intuition | min 28.8 (gradient update: Δwᵢ = η) median 28.8 | <12px: 0/47\n   18 The three matrices of the width experiment, drawn  | min 25.9 (input: 128 × 64) median 25.9 | <12px: 0/9\n   19 wi-figure | min 28.8 (+η) median 28.8 | <12px: 0/16\n   20 Width changes the forward path and the update toge | min 25.9 (input: 96 × 64) median 25.9 | <12px: 0/15\n   21 Coordinate check: one tensor's typical size at thr | min 28.8 (mean |output logits|) median 28.8 | <12px: 0/14\n   22 wi-figure | min 28.8 (−2σ) median 28.8 | <12px: 0/8\n1280 prose 23.04\n   0 One layer: the weights into one output | min 24.0 (j) median 30.4 | <12px: 0/58\n   1 One layer: how the weight scale s changes the outp | min 28.8 (Random draw) median 30.4 | <12px: 0/29\n   2 wi-figure | min 29.4 (0) median 29.4 | <12px: 0/14\n   3 wi-figure | min 24.0 (forward → activations h₁) median 24.0 | <12px: 0/15\n   4 One layer run backward: the gradient reaching one  | min 28.8 (Follow input) median 30.4 | <12px: 0/34\n   5 Follow a signal forward and its gradient backward  | min 28.8 (Initialization) median 31.7 | <12px: 0/26\n   6 Four values: distance from zero versus distance fr | min 28.8 (Values) median 31.7 | <12px: 0/44\n   7 wi-figure | min 28.8 (how likely each score z ) median 31.7 | <12px: 0/9\n   8 wi-figure | min 31.7 (x₁) median 31.7 | <12px: 0/12\n   9 wi-figure | min 25.3 (radius 1) median 25.3 | <12px: 0/6\n   10 Repeat a matrix with one weak direction | min 28.8 (Follow input direction) median 31.4 | <12px: 0/10\n   11 wi-figure | min 30.4 (10) median 30.4 | <12px: 0/18\n   12 wi-figure | min 25.3 (changes around) median 25.3 | <12px: 0/8\n   13 wi-figure | min 24.0 (A: Gaussian draw) median 24.0 | <12px: 0/34\n   14 Which parameter can learn on the first step? | min 28.8 (Start from) median 29.4 | <12px: 0/22\n   15 init-chain | min 25.6 (digit 0) median 27.2 | <12px: 0/17\n   16 Training and validation cross-entropy of one digit | min 28.8 (Hidden initialization) median 31.7 | <12px: 0/18\n   17 init-update-intuition | min 30.4 (Random-change RMS is an ) median 31.7 | <12px: 0/47\n   18 The three matrices of the width experiment, drawn  | min 28.5 (input: 128 × 64) median 28.5 | <12px: 0/9\n   19 wi-figure | min 31.7 (+η) median 31.7 | <12px: 0/16\n   20 Width changes the forward path and the update toge | min 28.5 (input: 96 × 64) median 28.5 | <12px: 0/15\n   21 Coordinate check: one tensor's typical size at thr | min 28.8 (After update) median 31.7 | <12px: 0/14\n   22 wi-figure | min 28.8 (standard normal) median 31.7 | <12px: 0/8\n",
+ "pageWidth390": 390,
+ "scrollers390": [
+  "PRE. 1166/348 import torch\nfrom torch import nn\n\ntorch.manual_se",
+  "PRE. 1010/348 def orthogonal_matrix(rows, columns, gain=1.0, gen",
+  "PRE. 574/348 python initialization-experiments.py"
+ ],
+ "textclip": {
+  "390": 0,
+  "768": 0,
+  "1280": 0
+ },
+ "controls": {
+  "390": "width 390 screen 844 controls 60 over one screen 0 changed no drawing 9 errors 0",
+  "1280": "width 1280 screen 900 controls 60 over one screen 0 changed no drawing 9 errors 0"
+ },
+ "leak": {
+  "labs": 11,
+  "states": 3442,
+  "hits": [
+   {
+    "practice": "practice 1",
+    "token": "/(^|[^0-9.])0\\.0396(?![0-9])/",
+    "where": "One layer: how the weight scale s changes the outputs [0 @ 0.22]",
+    "context": "4448. This draw's multiplier, output ÷ input mean square, is 0.0396, which equals 0.819 × s² for draw A at every s. | in"
+   },
+   {
+    "practice": "practice 1",
+    "token": "/(^|[^0-9.])0\\.199(?![0-9])/",
+    "where": "Follow a signal forward and its gradient backward through twenty layers [0,1]",
+    "context": " 20 mean square ÷ input mean square = 0 (Kaiming, same seed: 0.199). The gradient RMS that reaches the input is 0; it st"
+   },
+   {
+    "practice": "practice 3",
+    "token": "/(^|[^0-9.])0\\.584(?![0-9])/",
+    "where": "Coordinate check: one tensor's typical size at three widths [1,0]",
+    "context": "tion| at widths 32, 64, 128 after 1 update: μP 0.593, 0.578, 0.584; standard 0.593, 0.577, 0.579. Seed-1 fits at base r"
+   }
+  ]
+ },
+ "leakNote": "Remaining hits are the same digits in unrelated readouts (a scale-lab multiplier, a Kaiming signal ratio, a coordinate-check mean); none states a practice setup or answer in its context."
+}

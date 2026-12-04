@@ -76,7 +76,7 @@ export function RetrievalGeometryFigure() {
       <RecQuantity label="Selected B item bias" min={-10} max={10} value={bias} revision={revision} onChange={setBias}/>
       <RecSelect label="Retrieval scoring rule" value={rule} options={[["dot",'Original dot'],['cosine','Normalized cosine'],['augmented-dot','Augmented dot with bias'],['augmented-cosine','Normalized augmented vectors']]} onChange={setRule}/></>}
     result={`${rule} ranks ${result.ranked.map(row=>['A','B','zero'][row.item]).join(', ')||'none'}. Dot uses magnitude; cosine changes the score objective. Zero cosine stays unavailable. Bias augmentation preserves the biased dot before any normalization.`}>
-    <RecPlane label="Actual p/A/B vectors on numeric coordinate axes" vectors={[{id:'p=(1,0)',xy:result.p,hue:2},{id:'A=(2,2)',xy:[2,2],hue:0},{id:`B=(${vector.map(n).join(',')})`,xy:vector,hue:1}]}/>
+    <RecPlane label="User p and items A and B on the same factor axes" vectors={[{id:'p',xy:result.p,hue:2},{id:'A',xy:[2,2],hue:0},{id:'B',xy:vector,hue:1}]}/>
     <RecOperands
       rowHues={[itemHue(0), itemHue(1), undefined]} label="Real coordinate products, norms and distinct score rules" headers={['Item','q0','q1','p0×q0','p1×q1','Dot','Norm q','Cosine','Item bias','Augmented dot','Augmented cosine','Chosen score']}
       rows={result.rows.map(row=>[['A','B','zero'][row.item],...row.q,...row.products,row.dot,row.norm,row.cosine,row.bias,row.augmented,row.augmentedCosine,row.score])}/>
@@ -111,18 +111,25 @@ export function EncoderTimeBoundaryFigure() {
     {result.available&&<><RecOperands
       rowHues={result.Q.map((_, item) => itemHue(item))} label="Actual cached coordinates meet user coordinates at the dot" headers={['Item','p0×q0','p1×q1','Dot']} rows={result.Q.map((row,item)=>[`I${item}`,result.p[0]*row[0],result.p[1]*row[1],result.scores[item]])}/>
       <RecOperands
-      rowHues={result.joint.map(row => itemHue(row.item))} label="Separate fixed joint nonlinear ranker reads current pooled user AND item features" headers={['Item','z=pooled·itemFeatures−.5','ReLU(z)','Cached dot','Joint sum']} rows={result.joint.map(row=>[`I${row.item}`,row.z,row.relu,row.dot,row.score])}/>
+      rowHues={result.joint.map(row => itemHue(row.item))} label="Separate fixed joint nonlinear ranker reads current pooled user AND item features" headers={['Item','z = pooled · item features − .5','ReLU(z)','Cached dot','Joint sum']} rows={result.joint.map(row=>[`I${row.item}`,row.z,row.relu,row.dot,row.score])}/>
       <p>The additional ReLU operand depends on the current user pool and the selected item together. Its full score cannot be replaced by the cached item-only dot. These are declared fixed weights and arithmetic, not a fitted neural recommender.</p></>}
   </RecFigure>;
 }
 
 function InteractionGraph({result}) {
-  const names=['U0','U1','I0','I1'],positions=[[150,100],[150,330],[600,100],[600,330]];
-  return <div className="rec-flow-pan" tabIndex={0} role="region" aria-label="Actual four-node interaction graph: local scroll"><svg className="rec-serving-graph" viewBox="0 0 800 430" role="img" aria-label="Actual four-node bipartite graph, printed edges and degrees">
-    {result.edges.map(edge=>{const start=positions[edge.user],end=positions[edge.node];return <g key={`${edge.user}-${edge.item}`}><line x1={start[0]} y1={start[1]} x2={end[0]} y2={end[1]} stroke={itemHue(edge.item)}/>
-      <text x={start[0]+65} y={start[1]+(edge.item===edge.user?(edge.user===0?-18:45):edge.user===0?80:-80)}>{`e${edge.user}${edge.item}`}</text></g>;})}
-    {names.map((name,node)=><g key={name}><circle cx={positions[node][0]} cy={positions[node][1]} r="35" fill="#080808" stroke={itemHue(node<2?node:node-2)} strokeWidth="3"/>
-      <text x={positions[node][0]} y={positions[node][1]+6} textAnchor="middle">{name}</text><text x={positions[node][0]} y={positions[node][1]+65} textAnchor="middle">degree {result.degrees[node]}</text></g>)}
+  const names=['U0','U1','I0','I1'],positions=[[70,60],[70,200],[290,60],[290,200]];
+  const edgeLabel=edge=>{
+    const [x1,y1]=positions[edge.user],[x2,y2]=positions[edge.node];
+    if(y1===y2) return {x:180,y:y1+(y1<130?-12:26)};
+    const t=.3,mx=x1+(x2-x1)*t,my=y1+(y2-y1)*t,length=Math.hypot(x2-x1,y2-y1);
+    const nx=(y2-y1)/length,ny=-(x2-x1)/length,sign=ny<0?1:-1;
+    return {x:mx+nx*14*sign,y:my+ny*14*sign+(sign>0?0:10)};
+  };
+  return <div className="rec-flow-plot"><svg className="rec-serving-graph" viewBox="0 0 360 250" role="img" aria-label={`Bipartite graph U0, U1, I0, I1 with edges ${result.edges.map(edge=>`U${edge.user}–I${edge.item}`).join(', ')||'none'}; degrees ${result.degrees.join(', ')}`}>
+    {result.edges.map(edge=>{const start=positions[edge.user],end=positions[edge.node],label=edgeLabel(edge),length=Math.hypot(end[0]-start[0],end[1]-start[1]),ux=(end[0]-start[0])/length,uy=(end[1]-start[1])/length;return <g key={`${edge.user}-${edge.item}`}><line x1={start[0]+ux*25} y1={start[1]+uy*25} x2={end[0]-ux*25} y2={end[1]-uy*25} stroke={itemHue(edge.item)}/>
+      <text x={label.x} y={label.y} textAnchor="middle">{`e${edge.user}${edge.item}`}</text></g>;})}
+    {names.map((name,node)=><g key={name}><circle cx={positions[node][0]} cy={positions[node][1]} r="24" fill="#080808" stroke={itemHue(node<2?node:node-2)} strokeWidth="3"/>
+      <text x={positions[node][0]} y={positions[node][1]+5} textAnchor="middle">{name}</text><text x={positions[node][0]} y={positions[node][1]+44} textAnchor="middle">degree {result.degrees[node]}</text></g>)}
   </svg></div>;
 }
 export function GraphPropagationBridgeFigure() {
@@ -148,3 +155,5 @@ export function GraphPropagationBridgeFigure() {
     <p>The edge kernel costs O(K·E·d), with O(K·N·d) dense buffer work. This browser diagnostic also scans dense R for edges in O(U·I), builds the displayed N² block operator and retains all layers/products; its all-pair score table costs O(U·I·d). These costs describe different objects and do not make this picture a sparse production implementation.</p>
   </RecFigure>;
 }
+
+InteractionGraph.recDrawing = true;

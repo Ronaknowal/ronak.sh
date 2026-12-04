@@ -1,0 +1,67 @@
+{
+ "round": "closure round 2",
+ "build": "dist-fix-bv, port 7022, Edge profile default_font_size 32",
+ "labelcheckWithFillOver": {
+  "390": [
+   "390 page svgs 75 texts 233 issues 0",
+   "390 lab 0 Move one prediction; watch which term mo states 31 issues 0",
+   "390 lab 1 Enumerate every possible tiny training s states 31 issues 0",
+   "390 lab 2 training-mean baseline604809000204060sta states 5 issues 0",
+   "390 lab 3 Training trajectory: one boosting fit on states 123 issues 0",
+   "errors 0"
+  ],
+  "768": [
+   "768 page svgs 75 texts 233 issues 0",
+   "768 lab 0 Move one prediction; watch which term mo states 31 issues 0",
+   "768 lab 1 Enumerate every possible tiny training s states 31 issues 0",
+   "768 lab 2 training-mean baseline604809000204060sta states 5 issues 0",
+   "768 lab 3 Training trajectory: one boosting fit on states 123 issues 0",
+   "errors 0"
+  ],
+  "1280": [
+   "1280 page svgs 75 texts 233 issues 0",
+   "1280 lab 0 Move one prediction; watch which term mo states 31 issues 0",
+   "1280 lab 1 Enumerate every possible tiny training s states 31 issues 0",
+   "1280 lab 2 training-mean baseline604809000204060sta states 5 issues 0",
+   "1280 lab 3 Training trajectory: one boosting fit on states 123 issues 0",
+   "errors 0"
+  ]
+ },
+ "fillCheckCatchesRound1Defect": "with the first legend row moved back to 12 px under the bar at 1280 (24 px labels) the check reports: fill rect over \"squared bias (m − f)² 0\" (329.2x5.8)",
+ "shownFileNames": [
+  "bias_variance_worlds.py",
+  "bias_variance_worlds-output.txt",
+  "airfoil_learning_curve.py",
+  "airfoil_learning_curve-output.txt",
+  "airfoil_setting_and_trajectory.py",
+  "airfoil_setting_and_trajectory-output.txt"
+ ],
+ "lessonIdShownAsFileName": false,
+ "controlDistance": {
+  "390": [
+   "width 390 screen 844 controls 17 over one screen 0 changed no drawing 1 errors 0",
+   "  NONE validation mean (round marks)training mean (square | Show all 20 ",
+   "  top true prediction-ruler | Reset | 538 svg."
+  ],
+  "1280": [
+   "width 1280 screen 900 controls 17 over one screen 0 changed no drawing 1 errors 0",
+   "  NONE validation mean (round marks)training mean (square | Show all 20 ",
+   "  top true prediction-ruler | Prediction D3 slider | 433 svg."
+  ]
+ },
+ "drawingToControlsGap": {
+  "390": [
+   "0.72 609 above 3 below 1 |  | constant, degree 0: the 8 least-squares curves fitted to the",
+   "0.33 282 above 1 below 0 |  | Four panels on shared axes, one per procedure, each with mea",
+   "0.23 195 above 1 below 0 |  | Mean squared error against boosting round from 1 to 120, for",
+   "0.02 19 above 1 below 0 |  | A prediction ruler from 0 to 20. Three fitted predictions fr"
+  ],
+  "1280": [
+   "0.92 775 above 3 below 1 |  | constant, degree 0: the 8 least-squares curves fitted to the",
+   "0.17 141 above 1 below 0 |  | Four panels on shared axes, one per procedure, each with mea",
+   "0.17 141 above 1 below 2 |  | Mean squared error against boosting round from 1 to 120, for",
+   "0.02 19 above 1 below 1 |  | A prediction ruler from 0 to 20. Three fitted predictions fr"
+  ]
+ },
+ "figure2Variance": "python -B figure2-variance-check.py -> scale 0.536997 given X 1.25 Z=-1 0.25 Z=+1 0.25"
+}

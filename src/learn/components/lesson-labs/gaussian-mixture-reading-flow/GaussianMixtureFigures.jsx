@@ -47,7 +47,7 @@ export function GaussianMixtureGenerator() {
             <text x={branch.x} y={branch.base - 84} textAnchor="middle">draw from this Gaussian</text>
             <path d={curve(x => gaussianDetails(x, branch.mean, 1).density, scaleX, scaleY)} fill="none" stroke={branch.color} strokeWidth="2" strokeDasharray={index ? '7 4' : undefined} />
             <line x1={scaleX(-6)} x2={scaleX(6)} y1={branch.base} y2={branch.base} stroke={REFERENCE} />
-            {[-6,-2,2,6].map(x => <g key={x}><line x1={scaleX(x)} x2={scaleX(x)} y1={branch.base} y2={branch.base + 5} stroke={REFERENCE} /><text x={scaleX(x)} y={branch.base + 25} textAnchor="middle">{x}</text></g>)}
+            {(stacked ? [-4,0,4] : [-6,-2,2,6]).map(x => <g key={x}><line x1={scaleX(x)} x2={scaleX(x)} y1={branch.base} y2={branch.base + 5} stroke={REFERENCE} /><text x={scaleX(x)} y={branch.base + 25} textAnchor="middle">{x}</text></g>)}
             <text x={branch.x} y={branch.base + 50} textAnchor="middle">coordinate units</text>
             <Arrow color={branch.color} points={stacked ? [[branch.x,branch.base + 60],[width - 35 - index * 15,branch.base + 60],[width - 35 - index * 15,observedY],[width / 2 + 7,observedY]] : [[branch.x,branch.base + 60],[branch.x,observedY],[width / 2 + (index ? 7 : -7),observedY]]} />
           </g>;

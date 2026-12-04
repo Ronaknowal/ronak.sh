@@ -1,4 +1,4 @@
-"""Author examples and a fixed-budget, label-oracle benchmark; no web implementation."""
+"""Compare four label-acquisition strategies on the banknote subset under a fixed label budget."""
 from pathlib import Path
 import json
 import numpy as np

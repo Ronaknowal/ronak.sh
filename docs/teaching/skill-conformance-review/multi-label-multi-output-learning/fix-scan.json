@@ -1,0 +1,2503 @@
+{
+ "390": {
+  "root": "32px",
+  "column": 350,
+  "pageOverflow": 0,
+  "consoleErrors": [],
+  "minDrawingLabelPx": 12.1,
+  "drawings": [
+   {
+    "i": 0,
+    "job": "D01",
+    "bands": 2,
+    "minPx": 18.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 1,
+    "job": "D01",
+    "bands": 2,
+    "minPx": 18.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 2,
+    "job": "D03",
+    "bands": 2,
+    "minPx": 12.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 3,
+    "job": "D03",
+    "bands": 1,
+    "minPx": 18.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 4,
+    "job": "D04",
+    "bands": 2,
+    "minPx": 16.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 5,
+    "job": "D06",
+    "bands": 2,
+    "minPx": 13,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 6,
+    "job": "D07",
+    "bands": 2,
+    "minPx": 17.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 7,
+    "job": "D08",
+    "bands": 1,
+    "minPx": 15,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 8,
+    "job": "D09",
+    "bands": 2,
+    "minPx": 17.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 9,
+    "job": "D10",
+    "bands": 2,
+    "minPx": 17.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 10,
+    "job": "D11",
+    "bands": 3,
+    "minPx": 16.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 11,
+    "job": "D12",
+    "bands": 2,
+    "minPx": 16.3,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 12,
+    "job": "D13",
+    "bands": 1,
+    "minPx": 13.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 13,
+    "job": "D14",
+    "bands": 3,
+    "minPx": 15,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 14,
+    "job": "D15",
+    "bands": 2,
+    "minPx": 14.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 15,
+    "job": "D16",
+    "bands": 2,
+    "minPx": 13.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 16,
+    "job": "D17",
+    "bands": 2,
+    "minPx": 15.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 17,
+    "job": "D17",
+    "bands": 3,
+    "minPx": 17.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 18,
+    "job": "D18",
+    "bands": 1,
+    "minPx": 17.3,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 19,
+    "job": "D18",
+    "bands": 1,
+    "minPx": 17.3,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 20,
+    "job": "D18",
+    "bands": 2,
+    "minPx": 15.3,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 21,
+    "job": "D19",
+    "bands": 2,
+    "minPx": 13.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 22,
+    "job": "D20",
+    "bands": 3,
+    "minPx": 14,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 23,
+    "job": "D20",
+    "bands": 3,
+    "minPx": 14,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 24,
+    "job": "D21",
+    "bands": 3,
+    "minPx": 17,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 25,
+    "job": "D22",
+    "bands": 3,
+    "minPx": 17,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 26,
+    "job": "D22",
+    "bands": 3,
+    "minPx": 17,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 27,
+    "job": "D23",
+    "bands": 2,
+    "minPx": 14.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 28,
+    "job": "D24",
+    "bands": 2,
+    "minPx": 12.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 29,
+    "job": "D25a",
+    "bands": 1,
+    "minPx": 14.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 30,
+    "job": "D25a",
+    "bands": 1,
+    "minPx": 13.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 31,
+    "job": "D25a",
+    "bands": 3,
+    "minPx": 13.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 32,
+    "job": "D25a",
+    "bands": 2,
+    "minPx": 12.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 33,
+    "job": "D25a",
+    "bands": 2,
+    "minPx": 12.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 34,
+    "job": "D25",
+    "bands": 3,
+    "minPx": 15,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 35,
+    "job": "D26",
+    "bands": 3,
+    "minPx": 16.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 36,
+    "job": "D27",
+    "bands": 2,
+    "minPx": 14.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 37,
+    "job": "D28",
+    "bands": 3,
+    "minPx": 14.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 38,
+    "job": "D29",
+    "bands": 2,
+    "minPx": 12.3,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 39,
+    "job": "D29",
+    "bands": 2,
+    "minPx": 12.3,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 40,
+    "job": "D30",
+    "bands": 2,
+    "minPx": 13.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 41,
+    "job": "D31",
+    "bands": 2,
+    "minPx": 14.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 42,
+    "job": "D31",
+    "bands": 3,
+    "minPx": 17.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 43,
+    "job": "D31",
+    "bands": 3,
+    "minPx": 17.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 44,
+    "job": "D31",
+    "bands": 2,
+    "minPx": 15.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 45,
+    "job": "D32",
+    "bands": 2,
+    "minPx": 15,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 46,
+    "job": "D33",
+    "bands": 2,
+    "minPx": 17,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1",
+     "p1:1"
+    ]
+   },
+   {
+    "i": 47,
+    "job": "D33",
+    "bands": 2,
+    "minPx": 15.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 48,
+    "job": "D34",
+    "bands": 2,
+    "minPx": 17,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 49,
+    "job": "D34",
+    "bands": 2,
+    "minPx": 14.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 50,
+    "job": "D35",
+    "bands": 2,
+    "minPx": 17,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 51,
+    "job": "D36",
+    "bands": 2,
+    "minPx": 15.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 52,
+    "job": "D37",
+    "bands": 2,
+    "minPx": 14.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 53,
+    "job": "D37",
+    "bands": 2,
+    "minPx": 13.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 54,
+    "job": "D38",
+    "bands": 2,
+    "minPx": 17,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 55,
+    "job": "D39",
+    "bands": 3,
+    "minPx": 13.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 56,
+    "job": "D40",
+    "bands": 2,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1",
+     "p1:1",
+     "p1:0"
+    ]
+   },
+   {
+    "i": 57,
+    "job": "D41",
+    "bands": 2,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1",
+     "p1:1",
+     "p1:0"
+    ]
+   },
+   {
+    "i": 58,
+    "job": "D41",
+    "bands": 2,
+    "minPx": 14.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 59,
+    "job": "D42",
+    "bands": 2,
+    "minPx": 17,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 60,
+    "job": "D43",
+    "bands": 6,
+    "minPx": 13.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 61,
+    "job": "D44",
+    "bands": 1,
+    "minPx": 12.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 62,
+    "job": "D45",
+    "bands": 2,
+    "minPx": 17,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 63,
+    "job": "D46",
+    "bands": 4,
+    "minPx": 15.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 64,
+    "job": "D47",
+    "bands": 4,
+    "minPx": 15.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 65,
+    "job": "D48",
+    "bands": 2,
+    "minPx": 17,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 66,
+    "job": "D49",
+    "bands": 3,
+    "minPx": 12.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 67,
+    "job": "D50",
+    "bands": 3,
+    "minPx": 17.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 68,
+    "job": "D51",
+    "bands": 3,
+    "minPx": 16.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 69,
+    "job": "D52",
+    "bands": 3,
+    "minPx": 18,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 70,
+    "job": "D53",
+    "bands": 3,
+    "minPx": 12.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 71,
+    "job": "D54",
+    "bands": 3,
+    "minPx": 12.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 72,
+    "job": "D55",
+    "bands": 7,
+    "minPx": 13.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 73,
+    "job": "D56",
+    "bands": 3,
+    "minPx": 17.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 74,
+    "job": "D57",
+    "bands": 6,
+    "minPx": 13.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 75,
+    "job": "D58",
+    "bands": 3,
+    "minPx": 16.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 76,
+    "job": "D59",
+    "bands": 3,
+    "minPx": 12.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 77,
+    "job": "D60",
+    "bands": 3,
+    "minPx": 17.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 78,
+    "job": "D61",
+    "bands": 4,
+    "minPx": 15.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 79,
+    "job": "D62",
+    "bands": 3,
+    "minPx": 13.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 80,
+    "job": "D63",
+    "bands": 3,
+    "minPx": 12.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 81,
+    "job": "D64",
+    "bands": 6,
+    "minPx": 15,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 82,
+    "job": "D65",
+    "bands": 3,
+    "minPx": 12.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 83,
+    "job": "D65",
+    "bands": 7,
+    "minPx": 12.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 84,
+    "job": "D66",
+    "bands": 3,
+    "minPx": 12.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 85,
+    "job": "D67",
+    "bands": 3,
+    "minPx": 15.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   }
+  ],
+  "renderedRawTokens": [
+   "sign_in",
+   "{Billing,",
+   "Access}",
+   "{Urgent}",
+   "{}",
+   "Y∈{0,1}ⁿˣᴸ.",
+   "multioutput_newton.py",
+   "{01};",
+   "chain_core.py",
+   "{A,C},",
+   "{\"alpha\":0.1,\"fit_intercept\":true,\"solver\":\"svd\"}",
+   "{\"alpha\":1,\"fit_intercept\":true,\"solver\":\"svd\"}",
+   "{\"alpha\":10,\"fit_intercept\":true,\"solver\":\"svd\"}",
+   "{\"min_samples_leaf\":1,\"n",
+   "\":300,\"max_depth\":null,\"max_features\":1,\"bootstrap",
+   "\":1}",
+   "{\"min_samples_leaf\":4,\"n",
+   "{\"min_samples_leaf\":12,\"n",
+   "{\"alpha\":0.01,\"fit_intercept\":true,\"selection\":\"cy",
+   "{\"alpha\":0.1,\"fit_intercept\":true,\"selection\":\"cyc",
+   "{\"alpha\":1,\"fit_intercept\":true,\"selection\":\"cycli",
+   "energy_multioutput_core.py",
+   "numeric_",
+   "codes_",
+   "{000,101,010}:"
+  ],
+  "literalWords": [
+   "0 · undefined empty-set ",
+   "1 · undefined empty-set ",
+   "l below a zero-mass prefix is undefined and unused",
+   "mass zero, its conditional is undefined and unused",
+   "\":300,\"max_depth\":null,\"max_features\":"
+  ],
+  "panCues": 58,
+  "scrollRegions": {
+   "mlf-table-scroll": 60,
+   "neural-table-scroll": 3,
+   "": 2
+  }
+ },
+ "768": {
+  "root": "32px",
+  "column": 691,
+  "pageOverflow": 0,
+  "consoleErrors": [],
+  "minDrawingLabelPx": 12.3,
+  "drawings": [
+   {
+    "i": 0,
+    "job": "D01",
+    "bands": 1,
+    "minPx": 20.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 1,
+    "job": "D01",
+    "bands": 1,
+    "minPx": 20.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 2,
+    "job": "D03",
+    "bands": 1,
+    "minPx": 14.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 3,
+    "job": "D03",
+    "bands": 1,
+    "minPx": 36,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 4,
+    "job": "D04",
+    "bands": 1,
+    "minPx": 16.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 5,
+    "job": "D06",
+    "bands": 1,
+    "minPx": 14.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 6,
+    "job": "D07",
+    "bands": 1,
+    "minPx": 17.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 7,
+    "job": "D08",
+    "bands": 1,
+    "minPx": 18.3,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 8,
+    "job": "D09",
+    "bands": 1,
+    "minPx": 17,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 9,
+    "job": "D10",
+    "bands": 1,
+    "minPx": 17,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 10,
+    "job": "D11",
+    "bands": 2,
+    "minPx": 23.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 11,
+    "job": "D12",
+    "bands": 1,
+    "minPx": 17.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 12,
+    "job": "D13",
+    "bands": 1,
+    "minPx": 26.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 13,
+    "job": "D14",
+    "bands": 1,
+    "minPx": 15.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 14,
+    "job": "D15",
+    "bands": 1,
+    "minPx": 14.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 15,
+    "job": "D16",
+    "bands": 1,
+    "minPx": 14.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 16,
+    "job": "D17",
+    "bands": 1,
+    "minPx": 18.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 17,
+    "job": "D17",
+    "bands": 1,
+    "minPx": 18.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 18,
+    "job": "D18",
+    "bands": 1,
+    "minPx": 34.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 19,
+    "job": "D18",
+    "bands": 1,
+    "minPx": 34.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 20,
+    "job": "D18",
+    "bands": 1,
+    "minPx": 15.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 21,
+    "job": "D19",
+    "bands": 1,
+    "minPx": 13.3,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 22,
+    "job": "D20",
+    "bands": 2,
+    "minPx": 16.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 23,
+    "job": "D20",
+    "bands": 2,
+    "minPx": 16.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 24,
+    "job": "D21",
+    "bands": 2,
+    "minPx": 21.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 25,
+    "job": "D22",
+    "bands": 2,
+    "minPx": 21.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 26,
+    "job": "D22",
+    "bands": 2,
+    "minPx": 21.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 27,
+    "job": "D23",
+    "bands": 1,
+    "minPx": 14.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 28,
+    "job": "D24",
+    "bands": 1,
+    "minPx": 12.3,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 29,
+    "job": "D25a",
+    "bands": 1,
+    "minPx": 22.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 30,
+    "job": "D25a",
+    "bands": 1,
+    "minPx": 22.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 31,
+    "job": "D25a",
+    "bands": 2,
+    "minPx": 21.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 32,
+    "job": "D25a",
+    "bands": 1,
+    "minPx": 12.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 33,
+    "job": "D25a",
+    "bands": 1,
+    "minPx": 12.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 34,
+    "job": "D25",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 35,
+    "job": "D26",
+    "bands": 1,
+    "minPx": 17.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 36,
+    "job": "D27",
+    "bands": 1,
+    "minPx": 14.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 37,
+    "job": "D28",
+    "bands": 2,
+    "minPx": 15.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 38,
+    "job": "D29",
+    "bands": 1,
+    "minPx": 16.3,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 39,
+    "job": "D29",
+    "bands": 1,
+    "minPx": 16.3,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 40,
+    "job": "D30",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 41,
+    "job": "D31",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 42,
+    "job": "D31",
+    "bands": 2,
+    "minPx": 18.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 43,
+    "job": "D31",
+    "bands": 2,
+    "minPx": 18.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 44,
+    "job": "D31",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 45,
+    "job": "D32",
+    "bands": 1,
+    "minPx": 15,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 46,
+    "job": "D33",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1"
+    ]
+   },
+   {
+    "i": 47,
+    "job": "D33",
+    "bands": 1,
+    "minPx": 15.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 48,
+    "job": "D34",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 49,
+    "job": "D34",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 50,
+    "job": "D35",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 51,
+    "job": "D36",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 52,
+    "job": "D37",
+    "bands": 1,
+    "minPx": 14.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 53,
+    "job": "D37",
+    "bands": 1,
+    "minPx": 14.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 54,
+    "job": "D38",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 55,
+    "job": "D39",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 56,
+    "job": "D40",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1"
+    ]
+   },
+   {
+    "i": 57,
+    "job": "D41",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1"
+    ]
+   },
+   {
+    "i": 58,
+    "job": "D41",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 59,
+    "job": "D42",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 60,
+    "job": "D43",
+    "bands": 6,
+    "minPx": 26.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 61,
+    "job": "D44",
+    "bands": 1,
+    "minPx": 23.3,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 62,
+    "job": "D45",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 63,
+    "job": "D46",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 64,
+    "job": "D47",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 65,
+    "job": "D48",
+    "bands": 1,
+    "minPx": 16.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 66,
+    "job": "D49",
+    "bands": 2,
+    "minPx": 19.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 67,
+    "job": "D50",
+    "bands": 2,
+    "minPx": 18.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 68,
+    "job": "D51",
+    "bands": 2,
+    "minPx": 16.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 69,
+    "job": "D52",
+    "bands": 1,
+    "minPx": 12.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 70,
+    "job": "D53",
+    "bands": 2,
+    "minPx": 15.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 71,
+    "job": "D54",
+    "bands": 2,
+    "minPx": 22.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 72,
+    "job": "D55",
+    "bands": 7,
+    "minPx": 26.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 73,
+    "job": "D56",
+    "bands": 2,
+    "minPx": 21.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 74,
+    "job": "D57",
+    "bands": 6,
+    "minPx": 26.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 75,
+    "job": "D58",
+    "bands": 2,
+    "minPx": 18,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 76,
+    "job": "D59",
+    "bands": 2,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 77,
+    "job": "D60",
+    "bands": 2,
+    "minPx": 23.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 78,
+    "job": "D61",
+    "bands": 2,
+    "minPx": 19.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 79,
+    "job": "D62",
+    "bands": 2,
+    "minPx": 21.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 80,
+    "job": "D63",
+    "bands": 2,
+    "minPx": 18.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 81,
+    "job": "D64",
+    "bands": 6,
+    "minPx": 29.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 82,
+    "job": "D65",
+    "bands": 2,
+    "minPx": 14.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 83,
+    "job": "D65",
+    "bands": 1,
+    "minPx": 14.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 84,
+    "job": "D66",
+    "bands": 2,
+    "minPx": 20.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 85,
+    "job": "D67",
+    "bands": 2,
+    "minPx": 20.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   }
+  ],
+  "renderedRawTokens": [
+   "sign_in",
+   "{Billing,",
+   "Access}",
+   "{Urgent}",
+   "{}",
+   "Y∈{0,1}ⁿˣᴸ.",
+   "multioutput_newton.py",
+   "{01};",
+   "chain_core.py",
+   "{A,C},",
+   "{\"alpha\":0.1,\"fit_intercept\":true,\"solver\":\"svd\"}",
+   "{\"alpha\":1,\"fit_intercept\":true,\"solver\":\"svd\"}",
+   "{\"alpha\":10,\"fit_intercept\":true,\"solver\":\"svd\"}",
+   "{\"min_samples_leaf\":1,\"n",
+   "\":300,\"max_depth\":null,\"max_features\":1,\"bootstrap",
+   "\":1}",
+   "{\"min_samples_leaf\":4,\"n",
+   "{\"min_samples_leaf\":12,\"n",
+   "{\"alpha\":0.01,\"fit_intercept\":true,\"selection\":\"cy",
+   "{\"alpha\":0.1,\"fit_intercept\":true,\"selection\":\"cyc",
+   "{\"alpha\":1,\"fit_intercept\":true,\"selection\":\"cycli",
+   "energy_multioutput_core.py",
+   "numeric_",
+   "codes_",
+   "{000,101,010}:"
+  ],
+  "literalWords": [
+   "0 · undefined empty-set ",
+   "1 · undefined empty-set ",
+   "l below a zero-mass prefix is undefined and unused",
+   "mass zero, its conditional is undefined and unused",
+   "\":300,\"max_depth\":null,\"max_features\":"
+  ],
+  "panCues": 55,
+  "scrollRegions": {
+   "mlf-table-scroll": 55,
+   "neural-table-scroll": 1,
+   "": 2
+  }
+ },
+ "1280": {
+  "root": "32px",
+  "column": 760,
+  "pageOverflow": 0,
+  "consoleErrors": [],
+  "minDrawingLabelPx": 12.5,
+  "drawings": [
+   {
+    "i": 0,
+    "job": "D01",
+    "bands": 1,
+    "minPx": 22.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 1,
+    "job": "D01",
+    "bands": 1,
+    "minPx": 22.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 2,
+    "job": "D03",
+    "bands": 1,
+    "minPx": 15.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 3,
+    "job": "D03",
+    "bands": 1,
+    "minPx": 36,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 4,
+    "job": "D04",
+    "bands": 1,
+    "minPx": 17.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 5,
+    "job": "D06",
+    "bands": 1,
+    "minPx": 16.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 6,
+    "job": "D07",
+    "bands": 1,
+    "minPx": 19.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 7,
+    "job": "D08",
+    "bands": 1,
+    "minPx": 20.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 8,
+    "job": "D09",
+    "bands": 1,
+    "minPx": 18.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 9,
+    "job": "D10",
+    "bands": 1,
+    "minPx": 18.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 10,
+    "job": "D11",
+    "bands": 1,
+    "minPx": 13.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 11,
+    "job": "D12",
+    "bands": 1,
+    "minPx": 18.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 12,
+    "job": "D13",
+    "bands": 1,
+    "minPx": 29.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 13,
+    "job": "D14",
+    "bands": 1,
+    "minPx": 16.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 14,
+    "job": "D15",
+    "bands": 1,
+    "minPx": 15.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 15,
+    "job": "D16",
+    "bands": 1,
+    "minPx": 15.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 16,
+    "job": "D17",
+    "bands": 1,
+    "minPx": 20,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 17,
+    "job": "D17",
+    "bands": 1,
+    "minPx": 20,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 18,
+    "job": "D18",
+    "bands": 1,
+    "minPx": 36,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 19,
+    "job": "D18",
+    "bands": 1,
+    "minPx": 36,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 20,
+    "job": "D18",
+    "bands": 1,
+    "minPx": 16.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 21,
+    "job": "D19",
+    "bands": 1,
+    "minPx": 14.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 22,
+    "job": "D20",
+    "bands": 2,
+    "minPx": 17.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 23,
+    "job": "D20",
+    "bands": 2,
+    "minPx": 17.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 24,
+    "job": "D21",
+    "bands": 1,
+    "minPx": 12.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 25,
+    "job": "D22",
+    "bands": 1,
+    "minPx": 12.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 26,
+    "job": "D22",
+    "bands": 1,
+    "minPx": 12.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 27,
+    "job": "D23",
+    "bands": 1,
+    "minPx": 16.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 28,
+    "job": "D24",
+    "bands": 1,
+    "minPx": 13.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 29,
+    "job": "D25a",
+    "bands": 1,
+    "minPx": 25.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 30,
+    "job": "D25a",
+    "bands": 1,
+    "minPx": 25.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 31,
+    "job": "D25a",
+    "bands": 2,
+    "minPx": 23.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 32,
+    "job": "D25a",
+    "bands": 1,
+    "minPx": 14,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 33,
+    "job": "D25a",
+    "bands": 1,
+    "minPx": 14,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 34,
+    "job": "D25",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 35,
+    "job": "D26",
+    "bands": 1,
+    "minPx": 18.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 36,
+    "job": "D27",
+    "bands": 1,
+    "minPx": 16.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 37,
+    "job": "D28",
+    "bands": 2,
+    "minPx": 17.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 38,
+    "job": "D29",
+    "bands": 1,
+    "minPx": 17.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 39,
+    "job": "D29",
+    "bands": 1,
+    "minPx": 17.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 40,
+    "job": "D30",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 41,
+    "job": "D31",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 42,
+    "job": "D31",
+    "bands": 1,
+    "minPx": 13.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 43,
+    "job": "D31",
+    "bands": 1,
+    "minPx": 13.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 44,
+    "job": "D31",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 45,
+    "job": "D32",
+    "bands": 1,
+    "minPx": 16.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 46,
+    "job": "D33",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1"
+    ]
+   },
+   {
+    "i": 47,
+    "job": "D33",
+    "bands": 1,
+    "minPx": 16.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 48,
+    "job": "D34",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 49,
+    "job": "D34",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 50,
+    "job": "D35",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 51,
+    "job": "D36",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 52,
+    "job": "D37",
+    "bands": 1,
+    "minPx": 16.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 53,
+    "job": "D37",
+    "bands": 1,
+    "minPx": 16.4,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 54,
+    "job": "D38",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 55,
+    "job": "D39",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 56,
+    "job": "D40",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1"
+    ]
+   },
+   {
+    "i": 57,
+    "job": "D41",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1"
+    ]
+   },
+   {
+    "i": 58,
+    "job": "D41",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 59,
+    "job": "D42",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 60,
+    "job": "D43",
+    "bands": 1,
+    "minPx": 13,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 61,
+    "job": "D44",
+    "bands": 1,
+    "minPx": 25.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 62,
+    "job": "D45",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 63,
+    "job": "D46",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 64,
+    "job": "D47",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 65,
+    "job": "D48",
+    "bands": 1,
+    "minPx": 18.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 66,
+    "job": "D49",
+    "bands": 2,
+    "minPx": 21.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 67,
+    "job": "D50",
+    "bands": 1,
+    "minPx": 12.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 68,
+    "job": "D51",
+    "bands": 2,
+    "minPx": 18.2,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 69,
+    "job": "D52",
+    "bands": 1,
+    "minPx": 13.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 70,
+    "job": "D53",
+    "bands": 2,
+    "minPx": 17.3,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 71,
+    "job": "D54",
+    "bands": 1,
+    "minPx": 12.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 72,
+    "job": "D55",
+    "bands": 1,
+    "minPx": 13.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 73,
+    "job": "D56",
+    "bands": 1,
+    "minPx": 12.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 74,
+    "job": "D57",
+    "bands": 1,
+    "minPx": 13.1,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 75,
+    "job": "D58",
+    "bands": 1,
+    "minPx": 12.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 76,
+    "job": "D59",
+    "bands": 1,
+    "minPx": 12.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 77,
+    "job": "D60",
+    "bands": 1,
+    "minPx": 12.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 78,
+    "job": "D61",
+    "bands": 1,
+    "minPx": 12.7,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 79,
+    "job": "D62",
+    "bands": 1,
+    "minPx": 12.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 80,
+    "job": "D63",
+    "bands": 1,
+    "minPx": 12.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 81,
+    "job": "D64",
+    "bands": 6,
+    "minPx": 32.6,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 82,
+    "job": "D65",
+    "bands": 2,
+    "minPx": 15.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 83,
+    "job": "D65",
+    "bands": 1,
+    "minPx": 15.9,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 84,
+    "job": "D66",
+    "bands": 1,
+    "minPx": 12.5,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   },
+   {
+    "i": 85,
+    "job": "D67",
+    "bands": 1,
+    "minPx": 12.8,
+    "cutLabels": [],
+    "labelOverlaps": [],
+    "lineThroughLabel": []
+   }
+  ],
+  "renderedRawTokens": [
+   "sign_in",
+   "{Billing,",
+   "Access}",
+   "{Urgent}",
+   "{}",
+   "Y∈{0,1}ⁿˣᴸ.",
+   "multioutput_newton.py",
+   "{01};",
+   "chain_core.py",
+   "{A,C},",
+   "{\"alpha\":0.1,\"fit_intercept\":true,\"solver\":\"svd\"}",
+   "{\"alpha\":1,\"fit_intercept\":true,\"solver\":\"svd\"}",
+   "{\"alpha\":10,\"fit_intercept\":true,\"solver\":\"svd\"}",
+   "{\"min_samples_leaf\":1,\"n",
+   "\":300,\"max_depth\":null,\"max_features\":1,\"bootstrap",
+   "\":1}",
+   "{\"min_samples_leaf\":4,\"n",
+   "{\"min_samples_leaf\":12,\"n",
+   "{\"alpha\":0.01,\"fit_intercept\":true,\"selection\":\"cy",
+   "{\"alpha\":0.1,\"fit_intercept\":true,\"selection\":\"cyc",
+   "{\"alpha\":1,\"fit_intercept\":true,\"selection\":\"cycli",
+   "energy_multioutput_core.py",
+   "numeric_",
+   "codes_",
+   "{000,101,010}:"
+  ],
+  "literalWords": [
+   "0 · undefined empty-set ",
+   "1 · undefined empty-set ",
+   "l below a zero-mass prefix is undefined and unused",
+   "mass zero, its conditional is undefined and unused",
+   "\":300,\"max_depth\":null,\"max_features\":"
+  ],
+  "panCues": 52,
+  "scrollRegions": {
+   "mlf-table-scroll": 52,
+   "neural-table-scroll": 1,
+   "": 2
+  }
+ }
+}

@@ -1,0 +1,88 @@
+{
+  "versions": [
+    "3.10.0",
+    "3.11.9",
+    "3.12.8"
+  ],
+  "programmes": {
+    "decoratorBasic": [
+      "3.10.0",
+      "3.11.9",
+      "3.12.8"
+    ],
+    "decoratorFactory": [
+      "3.10.0",
+      "3.11.9",
+      "3.12.8"
+    ],
+    "decoratorTimer": [
+      "3.10.0",
+      "3.11.9",
+      "3.12.8"
+    ],
+    "decoratorCache": [
+      "3.10.0",
+      "3.11.9",
+      "3.12.8"
+    ],
+    "contextClass": [
+      "3.10.0",
+      "3.11.9",
+      "3.12.8"
+    ],
+    "contextGenerator": [
+      "3.10.0",
+      "3.11.9",
+      "3.12.8"
+    ],
+    "contextStack": [
+      "3.10.0",
+      "3.11.9",
+      "3.12.8"
+    ],
+    "decoratorPractice": [
+      "3.10.0",
+      "3.11.9",
+      "3.12.8"
+    ],
+    "order": [
+      "3.10.0",
+      "3.11.9",
+      "3.12.8"
+    ],
+    "registry": [
+      "3.10.0",
+      "3.11.9",
+      "3.12.8"
+    ],
+    "restore": [
+      "3.10.0",
+      "3.11.9",
+      "3.12.8"
+    ],
+    "restoreShallow": [
+      "3.10.0",
+      "3.11.9",
+      "3.12.8"
+    ],
+    "selectiveExit": [
+      "3.10.0",
+      "3.11.9",
+      "3.12.8"
+    ],
+    "pairSources": [
+      "3.10.0",
+      "3.11.9",
+      "3.12.8"
+    ]
+  },
+  "checks": [
+    "order lab return values (6 configurations)",
+    "generator figure: three cases, printed lines, exception and closed state",
+    "cache figure counters, slot values and eviction of 20",
+    "factory figure step order 1-6",
+    "exit stack release order for A, B, C, none",
+    "context lab outcomes",
+    "prose claims: dataclass, cache, ContextDecorator, issubclass(None), method wrapping"
+  ]
+}

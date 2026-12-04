@@ -1,0 +1,128 @@
+{
+ "topicId": "greedy-algorithms-exchange-arguments",
+ "row": {
+  "revision": 4,
+  "deliveryMode": "full",
+  "record": "docs/teaching/skill-conformance-review/greedy-algorithms-exchange-arguments/review.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-11-27T17:48:28.000Z",
+   "manuscript": "src/learn/data/topics/greedy-algorithms-exchange-arguments.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/GreedyExchangeFigures.jsx",
+   "files": {
+    "src/learn/data/topics/greedy-algorithms-exchange-arguments.jsx": "295485b03c33ba614b0f67ddbc1553d1e45cfaf7f8169b4a17a4ce5d40da91c5",
+    "src/learn/components/lesson-labs/GreedyExchangeFigures.jsx": "c5be74c9dd0a5c5bd5b5ca0f54183301c93e2d4952db5b037823e74e2e8fd093",
+    "src/learn/components/lesson-labs/GreedyExchangeLabs.jsx": "dee8bba2cbd8e687e8d2f46ec200321f65aceda51d83612d483c260707754417",
+    "src/learn/components/lesson-labs/greedy-exchange-labs.css": "d900797c9427ea974cd93d6318e76349d6e48b4a8836e4b1fcd7342f060054ef",
+    "src/learn/data/greedy-exchange-models.js": "1269c42869c1b24850da93d34b445fc282610cfbcf41f3f9c0c082cb96729de8",
+    "src/learn/data/greedy-exchange-examples.js": "00b8d8bff22217512dc8ff24a12749669e23cf1b29135ad35a58798cde1615ce",
+    "src/learn/data/practice/greedy-algorithms-exchange-arguments.js": "188723f786bd3650f720043ff2ec06bb5a9a8c6f2302b9cf14f44f7722b234cf"
+   }
+  },
+  "implementation": {
+   "status": "in-progress"
+  },
+  "nextAction": "Independent closure review of the 2026-11-27 corrections (Huffman forest/exchange figures, lateness strips, inline labs, colour), then integration.",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "full",
+    "content": {
+     "status": "complete"
+    },
+    "implementation": {
+     "status": "complete"
+    },
+    "record": "docs/teaching/GREEDY-EXCHANGE-VERIFICATION.md",
+    "legacyReview": true
+   },
+   {
+    "revision": 2,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:50.292Z",
+     "manuscript": "src/learn/data/topics/greedy-algorithms-exchange-arguments.jsx",
+     "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+     "files": {
+      "src/learn/data/topics/greedy-algorithms-exchange-arguments.jsx": "6c9dd04e742d5317cc06802862d425cea6f806eff7c2d6f80a77d4d4c6b3b316",
+      "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+      "src/learn/data/curriculum/blueprints/greedy-algorithms-exchange-arguments.js": "24379220d7f26c344b34c0a76f382696f48cef33f315aec520ee532757740926",
+      "src/learn/data/greedy-exchange-examples.js": "df7378bec39993678ef16849272b99e1dfd915aac9f1e581d9792baddb10e6e3"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:50.294Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/greedy-algorithms-exchange-arguments.jsx": "6c9dd04e742d5317cc06802862d425cea6f806eff7c2d6f80a77d4d4c6b3b316",
+      "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+      "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+      "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+      "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+      "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+      "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+      "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+      "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+      "src/learn/components/lesson-labs/GreedyExchangeLabs.jsx": "079ed0370e8038639256b685542b4d0b8932136f8aedf8564279ec12491b265d",
+      "src/learn/data/greedy-exchange-models.js": "2e4fa1ce100653497e9f9ce77ea3a3441d3dd24a7a1862c31e4400e1f1195c37",
+      "src/learn/components/lesson-labs/greedy-exchange-labs.css": "5842f5a0bd990504f7285d3713faaf060099af3de7ab3b5a8c73cce9417330ef",
+      "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+      "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+      "src/learn/data/greedy-exchange-examples.js": "df7378bec39993678ef16849272b99e1dfd915aac9f1e581d9792baddb10e6e3",
+      "src/learn/data/practice/greedy-algorithms-exchange-arguments.js": "08f14e38a0cf8e6a8e0fefeed81f5336801c479aecf4fac9c461fdda439a3d79",
+      "src/learn/data/curriculum/blueprints/greedy-algorithms-exchange-arguments.js": "24379220d7f26c344b34c0a76f382696f48cef33f315aec520ee532757740926"
+     }
+    },
+    "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+   },
+   {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-21T16:34:19.619Z",
+     "manuscript": "src/learn/data/topics/greedy-algorithms-exchange-arguments.jsx",
+     "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+     "files": {
+      "src/learn/data/topics/greedy-algorithms-exchange-arguments.jsx": "6c9dd04e742d5317cc06802862d425cea6f806eff7c2d6f80a77d4d4c6b3b316",
+      "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+      "src/learn/data/curriculum/blueprints/greedy-algorithms-exchange-arguments.js": "24379220d7f26c344b34c0a76f382696f48cef33f315aec520ee532757740926",
+      "src/learn/data/greedy-exchange-examples.js": "df7378bec39993678ef16849272b99e1dfd915aac9f1e581d9792baddb10e6e3",
+      "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-21T16:34:19.619Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/greedy-algorithms-exchange-arguments.jsx": "6c9dd04e742d5317cc06802862d425cea6f806eff7c2d6f80a77d4d4c6b3b316",
+      "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+      "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+      "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+      "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+      "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+      "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+      "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+      "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+      "src/learn/components/lesson-labs/GreedyExchangeLabs.jsx": "26405bda60dc996357cbc61ebf05f3d75742afe26db7407c9c0ecd6367d5eae4",
+      "src/learn/data/greedy-exchange-models.js": "2e4fa1ce100653497e9f9ce77ea3a3441d3dd24a7a1862c31e4400e1f1195c37",
+      "src/learn/components/lesson-labs/greedy-exchange-labs.css": "5842f5a0bd990504f7285d3713faaf060099af3de7ab3b5a8c73cce9417330ef",
+      "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+      "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+      "src/learn/data/greedy-exchange-examples.js": "df7378bec39993678ef16849272b99e1dfd915aac9f1e581d9792baddb10e6e3",
+      "src/learn/data/practice/greedy-algorithms-exchange-arguments.js": "08f14e38a0cf8e6a8e0fefeed81f5336801c479aecf4fac9c461fdda439a3d79",
+      "src/learn/data/curriculum/blueprints/greedy-algorithms-exchange-arguments.js": "24379220d7f26c344b34c0a76f382696f48cef33f315aec520ee532757740926"
+     }
+    },
+    "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+   }
+  ]
+ }
+}

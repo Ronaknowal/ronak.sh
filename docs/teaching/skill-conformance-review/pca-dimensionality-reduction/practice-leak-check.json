@@ -1,0 +1,250 @@
+{
+ "passed": true,
+ "checks": [
+  {
+   "check": "P1 mean, scatter, eigenvalues",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P1 scores, variance, fraction, SSE",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P1 query",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P2 weaker direction",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P3 tilted ruler",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P4 mismatched sign",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P5 denominators",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P6 constant feature",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P7 rectangle tie",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P8 soil bound",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P9 budget counts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P10 restore units",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P11 bytes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P12 correlation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P14 diagonal labels",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P15 dependence",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P16 tied spectrum",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P17 whitening",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P18 PPCA",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P19 noise spectra",
+   "pass": true,
+   "detail": "{40: np.float64(0.24249488001359942), 100: np.float64(0.18357472827231158)}"
+  },
+  {
+   "check": "P20 batches",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P21 kernel",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P22 atoms and grid",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P1 setup",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P1 answers",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P3 setup/answer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P4 answer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P6 setup",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P7 setup",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P8 setup/answer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P9 setup",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P11 answers",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P13 setup",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P14 setup/answer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P15 setup",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P18 answers",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P19 answers",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P20 answers",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P21 setup/answers",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no leak: P22 setup/answers",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P9 curve differs from the Wine budget lab at every count",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "P1/P3 queries not reachable in the four-record query labs",
+   "pass": true,
+   "detail": "query labs D16/D42/D45 use mean (3, 2) or (0, 0) with the diagonal ruler"
+  },
+  {
+   "check": "P7 rectangle not reachable in the unit lab",
+   "pass": true,
+   "detail": "D19 fixes x half-width 2; practice uses 3"
+  },
+  {
+   "check": "P14 not reachable in the label lab",
+   "pass": true,
+   "detail": "D33 is axis-aligned (±s, ±1); practice uses a diagonal boundary"
+  },
+  {
+   "check": "P18 not reachable in the posterior lab",
+   "pass": true,
+   "detail": "D42 fixes loading 2 and noise .5; practice uses 3 and 1"
+  },
+  {
+   "check": "P20 not reachable in the batch lab",
+   "pass": true,
+   "detail": "D49 fixes two rows per batch and old mean −1; practice uses 3 + 1 rows at −2/+2"
+  },
+  {
+   "check": "P21 not reachable in the kernel lab",
+   "pass": true,
+   "detail": "D51 fixes training inputs −1, 0, 1; practice uses −2, 0, 2"
+  },
+  {
+   "check": "P22 not reachable in the atom/grid figures",
+   "pass": true,
+   "detail": "D52 atoms (1,0),(1,1)/√2 and D54 times 0,1,3; practice uses (.6,.8) and 0,2,3"
+  },
+  {
+   "check": "P11 bytes not printed by the storage lab",
+   "pass": true,
+   "detail": "D29 prints scalar counts only; practice asks bytes with mixed types and a break-even count"
+  }
+ ]
+}

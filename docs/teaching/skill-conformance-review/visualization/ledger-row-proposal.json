@@ -1,0 +1,158 @@
+{
+ "topicId": "visualization",
+ "row": {
+  "revision": 2,
+  "deliveryMode": "full",
+  "record": "docs/teaching/core-frameworks/visualization/design.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-12-02T17:18:17.464298+00:00",
+   "manuscript": "src/learn/data/topics/visualization.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/visualization-reading-flow/VizFigures.jsx",
+   "files": {
+    "src/learn/data/topics/visualization.jsx": "9318c4057a7cdbc313f2edced1d40c4ec67faf7b8f913f1e459a794538834506",
+    "src/learn/components/lesson-labs/VisualizationLabs.jsx": "cf2726ed4f5caf717c9f36b3a78efd5bf3ee2914ab85cc0e478b3e0e6f36a502",
+    "src/learn/components/lesson-labs/visualization-reading-flow/VizFigures.jsx": "867b17d2a2dd0d07e3a9a5b0c77f5e6117743be0ba61ff42b20030c3e2a4f2c0",
+    "src/learn/components/lesson-labs/visualization-reading-flow/VizShared.jsx": "bbfd99081143cc90a26cd99e5b94867bc1b9714449b4c2903524847e458b66dd",
+    "src/learn/components/lesson-labs/visualization-reading-flow/viz-reader.css": "a106c24029da1d861017a942608e7416fec012df3c760fcf0f2a2ae3ee1fb6c7",
+    "src/learn/data/visualization-models.js": "56329e46f8c7c118f8fd6d2fdf0c10647f4a4c93d9a1f0ca58125964495f9e68",
+    "src/learn/data/visualization-wine-summary.json": "bc4406fb8043662e38163aec049d1cc3c82f66633d48e12dcbeb3bb56626979b",
+    "public/learn-code/visualization/visualization_pipeline.py": "02c18fea33df5209aa7e68ff9c3253f71d330dc24aa5b60c963c667f54d411c0",
+    "public/learn-code/visualization/visualization_library_views.py": "a52a72cf470c5d3ed33a9a071a029ee7938aee84aa695a8cc0985d8158e338ac",
+    "public/learn-assets/neural-training-diagnostics-reproducible-experiments/wine.csv": "68386101f5ee41ef2a03d50bb8fe6dc5d4ac86aac31b6e987616be00a8c9c728"
+   }
+  },
+  "implementation": {
+   "status": "in-progress",
+   "completedAt": "2026-09-28T06:02:22.637Z",
+   "reviewedFiles": {
+    "public/learn-assets/neural-training-diagnostics-reproducible-experiments/wine.csv": "68386101f5ee41ef2a03d50bb8fe6dc5d4ac86aac31b6e987616be00a8c9c728",
+    "public/learn-code/visualization/visualization_library_views.py": "a52a72cf470c5d3ed33a9a071a029ee7938aee84aa695a8cc0985d8158e338ac",
+    "public/learn-code/visualization/visualization_pipeline.py": "02c18fea33df5209aa7e68ff9c3253f71d330dc24aa5b60c963c667f54d411c0",
+    "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+    "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+    "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+    "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+    "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+    "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+    "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+    "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+    "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+    "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+    "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+    "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+    "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+    "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+    "src/learn/components/lesson-labs/VisualizationLabs.jsx": "4440fbb906316aa6eca9359d88421eeabd877a6853f1eb5555695d3a581aabd4",
+    "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+    "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+    "src/learn/components/lesson-labs/neural-lesson-neutral.css": "d4273f8dee9703647c6e54762c7f0e79ccaf1d2e868a31a3f9f7a82aa2758063",
+    "src/learn/components/lesson-labs/visualization-lessons.css": "3ab898428c594648ebb9939b27f66ba956af65f414dfbb9230cf406aef1a3c64",
+    "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+    "src/learn/components/topic-content.css": "4826ddca9aa3f0c25afe5b8d0e2271b79d4ba99191fa04089608e991810a0ce6",
+    "src/learn/data/curriculum/blueprints/visualization.js": "b4c480f33df0b754fc96baf56bd2ee1d6b7908d3af64e1ea5b502d03d61b7d22",
+    "src/learn/data/topics/visualization.jsx": "40413b207ed0571927dafbbc9ef5091dfad76e4e60cae2fe891e54f78c416cc7",
+    "src/learn/data/visualization-models.js": "56329e46f8c7c118f8fd6d2fdf0c10647f4a4c93d9a1f0ca58125964495f9e68",
+    "src/learn/data/visualization-wine-summary.json": "bc4406fb8043662e38163aec049d1cc3c82f66633d48e12dcbeb3bb56626979b",
+    "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+   },
+   "presentationReviews": [
+    {
+     "date": "2026-10-22",
+     "record": "docs/teaching/reader-text-size/presentation-review.json",
+     "review": "docs/teaching/reader-text-size/README.md",
+     "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+    },
+    {
+     "date": "2026-11-27",
+     "record": "docs/teaching/table-presentation/presentation-review.json",
+     "review": "docs/teaching/table-presentation/README.md",
+     "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+    },
+    {
+     "date": "2026-11-27",
+     "record": "docs/teaching/code-presentation/presentation-review.json",
+     "review": "docs/teaching/code-presentation/README.md",
+     "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+    }
+   ]
+  },
+  "nextAction": "Independent re-review of the reading-flow rework against docs/teaching/skill-conformance-review/visualization/review.md, then implementation closure.",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/core-frameworks/visualization/design.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "src/learn/data/topics/visualization.jsx",
+     "visualSpecifications": "docs/teaching/core-frameworks/visualization/design.md",
+     "files": {
+      "docs/teaching/core-frameworks/visualization/design.md": "cfe0065604a059b5b3e1bc6bcdfc8983ce0c3f9fa1f53281732b760f07129a50",
+      "public/learn-assets/neural-training-diagnostics-reproducible-experiments/wine.csv": "68386101f5ee41ef2a03d50bb8fe6dc5d4ac86aac31b6e987616be00a8c9c728",
+      "public/learn-code/visualization/visualization_library_views.py": "a52a72cf470c5d3ed33a9a071a029ee7938aee84aa695a8cc0985d8158e338ac",
+      "public/learn-code/visualization/visualization_pipeline.py": "02c18fea33df5209aa7e68ff9c3253f71d330dc24aa5b60c963c667f54d411c0",
+      "src/learn/data/topics/visualization.jsx": "40413b207ed0571927dafbbc9ef5091dfad76e4e60cae2fe891e54f78c416cc7"
+     },
+     "completedAt": "2026-09-28T05:13:38.681Z"
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-28T06:02:22.637Z",
+     "reviewedFiles": {
+      "public/learn-assets/neural-training-diagnostics-reproducible-experiments/wine.csv": "68386101f5ee41ef2a03d50bb8fe6dc5d4ac86aac31b6e987616be00a8c9c728",
+      "public/learn-code/visualization/visualization_library_views.py": "a52a72cf470c5d3ed33a9a071a029ee7938aee84aa695a8cc0985d8158e338ac",
+      "public/learn-code/visualization/visualization_pipeline.py": "02c18fea33df5209aa7e68ff9c3253f71d330dc24aa5b60c963c667f54d411c0",
+      "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+      "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+      "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+      "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+      "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+      "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+      "src/learn/components/lesson-labs/VisualizationLabs.jsx": "4440fbb906316aa6eca9359d88421eeabd877a6853f1eb5555695d3a581aabd4",
+      "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+      "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+      "src/learn/components/lesson-labs/neural-lesson-neutral.css": "d4273f8dee9703647c6e54762c7f0e79ccaf1d2e868a31a3f9f7a82aa2758063",
+      "src/learn/components/lesson-labs/visualization-lessons.css": "3ab898428c594648ebb9939b27f66ba956af65f414dfbb9230cf406aef1a3c64",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/components/topic-content.css": "4826ddca9aa3f0c25afe5b8d0e2271b79d4ba99191fa04089608e991810a0ce6",
+      "src/learn/data/curriculum/blueprints/visualization.js": "b4c480f33df0b754fc96baf56bd2ee1d6b7908d3af64e1ea5b502d03d61b7d22",
+      "src/learn/data/topics/visualization.jsx": "40413b207ed0571927dafbbc9ef5091dfad76e4e60cae2fe891e54f78c416cc7",
+      "src/learn/data/visualization-models.js": "56329e46f8c7c118f8fd6d2fdf0c10647f4a4c93d9a1f0ca58125964495f9e68",
+      "src/learn/data/visualization-wine-summary.json": "bc4406fb8043662e38163aec049d1cc3c82f66633d48e12dcbeb3bb56626979b",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+     },
+     "presentationReviews": [
+      {
+       "date": "2026-10-22",
+       "record": "docs/teaching/reader-text-size/presentation-review.json",
+       "review": "docs/teaching/reader-text-size/README.md",
+       "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+      },
+      {
+       "date": "2026-11-27",
+       "record": "docs/teaching/table-presentation/presentation-review.json",
+       "review": "docs/teaching/table-presentation/README.md",
+       "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+      },
+      {
+       "date": "2026-11-27",
+       "record": "docs/teaching/code-presentation/presentation-review.json",
+       "review": "docs/teaching/code-presentation/README.md",
+       "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+      }
+     ]
+    },
+    "nextAction": "None for this completed module request. Further work requires a new user request."
+   }
+  ]
+ }
+}

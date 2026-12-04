@@ -1,0 +1,76 @@
+{
+ "build": "dist-fix-spath on port 5990, Edge persistent profile default_font_size 32, after final rebuild",
+ "labSweep": {
+  "states": 900,
+  "consoleErrors": [],
+  "pageOverflow": [],
+  "failuresOutsideEditorExtremes": 0,
+  "editorExtremeStatesWithStrokeUnderBox": 195,
+  "editorExtremeHitKinds": [
+   "stroke-through"
+  ],
+  "minSvgTextPx": {
+   "390 R0": 15.2,
+   "390 R1": 13.4,
+   "390 R2": 13.4,
+   "390 R3": 13.4,
+   "390 R4": 13.4,
+   "390 R5": 13.4,
+   "390 R6": 16.5,
+   "390 R7": 13.4,
+   "390 R8": 13.4,
+   "1280 R0": 30.6,
+   "1280 R1": 29.1,
+   "1280 R2": 29.1,
+   "1280 R3": 29.1,
+   "1280 R4": 29.1,
+   "1280 R5": 29.1,
+   "1280 R6": 35.8,
+   "1280 R7": 29.1,
+   "1280 R8": 29.1,
+   "768 R0": 30,
+   "768 R1": 26.4,
+   "768 R2": 26.4,
+   "768 R3": 26.4,
+   "768 R4": 26.4,
+   "768 R5": 26.4,
+   "768 R6": 32.5,
+   "768 R7": 26.4,
+   "768 R8": 26.4
+  }
+ },
+ "placementTest": "place-test.mjs: 11 fixed graphs and 1400 random 12-edge graphs, 0 box overlaps, 0 boxes on vertices",
+ "pageText": {
+  "390": {
+   "overflow": 0,
+   "wide": [],
+   "literal": [
+    "NaN"
+   ],
+   "rawNotation": [],
+   "braces": [],
+   "hasNewText": true
+  },
+  "768": {
+   "overflow": 0,
+   "wide": [],
+   "literal": [
+    "NaN"
+   ],
+   "rawNotation": [],
+   "braces": [],
+   "hasNewText": true
+  },
+  "1280": {
+   "overflow": 0,
+   "wide": [],
+   "literal": [
+    "NaN"
+   ],
+   "rawNotation": [],
+   "braces": [],
+   "hasNewText": true
+  }
+ },
+ "note": "pageText literal NaN is the intended Floyd sentence about adding +inf to -inf"
+}

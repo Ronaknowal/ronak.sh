@@ -31,7 +31,7 @@ export default {
           "title": "First Unique Character in a String",
           "slug": "first-unique-character-in-a-string",
           "difficulty": "Easy",
-          "focus": "Transfer the lesson’s first-unique-event exercise to a string index and a different absence marker.",
+          "focus": "Reconstruct the lesson’s first-unique-event solution without looking, then transfer it to a string index and a different absence marker.",
           "hint": "A character seen once so far may repeat later. Separate determining final frequencies from choosing the earliest qualifying position.",
           "transfer": "Explain why returning a character instead of its index fails the contract. Test a valid answer at index zero and an input with no unique character."
         }
@@ -91,7 +91,7 @@ export default {
           "title": "Single Number",
           "slug": "single-number",
           "difficulty": "Easy",
-          "focus": "Derive paired-value cancellation from per-bit parity, then explain how the exact input promise turns a fold into the required answer.",
+          "focus": "Reconstruct section 11’s parity program without looking: derive paired-value cancellation from per-bit parity, then explain how the exact input promise turns a fold into the required answer.",
           "prerequisite": "The XOR invariant and invalid-promise counterexamples in section 11; the judge also permits negative values.",
           "hint": "What does combining a value with itself contribute at every bit? Separate the identity computed by the loop from the multiplicity promise needed to interpret it.",
           "transfer": "Test a zero singleton and a negative singleton. Replace a pair with three equal occurrences and explain why a plausible XOR result no longer proves uniqueness; compare with the earlier first-unique-event task."
@@ -101,8 +101,8 @@ export default {
           "title": "Number of 1 Bits",
           "slug": "number-of-1-bits",
           "difficulty": "Easy",
-          "focus": "Count occupied positions in a positive bounded integer. Explain the bit removed by each loop iteration instead of memorizing an expression.",
-          "prerequisite": "The subtraction/AND proof in section 12; the inspected statement uses a positive value through 2^31 − 1.",
+          "focus": "Reconstruct section 12’s counting loop without looking. Count occupied positions in a positive bounded integer and explain the bit removed by each loop iteration instead of memorizing an expression.",
+          "prerequisite": "The subtraction/AND proof in section 12; the inspected statement uses a positive value through 2³¹ − 1.",
           "hint": "Compare a positive number with the number one smaller at and below its lowest 1. Which positions survive AND?",
           "transfer": "Extend to zero, then explicitly choose whether a negative input means its magnitude or a fixed-width word. State how repeated calls or very large Python integers change the engineering question without making an unsupported timing claim."
         },
@@ -111,7 +111,7 @@ export default {
           "title": "Power of Two",
           "slug": "power-of-two",
           "difficulty": "Easy",
-          "focus": "Turn the shape of a binary representation into a necessary-and-sufficient test, including the no-loop follow-up.",
+          "focus": "Reconstruct section 12’s power-of-two test without looking: turn the shape of a binary representation into a necessary-and-sufficient test, including the no-loop follow-up.",
           "hint": "How many occupied positions does a positive power of two have? Which input satisfies the clearing equality despite not being a power?",
           "transfer": "Explain both directions of the proof and test zero, negative values and one. Changing the base to three does not preserve the one-set-bit argument; identify what must be rederived."
         },
@@ -120,7 +120,7 @@ export default {
           "title": "Hamming Distance",
           "slug": "hamming-distance",
           "difficulty": "Easy",
-          "focus": "Compose a per-position difference indicator with population count for nonnegative bounded values. Distinguish bit differences from numerical distance.",
+          "focus": "Reconstruct section 12’s Hamming-distance program without looking: compose a per-position difference indicator with population count for nonnegative bounded values, and distinguish bit differences from numerical distance.",
           "hint": "Which truth-table operation gives 1 exactly where two input bits differ? What quantity should then be counted?",
           "transfer": "Compare 7 and 8, whose numerical difference is one but whose bit patterns differ at four positions. For signed input, require a declared width before counting representation differences."
         }
@@ -137,7 +137,7 @@ export default {
           "title": "Single Number III",
           "slug": "single-number-iii",
           "difficulty": "Medium",
-          "focus": "Find one bit that distinguishes the two surviving values, then prove equal pairs stay in the same partition.",
+          "focus": "Reconstruct section 13’s program without looking: find one bit that distinguishes the two surviving values, then prove equal pairs stay in the same partition.",
           "prerequisite": "XOR cancellation, lowest-set-bit isolation, and the two-pass reusable-input contract from section 13.",
           "hint": "The total XOR does not directly give either singleton. What does a 1 in that total reveal about those two values at the corresponding position?",
           "transfer": "Use a zero singleton, negative inputs and both output orders. Explain why a nonzero total alone is not a full promise check and why a one-shot iterator cannot be silently traversed twice."

@@ -21,16 +21,19 @@ def memory_assignment():
             "best_distance_bytes": 256 * 8, "best_index_bytes": 256 * 8}
 
 
-def refresh_bound(candidate=3.0):
-    x, assigned, old_candidate = 2.0, 0.0, 6.0
-    upper, old_lower = 2.0, 4.0
+def refresh_bound(candidate=6.5):
+    # Row x is assigned to C1; the candidate is the lower-index center C0.
+    x, assigned, old_candidate = 5.0, 4.0, 9.0
+    upper, old_lower = 1.0, 3.0
     movement = abs(candidate - old_candidate)
     lower = max(0.0, old_lower - movement)
     half_separation = abs(candidate - assigned) / 2
     skip = upper < lower or upper < half_separation
     exact = abs(x - candidate)
     assert lower <= exact
-    winner = 1 if exact < abs(x - assigned) else 0
+    # Lower-index ties: candidate C0 wins an exact tie against assigned C1.
+    winner = 0 if exact <= abs(x - assigned) else 1
+    assert not (skip and winner == 0)
     return {"upper": upper, "lower": lower, "half_separation": half_separation,
             "skip": skip, "exact_candidate": exact, "winner": winner}
 
@@ -58,16 +61,16 @@ def unequal_average():
 
 
 def diagnose_scores():
-    points = np.array([[0.0], [1.0], [4.0], [6.0]])
+    points = np.array([[0.0], [2.0], [3.0], [7.0]])
     scores = point_silhouettes(points, [0, 1, 0, 1], block_size=2)
     stopped = False
     try:
         gap_reference(points, [1, 2], fitter=lambda rows, k, seed: 0.0)
     except ValueError:
         stopped = True
-    assert stopped and np.isclose(scores[1], -.6)
-    gaps, spread = [.1, .4, .43], [0, .05, .08]
-    tests = [gaps[i] >= gaps[i + 1] - spread[i + 1] for i in range(2)]
+    assert stopped and np.isclose(scores[1], -.7)
+    gaps, spread = [.2, .5, .56, .58], [0, .06, .05, .03]
+    tests = [gaps[i] >= gaps[i + 1] - spread[i + 1] for i in range(3)]
     selected = next((i + 1 for i, passed in enumerate(tests) if passed), None)
     return {"point_silhouettes": scores.tolist(), "zero_log_stopped": stopped,
             "neighbor_tests": tests, "selected_k": selected}
@@ -95,23 +98,27 @@ def restore_history():
 
 
 def summary_limits():
-    summary = Summary.point([0.0]).merge(Summary.point([2.0]))
-    cost = summary.restricted_cost([4.0])
-    offset = Summary.point([1e12 - 1]).merge(Summary.point([1e12 + 1]))
-    tree = CFTree(1, threshold=1, capacity=2).partial_fit([[0.0], [2.0], [5.0], [9.0]])
+    summary = Summary.point([1.0]).merge(Summary.point([5.0]))
+    cost = summary.restricted_cost([0.0])
+    low, high = 1e9 - 1, 1e9 + 1
+    offset = Summary.point([low]).merge(Summary.point([high]))
+    raw_scatter = (low * low + high * high) - (low + high) ** 2 / 2
+    tree = CFTree(1, threshold=1, capacity=2).partial_fit([[1.0], [4.0], [6.0], [12.0]])
     leaves = tree.leaves()
     assert sum(entry.summary.count for node in leaves for entry in node.entries) == 4
     assert all(len(node.entries) <= 2 for node in leaves)
     assert leaves[1].previous is leaves[0] and leaves[0].following is leaves[1]
-    assert cost == 20 and offset.scatter == 2
+    assert cost == 26 and offset.scatter == 2
     return {"whole_entry_cost": cost, "separate_point_resplit_cost": 0,
-            "stable_offset_scatter": offset.scatter, "tree": tree.state()}
+            "stable_offset_scatter": offset.scatter, "raw_offset_scatter": raw_scatter,
+            "tree": tree.state()}
 
 
 def routing_error():
-    index = build_lists([[4.9], [6.0]], [[0.0], [10.0]], [0, 1])
-    narrow, full = search(index, [5.1], 1), search(index, [5.1], 2)
-    assert narrow["ids"] == [1] and full["ids"] == [0]
-    return {"one_list": narrow, "all_lists": full,
+    index = build_lists([[9.2], [7.0], [1.0], [12.5]], [[0.0], [6.0], [12.0]], [0, 1, 2, 3])
+    narrow, wider = search(index, [8.9], 1), search(index, [8.9], 2)
+    assert narrow["ids"] == [1] and wider["ids"] == [0]
+    return {"lists": [ids.tolist() for ids in index["lists"]],
+            "one_list": narrow, "two_lists": wider,
             "lengths": [float(np.sqrt(narrow["squared_distances"][0])),
-                        float(np.sqrt(full["squared_distances"][0]))]}
+                        float(np.sqrt(wider["squared_distances"][0]))]}

@@ -1,9 +1,40 @@
-import { useLiveInvestigation, useLiveResult, useLiveStages } from './LiveInvestigationState.js';
-import { cloneElement, isValidElement, useId, useState } from 'react';
-import { MISSING, edgeWidth, edgeWidthRange, localLikelihood, trellis, trellisEdges } from '../../data/hmm-models.js';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { MISSING, localLikelihood, trellis, trellisEdges } from '../../data/hmm-models.js';
 import './hmm-labs.css';
 
+/* Shared drawing, control and table primitives for the hidden Markov models lesson.
+ *
+ * Every drawing is laid out in CSS pixels at its measured width, so labels keep a
+ * readable size at every width and text size instead of shrinking with the SVG.
+ * Colour meanings, used the same way in every view of the lesson:
+ *   hidden state identity   Rainy blue, Sunny peach; A blue, B rose, C cyan
+ *   filtered belief         cyan bar
+ *   smoothed belief         violet bar
+ *   backward message β      violet dashed arrow, pointing back in time
+ *   chosen path / focus     amber outline
+ *   pointwise modes         rose dashed
+ *   forbidden transition    grey dotted hairline
+ * Every colour also has a printed name, a shape or a line pattern. */
 
+export const ink = {
+  blue: '#83abe0',
+  peach: '#e3a983',
+  rose: '#d398b5',
+  cyan: '#7cc4d0',
+  violet: '#b0a0df',
+  focus: '#e0b16c',
+  truth: '#ece6da',
+  neutral: '#b0b4b8',
+  muted: '#8d9196',
+  edge: '#9aa0a6',
+  axis: '#666b70',
+  grid: '#33373b',
+  track: '#16181b',
+  node: '#0f1113',
+  ground: '#050505',
+};
+export const weatherInk = [ink.blue, ink.peach];
+export const constrainedInk = [ink.blue, ink.rose, ink.cyan];
 
 /** Every printed number uses a typographic minus sign, matching the prose. */
 const sign = text => String(text).replace('-', '−');
@@ -22,481 +53,335 @@ export const round = (value, digits = 6) => {
 };
 /** Keep every decimal place, for a column whose rows must line up. */
 export const fixed = (value, digits = 6) => (Number.isFinite(value) ? sign(value.toFixed(digits)) : round(value));
-/** An exact zero is said in words, never shaded, and a tiny value is never 0. */
+/** An exact zero is said in words, and a tiny value is never printed as 0. */
 export const exactly = (value, digits = 6) => (value === 0 ? 'exactly 0' : round(value, digits));
 
-/** A quantity with no value says so and names why.
- *
- * The load-bearing case here is an impossible observation sequence: its
- * posterior is undefined, not zero and not uniform. Printing a number there
- * would teach exactly the mistake section 7 exists to prevent.
- */
-export function Undefined({ because }) {
-  return <span className="hmm-undefined" title={because}>undefined <span className="hmm-caption">({because})</span></span>;
+export const observationLabel = (model, value) => (value === MISSING ? 'missing' : model.symbolNames[value]);
+
+/* ------------------------------------------------------------ geometry */
+
+export function useGeometry(maxWidth = Infinity) {
+  const ref = useRef(null);
+  const [size, setSize] = useState({ width: 600, rem: 16 });
+  useEffect(() => {
+    const update = () => {
+      if (!ref.current) return;
+      const width = Math.max(200, Math.min(maxWidth, ref.current.clientWidth));
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      setSize(previous => (previous.width === width && previous.rem === rem ? previous : { width, rem }));
+    };
+    const observer = new ResizeObserver(update);
+    if (ref.current) observer.observe(ref.current);
+    observer.observe(document.documentElement);
+    window.addEventListener('resize', update);
+    update();
+    return () => { observer.disconnect(); window.removeEventListener('resize', update); };
+  }, [maxWidth]);
+  return { ref, ...size };
 }
 
-/** A small exact fraction reads better than six decimals when it is exact. */
-export function asFraction(value, maximumDenominator = 120) {
-  if (value === null || !Number.isFinite(value)) return null;
-  for (let denominator = 1; denominator <= maximumDenominator; denominator += 1) {
-    const numerator = value * denominator;
-    if (Math.abs(numerator - Math.round(numerator)) < 1e-12) {
-      return denominator === 1 ? String(Math.round(numerator)) : `${Math.round(numerator)}/${denominator}`;
-    }
-  }
-  return null;
+/** Label size in CSS pixels: never below 13 px, up to three quarters of the
+ * reader's text size when the drawing is wide enough to hold it. */
+export const labelSize = (width, rem) => Math.max(13, Math.min(0.75 * rem, width / 24));
+/** Approximate advance of a monospace label. */
+export const textWidth = (text, px) => String(text).length * 0.62 * px + 2;
+export const clampX = (x, w, width, anchor = 'middle') => {
+  if (anchor === 'start') return Math.max(1, Math.min(width - w - 1, x));
+  if (anchor === 'end') return Math.min(width - 1, Math.max(w + 1, x));
+  return Math.min(width - w / 2 - 1, Math.max(w / 2 + 1, x));
+};
+
+/** A drawing at its measured width. `height(width, fs)` and `children({width,
+ * height, fs})` lay out in CSS pixels; nothing is scaled. */
+export function Canvas({ label, height, children, maxWidth = 680, className = '' }) {
+  const { ref, width, rem } = useGeometry(maxWidth);
+  const fs = labelSize(width, rem);
+  const h = Math.max(1, Math.round(typeof height === 'function' ? height(width, fs) : height));
+  return <div ref={ref} className={`hmm-canvas ${className}`}>
+    <svg width={width} height={h} viewBox={`0 0 ${width} ${h}`} role="img" aria-label={label} style={{ fontSize: `${fs}px` }}>
+      {children({ width, height: h, fs })}
+    </svg>
+  </div>;
 }
 
-/** A state's identity carried by name, index, position and a line pattern, so
- * nothing in this lesson depends on telling two colours apart. */
-export const statePattern = index => ['solid', 'dashed', 'dotted', 'dot-dash'][index % 4];
-export function StateKey({ names, prefix = 'state' }) {
-  return <p className="hmm-legend">
-    {names.map((name, index) => <span key={name}>
-      <svg viewBox="0 0 34 12" aria-hidden="true">
-        <line className={`hmm-key-line is-${statePattern(index)}`} x1="1" y1="6" x2="33" y2="6" />
-      </svg>
-      {prefix} {index} · {name}
-    </span>)}
-  </p>;
+/** A label with a dark halo, so a nearby line never runs through its glyphs. */
+export function Label({ x, y, anchor = 'start', fill = ink.neutral, weight, children }) {
+  return <text className="hmm-label" x={x} y={y} textAnchor={anchor} style={{ fill, fontWeight: weight }}>{children}</text>;
 }
 
-export function Investigation({ title, question, note, role, children, onReset }) {
+/** A key in HTML beside a drawing: line pattern or mark, colour and name. */
+export function Key({ items }) {
+  return <p className="hmm-key">{items.map((item, index) => <span key={index}>
+    <svg viewBox="0 0 30 14" width="30" height="14" aria-hidden="true">
+      {item.mark === 'line' && <line x1="1" x2="29" y1="7" y2="7" stroke={item.colour} strokeWidth={item.width || 2.4} strokeDasharray={item.dash || undefined} />}
+      {item.mark === 'dot' && <circle cx="15" cy="7" r="4.5" fill={item.colour} />}
+      {item.mark === 'ring' && <circle cx="15" cy="7" r="5" fill="none" stroke={item.colour} strokeWidth="1.8" />}
+      {item.mark === 'square' && <rect x="10" y="2" width="10" height="10" fill="none" stroke={item.colour} strokeWidth="1.8" />}
+      {item.mark === 'block' && <rect x="2" y="2" width="26" height="10" fill={item.colour} />}
+      {item.mark === 'box' && <rect x="3" y="2" width="24" height="10" rx="2" fill={ink.node} stroke={item.colour} strokeWidth={item.width || 1.6} strokeDasharray={item.dash || undefined} />}
+    </svg>{item.name}</span>)}</p>;
+}
+
+/* ------------------------------------------------------------ tables */
+
+const signature = rows => rows.map(row => row.map(cell => (typeof cell === 'object' ? '·' : String(cell))).join('|')).join('/');
+const isEmpty = cell => cell === '' || cell === null || cell === undefined;
+
+/** Topic table: cells wrap first; if the table still does not fit, every row
+ * becomes a labelled card. Tables longer than `limit + 2` rows show the first
+ * `limit` rows, a row count and a show-all button. */
+export function Table({ caption, headings, rows, limit = 12, rowClass = () => undefined }) {
+  const ref = useRef(null);
+  const [mode, setMode] = useState('table');
+  const [width, setWidth] = useState(0);
+  const [open, setOpen] = useState(false);
+  const long = rows.length > limit + 2;
+  const shown = long && !open ? rows.slice(0, limit) : rows;
+  const key = signature(shown);
+  useLayoutEffect(() => {
+    if (!ref.current) return undefined;
+    const observer = new ResizeObserver(() => setWidth(ref.current ? ref.current.clientWidth : 0));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  useLayoutEffect(() => { setMode('table'); }, [width, key]);
+  useLayoutEffect(() => {
+    if (mode !== 'table' || !ref.current) return;
+    const table = ref.current.querySelector('table');
+    if (table && table.scrollWidth > ref.current.clientWidth + 1) setMode('cards');
+  }, [mode, width, key]);
+  return <div ref={ref} className="hmm-table-wrap">
+    {mode === 'table'
+      ? <table className="hmm-table"><caption>{caption}</caption>
+        <thead><tr>{headings.map((heading, index) => <th key={index} scope="col">{heading}</th>)}</tr></thead>
+        <tbody>{shown.map((row, index) => <tr key={index} className={rowClass(index)}>
+          {row.map((cell, column) => (column === 0
+            ? <th key={column} scope="row">{isEmpty(cell) ? '—' : cell}</th>
+            : <td key={column}>{isEmpty(cell) ? '—' : cell}</td>))}
+        </tr>)}</tbody></table>
+      : <div className="hmm-cards"><p className="hmm-table-caption">{caption}</p>
+        <ul>{shown.map((row, index) => <li key={index} className={rowClass(index)}><dl>
+          {row.map((cell, column) => <div key={column}><dt>{headings[column]}</dt><dd>{isEmpty(cell) ? '—' : cell}</dd></div>)}
+        </dl></li>)}</ul></div>}
+    {long && <p className="hmm-excerpt-note">
+      <span>{open ? `All ${rows.length} rows shown.` : `Showing ${limit} of ${rows.length} rows.`}</span>{' '}
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? `Show the first ${limit}` : `Show all ${rows.length}`}</button>
+    </p>}
+  </div>;
+}
+
+/* ------------------------------------------------------------ controls */
+
+/** A slider with a typed twin. Only valid values reach the drawing; an invalid
+ * draft stays visible with its reason and the last valid drawing remains. */
+export function NumberSlider({ label, value, onChange, min, max, step, decimals = 2 }) {
   const id = useId();
-  return <section className="hmm-investigation" aria-labelledby={id}>
-    <header><h3 id={id}>{title}</h3><button type="button" onClick={onReset}>Reset</button></header>
-    {question && <p className="hmm-question">{question}</p>}
-    {role && <p className={`hmm-role${role.kind ? ` is-${role.kind}` : ''}`} role="status">{role.text}</p>}
-    {note && <p className="hmm-note">{note}</p>}
-    {children}
-  </section>;
-}
-
-/** A labelled control. The id is explicit so the label describes the control
- * rather than the output that echoes its value. */
-export function Field({ label, value, error, hint, children }) {
-  const id = useId();
-  const described = [error ? `${id}-error` : null, hint ? `${id}-hint` : null].filter(Boolean).join(' ');
-  const control = isValidElement(children) && typeof children.type === 'string'
-    ? cloneElement(children, { id, 'aria-describedby': described || undefined })
-    : children;
-  return <label className={`hmm-field${error ? ' is-invalid' : ''}`} htmlFor={id}>
-    <span>{label}{value !== undefined && <output htmlFor={id}>{value}</output>}</span>
-    {control}
-    {hint && <span className="hmm-caption" id={`${id}-hint`}>{hint}</span>}
-    {error && <span className="hmm-field-error" id={`${id}-error`}>{error}</span>}
+  const [draft, setDraft] = useState(String(value));
+  const [error, setError] = useState('');
+  useEffect(() => { setDraft(String(value)); setError(''); }, [value]);
+  const apply = raw => {
+    setDraft(raw);
+    const text = raw.trim().replace('−', '-');
+    const parsed = text === '' ? NaN : Number(text);
+    const scaled = parsed * 10 ** decimals;
+    if (!Number.isFinite(parsed)) setError(`Type a number from ${round(min)} to ${round(max)}.`);
+    else if (parsed < min || parsed > max) setError(`Keep it from ${round(min)} to ${round(max)}.`);
+    else if (Math.abs(scaled - Math.round(scaled)) > 1e-9) setError(`Use at most ${decimals} decimal places.`);
+    else { setError(''); onChange(Number(parsed.toFixed(decimals))); }
+  };
+  return <label className="hmm-field" htmlFor={id}>
+    <span>{label}</span>
+    <span className="hmm-field-pair">
+      <input aria-label={`${label} slider`} type="range" min={min} max={max} step={step} value={value}
+        onChange={event => apply(event.target.value)} />
+      <input id={id} type="number" inputMode="decimal" min={min} max={max} step={step} value={draft}
+        aria-invalid={Boolean(error)} onChange={event => apply(event.target.value)} />
+    </span>
+    {error && <span className="hmm-field-error" role="alert">{error}</span>}
   </label>;
 }
 
-/** A number field that publishes only a valid value. An unparsable or
- * out-of-range draft stays on screen with an explanation naming the field, and
- * the model keeps its last good state instead of being handed a substitute. */
-export function NumberField({ label, value, onChange, min, max, step = 'any', decimals = 2, suffix, hint, disabled = false }) {
-  const [draft, setDraft] = useState(null);
-  const shown = draft === null ? String(value) : draft;
-  const problem = (() => {
-    if (draft === null) return null;
-    const trimmed = draft.trim();
-    if (trimmed === '' || trimmed === '-' || trimmed === '−') return 'Type a number.';
-    const parsed = Number(trimmed);
-    if (!Number.isFinite(parsed)) return 'That is not a number.';
-    if (parsed < min || parsed > max) return `Keep it between ${min} and ${max}.`;
-    if (Math.abs(parsed * 10 ** decimals - Math.round(parsed * 10 ** decimals)) > 1e-9) {
-      return `Use at most ${decimals} decimal place${decimals === 1 ? '' : 's'}.`;
-    }
-    return null;
-  })();
-  return <Field label={label} error={problem} value={suffix} hint={hint}>
-    <input type="number" inputMode="decimal" min={min} max={max} step={step} value={shown} disabled={disabled}
-      onChange={event => {
-        setDraft(event.target.value);
-        const parsed = Number(event.target.value);
-        if (event.target.value.trim() !== '' && Number.isFinite(parsed) && parsed >= min && parsed <= max
-          && Math.abs(parsed * 10 ** decimals - Math.round(parsed * 10 ** decimals)) <= 1e-9) {
-          onChange(Number(parsed.toFixed(decimals)));
-        }
-      }}
-      onBlur={() => setDraft(null)} aria-invalid={Boolean(problem)} />
-  </Field>;
-}
-
-/** A slider paired with the same value as a typed number: the keyboard route
- * and the precise route are both first class, neither is a fallback. */
-export function SliderField({ label, value, onChange, min, max, step, decimals = 2, suffix, hint, disabled = false }) {
-  return <div className="hmm-paired">
-    <Field label={label} value={suffix ?? round(value, decimals)} hint={hint}>
-      <input type="range" min={min} max={max} step={step} value={value} disabled={disabled}
-        onChange={event => onChange(Number(Number(event.target.value).toFixed(decimals)))} />
-    </Field>
-    <NumberField label={`${label} — exact value`} value={value} onChange={onChange}
-      min={min} max={max} step={step} decimals={decimals} disabled={disabled} />
-  </div>;
-}
-
-export function Select({ label, value, onChange, options, hint, disabled = false }) {
-  return <Field label={label} hint={hint}>
-    <select value={value} disabled={disabled} onChange={event => onChange(event.target.value)}>
+export function SelectField({ label, value, onChange, options }) {
+  const id = useId();
+  return <label className="hmm-field" htmlFor={id}>
+    <span>{label}</span>
+    <select id={id} value={value} onChange={event => onChange(event.target.value)}>
       {options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
     </select>
-  </Field>;
+  </label>;
 }
 
-/** One probability row, edited whole and applied as one action.
+/* ------------------------------------------------------------ the trellis */
+
+/** Lay out a trellis for a measured width. Time runs across when every column
+ * holds its widest node with room for the edges; otherwise time runs down the
+ * page and the states sit side by side, so a narrow column never scrolls. */
+function trellisLayout(W, fs, spec) {
+  const { names, lines, cards, orientation } = spec;
+  const N = names.length;
+  const T = cards.length;
+  const lineH = 1.25 * fs;
+  const maxLines = Math.max(...lines.flat().map(entry => entry.length));
+  const nodeTextW = Math.max(...lines.flat(2).map(text => textWidth(text, fs)));
+  const nodeW = nodeTextW + 0.9 * fs;
+  const nodeH = maxLines * lineH + 0.55 * fs;
+  const cardW = Math.max(...cards.map(text => textWidth(text, fs))) + 0.8 * fs;
+  const cardH = 1.6 * fs;
+  const nameW = Math.max(...names.map(name => textWidth(name, fs)));
+  const across = { gutter: nameW + 0.7 * fs };
+  across.colW = (W - across.gutter) / T;
+  const acrossFits = across.colW >= Math.max(nodeW, cardW) + 1.8 * fs;
+  if (orientation !== 'vertical' && (orientation === 'horizontal' || acrossFits)) {
+    const top = 0.5 * fs;
+    const rowGap = 1.3 * fs;
+    const cy = state => top + nodeH / 2 + state * (nodeH + rowGap);
+    const busY = cy(N - 1) + nodeH / 2 + 0.75 * fs;
+    const cardY = busY + 0.85 * fs;
+    const timeY = cardY + cardH + 1.25 * fs;
+    return {
+      orientation: 'horizontal', nodeW, nodeH, cardW, cardH, lineH,
+      node: (time, state) => ({ x: across.gutter + across.colW * (time + 0.5), y: cy(state) }),
+      nameAt: state => ({ x: 2, y: cy(state) + 0.35 * fs, anchor: 'start' }),
+      card: time => ({ x: across.gutter + across.colW * (time + 0.5) - cardW / 2, y: cardY }),
+      timeAt: time => ({ x: across.gutter + across.colW * (time + 0.5), y: timeY, anchor: 'middle' }),
+      emission: time => {
+        const x = across.gutter + across.colW * (time + 0.5);
+        const half = Math.min(nodeW, across.colW - 1.4 * fs) / 2;
+        return [[x - half, busY, x + half, busY], [x, busY, x, cardY]];
+      },
+      height: timeY + 0.5 * fs,
+    };
+  }
+  const gutter = Math.max(cardW, textWidth('t = 00', fs)) + 0.9 * fs;
+  const colW = (W - gutter) / N;
+  const headerH = 1.6 * fs;
+  const rowH = Math.max(nodeH, cardH + 1.3 * fs);
+  const rowGap = 1.6 * fs;
+  const ry = time => headerH + rowH / 2 + time * (rowH + rowGap);
+  return {
+    orientation: 'vertical', nodeW: Math.min(nodeW, colW - 0.6 * fs), nodeH, cardW, cardH, lineH,
+    node: (time, state) => ({ x: gutter + colW * (state + 0.5), y: ry(time) }),
+    nameAt: state => ({ x: gutter + colW * (state + 0.5), y: fs, anchor: 'middle' }),
+    card: time => ({ x: 2, y: ry(time) + rowH / 2 - cardH }),
+    timeAt: time => ({ x: 2, y: ry(time) + rowH / 2 - cardH - 0.35 * fs, anchor: 'start' }),
+    emission: time => {
+      const y = ry(time) + rowH / 2 - cardH / 2;
+      return [[2 + cardW, y, gutter - 0.2 * fs, y]];
+    },
+    band: time => ({ x: gutter - 0.2 * fs, y: ry(time) - nodeH / 2 - 0.25 * fs, w: W - gutter + 0.2 * fs - 1, h: nodeH + 0.5 * fs }),
+    height: ry(T - 1) + rowH / 2 + 0.4 * fs,
+  };
+}
+
+/** The trellis: one node per state and time, incoming edges whose width encodes
+ * the share of the destination's incoming total they carry, and the report
+ * observed at each time beneath (or beside) its column.
  *
- * Editing a distribution entry by entry cannot work: either the row stops
- * summing to one between keystrokes, or some other entry is silently changed to
- * compensate, and a learner who did not touch that entry is then shown a
- * different model from the one they built. So the row is a text draft, checked
- * on demand, and applied only when it is a distribution. A structural zero
- * typed as 0 stays exactly 0; nothing here lifts it to an epsilon.
- */
-export function ProbabilityRow({ label, values, names, onApply, disabled = false, tolerance = 1e-9 }) {
-  const id = useId();
-  const [draft, setDraft] = useState(null);
-  // Editable values must round-trip through Number(), including tiny entries
-  // and thirds. Display formatting would change the row or make it unparsable.
-  const text = draft === null ? values.map(String).join(', ') : draft;
-  const parsed = text.split(/[,\s]+/).filter(part => part !== '').map(part => Number(part.replace('−', '-')));
-  const total = parsed.reduce((sum, value) => sum + value, 0);
-  const problem = (() => {
-    if (parsed.length !== values.length) return `Give ${values.length} numbers, separated by commas.`;
-    if (parsed.some(value => !Number.isFinite(value))) return 'Every entry must be a number.';
-    if (parsed.some(value => value < 0)) return 'A probability cannot be negative.';
-    if (Math.abs(total - 1) > tolerance) return `These sum to ${round(total, 6)}; a row must sum to 1.`;
-    return null;
-  })();
-  const changed = draft !== null && parsed.some((value, index) => value !== values[index]);
-  return <div className={`hmm-row-editor${problem ? ' is-invalid' : ''}`}>
-    <label className="hmm-field" htmlFor={id}>
-      <span>{label}<output htmlFor={id}>sums to {round(total, 6)}</output></span>
-      <input id={id} type="text" inputMode="decimal" value={text} disabled={disabled}
-        aria-describedby={`${id}-help`} aria-invalid={Boolean(problem)}
-        onChange={event => setDraft(event.target.value)} />
-      <span className="hmm-caption" id={`${id}-help`}>
-        One number per {names.join(', ')}. The row is applied only when it is a distribution, so nothing you did
-        not type is quietly adjusted.
-      </span>
-      {problem && <span className="hmm-field-error">{problem}</span>}
-    </label>
-    <div className="hmm-row-actions">
-      <button type="button" disabled={disabled || Boolean(problem) || !changed}
-        onClick={() => { onApply(parsed.slice()); setDraft(null); }}>Validate and apply this row</button>
-      <button type="button" disabled={disabled || draft === null} onClick={() => setDraft(null)}>Discard the edit</button>
-    </div>
-  </div>;
-}
-
-/** A table whose caption sits OUTSIDE the scroll box.
- *
- * Below the narrow breakpoint every cell becomes its own labelled row, which
- * needs `display: block`; that drops the implicit table roles, so they are
- * restored explicitly here. A `<caption>` inside a blockified table collapses to
- * the width of its longest word, so the caption is a sibling paragraph.
- */
-export function Table({ caption, headings, rows, rowClass = () => undefined, cellClass, scroll = false, footnote }) {
-  const id = useId();
-  return <div className="hmm-table">
-    <p className="hmm-caption" id={id}>{caption}</p>
-    <div className={`hmm-table-scroll${scroll ? ' hmm-rows' : ''}`} role="region" aria-labelledby={id} tabIndex={0}>
-      <table role="table">
-        <thead role="rowgroup"><tr role="row">
-          {headings.map(heading => <th key={heading} role="columnheader" scope="col">{heading}</th>)}
-        </tr></thead>
-        <tbody role="rowgroup">{rows.map((row, index) => <tr key={index} role="row" className={rowClass(index)}>
-          {row.map((cell, column) => (column === 0
-            ? <th key={column} role="rowheader" scope="row" data-label={headings[column]}>{cell}</th>
-            : <td key={column} role="cell" data-label={headings[column]}
-              className={cellClass ? cellClass(index, column) : undefined}>{cell}</td>))}
-        </tr>)}</tbody>
-      </table>
-    </div>
-    {footnote && <p className="hmm-caption">{footnote}</p>}
-  </div>;
-}
-
-
-export const useInvestigation = useLiveInvestigation;
-
-
-
-
-
-export function LiveResult({ state, calculateInputs, blocked, describe }) {
-  const problem = useLiveResult(state, calculateInputs, blocked);
-  return <div data-live-exploration="result">
-    {problem ? <p role="status">{problem} The plots retain the last valid calculation; correct the inputs to update them.</p>
-      : <p role="status">Live calculation for the current controls. {describe}</p>}
-    <button type="button" disabled={Boolean(problem) || !state.result} onClick={state.snapshot}>Use current values as comparison baseline</button>
-  </div>;
-}
-
-/** A construction task: start unsolved, grade the computed consequence.
- *
- * `grade(draft)` returns `{ solved, conditions: [{ met, text }] }`. The verdict
- * is never derived from which preset was pressed, so loading a setup that
- * happens to be a solution still has to be submitted and computed. Reset puts
- * the named fixture back and clears success.
- */
-export function Construction({ attempts, onSubmit, task, title = 'Construct it yourself', submitLabel = 'Submit this attempt', disabledNote }) {
-  const id = useId();
-  const latest = attempts.at(-1);
-  const solved = attempts.some(attempt => attempt.verdict.solved);
-  return <section className="hmm-construction" aria-labelledby={id}>
-    <h4 id={id}>{title}</h4>
-    <p>{task}</p>
-    {disabledNote && <p className="hmm-note">{disabledNote}</p>}
-    <div className="hmm-buttons">
-      <button type="button" className="is-primary" onClick={onSubmit}>{submitLabel}</button>
-      <span>{attempts.length === 0
-        ? 'Nothing is checked until you submit: the task starts unsolved.'
-        : `${attempts.length} attempt${attempts.length === 1 ? '' : 's'} submitted.`}</span>
-    </div>
-    {latest && <div className={`hmm-verdict ${latest.verdict.solved ? '' : 'is-miss'}`} role="status">
-      <p><strong>{latest.verdict.solved ? 'Solved.' : 'Not yet.'}</strong> Each condition is computed from the
-        inputs you submitted, not from which setup you loaded.</p>
-      <ul>{latest.verdict.conditions.map(condition => <li key={condition.text}>
-        <span className="hmm-verdict-mark" aria-hidden="true">{condition.met ? '=' : '≠'}</span>
-        {condition.text}
-      </li>)}</ul>
-    </div>}
-    {solved && !latest.verdict.solved && <p className="hmm-caption">
-      An earlier attempt did solve it. Reset to start again from the named fixture.
-    </p>}
-  </section>;
-}
-
-/** A framed plot with one shared scale for everything drawn on it. */
-export function Plot({
-  caption, describe, width = 340, height = 200,
-  padding = { left: 52, right: 14, top: 16, bottom: 34 },
-  domain, range, ticks, valueTicks,
-  formatTick = value => round(value, 2), formatValue = value => round(value, 3), children,
-}) {
-  const scaleX = value => padding.left + (width - padding.left - padding.right)
-    * (value - domain[0]) / (domain[1] - domain[0]);
-  const scaleY = value => height - padding.bottom - (height - padding.top - padding.bottom)
-    * (value - range[0]) / (range[1] - range[0]);
-  const marks = ticks ?? Array.from({ length: 5 }, (unused, index) => domain[0] + (domain[1] - domain[0]) * index / 4);
-  const sideMarks = valueTicks ?? [range[0], (range[0] + range[1]) / 2, range[1]];
-  return <figure className="hmm-plot">
-    {caption && <figcaption>{caption}</figcaption>}
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={describe}>
-      {marks.map(value => <g key={`x${value}`}>
-        <line className="hmm-grid" x1={scaleX(value)} x2={scaleX(value)} y1={padding.top} y2={height - padding.bottom} />
-        <text x={scaleX(value)} y={height - padding.bottom + 18} textAnchor="middle">{formatTick(value)}</text>
-      </g>)}
-      {/* Clamped inside the drawn box, so the lowest value label never lands on
-          the row of horizontal tick labels beneath the axis. */}
-      {sideMarks.map(value => <text key={`y${value}`} x={padding.left - 6} textAnchor="end"
-        y={Math.min(Math.max(scaleY(value) + 4, padding.top + 9), height - padding.bottom - 2)}>{formatValue(value)}</text>)}
-      <line className="hmm-axis" x1={padding.left} x2={width - padding.right} y1={height - padding.bottom} y2={height - padding.bottom} />
-      <line className="hmm-axis" x1={padding.left} x2={padding.left} y1={padding.top} y2={height - padding.bottom} />
-      {children(scaleX, scaleY)}
-    </svg>
-  </figure>;
-}
-
-/** A polyline through recorded points on the plot's own scale. */
-export function polyline(points, scaleX, scaleY) {
-  return points.map(([x, y]) => `${scaleX(x).toFixed(2)},${scaleY(y).toFixed(2)}`).join(' ');
-}
-
-/** Nonnegative quantities adding to one total, drawn as one track.
- *
- * Every part carries its own fill pattern and its own printed value, so the
- * parts are distinguishable without colour and a part that is exactly zero says
- * so instead of becoming an invisible sliver. */
-export function Stack({ caption, describe, parts, totalLabel = 'total', digits = 6, unit = '' }) {
-  const total = parts.reduce((accumulated, part) => accumulated + part.value, 0);
-  const extent = Math.max(total, 1e-12);
-  return <div className="hmm-stack" role="img" aria-label={describe}>
-    <p className="hmm-caption">{caption}</p>
-    <div className="hmm-stack-track">
-      {parts.map(part => (part.value > 0
-        ? <span key={part.name} className={`hmm-stack-part ${part.className}`}
-          style={{ width: `${100 * part.value / extent}%` }} />
-        : null))}
-    </div>
-    <dl className="hmm-stack-key">
-      {parts.map(part => <div key={part.name} className="hmm-stack-row">
-        <dt><span className={`hmm-swatch ${part.className}`} aria-hidden="true" />{part.name}</dt>
-        <dd>{exactly(part.value, digits)}{part.value === 0 ? '' : unit}</dd>
-      </div>)}
-      <div className="hmm-stack-row is-total">
-        <dt>{totalLabel}</dt>
-        <dd>{round(total, digits)}{unit}</dd>
-      </div>
-    </dl>
-  </div>;
-}
-
-/* ===================================== drawing primitives shared by both files */
-
-/** The largest trellis this drawing renders before handing over to the table.
- *
- * Beyond it the nodes are too narrow to hold their own values without the type
- * shrinking, and shrinking the type instead would just move the failure
- * somewhere a reader notices later. The exact table carries every cell at any
- * length, so a long sequence loses the picture and keeps the numbers rather
- * than the reverse.
- */
-export const maximumDrawnColumns = 6;
-
-/** A frame around one drawing.
- *
- * On a wide screen it caps the drawing near its own viewBox so the type is not
- * magnified by the column. On a phone it lets the drawing keep its natural
- * width and scrolls, which is what the layout contract allows for a diagram,
- * rather than shrinking every label to two thirds of its intended size.
- */
-export function Diagram({ children, describe, hint }) {
-  return <div className="hmm-diagram-frame">
-    <div className="hmm-diagram" role="group" aria-label={describe} tabIndex={0}>{children}</div>
-    {/* Shown only at the width where the drawing actually scrolls. A scroll box
-        with no affordance reads as a clipped drawing. The extra sentence is the
-        caller's, because "each node keeps its state initial" is true of a
-        trellis and false of a schematic topology. */}
-    <p className="hmm-diagram-hint">Drag the drawing sideways to see the rest of it.{hint ? ` ${hint}` : ''}</p>
-  </div>;
-}
-
-const observationLabel = (model, value) => (value === MISSING ? 'missing' : model.symbolNames[value]);
-
-/** The trellis: nodes, incoming edges whose width encodes the share they carry,
- * the selected predecessor in max mode, and the observation card under each
- * column.
- *
- * Nothing here computes a proportion. `trellisEdges` supplies each edge's share
- * of its destination's incoming total and the stroke width that encodes it, and
- * `trellis` supplies every cell value. The focus step's arithmetic is printed in
- * reflowing HTML beneath the drawing rather than on the edges, because four
- * labels on four crossing edges collide at every width worth reading.
- */
+ * `cellLines(column, cell)` returns the text lines printed inside a node.
+ * `path` outlines a decoded path in amber; `altPath` marks a second decision in
+ * rose dashes; `edgeKind="backward"` draws every edge as a violet message
+ * travelling back in time. */
 export function Trellis({
-  model, observations, mode = 'sum', focusTime = null, path = null, queryTime = null,
-  showForbidden = false, showValues = true, label, describe,
+  model, observations, mode = 'sum', path = null, altPath = null, focusTime = null, focusColumn = null, showForbidden = false,
+  colours = weatherInk, cellLines, cardText, highlightCard = null, edgeKind = 'share', label, orientation, maxWidth = 680,
 }) {
-  
-  const columns = observations.length;
-  if (columns > maximumDrawnColumns) return null;
-  const states = model.start.length;
+  const marker = useId().replace(/:/g, '');
   const built = trellis(model, observations, mode);
   const edgeRows = trellisEdges(model, observations, mode);
-  const width = 420;
-  const left = 56;
-  const right = 14;
-  const top = 34;
-  const rowStep = 46;
-  const spacing = (width - left - right) / columns;
-  const nodeWidth = Math.min(54, spacing - 10);
-  const nodeHeight = 24;
-  const centreX = time => left + spacing * (time + 0.5);
-  const centreY = state => top + state * rowStep;
-  /* The emission connector is a column-level bus: a short horizontal tick under
-     the whole column, then one drop to the card. Drawn from the bottom node
-     alone it read as "only the last state emits", and drawn from every node it
-     would have to cross the nodes beneath it. */
-  const busY = centreY(states - 1) + nodeHeight / 2 + 10;
-  const cardY = busY + 16;
-  const cardHeight = 26;
-  const height = cardY + cardHeight + 26;
-  const onPath = (time, state) => Boolean(path) && path[time] === state;
-  return <Diagram describe={describe}
-    hint="At this width each node keeps only its state initial, and the exact values are in the table beside it.">
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={describe}>
-    <title>{label}</title>
-    {model.stateNames.map((name, state) => <g key={name}>
-      <line className={`hmm-key-line is-${statePattern(state)}`}
-        x1="2" y1={centreY(state) - 11} x2="30" y2={centreY(state) - 11} />
-      <text className="hmm-small" x="2" y={centreY(state) + 5}>{name}</text>
-    </g>)}
-    {edgeRows.map(row => row.edges.map(edge => {
-      const from = { x: centreX(edge.time - 1) + nodeWidth / 2, y: centreY(edge.from) };
-      const to = { x: centreX(edge.time) - nodeWidth / 2, y: centreY(edge.to) };
-      const dimmed = focusTime !== null && focusTime !== edge.time;
-      if (edge.forbidden) {
-        /* An explicit width even here, so that every edge on the page carries a
-           stroke-width attribute and none of them sits outside the guard that
-           compares attributes against painted values. */
-        return showForbidden
-          ? <line key={`${edge.time}-${edge.from}-${edge.to}`} className="hmm-edge is-forbidden"
-            x1={from.x} y1={from.y} x2={to.x} y2={to.y} strokeWidth={edgeWidthRange.zero} />
-          : null;
-      }
-      const classes = ['hmm-edge'];
-      if (edge.carriesNothing) classes.push('is-empty');
-      else if (mode === 'max') classes.push(edge.chosen ? 'is-chosen' : 'is-rejected');
-      else classes.push('is-carrying');
-      return <line key={`${edge.time}-${edge.from}-${edge.to}`} className={classes.join(' ')}
-        x1={from.x} y1={from.y} x2={to.x} y2={to.y}
-        strokeWidth={edgeWidth(edge.share)}
-        opacity={dimmed ? 0.35 : 1} />;
-    }))}
-    {built.columns.map(column => <g key={column.time}>
-      {column.cells.map(cell => {
-        const x = centreX(column.time) - nodeWidth / 2;
-        const y = centreY(cell.state) - nodeHeight / 2;
-        const classes = ['hmm-node'];
-        if (onPath(column.time, cell.state)) classes.push('is-on-path');
-        if (queryTime === column.time) classes.push('is-query');
-        return <g key={cell.state}>
-          <rect className={classes.join(' ')} x={x} y={y} width={nodeWidth} height={nodeHeight} rx="4" />
-          {/* The cell value lives INSIDE its node. Printed beneath it, the
-              bottom row's values sat exactly where the emission connector runs,
-              and every one of them was struck through. The row labels on the
-              left already name the states, so a node that carries a value loses
-              nothing by not repeating the name.
-
-              Two texts, one shown: an eight-character number inside a node that
-              renders 37px wide on a phone is not a small label, it is an
-              unreadable one. Below the narrow breakpoint the node carries its
-              state initial and the exact values are read from the table beside
-              the drawing. The stylesheet chooses; nothing is recomputed. */}
-          <text className="hmm-small hmm-halo hmm-wide-only" x={centreX(column.time)}
-            y={centreY(cell.state) + 4} textAnchor="middle">
-            {showValues ? round(cell.value, 6) : model.stateNames[cell.state].slice(0, 5)}
-          </text>
-          <text className="hmm-small hmm-halo hmm-narrow-only" x={centreX(column.time)}
-            y={centreY(cell.state) + 4} textAnchor="middle">
-            {showValues ? model.stateNames[cell.state].slice(0, 1) : model.stateNames[cell.state].slice(0, 3)}
-          </text>
+  const lines = built.columns.map(column => column.cells.map(cell => (cellLines ? cellLines(column, cell) : [round(cell.value, 8)])));
+  const cards = observations.map((value, time) => (cardText ? cardText(time) : observationLabel(model, value)));
+  const spec = { names: model.stateNames, lines, cards, orientation };
+  const onPath = (time, state) => (Boolean(path) && path[time] === state) || focusColumn === time;
+  const onAlt = (time, state) => Boolean(altPath) && altPath[time] === state;
+  return <Canvas label={label} maxWidth={maxWidth} height={(W, fs) => trellisLayout(W, fs, spec).height}>{({ width: W, fs }) => {
+    const L = trellisLayout(W, fs, spec);
+    const ends = (edge, from, to) => {
+      if (L.orientation === 'horizontal') return [from.x + L.nodeW / 2, from.y, to.x - L.nodeW / 2, to.y];
+      return [from.x, from.y + L.nodeH / 2, to.x, to.y - L.nodeH / 2];
+    };
+    return <>
+      <defs>
+        <marker id={`${marker}-back`} viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill={ink.violet} />
+        </marker>
+      </defs>
+      {L.band && observations.map((unused, time) => {
+        const band = L.band(time);
+        return <rect key={`band${time}`} x={band.x} y={band.y} width={band.w} height={band.h} fill="#0b0c0e" />;
+      })}
+      {model.stateNames.map((name, state) => {
+        const at = L.nameAt(state);
+        return <Label key={name} x={at.x} y={at.y} anchor={at.anchor} fill={colours[state]} weight="600">{name}</Label>;
+      })}
+      {edgeRows.map(row => row.edges.map(edge => {
+        const [x1, y1, x2, y2] = ends(edge, L.node(edge.time - 1, edge.from), L.node(edge.time, edge.to));
+        const key = `${edge.time}-${edge.from}-${edge.to}`;
+        const dimmed = focusTime !== null && focusTime !== edge.time;
+        if (edge.forbidden) {
+          return showForbidden
+            ? <line key={key} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#5d6166" strokeWidth="1" strokeDasharray="1.5 4" data-edge="forbidden" />
+            : null;
+        }
+        if (edgeKind === 'backward') {
+          return <line key={key} x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink.violet} strokeWidth="2"
+            strokeDasharray="6 4" markerStart={`url(#${marker}-back)`} opacity={dimmed ? 0.55 : 1} data-edge="backward" />;
+        }
+        if (edge.carriesNothing) {
+          return <line key={key} x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink.muted} strokeWidth="0.8" strokeDasharray="5 4" data-edge="empty" />;
+        }
+        if (mode === 'max') {
+          return edge.chosen
+            ? <line key={key} x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink.focus} strokeWidth={edge.width} opacity={dimmed ? 0.4 : 1} data-edge="chosen" />
+            : <line key={key} x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink.muted} strokeWidth="1.1" strokeDasharray="2 4" opacity={dimmed ? 0.4 : 1} data-edge="rejected" />;
+        }
+        return <line key={key} x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink.edge} strokeWidth={edge.width} opacity={dimmed ? 0.4 : 1} data-edge="carrying" />;
+      }))}
+      {altPath && altPath.slice(1).map((state, index) => {
+        const [x1, y1, x2, y2] = ends(null, L.node(index, altPath[index]), L.node(index + 1, state));
+        const shift = L.orientation === 'horizontal' ? [0, 0.22 * fs] : [0.22 * fs, 0];
+        return <line key={`alt${index}`} x1={x1 + shift[0]} y1={y1 + shift[1]} x2={x2 + shift[0]} y2={y2 + shift[1]}
+          stroke={ink.rose} strokeWidth="2" strokeDasharray="7 4" data-edge="alternative" />;
+      })}
+      {observations.map((value, time) => {
+        const card = L.card(time);
+        const at = L.timeAt(time);
+        return <g key={`card${time}`}>
+          {L.emission(time).map(([x1, y1, x2, y2], index) => <line key={index} x1={x1} y1={y1} x2={x2} y2={y2}
+            stroke={ink.muted} strokeWidth="1.1" strokeDasharray="3 3" />)}
+          <rect x={card.x} y={card.y} width={L.cardW} height={L.cardH} rx="3" fill={ink.ground}
+            stroke={highlightCard === time ? ink.focus : ink.neutral} strokeWidth={highlightCard === time ? 2 : 1}
+            strokeDasharray={value === MISSING ? '4 3' : undefined} />
+          <Label x={card.x + L.cardW / 2} y={card.y + L.cardH / 2 + 0.35 * fs} anchor="middle" fill={ink.truth}>{cards[time]}</Label>
+          <Label x={at.x} y={at.y} anchor={at.anchor} fill={ink.muted}>t = {time}</Label>
         </g>;
       })}
-      {/* The observation card is a different kind of object from a hidden state,
-          so it gets its own outline and a dashed emission connector rather than
-          a thinner version of a transition. The tick spans the column, so the
-          card reads as the report observed at that time rather than as
-          something the bottom state alone produced. */}
-      <line className="hmm-emission" x1={centreX(column.time) - nodeWidth / 2} y1={busY}
-        x2={centreX(column.time) + nodeWidth / 2} y2={busY} />
-      <line className="hmm-emission" x1={centreX(column.time)} y1={busY}
-        x2={centreX(column.time)} y2={cardY} />
-      <rect className={`hmm-card${column.observation === MISSING ? ' is-missing' : ''}`}
-        x={centreX(column.time) - nodeWidth / 2} y={cardY} width={nodeWidth} height={cardHeight} rx="3" />
-      <text className="hmm-small hmm-halo" x={centreX(column.time)} y={cardY + 17} textAnchor="middle">
-        {observationLabel(model, column.observation)}
-      </text>
-      <text className="hmm-small hmm-muted" x={centreX(column.time)} y={cardY + cardHeight + 15}
-        textAnchor="middle">t = {column.time}</text>
-    </g>)}
-  </svg></Diagram>;
+      {built.columns.map(column => column.cells.map(cell => {
+        const centre = L.node(column.time, cell.state);
+        const x = centre.x - L.nodeW / 2;
+        const y = centre.y - L.nodeH / 2;
+        const text = lines[column.time][cell.state];
+        const first = centre.y - (text.length - 1) * L.lineH / 2 + 0.35 * fs;
+        return <g key={`${column.time}-${cell.state}`}>
+          {onAlt(column.time, cell.state) && <rect x={x - 6} y={y - 6} width={L.nodeW + 12} height={L.nodeH + 12} rx="6"
+            fill="none" stroke={ink.rose} strokeWidth="1.8" strokeDasharray="5 3" />}
+          {onPath(column.time, cell.state) && <rect x={x - 3} y={y - 3} width={L.nodeW + 6} height={L.nodeH + 6} rx="5"
+            fill="none" stroke={ink.focus} strokeWidth="2.4" />}
+          <rect x={x} y={y} width={L.nodeW} height={L.nodeH} rx="4" fill={ink.node} stroke={colours[cell.state]} strokeWidth="1.4" />
+          {text.map((entry, index) => <Label key={index} x={centre.x} y={first + index * L.lineH} anchor="middle" fill={ink.truth}>{entry}</Label>)}
+        </g>;
+      }))}
+    </>;
+  }}</Canvas>;
 }
 
-/** The arithmetic of one trellis step, in reflowing HTML beside the drawing.
- *
- * Four labels on four crossing edges collide at every width worth reading, so
- * the amounts live here instead. Each line is the whole factorisation a learner
- * has to follow: the previous cell, the transition it takes, the contribution
- * that carries, how the contributions combine, and the destination emission
- * applied last.
- */
+/** The arithmetic of one trellis step, in reflowing HTML beneath the drawing. */
 export function TrellisStep({ model, observations, mode, time }) {
   if (time < 1 || time >= observations.length) return null;
   const built = trellis(model, observations, mode);
   const row = trellisEdges(model, observations, mode)[time - 1];
   const local = localLikelihood(model, observations[time]);
   return <div className="hmm-step">
-    <p className="hmm-caption">
+    <p>
       Step t = {time}, report <b>{observationLabel(model, observations[time])}</b>. Each destination{' '}
       {mode === 'sum' ? 'adds' : 'keeps the largest of'} its incoming contributions, then multiplies by its own
       emission probability for that report.
@@ -510,10 +395,9 @@ export function TrellisStep({ model, observations, mode, time }) {
         )).join('; ');
         const combined = mode === 'sum'
           ? `Their sum is ${round(cell.aggregate, 6)}`
-          : `The largest is ${round(cell.aggregate, 6)}, from ${model.stateNames[chosen.from]}`
-            + (cell.tiedPredecessor ? ' (an exact tie; the lower state index owns it)' : '');
+          : `The largest is ${round(cell.aggregate, 6)}, from ${model.stateNames[chosen.from]}`;
         return <li key={cell.state}>
-          <b>{model.stateNames[cell.state]}</b> {contributions}. {combined} × emission{' '}
+          <b>{model.stateNames[cell.state]}:</b> {contributions}. {combined} × emission{' '}
           {round(local[cell.state], 6)} = <b>{round(cell.value, 6)}</b>.
         </li>;
       })}
@@ -524,136 +408,60 @@ export function TrellisStep({ model, observations, mode, time }) {
 /** The exact trellis as a table, which works at every sequence length. */
 export function TrellisTable({ model, observations, mode, caption }) {
   const built = trellis(model, observations, mode);
-  const valueHeadings = model.stateNames.map(name => (
-    `${mode === 'sum' ? 'forward mass' : 'best prefix'} ${name}`
-  ));
-  const trailingHeadings = mode === 'max'
-    ? model.stateNames.map(name => `${name} predecessor`)
-    : ['column total'];
-  return <Table caption={caption} scroll={observations.length > 6}
+  const valueHeadings = model.stateNames.map(name => `${mode === 'sum' ? 'forward' : 'best prefix'}, ${name}`);
+  const trailingHeadings = mode === 'max' ? model.stateNames.map(name => `${name} predecessor`) : ['column total'];
+  return <Table caption={caption}
     headings={['time and report', ...valueHeadings, ...trailingHeadings]}
-    rows={built.columns.map(column => {
-      const trailing = mode === 'max'
+    rows={built.columns.map(column => [
+      `${column.time} ${observationLabel(model, column.observation)}`,
+      ...column.cells.map(cell => fixed(cell.value, 8)),
+      ...(mode === 'max'
         ? column.cells.map(cell => (cell.chosen === null ? '—' : model.stateNames[cell.chosen]))
-        : [fixed(built.columnTotals[column.time], 8)];
-      return [
-        `${column.time} ${observationLabel(model, column.observation)}`,
-        ...column.cells.map(cell => fixed(cell.value, 8)),
-        ...trailing,
-      ];
-    })}
-    footnote={mode === 'sum'
-      ? 'The column total at the last time is the probability of the whole observed sequence.'
-      : 'Backtracking starts at the largest cell of the last column and follows the stored predecessors.'} />;
+        : [fixed(built.columnTotals[column.time], 8)]),
+    ])} />;
 }
 
-/** The state graph: start probabilities and transitions, with emissions left out.
- *
- * The emission rows are deliberately NOT drawn as arcs. A transition and an
- * emission are different conditional factorisations, and drawing them in one
- * visual vocabulary is exactly the confusion section 1 exists to remove, so
- * emissions stay an exact table beside the graph.
- */
-export function StateGraph({ model, label, describe }) {
-  const states = model.start.length;
-  const width = 340;
-  const height = 158;
-  const radius = 28;
-  const spacing = states === 2 ? 132 : 98;
-  const startX = width / 2 - spacing * (states - 1) / 2;
-  const centre = state => ({ x: startX + spacing * state, y: 84 });
-  return <Diagram describe={describe}><svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={describe}>
-    <title>{label}</title>
-    {model.stateNames.map((name, origin) => model.stateNames.map((other, destination) => {
-      const from = centre(origin);
-      const to = centre(destination);
-      const probability = model.transition[origin][destination];
-      if (probability === 0) return null;
-      if (origin === destination) {
-        const loopY = from.y - radius;
-        return <g key={`${name}-${other}`}>
-          <path className="hmm-edge is-carrying" strokeWidth={edgeWidth(probability) ?? 1}
-            d={`M ${from.x - 12} ${loopY} C ${from.x - 30} ${loopY - 40}, ${from.x + 30} ${loopY - 40}, ${from.x + 12} ${loopY}`} />
-          {/* Above the arc's apex, not on it. The cubic's control points sit at
-              loopY - 40, which puts its highest point at loopY - 30, so a label
-              baseline at loopY - 28 straddled the curve and the arc travelled
-              through a third of the text. A backplate hides a line crossing
-              glyphs; it does not excuse a curve running the width of them. */}
-          <text className="hmm-small hmm-halo" x={from.x} y={loopY - 36} textAnchor="middle">
-            stay {round(probability, 4)}
-          </text>
-        </g>;
-      }
-      const lift = origin < destination ? 1 : -1;
-      const midY = from.y + lift * 36;
-      const exitX = from.x + (to.x > from.x ? radius : -radius);
-      const entryX = to.x + (to.x > from.x ? -radius : radius);
-      return <g key={`${name}-${other}`}>
-        <path className="hmm-edge is-carrying" strokeWidth={edgeWidth(probability) ?? 1}
-          d={`M ${exitX} ${from.y + lift * 8} Q ${(from.x + to.x) / 2} ${midY} ${entryX} ${to.y + lift * 8}`} />
-        {/* Two arcs join the same pair of nodes and this lesson draws no
-            arrowheads, so a bare number on each cannot say which direction it
-            belongs to. Each label names its own. */}
-        <text className="hmm-small hmm-halo" x={(from.x + to.x) / 2} y={midY + lift * 11} textAnchor="middle">
-          {name.slice(0, 1)}→{other.slice(0, 1)} {round(probability, 4)}
-        </text>
-      </g>;
-    }))}
-    {model.stateNames.map((name, state) => {
-      const point = centre(state);
-      return <g key={name}>
-        <circle className="hmm-node" cx={point.x} cy={point.y} r={radius} />
-        <line className={`hmm-key-line is-${statePattern(state)}`}
-          x1={point.x - 14} y1={point.y - 13} x2={point.x + 14} y2={point.y - 13} />
-        <text className="hmm-small hmm-halo hmm-strong" x={point.x} y={point.y + 2} textAnchor="middle">{name}</text>
-        <text className="hmm-small hmm-halo hmm-muted" x={point.x} y={point.y + 15} textAnchor="middle">
-          start {round(model.start[state], 4)}
-        </text>
-      </g>;
-    })}
-  </svg></Diagram>;
+/* ------------------------------------------------------------ horizontal bars */
+
+/** Lay out labelled horizontal bars. A label sits in a gutter beside its bar when
+ * the track keeps at least five label-widths of length, and above it otherwise. */
+function barsLayout(W, fs, rows) {
+  const bars = rows.filter(row => !row.heading);
+  const gutter = Math.max(...bars.map(row => textWidth(row.label, fs))) + 0.7 * fs;
+  const valueW = Math.max(...bars.map(row => textWidth(row.text, fs))) + 0.7 * fs;
+  const inline = W - gutter - valueW >= 6 * fs;
+  const trackX = inline ? gutter : 2;
+  const trackW = W - trackX - valueW;
+  const barH = 0.95 * fs;
+  let y = 0.4 * fs;
+  const placed = rows.map(row => {
+    if (row.heading) {
+      const at = { ...row, y: y + fs };
+      y += 1.7 * fs;
+      return at;
+    }
+    const at = { ...row, labelY: y + (inline ? 0.85 * fs : fs), barY: inline ? y + 0.15 * fs : y + 1.5 * fs };
+    y += inline ? 1.6 * fs : 2.85 * fs;
+    return at;
+  });
+  return { inline, trackX, trackW, valueX: trackX + trackW + 0.5 * fs, barH, placed, height: y + 0.4 * fs };
 }
 
-/** Paired filtered and smoothed bars on one shared 0 to 1 scale.
- *
- * One scale is the point: these are two answers to two different questions
- * about the same state, and drawing each against its own maximum would make
- * every sequence look the same. Each bar carries its exact value.
- */
-export function BeliefBars({ rows, stateName, label, describe }) {
-  const width = 420;
-  const left = 40;
-  const right = 14;
-  const top = 26;
-  const plotHeight = 92;
-  const spacing = (width - left - right) / rows.length;
-  const barWidth = Math.min(20, spacing / 3);
-  const height = top + plotHeight + 56;
-  const base = top + plotHeight;
-  return <Diagram describe={describe}><svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={describe}>
-    <title>{label}</title>
-    {[0, 0.5, 1].map(value => <g key={value}>
-      <line className="hmm-grid" x1={left} x2={width - right} y1={base - plotHeight * value} y2={base - plotHeight * value} />
-      <text className="hmm-small" x={left - 5} y={base - plotHeight * value + 4} textAnchor="end">{value}</text>
-    </g>)}
-    {rows.map((row, index) => {
-      const centre = left + spacing * (index + 0.5);
-      return <g key={row.time}>
-        <rect className="hmm-bar is-filtered" x={centre - barWidth - 2} y={base - plotHeight * row.filtered}
-          width={barWidth} height={plotHeight * row.filtered} />
-        <rect className="hmm-bar is-smoothed" x={centre + 2} y={base - plotHeight * row.smoothed}
-          width={barWidth} height={plotHeight * row.smoothed} />
-        <text className="hmm-small hmm-halo" x={centre} y={base + 15} textAnchor="middle">t = {row.time}</text>
-        <text className="hmm-small hmm-halo hmm-muted" x={centre} y={base + 28} textAnchor="middle">{row.label}</text>
-        <text className="hmm-small hmm-halo" x={centre - barWidth / 2 - 2} y={base + 42} textAnchor="middle">
-          {round(row.filtered, 4)}
-        </text>
-        <text className="hmm-small hmm-halo hmm-strong" x={centre + barWidth / 2 + 2} y={base + 54} textAnchor="middle">
-          {round(row.smoothed, 4)}
-        </text>
-      </g>;
-    })}
-    <line className="hmm-axis" x1={left} x2={width - right} y1={base} y2={base} />
-    <text className="hmm-small hmm-muted" x="2" y={top - 12}>P({stateName}) · left bar filtered, right bar smoothed</text>
-  </svg></Diagram>;
+/** Horizontal bars on one declared scale. Each row is `{ label, value, text,
+ * colour, baseline? }`; a `{ heading }` row prints a group heading. */
+export function Bars({ rows, axisMax, label, maxWidth = 680 }) {
+  return <Canvas label={label} maxWidth={maxWidth} height={(W, fs) => barsLayout(W, fs, rows).height}>{({ width: W, fs }) => {
+    const L = barsLayout(W, fs, rows);
+    const length = value => L.trackW * Math.max(0, Math.min(1, value / axisMax));
+    return L.placed.map((row, index) => (row.heading
+      ? <Label key={index} x={2} y={row.y} fill={ink.truth} weight="600">{row.heading}</Label>
+      : <g key={index}>
+        <Label x={L.inline ? 2 : L.trackX} y={row.labelY} fill={row.labelColour || ink.neutral}>{row.label}</Label>
+        <rect x={L.trackX} y={row.barY} width={L.trackW} height={L.barH} fill={ink.track} />
+        <rect x={L.trackX} y={row.barY} width={length(row.value)} height={L.barH} fill={row.colour} />
+        {row.baseline !== undefined && row.baseline !== null && <line x1={L.trackX + length(row.baseline)} x2={L.trackX + length(row.baseline)}
+          y1={row.barY - 0.12 * fs} y2={row.barY + L.barH + 0.12 * fs} stroke={ink.truth} strokeWidth="2" data-mark="baseline" />}
+        <Label x={L.valueX} y={row.barY + 0.75 * fs} fill={ink.truth}>{row.text}</Label>
+      </g>));
+  }}</Canvas>;
 }

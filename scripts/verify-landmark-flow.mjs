@@ -55,7 +55,7 @@ check('Head figure: original 123,642,856; global average 513,000; 1×1 flattened
 });
 
 check('Saved maps: specimen 0 is source 251 (4, correct), specimen 1 is source 379 (8 chosen as 5)', () => {
-  const data = JSON.parse(readFileSync(`public/learn-assets/${id}/recorded-feature-maps.json`, 'utf8'));
+  const data = JSON.parse(readFileSync(`public/learn-assets/${id}/saved-feature-maps.json`, 'utf8'));
   const fit = data.find(row => row.kind === 'parallel');
   const chosen = o => o.logits.indexOf(Math.max(...o.logits));
   assert.deepEqual([fit.observations[0].source_id, fit.observations[0].actual, chosen(fit.observations[0])], [251, 4, 4]);
@@ -66,9 +66,9 @@ check('Saved maps: specimen 0 is source 251 (4, correct), specimen 1 is source 3
   }
 });
 
-check('Inception figure opens on the naive version the prose walks through first', () => {
-  assert.match(source['src/learn/components/lesson-labs/LandmarkAnatomyFigures.jsx'], /function InceptionModuleFigure\(\) \{\s*const \[mode, setMode\] = useState\('naive'\)/);
-  assert.match(lesson, /It opens on the "\}<strong>\{"naive"\}<\/strong>/);
+check('Inception figure draws the naive and the reduced module, naive first as the prose walks through it', () => {
+  assert.match(source['src/learn/components/lesson-labs/LandmarkAnatomyFigures.jsx'], /<InceptionModule mode="naive" \/><InceptionModule mode="reduced" \/>/);
+  assert.match(lesson, /It is drawn twice\. First the /);
 });
 
 check('Reading flow: lesson opts in; no NeuralLab panels, eyebrows or figure titles remain', () => {
@@ -94,7 +94,7 @@ check('Figures precede their walk-through: each figure follows its lead and is f
   // before the equation; §5 teaches depthwise and SE before drawing MBConv (which contains
   // the SE gate); §9's slider instructions sit between the lab and the general formula.
   order('<VggFigure />', 'Read the stages from the top.', '"2, 2, 3, 3, 3"');
-  order('<ResidualBlockFigure />', 'Switch the drawing to the block that changes shape.', 'Now switch to the bottleneck.', '{"y=x+F(x)."}');
+  order('<ResidualBlockFigure />', 'The second drawing is the block that changes shape.', 'The third drawing is the bottleneck.', '{"y=x+F(x)."}');
   order('<DepthwiseFigure />', '<SqueezeExciteFigure />', '<MbConvFigure />', '<CompoundScalingFigure />');
   order('<LandmarkScoreLab />', 'Raise feature B', 'Now write it generally.');
   assert.ok(!lesson.includes('explained next'), 'MBConv walk-through no longer forward-references SE');
@@ -133,23 +133,34 @@ check('Vocabulary: operation boxes neutral; computed chips violet; input chip cy
   // layer's output when one block is drawn on its own) is supplied data, so its chip is cyan.
   const figs = source['src/learn/components/lesson-labs/LandmarkAnatomyFigures.jsx'];
   for (const note of ['the previous layer’s output', 'x, the block input', 'narrow input x', 'wide input x']) assert.ok(figs.includes(`note="${note}" supplied`), `block input chip is supplied (cyan): ${note}`);
-  assert.match(figs, /A cyan chip is supplied to the drawing from outside/);
+  assert.match(figs, /A cyan chip enters the drawing from outside/);
   assert.match(css, /\.la-op-button\[aria-pressed=true\] \{ outline: 3px solid var\(--la-select\)/);
 });
 
-check('Lesson keeps every H2 anchor title and the practice/ending bytes', () => {
+// Skill-conformance correction (2026-12-03): practices 1, 2, 5 and 8 were rewritten so the body
+// no longer prints their answers, so the practice bytes are no longer pinned to the old copy.
+check('Lesson keeps every H2 anchor title and eight numbered practice tasks', () => {
   const before = readFileSync(`docs/teaching/deep-learning-beginner/original/before-reading-flow/${id}/${lessonPath}`, 'utf8');
   const h2 = text => [...text.matchAll(/<H2>\{"([^"]+)"\}<\/H2>/g)].map(m => m[1]);
   assert.deepEqual(h2(lesson), h2(before));
-  const tail = text => text.slice(text.indexOf('<section className="lesson-ending lesson-ending--practice"'));
-  assert.equal(tail(lesson).replace(/\r\n/g, '\n'), tail(before).replace(/\r\n/g, '\n'));
+  const tail = lesson.slice(lesson.indexOf('<section className="lesson-ending lesson-ending--practice"'));
+  assert.deepEqual([...tail.matchAll(/<H3>\{"(\d)\. /g)].map(m => m[1]), ['1', '2', '3', '4', '5', '6', '7', '8']);
 });
 
-check('Programs, data, models and measurements unchanged from the protected copy', () => {
+// Skill-conformance correction (2026-12-03): the experiment was rerun locally, so the compact
+// measurements and saved maps are checked against the published run instead of pinned hashes,
+// and the anatomy data may differ from the protected copy only in the Inception pool-branch label.
+check('Models unchanged; measurements and saved maps derive exactly from the published run; anatomy data differs only in one label', () => {
   const manifest = JSON.parse(readFileSync('docs/teaching/deep-learning-beginner/original/before-reading-flow/sources.json', 'utf8')).topics[id];
-  for (const f of ['src/learn/data/landmark-architecture-models.js', 'src/learn/data/landmark-architecture-measurements.json', 'src/learn/data/landmark-anatomy-data.json']) {
-    assert.equal(createHash('sha256').update(readFileSync(f)).digest('hex'), manifest[f], f);
-  }
+  const models = 'src/learn/data/landmark-architecture-models.js';
+  assert.equal(createHash('sha256').update(readFileSync(models)).digest('hex'), manifest[models], models);
+  const run = JSON.parse(readFileSync(`public/learn-assets/${id}/calculated-inputs.json`, 'utf8'));
+  const compact = { exact: run.exact, fits: run.fits.map(({ observations, head_weight, head_bias, ...rest }) => rest) };
+  assert.equal(readFileSync('src/learn/data/landmark-architecture-measurements.json', 'utf8'), JSON.stringify(compact) + '\n');
+  const saved = run.fits.filter(row => row.seed === 1).map(({ kind, observations, head_weight, head_bias }) => ({ kind, observations, head_weight, head_bias }));
+  assert.equal(readFileSync(`public/learn-assets/${id}/saved-feature-maps.json`, 'utf8'), JSON.stringify(saved) + '\n');
+  const anatomy = readFileSync('src/learn/data/landmark-anatomy-data.json').toString('utf8').replace('"1 × 1 conv, 192 → 32, + ReLU"', '"1 × 1 projection, 192 → 32, + ReLU"');
+  assert.equal(createHash('sha256').update(anatomy).digest('hex'), manifest['src/learn/data/landmark-anatomy-data.json'], 'anatomy data');
 });
 
 let countVerifier;

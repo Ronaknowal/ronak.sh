@@ -1,0 +1,248 @@
+{
+  "topicId": "bayesian-networks-causal-graphical-models",
+  "row": {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-02T01:47:12.869190+00:00",
+      "manuscript": "src/learn/data/topics/bayesian-networks-causal-graphical-models.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/BayesNetFigures.jsx",
+      "files": {
+        "src/learn/data/topics/bayesian-networks-causal-graphical-models.jsx": "e2bee9be1423e6a444c0820240d95e574a40475fcaa412bfca9a88b16b11a2e5",
+        "src/learn/components/lesson-labs/BayesNetFigures.jsx": "94b4d8935be2ea5e56684ea776fe427db68377bf19a3100d0a591a72ec3d9852",
+        "src/learn/components/lesson-labs/BayesNetLabs.jsx": "2db5c384dd0daa10068c6ce3c787a2f25e413ef5e45658aad9b9162c0e17cc15",
+        "src/learn/components/lesson-labs/BayesNetShared.jsx": "22c485695fc14f73beb111a5bdc4c8b742b078451793084ca0d7d81404b05c2d",
+        "src/learn/components/lesson-labs/BayesNetIntuition.jsx": "5e604d58f12eaf1fef6be1b5720c479fe9ea36a5302853a55c4270f75f8eedc2",
+        "src/learn/components/lesson-labs/bayesnet-labs.css": "9297302f4c735a2c393b383e735ade49c3c4bd701f6768b5c67231bf7d077e8b",
+        "src/learn/components/lesson-labs/bayesnet-intuition.css": "a7fed8bbc2b2ba5a6a0e031e40b88f4b08f20cf1bf73096261098a80f8213cf8",
+        "src/learn/data/bayesnet-models.js": "49f4e0eb6a0aaac1c9dd2366041c6a17f0a46ae1a43f2f4d65c11cda2b341e02",
+        "src/learn/data/bayesnet-data.js": "a7f827c977b65bfff89f71e9afc06fe4757209b33860562b5c8971aeba060199",
+        "src/learn/data/bayesnet-examples.js": "694a2d14ae95966ef0f8e27777bed0766c545151522edb1f74aaa169aba0f02c",
+        "public/learn-assets/bayesian-networks/network-experiments.py": "42a81ade58f2f717741ff7b6cf8710a15e56b9e3a665e5de9cdc5c41c7139c56",
+        "public/learn-assets/bayesian-networks/wine.csv": "34ced17cfa0a96bf5ae5c25565da075c612145b20368fc2455e5e8f966e818be",
+        "public/learn-assets/bayesian-networks/ATTRIBUTION.txt": "03679f9bd3dba3256ca65c29bcab78bcc7feb8209c15ef2e6eb4e359ea939d2b"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "completedAt": "2026-09-26T16:12:07.922Z",
+      "reviewedFiles": {
+        "src/learn/data/topics/bayesian-networks-causal-graphical-models.jsx": "d6f4acd8abfb2e111a70d142aeb7757f708fd20ed6734fd4dada9b93cf77adf3",
+        "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/review.md": "224f6b00ac086e526bb1e7e091e3d37853775cf9d534d37e53a834fa43c225c5",
+        "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/author-checks.json": "d9bff5cf456899a7a37baf22305740e73dc4610317dee074d058ea06e15768c4",
+        "src/learn/data/curriculum/blueprints/bayesian-networks-causal-graphical-models.js": "6207574f4f2a99013bcf3ee5f485defea7651419e71655f031dfd966ce0d0720",
+        "src/learn/data/bayesnet-examples.js": "0e87ac2fc5bebca90af840d356b3c684aebf4337580025051e478eacc9fc3549",
+        "src/learn/components/lesson-labs/BayesNetIntuition.jsx": "4908370ad439fb32c8408c7f41819ad6734988df77264efd3016bc2ec1154efe",
+        "src/learn/components/lesson-labs/bayesnet-intuition.css": "d76c42a580cfd77f7e845d543542784e992cd44700ed2b6a02704f35bef7062a",
+        "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/independent-review.md": "f2fd5c0b0d8233355374be509d92daed4f756fa5c16544874d58b2a239ff9c78",
+        "scripts/review-probabilistic-learning-intuition.mjs": "a49b42abfdb91cae81d578068628788f50b5b4f6e825ddca795e29ff19b4f106",
+        "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/independent-checks.json": "5b9f3f8a5158e899a94360364832abb0c35efdd23ed8a414bc058e79bf4cd4ae",
+        "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/browser-checks.json": "94c7a563d3d57118a17996804556b7c48fd938f7817d5b40bc051b34baf1165f",
+        "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+        "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+        "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+        "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+        "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+        "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+        "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+        "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+        "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+        "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+        "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+        "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+        "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+        "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+        "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+        "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+        "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+      },
+      "evidence": {
+        "author": "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/author-checks.json",
+        "independent": "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/independent-checks.json",
+        "browser": "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/browser-checks.json",
+        "integration": "docs/teaching/concept-intuition/integration-checks.json"
+      },
+      "presentationReviews": [
+        "docs/teaching/lesson-navigation/presentation-review.json",
+        "docs/teaching/lesson-endings/presentation-review.json",
+        "docs/teaching/lesson-code-access/presentation-review.json",
+        "docs/teaching/lesson-code-access/copy-feedback-review.json"
+      ]
+    },
+    "nextAction": "Independent closure review of the skill-conformance fix (review.md Corrections); verify-bayesnet-browser.cjs and verify-bayesnet-models.mjs still assert the retired lab structure.",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/drafts/bayesian-networks-causal-graphical-models/design.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/bayesian-networks-causal-graphical-models/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/bayesian-networks-causal-graphical-models/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/calculated-inputs.json": "774d8b14ae9de8bdea51f18a8456c408dc98c768320d45307dd71e0f932f07b6",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/data-provenance.md": "177dfc81bff2b70d49141ea5ed3c71da3f531f24e8abd724356c888a89c4f303",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/design.md": "9044c14f18a20025ca90e46eeb637783d84a46419b4aebf9c7ef997c14093d99",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/lesson.md": "6a475928fa46848bc0c427344440995165d0bb764943218fd90a8d166b8922c4",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/network-experiments.py": "657cb8ce00e4369afe15164f5192f0c809d70a1da93c1726eb5a7f1f794cae94",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/pgmpy-example.py": "65af22d06e68385fe4c12176d85e5434c626719a4c53dd30a7334fe76f4af6f1",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/visual-specifications.md": "825180c565d007a348f6c8ef91995def2ac5709f90a10d4aca6df76b55e8a891",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/wine.csv": "34ced17cfa0a96bf5ae5c25565da075c612145b20368fc2455e5e8f966e818be"
+          },
+          "completedAt": "2026-09-12T13:35:30.081Z",
+          "correctedAt": "2026-09-16T14:56:11.665817+00:00",
+          "corrections": "Phase two appended its implementation section and the disposition of the independent review to the design record. The manuscript, visual specifications, recorded calculations, provenance and dataset are unchanged."
+        },
+        "implementation": {
+          "status": "complete",
+          "reviewedFiles": {
+            "src/learn/data/topics/bayesian-networks-causal-graphical-models.jsx": "38c4fad05e16b44a4be4f443234d61c118684e96f1db7cd6ba03f99964921289",
+            "src/learn/data/bayesnet-models.js": "69b626517964bfcf80c99c6739ead461ed32c80b56315bf7d06700ab6d6b28c1",
+            "src/learn/data/bayesnet-data.js": "e96a76129b32af838638a55bc9f6583134478b075e369f51e508e83c5bff40cc",
+            "src/learn/data/bayesnet-examples.js": "0742ff92b949cb6b6a35cb9ef43cd1ae2eb7026a4d04f591d977372ffad114fe",
+            "src/learn/components/lesson-labs/BayesNetShared.jsx": "087a4a8e0fb445af99744e18368fc1882b0f15d36c0ae9eb977db5c44d73c155",
+            "src/learn/components/lesson-labs/BayesNetLabs.jsx": "8de9ead8dc3d6366fde420a910456d15a6a26b798946e4f0d618b6d5eab611e3",
+            "src/learn/components/lesson-labs/BayesNetFigures.jsx": "c3a58f3936be6b4364eb342d65e6baeb7b394d1f14a8f2ce2a8663b63b0203a6",
+            "src/learn/components/lesson-labs/bayesnet-labs.css": "69a0a184b7d6b44ea1ed145463d1bc86f2c7d18f741c8654f3ddef2b7f18193b",
+            "src/learn/data/curriculum/blueprints/bayesian-networks-causal-graphical-models.js": "06c1147fadf0a97b26ffea76258f17ac185f2ba6b2d68a64cece046ec9bd8b87",
+            "public/learn-assets/bayesian-networks/wine.csv": "34ced17cfa0a96bf5ae5c25565da075c612145b20368fc2455e5e8f966e818be",
+            "public/learn-assets/bayesian-networks/ATTRIBUTION.txt": "9d55e1d9e2edfb640d426660f21d52010322f4508f0775568e12ffbcb40e1768",
+            "public/learn-assets/bayesian-networks/network-experiments.py": "657cb8ce00e4369afe15164f5192f0c809d70a1da93c1726eb5a7f1f794cae94"
+          },
+          "completedAt": "2026-09-16T14:56:11.665817+00:00",
+          "evidence": [
+            "docs/teaching/evidence/bayesnet-models.json",
+            "docs/teaching/evidence/bayesnet-native.json",
+            "docs/teaching/evidence/bayesnet-data.json",
+            "docs/teaching/evidence/bayesnet-browser.json",
+            "docs/teaching/evidence/bayesnet-sources.json",
+            "docs/teaching/BAYESIAN-NETWORKS-INDEPENDENT-REVIEW.md"
+          ]
+        },
+        "nextAction": "Sequential implementation audit closed 16 September 2026; see docs/teaching/CLASSICAL-ML-IMPLEMENTATION-AUDIT.md. Both phases remain complete; reuse source-current evidence. User acceptance is separate."
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.076Z",
+          "manuscript": "src/learn/data/topics/bayesian-networks-causal-graphical-models.jsx",
+          "visualSpecifications": "docs/teaching/drafts/bayesian-networks-causal-graphical-models/live-exploration.md",
+          "files": {
+            "src/learn/data/topics/bayesian-networks-causal-graphical-models.jsx": "dd29d027674b1cb44a5ec03865ed89e729073e8b66d78b4d9c23dea666490863",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/live-exploration.md": "b2106bfd35dce469439dc7da96b345515de7e6bac9dc79ce982f255ad050fd56",
+            "src/learn/data/curriculum/blueprints/bayesian-networks-causal-graphical-models.js": "d71c9508deeaca3f225df250af9eca3e72a06f39f1af2390cab85f5109a684fa",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/calculated-inputs.json": "774d8b14ae9de8bdea51f18a8456c408dc98c768320d45307dd71e0f932f07b6",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/data-provenance.md": "177dfc81bff2b70d49141ea5ed3c71da3f531f24e8abd724356c888a89c4f303",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/design.md": "14f48c62f873d7e01cbb2f218005e1be682d01a77fa763b8362517b6c0e92094",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/lesson.md": "991e6d7676e81532084a67a318651acc2564c41305ed7a793d037e527fb08290",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/network-experiments.py": "657cb8ce00e4369afe15164f5192f0c809d70a1da93c1726eb5a7f1f794cae94",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/pgmpy-example.py": "65af22d06e68385fe4c12176d85e5434c626719a4c53dd30a7334fe76f4af6f1",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/visual-specifications.md": "1014b3fc9cc2222b1cc935e28f0a02a60582d4be2f6640e1cb015556caa97837",
+            "docs/teaching/drafts/bayesian-networks-causal-graphical-models/wine.csv": "34ced17cfa0a96bf5ae5c25565da075c612145b20368fc2455e5e8f966e818be",
+            "src/learn/data/bayesnet-examples.js": "0742ff92b949cb6b6a35cb9ef43cd1ae2eb7026a4d04f591d977372ffad114fe"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.085Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/bayesian-networks-causal-graphical-models.jsx": "dd29d027674b1cb44a5ec03865ed89e729073e8b66d78b4d9c23dea666490863",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/BayesNetLabs.jsx": "66f09ace559d47e6a3ccff3f13c720bf51e271f64c0b79d72c261201255c23d6",
+            "src/learn/components/lesson-labs/BayesNetShared.jsx": "21c117adc146e85ea437db32569d492c184cf1e5d29ad7a0a18a9d0bc7eaca17",
+            "src/learn/components/lesson-labs/LiveInvestigationState.js": "6ab50dd99db7c00d09a0a36057f584f516e93958b5d935b0bcdada076b60dd16",
+            "src/learn/components/lesson-labs/bayesnet-labs.css": "69a0a184b7d6b44ea1ed145463d1bc86f2c7d18f741c8654f3ddef2b7f18193b",
+            "src/learn/data/bayesnet-models.js": "69b626517964bfcf80c99c6739ead461ed32c80b56315bf7d06700ab6d6b28c1",
+            "src/learn/data/bayesnet-data.js": "e96a76129b32af838638a55bc9f6583134478b075e369f51e508e83c5bff40cc",
+            "src/learn/components/lesson-labs/BayesNetFigures.jsx": "c3a58f3936be6b4364eb342d65e6baeb7b394d1f14a8f2ce2a8663b63b0203a6",
+            "src/learn/data/bayesnet-examples.js": "0742ff92b949cb6b6a35cb9ef43cd1ae2eb7026a4d04f591d977372ffad114fe",
+            "src/learn/data/curriculum/blueprints/bayesian-networks-causal-graphical-models.js": "d71c9508deeaca3f225df250af9eca3e72a06f39f1af2390cab85f5109a684fa"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/review.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:07:53.535Z",
+          "manuscript": "src/learn/data/topics/bayesian-networks-causal-graphical-models.jsx",
+          "visualSpecifications": "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/review.md",
+          "files": {
+            "src/learn/data/topics/bayesian-networks-causal-graphical-models.jsx": "d6f4acd8abfb2e111a70d142aeb7757f708fd20ed6734fd4dada9b93cf77adf3",
+            "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/review.md": "224f6b00ac086e526bb1e7e091e3d37853775cf9d534d37e53a834fa43c225c5",
+            "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/author-checks.json": "d9bff5cf456899a7a37baf22305740e73dc4610317dee074d058ea06e15768c4",
+            "src/learn/data/curriculum/blueprints/bayesian-networks-causal-graphical-models.js": "6207574f4f2a99013bcf3ee5f485defea7651419e71655f031dfd966ce0d0720",
+            "src/learn/data/bayesnet-examples.js": "0e87ac2fc5bebca90af840d356b3c684aebf4337580025051e478eacc9fc3549",
+            "src/learn/components/lesson-labs/BayesNetIntuition.jsx": "4908370ad439fb32c8408c7f41819ad6734988df77264efd3016bc2ec1154efe",
+            "src/learn/components/lesson-labs/bayesnet-intuition.css": "d76c42a580cfd77f7e845d543542784e992cd44700ed2b6a02704f35bef7062a"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:12:07.922Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/bayesian-networks-causal-graphical-models.jsx": "d6f4acd8abfb2e111a70d142aeb7757f708fd20ed6734fd4dada9b93cf77adf3",
+            "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/review.md": "224f6b00ac086e526bb1e7e091e3d37853775cf9d534d37e53a834fa43c225c5",
+            "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/author-checks.json": "d9bff5cf456899a7a37baf22305740e73dc4610317dee074d058ea06e15768c4",
+            "src/learn/data/curriculum/blueprints/bayesian-networks-causal-graphical-models.js": "6207574f4f2a99013bcf3ee5f485defea7651419e71655f031dfd966ce0d0720",
+            "src/learn/data/bayesnet-examples.js": "0e87ac2fc5bebca90af840d356b3c684aebf4337580025051e478eacc9fc3549",
+            "src/learn/components/lesson-labs/BayesNetIntuition.jsx": "4908370ad439fb32c8408c7f41819ad6734988df77264efd3016bc2ec1154efe",
+            "src/learn/components/lesson-labs/bayesnet-intuition.css": "d76c42a580cfd77f7e845d543542784e992cd44700ed2b6a02704f35bef7062a",
+            "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/independent-review.md": "f2fd5c0b0d8233355374be509d92daed4f756fa5c16544874d58b2a239ff9c78",
+            "scripts/review-probabilistic-learning-intuition.mjs": "a49b42abfdb91cae81d578068628788f50b5b4f6e825ddca795e29ff19b4f106",
+            "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/independent-checks.json": "5b9f3f8a5158e899a94360364832abb0c35efdd23ed8a414bc058e79bf4cd4ae",
+            "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/browser-checks.json": "94c7a563d3d57118a17996804556b7c48fd938f7817d5b40bc051b34baf1165f",
+            "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+            "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+            "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+            "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+          },
+          "evidence": {
+            "author": "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/author-checks.json",
+            "independent": "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/independent-checks.json",
+            "browser": "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/browser-checks.json",
+            "integration": "docs/teaching/concept-intuition/integration-checks.json"
+          },
+          "presentationReviews": [
+            "docs/teaching/lesson-navigation/presentation-review.json",
+            "docs/teaching/lesson-endings/presentation-review.json",
+            "docs/teaching/lesson-code-access/presentation-review.json",
+            "docs/teaching/lesson-code-access/copy-feedback-review.json"
+          ]
+        },
+        "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+ "topic": "active-learning",
+ "date": "2026-12-02",
+ "build": "dist-fix-al on port 7031 (Edge, default font 32 px), removed after checks",
+ "labGrid": {
+  "390": {
+   "states": 429,
+   "issues": 0,
+   "pageErrors": 0
+  },
+  "768": {
+   "states": 429,
+   "issues": 0,
+   "pageErrors": 0
+  },
+  "1280": {
+   "states": 429,
+   "issues": 0,
+   "pageErrors": 0
+  }
+ },
+ "labelcheckPage": {
+  "390": "52 svgs, 327 texts, 0 issues",
+  "768": "0 issues",
+  "1280": "0 issues"
+ },
+ "fillOverLabel": "0 at 390/768/1280, default and all sliders at both ends",
+ "minLabelPx": {
+  "390": 14.6,
+  "768": 24.0,
+  "1280": 24.0
+ },
+ "controlsOverOneScreen": {
+  "390": 0,
+  "1280": 0
+ },
+ "drawingToControlsGap": "19 px (0.02 screens) for all four labs at 390 and 1280",
+ "wordbreak": "none after non-breaking hyphens; boxedge none; arrowtext: only the visually hidden lab title (shared wrapper)",
+ "textScan": {
+  "rawTeX": "only identifiers max_iter, final_test",
+  "literals": 0,
+  "revisionWords": 0,
+  "selectClip": 0,
+  "tableOrCanvasSideScroll": 0,
+  "pageOverflow": 0
+ },
+ "textclip": "only the visually hidden kicker/title of the shared Investigation wrapper",
+ "programme": {
+  "banknote-active-learning.py": "docstring-only edit; AST minus docstring identical; module never reads __doc__; rerun locally (Python 3.12.8, NumPy 2.4.4, scikit-learn 1.7.2): default and --budget 15 dev-only outputs equal checked-results.json and the lesson JSON",
+  "query-library-bridge.py": "unchanged (scikit-activeml not installed)"
+ },
+ "practiceLeakCheck": "practice-leak-check.py: no setup/answer phrase outside section 9 except the string 1/7 in the unrelated \"1/7 split\"; no committee-lab state equals a practice answer; threshold-lab expected values include 2.6 and 3.4 (generic equal-weight values), not the weighted answers 2.8/2.6-at-x=5.5",
+ "sourceHashesRaw": {
+  "src/learn/data/topics/active-learning.jsx": "059b98b738c69996d51d8ae6c64e9e7e2441a89db79633e8f309e7585266ab15",
+  "src/learn/components/lesson-labs/ActiveLearningFigures.jsx": "29f7b4b66b094145d9e8645a13cded2ec6b7267d4c28b59d8c100c31461c25d1",
+  "src/learn/components/lesson-labs/ActiveLearningLabs.jsx": "34d3af7975dbdb6445286a9ae929fba54066c8564ed5c7d91fd806cd08c2fec6",
+  "src/learn/components/lesson-labs/ActiveLearningShared.jsx": "effb788721eb2e78dd36aedb7880d6c4f364370c7d7e0cbb9028e650106a9bc8",
+  "src/learn/components/lesson-labs/ActiveLearningIntuition.jsx": "e960cf12e46e3c7dfed38f2abdbc5c650333e1bdf5e4aaf12ffe02f0add00f9d",
+  "src/learn/components/lesson-labs/active-learning.css": "9fc039a96161e51c5cfd126127791317de3d0f0b5b8345ba4f77d7adde57da8b",
+  "src/learn/data/active-learning-models.js": "1a089667d6341aa06157fe9596bd83fcb12ccb330ff7163c16e5b8c85b5fd4df",
+  "src/learn/data/active-learning-examples.js": "b19119a91ff3cc43d3500449f05b98e9f4a4dfa65fe09710a313710fc6a6d9fc",
+  "src/learn/data/active-learning-experiment.json": "3befab1a8639cdefc4a1ce025a537b34a1dfbba3edb073babc004d55967c9fa7",
+  "src/learn/data/active-mechanism-program.js": "18611a5ca973c2bfe69049c02704a3d5d18edddcb0fbcf4c2d843608460c00a7",
+  "public/learn/downloads/active-learning/banknote-active-learning.py": "a60cf44610e06593acaf469f5261c9e97af38d4e32ba6d52c6a4567656c8a36f",
+  "public/learn/downloads/active-learning/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+  "public/learn/downloads/active-learning/data-provenance.md": "88d8d0146f91ea8b9b9a80e33f226e638c464b246de96cef8a1aca6695187e68",
+  "public/learn-assets/active-learning/query-library-bridge.py": "2de2b74b5aaaa97fed543bf0fcc853d2eb7c0935fdff710b83606ea95d40b96f"
+ },
+ "closureRound2": {
+  "clickTest": "real mouse clicks at each dot centre select A, B, C, D (and A then B) at 390/768/1280; 0 failures",
+  "practice1": "weights 0.1/0.1/0.2/0.3/0.3 -> 2.8, 2.4, 3.1; asserted disjoint from every (m0^2+m1^2)/M, M<=8",
+  "sweeps": "labelcheck, fill-over, 429-state lab grid, wordbreak, boxedge: 0 issues at 390/768/1280; min label 14.6 px; 0 controls over one screen; revision-word scan 0"
+ }
+}

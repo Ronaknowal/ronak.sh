@@ -1,0 +1,362 @@
+{
+  "topicId": "evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae",
+  "row": {
+    "revision": 6,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-02T03:14:05.808Z",
+      "manuscript": "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/EvaluationMetricsFigures.jsx",
+      "files": {
+        "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx": "20c9125818731f7379768340a24d1bcb8be88cd74acbd1a40a7056becb837d5a",
+        "src/learn/components/lesson-labs/EvaluationMetricsFigures.jsx": "b0ce803c1bb3c3b6fa5aeed770d7c26154467d76761782ea9b7ff37a040e018a",
+        "src/learn/components/lesson-labs/EvaluationMetricsLabs.jsx": "98eca49ba954e6cf208feb3ac41ea01af6e4058ce992085ffe20f0985722879d",
+        "src/learn/components/lesson-labs/EvaluationMetricsIntuition.jsx": "bf1058fc2a57407292d7841a1b91152c9431c691502aba6c736b2089b85f5be2",
+        "src/learn/components/lesson-labs/EvaluationMetricsShared.jsx": "e8668c5b704f6d61f49e29ac791b34e5f24841ea1e4c49b93a3ff3b39fb3ef76",
+        "src/learn/components/lesson-labs/evaluation-metrics.css": "79f4f727692755e7a9910a9765206da018856c31b25083afc5661602ecff0823",
+        "src/learn/data/evaluation-metrics-models.js": "97549ac98d40ddf268973a1b0f77324ea2b3e5df995d9f8209e4a89db5b464d8",
+        "src/learn/data/evaluation-metrics-data.json": "a4f9caa4824799872d084108c57b348fe20bdc5ed842cf7f05d10f112ccdde1a",
+        "src/learn/data/evaluation-metrics-examples.js": "789d55cb9a6b4d140d90ff927dd9f9299dcb3fe8223b0e41e8ec109c78e56d3d",
+        "public/learn-assets/evaluation-metrics/banknote-evaluation.py": "2c35728c8f62cfeb9eca0c3cae3b540d32776c6752d1b9b32566981a2512e009",
+        "public/learn-assets/evaluation-metrics/banknote-evaluation-results.json": "903365844e941147dc5475375582742e1521d13ca4f8af5aa69f8a9bde219f63",
+        "public/learn-assets/evaluation-metrics/banknote-subset.csv": "c2e95d0eb93487babbb052b42ee34c4edf619f417e01aaaef2ff15bd6c7bcef5",
+        "public/learn-assets/evaluation-metrics/metrics-calculations.py": "ee57880499d562ffacf18d28fd13e8a89d00ec50a3cea5429ea2c789f2a1f1f4",
+        "public/learn-assets/evaluation-metrics/metric-results.json": "5c8d224afdf2779c27b3ed0118ac061567f8bab43d9ecbc4a3883db15216a1e0",
+        "public/learn-assets/evaluation-metrics/data-provenance.md": "7e19c3c5fef021c63db063d75be3de87b909bbbb07cfc405fed1f3a120a09374",
+        "public/learn-assets/evaluation-metrics/data-source.json": "24589f4cd7139b9c89d6555e11a620211bab4c17fd9501ace854b97cb702d8ff"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "completedAt": "2026-09-26T16:12:08.063Z",
+      "reviewedFiles": {
+        "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx": "bc0ffc165d73d8edcbc6baec5dd69d8cfa988903e4fbd4aa02a2aef37369cc75",
+        "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/review.md": "f34fa5e9b66324ec0ed4544d0e153b0cf65b3d4ed71ee5519def4c1975b1bc6e",
+        "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/author-checks.json": "5d6c569043a7b003ed599c2d4739ceb625bd3d81fd45635074f0dca8aa913ede",
+        "src/learn/data/curriculum/blueprints/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.js": "0c3349984ccbb4c2ec8051df74189f38a4ed27d4de03a134bb1b94142567eebf",
+        "src/learn/data/evaluation-metrics-examples.js": "ce05459062544fa56ae0bdbe41d75661c6cc52ff72a0cc7bfc226af840eff11f",
+        "src/learn/components/lesson-labs/EvaluationMetricsIntuition.jsx": "5b69632e26f7636fdecc3d16c9083acce5ef1eef974bb321a241a410a5810bd9",
+        "src/learn/components/lesson-labs/evaluation-metrics-intuition.css": "581462e8046c22e901d744bf60e4f321cdf462a34b9eaf2599d600632ee6e3db",
+        "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/independent-review.md": "2d104b59eed8db39fbd00dab0ec2920fc08e9bf30f4f0ca9e62326e8a7e6a90e",
+        "scripts/review-probabilistic-learning-intuition.mjs": "a49b42abfdb91cae81d578068628788f50b5b4f6e825ddca795e29ff19b4f106",
+        "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/independent-checks.json": "ab7f5d056ed177624a9d3dde29d8747f8438133fdacb8358ae9ef2582a2195c3",
+        "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/browser-checks.json": "f47d586ba90f55942d0a3abd2ac9f6d54bca46727fdb97971c2f4dafa6bd537c",
+        "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+        "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+        "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+        "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+        "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+        "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+        "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+        "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+        "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+        "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+        "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+        "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+        "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+        "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+        "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+        "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+        "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+      },
+      "evidence": {
+        "author": "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/author-checks.json",
+        "independent": "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/independent-checks.json",
+        "browser": "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/browser-checks.json",
+        "integration": "docs/teaching/concept-intuition/integration-checks.json"
+      },
+      "presentationReviews": [
+        "docs/teaching/lesson-navigation/presentation-review.json",
+        "docs/teaching/lesson-endings/presentation-review.json",
+        "docs/teaching/lesson-code-access/presentation-review.json",
+        "docs/teaching/lesson-code-access/copy-feedback-review.json"
+      ]
+    },
+    "nextAction": "Independent closure review of the skill-conformance corrections (docs/teaching/skill-conformance-review/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/review.md, Corrections) at 1280/768/390 with a 32 px default font.",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/implementation.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/banknote-evaluation-results.json": "01a04fea2fa91b177bc353a9f3ca2164e240b827eef83e9f911009662bf2c3b2",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/banknote-evaluation.py": "2c35728c8f62cfeb9eca0c3cae3b540d32776c6752d1b9b32566981a2512e009",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/data-provenance.md": "80a205aeff12ce3b0ac633e0205ff7e3a24b36f49befccf661384d3a315f9bfe",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/data-source.json": "6317c8fbf52bfaa03b76eade0c73d759e3b0c5763ca20ea897db8ca4408f66fb",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/design.md": "bfd209a36ab696b8fdd25aa094d73198d9e438ed36c66e258807d5ec69216035",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/lesson.md": "8d956bcd6e68024263eb6df19d94de93f4754074b11b612cfdab50360b0e4696",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/metric-fixtures.json": "2cbf72070f7c9ae29d1ccc534610b20e783a7db3bf6f670f42c770788e120cb6",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/metrics-calculations.py": "72fa9caf94359b1051db3586c33bda624b5ee67dab2d9288c745d962f34e4205",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/visual-specifications.md": "0f02e06756928fc73dd7b74ec86df41e8d2b511fcbecb6767a1146562b0163d6"
+          },
+          "completedAt": "2026-09-12T13:40:07.331Z"
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-19T10:18:41.484Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx": "b20c6ee6bb8b6835b2740e0b45afe00082b4f4e71a457e5dacc70cb37e5f3c6a",
+            "src/learn/data/curriculum/blueprints/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.js": "d0a93a3cce0087e19ab6b9b38a0dfef42cc1afefe9e5416a7729868962496be8",
+            "src/learn/data/evaluation-metrics-models.js": "97549ac98d40ddf268973a1b0f77324ea2b3e5df995d9f8209e4a89db5b464d8",
+            "src/learn/data/evaluation-metrics-data.json": "881aabf459fa106a9e768dcc32a442179b39b2fea3c551a0a16ff122e404d7ef",
+            "src/learn/data/evaluation-metrics-examples.js": "ce05459062544fa56ae0bdbe41d75661c6cc52ff72a0cc7bfc226af840eff11f",
+            "src/learn/components/lesson-labs/EvaluationMetricsFigures.jsx": "af3c4d7f49b28e2122400e758a3d149ac21352ef6b80bee1dc6d6f9daa6149b8",
+            "src/learn/components/lesson-labs/EvaluationMetricsLabs.jsx": "bf37b492e5defe85653274abb8ed27ae5c302f271ecf3d461bc50e17f1ff9aaa",
+            "src/learn/components/lesson-labs/evaluation-metrics.css": "3d21c8c2b8d0284733a24bdf51c1b5ae6c40eefc24d131ecbf3092651bd7c8a5",
+            "public/learn-assets/evaluation-metrics/banknote-evaluation-results.json": "01a04fea2fa91b177bc353a9f3ca2164e240b827eef83e9f911009662bf2c3b2",
+            "public/learn-assets/evaluation-metrics/banknote-evaluation.py": "2c35728c8f62cfeb9eca0c3cae3b540d32776c6752d1b9b32566981a2512e009",
+            "public/learn-assets/evaluation-metrics/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+            "public/learn-assets/evaluation-metrics/data-provenance.md": "80a205aeff12ce3b0ac633e0205ff7e3a24b36f49befccf661384d3a315f9bfe",
+            "public/learn-assets/evaluation-metrics/data-source.json": "6317c8fbf52bfaa03b76eade0c73d759e3b0c5763ca20ea897db8ca4408f66fb",
+            "public/learn-assets/evaluation-metrics/metric-fixtures.json": "2cbf72070f7c9ae29d1ccc534610b20e783a7db3bf6f670f42c770788e120cb6",
+            "public/learn-assets/evaluation-metrics/metrics-calculations.py": "72fa9caf94359b1051db3586c33bda624b5ee67dab2d9288c745d962f34e4205"
+          },
+          "evidence": [
+            "docs/teaching/evidence/evaluation-metrics-author-review.json",
+            "docs/teaching/EVALUATION-METRICS-INDEPENDENT-REVIEW.md",
+            "docs/teaching/evidence/classical-query-evaluation-integration.json"
+          ]
+        },
+        "nextAction": "Both phases complete for the reviewed source. Reuse the implementation and independent-review records; user acceptance is separate."
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.273Z",
+          "manuscript": "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx",
+          "visualSpecifications": "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/live-exploration.md",
+          "files": {
+            "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx": "0c32edd2ba458d85326257782a7913738445bccedf3599a8d5566eeafae43aca",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/live-exploration.md": "c4f7538ec57ed00d9b8331f28ae6f47fdf1ba267efe04703de23e4cc44c785d8",
+            "src/learn/data/curriculum/blueprints/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.js": "0c3349984ccbb4c2ec8051df74189f38a4ed27d4de03a134bb1b94142567eebf",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/banknote-evaluation-results.json": "01a04fea2fa91b177bc353a9f3ca2164e240b827eef83e9f911009662bf2c3b2",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/banknote-evaluation.py": "2c35728c8f62cfeb9eca0c3cae3b540d32776c6752d1b9b32566981a2512e009",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/data-provenance.md": "80a205aeff12ce3b0ac633e0205ff7e3a24b36f49befccf661384d3a315f9bfe",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/data-source.json": "6317c8fbf52bfaa03b76eade0c73d759e3b0c5763ca20ea897db8ca4408f66fb",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/design.md": "c8f6958f8c17c1298c211b8ca49539ec80e20d2fa7a9874ecbb325d2a7283f3b",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/lesson.md": "417966929fea2706c749639538d3dad75471c3ac29b690a4e51507bd07dbe1dd",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/metric-fixtures.json": "2cbf72070f7c9ae29d1ccc534610b20e783a7db3bf6f670f42c770788e120cb6",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/metrics-calculations.py": "72fa9caf94359b1051db3586c33bda624b5ee67dab2d9288c745d962f34e4205",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/visual-specifications.md": "bc2ad8f1f10d94d2157aaff67f01b536fe8333625fc08a890ccdfc7518ad96e5",
+            "src/learn/data/evaluation-metrics-examples.js": "ce05459062544fa56ae0bdbe41d75661c6cc52ff72a0cc7bfc226af840eff11f"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.282Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx": "0c32edd2ba458d85326257782a7913738445bccedf3599a8d5566eeafae43aca",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/EvaluationMetricsFigures.jsx": "af3c4d7f49b28e2122400e758a3d149ac21352ef6b80bee1dc6d6f9daa6149b8",
+            "src/learn/data/evaluation-metrics-models.js": "97549ac98d40ddf268973a1b0f77324ea2b3e5df995d9f8209e4a89db5b464d8",
+            "src/learn/data/evaluation-metrics-data.json": "881aabf459fa106a9e768dcc32a442179b39b2fea3c551a0a16ff122e404d7ef",
+            "src/learn/components/lesson-labs/evaluation-metrics.css": "3d21c8c2b8d0284733a24bdf51c1b5ae6c40eefc24d131ecbf3092651bd7c8a5",
+            "src/learn/components/lesson-labs/EvaluationMetricsLabs.jsx": "e3eac4376aa4807d16af85031c4f4671995b10b0b7ee76bc5d33ced28d029363",
+            "src/learn/data/evaluation-metrics-examples.js": "ce05459062544fa56ae0bdbe41d75661c6cc52ff72a0cc7bfc226af840eff11f",
+            "src/learn/data/curriculum/blueprints/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.js": "0c3349984ccbb4c2ec8051df74189f38a4ed27d4de03a134bb1b94142567eebf"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LESSON-CONTROL-AFFORDANCE-REVIEW.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:42:02.673Z",
+          "manuscript": "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx",
+          "visualSpecifications": "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/live-exploration.md",
+          "files": {
+            "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx": "0c32edd2ba458d85326257782a7913738445bccedf3599a8d5566eeafae43aca",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/live-exploration.md": "5e724d3809da097b1a6245487f0cae6efea39f453b433bd6b1fc15314239beed",
+            "src/learn/data/curriculum/blueprints/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.js": "0c3349984ccbb4c2ec8051df74189f38a4ed27d4de03a134bb1b94142567eebf",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/banknote-evaluation-results.json": "01a04fea2fa91b177bc353a9f3ca2164e240b827eef83e9f911009662bf2c3b2",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/banknote-evaluation.py": "2c35728c8f62cfeb9eca0c3cae3b540d32776c6752d1b9b32566981a2512e009",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/data-provenance.md": "80a205aeff12ce3b0ac633e0205ff7e3a24b36f49befccf661384d3a315f9bfe",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/data-source.json": "6317c8fbf52bfaa03b76eade0c73d759e3b0c5763ca20ea897db8ca4408f66fb",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/design.md": "c8f6958f8c17c1298c211b8ca49539ec80e20d2fa7a9874ecbb325d2a7283f3b",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/lesson.md": "417966929fea2706c749639538d3dad75471c3ac29b690a4e51507bd07dbe1dd",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/metric-fixtures.json": "2cbf72070f7c9ae29d1ccc534610b20e783a7db3bf6f670f42c770788e120cb6",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/metrics-calculations.py": "72fa9caf94359b1051db3586c33bda624b5ee67dab2d9288c745d962f34e4205",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/visual-specifications.md": "3c3feece87b07ab360e460578f57c4f8e6f8b3768101296b0f8e98e9ce79aa28",
+            "src/learn/data/evaluation-metrics-examples.js": "ce05459062544fa56ae0bdbe41d75661c6cc52ff72a0cc7bfc226af840eff11f",
+            "docs/teaching/LESSON-CONTROL-AFFORDANCE-REVIEW.md": "5722c050d5caaec25133745d01ae0faae5073b01646ea6a013e545c9dccb7c63"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:42:02.673Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx": "0c32edd2ba458d85326257782a7913738445bccedf3599a8d5566eeafae43aca",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/EvaluationMetricsFigures.jsx": "b4d666361862bc12957d0ef7fec75c7b79bb1f19537716a276ed14d6cec3f6b8",
+            "src/learn/data/evaluation-metrics-models.js": "97549ac98d40ddf268973a1b0f77324ea2b3e5df995d9f8209e4a89db5b464d8",
+            "src/learn/data/evaluation-metrics-data.json": "881aabf459fa106a9e768dcc32a442179b39b2fea3c551a0a16ff122e404d7ef",
+            "src/learn/components/lesson-labs/evaluation-metrics.css": "6aa6b119a81c306c0351789beeb7a773f848199ea92c8d46b9ccf97a57763563",
+            "src/learn/components/lesson-labs/EvaluationMetricsLabs.jsx": "31e55e965ad7cdf960222c9db406ba0505c8f37dd6112564c7da6e766787a180",
+            "src/learn/data/evaluation-metrics-examples.js": "ce05459062544fa56ae0bdbe41d75661c6cc52ff72a0cc7bfc226af840eff11f",
+            "src/learn/data/curriculum/blueprints/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.js": "0c3349984ccbb4c2ec8051df74189f38a4ed27d4de03a134bb1b94142567eebf",
+            "src/learn/components/topic-content.css": "cfa8a67c69d4de7ec0d3f0bb17bb4dd0ecf321884187e5ba2597b7f64b6dbd84"
+          }
+        },
+        "nextAction": "Control-affordance revision is implemented and reviewed. Preserve source-bound evidence; user acceptance is separate. Continue only under a new explicit request."
+      },
+      {
+        "revision": 4,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "manuscript": "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx",
+          "visualSpecifications": "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/live-exploration.md",
+          "files": {
+            "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx": "0c32edd2ba458d85326257782a7913738445bccedf3599a8d5566eeafae43aca",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/live-exploration.md": "5e724d3809da097b1a6245487f0cae6efea39f453b433bd6b1fc15314239beed",
+            "src/learn/data/curriculum/blueprints/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.js": "0c3349984ccbb4c2ec8051df74189f38a4ed27d4de03a134bb1b94142567eebf",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/banknote-evaluation-results.json": "01a04fea2fa91b177bc353a9f3ca2164e240b827eef83e9f911009662bf2c3b2",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/banknote-evaluation.py": "2c35728c8f62cfeb9eca0c3cae3b540d32776c6752d1b9b32566981a2512e009",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/data-provenance.md": "80a205aeff12ce3b0ac633e0205ff7e3a24b36f49befccf661384d3a315f9bfe",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/data-source.json": "6317c8fbf52bfaa03b76eade0c73d759e3b0c5763ca20ea897db8ca4408f66fb",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/design.md": "c8f6958f8c17c1298c211b8ca49539ec80e20d2fa7a9874ecbb325d2a7283f3b",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/lesson.md": "417966929fea2706c749639538d3dad75471c3ac29b690a4e51507bd07dbe1dd",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/metric-fixtures.json": "2cbf72070f7c9ae29d1ccc534610b20e783a7db3bf6f670f42c770788e120cb6",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/metrics-calculations.py": "72fa9caf94359b1051db3586c33bda624b5ee67dab2d9288c745d962f34e4205",
+            "docs/teaching/drafts/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/visual-specifications.md": "3c3feece87b07ab360e460578f57c4f8e6f8b3768101296b0f8e98e9ce79aa28",
+            "src/learn/data/evaluation-metrics-examples.js": "ce05459062544fa56ae0bdbe41d75661c6cc52ff72a0cc7bfc226af840eff11f",
+            "docs/teaching/LESSON-CONTROL-AFFORDANCE-REVIEW.md": "5722c050d5caaec25133745d01ae0faae5073b01646ea6a013e545c9dccb7c63",
+            "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx": "0c32edd2ba458d85326257782a7913738445bccedf3599a8d5566eeafae43aca",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/EvaluationMetricsFigures.jsx": "b4d666361862bc12957d0ef7fec75c7b79bb1f19537716a276ed14d6cec3f6b8",
+            "src/learn/data/evaluation-metrics-models.js": "97549ac98d40ddf268973a1b0f77324ea2b3e5df995d9f8209e4a89db5b464d8",
+            "src/learn/data/evaluation-metrics-data.json": "881aabf459fa106a9e768dcc32a442179b39b2fea3c551a0a16ff122e404d7ef",
+            "src/learn/components/lesson-labs/evaluation-metrics.css": "6aa6b119a81c306c0351789beeb7a773f848199ea92c8d46b9ccf97a57763563",
+            "src/learn/components/lesson-labs/EvaluationMetricsLabs.jsx": "31e55e965ad7cdf960222c9db406ba0505c8f37dd6112564c7da6e766787a180",
+            "src/learn/data/evaluation-metrics-examples.js": "ce05459062544fa56ae0bdbe41d75661c6cc52ff72a0cc7bfc226af840eff11f",
+            "src/learn/data/curriculum/blueprints/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.js": "0c3349984ccbb4c2ec8051df74189f38a4ed27d4de03a134bb1b94142567eebf",
+            "src/learn/components/topic-content.css": "b88f3fc029d3302727d2847e22f6f3bfeed16ba4c5a0ccee4aa950f57c5d1e66"
+          }
+        },
+        "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+      },
+      {
+        "revision": 5,
+        "deliveryMode": "full",
+        "record": "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/review.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:07:53.581Z",
+          "manuscript": "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx",
+          "visualSpecifications": "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/review.md",
+          "files": {
+            "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx": "bc0ffc165d73d8edcbc6baec5dd69d8cfa988903e4fbd4aa02a2aef37369cc75",
+            "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/review.md": "f34fa5e9b66324ec0ed4544d0e153b0cf65b3d4ed71ee5519def4c1975b1bc6e",
+            "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/author-checks.json": "5d6c569043a7b003ed599c2d4739ceb625bd3d81fd45635074f0dca8aa913ede",
+            "src/learn/data/curriculum/blueprints/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.js": "0c3349984ccbb4c2ec8051df74189f38a4ed27d4de03a134bb1b94142567eebf",
+            "src/learn/data/evaluation-metrics-examples.js": "ce05459062544fa56ae0bdbe41d75661c6cc52ff72a0cc7bfc226af840eff11f",
+            "src/learn/components/lesson-labs/EvaluationMetricsIntuition.jsx": "5b69632e26f7636fdecc3d16c9083acce5ef1eef974bb321a241a410a5810bd9",
+            "src/learn/components/lesson-labs/evaluation-metrics-intuition.css": "581462e8046c22e901d744bf60e4f321cdf462a34b9eaf2599d600632ee6e3db"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:12:08.063Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.jsx": "bc0ffc165d73d8edcbc6baec5dd69d8cfa988903e4fbd4aa02a2aef37369cc75",
+            "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/review.md": "f34fa5e9b66324ec0ed4544d0e153b0cf65b3d4ed71ee5519def4c1975b1bc6e",
+            "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/author-checks.json": "5d6c569043a7b003ed599c2d4739ceb625bd3d81fd45635074f0dca8aa913ede",
+            "src/learn/data/curriculum/blueprints/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae.js": "0c3349984ccbb4c2ec8051df74189f38a4ed27d4de03a134bb1b94142567eebf",
+            "src/learn/data/evaluation-metrics-examples.js": "ce05459062544fa56ae0bdbe41d75661c6cc52ff72a0cc7bfc226af840eff11f",
+            "src/learn/components/lesson-labs/EvaluationMetricsIntuition.jsx": "5b69632e26f7636fdecc3d16c9083acce5ef1eef974bb321a241a410a5810bd9",
+            "src/learn/components/lesson-labs/evaluation-metrics-intuition.css": "581462e8046c22e901d744bf60e4f321cdf462a34b9eaf2599d600632ee6e3db",
+            "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/independent-review.md": "2d104b59eed8db39fbd00dab0ec2920fc08e9bf30f4f0ca9e62326e8a7e6a90e",
+            "scripts/review-probabilistic-learning-intuition.mjs": "a49b42abfdb91cae81d578068628788f50b5b4f6e825ddca795e29ff19b4f106",
+            "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/independent-checks.json": "ab7f5d056ed177624a9d3dde29d8747f8438133fdacb8358ae9ef2582a2195c3",
+            "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/browser-checks.json": "f47d586ba90f55942d0a3abd2ac9f6d54bca46727fdb97971c2f4dafa6bd537c",
+            "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+            "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+            "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+            "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+          },
+          "evidence": {
+            "author": "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/author-checks.json",
+            "independent": "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/independent-checks.json",
+            "browser": "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/browser-checks.json",
+            "integration": "docs/teaching/concept-intuition/integration-checks.json"
+          },
+          "presentationReviews": [
+            "docs/teaching/lesson-navigation/presentation-review.json",
+            "docs/teaching/lesson-endings/presentation-review.json",
+            "docs/teaching/lesson-code-access/presentation-review.json",
+            "docs/teaching/lesson-code-access/copy-feedback-review.json"
+          ]
+        },
+        "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+      }
+    ]
+  }
+}

@@ -1,61 +1,69 @@
-import { MechanismLab, StatePanel, ExecutionLog } from "./MechanismLab.jsx";
 import { useState } from "react";
-import { initialRace, raceStep, initialLocks, lockStep, deadlocked, waitEdges, conditionTrace } from "../../data/thread-coordination-models.js";
+import { MechanismLab } from "./MechanismLab.jsx";
+import { raceSchedule, raceBlocked, initialLocks, lockStep, deadlocked, conditionTrace } from "../../data/thread-coordination-models.js";
+import { InterleavingTimeline, ConditionDrawing, AllocationGraph } from "./ThreadDrawings.jsx";
 
+/* Each lab draws its state first, then one row of controls, then one live sentence. */
 
-
-
-
-
-import { Stepper } from "./LessonInvestigation.jsx";
-import { ThreadRacePicture } from "./ThreadFigures.jsx";
-import "./workflow-labs.css";
-
-
-
-
-
-
+const RACE_OPENING = { false: "ABABAB", true: "AAABBB" };
 
 export function ThreadRaceLab() {
-  const [state,setState]=useState(()=>initialRace(false));
-  const done=Object.values(state.workers).every(w=>w.phase===3);
-  return <MechanismLab id="thread-race" title="Make two increments lose one update">
-    <p>Start with A read, B read, A compute, B compute, A write, B write. Inspect the total. Reset with a lock and try the same interference.</p>
-    <label>Protocol <select value={String(state.locked)} onChange={e=>setState(initialRace(e.target.value==='true'))}><option value="false">Unprotected read → compute → write</option><option value="true">One lock covers all three steps</option></select></label>
-    <ThreadRacePicture state={state} advance={id=>setState(raceStep(state,id))}/>
-    <div className="wc-controls"><button type="button" onClick={()=>setState(initialRace(state.locked))}>Reset</button></div>
-    <p className="wc-feedback" aria-live="polite">{done?`Finished: expected 2, observed ${state.value}. ${state.value===2?'Both updates survived.':'One update overwrote the other.'}`:state.log.at(-1)||'Choose a worker to execute one conceptual step.'}</p>
-    <ExecutionLog items={state.log}/><p>Each button is one model step, not one CPython bytecode or measured time slice. A blocked attempt changes no shared data. Transfer: would locking only each write preserve the increment invariant?</p>
+  const [locked, setLocked] = useState(false), [order, setOrder] = useState(RACE_OPENING.false);
+  const state = raceSchedule(order, locked), done = state.events.length === 6;
+  const lost = state.events.find(e => e.lost), last = state.log.at(-1);
+  const sentence = !state.events.length ? "No steps yet. Advance A or B to place the first step."
+    : done ? (lost ? `Finished: two increments ran but the counter is ${state.value}. ${lost.id}'s write replaced a result it never read.` : `Finished: the counter is ${state.value}, so both increments were kept.`)
+    : last;
+  const button = id => {
+    const w = state.workers[id], blocked = raceBlocked(state, id);
+    return <button type="button" key={id} disabled={w.phase === 3 || blocked} onClick={() => setOrder(order + id)}>{w.phase === 3 ? `${id} finished` : blocked ? `${id} waits for lock` : `Advance ${id}`}</button>;
+  };
+  return <MechanismLab id="thread-race" title="Schedule two increments, with and without a lock">
+    <figure className="thd-figure"><InterleavingTimeline events={state.events} locked={locked} visual="thread-race-lab" /></figure>
+    <div className="thd-controls">
+      {button("A")}{button("B")}
+      <button type="button" onClick={() => setOrder("")}>Start over</button>
+      <label>Protocol <select value={String(locked)} onChange={e => { const next = e.target.value === "true"; setLocked(next); setOrder(RACE_OPENING[next]); }}><option value="false">no lock</option><option value="true">one lock</option></select></label>
+    </div>
+    <p className="thd-readout" aria-live="polite">{sentence}</p>
   </MechanismLab>;
 }
 
 export function ThreadConditionLab() {
-  const [scenario,setScenario]=useState('empty'),[step,setStep]=useState(0),states=conditionTrace(scenario),conditionState=states[step];
+  const [scenario, setScenario] = useState("item"), [step, setStep] = useState(2);
+  const states = conditionTrace(scenario), stage = states[step];
   return <MechanismLab id="thread-condition" title="A notification is not an item">
-    <p>Inspect whether a consumer may take an item immediately after being notified. Watch both the queue and lock owner, not just the notification.</p>
-    <label>Scenario <select value={scenario} onChange={e=>{setScenario(e.target.value);setStep(0);}}><option value="empty">Notify while empty</option><option value="item">Publish one item</option><option value="stolen">Another consumer takes it first</option></select></label>
-    <Stepper step={step} count={states.length} setStep={setStep}/>
-    <div className="wc-grid"><StatePanel title="Queue / predicate"><code>{JSON.stringify(conditionState.queue)}</code><p>Has item: {String(conditionState.queue.length>0)}</p></StatePanel><StatePanel title="Condition lock owner">{conditionState.owner}</StatePanel><StatePanel title="Original consumer">{conditionState.consumer}</StatePanel></div>
-    <p className="wc-feedback" aria-live="polite">{conditionState.action}</p><p>These are possible schedules, not a fairness promise. Transfer: if publication happens before the consumer starts, why does checking stored state before waiting avoid a lost-notification bug?</p>
+    <figure className="thd-figure"><ConditionDrawing stage={stage} previous={states[step - 1]} /></figure>
+    <div className="thd-controls">
+      <button type="button" disabled={!step} onClick={() => setStep(step - 1)}>Back</button>
+      <span className="thd-step">Step {step + 1} of {states.length}</span>
+      <button type="button" disabled={step === states.length - 1} onClick={() => setStep(step + 1)}>Next step</button>
+      <label>Scenario <select value={scenario} onChange={e => { setScenario(e.target.value); setStep(0); }}><option value="empty">notify while empty</option><option value="item">publish one item</option><option value="stolen">a second consumer</option></select></label>
+    </div>
+    <p className="thd-readout" aria-live="polite">{stage.action}</p>
   </MechanismLab>;
 }
 
+const LOCK_OPENING = "AB";
+const replayLocks = (order, ordered) => order.split("").reduce((state, id) => lockStep(state, id), initialLocks(ordered));
+
 export function ThreadDeadlockLab() {
-  const [ordered,setOrdered]=useState(false),[state,setState]=useState(()=>initialLocks(false));
-  const edges=waitEdges(state),blocked=deadlocked(state);
-  return <MechanismLab id="thread-deadlock" title="Turn waiting into a cycle—and break it">
-    <p>With opposite orders, advance A, B, A, B. Each has something the other needs. Then try both workers acquiring L1 before L2.</p>
-    <label>Lock policy <select value={String(ordered)} onChange={e=>{const next=e.target.value==='true';setOrdered(next);setState(initialLocks(next));}}><option value="false">A: L1 → L2; B: L2 → L1</option><option value="true">Both: L1 → L2</option></select></label>
-    <div className="wc-controls">{['A','B'].map(id=><button type="button" key={id} disabled={state.workers[id].pc===3||blocked} onClick={()=>setState(lockStep(state,id))}>Advance {id}</button>)}<button type="button" onClick={()=>setState(initialLocks(ordered))}>Reset</button></div>
-    <svg viewBox="0 0 360 165" role="img" aria-label={`Wait-for graph: ${edges.map(([a,b,l])=>`${a} waits for ${b} via ${l}`).join('; ')||'no waiting edges'}`} style={{width:'100%',maxWidth:500}}>
-      <defs><marker id="wc-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#d7b971"/></marker></defs>
-      <rect x="10" y="45" width="110" height="70" rx="5" fill="#253121" stroke="#829565"/><rect x="240" y="45" width="110" height="70" rx="5" fill="#253121" stroke="#829565"/>
-      <text x="65" y="86" textAnchor="middle" fill="#eee5c9" fontSize="20">Worker A</text><text x="295" y="86" textAnchor="middle" fill="#eee5c9" fontSize="20">Worker B</text>
-      {edges.map(([a,b,l])=><g key={a}><path d={a==='A'?'M120,62 Q180,8 240,62':'M240,98 Q180,150 120,98'} stroke="#d7b971" fill="none" strokeWidth="2" markerEnd="url(#wc-arrow)"/><text x="180" y={a==='A'?24:160} textAnchor="middle" fill="#d7b971" fontSize="18">waits for {l}</text></g>)}
-    </svg>
-    <div className="wc-grid">{Object.entries(state.owners).map(([name,owner])=><StatePanel key={name} title={name}>{owner?`Held by ${owner}`:'Available'}</StatePanel>)}</div>
-    <p className="wc-feedback" aria-live="polite">{blocked?'Deadlock: A waits for B and B waits for A. Neither can reach release.':state.log.at(-1)||'No locks are held yet.'}</p>
-    <ExecutionLog items={state.log}/><p>Model: two exclusive locks, one instance each, no forced release. A cycle here is sufficient for deadlock. Ordered acquisition prevents this cycle; it does not promise scheduler fairness or prevent unrelated waits inside the critical section.</p>
+  const [ordered, setOrdered] = useState(false), [order, setOrder] = useState(LOCK_OPENING);
+  const state = replayLocks(order, ordered), cycle = deadlocked(state);
+  const sentence = cycle ? "Deadlock: A holds L1 and waits for L2, while B holds L2 and waits for L1. The arrows close the loop A → L2 → B → L1 → A, so neither worker can reach its release."
+    : Object.values(state.workers).every(w => w.pc === 3) ? "Both workers finished and released both locks."
+    : state.log.at(-1) || "No lock is held yet. Advance A or B.";
+  const button = id => {
+    const w = state.workers[id], stuck = w.waiting && state.owners[w.waiting];
+    return <button type="button" key={id} disabled={w.pc === 3 || cycle || Boolean(stuck)} onClick={() => setOrder(order + id)}>{w.pc === 3 ? `${id} finished` : stuck ? `${id} waits for ${w.waiting}` : `Advance ${id}`}</button>;
+  };
+  return <MechanismLab id="thread-deadlock" title="Turn waiting into a cycle, then break it">
+    <figure className="thd-figure"><AllocationGraph state={state} cycle={cycle} /></figure>
+    <div className="thd-controls">
+      {button("A")}{button("B")}
+      <button type="button" onClick={() => setOrder("")}>Start over</button>
+      <label>Lock order <select value={String(ordered)} onChange={e => { const next = e.target.value === "true"; setOrdered(next); setOrder(LOCK_OPENING); }}><option value="false">opposite</option><option value="true">same</option></select></label>
+    </div>
+    <p className="thd-readout" aria-live="polite">{sentence}</p>
   </MechanismLab>;
 }

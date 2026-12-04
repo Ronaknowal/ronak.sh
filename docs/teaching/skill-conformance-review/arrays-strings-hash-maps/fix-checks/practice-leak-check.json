@@ -1,0 +1,54 @@
+{
+  "failures": [],
+  "results": {
+    "booking": {
+      "ok": true,
+      "detail": ""
+    },
+    "packet": {
+      "ok": true,
+      "detail": ""
+    },
+    "parity": {
+      "ok": true,
+      "detail": ""
+    },
+    "bitmap": {
+      "ok": true,
+      "detail": ""
+    },
+    "lab ranges": {
+      "packed-set widths": [
+        4,
+        6,
+        8
+      ],
+      "word widths": [
+        4,
+        8
+      ],
+      "parity max events": 12,
+      "parity byte width": 8
+    },
+    "booking universe outside PackedSetLab": {
+      "ok": true,
+      "detail": "universe 10 vs widths [4, 6, 8]"
+    },
+    "packet widths outside WordInterpretationLab": {
+      "ok": true,
+      "detail": "field 6 and word 16 vs [4, 8]"
+    },
+    "parity stream outside XorParityLab": {
+      "ok": true,
+      "detail": "value 261 exceeds the 0–255 input range"
+    },
+    "parity task asks for a method no lab computes": {
+      "ok": true,
+      "detail": ""
+    },
+    "no answer or setup phrase outside §14": {
+      "ok": true,
+      "detail": "{}"
+    }
+  }
+}

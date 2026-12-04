@@ -1,0 +1,27 @@
+PASS checkpoint w 1.5148  [1.5148435588798672]
+PASS checkpoint v -25.4603  [-25.46026929210828]
+PASS checkpoint generator state 2630631676
+PASS complete restore: update 4 weight 1.7361 in both runs
+PASS without momentum: update 4 weight 1.5324  [1.532380716922325]
+PASS without cursor: update 4 row changes (1 -> 2)
+PASS without generator: update 4 noise changes
+PASS without clock: update 4 eta 0.02 instead of 0.01
+PASS mu = 0: lost momentum changes nothing at any stop
+PASS stop after 4: cursor reset changes nothing
+PASS stop after 1: clock reset first differs at update 4
+PASS stop after 2: clock reset first differs at update 4
+PASS 350 lab states computed
+PASS draw 1 noise -0.052  [-0.052243832033127546]
+PASS draw 4 noise +0.085  [0.085396291827783]
+PASS state after 3 draws is the saved 2630631676
+PASS noise range within [-0.1, 0.1)
+PASS committed cursor 6, issued 10, pending 6-9
+PASS practice 1 velocities 2 and 4.7
+PASS practice 1 weights 0.8 and 0.53
+PASS practice 2: four buffered records skipped
+torch 2.6.0+cu124 epoch 0 [4, 2, 0, 3, 1] epoch 1 [0, 2, 1, 4, 3] A [1] [0, 2] B [1] [4, 2]
+PASS practice 3: epoch orders [4, 2, 0, 3, 1] then [0, 2, 1, 4, 3]
+PASS practice 3: update 3 is [1] for both
+PASS practice 3: update 4 A [0, 2], B [4, 2]
+PASS practice 3 (c): stop after 3, the next update already differs
+25/25 checks passed

@@ -87,7 +87,7 @@ class SmallClassifier(nn.Module):
 
 
 def model_cost(model, x):
-    """Conv/linear multiply-accumulates only, per supplied batch (here one image)."""
+    """Conv/linear multiply-accumulates only, per input batch (here one image)."""
     rows = []
     handles = []
     for name, layer in model.named_modules():
@@ -160,13 +160,8 @@ def exact_examples():
                'joint_spatial_permutation':cam_result(permuted),'zero_features':cam_result(zeros),
                'zero_weights':cam_result(features,np.zeros(2))},
         'se_toy':{'means_2_1':gate(2,1),'means_2_3':gate(2,3),'means_0_0':gate(0,0)},
-        'shape_fixtures':{'parallel_channel_widths':[3,3,3,3],'output_channels':12,
-                          'dense_growth_start8_add3_layers4':[8,11,14,17,20]},
-        'changed_practice': {'conv32_64_k3_weights':9*32*64,
-                              'two3_same32_weights':2*9*32*32,
-                              'one5_same32_weights':25*32*32,
-                              'gap128_classes7_params':(128+1)*7,
-                              'flat7x7x128_classes7_params':(49*128+1)*7}}
+        'shape_examples':{'parallel_channel_widths':[3,3,3,3],'output_channels':12,
+                          'dense_growth_start8_add3_layers4':[8,11,14,17,20]}}
 
 
 def main():

@@ -3,10 +3,10 @@ import { Figure, Controls, Numeric, Select, Readout, Panels, Matrix, Plane, Trac
 import { SOURCE, ORDER, IDS, WHITE, MIXING, K, Q, SQRT2, multiply, scale, add, crossWeight, probability, rotated, direction, dot } from './ica-models.mjs';
 
 function SourceTraces() {
-  const { instant, amplitude } = useIca();
-  const rows = ORDER.map((index,i) => i === instant ? [amplitude,SOURCE[index][1]] : SOURCE[index]);
+  const instant = 1;
+  const rows = ORDER.map(index => SOURCE[index]);
   const channels = rows.map(row => multiply(MIXING,row));
-  return <Figure id="D01" equivalent={`At illustrated instant ${instant} (${instantIds[instant]}), the edited source pair ${vector(rows[instant])} gives channels ${vector(channels[instant])}. Only this illustrative trace changes; the later exact probability law stays fixed.`}>
+  return <Figure id="D01" equivalent={`Four illustrated instants visit samples ${instantIds.join(', ')}. At the highlighted instant ${instant} (${instantIds[instant]}), sources ${vector(rows[instant])} give channels ${vector(channels[instant])}.`}>
     <div className="ica-aligned-traces">
       <Trace label="source 1" values={rows.map(row=>row[0])} color={C.source1} selected={instant} ids={instantIds} domain={[-5,5]}/>
       <Trace label="source 2" values={rows.map(row=>row[1])} color={C.source2} selected={instant} ids={instantIds} domain={[-5,5]}/>
@@ -20,18 +20,18 @@ function WeightedBranches() {
   const s2 = SOURCE[ORDER[instant]][1];
   const pieces = [[2*amplitude,s2],[amplitude,2*s2]];
   const sums = pieces.map(row=>row[0]+row[1]);
-  return <Figure id="D02" equivalent={`Source 1 amplitude ${number(amplitude)} and source 2 amplitude ${s2} feed signed weighted branches. Channel 1 adds ${number(pieces[0][0])} and ${pieces[0][1]}; channel 2 adds ${number(pieces[1][0])} and ${pieces[1][1]}.`}>
-    <Panels>{pieces.map((pair,i)=><div key={i}><p>channel {i+1}: signed contributions</p><svg viewBox="0 0 328 260" role="img" aria-label={`Channel ${i+1}: ${number(pair[0])} plus ${pair[1]} equals ${number(sums[i])}`}>
-      <text x="16" y="25" fill={C.source1}>s₁ = {number(amplitude)}</text><text x="16" y="65" fill={C.source2}>s₂ = {s2}</text>
-      <path d="M120,22 L192,102 M120,62 L192,102" fill="none" stroke={C.dim}/><circle cx="192" cy="102" r="12" fill="none" stroke={C.neutral}/><text x="192" y="107" textAnchor="middle">+</text>
-      <text x="145" y="27" fill={C.source1}>× {i===0?2:1}</text><text x="145" y="66" fill={C.source2}>× {i===0?1:2}</text>
+  return <Figure id="D02" equivalent={`Source 1 amplitude ${number(amplitude)} and source 2 amplitude ${number(s2)} feed signed weighted branches. Channel 1 adds ${number(pieces[0][0])} and ${number(pieces[0][1])}; channel 2 adds ${number(pieces[1][0])} and ${number(pieces[1][1])}.`}>
+    <Panels>{pieces.map((pair,i)=><div key={i}><p>channel {i+1}: signed contributions</p><svg viewBox="0 0 328 260" role="img" aria-label={`Channel ${i+1}: ${number(pair[0])} plus ${number(pair[1])} equals ${number(sums[i])}`}>
+      <text x="16" y="25" fill={C.source1}>s₁ = {number(amplitude)}</text><text x="16" y="65" fill={C.source2}>s₂ = {number(s2)}</text>
+      <path d="M112,20 L183,91" fill="none" stroke={C.source1} strokeWidth="1.5"/><path d="M112,62 L181,97" fill="none" stroke={C.source2} strokeWidth="1.5"/><circle cx="192" cy="102" r="12" fill="none" stroke={C.neutral}/><text x="192" y="107" textAnchor="middle">+</text>
+      <text x="164" y="44" fill={C.source1}>× {i===0?2:1}</text><text x="122" y="104" fill={C.source2}>× {i===0?1:2}</text>
       <line x1="32" x2="296" y1="163" y2="163" stroke={C.dim}/>
       {[-5,0,5].map(v=><text key={v} x={164+v*24} y="187" textAnchor="middle">{v}</text>)}
       <line x1="164" x2={164+pair[0]*24} y1="139" y2="139" stroke={C.source1} strokeWidth="4"/>
       <circle cx={164+pair[0]*24} cy="139" r="4" fill={C.source1}/>
       <line x1={164+pair[0]*24} x2={164+sums[i]*24} y1="163" y2="163" stroke={C.source2} strokeWidth="4"/>
       <circle cx={164+sums[i]*24} cy="163" r="5" fill={C.focus}/>
-      <text x="16" y="220">{number(pair[0])} + ({pair[1]}) = {number(sums[i])}</text>
+      <text x="16" y="220">{number(pair[0])} + ({number(pair[1])}) = {number(sums[i])}</text>
       <text x="16" y="246">same amplitude scale: −5 to 5</text>
     </svg></div>)}</Panels>
     <Controls id="L1" reset={resetMix}><Select label="Illustrative instant" value={instant} onChange={v=>chooseInstant(Number(v))} options={instantIds.map((id,i)=>[i,`${i}: sample ${id}`])}/><Numeric label="Source 1 amplitude" value={amplitude} onChange={setAmplitude} min={-2} max={2}/></Controls>
@@ -39,7 +39,7 @@ function WeightedBranches() {
   </Figure>;
 }
 function RowMixing() {
-  return <Figure id="D03" equivalent="Source row C (1, −1) multiplies A transposed to give (1, −1). Each colored source column contributes to both channel cells. The nonsymmetric witness gives (−1, −3), exposing the transpose.">
+  return <Figure id="D03" equivalent="Source row C (1, −1) multiplies A transposed to give (1, −1). Each colored source column contributes to both channel cells. The nonsymmetric example A = [[2,3],[1,4]] gives (−1, −3), exposing the transpose.">
     <Panels><Matrix name="S: four sample rows × two source columns" rows={SOURCE} headers={['s₁','s₂']} rowLabels={IDS} colors={[C.source1,C.source2]} selectedRow={2}/>
       <Matrix name="A: channel rows × source columns" rows={MIXING} headers={['source 1 column','source 2 column']} rowLabels={['channel 1','channel 2']} colors={[C.source1,C.source2]}/>
       <Matrix name="X = S Aᵀ: four rows × two channels" rows={SOURCE.map(row=>multiply(MIXING,row))} headers={['x₁','x₂']} rowLabels={IDS} selectedRow={2}/></Panels>
@@ -50,7 +50,7 @@ function RowMixing() {
 function InverseRulers() {
   const u1 = [2/Math.sqrt(5),-1/Math.sqrt(5)], u2 = [-1/Math.sqrt(5),2/Math.sqrt(5)];
   const point=[1,-1];
-  return <Figure id="D04" equivalent="At channel point C (1,−1), unit ruler readings are ±3/√5. Multiplying by gain √5/3 gives sources 1 and −1. This inverse is supplied and known; blind A and S remain unknown.">
+  return <Figure id="D04" equivalent="At channel point C (1,−1), unit ruler readings are ±3/√5. Multiplying by gain √5/3 gives sources 1 and −1. Here the inverse is given; in blind separation A and S are both unknown.">
     <Panels><Plane label="channel plane x₁, x₂; calibrated signed rulers" domain={[-2,2]} points={[{id:'C',value:point}]} vectors={[{end:u1,color:C.source1,label:'unit ruler (2,−1)/√5'},{end:u2,color:C.source2,label:'unit ruler (−1,2)/√5'},{end:scale(u1,dot(u1,point)),color:C.source1,dashed:true,label:'projection: reading 3/√5'},{end:scale(u2,dot(u2,point)),color:C.source2,dashed:true,label:'projection: reading −3/√5'}]}/>
       <Plane label="known inverse → source plane s₁, s₂" domain={[-2,2]} points={[{id:'C',value:point}]} vectors={[{end:[1,0],color:C.source1,label:'source 1 reading'},{end:[0,-1],color:C.source2,label:'source 2 reading'}]}/></Panels>
     <Matrix name="B = A⁻¹: unit direction plus gain, not unit rows" rows={[[2/3,-1/3],[-1/3,2/3]]} headers={['x₁ coefficient','x₂ coefficient']} rowLabels={['source 1 ruler','source 2 ruler']}/>
@@ -67,24 +67,25 @@ function Compensation() {
 function Conditioning() {
   const [a,setA]=useState(1), model=crossWeight(a);
   return <Figure id="D06" equivalent={`A(${number(a)}) has columns (2,${number(a)}) and (${number(a)},2). Determinant ${number(model.determinant)}, contrast gain ${number(model.gain)}. ${a===2?'The columns coincide; contrast is nonunique and an inverse is unavailable.':`Condition number ${number(model.condition)}.`}`}>
-    <Panels><Plane label="channel x₁,x₂; merging source columns" domain={[-4.5,4.5]} points={samplePoints(model.rows)} vectors={[{end:[2,a],color:C.source1,label:'source 1 column a₁'},{end:[a,2],color:C.source2,label:'source 2 column a₂'},{end:model.nullContrast,color:C.residual,label:'image of source contrast (1,−1)'}]}/>
-      <div><Trace label="orthogonal sum/contrast stretch" yLabel="singular value" xLabel="orthogonal source direction" values={[2+a,2-a]} ids={['sum','contrast']} domain={[0,4]} stems/><Matrix name="singular-value diagnostics" headers={['value']} rows={[[model.determinant],[model.condition],[model.gain]]} rowLabels={['det A','condition (a<2)','contrast gain']}/><p>{a===2?'Nonunique source contrast: no inverse.':'The full channel plane keeps one common scale; the gain ruler exposes the small denominator.'}</p></div></Panels>
+    <Plane label="channel x₁,x₂; merging source columns" domain={[-4.5,4.5]} points={samplePoints(model.rows)} vectors={[{end:[2,a],color:C.source1,label:'source 1 column a₁'},{end:[a,2],color:C.source2,label:'source 2 column a₂'},{end:model.nullContrast,color:C.residual,label:'image of source contrast (1,−1)'}]}/>
     <Controls id="L2" reset={()=>setA(1)}><Numeric label="Symmetric cross-weight a" min={0} max={2} value={a} onChange={setA}/></Controls>
     <Readout>{a===2?'Both columns coincide and the contrast maps to zero.':<>Contrast gain <strong>{number(model.gain)}</strong>; condition <strong>{number(model.condition)}</strong>. At 1.99, a .01 contrast error becomes magnitude 1 after inversion.</>}</Readout>
+    <div><Trace label="orthogonal sum/contrast stretch" yLabel="singular value" xLabel="orthogonal source direction" values={[2+a,2-a]} ids={['sum','contrast']} domain={[0,4]} stems/><Matrix name="singular-value diagnostics" headers={['value']} rows={[[model.determinant],[model.condition],[model.gain]]} rowLabels={['det A','condition (a<2)','contrast gain']}/><p>{a===2?'Nonunique source contrast: no inverse.':'The full channel plane keeps one common scale; the gain ruler exposes the small denominator.'}</p></div>
   </Figure>;
 }
 function CoinLaw() {
   return <Figure id="D07" equivalent="Each of four independent fair-coin paths has probability .5 × .5 = .25; all four joint cells equal their row/column marginal product."><Panels>
-    <svg viewBox="0 0 328 274" role="img" aria-label="Fair coin tree, two .5 branches at each level, four .25 leaves."><circle cx="30" cy="137" r="5" fill={C.neutral}/>{[70,204].map((y,i)=><g key={i}><line x1="35" y1="137" x2="140" y2={y} stroke={C.source1}/><text x="65" y={i===0?95:185}>½</text><text x="125" y={y-12}>{i===0?'U=H':'U=T'}</text>{[-35,35].map((d,j)=><g key={j}><line x1="145" y1={y} x2="260" y2={y+d} stroke={C.source2}/><text x="184" y={y+d/2-5}>½</text><circle cx="260" cy={y+d} r="5" fill={C.neutral}/><text x="269" y={y+d+5}>¼</text><text x="216" y={y+d+(j===0?-14:24)}>{j===0?'V=H':'V=T'}</text></g>)}</g>)}</svg>
+    <svg viewBox="0 0 328 274" role="img" aria-label="Fair coin tree, two .5 branches at each level, four .25 leaves."><circle cx="30" cy="137" r="5" fill={C.neutral}/>{[70,204].map((y,i)=><g key={i}><line x1="35" y1="137" x2="140" y2={y} stroke={C.source1}/><text x="65" y={i===0?95:185}>½</text><text x="118" y={i===0?y-12:y+24}>{i===0?'U=H':'U=T'}</text>{[-35,35].map((d,j)=><g key={j}><line x1="145" y1={y} x2="260" y2={y+d} stroke={C.source2}/><text x="190" y={d<0?y-24:y+34}>½</text><circle cx="260" cy={y+d} r="5" fill={C.neutral}/><text x="268" y={y+d+5}>{j===0?'V=H':'V=T'}: ¼</text></g>)}</g>)}</svg>
     <ProbabilityGrid label="joint law = marginal product" rows={[[.25,.25],[.25,.25]]} rowLabels={['U=H','U=T']} columnLabels={['V=H','V=T']}/></Panels></Figure>;
 }
 function DependenceLaw() {
   const [q,setQ]=useState(1), model=probability(q);
   return <Figure id="D08" equivalent={`Dependence q=${number(q)} changes the joint law but leaves means (0,2/3) and covariance 0. The central joint cell is ${number(model.joint[1][0])}, versus marginal product 1/9.`}>
-    <Panels><ProbabilityGrid label="actual joint law p_q" rows={model.joint} rowLabels={['U=−1','U=0','U=1']} columnLabels={['V=0','V=1']}/><ProbabilityGrid label="product of unchanged marginals" rows={model.product} rowLabels={['U=−1','U=0','U=1']} columnLabels={['V=0','V=1']}/></Panels>
-    <Trace label="conditional probability given U=0" yLabel="probability" xLabel="V event" values={model.conditional} ids={['V=0','V=1']} domain={[0,1]} stems/>
+    <ProbabilityGrid label="blended joint law at weight q" rows={model.joint} rowLabels={['U=−1','U=0','U=1']} columnLabels={['V=0','V=1']}/>
     <Controls id="L3" reset={()=>setQ(1)}><Numeric label="Dependent-law weight q" value={q} onChange={setQ} min={0} max={1}/></Controls>
-    <Readout>Covariance stays <strong>0</strong>; mutual information is <strong>{number(model.mi,9)} nats</strong>. {q===0?'Every cell now factors.':'The central joint cell differs from its marginal product.'} For the separate zero-row witness [[1,0],[0,0]], the second conditional row is unavailable.</Readout>
+    <Readout>Covariance stays <strong>0</strong>; mutual information is <strong>{number(model.mi,9)} nats</strong>. {q===0?'Every cell now factors.':'The central joint cell differs from its marginal product.'} For a separate table [[1,0],[0,0]] with an empty second row, that conditional row is unavailable.</Readout>
+    <Trace label="conditional probability given U=0" yLabel="probability" xLabel="V event" values={model.conditional} ids={['V=0','V=1']} domain={[0,1]} stems/>
+    <ProbabilityGrid label="product of unchanged marginals" rows={model.product} rowLabels={['U=−1','U=0','U=1']} columnLabels={['V=0','V=1']}/>
   </Figure>;
 }
 function WhiteEvents() {
@@ -97,12 +98,12 @@ function WhiteEvents() {
 function Centering() {
   return <Figure id="D10" equivalent="Training mean (10,−3) shifts the same four sample identities. Query Q (11,−4) subtracts that stored mean, giving (1,−1); it contributes no new fit mean."><Panels>
     <Plane label="raw channels; stored training μ" domain={[-8,16]} points={[...samplePoints(SOURCE.map(row=>add(multiply(MIXING,row),[10,-3]))),{id:'Q',value:[11,-4],color:C.query},{id:'μ',value:[10,-3]}]} vectors={[{start:[10,-3],end:[11,-4],color:C.query,label:'Q − stored μ displacement'}]}/>
-    <Plane label="centered channels X_c = X − μ" domain={[-4,4]} points={[...samplePoints(SOURCE.map(row=>multiply(MIXING,row))),{id:'Q',value:[1,-1],color:C.query}]} vectors={[{end:[1,-1],color:C.query,label:'later query (1,−1)'}]}/></Panels><p>Fit once on training rows → store μ → apply the same subtraction to later rows.</p></Figure>;
+    <Plane label="centered channels X − μ" domain={[-4,4]} points={[...samplePoints(SOURCE.map(row=>multiply(MIXING,row))),{id:'Q',value:[1,-1],color:C.query}]} vectors={[{end:[1,-1],color:C.query,label:'later query (1,−1)'}]}/></Panels><p>Fit once on training rows → store μ → apply the same subtraction to later rows.</p></Figure>;
 }
 function CovarianceRulers() {
   return <Figure id="D11" equivalent="Covariance [[5,4],[4,5]] has standard-deviation radii 3 and 1 on the diagonal unit rulers. The ellipse summarizes second moments; the actual support is four discrete points."><Panels>
     <Plane label="channel covariance ellipse and support" domain={[-4,4]} points={samplePoints(SOURCE.map(row=>multiply(MIXING,row)))} ellipse={{radii:[3,1],angle:45}} vectors={[{end:[3/SQRT2,3/SQRT2],color:C.source1,label:'v₊ radius 3; eigenvalue 9'},{end:[-3/SQRT2,-3/SQRT2],color:C.source1},{end:[1/SQRT2,-1/SQRT2],color:C.source2,label:'v₋ radius 1; eigenvalue 1'},{end:[-1/SQRT2,1/SQRT2],color:C.source2}]}/>
-    <Matrix name="C = X_cᵀX_c / 4; eigen-ruler readings" rows={[[5,4],[4,5]]} headers={['x₁','x₂']} rowLabels={['x₁','x₂']}/></Panels></Figure>;
+    <Matrix name="C = (X − μ)ᵀ(X − μ) / 4; eigen-ruler readings" rows={[[5,4],[4,5]]} headers={['x₁','x₂']} rowLabels={['x₁','x₂']}/></Panels></Figure>;
 }
 function Whitening() {
   const channel=SOURCE.map(row=>multiply(MIXING,row));
@@ -120,9 +121,10 @@ function Denominators() {
 function WhiteFreedom() {
   const [angle,setAngle]=useState(45), rows=rotated(WHITE,angle), w=direction(angle), perpendicular=[-w[1],w[0]];
   return <Figure id="D14" equivalent={`White rulers at ${number(angle)} degrees give the shown four rotated support rows. Their covariance remains I. Exact Q is separately a reflection, determinant −1; arbitrary rotated estimates have no known source identity.`}>
-    <Panels><Plane label="fixed white diamond z₁,z₂" domain={[-2,2]} points={samplePoints(WHITE)} vectors={[{end:scale(w,1.7),label:'first white ruler'},{end:scale(perpendicular,1.7),label:'perpendicular white ruler'}]}/><Plane label="rotated readings C1,C2; neutral until calibrated" domain={[-2,2]} points={samplePoints(rows)}/></Panels>
+    <Plane label="fixed white diamond z₁,z₂" domain={[-2,2]} points={samplePoints(WHITE)} vectors={[{end:scale(w,1.7),label:'first white ruler'},{end:scale(perpendicular,1.7),label:'perpendicular white ruler'}]}/>
     <Controls id="L4" reset={()=>setAngle(45)}><Numeric label="White-frame ruler angle (degrees)" min={0} max={90} value={angle} onChange={setAngle}/></Controls>
     <Readout>Covariance remains <strong>I</strong> at {number(angle)}°. {angle===45?'These lines separate the four-state sources up to signs/order.':'Changing rulers alone does not establish an identified source frame.'}</Readout>
+    <Plane label="rotated readings C1,C2; neutral until calibrated" domain={[-2,2]} points={samplePoints(rows)}/>
     <Panels><Matrix name="Q = reflection; determinant −1" rows={Q} headers={['z₁','z₂']} rowLabels={['s₁','s₂']} colors={[C.source1,C.source2]}/><Plane label="exact Q maps white diamond to source square" domain={[-2,2]} points={samplePoints(WHITE.map(row=>multiply(Q,row)))}/></Panels>
   </Figure>;
 }
@@ -131,8 +133,8 @@ export function RankPlane({ id='D15', query=[1,-1,1], restoration=false }) {
   const retained=[query[0],query[1],0];
   return <Figure id={id} equivalent={`Oblique drawing of the three-channel plane x₃=0. Query ${vector(query)} projects to ${vector(retained)}, residual (0,0,${query[2]}). Screen lengths are not three-dimensional distances. ${restoration?'Restoring this residual is a separate reconstruction policy.':'Rank is 2; three-direction whitening is refused.'}`}>
     <Panels><Plane label="oblique 3D view; screen length is not 3D distance" domain={[-3,5]} points={[{id:'Q',value:project(query),color:C.query},{id:'projection',value:project(retained)}]} vectors={[{end:[3,0],label:'channel x₁ axis'},{end:[0,3],label:'channel x₂ axis'},{end:project([0,0,3]),color:C.dim,label:'channel x₃ axis'},{start:project(retained),end:project(query),color:C.residual,label:'omitted residual'}]}>{({x,y})=><polygon points={[[-2,-2],[2,-2],[2,2],[-2,2]].map(([a,b])=>`${x(a)},${y(b)}`).join(' ')} fill="none" stroke={C.dim} strokeDasharray="4 3"/>}</Plane>
-    <Plane label="retained plane: true equal-scale x₁,x₂" domain={[-3,3]} points={[...samplePoints(SOURCE),{id:'Q',value:query.slice(0,2),color:C.query}]}/></Panels>
-    <Matrix name={restoration?'two declared inverse policies':'positive-rank support'} headers={['channel 1','channel 2','channel 3']} rows={restoration?[retained,[0,0,query[2]],query]:[[1,0,0],[0,1,0],[0,0,0]]} rowLabels={restoration?['retained inverse','omitted residual','restore residual']:['positive direction','positive direction','zero variance: refuse']}/>
+    <Plane label="kept plane: true equal-scale x₁,x₂" domain={[-3,3]} points={[...samplePoints(SOURCE),{id:'Q',value:query.slice(0,2),color:C.query}]}/></Panels>
+    <Matrix name={restoration?'two declared inverse policies':'positive-rank support'} headers={['channel 1','channel 2','channel 3']} rows={restoration?[retained,[0,0,query[2]],query]:[[1,0,0],[0,1,0],[0,0,0]]} rowLabels={restoration?['plane-only inverse','omitted residual','restore residual']:['positive direction','positive direction','zero variance: refuse']}/>
   </Figure>;
 }
 const drawings={D01:SourceTraces,D02:WeightedBranches,D03:RowMixing,D04:InverseRulers,D05:Compensation,D06:Conditioning,D07:CoinLaw,D08:DependenceLaw,D09:WhiteEvents,D10:Centering,D11:CovarianceRulers,D12:Whitening,D13:Denominators,D14:WhiteFreedom,D15:RankPlane};

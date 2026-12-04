@@ -1,0 +1,250 @@
+== width 390 screen 844 controls 124 over 52
+Reset | 6001 | OL.nm-cells 
+Amount a of component 1 | 4341 | OL.nm-cells 
+Amount a of component 1 slider | 4239 | OL.nm-cells 
+Amount b of component 2 | 4208 | OL.nm-cells 
+Amount b of component 2 slider | 4001 | OL.nm-cells 
+H11 | 3802 | OL.nm-cells 
+H12 | null |  
+H13 | 3440 | OL.nm-cells 
+H21 | null |  
+H22 | 3241 | OL.nm-cells 
+H23 | 3060 | OL.nm-cells 
+feature 1 | 2735 | OL.nm-cells 
+feature 2 | 2727 | OL.nm-cells 
+feature 3 | 2603 | OL.nm-cells 
+The taught example | 1516 | OL.nm-cells 
+More of component 1 (a = 3) | 1307 | OL.nm-cells 
+Drop component 2 (b = 0) | 1150 | OL.nm-cells 
+Null case: a = 0, then edit H₁₁ | 994 | OL.nm-cells 
+Same third feature, different first (a = | 785 | OL.nm-cells 
+Save current mixture as reference | null |  
+Reset | 6307 | TABLE. 
+X[1,1] | 4595 | TABLE. 
+X[1,2] | 6528 | TABLE. 
+X[1,3] | 6347 | TABLE. 
+X[2,1] | 4052 | TABLE. 
+X[2,2] | 5934 | TABLE. 
+X[2,3] | 5753 | TABLE. 
+X[3,1] | 3510 | TABLE. 
+X[3,2] | 5443 | TABLE. 
+X[3,3] | 5262 | TABLE. 
+initial H[1,1] | 3488 | TABLE. 
+initial H[1,2] | 4464 | TABLE. 
+initial H[1,3] | 4283 | TABLE. 
+initial H[2,1] | 2945 | TABLE. 
+initial H[2,2] | 3921 | TABLE. 
+initial H[2,3] | 3740 | TABLE. 
+H[1,1] | null |  
+H[1,2] | 1728 | TABLE. 
+H[1,3] | 1662 | TABLE. 
+H[2,1] | 1596 | TABLE. 
+H[2,2] | 1530 | TABLE. 
+H[2,3] | 1464 | TABLE. 
+Apply setup and restart | null |  disabled
+The taught start | 1120 | TABLE. 
+Change X[1,2] from 1 to 2 | 963 | TABLE. 
+Start H₁₁ at 3 instead of 1 | 806 | TABLE. 
+Exact-fit null: X = W₁H₁ | 1554 | TABLE. 
+Update H | null |  
+Update W | 3505 | TABLE. 
+Back one phase | 4122 | TABLE. 
+Reset | 5055 | DIV.nm-image-panel 
+Reserved image1 of 60 · source row 242 · | 2787 | DIV.nm-image-panel 
+Component 1 · included · W = 0.1765 | 2600 | DIV.nm-image-panel 
+Component 2 · included · W = 0.7402 | 1762 | DIV.nm-image-panel 
+Component 3 · included · W = 0.3551 | 2189 | DIV.nm-image-panel 
+Component 4 · included · W = 0.0990 | 1984 | DIV.nm-image-panel 
+Component 5 · included · W = 0.2752 | 1778 | DIV.nm-image-panel 
+Component 6 · included · W = 0.6130 | 1573 | DIV.nm-image-panel 
+Component 7 · included · W = 0.1858 | 1367 | DIV.nm-image-panel 
+Component 8 · included · W = 0.0000 | 1162 | DIV.nm-image-panel 
+Row 1, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 1, column 2, value 0 | 0 | DIV.nm-image-panel 
+Row 1, column 3, value 0.125 | 0 | DIV.nm-image-panel 
+Row 1, column 4, value 0.75 | 0 | DIV.nm-image-panel 
+Row 1, column 5, value 0.75 | 0 | DIV.nm-image-panel 
+Row 1, column 6, value 0 | 0 | DIV.nm-image-panel 
+Row 1, column 7, value 0 | 0 | DIV.nm-image-panel 
+Row 1, column 8, value 0 | 0 | DIV.nm-image-panel 
+Row 2, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 2, column 2, value 0 | 0 | DIV.nm-image-panel 
+Row 2, column 3, value 0.4375 | 0 | DIV.nm-image-panel 
+Row 2, column 4, value 1 | 0 | DIV.nm-image-panel 
+Row 2, column 5, value 0.9375 | 0 | DIV.nm-image-panel 
+Row 2, column 6, value 0.5625 | 0 | DIV.nm-image-panel 
+Row 2, column 7, value 0.0625 | 0 | DIV.nm-image-panel 
+Row 2, column 8, value 0 | 0 | DIV.nm-image-panel 
+Row 3, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 3, column 2, value 0 | 0 | DIV.nm-image-panel 
+Row 3, column 3, value 0.375 | 0 | DIV.nm-image-panel 
+Row 3, column 4, value 0.875 | 0 | DIV.nm-image-panel 
+Row 3, column 5, value 0.8125 | 0 | DIV.nm-image-panel 
+Row 3, column 6, value 0.9375 | 0 | DIV.nm-image-panel 
+Row 3, column 7, value 0.1875 | 0 | DIV.nm-image-panel 
+Row 3, column 8, value 0 | 0 | DIV.nm-image-panel 
+Row 4, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 4, column 2, value 0 | 0 | DIV.nm-image-panel 
+Row 4, column 3, value 0.0625 | 0 | DIV.nm-image-panel 
+Row 4, column 4, value 1 | 0 | DIV.nm-image-panel 
+Row 4, column 5, value 1 | 0 | DIV.nm-image-panel 
+Row 4, column 6, value 0.25 | 0 | DIV.nm-image-panel 
+Row 4, column 7, value 0 | 0 | DIV.nm-image-panel 
+Row 4, column 8, value 0 | 0 | DIV.nm-image-panel 
+Row 5, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 5, column 2, value 0 | 0 | DIV.nm-image-panel 
+Row 5, column 3, value 0.4375 | 0 | DIV.nm-image-panel 
+Row 5, column 4, value 1 | 0 | DIV.nm-image-panel 
+Row 5, column 5, value 0.875 | 0 | DIV.nm-image-panel 
+Row 5, column 6, value 0 | 0 | DIV.nm-image-panel 
+Row 5, column 7, value 0 | 0 | DIV.nm-image-panel 
+Row 5, column 8, value 0 | 0 | DIV.nm-image-panel 
+Row 6, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 6, column 2, value 0.0625 | 0 | DIV.nm-image-panel 
+Row 6, column 3, value 0.9375 | 0 | DIV.nm-image-panel 
+Row 6, column 4, value 0.5625 | 0 | DIV.nm-image-panel 
+Row 6, column 5, value 1 | 0 | DIV.nm-image-panel 
+Row 6, column 6, value 0.3125 | 0 | DIV.nm-image-panel 
+Row 6, column 7, value 0 | 0 | DIV.nm-image-panel 
+Row 6, column 8, value 0 | 0 | DIV.nm-image-panel 
+Row 7, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 7, column 2, value 0.125 | 0 | DIV.nm-image-panel 
+Row 7, column 3, value 0.8125 | 0 | DIV.nm-image-panel 
+Row 7, column 4, value 0.8125 | 0 | DIV.nm-image-panel 
+Row 7, column 5, value 1 | 0 | DIV.nm-image-panel 
+Row 7, column 6, value 0.625 | 0 | DIV.nm-image-panel 
+Row 7, column 7, value 0 | 0 | DIV.nm-image-panel 
+Row 7, column 8, value 0 | 0 | DIV.nm-image-panel 
+Row 8, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 8, column 2, value 0 | 0 | DIV.nm-image-panel 
+Row 8, column 3, value 0.0625 | 0 | DIV.nm-image-panel 
+Row 8, column 4, value 0.6875 | 0 | DIV.nm-image-panel 
+Row 8, column 5, value 0.75 | 0 | DIV.nm-image-panel 
+Row 8, column 6, value 0.3125 | 0 | DIV.nm-image-panel 
+Row 8, column 7, value 0 | 0 | DIV.nm-image-panel 
+Row 8, column 8, value 0 | 0 | DIV.nm-image-panel 
+== width 1280 screen 900 controls 124 over 33
+Reset | 2523 | OL.nm-cells 
+Amount a of component 1 | 1752 | OL.nm-cells 
+Amount a of component 1 slider | 1650 | OL.nm-cells 
+Amount b of component 2 | 1880 | OL.nm-cells 
+Amount b of component 2 slider | 1708 | OL.nm-cells 
+H11 | 1907 | OL.nm-cells 
+H12 | null |  
+H13 | 1508 | OL.nm-cells 
+H21 | null |  
+H22 | 1636 | OL.nm-cells 
+H23 | 1636 | OL.nm-cells 
+feature 1 | 1346 | OL.nm-cells 
+feature 2 | 1346 | OL.nm-cells 
+feature 3 | 1346 | OL.nm-cells 
+The taught example | 774 | OL.nm-cells 
+More of component 1 (a = 3) | 669 | OL.nm-cells 
+Drop component 2 (b = 0) | 622 | OL.nm-cells 
+Null case: a = 0, then edit H₁₁ | 517 | OL.nm-cells 
+Same third feature, different first (a = | 354 | OL.nm-cells 
+Save current mixture as reference | null |  
+Reset | 2572 | TABLE. 
+X[1,1] | 1847 | TABLE. 
+X[1,2] | 3755 | TABLE. 
+X[1,3] | 3755 | TABLE. 
+X[2,1] | 1847 | TABLE. 
+X[2,2] | 3574 | TABLE. 
+X[2,3] | 3574 | TABLE. 
+X[3,1] | 1666 | TABLE. 
+X[3,2] | 3574 | TABLE. 
+X[3,3] | 3393 | TABLE. 
+initial H[1,1] | 1825 | TABLE. 
+initial H[1,2] | 2776 | TABLE. 
+initial H[1,3] | 2776 | TABLE. 
+initial H[2,1] | 1773 | TABLE. 
+initial H[2,2] | 2543 | TABLE. 
+initial H[2,3] | 2543 | TABLE. 
+H[1,1] | null |  
+H[1,2] | 851 | TABLE. 
+H[1,3] | 851 | TABLE. 
+H[2,1] | 851 | TABLE. 
+H[2,2] | 785 | TABLE. 
+H[2,3] | 785 | TABLE. 
+Apply setup and restart | null |  disabled
+The taught start | 598 | TABLE. 
+Change X[1,2] from 1 to 2 | 493 | TABLE. 
+Start H₁₁ at 3 instead of 1 | 388 | TABLE. 
+Exact-fit null: X = W₁H₁ | 672 | TABLE. 
+Update H | null |  
+Update W | 2780 | TABLE. 
+Back one phase | 3038 | TABLE. 
+Reset | 2254 | DIV.nm-image-panel 
+Reserved image1 of 60 · source row 242 · | 1337 | DIV.nm-image-panel 
+Component 1 · included · W = 0.1765 | 930 | DIV.nm-image-panel 
+Component 2 · included · W = 0.7402 | 880 | DIV.nm-image-panel 
+Component 3 · included · W = 0.3551 | 726 | DIV.nm-image-panel 
+Component 4 · included · W = 0.0990 | 676 | DIV.nm-image-panel 
+Component 5 · included · W = 0.2752 | 575 | DIV.nm-image-panel 
+Component 6 · included · W = 0.6130 | 421 | DIV.nm-image-panel 
+Component 7 · included · W = 0.1858 | 371 | DIV.nm-image-panel 
+Component 8 · included · W = 0.0000 | 269 | DIV.nm-image-panel 
+Row 1, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 1, column 2, value 0 | 0 | DIV.nm-image-panel 
+Row 1, column 3, value 0.125 | 0 | DIV.nm-image-panel 
+Row 1, column 4, value 0.75 | 0 | DIV.nm-image-panel 
+Row 1, column 5, value 0.75 | 0 | DIV.nm-image-panel 
+Row 1, column 6, value 0 | 0 | DIV.nm-image-panel 
+Row 1, column 7, value 0 | 0 | DIV.nm-image-panel 
+Row 1, column 8, value 0 | 0 | DIV.nm-image-panel 
+Row 2, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 2, column 2, value 0 | 0 | DIV.nm-image-panel 
+Row 2, column 3, value 0.4375 | 0 | DIV.nm-image-panel 
+Row 2, column 4, value 1 | 0 | DIV.nm-image-panel 
+Row 2, column 5, value 0.9375 | 0 | DIV.nm-image-panel 
+Row 2, column 6, value 0.5625 | 0 | DIV.nm-image-panel 
+Row 2, column 7, value 0.0625 | 0 | DIV.nm-image-panel 
+Row 2, column 8, value 0 | 0 | DIV.nm-image-panel 
+Row 3, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 3, column 2, value 0 | 0 | DIV.nm-image-panel 
+Row 3, column 3, value 0.375 | 0 | DIV.nm-image-panel 
+Row 3, column 4, value 0.875 | 0 | DIV.nm-image-panel 
+Row 3, column 5, value 0.8125 | 0 | DIV.nm-image-panel 
+Row 3, column 6, value 0.9375 | 0 | DIV.nm-image-panel 
+Row 3, column 7, value 0.1875 | 0 | DIV.nm-image-panel 
+Row 3, column 8, value 0 | 0 | DIV.nm-image-panel 
+Row 4, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 4, column 2, value 0 | 0 | DIV.nm-image-panel 
+Row 4, column 3, value 0.0625 | 0 | DIV.nm-image-panel 
+Row 4, column 4, value 1 | 0 | DIV.nm-image-panel 
+Row 4, column 5, value 1 | 0 | DIV.nm-image-panel 
+Row 4, column 6, value 0.25 | 0 | DIV.nm-image-panel 
+Row 4, column 7, value 0 | 0 | DIV.nm-image-panel 
+Row 4, column 8, value 0 | 0 | DIV.nm-image-panel 
+Row 5, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 5, column 2, value 0 | 0 | DIV.nm-image-panel 
+Row 5, column 3, value 0.4375 | 0 | DIV.nm-image-panel 
+Row 5, column 4, value 1 | 0 | DIV.nm-image-panel 
+Row 5, column 5, value 0.875 | 0 | DIV.nm-image-panel 
+Row 5, column 6, value 0 | 0 | DIV.nm-image-panel 
+Row 5, column 7, value 0 | 0 | DIV.nm-image-panel 
+Row 5, column 8, value 0 | 0 | DIV.nm-image-panel 
+Row 6, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 6, column 2, value 0.0625 | 0 | DIV.nm-image-panel 
+Row 6, column 3, value 0.9375 | 0 | DIV.nm-image-panel 
+Row 6, column 4, value 0.5625 | 0 | DIV.nm-image-panel 
+Row 6, column 5, value 1 | 0 | DIV.nm-image-panel 
+Row 6, column 6, value 0.3125 | 0 | DIV.nm-image-panel 
+Row 6, column 7, value 0 | 0 | DIV.nm-image-panel 
+Row 6, column 8, value 0 | 0 | DIV.nm-image-panel 
+Row 7, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 7, column 2, value 0.125 | 0 | DIV.nm-image-panel 
+Row 7, column 3, value 0.8125 | 0 | DIV.nm-image-panel 
+Row 7, column 4, value 0.8125 | 0 | DIV.nm-image-panel 
+Row 7, column 5, value 1 | 0 | DIV.nm-image-panel 
+Row 7, column 6, value 0.625 | 0 | DIV.nm-image-panel 
+Row 7, column 7, value 0 | 0 | DIV.nm-image-panel 
+Row 7, column 8, value 0 | 0 | DIV.nm-image-panel 
+Row 8, column 1, value 0 | 0 | DIV.nm-image-panel 
+Row 8, column 2, value 0 | 0 | DIV.nm-image-panel 
+Row 8, column 3, value 0.0625 | 0 | DIV.nm-image-panel 
+Row 8, column 4, value 0.6875 | 0 | DIV.nm-image-panel 
+Row 8, column 5, value 0.75 | 0 | DIV.nm-image-panel 
+Row 8, column 6, value 0.3125 | 0 | DIV.nm-image-panel 
+Row 8, column 7, value 0 | 0 | DIV.nm-image-panel 
+Row 8, column 8, value 0 | 0 | DIV.nm-image-panel 

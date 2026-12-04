@@ -1,0 +1,56 @@
+/* Drawings and labs for Arrays, Strings & Hash Maps (and its bitwise branch).
+   Vocabulary: a storage slot is a charcoal rectangle with a sand outline; the slot the current step
+   reads or writes has an amber outline and amber tint; spare capacity is a dashed, dimmed slot.
+   A reference is an arrow leaving a dot inside its slot. Identity hues follow one key, code point or
+   word across every view: blue, violet, amber, rose and sand. Blue dashed cells are positions a shift
+   fills rather than moves. A set bit (1) is amber-tinted and bold; 0 stays charcoal. No green or olive.
+   Text sizes are explicit classes so shared narrow-width SVG rules do not override them. */
+.am-figure { margin: 1.6em 0 1.4em; min-width: 0; max-width: 100%; color: #ddd5c6; }
+.am-figure figcaption, .am-caption { margin: .2em 0 .8em; color: #cfc6b6; line-height: 1.65; }
+.am-svg { display: block; width: 100%; max-width: 26em; height: auto; margin: .6em 0; overflow: visible; }
+.am-svg.is-wide { max-width: 30em; }
+.am-svg text { font-family: inherit; fill: #e6dccb; }
+.am-svg .am-mono { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+.am-svg .t13 { font-size: 13px; }
+.am-svg .t14 { font-size: 14px; }
+.am-svg .t15 { font-size: 15px; }
+.am-svg .t16 { font-size: 16px; }
+.am-svg .t17 { font-size: 17px; }
+.am-svg .t18 { font-size: 18px; }
+.am-svg .t20 { font-size: 20px; }
+.am-svg .is-dim { fill: #bfb39c; }
+.am-svg .is-bold { font-weight: 700; }
+.am-svg .is-amber { fill: #eec06a; }
+.am-svg .is-blue { fill: #8dbcf0; }
+.am-svg .is-violet { fill: #c6b0f0; }
+.am-svg .is-rose { fill: #ee9f8d; }
+.am-svg .is-sand { fill: #e8dcc0; }
+.am-svg .am-slot { fill: #1d1a15; stroke: #8f8064; stroke-width: 1.2; }
+.am-svg .am-slot.is-active { fill: #3b2e16; stroke: #eec06a; stroke-width: 3; }
+.am-svg .am-slot.is-spare { fill: none; stroke: #6f6552; stroke-dasharray: 5 4; }
+.am-svg .am-slot.is-one { fill: #3d2f15; stroke: #e2b45c; }
+.am-svg .am-slot.is-fill { fill: #15202c; stroke: #8dbcf0; stroke-dasharray: 4 3; }
+.am-svg .am-slot.is-out { fill: none; stroke: #5f574a; stroke-dasharray: 2 3; }
+.am-svg .am-slot.is-object { fill: #211d17; stroke: #b8a988; }
+.am-svg .am-slot.hue-blue { stroke: #8dbcf0; }
+.am-svg .am-slot.hue-violet { stroke: #c6b0f0; }
+.am-svg .am-slot.hue-amber { stroke: #eec06a; }
+.am-svg .am-slot.hue-rose { stroke: #ee9f8d; }
+.am-svg .am-slot.hue-sand { stroke: #e8dcc0; }
+.am-svg .am-slot.is-present { fill: #29231a; }
+.am-svg .am-line { fill: none; stroke: #b8a988; stroke-width: 1.6; }
+.am-svg .am-line.is-amber { stroke: #eec06a; stroke-width: 2.2; }
+.am-svg .am-line.is-blue { stroke: #8dbcf0; }
+.am-svg .am-line.is-violet { stroke: #c6b0f0; }
+.am-svg .am-line.is-rose { stroke: #ee9f8d; }
+.am-svg .am-line.is-sand { stroke: #e8dcc0; }
+.am-svg .am-line.is-rule { stroke: #4f4635; stroke-width: 1; }
+.am-svg .am-dot { fill: #e8dcc0; }
+
+/* Labs in this lesson sit inline: no frame or banner, controls under the drawing they change. */
+.am-lab { margin: 1.4em 0 1.8em; min-width: 0; color: #ddd5c6; }
+.am-lab .am-controls { display: flex; flex-wrap: wrap; gap: .6em 1em; align-items: end; margin: .4em 0 .8em; }
+.am-lab .am-controls label { display: grid; gap: .3em; flex: 1 1 12em; min-width: 0; font-size: .9em; }
+.am-lab .am-readout { margin: .5em 0; color: #eec06a; font-weight: 600; line-height: 1.6; }
+.am-lab .am-note { color: #cfc6b6; line-height: 1.65; }
+.am-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

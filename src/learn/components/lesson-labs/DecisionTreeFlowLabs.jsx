@@ -203,20 +203,27 @@ export function PermutationRelianceLab() {
   const [mode,setMode]=useState('copy'); const rows=permutationRows(mode);
   const accuracy=rows.filter(row=>row.label===row.predicted).length/4;
   return <FlowLab id="tree-permutation" label="Trace donor rows into a frozen predictor that reads only x₁">
-    <TreeDrawing name="tree-permutation-donor-wires" width={800} height={425} description="Separate feature cells have their own donor-row wires; the frozen rule reads only the changed first coordinate">
-      <TreeLabel x={135} y={27}>original x₁ | x₂</TreeLabel><TreeLabel x={535} y={27}>changed x₁ | x₂</TreeLabel><TreeLabel x={725} y={27}>frozen output</TreeLabel>
+    <TreeDrawing name="tree-permutation-donor-wires" width={420} height={690} description="Separate feature cells have their own donor-row wires; the frozen rule reads only the changed first coordinate"
+      caption="Upper panel: each changed cell is wired from the row that donated its value. Lower panel: the frozen rule reads only the changed x₁ and returns its prediction beside the true label y.">
+      <TreeLabel x={210} y={27}>original x₁ | x₂ → changed x₁ | x₂</TreeLabel>
       {rows.map((row,i)=><g key={i}>
-        <TreeLabel x={24} y={87+i*77}>ID {row.id}</TreeLabel>
+        <TreeLabel x={22} y={87+i*77}>ID {row.id}</TreeLabel>
         {[0,1].map(feature=>{
           const shuffled=mode==='group'||(mode==='used'?feature===0:feature===1);
           const donor=shuffled?[2,3,0,1][i]:i;
-          const source=85+feature*100,target=485+feature*100;
-          const points=feature===0?[[source,58+donor*77],[source,47+donor*77],[260+i*6,47+donor*77],[260+i*6,81+i*77],[target-30,81+i*77]]:[[source+30,81+donor*77],[345+i*6,81+donor*77],[345+i*6,112+i*77],[target,112+i*77],[target,104+i*77]];
-          return <g key={feature}><TreeWire points={points}/><TreeValue x={source} y={81+i*77} width={60} role="input">{row.original[feature]}</TreeValue><TreeValue x={target} y={81+i*77} width={60} role="input">{row.transformed[feature]}</TreeValue></g>;
+          const source=75+feature*60,target=300+feature*60;
+          const points=feature===0?[[source,58+donor*77],[source,47+donor*77],[185+i*7,47+donor*77],[185+i*7,81+i*77],[target-25,81+i*77]]:[[source+25,81+donor*77],[230+i*7,81+donor*77],[230+i*7,114+i*77],[target,114+i*77],[target,104+i*77]];
+          return <g key={feature}><TreeWire points={points}/><TreeValue x={source} y={81+i*77} width={50} role="input">{row.original[feature]}</TreeValue><TreeValue x={target} y={81+i*77} width={50} role="input">{row.transformed[feature]}</TreeValue></g>;
         })}
-        <TreeWire points={[[485,104+i*77],[485,124+i*77],[635,124+i*77],[635,81+i*77],[660,81+i*77]]}/><TreeValue x={725} y={81+i*77} width={130}>{row.predicted}; y={row.label}</TreeValue>
       </g>)}
-      <TreeLabel x={400} y={414}>Selected columns use donor IDs 3,4,1,2; the rule reads x₁</TreeLabel>
+      <TreeLabel x={210} y={384}>selected columns use donor IDs 3,4,1,2</TreeLabel>
+      <TreeLabel x={210} y={436}>frozen rule reads changed x₁</TreeLabel>
+      {rows.map((row,i)=><g key={`rule-${i}`}>
+        <TreeLabel x={40} y={486+i*58}>ID {row.id}</TreeLabel>
+        <TreeValue x={120} y={480+i*58} width={50} role="input">{row.transformed[0]}</TreeValue>
+        <TreeWire points={[[145,480+i*58],[213,480+i*58]]}/>
+        <TreeValue x={300} y={480+i*58} width={170}>predict {row.predicted}; y = {row.label}</TreeValue>
+      </g>)}
     </TreeDrawing>
     <FlowControls><TreeSelect name="Columns sharing the donor order" value={mode} onChange={setMode} options={[["copy",'Unused copy x₂'],['used','Used x₁'],['group','Both columns as a group']]}/></FlowControls>
     <TreeReset onReset={()=>setMode('copy')}/>

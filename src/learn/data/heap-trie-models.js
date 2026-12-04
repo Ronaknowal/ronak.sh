@@ -60,7 +60,9 @@ export function heapOperationTrace(values = HEAP_SAMPLE, operation = 'push', key
     settledRoots = [];
   let comparisonCount = 0,
     swapCount = 0,
-    popped = null;
+    popped = null,
+    // Current array index of the value being repaired (pushed, moved to the root, or sinking during build).
+    movingIndex = null;
   const save = (phase, note, fields = {}) => trace.push(clone({
     heap,
     phase,
@@ -70,6 +72,7 @@ export function heapOperationTrace(values = HEAP_SAMPLE, operation = 'push', key
     comparisonCount,
     swapCount,
     popped,
+    movingIndex,
     settledRoots,
     activeIndices: [],
     comparedIndices: [],
@@ -77,7 +80,7 @@ export function heapOperationTrace(values = HEAP_SAMPLE, operation = 'push', key
     result: null,
     ...fields
   }));
-  save('Read the array as a complete tree', 'Array positions are filled level by level, left to right. Only parent–child order is required; the whole array need not be sorted.');
+  save('Read the array as a complete tree', 'Array positions are filled level by level, left to right. Only the order between each parent and its children is required; the whole array need not be sorted.');
   if (heap.length > HEAP_LIMIT) {
     save('Browser size limit', `Use at most ${HEAP_LIMIT} values in this investigation.`, {
       result: 'limit'
@@ -93,6 +96,7 @@ export function heapOperationTrace(values = HEAP_SAMPLE, operation = 'push', key
   const swap = (first, second) => {
     [heap[first], heap[second]] = [heap[second], heap[first]];
     swapCount++;
+    if (movingIndex === first) movingIndex = second;else if (movingIndex === second) movingIndex = first;
     save('Swap the two values', `Indices ${first} and ${second} exchange their values. Array cells and tree positions keep the same indices.`, {
       activeIndices: [first, second],
       swappedIndices: [first, second]
@@ -133,6 +137,7 @@ export function heapOperationTrace(values = HEAP_SAMPLE, operation = 'push', key
     }
     heap.push(key);
     let child = heap.length - 1;
+    movingIndex = child;
     save('Append at the next complete-tree position', `Place ${key} at array index ${child}. Only its ancestor path can need repair.`, {
       activeIndices: [child]
     });
@@ -158,6 +163,7 @@ export function heapOperationTrace(values = HEAP_SAMPLE, operation = 'push', key
     const tail = heap.pop();
     if (heap.length) {
       heap[0] = tail;
+      movingIndex = 0;
       save('Move the last value into the root slot', `Return minimum ${popped}; move last value ${tail} to index 0. Removing the last cell preserves complete shape. Repair may be needed below the root.`, {
         activeIndices: [0]
       });
@@ -165,6 +171,7 @@ export function heapOperationTrace(values = HEAP_SAMPLE, operation = 'push', key
     } else save('Remove the only value', `Return ${popped}. The array is now empty.`);
   } else {
     for (let start = Math.floor(heap.length / 2) - 1; start >= 0; start--) {
+      movingIndex = start;
       save('Repair the next internal subtree', `Start at index ${start}. Its child subtrees have already been heapified, or are leaves.`, {
         activeIndices: [start]
       });
@@ -287,10 +294,10 @@ export function topKStreamTrace(stream = TOP_K_SAMPLE, k = 3) {
       note = `${entry.value} exceeds boundary ${removed.value}; retain it and discard occurrence #${removed.sourceIndex + 1}. Repair the min-heap.`;
     } else {
       discarded.push(entry);
-      note = `${entry.value} does not exceed boundary ${heap[0].value}. Discard this occurrence; a tie can keep either equal-valued occurrence.`;
+      note = `${entry.value} does not exceed boundary ${heap[0].value}. Discard this occurrence; a tie can keep either occurrence of that value.`;
     }
     processed++;
-    save('Commit the prefix result', `${note} ${processed < k ? `Only ${processed} values have arrived: there is no kth-largest value yet.` : `The kth-largest value of this prefix is ${heap[0].value}.`}`, entry, {
+    save('Commit the prefix result', `${note} ${processed < k ? `Only ${processed} values have arrived: there is no kth‑largest value yet.` : `The kth‑largest value of this prefix is ${heap[0].value}.`}`, entry, {
       prefixComplete: true
     });
   }

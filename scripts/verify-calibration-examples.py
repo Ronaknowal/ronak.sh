@@ -60,8 +60,8 @@ EVIDENCE = ROOT / "docs/teaching/evidence/calibration-native.json"
 WORKSPACE = ROOT / "scratch/calibration-programs"
 PYTHON = sys.executable
 
-PACKET_CALCULATIONS_SHA = "c2884d2a47fa601b5f1b8aeee35afe4ad6074490cf9b62c71903d6d081ea21a2"
-PACKET_EXPERIMENTS_SHA = "92463e8a10ed7e338fb3c8af411a4ca5d76fabb020b84fb7b0c941ab6d7c0e19"
+PACKET_CALCULATIONS_SHA = "89c328dc9dcebb27c8e0a8dbcb6a442b4f8408a3c110061928aa730bec2c2fb5"
+PACKET_EXPERIMENTS_SHA = "a7913ea91069524296acfb82ee2e2b8a1ee9ea3cc054908b960ecc7a4c9fec70"
 
 write = "--write" in sys.argv
 oracle_count = 0

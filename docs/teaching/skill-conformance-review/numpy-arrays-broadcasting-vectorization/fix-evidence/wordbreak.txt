@@ -1,0 +1,4 @@
+1280 R2 [open column] word-broken:one-dimensional
+390 R2 [open cells] word-broken:one-dimensional
+390 R6 [open outer] word-broken:self-differences.
+768 R6 [open outer] word-broken:self-differences.

@@ -68,7 +68,7 @@ PROGRAMS = [
         "key": "pgmpy",
         "file": "pgmpy-example.py",
         "origin": "packet file",
-        "sha256": "65af22d06e68385fe4c12176d85e5434c626719a4c53dd30a7334fe76f4af6f1",
+        "sha256": "5f3420a1e2bd8d32e7356b35bf80b8cda36f50b9386e7a82f483a6162c02f779",
         "title": "Optional: the same five-node network through pgmpy",
         "question": "the same tables handed to a library, with the state order and the parent-column order "
                     "written out explicitly. Should its answer agree with the enumeration above to the last digit?",

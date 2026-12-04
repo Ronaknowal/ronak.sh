@@ -1,0 +1,38 @@
+width 390 (screen 844): 60 controls, 23 over one screen, 37 changed no drawing
+  lab: 60 controls; over 23; none 37; max 4573; min 954
+      Reset 3709
+      Data preference z 2257
+      Data preference z slider 2156
+      Strength λ 2014
+      Strength λ slider 1970
+      Mixing fraction ρ 1770
+      Mixing fraction ρ slider 1726
+      Baseline: z = 0.4, λ = 1, lasso 1535
+      Contrast: z = 1.4 1430
+      Null: z = −0.6 1325
+      Null: λ = 0 1220
+      Family comparison at z = 3 954
+      Reset 4573
+      Input x₁ 3339
+      Input x₂ 3101
+      Coefficient w₁ 3035
+      Coefficient w₂ 2854
+      Keep probability q 2435
+      Keep probability q slider 2333
+      Baseline: x = (2, 1), w = (1, −1), y = 1 2090
+      Contrast: q = 1 1985
+      Practice 5: x = (1, 2), w = (2, 0), y =  1892
+      Null: change the target to 3 1620
+width 1280 (screen 900): 60 controls, 10 over one screen, 37 changed no drawing
+  lab: 60 controls; over 10; none 37; max 2020; min 492
+      Reset 1611
+      Strength λ 938
+      Reset 2020
+      Input x₁ 1478
+      Input x₂ 1478
+      Coefficient w₁ 1478
+      Coefficient w₂ 1298
+      Keep probability q 1246
+      Keep probability q slider 1202
+      Baseline: x = (2, 1), w = (1, −1), y = 1 1005
+

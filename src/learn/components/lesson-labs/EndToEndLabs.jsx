@@ -1,562 +1,296 @@
 import { useState } from 'react';
+import { Investigation } from './LessonInvestigation.jsx';
 import {
-  Canvas, CheckboxSet, Count, CostField, HundredthsField, Investigation, Legend, PlotFrame, LiveResult,
-  Score, Select, Table, asInput, fixed, useHeldOut, useInvestigation,
+  Canvas, Choice, CultivarMark, Label, NAMES, NumberSlider, Score, Table, asInput, clampX, fixed, ink,
+  round, textWidth,
 } from './EndToEndShared.jsx';
+import { Axes } from './EndToEndFigures.jsx';
 import {
-  CUTOFF_MAX_HUNDREDTHS, CUTOFF_MIN_HUNDREDTHS, DEFERRAL_CASES, SCORE_MAX_HUNDREDTHS, SCORE_MIN_HUNDREDTHS,
-  THRESHOLD_MAX_HUNDREDTHS, THRESHOLD_MIN_HUNDREDTHS, SELECTION_METRICS, acceptanceComparison,
-  acceptanceLedger, acceptanceRailGeometry, asSelectionCriterion, candidateByKey, candidateOrder,
-  cutoffValue, eligibleByDeclaration, flavanoidStripGeometry, scatterGeometry, selectionOutcome,
-  sliceComparison,
+  SELECTION_METRICS, acceptanceLedger, asSelectionCriterion, candidateByKey, candidateOrder,
+  eligibleByDeclaration, selectionOutcome, sliceComparison, validationRows,
 } from '../../data/endtoend-models.js';
 import { endToEndData } from '../../data/endtoend-data.js';
 
+/* ============================================= which measure chooses which model */
 
+const MEASURE_TEXT = {
+  validationBalancedAccuracy: 'balanced accuracy',
+  validationAccuracy: 'accuracy',
+  validationLogLoss: 'log loss',
+};
 
-const stateKey = state => JSON.stringify(state);
-const MODEL_OPTIONS = candidateOrder.map(key => [key, candidateByKey[key].short]);
-
-/* ====================================== investigation B · development errors */
-
-const SLICE_PRESETS = [
-  ['The cutoff the lesson used, lower side', { cutoffHundredths: 400, side: 'lower' }],
-  ['The same cutoff, upper side', { cutoffHundredths: 400, side: 'upper' }],
-  ['A cutoff no specimen falls below', { cutoffHundredths: 0, side: 'lower' }],
-  ['Compare a candidate with itself', { reference: 'linear_two', candidate: 'linear_two' }],
-];
-
-export function DevelopmentErrorLab() {
-  const state = useInvestigation({
-    reference: 'linear_two', candidate: 'linear_three', cutoffHundredths: 400, side: 'lower',
-  }, stateKey);
-  const [selectedId, setSelectedId] = useState(null);
-  const draft = state.draft;
-  const shown = state.result;
-
-  const calculateInputs = inputs => {
-    const comparison = sliceComparison(inputs);
-    if (comparison.outcome === null) {
-      return { outcome: null, value: null, comparison, explain: comparison.explain };
-    }
-    return {
-      outcome: comparison.outcome,
-      
-      value: comparison.candidateErrors,
-      comparison,
-      explain: `${comparison.explain} The difference is `
-        + `${comparison.difference > 0 ? '+' : ''}${comparison.difference}, made of `
-        + `${comparison.repairedIds.length} repaired `
-        + `(${comparison.repairedIds.join(', ') || 'none'}) and ${comparison.brokenIds.length} newly wrong `
-        + `(${comparison.brokenIds.join(', ') || 'none'}).`,
-    };
-  };
-
-  
-  const geometry = scatterGeometry({
-    cutoffHundredths: draft.cutoffHundredths, side: draft.side,
-    reference: draft.reference, candidate: draft.candidate,
-  });
-  const strip = flavanoidStripGeometry({ selectedId });
-  const inSliceIds = geometry.points.filter(point => point.inSlice).map(point => point.id);
-  const selected = geometry.points.find(point => point.id === selectedId) ?? null;
-  const comparison = shown?.calculation.comparison ?? null;
-
-  return <Investigation investigationKey="slice" title="Investigation B · follow specimens, not just scores"
-    question={'The 36 development specimens sit at their measured alcohol and colour intensity. Choose a '
-      + 'colour-intensity cutoff and a side, pick the two candidates to compare inside that slice, and say '
-      + 'whether the candidate will make fewer, the same number of, or more errors there than the reference '
-      + 'does.'}
-    role={{ kind: 'development', text: 'Every number in this investigation is a validation measurement on the '
-      + '36 development specimens. The 36 test specimens are not in this explorer at all, and no quantity '
-      + 'here is an estimate of performance on a new specimen.' }}
-    note="Reset returns the comparison to linear_two against linear_three, the cutoff to 4, the lower side, and clears the selected specimen."
-    onReset={() => { state.reset(); setSelectedId(null); }}>
-
+export function CandidateSelectionLab() {
+  const [metricKey, setMetricKey] = useState('validationBalancedAccuracy');
+  const metric = SELECTION_METRICS.find(entry => entry.key === metricKey);
+  const selection = selectionOutcome({ eligible: eligibleByDeclaration, metricKey });
+  const top = metric.direction === 'lower' ? 1.2 : 1;
+  const describe = `Horizontal bars of validation ${MEASURE_TEXT[metricKey]} for the four candidates: `
+    + candidateOrder.map(key => `${NAMES[key]} ${fixed(candidateByKey[key][metricKey].value, 3)}`).join(', ')
+    + `. ${metric.direction === 'lower' ? 'Lower is better.' : 'Higher is better.'} The selected candidate, `
+    + `${NAMES[selection.winner]}, is outlined in amber.`;
+  return <Investigation id="selection" kicker="Investigation" title="Which candidate does each measure choose?">
+    <figure className="ete-figure">
+      <Canvas label={describe} maxWidth={760} height={(W, fs) => 4 * 3.0 * fs + 4.2 * fs}>{({ width: W, fs }) => {
+        const x0 = 0.4 * fs;
+        const valueW = textWidth('0.888889 selected', fs) + 0.8 * fs;
+        const L = Math.max(4 * fs, W - x0 - valueW);
+        const rowH = 3.0 * fs;
+        const barH = 1.0 * fs;
+        const axisY = 4 * rowH + 0.2 * fs;
+        return <>
+          {candidateOrder.map((key, index) => {
+            const value = candidateByKey[key][metricKey].value;
+            const y = index * rowH;
+            const length = Math.min(1, value / top) * L;
+            const chosen = key === selection.winner;
+            const eligible = eligibleByDeclaration.includes(key);
+            return <g key={key}>
+              <Label x={x0} y={y + fs} fill={eligible ? ink.light : ink.muted}>
+                {NAMES[key]}{eligible ? '' : ' (not eligible)'}</Label>
+              <rect x={x0} y={y + 1.4 * fs} width={Math.max(1, length)} height={barH}
+                fill={eligible ? ink.neutral : ink.dim} />
+              {chosen && <rect x={x0 - 3} y={y + 1.4 * fs - 3} width={length + 6} height={barH + 6} fill="none"
+                stroke={ink.amber} strokeWidth="2" />}
+              <Label x={x0 + length + 0.5 * fs} y={y + 1.4 * fs + 0.82 * fs} fill={chosen ? ink.amber : ink.text}>
+                {fixed(value, 6)}{chosen ? ' selected' : ''}</Label>
+            </g>;
+          })}
+          <line className="ete-axis" x1={x0} x2={x0 + L} y1={axisY} y2={axisY} />
+          {(top === 1 ? [0, 0.5, 1] : [0, 0.6, 1.2]).map(value => <g key={value}>
+            <line className="ete-axis" x1={x0 + (value / top) * L} x2={x0 + (value / top) * L} y1={axisY} y2={axisY + 5} />
+            <Label x={clampX(x0 + (value / top) * L, textWidth(String(value), fs), W)} y={axisY + 6 + fs}
+              anchor="middle" fill={ink.muted}>{String(value)}</Label>
+          </g>)}
+          <Label x={x0} y={axisY + 3.0 * fs} fill={ink.muted}>
+            {metric.direction === 'lower' ? `${MEASURE_TEXT[metricKey]}, lower is better` : `validation ${MEASURE_TEXT[metricKey]}`}</Label>
+        </>;
+      }}</Canvas>
+    </figure>
     <div className="ete-controls">
-      <Select label="Reference candidate" value={draft.reference} options={MODEL_OPTIONS}
-        onChange={value => state.edit({ reference: value })}
-        hint="Choosing the same candidate on both sides is supported; it is the null case." />
-      <Select label="Candidate being compared" value={draft.candidate} options={MODEL_OPTIONS}
-        onChange={value => state.edit({ candidate: value })} />
-      <HundredthsField label="Colour-intensity cutoff" hundredths={draft.cutoffHundredths}
-        min={CUTOFF_MIN_HUNDREDTHS} max={CUTOFF_MAX_HUNDREDTHS}
-        onChange={value => state.edit({ cutoffHundredths: value })}
-        hint="Any value from 0 to 14, to two decimals. The boundary belongs to the upper side: a specimen at exactly the cutoff is in ≥, not in <." />
-      <Select label="Side of the cutoff" value={draft.side}
-        options={[['lower', 'below the cutoff (<)'], ['upper', 'at or above the cutoff (≥)']]}
-        onChange={value => state.edit({ side: value })} />
+      <Choice label="Measure that decides" value={metricKey} onChange={setMetricKey}
+        options={SELECTION_METRICS.map(entry => [entry.key, MEASURE_TEXT[entry.key]])} />
     </div>
-
-    <div className="ete-presets">
-      {SLICE_PRESETS.map(([label, update]) => (
-        <button key={label} type="button"
-          onClick={() => state.suggest({ ...draft, ...update })}>{label}</button>
-      ))}
-    </div>
-
-    <PlotFrame geometry={geometry} className="ete-plot"
-      xLabel="alcohol · source measurement scale" yLabel="colour intensity · source measurement scale"
-      caption={`The 36 development specimens, with the slice ${draft.side === 'lower' ? 'below' : 'at or above'} `
-        + `colour intensity ${asInput(cutoffValue(draft.cutoffHundredths))} picked out`}
-      describe={'A scatter of the 36 validation specimens. Alcohol runs left to right from 11 to 15 and '
-        + 'colour intensity runs bottom to top from 0 to 14, on the recorded source scale. Actual cultivar is '
-        + 'shown by shape and named in the table below. A horizontal line marks the cutoff; specimens inside '
-        + 'the chosen slice are drawn solid and the rest are dimmed. Positions never change when the '
-        + 'candidate changes, because the plotting coordinates are the measurements and not the model. '
-        + (shown ? 'Inside the slice, dashed inner rings mark reference errors and solid outer rings mark '
-          + 'candidate errors; the identifiers are listed below.' : 'Error rings appear after comparison.')}>
-      <line className="ete-cutoff" x1={geometry.padding.left} y1={geometry.cutoffY}
-        x2={geometry.width - geometry.padding.right} y2={geometry.cutoffY} />
-      {geometry.points.map(point => <g key={point.id}
-        className={`ete-point is-class${point.actual}${point.inSlice ? ' is-in-slice' : ' is-out'}`
-          + `${point.id === selectedId ? ' is-selected' : ''}`}>
-        {point.actual === 0 && <circle cx={point.cx} cy={point.cy} r={4} />}
-        {point.actual === 1 && <rect x={point.cx - 3.6} y={point.cy - 3.6} width={7.2} height={7.2} />}
-        {point.actual === 2 && <polygon points={`${point.cx},${point.cy - 4.4} ${point.cx + 4.4},${point.cy + 3.2} `
-          + `${point.cx - 4.4},${point.cy + 3.2}`} />}
-      </g>)}
-      {shown && geometry.points.filter(point => point.inSlice).map(point => <g key={`errors-${point.id}`}>
-        {point.referenceWrong && <circle className="ete-error-ring is-reference"
-          data-reference-error={point.id} cx={point.cx} cy={point.cy} r={6.5} />}
-        {point.candidateWrong && <circle className="ete-error-ring is-candidate"
-          data-candidate-error={point.id} cx={point.cx} cy={point.cy} r={9} />}
-      </g>)}
-    </PlotFrame>
-
-    <Legend entries={[
-      ['is-class0', 'cultivar 0 · circle'],
-      ['is-class1', 'cultivar 1 · square'],
-      ['is-class2', 'cultivar 2 · triangle'],
-      ['is-in-slice', 'inside the chosen slice'],
-      ['is-cutoff', 'the cutoff you set'],
-      ...(shown ? [
-        ['is-reference-error', `${candidateByKey[draft.reference].short} error · dashed inner ring`],
-        ['is-candidate-error', `${candidateByKey[draft.candidate].short} error · solid outer ring`],
-      ] : []),
-    ]} />
-
-    <p className="ete-caption">
-      The slice holds <strong>{inSliceIds.length}</strong> of the 36 development specimens. That is a count of
-      the slice, not a score: which candidate gets how many of them wrong is the question below.
-      {shown && comparison.slice.n > 0 && <> After comparison, the reference&apos;s error IDs are{' '}
-        {geometry.points.filter(point => point.inSlice && point.referenceWrong).map(point => point.id).join(', ') || 'none'};
-        {' '}the candidate&apos;s are{' '}
-        {geometry.points.filter(point => point.inSlice && point.candidateWrong).map(point => point.id).join(', ') || 'none'}.
-      </>}
+    <p className="ete-readout" aria-live="polite">
+      Among the three eligible candidates, validation {MEASURE_TEXT[metricKey]} ({metric.direction} is better)
+      selects <strong>{NAMES[selection.winner]}</strong>, with a selection criterion
+      of <Score record={asSelectionCriterion(candidateByKey[selection.winner][metricKey])} />. The order
+      is {selection.ranking.map(key => NAMES[key]).join(', then ')}.{' '}
+      {metric.declared
+        ? 'This is the measure the study declared before looking at any score, so this choice is the study\'s decision.'
+        : 'This measure was not declared in advance, so this ranking is an exploration of the same development rows, not a second decision.'}
     </p>
-    {/* Said once, here, because it is a limit of the picture rather than of the
-        study. Two development specimens sit .05 apart in colour intensity on
-        opposite sides of the default cutoff; this compact scale cannot separate them reliably,
-        so the count is the authority and the figure is not. */}
-    <p className="ete-caption">
-      At this plot&apos;s compact scale, specimens within a few hundredths of the cutoff are hard to distinguish —
-      two sit .05 apart on opposite sides of the default cutoff of 4. The count above and the specimen inspector
-      below are the authority on which side a particular specimen falls; the scatter shows the shape of the
-      slice, not its membership case by case.
-    </p>
-
-    <Canvas geometry={strip} className="ete-strip"
-      caption="Flavanoids, the measurement the three-feature candidate adds, on its own scale"
-      describe={'A one-dimensional strip of the 36 specimens\' flavanoid values. The added measurement gets '
-        + 'its own axis rather than moving a point in the scatter: the model\'s input dimension changes when '
-        + 'the candidate changes, and the plotting coordinates deliberately do not.'}>
-      <line className="ete-axis" x1={strip.inset} y1={strip.railY} x2={strip.width - strip.inset}
-        y2={strip.railY} />
-      {strip.ticks.map(tick => <g key={tick.value}>
-        <line className="ete-tick" x1={tick.x} y1={strip.railY} x2={tick.x} y2={strip.railY + 4} />
-        <text className="ete-small" x={tick.x} y={strip.railY + 15} textAnchor="middle">{tick.value}</text>
-      </g>)}
-      {strip.marks.map(mark => <line key={mark.id}
-        className={`ete-strip-mark${mark.selected ? ' is-selected' : ''}`}
-        x1={mark.x} y1={strip.railY - 12} x2={mark.x} y2={strip.railY - 2} />)}
-    </Canvas>
-
-    <div className="ete-controls">
-      <Select label="Inspect one specimen" value={selectedId === null ? '' : String(selectedId)}
-        options={[['', 'none selected'],
-          ...geometry.points.map(point => [String(point.id), `specimen ${point.id}`])]}
-        onChange={value => setSelectedId(value === '' ? null : Number(value))}
-        hint="Selecting a specimen highlights its unchanged position in both views and shows its row below." />
-    </div>
-
-    {selected && <Table caption={`Specimen ${selected.id}, whichever candidate is selected`}
-      headings={['Field', 'Value']}
-      rows={[
-        ['Actual cultivar', String(selected.actual)],
-        ['Alcohol', asInput(selected.alcohol)],
-        ['Colour intensity', asInput(selected.colorIntensity)],
-        ['Flavanoids', asInput(selected.flavanoids)],
-        ['In the chosen slice', selected.inSlice ? 'yes' : 'no'],
-        [`Predicted by ${candidateByKey[draft.reference].short}`,
-          String(endToEndData.validationRows.find(row => row.id === selected.id).prediction[draft.reference])],
-        [`Probability of the actual cultivar, ${candidateByKey[draft.reference].short}`,
-          <Score key="pr" record={{ metric: 'probability of the actual cultivar',
-            value: endToEndData.validationRows.find(row => row.id === selected.id)
-              .probabilityOfActual[draft.reference], role: 'validation' }} />],
-        [`Predicted by ${candidateByKey[draft.candidate].short}`,
-          String(endToEndData.validationRows.find(row => row.id === selected.id).prediction[draft.candidate])],
-        [`Probability of the actual cultivar, ${candidateByKey[draft.candidate].short}`,
-          <Score key="pc" record={{ metric: 'probability of the actual cultivar',
-            value: endToEndData.validationRows.find(row => row.id === selected.id)
-              .probabilityOfActual[draft.candidate], role: 'validation' }} />],
-      ]}
-      footnote="These probabilities are the saved values at full precision, rounded only for display." />}
-
-    <LiveResult
-      
-      
-      state={state} calculateInputs={calculateInputs}
-      
-      
-       />
-
-    {comparison && comparison.slice.n > 0 && <div className="ete-reveal">
-      <Table caption={`Errors inside ${comparison.slice.description}`}
-        headings={['Candidate', 'Specimens in the slice', 'Errors', 'Error rate']}
-        rows={[
-          [candidateByKey[comparison.reference].short, String(comparison.slice.n),
-            <Count key="r" part={comparison.referenceErrors} whole={comparison.slice.n} role="validation" />,
-            <Score key="rr" digits={4} record={{ metric: 'error rate', role: 'validation',
-              value: comparison.referenceErrors / comparison.slice.n }} />],
-          [candidateByKey[comparison.candidate].short, String(comparison.slice.n),
-            <Count key="c" part={comparison.candidateErrors} whole={comparison.slice.n} role="validation"
-              quantityKey="slice-candidate-errors" />,
-            <Score key="cr" digits={4} record={{ metric: 'error rate', role: 'validation',
-              value: comparison.candidateErrors / comparison.slice.n }} />],
-        ]}
-        footnote={`Difference in error count: ${comparison.difference > 0 ? '+' : ''}${comparison.difference}. `
-          + `Repaired inside the slice: ${comparison.repairedIds.join(', ') || 'none'}. Newly wrong inside the `
-          + `slice: ${comparison.brokenIds.join(', ') || 'none'}. Equal counts do not mean the same specimens, `
-          + 'which is why the identifiers are listed rather than summarised.'} />
-      <p className="ete-caption">
-        The cutoff is an explicit exploratory diagnostic, not a known biological boundary. Trying many cutoffs
-        until one looks dramatic would turn chance variation into a story; the lesson keeps one cutoff fixed
-        when it compares candidates, and so should a report.
-      </p>
-    </div>}
-  </Investigation>;
-}
-
-/* ================================ investigation D · freeze, then open the test */
-
-export function FreezeAndReportLab() {
-  const gate = useHeldOut();
-  const state = useInvestigation({
-    eligible: [...eligibleByDeclaration], metricKey: 'validationBalancedAccuracy',
-  }, stateKey);
-  const draft = state.draft;
-  const shown = state.result;
-  const outcome = shown?.calculation.selection?.winner ? shown.calculation.selection : null;
-
-  const calculateInputs = inputs => {
-    const selection = selectionOutcome(inputs);
-    if (!selection.winner) {
-      return { outcome: null, value: null, selection, explain: selection.reason };
-    }
-    return {
-      outcome: selection.winner,
-      value: candidateByKey[selection.winner][inputs.metricKey].value,
-      selection,
-      /* The ranking is named in ORDER here and its numbers are left to the
-         badged table above, which is where they already are. Repeating them in
-         this sentence printed six-decimal scores with no role beside them --
-         the same omission the review found in the compact report, in a place
-         the page generates rather than an author types. */
-      explain: `${selection.reason} Under ${selection.metric.label.toLowerCase()} the order is `
-        + `${selection.ranking.map(key => candidateByKey[key].short).join(', then ')}`
-        + ', on the scores in the table above'
-        + `${selection.tiedWith.length
-          ? `. ${selection.tiedWith.length} other candidate${selection.tiedWith.length === 1 ? '' : 's'} `
-            + `scored exactly the same, and the declared candidate order broke the tie.`
-          : '. No two candidates tied, so the tie rule did not come into it.'}`,
-    };
-  };
-
-  const blocked = draft.eligible.length === 0
-    ? 'No candidate is eligible, so there is nothing for a selection rule to choose between.'
-    : null;
-
-  return <Investigation investigationKey="freeze" title="Investigation D · freeze a decision, then open the test once"
-    question={'Change the eligible candidates or the selection measure and see the selected model update. '
-      + 'For the study’s declared comparison, open its fixed held-out report below. That report evaluates '
-      + 'the already fitted model on the 36 specimens excluded from training and selection.'}
-    role={{ kind: 'selection', text: 'The scores this rule reads are validation measurements. Reading them to '
-      + 'choose is what makes them selection evidence — the same numbers, a different claim.' }}
-    note="Reset returns the comparison to the three declared candidates under validation balanced accuracy, and closes the held-out report again."
-    onReset={() => { state.reset(); gate.release(); }}>
-
-    <CheckboxSet legend="Candidates eligible for selection" selected={draft.eligible}
-     
-      hint="The study declared three. Including the baseline, or dropping a candidate, is an exploration of the development evidence rather than the comparison this study declared."
-      options={candidateOrder.map(key => [key, candidateByKey[key].short, candidateByKey[key].purpose])}
-      onChange={value => state.edit({ eligible: value })} />
-
-    <div className="ete-controls">
-      <Select label="Measure that decides" value={draft.metricKey}
-        options={SELECTION_METRICS.map(metric => [metric.key,
-          `${metric.label}${metric.declared ? ' — the declared one' : ''}`])}
-        onChange={value => state.edit({ metricKey: value })}
-        hint="Log loss is better when lower; the other two are better when higher. The rule knows which." />
-    </div>
-    {blocked && <p className="ete-note" role="status">{blocked}</p>}
-
-    <Table caption="What each candidate scored on the development rows, before any of it is used to choose"
-      headings={['Candidate', 'Inputs', 'Validation balanced accuracy', 'Validation accuracy',
-        'Validation log loss']}
+    <Table caption="Every candidate's validation scores on the 36 development rows"
+      headings={['Candidate', 'Balanced accuracy', 'Accuracy', 'Log loss']}
       rows={candidateOrder.map(key => [
-        candidateByKey[key].short,
-        candidateByKey[key].features.join(' + '),
+        NAMES[key],
         <Score key={`${key}-b`} record={candidateByKey[key].validationBalancedAccuracy} />,
         <Score key={`${key}-a`} record={candidateByKey[key].validationAccuracy} />,
         <Score key={`${key}-l`} record={candidateByKey[key].validationLogLoss} />,
-      ])}
-      footnote={'These validation measurements assess candidate behavior under this development split and '
-        + 'supply the live selection rule. Once used to choose, the winner’s validation score is not an '
-        + 'untouched final estimate; the held-out report evaluates the study’s frozen choice separately.'} />
-
-    <LiveResult
-      
-      
-      state={state} calculateInputs={calculateInputs} blocked={blocked}
-      
-      
-       />
-
-    {outcome && <div className="ete-reveal">
-      <p>
-        {}
-        The rule selects <strong>{candidateByKey[outcome.winner].short}</strong> with a selection criterion
-        of <Score record={asSelectionCriterion(candidateByKey[outcome.winner][shown.inputs.metricKey])} />.
-        {outcome.departsFromProtocol
-          ? ' This is not the comparison the study declared before it looked at the scores.'
-          : ' This is the comparison the study declared before it looked at the scores.'}
-      </p>
-      {outcome.heldOutAvailable
-        ? <HeldOutStep selection={outcome} onEarned={gate.earn} earned={gate.earned} />
-        : <p className="ete-refusal" role="status">
-          <span className="ete-verdict-mark" aria-hidden="true">◼</span>
-          {outcome.heldOutRefusal} Reset this investigation to the declared comparison if you want to see the
-          report this study actually produced.
-        </p>}
-    </div>}
+      ])} />
   </Investigation>;
 }
 
+/* ================================================= errors inside a colour slice */
 
-function HeldOutStep({ selection, onEarned, earned }) {
-  const state = useInvestigation({ selected: selection.winner }, stateKey);
-  const validation = candidateByKey[selection.winner].validationBalancedAccuracy;
-  const heldOut = endToEndData.heldOut.balancedAccuracy;
-  const calculateInputs = () => {
-    const difference = heldOut.value - validation.value;
-    return {
-      outcome: difference < -1e-12 ? 'lower' : difference > 1e-12 ? 'higher' : 'same',
-      value: difference,
-      explain: 'A held-out estimate is not required to be worse than the development one. Its specimens are '
-        + 'different, and the estimate varies with which 36 specimens happened to land in it.',
-    };
-  };
-  return <div className="ete-heldout-step">
-    <p>
-      <strong>The model is now frozen.</strong> Its fitted scaler and coefficients are exactly those learned on
-      the {endToEndData.contract.trainRows} training rows, and nothing below will change them. The live
-      comparison below shows how its held-out and validation estimates differ; open the full report for the
-      confusion matrix and reproducible conclusion.
-    </p>
-    <LiveResult
-      
-      
-      state={state} calculateInputs={calculateInputs}
-      
-      />
-    <button type="button" onClick={() => onEarned({ selected: selection.winner })} disabled={earned}>Open the frozen model’s held-out report</button>
-  </div>;
+function flowKey(items, W, fs) {
+  const placed = [];
+  let x = 0;
+  let line = 0;
+  for (const item of items) {
+    const w = 1.8 * fs + textWidth(item.text, fs) + 0.9 * fs;
+    if (x > 0 && x + w > W) { x = 0; line += 1; }
+    placed.push({ ...item, x, line });
+    x += w;
+  }
+  return { placed, lines: line + 1 };
 }
 
-/* ===================================== investigation C · acceptance and cost */
-
-const ACCEPTANCE_PRESETS = [
-  ['The stricter rule the text proposes', { thresholdHundredths: 80 }],
-  ['Make a wrong answer as cheap as a deferral', { wrongCost: 2, deferCost: 2 }],
-  ['A threshold no case reaches', { thresholdHundredths: 101 }],
-  ['Move case 6 above the default threshold', { scoreHundredths: { 6: 95 } }],
+const SCATTER_KEY = [
+  { kind: 'cultivar', cultivar: 0, text: 'cultivar 0' },
+  { kind: 'cultivar', cultivar: 1, text: 'cultivar 1' },
+  { kind: 'cultivar', cultivar: 2, text: 'cultivar 2' },
+  { kind: 'ring', colour: ink.cyan, dash: '3 3', text: 'two-feature linear wrong' },
+  { kind: 'ring', colour: ink.peach, text: 'three-feature linear wrong' },
+  { kind: 'line', colour: ink.amber, text: 'cutoff' },
+  { kind: 'hollow', text: 'outside the slice' },
 ];
 
-export function AcceptanceCostLab() {
-  const defaults = endToEndData.deferralDefaults;
-  const state = useInvestigation({
-    thresholdHundredths: Math.round(defaults.proposedThreshold * 100),
-    wrongCost: defaults.wrongCost, deferCost: defaults.deferCost, scoreHundredths: {},
-  }, stateKey);
-  const draft = state.draft;
-  const shown = state.result;
+function scatterLayout(W, fs) {
+  const key = flowKey(SCATTER_KEY, W, fs);
+  const keyH = key.lines * 1.5 * fs + 0.4 * fs;
+  const left = textWidth('12', fs) + 1.2 * fs;
+  const right = W - (textWidth('14.00', fs) + 0.8 * fs);
+  const plotH = Math.max(14 * fs, Math.min(0.78 * (right - left), 26 * fs));
+  const top = keyH + 1.9 * fs;
+  return { key, keyH, left, right, top, bottom: top + plotH, height: top + plotH + 4.0 * fs };
+}
 
-  /* The baseline is the rule the prose states, recomputed under whatever costs
-     and scores are currently set: a cost edit must move both sides, or the
-     comparison would be between two different scenarios. */
-  const baselineFor = inputs => acceptanceLedger({
-    thresholdHundredths: Math.round(defaults.threshold * 100),
-    wrongCost: inputs.wrongCost, deferCost: inputs.deferCost, scoreHundredths: inputs.scoreHundredths,
+function ScatterDrawing({ cutoff, side, comparison }) {
+  const describe = 'Scatter of the 36 development specimens, alcohol from 11 to 15 across and colour intensity '
+    + `from 0 to 14 up. An amber dashed line marks the cutoff at ${fixed(cutoff, 2)}; the ${comparison.slice.n} `
+    + `specimens ${side === 'lower' ? 'below' : 'at or above'} it are solid and the rest hollow. Inside the slice, `
+    + `dashed cyan rings mark two-feature linear errors (${comparison.referenceErrors ?? 0}) and solid peach rings `
+    + `three-feature linear errors (${comparison.candidateErrors ?? 0}).`;
+  return <Canvas label={describe} maxWidth={680} height={(W, fs) => scatterLayout(W, fs).height}>{({ width: W, fs }) => {
+    const { key, left, right, top, bottom, keyH } = scatterLayout(W, fs);
+    const sx = value => left + (right - left) * (value - 11) / 4;
+    const sy = value => bottom - (bottom - top) * value / 14;
+    const r = 0.36 * fs;
+    const cy = sy(cutoff);
+    return <>
+      {key.placed.map(item => {
+        const y = item.line * 1.5 * fs + fs;
+        const gx = item.x + 0.8 * fs;
+        const gy = y - 0.35 * fs;
+        return <g key={item.text}>
+          {item.kind === 'cultivar' && <CultivarMark cultivar={item.cultivar} x={gx} y={gy} r={r} />}
+          {item.kind === 'ring' && <circle cx={gx} cy={gy} r={0.55 * fs} fill="none" stroke={item.colour}
+            strokeWidth="1.8" strokeDasharray={item.dash} />}
+          {item.kind === 'line' && <line x1={gx - 0.7 * fs} x2={gx + 0.7 * fs} y1={gy} y2={gy} stroke={item.colour}
+            strokeWidth="2" strokeDasharray="6 3" />}
+          {item.kind === 'hollow' && <circle cx={gx} cy={gy} r={r} fill="none" stroke={ink.neutral} strokeWidth="1.4" />}
+          <Label x={item.x + 1.8 * fs} y={y} fill={ink.text}>{item.text}</Label>
+        </g>;
+      })}
+      <Label x={0.2 * fs} y={keyH + 1.1 * fs} fill={ink.muted}>colour intensity</Label>
+      <Axes box={{ left, right, top, bottom }} sx={sx} sy={sy} xTicks={[11, 12, 13, 14, 15]} yTicks={[4, 8, 12]}
+        fs={fs} width={W} />
+      <Label x={right} y={bottom + 3.0 * fs} anchor="end" fill={ink.muted}>alcohol</Label>
+      <line x1={left} x2={right} y1={cy} y2={cy} stroke={ink.amber} strokeWidth="2" strokeDasharray="6 3" />
+      <Label x={right + 0.4 * fs} y={Math.max(top + 0.4 * fs, Math.min(bottom, cy + 0.35 * fs))} fill={ink.amber}>
+        {fixed(cutoff, 2)}</Label>
+      {validationRows.map(row => {
+        const inside = comparison.slice.ids.includes(row.id);
+        return <CultivarMark key={row.id} cultivar={row.actual} x={sx(row.alcohol)} y={sy(row.colorIntensity)} r={r}
+          hollow={!inside} opacity={inside ? 1 : 0.6} />;
+      })}
+      {comparison.slice.rows.map(row => <g key={`e${row.id}`}>
+        {row.prediction.linear_two !== row.actual && <circle cx={sx(row.alcohol)} cy={sy(row.colorIntensity)}
+          r={r + 0.42 * fs} fill="none" stroke={ink.cyan} strokeWidth="1.8" strokeDasharray="3 3" />}
+        {row.prediction.linear_three !== row.actual && <circle cx={sx(row.alcohol)} cy={sy(row.colorIntensity)}
+          r={r + 0.8 * fs} fill="none" stroke={ink.peach} strokeWidth="1.8" />}
+      </g>)}
+    </>;
+  }}</Canvas>;
+}
+
+export function DevelopmentErrorLab() {
+  const [cutoff, setCutoff] = useState(4);
+  const [side, setSide] = useState('lower');
+  const comparison = sliceComparison({
+    reference: 'linear_two', candidate: 'linear_three', cutoffHundredths: Math.round(cutoff * 100), side,
   });
-  const baseline = baselineFor(draft);
-  const calculateInputs = inputs => {
-    const proposed = acceptanceLedger(inputs);
-    const comparison = acceptanceComparison(baselineFor(inputs), proposed);
-    return {
-      outcome: comparison.outcome,
-      
-      value: proposed.cost,
-      proposed,
-      baseline: baselineFor(inputs),
-      comparison,
-      explain: `${comparison.explain} Total cost moves by `
-        + `${comparison.difference > 0 ? '+' : ''}${comparison.difference}.`,
-    };
-  };
-
-  const rail = acceptanceRailGeometry({ ledger: baseline });
-  const proposed = shown?.calculation.proposed ?? null;
-
-  return <Investigation investigationKey="acceptance" title="Investigation C · allocate the cases the system does not answer"
-    question={'Ten constructed inspection cases, each with a confidence score and a known outcome. The active '
-      + 'rule answers every case at or above its threshold and defers the rest. Move the proposed threshold, '
-      + 'edit what a wrong answer and a deferral cost, or change one case\'s score, watch which cases change handling '
-      + 'and how their contributions change the total cost.'}
-    role={{ kind: 'constructed', text: 'A constructed teaching fixture, not this wine classifier. The scores '
-      + 'are invented to expose the coverage and cost arithmetic and are not calibrated probabilities of '
-      + 'anything.' }}
-    constructedFixture={'ten invented inspection cases, not the development or held-out rows of this study, '
-      + 'so none of the four evidence roles applies to their counts'}
-    note="Reset returns the threshold to .8, the costs to 10 and 2, and every case score to its original value."
-    onReset={state.reset}>
-
+  const where = `${side === 'lower' ? 'below' : 'at or above'} ${fixed(cutoff, 2)}`;
+  const list = ids => (ids.length ? ids.join(', ') : 'none');
+  const wrongRows = comparison.slice.rows.filter(row => row.prediction.linear_two !== row.actual
+    || row.prediction.linear_three !== row.actual);
+  return <Investigation id="slice" kicker="Investigation" title="Does the gain hold on both sides of a colour cutoff?">
+    <figure className="ete-figure"><ScatterDrawing cutoff={cutoff} side={side} comparison={comparison} /></figure>
     <div className="ete-controls">
-      <HundredthsField label="Proposed acceptance threshold" hundredths={draft.thresholdHundredths}
-        min={THRESHOLD_MIN_HUNDREDTHS} max={THRESHOLD_MAX_HUNDREDTHS}
-        onChange={value => state.edit({ thresholdHundredths: value })}
-        hint="A case is answered when its score is at or above the threshold. 1.01 accepts nothing." />
-      <CostField label="Cost of a wrong automatic answer" value={draft.wrongCost} min={0} max={50}
-        onChange={value => state.edit({ wrongCost: value })} />
-      <CostField label="Cost of a deferred case" value={draft.deferCost} min={0} max={20}
-        onChange={value => state.edit({ deferCost: value })}
-        hint="Both rules are costed with the same numbers, so editing a cost moves the baseline too." />
+      <NumberSlider label="Colour-intensity cutoff" value={cutoff} min={0} max={14} step={0.01} decimals={2}
+        onChange={setCutoff} />
+      <Choice label="Slice" value={side} onChange={setSide}
+        options={[['lower', 'below the cutoff'], ['upper', 'at or above']]} />
+      <button type="button" className="ete-reset" onClick={() => { setCutoff(4); setSide('lower'); }}>Reset</button>
     </div>
-
-    <div className="ete-controls ete-score-edits">
-      {DEFERRAL_CASES.map(item => (
-        <HundredthsField key={item.id} label={`Case ${item.id} score`}
-          hundredths={draft.scoreHundredths[item.id] ?? Math.round(item.confidence * 100)}
-          min={SCORE_MIN_HUNDREDTHS} max={SCORE_MAX_HUNDREDTHS}
-          onChange={value => state.edit({
-            scoreHundredths: { ...draft.scoreHundredths, [item.id]: value },
-          })} />
-      ))}
-    </div>
-    <p className="ete-caption">
-      Editing a score changes which side of the threshold a case falls on. It never changes whether that case
-      was answered correctly: this is a proposed decision rule over recorded outcomes, not retraining.
+    <p className="ete-readout" aria-live="polite">
+      {comparison.slice.n === 0
+        ? <>No development specimen has colour intensity {where}, so there is no error count to compare.</>
+        : <>{comparison.slice.n} of the 36 development specimens have colour intensity {where}. Inside that slice
+          the two-feature linear model gets {comparison.referenceErrors} wrong and the three-feature linear model
+          gets {comparison.candidateErrors} wrong. Repaired by the added measurement: {list(comparison.repairedIds)};
+          newly wrong: {list(comparison.brokenIds)}.</>}
     </p>
+    {wrongRows.length > 0 && <Table
+      caption={`Specimens in the slice that either linear model gets wrong (${wrongRows.length})`}
+      headings={['Specimen', 'Actual cultivar', 'Two-feature predicts', 'Three-feature predicts']}
+      rows={wrongRows.map(row => [String(row.id), String(row.actual), String(row.prediction.linear_two),
+        String(row.prediction.linear_three)])} />}
+  </Investigation>;
+}
 
-    <div className="ete-presets">
-      {ACCEPTANCE_PRESETS.map(([label, update]) => (
-        <button key={label} type="button"
-          onClick={() => state.suggest({ ...draft, ...update })}>{label}</button>
-      ))}
+/* ===================================================== acceptance and cost */
+
+const ACTIVE_HUNDREDTHS = Math.round(endToEndData.deferralDefaults.threshold * 100);
+const DEFER_COST = endToEndData.deferralDefaults.deferCost;
+
+function RailDrawing({ ledger }) {
+  const describe = `Ten constructed cases on a confidence axis from .5 to 1. The threshold is ${asInput(ledger.threshold)}: `
+    + `cases ${ledger.acceptedIds.join(', ') || 'none'} are answered (filled tiles) and cases `
+    + `${ledger.deferredIds.join(', ') || 'none'} are deferred (dashed tiles). A cross marks the two cases, 6 and 9, `
+    + 'whose automatic answer was recorded as wrong.';
+  return <Canvas label={describe} maxWidth={760} height={(W, fs) => 9.2 * fs}>{({ width: W, fs }) => {
+    const left = 1.0 * fs;
+    const right = W - 1.2 * fs;
+    const sx = value => left + (right - left) * (value - 0.48) / (1.03 - 0.48);
+    const size = Math.min(1.5 * fs, (sx(0.55) - sx(0.5)) * 0.82);
+    const tileTop = 2.0 * fs;
+    const axisY = tileTop + size + 1.0 * fs;
+    const tx = sx(ledger.threshold);
+    return <>
+      {ledger.cases.map(item => {
+        const x = sx(item.confidence);
+        const answered = item.confidence >= ledger.threshold;
+        return <g key={item.id}>
+          <Label x={x} y={tileTop - 0.4 * fs} anchor="middle" fill={answered ? ink.light : ink.muted}>{item.id}</Label>
+          <rect x={x - size / 2} y={tileTop} width={size} height={size} rx="2"
+            fill={answered ? ink.neutral : 'none'} stroke={answered ? ink.neutral : ink.muted} strokeWidth="1.4"
+            strokeDasharray={answered ? undefined : '3 3'} />
+          {!item.correct && <g stroke={answered ? ink.ground : ink.rose} strokeWidth="2.2">
+            <line x1={x - size * 0.3} x2={x + size * 0.3} y1={tileTop + size * 0.2} y2={tileTop + size * 0.8} />
+            <line x1={x + size * 0.3} x2={x - size * 0.3} y1={tileTop + size * 0.2} y2={tileTop + size * 0.8} />
+          </g>}
+        </g>;
+      })}
+      <line x1={tx} x2={sx(1.03)} y1={axisY} y2={axisY} stroke={ink.amber} strokeWidth="5" />
+      <line className="ete-axis" x1={left} x2={right} y1={axisY} y2={axisY} />
+      <path d={`M${tx - 0.45 * fs},${axisY - 0.95 * fs} L${tx + 0.45 * fs},${axisY - 0.95 * fs} L${tx},${axisY - 0.2 * fs} Z`}
+        fill={ink.amber} />
+      {[0.5, 0.6, 0.7, 0.8, 0.9, 1].map(value => <g key={value}>
+        <line className="ete-axis" x1={sx(value)} x2={sx(value)} y1={axisY} y2={axisY + 5} />
+        <Label x={sx(value)} y={axisY + 6 + fs} anchor="middle" fill={ink.muted}>
+          {value === 1 ? '1' : String(value).replace(/^0/, '')}</Label>
+      </g>)}
+      <Label x={clampX(tx, textWidth(`threshold ${asInput(ledger.threshold)}`, fs), W)} y={axisY + 3.0 * fs}
+        anchor="middle" fill={ink.amber}>threshold {asInput(ledger.threshold)}</Label>
+    </>;
+  }}</Canvas>;
+}
+
+export function AcceptanceCostLab() {
+  const [threshold, setThreshold] = useState(endToEndData.deferralDefaults.proposedThreshold);
+  const [wrongCost, setWrongCost] = useState(endToEndData.deferralDefaults.wrongCost);
+  const proposed = acceptanceLedger({ thresholdHundredths: Math.round(threshold * 100), wrongCost, deferCost: DEFER_COST });
+  const active = acceptanceLedger({ thresholdHundredths: ACTIVE_HUNDREDTHS, wrongCost, deferCost: DEFER_COST });
+  const conditional = ledger => (ledger.conditionalError === null ? '— (nothing answered)' : round(ledger.conditionalError, 3));
+  const difference = proposed.cost - active.cost;
+  const verdict = difference === 0 ? 'costs the same as that rule'
+    : difference < 0 ? `is cheaper by ${asInput(-difference)}` : `is dearer by ${asInput(difference)}`;
+  return <Investigation id="acceptance" kicker="Investigation" title="Where should the system stop answering?">
+    <p className="ete-key">Filled tile: answered automatically · dashed tile: deferred to a person · cross: the
+      recorded automatic answer was wrong · amber: the threshold and the answered side.</p>
+    <figure className="ete-figure"><RailDrawing ledger={proposed} /></figure>
+    <div className="ete-controls">
+      <NumberSlider label="Threshold" value={threshold} min={0.5} max={1.01} step={0.01} decimals={2}
+        onChange={setThreshold} />
+      <NumberSlider label="Cost of a wrong answer" value={wrongCost} min={0} max={20} step={1} decimals={0}
+        onChange={setWrongCost} />
     </div>
-
-    <Canvas geometry={rail} className="ete-rail"
-      caption={`The active rule: threshold ${asInput(baseline.threshold)}, answering `
-        + `${baseline.accepted} of ${baseline.cases.length} cases`}
-      describe={'Ten tiles on a confidence rail running from .5 to 1, each labelled with its case number and '
-        + 'score. A vertical line marks the active threshold. Tiles at or above it are routed to the '
-        + 'automatic-answer queue and the rest to the deferred queue; both queues are listed by case number '
-        + 'below the rail. Tied or nearby scores stack vertically at their exact score positions; '
-        + 'height has no quantitative meaning.'}>
-      <line className="ete-axis" x1={rail.inset} y1={rail.railY} x2={rail.width - rail.inset} y2={rail.railY} />
-      {rail.ticks.map(tick => <g key={tick.value}>
-        <line className="ete-tick" x1={tick.x} y1={rail.railY} x2={tick.x} y2={rail.railY + 4} />
-        <text className="ete-small" x={tick.x} y={rail.railY + 15} textAnchor="middle">{tick.value}</text>
-      </g>)}
-      {!rail.thresholdBeyondRail && rail.thresholdSegments.map(segment => (
-        <line key={segment.y1} className="ete-cutoff" x1={rail.thresholdX} y1={segment.y1}
-          x2={rail.thresholdX} y2={segment.y2} />
-      ))}
-      {rail.tiles.map(tile => <g key={tile.id}
-        className={`ete-tile${tile.accepted ? ' is-accepted' : ' is-deferred'}`
-          + `${tile.correct ? '' : ' is-wrong'}${tile.edited ? ' is-edited' : ''}`}>
-        <rect x={tile.x - 7} y={tile.y - 20} width={14} height={14} rx="2" />
-        <text className="ete-small" x={tile.x} y={tile.labelY} textAnchor="middle">{tile.id}</text>
-      </g>)}
-      {rail.queues.map(queue => <g key={queue.key}>
-        <text className="ete-small ete-strong" x={rail.inset} y={queue.y}>{queue.label}</text>
-        <text className="ete-small" x={rail.inset} y={queue.y + 13}>
-          {queue.ids.length ? `cases ${queue.ids.join(', ')}` : 'no cases'}
-        </text>
-      </g>)}
-    </Canvas>
-
-    <p className="ete-caption">Tied or nearby scores stack vertically so every case stays visible.
-      Height has no quantitative meaning; the horizontal position is still the exact score.</p>
-
-    <Legend entries={[
-      ['is-accepted', 'answered automatically'],
-      ['is-deferred', 'deferred to a person'],
-      ['is-wrong', 'the recorded outcome was wrong'],
-      ['is-cutoff', 'the active threshold'],
-    ]} />
-
-    <Table caption="The ledger of the active rule, which is the baseline your proposal is compared against"
-      headings={['Quantity', 'Value']}
+    <p className="ete-readout" aria-live="polite">
+      At threshold {asInput(proposed.threshold)} the system answers {proposed.accepted} of 10
+      ({proposed.wrong} wrong) and defers {proposed.deferred}: cost = {asInput(wrongCost)} × {proposed.wrong} +{' '}
+      {DEFER_COST} × {proposed.deferred} = {asInput(proposed.cost)}. The {asInput(active.threshold)} rule, costed
+      with the same numbers, comes to {asInput(active.cost)}, so this threshold {verdict}.
+    </p>
+    <Table caption="The two rules over the same ten cases"
+      headings={['Quantity', `Threshold ${asInput(active.threshold)}`, `Threshold ${asInput(proposed.threshold)}`]}
       rows={[
-        /* No role badge. These ten cases are a constructed fixture, not this
-           study's development rows, and calling their count "validation" would
-           be the mislabelling the lesson exists to teach against. The whole
-           investigation is declared a constructed fixture instead. */
-        ['Answered', `${baseline.accepted} of ${baseline.cases.length}`],
-        ['Wrong among answered', String(baseline.wrong)],
-        ['Deferred', String(baseline.deferred)],
-        ['Coverage', fixed(baseline.coverage, 4)],
-        ['Conditional error among answered',
-          baseline.conditionalError === null ? baseline.conditionalErrorNote : fixed(baseline.conditionalError, 4)],
-        ['Total observed cost', String(baseline.cost)],
-      ]}
-      footnote={`Total cost is ${asInput(baseline.wrongCost)} per wrong automatic answer plus `
-        + `${asInput(baseline.deferCost)} per deferred case. The deferred cases are work someone still does; a `
-        + 'comparison that counted only the answered ones would hide that work entirely.'} />
-
-    <LiveResult
-      
-      
-      state={state} calculateInputs={calculateInputs}
-      
-      
-       />
-
-    {proposed && <div className="ete-reveal">
-      <Table caption="The proposed rule beside the active one"
-        headings={['Quantity', `Active · ${asInput(shown.calculation.baseline.threshold)}`,
-          `Proposed · ${asInput(proposed.threshold)}`]}
-        rows={[
-          ['Answered', String(shown.calculation.baseline.accepted), String(proposed.accepted)],
-          ['Wrong among answered', String(shown.calculation.baseline.wrong), String(proposed.wrong)],
-          ['Deferred', String(shown.calculation.baseline.deferred), String(proposed.deferred)],
-          ['Coverage', fixed(shown.calculation.baseline.coverage, 4), fixed(proposed.coverage, 4)],
-          ['Conditional error',
-            shown.calculation.baseline.conditionalError === null
-              ? shown.calculation.baseline.conditionalErrorNote : fixed(shown.calculation.baseline.conditionalError, 4),
-            proposed.conditionalError === null
-              ? proposed.conditionalErrorNote : fixed(proposed.conditionalError, 4)],
-          ['Total observed cost', String(shown.calculation.baseline.cost),
-            <span key="pc" data-graded-quantity="acceptance-proposed-cost">{proposed.cost}</span>],
-          ['Answered case numbers', shown.calculation.baseline.acceptedIds.join(', ') || 'none',
-            proposed.acceptedIds.join(', ') || 'none'],
-          ['Deferred case numbers', shown.calculation.baseline.deferredIds.join(', ') || 'none',
-            proposed.deferredIds.join(', ') || 'none'],
-        ]}
-        footnote={'Better conditional accuracy among answered cases need not lower the total: the deferred '
-          + 'cases keep costing whatever they cost. With a wrong answer priced at 2 rather than 10 the same '
-          + 'threshold move reverses direction, which is worth trying before leaving this investigation.'} />
-    </div>}
+        ['Answered', String(active.accepted), String(proposed.accepted)],
+        ['Wrong among answered', String(active.wrong), String(proposed.wrong)],
+        ['Deferred', String(active.deferred), String(proposed.deferred)],
+        ['Coverage', round(active.coverage, 3), round(proposed.coverage, 3)],
+        ['Conditional error', conditional(active), conditional(proposed)],
+        ['Total observed cost', asInput(active.cost), asInput(proposed.cost)],
+      ]} />
   </Investigation>;
 }

@@ -1,0 +1,556 @@
+{
+ "topic": "feature-scaling-encoding-imputation",
+ "date": "2026-12-01T19:33:24.035Z",
+ "server": "vite preview of dist-fix-fs on port 7019; Edge persistent profile with default_font_size 32",
+ "scripts": "scratchpad/fs: audit.cjs (page checks + lab sweep), ctrldiffg.cjs, textclip.cjs, leaks.cjs, prose.cjs",
+ "pageChecks": {
+  "390": {
+   "base": {
+    "html": "32px",
+    "sw": 390,
+    "cw": 390,
+    "figures": 42,
+    "labs": 16,
+    "svgs": 82,
+    "tablesCards": 63,
+    "tables": 78,
+    "codes": 36
+   },
+   "consoleErrors": [],
+   "smallestSvgLabelPx": {
+    "id": "D03",
+    "min": 12.6,
+    "what": "39.00"
+   },
+   "smallestSvgLabelPerDrawing": {
+    "D03": 12.6,
+    "D04": 12.6,
+    "L1": 12.6,
+    "L2": 12.6,
+    "D05": 12.6,
+    "L3": 12.6,
+    "D06": 12.6,
+    "D07": 12.6,
+    "D09": 12.6,
+    "D10": 12.6,
+    "D12": 12.6,
+    "D13": 12.6,
+    "D14": 12.6,
+    "D15": 15,
+    "D16": 12.6,
+    "D17": 12.6,
+    "L5": 12.6,
+    "D18": 12.6,
+    "D19": 12.6,
+    "D20": 12.6,
+    "L6": 12.6,
+    "D24": 12.6,
+    "D25": 12.6,
+    "L8": 12.6,
+    "D26": 12.6,
+    "D27": 12.6,
+    "L9": 12.6,
+    "D28": 12.6,
+    "D29": 12.6,
+    "D30": 12.6,
+    "D31": 12.6,
+    "L10": 12.6,
+    "D32": 12.6,
+    "L11a": 12.6,
+    "D33": 12.6,
+    "L11b": 12.6,
+    "D34": 12.6,
+    "D35": 12.6,
+    "D36": 12.6,
+    "L12": 12.6,
+    "D37": 12.6,
+    "D38": 12.6,
+    "L13": 12.6,
+    "D41": 12.6,
+    "L14a": 12.6,
+    "D41b": 12.6,
+    "L14b": 12.6
+   },
+   "issuesExcludingLongCodeTokenWraps": [],
+   "longTokenWraps": 36
+  },
+  "768": {
+   "base": {
+    "html": "32px",
+    "sw": 768,
+    "cw": 768,
+    "figures": 42,
+    "labs": 16,
+    "svgs": 82,
+    "tablesCards": 27,
+    "tables": 78,
+    "codes": 36
+   },
+   "consoleErrors": [],
+   "smallestSvgLabelPx": {
+    "id": "D14",
+    "min": 12.6,
+    "what": "MCAR: an independent"
+   },
+   "smallestSvgLabelPerDrawing": {
+    "D03": 23.6,
+    "D04": 23.6,
+    "L1": 23.6,
+    "L2": 23.6,
+    "D05": 23.6,
+    "L3": 23.6,
+    "D06": 23.6,
+    "D07": 12.7,
+    "D09": 23.6,
+    "D10": 23.6,
+    "D12": 23.6,
+    "D13": 23.6,
+    "D14": 12.6,
+    "D15": 15,
+    "D16": 23.6,
+    "D17": 23.6,
+    "L5": 23.6,
+    "D18": 23.6,
+    "D19": 23.6,
+    "D20": 23.6,
+    "L6": 23.6,
+    "D24": 23.6,
+    "D25": 23.6,
+    "L8": 23.6,
+    "D26": 23.6,
+    "D27": 23.6,
+    "L9": 23.6,
+    "D28": 23.6,
+    "D29": 23.6,
+    "D30": 23.6,
+    "D31": 23.6,
+    "L10": 23.6,
+    "D32": 12.6,
+    "L11a": 23.6,
+    "D33": 23.6,
+    "L11b": 23.6,
+    "D34": 23.6,
+    "D35": 23.6,
+    "D36": 12.6,
+    "L12": 23.6,
+    "D37": 23.6,
+    "D38": 23.6,
+    "L13": 23.6,
+    "D41": 23.6,
+    "L14a": 23.6,
+    "D41b": 23.6,
+    "L14b": 23.6
+   },
+   "issuesExcludingLongCodeTokenWraps": [],
+   "longTokenWraps": 3
+  },
+  "1280": {
+   "base": {
+    "html": "32px",
+    "sw": 1280,
+    "cw": 1280,
+    "figures": 42,
+    "labs": 16,
+    "svgs": 82,
+    "tablesCards": 16,
+    "tables": 78,
+    "codes": 36
+   },
+   "consoleErrors": [],
+   "smallestSvgLabelPx": {
+    "id": "D14",
+    "min": 12.6,
+    "what": "MCAR: an independent"
+   },
+   "smallestSvgLabelPerDrawing": {
+    "D03": 25.9,
+    "D04": 25.9,
+    "L1": 25.9,
+    "L2": 25.9,
+    "D05": 25.9,
+    "L3": 25.9,
+    "D06": 25.9,
+    "D07": 12.7,
+    "D09": 25.9,
+    "D10": 25.9,
+    "D12": 25.9,
+    "D13": 25.9,
+    "D14": 12.6,
+    "D15": 15,
+    "D16": 25.9,
+    "D17": 25.9,
+    "L5": 25.9,
+    "D18": 25.9,
+    "D19": 25.9,
+    "D20": 25.9,
+    "L6": 25.9,
+    "D24": 25.9,
+    "D25": 25.9,
+    "L8": 25.9,
+    "D26": 25.9,
+    "D27": 25.9,
+    "L9": 25.9,
+    "D28": 25.9,
+    "D29": 25.9,
+    "D30": 25.9,
+    "D31": 25.9,
+    "L10": 25.9,
+    "D32": 12.6,
+    "L11a": 25.9,
+    "D33": 25.9,
+    "L11b": 25.9,
+    "D34": 25.9,
+    "D35": 25.9,
+    "D36": 12.6,
+    "L12": 25.9,
+    "D37": 25.9,
+    "D38": 25.9,
+    "L13": 25.9,
+    "D41": 25.9,
+    "L14a": 25.9,
+    "D41b": 25.9,
+    "L14b": 25.9
+   },
+   "issuesExcludingLongCodeTokenWraps": [],
+   "longTokenWraps": 0
+  }
+ },
+ "labSweep": {
+  "390": {
+   "states": 880,
+   "labsWithIssues": {},
+   "errors": []
+  },
+  "768": {
+   "states": 880,
+   "labsWithIssues": {},
+   "errors": []
+  },
+  "1280": {
+   "states": 880,
+   "labsWithIssues": {},
+   "errors": []
+  }
+ },
+ "controlDistance": {
+  "390": {
+   "screen": 844,
+   "controls": 57,
+   "overOneScreen": [],
+   "changedNoDrawing": [
+    "Moving-case lab | Case to moveQAB",
+    "Category-policy lab | Query label (None or blank = missing)",
+    "Category-policy lab | Reset",
+    "Donor lab | Cell to editQ aQ bD1 aD1 bD1 target cD2 ",
+    "Saved-state lab | Later row n1 (blank = missing)",
+    "Saved-state lab | Later row n2 (blank = missing)",
+    "Power-transform lab | FamilyYeo–JohnsonBox–Cox",
+    "Out-of-fold lab | Row whose target to setrow 0 (A, fold 0)",
+    "Hashing lab | Tokenapplepearbanana",
+    "Conditional-completion lab | Show turnstarting valuesturn 1 (fit a)tu",
+    "Conditional-completion lab | Missing cell to start fromrow 3, arow 2,",
+    "Pooling lab | Quantity to editestimate Q₁estimate Q₂es"
+   ],
+   "worst": "Pooling lab | Reset | 751px",
+   "errors": []
+  },
+  "768": {
+   "screen": 1024,
+   "controls": 57,
+   "overOneScreen": [],
+   "changedNoDrawing": [
+    "Moving-case lab | Case to moveQAB",
+    "Category-policy lab | Query label (None or blank = missing)",
+    "Category-policy lab | Reset",
+    "Donor lab | Cell to editQ aQ bD1 aD1 bD1 target cD2 ",
+    "Saved-state lab | Later row n1 (blank = missing)",
+    "Saved-state lab | Later row n2 (blank = missing)",
+    "Power-transform lab | FamilyYeo–JohnsonBox–Cox",
+    "Out-of-fold lab | Row whose target to setrow 0 (A, fold 0)",
+    "Hashing lab | Tokenapplepearbanana",
+    "Conditional-completion lab | Show turnstarting valuesturn 1 (fit a)tu",
+    "Conditional-completion lab | Missing cell to start fromrow 3, arow 2,",
+    "Pooling lab | Quantity to editestimate Q₁estimate Q₂es"
+   ],
+   "worst": "Penguin-row lab | Reset | 694px",
+   "errors": []
+  },
+  "1280": {
+   "screen": 900,
+   "controls": 57,
+   "overOneScreen": [],
+   "changedNoDrawing": [
+    "Moving-case lab | Case to moveQAB",
+    "Category-policy lab | Query label (None or blank = missing)",
+    "Category-policy lab | Reset",
+    "Donor lab | Cell to editQ aQ bD1 aD1 bD1 target cD2 ",
+    "Saved-state lab | Later row n1 (blank = missing)",
+    "Saved-state lab | Later row n2 (blank = missing)",
+    "Power-transform lab | FamilyYeo–JohnsonBox–Cox",
+    "Out-of-fold lab | Row whose target to setrow 0 (A, fold 0)",
+    "Hashing lab | Tokenapplepearbanana",
+    "Conditional-completion lab | Show turnstarting valuesturn 1 (fit a)tu",
+    "Conditional-completion lab | Missing cell to start fromrow 3, arow 2,",
+    "Pooling lab | Quantity to editestimate Q₁estimate Q₂es"
+   ],
+   "worst": "Penguin-row lab | Reset | 635px",
+   "errors": []
+  }
+ },
+ "clippedText": {
+  "390": {
+   "W": 390,
+   "sw": 390,
+   "bodyOverflow": "hidden",
+   "scrolled": 275,
+   "n": 4,
+   "out": [
+    {
+     "word": "practice_solutions.stdout.txt",
+     "why": "clipped by BODY. 358>390",
+     "y": 459054,
+     "el": "SPAN.lesson-code-downloads__filenam",
+     "owner": "SPAN.lesson-code-downloads__filename"
+    },
+    {
+     "word": "Download",
+     "why": "clipped by BODY. 149>390",
+     "y": 459132,
+     "el": "SPAN.lesson-code-downloads__descrip",
+     "owner": "SPAN.lesson-code-downloads__description"
+    },
+    {
+     "word": "practice_solutions.stdout.txt",
+     "why": "clipped by BODY. 365>390",
+     "y": 459175,
+     "el": "SPAN.lesson-code-downloads__descrip",
+     "owner": "SPAN.lesson-code-downloads__description"
+    },
+    {
+     "word": "Download",
+     "why": "clipped by BODY. 155>390",
+     "y": 459280,
+     "el": "A.",
+     "owner": "ASIDE.lesson-code-downloads"
+    }
+   ]
+  },
+  "768": {
+   "W": 768,
+   "sw": 768,
+   "bodyOverflow": "hidden",
+   "scrolled": 275,
+   "n": 3,
+   "out": [
+    {
+     "word": "Download",
+     "why": "clipped by BODY. 168>768",
+     "y": 281215,
+     "el": "SPAN.lesson-code-downloads__descrip",
+     "owner": "SPAN.lesson-code-downloads__description"
+    },
+    {
+     "word": "practice_solutions.stdout.txt",
+     "why": "clipped by BODY. 430>768",
+     "y": 281259,
+     "el": "SPAN.lesson-code-downloads__descrip",
+     "owner": "SPAN.lesson-code-downloads__description"
+    },
+    {
+     "word": "Download",
+     "why": "clipped by BODY. 717>768",
+     "y": 281218,
+     "el": "A.",
+     "owner": "ASIDE.lesson-code-downloads"
+    }
+   ]
+  },
+  "1280": {
+   "W": 1280,
+   "sw": 1280,
+   "bodyOverflow": "hidden",
+   "scrolled": 275,
+   "n": 2,
+   "out": [
+    {
+     "word": "Download",
+     "why": "clipped by BODY. 193>1280",
+     "y": 262004,
+     "el": "SPAN.lesson-code-downloads__descrip",
+     "owner": "SPAN.lesson-code-downloads__description"
+    },
+    {
+     "word": "practice_solutions.stdout.txt",
+     "why": "clipped by BODY. 591>1280",
+     "y": 262004,
+     "el": "SPAN.lesson-code-downloads__descrip",
+     "owner": "SPAN.lesson-code-downloads__description"
+    }
+   ]
+  }
+ },
+ "practiceLeaks": {
+  "reachableLabStates": 1008,
+  "tokenHits": {
+   "t1": [
+    {
+     "token": "39.1",
+     "where": [
+      "lab state 607"
+     ]
+    },
+    {
+     "token": "3750",
+     "where": [
+      "lab state 403"
+     ]
+    }
+   ],
+   "t5": [
+    {
+     "token": "4.34",
+     "where": [
+      "lab state 165"
+     ]
+    }
+   ],
+   "t19": [
+    {
+     "token": ".875",
+     "where": [
+      "lab state 827"
+     ]
+    },
+    {
+     "token": "0.875",
+     "where": [
+      "lab state 827"
+     ]
+    }
+   ],
+   "t20": [
+    {
+     "token": ".5714",
+     "where": [
+      "lab state 826",
+      "output fitted_rulers.stdout.txt"
+     ]
+    },
+    {
+     "token": "0.571429",
+     "where": [
+      "lab state 826",
+      "output fitted_rulers.stdout.txt"
+     ]
+    }
+   ]
+  },
+  "note": "Remaining hits are short numbers that occur by coincidence in unrelated values (for example 3750 g is a held-out penguin mass; .5714 occurs in fitted_rulers output). No task setup is reproduced by the body, an output or a reachable lab state."
+ },
+ "proseScan": {
+  "revisionWords": {
+   "new": 26
+  },
+  "note": "\"new\" occurs only in subject uses (a new label, a new row, new notation).",
+  "rawTeX": 0,
+  "literal": [
+   "ins observed; we represent absence with NaN, not every zero."
+  ]
+ },
+ "programmes": {
+  "environment": {
+   "python": "3.12.8",
+   "numpy": "2.4.4",
+   "pandas": "2.3.3",
+   "sklearn": "1.7.2",
+   "scipy": "1.16.2"
+  },
+  "runs": {
+   "bins_polynomials_cycles.py": {
+    "exit": 0,
+    "matchesShownOutput": true,
+    "stderrTail": "  warnings.warn("
+   },
+   "category_policies.py": {
+    "exit": 0,
+    "matchesShownOutput": true,
+    "stderrTail": ""
+   },
+   "conditional_iterative_completion.py": {
+    "exit": 0,
+    "matchesShownOutput": true,
+    "stderrTail": ""
+   },
+   "cross_fit.py": {
+    "exit": 0,
+    "matchesShownOutput": true,
+    "stderrTail": ""
+   },
+   "fitted_power_maps.py": {
+    "exit": 0,
+    "matchesShownOutput": true,
+    "stderrTail": ""
+   },
+   "fitted_preparation.py": {
+    "exit": 0,
+    "matchesShownOutput": true,
+    "stderrTail": ""
+   },
+   "fitted_quantile_maps.py": {
+    "exit": 0,
+    "matchesShownOutput": true,
+    "stderrTail": ""
+   },
+   "fitted_rulers.py": {
+    "exit": 0,
+    "matchesShownOutput": true,
+    "stderrTail": ""
+   },
+   "fitted_target_encoding.py": {
+    "exit": 1,
+    "matchesShownOutput": false,
+    "stderrTail": "sklearn.utils._param_validation.InvalidParameterError: The 'cv' parameter of TargetEncoder must be an int in the range [2, inf). Got [(array([1, 3, 5]), array([0, 2, 4])), (array([0, 2, 4]), array([1,"
+   },
+   "local_spline_basis.py": {
+    "exit": 1,
+    "matchesShownOutput": false,
+    "stderrTail": "TypeError: SplineTransformer.__init__() got an unexpected keyword argument 'handle_missing'"
+   },
+   "masked_simple_imputation.py": {
+    "exit": 0,
+    "matchesShownOutput": true,
+    "stderrTail": ""
+   },
+   "nan_aware_donors.py": {
+    "exit": 0,
+    "matchesShownOutput": true,
+    "stderrTail": ""
+   },
+   "normal_completion_and_sensitivity.py": {
+    "exit": 0,
+    "matchesShownOutput": false,
+    "stderrTail": ""
+   },
+   "penguins_prepare.py": {
+    "exit": 0,
+    "matchesShownOutput": true,
+    "stderrTail": ""
+   },
+   "pool_scalar_analyses.py": {
+    "exit": 0,
+    "matchesShownOutput": true,
+    "stderrTail": ""
+   },
+   "practice_solutions.py": {
+    "exit": 0,
+    "matchesShownOutput": true,
+    "stderrTail": ""
+   },
+   "signed_feature_hashing.py": {
+    "exit": 0,
+    "matchesShownOutput": true,
+    "stderrTail": ""
+   }
+  }
+ }
+}

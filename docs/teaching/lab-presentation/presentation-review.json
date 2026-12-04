@@ -1,0 +1,90 @@
+{
+ "status": "passed-independent-ui-review",
+ "passed": true,
+ "recordedOn": "2026-11-27",
+ "scope": "Shared lab presentation follow-up (LessonInvestigation, MechanismLab and the workflow lab/figure styles); unchanged scientific evidence retained",
+ "policy": "docs/teaching/LESSON-DELIVERY-LEDGER.md (Presentation-only follow-ups)",
+ "reviewedFiles": {
+  "src/learn/components/lesson-labs/LessonInvestigation.jsx": "8f0bb21b780489be201496fed4adb6dc628c98a8e9736abda358db8a03e155f6",
+  "src/learn/components/lesson-labs/lesson-investigations.css": "3e07ab9ca8ed4c1f9ce27df90172969afe9e0797f03b104c0c868d79e0428f2a",
+  "src/learn/components/lesson-labs/MechanismLab.jsx": "4c372ba0ca68b566123136f5db1b59e4bd3fecfc64d9b528005e1625cd11a831",
+  "src/learn/components/lesson-labs/workflow-labs.css": "fa151538c065b1a1cc4872d366086b48051bfd20aaa5161b23bec897ed8974aa",
+  "src/learn/components/lesson-labs/workflow-figures.css": "da82635dabd9837e86f709b80ff9bbc3bc6acd6cbcda42fdf273014bdbd54747"
+ },
+ "sourceChanges": {
+  "src/learn/components/lesson-labs/LessonInvestigation.jsx": {
+   "before": "d59ec32330a9cdaed193c9d16fba9c379ad65d7af6bf86343ab23ce77ceb2dff",
+   "after": "8f0bb21b780489be201496fed4adb6dc628c98a8e9736abda358db8a03e155f6"
+  },
+  "src/learn/components/lesson-labs/lesson-investigations.css": {
+   "before": "9db027978f02d34b7be5432347732f908c157994e75a69054e29176f59347161",
+   "after": "3e07ab9ca8ed4c1f9ce27df90172969afe9e0797f03b104c0c868d79e0428f2a"
+  },
+  "src/learn/components/lesson-labs/MechanismLab.jsx": {
+   "before": "73fa229048e0021d83ccf918249e12d7a7db10bb4a6299cf20571ee5483284d4",
+   "after": "4c372ba0ca68b566123136f5db1b59e4bd3fecfc64d9b528005e1625cd11a831"
+  },
+  "src/learn/components/lesson-labs/workflow-labs.css": {
+   "before": "3eb93b8cd3ecbf466e05559fe2a4b0506df657b031d7f8388740cb1a980caf50",
+   "after": "fa151538c065b1a1cc4872d366086b48051bfd20aaa5161b23bec897ed8974aa"
+  },
+  "src/learn/components/lesson-labs/workflow-figures.css": {
+   "before": "631c7f549abfd821885e56193cbfafc99204506740313d8fd5881fa0ebaccd57",
+   "after": "da82635dabd9837e86f709b80ff9bbc3bc6acd6cbcda42fdf273014bdbd54747"
+  }
+ },
+ "checks": {
+  "ci": "npm run check:repository, check:content, build and check:site-build passed on the final source of all five files (2026-11-27)",
+  "browser": "docs/teaching/lab-presentation/browser-checks.json",
+  "conservation": "Rendered article text length identical before/after on every sampled page at every width (browser-checks.json defaultSize.pages[*].articleTextLength); no topic file changed",
+  "independentUiReview": "pending; to be recorded by the coordinator before the ledger update is applied"
+ },
+ "ledger": {
+  "plan": "docs/teaching/lab-presentation/ledger-update-plan.json",
+  "refreshRows": [],
+  "leftUnchanged": [
+   "arrays-strings-hash-maps",
+   "bash-scripting-command-line-automation",
+   "code-documentation-type-hints-api-design",
+   "decorators-context-managers",
+   "git-github-collaborative-version-control",
+   "iterators-iterables-generators",
+   "linked-lists-stacks-queues",
+   "linux-basics-filesystems-processes",
+   "matplotlib-scientific-plotting",
+   "os-processes-virtual-memory-isolation",
+   "pandas-data-wrangling-joins-grouping",
+   "reproducible-notebooks-experiment-structure",
+   "testing-debugging-dependency-management",
+   "threads-concurrency-locks-deadlocks"
+  ],
+  "note": "Every row that binds a changed file was already stale for other files before this change, so the dry run refreshes 0 rows and leaves 14 unchanged."
+ },
+ "evidenceHashes": {
+  "docs/teaching/lab-presentation/README.md": "c0c7411ced4b430ef3f0ac4398ee617f4e735e3a46ce986fe3056fa8047cbc63",
+  "docs/teaching/lab-presentation/source-changes.json": "6bf7d958555e6de5f1ff8e986230e5177d8ee16f24b5512e1a4a57cb50949cd5",
+  "docs/teaching/lab-presentation/browser-checks.json": "27e7666ce18b435bd8fa1a53d7821b0228f02931018af0d6e3c196fa9c96dc76",
+  "docs/teaching/lab-presentation/update-ledger-bindings.py": "94e09f6154f69a99d4a34e2bf882ed4ec2df70d58e6ea87fb25a751416d73d12",
+  "docs/teaching/lab-presentation/ledger-update-plan.json": "a89f9ef1634b5e9fb7933bf19df4fb6b01a8c23295b4505c92187e82784a0b4f",
+  "docs/teaching/lab-presentation/images/after-git-branches-default-1280.png": "8074e76dd03a0b3e63e55d19da1d2ee09a9da435298c27f778dd67df739705ea",
+  "docs/teaching/lab-presentation/images/after-git-staging-real32-768.png": "9ca85ac6eae46142d9fdbf4354ea853865f15e06910fe207b64429351f48bbf4",
+  "docs/teaching/lab-presentation/images/after-notebook-figure-real32-390.png": "ec2b27dc0c5a6a53e5da556288978201df40aad70253054e55a558c80f7b3613",
+  "docs/teaching/lab-presentation/images/after-pandas-alignment-default-390.png": "1fe0586f5794a70f79452a1c0202fe88b0ab727a44e2ca184a1a170c5c5c8efc",
+  "docs/teaching/lab-presentation/images/after-thread-race-default-768.png": "d2d21a55f11c394d13e367b79b469f09919ad91cd74ef5ba15a949539cb2621f",
+  "docs/teaching/lab-presentation/images/after-thread-race-real32-390.png": "c17f237424dadfb66027dccf26139706de783a108ff7399a4a28c8ae960e1129",
+  "docs/teaching/lab-presentation/images/before-git-branches-default-1280.png": "5cc05691301fb788de7271c02e11f664fec632bd545808d74b234075fd39f1a8",
+  "docs/teaching/lab-presentation/images/before-git-staging-real32-768.png": "51a790fbbf2636f734133e1442abf25c287ce29c3999693473fd184e514b9bc2",
+  "docs/teaching/lab-presentation/images/before-pandas-alignment-default-390.png": "a1f7a6cc2c222a513a2bb26db1be79396822498ecd740f74d137876d11cce22a",
+  "docs/teaching/lab-presentation/images/before-thread-race-default-768.png": "85d43646e9fccad0848d25a9e89176f5329cb5546edb8b34635dcc5dac5bee16"
+ },
+ "independentUiReview": {
+  "record": "docs/teaching/lab-presentation/independent-ui-review.md",
+  "sha256": "db47f2b6ba4443a07666f96b775215ff996a4149d6be72e77aa1961e3c058a69",
+  "verdict": "PASS, no material defects (2026-11-27)"
+ },
+ "ledgerApplied": {
+  "refreshed": 0,
+  "leftUnchanged": 14,
+  "note": "Every bound row was already stale on other files; each is re-bound when its topic is revamped in docs/teaching/skill-conformance-review/."
+ }
+}

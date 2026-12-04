@@ -106,7 +106,8 @@ Selected images are in [screenshots/reading-flow/](screenshots/reading-flow/).
 - **Title wrap:** the shared reader title does not wrap an over-wide single word.
 - **Tables:** shared `NeuralTable` text does not scale at 200%.
 - **Diagram labels:** SVG labels do not grow with root text size; the values are repeated in HTML.
-- **Dropout:** §7's source-299 digit needs a rerun of the measurement program.
+- **Dropout:** closed 2026-12-03. §7 now draws source 299's saved 100-pass summary (mean, spread, entropy,
+  disagreement) without a rerun; see `dropout-droppath-stochastic-depth/reading-flow-review.md`.
 
 Shared changes since the pilot:
 - `FlowReadout` passes attributes through.

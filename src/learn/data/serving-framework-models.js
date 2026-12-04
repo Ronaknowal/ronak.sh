@@ -85,3 +85,37 @@ export function cachePages(first, second, block, prefix) {
     slack: physical * block - useful
   };
 }
+
+/* Page pool of the section 3 drawings: a fixed number of slots cut into pages of the
+ * chosen size. Free pages are handed out in a scattered but fixed order, so a request's
+ * consecutive blocks visibly land on non-adjacent pages. */
+export const POOL_SLOTS = 32;
+/** Order in which a pool of `frames` pages hands out free pages (5k + 3 mod frames; 5 is
+ * coprime with 4, 8 and 16, so every page appears exactly once). */
+export const freeOrder = frames => Array.from({ length: frames }, (_, k) => (5 * k + 3) % frames);
+
+/** Block tables of two requests with no shared prefix: A's blocks take the first free
+ * pages, B's the next ones. Counts agree with cachePages(first, second, block, 0). */
+export function pageTables(first, second, block, poolSlots = POOL_SLOTS) {
+  const frames = poolSlots / block;
+  const order = freeOrder(frames);
+  const counts = [first, second].map(n => Math.ceil(n / block));
+  const tables = [order.slice(0, counts[0]), order.slice(counts[0], counts[0] + counts[1])];
+  const totals = cachePages(first, second, block, 0);
+  return { frames, tables, counts, ...totals, free: frames - totals.physical };
+}
+
+/* Section 3 sharing example: page size 4, A has 10 positions, B has 9, and their first 6
+ * tokens are identical. Block 0 (positions 0-3) is complete and identical, so both block
+ * tables point at one page. Block 1 holds the identical positions 4-5 but then diverges,
+ * so B gets its own page for it. */
+export const SHARED_EXAMPLE = (() => {
+  const block = 4, frames = 8, lengths = [10, 9], common = 6;
+  const order = freeOrder(frames);
+  const counts = lengths.map(n => Math.ceil(n / block));
+  const shared = Math.floor(common / block);
+  const a = order.slice(0, counts[0]);
+  const b = [...a.slice(0, shared), ...order.slice(counts[0], counts[0] + counts[1] - shared)];
+  const totals = cachePages(lengths[0], lengths[1], block, common);
+  return { block, frames, lengths, common, shared, tables: [a, b], ...totals };
+})();

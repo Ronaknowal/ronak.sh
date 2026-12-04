@@ -1,0 +1,277 @@
+{
+ "date": "2026-11-30",
+ "server": "local production build, port 7010",
+ "profile": "Edge persistent, default_font_size 32",
+ "static": {
+  "390": {
+   "html": "32px",
+   "overflow": 0,
+   "tables": 19,
+   "stacked": 18,
+   "scrollers": [],
+   "nClipped": 0,
+   "errors": [],
+   "tickHits": [],
+   "scan": {
+    "underscore": 0,
+    "caret": 0,
+    "brace": 10,
+    "emphasis": 0,
+    "literals": 2,
+    "nullword": 13,
+    "runon": 6,
+    "figid": 0,
+    "process": 21,
+    "leftright": 2
+   },
+   "remaining_brace_examples": [
+    "ully known target Zᵢ(u)=1{Tᵢ>u} and forec",
+    "known target Zᵢ(u)=1{Tᵢ>u} and forecast S",
+    "red probability error is {Zᵢ(u)−Ŝᵢ(u)}².",
+    "ty error is {Zᵢ(u)−Ŝᵢ(u)}². A survival f",
+    "estimate. The indicator 1{condition} is 1",
+    "The indicator 1{condition} is 1 when its ",
+    "t the physical roster is {A,C}. The retai",
+    "e physical roster is {A,C}. The retained ",
+    "lds: Y'=min(Y,12), δ'=δ·1{Y≤12}. An obser",
+    "Y'=min(Y,12), δ'=δ·1{Y≤12}. An observed f"
+   ],
+   "remaining_runon_hits": [
+    "ADJ P|6",
+    "ADJ P|8",
+    "ADJ P|7",
+    "ADJ P|2",
+    "ADJ P|3",
+    "h input shape is N×(KB+1). "
+   ]
+  },
+  "768": {
+   "html": "32px",
+   "overflow": 0,
+   "tables": 19,
+   "stacked": 7,
+   "scrollers": [],
+   "nClipped": 0,
+   "errors": [],
+   "tickHits": [],
+   "scan": {
+    "underscore": 0,
+    "caret": 0,
+    "brace": 10,
+    "emphasis": 0,
+    "literals": 2,
+    "nullword": 13,
+    "runon": 6,
+    "figid": 0,
+    "process": 21,
+    "leftright": 2
+   },
+   "remaining_brace_examples": [
+    "ully known target Zᵢ(u)=1{Tᵢ>u} and forec",
+    "known target Zᵢ(u)=1{Tᵢ>u} and forecast S",
+    "red probability error is {Zᵢ(u)−Ŝᵢ(u)}².",
+    "ty error is {Zᵢ(u)−Ŝᵢ(u)}². A survival f",
+    "estimate. The indicator 1{condition} is 1",
+    "The indicator 1{condition} is 1 when its ",
+    "t the physical roster is {A,C}. The retai",
+    "e physical roster is {A,C}. The retained ",
+    "lds: Y'=min(Y,12), δ'=δ·1{Y≤12}. An obser",
+    "Y'=min(Y,12), δ'=δ·1{Y≤12}. An observed f"
+   ],
+   "remaining_runon_hits": [
+    "ADJ P|6",
+    "ADJ P|8",
+    "ADJ P|7",
+    "ADJ P|2",
+    "ADJ P|3",
+    "h input shape is N×(KB+1). "
+   ]
+  },
+  "1280": {
+   "html": "32px",
+   "overflow": 0,
+   "tables": 19,
+   "stacked": 4,
+   "scrollers": [],
+   "nClipped": 0,
+   "errors": [],
+   "tickHits": [],
+   "scan": {
+    "underscore": 0,
+    "caret": 0,
+    "brace": 10,
+    "emphasis": 0,
+    "literals": 2,
+    "nullword": 13,
+    "runon": 6,
+    "figid": 0,
+    "process": 21,
+    "leftright": 2
+   },
+   "remaining_brace_examples": [
+    "ully known target Zᵢ(u)=1{Tᵢ>u} and forec",
+    "known target Zᵢ(u)=1{Tᵢ>u} and forecast S",
+    "red probability error is {Zᵢ(u)−Ŝᵢ(u)}².",
+    "ty error is {Zᵢ(u)−Ŝᵢ(u)}². A survival f",
+    "estimate. The indicator 1{condition} is 1",
+    "The indicator 1{condition} is 1 when its ",
+    "t the physical roster is {A,C}. The retai",
+    "e physical roster is {A,C}. The retained ",
+    "lds: Y'=min(Y,12), δ'=δ·1{Y≤12}. An obser",
+    "Y'=min(Y,12), δ'=δ·1{Y≤12}. An observed f"
+   ],
+   "remaining_runon_hits": [
+    "ADJ P|6",
+    "ADJ P|8",
+    "ADJ P|7",
+    "ADJ P|2",
+    "ADJ P|3",
+    "h input shape is N×(KB+1). "
+   ]
+  }
+ },
+ "ctrlgap_max_viewports": {
+  "390": "0.89 752 D38a firstH 609",
+  "1280": "0.71 599 D35 firstH 754"
+ },
+ "min_drawing_label_px_390_768_1280": 25.6,
+ "lab_sweep_390": {
+  "labs": 36,
+  "console_errors": 0,
+  "nan_infinity_undefined": 0,
+  "note": "\"null\" hits are the intended null-comparison wording; D36 controls 48px below the tree"
+ },
+ "boxedge": "no text crossing box edges",
+ "arrowtext": [
+  "390 R67 [open ] stroke-through:x₁ <path> ; stroke-through:h₁ <path> ; stroke-through:h₂ <path> ; stroke-through:h₃ <path> ; stroke-through:x₂ <path>",
+  "390 R101 [open ] stroke-through:Working <path> ; stroke-through:Terminal ↻ <path>",
+  "768 R101 [open ] stroke-through:Working <path>"
+ ],
+ "arrowtext_note": "R67 (neural network) and R101 (multistate graph): the lines end at node centres underneath opaque filled node discs; the strokes are not visible through the labels.",
+ "wordbreak_note": "Remaining breaks occur at dashes (rates—and, baseline–feature, 2–3, 5–6) and one hyphenated \"maintenance\" in the narrow history band at 390; the SHA hash breaks anywhere by design.",
+ "d36_recomposition": {
+  "date": "2026-11-30",
+  "part_ranges_below_control_px": {
+   "390": {
+    "path_tiles": [
+     32,
+     428
+    ],
+    "bars": [
+     454,
+     805
+    ],
+    "readout_start": 821
+   },
+   "1280": {
+    "path_tiles": [
+     32,
+     347
+    ],
+    "bars": [
+     373,
+     725
+    ],
+    "readout_start": 741
+   }
+  },
+  "ctrldiff": {
+   "390": {
+    "controls": 42,
+    "errors": [],
+    "max_nearest_px": 443,
+    "nearest_over_screen": [],
+    "unchanged": [
+     "D26 Previous trial",
+     "D29a Previous subject",
+     "D42c Previous move"
+    ],
+    "D36": [
+     {
+      "id": "D36",
+      "label": "Day-5 survival forecast 0.6",
+      "nearest": 32,
+      "farthest": 1194,
+      "changed": 3,
+      "parts": [
+       "survival-path-tiles",
+       "survival-number-bars",
+       "flow-readout"
+      ]
+     }
+    ]
+   },
+   "1280": {
+    "controls": 42,
+    "errors": [],
+    "max_nearest_px": 307,
+    "nearest_over_screen": [],
+    "unchanged": [
+     "D26 Previous trial",
+     "D29a Previous subject",
+     "D42c Previous move"
+    ],
+    "D36": [
+     {
+      "id": "D36",
+      "label": "Day-5 survival forecast 0.6",
+      "nearest": 32,
+      "farthest": 954,
+      "changed": 3,
+      "parts": [
+       "survival-path-tiles",
+       "survival-number-bars",
+       "flow-readout"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "closure_round_2": {
+  "date": "2026-12-01",
+  "d36_tree_px": {
+   "390": {
+    "tree": 905,
+    "legend_plus_tree": 1353
+   },
+   "1280": {
+    "tree": 766,
+    "legend_plus_tree": 1003
+   }
+  },
+  "parts_below_control_390": {
+   "D33a_plot_top": 443,
+   "D22_bars": [
+    32,
+    683
+   ],
+   "D36_tiles": [
+    32,
+    428
+   ],
+   "D36_bars": [
+    454,
+    805
+   ]
+  },
+  "ctrldiff": {
+   "390": {
+    "controls": 42,
+    "errors": [],
+    "max_nearest_px": 443
+   },
+   "1280": {
+    "controls": 42,
+    "errors": [],
+    "max_nearest_px": 307
+   }
+  },
+  "static": {
+   "390_overflow": 0,
+   "390_clipped": 0,
+   "1280_overflow": 0,
+   "1280_clipped": 0
+  }
+ }
+}

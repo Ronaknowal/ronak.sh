@@ -1,0 +1,23 @@
+== minfont
+390 prose 23.04
+   0 Halving 8 cells gives 4, 2 and 1 after three steps | min 12.3 (÷2) median 13.2 | <12px: 0/19
+   1 lesson-lab nt-lab | min 24.1 (i \ j) median 24.1 | <12px: 0/11
+   2 Upper plot: T of n equals 3n plus 7 stays between  | min 12.6 (0) median 12.6 | <12px: 0/34
+   3 Nine bars of cost 1, 2, 3, 1, 5, 1, 1, 1 and 9. Ea | min 12.3 (0) median 12.3 | <12px: 0/18
+   4 One shared list 3, 1, 4. suffix of 0 calls suffix  | min 12.6 (one shared list) median 13.6 | <12px: 0/22
+   5 lesson-lab nt-lab | min 20.8 (0) median 28.0 | <12px: 0/14
+   6 lesson-lab nt-lab | min 13.6 (8) median 13.6 | <12px: 0/24
+   7 At the deepest call the input has 4 reference slot | min 13.6 (input) median 13.6 | <12px: 0/10
+   8 Naive call tree for F of 5 with 15 calls: F of 3 a | min 12.6 (outlined: deepest path,) median 13.6 | <12px: 0/31
+768 prose 23.04
+   0 Halving 8 cells gives 4, 2 and 1 after three steps | min 24.3 (÷2) median 26.2 | <12px: 0/19
+   1 lesson-lab nt-lab | min 26.0 (Exact body-call counts, ) median 32.0 | <12px: 0/11
+   2 Upper plot: T of n equals 3n plus 7 stays between  | min 25.0 (0) median 25.0 | <12px: 0/34
+   3 Nine bars of cost 1, 2, 3, 1, 5, 1, 1, 1 and 9. Ea | min 24.3 (0) median 24.3 | <12px: 0/18
+   4 One shared list 3, 1, 4. suffix of 0 calls suffix  | min 25.0 (one shared list) median 26.9 | <12px: 0/22
+   5 lesson-lab nt-lab | min 26.0 (top of the call stack) median 28.0 | <12px: 0/14
+   6 lesson-lab nt-lab | min 26.9 (8) median 26.9 | <12px: 0/24
+   7 At the deepest call the input has 4 reference slot | min 26.9 (input) median 26.9 | <12px: 0/10
+   8 Naive call tree for F of 5 with 15 calls: F of 3 a | min 25.0 (outlined: deepest path,) median 26.9 | <12px: 0/31
+
+[exited with code 0]

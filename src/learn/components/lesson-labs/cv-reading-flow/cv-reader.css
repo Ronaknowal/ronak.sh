@@ -1,0 +1,63 @@
+/* Cross-validation lesson: drawings sit on the page background in the reading flow. */
+.cv-lesson { color: #e8e8e8; min-width: 0; }
+.cv-lesson > * { min-width: 0; max-width: 100%; }
+.cv-lesson p, .cv-lesson li, .cv-lesson figcaption, .cv-lesson blockquote { overflow-wrap: break-word; }
+.cv-lesson .cv-anchor { display: block; position: relative; top: -4rem; height: 0; }
+.cv-lesson blockquote { margin: 1.2rem 0; padding: 0 0 0 1rem; border-left: 2px solid #5a5f64; color: #dcdcdc; line-height: 1.75; }
+
+.cv-figure { margin: 2rem 0 1.6rem; padding: 0; border: 0; min-width: 0; max-width: 100%; }
+.cv-figure figcaption { margin-top: .8rem; font-size: .95rem; line-height: 1.7; color: #c3c7cb; }
+.cv-draw { width: 100%; min-width: 0; max-width: 100%; margin: .35rem 0; }
+.cv-draw svg { display: block; overflow: visible; font-family: inherit; }
+.cv-draw .cv-t { paint-order: stroke; stroke: #101010; stroke-width: 3px; stroke-linejoin: round; }
+.cv-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cv-panel-min, 22rem)), 1fr)); gap: .8rem 1.6rem; min-width: 0; }
+.cv-panel { min-width: 0; }
+.cv-figure h4, .cv-panel h4, .flow-lab h4 { font: inherit; font-weight: 500; font-size: 1rem; line-height: 1.55; margin: .8rem 0 .2rem; color: #e8e8e8; }
+.cv-key { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin: .4rem 0; font-size: .92rem; line-height: 1.6; color: #c9cdd1; }
+.cv-key span { display: inline-flex; align-items: center; gap: .4rem; }
+.cv-swatch { display: inline-block; width: .9rem; height: .9rem; border: 2px solid; border-radius: 2px; opacity: .9; }
+.cv-swatch--line { height: 0; border-width: 0 0 3px; border-radius: 0; width: 1.2rem; }
+.cv-swatch--hatch { background: repeating-linear-gradient(45deg, #5d646b 0 2px, transparent 2px 6px) !important; }
+.cv-source { margin: .3rem 0 0; font-size: .88rem; line-height: 1.6; color: #aeb3b8; }
+
+/* Labs: drawing, then the control row, then the live readout, then any tables. */
+.cv-lesson .flow-lab { margin-block: 1.8rem 2.2rem; }
+.cv-lesson .flow-controls { align-items: flex-end; }
+.cv-field { display: inline-flex; flex-direction: column; gap: .3rem; font-size: .92rem; color: #b9bec3; min-width: 0; max-width: 100%; }
+.cv-field > span:first-child { line-height: 1.4; }
+.cv-lesson .flow-controls .cv-field input, .cv-lesson .flow-controls .cv-field select { color: #f0cd7c; min-height: 2.4rem; }
+.cv-lesson .flow-controls select { width: auto; max-width: 100%; }
+.cv-error { color: #edb195; font-size: .88rem; line-height: 1.5; max-width: 22rem; }
+.cv-lesson .flow-controls .cv-toggle { min-width: 2.6rem; font-variant-numeric: tabular-nums; }
+.cv-group { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.cv-group > .cv-group-label { color: #b9bec3; font-size: .92rem; margin-right: .2rem; flex-basis: 100%; }
+.cv-lesson .flow-readout { margin-block: .4rem .2rem; }
+.cv-readout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .2rem 1rem; margin: .4rem 0; font-variant-numeric: tabular-nums; }
+.cv-readout-grid > div { display: flex; flex-direction: column; line-height: 1.5; }
+.cv-readout-grid dt { color: #aeb3b8; font-size: .9rem; }
+.cv-readout-grid dd { margin: 0; color: #f3d48f; overflow-wrap: anywhere; }
+.cv-refusal { color: #edb195; line-height: 1.6; margin: .4rem 0; }
+
+/* Tables: cells wrap; a table that still does not fit becomes labelled cards. */
+.cv-table-wrap { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.cv-table { border-collapse: collapse; width: 100%; font-size: .98rem; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.cv-table caption, .cv-table-caption { text-align: left; font-weight: 500; padding: .4rem 0 .6rem; margin: 0; line-height: 1.55; }
+.cv-table td, .cv-table th { border-bottom: 1px solid #454c53; padding: .5rem .55rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.cv-table th { font-weight: 500; }
+.cv-cards ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.cv-cards li { border-left: 2px solid #454c53; padding: .3rem 0 .3rem .8rem; }
+.cv-cards dl { margin: 0; display: grid; gap: .25rem; }
+.cv-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; }
+.cv-cards dt { color: #aeb3b8; }
+.cv-cards dt::after { content: ':'; }
+.cv-cards dd { margin: 0; overflow-wrap: break-word; min-width: 0; }
+.cv-excerpt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; line-height: 1.6; }
+.cv-excerpt button, .cv-more { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .35rem .7rem; min-height: 2.4rem; cursor: pointer; }
+.cv-excerpt button:focus-visible, .cv-more:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
+
+.cv-lesson .neural-equation { overflow-x: auto; overscroll-behavior-inline: contain; max-width: 100%; }
+.cv-lesson details { margin: .8rem 0; max-width: 100%; }
+.cv-lesson summary { cursor: pointer; line-height: 1.65; }
+.cv-lesson .lesson-exercise { margin: 1.6rem 0 2.4rem; }
+.cv-lesson ol, .cv-lesson ul { padding-left: 1.4rem; line-height: 1.75; }
+@media (prefers-reduced-motion: reduce) { .cv-lesson * { transition: none !important; animation: none !important; } }

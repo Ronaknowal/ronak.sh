@@ -1,90 +1,132 @@
-import { CodeBlock } from '../content/Code.jsx';
-import { useId, useState } from "react";
+import { useState } from "react";
 import { Investigation, Stepper } from "./LessonInvestigation.jsx";
 import { stagingTrace, branchTrace, remoteTrace, conflictVersions, conflictTrace } from "../../data/git-foundations-model";
-import { GitRemotePicture } from "./GitFigures.jsx";
+import { GitAreas, GitScene, tagWidth } from "./git-drawing.jsx";
+import { GitRemotePicture, stagingAreas } from "./GitFigures.jsx";
+
 export function GitStagingLab() {
-  const [step, setStep] = useState(0),
-    [restage, setRestage] = useState(false);
-  const trace = stagingTrace(restage),
-    state = trace[step];
-  return <Investigation id="git-staging" kicker="EDIT → CAPTURE → COMMIT" title="Does committing save the file you are looking at?">
-    <p>One tracked file begins at version 1. Stage version 2, then edit it again. Keep the three stored versions visible as you follow the arrows.</p><p className="lesson-note">Change the working file and stage it separately. Compare the working tree, index and next commit to see exactly what each command records.</p>
-    <div className="nt-controls"><label>Before committing<select value={String(restage)} onChange={e => {
-          setRestage(e.target.value === 'true');
-          setStep(0);
-        }}><option value="false">Inspect without staging again</option><option value="true">Stage version 3 again</option></select></label></div>
-    <CodeBlock language="bash" filename="git-staging-step.sh">{state.command}</CodeBlock><div className="nt-snapshots">{['HEAD snapshot', 'Index: proposed snapshot', 'Working file'].map((label, i) => <div className={'nt-snapshot ' + (i === 2 && state.transfer.startsWith('Edit') || i === 1 && state.transfer.includes('→ index') || i === 0 && state.transfer.includes('→ new') ? 'is-active' : '')} key={label}><h4>{label}</h4><CodeBlock language="text" kind="output" filename="git-file-version.txt">{`version ${state.versions[i]}`}</CodeBlock><small>{i === 0 ? 'Last committed content' : i === 1 ? 'What a normal commit will record' : 'What your editor currently shows'}</small></div>)}</div>
-    <p className="nt-transfer">{state.transfer}</p><p className="nt-feedback" aria-live="polite">{state.note}</p><p>Short status: <code>{state.status === '  ' ? '(clean)' : JSON.stringify(state.status) + ' report.txt'}</code>. First column: index vs HEAD. Second: working file vs index.</p>
-    <Stepper step={step} count={trace.length} setStep={setStep} /><p className="lesson-note">This fixed model contains one already-tracked file and ordinary commits. It does not model untracked files, partial hunks or operate on your repository.</p>
+  const [step, setStep] = useState(0), [restage, setRestage] = useState(false);
+  const trace = stagingTrace(restage), state = trace[step];
+  const { areas, links } = stagingAreas(state.versions, state.status);
+  const marked = areas.map(a => ({ ...a, changed: a.id === state.changed }));
+  return <Investigation id="git-staging" kicker="Staging" title="Does committing save the file you are looking at?">
+    <div className="gitd gitd-lab">
+      <GitAreas label={`report.txt: working tree version ${state.versions[2]}, index version ${state.versions[1]}, HEAD commit version ${state.versions[0]}.`} areas={marked} links={links} active={state.op ? [state.op] : []} />
+      <div className="nt-controls"><label>Before committing<select value={String(restage)} onChange={e => { setRestage(e.target.value === "true"); setStep(0); }}><option value="false">Inspect without staging again</option><option value="true">Stage version 3 again</option></select></label></div>
+      <Stepper step={step} count={trace.length} setStep={setStep} />
+      <p className="nt-feedback" aria-live="polite"><code>{state.command}</code>: {state.note} Short status: <code>{state.status === "  " ? "nothing (clean)" : state.status.replace(/ /g, " ") + " report.txt"}</code>.</p>
+    </div>
   </Investigation>;
 }
+
+const BR = { A: [5.5, 10], B: [12, 7.4], C: [12, 12.6], M: [17.4, 10] };
+export function branchScene(state) {
+  const checked = state[state.head];
+  const items = [{ t: "text", x: 0.3, y: 0.9, text: "arrows point to each commit's parent", cls: "is-small is-sans" }];
+  for (const n of state.nodes) {
+    const [x, y] = BR[n.id];
+    items.push({ t: "commit", id: n.id, x, y, tone: n.id === checked ? "a" : undefined });
+    for (const p of n.parents) items.push({ t: "edge", key: n.id + ">" + p, from: n.id, to: p, kind: "parent" });
+  }
+  const place = (name, above) => {
+    const target = state[name];
+    if (!target) return;
+    const [x, y] = BR[target];
+    const ty = above ? y - 3 : y + 3;
+    items.push({ t: "tag", id: "tag-" + name, x, y: ty, text: name, tone: state.head === name ? "named" : "branch" });
+    items.push({ t: "edge", key: "ref-" + name, from: "tag-" + name, to: target, kind: "ref" });
+    if (state.head === name) {
+      items.push({ t: "tag", id: "HEAD", x, y: above ? ty - 2.3 : ty + 2.3, text: "HEAD", tone: "head" });
+      items.push({ t: "edge", key: "head-ref", from: "HEAD", to: "tag-" + name, kind: "head", gapB: 0.1 });
+    }
+  };
+  place("feature", true);
+  place("main", false);
+  return { w: 19, h: 19, items };
+}
+
 export function GitBranchLab() {
-  const uid = useId(),
-    [step, setStep] = useState(0),
-    [diverged, setDiverged] = useState(false);
-  const trace = branchTrace(diverged),
-    state = trace[step],
-    positions = {
-      A: [52, 143],
-      B: [167, 65],
-      C: [167, 225],
-      M: [293, 143]
-    };
-  const checked = state[state.head],
-    files = state.nodes.find(n => n.id === checked).files;
-  return <Investigation id="git-branches" kicker="SNAPSHOTS STAY; REFERENCES MOVE" title="Why can one merge just move a branch name?">
-    <p>Feature adds a note. Main may also add units. Watch commits, parent arrows and the branch that HEAD names. Files shown below belong to the checked-out snapshot.</p><p className="lesson-note">Create a branch and advance each pointer. Follow the commit graph to distinguish a new branch name from a new commit and inspect fast-forward eligibility.</p>
-    <div className="nt-controls"><label>Main branch activity<select value={String(diverged)} onChange={e => {
-          setDiverged(e.target.value === 'true');
-          setStep(0);
-        }}><option value="false">Main stays at A</option><option value="true">Main makes its own commit C</option></select></label></div><CodeBlock language="bash" filename="git-branch-step.sh">{state.command}</CodeBlock>
-    <svg className="nt-diagram" viewBox="0 0 360 295" role="img" aria-label={`${state.nodes.length} commits. main at ${state.main}; feature at ${state.feature ?? 'not created'}; HEAD names ${state.head}. Arrows point to parents.`}>
-      <defs><marker id={uid} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#a99260" /></marker></defs>
-      {state.nodes.flatMap(n => n.parents.map(parent => {
-        const [x, y] = positions[n.id],
-          [px, py] = positions[parent],
-          length = Math.hypot(px - x, py - y),
-          ux = (px - x) / length,
-          uy = (py - y) / length;
-        return <line key={n.id + parent} x1={x + ux * 23} y1={y + uy * 23} x2={px - ux * 25} y2={py - uy * 25} stroke="#a99260" strokeWidth="2" markerEnd={`url(#${uid})`} />;
-      }))}
-      {state.nodes.map(n => {
-        const [x, y] = positions[n.id];
-        return <g key={n.id}><circle cx={x} cy={y} r="22" fill={checked === n.id ? '#3c3019' : '#1a211b'} stroke={checked === n.id ? '#e2bb68' : '#8dab91'} strokeWidth="2" /><text x={x} y={y + 6} textAnchor="middle" className="nt-emphasis">{n.id}</text><text x={x} y={y + 43} textAnchor="middle" className="nt-small">{[state.main === n.id ? 'main' : '', state.feature === n.id ? 'feature' : ''].filter(Boolean).join(', ')}</text></g>;
-      })}
-      <text x="12" y="18" className="nt-small">Arrows: commit → parent</text>
-    </svg>
-    <p><strong>HEAD → {state.head} → {checked}</strong></p><p>Checked-out tracked files: {files.map(f => <span key={f} className="nt-chip">{f}</span>)}</p><p className="nt-feedback" aria-live="polite">{state.note}</p><Stepper step={step} count={trace.length} setStep={setStep} /><p className="lesson-note">Letters stand for real commit IDs. The two-branch examples use a clean working tree and nonconflicting files; a separate investigation handles conflicting edits. File contents, not visual branch position, determine a merge result.</p>
+  const [step, setStep] = useState(0), [diverged, setDiverged] = useState(false);
+  const trace = branchTrace(diverged), state = trace[step];
+  const checked = state[state.head], files = state.nodes.find(n => n.id === checked).files;
+  const scene = branchScene(state);
+  return <Investigation id="git-branches" kicker="Branches" title="Why can one merge just move a branch name?">
+    <div className="gitd gitd-lab">
+      <GitScene label={`${state.nodes.length} commits. main points to ${state.main}; feature ${state.feature ? "points to " + state.feature : "does not exist yet"}; HEAD names ${state.head}, so ${checked} is checked out.`} w={scene.w} h={scene.h} items={scene.items} />
+      <div className="nt-controls"><label>Main branch activity<select value={String(diverged)} onChange={e => { setDiverged(e.target.value === "true"); setStep(0); }}><option value="false">Main stays at A</option><option value="true">Main makes its own commit C</option></select></label></div>
+      <Stepper step={step} count={trace.length} setStep={setStep} />
+      <p className="nt-feedback" aria-live="polite"><code>{state.command}</code>: {state.note} Files in the checked‑out commit {checked}: {files.join(", ")}.</p>
+    </div>
   </Investigation>;
 }
+
 export function GitRemoteLab() {
-  const [step, setStep] = useState(0),
-    [localChange, setLocalChange] = useState(false);
-  const trace = remoteTrace(localChange),
-    state = trace[step];
-  return <Investigation id="git-remotes" kicker="SHARED STATE ≠ YOUR LAST FETCH" title="Did fetch update your files or your knowledge?">
-    <p>A colleague publishes B after your clone of A. Origin/main is a reference stored on your machine; it records what you last learned about the shared branch.</p><p className="lesson-note">Compare a colleague push, your fetch and your local commit. Follow the remote branch, remote-tracking reference and local branch separately.</p>
-    <div className="nt-controls"><label>Your local work<select value={String(localChange)} onChange={e => {
-          setLocalChange(e.target.value === 'true');
-          setStep(0);
-        }}><option value="false">No new local commit</option><option value="true">Commit a local note as C</option></select></label></div><CodeBlock language="bash" filename="git-remote-step.sh">{state.command}</CodeBlock>
-    <GitRemotePicture state={state} step={step} localChange={localChange} />
-    <p className="nt-feedback" aria-live="polite">{state.note}</p><Stepper step={step} count={trace.length} setStep={setStep} /><p className="lesson-note">This model assumes the usual origin fetch mapping; custom refspecs, shallow/partial clones and hosting permissions need separate treatment.</p>
+  const [step, setStep] = useState(0), [localChange, setLocalChange] = useState(false);
+  const trace = remoteTrace(localChange), state = trace[step];
+  return <Investigation id="git-remotes" kicker="Remotes" title="Did fetch update your files or your knowledge?">
+    <div className="gitd gitd-lab">
+      <GitRemotePicture state={state} step={step} localChange={localChange} />
+      <div className="nt-controls"><label>Your local work<select value={String(localChange)} onChange={e => { setLocalChange(e.target.value === "true"); setStep(0); }}><option value="false">No new local commit</option><option value="true">Commit a local note as C</option></select></label></div>
+      <Stepper step={step} count={trace.length} setStep={setStep} />
+      <p className="nt-feedback" aria-live="polite"><code>{state.command}</code>: {state.note}</p>
+    </div>
   </Investigation>;
 }
+
+export function conflictScene(state, step) {
+  if (step === 0) {
+    const headX = 2.4 + tagWidth("main") / 2 + 0.9 + tagWidth("HEAD") / 2;
+    return { w: 19, h: 13.4, items: [
+      { t: "box", id: "base", x: 0.2, y: 5.2, w: 4.6, title: "base", lines: [conflictVersions.base], tone: "a" },
+      { t: "tag", id: "tag-main", x: 2.4, y: 2.2, text: "main", tone: "named" }, { t: "edge", key: "ref-m", from: "tag-main", to: "base", kind: "ref" },
+      { t: "tag", id: "HEAD", x: headX, y: 2.2, text: "HEAD", tone: "head" }, { t: "edge", key: "head", from: "HEAD", to: "tag-main", kind: "head", gapB: 0.1 },
+      { t: "text", x: 6.6, y: 6.9, text: "no branch commits yet", cls: "is-small is-sans" },
+    ] };
+  }
+  const items = [
+    { t: "box", id: "base", x: 0.2, y: 5.2, w: 4.6, title: "base", lines: [conflictVersions.base] },
+    { t: "box", id: "ours", x: 6.6, y: 2.7, w: 8.6, title: "ours (main)", lines: [conflictVersions.ours], tone: state.committed ? undefined : "a" },
+    { t: "box", id: "theirs", x: 6.6, y: 7.7, w: 8.6, title: "theirs (feature)", lines: [conflictVersions.theirs] },
+    { t: "edge", key: "o>b", from: "ours", to: "base" },
+    { t: "edge", key: "t>b", from: "theirs", to: "base" },
+    { t: "tag", id: "tag-feature", x: 10.9, y: 12.6, text: "feature" },
+    { t: "edge", key: "ref-f", from: "tag-feature", to: "theirs", kind: "ref" },
+  ];
+  if (state.committed) {
+    items.push({ t: "commit", id: "M", x: 17.4, y: 6.64, tone: "a" },
+      { t: "edge", key: "m>o", from: "M", to: "ours" }, { t: "edge", key: "m>t", from: "M", to: "theirs" },
+      { t: "tag", id: "tag-main", x: 17.4, y: 9.54, text: "main", tone: "named" }, { t: "edge", key: "ref-m", from: "tag-main", to: "M", kind: "ref" },
+      { t: "tag", id: "HEAD", x: 17.4, y: 11.84, text: "HEAD", tone: "head" }, { t: "edge", key: "head", from: "HEAD", to: "tag-main", kind: "head", gapB: 0.1 });
+  } else {
+    const mainX = 10.9 + tagWidth("main") / 2 + 0.9 + tagWidth("HEAD") / 2;
+    items.push({ t: "tag", id: "tag-main", x: 10.9, y: 0.75, text: "main", tone: "named" }, { t: "edge", key: "ref-m", from: "tag-main", to: "ours", kind: "ref" },
+      { t: "tag", id: "HEAD", x: mainX, y: 0.75, text: "HEAD", tone: "head" }, { t: "edge", key: "head", from: "HEAD", to: "tag-main", kind: "head", gapB: 0.1 });
+  }
+  return { w: 19, h: 13.4, items };
+}
+
+const markerLine = line => /^(<<<<<<<|=======|>>>>>>>)/.test(line);
 export function GitConflictLab() {
-  const [step, setStep] = useState(0),
-    [resolution, setResolution] = useState('combined');
-  const trace = conflictTrace(resolution),
-    state = trace[step];
-  return <Investigation id="git-conflict" kicker="BASE + TWO CHANGES → A DECISION" title="Can a successful resolution still lose the intended meaning?">
-    <p>One branch adds “by model”; the other adds “by region” to the same title. The intended combined report groups by both. Compare the three source versions before editing.</p><p className="lesson-note">Edit the conflicting content, stage the resolution and follow the remaining merge steps. Removing markers and recording a resolution are separate operations.</p>
-    <div className="nt-controls"><label>Chosen resolution<select value={resolution} onChange={e => {
-          setResolution(e.target.value);
-          setStep(0);
-        }}><option value="combined">Describe model and region</option><option value="ours">Keep only the model wording</option></select></label></div>
-    <div className="nt-snapshots">{Object.entries(conflictVersions).map(([name, text]) => <div className="nt-snapshot" key={name}><h4>{name === 'base' ? 'Common base' : name === 'ours' ? 'Ours: main' : 'Theirs: feature'}</h4><CodeBlock language="text" kind="output" filename={`git-${name}-title.txt`}>{text}</CodeBlock></div>)}</div>
-    <p className="nt-transfer">{state.phase}</p><h4>Working title.txt</h4><CodeBlock language="text" kind="output" filename="git-working-title.txt">{state.working}</CodeBlock><p>Index: <strong>{state.unmerged ? 'unmerged stages (base, ours, theirs)' : step === 0 ? 'ordinary base snapshot' : 'ordinary resolved entry'}</strong> · merge committed: <strong>{state.committed ? 'yes' : 'no'}</strong></p><p className="nt-feedback" aria-live="polite">{state.note}</p><Stepper step={step} count={trace.length} setStep={setStep} /><p className="lesson-note">These “ours/theirs” labels describe a normal merge while on main. Rebase can change their intuitive meaning. This example models one textual conflict, not every merge driver or rename case.</p>
+  const [step, setStep] = useState(0), [resolution, setResolution] = useState("combined");
+  const trace = conflictTrace(resolution), state = trace[step];
+  const scene = conflictScene(state, step);
+  const changed = [[], ["tree", "index"], ["tree"], ["index"], ["repo"]][step];
+  const indexBody = state.unmerged
+    ? <ul className="gitd-stages"><li><span>1 base</span> {conflictVersions.base}</li><li><span>2 ours</span> {conflictVersions.ours}</li><li><span>3 theirs</span> {conflictVersions.theirs}</li></ul>
+    : <ul className="gitd-stages"><li><span>0</span> {state.working}</li></ul>;
+  const areas = [
+    { id: "tree", name: "Working tree", sub: "title.txt on disk", body: <pre className="gitd-pre">{state.working.split("\n").map((line, i) => <span key={i} className={markerLine(line) ? "is-marker" : undefined}>{line}{"\n"}</span>)}</pre> },
+    { id: "index", name: "Index", sub: state.unmerged ? "three unmerged stages" : "one ordinary entry", body: indexBody },
+    { id: "repo", name: "HEAD commit", sub: "what main records", body: <span className="gitd-file">{state.committed ? "merge commit M, two parents" : step === 0 ? "base" : "ours (main); merge not committed"}</span> },
+  ].map(a => ({ ...a, changed: changed.includes(a.id) }));
+  const links = [{ ops: [{ id: "add", dir: "fwd", text: "git add" }] }, { ops: [{ id: "commit", dir: "fwd", text: "git commit" }] }];
+  return <Investigation id="git-conflict" kicker="Conflicts" title="Can a successful resolution still lose the intended meaning?">
+    <div className="gitd gitd-lab">
+      <GitScene label={step === 0 ? "Commit history: one base commit “Report”; main points to it." : `Commit history: base “Report”; ours on main “Report by model”; theirs on feature “Report by region”.${state.committed ? " Merge commit M has both as parents." : ""}`} w={scene.w} h={scene.h} items={scene.items} />
+      <GitAreas label={`title.txt during the merge, step ${step + 1}.`} areas={areas} links={links} active={step === 3 ? ["add"] : step === 4 ? ["commit"] : []} />
+      <div className="nt-controls"><label>Chosen resolution<select value={resolution} onChange={e => { setResolution(e.target.value); setStep(0); }}><option value="combined">Describe model and region</option><option value="ours">Keep only the model wording</option></select></label></div>
+      <Stepper step={step} count={trace.length} setStep={setStep} />
+      <p className="nt-feedback" aria-live="polite"><code>{state.phase}</code>: {state.note}</p>
+    </div>
   </Investigation>;
 }

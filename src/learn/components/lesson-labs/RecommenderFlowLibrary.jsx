@@ -16,7 +16,7 @@ export function ExplicitLibraryIdentityFigure() {
       description="Use the exact raw strings, e.g. U0/I2. A string 0 is not inner row 0. Unknown strings take the named fallback."
       parse={text=>{const value=JSON.parse(text);if(typeof value.user!=='string'||typeof value.item!=='string')throw new Error('Both raw identities must be strings.');return{user:value.user,item:value.item};}} onChange={setIDs}/>
       <label className="rec-flow-quantity"><span><input type="checkbox" aria-label="Clip library rating output" checked={clip} onChange={event=>setClip(event.target.checked)}/>Clip the rating output to [1,5]</span></label></>}
-    result={`Saved Surprise ${state.version} SVD++ eight-pair fixture: raw ${JSON.stringify(ids.user)}/${JSON.stringify(ids.item)} maps to ${result.user===null?'unknown user':`user row ${result.user}`}/${result.item===null?'unknown item':`item row ${result.item}`}. Raw score ${n(result.raw)}; ${clip?'clipped':'unclipped'} output ${n(result.score)}. Mean 3 belongs to this history fixture; the older SVD fixture's mean is separately 3.1.`}>
+    result={`Saved Surprise ${state.version} SVD++ eight-pair fixture: raw ${JSON.stringify(ids.user)}/${JSON.stringify(ids.item)} maps to ${result.user===null?'unknown user':`user row ${result.user}`}/${result.item===null?'unknown item':`item row ${result.item}`}. Raw score ${n(result.raw)}; ${clip?'clipped':'unclipped'} output ${n(result.score)}. Mean 3 belongs to this history fixture; the 5×7 SVD fixture's mean is separately 3.1.`}>
     <div className="rec-flow-values"><Port>Raw user {JSON.stringify(ids.user)}</Port><Wire/><strong>{result.user===null?'No learned user row':`Trainset inner user ${result.user}`}</strong>
       <Port hue={result.item??0}>Raw item {JSON.stringify(ids.item)}</Port><Wire/><strong>{result.item===null?'No learned item row':`Trainset inner item ${result.item}`}</strong></div>
     <div className="rec-flow-parallel"><RecOperands label="Saved actual raw-to-inner user map" headers={['Raw string','Inner row']} rows={Object.entries(state.userMap)}/>
@@ -29,9 +29,9 @@ export function ExplicitLibraryIdentityFigure() {
       rows={result.h.map((value,k)=>[`k${k}`,result.totals[k],result.history.length,result.history.length?Math.sqrt(result.history.length):'no division',result.contribution[k],result.p[k],value,result.q[k],result.products[k]])}/>
     <div className="rec-flow-values"><Port>Saved mean {n(state.mu)}</Port><span>+</span><Port>User bias {n(result.bu)}{result.user===null?' (unknown → omitted)':''}</Port><span>+</span>
       <Port hue={result.item??0}>Item bias {n(result.bi)}{result.item===null?' (unknown → omitted)':''}</Port><span>+</span><Port>Σ matching products {n(result.products.reduce((a,b)=>a+b,0))}</Port><Wire/><strong>Raw {n(result.raw)}</strong><Wire/><span>{clip?'min(5,max(1,raw))':'No clipping'}</span><Wire/><strong>{n(result.score)}</strong></div>
-    <RecOperands label="Separately retained older pure-SVD observations: different fixture and mean" headers={['Original raw query','Recorded raw output']}
+    <RecOperands label="Recorded pure-SVD outputs on the 5×7 fixture: different model and mean" headers={['Raw query','Recorded raw output']}
       rows={[["user '0', item '2'",4.381337],["unknown user, item '0'",3.240102],['Both unknown → training mean',3.1]]}/>
-    <p>The selected saved model is SVD++, so its q row reads h including its occurrence-list history. The earlier pure-SVD outputs below retain their own original five-by-seven fixture and mean; their full factor arrays were not recorded here. Equal package versions do not turn those into this model's parameters.</p>
+    <p>The selected saved model is SVD++, so its q row reads h including its occurrence-list history. The pure-SVD outputs below belong to the five-by-seven fixture and its mean; that run did not record its full factor arrays. Equal package versions do not turn those into this model's parameters.</p>
   </RecFigure>;
 }
 
@@ -68,6 +68,6 @@ export function ImplicitLibraryStateFigure() {
     <div className="rec-serving-array-scroll"><RecOperands label="Every current item score and post-score request membership" headers={['Item row','Count','Stored-P dot','Recalculated-p dot','Selected rule score','Candidate and unseen']}
       rows={result.rows.map(row=>[`I${row.item}`,row.count,row.stored,row.recalculated,row.score,row.eligible?'yes':'no'])}/></div>
     <div className="rec-flow-values"><span>Actual filtered descending score/ID order:</span>{result.ranked.map(row=><Port key={row.item} hue={row.item}>I{row.item}: {n(row.score)}</Port>)}{!result.ranked.length&&<span>No eligible candidates</span>}</div>
-    <p>The witness's stored (.6,0) scores final I1/I2 as (0,.6), while its final-Q request (0,.6) scores them (.6,0). User row 1 has empty history and solves to zero. The selectable Retail state is the actual saved ordinary 200×100, width-4 prefix model; it differs from the retained original five-by-seven, width-3 output below. Selecting it only reads its saved arrays.</p>
+    <p>The witness's stored (.6,0) scores final I1/I2 as (0,.6), while its final-Q request (0,.6) scores them (.6,0). User row 1 has empty history and solves to zero. The selectable Retail state is the actual saved ordinary 200×100, width-4 prefix model; it differs from the five-by-seven, width-3 output below. Selecting it only reads its saved arrays.</p>
   </RecFigure>;
 }

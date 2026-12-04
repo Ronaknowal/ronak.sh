@@ -1,0 +1,6 @@
+task A: hits outside practice: valid tokens; answer values: none; lab reach: needs sequences and token lengths; the budget lab counts examples of four fixed rows only
+   "valid tokens" in: …u might need explicitly: global optimizer step, examples or valid tokens processed, epoch and elapse…
+task B: hits outside practice: none; answer values: none; lab reach: needs step 40 and two concurrent writers; the retry lab has steps 0 and 1, one writer, and 0.412 is not a multiple of 0.0025
+task C: hits outside practice: none; answer values: none; lab reach: no lab
+task D: hits outside practice: none; answer values: none; lab reach: no lab
+no answer value found outside the practice section

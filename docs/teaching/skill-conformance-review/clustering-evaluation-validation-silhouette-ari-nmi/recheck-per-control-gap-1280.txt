@@ -1,0 +1,16 @@
+0.56  | drawings 2 controls 3 | worst control: Specimen ID | How does one specimen connect the stored views?  ::  Representationraw cmstandardizedtwo PCsw=0.37 ; Groups k23=0.37 ; Specimen ID=0.56
+0.29  | drawings 3 controls 2 | worst control: C coordinate [−20, 20] | Can a coordinate change a neighborhood without changing memb  ::  C coordinate [−20, 20]=0.29 ; Reset=0.29
+0.29  | drawings 3 controls 2 | worst control: Double every coordinate | What survives a common scale change?  ::  Double every coordinate=0.29 ; Reset=0.29
+0.29  | drawings 1 controls 3 | worst control: Overlap r | Which overlap tables are feasible?  ::  a bin size=0.10 ; b bin size=0.10 ; Overlap r=0.29
+0.23  | drawings 1 controls 3 | worst control: Reset | How does moving identified members change the pair board?  ::  Candidate bin for D01=0.10 ; Candidate bin for E01=0.10 ; Reset=0.23
+0.2  | drawings 8 controls 2 | worst control: Copies of A in run 1 | Can repeated training copies change a fit on the same probe   ::  Copies of A in run 1=0.20 ; Reset=0.20
+0.2  | drawings 8 controls 2 | worst control: Resolution k123 | Can a trivial grouping be perfectly stable?  ::  Resolution k123=0.20 ; Reset=0.20
+0.2  | drawings 8 controls 2 | worst control: C location: 1 < C < 5 | What if one probe location changes while IDs and counts stay  ::  C location: 1 < C < 5=0.20 ; Reset=0.20
+0.19  | drawings 8 controls 2 | worst control: Rename 0→7 and 1→3 | Can a name change alter the pair relations?  ::  Rename 0→7 and 1→3=0.19 ; Reset=0.19
+0.15  | drawings 1 controls 3 | worst control: Petal-width weight | Can a changed ruler alter neighborhoods without altering mem  ::  Petal-width weight=0.15 ; Specimen ID=0.15 ; Reset=0.15
+0.14  | drawings 8 controls 2 | worst control: Triple every location | What survives common scaling of the probe locations?  ::  Triple every location=0.14 ; Reset=0.14
+0.1  | drawings 4 controls 3 | worst control: Selected IDABCDEF | Does moving C between bins change every neighborhood?  ::  Selected IDABCDEF=0.10 ; C’s binLR=0.10 ; Reset=0.10
+0.1  | drawings 1 controls 2 | worst control: Unordered pairABACADAEAFAGAHBCBDBEBFBGBH | Which bin relations make one board tile?  ::  Unordered pairABACADAEAFAGAHBCBDBEBFBGBH=0.10 ; Reset=0.10
+0.1  | drawings 1 controls 3 | worst control: Known membershipUV | What does knowing a bin resolve?  ::  Known membershipUV=0.10 ; NMI normalizerarithmeticgeometricminimum=0.10 ; Reset=0.10
+NO-DRAWING  | drawings 0 controls 2 | worst control: Common squared weight factor | Why does a common multiplier leave silhouette unchanged?  ::  Common squared weight factor=inf ; Reset=inf
+controls outside labs: 0 []

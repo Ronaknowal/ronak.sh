@@ -36,8 +36,8 @@ export function IndependentHeadsFigure() {
             stroke={label.color}
             fill="none"
           />
-          <text x={400} y={y - 45}>×{number(head.weights[0])}</text>
-          <text x={400} y={y + 60}>×{number(head.weights[1])}</text>
+          <text x={440} y={y - 38}>×{number(head.weights[0])}</text>
+          <text x={440} y={y + 54}>×{number(head.weights[1])}</text>
           <path d={`M493,${y - 32} L530,${y} M493,${y + 32} L530,${y}`} stroke={label.color} fill="none" />
           <circle cx={547} cy={y} r={20} fill="#111114" stroke={label.color} />
           <text x={547} y={y + 6} textAnchor="middle">Σ</text>
@@ -63,34 +63,6 @@ export function IndependentHeadsFigure() {
         </g>;
       })}
     </MultiLabelCanvas>
-    <MultiLabelTable caption="Every dot-product operand, bias and binary probability">
-      <thead>
-        <tr>
-          <th>Named output</th>
-          <th>x₁w₁</th>
-          <th>x₂w₂</th>
-          <th>Bias</th>
-          <th>Logit</th>
-          <th>Sigmoid</th>
-          <th>Bit at ≥.5</th>
-        </tr>
-      </thead>
-      <tbody>
-        {heads.map((head, index) => <tr key={index}>
-          <th
-            scope="row"
-            style={{
-              color: labels[index].color
-            }}
-          >
-            {labels[index].name}
-          </th>
-          {[...head.products, head.bias, head.logit, head.probability, head.decision].map((value, column) => <td key={column}>
-            {number(value)}
-          </td>)}
-        </tr>)}
-      </tbody>
-    </MultiLabelTable>
     <FlowControls>
       <label>Edited output<select
         aria-label="Independent head output"
@@ -120,6 +92,34 @@ export function IndependentHeadsFigure() {
       >Reset all head biases</button>
     </FlowControls>
     <FlowReadout>{labels[selected].name} has z={number(heads[selected].logit)}, probability {number(heads[selected].probability)} and bit {heads[selected].decision}. Its bias changes only this head. The other two probabilities do not renormalize; their sum need not equal 1.</FlowReadout>
+    <MultiLabelTable caption="Every dot-product operand, bias and binary probability">
+      <thead>
+        <tr>
+          <th>Named output</th>
+          <th>x₁w₁</th>
+          <th>x₂w₂</th>
+          <th>Bias</th>
+          <th>Logit</th>
+          <th>Sigmoid</th>
+          <th>Bit at ≥.5</th>
+        </tr>
+      </thead>
+      <tbody>
+        {heads.map((head, index) => <tr key={index}>
+          <th
+            scope="row"
+            style={{
+              color: labels[index].color
+            }}
+          >
+            {labels[index].name}
+          </th>
+          {[...head.products, head.bias, head.logit, head.probability, head.decision].map((value, column) => <td key={column}>
+            {number(value)}
+          </td>)}
+        </tr>)}
+      </tbody>
+    </MultiLabelTable>
   </MultiLabelFigure>;
 }
 export function BinaryPullbackFigure() {
@@ -132,40 +132,40 @@ export function BinaryPullbackFigure() {
     description="A scalar logit enters a stable loss and sends its residual back to two input weights and one bias"
   >
     <MultiLabelCanvas
-      width={910}
-      height={405}
+      width={720}
+      height={440}
+      cuts={[336]}
       title="Stable binary loss and the residual p−y share one logit, with weight pullbacks along x=[1,−1]"
     >
-      <text x={16} y={30}>Constructed scalar logit and binary target</text>
-      <circle cx={140} cy={123} r={26} fill="#111114" stroke="#eee8f1" />
-      <text x={140} y={129} textAnchor="middle">z</text>
-      <text x={20} y={78}>z={number(logit)}</text>
-      <path d="M166,123 H295 M236,123 V232 H295" stroke="#bcb4c6" fill="none" />
-      <circle cx={320} cy={123} r={24} fill="#111114" stroke={labels[0].color} />
-      <text x={320} y={129} textAnchor="middle">σ</text>
-      <text x={365} y={129}>p={number(state.probability)}</text>
-      <path d="M320,148 V175 H610 V225" stroke={labels[0].color} fill="none" />
-      <text x={685} y={172}>target y={target}</text>
-      <path d="M690,183 V232 H635" stroke="#eee8f1" fill="none" />
-      <circle cx={610} cy={232} r={24} fill="#111114" stroke={labels[0].color} />
-      <text x={610} y={238} textAnchor="middle">−</text>
-      <text x={655} y={245}>p−y={number(state.residual)}</text>
-      <circle cx={320} cy={232} r={24} fill="#111114" stroke="#eee8f1" />
-      <text x={320} y={238} textAnchor="middle">ℓ</text>
-      <path d="M690,183 H540 V205 H337" fill="none" stroke="#bcb4c6" />
-      <text x={363} y={264}>loss {number(state.loss)}</text>
-      <text x={18} y={226}>stable logit loss</text>
-      <text x={18} y={257}>max(z,0)−yz</text>
-      <text x={18} y={287}>+log1p(exp(−|z|))</text>
-      <text x={18} y={319}>ℓ={number(state.loss)}</text>
-      <path d="M610,258 V333 H402 M610,333 H792" stroke={labels[0].color} fill="none" />
-      <circle cx={402} cy={333} r={20} fill="#111114" stroke="#eee8f1" />
-      <text x={402} y={339} textAnchor="middle">×</text>
-      <circle cx={792} cy={333} r={20} fill="#111114" stroke="#eee8f1" />
-      <text x={792} y={339} textAnchor="middle">×</text>
-      <text x={348} y={372}>x₁=1 → {number(state.slopeGradients[0])}</text>
-      <text x={690} y={372}>x₂=−1 → {number(state.slopeGradients[1])}</text>
-      <text x={350} y={401}>bias input 1 → {number(state.biasGradient)}</text>
+      <text x={40} y={70}>z={number(logit)}</text>
+      <circle cx={70} cy={110} r={26} fill="#111114" stroke="#eee8f1" />
+      <text x={70} y={116} textAnchor="middle">z</text>
+      <path d="M96,110 H202 M70,136 V230 H202" stroke="#bcb4c6" fill="none" />
+      <circle cx={226} cy={110} r={24} fill="#111114" stroke={labels[0].color} />
+      <text x={226} y={116} textAnchor="middle">σ</text>
+      <text x={226} y={168} textAnchor="middle">p={number(state.probability)}</text>
+      <path d="M250,110 H432" stroke={labels[0].color} fill="none" />
+      <circle cx={456} cy={40} r={14} fill="#111114" stroke="#eee8f1" />
+      <text x={480} y={46}>target y={target}</text>
+      <path d="M456,54 V86 M442,40 H340 V230 H250" stroke="#eee8f1" fill="none" />
+      <circle cx={456} cy={110} r={24} fill="#111114" stroke={labels[0].color} />
+      <text x={456} y={116} textAnchor="middle">−</text>
+      <text x={492} y={116}>p−y={number(state.residual)}</text>
+      <circle cx={226} cy={230} r={24} fill="#111114" stroke="#eee8f1" />
+      <text x={226} y={236} textAnchor="middle">ℓ</text>
+      <text x={190} y={282}>loss {number(state.loss)}</text>
+      <text x={16} y={334}>stable logit loss</text>
+      <text x={16} y={364}>max(z,0)−yz</text>
+      <text x={16} y={394}>+log1p(exp(−|z|))</text>
+      <text x={16} y={424}>ℓ={number(state.loss)}</text>
+      <path d="M456,134 V330 M420,330 H580" stroke={labels[0].color} fill="none" />
+      <circle cx={400} cy={330} r={20} fill="#111114" stroke="#eee8f1" />
+      <text x={400} y={336} textAnchor="middle">×</text>
+      <circle cx={600} cy={330} r={20} fill="#111114" stroke="#eee8f1" />
+      <text x={600} y={336} textAnchor="middle">×</text>
+      <text x={400} y={378} textAnchor="middle">x₁=1 → {number(state.slopeGradients[0])}</text>
+      <text x={600} y={378} textAnchor="middle">x₂=−1 → {number(state.slopeGradients[1])}</text>
+      <text x={500} y={424} textAnchor="middle">bias input 1 → {number(state.biasGradient)}</text>
     </MultiLabelCanvas>
     <FlowControls>
       <MultiLabelQuantity
@@ -239,37 +239,36 @@ export function ObservedGradientFigure() {
       </tbody>
     </MultiLabelTable>
     <MultiLabelCanvas
-      width={860}
-      height={270}
+      width={460}
+      height={350}
       title="Surviving observed rows feed the intercept and slope sums, each divided by the same current observed count"
     >
       {state.rows.map((row, index) => <g key={row.id}>
         <circle
-          cx={45 + index * 135}
-          cy={50}
+          cx={45 + index * 110}
+          cy={40}
           r={18}
           fill="#111114"
           stroke={row.observed ? labels[selected].color : '#77707f'}
         />
-        <text x={45 + index * 135} y={56} textAnchor="middle">
-          {row.observed ? row.id : '×'}
+        <text x={45 + index * 110} y={46} textAnchor="middle">
+          {row.observed ? `R${row.id}` : '×'}
         </text>
         {row.observed && <path
-          d={`M${45 + index * 135},68 V98 H${selected ? 285 : 185} V131`}
+          d={`M${45 + index * 110},58 V88 H210 V113`}
           stroke={labels[selected].color}
           fill="none"
         />}
       </g>)}
-      <circle cx={selected ? 285 : 185} cy={131} r={18} fill="#111114" stroke={labels[selected].color} />
-      <text x={selected ? 285 : 185} y={137} textAnchor="middle">Σ</text>
-      <text x={15} y={169}>Xᵀ residual sums [{state.gradientSums.map(value => number(value)).join(', ')}]</text>
-      <path d="M370,164 H490" stroke="#ece8ef" fill="none" />
-      <text x={402} y={142}>÷ n={state.count}</text>
-      <text x={510} y={169}>gradient [{state.gradient.map(value => number(value)).join(', ')}]</text>
-      <text x={15} y={217}>intercept: no penalty</text>
-      <text x={370} y={217}>slope: λw= .1×0 = 0</text>
-      <text x={15} y={259}>mean-loss matching C=1/(nλ) = {number(state.C)}</text>
+      <circle cx={210} cy={131} r={18} fill="#111114" stroke={labels[selected].color} />
+      <text x={210} y={137} textAnchor="middle">Σ</text>
+      <text x={15} y={185}>Xᵀ residual sums [{state.gradientSums.map(value => number(value)).join(', ')}]</text>
+      <text x={15} y={217}>÷ observed n={state.count}</text>
+      <text x={15} y={249}>gradient [{state.gradient.map(value => number(value)).join(', ')}]</text>
+      <text x={15} y={295}>intercept: no penalty</text>
+      <text x={15} y={327}>slope: λw = .1×0 = 0</text>
     </MultiLabelCanvas>
+    <p>Mean-loss matching for the library penalty: C=1/(nλ) = {number(state.C)}.</p>
     <FlowControls>
       <label>Inspected output<select
         aria-label="Observed gradient output"

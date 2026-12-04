@@ -112,7 +112,8 @@ export function formatNumber(value, precision = 7) {
   if (value === null || value === undefined) return 'undefined';
   if (!Number.isFinite(value)) throw new Error('Nonfinite instructional readout');
   if (value === 0) return '0';
-  return Number(value.toPrecision(precision)).toString();
+  // True minus signs in every printed readout, including exponents.
+  return Number(value.toPrecision(precision)).toString().replace(/-/g, '−');
 }
 
 export function paddedExtent(points, minimumSpan = 2) {

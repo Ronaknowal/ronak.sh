@@ -1,4 +1,4 @@
-"""N4: finite weighted moments and analytic contrasts in a declared frame."""
+"""Finite weighted moments and analytic contrasts in a declared frame."""
 import numpy as np
 
 

@@ -11,11 +11,11 @@ export function methodCallFrames(state, receiver, value) {
   const before = { A: [...state.A], B: [...state.B] };
   const after = { ...before, [object]: [...before[object], value] };
   return [
-    { state: before, object, title: "Predict before calling", note: `Which list will ${receiver}.add(${value}) change? Follow the name's arrow before stepping.` },
-    { state: before, object, title: "1 · Find the receiving object", note: `${receiver} refers to object ${object}. A name identifies an object; it does not contain a separate copy of that object's data.` },
-    { state: before, object, title: "2 · Bind the method", note: `The class supplies the add function. The bound method pairs that function with object ${object}; no reading has been added yet.` },
-    { state: before, object, title: "3 · Enter the function", note: `Inside this call, self refers to object ${object} and value is ${value}. self is a local parameter, not a third log.` },
-    { state: after, object, title: "4 · Mutate the selected list", note: `self.values reaches list ${object}. append adds ${value} there. The other log's list stays unchanged. The method returns None because it has no return statement.` },
+    { state: before, object, title: "Before the call", note: `${receiver} refers to object ${object}. Nothing has been looked up or added yet.` },
+    { state: before, object, title: "1 · Find the receiving object", note: `${receiver} refers to object ${object}. A name identifies an object; it does not hold a separate copy of that object's data.` },
+    { state: before, object, title: "2 · Look up add and bind it", note: `Object ${object}'s __dict__ has no add, so lookup follows the dashed __class__ link to ReadingLog. Python pairs that one function with object ${object}: a bound method. No reading has been added yet.` },
+    { state: before, object, title: "3 · Enter the function", note: `The call gets its own frame. Inside it, self refers to object ${object} and value is ${value}. self is a local name in that frame, not a third log.` },
+    { state: after, object, title: `${receiver}.add supplied object ${object} as self`, note: `self.values reaches list ${object}, and append adds ${value} there. The other log's list is unchanged. The method returns None because it has no return statement.` },
   ];
 }
 
@@ -43,8 +43,8 @@ export const readingCandidates = [
   { id: "number", code: "24", label: "24 · int", value: 24, type: "int" },
   { id: "bool", code: "True", label: "True · bool", value: true, type: "bool" },
   { id: "text", code: '"24"', label: '"24" · str', value: "24", type: "str" },
-  { id: "nan", code: 'float("nan")', label: "NaN · float", value: NaN, type: "float" },
-  { id: "infinity", code: 'float("inf")', label: "+infinity · float", value: Infinity, type: "float" },
+  { id: "nan", code: 'float("nan")', label: 'float("nan") · float', value: NaN, type: "float" },
+  { id: "infinity", code: 'float("inf")', label: 'float("inf") · float', value: Infinity, type: "float" },
   { id: "huge", code: "10 ** 400", label: "10 ** 400 · int", type: "int", overflow: true },
 ];
 
@@ -58,7 +58,7 @@ export function validateReading(id) {
     { label: "Append after all checks pass", status: "waiting" },
   ];
   let error = null;
-  if (!["int", "float"].includes(candidate.type)) { gates[0].status = "blocked"; error = "TypeError: expected int or float, not bool"; }
+  if (!["int", "float"].includes(candidate.type)) { gates[0].status = "blocked"; error = `TypeError: expected int or float, not ${candidate.type}`; }
   else {
     gates[0].status = "passed";
     if (candidate.overflow) { gates[1].status = "blocked"; error = "ValueError: reading does not fit float storage"; }
@@ -80,7 +80,7 @@ export function compositionFrames(value, formatter) {
   const output = formatReading(value, formatter);
   const name = formatter === "celsius" ? "CelsiusFormatter" : "FahrenheitFormatter";
   return [
-    { title: "Predict the report", note: `The input remains ${value} degrees Celsius. Predict the text returned by ${name}.`, output: null },
+    { title: "Before the call", note: `The caller holds report and the Celsius value ${value}. report.formatter refers to the ${name} object.`, output: null },
     { title: "1 · Ask the report", note: `The caller sends ${value} to report.render. Report stores a reference to a formatter, not a copy of its formatting code.`, output: null },
     { title: "2 · Delegate one responsibility", note: `Report calls self.formatter.format(${value}). The receiving object is now the ${name} instance, so self inside format is the formatter.`, output: null },
     { title: "3 · Return text to the report", note: `${name} returns "${output}". A different formatter may compute differently while keeping the same input/output contract.`, output },

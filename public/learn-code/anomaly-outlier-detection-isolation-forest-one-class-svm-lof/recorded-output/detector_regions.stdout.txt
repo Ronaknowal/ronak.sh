@@ -1,0 +1,5 @@
+Isolation Forest threshold=0.555565 max |refit-saved|=1.11e-16 grid cells above threshold=9332/10201
+One-Class SVM    threshold=-6.415546 max |refit-saved|=8.88e-16 grid cells above threshold=9069/10201
+LOF novelty      threshold=1.493676 max |refit-saved|=1.78e-15 grid cells above threshold=8624/10201
+Baseline level band in level z: [-1.9202, 2.4795] threshold=4.566580
+reference 885, calibration 1152, later drawn 2064 of 20634; later rows outside the drawn window 47

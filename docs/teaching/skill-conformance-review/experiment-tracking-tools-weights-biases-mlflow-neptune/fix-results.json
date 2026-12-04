@@ -1,0 +1,184 @@
+{
+ "build": "dist-fix-et on http://localhost:7042, Edge profile default font 32 px (computed html 32px)",
+ "labelcheckFill": {
+  "390": "page 8 svgs/128 texts 0 issues; labs 0 issues",
+  "768": "same",
+  "1280": "same"
+ },
+ "stateGrid": {
+  "390": {
+   "states": 80,
+   "budgetIssues": 0,
+   "retryIssues": 0,
+   "errors": 0
+  },
+  "768": {
+   "states": 80,
+   "budgetIssues": 0,
+   "retryIssues": 0,
+   "errors": 0
+  },
+  "1280": {
+   "states": 80,
+   "budgetIssues": 0,
+   "retryIssues": 0,
+   "errors": 0
+  }
+ },
+ "minLabelPx": {
+  "390": 14.6,
+  "1280": 23.3
+ },
+ "selectsClipped": {
+  "390": {
+   "checked": 2,
+   "clipped": [],
+   "runons": [
+    "float64",
+    "float32"
+   ]
+  },
+  "768": {
+   "checked": 2,
+   "clipped": [],
+   "runons": [
+    "float64",
+    "float32"
+   ]
+  },
+  "1280": {
+   "checked": 2,
+   "clipped": [],
+   "runons": [
+    "float64",
+    "float32"
+   ]
+  }
+ },
+ "textclip": "only the visually hidden shared lab kicker/title (screen-reader only) at 390/768/1280",
+ "controlDistance": {
+  "390": [
+   [
+    "tracking-budget",
+    "Run B batch size slider",
+    87
+   ],
+   [
+    "tracking-budget",
+    "Run B batch size",
+    78
+   ],
+   [
+    "tracking-budget",
+    "Optimizer updates",
+    null
+   ],
+   [
+    "tracking-budget",
+    "Examples processed",
+    355
+   ],
+   [
+    "tracking-retry",
+    "Metric nametrain/lossval",
+    78
+   ],
+   [
+    "tracking-retry",
+    "Step slider",
+    260
+   ],
+   [
+    "tracking-retry",
+    "Step",
+    null
+   ],
+   [
+    "tracking-retry",
+    "Value slider",
+    487
+   ],
+   [
+    "tracking-retry",
+    "Value",
+    null
+   ],
+   [
+    "tracking-retry",
+    "Deliver event",
+    null
+   ],
+   [
+    "tracking-retry",
+    "Reset store",
+    803
+   ]
+  ],
+  "1280": [
+   [
+    "tracking-budget",
+    "Run B batch size slider",
+    87
+   ],
+   [
+    "tracking-budget",
+    "Run B batch size",
+    78
+   ],
+   [
+    "tracking-budget",
+    "Optimizer updates",
+    null
+   ],
+   [
+    "tracking-budget",
+    "Examples processed",
+    251
+   ],
+   [
+    "tracking-retry",
+    "Metric nametrain/lossval",
+    78
+   ],
+   [
+    "tracking-retry",
+    "Step slider",
+    260
+   ],
+   [
+    "tracking-retry",
+    "Step",
+    null
+   ],
+   [
+    "tracking-retry",
+    "Value slider",
+    487
+   ],
+   [
+    "tracking-retry",
+    "Value",
+    null
+   ],
+   [
+    "tracking-retry",
+    "Deliver event",
+    null
+   ],
+   [
+    "tracking-retry",
+    "Reset store",
+    646
+   ]
+  ]
+ },
+ "ctrlgap2": "both labs 0.02 screen (19 px) at 390 and 1280",
+ "wordbreak": "no broken words",
+ "boxedge": "no text crossing box edges",
+ "arrowtext": "hits only against the visually hidden lab title",
+ "pageScrollWidth": {
+  "390": 390,
+  "1280": 1280
+ },
+ "consoleErrors": 0
+}

@@ -1,0 +1,257 @@
+{
+  "topicId": "pac-learning-vc-dimension",
+  "row": {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/pac-learning-vc-dimension/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-02T12:58:09.790090+00:00",
+      "manuscript": "src/learn/data/topics/pac-learning-vc-dimension.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/PacFigures.jsx",
+      "files": {
+        "src/learn/data/topics/pac-learning-vc-dimension.jsx": "710505a2586f5d021ec4b07f8ff451248c3cb50dce11151101bc5a0105692ce0",
+        "src/learn/components/lesson-labs/PacFigures.jsx": "2521a1dd9eac670aa70c35c8defa66d58eab490b82bb01a0649a6db8faeb5f28",
+        "src/learn/components/lesson-labs/PacLabs.jsx": "b7dbc34217bc91532e376326a7265b0600f78b41ab2d08f5bfbc30a9659a9485",
+        "src/learn/components/lesson-labs/PacShared.jsx": "17a83a60a01e0cbd7c6951aea0d2ad7f28de710e64219bd02f91491439e1d3f1",
+        "src/learn/components/lesson-labs/pac-labs.css": "f6d8cf05ccede1183715bc402ca3a752178c052048067a8ffa406817161a23dd",
+        "src/learn/data/pac-models.js": "db5c457f2e87784a62a5aa3deaab39d85dded47797299775191317656b8190ab",
+        "src/learn/data/pac-data.js": "f4b491ec178f58486a4e202ad6c85bd75b63bb6f329271be5f162c2cacefad3b",
+        "src/learn/data/pac-examples.js": "7ecffc1d0bf8d34e95eee02013633454288fc2eca669c8d9be4f56afb2558f89",
+        "public/learn-assets/pac-learning/pac-calculations.py": "45d115cc71068d5293a2a08260ec699299f9060ac4e8a849fb11d6f9fc929736",
+        "public/learn-assets/pac-learning/banknote-learning-curves.py": "706055b2ae83e9a238e34e36134999a3785833f461bd025f38bb57e9467951d2",
+        "public/learn-assets/pac-learning/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+        "public/learn-assets/pac-learning/ATTRIBUTION.txt": "6393f95e2377d5e5aa9107c19e073d9a608f27cf6a9ae4dcc4c1de720c4c2c41"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "completedAt": "2026-09-26T16:12:08.098Z",
+      "reviewedFiles": {
+        "src/learn/data/topics/pac-learning-vc-dimension.jsx": "38d22b1f8d0e82cc6569dad7f025bfe913d62ec7f9800e378437caffd027b190",
+        "docs/teaching/concept-intuition/pac-learning-vc-dimension/review.md": "57f5c6d0b59d48742b451dd4a6c39fefe53bc2ba78ccdedb723f1903fa03a285",
+        "docs/teaching/concept-intuition/pac-learning-vc-dimension/author-checks.json": "88ee479e4ea06a7c397935cbd256fa7dbd6c7f015435fb6fd2bbb11d2d500aa0",
+        "src/learn/data/curriculum/blueprints/pac-learning-vc-dimension.js": "a1df3573b264f372909c871ca78a795513db66559578cc3c2bd7444f9001c7d6",
+        "src/learn/data/pac-examples.js": "f0fd777082343e32780983c4724fb6899d0c8c7223c3383dddc3087aafae421b",
+        "src/learn/components/lesson-labs/PacIntuitionFigures.jsx": "3e086a4eac920b3675f82430fdae620d9305e47d93568fb602e1695e588b5fb6",
+        "src/learn/components/lesson-labs/pac-intuition.css": "5510c2f90a4dc88880880528665db7dcb2b1687fe103e77acf7e2e10fc107ffb",
+        "src/learn/components/lesson-labs/PacLabs.jsx": "e63e5166c249ea748094c1c4014778fc80c7a2b0fcd4e0e16b44c77f2690937d",
+        "docs/teaching/concept-intuition/pac-learning-vc-dimension/independent-checks.json": "7ad0bd50804b3f5e8bcc820b7ddb0775f70ba9ec66082a170541ca7f3404b7db",
+        "docs/teaching/concept-intuition/pac-learning-vc-dimension/independent-review.md": "1528037de553d8dfe5ee6ec18585ec3cb13de2bb28f052a43ce0166261e19667",
+        "docs/teaching/concept-intuition/pac-learning-vc-dimension/browser-checks.json": "b346815e753c45c479e5543cbbdec807d8f802a445976ee18fc2557926295c11",
+        "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+        "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+        "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+        "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+        "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+        "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+        "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+        "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+        "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+        "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+        "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+        "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+        "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+        "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+        "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+        "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+        "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+      },
+      "evidence": {
+        "author": "docs/teaching/concept-intuition/pac-learning-vc-dimension/author-checks.json",
+        "independent": "docs/teaching/concept-intuition/pac-learning-vc-dimension/independent-checks.json",
+        "browser": "docs/teaching/concept-intuition/pac-learning-vc-dimension/browser-checks.json",
+        "integration": "docs/teaching/concept-intuition/integration-checks.json"
+      },
+      "presentationReviews": [
+        "docs/teaching/lesson-navigation/presentation-review.json",
+        "docs/teaching/lesson-endings/presentation-review.json",
+        "docs/teaching/lesson-code-access/presentation-review.json",
+        "docs/teaching/lesson-code-access/copy-feedback-review.json"
+      ]
+    },
+    "nextAction": "Closure review of the skill-conformance fixes (docs/teaching/skill-conformance-review/pac-learning-vc-dimension/review.md, Corrections).",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/CLASSICAL-FINAL-PAC-CALIBRATION-AUDIT.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/pac-learning-vc-dimension/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/pac-learning-vc-dimension/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/pac-learning-vc-dimension/banknote-learning-curve-results.json": "4685517b6347862528ee285b8994f0590e0bddc1bb9b4c833ef54adcef429e60",
+            "docs/teaching/drafts/pac-learning-vc-dimension/banknote-learning-curves.py": "ab4f7106bd5c33ea07f5f199c530b269997328c2c96a3f9df67b296c5f9a29d9",
+            "docs/teaching/drafts/pac-learning-vc-dimension/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+            "docs/teaching/drafts/pac-learning-vc-dimension/checked-results.json": "b12b1e3ce5c67554b9fd55e5498b0b1ffa0b0d884a1e5b6e1d330a1e57be9217",
+            "docs/teaching/drafts/pac-learning-vc-dimension/data-provenance.md": "8512dcc4c36bf80b29d378c8008121bcd4ed44a89feadb2d8330c7acf1e366a5",
+            "docs/teaching/drafts/pac-learning-vc-dimension/design.md": "e6a3b9a4acaad418a29edc98b2e284f718d39d8b31ad2ab3ab2613ec99f7e5bd",
+            "docs/teaching/drafts/pac-learning-vc-dimension/lesson.md": "8fcc973b3e4960eb140b7274c8f3eeddf3b0ba2e14c7534f10297392c5dbce14",
+            "docs/teaching/drafts/pac-learning-vc-dimension/pac-calculations.py": "33bad8e470ef16a5e5052620d0b747d1b880e734c9e440eff9a39d3db26ea51e",
+            "docs/teaching/drafts/pac-learning-vc-dimension/visual-specifications.md": "42cd547ef02a6a63dc35ed5441a007759a6ebac155b4b7a94c155c7230a26656"
+          },
+          "completedAt": "2026-09-12T13:52:27.667Z",
+          "correctedAt": "2026-09-20T07:30:46.974733+00:00",
+          "corrections": "Phase two appended its implementation section and the disposition of the independent review to the design record. The manuscript, visual specifications, recorded calculations, provenance and dataset are unchanged."
+        },
+        "implementation": {
+          "status": "complete",
+          "reviewedFiles": {
+            "src/learn/data/topics/pac-learning-vc-dimension.jsx": "0fb33c185a7a339c339c99c4fc98f8bbcff609e041728eaae732ab15c2a415f7",
+            "src/learn/data/pac-models.js": "4db180007addae0b65518a32ddd49b6b6c3b07d53a9cd61756289b1a3a383261",
+            "src/learn/data/pac-data.js": "8754a2d5228e6f5a391df5d7bc9ca385aac4c6083ba2e6b497106d33b3131285",
+            "src/learn/data/pac-examples.js": "2ad31dd00134354d3de0a6176bf4d4fae16cc6c39cc8ab47db3c1b72c429d05a",
+            "src/learn/components/lesson-labs/PacShared.jsx": "22c837566ae1b38b139bfe14667ade1f5423b426061381ac6d61c22515892074",
+            "src/learn/components/lesson-labs/PacLabs.jsx": "b41a187de8c1e9c4e4effda03094472e579a5b0543f90b7ece97236db8a48064",
+            "src/learn/components/lesson-labs/PacFigures.jsx": "21c0fff8b50e896920948588109a9e1a3cde8db4854fd6585535fc5f45f37420",
+            "src/learn/components/lesson-labs/pac-labs.css": "2943d4850ec64d73571e4ff31694affc9b4c39c90abf4d20d814af6ab3858d28",
+            "src/learn/data/curriculum/blueprints/pac-learning-vc-dimension.js": "e55c9aed4e11698a80bce0fb602faae8aa4bc3565e11a30f6672f5e24f0717b7",
+            "public/learn-assets/pac-learning/ATTRIBUTION.txt": "e94c1d385dfc94ef9a961c75d08f9279f41cfda9fee163ed0d58cc79b91a35be",
+            "public/learn-assets/pac-learning/banknote-learning-curves.py": "ab4f7106bd5c33ea07f5f199c530b269997328c2c96a3f9df67b296c5f9a29d9",
+            "public/learn-assets/pac-learning/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+            "public/learn-assets/pac-learning/pac-calculations.py": "33bad8e470ef16a5e5052620d0b747d1b880e734c9e440eff9a39d3db26ea51e"
+          },
+          "completedAt": "2026-09-20T07:30:46.974733+00:00",
+          "evidence": [
+            "docs/teaching/evidence/pac-models.json",
+            "docs/teaching/evidence/pac-data.json",
+            "docs/teaching/evidence/pac-native.json",
+            "docs/teaching/evidence/pac-sources.json",
+            "docs/teaching/evidence/pac-browser.json",
+            "docs/teaching/evidence/pac-falsification.json",
+            "docs/teaching/PAC-LEARNING-INDEPENDENT-REVIEW.md",
+            "docs/teaching/CLASSICAL-FINAL-PAC-CALIBRATION-AUDIT.md",
+            "docs/teaching/evidence/classical-final-audit-pac-calibration.json",
+            "docs/teaching/evidence/classical-final-audit-integration.json",
+            "docs/teaching/CLASSICAL-FINAL-TOPICS-AUDIT.md"
+          ],
+          "verifiedAt": "2026-09-21T13:10:55.030Z"
+        },
+        "nextAction": "Both phases complete. Independent final audit and production integration passed on 21 September 2026. The paired audit links the preserved manuscript, specifications and original implementation record. Reuse source-matching evidence; user acceptance is separate. No next module is authorized by this audit."
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.322Z",
+          "manuscript": "src/learn/data/topics/pac-learning-vc-dimension.jsx",
+          "visualSpecifications": "docs/teaching/drafts/pac-learning-vc-dimension/live-exploration.md",
+          "files": {
+            "src/learn/data/topics/pac-learning-vc-dimension.jsx": "da38d2948fbf58e8d8e4b839784668006eb71c78f539bf149f6095a40a12be67",
+            "docs/teaching/drafts/pac-learning-vc-dimension/live-exploration.md": "5fc1768d87d15d2f6d4336ebcb6967eba9fd7d4c67a97c68882ad5e9060424f0",
+            "src/learn/data/curriculum/blueprints/pac-learning-vc-dimension.js": "8dbcbe769c622bcf1b12f5ad6541d0b5bf85f4aa9fa11010f0649fce94b4c597",
+            "docs/teaching/drafts/pac-learning-vc-dimension/banknote-learning-curve-results.json": "4685517b6347862528ee285b8994f0590e0bddc1bb9b4c833ef54adcef429e60",
+            "docs/teaching/drafts/pac-learning-vc-dimension/banknote-learning-curves.py": "ab4f7106bd5c33ea07f5f199c530b269997328c2c96a3f9df67b296c5f9a29d9",
+            "docs/teaching/drafts/pac-learning-vc-dimension/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+            "docs/teaching/drafts/pac-learning-vc-dimension/checked-results.json": "b12b1e3ce5c67554b9fd55e5498b0b1ffa0b0d884a1e5b6e1d330a1e57be9217",
+            "docs/teaching/drafts/pac-learning-vc-dimension/data-provenance.md": "8512dcc4c36bf80b29d378c8008121bcd4ed44a89feadb2d8330c7acf1e366a5",
+            "docs/teaching/drafts/pac-learning-vc-dimension/design.md": "bea4e6df96f404c6d4f0013ea5c015c962fb491338522287f1f074b20b5d682f",
+            "docs/teaching/drafts/pac-learning-vc-dimension/lesson.md": "8fcc973b3e4960eb140b7274c8f3eeddf3b0ba2e14c7534f10297392c5dbce14",
+            "docs/teaching/drafts/pac-learning-vc-dimension/pac-calculations.py": "33bad8e470ef16a5e5052620d0b747d1b880e734c9e440eff9a39d3db26ea51e",
+            "docs/teaching/drafts/pac-learning-vc-dimension/visual-specifications.md": "af3aca546d6872184c9e3c99fee3cff7172e19c94386092f634ea5f4b5f59a45",
+            "src/learn/data/pac-examples.js": "2ad31dd00134354d3de0a6176bf4d4fae16cc6c39cc8ab47db3c1b72c429d05a"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.331Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/pac-learning-vc-dimension.jsx": "da38d2948fbf58e8d8e4b839784668006eb71c78f539bf149f6095a40a12be67",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/PacLabs.jsx": "cb4ff157b14ff14fbb4ee2f9ddc3a93033329a4b3004919e25c48872d988894e",
+            "src/learn/components/lesson-labs/PacShared.jsx": "5f7b6ea64e8982a67889082fa8cc4775fdc1b31a435856dc3654c7afbb2170e8",
+            "src/learn/components/lesson-labs/LiveInvestigationState.js": "6ab50dd99db7c00d09a0a36057f584f516e93958b5d935b0bcdada076b60dd16",
+            "src/learn/components/lesson-labs/pac-labs.css": "2943d4850ec64d73571e4ff31694affc9b4c39c90abf4d20d814af6ab3858d28",
+            "src/learn/data/pac-models.js": "4db180007addae0b65518a32ddd49b6b6c3b07d53a9cd61756289b1a3a383261",
+            "src/learn/components/lesson-labs/PacFigures.jsx": "21c0fff8b50e896920948588109a9e1a3cde8db4854fd6585535fc5f45f37420",
+            "src/learn/data/pac-data.js": "8754a2d5228e6f5a391df5d7bc9ca385aac4c6083ba2e6b497106d33b3131285",
+            "src/learn/data/pac-examples.js": "2ad31dd00134354d3de0a6176bf4d4fae16cc6c39cc8ab47db3c1b72c429d05a",
+            "src/learn/data/curriculum/blueprints/pac-learning-vc-dimension.js": "8dbcbe769c622bcf1b12f5ad6541d0b5bf85f4aa9fa11010f0649fce94b4c597"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/concept-intuition/pac-learning-vc-dimension/review.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:07:53.588Z",
+          "manuscript": "src/learn/data/topics/pac-learning-vc-dimension.jsx",
+          "visualSpecifications": "docs/teaching/concept-intuition/pac-learning-vc-dimension/review.md",
+          "files": {
+            "src/learn/data/topics/pac-learning-vc-dimension.jsx": "38d22b1f8d0e82cc6569dad7f025bfe913d62ec7f9800e378437caffd027b190",
+            "docs/teaching/concept-intuition/pac-learning-vc-dimension/review.md": "57f5c6d0b59d48742b451dd4a6c39fefe53bc2ba78ccdedb723f1903fa03a285",
+            "docs/teaching/concept-intuition/pac-learning-vc-dimension/author-checks.json": "88ee479e4ea06a7c397935cbd256fa7dbd6c7f015435fb6fd2bbb11d2d500aa0",
+            "src/learn/data/curriculum/blueprints/pac-learning-vc-dimension.js": "a1df3573b264f372909c871ca78a795513db66559578cc3c2bd7444f9001c7d6",
+            "src/learn/data/pac-examples.js": "f0fd777082343e32780983c4724fb6899d0c8c7223c3383dddc3087aafae421b",
+            "src/learn/components/lesson-labs/PacIntuitionFigures.jsx": "3e086a4eac920b3675f82430fdae620d9305e47d93568fb602e1695e588b5fb6",
+            "src/learn/components/lesson-labs/pac-intuition.css": "5510c2f90a4dc88880880528665db7dcb2b1687fe103e77acf7e2e10fc107ffb",
+            "src/learn/components/lesson-labs/PacLabs.jsx": "e63e5166c249ea748094c1c4014778fc80c7a2b0fcd4e0e16b44c77f2690937d"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:12:08.098Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/pac-learning-vc-dimension.jsx": "38d22b1f8d0e82cc6569dad7f025bfe913d62ec7f9800e378437caffd027b190",
+            "docs/teaching/concept-intuition/pac-learning-vc-dimension/review.md": "57f5c6d0b59d48742b451dd4a6c39fefe53bc2ba78ccdedb723f1903fa03a285",
+            "docs/teaching/concept-intuition/pac-learning-vc-dimension/author-checks.json": "88ee479e4ea06a7c397935cbd256fa7dbd6c7f015435fb6fd2bbb11d2d500aa0",
+            "src/learn/data/curriculum/blueprints/pac-learning-vc-dimension.js": "a1df3573b264f372909c871ca78a795513db66559578cc3c2bd7444f9001c7d6",
+            "src/learn/data/pac-examples.js": "f0fd777082343e32780983c4724fb6899d0c8c7223c3383dddc3087aafae421b",
+            "src/learn/components/lesson-labs/PacIntuitionFigures.jsx": "3e086a4eac920b3675f82430fdae620d9305e47d93568fb602e1695e588b5fb6",
+            "src/learn/components/lesson-labs/pac-intuition.css": "5510c2f90a4dc88880880528665db7dcb2b1687fe103e77acf7e2e10fc107ffb",
+            "src/learn/components/lesson-labs/PacLabs.jsx": "e63e5166c249ea748094c1c4014778fc80c7a2b0fcd4e0e16b44c77f2690937d",
+            "docs/teaching/concept-intuition/pac-learning-vc-dimension/independent-checks.json": "7ad0bd50804b3f5e8bcc820b7ddb0775f70ba9ec66082a170541ca7f3404b7db",
+            "docs/teaching/concept-intuition/pac-learning-vc-dimension/independent-review.md": "1528037de553d8dfe5ee6ec18585ec3cb13de2bb28f052a43ce0166261e19667",
+            "docs/teaching/concept-intuition/pac-learning-vc-dimension/browser-checks.json": "b346815e753c45c479e5543cbbdec807d8f802a445976ee18fc2557926295c11",
+            "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+            "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+            "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+            "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+          },
+          "evidence": {
+            "author": "docs/teaching/concept-intuition/pac-learning-vc-dimension/author-checks.json",
+            "independent": "docs/teaching/concept-intuition/pac-learning-vc-dimension/independent-checks.json",
+            "browser": "docs/teaching/concept-intuition/pac-learning-vc-dimension/browser-checks.json",
+            "integration": "docs/teaching/concept-intuition/integration-checks.json"
+          },
+          "presentationReviews": [
+            "docs/teaching/lesson-navigation/presentation-review.json",
+            "docs/teaching/lesson-endings/presentation-review.json",
+            "docs/teaching/lesson-code-access/presentation-review.json",
+            "docs/teaching/lesson-code-access/copy-feedback-review.json"
+          ]
+        },
+        "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+      }
+    ]
+  }
+}

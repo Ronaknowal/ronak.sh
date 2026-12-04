@@ -1,0 +1,115 @@
+{
+ "build": "dist-fix-nlp on port 7047 (Edge persistent profile, default_font_size 32 or 16); closure round 2",
+ "grid": "start 0-23 x end 0-23 x 2 tokenizers = 1152 lab states per width; includes the readout mid-word / leading no-break-space line check",
+ "runs": [
+  {
+   "width": 1280,
+   "profile": "profile16",
+   "canvases": 5,
+   "pageIssues": [],
+   "overflow": false,
+   "clipped": [],
+   "bannedWords": [],
+   "minFonts": [
+    "minfont 13.0",
+    "minfont 13.0",
+    "minfont 13.0",
+    "minfont 13.0",
+    "minfont 13.0"
+   ],
+   "labs": [
+    {
+     "id": "text-offsets",
+     "states": 1152,
+     "issues": [],
+     "maxGap": 10,
+     "minFont": 13,
+     "errors": []
+    }
+   ],
+   "consoleErrors": []
+  },
+  {
+   "width": 1280,
+   "profile": "profile32",
+   "canvases": 5,
+   "pageIssues": [],
+   "overflow": false,
+   "clipped": [],
+   "bannedWords": [],
+   "minFonts": [
+    "minfont 24.0",
+    "minfont 24.0",
+    "minfont 24.0",
+    "minfont 24.0",
+    "minfont 24.0"
+   ],
+   "labs": [
+    {
+     "id": "text-offsets",
+     "states": 1152,
+     "issues": [],
+     "maxGap": 19,
+     "minFont": 24,
+     "errors": []
+    }
+   ],
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "profile": "profile32",
+   "canvases": 5,
+   "pageIssues": [],
+   "overflow": false,
+   "clipped": [],
+   "bannedWords": [],
+   "minFonts": [
+    "minfont 14.6",
+    "minfont 14.6",
+    "minfont 14.6",
+    "minfont 14.6",
+    "minfont 14.6"
+   ],
+   "labs": [
+    {
+     "id": "text-offsets",
+     "states": 1152,
+     "issues": [],
+     "maxGap": 19,
+     "minFont": 14.6,
+     "errors": []
+    }
+   ],
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "profile": "profile32",
+   "canvases": 5,
+   "pageIssues": [],
+   "overflow": false,
+   "clipped": [],
+   "bannedWords": [],
+   "minFonts": [
+    "minfont 24.0",
+    "minfont 24.0",
+    "minfont 24.0",
+    "minfont 24.0",
+    "minfont 24.0"
+   ],
+   "labs": [
+    {
+     "id": "text-offsets",
+     "states": 1152,
+     "issues": [],
+     "maxGap": 19,
+     "minFont": 24,
+     "errors": []
+    }
+   ],
+   "consoleErrors": []
+  }
+ ],
+ "practiceLeak": "files 8; phrases 29; hits 0"
+}

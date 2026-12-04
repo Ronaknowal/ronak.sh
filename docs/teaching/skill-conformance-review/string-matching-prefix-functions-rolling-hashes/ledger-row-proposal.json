@@ -1,0 +1,287 @@
+{
+  "topicId": "string-matching-prefix-functions-rolling-hashes",
+  "row": {
+    "revision": 5,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/string-matching-prefix-functions-rolling-hashes/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T21:28:02.733Z",
+      "manuscript": "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/StringMatchingDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx": "1837b81a4bd4a4c6990a56646fb67b23e9ef0926c6201282d15d216da074b9b5",
+        "src/learn/components/lesson-labs/StringMatchingDrawings.jsx": "179ddcd4604ab753ce3dfbaa077819ba9b5c9860e4519a0401f36a214d7daa64",
+        "src/learn/components/lesson-labs/StringMatchingLabs.jsx": "904954c3001f2525acf93b720fb84bdbdca2021847cff1ddd08047553203b560",
+        "src/learn/components/lesson-labs/string-matching-labs.css": "eadc51ddf708c16ebc389e194266d3fe168352dc542ad1b1605f26ca7269ba45",
+        "src/learn/components/lesson-labs/StringSearchLibraryBridge.jsx": "137e2e9cb64c9cce534ed8a834c82a82abf87be281dd1ac64389bd912ea72737",
+        "src/learn/data/string-matching-models.js": "1ce81a6698f0ffd5cb9e85c45c24668fbe89d8b29cf1658a77d45acb42345eff",
+        "src/learn/data/string-matching-examples.js": "e743bdd628213a78a22ee8de96007bc92c40db9eabd320c21708b9e0f075523a",
+        "src/learn/data/string-matching-library-output.json": "e2239a292c3fefb67cf76c9d19f3557ae4c09ce155c380251c4aa7ea4ef068d6",
+        "src/learn/data/practice/string-matching-prefix-functions-rolling-hashes.js": "f98592fda275941d574629f461d609ba3bffe7923b60fb134f6d48fbfdcf6de9",
+        "public/learn-assets/string-matching-prefix-functions-rolling-hashes/string_matching_mechanisms.py": "04ea4f6a6d0dae1e35fc5aac8c9ea4c3629a5b784bdacf3ec119bfde5f70a81d",
+        "public/learn-assets/string-matching-prefix-functions-rolling-hashes/string_search_library.py": "3c687a7e267e65c78547ac47df49a8a1b4bf9e9f5e675a9e13a924b4cbe83481"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "docs/teaching/STRING-MATCHING-VERIFICATION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.450Z",
+          "manuscript": "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx": "2c7760c953a78e01c9dde655e4fe036d9552a8b8ca5cb4dee7f7683aa1b7403f",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/string-matching-prefix-functions-rolling-hashes.js": "9dafa20d282049431487ecbeb3f94f5e220f4e56885718fc9194aa5fa564e666",
+            "src/learn/data/string-matching-examples.js": "006b33c4b902342700d99a2ea1b757b49f0781659cd424b90016817749961612"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.451Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx": "2c7760c953a78e01c9dde655e4fe036d9552a8b8ca5cb4dee7f7683aa1b7403f",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/components/lesson-labs/StringMatchingLabs.jsx": "75614f5666366bb5b2748b01a149b12553e417b9ffbabc4b6b47b903ceb152ff",
+            "src/learn/data/string-matching-models.js": "6857a8decf367d569a3ba520dbfcd04f21ec83347647d997244ad2ed892759bb",
+            "src/learn/components/lesson-labs/string-matching-labs.css": "1d1348b27c32d29a6a72091f72bfa5f85849981992fc1b3b767ccd14c108469b",
+            "src/learn/data/string-matching-examples.js": "006b33c4b902342700d99a2ea1b757b49f0781659cd424b90016817749961612",
+            "src/learn/data/practice/string-matching-prefix-functions-rolling-hashes.js": "5aaedcbc43ce4ff1e2db9c03d38a36596b7d315d1abc439e49a155e9522d63ce",
+            "src/learn/data/curriculum/blueprints/string-matching-prefix-functions-rolling-hashes.js": "9dafa20d282049431487ecbeb3f94f5e220f4e56885718fc9194aa5fa564e666"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "manuscript": "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx": "2c7760c953a78e01c9dde655e4fe036d9552a8b8ca5cb4dee7f7683aa1b7403f",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/string-matching-prefix-functions-rolling-hashes.js": "9dafa20d282049431487ecbeb3f94f5e220f4e56885718fc9194aa5fa564e666",
+            "src/learn/data/string-matching-examples.js": "006b33c4b902342700d99a2ea1b757b49f0781659cd424b90016817749961612",
+            "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx": "2c7760c953a78e01c9dde655e4fe036d9552a8b8ca5cb4dee7f7683aa1b7403f",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/components/lesson-labs/StringMatchingLabs.jsx": "9e7d044a76e2749d57f3b585955676a06727b4d7fa6ad28d4817405df1d56f3c",
+            "src/learn/data/string-matching-models.js": "6857a8decf367d569a3ba520dbfcd04f21ec83347647d997244ad2ed892759bb",
+            "src/learn/components/lesson-labs/string-matching-labs.css": "1d1348b27c32d29a6a72091f72bfa5f85849981992fc1b3b767ccd14c108469b",
+            "src/learn/data/string-matching-examples.js": "006b33c4b902342700d99a2ea1b757b49f0781659cd424b90016817749961612",
+            "src/learn/data/practice/string-matching-prefix-functions-rolling-hashes.js": "5aaedcbc43ce4ff1e2db9c03d38a36596b7d315d1abc439e49a155e9522d63ce",
+            "src/learn/data/curriculum/blueprints/string-matching-prefix-functions-rolling-hashes.js": "9dafa20d282049431487ecbeb3f94f5e220f4e56885718fc9194aa5fa564e666"
+          }
+        },
+        "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+      },
+      {
+        "revision": 4,
+        "deliveryMode": "full",
+        "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T20:08:20.037Z",
+          "manuscript": "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx": "94e4d34decb509cb6bb4365d3e2b14172cf2db6444283b9c8c09064c49512d56",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/string-matching-prefix-functions-rolling-hashes.js": "9dafa20d282049431487ecbeb3f94f5e220f4e56885718fc9194aa5fa564e666",
+            "src/learn/data/string-matching-examples.js": "006b33c4b902342700d99a2ea1b757b49f0781659cd424b90016817749961612",
+            "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b",
+            "src/learn/components/lesson-labs/StringSearchLibraryBridge.jsx": "d3bea0e2cdf2bf597982ab650ae21fb6604df540fce1e8587f5a7e8a6c7e665a",
+            "src/learn/data/string-matching-library-output.json": "92cc5297248655277ffeaa7d8adb67e29a9ffcb05ad3f91c91c5461b89bb79c6",
+            "public/learn-assets/string-matching-prefix-functions-rolling-hashes/string_matching_mechanisms.py": "9ee6c186a21a17c1c10fc2099c45abae7d2f5afd2dc94b1b0803b5f7960b6a20",
+            "public/learn-assets/string-matching-prefix-functions-rolling-hashes/string_search_library.py": "0c699e1f85bbb02e72a08a3e5da16700e50482cc8e88a87685f8ab130c49e961"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T20:08:20.072Z",
+          "reviewedFiles": {
+            "public/learn-assets/string-matching-prefix-functions-rolling-hashes/string_matching_mechanisms.py": "9ee6c186a21a17c1c10fc2099c45abae7d2f5afd2dc94b1b0803b5f7960b6a20",
+            "public/learn-assets/string-matching-prefix-functions-rolling-hashes/string_search_library.py": "0c699e1f85bbb02e72a08a3e5da16700e50482cc8e88a87685f8ab130c49e961",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/MechanismProgram.jsx": "347fde8eefd4ce624c0db36597d4a421412a7c70a60e4a553a708f30f4b9d920",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/StringMatchingLabs.jsx": "9e7d044a76e2749d57f3b585955676a06727b4d7fa6ad28d4817405df1d56f3c",
+            "src/learn/components/lesson-labs/StringSearchLibraryBridge.jsx": "d3bea0e2cdf2bf597982ab650ae21fb6604df540fce1e8587f5a7e8a6c7e665a",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/mechanism-program.css": "a2758dfc67cd54052aebf4f753b08fa66a054766da862bdb9aa6fa0c54e83316",
+            "src/learn/components/lesson-labs/string-matching-labs.css": "1d1348b27c32d29a6a72091f72bfa5f85849981992fc1b3b767ccd14c108469b",
+            "src/learn/data/curriculum/blueprints/string-matching-prefix-functions-rolling-hashes.js": "9dafa20d282049431487ecbeb3f94f5e220f4e56885718fc9194aa5fa564e666",
+            "src/learn/data/practice/string-matching-prefix-functions-rolling-hashes.js": "5aaedcbc43ce4ff1e2db9c03d38a36596b7d315d1abc439e49a155e9522d63ce",
+            "src/learn/data/string-matching-examples.js": "006b33c4b902342700d99a2ea1b757b49f0781659cd424b90016817749961612",
+            "src/learn/data/string-matching-library-output.json": "92cc5297248655277ffeaa7d8adb67e29a9ffcb05ad3f91c91c5461b89bb79c6",
+            "src/learn/data/string-matching-models.js": "6857a8decf367d569a3ba520dbfcd04f21ec83347647d997244ad2ed892759bb",
+            "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx": "94e4d34decb509cb6bb4365d3e2b14172cf2db6444283b9c8c09064c49512d56",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+          }
+        },
+        "previousRevisions": [
+          {
+            "revision": 1,
+            "deliveryMode": "full",
+            "content": {
+              "status": "complete"
+            },
+            "implementation": {
+              "status": "complete"
+            },
+            "record": "docs/teaching/STRING-MATCHING-VERIFICATION.md",
+            "legacyReview": true
+          },
+          {
+            "revision": 2,
+            "deliveryMode": "full",
+            "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+            "content": {
+              "status": "complete",
+              "completedAt": "2026-09-21T15:16:50.450Z",
+              "manuscript": "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx",
+              "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+              "files": {
+                "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx": "2c7760c953a78e01c9dde655e4fe036d9552a8b8ca5cb4dee7f7683aa1b7403f",
+                "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+                "src/learn/data/curriculum/blueprints/string-matching-prefix-functions-rolling-hashes.js": "9dafa20d282049431487ecbeb3f94f5e220f4e56885718fc9194aa5fa564e666",
+                "src/learn/data/string-matching-examples.js": "006b33c4b902342700d99a2ea1b757b49f0781659cd424b90016817749961612"
+              }
+            },
+            "implementation": {
+              "status": "complete",
+              "completedAt": "2026-09-21T15:16:50.451Z",
+              "reviewedFiles": {
+                "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx": "2c7760c953a78e01c9dde655e4fe036d9552a8b8ca5cb4dee7f7683aa1b7403f",
+                "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+                "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+                "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+                "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+                "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+                "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+                "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+                "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+                "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+                "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+                "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+                "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+                "src/learn/components/lesson-labs/StringMatchingLabs.jsx": "75614f5666366bb5b2748b01a149b12553e417b9ffbabc4b6b47b903ceb152ff",
+                "src/learn/data/string-matching-models.js": "6857a8decf367d569a3ba520dbfcd04f21ec83347647d997244ad2ed892759bb",
+                "src/learn/components/lesson-labs/string-matching-labs.css": "1d1348b27c32d29a6a72091f72bfa5f85849981992fc1b3b767ccd14c108469b",
+                "src/learn/data/string-matching-examples.js": "006b33c4b902342700d99a2ea1b757b49f0781659cd424b90016817749961612",
+                "src/learn/data/practice/string-matching-prefix-functions-rolling-hashes.js": "5aaedcbc43ce4ff1e2db9c03d38a36596b7d315d1abc439e49a155e9522d63ce",
+                "src/learn/data/curriculum/blueprints/string-matching-prefix-functions-rolling-hashes.js": "9dafa20d282049431487ecbeb3f94f5e220f4e56885718fc9194aa5fa564e666"
+              }
+            },
+            "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+          },
+          {
+            "revision": 3,
+            "deliveryMode": "full",
+            "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+            "content": {
+              "status": "complete",
+              "completedAt": "2026-09-21T16:34:19.619Z",
+              "manuscript": "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx",
+              "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+              "files": {
+                "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx": "2c7760c953a78e01c9dde655e4fe036d9552a8b8ca5cb4dee7f7683aa1b7403f",
+                "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+                "src/learn/data/curriculum/blueprints/string-matching-prefix-functions-rolling-hashes.js": "9dafa20d282049431487ecbeb3f94f5e220f4e56885718fc9194aa5fa564e666",
+                "src/learn/data/string-matching-examples.js": "006b33c4b902342700d99a2ea1b757b49f0781659cd424b90016817749961612",
+                "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+              }
+            },
+            "implementation": {
+              "status": "complete",
+              "completedAt": "2026-09-21T16:34:19.619Z",
+              "reviewedFiles": {
+                "src/learn/data/topics/string-matching-prefix-functions-rolling-hashes.jsx": "2c7760c953a78e01c9dde655e4fe036d9552a8b8ca5cb4dee7f7683aa1b7403f",
+                "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+                "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+                "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+                "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+                "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+                "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+                "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+                "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+                "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+                "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+                "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+                "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+                "src/learn/components/lesson-labs/StringMatchingLabs.jsx": "9e7d044a76e2749d57f3b585955676a06727b4d7fa6ad28d4817405df1d56f3c",
+                "src/learn/data/string-matching-models.js": "6857a8decf367d569a3ba520dbfcd04f21ec83347647d997244ad2ed892759bb",
+                "src/learn/components/lesson-labs/string-matching-labs.css": "1d1348b27c32d29a6a72091f72bfa5f85849981992fc1b3b767ccd14c108469b",
+                "src/learn/data/string-matching-examples.js": "006b33c4b902342700d99a2ea1b757b49f0781659cd424b90016817749961612",
+                "src/learn/data/practice/string-matching-prefix-functions-rolling-hashes.js": "5aaedcbc43ce4ff1e2db9c03d38a36596b7d315d1abc439e49a155e9522d63ce",
+                "src/learn/data/curriculum/blueprints/string-matching-prefix-functions-rolling-hashes.js": "9dafa20d282049431487ecbeb3f94f5e220f4e56885718fc9194aa5fa564e666"
+              }
+            },
+            "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+          }
+        ],
+        "nextAction": "Scoped implementation-depth revision complete; retain source-bound evidence. User acceptance remains separate."
+      }
+    ],
+    "nextAction": "Closure review of docs/teaching/skill-conformance-review/string-matching-prefix-functions-rolling-hashes/review.md (Corrections), then coordinator CI and Reader check before recording implementation complete."
+  }
+}

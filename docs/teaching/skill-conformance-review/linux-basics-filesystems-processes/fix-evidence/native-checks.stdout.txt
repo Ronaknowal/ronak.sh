@@ -1,0 +1,111 @@
+
+=== versions
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+stat (GNU coreutils) 9.4
+ps from procps-ng 4.0.4
+
+=== links example (lesson code, with the added stat line)
+2 regular file record.txt
+2 regular file hard.txt
+1 symbolic link shortcut.txt
+hard links share one file
+record.txt
+record
+symbolic link is now dangling
+
+=== inode figure claims: same inode for hard link, separate inode for symlink, rename keeps inode
+record.txt and hard.txt share inode: yes
+shortcut.txt has its own inode: yes
+symlink size (bytes of stored path): 10
+renamed.txt keeps the same inode: yes
+link count after rename: 2
+cat: shortcut.txt: No such file or directory
+
+=== practice: cp results 2024.csv backup/ (unquoted)
+<cp>
+<results>
+<2024.csv>
+<backup/>
+cp status: 1
+0
+quoted cp status: 0
+results 2024.csv
+
+=== practice: your own directory with mode 300
+300 d-wx------ drafts
+ls status: 2
+step one
+cat status: 0
+touch status: 0
+rm status: 0
+plan.txt removed
+new.txt
+
+=== practice: a program that writes warnings to stdout
+metrics.txt:
+accuracy=0.91
+warning: slow epoch
+warnings.txt bytes: 0
+after fixing the program, metrics.txt:
+accuracy=0.91
+warnings.txt:
+warning: slow epoch
+
+=== pipeline figure: grep -F WARN logs/run.log | wc -l
+2
+PIPESTATUS: 0 0
+$?: 0
+
+=== pipeline status lab: producer exit 0/7, pipefail off/on
+producer exit 0, pipefail off: $?=0
+producer exit 0, pipefail on: $?=0
+producer exit 7, pipefail off: $?=0
+producer exit 7, pipefail on: $?=7
+1
+PIPESTATUS with exit 7: 7 0
+
+=== redirection order lab
+file then duplicate, combined.txt:
+metric=18
+warning: tiny sample
+warning: tiny sample
+duplicate then file, combined.txt:
+metric=18
+
+=== routing lab: four basic routes (stdout of this script shown, stderr captured separately)
+terminal route: stdout=[metric=18] stderr=[warning: tiny sample]
+save route: result.txt=[metric=18] terminal stderr=[warning: tiny sample]
+split route: result.txt=[metric=18] errors.txt=[warning: tiny sample]
+pipe route: terminal stdout=[1] stderr=[warning: tiny sample]
+
+=== layers figure: cd is a builtin, ls is a program
+cd is a shell builtin
+builtin
+/usr/bin/ls
+
+=== state diagram: TERM sent while stopped stays pending until CONT
+after STOP: T
+after TERM while stopped: T
+after CONT, wait status: 143
+
+=== state diagram: SIGKILL ends even a stopped process
+wait status after KILL: 137
+
+=== state diagram: unreaped child is a zombie (Z) until its parent waits
+Z   sleep
+done
+
+=== section 4 prose: grep status 2 for a missing file
+grep on a missing file: 2
+
+=== practice: rm asks before removing a write-protected file when run at a terminal
+n
+rm: remove write-protected regular file 'drafts/plan.txt'? 
+answered n at the prompt: plan.txt kept
+
+=== practice: third warning, rebuilt versus appended report
+2:WARN slow
+4:WARN retry
+5:WARN reviewed
+3
+appended over a 2-line old report: 5

@@ -1,0 +1,112 @@
+{
+ "status": "passed-independent-ui-review",
+ "passed": true,
+ "recordedOn": "2026-11-28",
+ "scope": "Shared code presentation follow-up (lesson-code.css); unchanged scientific evidence retained",
+ "policy": "docs/teaching/LESSON-DELIVERY-LEDGER.md (Presentation-only follow-ups)",
+ "reviewedFiles": {
+  "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129"
+ },
+ "reviewedFilesLF": {
+  "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129"
+ },
+ "sourceChanges": {
+  "src/learn/components/content/lesson-code.css": {
+   "before": "427d00c4bf68af965d0841e528d2f2e169dd1350f2b25fdca0c21071a1a570d0",
+   "after": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+   "beforeLF": "427d00c4bf68af965d0841e528d2f2e169dd1350f2b25fdca0c21071a1a570d0",
+   "afterLF": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129"
+  }
+ },
+ "checks": {
+  "ci": "npm run check:repository, check:content, build and check:site-build passed on the final lesson-code.css (sha256 6e11aa6d…, 2026-11-28); build warnings are the existing chunk-size notices",
+  "browser": "docs/teaching/code-presentation/browser-checks.json",
+  "conservation": "Rendered article text length and code-block count identical before/after on every sampled page at 1280/768/390, default and real 32px; only lesson-code.css changed; no topic file edited",
+  "independentUiReview": "independent review PASS 2026-11-28 (docs/teaching/code-presentation/independent-review.md); inline-code rule covers all bare inline code in reader prose, not only labs and disclosures"
+ },
+ "ledger": {
+  "plan": "docs/teaching/code-presentation/ledger-update-plan.json",
+  "counts": {
+   "refreshed": 42,
+   "leftUnchanged": 27,
+   "reasons": {
+    "implementation checkpoint already stale": 27,
+    "content checkpoint already stale": 4
+   }
+  },
+  "refreshRows": [
+   "agent-workflow-frameworks-crewai-autogen-langgraph",
+   "backpropagation-automatic-differentiation",
+   "batch-layer-group-rms-normalization",
+   "boltzmann-machines-restricted-boltzmann-machines-rbm",
+   "capsule-networks",
+   "computer-vision-libraries",
+   "convolution-pooling-receptive-fields",
+   "data-annotation-labeling",
+   "data-annotation-labeling-extended",
+   "data-processing-loading",
+   "dataset-loaders-checkpoints-exact-resume-contracts",
+   "dropout-droppath-stochastic-depth",
+   "experiment-tracking-tools-weights-biases-mlflow-neptune",
+   "gpu-accelerated-computing",
+   "jax",
+   "k-nearest-neighbors-knn",
+   "landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet",
+   "linear-logistic-regression",
+   "llm-application-frameworks-langchain-llamaindex-haystack",
+   "llm-fine-tuning-platforms",
+   "llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm",
+   "loss-functions-ce-mse-focal-contrastive-triplet",
+   "mini-batches-training-loops-gradient-accumulation",
+   "mixture-of-experts-transformers-moe",
+   "modern-hopfield-networks",
+   "nlp-libraries",
+   "perceptrons-neurons-activation-functions",
+   "pytorch",
+   "residual-connections-skip-connections",
+   "rnns-lstms-grus",
+   "self-attention-multi-head-attention",
+   "spectral-normalization-gradient-penalty",
+   "supervised-fine-tuning-sft",
+   "tensor-shapes-autograd-graphs-device-boundaries",
+   "tensorflow-keras",
+   "training-acceleration",
+   "transfer-learning-fine-tuning-strategies",
+   "transformer-block-architecture",
+   "vector-databases",
+   "vision-transformers-vit-deit-swin-dinov2",
+   "visualization",
+   "weight-initialization-xavier-kaiming-p"
+  ],
+  "leftUnchanged": [
+   "active-learning",
+   "automl-neural-architecture-search-nas",
+   "bayesian-networks-causal-graphical-models",
+   "bias-variance-tradeoff-learning-curves",
+   "byte-level-tokenization-token-free-models",
+   "byte-pair-encoding-bpe-wordpiece-sentencepiece-unigram",
+   "calibration-conformal-prediction",
+   "conditional-random-fields-crf",
+   "end-to-end-supervised-learning-error-analysis",
+   "ensemble-methods-stacking",
+   "evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae",
+   "feature-selection-importance-shap-permutation-mutual-info",
+   "gaussian-processes-gp",
+   "gradient-boosted-trees-xgboost-lightgbm-catboost",
+   "graph-transformers-geometric-deep-learning",
+   "hidden-markov-models-hmm",
+   "imbalanced-learning-smote-cost-sensitive-learning",
+   "message-passing-graph-convolutions-gcn-gat-graphsage",
+   "ml-problem-formulation-baselines-data-leakage",
+   "neural-training-diagnostics-reproducible-experiments",
+   "pac-learning-vc-dimension",
+   "pca-dimensionality-reduction",
+   "rademacher-complexity-generalization-bounds",
+   "regularization-l1-l2-elastic-net-dropout",
+   "semi-supervised-learning-label-propagation-self-training-co-training",
+   "time-series-validation-forecasting-baselines",
+   "vocabulary-design-multilingual-tokenization"
+  ],
+  "note": "Dry run only. --apply re-derives every row from the live ledger, refuses if lesson-code.css no longer has its reviewed after-hash, and refuses unless this file records passed: true."
+ }
+}

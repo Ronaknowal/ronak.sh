@@ -1,137 +1,211 @@
 import { useState } from 'react';
-import { NeuralLab, NeuralNumber, NeuralSelect, NeuralTable, formatNeural as format } from './NeuralLessonElements.jsx';
-import { gridOwnership, gpuAccounting } from '../../data/gpu-computing-models.js';
-import './neural-lesson-neutral.css';
-import './gpu-computing-lessons.css';
+import { Investigation } from './LessonInvestigation.jsx';
+import { Canvas, Choice, Key, Label, Lines, Markers, Slider, ink, round, textWidth, whole, wrap } from './gpu-computing/GpuShared.jsx';
+import { OWNERSHIP_LAB, TRAFFIC_LAB, gpuAccounting } from '../../data/gpu-computing-models.js';
 
-export function GpuResidencyFigure() {
-  return <figure className="gpu-residency" data-figure="gpu-residency">
-    <figcaption>Same three transformations, different journeys</figcaption>
-    <div className="gpu-residency-path">
-      <strong>Repeated crossings</strong>
-      <p>Host → GPU stage 1 → host → GPU stage 2 → host → GPU stage 3 → host</p>
-      <span>Six full-array crossings</span>
-    </div>
-    <div className="gpu-residency-path">
-      <strong>Resident chain</strong>
-      <p>Host → GPU [stage 1 → stage 2 → stage 3] → host</p>
-      <span>Two full-array crossings</span>
-    </div>
-    <p>The arrows describe where values travel. Their lengths do not encode time; stages still execute on the GPU in both routes.</p>
-  </figure>;
+/* ============================================================ §2 · launch grid and grid-stride ownership */
+
+const range = (a, b) => (a === b ? `${a}` : `${a}–⁠${b}`); // word joiner: never break inside a range
+
+function ownershipLayout(W, fs, size, blocks, threads) {
+  const stride = blocks * threads;
+  const passes = Math.max(1, Math.ceil(size / stride));
+  const right = passes > 1 ? textWidth(`+${stride}`, fs) + 1.4 * fs : 0.4 * fs;
+  const need = textWidth('23', fs) + 4;
+  const longGutter = Math.max(textWidth('pass 9', fs), textWidth('thread', fs)) + 0.6 * fs;
+  const shortGutter = textWidth('p12', fs) + 0.6 * fs;
+  const wide = (W - 4 - longGutter - right) / stride >= need;
+  const gutter = wide ? longGutter : shortGutter;
+  const x0 = 2 + gutter, colW = (W - 4 - gutter - right) / stride;
+  const rowH = 1.75 * fs;
+  let y = 2;
+  const blockY = y; y += rowH;
+  const threadY = y; y += rowH + 0.7 * fs;
+  const rows = Array.from({ length: passes }, () => { const top = y; y += rowH; return top; });
+  return { stride, passes, wide, gutter, x0, colW, rowH, blockY, threadY, rows, right, height: y + 4 };
+}
+
+function OwnershipDrawing({ size, blocks, threads }) {
+  const stride = blocks * threads;
+  const passes = Math.max(1, Math.ceil(size / stride));
+  const describe = `Launch grid of ${blocks} block${blocks > 1 ? 's' : ''} with ${threads} threads each, global threads 0 to ${stride - 1}. Below it the array indices 0 to ${size - 1} are folded into rows of ${stride}, one row per pass of the grid-stride loop, so the column of an index is the thread that writes it. ${passes * stride - size > 0 ? `Indices ${size} to ${passes * stride - 1} are past the end and drawn dashed; their threads stop.` : 'The last row is full.'}`;
+  return <Canvas label={describe} maxWidth={720} height={(W, fs) => ownershipLayout(W, fs, size, blocks, threads).height}>{({ width: W, fs }) => {
+    const L = ownershipLayout(W, fs, size, blocks, threads);
+    const out = [];
+    const cx = t => L.x0 + L.colW * (t + 0.5);
+    const shade = b => (b % 2 ? '#2a2d31' : '#1b1d20');
+    if (L.wide) {
+      out.push(<Label key="gb" x={2} y={L.blockY + 1.2 * fs} fill={ink.muted}>block</Label>);
+      out.push(<Label key="gt" x={2} y={L.threadY + 1.2 * fs} fill={ink.muted}>thread</Label>);
+    }
+    for (let b = 0; b < blocks; b += 1) {
+      const x = L.x0 + b * threads * L.colW, w = threads * L.colW;
+      const text = textWidth(`block ${b}`, fs) + 6 <= w ? `block ${b}` : `b${b}`;
+      out.push(<g key={`b${b}`}>
+        <rect x={x + 1} y={L.blockY + 1} width={w - 2} height={L.rowH - 2} fill={shade(b)} stroke={ink.axis} strokeWidth="1.2" rx="3" />
+        <Label x={x + w / 2} y={L.blockY + 1.2 * fs} anchor="middle" fill={ink.text}>{text}</Label>
+      </g>);
+    }
+    for (let t = 0; t < L.stride; t += 1) {
+      out.push(<g key={`t${t}`}>
+        <rect x={L.x0 + t * L.colW + 1} y={L.threadY + 1} width={L.colW - 2} height={L.rowH - 2} fill={shade(Math.floor(t / threads))} stroke={ink.axis} strokeWidth="1" />
+        <Label x={cx(t)} y={L.threadY + 1.2 * fs} anchor="middle" fill={ink.text}>{String(t)}</Label>
+      </g>);
+    }
+    L.rows.forEach((top, p) => {
+      out.push(<Label key={`p${p}`} x={2} y={top + 1.2 * fs} fill={ink.muted}>{L.wide ? `pass ${p + 1}` : `p${p + 1}`}</Label>);
+      for (let t = 0; t < L.stride; t += 1) {
+        const index = p * L.stride + t;
+        const inside = index < size;
+        out.push(<g key={`c${p}-${t}`}>
+          <rect x={L.x0 + t * L.colW + 1.5} y={top + 2} width={L.colW - 3} height={L.rowH - 4}
+            fill={inside ? ink.deviceFill : 'none'} stroke={inside ? ink.device : ink.dim} strokeWidth={inside ? 1.3 : 1.1} strokeDasharray={inside ? undefined : '3 3'} />
+          <Label x={cx(t)} y={top + 1.2 * fs} anchor="middle" fill={inside ? ink.text : ink.dim}>{String(index)}</Label>
+        </g>);
+      }
+    });
+    if (L.passes > 1) {
+      const ax = W - L.right + 0.5 * fs;
+      const y1 = L.rows[0] + L.rowH / 2, y2 = L.rows[1] + L.rowH / 2;
+      out.push(<line key="arrow" x1={ax} x2={ax} y1={y1} y2={y2 - 2} stroke={ink.device} strokeWidth="1.6" markerEnd="url(#gpu-own-device)" />);
+      out.push(<Label key="arrowl" x={ax + 0.4 * fs} y={(y1 + y2) / 2 + 0.35 * fs} fill={ink.device}>{`+${L.stride}`}</Label>);
+    }
+    return <><Markers id="gpu-own" />{out}</>;
+  }}</Canvas>;
 }
 
 export function GpuIndexLab() {
-  const [size, setSize] = useState(19);
-  const [blocks, setBlocks] = useState(2);
-  const [threads, setThreads] = useState('4');
-  const [selected, setSelected] = useState(2);
-  const threadCount = Number(threads);
-  const ownership = gridOwnership(size, blocks, threadCount);
-  const activeSelection = Math.min(selected, ownership.length - 1);
-  const chosen = ownership[activeSelection];
-
-  function reset() {
-    setSize(19);
-    setBlocks(2);
-    setThreads('4');
-    setSelected(2);
+  const { initial } = OWNERSHIP_LAB;
+  const [size, setSize] = useState(initial.size);
+  const [blocks, setBlocks] = useState(initial.blocks);
+  const [threads, setThreads] = useState(String(initial.threads));
+  const perBlock = Number(threads);
+  const stride = blocks * perBlock;
+  const q = Math.floor(size / stride), r = size % stride;
+  let summary;
+  if (size < stride) {
+    summary = `Only ${size} of the ${stride} threads ${size === 1 ? 'gets' : 'get'} an index. Thread${stride - size > 1 ? 's' : ''} ${range(size, stride - 1)} start${stride - size > 1 ? '' : 's'} at an index that is already ${size} or more, so the bound check stops ${stride - size > 1 ? 'them' : 'it'} before any write.`;
+  } else if (r === 0) {
+    summary = `N = ${size} = ${q} × ${stride}: every thread writes exactly ${q} element${q > 1 ? 's' : ''}, one per pass, and no cell is past the end.`;
+  } else {
+    summary = `N = ${size} = ${q} × ${stride} + ${r}: thread${r > 1 ? 's' : ''} ${range(0, r - 1)} write${r > 1 ? '' : 's'} ${q + 1} elements and thread${stride - r > 1 ? 's' : ''} ${range(r, stride - 1)} write${stride - r > 1 ? '' : 's'} ${q}; the dashed cells are past the end.`;
   }
-
-  return <NeuralLab id="gpu-thread-ownership" title="Follow one thread through the array">
-    <p>Change the work size or launch geometry. Amber cells belong to the selected thread. The cells are read-only results; use the labeled controls to change them.</p>
-    <div className="neural-controls">
-      <NeuralNumber integer label="Number of elements" value={size} min={1} max={32} step={1} onChange={setSize} />
-      <NeuralNumber integer label="Blocks" value={blocks} min={1} max={4} step={1} onChange={setBlocks} />
-      <NeuralSelect label="Threads per block" value={threads} onChange={setThreads}
-        options={[["2", "2 threads"], ["4", "4 threads"], ["8", "8 threads"]]} />
-      <NeuralNumber integer label="Selected global thread" value={activeSelection} min={0}
-        max={ownership.length - 1} step={1} onChange={setSelected} />
+  return <Investigation id="gpu-thread-ownership" kicker="Investigation" title="Which thread writes each index?">
+    <Key items={[
+      { name: 'index written by the thread above it', colour: ink.device, fill: ink.deviceFill, mark: 'box' },
+      { name: 'index ≥ N: the loop stops', colour: ink.dim, dash: '3 3', mark: 'box' },
+    ]} />
+    <OwnershipDrawing size={size} blocks={blocks} threads={perBlock} />
+    <div className="gpu-controls">
+      <Slider label="Elements N:" value={size} onChange={setSize} min={OWNERSHIP_LAB.size[0]} max={OWNERSHIP_LAB.size[1]} step={1} format={v => String(v)} />
+      <Slider label="Blocks:" value={blocks} onChange={setBlocks} min={OWNERSHIP_LAB.blocks[0]} max={OWNERSHIP_LAB.blocks[1]} step={1} format={v => String(v)} />
+      <Choice label="Threads per block" value={threads} onChange={setThreads} options={OWNERSHIP_LAB.threads.map(n => [String(n), String(n)])} />
+      <button type="button" className="gpu-reset" onClick={() => { setSize(initial.size); setBlocks(initial.blocks); setThreads(String(initial.threads)); }}>Reset</button>
     </div>
-    <p><strong>Stride = {blocks} × {threadCount} = {ownership.length}.</strong> Selected block {chosen.block}, thread {chosen.thread}: {chosen.indices.length ? chosen.indices.join(' → ') : 'no elements; starting index is outside the array'}.</p>
-    <figure data-figure="gpu-output-owners">
-      <figcaption>Output positions 0 through {size - 1}; each label names its unique writer</figcaption>
-      <div className="gpu-index-cells">{Array.from({ length: size }, (_, index) => {
-        const writer = index % ownership.length;
-        return <div key={index} className={writer === activeSelection ? 'is-selected' : ''}>
-          <strong>i = {index}</strong><span>thread {writer}</span>
-          <span>visit {Math.floor(index / ownership.length) + 1}</span>
-        </div>;
-      })}</div>
-    </figure>
-    <NeuralTable caption="Logical ownership; this is not a GPU execution-order trace"
-      headers={['Block', 'Thread in block', 'Global thread', 'Assigned indices']}
-      rows={ownership.map(owner => [owner.block, owner.thread, owner.first,
-        owner.indices.length ? owner.indices.join(', ') : 'Inactive'])} />
-    <p>Exactly {size} output positions have one writer. {size < ownership.length
-      ? `${ownership.length - size} launched threads have no elements; the bounds check is necessary.`
-      : 'The stride lets threads revisit later elements without sharing an output.'}</p>
-    <button type="button" onClick={reset}>Reset launch and selection</button>
-  </NeuralLab>;
+    <p className="gpu-readout" aria-live="polite">Stride = {blocks} × {perBlock} = {stride}. {summary}</p>
+  </Investigation>;
 }
 
-const costTerms = [
-  { key: 'transfer', label: 'Host transfers', color: '#e4b752' },
-  { key: 'traffic', label: 'Device traffic', color: '#b6b6b6' },
-  { key: 'launch', label: 'Launch overhead', color: '#707070' },
+/* ============================================================ §4 · residency, fusion and the modelled cost */
+
+const terms = [
+  { key: 'transfer', name: 'host link', colour: ink.link, opacity: 0.7 },
+  { key: 'traffic', name: 'device memory', colour: ink.device, opacity: 0.7 },
+  { key: 'launch', name: 'launches', colour: ink.launch, opacity: 0.55 },
 ];
 
+function tickStep(max, span, fs) {
+  for (const step of [100, 200, 250, 500, 1000, 2000]) {
+    if ((step / max) * span >= textWidth(whole(max), fs) + fs) return step;
+  }
+  return 2000;
+}
+
+function trafficLayout(W, fs, bars) {
+  const right = textWidth('4,720 μs', fs) + 0.8 * fs;
+  const x0 = 2, x1 = W - right - 4;
+  let y = 2;
+  const rows = bars.map(bar => {
+    const title = wrap(bar.title, fs, W - 4);
+    const titleY = y; y += title.length * 1.3 * fs + 0.15 * fs;
+    const barY = y, barH = 1.6 * fs; y += barH + 0.25 * fs;
+    const termsY = y; y += 1.3 * fs + 0.9 * fs;
+    return { ...bar, title, titleY, barY, barH, termsY };
+  });
+  const axisY = y; y += 1.7 * fs;
+  return { right, x0, x1, rows, axisY, height: y + 4 };
+}
+
+function TrafficDrawing({ baseline, current, currentTitle }) {
+  const bars = [
+    { title: 'Baseline: copy each stage, 3 kernels', result: baseline },
+    { title: `Your setting: ${currentTitle}`, result: current },
+  ];
+  const max = baseline.total;
+  const describe = `Modelled cost in microseconds on a common scale from 0 to ${whole(max)}. ${bars.map(bar => `${bar.title}: host link ${round(bar.result.transfer, 1)}, device memory ${round(bar.result.traffic, 1)}, launches ${round(bar.result.launch, 1)}, total ${round(bar.result.total, 1)} microseconds.`).join(' ')}`;
+  return <Canvas label={describe} maxWidth={760} height={(W, fs) => trafficLayout(W, fs, bars).height}>{({ width: W, fs }) => {
+    const L = trafficLayout(W, fs, bars);
+    const at = v => L.x0 + (v / max) * (L.x1 - L.x0);
+    const out = [];
+    L.rows.forEach((row, i) => {
+      out.push(<Lines key={`t${i}`} x={2} y={row.titleY + 0.95 * fs} lines={row.title} fs={fs} fill={ink.text} />);
+      let acc = 0;
+      terms.forEach(term => {
+        const v = row.result[term.key];
+        const a = at(acc); acc += v;
+        if (v > 0) out.push(<rect key={`s${i}${term.key}`} x={a} y={row.barY} width={Math.max(0.8, at(acc) - a)} height={row.barH} fill={term.colour} fillOpacity={term.opacity} stroke={term.colour} strokeWidth="1" />);
+      });
+      out.push(<Label key={`v${i}`} x={at(acc) + 0.4 * fs} y={row.barY + 1.15 * fs} fill={ink.text}>{`${whole(row.result.total)} μs`}</Label>);
+      out.push(<text key={`e${i}`} className="gpu-label" x={2} y={row.termsY + 0.95 * fs}>
+        <tspan style={{ fill: ink.link }}>{whole(row.result.transfer)}</tspan>
+        <tspan style={{ fill: ink.muted }}>{' + '}</tspan>
+        <tspan style={{ fill: ink.device }}>{whole(row.result.traffic)}</tspan>
+        <tspan style={{ fill: ink.muted }}>{' + '}</tspan>
+        <tspan style={{ fill: ink.launch }}>{whole(row.result.launch)}</tspan>
+        <tspan style={{ fill: ink.muted }}>{' μs'}</tspan>
+      </text>);
+    });
+    const step = tickStep(max, L.x1 - L.x0, fs);
+    out.push(<line key="axis" x1={L.x0} x2={L.x1} y1={L.axisY} y2={L.axisY} stroke={ink.axis} strokeWidth="1.2" />);
+    const ticks = [];
+    for (let v = 0; v <= max + 1e-9; v += step) ticks.push(v);
+    ticks.forEach(v => {
+      const x = at(v);
+      out.push(<line key={`k${v}`} x1={x} x2={x} y1={L.axisY} y2={L.axisY + 0.35 * fs} stroke={ink.axis} strokeWidth="1.2" />);
+      const fits = x + textWidth(whole(v), fs) / 2 <= L.x1 + L.right - 6;
+      if (fits) out.push(<Label key={`kl${v}`} x={x} y={L.axisY + 1.35 * fs} anchor={v === 0 ? 'start' : 'middle'} fill={ink.muted}>{whole(v)}</Label>);
+    });
+    return <>{out}</>;
+  }}</Canvas>;
+}
+
+const megabytes = bytes => `${whole(bytes / 1e6)} MB`;
+
 export function GpuTrafficLab() {
-  const [thousands, setThousands] = useState(1000);
-  const [stages, setStages] = useState(5);
+  const [stages, setStages] = useState(TRAFFIC_LAB.initialStages);
   const [residency, setResidency] = useState('resident');
   const [fusion, setFusion] = useState('fused');
-  const [hostBandwidth, setHostBandwidth] = useState(16);
-  const [deviceBandwidth, setDeviceBandwidth] = useState(400);
-  const [launchCost, setLaunchCost] = useState(10);
-  const settings = { elements: thousands * 1000, stages, hostBandwidth, deviceBandwidth, launchCost };
+  const settings = { elements: TRAFFIC_LAB.elements, stages, hostBandwidth: TRAFFIC_LAB.hostBandwidth, deviceBandwidth: TRAFFIC_LAB.deviceBandwidth, launchCost: TRAFFIC_LAB.launchCost };
   const baseline = gpuAccounting({ ...settings, resident: false, fused: false });
   const current = gpuAccounting({ ...settings, resident: residency === 'resident', fused: fusion === 'fused' });
-  const maximum = Math.max(baseline.total, current.total);
-
-  function reset() {
-    setThousands(1000);
-    setStages(5);
-    setResidency('resident');
-    setFusion('fused');
-    setHostBandwidth(16);
-    setDeviceBandwidth(400);
-    setLaunchCost(10);
-  }
-
-  return <NeuralLab id="gpu-traffic-accounting" title="Change what moves, then inspect the accounting">
-    <p><strong>Hypothetical sequential cost model, not measured GPU time.</strong> Every stage applies the same float32 elementwise operation. Bandwidths and launch costs below are editable assumptions.</p>
-    <div className="neural-controls">
-      <NeuralNumber integer label="Elements (thousands)" value={thousands} min={1} max={1000} step={1} onChange={setThousands} />
-      <NeuralNumber integer label="Repeated stages" value={stages} min={1} max={20} step={1} onChange={setStages} />
-      <NeuralSelect label="Array residency" value={residency} onChange={setResidency}
-        options={[["resident", "Keep stages on device"], ["copy", "Copy in/out each stage"]]} />
-      <NeuralSelect label="Elementwise implementation" value={fusion} onChange={setFusion}
-        options={[["fused", "One fused kernel per stage"], ["separate", "Three separate kernels per stage"]]} />
-      <NeuralNumber label="Host link (decimal GB/s)" value={hostBandwidth} min={1} max={64} step={1} onChange={setHostBandwidth} />
-      <NeuralNumber label="Device memory (decimal GB/s)" value={deviceBandwidth} min={50} max={2000} step={50} onChange={setDeviceBandwidth} />
-      <NeuralNumber label="Cost per launch (microseconds)" value={launchCost} min={0} max={40} step={1} onChange={setLaunchCost} />
-    </div>
-    <figure data-figure="gpu-cost-comparison">
-      <figcaption>Common scale: full track = {format(maximum, 2)} modeled μs</figcaption>
-      {[['Copy every stage + three kernels', baseline], ['Current configuration', current]].map(([label, result]) =>
-        <div className="gpu-cost-row" key={label}>
-          <strong>{label}: {format(result.total, 2)} μs</strong>
-          <div className="gpu-cost-track" aria-label={costTerms.map(term => `${term.label}: ${format(result[term.key])} microseconds`).join('; ')}>
-            {costTerms.map(term => <span key={term.key} style={{ width: `${100 * result[term.key] / maximum}%`, backgroundColor: term.color }} />)}
-          </div>
-        </div>)}
-      <p className="gpu-cost-key">{costTerms.map(term => <span key={term.key}><i style={{ backgroundColor: term.color }} />{term.label}</span>)}</p>
-    </figure>
-    <NeuralTable caption="The exact values behind the bars" headers={['Quantity', 'Baseline', 'Current']} rows={[
-      ['Host bytes', baseline.hostBytes.toLocaleString('en-US'), current.hostBytes.toLocaleString('en-US')],
-      ['Device bytes', baseline.deviceBytes.toLocaleString('en-US'), current.deviceBytes.toLocaleString('en-US')],
-      ['Kernel launches', baseline.kernels, current.kernels],
-      ...costTerms.map(term => [term.label + ' (μs)', format(baseline[term.key], 3), format(current[term.key], 3)]),
+  const currentTitle = `${residency === 'resident' ? 'resident' : 'copy each stage'}, ${fusion === 'fused' ? '1 fused kernel' : '3 kernels'}`;
+  const sentence = result => `${megabytes(result.hostBytes)} over the link, ${megabytes(result.deviceBytes)} through device memory and ${result.kernels} launch${result.kernels > 1 ? 'es' : ''}: ${whole(result.transfer)} + ${whole(result.traffic)} + ${whole(result.launch)} = ${whole(result.total)} μs`;
+  return <Investigation id="gpu-traffic-accounting" kicker="Investigation" title="Which change removes which cost?">
+    <Key items={[
+      { name: 'host link copies', colour: ink.link, fill: ink.link, mark: 'box' },
+      { name: 'device memory traffic', colour: ink.device, fill: ink.device, mark: 'box' },
+      { name: 'launch overhead', colour: ink.launch, fill: ink.launch, mark: 'box' },
     ]} />
-    <p>{stages === 1 ? 'One stage gives the same host traffic for both residency choices. ' : ''}
-      {launchCost === 0 ? 'The modeled launch term is zero; traffic still costs time. ' : ''}
-      This additive model excludes compute, caches, overlap, allocation, startup and contention. Use it to formulate a measurement question, not report a speedup.</p>
-    <button type="button" onClick={reset}>Reset workload and assumptions</button>
-  </NeuralLab>;
+    <TrafficDrawing baseline={baseline} current={current} currentTitle={currentTitle} />
+    <div className="gpu-controls">
+      <Slider label="Stages:" value={stages} onChange={setStages} min={TRAFFIC_LAB.stages[0]} max={TRAFFIC_LAB.stages[1]} step={1} format={v => String(v)} />
+      <Choice label="Arrays between stages" value={residency} onChange={setResidency} options={[['resident', 'Resident'], ['copy', 'Copy each stage']]} />
+      <Choice label="Kernels per stage" value={fusion} onChange={setFusion} options={[['fused', '1 fused'], ['separate', '3 separate']]} />
+      <button type="button" className="gpu-reset" onClick={() => { setStages(TRAFFIC_LAB.initialStages); setResidency('resident'); setFusion('fused'); }}>Reset</button>
+    </div>
+    <p className="gpu-readout" aria-live="polite">
+      Your setting: {sentence(current)}. Baseline: {sentence(baseline)}.
+      {stages === 1 ? ' With one stage, both residency choices copy the vector in once and out once.' : ''}
+    </p>
+  </Investigation>;
 }

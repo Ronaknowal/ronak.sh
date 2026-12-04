@@ -9,13 +9,13 @@ export default {
   readTime: '60–80 min + live exploration and practice',
   hasIntegratedGuide: true,
   content: () => <div className="residual-lesson lesson-flow">
-<Prose opening="exploration"><strong>{"Explore as you read."}</strong>{" Each figure opens with its result already computed, and its few controls sit directly underneath it; change a value and every number beside it updates at once. Colours mean the same thing in every diagram: cyan is the input and the skip route that carries it unchanged, amber the learned weights inside the branch, violet a value the block computes, and orange a derivative travelling backward."}</Prose>
+<Prose opening="exploration"><strong>{"Explore as you read."}</strong>{" Each figure opens with its result already computed, and its few controls sit directly underneath it; change a value and every number beside it updates at once. Colours mean the same thing in every diagram: cyan is the input and the skip route that carries it as it is, amber the learned weights inside the branch, violet a value the block computes, and orange a derivative travelling backward."}</Prose>
 
-<Prose>{"Suppose a network has already formed a useful description of an image, stored as a list of numbers. The next group of layers has two options. It can compute a completely new list and throw the old one away, or it can keep the old list and compute only a "}<em>{"correction"}</em>{" to add to it."}</Prose>
+<Prose>{"Suppose a network has already formed a useful description of an image, stored as a list of numbers. The next group of layers has two options. It can compute a completely different list and throw the old one away, or it can keep the old list and compute only a "}<em>{"correction"}</em>{" to add to it."}</Prose>
 
 <Prose>{"A "}<strong>{"residual connection"}</strong>{" implements the second choice:"}</Prose>
 
-<MathBlock>{"\\text{new representation}=\\text{current representation}+\\text{learned correction}."}</MathBlock>
+<MathBlock>{"\\text{updated representation}=\\text{current representation}+\\text{learned correction}."}</MathBlock>
 
 <Prose>{"Why would that matter? In 2015, researchers noticed that simply stacking more ordinary layers made some image networks "}<em>{"worse"}</em>{", even on the data they were trained on. A block whose best move is to change almost nothing still had to learn how to pass its input through. This lesson builds the residual block part by part, shows why keeping the old values makes “change nothing” easy and gives learning signals a route that does not depend on the branch weights, and then tests where that help stops."}</Prose>
 
@@ -27,21 +27,21 @@ export default {
 
 <H2>{"One block, with numbers you can follow"}</H2>
 
-<Prose>{"Start with the smallest possible residual block, applied to one example described by two numbers. Here it is with every value filled in; read it from top to bottom."}</Prose>
+<Prose>{"Start with the smallest possible residual block, applied to one example described by two numbers. What does each of its two routes compute? Here it is with every value filled in; read it from top to bottom."}</Prose>
 
 <ResidualBlockAnatomy id="residual-block-anatomy" allowBackward={false} />
 
-<Prose>{"At the top is the "}<strong>{"input"}</strong>{" "}<Math>{"x=[2,-1]"}</Math>{", the data arriving at the block. From there the values travel along two routes at once. On the left, the "}<strong>{"skip"}</strong>{" (also called the shortcut or identity route) carries "}<Math>{"x"}</Math>{" around unchanged: it has no weights and computes nothing. On the right, the "}<strong>{"branch"}</strong>{" "}<Math>{"F"}</Math>{" is an ordinary layer with learned weights "}<Math>{"W"}</Math>{". It computes the "}<strong>{"correction"}</strong>{" "}<Math>{"F(x)=Wx"}</Math>{": the first coordinate is "}<Math>{"0.1(2)+0.2(-1)=0"}</Math>{" and the second "}<Math>{"0(2)+(-0.5)(-1)=0.5"}</Math>{". The two routes meet at an "}<strong>{"addition"}</strong>{" "}<Math>{"\\oplus"}</Math>{", which adds matching coordinates, and that sum is the block's "}<strong>{"output"}</strong>{" "}<Math>{"y"}</Math>{". In symbols, with the numbers from the diagram:"}</Prose>
+<Prose>{"At the top is the "}<strong>{"input"}</strong>{" "}<Math>{"x=[2,-1]"}</Math>{", the data arriving at the block. From there the values travel along two routes at once. The cyan line is the "}<strong>{"skip"}</strong>{" (also called the shortcut or identity route): it carries "}<Math>{"x"}</Math>{" around as it is, has no weights and computes nothing. The amber box is the "}<strong>{"branch"}</strong>{" "}<Math>{"F"}</Math>{" is an ordinary layer with learned weights "}<Math>{"W"}</Math>{". It computes the "}<strong>{"correction"}</strong>{" "}<Math>{"F(x)=Wx"}</Math>{", drawn as the weight grid times the input column: the first coordinate is "}<Math>{"0.1(2)+0.2(-1)=0"}</Math>{" and the second "}<Math>{"0(2)+(-0.5)(-1)=0.5"}</Math>{". The two routes meet at an "}<strong>{"addition"}</strong>{" "}<Math>{"\\oplus"}</Math>{", which adds matching coordinates, and that sum is the block's "}<strong>{"output"}</strong>{" "}<Math>{"y"}</Math>{". In symbols, with the numbers from the diagram:"}</Prose>
 
 <MathBlock>{"x=\\begin{bmatrix}2\\\\-1\\end{bmatrix},\\quad\nW=\\begin{bmatrix}0.1&0.2\\\\0&-0.5\\end{bmatrix},\\quad\ny=x+F(x)=x+Wx=\\begin{bmatrix}2\\\\-1\\end{bmatrix}+\\begin{bmatrix}0\\\\0.5\\end{bmatrix}=\\begin{bmatrix}2\\\\-0.5\\end{bmatrix}."}</MathBlock>
 
-<Prose>{"The first coordinate stayed unchanged; the second moved up by 0.5. A correction may be positive or negative, so a block can remove part of a feature as well as add to it. The name “skip” can mislead: both routes run in every forward pass, and the skip only bypasses the branch's layers."}</Prose>
+<Prose>{"The first coordinate stayed the same; the second moved up by 0.5. A correction may be positive or negative, so a block can remove part of a feature as well as add to it. The name “skip” can mislead: both routes run in every forward pass, and the skip only bypasses the branch's layers."}</Prose>
 
 <Prose>{"Now choose “All zero” under the diagram. The correction becomes "}<Math>{"[0,0]"}</Math>{" and the output equals the input exactly. Keep that setting in mind: a residual block changes nothing when its branch weights are zero, and the next section shows why that matters."}</Prose>
 
 <H3>{"Training the correction"}</H3>
 
-<Prose>{"So far the weights were given. Suppose this example should produce the output "}<Math>{"t=[1,0]"}</Math>{". The correction has not finished the job. Measure the miss with half the squared distance:"}</Prose>
+<Prose>{"So far the weights were fixed in advance. Suppose this example should produce the output "}<Math>{"t=[1,0]"}</Math>{". The correction has not finished the job. Measure the miss with half the squared distance:"}</Prose>
 
 <MathBlock>{"\\mathcal L=\\tfrac12\\|y-t\\|^2\n=\\tfrac12(1^2+(-0.5)^2)=0.625."}</MathBlock>
 
@@ -49,15 +49,15 @@ export default {
 
 <MathBlock>{"\\nabla_W\\mathcal L=\n\\begin{bmatrix}2&-1\\\\-1&0.5\\end{bmatrix}."}</MathBlock>
 
-<Prose>{"Gradient descent subtracts a small multiple of this gradient from the weights. Below, the same block is written as one line per stage, in the diagram's colours. Press the step button to apply "}<Math>{"W\\leftarrow W-\\eta\\nabla_W\\mathcal L"}</Math>{" with learning rate "}<Math>{"\\eta=0.1"}</Math>{" and watch the loss fall."}</Prose>
+<Prose>{"Gradient descent subtracts a small multiple of this gradient from the weights. How does one such step change the correction and the loss? Below is the same block, now with the gradient drawn in orange inside the branch. Press the step button to apply "}<Math>{"W\\leftarrow W-\\eta\\nabla_W\\mathcal L"}</Math>{" with learning rate "}<Math>{"\\eta=0.1"}</Math>{" and watch the loss fall."}</Prose>
 
 <ResidualCorrectionLab />
 
 <Prose>{"The first step gives"}</Prose>
 
-<MathBlock>{"W_{\\mathrm{new}}=W-0.1\\nabla_W\\mathcal L\n=\\begin{bmatrix}-0.1&0.3\\\\0.1&-0.55\\end{bmatrix},"}</MathBlock>
+<MathBlock>{"W_{\\mathrm{after}}=W-0.1\\nabla_W\\mathcal L\n=\\begin{bmatrix}-0.1&0.3\\\\0.1&-0.55\\end{bmatrix},"}</MathBlock>
 
-<Prose>{"so the new correction is "}<Math>{"[-0.5,0.75]"}</Math>{", the new output is "}<Math>{"[1.5,-0.25]"}</Math>{", and the loss is 0.15625. Notice what did not change: the skip has no weight, so it never learns. It changes the function the block computes and therefore the error used to train the correction. Further steps keep reducing the loss; a larger "}<Math>{"\\eta"}</Math>{" moves farther per step."}</Prose>
+<Prose>{"so the correction becomes "}<Math>{"[-0.5,0.75]"}</Math>{", the output becomes "}<Math>{"[1.5,-0.25]"}</Math>{", and the loss is 0.15625. Notice what did not change: the skip has no weight, so it never learns. It changes the function the block computes and therefore the error used to train the correction. Further steps keep reducing the loss; a larger "}<Math>{"\\eta"}</Math>{" moves farther per step."}</Prose>
 
 <Prose>{"This linear example exists for tracing arithmetic, not to suggest that one linear residual layer is more expressive than a general linear layer. Since "}<Math>{"x+Wx=(I+W)x"}</Math>{", both can represent the same linear maps. A practical residual branch usually includes a nonlinearity, as the next section shows."}</Prose>
 
@@ -67,13 +67,13 @@ export default {
 
 <DegradationTable />
 
-<Prose>{"Going from 18 to 34 layers, the plain net got worse (27.94 → 28.54) while the same layers with identity skips improved (27.88 → 25.03). The paper's Fig. 4 shows the 34-layer plain net with higher "}<em>{"training"}</em>{" error throughout training. The ResNets add no parameters: their skips are identities, and where a stage widens the number of features (image “channels”, met in §5), the extra coordinates are filled with zeros. “10-crop” means each test image was scored on ten crops and the results averaged."}</Prose>
+<Prose>{"Going from 18 to 34 layers, the plain net got worse (27.94 → 28.54) while the same layers with identity skips improved (27.88 → 25.03). The paper's Fig. 4 shows the 34-layer plain net with higher "}<em>{"training"}</em>{" error throughout training. The ResNets add no parameters: their skips are identities, and where a stage widens the number of features (image “channels”, met in “Shape agreement also needs coordinate agreement” below), the extra coordinates are filled with zeros. “10-crop” means each test image was scored on ten crops and the results averaged."}</Prose>
 
 <Prose><strong>{"What the degradation was not."}</strong>{" It is tempting to blame vanishing gradients. He et al. checked and argued otherwise: their plain networks used BatchNorm, forward signals kept nonzero variance, and backward gradients had healthy norms. They called it an optimization difficulty whose cause was still open. So the case for residual connections below is not “plain networks lose their gradient”; it is that a residual block makes “change nothing” and small refinements easy to represent and to reach, and that it adds a gradient route that does not depend on the branch weights. "}<a href={"https://arxiv.org/pdf/1512.03385"}>{"He et al. 2015, §4.1"}</a></Prose>
 
-<Prose>{"Here is the puzzle. Take a network that works and append extra layers. If the extra layers learned to pass their input through unchanged, the deeper network would compute exactly what the shallower one did, so it could never be worse. He et al. reasoned that the optimizer had trouble finding that “change nothing” setting when it had to be built from several nonlinear layers. Their fix was to ask the layers for the difference "}<Math>{"F(x)=H(x)-x"}</Math>{" between the desired output "}<Math>{"H(x)"}</Math>{" and the input, and add "}<Math>{"x"}</Math>{" back. Then “change nothing” is simply "}<Math>{"F=0"}</Math>{", which the solver can approach by driving weights toward zero. "}<a href={"https://arxiv.org/pdf/1512.03385"}>{"He et al. 2015, §§1 and 3.1"}</a></Prose>
+<Prose>{"Here is the puzzle. Take a network that works and append extra layers. If the extra layers learned to pass their input straight through, the deeper network would compute exactly what the shallower one did, so it could never be worse. He et al. reasoned that the optimizer had trouble finding that “change nothing” setting when it had to be built from several nonlinear layers. Their fix was to ask the layers for the difference "}<Math>{"F(x)=H(x)-x"}</Math>{" between the desired output "}<Math>{"H(x)"}</Math>{" and the input, and add "}<Math>{"x"}</Math>{" back. Then “change nothing” is simply "}<Math>{"F=0"}</Math>{", which the solver can approach by driving weights toward zero. "}<a href={"https://arxiv.org/pdf/1512.03385"}>{"He et al. 2015, §§1 and 3.1"}</a></Prose>
 
-<Prose>{"The difference is easiest to see on a single block. Below, a "}<strong>{"plain"}</strong>{" block "}<Math>{"y=F(x)"}</Math>{" and a residual block "}<Math>{"y=x+F(x)"}</Math>{" share the same branch and the same input "}<Math>{"x=[2,-1]"}</Math>{". Choose the branch, then set its weights to zero or to the identity."}</Prose>
+<Prose>{"The difference is easiest to see on a single block. Which block can change nothing when its weights are all zero? Below, a "}<strong>{"plain"}</strong>{" block "}<Math>{"y=F(x)"}</Math>{" and a residual block "}<Math>{"y=x+F(x)"}</Math>{" share the same branch and the same input "}<Math>{"x=[2,-1]"}</Math>{". The plain block has no skip, so its cyan line is drawn cut. Choose the branch, then set its weights to zero or to the identity."}</Prose>
 
 <IdentityRequirementFigure />
 
@@ -83,7 +83,7 @@ export default {
 
 <H3>{"A stack of blocks keeps one route open all the way through"}</H3>
 
-<Prose>{"Now chain several blocks. Each block's output is the next block's input, so the skips line up into one continuous route from the first input to the last output; this route is often called the "}<strong>{"residual stream"}</strong>{". To see what the skips themselves contribute, give every branch the simplest possible form: it multiplies its input by a slope "}<Math>{"a"}</Math>{". The figure follows a scalar input "}<Math>{"x_0=1"}</Math>{" down three blocks. In each row the skip is on the left and the branch on the right; the orange number at the end of each row says how much the final value moves per unit change at that stage, "}<Math>{"\\partial x_3/\\partial x_k"}</Math>{", computed from the output back."}</Prose>
+<Prose>{"Now chain several blocks. Each block's output is the next block's input, so the skips line up into one continuous route from the first input to the last output; this route is often called the "}<strong>{"residual stream"}</strong>{". To see what the skips themselves contribute, give every branch the simplest possible form: it multiplies its input by a slope "}<Math>{"a"}</Math>{". What do the skips contribute to the end-to-end derivative? The figure follows a scalar input "}<Math>{"x_0=1"}</Math>{" down three blocks. The vertical cyan line is the stream; each block's branch (amber box) leaves it and rejoins at "}<Math>{"\\oplus"}</Math>{". Beside each point the violet number is the value there and the orange number says how much the final value moves per unit change at that stage, "}<Math>{"\\partial x_3/\\partial x_k"}</Math>{", computed from the output back."}</Prose>
 
 <ResidualStackFigure id="residual-stack" />
 
@@ -91,15 +91,15 @@ export default {
 
 <MathBlock>{"x_3=x_2+F_2(x_2)=x_0+F_0(x_0)+F_1(x_1)+F_2(x_2)."}</MathBlock>
 
-<Prose>{"Now choose “Remove the skips”. The same branches give "}<Math>{"0.1^3=0.001"}</Math>{". But a plain layer with gain 0.1 is simply a badly scaled network: the "}<a href={"/learn/path/full-curriculum/weight-initialization-xavier-kaiming-p?module=deep-learning-fundamentals"}>{"Weight Initialization"}</a>{" lesson chose scales to keep each layer's gain near 1. Move the slope to "}<Math>{"a=1"}</Math>{" with the skips still removed: this well-scaled plain stack keeps derivative 1 with no skips at all. Finally keep the skips and set "}<Math>{"a=-1"}</Math>{": every branch cancels its skip and the derivative is 0, even though every skip is in place."}</Prose>
+<Prose>{"Now choose “Remove the skips”: the stream is cut at every block, so each value must pass through its branch. The same branches give "}<Math>{"0.1^3=0.001"}</Math>{". But a plain layer with gain 0.1 is simply a badly scaled network: the "}<a href={"/learn/path/full-curriculum/weight-initialization-xavier-kaiming-p?module=deep-learning-fundamentals"}>{"Weight Initialization"}</a>{" lesson chose scales to keep each layer's gain near 1. Move the slope to "}<Math>{"a=1"}</Math>{" with the skips still removed: this well-scaled plain stack keeps derivative 1 with no skips at all. Finally keep the skips and set "}<Math>{"a=-1"}</Math>{": every branch cancels its skip and the derivative is 0, even though every skip is in place."}</Prose>
 
 <Prose>{"So what do the skips add? Two things. First, the derivative stays near 1 "}<em>{"because"}</em>{" the branches are small, and small branches are exactly what makes “change nothing” "}<Math>{"(F=0)"}</Math>{" reachable. In this scalar toy stack, the well-scaled plain version keeps its gain only by making every layer copy its input exactly, a precise setting it must find and keep. Second, the skip's contribution of 1 per block does not depend on the branch weights, so it is present when the branches are zero-initialized or when many imperfect per-block gains are multiplied together. To see that second point inside one block, run the anatomy diagram backward."}</Prose>
 
-<Prose>{"The loss "}<Math>{"\\mathcal L=\\tfrac12\\|y-t\\|^2"}</Math>{" with target "}<Math>{"t=[1,0]"}</Math>{" sends "}<Math>{"g=\\partial\\mathcal L/\\partial y=y-t=[1,-0.5]"}</Math>{" into the block from below. Read this diagram from the bottom up; the orange values are derivatives."}</Prose>
+<Prose>{"The loss "}<Math>{"\\mathcal L=\\tfrac12\\|y-t\\|^2"}</Math>{" with target "}<Math>{"t=[1,0]"}</Math>{" sends "}<Math>{"g=\\partial\\mathcal L/\\partial y=y-t=[1,-0.5]"}</Math>{" into the block from below. How does that derivative split at the addition? Read this diagram from the bottom up; the orange values and dashed arrows are derivatives."}</Prose>
 
 <ResidualBlockAnatomy initialDirection="backward" />
 
-<Prose>{"An addition passes its incoming derivative unchanged to both of its inputs, because each input moves the sum one-for-one. So the skip carries "}<Math>{"g"}</Math>{" straight back to "}<Math>{"x"}</Math>{", the branch sends back "}<Math>{"W^\\top g"}</Math>{", and the two contributions add at the input:"}</Prose>
+<Prose>{"An addition passes its incoming derivative as it is to both of its inputs, because each input moves the sum one-for-one. So the skip carries "}<Math>{"g"}</Math>{" straight back to "}<Math>{"x"}</Math>{", the branch sends back "}<Math>{"W^\\top g"}</Math>{", and the two contributions add at the input:"}</Prose>
 
 <MathBlock>{"\\nabla_x\\mathcal L=\\underbrace{g}_{\\text{skip}}+\\underbrace{J_F(x)^\\top g}_{\\text{branch}}."}</MathBlock>
 
@@ -109,7 +109,7 @@ export default {
 
 <H2>{"The skip cannot promise a nonvanishing total gradient"}</H2>
 
-<Prose>{"The stack figure already hinted at a limit: at slope "}<Math>{"a=-1"}</Math>{" the derivative became 0 with every skip in place. How far does that go? With "}<Math>{"F(x)=ax"}</Math>{" a block is "}<Math>{"y=(1+a)x"}</Math>{", with derivative "}<Math>{"1+a"}</Math>{", so "}<Math>{"n"}</Math>{" blocks give "}<Math>{"(1+a)^n"}</Math>{". The row of values below shows the derivative after each block for ten blocks; it opens at "}<Math>{"a=0"}</Math>{", the exact identity. Move the slope to "}<Math>{"-0.5"}</Math>{"."}</Prose>
+<Prose>{"The stack figure already hinted at a limit: at slope "}<Math>{"a=-1"}</Math>{" the derivative became 0 with every skip in place. How far does that go? With "}<Math>{"F(x)=ax"}</Math>{" a block is "}<Math>{"y=(1+a)x"}</Math>{", with derivative "}<Math>{"1+a"}</Math>{", so "}<Math>{"n"}</Math>{" blocks give "}<Math>{"(1+a)^n"}</Math>{". The plot below draws the size of the derivative after each block on a logarithmic scale, for ten blocks; the dotted line marks gain 1. It opens at "}<Math>{"a=0"}</Math>{", the exact identity. Move the slope to "}<Math>{"-0.5"}</Math>{"."}</Prose>
 
 <ResidualDepthLab />
 
@@ -123,7 +123,7 @@ export default {
 
 <Prose>{"He et al. write this product for a whole stack as "}<Math>{"\\partial\\mathcal L/\\partial x_l=\\partial\\mathcal L/\\partial x_L\\,(1+\\partial\\textstyle\\sum_i F_i/\\partial x_l)"}</Math>{" and argue that cancellation is "}<em>{"unlikely"}</em>{" in practice: the branch term would have to equal −1 for every example in a mini-batch at once. The slope −1 case above is exactly that situation, built on purpose. Real branches depend on the input, so exact cancellation is rare, but strong contraction or growth over many blocks remains possible. "}<a href={"https://arxiv.org/pdf/1603.05027"}>{"He et al. 2016, §§2–4"}</a></Prose>
 
-<Prose><strong>{"Why an unscaled identity, rather than just some direct path?"}</strong>{" The same paper replaces the skip by "}<Math>{"x_{l+1}=\\lambda x_l+F(x_l)"}</Math>{" (its Eq. 6). Here is the same three-block stack with a skip multiplier "}<Math>{"\\lambda"}</Math>{"; it starts at "}<Math>{"\\lambda=0.5"}</Math>{" with zero branches, so only the skips act."}</Prose>
+<Prose><strong>{"Why an unscaled identity, rather than just some direct path?"}</strong>{" The same paper replaces the skip by "}<Math>{"x_{l+1}=\\lambda x_l+F(x_l)"}</Math>{" (its Eq. 6). Here is the same three-block stack with a skip multiplier "}<Math>{"\\lambda"}</Math>{"; it starts at "}<Math>{"\\lambda=0.5"}</Math>{" with zero branches, so only the skips act. What does a skip multiplier below or above 1 do over three blocks?"}</Prose>
 
 <ResidualStackFigure mode="lambda" />
 
@@ -141,9 +141,9 @@ export default {
 
 <ResidualPlacementFigure />
 
-<Prose>{"In the first and third designs an operation sits after the join (marked “on the direct path”), so it changes what the skip delivers. In the second and fourth, every operation is inside the branch and the skip value reaches the output untouched; He et al. 2016 call that a “clean” path. Both arrangements train well in many settings; the placement changes what is preserved exactly."}</Prose>
+<Prose>{"In the first and third designs an operation sits after the join (marked “on the direct path”), so it changes what the skip delivers. In the second and fourth, every operation is inside the branch and the skip value reaches the output untouched; He et al. 2016 call that a “clean” path. Both arrangements train well in many settings; the placement changes what reaches the output exactly."}</Prose>
 
-<Prose>{"To isolate what an operation after the join does, set the correction to zero, so the skip value is all that reaches it. The lab starts from "}<Math>{"x=[-2,1]"}</Math>{" with ReLU after the join; switch the operation, then add a common shift to both inputs."}</Prose>
+<Prose>{"What reaches the output when the correction is zero and an operation sits after the join? With a zero correction the skip value is all that reaches it. The lab starts from "}<Math>{"x=[-2,1]"}</Math>{" with ReLU after the join; switch the operation, then add a common shift to both inputs."}</Prose>
 
 <ResidualOrderLab />
 
@@ -151,9 +151,9 @@ export default {
 
 <MathBlock>{"x+F(x)=x,\\qquad \\operatorname{ReLU}(x+F(x))=\\operatorname{ReLU}(x),\\qquad \\operatorname{LN}(x+F(x))=\\operatorname{LN}(x)."}</MathBlock>
 
-<Prose>{"For "}<Math>{"x=[-2,1]"}</Math>{", nothing after the join gives "}<Math>{"[-2,1]"}</Math>{" and ReLU gives "}<Math>{"[0,1]"}</Math>{". ReLU's local Jacobian here is "}<Math>{"\\operatorname{diag}(0,1)"}</Math>{": its negative coordinate cannot pass through unchanged. LayerNorm across the two features gives approximately "}<Math>{"[-0.999998,0.999998]"}</Math>{" using epsilon "}<Math>{"10^{-5}"}</Math>{", unit affine scale and zero bias. Adding the same constant to both input coordinates leaves that output unchanged, so LayerNorm's Jacobian removes the common-shift direction even though the output magnitude looks well controlled."}</Prose>
+<Prose>{"For "}<Math>{"x=[-2,1]"}</Math>{", nothing after the join gives "}<Math>{"[-2,1]"}</Math>{" and ReLU gives "}<Math>{"[0,1]"}</Math>{". ReLU's local Jacobian here is "}<Math>{"\\operatorname{diag}(0,1)"}</Math>{": its negative coordinate cannot pass through intact. LayerNorm across the two features gives approximately "}<Math>{"[-0.999998,0.999998]"}</Math>{" using epsilon "}<Math>{"10^{-5}"}</Math>{", unit affine scale and zero bias. Adding the same constant to both input coordinates leaves that output the same, so LayerNorm's Jacobian removes the common-shift direction even though the output magnitude looks well controlled."}</Prose>
 
-<Prose>{"In "}<strong>{"pre-activation"}</strong>{" residual designs, normalization and activation live inside the correction path, and the addition has no trailing activation. In "}<strong>{"pre-norm"}</strong>{" designs, a common form is "}<Math>{"x+F(\\operatorname{LN}(x))"}</Math>{". With zero correction, both preserve the raw skip value. The normalization still affects the branch and its derivative."}</Prose>
+<Prose>{"In "}<strong>{"pre-activation"}</strong>{" residual designs, normalization and activation live inside the correction path, and the addition has no trailing activation. In "}<strong>{"pre-norm"}</strong>{" designs, a common form is "}<Math>{"x+F(\\operatorname{LN}(x))"}</Math>{". With zero correction, both deliver the raw skip value intact. The normalization still affects the branch and its derivative."}</Prose>
 
 <Prose>{"Moving an operation is not just relabeling a block. A post-activation ResNet can work well; Torchvision's standard BasicBlock and Bottleneck still apply ReLU after addition. The correct conclusion is to understand the chosen design, not to treat every post-activation block as a bug. "}<a href={"https://docs.pytorch.org/vision/0.26/_modules/torchvision/models/resnet.html"}>{"Torchvision 0.26 ResNet source"}</a></Prose>
 
@@ -171,25 +171,25 @@ export default {
 
 <ResidualProjectionDiagram />
 
-<Prose>{"The skip computes "}<Math>{"Px"}</Math>{" with "}<Math>{"P=[[1,0],[0,1],[1,1]]"}</Math>{", giving "}<Math>{"[2,-1,1]"}</Math>{": the third row defines a new feature, "}<Math>{"x_1+x_2"}</Math>{". The correction also has three coordinates, and the addition gives "}<Math>{"[2.1,-1.2,1.3]"}</Math>{". In symbols,"}</Prose>
+<Prose>{"The skip computes "}<Math>{"Px"}</Math>{" with "}<Math>{"P=[[1,0],[0,1],[1,1]]"}</Math>{", giving "}<Math>{"[2,-1,1]"}</Math>{": the third row defines an extra feature, "}<Math>{"x_1+x_2"}</Math>{". The correction also has three coordinates, and the addition gives "}<Math>{"[2.1,-1.2,1.3]"}</Math>{". In symbols,"}</Prose>
 
 <MathBlock>{"y=P x+F(x),\\qquad\nP=\\begin{bmatrix}1&0\\\\0&1\\\\1&1\\end{bmatrix}\n\\quad\\text{maps}\\quad [2,-1]\\ \\text{to}\\ [2,-1,1]."}</MathBlock>
 
-<Prose>{"This is no longer an identity shortcut. An upstream gradient "}<Math>{"[1,2,3]"}</Math>{" returns through the skip as "}<Math>{"P^\\top[1,2,3]=[4,5]"}</Math>{": a projection changes both the forward representation and the backward sensitivity. The original ResNet's headline 18- and 34-layer comparison padded the extra channels with zeros (option A, no parameters). Its deeper 50-, 101- and 152-layer models used learned projections like this one, only where dimensions change (option B)."}</Prose>
+<Prose>{"This is no longer an identity shortcut. An upstream gradient "}<Math>{"[1,2,3]"}</Math>{" returns through the skip as "}<Math>{"P^\\top[1,2,3]=[4,5]"}</Math>{": a projection changes both the forward representation and the backward sensitivity. He et al.'s 2015 headline 18- and 34-layer comparison padded the extra channels with zeros (option A, no parameters). Its deeper 50-, 101- and 152-layer models used learned projections like this one, only where dimensions change (option B)."}</Prose>
 
 <Prose>{"For an image tensor [N, C, H, W] (examples, channels, height, width), a future convolutional block may change channels and spatial resolution. A 1×1 convolution can mix channels at each position; stride can select a coarser grid. Both branches must agree on output shape "}<strong>{"and spatial alignment"}</strong>{", including padding choices. A projection is one solution; pooling or deliberate padding may fit other designs. Do not insert a learned projection where an identity already expresses the intended connection without considering its effects."}</Prose>
 
-<Prose>{"The lab below asks what the skip's third coordinate means. Switch the skip back to the identity, change the third row of "}<Math>{"P"}</Math>{", or replace the three corrections by one broadcast value."}</Prose>
+<Prose>{"What must the skip's third coordinate mean? In the lab below the third row of the amber grid "}<Math>{"P"}</Math>{" is outlined in white. Switch the skip back to the identity, change that third row, or replace the three corrections by one broadcast value."}</Prose>
 
 <ResidualProjectionLab />
 
-<Prose>{"An identity cannot be added to three corrections: the shapes disagree, so there is no output and no backward result. With third row "}<Math>{"[1,1]"}</Math>{" the third coordinate means “sum of the original two”; "}<Math>{"[1,-1]"}</Math>{" means their difference; "}<Math>{"[0,0]"}</Math>{" has the right dimensions but carries no information. Broadcasting one value makes the shapes agree but cannot create three independent corrections. A permuted feature order would also need a matching permutation before the addition."}</Prose>
+<Prose>{"An identity cannot be added to three corrections: the shapes disagree, so there is no output and no backward result. With third row "}<Math>{"[1,1]"}</Math>{" the third coordinate means “sum of the two input features”; "}<Math>{"[1,-1]"}</Math>{" means their difference; "}<Math>{"[0,0]"}</Math>{" has the right dimensions but carries no information. Broadcasting one value makes the shapes agree but cannot create three independent corrections. A permuted feature order would also need a matching permutation before the addition."}</Prose>
 
 <H2>{"Start near identity while leaving something able to learn"}</H2>
 
 <Prose><strong>{"Deeper branch."}</strong>{" The zero-weight setting from the first section is a natural place to start training, but there are different ways to begin with a small correction, and they do not all leave the branch able to learn."}</Prose>
 
-<Prose>{"A two-layer branch can use "}<Math>{"F(x)=W_2\\phi(W_1x)"}</Math>{", with random "}<Math>{"W_1"}</Math>{" and zero "}<Math>{"W_2"}</Math>{". The initial correction is zero. The first gradient into "}<Math>{"W_1"}</Math>{" is zero, but "}<Math>{"W_2"}</Math>{" can receive a gradient from the nonzero hidden features. After "}<Math>{"W_2"}</Math>{" moves, the earlier layer can start learning. The figure shows the program's check, "}<Math>{"x=[1,2]"}</Math>{", "}<Math>{"W_1=I"}</Math>{", "}<Math>{"W_2=0"}</Math>{" and loss "}<Math>{"\\tfrac12\\|y\\|^2"}</Math>{"; switch the branch's last operation."}</Prose>
+<Prose>{"A two-layer branch can use "}<Math>{"F(x)=W_2\\phi(W_1x)"}</Math>{", with random "}<Math>{"W_1"}</Math>{" and zero "}<Math>{"W_2"}</Math>{". The initial correction is zero. The first gradient into "}<Math>{"W_1"}</Math>{" is zero, but "}<Math>{"W_2"}</Math>{" can receive a gradient from the nonzero hidden features. After "}<Math>{"W_2"}</Math>{" moves, the first layer can start learning. Does every zero-initialized branch start learning this way? The figure shows the program's check, "}<Math>{"x=[1,2]"}</Math>{", "}<Math>{"W_1=I"}</Math>{", "}<Math>{"W_2=0"}</Math>{" and loss "}<Math>{"\\tfrac12\\|y\\|^2"}</Math>{"; switch the branch's last operation."}</Prose>
 
 <ResidualZeroBranchFigure />
 
@@ -207,13 +207,13 @@ export default {
 
 <Prose>{"Here "}<Math>{"J_{F,W}"}</Math>{" is the Jacobian of the branch output with respect to its own weights, rather than its input. The scalar may move before the branch parameters do. It is a weight, not a probability, and may become negative. With "}<Math>{"x=[1,2]"}</Math>{", "}<Math>{"F(x)=[0,0.7]"}</Math>{", target zero, and half squared loss, the scalar gradient is 1.4. SGD at 0.1 moves "}<Math>{"\\alpha"}</Math>{" from zero to −0.14. A later update can reach the branch weights. If the scalar gradient is also zero, that first movement is not guaranteed. "}<a href={"https://arxiv.org/pdf/2003.04887"}>{"ReZero paper, mechanism and scalar example"}</a></Prose>
 
-<Prose>{"The lab traces this example. It starts at "}<Math>{"\\alpha=0"}</Math>{"; move the gate away from zero, switch to one gate per feature, or give the first feature a nonzero correction."}</Prose>
+<Prose>{"What can move on the first step when the gate starts at zero? The lab traces this example, with the gate drawn as "}<Math>{"\\otimes"}</Math>{" on the branch. It starts at "}<Math>{"\\alpha=0"}</Math>{"; move the gate away from zero, switch to one gate per feature, or give the first feature a nonzero correction."}</Prose>
 
 <ResidualOpeningLab />
 
 <Prose>{"At "}<Math>{"\\alpha=0"}</Math>{" the output is exactly "}<Math>{"x"}</Math>{" and the branch weights receive zero gradient, yet the gate's own gradient is 1.4. With one gate per feature, the gradients are "}<Math>{"[0,1.4]"}</Math>{": the first gate stays put while its correction is zero. Give the first feature a nonzero correction and the two gates move differently."}</Prose>
 
-<Prose><strong>{"LayerScale"}</strong>{" uses a separate learned scalar for each output feature, collected in a vector "}<Math>{"\\mathbf s"}</Math>{": "}<Math>{"x+\\mathbf s\\odot F(x)"}</Math>{". (The paper writes these scales as λ; here λ already names the skip multiplier of §3, so we use "}<Math>{"\\mathbf s"}</Math>{".) This gives channels separate update scales. Small nonzero values can allow small branch gradients immediately. Zero per-channel values remain per-channel parameters; they do not lose that flexibility just because their initial values coincide. The CaiT study tested particular small initial values and training recipes, not a universal “all networks above 24 layers need "}<Math>{"10^{-6}"}</Math>{"” law. "}<a href={"https://arxiv.org/pdf/2103.17239"}>{"LayerScale mechanism and initialization study"}</a></Prose>
+<Prose><strong>{"LayerScale"}</strong>{" uses a separate learned scalar for each output feature, collected in a vector "}<Math>{"\\mathbf s"}</Math>{": "}<Math>{"x+\\mathbf s\\odot F(x)"}</Math>{". (The paper writes these scales as λ; here λ already names the skip multiplier from “The skip cannot promise a nonvanishing total gradient”, so we use "}<Math>{"\\mathbf s"}</Math>{".) This gives channels separate update scales. Small nonzero values can allow small branch gradients immediately. Zero per-channel values remain per-channel parameters; they do not lose that flexibility just because their initial values coincide. The CaiT study tested particular small initial values and training recipes, not a universal “all networks above 24 layers need "}<Math>{"10^{-6}"}</Math>{"” law. "}<a href={"https://arxiv.org/pdf/2103.17239"}>{"LayerScale mechanism and initialization study"}</a></Prose>
 
 <Prose>{"A fixed factor such as "}<Math>{"1/\\sqrt L"}</Math>{" is another possible design experiment. Its rationale often assumes approximately comparable residual contributions. In general,"}</Prose>
 
@@ -223,7 +223,7 @@ export default {
 
 <H2>{"A complete comparison on real handwritten digits"}</H2>
 
-<Prose>{"Do these ideas matter on real data? The lesson's experiment classifies 400 real 8×8 digit images from the UCI optical-digits dataset, with pixel values 0–16. Three of the recorded training specimens look like this:"}</Prose>
+<Prose>{"Do these ideas matter on real data? The lesson's experiment classifies 400 real 8×8 digit images from the UCI optical-digits dataset, with pixel values 0–16. Three of the training images look like this:"}</Prose>
 
 <ResidualDigitSpecimens />
 
@@ -245,61 +245,63 @@ export default {
 
 <Prose>{"To run it yourself, download "}<a href={"/learn-assets/residual-connections/residual-experiments.py"}>{"residual-experiments.py"}</a>{" and "}<a href={"/learn-assets/residual-connections/digits-400.csv"}>{"digits-400.csv"}</a>{" into one directory. The "}<a href={"/learn-assets/residual-connections/data-provenance.md"}>{"provenance"}</a>{" gives attribution and the exact split. With PyTorch, NumPy, and scikit-learn installed:"}</Prose>
 
-<CodeBlock language="text">{"python residual-experiments.py"}</CodeBlock>
+<CodeBlock language="text" filename="run-the-experiment.txt">{"python residual-experiments.py"}</CodeBlock>
 
-<Prose>{"The program contains all data loading, initialization, models, training, diagnostics, and evaluation. It was executed on CPU with PyTorch 2.14.0+cpu, NumPy 2.3.5 and scikit-learn 1.9.1. It downloads no model or data. In "}<Code>{"Refinement.forward"}</Code>{", the important architectural difference is the return expression. "}<Code>{"DigitNetwork"}</Code>{" constructs the same branch weights for a given seed/block index and the same stem/head for a given seed, across modes and depths. All models use the same stratified 280/120 training/validation split. Each trains for 250 full-batch Adam updates at learning rate 0.003. The three seeds were declared before examining results."}</Prose>
+<Prose>{"The program contains all data loading, initialization, models, training, diagnostics, and evaluation. It runs on a CPU in a few minutes and downloads no model or data. In "}<Code>{"Refinement.forward"}</Code>{", the important architectural difference is the return expression. "}<Code>{"DigitNetwork"}</Code>{" constructs the same branch weights for a given seed/block index and the same stem/head for a given seed, across modes and depths. All models use the same stratified 280/120 training/validation split. Each trains for 250 full-batch Adam updates at learning rate 0.003. The three seeds were declared before examining results."}</Prose>
 
 <ResidualProgram />
 
-<Prose>{"Actual final seed-1 results:"}</Prose>
+<Prose>{"The seed-1 lines of that output, as a table:"}</Prose>
 
-<ResidualTable caption="Selected actual seed-1 final results" headers={[<>{"Blocks"}</>,<>{"Mode"}</>,<>{"Training CE"}</>,<>{"Validation CE"}</>,<>{"Correct / 120"}</>]} rows={[[<>{"0"}</>,<>{"Stem only"}</>,<>{"0.027306"}</>,<>{"0.107264"}</>,<>{"117"}</>],[<>{"2"}</>,<>{"Plain"}</>,<>{"0.000968"}</>,<>{"0.195945"}</>,<>{"115"}</>],[<>{"2"}</>,<>{"Residual"}</>,<>{"0.001076"}</>,<>{"0.112114"}</>,<>{"115"}</>],[<>{"6"}</>,<>{"Plain"}</>,<>{"0.000702"}</>,<>{"0.254232"}</>,<>{"116"}</>],[<>{"6"}</>,<>{"Residual"}</>,<>{"0.000664"}</>,<>{"0.221809"}</>,<>{"116"}</>],[<>{"12"}</>,<>{"Plain"}</>,<>{"0.002000"}</>,<>{"0.599136"}</>,<>{"110"}</>],[<>{"12"}</>,<>{"Residual"}</>,<>{"0.000389"}</>,<>{"0.303736"}</>,<>{"111"}</>],[<>{"12"}</>,<>{"Fixed scaled"}</>,<>{"0.000405"}</>,<>{"0.144360"}</>,<>{"113"}</>],[<>{"12"}</>,<>{"Learned zero gate"}</>,<>{"0.000184"}</>,<>{"0.161761"}</>,<>{"116"}</>]]} />
+<ResidualTable caption="Seed-1 final results from the output above" headers={[<>{"Blocks"}</>,<>{"Mode"}</>,<>{"Training CE"}</>,<>{"Validation CE"}</>,<>{"Correct / 120"}</>]} rows={[[<>{"0"}</>,<>{"Stem only"}</>,<>{"0.027306"}</>,<>{"0.107264"}</>,<>{"117"}</>],[<>{"2"}</>,<>{"Plain"}</>,<>{"0.000968"}</>,<>{"0.195945"}</>,<>{"115"}</>],[<>{"2"}</>,<>{"Residual"}</>,<>{"0.001076"}</>,<>{"0.112114"}</>,<>{"115"}</>],[<>{"6"}</>,<>{"Plain"}</>,<>{"0.000702"}</>,<>{"0.254232"}</>,<>{"116"}</>],[<>{"6"}</>,<>{"Residual"}</>,<>{"0.000664"}</>,<>{"0.221809"}</>,<>{"116"}</>],[<>{"12"}</>,<>{"Plain"}</>,<>{"0.001809"}</>,<>{"0.618168"}</>,<>{"111"}</>],[<>{"12"}</>,<>{"Residual"}</>,<>{"0.000389"}</>,<>{"0.303736"}</>,<>{"111"}</>],[<>{"12"}</>,<>{"Fixed scaled"}</>,<>{"0.000405"}</>,<>{"0.14436"}</>,<>{"113"}</>],[<>{"12"}</>,<>{"Learned zero gate"}</>,<>{"0.000184"}</>,<>{"0.161761"}</>,<>{"116"}</>]]} />
 
 <Prose>{"These results do "}<strong>{"not"}</strong>{" reproduce the exact historical degradation experiment. All these plain networks fit the training set well at this budget. Their deeper validation results can still worsen. Across seeds, the 12-block residual model scores 111–116 correct; the scaled model 113–116; and the learned-gate model 115–117. The much smaller stem-only baseline scores 117–118. More depth is not necessary for every dataset."}</Prose>
 
-<Prose>{"The lab replays any recorded fit: choose a connection, a depth and a seed and read its training and validation curves. The vertical axis is logarithmic and fixed for every record, so small training losses stay visible and switching records never rescales it; the faint line is the same seed's stem-only model. It opens on 12 residual blocks for seed 1."}</Prose>
+<Prose>{"The curves, deletions and diagnostics below come from the measurements file the program writes, saved from a run with PyTorch 2.14.0+cpu, NumPy 2.3.5 and scikit-learn 1.9.1. That run printed the same lines as the output above except for three 12-block plain fits (seed 1: 0.002 0.599136 110; seed 2: validation CE 0.18518; seed 3: 0.001013 0.475043 110) and a last-digit difference for seed 2's six-block scaled fit (0.190904). Deep plain stacks were the fits most sensitive to the small arithmetic differences between library versions."}</Prose>
+
+<Prose>{"How do the four connections compare on the same data? Choose a connection, a depth and a seed and read that model's training and validation curves. The vertical axis is logarithmic and the same for every model, so small training losses stay visible and switching models never rescales it; the dotted line is the same seed's stem-only model. It opens on 12 residual blocks for seed 1."}</Prose>
 
 <ResidualEvidenceLab />
 
-<Prose>{"The program records CE and correct counts at updates 0, 1, 25, 100, and 250. It also records layer activation mean squares and gradients of the loss on a fixed 32-example training subset, plus how far each branch matrix moved from its initialization; the complete values are in the measurements download. The diagnostics answer a local question: at a given update, how strongly does the loss gradient reach each layer, and did the branches actually train? Here are three of those records, for seed 1:"}</Prose>
+<Prose>{"The program measures CE and correct counts at updates 0, 1, 25, 100, and 250. It also measures layer activation mean squares and gradients of the loss on a fixed 32-example training subset, plus how far each branch matrix moved from its initialization; the complete values are in the measurements download. The diagnostics answer a local question: at a given update, how strongly does the loss gradient reach each layer, and did the branches actually train? Here are three of those measurements, for seed 1:"}</Prose>
 
 <ResidualDiagnosticsFigure />
 
-<Prose>{"In these runs, the loss gradient reached every layer at update 0 in both 12-block models, and it was larger at the stem than at the last block, not smaller. That matches the kind of check described in “What the degradation was not” above; it describes these two recorded starts, not the cause of any later difference. The learned-gate model ends with gates of both signs, each between 0.127 and 0.142 in size, and its branch weight matrices moved 2.8 to 3.3 from their initialization (Frobenius norm): zero gates at the start did not leave the branches untrained. A larger gradient norm is not automatically more useful; these records answer only the questions above."}</Prose>
+<Prose>{"In these runs, the loss gradient reached every layer at update 0 in both 12-block models, and it was larger at the stem than at the last block, not smaller. That matches the kind of check described in “What the degradation was not” above; it describes these two starting points, not the cause of any later difference. The learned-gate model ends with gates of both signs, each between 0.127 and 0.142 in size, and its branch weight matrices moved 2.8 to 3.3 from their initialization (Frobenius norm): zero gates at the start did not leave the branches untrained. A larger gradient norm is not automatically more useful; these measurements answer only the questions above."}</Prose>
 
-<Prose><strong>{"Try a controlled change:"}</strong>{" first choose one seed and compare plain versus residual at the same depth. Then compare residual versus scaled. Identify which variables are held fixed and which change. For a new experiment, alter one branch placement or initialization, explain the observed effect, and keep the resulting record separate. These are validation comparisons; this packet has no final test estimate."}</Prose>
+<Prose><strong>{"Try a controlled change:"}</strong>{" first choose one seed and compare plain versus residual at the same depth. Then compare residual versus scaled. Identify which variables are held fixed and which change. For a further experiment, alter one branch placement or initialization, explain the observed effect, and keep its results separate. These are validation comparisons; the experiment has no final test estimate."}</Prose>
 
 <H2>{"Own the addition; reuse the layers and differentiation"}</H2>
 
 <Prose>{"The scratch operation here is the routing equation, not a replacement for every linear layer. In "}<a href={"/learn-assets/residual-connections/residual-experiments.py"}>{"residual-experiments.py"}</a>{", "}<Code>{"Refinement.forward"}</Code>{" computes a correction, checks its exact shape and returns "}<Code>{"inputs + scale * correction"}</Code>{". "}<Code>{"scale"}</Code>{" is a buffer for a fixed choice and an "}<Code>{"nn.Parameter"}</Code>{" for ReZero. That distinction determines whether it is saved as model state and whether an optimizer updates it. The complete "}<Code>{"DigitNetwork"}</Code>{" and fitting loop are also the ordinary PyTorch route; PyTorch has no mandatory opaque “residual layer” that a researcher must import."}</Prose>
 
-<Prose>{"Exact excerpt from residual-experiments.py, lines 15–62: the block and the network that stacks it. The rest of the complete program above is data loading, fitting, scoring, diagnostics and the saved mechanism checks. Read it against the anatomy diagram: "}<Code>{"self.norm"}</Code>{", "}<Code>{"self.lower"}</Code>{", "}<Code>{"torch.tanh"}</Code>{" and "}<Code>{"self.upper"}</Code>{" are the branch; reusing the variable "}<Code>{"inputs"}</Code>{" is the cyan skip; the final "}<Code>{"return"}</Code>{" is the addition. "}<Code>{"DigitNetwork.states"}</Code>{" is the stack: each block's output becomes the next block's "}<Code>{"inputs"}</Code>{"."}</Prose>
+<Prose>{"Exact excerpt from residual-experiments.py, lines 15–62: the block and the network that stacks it. The rest of the complete program above is data loading, fitting, scoring, diagnostics and the small derivative checks in its mechanisms function. Read it against the anatomy diagram: "}<Code>{"self.norm"}</Code>{", "}<Code>{"self.lower"}</Code>{", "}<Code>{"torch.tanh"}</Code>{" and "}<Code>{"self.upper"}</Code>{" are the branch; reusing the variable "}<Code>{"inputs"}</Code>{" is the cyan skip; the final "}<Code>{"return"}</Code>{" is the addition. "}<Code>{"DigitNetwork.states"}</Code>{" is the stack: each block's output becomes the next block's "}<Code>{"inputs"}</Code>{"."}</Prose>
 
-<CodeBlock language="python">{"class Refinement(nn.Module):\n    def __init__(self, width, mode, depth, seed):\n        super().__init__()\n        self.norm = nn.LayerNorm(width)\n        self.lower = nn.Linear(width, width)\n        self.upper = nn.Linear(width, width)\n        generator = torch.Generator().manual_seed(seed)\n        for layer in (self.lower, self.upper):\n            nn.init.xavier_normal_(layer.weight, generator=generator)\n            nn.init.zeros_(layer.bias)\n        self.mode = mode\n        if mode == \"rezero\":\n            self.scale = nn.Parameter(torch.zeros(()))\n        else:\n            self.register_buffer(\"scale\", torch.tensor(1/math.sqrt(depth) if mode == \"scaled\" else 1.))\n\n    def forward(self, inputs):\n        correction = self.upper(torch.tanh(self.lower(self.norm(inputs))))\n        if self.mode == \"plain\":\n            return correction\n        if correction.shape != inputs.shape:\n            raise ValueError(\"residual addition requires the same shape and coordinate meaning\")\n        return inputs + self.scale*correction\n\n\nclass DigitNetwork(nn.Module):\n    def __init__(self, depth, mode, seed):\n        super().__init__()\n        self.stem = nn.Linear(64, 32)\n        self.blocks = nn.ModuleList([Refinement(32, mode, depth, seed*1000+i)\n                                    for i in range(depth)])\n        self.head = nn.Linear(32, 10)\n        for offset, layer in ((100, self.stem), (200, self.head)):\n            nn.init.xavier_normal_(layer.weight, generator=torch.Generator().manual_seed(seed+offset))\n            nn.init.zeros_(layer.bias)\n\n    def states(self, pixels, omit=None):\n        value = torch.tanh(self.stem(pixels))\n        outputs = [value]\n        for index, block in enumerate(self.blocks):\n            if index != omit:\n                value = block(value)\n            outputs.append(value)\n        return self.head(value), outputs\n\n    def forward(self, pixels):\n        return self.states(pixels)[0]"}</CodeBlock>
+<CodeBlock language="python" filename="residual-experiments-lines-15-62.py">{"class Refinement(nn.Module):\n    def __init__(self, width, mode, depth, seed):\n        super().__init__()\n        self.norm = nn.LayerNorm(width)\n        self.lower = nn.Linear(width, width)\n        self.upper = nn.Linear(width, width)\n        generator = torch.Generator().manual_seed(seed)\n        for layer in (self.lower, self.upper):\n            nn.init.xavier_normal_(layer.weight, generator=generator)\n            nn.init.zeros_(layer.bias)\n        self.mode = mode\n        if mode == \"rezero\":\n            self.scale = nn.Parameter(torch.zeros(()))\n        else:\n            self.register_buffer(\"scale\", torch.tensor(1/math.sqrt(depth) if mode == \"scaled\" else 1.))\n\n    def forward(self, inputs):\n        correction = self.upper(torch.tanh(self.lower(self.norm(inputs))))\n        if self.mode == \"plain\":\n            return correction\n        if correction.shape != inputs.shape:\n            raise ValueError(\"residual addition requires the same shape and coordinate meaning\")\n        return inputs + self.scale*correction\n\n\nclass DigitNetwork(nn.Module):\n    def __init__(self, depth, mode, seed):\n        super().__init__()\n        self.stem = nn.Linear(64, 32)\n        self.blocks = nn.ModuleList([Refinement(32, mode, depth, seed*1000+i)\n                                    for i in range(depth)])\n        self.head = nn.Linear(32, 10)\n        for offset, layer in ((100, self.stem), (200, self.head)):\n            nn.init.xavier_normal_(layer.weight, generator=torch.Generator().manual_seed(seed+offset))\n            nn.init.zeros_(layer.bias)\n\n    def states(self, pixels, omit=None):\n        value = torch.tanh(self.stem(pixels))\n        outputs = [value]\n        for index, block in enumerate(self.blocks):\n            if index != omit:\n                value = block(value)\n            outputs.append(value)\n        return self.head(value), outputs\n\n    def forward(self, pixels):\n        return self.states(pixels)[0]"}</CodeBlock>
 
-<Prose>The branch normalizes only its own input, creates hidden features, and produces a signed correction with a final linear map. The plain case returns that correction directly. The residual case first rejects accidental broadcasting, then adds the original input. This shape check cannot inspect feature meaning; preserving coordinate semantics remains part of the architecture design. There is no special residual operator hidden behind this return statement.</Prose>
+<Prose>The branch normalizes only its own input, creates hidden features, and produces a signed correction with a final linear map. The plain case returns that correction directly. The residual case first rejects accidental broadcasting, then adds the block's input. This shape check cannot inspect feature meaning; preserving coordinate semantics remains part of the architecture design. There is no special residual operator hidden behind this return statement.</Prose>
 
-<Prose>{"The function "}<Code>{"mechanisms"}</Code>{" pairs the hand-derived input/weight derivatives with "}<Code>{"torch.autograd.grad"}</Code>{", traces a zero last layer and a zero gate separately, and checks that addition itself saves no values for its derivative. Reuse the implemented "}<a href={"/learn/path/full-curriculum/backpropagation-automatic-differentiation"}>{"Backpropagation lesson"}</a>{" for the differentiation engine, and "}<a href={"/learn/path/full-curriculum/batch-layer-group-rms-normalization"}>{"Normalization"}</a>{" for the "}<Code>{"LayerNorm"}</Code>{" primitive. These are actual implementation owners. Reuse the previous "}<a href={"/learn/path/full-curriculum/weight-initialization-xavier-kaiming-p"}>{"Initialization lesson"}</a>{" for scaling choices; those recipes complement the routing implemented here."}</Prose>
+<Prose>{"The function "}<Code>{"mechanisms"}</Code>{" pairs the hand-derived input/weight derivatives with "}<Code>{"torch.autograd.grad"}</Code>{", traces a zero last layer and a zero gate separately, and checks that addition itself saves no values for its derivative. Reuse the implemented "}<a href={"/learn/path/full-curriculum/backpropagation-automatic-differentiation"}>{"Backpropagation lesson"}</a>{" for the differentiation engine, and "}<a href={"/learn/path/full-curriculum/batch-layer-group-rms-normalization"}>{"Normalization"}</a>{" for the "}<Code>{"LayerNorm"}</Code>{" primitive. Reuse the previous "}<a href={"/learn/path/full-curriculum/weight-initialization-xavier-kaiming-p"}>{"Initialization lesson"}</a>{" for scaling choices; those recipes complement the routing implemented here."}</Prose>
 
 <Prose>In the fitting loop, <Code>model.train()</Code> selects training behavior, <Code>optimizer.zero_grad(set_to_none=True)</Code> clears the previous derivative, and cross-entropy receives logits rather than already-normalized probabilities. After checking that loss is finite, <Code>loss.backward()</Code> traverses both routes and <Code>optimizer.step()</Code> updates the parameters. Evaluation uses <Code>model.eval()</Code> with <Code>torch.no_grad()</Code>; these control different things. Fixed scales are saved buffers, while trainable gates enter the optimizer through <Code>model.parameters()</Code>. Match these details before attributing a changed result to the shortcut. The <a href="https://docs.pytorch.org/docs/2.14/generated/torch.nn.Module.html">Module API</a> documents mode, buffer and parameter behavior.</Prose>
 
-<Prose>{"For a concrete code modification, replace the scalar gate with a width-sized "}<Code>{"nn.Parameter(torch.zeros(width))"}</Code>{" and leave the return expression unchanged. Broadcasting then applies one gate per feature. For upstream gradient g and branch output F, each new gate gradient is "}<Code>{"g[j] * F[j]"}</Code>{", summed over batch rows if there are several. A scalar gate instead sums across features too. Check the changed gradient using the same input, target and weights, then perform one SGD step and confirm that both gates can move differently. The residual addition costs O(Nd) work for N rows of width d and adds no d×d matrix; the branch usually dominates arithmetic. This changes the model class, so a trained scalar checkpoint cannot be called equivalent merely by repeating its scale across channels."}</Prose>
+<Prose>{"For a concrete code modification, replace the scalar gate with a width-sized "}<Code>{"nn.Parameter(torch.zeros(width))"}</Code>{" and keep the return expression as it is. Broadcasting then applies one gate per feature. For upstream gradient g and branch output F, each per-feature gate gradient is "}<Code>{"g[j] * F[j]"}</Code>{", summed over batch rows if there are several. A scalar gate instead sums across features too. Check the changed gradient using the same input, target and weights, then perform one SGD step and confirm that both gates can move differently. The residual addition costs O(Nd) work for N rows of width d and adds no d×d matrix; the branch usually dominates arithmetic. This changes the model class, so a trained scalar checkpoint cannot be called equivalent merely by repeating its scale across channels."}</Prose>
 
 <details><summary>{"Extension hint"}</summary>
 
-<Prose>{"Use the existing "}<Code>{"gates"}</Code>{" fixture and retain the branch while changing only the gate's shape."}</Prose>
+<Prose>{"Start from the "}<Code>{"gates"}</Code>{" calculation inside "}<Code>{"mechanisms"}</Code>{" and keep its branch as it is; change only the gate's shape."}</Prose>
 
 </details>
 
 <details><summary>{"Worked extension"}</summary>
 
-<Prose>{"For input [1,2], branch [0,0.7], zero gate, and half squared error to zero, the vector gate gradient is [0,1.4]. At rate 0.1 it becomes [0,−0.14], whereas the scalar gate becomes −0.14 for both coordinates. The first coordinate happens to have zero correction in this fixture; edit the first branch row to make the representational difference observable. Success requires matching the separate gate gradients and subsequent outputs, not just a nonzero loss decrease."}</Prose>
+<Prose>{"For input [1,2], branch [0,0.7], zero gate, and half squared error to zero, the vector gate gradient is [0,1.4]. At rate 0.1 it becomes [0,−0.14], whereas the scalar gate becomes −0.14 for both coordinates. The first coordinate happens to have zero correction in this example; edit the first branch row to make the representational difference observable. Success requires matching the separate gate gradients and subsequent outputs, not just a nonzero loss decrease."}</Prose>
 
 </details>
 
 <H2>{"Many routes are useful, but they are not independent models"}</H2>
 
-<Prose><strong>{"Deeper branch."}</strong>{" The telescoping sum from the stack section suggests another way to look at a residual network: as many routes from input to output, added together. For linear blocks the expansion is exact; for nonlinear ones it is not. Compare the two cases:"}</Prose>
+<Prose><strong>{"Deeper branch."}</strong>{" The telescoping sum from the stack section suggests another way to look at a residual network: as many routes from input to output, added together. For linear blocks the expansion is exact; for nonlinear ones it is not. The drawing unravels two linear blocks into the four routes from "}<Math>{"x"}</Math>{" to the output sum, with each weight box drawn on every route that uses it; beneath it is the nonlinear trace:"}</Prose>
 
 <ResidualPathsFigure />
 
@@ -313,15 +315,13 @@ export default {
 
 <MathBlock>{"x_1=1+1=2,\\qquad x_2=2+2^2=6."}</MathBlock>
 
-<Prose>{"The tempting expression "}<Math>{"x+F_0(x)+F_1(x)+F_1(F_0(x))"}</Math>{" gives 4 instead. The valid telescoping form is "}<Math>{"x_L=x_0+\\sum_kF_k(x_k)"}</Math>{"; each "}<Math>{"x_k"}</Math>{" already depends on earlier corrections. (At "}<Math>{"x=0"}</Math>{" both expressions happen to give zero; one agreeing input cannot validate a general identity.)"}</Prose>
+<Prose>{"The tempting expression "}<Math>{"x+F_0(x)+F_1(x)+F_1(F_0(x))"}</Math>{" gives 4 instead. The valid telescoping form is "}<Math>{"x_L=x_0+\\sum_kF_k(x_k)"}</Math>{"; each "}<Math>{"x_k"}</Math>{" already depends on the corrections before it. (At "}<Math>{"x=0"}</Math>{" both expressions happen to give zero; one agreeing input cannot validate a general identity.)"}</Prose>
 
-<Prose>{"The ensemble-of-paths interpretation is useful for thinking about multiple gradient routes and testing robustness, but it is not a theorem that deleting any block is harmless. "}<a href={"https://arxiv.org/abs/1605.06431"}>{"Veit et al."}</a>{" The digit experiment can test that directly. After fitting, it omitted one residual block at a time from each six-block model and measured validation again without retraining. Each value in the row is one recorded deletion; select it to read the result."}</Prose>
+<Prose>{"The ensemble-of-paths interpretation is useful for thinking about multiple gradient routes and testing robustness, but it is not a theorem that deleting any block is harmless. "}<a href={"https://arxiv.org/abs/1605.06431"}>{"Veit et al."}</a>{" The digit experiment can test that directly: is a trained residual network robust to losing one block? After fitting, it omitted one residual block at a time from each six-block model and measured validation again without retraining. In the drawing the omitted branch is cut out of the stream and each bar is one deletion; choose a block under the drawing to read its result."}</Prose>
 
 <ResidualAblationLab />
 
 <Prose>{"For seed 1 with six unscaled residual blocks, the full model gets 116/120 correct. Single-block omissions range from 28 to 114 correct. That is a direct counterexample to promising deletion robustness from architecture alone. Different scaled/gated runs can be less sensitive, but those outcomes also depend on training."}</Prose>
-
-<Prose>{"These ablations inspect the fitted model. If you use them to choose a pruned architecture, validation information has guided a new selection; a later final evaluation must account for that workflow."}</Prose>
 
 <H2>{"Connections that solve different problems"}</H2>
 
@@ -329,15 +329,15 @@ export default {
 
 <AddConcatFigure />
 
-<Prose>{"Addition mixes aligned coordinates into one vector, "}<Math>{"[2,-0.5]"}</Math>{"; concatenation keeps them in separate positions, "}<Math>{"[2,-1,0,0.5]"}</Math>{". DenseNet supplies each layer with earlier feature maps by concatenation. Starting with "}<Math>{"c_0"}</Math>{" channels and adding "}<Math>{"k"}</Math>{" channels per layer gives "}<Math>{"c_0+Lk"}</Math>{" channels after "}<Math>{"L"}</Math>{" additions of features. Later layers receive more inputs, so stored activations and arithmetic must be assessed with the actual architecture. It is not automatically a more expensive or more accurate substitute at every budget. "}<a href={"https://arxiv.org/abs/1608.06993"}>{"DenseNet"}</a></Prose>
+<Prose>{"Addition mixes aligned coordinates into one vector, "}<Math>{"[2,-0.5]"}</Math>{"; concatenation keeps them in separate positions, "}<Math>{"[2,-1,0,0.5]"}</Math>{". DenseNet gives each layer all preceding feature maps by concatenation. Starting with "}<Math>{"c_0"}</Math>{" channels and adding "}<Math>{"k"}</Math>{" channels per layer gives "}<Math>{"c_0+Lk"}</Math>{" channels after "}<Math>{"L"}</Math>{" additions of features. Later layers receive more inputs, so stored activations and arithmetic must be assessed with the actual architecture. It is not automatically a more expensive or more accurate substitute at every budget. "}<a href={"https://arxiv.org/abs/1608.06993"}>{"DenseNet"}</a></Prose>
 
-<Prose><strong>{"Gated carry."}</strong>{" A Highway-style block replaces the fixed skip by a learned gate "}<Math>{"T(x)"}</Math>{" between 0 and 1 that splits each feature between a carry route and a transform route. Here is a scalar block with "}<Math>{"H(x)=2x"}</Math>{" at "}<Math>{"x=1"}</Math>{":"}</Prose>
+<Prose><strong>{"Gated carry."}</strong>{" A Highway-style block replaces the fixed skip by a learned gate "}<Math>{"T(x)"}</Math>{" between 0 and 1 that splits each feature between a carry route and a transform route. Here is a scalar block with "}<Math>{"H(x)=2x"}</Math>{" at "}<Math>{"x=1"}</Math>{"; the thickness of each route shows its share:"}</Prose>
 
 <HighwayBlockDiagram />
 
 <Prose>{"The block computes "}<Math>{"T(x)\\odot H(x)+(1-T(x))\\odot x"}</Math>{": with gate value 0.7311 the carry route delivers 0.2689 and the transform route 1.4621, total 1.7311. Compare the residual block, whose skip has no multiplier at all. Here the gate can close the carry route (T near 1), so a nearly closed carry route is not an identity. Srivastava et al. start the gate bias negative (for example −1 or −3) so each block begins mostly carrying its input: the gated version of “start near identity”. "}<a href={"https://arxiv.org/abs/1505.00387"}>{"Highway Networks"}</a></Prose>
 
-<Prose>{"Because the gate depends on the input, it also changes derivatives. The coupled expression can be written "}<Math>{"x+T(x)\\odot(H(x)-x)"}</Math>{": it interpolates toward a replacement "}<Math>{"H(x)"}</Math>{", with effective correction "}<Math>{"H(x)-x"}</Math>{". Changing the input changes both route values and their mixture. At "}<Math>{"x=1"}</Math>{" the three contributions to the derivative are:"}</Prose>
+<Prose>{"Because the gate depends on the input, it also changes derivatives. The coupled expression can be written "}<Math>{"x+T(x)\\odot(H(x)-x)"}</Math>{": it interpolates toward a replacement "}<Math>{"H(x)"}</Math>{", with effective correction "}<Math>{"H(x)-x"}</Math>{". Changing the input changes both route values and their mixture. At "}<Math>{"x=1"}</Math>{" the three contributions to the derivative, stacked into one bar, are:"}</Prose>
 
 <HighwayGateFigure />
 
@@ -357,7 +357,7 @@ export default {
 
 <Prose>{"The second entry rises because its estimated noise is negative. That arithmetic does not show the estimated noise was correct; clean/noisy examples are needed to train and evaluate the estimator. DnCNN uses residual learning of this kind. It illustrates a residual target at the whole-model level, which need not mean every internal block has a ResNet shortcut. "}<a href={"https://arxiv.org/pdf/1608.03981"}>{"DnCNN, §III-B"}</a></Prose>
 
-<Prose><strong>{"Refinement as a time step."}</strong>{" A differential equation "}<Math>{"dx/dt=f(x)"}</Math>{" says how fast a quantity "}<Math>{"x"}</Math>{" changes at its current value; "}<Math>{"f"}</Math>{" is that rate. Take "}<Math>{"f(x)=-x"}</Math>{": the exact solution from "}<Math>{"x(0)=1"}</Math>{" is "}<Math>{"x(t)=e^{-t}"}</Math>{", which decays smoothly to zero. The forward-Euler method approximates it in steps of size "}<Math>{"\\Delta t"}</Math>{": "}<Math>{"x_{k+1}=x_k+\\Delta t\\,f(x_k)"}</Math>{", which has exactly the residual form, input plus a correction. For "}<Math>{"f(x)=-x"}</Math>{" it becomes "}<Math>{"x_{k+1}=(1-\\Delta t)x_k"}</Math>{". The plot follows ten steps from "}<Math>{"x_0=1"}</Math>{"; change the step size."}</Prose>
+<Prose><strong>{"Refinement as a time step."}</strong>{" A differential equation "}<Math>{"dx/dt=f(x)"}</Math>{" says how fast a quantity "}<Math>{"x"}</Math>{" changes at its current value; "}<Math>{"f"}</Math>{" is that rate. Take "}<Math>{"f(x)=-x"}</Math>{": the exact solution from "}<Math>{"x(0)=1"}</Math>{" is "}<Math>{"x(t)=e^{-t}"}</Math>{", which decays smoothly to zero. The forward-Euler method approximates it in steps of size "}<Math>{"\\Delta t"}</Math>{": "}<Math>{"x_{k+1}=x_k+\\Delta t\\,f(x_k)"}</Math>{", which has exactly the residual form, input plus a correction. For "}<Math>{"f(x)=-x"}</Math>{" it becomes "}<Math>{"x_{k+1}=(1-\\Delta t)x_k"}</Math>{". When does such a step stay stable? The plot follows ten steps from "}<Math>{"x_0=1"}</Math>{", drawing "}<Math>{"|x_k|"}</Math>{" on a logarithmic scale with the exact "}<Math>{"e^{-t}"}</Math>{" dashed; change the step size."}</Prose>
 
 <ResidualEulerLab />
 
@@ -365,17 +365,17 @@ export default {
 
 <H2>{"What really costs memory and computation"}</H2>
 
-<Prose>{"An identity shortcut has no learned weights. Adding two equal-sized tensors performs one addition per entry and requires access to both values at that moment. The shortcut does not require a physical copy just because a diagram shows two lanes. Here is what each part needs to keep:"}</Prose>
+<Prose>{"An identity shortcut has no learned weights. Adding two equal-sized tensors performs one addition per entry and requires access to both values at that moment. The shortcut does not require a physical copy just because a diagram shows two lanes. Which values must stay in memory, and for how long? The timeline below follows one block "}<Math>{"y=x+W_2\\tanh(W_1x)"}</Math>{" through the forward and backward passes:"}</Prose>
 
 <ResidualMemoryFigure />
 
-<Prose>{"Backward through a pure addition only needs to route the upstream derivative; it does not need to save the input values to differentiate the addition itself. The program's saved-tensor hook records nothing for an addition and sum. Other operations in "}<Math>{"F"}</Math>{", their parameter gradients, and the lifetime of values across the branch do require storage. Memory therefore depends on the actual saved tensors and execution schedule, not simply “one saved input per plus sign.”"}</Prose>
+<Prose>{"Backward through a pure addition only needs to route the upstream derivative; it does not need to save the input values to differentiate the addition itself. The program's saved-tensor hook saves nothing for an addition and sum. Other operations in "}<Math>{"F"}</Math>{", their parameter gradients, and the lifetime of values across the branch do require storage. Memory therefore depends on the actual saved tensors and execution schedule, not simply “one saved input per plus sign.”"}</Prose>
 
 <Prose>{"Activation checkpointing trades some saved intermediates for recomputation. In a simplified equal-cost chain, grouping "}<Math>{"L"}</Math>{" layers into chunks of size "}<Math>{"k"}</Math>{" suggests storage on the order of "}<Math>{"L/k+k"}</Math>{", minimized near "}<Math>{"k=\\sqrt L"}</Math>{". Real networks have unequal tensor sizes, workspaces, parameter/optimizer storage, and implementation choices."}</Prose>
 
 <Prose>{"The two storage terms count different lifetimes. Keep roughly "}<Math>{"L/k"}</Math>{" chunk boundaries from the forward pass. During backward, rebuild at most "}<Math>{"k"}</Math>{" layers' intermediates inside the current chunk, use them, then release them before rebuilding the preceding chunk. For 16 equal-size layers, chunk size 4 gives the rough count "}<Math>{"4+4=8"}</Math>{", whereas sizes 1 or 16 each give "}<Math>{"16+1=17"}</Math>{". These omit endpoint constants and other allocations; they explain the balance behind the square-root choice, not a measured memory saving."}</Prose>
 
-<Prose>{"PyTorch's current checkpoint documentation recommends an explicit "}<Code>{"use_reentrant=False"}</Code>{" and warns that recomputation must agree with the original forward behavior. Random masks and mutable state deserve particular care. "}<a href={"https://docs.pytorch.org/docs/2.14/checkpoint.html"}>{"PyTorch checkpoint contract"}</a></Prose>
+<Prose>{"PyTorch's current checkpoint documentation recommends an explicit "}<Code>{"use_reentrant=False"}</Code>{" and warns that recomputation must agree with the first forward pass. Random masks and mutable state deserve particular care. "}<a href={"https://docs.pytorch.org/docs/2.14/checkpoint.html"}>{"PyTorch checkpoint contract"}</a></Prose>
 
 <Prose>{"The "}<a href={"/learn/path/full-curriculum/dropout-droppath-stochastic-depth?module=deep-learning-fundamentals"}>{"next lesson"}</a>{" will randomly mask residual branches. If code first computes "}<Code>{"F(x)"}</Code>{" and then multiplies it by zero, that branch's forward work has already happened. Avoid translating a masked-path diagram into an invented speedup."}</Prose>
 
@@ -387,29 +387,29 @@ export default {
 
 <details><summary>{"Hint"}</summary>
 
-<Prose>{"only the first correction coordinate changes."}</Prose>
+<Prose>{"Only the first correction coordinate changes."}</Prose>
 
 </details>
 
 <details><summary>{"Worked solution"}</summary>
 
-<Prose>{"the correction becomes "}<Math>{"[-0.4,0.5]"}</Math>{", output "}<Math>{"[1.6,-0.5]"}</Math>{", and loss "}<Math>{"\\tfrac12(0.6^2+(-0.5)^2)=0.305"}</Math>{". This improves the initial 0.625, but differs from updating all weights with the gradient."}</Prose>
+<Prose>{"The correction becomes "}<Math>{"[-0.4,0.5]"}</Math>{", output "}<Math>{"[1.6,-0.5]"}</Math>{", and loss "}<Math>{"\\tfrac12(0.6^2+(-0.5)^2)=0.305"}</Math>{". This improves the initial 0.625, but differs from updating all weights with the gradient."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"2. A skip in every block, almost no sensitivity"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"2. A skip in every block, two directions"}</H3>
 
-<Prose>{"Ten blocks use "}<Math>{"F(x)=-0.5x"}</Math>{". Find total derivative. Then choose a branch slope that gives total derivative exactly 1."}</Prose>
+<Prose>{"Eight vector blocks each use the linear branch "}<Math>{"F(x)=Ax"}</Math>{" with "}<Math>{"A=\\operatorname{diag}(-0.37,\\,0.13)"}</Math>{" on two features. (a) Give the end-to-end Jacobian "}<Math>{"\\partial x_8/\\partial x_0"}</Math>{" and the gain along each feature. (b) An upstream gradient "}<Math>{"[1,1]"}</Math>{" arrives at "}<Math>{"x_8"}</Math>{"; what reaches "}<Math>{"x_0"}</Math>{"? (c) After how many blocks does the first feature's gain first fall below 0.01?"}</Prose>
 
 <details><summary>{"Hint"}</summary>
 
-<Prose>{"Multiply the local derivatives. A final gain can conceal sign changes along the way."}</Prose>
+<Prose>{"Each block's Jacobian is "}<Math>{"I+A"}</Math>{", which is diagonal here, so each feature multiplies by its own factor and the factors never mix."}</Prose>
 
 </details>
 
 <details><summary>{"Worked solution"}</summary>
 
-<Prose><Math>{"0.5^{10}=0.0009765625"}</Math>{". Slope 0 gives each block derivative 1, hence total 1. Slope −2 also gives total 1 for an even ten blocks but reverses sign at each block; it is a useful reminder that a final gain alone does not describe intermediate behavior."}</Prose>
+<Prose>{"(a) Each block multiplies by "}<Math>{"I+A=\\operatorname{diag}(0.63,\\,1.13)"}</Math>{", so "}<Math>{"\\partial x_8/\\partial x_0=\\operatorname{diag}(0.63^8,\\,1.13^8)\\approx\\operatorname{diag}(0.024816,\\,2.658444)"}</Math>{": the first feature contracts while the second grows, with a skip in every block. (b) The transpose of a diagonal matrix is itself, so "}<Math>{"[1,1]"}</Math>{" returns as about "}<Math>{"[0.024816,\\,2.658444]"}</Math>{". (c) "}<Math>{"0.63^{9}\\approx0.015634"}</Math>{" and "}<Math>{"0.63^{10}\\approx0.009849"}</Math>{", so after 10 blocks. One scalar gain cannot describe this stack: the same blocks contract one direction and expand another."}</Prose>
 
 </details></div>
 
@@ -425,23 +425,23 @@ export default {
 
 <details><summary>{"Worked solution"}</summary>
 
-<Prose>{"output "}<Math>{"[1,3,4]"}</Math>{"; gradient "}<Math>{"[2+4,-1+4]=[6,3]"}</Math>{". The two-dimensional input receives contributions from three output coordinates."}</Prose>
+<Prose>{"Output "}<Math>{"[1,3,4]"}</Math>{"; gradient "}<Math>{"[2+4,-1+4]=[6,3]"}</Math>{". The two-dimensional input receives contributions from three output coordinates."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Find the branch that cannot begin learning"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Three ways to end a zero last layer"}</H3>
 
-<Prose>{"Both proposed blocks initially output their input. One ends its zero-initialized correction with a linear map; the other adds a ReLU after that map. Which parameter gradient should you inspect to distinguish them?"}</Prose>
+<Prose>{"Three residual blocks share "}<Math>{"x=[1,3]"}</Math>{", "}<Math>{"W_1=I"}</Math>{", "}<Math>{"\\phi=\\operatorname{ReLU}"}</Math>{" and a zero last matrix "}<Math>{"W_2=0"}</Math>{". They differ only in the branch's final operation: "}<Math>{"\\tanh(W_2h)"}</Math>{", "}<Math>{"\\operatorname{GELU}(W_2h)"}</Math>{" or "}<Math>{"\\operatorname{sigmoid}(W_2h)"}</Math>{". With loss "}<Math>{"\\tfrac12\\|y\\|^2"}</Math>{", which blocks start as an exact identity, and what gradient does "}<Math>{"W_2"}</Math>{" receive in each?"}</Prose>
 
 <details><summary>{"Hint"}</summary>
 
-<Prose>{"Identical forward outputs can still put a different final operation on the backward path."}</Prose>
+<Prose>{"The final operation is applied to "}<Math>{"W_2h=[0,0]"}</Math>{". Evaluate it there for the forward value and its slope there for the backward pass: "}<Math>{"\\tanh(0)=0"}</Math>{" with slope 1, "}<Math>{"\\operatorname{GELU}(0)=0"}</Math>{" with slope 0.5, "}<Math>{"\\operatorname{sigmoid}(0)=0.5"}</Math>{" with slope 0.25."}</Prose>
 
 </details>
 
 <details><summary>{"Worked solution"}</summary>
 
-<Prose>{"inspect the final correction weight's gradient under the same input and loss. In our fixture the linear case gets [[1,2],[2,4]], while the extra-ReLU case gets zero. Check later displacement too; the identity output by itself does not show that a correction will learn."}</Prose>
+<Prose>{"The hidden vector is "}<Math>{"h=\\operatorname{ReLU}([1,3])=[1,3]"}</Math>{". With tanh the correction is "}<Math>{"[0,0]"}</Math>{", so "}<Math>{"y=x"}</Math>{", "}<Math>{"g=y=[1,3]"}</Math>{" and "}<Math>{"\\nabla_{W_2}\\mathcal L=1\\cdot g h^\\top=[[1,3],[3,9]]"}</Math>{". GELU also starts as an exact identity, but its slope halves the signal: "}<Math>{"[[0.5,1.5],[1.5,4.5]]"}</Math>{". Sigmoid is the trap: "}<Math>{"\\operatorname{sigmoid}(0)=0.5"}</Math>{", so the correction is "}<Math>{"[0.5,0.5]"}</Math>{" and "}<Math>{"y=[1.5,3.5]"}</Math>{" is not the input, even though every weight in the last layer is zero. Its gradient is "}<Math>{"0.25\\,g h^\\top=[[0.375,1.125],[0.875,2.625]]"}</Math>{". Zero weights give an identity block only when the final operation maps 0 to 0, and the branch can begin learning only when that operation has a nonzero slope at 0."}</Prose>
 
 </details></div>
 
@@ -457,45 +457,45 @@ export default {
 
 <details><summary>{"Worked solution"}</summary>
 
-<Prose>{"the fourth layer receives "}<Math>{"16+3(8)=40"}</Math>{" channels; afterward there are 48. A shape-preserving additive stream remains 16 channels. Its correction must output 16, even if it uses a different internal width."}</Prose>
+<Prose>{"The fourth layer receives "}<Math>{"16+3(8)=40"}</Math>{" channels; afterward there are 48. A shape-preserving additive stream remains 16 channels. Its correction must output 16, even if it uses a different internal width."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"6. Interpret a disappointing ablation"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"6. A pruned model that recovers"}</H3>
 
-<Prose>{"A residual classifier loses accuracy when you remove a block. Does this refute the useful direct-gradient route, prove that the block must never be pruned, or justify another experiment?"}</Prose>
+<Prose>{"Suppose a six-block residual classifier scores 116/120 on its validation set. Deleting block 2 without retraining gives 70/120. You then fine-tune the remaining five-block model for 100 updates on the training set, and it scores 115/120 on the same validation set. Assess three claims: (a) “block 2 was essential”; (b) “block 2 was useless all along”; (c) “ship the five-block model: it scores 115/120”."}</Prose>
 
 <details><summary>{"Hint"}</summary>
 
-<Prose>{"Separate an algebraic property of the graph from the measured intervention on these trained parameters."}</Prose>
+<Prose>{"Ask which model each number describes, and which decisions the validation set has already influenced."}</Prose>
 
 </details>
 
 <details><summary>{"Worked solution"}</summary>
 
-<Prose>{"it shows that this trained model depends on the block under the measured intervention. The derivative identity remains true. Retraining or a different regularization method may change the outcome, but that is another experiment with its own development and final-evaluation protocol. The ablation alone cannot guarantee successful pruning."}</Prose>
+<Prose>{"(a) The 70/120 shows that this trained model depends on block 2: the later blocks were fitted to inputs that include its correction, and deleting it changes what they receive. It does not show that the architecture needs six blocks. (b) The recovery to 115/120 comes from further training, so it describes a different model. It shows that five blocks can be fitted to about the same validation accuracy, not that block 2 did nothing in the six-block model. (c) The validation set chose which block to delete and when to stop fine-tuning, so 115/120 is an optimistic estimate; a one-digit difference is also within the seed-to-seed spread of the digit experiment. Confirm the choice with several seeds and a held-out test set that guided none of these decisions. Neither result changes the algebra of the residual graph."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"7. An optional stability calculation"}</H3>
 
-<Prose>{"For "}<Math>{"x_{k+1}=(1-\\Delta t)x_k"}</Math>{", find positive step sizes that strictly contract magnitude. Explain what happens at "}<Math>{"\\Delta t=2"}</Math>{"."}</Prose>
+<Prose>{"Apply forward Euler to the faster decay "}<Math>{"dx/dt=-4x"}</Math>{". Write the update "}<Math>{"x_{k+1}"}</Math>{" in terms of "}<Math>{"x_k"}</Math>{", find the positive step sizes that strictly contract magnitude, and explain what happens at "}<Math>{"\\Delta t=0.5"}</Math>{"."}</Prose>
 
 <details><summary>{"Hint"}</summary>
 
-<Prose>{"require "}<Math>{"|1-\\Delta t|<1"}</Math>{"."}</Prose>
+<Prose>{"Here "}<Math>{"f(x)=-4x"}</Math>{", so the correction is "}<Math>{"-4\\Delta t\\,x_k"}</Math>{". Require the multiplier to have magnitude below 1."}</Prose>
 
 </details>
 
 <details><summary>{"Worked solution"}</summary>
 
-<Prose><Math>{"0<\\Delta t<2"}</Math>{". At 2, each step changes the sign without shrinking magnitude. For larger positive steps, magnitude grows. This is a scalar discretization calculation, not a bound for every trained residual network."}</Prose>
+<Prose>{"The update is "}<Math>{"x_{k+1}=(1-4\\Delta t)x_k"}</Math>{", and "}<Math>{"|1-4\\Delta t|<1"}</Math>{" gives "}<Math>{"0<\\Delta t<0.5"}</Math>{". At "}<Math>{"\\Delta t=0.5"}</Math>{" the multiplier is −1: each step flips the sign without shrinking the magnitude. For larger positive steps the magnitude grows. A decay four times faster shrinks the stable range of step sizes by the same factor. This is a scalar discretization calculation, not a bound for every trained residual network."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"8. Trace a block whose branch is nonlinear"}</H3>
 
-<Prose>{"A block uses "}<Math>{"F(x)=W_2\\tanh(W_1x)"}</Math>{" with "}<Math>{"W_1=I"}</Math>{", "}<Math>{"W_2=\\begin{bmatrix}0.5&0\\\\0&0.5\\end{bmatrix}"}</Math>{" and no biases. (a) For "}<Math>{"x=[1,0]"}</Math>{", give the correction, the residual output and what a plain block "}<Math>{"y=F(x)"}</Math>{" would output. (b) Which "}<Math>{"W_2"}</Math>{" makes the residual block return its input exactly? (c) For "}<Math>{"x=[1,-1]"}</Math>{", compare "}<Math>{"x+F(x)"}</Math>{" with "}<Math>{"\\operatorname{ReLU}(x+F(x))"}</Math>{"."}</Prose>
+<Prose>{"A block uses "}<Math>{"F(x)=W_2\\tanh(W_1x)"}</Math>{" with "}<Math>{"W_1=I"}</Math>{", "}<Math>{"W_2=\\begin{bmatrix}0.5&0\\\\0&0.5\\end{bmatrix}"}</Math>{" and no biases. (a) For "}<Math>{"x=[1,0]"}</Math>{", give the correction, the residual output and what a plain block "}<Math>{"y=F(x)"}</Math>{" would output. (b) Keeping this "}<Math>{"W_2"}</Math>{", which first matrix "}<Math>{"W_1"}</Math>{" makes the residual block return every input exactly? (c) For "}<Math>{"x=[1,-1]"}</Math>{", compare "}<Math>{"x+F(x)"}</Math>{" with "}<Math>{"\\operatorname{ReLU}(x+F(x))"}</Math>{"."}</Prose>
 
 <details><summary>{"Hint"}</summary>
 
@@ -505,29 +505,29 @@ export default {
 
 <details><summary>{"Worked solution"}</summary>
 
-<Prose>{"(a) The hidden values are "}<Math>{"[0.761594,0]"}</Math>{", so the correction is "}<Math>{"[0.380797,0]"}</Math>{" and the residual output "}<Math>{"[1.380797,0]"}</Math>{". A plain block outputs only the correction, "}<Math>{"[0.380797,0]"}</Math>{": most of the input is lost. (b) "}<Math>{"W_2=0"}</Math>{", for every input. (c) The correction is "}<Math>{"[0.380797,-0.380797]"}</Math>{", so "}<Math>{"x+F(x)=[1.380797,-1.380797]"}</Math>{"; a ReLU after the addition returns "}<Math>{"[1.380797,0]"}</Math>{", so the negative coordinate does not survive the direct path. That is the difference between the first two designs in the placement figure."}</Prose>
+<Prose>{"(a) The hidden values are "}<Math>{"[0.761594,0]"}</Math>{", so the correction is "}<Math>{"[0.380797,0]"}</Math>{" and the residual output "}<Math>{"[1.380797,0]"}</Math>{". A plain block outputs only the correction, "}<Math>{"[0.380797,0]"}</Math>{": most of the input is lost. (b) "}<Math>{"W_1=0"}</Math>{": then "}<Math>{"\\tanh(W_1x)=\\tanh(0)=0"}</Math>{" for every input, so the correction is zero whatever "}<Math>{"W_2"}</Math>{" is. (c) The correction is "}<Math>{"[0.380797,-0.380797]"}</Math>{", so "}<Math>{"x+F(x)=[1.380797,-1.380797]"}</Math>{"; a ReLU after the addition returns "}<Math>{"[1.380797,0]"}</Math>{", so the negative coordinate does not survive the direct path. That is the difference between the first two designs in the placement figure."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"9. Remove the skips from a stack"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"9. A scaled skip in a deeper stack"}</H3>
 
-<Prose>{"Four scalar blocks each have branch "}<Math>{"F(x)=0.2x"}</Math>{", starting from "}<Math>{"x_0=1"}</Math>{". Find the final value and the end-to-end derivative with skips and without them. Then give every branch slope that makes the with-skips derivative exactly 1."}</Prose>
+<Prose>{"Five scalar blocks compute "}<Math>{"x_{k+1}=\\lambda x_k+a x_k"}</Math>{" with skip multiplier "}<Math>{"\\lambda=0.9"}</Math>{" and branch slope "}<Math>{"a=0.12"}</Math>{", starting from "}<Math>{"x_0=1"}</Math>{". (a) Find "}<Math>{"x_5"}</Math>{" and "}<Math>{"\\partial x_5/\\partial x_0"}</Math>{". (b) Repeat with an identity skip, "}<Math>{"\\lambda=1"}</Math>{", and with no skip, "}<Math>{"\\lambda=0"}</Math>{". (c) Keeping "}<Math>{"\\lambda=0.9"}</Math>{", which branch slopes make the derivative exactly 1, and which exactly −1?"}</Prose>
 
 <details><summary>{"Hint"}</summary>
 
-<Prose>{"With skips each block multiplies by "}<Math>{"1+a"}</Math>{"; without them by "}<Math>{"a"}</Math>{". For a linear chain the final value and the derivative coincide when "}<Math>{"x_0=1"}</Math>{"."}</Prose>
+<Prose>{"Each block multiplies by "}<Math>{"\\lambda+a"}</Math>{". For a linear chain started at "}<Math>{"x_0=1"}</Math>{" the final value and the derivative coincide. A fifth power keeps the sign of its base."}</Prose>
 
 </details>
 
 <details><summary>{"Worked solution"}</summary>
 
-<Prose>{"With skips: "}<Math>{"1.2^4=2.0736"}</Math>{" for both the value and the derivative. Without: "}<Math>{"0.2^4=0.0016"}</Math>{". The with-skips derivative "}<Math>{"(1+a)^4"}</Math>{" equals 1 when "}<Math>{"1+a=\\pm1"}</Math>{", so "}<Math>{"a=0"}</Math>{" or "}<Math>{"a=-2"}</Math>{"; the second flips the sign at every block and only returns to +1 because four is even. Set the stack figure to 0.2 with and without skips to check the three-block version, "}<Math>{"1.728"}</Math>{" and "}<Math>{"0.008"}</Math>{"."}</Prose>
+<Prose>{"(a) "}<Math>{"(0.9+0.12)^5=1.02^5\\approx1.104081"}</Math>{" for both the value and the derivative. (b) Identity skip: "}<Math>{"1.12^5\\approx1.762342"}</Math>{"; no skip: "}<Math>{"0.12^5\\approx2.48832\\times10^{-5}"}</Math>{". (c) "}<Math>{"(0.9+a)^5=1"}</Math>{" has the single real solution "}<Math>{"0.9+a=1"}</Math>{", so "}<Math>{"a=0.1"}</Math>{": the branch must make up exactly what the shrunken skip loses. "}<Math>{"(0.9+a)^5=-1"}</Math>{" gives "}<Math>{"a=-1.9"}</Math>{", which flips the sign at every block; with an odd number of blocks the sign never returns to +1."}</Prose>
 
 </details></div></section>
 
 <section className="lesson-ending lesson-ending--resources" data-lesson-ending="resources"><H2>{"Another way to learn"}</H2>
 
-<ul><li><a href={"https://arxiv.org/abs/1512.03385"}>{"Deep Residual Learning for Image Recognition"}</a>{" (He et al., 2015) is the original paper. Its Fig. 2 is the block drawn in this lesson's anatomy diagram (two weight layers, an identity shortcut, addition, then ReLU), §3.1 gives the “push the residual to zero” argument, and Fig. 1 shows the degradation curves that motivated it."}</li><li><a href={"https://arxiv.org/abs/1605.06431"}>{"Residual Networks Behave Like Ensembles of Relatively Shallow Networks"}</a>{" (Veit et al., 2016) draws a three-block network “unraveled” into its eight paths and measures what deleting blocks does. Read it after this lesson's paths section; our six-block ablation is a small counterpoint, not a replication."}</li><li><a href={"https://d2l.ai/chapter_convolutional-modern/resnet.html"}>{"Dive into Deep Learning: ResNet and ResNeXt"}</a>{" offers diagrams and a convolutional implementation. Read its function-class argument after the local arithmetic; revisit its image model after the convolution lesson. Operation-count reductions should not be read as measured wall-clock speedups."}</li><li><a href={"https://arxiv.org/pdf/1603.05027"}>{"Identity Mappings in Deep Residual Networks"}</a>{" is the detailed route through the two path conditions and activation-placement experiments. Distinguish its empirical observations from the exact algebra."}</li><li><a href={"https://docs.pytorch.org/vision/0.26/_modules/torchvision/models/resnet.html"}>{"Torchvision's ResNet source"}</a>{" lets you identify actual addition, projection, and post-activation lines in a maintained implementation."}</li><li><a href={"https://arxiv.org/pdf/2003.04887"}>{"ReZero"}</a>{" and "}<a href={"https://arxiv.org/pdf/2103.17239"}>{"LayerScale"}</a>{" are useful next readings for the optional learned-scale branch."}</li></ul>
+<ul><li><a href={"https://arxiv.org/abs/1512.03385"}>{"Deep Residual Learning for Image Recognition"}</a>{" (He et al., 2015) is the paper that introduced residual networks. Its Fig. 2 is the block drawn in this lesson's anatomy diagram (two weight layers, an identity shortcut, addition, then ReLU), §3.1 gives the “push the residual to zero” argument, and Fig. 1 shows the degradation curves that motivated it."}</li><li><a href={"https://arxiv.org/abs/1605.06431"}>{"Residual Networks Behave Like Ensembles of Relatively Shallow Networks"}</a>{" (Veit et al., 2016) draws a three-block network “unraveled” into its eight paths and measures what deleting blocks does. Read it after this lesson's paths section; our six-block ablation is a small counterpoint, not a replication."}</li><li><a href={"https://d2l.ai/chapter_convolutional-modern/resnet.html"}>{"Dive into Deep Learning: ResNet and ResNeXt"}</a>{" offers diagrams and a convolutional implementation. Read its function-class argument after the local arithmetic; revisit its image model after the convolution lesson. Operation-count reductions should not be read as measured wall-clock speedups."}</li><li><a href={"https://arxiv.org/pdf/1603.05027"}>{"Identity Mappings in Deep Residual Networks"}</a>{" is the detailed route through the two path conditions and activation-placement experiments. Distinguish its empirical observations from the exact algebra."}</li><li><a href={"https://docs.pytorch.org/vision/0.26/_modules/torchvision/models/resnet.html"}>{"Torchvision's ResNet source"}</a>{" lets you identify actual addition, projection, and post-activation lines in a maintained implementation."}</li><li><a href={"https://arxiv.org/pdf/2003.04887"}>{"ReZero"}</a>{" and "}<a href={"https://arxiv.org/pdf/2103.17239"}>{"LayerScale"}</a>{" are useful next readings for the optional learned-scale branch."}</li></ul>
 
 <Prose>{"The next module topic is "}<a href={"/learn/path/full-curriculum/dropout-droppath-stochastic-depth?module=deep-learning-fundamentals"}>{"Dropout, DropPath & Stochastic Depth"}</a>{". You now know exactly where a residual correction sits. The next question is what the model learns when some contributions are deliberately removed during training."}</Prose></section>
 </div>,

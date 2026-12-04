@@ -1,0 +1,152 @@
+{
+ "url": "http://localhost:5999/learn/topic/reductions-p-np-computational-intractability",
+ "htmlPx": [
+  "1280:32px",
+  "390:32px",
+  "768:32px"
+ ],
+ "states": 255,
+ "maxPageOverflowPx": {
+  "390": 0,
+  "768": 0,
+  "1280": 0
+ },
+ "errors": [],
+ "perRoot": {
+  "1280 certificate": {
+   "states": 85,
+   "minSvgTextPx": 99,
+   "issues": []
+  },
+  "1280 encoding": {
+   "states": 85,
+   "minSvgTextPx": 26.7,
+   "issues": []
+  },
+  "1280 reduction-map": {
+   "states": 85,
+   "minSvgTextPx": 26.7,
+   "issues": []
+  },
+  "1280 reduction": {
+   "states": 85,
+   "minSvgTextPx": 29.9,
+   "issues": []
+  },
+  "1280 clique-cover": {
+   "states": 85,
+   "minSvgTextPx": 27.7,
+   "issues": []
+  },
+  "1280 self-reduction": {
+   "states": 85,
+   "minSvgTextPx": 27.7,
+   "issues": []
+  },
+  "1280 branch": {
+   "states": 85,
+   "minSvgTextPx": 26.7,
+   "issues": []
+  },
+  "1280 cover": {
+   "states": 85,
+   "minSvgTextPx": 42.7,
+   "issues": []
+  },
+  "1280 path": {
+   "states": 85,
+   "minSvgTextPx": 27.7,
+   "issues": []
+  },
+  "390 certificate": {
+   "states": 85,
+   "minSvgTextPx": 99,
+   "issues": []
+  },
+  "390 encoding": {
+   "states": 85,
+   "minSvgTextPx": 12.9,
+   "issues": []
+  },
+  "390 reduction-map": {
+   "states": 85,
+   "minSvgTextPx": 12.9,
+   "issues": []
+  },
+  "390 reduction": {
+   "states": 85,
+   "minSvgTextPx": 14.4,
+   "issues": []
+  },
+  "390 clique-cover": {
+   "states": 85,
+   "minSvgTextPx": 26.8,
+   "issues": []
+  },
+  "390 self-reduction": {
+   "states": 85,
+   "minSvgTextPx": 13.4,
+   "issues": []
+  },
+  "390 branch": {
+   "states": 85,
+   "minSvgTextPx": 12.9,
+   "issues": []
+  },
+  "390 cover": {
+   "states": 85,
+   "minSvgTextPx": 21.5,
+   "issues": []
+  },
+  "390 path": {
+   "states": 85,
+   "minSvgTextPx": 13.4,
+   "issues": []
+  },
+  "768 certificate": {
+   "states": 85,
+   "minSvgTextPx": 99,
+   "issues": []
+  },
+  "768 encoding": {
+   "states": 85,
+   "minSvgTextPx": 25.4,
+   "issues": []
+  },
+  "768 reduction-map": {
+   "states": 85,
+   "minSvgTextPx": 25.4,
+   "issues": []
+  },
+  "768 reduction": {
+   "states": 85,
+   "minSvgTextPx": 28.5,
+   "issues": []
+  },
+  "768 clique-cover": {
+   "states": 85,
+   "minSvgTextPx": 27.7,
+   "issues": []
+  },
+  "768 self-reduction": {
+   "states": 85,
+   "minSvgTextPx": 26.4,
+   "issues": []
+  },
+  "768 branch": {
+   "states": 85,
+   "minSvgTextPx": 25.4,
+   "issues": []
+  },
+  "768 cover": {
+   "states": 85,
+   "minSvgTextPx": 42.5,
+   "issues": []
+  },
+  "768 path": {
+   "states": 85,
+   "minSvgTextPx": 26.4,
+   "issues": []
+  }
+ }
+}

@@ -8,9 +8,9 @@ export function ConditionalForkFigure() {
   const steps=[[0,1],...model.rows.flatMap(row=>[[row.bin*2,row.before],[row.bin*2,row.after]])];
   return <Drawing id="D44a" label="Conditional event questions carry the remaining population into each next interval">
     <div className="survival-conditional-forks">{model.rows.map(row=><div key={row.bin}><p>Interval ({2*(row.bin-1)}, {2*row.bin}] days · incoming mass <strong>{n(row.before)}</strong></p><div className="survival-fork-body"><span className="survival-fork-continue">↓ multiply {n(1-row.hazard)}<br/>Continue: <strong>{n(row.after)}</strong></span><span className="survival-fork-event">↘ multiply q = {n(row.hazard)}<br/>First failure: <strong>{n(row.mass)}</strong><br/>■ ends this path</span></div></div>)}</div>
-    <CurvePlot lines={[{points:steps,label:'Survival after each complete interval'}]} xMax={6} xTicks={[0,2,4,6]}/>
     <QuantityControl label="Third-interval failure probability" value={last} onChange={setLast} min={0} max={1} step={.01} reset={()=>setLast(.25)}/>
     <FlowReadout>Of the starting population, <strong>{n(.72*last)}</strong> fails in interval 3 and <strong>{n(model.survival)}</strong> remains at day 6; 0.72 reached this interval. Earlier branches remain unchanged. Final survivors have unknown later outcomes, not guaranteed permanent survival.</FlowReadout>
+    <CurvePlot lines={[{points:steps,label:'Survival after each complete interval'}]} xMax={6} xTicks={[0,2,4,6]}/>
   </Drawing>;
 }
 
@@ -45,7 +45,7 @@ export function SmallProbabilityFigure() {
 export function IntervalBlockSolverFigure() {
   const rows=[[1,1,0],[1,2,0],[1,3,1],[2,1,0],[2,2,0],[3,1,0],[4,1,1],[5,1,0],[5,2,0],[5,3,1],[6,1,0],[6,2,0],[6,3,0]];
   return <Drawing id="D45c" label="Each person-period row selects one baseline coefficient and one subject's features">
-    <div className="survival-period-rows">{rows.map(([subject,bin,event],index)=><div key={index}><strong>Subject {subject}, bin {bin}</strong><span>event {event}; η = α{bin} + β x{subject}</span></div>)}</div>
+    <div className="survival-period-rows">{rows.map(([subject,bin,event],index)=><div key={index}><strong>Subject {subject}, bin {bin}</strong><span>event {event}; η = α<sub>{bin}</sub> + β x<sub>{subject}</sub></span></div>)}</div>
     <div className="survival-block-hessian"><div><strong>D: interval baseline block</strong><div className="survival-matrix-three">{['D₁','0','0','0','D₂','0','0','0','D₃'].map((cell,index)=><span key={index}>{cell}</span>)}</div></div><div><strong>B: baseline–feature</strong><span>B₁</span><span>B₂</span><span>B₃</span></div><div><strong>Bᵀ: shared coupling</strong><span>B₁ B₂ B₃</span></div><div><strong>C: feature curvature</strong><span>C</span></div></div>
     <Operation><Value label="Baseline block D">Diagonal: invert its entries</Value><Arrow label="eliminate baseline direction"/><Value label="Smaller feature solve">C − BᵀD⁻¹B</Value><Arrow/><Value label="Recover baseline update">Back-substitute</Value></Operation>
     <p>These are six subjects and thirteen binary rows. The demonstration fits with ridge 0.5 on all four parameters; repeated rows do not increase the independent subject count. A larger feature system needs a linear solve, not a dense inverse.</p>
@@ -55,7 +55,7 @@ export function IntervalBlockSolverFigure() {
 export function NeuralCoxAnatomyFigure() {
   const inputs=[50,170],hidden=[25,110,195];
   return <Drawing id="D46a" label="A neural score replaces the feature map while retaining full risk-set competition">
-    <div className="survival-network"><svg viewBox="0 0 500 220" preserveAspectRatio="none" aria-hidden="true">{inputs.flatMap(y=>hidden.map(h=><path key={`${y}-${h}`} d={`M65 ${y}L235 ${h}`} fill="none" stroke={colors.observed} strokeWidth="1.5"/>))}{hidden.map(h=><path key={h} d={`M265 ${h}L435 110`} fill="none" stroke={colors.computed} strokeWidth="1.5"/>)}</svg><span style={{left:'10%',top:'22.7%'}}>x₁</span><span style={{left:'10%',top:'77.3%'}}>x₂</span>{['h₁','h₂','h₃'].map((label,i)=><span key={label} className="survival-network-hidden" style={{left:'50%',top:`${hidden[i]/2.2}%`}}>{label}</span>)}<span className="survival-network-output" style={{left:'90%',top:'50%'}}>s</span></div>
+    <div className="survival-network"><svg viewBox="0 0 500 220" preserveAspectRatio="none" aria-hidden="true">{inputs.flatMap(y=>hidden.map(h=><path key={`${y}-${h}`} d={`M65 ${y}L235 ${h}`} fill="none" stroke={colors.observed} strokeWidth="1.5"/>))}{hidden.map(h=><path key={h} d={`M265 ${h}L435 110`} fill="none" stroke={colors.computed} strokeWidth="1.5"/>)}</svg><span style={{left:'max(10%, 1.4rem)',top:'22.7%'}}>x₁</span><span style={{left:'max(10%, 1.4rem)',top:'77.3%'}}>x₂</span>{['h₁','h₂','h₃'].map((label,i)=><span key={label} className="survival-network-hidden" style={{left:'50%',top:`${hidden[i]/2.2}%`}}>{label}</span>)}<span className="survival-network-output" style={{left:'min(90%, calc(100% - 1.4rem))',top:'50%'}}>s</span></div>
     <div className="survival-network-key"><span>Two measured inputs</span><span>Three units: weighted sum → tanh</span><span>One scalar score</span></div>
     <Operation><Value label="Repeat this network for each eligible subject">sA, sB, sC, …</Value><Arrow label="exp and shared sum"/><Value label="Full current risk denominator">Σ exp(s)</Value><Arrow label="observed event loss"/><Value label="Gradient return">Every score → same network weights</Value></Operation>
     <p>Lines are real trainable connections. The response selects the risk set and event loss; it is not another input measurement.</p>

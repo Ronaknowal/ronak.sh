@@ -1,0 +1,35 @@
+{
+  "schema": "classical21-new-programme-execution/v1",
+  "at": "2026-12-01T17:56:33.634528+00:00",
+  "source": {
+    "file": "parameter_spaces_and_sampling.py",
+    "bytes": 4569,
+    "sha256": "57979cede1f4d617761262b05e8df6eff4c5c695ea398d32fd0cbb65b1ee053a"
+  },
+  "python": "C:\\Users\\ronak\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "command": [
+    "C:\\Users\\ronak\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "C:\\Personal Projects and files\\Portfolio\\Portfolio\\docs\\teaching\\classical-ml-reading-flow\\cross-validation-hyperparameter-tuning\\content-authoring\\programmes\\parameter_spaces_and_sampling.py"
+  ],
+  "dependencies": [],
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.4.4",
+    "scipy": "1.16.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "returncode": 0,
+  "stdout": {
+    "file": "parameter_spaces_and_sampling.py.3.stdout.txt",
+    "bytes": 1642,
+    "sha256": "16faa1ca209a6b511189a42b7e78ec94eba692eb587b796d6641e2a07992747d"
+  },
+  "stderr": {
+    "file": "parameter_spaces_and_sampling.py.3.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": "One new constructed educational programme; no retained science or checker execution"
+}

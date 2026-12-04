@@ -1,0 +1,56 @@
+{
+ "build": "vite production build of current source, private port 7003",
+ "browser": "Edge persistent profile, default_font_size 32 (computed html 32px)",
+ "widths": {
+  "390": {
+   "figures": 43,
+   "drawings": 57,
+   "consoleOrPageErrors": 0,
+   "bodyClippedScrollOverflowPx": 139,
+   "minLabelPxAcrossAllStates": 12.73,
+   "labStatesSwept": 162,
+   "statesWithIssues": 0,
+   "rejectedInputs": [
+    "Shift before exponentiating: Class score vector=-1.7976931348623157e308, 1.7976931348623157e308",
+    "A likelihood lives on a constrained composition triangle: Probability A=1",
+    "A likelihood lives on a constrained composition triangle: Probability B=.75"
+   ]
+  },
+  "768": {
+   "figures": 43,
+   "drawings": 57,
+   "consoleOrPageErrors": 0,
+   "bodyClippedScrollOverflowPx": 0,
+   "minLabelPxAcrossAllStates": 25.14,
+   "labStatesSwept": 162,
+   "statesWithIssues": 0,
+   "rejectedInputs": [
+    "Shift before exponentiating: Class score vector=-1.7976931348623157e308, 1.7976931348623157e308",
+    "A likelihood lives on a constrained composition triangle: Probability A=1",
+    "A likelihood lives on a constrained composition triangle: Probability B=.75"
+   ]
+  },
+  "1280": {
+   "figures": 43,
+   "drawings": 57,
+   "consoleOrPageErrors": 0,
+   "bodyClippedScrollOverflowPx": 0,
+   "minLabelPxAcrossAllStates": 27.64,
+   "labStatesSwept": 162,
+   "statesWithIssues": 0,
+   "rejectedInputs": [
+    "Shift before exponentiating: Class score vector=-1.7976931348623157e308, 1.7976931348623157e308",
+    "A likelihood lives on a constrained composition triangle: Probability A=1",
+    "A likelihood lives on a constrained composition triangle: Probability B=.75"
+   ]
+  }
+ },
+ "checksPerState": "drawing wider than column; text outside viewBox; text-text overlap; line/path/arrow/rect edge/circle/ellipse/dot crossing text; raw _ ^ { } and undefined/null/NaN/Infinity in figure text outside code",
+ "reviewerScripts": {
+  "minfont 390/32": "every figure min 12.7px, none below 12px",
+  "boxedge": "no text crossing box edges",
+  "arrowtext": "no stroke-through-text hits",
+  "wordbreak": "only breaks at hyphens/en dashes/slashes in prose and tables; interval cells and table code made no-wrap afterwards"
+ },
+ "notes": "bodyClippedScrollOverflowPx at 390 comes from shared KaTeX display equations; body overflow-x is hidden and the page cannot scroll sideways."
+}

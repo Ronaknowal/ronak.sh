@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
-import { Local, Plot, Axis, Table, Numeric, Select, ArrayRow, Arrow, Scalar, Bars, Members, palette, number, vector } from './Drawing.jsx';
+import { Local, Plot, Axis, Table, Numeric, Select, ArrayRow, Arrow, Scalar, Bars, Members, palette, number, vector , After } from './Drawing.jsx';
 import { clusteringPoints, rectanglePoints, closest, fitSmall, scatterAssigned, mean, squared, sum, seedingDistribution, seedingFrequencies } from './models.js';
 
 const StateContext=createContext(null);
@@ -78,10 +78,10 @@ function DistributionDrawing({points,seeds,u}) {
   const rowColor = index => palette[index % palette.length];
   const identityCell = (index, value) => <span className="km-candidate-cell" data-candidate-id={`P${index}`} style={{borderColor:rowColor(index)}}>{value}</span>;
   return <><Plot points={points} pointColors={points.map((_,index)=>rowColor(index))} selected={distribution.selected??undefined} centers={seeds.map(i=>points[i])} title="Nearest accepted seed for every row; white outline selects the next candidate" edges={points.map((point,i)=>({a:point,b:points[seeds[closest(point,seeds.map(i=>points[i])).label]],residual:true,color:rowColor(i)}))}/>
-    {!distribution.stopped&&<div className="km-probability-strip" role="img" aria-label="Cumulative probability intervals; P-ID key below labels every segment, and the uniform draw is marked in white">{distribution.rows.map(row=><i key={row.index} data-candidate-id={`P${row.index}`} aria-label={`P${row.index}: probability ${row.probability}`} title={`P${row.index}: [${number(row.start)}, ${number(row.end)})`} style={{width:`${100*row.probability}%`,background:rowColor(row.index)}}>{row.probability>=.1&&<span>{`P${row.index}`}</span>}</i>)}<b style={{left:`${100*u}%`}}/></div>}
+    {!distribution.stopped&&<div className="km-probability-strip" role="img" aria-label="Cumulative probability intervals; P-ID key below labels every segment, and the uniform draw is marked in white">{distribution.rows.map(row=><i key={row.index} data-candidate-id={`P${row.index}`} aria-label={`P${row.index}: probability ${row.probability}`} title={`P${row.index}: [${number(row.start)}, ${number(row.end)})`} style={{width:`${100*row.probability}%`,background:rowColor(row.index)}}>{row.probability>=.1&&<span>{`P${row.index}`}</span>}</i>)}<b style={{left:`min(${100*u}%, calc(100% - 3px))`}}/></div>}
     <div className="km-candidate-key" aria-label="Persistent row identity key">{distribution.rows.map(row=><span key={row.index} data-candidate-id={`P${row.index}`}><i style={{background:rowColor(row.index)}} aria-hidden="true"/>{`P${row.index}`}{row.probability===0?' · zero width':''}</span>)}</div>
-    <Table caption="Literal row intervals; each hue identifies the same P-ID in the dot, D² cell and strip; repeated colors do not rename IDs" headers={['Row','nearest D²','probability','interval start','interval end']} rows={distribution.rows.map(row=>[identityCell(row.index,`P${row.index}`),identityCell(row.index,number(row.distance)),row.probability,row.start,row.end])} highlight={distribution.selected}/>
-    <Scalar label="Total potential" value={distribution.total}/><Scalar label="Selected candidate" value={distribution.selected===null?'none: already represented':`P${distribution.selected}`}/></>;
+    <Table inspect caption="Literal row intervals; each hue identifies the same P-ID in the dot, D² cell and strip; repeated colors do not rename IDs" headers={['Row','nearest D²','probability','interval start','interval end']} rows={distribution.rows.map(row=>[identityCell(row.index,`P${row.index}`),identityCell(row.index,number(row.distance)),row.probability,row.start,row.end])} highlight={distribution.selected}/>
+    <After><Scalar label="Total potential" value={distribution.total}/></After><Scalar label="Selected candidate" value={distribution.selected===null?'none: already represented':`P${distribution.selected}`}/></>;
 }
 export function SeedDraw() {
   const [first,setFirst]=useState(0),[draw,setDraw]=useState(.5),d=seedingDistribution(clusteringPoints,[first],draw);
@@ -106,7 +106,7 @@ export function GreedyTrials() {
     readout={<>Trial potentials are {number(trials[0].total)} and {number(trials[1].total)}; trial {winner} wins. Equal potentials retain first trial order. This prospective calculation differs from a single vanilla probability draw.</>}>
     <div className="km-lanes">{trials.map((trial,i)=><div key={i}><Plot points={clusteringPoints} centers={[clusteringPoints[0],clusteringPoints[trial.id]]} title={`Trial ${i}: candidate P${trial.id}`}/><ArrayRow label="new per-row nearest D²" values={trial.rows.map(row=>row.distance)}/><Scalar label="Prospective potential" value={trial.total}/></div>)}</div>
     <p>Deeper: one supplied k-means|| oversampling operation, ℓ=2. These independent threshold witnesses are deterministic inputs, not measured draws.</p>
-    <Table caption="Independent inclusion sockets" headers={['ID','p=min(1,ℓD²/φ)','supplied threshold','included']} rows={base.rows.map((row,i)=>[`P${i}`,inclusion[i],supplied[i],selected.includes(i)?i===0?'yes (P0 retained)':'yes':'no'])}/>
+    <Table caption="Independent inclusion sockets" headers={['ID','p=min(1,ℓD²/φ)','supplied threshold','included']} rows={base.rows.map((row,i)=>[`P${i}`,inclusion[i],supplied[i],selected.includes(i)?i===0?'yes (P0 already selected)':'yes':'no'])}/>
     <Arrow label="accept P0/P2/P5; assign original rows to candidates"/><Members groups={[[0,1],[2,3],[4,5]]}/><ArrayRow label="candidate masses before final reclustering" values={[2,2,2]}/>
   </Local>;
 }
@@ -157,7 +157,7 @@ export function LengthBound() {
 }
 export function RefreshBound() {
   const [candidate,setCandidate]=useState(3),[phase,setPhase]=useState('refreshed'),movement=Math.abs(candidate-6),lower=Math.max(0,4-movement),half=Math.abs(candidate)/2,exact=Math.abs(2-candidate),skip=2<lower||2<half;
-  return <Local id="D22" question="Why does center motion require bound repair?" controls={<><Numeric label="Moved candidate C1" value={candidate} onChange={setCandidate} min={0} max={8} step={.1}/><Select label="Inspected operation" value={phase} onChange={setPhase} options={['refreshed','exact comparison']}/></>} reset={()=>{setCandidate(6);setPhase('refreshed');}}
+  return <Local id="D22" question="Why does center motion require bound repair?" controls={<><Numeric label="Moved candidate C1" value={candidate} onChange={setCandidate} min={0} max={8} step={.1}/><Select label="Inspected operation" value={phase} onChange={setPhase} options={['refreshed','exact comparison']}/></>} reset={()=>{setCandidate(3);setPhase('refreshed');}}
     readout={<>C1 moved {number(movement)} from 6; lower bound 4 becomes {number(lower)}, half separation becomes {number(half)}. {skip?'A strict valid guard can skip.':`No skip: exact length ${number(exact)} ${exact<2?'beats':'does not beat'} C0 length 2; an exact tie keeps C0.`}</>}>
     <Axis values={[2]} centers={[0,candidate]} domain={[0,8]} title="Fixed row with a moved candidate" edges={[{a:[6,0],b:[candidate,0],strong:true,color:'#e2b55a'},{a:[2,0],b:[candidate,0],residual:true}]}/>
     <ArrayRow label="old lower and movement" values={[4,movement]}/><Arrow label="max(0, old lower − candidate movement)"/><ArrayRow label="repaired lower / assigned upper / new half" values={[lower,2,half]}/>

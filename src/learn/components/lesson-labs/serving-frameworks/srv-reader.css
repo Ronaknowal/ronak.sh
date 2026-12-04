@@ -1,0 +1,60 @@
+/* LLM Serving Frameworks lesson: inline drawings, investigations and tables.
+   Neutral charcoal ground with the site amber for work done in the current pass, shared
+   pages and focus. Colour roles are declared in SrvShared.jsx; every colour also has a label or shape. */
+
+.srv-lesson { min-width: 0; }
+.srv-lesson > * { min-width: 0; max-width: 100%; }
+.srv-lesson p, .srv-lesson li, .srv-lesson figcaption { overflow-wrap: break-word; }
+.srv-lesson a, .srv-lesson code { overflow-wrap: anywhere; }
+.srv-lesson .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .3em; }
+
+/* Drawings: laid out in CSS pixels at their measured width. */
+.srv-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .6rem 0; contain: inline-size; overflow: hidden; }
+.srv-lesson .srv-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; overflow: visible; }
+.srv-lesson .srv-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; fill: #d6d6d6; }
+.srv-label { paint-order: stroke; stroke: #050505; stroke-width: 4px; stroke-linejoin: round; }
+
+/* Figures sit in the reading flow: no frame, no fill. */
+.srv-figure { margin: 2rem 0 1.6rem; padding: 0; border: 0; min-width: 0; max-width: 100%; }
+.srv-figure figcaption { margin: .8rem 0 1rem; line-height: 1.7; }
+
+/* Controls directly under the drawing they change. */
+.srv-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .8rem 1.4rem; margin: .6rem 0 .9rem; max-width: 100%; }
+.srv-field { display: flex; flex-direction: column; gap: .35rem; flex: 1 1 13rem; max-width: 26rem; min-width: 0; line-height: 1.5; }
+.srv-field output { color: #f0ce82; font-variant-numeric: tabular-nums; }
+.srv-field input[type="range"] { width: 100%; min-width: 0; accent-color: #e0b16c; min-height: 2.2rem; padding: 0; border: 0; background: none; }
+.srv-choice-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+.srv-lesson :is(.srv-controls, .srv-excerpt) button {
+  font: inherit; color: #e5ddce; background: #151515; border: 1px solid #5a5f65; border-radius: 3px;
+  min-height: 2.75rem; padding: .4rem .7rem; max-width: 100%; box-sizing: border-box; cursor: pointer;
+  white-space: normal; text-align: left;
+}
+.srv-lesson .srv-controls button[aria-pressed="true"] { border-color: #e0b16c; background: #2b2415; color: #f6e3bd; }
+.srv-lesson :is(.srv-controls, .srv-excerpt) :is(button, input):focus-visible { outline: 3px solid #e0b16c; outline-offset: 3px; }
+.srv-readout { border-left: 2px solid #e0b16c; padding-left: .85rem; line-height: 1.75; margin: .6rem 0 1rem; }
+.srv-reset { flex: 0 0 auto; }
+
+/* Tables: wrap first, then cards; long tables show a bounded excerpt. */
+.srv-table-wrap { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.srv-table { border-collapse: collapse; width: 100%; line-height: 1.55; }
+.srv-table caption, .srv-table-caption { text-align: left; font-weight: 500; padding: .4rem 0 .6rem; margin: 0; line-height: 1.55; }
+.srv-table :is(th, td) { border-bottom: 1px solid #3a3e43; padding: .5rem .6rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.srv-table th { font-weight: 500; }
+.srv-table thead th { color: #c9ccd0; }
+.srv-cards ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.srv-cards li { border-left: 2px solid #4a4f55; padding: .3rem 0 .3rem .8rem; }
+.srv-cards dl { margin: 0; display: grid; gap: .25rem; }
+.srv-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; }
+.srv-cards dt { color: #aeb3b8; }
+.srv-cards dt::after { content: ':'; }
+.srv-cards dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+.srv-excerpt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; line-height: 1.6; }
+
+/* Practice keeps its disclosures. */
+.srv-practice details { border-left: 2px solid #77623b; padding: .7rem 1rem; }
+.srv-practice summary { color: #e2b55a; cursor: pointer; line-height: 1.6; }
+.srv-practice details + details { margin-top: .65rem; }
+
+.srv-key { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .3rem 0 .6rem; font-size: .85rem; line-height: 1.6; color: #c9ccd0; }
+.srv-key > span { display: inline-flex; align-items: center; gap: .4rem; }
+.srv-lesson .srv-key svg { flex: none; width: 30px; height: 14px; max-width: none; margin: 0; display: inline-block; }

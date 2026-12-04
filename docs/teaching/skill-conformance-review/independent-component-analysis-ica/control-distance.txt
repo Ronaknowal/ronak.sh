@@ -1,0 +1,58 @@
+== width 390, screen 844
+D02 | Illustrative instant0: sample A1: sample | 79 | svg. 
+D02 | Source 1 amplitude | 225 | svg. 
+D02 | Reset | 321 | svg. 
+D06 | Symmetric cross-weight a | 338 | TABLE. 
+D06 | Reset | 434 | TABLE. 
+D08 | Dependent-law weight q | 230 | svg. 
+D08 | Reset | 457 | svg. 
+D14 | White-frame ruler angle (degrees) | 357 | svg. 
+D14 | Reset | 358 | svg. 
+D16 | Source-frame angle (degrees) | 119 | svg. 
+D16 | Reset | 215 | svg. 
+D19 | Gaussian ruler angle (degrees) | 710 | svg. 
+D19 | Reset | 770 | svg. 
+D21 | Initial white angle (degrees); edit clea | 498 | svg. 
+D21 | Step | 618 | TABLE. 
+D21 | Reset | 689 | svg. 
+D23 | Candidate angle (degrees) | 305 | svg. 
+D23 | Angle control detentnumeric angleParalle | 1330 | svg. 
+D23 | Reset | 1350 | svg. 
+D27 | Signed first-source scale | 289 | svg. 
+D27 | Swap score/column pairs | 383 | svg. 
+D27 | Reset | 508 | svg. 
+D35 | Constructed leakage ε | 183 | svg. 
+D35 | Reset | 410 | svg. 
+D41 | Second source lag-one covariance | 305 | svg. 
+D41 | Reset | 532 | svg. 
+D42 | First-channel cross-delay δ | None |  
+D42 | Reset | 792 | svg. 
+== width 1280, screen 900
+D02 | Illustrative instant0: sample A1: sample | 79 | svg. 
+D02 | Source 1 amplitude | 225 | svg. 
+D02 | Reset | 321 | svg. 
+D06 | Symmetric cross-weight a | 178 | TABLE. 
+D06 | Reset | 178 | TABLE. 
+D08 | Dependent-law weight q | 143 | svg. 
+D08 | Reset | 290 | svg. 
+D14 | White-frame ruler angle (degrees) | 222 | svg. 
+D14 | Reset | 175 | svg. 
+D16 | Source-frame angle (degrees) | 79 | svg. 
+D16 | Reset | 79 | svg. 
+D19 | Gaussian ruler angle (degrees) | 558 | svg. 
+D19 | Reset | 558 | svg. 
+D21 | Initial white angle (degrees); edit clea | 238 | svg. 
+D21 | Step | 365 | TABLE. 
+D21 | Reset | 429 | svg. 
+D23 | Candidate angle (degrees) | 193 | svg. 
+D23 | Angle control detentnumeric angleParalle | 1036 | svg. 
+D23 | Reset | 1092 | svg. 
+D27 | Signed first-source scale | 177 | svg. 
+D27 | Swap score/column pairs | 271 | svg. 
+D27 | Reset | 367 | svg. 
+D35 | Constructed leakage ε | 147 | svg. 
+D35 | Reset | 294 | svg. 
+D41 | Second source lag-one covariance | 193 | svg. 
+D41 | Reset | 340 | svg. 
+D42 | First-channel cross-delay δ | None |  
+D42 | Reset | 550 | svg. 

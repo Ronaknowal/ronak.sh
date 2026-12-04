@@ -46,7 +46,7 @@ def durations_ms(values: Iterable[float], *, input_unit: str = "ms") -> list[flo
     result = []
     for value in values:
         if type(value) not in (int, float):
-            raise TypeError("duration must be a built-in int or float, not bool")
+            raise TypeError("duration must be a built-in int or float (bool is rejected)")
         try:
             numeric = float(value)
         except OverflowError as error:

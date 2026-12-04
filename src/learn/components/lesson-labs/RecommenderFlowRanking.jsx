@@ -145,9 +145,9 @@ export function PairPopulationFigure() {
     <RecOperands
       rowHues={draws.map(row => itemHue(row.item))} label="Actual binary-history global-frequency draw support, separate from scratch full-support sampling" headers={['Negative item', 'Positive-index frequency', 'Draw probability', 'Selected user already saw item', 'Scratch eligibility', 'Package attempt action']}
       rows={draws.map(row => [`I${row.item}`, row.frequency, row.probability, row.seen ? 'yes' : 'no', population.eligible[occurrence.user][row.item] ? 'yes' : 'no', !row.supported ? 'zero support' : row.seen ? 'skip' : 'accept comparison'])} />
-    <RecOperands label="Separate unchanged recorded ordinary run on the original 3×4 fixture" headers={['Recorded attempts', 'Accepted', 'Skipped', 'Negative frequencies', 'Additional score coordinate']}
+    <RecOperands label="Recorded implicit 0.7.3 run on the 3×4 fixture" headers={['Recorded attempts', 'Accepted', 'Skipped', 'Negative frequencies', 'Additional score coordinate']}
       rows={[[200, 77, 123, '[2,2,1,0]/5', 'User fixed 1 × learned item bias']]} />
-    <p>The recorded 200/77/123 counts belong to the original ordinary execution, not this edited browser population. The frequency sketch reads full binary R and the seen-negative test; it does not apply the scratch eligibility mask. The package ignores stored nonzero magnitudes and its item-bias difference survives in the pair gap.</p>
+    <p>The recorded 200/77/123 counts belong to that recorded run, not this edited browser population. The frequency sketch reads full binary R and the seen-negative test; it does not apply the scratch eligibility mask. The package ignores stored nonzero magnitudes and its item-bias difference survives in the pair gap.</p>
   </RecFigure>;
 }
 
@@ -176,7 +176,7 @@ export function RankingMetricsFigure() {
       <RecQuantity label="Requested metric slots K" integer value={state.cutoff} min={1} max={50} revision={state.revision} onChange={cutoff => state.patch({ cutoff })} /></>}
     result={`Hits ${result.hits}; precision ${n(result.precision)}, recall ${n(result.recall)}, RR ${n(result.reciprocal)}, AP ${n(result.averagePrecision)}, NDCG ${n(result.ndcg)}, fill ${n(result.fill)}. Eligible relevant truth ${result.relevant.length}; candidate loss never removes truth from the ideal.`}>
     <RecOperands
-      rowHues={result.operands.map(row => itemHue(row.item))} label="Each actual issued position contributes a hit precision and graded discounted gain" headers={['Rank / item', 'Grade', 'Hit', 'Hits through rank', 'Precision at hit', 'Gain 2^grade−1', 'log₂(rank+1)', 'Discounted gain']}
+      rowHues={result.operands.map(row => itemHue(row.item))} label="Each actual issued position contributes a hit precision and graded discounted gain" headers={['Rank / item', 'Grade', 'Hit', 'Hits through rank', 'Precision at hit', <>Gain 2<sup>grade</sup> − 1</>, 'log₂(rank+1)', 'Discounted gain']}
       rows={result.operands.map(row => [`${row.rank}: I${row.item}`, row.grade, row.hit ? 1 : 0, row.cumulativeHits, row.precisionAtHit, row.gain, row.divisor, row.discounted])} />
     <RecOperands
       rowHues={result.idealOperands.map(row => itemHue(row.item))} label="Full eligible ideal, independently sorted before cutoff" headers={['Ideal rank / item', 'Grade', 'Gain', 'Divisor', 'Discounted gain']}
@@ -211,8 +211,8 @@ export function PairedRequestFigure() {
     controls={<RecExactObject label="Resampled user-request ID vector" value={sample} revision={revision}
       description="Numeric row IDs 0–4; repeated rows are intended, empty is allowed. U4 is a separately declared no-truth row and stays outside the valid denominator."
       parse={text => { const ids = JSON.parse(text); if (!Array.isArray(ids) || ids.length > 10000 || ids.some(id => !Number.isInteger(id) || id < 0 || id > 4)) throw new Error('Use at most 10000 row IDs from 0 to 4; repeats are allowed.'); return ids; }} onChange={setSample} />}
-    result={`Original four valid paired rows mean ${n(original.mean)}. Current sample valid ${current.valid.length}/${current.rows.length}, excluded null rows ${current.omitted}, paired mean ${n(current.mean)}. One resample is not a confidence interval.`}>
-    <RecOperands label="Original paired request rows; U4 is a separate missing-truth example" headers={['Request', 'Baseline metric', 'Method metric', 'Paired difference']}
+    result={`The four valid paired rows have mean ${n(original.mean)}. Current sample valid ${current.valid.length}/${current.rows.length}, excluded null rows ${current.omitted}, paired mean ${n(current.mean)}. One resample is not a confidence interval.`}>
+    <RecOperands label="Declared paired request rows; U4 is a separate missing-truth example" headers={['Request', 'Baseline metric', 'Method metric', 'Paired difference']}
       rows={pairedRequests.map(row => [row.id, row.baseline, row.method, row.method === null ? null : row.method - row.baseline])} />
     <div className="rec-flow-values">{current.rows.map((row, index) => <Port key={index} hue={row.index}>Draw {index + 1}: {row.id}, both method/baseline retained</Port>)}{!sample.length && <span>No resampled requests</span>}</div>
     <div className="rec-ranked-occurrences"><RecOperands label="Actual repeated paired-row differences and denominator membership" headers={['Draw / request', 'Baseline', 'Method', 'Difference', 'Included']}

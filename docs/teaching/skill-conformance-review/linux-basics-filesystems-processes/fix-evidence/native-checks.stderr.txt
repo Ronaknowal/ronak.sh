@@ -1,0 +1,6 @@
+cp: cannot stat 'results': No such file or directory
+cp: cannot stat '2024.csv': No such file or directory
+ls: cannot open directory 'drafts': Permission denied
+warning: tiny sample
+/mnt/c/Personal Projects and files/Portfolio/Portfolio/docs/teaching/skill-conformance-review/linux-basics-filesystems-processes/fix-evidence/native-checks.sh: line 145:   845 Killed                  sleep 60
+grep: missing.log: No such file or directory

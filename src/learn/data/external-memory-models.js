@@ -72,6 +72,15 @@ export function bufferTrace(pageSize = 4, capacity = 2, pattern = 'sequential') 
     frames
   };
 }
+
+/* Pages are described by their keys in learner text ("[5, 10, 20]"); ids only track identity for highlighting. */
+export const showKeys = keys => keys.length ? `[${keys.join(', ')}]` : 'an empty page';
+const gapWords = (keys, index, target) => {
+  if (!keys.length) return `${target}: one child`;
+  if (index === 0) return `${target} < ${keys[0]}`;
+  if (index === keys.length) return `${target} > ${keys.at(-1)}`;
+  return `${keys[index - 1]} < ${target} < ${keys[index]}`;
+};
 class BTree {
   constructor(degree) {
     this.degree = degree;
@@ -86,33 +95,45 @@ class BTree {
       children
     };
   }
-  snapshot(action, pages = []) {
+  snapshot(action, pages = [], kind = 'repair') {
     this.events.push({
       action,
       pages,
+      kind,
       root: structuredClone(this.root)
     });
   }
   search(key) {
-    const visited = [];
+    const visited = [],
+      steps = [];
     let node = this.root;
     while (true) {
       visited.push(node.id);
       let index = 0;
       while (index < node.keys.length && node.keys[index] < key) index++;
-      if (node.keys[index] === key) return {
-        found: true,
-        visited
-      };
-      if (!node.children.length) return {
-        found: false,
-        visited
-      };
+      if (node.keys[index] === key) {
+        steps.push(`${showKeys(node.keys)}: found ${key}`);
+        return {
+          found: true,
+          visited,
+          steps
+        };
+      }
+      if (!node.children.length) {
+        steps.push(`leaf ${showKeys(node.keys)}: no ${key}`);
+        return {
+          found: false,
+          visited,
+          steps
+        };
+      }
+      steps.push(`${showKeys(node.keys)}: ${gapWords(node.keys, index, key)}, child ${index + 1}`);
       node = node.children[index];
     }
   }
   split(parent, index) {
     const child = parent.children[index];
+    const full = [...child.keys];
     const middle = this.degree - 1;
     const separator = child.keys[middle];
     const right = this.node(child.keys.slice(middle + 1), child.children.length ? child.children.slice(this.degree) : []);
@@ -120,11 +141,11 @@ class BTree {
     if (child.children.length) child.children = child.children.slice(0, this.degree);
     parent.keys.splice(index, 0, separator);
     parent.children.splice(index + 1, 0, right);
-    this.snapshot(`Split ${child.id}; promote ${separator} into ${parent.id}; create ${right.id}`, [parent.id, child.id, right.id]);
+    this.snapshot(`Split the full page ${showKeys(full)}: ${separator} moves up into the parent ${showKeys(parent.keys)}, leaving ${showKeys(child.keys)} and ${showKeys(right.keys)}`, [parent.id, child.id, right.id]);
   }
   insert(key) {
     if (this.search(key).found) {
-      this.snapshot(`${key} already exists: set unchanged`);
+      this.snapshot(`${key} is already present: the set is unchanged`);
       return false;
     }
     if (this.root.keys.length === 2 * this.degree - 1) {
@@ -143,22 +164,23 @@ class BTree {
     }
     const index = node.keys.findIndex(value => value > key);
     node.keys.splice(index < 0 ? node.keys.length : index, 0, key);
-    this.snapshot(`Insert ${key} into leaf ${node.id}`, [node.id]);
+    this.snapshot(`Insert ${key}: the leaf becomes ${showKeys(node.keys)}`, [node.id]);
     return true;
   }
   merge(parent, index) {
     const left = parent.children[index],
       right = parent.children[index + 1];
+    const before = [showKeys(left.keys), showKeys(right.keys)];
     const separator = parent.keys.splice(index, 1)[0];
     left.keys.push(separator, ...right.keys);
     left.children.push(...right.children);
     parent.children.splice(index + 1, 1);
-    this.snapshot(`Merge ${left.id}, parent key ${separator} and ${right.id} into ${left.id}`, [parent.id, left.id, right.id]);
+    this.snapshot(`Merge ${before[0]}, separator ${separator} and ${before[1]} into ${showKeys(left.keys)}; the parent loses ${separator} and one child pointer`, [parent.id, left.id]);
     return left;
   }
   remove(key) {
     if (!this.search(key).found) {
-      this.snapshot(`${key} is absent: set unchanged`);
+      this.snapshot(`${key} is absent: the set is unchanged`);
       return false;
     }
     const visit = (node, target) => {
@@ -167,20 +189,20 @@ class BTree {
       if (node.keys[index] === target) {
         if (!node.children.length) {
           node.keys.splice(index, 1);
-          this.snapshot(`Remove ${target} from leaf ${node.id}`, [node.id]);
+          this.snapshot(`Remove ${target}: the leaf becomes ${showKeys(node.keys)}`, [node.id]);
         } else if (node.children[index].keys.length >= this.degree) {
           let predecessor = node.children[index];
           while (predecessor.children.length) predecessor = predecessor.children.at(-1);
           const replacement = predecessor.keys.at(-1);
           node.keys[index] = replacement;
-          this.snapshot(`Replace internal ${target} by predecessor ${replacement}; remove its leaf occurrence next`, [node.id, predecessor.id]);
+          this.snapshot(`Replace internal ${target} by its predecessor ${replacement}; the leaf copy of ${replacement} is removed next`, [node.id, predecessor.id]);
           visit(node.children[index], replacement);
         } else if (node.children[index + 1].keys.length >= this.degree) {
           let successor = node.children[index + 1];
           while (successor.children.length) successor = successor.children[0];
           const replacement = successor.keys[0];
           node.keys[index] = replacement;
-          this.snapshot(`Replace internal ${target} by successor ${replacement}; remove its leaf occurrence next`, [node.id, successor.id]);
+          this.snapshot(`Replace internal ${target} by its successor ${replacement}; the leaf copy of ${replacement} is removed next`, [node.id, successor.id]);
           visit(node.children[index + 1], replacement);
         } else visit(this.merge(node, index), target);
         return;
@@ -190,15 +212,17 @@ class BTree {
         const left = node.children[index - 1],
           right = node.children[index + 1];
         if (left && left.keys.length >= this.degree) {
-          child.keys.unshift(node.keys[index - 1]);
+          const down = node.keys[index - 1];
+          child.keys.unshift(down);
           node.keys[index - 1] = left.keys.pop();
           if (left.children.length) child.children.unshift(left.children.pop());
-          this.snapshot(`Borrow from left sibling through parent ${node.id} into ${child.id}`, [node.id, left.id, child.id]);
+          this.snapshot(`Borrow through the parent: separator ${down} moves down into ${showKeys(child.keys)} and ${node.keys[index - 1]} moves up from its left sibling`, [node.id, left.id, child.id]);
         } else if (right && right.keys.length >= this.degree) {
-          child.keys.push(node.keys[index]);
+          const down = node.keys[index];
+          child.keys.push(down);
           node.keys[index] = right.keys.shift();
           if (right.children.length) child.children.push(right.children.shift());
-          this.snapshot(`Borrow from right sibling through parent ${node.id} into ${child.id}`, [node.id, right.id, child.id]);
+          this.snapshot(`Borrow through the parent: separator ${down} moves down into ${showKeys(child.keys)} and ${node.keys[index]} moves up from its right sibling`, [node.id, right.id, child.id]);
         } else {
           if (!right) index--;
           child = this.merge(node, index);
@@ -208,9 +232,8 @@ class BTree {
     };
     visit(this.root, key);
     if (this.root.keys.length === 0 && this.root.children.length) {
-      const previous = this.root.id;
       this.root = this.root.children[0];
-      this.snapshot(`Root ${previous} is empty: promote ${this.root.id}; every leaf moves up one level`, [this.root.id]);
+      this.snapshot(`The root is empty: its only child ${showKeys(this.root.keys)} becomes the root, and every leaf moves up one level`, [this.root.id]);
     }
     return true;
   }
@@ -241,15 +264,16 @@ export function btreeTrace(degree = 2, preset = 'insert', extra = []) {
   } = btreePresets[preset];
   for (const key of initial) tree.insert(key);
   tree.events = [];
-  tree.snapshot('Initial valid B-tree');
+  tree.snapshot(initial.length ? `Starting tree: ${initial.length} keys, every leaf at the same depth` : 'Empty set: one empty leaf root', [], 'initial');
   const completed = [];
   for (const [operation, key] of [...operations, ...extra]) {
     boundedInteger(key, 0, 99, 'Key');
     if (!['insert', 'delete'].includes(operation)) throw new RangeError('Choose insert or delete.');
     const before = tree.search(key);
-    tree.snapshot(`${operation} ${key}: lookup visits ${before.visited.join(' → ')}`, before.visited);
+    const verb = operation === 'insert' ? 'Insert' : 'Delete';
+    tree.snapshot(`${verb} ${key}: search ${before.steps.join(' → ')}`, before.visited, 'lookup');
     if (operation === 'insert') tree.insert(key);else tree.remove(key);
-    tree.snapshot(`Complete ${operation} ${key}: full set/occupancy invariant restored`);
+    tree.snapshot(`${verb} ${key} complete: every page is back within its occupancy range and the set is restored`, [], 'complete');
     completed.push({
       operation,
       key,
@@ -260,6 +284,23 @@ export function btreeTrace(degree = 2, preset = 'insert', extra = []) {
     degree,
     frames: tree.events,
     completed,
+    root: structuredClone(tree.root),
+    search: key => tree.search(key)
+  };
+}
+/* Run operations on a given starting tree (used by the lesson's checks of its drawn examples). */
+export function btreeRun(degree, operations, root = null) {
+  boundedInteger(degree, 2, 4, 'Minimum degree');
+  const tree = new BTree(degree);
+  if (root) {
+    tree.root = structuredClone(root);
+    tree.nextId = 1000;
+  }
+  for (const [operation, key] of operations) {
+    if (operation === 'insert') tree.insert(key);else tree.remove(key);
+  }
+  return {
+    frames: tree.events,
     root: structuredClone(tree.root),
     search: key => tree.search(key)
   };
@@ -282,13 +323,13 @@ function balancedGroups(values, capacity) {
   });
 }
 export const bplusRecords = [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35];
-export function bplusRange(low = 10, high = 27, leafCapacity = 3, fanout = 3) {
+export function bplusRange(low = 10, high = 27, leafCapacity = 3, fanout = 3, records = bplusRecords) {
   boundedInteger(low, 0, 40, 'Range start');
   boundedInteger(high, 0, 40, 'Range end');
   boundedInteger(leafCapacity, 2, 4, 'Leaf capacity');
   boundedInteger(fanout, 2, 4, 'Fanout');
   let nextId = 0;
-  const leaves = balancedGroups(bplusRecords, leafCapacity).map(keys => ({
+  const leaves = balancedGroups(records, leafCapacity).map(keys => ({
     id: `L${nextId++}`,
     keys,
     children: []
@@ -308,15 +349,18 @@ export function bplusRange(low = 10, high = 27, leafCapacity = 3, fanout = 3) {
   const root = level[0];
   const visited = [],
     result = [],
-    frames = [];
+    frames = [],
+    edges = [];
   if (low > high) return {
     root,
     leaves,
     visited,
     result,
+    edges,
     frames: [{
-      action: 'Empty reversed range: no page needed',
+      action: `Start ${low} is above end ${high}: the range is empty, so no page is read`,
       page: null,
+      read: 0,
       result: []
     }]
   };
@@ -325,30 +369,37 @@ export function bplusRange(low = 10, high = 27, leafCapacity = 3, fanout = 3) {
     visited.push(node.id);
     let index = 0;
     while (index < node.keys.length && low >= node.keys[index]) index++;
+    const words = !node.keys.length ? 'this guide has a single child' : index === 0 ? `${low} < ${node.keys[0]}` : index === node.keys.length ? `${low} ≥ ${node.keys.at(-1)}` : `${node.keys[index - 1]} ≤ ${low} < ${node.keys[index]}`;
     frames.push({
-      action: `Read ${node.id}; start ${low} chooses child ${index + 1}; separator equality routes right`,
+      action: `Read guide ${showKeys(node.keys)}: ${words}, so follow child ${index + 1} of ${node.children.length}`,
       page: node.id,
+      read: visited.length,
       result: []
     });
+    edges.push([node.id, index]);
     node = node.children[index];
   }
   let index = leaves.findIndex(leaf => leaf.id === node.id);
   while (index < leaves.length) {
     const leaf = leaves[index++];
     visited.push(leaf.id);
-    result.push(...leaf.keys.filter(key => key >= low && key <= high));
+    const kept = leaf.keys.filter(key => key >= low && key <= high);
+    result.push(...kept);
+    const stop = leaf.keys.at(-1) > high;
     frames.push({
-      action: `Read ${leaf.id}; retain records in inclusive [${low},${high}]`,
+      action: `Read leaf ${showKeys(leaf.keys)}: ${kept.length ? `keep ${kept.join(', ')}` : 'nothing in range'}; ${stop ? `${leaf.keys.at(-1)} > ${high}, so stop` : leaf.next ? 'follow the next‑leaf link' : 'no next leaf, so stop'}`,
       page: leaf.id,
+      read: visited.length,
       result: [...result]
     });
-    if (leaf.keys.at(-1) > high) break;
+    if (stop) break;
   }
   return {
     root,
     leaves,
     visited,
     result,
+    edges,
     frames
   };
 }
@@ -431,24 +482,29 @@ export function mergePlan(recordCount = 32, pageSize = 4, memoryPages = 3) {
     result: runs[0]
   };
 }
+/* Shadow-page update: the old and new roots share one unchanged leaf. Only the leaf holding 5 is copied (as 9). */
 export function shadowCommitTrace(earlyRoot = false) {
   const pages = {
+    oldRoot: {
+      children: ['oldLeaf', 'shared']
+    },
     oldLeaf: {
       value: 5
     },
-    oldRoot: {
-      child: 'oldLeaf'
+    shared: {
+      value: 7
+    },
+    newRoot: {
+      children: ['newLeaf', 'shared']
     },
     newLeaf: {
       value: 9
-    },
-    newRoot: {
-      child: 'newLeaf'
     }
   };
-  const durable = new Set(['oldLeaf', 'oldRoot']),
+  const durable = new Set(['oldRoot', 'oldLeaf', 'shared']),
     pending = new Set();
-  let committedRoot = 'oldRoot';
+  let committedRoot = 'oldRoot',
+    previousRoot = null;
   const frames = [];
   const record = action => {
     const missing = [];
@@ -457,7 +513,7 @@ export function shadowCommitTrace(earlyRoot = false) {
         missing.push(id);
         return;
       }
-      if (pages[id].child) inspect(pages[id].child);
+      for (const child of pages[id].children || []) inspect(child);
     };
     inspect(committedRoot);
     frames.push({
@@ -465,28 +521,31 @@ export function shadowCommitTrace(earlyRoot = false) {
       durable: [...durable],
       pending: [...pending],
       committedRoot,
+      previousRoot,
       missing,
-      recoveredValue: missing.length ? null : pages[pages[committedRoot].child].value
+      recoveredValue: missing.length ? null : pages[pages[committedRoot].children[0]].value
     });
   };
-  record('Old durable root reaches value 5');
+  record('The durable metadata points at the old root, which reaches 5 and the shared leaf 7');
   pending.add('newLeaf');
   pending.add('newRoot');
-  record('Prepare new leaf and root in volatile memory');
+  record('Prepare a new leaf holding 9 and a new root in volatile memory; the new root points at the new leaf and at the shared leaf');
   if (earlyRoot) {
+    previousRoot = committedRoot;
     committedRoot = 'newRoot';
-    record('Wrong ordering: atomically publish the new root before its pages are durable');
+    record('Wrong order: switch the metadata to the new root before its pages are durable');
   }
   for (const id of ['newLeaf', 'newRoot']) {
     pending.delete(id);
     durable.add(id);
-    record(`Complete durable write of ${id}`);
+    record(`The write of the ${id === 'newLeaf' ? 'new leaf' : 'new root'} completes: that page is now durable`);
   }
   if (!earlyRoot) {
+    previousRoot = committedRoot;
     committedRoot = 'newRoot';
-    record('Atomically publish durable root metadata only after both pages are durable');
+    record('Atomically switch the durable metadata to the new root, after both new pages are durable');
   }
-  record('Acknowledge commit; old pages still retained in this model');
+  record('Acknowledge the commit to the client; the old root and old leaf are still retained');
   return {
     pages,
     earlyRoot,

@@ -1,0 +1,59 @@
+/* NLP Libraries lesson: inline drawings, one investigation and tables.
+   Neutral charcoal ground with the site's amber for controls. Colour roles are
+   declared in NlpShared.jsx; every colour also has a label or shape. */
+
+.nlp-lesson { min-width: 0; }
+.nlp-lesson > * { min-width: 0; max-width: 100%; }
+.nlp-lesson p, .nlp-lesson li, .nlp-lesson figcaption { overflow-wrap: break-word; }
+.nlp-lesson a, .nlp-lesson code { overflow-wrap: anywhere; }
+
+/* Drawings: laid out in CSS pixels at their measured width. */
+.nlp-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .6rem 0; contain: inline-size; overflow: hidden; }
+.nlp-lesson .nlp-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; overflow: visible; }
+.nlp-lesson .nlp-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; fill: #d6d6d6; }
+.nlp-label { paint-order: stroke; stroke: #050505; stroke-width: 4px; stroke-linejoin: round; }
+
+/* Figures sit in the reading flow: no frame, no fill. */
+.nlp-figure { margin: 2rem 0 1.6rem; padding: 0; border: 0; min-width: 0; max-width: 100%; }
+.nlp-figure figcaption { margin: .8rem 0 1rem; line-height: 1.7; }
+
+/* Controls directly under the drawing they change. */
+.nlp-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .8rem 1.4rem; margin: .6rem 0 .9rem; max-width: 100%; }
+.nlp-field { display: flex; flex-direction: column; gap: .35rem; flex: 1 1 13rem; max-width: 26rem; min-width: 0; line-height: 1.5; }
+.nlp-field output { color: #f0ce82; font-variant-numeric: tabular-nums; }
+.nlp-field input[type="range"] { width: 100%; min-width: 0; accent-color: #e0b16c; min-height: 2.2rem; padding: 0; border: 0; background: none; }
+.nlp-choice-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+.nlp-lesson :is(.nlp-controls, .nlp-excerpt) button {
+  font: inherit; color: #e5ddce; background: #151515; border: 1px solid #5a5f65; border-radius: 3px;
+  min-height: 2.75rem; padding: .4rem .7rem; max-width: 100%; box-sizing: border-box; cursor: pointer;
+  white-space: normal; text-align: left;
+}
+.nlp-lesson .nlp-controls button[aria-pressed="true"] { border-color: #e0b16c; background: #2b2415; color: #f6e3bd; }
+.nlp-lesson :is(.nlp-controls, .nlp-excerpt) :is(button, input):focus-visible { outline: 3px solid #e0b16c; outline-offset: 3px; }
+.nlp-readout { border-left: 2px solid #e0b16c; padding-left: .85rem; line-height: 1.75; margin: .6rem 0 1rem; }
+
+/* Tables: wrap first, then cards; long tables show a bounded excerpt. */
+.nlp-table-wrap { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.nlp-table { border-collapse: collapse; width: 100%; line-height: 1.55; }
+.nlp-table caption, .nlp-table-caption { text-align: left; font-weight: 500; padding: .4rem 0 .6rem; margin: 0; line-height: 1.55; }
+.nlp-table :is(th, td) { border-bottom: 1px solid #3a3e43; padding: .5rem .6rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.nlp-table th { font-weight: 500; }
+.nlp-table thead th { color: #c9ccd0; }
+.nlp-cards ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.nlp-cards li { border-left: 2px solid #4a4f55; padding: .3rem 0 .3rem .8rem; }
+.nlp-cards dl { margin: 0; display: grid; gap: .25rem; }
+.nlp-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; }
+.nlp-cards dt { color: #aeb3b8; }
+.nlp-cards dt::after { content: ':'; }
+.nlp-cards dd { margin: 0; overflow-wrap: break-word; min-width: 0; }
+.nlp-excerpt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; line-height: 1.6; }
+
+/* Practice keeps its disclosures. */
+.nlp-practice details { border-left: 2px solid #77623b; padding: .7rem 1rem; }
+.nlp-practice summary { color: #e2b55a; cursor: pointer; line-height: 1.6; }
+.nlp-practice details + details { margin-top: .65rem; }
+
+.nlp-key { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .3rem 0 .6rem; font-size: .85rem; line-height: 1.6; color: #c9ccd0; }
+.nlp-key > span { display: inline-flex; align-items: center; gap: .4rem; }
+.nlp-lesson .nlp-key svg { flex: none; width: 30px; height: 14px; max-width: none; margin: 0; display: inline-block; }
+.nlp-nowrap { white-space: nowrap; }

@@ -71,7 +71,7 @@ def choose_semi_hard(anchor, positive, negatives, margin=1.0):
     return int(torch.where(eligible, negative_distances, torch.inf).argmin())
 
 
-def mechanism_fixtures():
+def mechanism_examples():
     dtype = torch.float64
     focal = []
     for probability in (0.01, 0.1, 0.5, 0.9, 0.99):
@@ -157,7 +157,7 @@ def digit_experiment():
 
 if __name__ == "__main__":
     result = dict(environment=dict(torch=torch.__version__, numpy=np.__version__),
-                  mechanisms=mechanism_fixtures(), digits=digit_experiment())
+                  mechanisms=mechanism_examples(), digits=digit_experiment())
     Path(__file__).with_name("calculated-inputs.json").write_text(
         json.dumps(result, indent=2), encoding="utf-8")
     for row in result["digits"]["records"]:

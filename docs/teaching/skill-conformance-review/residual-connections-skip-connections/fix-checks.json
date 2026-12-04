@@ -1,0 +1,78 @@
+{
+ "build": "dist-fix-dl07 on :7064, 32 px default font (Edge persistent profile)",
+ "labelcheck": {
+  "390": {
+   "svgs": 34,
+   "pageIssues": 0,
+   "labs": 14,
+   "labIssues": 0,
+   "errors": 0
+  },
+  "768": {
+   "svgs": 34,
+   "pageIssues": 0,
+   "labs": 14,
+   "labIssues": 0,
+   "errors": 0
+  },
+  "1280": {
+   "svgs": 34,
+   "pageIssues": 0,
+   "labs": 14,
+   "labIssues": 0,
+   "errors": 0
+  }
+ },
+ "controls": {
+  "390": {
+   "controls": 60,
+   "maxDistancePx": 792,
+   "screenPx": 844,
+   "overOneScreen": 0,
+   "noDrawingChange": [
+    "W from the text",
+    "Learning rate η 0.1",
+    "One matrix Wx",
+    "All zero",
+    "Keep the skips",
+    "W from the text",
+    "[1, 1]",
+    "Three values",
+    "Linear W₂h",
+    "One scalar",
+    "seed 1",
+    "Full model",
+    "seed 1"
+   ]
+  },
+  "1280": {
+   "controls": 60,
+   "maxDistancePx": 394,
+   "screenPx": 900,
+   "overOneScreen": 0,
+   "noDrawingChange": [
+    "W from the text",
+    "Learning rate η 0.1",
+    "One matrix Wx",
+    "All zero",
+    "Keep the skips",
+    "W from the text",
+    "[1, 1]",
+    "Three values",
+    "Linear W₂h",
+    "One scalar",
+    "seed 1",
+    "Full model",
+    "seed 1"
+   ]
+  }
+ },
+ "minLabelPx390": 14.6,
+ "pageOverflow": {
+  "390": 0,
+  "768": 0,
+  "1280": 0
+ },
+ "clippedWords": 0,
+ "leakCheck": "leak-check.py: 58,554 printed quantities and 2,146 matrices, no leaks"
+}

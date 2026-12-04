@@ -1,0 +1,114 @@
+{
+ "bothCalls": 0.28417183536439294,
+ "bothCallsQuake": 0.0032622416021499258,
+ "alarmOnly": 0.37355122828183607,
+ "alarmJohn": 0.373551228281836,
+ "impossibleJohn": 0,
+ "practice1": {
+  "withCalls": 0.28417183536439294,
+  "alone": 0.0010000000000000005
+ },
+ "practice2": [
+  {
+   "o": "",
+   "sep": true,
+   "why": "the collider F is unobserved and no descendant of it is observed"
+  },
+  {
+   "o": "L",
+   "sep": true,
+   "why": "the collider H is unobserved and no descendant of it is observed"
+  },
+  {
+   "o": "LH",
+   "sep": false,
+   "why": "the collider F has the observed descendant L, which opens it; the non-collider G is unobserved, so it passes; the collider H is observed, which opens it"
+  },
+  {
+   "o": "LHG",
+   "sep": true,
+   "why": "the non-collider G is observed"
+  }
+ ],
+ "practice5": [
+  {
+   "s": "E",
+   "valid": false
+  },
+  {
+   "s": "S",
+   "valid": true
+  },
+  {
+   "s": "ES",
+   "valid": true
+  }
+ ],
+ "withEY": [
+  {
+   "s": "E",
+   "valid": true
+  },
+  {
+   "s": "S",
+   "valid": false
+  },
+  {
+   "s": "ES",
+   "valid": true
+  }
+ ],
+ "practice7": {
+  "withDo": 0.095,
+  "withoutDo": 0.055,
+  "causal": 0.04,
+  "obsWith": 0.1175,
+  "obsWithout": 0.04,
+  "assoc": 0.07749999999999999
+ },
+ "randomised": {
+  "assoc": 0.07,
+  "causal": 0.07
+ },
+ "secondRoute": {
+  "K": true,
+  "KJ": false
+ },
+ "blanketB": [
+  "A",
+  "E"
+ ],
+ "blanketA": [
+  "B",
+  "E",
+  "J",
+  "M"
+ ],
+ "params": {
+  "nb": 14,
+  "tan": 23
+ },
+ "defaultSpecimen": {
+  "id": 156,
+  "cultivar": 2,
+  "next": [
+   -0.18995719702471614,
+   -0.03700483524444942,
+   -0.27149656136594535,
+   -0.13527241120391698
+  ]
+ },
+ "entropyRises": {
+  "rises": 118,
+  "cases": 1152,
+  "firstRise": {
+   "id": 80,
+   "vis": [
+    0
+   ],
+   "add": 1,
+   "base": 0.8002599060090234,
+   "after": 0.8710814458098808
+  }
+ }
+}

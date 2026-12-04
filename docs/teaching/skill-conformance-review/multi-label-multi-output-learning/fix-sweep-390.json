@@ -1,0 +1,768 @@
+{
+ "width": 390,
+ "states": 402,
+ "errors": [],
+ "findings": [
+  {
+   "fig": 7,
+   "state": "D08 select0=micro",
+   "bad": [
+    "undefined empty-set score is zero",
+    "undefined empty-set score is one"
+   ]
+  },
+  {
+   "fig": 7,
+   "state": "D08 select0=macro",
+   "bad": [
+    "undefined empty-set score is zero",
+    "undefined empty-set score is one"
+   ]
+  },
+  {
+   "fig": 7,
+   "state": "D08 select0=samples",
+   "bad": [
+    "undefined empty-set score is zero",
+    "undefined empty-set score is one"
+   ]
+  },
+  {
+   "fig": 7,
+   "state": "D08 select1=0",
+   "bad": [
+    "undefined empty-set score is zero",
+    "undefined empty-set score is one"
+   ]
+  },
+  {
+   "fig": 7,
+   "state": "D08 select1=1",
+   "bad": [
+    "undefined empty-set score is zero",
+    "undefined empty-set score is one"
+   ]
+  },
+  {
+   "fig": 17,
+   "job": "D18",
+   "state": "D18 select0=macro",
+   "min": 15.3,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p1:÷2"
+   ]
+  },
+  {
+   "fig": 20,
+   "state": "D21 range0=0",
+   "bad": [
+    "undefined and unused; its descendant ma"
+   ]
+  },
+  {
+   "fig": 20,
+   "state": "D21 range0=1",
+   "bad": [
+    "undefined and unused; its descendant ma"
+   ]
+  },
+  {
+   "fig": 20,
+   "state": "D21 range0=2",
+   "bad": [
+    "undefined and unused; its descendant ma"
+   ]
+  },
+  {
+   "fig": 20,
+   "state": "D21 select0=AB",
+   "bad": [
+    "undefined and unused; its descendant ma"
+   ]
+  },
+  {
+   "fig": 20,
+   "state": "D21 select0=BA",
+   "bad": [
+    "undefined and unused; its descendant ma"
+   ]
+  },
+  {
+   "fig": 25,
+   "state": "D25 range1=0",
+   "bad": [
+    "undefined: A=1 has zero mass"
+   ]
+  },
+  {
+   "fig": 25,
+   "state": "D25 range2=0",
+   "bad": [
+    "undefined: A=1 has zero mass"
+   ]
+  },
+  {
+   "fig": 33,
+   "job": "D33",
+   "state": "D33 range0=0",
+   "min": 17,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1"
+   ]
+  },
+  {
+   "fig": 33,
+   "job": "D33",
+   "state": "D33 range0=0.5",
+   "min": 17,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1"
+   ]
+  },
+  {
+   "fig": 33,
+   "job": "D33",
+   "state": "D33 range0=1",
+   "min": 17,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1"
+   ]
+  },
+  {
+   "fig": 33,
+   "job": "D33",
+   "state": "D33 select0=0",
+   "min": 17,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1"
+   ]
+  },
+  {
+   "fig": 33,
+   "job": "D33",
+   "state": "D33 select0=1",
+   "min": 17,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1"
+   ]
+  },
+  {
+   "fig": 33,
+   "job": "D33",
+   "state": "D33 select0=2",
+   "min": 17,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1"
+   ]
+  },
+  {
+   "fig": 40,
+   "job": "D40",
+   "state": "D40 select0=implication",
+   "min": 16.8,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1",
+    "p1:0"
+   ]
+  },
+  {
+   "fig": 40,
+   "job": "D40",
+   "state": "D40 select0=exclusive",
+   "min": 16.8,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1",
+    "p1:0"
+   ]
+  },
+  {
+   "fig": 40,
+   "job": "D40",
+   "state": "D40 select0=both",
+   "min": 16.8,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1",
+    "p1:0"
+   ]
+  },
+  {
+   "fig": 40,
+   "job": "D40",
+   "state": "D40 select0=conflict",
+   "min": 16.6,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1",
+    "p1:0"
+   ]
+  },
+  {
+   "fig": 40,
+   "job": "D40",
+   "state": "D40 select1=0",
+   "min": 16.8,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1",
+    "p1:0"
+   ]
+  },
+  {
+   "fig": 40,
+   "job": "D40",
+   "state": "D40 select1=1",
+   "min": 16.8,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1",
+    "p1:0"
+   ]
+  },
+  {
+   "fig": 40,
+   "job": "D40",
+   "state": "D40 select1=2",
+   "min": 16.8,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1",
+    "p1:0"
+   ]
+  },
+  {
+   "fig": 40,
+   "job": "D40",
+   "state": "D40 select1=3",
+   "min": 16.8,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1",
+    "p1:0"
+   ]
+  },
+  {
+   "fig": 40,
+   "job": "D40",
+   "state": "D40 select1=4",
+   "min": 16.8,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1",
+    "p1:0"
+   ]
+  },
+  {
+   "fig": 40,
+   "job": "D40",
+   "state": "D40 select1=5",
+   "min": 16.8,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1",
+    "p1:0"
+   ]
+  },
+  {
+   "fig": 40,
+   "job": "D40",
+   "state": "D40 select1=6",
+   "min": 16.8,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1",
+    "p1:0"
+   ]
+  },
+  {
+   "fig": 40,
+   "job": "D40",
+   "state": "D40 select1=7",
+   "min": 16.8,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1",
+    "p1:0"
+   ]
+  },
+  {
+   "fig": 41,
+   "job": "D41",
+   "state": "D41 select0=1",
+   "min": 16.8,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1",
+    "p1:0"
+   ]
+  },
+  {
+   "fig": 41,
+   "job": "D41",
+   "state": "D41 select0=3",
+   "min": 16.8,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:0",
+    "p0:1",
+    "p1:1",
+    "p1:0"
+   ]
+  },
+  {
+   "fig": 48,
+   "job": "D48",
+   "state": "D48 range0=-6",
+   "min": 17,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:G"
+   ]
+  },
+  {
+   "fig": 48,
+   "job": "D48",
+   "state": "D48 range0=6",
+   "min": 17,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:S"
+   ]
+  },
+  {
+   "fig": 48,
+   "job": "D48",
+   "state": "D48 range1=-6",
+   "min": 17,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:G"
+   ]
+  },
+  {
+   "fig": 48,
+   "job": "D48",
+   "state": "D48 range1=0",
+   "min": 17,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:S"
+   ]
+  },
+  {
+   "fig": 48,
+   "job": "D48",
+   "state": "D48 range2=4",
+   "min": 17,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:S",
+    "p0:G"
+   ]
+  },
+  {
+   "fig": 48,
+   "job": "D48",
+   "state": "D48 range2=8",
+   "min": 17,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:S"
+   ]
+  },
+  {
+   "fig": 53,
+   "job": "D53",
+   "state": "D53 range1=-2",
+   "min": 14.6,
+   "cut": [],
+   "text": [],
+   "stroke": [
+    "p0:residual"
+   ]
+  },
+  {
+   "fig": 59,
+   "job": "D59",
+   "state": "D59 range0=-0.9",
+   "min": 12.1,
+   "cut": [
+    "p0:−0.9",
+    "p1:−0.9"
+   ],
+   "text": [],
+   "stroke": []
+  },
+  {
+   "fig": 62,
+   "state": "D62 select0=all",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select0=R",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select0=S",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select0=I",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select0=G",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select1=R1",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select1=R2",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select1=R3",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select1=S1",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select1=S2",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select1=S3",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select1=I1",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select1=I2",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select1=I3",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select1=G1",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select1=G2",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select1=G3",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 62,
+   "state": "D62 select1=dummy",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 63,
+   "state": "D63 select0=rmse",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 63,
+   "state": "D63 select0=mae",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 63,
+   "state": "D63 select1=R1",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 63,
+   "state": "D63 select1=R2",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 63,
+   "state": "D63 select1=R3",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 63,
+   "state": "D63 select1=S1",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 63,
+   "state": "D63 select1=S2",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 63,
+   "state": "D63 select1=S3",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 63,
+   "state": "D63 select1=I1",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 63,
+   "state": "D63 select1=I2",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 63,
+   "state": "D63 select1=I3",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 63,
+   "state": "D63 select1=G1",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 63,
+   "state": "D63 select1=G2",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 63,
+   "state": "D63 select1=G3",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  },
+  {
+   "fig": 63,
+   "state": "D63 select1=dummy",
+   "bad": [
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":",
+    "null,\"max_features\":1,\"bootstrap\":"
+   ]
+  }
+ ]
+}

@@ -19,3 +19,14 @@ export function cropFlipRectangle(left, width, flip = false, box = [1,1,4,3]) {
   if (flip) [x1, x2] = [width - x2, width - x1];
   return [x1, box[1], x2, box[3]];
 }
+
+/* Helpers for the filter drawing: the pixel the lesson's slider edits (row 1,
+ * column 1, inside every valid window), the kernel reversed in both axes, and the
+ * value convolution gives at one valid output. */
+export const editedPixelIndex = 5;
+export const flippedKernel = kernelName => [...imageKernels[kernelName]].reverse();
+export function convolutionValue(pixels, kernelName, outputIndex) {
+  const window = validPixelFilter(pixels, kernelName)[outputIndex];
+  const reversed = flippedKernel(kernelName);
+  return window.indices.reduce((sum, source, i) => sum + pixels[source] * reversed[i], 0);
+}

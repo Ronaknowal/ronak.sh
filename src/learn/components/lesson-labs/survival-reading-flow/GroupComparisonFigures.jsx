@@ -9,10 +9,10 @@ export function FailureAllocationFigure() {
   const probabilities=[0,1,2].map(k=>pairs.filter(pair=>pair.count===k).length/15);
   return <Drawing id="D22" label="Count every possible pair under equal current failure chances">
     <div className="survival-columns"><RiskMembers rows={[{id:'C',color:colors.computed},{id:'D',color:colors.computed}]} caption="Group 1: two current competitors"/><RiskMembers rows={['E','F','G','H'].map(id=>({id}))} caption="Group 0: four current competitors"/></div>
-    <div className="survival-pair-allocations">{pairs.map(pair=><div key={pair.members.map(member=>member.id).join('')} className={pair.count===count?'survival-pair-selected':''}><span style={{color:pair.members[0].group?colors.computed:colors.observed}}>{pair.members[0].id}</span><span aria-hidden="true">↔</span><span style={{color:pair.members[1].group?colors.computed:colors.observed}}>{pair.members[1].id}</span><small>{pair.count} from group 1</small></div>)}</div>
-    <NumberBars rows={probabilities.map((probability,k)=>({label:`${k} group-1 failures: ${[6,8,1][k]} of 15 equally likely pairs`,value:probability,color:k===count?colors.event:colors.observed}))} max={1} />
     <QuantityControl label="Observed group-1 failures" value={count} onChange={setCount} min={0} max={2} step={1} integer reset={()=>setCount(1)}/>
+    <NumberBars rows={probabilities.map((probability,k)=>({label:`${k} group-1 failures: ${[6,8,1][k]} of 15 equally likely pairs`,value:probability,color:k===count?colors.event:colors.observed}))} max={1} />
     <FlowReadout>The selected count {count} occurs in <strong>{[6,8,1][count]} of 15</strong> pairs under this null. Expected count = 2/3; variance = 16/45. Two simultaneous failures are sampled without replacement, so the choices are dependent.</FlowReadout>
+    <div className="survival-pair-allocations">{pairs.map(pair=><div key={pair.members.map(member=>member.id).join('')} className={pair.count===count?'survival-pair-selected':''}><span style={{color:pair.members[0].group?colors.computed:colors.observed}}>{pair.members[0].id}</span><span aria-hidden="true">↔</span><span style={{color:pair.members[1].group?colors.computed:colors.observed}}>{pair.members[1].id}</span><small>{pair.count} from group 1</small></div>)}</div>
   </Drawing>;
 }
 

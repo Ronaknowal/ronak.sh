@@ -3,41 +3,34 @@
 .cnx-data { color:var(--cnx-data); }
 .cnx-computed { color:var(--cnx-computed); }
 .cnx-parameter { color:var(--cnx-parameter); }
-.cnx-arrow { color:#bbb; margin:.5rem 0; line-height:1.6; }
-.cnx-arrow > span { margin-right:.5rem; }
-.cnx-statistic { margin:.5rem 0; color:var(--cnx-computed); line-height:1.7; }
 .cnx-bar { height:1.1rem; background:#252525; margin:.4rem 0; }
 .cnx-bar > span { display:block; height:100%; background:var(--cnx-computed); }
-.cnx-split { display:flex; height:1.4rem; }
-.cnx-split > span:first-child { background:#77cddb; }
-.cnx-split > span:last-child { background:#be9cf5; }
-.cnx-hierarchy { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
-.cnx-stage-scale { width:min(100%,12rem); }
-.cnx-stage-square { background:#1c2529; border:1px solid #77cddb; margin:.6rem 0; aspect-ratio:1; }
-.cnx-pixel-grid { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); width:100%; max-width:20rem; aspect-ratio:1; }
-.convnext-lesson.lesson-flow .cnx-pixel-grid > :is(button,span) { display:grid; place-items:center; background:rgb(calc(15 + var(--intensity)*195) calc(15 + var(--intensity)*145) calc(15 + var(--intensity)*50)); border:1px solid #555; border-radius:0; min-height:0; min-width:0; padding:0; color:#fff; font-size:.6rem; }
-.cnx-pixel-grid [data-hidden=true] { border-style:dashed; }
-.convnext-lesson.lesson-flow .cnx-pixel-grid [aria-pressed=true] { outline:3px solid white; outline-offset:-3px; }
-.cnx-pixel-grid button { cursor:pointer; }
-.convnext-lesson.lesson-flow .cnx-pixel-grid button:focus-visible { outline:3px solid #e4b752; outline-offset:-3px; }
-.cnx-patches { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); max-width:19rem; gap:.4rem; }
-.cnx-patches > button { font:inherit; padding:.45rem; background:#161616; border:1px dashed #888; color:#bbb; cursor:pointer; }
-.cnx-patches > button[data-visible=true] { border-style:solid; color:#77cddb; }
-.cnx-patches > button[aria-pressed=true] { outline:3px solid white; outline-offset:-3px; }
-.cnx-patches > button:focus-visible { outline:2px solid #e4b752; }
-.cnx-drawing { display:block; width:100%; height:auto; max-width:32rem; margin:1rem auto; }
-.cnx-label { font:13px ui-sans-serif,system-ui,sans-serif; fill:#ddd; }
-.cnx-label.cnx-data { fill:#77cddb; }
-.cnx-label.cnx-computed { fill:#be9cf5; }
-.cnx-label.cnx-parameter { fill:#e4b752; }
+
+/* Drawings: at most 336 units wide, drawn at least 1:1 in a 349 px column and at most 1.3x. */
+.convnext-lesson svg.cnx-drawing { display:block; width:100%; height:auto; max-width:calc(var(--w) * 1.3px); margin:1rem auto .5rem; overflow:visible; }
+.convnext-lesson .cnx-panels { display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:.75rem 1.75rem; margin:1rem 0 .5rem; }
+.convnext-lesson .cnx-panels > svg.cnx-drawing { flex:none; width:calc(var(--w) * 1.1px); max-width:100%; margin:0; }
+.convnext-lesson .cnx-note { color:#bdbdbd; font-size:.9rem; line-height:1.55; margin:.4rem 0 1rem; text-align:center; }
+
+.cnx-drawing .cnx-label { font:13px ui-sans-serif,system-ui,sans-serif; fill:#ddd; paint-order:stroke; stroke:#0b0b0b; stroke-width:3px; stroke-linejoin:round; }
+.cnx-drawing .cnx-label.cnx-data { fill:#77cddb; }
+.cnx-drawing .cnx-label.cnx-computed { fill:#be9cf5; }
+.cnx-drawing .cnx-label.cnx-parameter, .cnx-drawing .cnx-parameter-fill { fill:#e4b752; }
+.cnx-drawing .cnx-bold { font-weight:600; fill:#ececec; }
+.cnx-drawing .cnx-op-text { fill:#f2f2f2; }
+.cnx-drawing .cnx-op-sub { fill:#bdbdbd; }
+.cnx-drawing .cnx-sign { font-size:22px; fill:#f2f2f2; }
+.cnx-drawing .cnx-cell-text { font:13px ui-sans-serif,system-ui,sans-serif; font-variant-numeric:tabular-nums; fill:#f0f0f0; paint-order:stroke; stroke:#0b0b0b; stroke-width:3px; stroke-linejoin:round; }
 .cnx-svg-cell { stroke-width:1; }
 .cnx-cell-data { fill:#111e23; stroke:#77cddb; }
 .cnx-cell-computed { fill:#251e30; stroke:#be9cf5; }
 .cnx-cell-parameter { fill:#332911; stroke:#e4b752; }
-.cnx-cell-text { fill:#eee; font:11px ui-monospace,monospace; }
-.cnx-selected { stroke:white; stroke-width:2.5; }
-.cnx-grid-line { stroke:#999; stroke-width:.6; }
+.cnx-selected { fill:none; stroke:white; stroke-width:2.5; }
+.cnx-window { fill:none; stroke:white; stroke-width:2; stroke-dasharray:4 3; }
+.cnx-grid-line { stroke:#8a8a8a; stroke-width:.6; }
+.cnx-patch-line { stroke:#d8d8d8; stroke-width:1.4; }
 .cnx-op { fill:#080808; stroke:#ddd; stroke-width:1.3; }
+.cnx-op-traced { stroke:#fff; stroke-width:2.6; }
 .cnx-wire { fill:none; stroke:#a8a8a8; stroke-width:1.3; }
 .cnx-data-wire { fill:none; stroke:#77cddb; stroke-width:1.3; }
 .cnx-target-wire { fill:none; stroke:#77cddb; stroke-dasharray:5 4; stroke-width:1.3; }
@@ -45,11 +38,77 @@
 .cnx-weight-wire { stroke:#e4b752; stroke-width:1.5; }
 .cnx-arrowhead { fill:#a8a8a8; }
 .cnx-norm-bar { fill:#be9cf5; }
+.cnx-param-bar { fill:#e4b752; }
+.cnx-spatial-bar { fill:#77cddb; }
+.cnx-channel-bar { fill:#be9cf5; }
 .cnx-masked { fill:#080808; stroke:#777; stroke-dasharray:3 2; }
+.cnx-mask-cross { stroke:#bbb; stroke-width:1.3; fill:none; }
 .cnx-group-outline { fill:none; stroke:white; stroke-width:2; }
 .cnx-curve { fill:none; stroke:#be9cf5; stroke-width:2.5; }
+.cnx-dot { fill:#be9cf5; stroke:#0b0b0b; stroke-width:1; }
 .cnx-attention-wire { stroke:#ddd; stroke-opacity:.3; stroke-width:.7; }
 .convnext-lesson.lesson-flow figure > figcaption { font-weight:400; margin-top:.75rem; }
 .convnext-lesson.lesson-flow .neural-result { background:transparent; }
 .convnext-lesson.lesson-flow .flow-slider output { white-space:nowrap; flex-shrink:0; }
-@container(max-width:40rem) { .cnx-hierarchy { grid-template-columns:minmax(0,1fr); } }
+
+/* Tables wrap first; a table that still does not fit becomes one labelled card per row. */
+.cnx-table-wrap { max-width:100%; min-width:0; margin:1rem 0 1.4rem; }
+.cnx-table { border-collapse:collapse; width:100%; line-height:1.55; font-size:.92rem; }
+.cnx-table caption, .cnx-table-caption { text-align:left; font-weight:500; padding:.4rem 0 .6rem; margin:0; line-height:1.55; color:#e8e8e8; }
+.cnx-table :is(th,td) { border-bottom:1px solid #393939; padding:.45rem .55rem; text-align:left; vertical-align:top; white-space:normal; overflow-wrap:normal; word-break:normal; font-variant-numeric:tabular-nums; }
+.cnx-table th { font-weight:500; }
+.cnx-table thead th { color:#c9ccd0; }
+.cnx-cards ul { list-style:none; padding:0; margin:0; display:grid; gap:.7rem; }
+.cnx-cards li { border-left:2px solid #4a4f55; padding:.3rem 0 .3rem .8rem; }
+.cnx-cards dl { margin:0; display:grid; gap:.25rem; }
+.cnx-cards dl > div { display:flex; flex-wrap:wrap; gap:0 .6rem; line-height:1.55; font-size:.92rem; }
+.cnx-cards dt { color:#aeb3b8; }
+.cnx-cards dt::after { content:':'; }
+.cnx-cards dd { margin:0; overflow-wrap:break-word; min-width:0; }
+
+/* Pixel and patch experiments: each control sits directly beside the maps it changes. */
+.cnx-pixel-lab { display:grid; gap:.6rem; margin:1rem 0; }
+.cnx-map { min-width:0; margin:0; }
+.cnx-map > p { margin:0 0 .3rem; font-size:.85rem; line-height:1.35; color:#d6d6d6; overflow-wrap:normal; word-break:normal; hyphens:none; }
+.cnx-map-main { max-width:15rem; width:100%; }
+.cnx-map-row { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:.6rem 1rem; }
+.cnx-map-row > .cnx-map { max-width:16rem; }
+.cnx-pixel-grid { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); width:100%; aspect-ratio:1; container-type:inline-size; }
+.cnx-patch-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); width:100%; aspect-ratio:1; gap:3px; }
+.convnext-lesson.lesson-flow .cnx-pixel-grid > :is(button,span), .convnext-lesson.lesson-flow .cnx-patch-grid > button > span { display:grid; place-items:center; background:rgb(calc(15 + var(--intensity)*195) calc(15 + var(--intensity)*145) calc(15 + var(--intensity)*50)); border:1px solid #555; border-radius:0; min-height:0; min-width:0; padding:0; margin:0; color:#fff; font-size:max(12px, min(.75rem, 7cqw)); line-height:1; }
+.cnx-pixel-grid [data-hidden=true] { border-style:dashed; }
+.convnext-lesson.lesson-flow .cnx-pixel-grid [aria-pressed=true] { outline:3px solid white; outline-offset:-3px; }
+.cnx-pixel-grid button { cursor:pointer; }
+.convnext-lesson.lesson-flow .cnx-pixel-grid button:focus-visible { outline:3px solid #e4b752; outline-offset:-3px; }
+.convnext-lesson.lesson-flow .cnx-patch-grid > button { position:relative; display:grid; grid-template-columns:1fr 1fr; padding:0; min-height:0; min-width:0; border:2px solid #77cddb; border-radius:0; background:#000; cursor:pointer; }
+.convnext-lesson.lesson-flow .cnx-patch-grid > button[data-visible=false] { border:2px dashed #888; }
+.convnext-lesson.lesson-flow .cnx-patch-grid > button[data-visible=false] > span { filter:brightness(.55); }
+.convnext-lesson.lesson-flow .cnx-patch-grid > button > b { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:1rem; font-weight:600; text-shadow:0 0 3px #000, 0 0 3px #000; pointer-events:none; }
+.convnext-lesson.lesson-flow .cnx-patch-grid > button[aria-pressed=true] { outline:4px solid white; outline-offset:-4px; }
+.convnext-lesson.lesson-flow .cnx-patch-grid > button:focus-visible { outline:3px solid #e4b752; outline-offset:-3px; }
+.cnx-values { margin:.4rem 0 1rem; }
+.cnx-values summary { padding:.4rem 0; }
+.cnx-value-set { display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; margin:.4rem 0 .8rem; }
+.cnx-value-set > p { flex-basis:100%; margin:.2rem 0; }
+.cnx-value-block { display:grid; grid-template-columns:auto repeat(2, auto); gap:.1rem .7rem; font:0.8rem ui-monospace,monospace; color:#ddd; }
+.cnx-value-block > * { overflow-wrap:normal; word-break:normal; white-space:nowrap; }
+.cnx-value-block > b { color:#aeb3b8; font-weight:500; }
+/* Words break only when a whole word cannot fit its line (the shared lesson stylesheet breaks anywhere). */
+.neural-lesson.convnext-lesson.lesson-flow, .neural-lesson.convnext-lesson.lesson-flow :is(p, li, a, code, span, strong, em, dd, dt, td, th, summary, figcaption, caption, label, output) { overflow-wrap:break-word; word-break:normal; }
+/* Patch lab: the patch grid and the model output side by side. */
+.cnx-pair { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.8rem; max-width:24rem; align-items:end; }
+/* Pixel lab: a compact editable grid, Restore beside the slider, the three result maps in one row. */
+.cnx-pixel-edit > .cnx-map-main { max-width:min(15rem, 52vw); }
+.convnext-lesson.lesson-flow .cnx-pixel-edit > .flow-controls { display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:end; gap:.8rem; }
+.cnx-map-row.cnx-map-three { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.6rem; max-width:36rem; }
+.cnx-map-three > .cnx-map { max-width:none; }
+.cnx-map-three > .cnx-map > p { font-size:.8rem; white-space:nowrap; }
+/* Seed lab: the three seed buttons stay on one row above the bars. */
+.convnext-lesson.lesson-flow .cnx-seed-lab .flow-choice { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.4rem; }
+.convnext-lesson.lesson-flow .cnx-seed-lab .flow-choice .flow-choice-label { grid-column:1 / -1; }
+.cnx-seed-lab p { margin:.5rem 0 .2rem; }
+/* Live readouts and slider names at the prose size, so a control and everything it changes fit one screen. */
+.neural-lesson.convnext-lesson.lesson-flow .flow-readout { font-size:.8rem; }
+.neural-lesson.convnext-lesson.lesson-flow .flow-slider > span { font-size:.8rem; }
+#convnext-grn .flow-controls { row-gap:.4rem; }
+#convnext-grn svg.cnx-drawing { max-width:calc(var(--w) * 1.1px); }

@@ -1,10 +1,16 @@
-import { useLiveInvestigation, useLiveResult, useLiveStages } from './LiveInvestigationState.js';
-import { cloneElement, isValidElement, useId, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import './imbalance-labs.css';
 
+/* Shared pieces for the imbalanced-learning lesson: number formatting, the
+   inline lab frame, compact controls, a table that wraps and then becomes
+   labelled cards, and small plotting helpers.
 
+   Local colour mapping (declared in the lesson at its first use):
+   rose = an actual positive (minority, ME2), blue = an actual negative
+   (majority), violet = a computed or selected result, amber = the gate or
+   setting the reader moves. No green is used anywhere. */
 
-/** Every printed number uses a typographic minus sign, matching the prose. */
+/** Every printed number uses a typographic minus sign. */
 const sign = text => String(text).replace('-', '−');
 export const round = (value, digits = 6) => {
   if (value === null || value === undefined || Number.isNaN(value)) return '—';
@@ -25,20 +31,6 @@ export const signed = (value, digits = 6) => {
   if (value === 0) return '0';
   return value > 0 ? `+${round(value, digits)}` : round(value, digits);
 };
-/** An exact zero is said, not shaded. A tiny nonzero value is never printed 0. */
-export const exactly = (value, digits = 6) => (value === 0 ? 'exactly 0' : round(value, digits));
-
-/** A quantity whose denominator is empty is undefined, and says which one.
- *
- * This is the single most load-bearing formatting rule in the lesson: precision
- * with nothing selected is not zero, and printing it as zero would teach the
- * mistake the section exists to prevent.
- */
-export function Undefined({ because }) {
-  return <span className="imb-undefined" title={because}>undefined <span className="imb-caption">({because})</span></span>;
-}
-export const ratio = (value, because, digits = 6) =>
-  (value === null || value === undefined ? <Undefined because={because} /> : round(value, digits));
 
 /** A small exact fraction reads better than six decimals when it is exact. */
 export function asFraction(value, maximumDenominator = 24) {
@@ -52,234 +44,183 @@ export function asFraction(value, maximumDenominator = 24) {
   return null;
 }
 
-export function Investigation({ title, question, note, role, children, onReset }) {
-  const id = useId();
-  return <section className="imb-investigation" aria-labelledby={id}>
-    <header><h3 id={id}>{title}</h3><button type="button" onClick={onReset}>Reset</button></header>
-    {question && <p className="imb-question">{question}</p>}
-    {role && <p className={`imb-role${role.kind ? ` is-${role.kind}` : ''}`} role="status">{role.text}</p>}
-    {note && <p className="imb-note">{note}</p>}
+/** The study's five procedures, named by what each one does to the fitting rows. */
+const procedureNames = {
+  original: 'No resampling',
+  balanced_weight: 'Balanced weights',
+  random_over: 'Random oversampling',
+  random_under: 'Random undersampling',
+  smote: 'SMOTE',
+};
+export const procedureName = method => procedureNames[method.name] ?? method.label;
+
+/** A lab is a figure that responds: drawing, controls, live readout, tables.
+ * Its name is kept for assistive technology only; the question is asked in the
+ * prose sentence before it. */
+export function Lab({ name, id, children }) {
+  return <figure className="imb-lab" data-lab={id} aria-label={name}>{children}</figure>;
+}
+
+export function Controls({ onReset, children }) {
+  return <div className="flow-controls imb-controls">
     {children}
-  </section>;
-}
-
-/** A labelled control. The id is explicit so the label describes the control
- * rather than the output that echoes its value. */
-export function Field({ label, value, error, hint, children }) {
-  const id = useId();
-  const described = [error ? `${id}-error` : null, hint ? `${id}-hint` : null].filter(Boolean).join(' ');
-  const control = isValidElement(children) && typeof children.type === 'string'
-    ? cloneElement(children, { id, 'aria-describedby': described || undefined })
-    : children;
-  return <label className={`imb-field${error ? ' is-invalid' : ''}`} htmlFor={id}>
-    <span>{label}{value !== undefined && <output htmlFor={id}>{value}</output>}</span>
-    {control}
-    {hint && <span className="imb-caption" id={`${id}-hint`}>{hint}</span>}
-    {error && <span className="imb-field-error" id={`${id}-error`}>{error}</span>}
-  </label>;
-}
-
-/** A number field that publishes only a valid value. An unparsable or
- * out-of-range draft stays on screen with an explanation naming the field, and
- * the model keeps its last good state instead of being handed a substitute. */
-export function NumberField({ label, value, onChange, min, max, step = 'any', decimals = 2, suffix, hint, disabled = false }) {
-  const [draft, setDraft] = useState(null);
-  const shown = draft === null ? String(value) : draft;
-  const problem = (() => {
-    if (draft === null) return null;
-    const trimmed = draft.trim();
-    if (trimmed === '' || trimmed === '-' || trimmed === '−') return 'Type a number.';
-    const parsed = Number(trimmed);
-    if (!Number.isFinite(parsed)) return 'That is not a number.';
-    if (parsed < min || parsed > max) return `Keep it between ${min} and ${max}.`;
-    if (Math.abs(parsed * 10 ** decimals - Math.round(parsed * 10 ** decimals)) > 1e-9) {
-      return `Use at most ${decimals} decimal place${decimals === 1 ? '' : 's'}.`;
-    }
-    return null;
-  })();
-  return <Field label={label} error={problem} value={suffix} hint={hint}>
-    <input type="number" inputMode="decimal" min={min} max={max} step={step} value={shown} disabled={disabled}
-      onChange={event => {
-        setDraft(event.target.value);
-        const parsed = Number(event.target.value);
-        if (event.target.value.trim() !== '' && Number.isFinite(parsed) && parsed >= min && parsed <= max
-          && Math.abs(parsed * 10 ** decimals - Math.round(parsed * 10 ** decimals)) <= 1e-9) {
-          onChange(Number(parsed.toFixed(decimals)));
-        }
-      }}
-      onBlur={() => setDraft(null)} aria-invalid={Boolean(problem)} />
-  </Field>;
-}
-
-/** A slider paired with the same value as a typed number: the keyboard route
- * and the precise route are both first class, neither is a fallback. */
-export function SliderField({ label, value, onChange, min, max, step, decimals = 2, suffix, hint, disabled = false }) {
-  // The two controls are one control in two forms, so they occupy one grid cell.
-  // Left as siblings they pack independently and a slider ends up on a different
-  // row from the number that types the same quantity.
-  return <div className="imb-paired">
-    <Field label={label} value={suffix ?? round(value, decimals)} hint={hint}>
-      <input type="range" min={min} max={max} step={step} value={value} disabled={disabled}
-        onChange={event => onChange(Number(Number(event.target.value).toFixed(decimals)))} />
-    </Field>
-    <NumberField label={`${label} — exact value`} value={value} onChange={onChange}
-      min={min} max={max} step={step} decimals={decimals} disabled={disabled} />
+    {onReset && <button type="button" onClick={onReset}>Reset</button>}
   </div>;
 }
 
-export function Select({ label, value, onChange, options, hint, disabled = false }) {
-  return <Field label={label} hint={hint}>
-    <select value={value} disabled={disabled} onChange={event => onChange(event.target.value)}>
-      {options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
-    </select>
-  </Field>;
+/** One slider with its current value printed beside the label. */
+export function Slider({ label, value, min, max, step, onChange, format = v => round(v, 2) }) {
+  return <label className="flow-slider">
+    <span><span>{label}</span><output>{format(value)}</output></span>
+    <input type="range" min={min} max={max} step={step} value={value}
+      onChange={event => onChange(Number(event.target.value))} />
+  </label>;
 }
 
-/** A table whose caption sits OUTSIDE the scroll box.
- *
- * Below the narrow breakpoint every cell becomes its own labelled row, which
- * needs `display: block`; that drops the implicit table roles, so they are
- * restored explicitly here. A `<caption>` inside a blockified table collapses to
- * the width of its longest word, so the caption is a sibling paragraph that
- * labels the region instead.
- */
-export function Table({ caption, headings, rows, rowClass = () => undefined, scroll = false, footnote }) {
-  const id = useId();
-  return <div className="imb-table">
-    <p className="imb-caption" id={id}>{caption}</p>
-    <div className={`imb-table-scroll${scroll ? ' imb-rows' : ''}`} role="region" aria-labelledby={id} tabIndex={0}>
-      <table role="table">
-        <thead role="rowgroup"><tr role="row">
-          {headings.map(heading => <th key={heading} role="columnheader" scope="col">{heading}</th>)}
-        </tr></thead>
-        <tbody role="rowgroup">{rows.map((row, index) => <tr key={index} role="row" className={rowClass(index)}>
+export function Choice({ label, value, options, onChange }) {
+  return <label className="flow-slider imb-choice">
+    <span><span>{label}</span></span>
+    <select value={value} onChange={event => onChange(event.target.value)}>
+      {options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
+    </select>
+  </label>;
+}
+
+const signature = rows => rows.map(row => row.map(cell => (typeof cell === 'object' ? '·' : String(cell))).join('|')).join('/');
+const cellText = cell => (cell === '' || cell === null || cell === undefined ? '—' : cell);
+
+/** A table that wraps its cells first; if it still does not fit its column,
+ * every row becomes a labelled card. Tables longer than `limit + 2` rows show
+ * the first `limit` rows, a row count and a button that shows them all. */
+export function Table({ caption, headings, rows, rowClass = () => undefined, footnote, limit = 12 }) {
+  const ref = useRef(null);
+  const [mode, setMode] = useState('table');
+  const [width, setWidth] = useState(0);
+  const [open, setOpen] = useState(false);
+  const long = rows.length > limit + 2;
+  const shown = long && !open ? rows.slice(0, limit) : rows;
+  const key = signature(shown);
+  useLayoutEffect(() => {
+    if (!ref.current) return undefined;
+    const observer = new ResizeObserver(() => setWidth(ref.current ? ref.current.clientWidth : 0));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  useLayoutEffect(() => { setMode('table'); }, [width, key]);
+  useLayoutEffect(() => {
+    if (mode !== 'table' || !ref.current) return;
+    const table = ref.current.querySelector('table');
+    if (table && table.scrollWidth > ref.current.clientWidth + 1) setMode('cards');
+  }, [mode, width, key]);
+  return <div ref={ref} className="imb-table">
+    {mode === 'table'
+      ? <table>
+        <caption>{caption}</caption>
+        <thead><tr>{headings.map((heading, index) => <th key={index} scope="col">{heading}</th>)}</tr></thead>
+        <tbody>{shown.map((row, index) => <tr key={index} className={rowClass(index)}>
           {row.map((cell, column) => (column === 0
-            ? <th key={column} role="rowheader" scope="row" data-label={headings[column]}>{cell}</th>
-            : <td key={column} role="cell" data-label={headings[column]}>{cell}</td>))}
+            ? <th key={column} scope="row">{cellText(cell)}</th>
+            : <td key={column}>{cellText(cell)}</td>))}
         </tr>)}</tbody>
       </table>
-    </div>
+      : <div className="imb-cards">
+        <p className="imb-table-caption">{caption}</p>
+        <ul>{shown.map((row, index) => <li key={index} className={rowClass(index)}>
+          <dl>{row.map((cell, column) => <div key={column}><dt>{headings[column]}</dt><dd>{cellText(cell)}</dd></div>)}</dl>
+        </li>)}</ul>
+      </div>}
+    {long && <p className="imb-excerpt">
+      <span>{open ? `All ${rows.length} rows shown.` : `Showing ${limit} of ${rows.length} rows.`}</span>{' '}
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? `Show the first ${limit}` : `Show all ${rows.length}`}
+      </button>
+    </p>}
     {footnote && <p className="imb-caption">{footnote}</p>}
   </div>;
 }
 
+/* ------------------------------------------------------------------ drawing helpers */
 
-export const useInvestigation = useLiveInvestigation;
+/** Approximate rendered width of a monospace label at a font size. */
+export const textWidth = (text, size = 13) => String(text).length * 0.62 * size;
 
+/** Does an axis-aligned box touch a segment? Sampled finely enough for strokes. */
+const segmentHitsBox = ([x1, y1, x2, y2], box, pad = 2) => {
+  const n = Math.max(8, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 1.5));
+  for (let k = 0; k <= n; k += 1) {
+    const x = x1 + (x2 - x1) * k / n;
+    const y = y1 + (y2 - y1) * k / n;
+    if (x > box.x0 - pad && x < box.x1 + pad && y > box.y0 - pad && y < box.y1 + pad) return true;
+  }
+  return false;
+};
+const boxesOverlap = (a, b, pad = 2) => a.x0 < b.x1 + pad && a.x1 > b.x0 - pad && a.y0 < b.y1 + pad && a.y1 > b.y0 - pad;
+export const labelBox = (x, y, text, anchor = 'start', size = 13) => {
+  const w = textWidth(text, size);
+  const x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+  return { x0, x1: x0 + w, y0: y - 0.78 * size, y1: y + 0.22 * size };
+};
+/** Turn a polyline into segments. */
+export const segmentsOf = points => points.slice(1).map((point, index) => [points[index][0], points[index][1], point[0], point[1]]);
 
-
-
-
-export function LiveResult({ state, calculateInputs, blocked, describe }) {
-  const problem = useLiveResult(state, calculateInputs, blocked);
-  return <div data-live-exploration="result">
-    {problem ? <p role="status">{problem} The plots retain the last valid calculation; correct the inputs to update them.</p>
-      : <p role="status">Live calculation for the current controls. {describe}</p>}
-    <button type="button" disabled={Boolean(problem) || !state.result} onClick={state.snapshot}>Use current values as comparison baseline</button>
-  </div>;
+/** Choose the first candidate position whose label box stays inside the
+ * bounds and clear of every stroke segment and every box already placed. If
+ * none is clear, the candidate with the fewest contacts wins. */
+export function placeLabel(text, candidates, { segments = [], boxes = [], bounds, size = 13 }) {
+  let best = null;
+  let bestHits = Infinity;
+  for (const candidate of candidates) {
+    const box = labelBox(candidate.x, candidate.y, text, candidate.anchor, size);
+    if (bounds && (box.x0 < bounds.x0 || box.x1 > bounds.x1 || box.y0 < bounds.y0 || box.y1 > bounds.y1)) continue;
+    const hits = segments.filter(segment => segmentHitsBox(segment, box)).length
+      + boxes.filter(other => boxesOverlap(box, other)).length;
+    if (hits === 0) return { ...candidate, box };
+    if (hits < bestHits) { bestHits = hits; best = { ...candidate, box }; }
+  }
+  /* No listed position is clear: search the whole bounded area on a grid and
+     take the clear position nearest to the first, preferred candidate. */
+  if (bounds && candidates.length) {
+    const width = textWidth(text, size);
+    const home = candidates[0];
+    let nearest = null;
+    let nearestDistance = Infinity;
+    for (let y = bounds.y0 + 0.8 * size; y <= bounds.y1 - 0.25 * size; y += 6) {
+      for (let x = bounds.x0; x + width <= bounds.x1; x += 6) {
+        const box = labelBox(x, y, text, 'start', size);
+        if (segments.some(segment => segmentHitsBox(segment, box)) || boxes.some(other => boxesOverlap(box, other))) continue;
+        const distance = Math.hypot(x + width / 2 - home.x, y - home.y);
+        if (distance < nearestDistance) { nearestDistance = distance; nearest = { x, y, anchor: 'start', box }; }
+      }
+    }
+    if (nearest) return nearest;
+  }
+  return best ?? { ...candidates[0], box: labelBox(candidates[0].x, candidates[0].y, text, candidates[0].anchor, size) };
 }
 
-/** A framed plot with one shared scale for everything drawn on it. */
-export function Plot({
-  caption, describe, width = 340, height = 200,
-  padding = { left: 48, right: 14, top: 16, bottom: 34 },
-  domain, range, ticks, valueTicks,
-  formatTick = value => round(value, 2), formatValue = value => round(value, 3), children,
-}) {
-  const scaleX = value => padding.left + (width - padding.left - padding.right)
-    * (value - domain[0]) / (domain[1] - domain[0]);
-  const scaleY = value => height - padding.bottom - (height - padding.top - padding.bottom)
-    * (value - range[0]) / (range[1] - range[0]);
-  const marks = ticks ?? Array.from({ length: 5 }, (_, index) => domain[0] + (domain[1] - domain[0]) * index / 4);
-  const sideMarks = valueTicks ?? [range[0], (range[0] + range[1]) / 2, range[1]];
-  return <figure className="imb-plot">
-    {caption && <figcaption>{caption}</figcaption>}
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={describe}>
-      {marks.map(value => <g key={`x${value}`}>
-        <line className="imb-grid" x1={scaleX(value)} x2={scaleX(value)} y1={padding.top} y2={height - padding.bottom} />
-        <text x={scaleX(value)} y={height - padding.bottom + 18} textAnchor="middle">{formatTick(value)}</text>
-      </g>)}
-      {/* Clamped inside the drawn box, so the lowest value label never lands on
-          the row of horizontal tick labels beneath the axis. */}
-      {sideMarks.map(value => <text key={`y${value}`} x={padding.left - 6} textAnchor="end"
-        y={Math.min(Math.max(scaleY(value) + 4, padding.top + 9), height - padding.bottom - 2)}>{formatValue(value)}</text>)}
-      <line className="imb-axis" x1={padding.left} x2={width - padding.right} y1={height - padding.bottom} y2={height - padding.bottom} />
-      <line className="imb-axis" x1={padding.left} x2={padding.left} y1={padding.top} y2={height - padding.bottom} />
-      {children(scaleX, scaleY)}
-    </svg>
-  </figure>;
-}
-
-/** A polyline through a function on the plot's own scale. */
+/** A polyline through a function on a plot's own scale. */
 export function curve(scaleX, scaleY, domain, evaluate, samples = 121) {
   return Array.from({ length: samples }, (_, index) => {
     const x = domain[0] + (domain[1] - domain[0]) * index / (samples - 1);
-    return `${scaleX(x).toFixed(2)},${scaleY(evaluate(x)).toFixed(2)}`;
-  }).join(' ');
-}
-
-/** A polyline through recorded points. */
-export function polyline(points, scaleX, scaleY) {
-  return points.map(([x, y]) => `${scaleX(x).toFixed(2)},${scaleY(y).toFixed(2)}`).join(' ');
-}
-
-/** A step function through operating points that exist, with no segment drawn
- * between two thresholds the data never reaches. */
-export function steps(points, scaleX, scaleY) {
-  const parts = [];
-  points.forEach(([x, y], index) => {
-    if (index === 0) parts.push(`${scaleX(x).toFixed(2)},${scaleY(y).toFixed(2)}`);
-    else {
-      parts.push(`${scaleX(x).toFixed(2)},${scaleY(points[index - 1][1]).toFixed(2)}`);
-      parts.push(`${scaleX(x).toFixed(2)},${scaleY(y).toFixed(2)}`);
-    }
+    return [scaleX(x), scaleY(evaluate(x))];
   });
-  return parts.join(' ');
 }
+export const pointsText = points => points.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ');
 
-/** Nonnegative quantities adding to one total, drawn as one track.
- *
- * Every part carries its own fill pattern and its own printed value, so the
- * parts are distinguishable without colour and a part that is exactly zero says
- * so instead of becoming an invisible sliver. */
-export function Stack({ caption, describe, parts, totalLabel = 'total', digits = 6, unit = '' }) {
-  const total = parts.reduce((accumulated, part) => accumulated + part.value, 0);
-  const extent = Math.max(total, 1e-12);
-  return <div className="imb-waterfall" role="img" aria-label={describe}>
-    <p className="imb-caption">{caption}</p>
-    <div className="imb-waterfall-track">
-      {parts.map(part => (part.value > 0
-        ? <span key={part.name} className={`imb-waterfall-part ${part.className}`}
-          style={{ width: `${100 * part.value / extent}%` }} />
-        : null))}
-    </div>
-    <dl className="imb-waterfall-key">
-      {parts.map(part => <div key={part.name} className="imb-waterfall-row">
-        <dt><span className={`imb-swatch ${part.className}`} aria-hidden="true" />{part.name}</dt>
-        <dd>{part.value === 0 ? 'exactly 0' : `${round(part.value, digits)}${unit}`}</dd>
-      </div>)}
-      <div className="imb-waterfall-row is-total">
-        <dt>{totalLabel}</dt>
-        <dd>{round(total, digits)}{unit}</dd>
-      </div>
-    </dl>
-  </div>;
-}
-
-/** The four confusion counts as one labelled strip, with precision and recall
- * shown as defined values or as named undefined states. */
-export function CountStrip({ counts, showRates = true }) {
-  return <p className="imb-counts">
-    <span>TP <b>{counts.tp}</b></span>
-    <span>FP <b>{counts.fp}</b></span>
-    <span>FN <b>{counts.fn}</b></span>
-    <span>TN <b>{counts.tn}</b></span>
-    <span>total <b>{counts.total}</b></span>
-    {showRates && (counts.precision === null
-      ? <span className="is-undefined">precision <b>undefined</b> — nothing selected, so TP + FP is 0</span>
-      : <span>precision <b>{round(counts.precision, 6)}</b></span>)}
-    {showRates && (counts.recall === null
-      ? <span className="is-undefined">recall <b>undefined</b> — no actual positives, so TP + FN is 0</span>
-      : <span>recall <b>{round(counts.recall, 6)}</b></span>)}
-  </p>;
+/** A labelled plot box: axes, tick labels on both axes, no grid lines through
+ * the drawing, so annotations placed inside never sit on a grid stroke. */
+export function Axes({ box, xTicks, yTicks, scaleX, scaleY, formatX = v => round(v, 2), formatY = v => round(v, 2), xTitle, yTitle }) {
+  return <g>
+    <line className="imb-axis" x1={box.left} x2={box.right} y1={box.bottom} y2={box.bottom} />
+    <line className="imb-axis" x1={box.left} x2={box.left} y1={box.top} y2={box.bottom} />
+    {xTicks.map(value => <g key={`x${value}`}>
+      <line className="imb-axis" x1={scaleX(value)} x2={scaleX(value)} y1={box.bottom} y2={box.bottom + 4} />
+      <text className="imb-small" x={scaleX(value)} y={box.bottom + 20} textAnchor="middle">{formatX(value)}</text>
+    </g>)}
+    {yTicks.map(value => <g key={`y${value}`}>
+      <line className="imb-axis" x1={box.left - 4} x2={box.left} y1={scaleY(value)} y2={scaleY(value)} />
+      <text className="imb-small" x={box.left - 7} y={scaleY(value) + 4} textAnchor="end">{formatY(value)}</text>
+    </g>)}
+    {xTitle && <text className="imb-small imb-muted" x={box.right} y={box.bottom + 36} textAnchor="end">{xTitle}</text>}
+    {yTitle && <text className="imb-small imb-muted" x={box.left} y={box.top - 8} textAnchor="start">{yTitle}</text>}
+  </g>;
 }

@@ -1,0 +1,1976 @@
+{
+ "recordedOn": "2026-11-27",
+ "environment": {
+  "browser": "Microsoft Edge via Playwright 1.59.1 (channel msedge), headless, reducedMotion reduce",
+  "before": "dist-shared-table-before, built from the working tree at 13:20 before any edit, served by vite preview on 127.0.0.1:5943",
+  "after": "dist-shared-table, built from the final source of both files, served on 127.0.0.1:5942 (layout runs on the build with every layout rule; the last edit added only empty alternative text to the label content, re-checked by the accessibility run and screenshots on the final build)",
+  "realLargeText": "Persistent Edge profile, Default/Preferences {\"webkit\":{\"webprefs\":{\"default_font_size\":32}}}; every measured page reported a computed html font-size of 32px.",
+  "concurrentEdits": "Other agents rewrote bash-scripting (13:52), os-processes and pandas (16:44, after the layout runs) during this work; bash and os-processes are excluded from before/after comparisons. Pandas comparisons used builds made before its rewrite."
+ },
+ "method": {
+  "walk": "Each page scrolled top to bottom twice to mount lazy content, then every .lesson-table-wrap measured. LessonTable wrappers are identified in the after build by lesson-table-wrap--reflow and matched by index in the before build.",
+  "sideways": "Wrapper scrollWidth > clientWidth + 1 while visible.",
+  "brokenNumbers": "Every number token in a LessonTable body text node (outside KaTeX) measured with a Range; broken if its rects span more than one line. A hyphen after a letter (SHA-256, NearMiss-1) is not part of the number.",
+  "boxes": "Sample pages: every element box in .reader-layout (x, y, width, height, tag) compared as one string.",
+  "estimateCalibration": "calibration run on the before build at 390px: 468 tables measured at max-content; the fitted width is 0.43rem per character plus 1rem padding per column at 16px (LessonElements.jsx stackMode uses 0.45rem)."
+ },
+ "sample": [
+  "algebra-functions-exponentials-logarithms",
+  "bayesian-networks-causal-graphical-models",
+  "probability-distributions-bayes-theorem",
+  "eigenvalues-eigenvectors",
+  "conditional-random-fields-crf",
+  "abstract-algebra-groups-symmetry-actions",
+  "convex-optimization",
+  "dpo",
+  "constitutional-ai",
+  "cross-validation-hyperparameter-tuning",
+  "evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae",
+  "arrays-strings-hash-maps",
+  "pandas-data-wrangling-joins-grouping",
+  "linked-lists-stacks-queues",
+  "bash-scripting-command-line-automation",
+  "os-processes-virtual-memory-isolation",
+  "numpy-arrays-broadcasting-vectorization",
+  "complexity-analysis-recursion"
+ ],
+ "defaultSize": {
+  "390": {
+   "summary": {
+    "pages": 16,
+    "lessonTables": 86,
+    "stackedAfter": 59,
+    "sidewaysBefore": 7,
+    "sidewaysAfter": 0,
+    "brokenNumbersAfter": 0,
+    "pagesBoxIdentical": 2,
+    "articleTextChanged": 0,
+    "newPageOverflow": 0,
+    "consoleErrorsAfter": 0
+   },
+   "pages": {
+    "algebra-functions-exponentials-logarithms": {
+     "lessonTables": 3,
+     "stackedAfter": 2,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      72003,
+      72586,
+      583
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      57774,
+      57774
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "bayesian-networks-causal-graphical-models": {
+     "lessonTables": 13,
+     "stackedAfter": 7,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      83631,
+      85134,
+      1503
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      74467,
+      74467
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "probability-distributions-bayes-theorem": {
+     "lessonTables": 6,
+     "stackedAfter": 2,
+     "sidewaysBefore": 1,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      65447,
+      65979,
+      532
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      67678,
+      67678
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "eigenvalues-eigenvectors": {
+     "lessonTables": 3,
+     "stackedAfter": 3,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      114138,
+      114611,
+      473
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      108415,
+      108415
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "conditional-random-fields-crf": {
+     "lessonTables": 8,
+     "stackedAfter": 3,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      48835,
+      49273,
+      438
+     ],
+     "pageOverflow": [
+      173,
+      173
+     ],
+     "articleTextLength": [
+      54665,
+      54665
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "abstract-algebra-groups-symmetry-actions": {
+     "lessonTables": 3,
+     "stackedAfter": 2,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      118963,
+      119478,
+      515
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      109105,
+      109105
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "convex-optimization": {
+     "lessonTables": 3,
+     "stackedAfter": 3,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      102140,
+      102579,
+      439
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      108196,
+      108196
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "dpo": {
+     "lessonTables": 0,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      1278,
+      1278,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      129,
+      129
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "constitutional-ai": {
+     "lessonTables": 0,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      3361,
+      3361,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      0,
+      0
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "cross-validation-hyperparameter-tuning": {
+     "lessonTables": 8,
+     "stackedAfter": 5,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      79396,
+      80942,
+      1546
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      84103,
+      84103
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae": {
+     "lessonTables": 10,
+     "stackedAfter": 8,
+     "sidewaysBefore": 3,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      76712,
+      79647,
+      2935
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      83361,
+      83361
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "arrays-strings-hash-maps": {
+     "lessonTables": 5,
+     "stackedAfter": 4,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      58857,
+      59593,
+      736
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      60749,
+      60749
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "pandas-data-wrangling-joins-grouping": {
+     "lessonTables": 11,
+     "stackedAfter": 7,
+     "sidewaysBefore": 3,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      47813,
+      48003,
+      190
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      45195,
+      45195
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "linked-lists-stacks-queues": {
+     "lessonTables": 5,
+     "stackedAfter": 5,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      56713,
+      57526,
+      813
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      57047,
+      57047
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "bash-scripting-command-line-automation": {
+     "lessonTables": 5,
+     "stackedAfter": 4,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      33646,
+      38544,
+      4898
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      30579,
+      36843
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ],
+     "excludedConcurrentEdit": true
+    },
+    "os-processes-virtual-memory-isolation": {
+     "lessonTables": 2,
+     "stackedAfter": 2,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      25446,
+      29028,
+      3582
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      22979,
+      28931
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ],
+     "excludedConcurrentEdit": true
+    },
+    "numpy-arrays-broadcasting-vectorization": {
+     "lessonTables": 3,
+     "stackedAfter": 3,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      53922,
+      54147,
+      225
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      53235,
+      53235
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "complexity-analysis-recursion": {
+     "lessonTables": 5,
+     "stackedAfter": 5,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      43451,
+      44244,
+      793
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      42191,
+      42191
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "768": {
+   "summary": {
+    "pages": 16,
+    "lessonTables": 86,
+    "stackedAfter": 59,
+    "sidewaysBefore": 7,
+    "sidewaysAfter": 0,
+    "brokenNumbersAfter": 0,
+    "pagesBoxIdentical": 2,
+    "articleTextChanged": 0,
+    "newPageOverflow": 0,
+    "consoleErrorsAfter": 0
+   },
+   "pages": {
+    "algebra-functions-exponentials-logarithms": {
+     "lessonTables": 3,
+     "stackedAfter": 2,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      66824,
+      67328,
+      504
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      57774,
+      57774
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "bayesian-networks-causal-graphical-models": {
+     "lessonTables": 13,
+     "stackedAfter": 7,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      66168,
+      67282,
+      1114
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      74468,
+      74468
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "probability-distributions-bayes-theorem": {
+     "lessonTables": 6,
+     "stackedAfter": 2,
+     "sidewaysBefore": 1,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      60907,
+      61272,
+      365
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      67678,
+      67678
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "eigenvalues-eigenvectors": {
+     "lessonTables": 3,
+     "stackedAfter": 3,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      111792,
+      112158,
+      366
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      108415,
+      108415
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "conditional-random-fields-crf": {
+     "lessonTables": 8,
+     "stackedAfter": 3,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      42732,
+      43130,
+      398
+     ],
+     "pageOverflow": [
+      99,
+      99
+     ],
+     "articleTextLength": [
+      54665,
+      54665
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "abstract-algebra-groups-symmetry-actions": {
+     "lessonTables": 3,
+     "stackedAfter": 2,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      107788,
+      108213,
+      425
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      109105,
+      109105
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "convex-optimization": {
+     "lessonTables": 3,
+     "stackedAfter": 3,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      97790,
+      98269,
+      479
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      108196,
+      108196
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "dpo": {
+     "lessonTables": 0,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      900,
+      900,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      129,
+      129
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "constitutional-ai": {
+     "lessonTables": 0,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      2441,
+      2441,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      0,
+      0
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "cross-validation-hyperparameter-tuning": {
+     "lessonTables": 8,
+     "stackedAfter": 5,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      71333,
+      72434,
+      1101
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      84103,
+      84103
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae": {
+     "lessonTables": 10,
+     "stackedAfter": 8,
+     "sidewaysBefore": 3,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      67742,
+      70432,
+      2690
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      83361,
+      83361
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "arrays-strings-hash-maps": {
+     "lessonTables": 5,
+     "stackedAfter": 4,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      52713,
+      53203,
+      490
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      60749,
+      60749
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "pandas-data-wrangling-joins-grouping": {
+     "lessonTables": 11,
+     "stackedAfter": 7,
+     "sidewaysBefore": 3,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      43745,
+      43806,
+      61
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      45195,
+      45195
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "linked-lists-stacks-queues": {
+     "lessonTables": 5,
+     "stackedAfter": 5,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      51428,
+      52276,
+      848
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      57047,
+      57047
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "bash-scripting-command-line-automation": {
+     "lessonTables": 5,
+     "stackedAfter": 4,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      30527,
+      35026,
+      4499
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      30579,
+      36843
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ],
+     "excludedConcurrentEdit": true
+    },
+    "os-processes-virtual-memory-isolation": {
+     "lessonTables": 2,
+     "stackedAfter": 2,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      22602,
+      26264,
+      3662
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      22979,
+      28931
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ],
+     "excludedConcurrentEdit": true
+    },
+    "numpy-arrays-broadcasting-vectorization": {
+     "lessonTables": 3,
+     "stackedAfter": 3,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      49107,
+      49356,
+      249
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      53235,
+      53235
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "complexity-analysis-recursion": {
+     "lessonTables": 5,
+     "stackedAfter": 5,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      39090,
+      39752,
+      662
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      42191,
+      42191
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "1280": {
+   "summary": {
+    "pages": 16,
+    "lessonTables": 86,
+    "stackedAfter": 0,
+    "sidewaysBefore": 0,
+    "sidewaysAfter": 0,
+    "brokenNumbersAfter": 0,
+    "pagesBoxIdentical": 16,
+    "articleTextChanged": 0,
+    "newPageOverflow": 0,
+    "consoleErrorsAfter": 0
+   },
+   "pages": {
+    "algebra-functions-exponentials-logarithms": {
+     "lessonTables": 3,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      49469,
+      49469,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      57774,
+      57774
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "bayesian-networks-causal-graphical-models": {
+     "lessonTables": 13,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      44867,
+      44867,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      74468,
+      74468
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "probability-distributions-bayes-theorem": {
+     "lessonTables": 6,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      45827,
+      45827,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      67678,
+      67678
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "eigenvalues-eigenvectors": {
+     "lessonTables": 3,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      77201,
+      77201,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      108415,
+      108415
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "conditional-random-fields-crf": {
+     "lessonTables": 8,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      31244,
+      31244,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      54665,
+      54665
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "abstract-algebra-groups-symmetry-actions": {
+     "lessonTables": 3,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      71276,
+      71276,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      108832,
+      108832
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "convex-optimization": {
+     "lessonTables": 3,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      84680,
+      84680,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      108196,
+      108196
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "dpo": {
+     "lessonTables": 0,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      900,
+      900,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      129,
+      129
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "constitutional-ai": {
+     "lessonTables": 0,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      2118,
+      2118,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      0,
+      0
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "cross-validation-hyperparameter-tuning": {
+     "lessonTables": 8,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      50966,
+      50966,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      84103,
+      84103
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae": {
+     "lessonTables": 10,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      51045,
+      51045,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      83361,
+      83361
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "arrays-strings-hash-maps": {
+     "lessonTables": 5,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      39312,
+      39312,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      60749,
+      60749
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "pandas-data-wrangling-joins-grouping": {
+     "lessonTables": 11,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      32546,
+      32546,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      45195,
+      45195
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "linked-lists-stacks-queues": {
+     "lessonTables": 5,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      38334,
+      38334,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      57047,
+      57047
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "bash-scripting-command-line-automation": {
+     "lessonTables": 5,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      22110,
+      25017,
+      2907
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      30579,
+      36843
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ],
+     "excludedConcurrentEdit": true
+    },
+    "os-processes-virtual-memory-isolation": {
+     "lessonTables": 2,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": false,
+     "pageHeight": [
+      16649,
+      19035,
+      2386
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      22979,
+      28931
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ],
+     "excludedConcurrentEdit": true
+    },
+    "numpy-arrays-broadcasting-vectorization": {
+     "lessonTables": 3,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      36341,
+      36341,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      53235,
+      53235
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    },
+    "complexity-analysis-recursion": {
+     "lessonTables": 5,
+     "stackedAfter": 0,
+     "sidewaysBefore": 0,
+     "sidewaysAfter": 0,
+     "brokenNumbersAfter": 0,
+     "boxesIdentical": true,
+     "pageHeight": [
+      28355,
+      28355,
+      0
+     ],
+     "pageOverflow": [
+      0,
+      0
+     ],
+     "articleTextLength": [
+      42191,
+      42191
+     ],
+     "consoleErrors": [
+      0,
+      0
+     ]
+    }
+   }
+  }
+ },
+ "fullCatalogueAfter": {
+  "note": "All 134 topics that import LessonTable, after build only",
+  "default1280": {
+   "pages": 134,
+   "lessonTables": 463,
+   "stacked": 4,
+   "keptAsTable": 459,
+   "sideways": 5,
+   "brokenNumbers": 0,
+   "pagesWithOverflow": {},
+   "htmlFontSize": [
+    "16px"
+   ],
+   "byMode": {
+    ":table": 314,
+    "compact:table": 93,
+    "medium:table": 52,
+    ":stacked": 4
+   }
+  },
+  "default390": {
+   "pages": 134,
+   "lessonTables": 463,
+   "stacked": 370,
+   "keptAsTable": 93,
+   "sideways": 0,
+   "brokenNumbers": 0,
+   "pagesWithOverflow": {
+    "conditional-random-fields-crf": 173,
+    "shortest-paths-spanning-trees-topological-ordering": 7
+   },
+   "htmlFontSize": [
+    "16px"
+   ],
+   "byMode": {
+    ":stacked": 318,
+    "compact:table": 93,
+    "medium:stacked": 52
+   }
+  },
+  "real32_390": {
+   "pages": 134,
+   "lessonTables": 463,
+   "stacked": 463,
+   "keptAsTable": 0,
+   "sideways": 0,
+   "brokenNumbers": 0,
+   "pagesWithOverflow": {
+    "algebra-functions-exponentials-logarithms": 8,
+    "algorithm-correctness-loop-invariants-termination": 109,
+    "automl-neural-architecture-search-nas": 111,
+    "backtracking-divide-and-conquer": 184,
+    "bayesian-networks-causal-graphical-models": 60,
+    "bias-variance-tradeoff-learning-curves": 3,
+    "binary-search-sorting-two-pointer-patterns": 76,
+    "causal-inference-do-calculus": 26,
+    "complexity-analysis-recursion": 7,
+    "computational-geometry-robust-predicates-convex-hulls": 16,
+    "computer-vision-libraries": 125,
+    "conditional-random-fields-crf": 700,
+    "counting-combinatorics-mathematical-induction": 46,
+    "cross-validation-hyperparameter-tuning": 96,
+    "disjoint-sets-union-find": 6,
+    "dynamic-programming-states-transitions-optimization": 92,
+    "external-memory-algorithms-b-trees-i-o-complexity": 159,
+    "feature-scaling-encoding-imputation": 40,
+    "feature-selection-importance-shap-permutation-mutual-info": 140,
+    "functional-analysis-rkhs": 43,
+    "gaussian-processes-gp": 42,
+    "geometry-trigonometry-coordinate-reasoning": 53,
+    "graph-fundamentals-adjacency-laplacian-connectivity": 76,
+    "graphs-representations-bfs-dfs": 130,
+    "greedy-algorithms-exchange-arguments": 210,
+    "hashing-collision-resolution-amortized-analysis": 14,
+    "hidden-markov-models-hmm": 4,
+    "hypothesis-testing-confidence-intervals": 16,
+    "imbalanced-learning-smote-cost-sensitive-learning": 1,
+    "linear-logistic-regression": 41,
+    "ml-problem-formulation-baselines-data-leakage": 51,
+    "multivariate-calculus-gradients": 44,
+    "network-flow-minimum-cuts-bipartite-matching": 99,
+    "non-negative-matrix-factorization-nmf": 37,
+    "numpy-arrays-broadcasting-vectorization": 33,
+    "object-oriented-programming-in-python": 103,
+    "pac-learning-vc-dimension": 206,
+    "partial-differential-equations-conservation-boundary-conditions": 4,
+    "persistent-data-structures-structural-sharing-versioned-queries": 227,
+    "rademacher-complexity-generalization-bounds": 116,
+    "randomized-algorithms-sampling-error-guarantees": 70,
+    "randomized-linear-algebra": 6,
+    "reductions-p-np-computational-intractability": 171,
+    "regularization-l1-l2-elastic-net-dropout": 6,
+    "reproducible-notebooks-experiment-structure": 110,
+    "sampling-measurement-experimental-design": 3,
+    "scientific-file-formats-schemas-reliable-data-i-o": 36,
+    "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient": 44,
+    "segment-trees-fenwick-trees-range-queries": 86,
+    "shortest-paths-spanning-trees-topological-ordering": 384,
+    "single-variable-calculus-limits-derivatives-integrals": 40,
+    "spectral-graph-theory": 67,
+    "string-matching-prefix-functions-rolling-hashes": 143,
+    "threads-concurrency-locks-deadlocks": 154,
+    "time-series-validation-forecasting-baselines": 51
+   },
+   "htmlFontSize": [
+    "32px"
+   ],
+   "byMode": {
+    ":stacked": 318,
+    "compact:stacked": 93,
+    "medium:stacked": 52
+   }
+  },
+  "real32_768": {
+   "pages": 134,
+   "lessonTables": 463,
+   "stacked": 371,
+   "keptAsTable": 92,
+   "sideways": 0,
+   "brokenNumbers": 0,
+   "pagesWithOverflow": {
+    "conditional-random-fields-crf": 347,
+    "shortest-paths-spanning-trees-topological-ordering": 61
+   },
+   "htmlFontSize": [
+    "32px"
+   ],
+   "byMode": {
+    ":stacked": 318,
+    "compact:table": 92,
+    "medium:stacked": 52,
+    "compact:stacked": 1
+   }
+  },
+  "stackedAt1280": "gaussian-processes-gp tables 10-13 (Historical forecast details, 6 columns) sit in 345px panels; before they scrolled sideways (501 > 345px), after they stack (each 1719 -> 4530px tall).",
+  "sidewaysAt1280": "k-nearest-neighbors-knn (3 tables) and numerical-pdes-grids-finite-elements-stability (2) scroll at 1280 identically before and after: topic CSS sets white-space:nowrap on the cells and the column is 760px (wider than 40rem, so they do not stack)."
+ },
+ "realLargeTextBeforeSample": {
+  "390": {
+   "algebra-functions-exponentials-logarithms": {
+    "lessonTablesSidewaysBefore": 2,
+    "pageOverflow": [
+     8,
+     8
+    ]
+   },
+   "bayesian-networks-causal-graphical-models": {
+    "lessonTablesSidewaysBefore": 9,
+    "pageOverflow": [
+     60,
+     60
+    ]
+   },
+   "probability-distributions-bayes-theorem": {
+    "lessonTablesSidewaysBefore": 1,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "eigenvalues-eigenvectors": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "conditional-random-fields-crf": {
+    "lessonTablesSidewaysBefore": 5,
+    "pageOverflow": [
+     700,
+     700
+    ]
+   },
+   "abstract-algebra-groups-symmetry-actions": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "convex-optimization": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "dpo": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "constitutional-ai": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "cross-validation-hyperparameter-tuning": {
+    "lessonTablesSidewaysBefore": 7,
+    "pageOverflow": [
+     96,
+     96
+    ]
+   },
+   "evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae": {
+    "lessonTablesSidewaysBefore": 9,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "arrays-strings-hash-maps": {
+    "lessonTablesSidewaysBefore": 4,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "pandas-data-wrangling-joins-grouping": {
+    "lessonTablesSidewaysBefore": 8,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "linked-lists-stacks-queues": {
+    "lessonTablesSidewaysBefore": 5,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "numpy-arrays-broadcasting-vectorization": {
+    "lessonTablesSidewaysBefore": 3,
+    "pageOverflow": [
+     33,
+     33
+    ]
+   },
+   "complexity-analysis-recursion": {
+    "lessonTablesSidewaysBefore": 5,
+    "pageOverflow": [
+     7,
+     7
+    ]
+   }
+  },
+  "768": {
+   "algebra-functions-exponentials-logarithms": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "bayesian-networks-causal-graphical-models": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "probability-distributions-bayes-theorem": {
+    "lessonTablesSidewaysBefore": 1,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "eigenvalues-eigenvectors": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "conditional-random-fields-crf": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     347,
+     347
+    ]
+   },
+   "abstract-algebra-groups-symmetry-actions": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "convex-optimization": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "dpo": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "constitutional-ai": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "cross-validation-hyperparameter-tuning": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae": {
+    "lessonTablesSidewaysBefore": 3,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "arrays-strings-hash-maps": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "pandas-data-wrangling-joins-grouping": {
+    "lessonTablesSidewaysBefore": 3,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "linked-lists-stacks-queues": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "numpy-arrays-broadcasting-vectorization": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   },
+   "complexity-analysis-recursion": {
+    "lessonTablesSidewaysBefore": 0,
+    "pageOverflow": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "accessibility": {
+  "method": "Playwright locator.ariaSnapshot() of every .lesson-table-wrap, before vs after, at 390 (stacked) and 1280",
+  "summary": {
+   "arrays-strings-hash-maps": {
+    "390": {
+     "tables": 5,
+     "stackedAfter": 4,
+     "ariaIdentical": 5,
+     "scopesIdentical": 5,
+     "lessonTablesWithTableRole": 5,
+     "lessonTables": 5
+    },
+    "1280": {
+     "tables": 5,
+     "stackedAfter": 0,
+     "ariaIdentical": 5,
+     "scopesIdentical": 5,
+     "lessonTablesWithTableRole": 5,
+     "lessonTables": 5
+    }
+   },
+   "bayesian-networks-causal-graphical-models": {
+    "390": {
+     "tables": 13,
+     "stackedAfter": 7,
+     "ariaIdentical": 13,
+     "scopesIdentical": 13,
+     "lessonTablesWithTableRole": 12,
+     "lessonTables": 13
+    },
+    "1280": {
+     "tables": 13,
+     "stackedAfter": 0,
+     "ariaIdentical": 13,
+     "scopesIdentical": 13,
+     "lessonTablesWithTableRole": 12,
+     "lessonTables": 13
+    }
+   },
+   "pandas-data-wrangling-joins-grouping": {
+    "390": {
+     "tables": 6,
+     "stackedAfter": 5,
+     "ariaIdentical": 2,
+     "scopesIdentical": 2,
+     "lessonTablesWithTableRole": 6,
+     "lessonTables": 6
+    },
+    "1280": {
+     "tables": 6,
+     "stackedAfter": 0,
+     "ariaIdentical": 2,
+     "scopesIdentical": 2,
+     "lessonTablesWithTableRole": 6,
+     "lessonTables": 6
+    }
+   },
+   "eigenvalues-eigenvectors": {
+    "390": {
+     "tables": 3,
+     "stackedAfter": 3,
+     "ariaIdentical": 3,
+     "scopesIdentical": 3,
+     "lessonTablesWithTableRole": 3,
+     "lessonTables": 3
+    },
+    "1280": {
+     "tables": 3,
+     "stackedAfter": 0,
+     "ariaIdentical": 3,
+     "scopesIdentical": 3,
+     "lessonTablesWithTableRole": 3,
+     "lessonTables": 3
+    }
+   },
+   "algebra-functions-exponentials-logarithms": {
+    "390": {
+     "tables": 3,
+     "stackedAfter": 2,
+     "ariaIdentical": 3,
+     "scopesIdentical": 3,
+     "lessonTablesWithTableRole": 3,
+     "lessonTables": 3
+    },
+    "1280": {
+     "tables": 3,
+     "stackedAfter": 0,
+     "ariaIdentical": 3,
+     "scopesIdentical": 3,
+     "lessonTablesWithTableRole": 3,
+     "lessonTables": 3
+    }
+   }
+  },
+  "misses": "bayesian-networks table 11 has an empty snapshot in both builds (inside a closed disclosure). pandas was rewritten by another agent before this run (11 tables before, 6 after); 5 of 6 after snapshots are identical to a before snapshot.",
+  "example": [
+   "- region \"Start with the question, then choose the structure\":",
+   "  - table \"Start with the question, then choose the structure\":",
+   "    - caption: Start with the question, then choose the structure",
+   "    - rowgroup:",
+   "      - row \"Question Useful structure What locates the answer?\":",
+   "        - columnheader \"Question\"",
+   "        - columnheader \"Useful structure\"",
+   "        - columnheader \"What locates the answer?\"",
+   "    - rowgroup:",
+   "      - row \"What is at position 9? Array or dynamic array An integer position in a sequence.\":",
+   "        - rowheader \"What is at position 9?\"",
+   "        - cell \"Array or dynamic array\"",
+   "        - cell \"An integer position in a sequence.\"",
+   "      - row \"What text was recorded? String An ordered sequence of text units with a defined encoding at I/O boundaries.\":"
+  ]
+ },
+ "labelAboveFix": {
+  "recordedOn": "2026-11-27",
+  "build": "dist-shared-table rebuilt 17:56 from lessons.css 0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+  "real32_390_allTopics": {
+   "pages": 134,
+   "lessonTables": 452,
+   "stacked": 452,
+   "sideways": 0,
+   "brokenNumbers": 0,
+   "htmlFontSize": "32px"
+  },
+  "unchangedVersusFirstBuild": {
+   "default1280": {
+    "same": 67,
+    "diff": 0
+   },
+   "default768": {
+    "same": 67,
+    "diff": 0
+   },
+   "real32_768": {
+    "same": 67,
+    "diff": 0
+   },
+   "skippedPagesWithChangedText": [
+    "arrays-strings-hash-maps",
+    "pandas-data-wrangling-joins-grouping",
+    "os-processes-virtual-memory-isolation",
+    "numpy-arrays-broadcasting-vectorization",
+    "complexity-analysis-recursion"
+   ]
+  },
+  "accessibilityLabelAbove": {
+   "arrays-strings-hash-maps": {
+    "tables": 5,
+    "labelAbove": 5,
+    "ariaIdenticalTo1280": 5
+   },
+   "bayesian-networks-causal-graphical-models": {
+    "tables": 13,
+    "labelAbove": 13,
+    "ariaIdenticalTo1280": 13
+   },
+   "evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae": {
+    "tables": 10,
+    "labelAbove": 10,
+    "ariaIdenticalTo1280": 10
+   }
+  },
+  "images": [
+   "images/after-arrays-mask-real32-390.png",
+   "images/after-arrays-question-real32-390.png"
+  ]
+ }
+}

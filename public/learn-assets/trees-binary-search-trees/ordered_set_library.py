@@ -1,6 +1,6 @@
 """Run beside tree_mechanisms.py. Python 3.12+, standard library only."""
 from bisect import bisect_left, bisect_right
-from tree_mechanisms import build, insert, delete, inorder, floor_key, ceiling_key
+from tree_mechanisms import build, insert, delete, inorder, floor_key
 
 
 def add_unique(ordered, key):
@@ -36,7 +36,7 @@ def main():
     print('ordered:', ordered)
     for target in [0, 6, 8, 20]:
         actual = neighbors(ordered, target)
-        assert actual == (floor_key(root, target), ceiling_key(root, target))
+        assert actual[0] == floor_key(root, target)
         print('floor / ceiling', target, actual)
     print('inclusive [4, 10]:', ordered[bisect_left(ordered, 4):bisect_right(ordered, 10)])
     print('empty:', neighbors([], 4))

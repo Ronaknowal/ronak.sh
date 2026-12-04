@@ -1,0 +1,527 @@
+{
+ "widths": {
+  "390": {
+   "rows": {
+    "20": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 21.7,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "21": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 21.7,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "22": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 21.7,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "23": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 21.7,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "24": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 21.7,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "25": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 21.7,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "26": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 21.7,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "27": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 21.7,
+     "results": [
+      "−1",
+      "0"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "28": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 21.7,
+     "results": [
+      "−1",
+      "0"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "29": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 21.7,
+     "results": [
+      "−1",
+      "0"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "30": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 21.7,
+     "results": [
+      "−1",
+      "0"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "input": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 21.7,
+     "results": [
+      "1",
+      "0"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    }
+   },
+   "fan": [
+    [
+     "−6",
+     "rgb(169, 198, 236)"
+    ],
+    [
+     "+35",
+     "rgb(236, 208, 151)"
+    ],
+    [
+     "+12",
+     "rgb(236, 208, 151)"
+    ],
+    [
+     "−15",
+     "rgb(169, 198, 236)"
+    ],
+    [
+     "+6",
+     "rgb(236, 208, 151)"
+    ],
+    [
+     "+9",
+     "rgb(236, 208, 151)"
+    ],
+    [
+     "+12",
+     "rgb(236, 208, 151)"
+    ],
+    [
+     "−5",
+     "rgb(169, 198, 236)"
+    ],
+    [
+     "48",
+     "rgb(236, 208, 151)"
+    ]
+   ]
+  },
+  "768": {
+   "rows": {
+    "20": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "21": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "22": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "23": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "24": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "25": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "26": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "27": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "0"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "28": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "0"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "29": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "0"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "30": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "0"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "input": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "1",
+      "0"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    }
+   },
+   "fan": [
+    [
+     "−6",
+     "rgb(169, 198, 236)"
+    ],
+    [
+     "+35",
+     "rgb(236, 208, 151)"
+    ],
+    [
+     "+12",
+     "rgb(236, 208, 151)"
+    ],
+    [
+     "−15",
+     "rgb(169, 198, 236)"
+    ],
+    [
+     "+6",
+     "rgb(236, 208, 151)"
+    ],
+    [
+     "+9",
+     "rgb(236, 208, 151)"
+    ],
+    [
+     "+12",
+     "rgb(236, 208, 151)"
+    ],
+    [
+     "−5",
+     "rgb(169, 198, 236)"
+    ],
+    [
+     "48",
+     "rgb(236, 208, 151)"
+    ]
+   ]
+  },
+  "1280": {
+   "rows": {
+    "20": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "21": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "22": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "23": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "24": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "25": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "26": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "−1"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "27": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "0"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "28": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "0"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "29": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "0"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "30": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "−1",
+      "0"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    },
+    "input": {
+     "overflowPx": 0,
+     "split": 0,
+     "font": 26,
+     "results": [
+      "1",
+      "0"
+     ],
+     "html": "32px",
+     "pageOverflow": false
+    }
+   },
+   "fan": [
+    [
+     "−6",
+     "rgb(169, 198, 236)"
+    ],
+    [
+     "+35",
+     "rgb(236, 208, 151)"
+    ],
+    [
+     "+12",
+     "rgb(236, 208, 151)"
+    ],
+    [
+     "−15",
+     "rgb(169, 198, 236)"
+    ],
+    [
+     "+6",
+     "rgb(236, 208, 151)"
+    ],
+    [
+     "+9",
+     "rgb(236, 208, 151)"
+    ],
+    [
+     "+12",
+     "rgb(236, 208, 151)"
+    ],
+    [
+     "−5",
+     "rgb(169, 198, 236)"
+    ],
+    [
+     "48",
+     "rgb(236, 208, 151)"
+    ]
+   ]
+  }
+ },
+ "errors": []
+}

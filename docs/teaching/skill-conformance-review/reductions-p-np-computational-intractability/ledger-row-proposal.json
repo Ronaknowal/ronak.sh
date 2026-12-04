@@ -1,0 +1,84 @@
+{
+ "topicId": "reductions-p-np-computational-intractability",
+ "row": {
+  "revision": 3,
+  "deliveryMode": "full",
+  "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-11-27T22:19:39.715Z",
+   "manuscript": "src/learn/data/topics/reductions-p-np-computational-intractability.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/IntractabilityFigures.jsx",
+   "files": {
+    "src/learn/data/topics/reductions-p-np-computational-intractability.jsx": "0ef746721043bb54422732ad33ef3a43cef8f087caa7ab9b287de855cc492057",
+    "src/learn/components/lesson-labs/IntractabilityFigures.jsx": "1616116f7d2d45c56bbea6e4bafc01c9fb9f637e3a3e614a5739bda08fe9a24b",
+    "src/learn/components/lesson-labs/IntractabilityLabs.jsx": "fad4bfc90d5fc757bf5af91cc4a4ca81887346be1f4cbfe4fa97eac015b55657",
+    "src/learn/components/lesson-labs/intractability-labs.css": "656ea80c5e2d4c4e7e1a47588450ced0128e7988007dfc7aad231c64f6757adf",
+    "src/learn/data/intractability-models.js": "c13102a2c24cacca5dee058e240111248e4c9d8ae3d6551e39b8e954cedf971a",
+    "src/learn/data/intractability-examples.js": "412780dc00a818f95d607632d8a8b8bcd56b307c59c63000b92dbd9ce3e32b6e",
+    "src/learn/data/practice/reductions-p-np-computational-intractability.js": "28cf0a4b5d31bb83c2c47b99401e06c13d75468a41ee447f5994c81e7965dac4"
+   }
+  },
+  "implementation": {
+   "status": "in-progress"
+  },
+  "nextAction": "Independent closure review of the 2026-11-28 conformance corrections (new exercises 4/6/7, reduction-map, clique-cover, encoding, self-reduction and branch-tree drawings, inline split cover labs), then integration.",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "full",
+    "content": {
+     "status": "complete"
+    },
+    "implementation": {
+     "status": "complete"
+    },
+    "record": "docs/teaching/REDUCTIONS-INTRACTABILITY-VERIFICATION.md",
+    "legacyReview": true
+   },
+   {
+    "revision": 2,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:50.471Z",
+     "manuscript": "src/learn/data/topics/reductions-p-np-computational-intractability.jsx",
+     "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+     "files": {
+      "src/learn/data/topics/reductions-p-np-computational-intractability.jsx": "fdc5875df4716b099c7744fb0508eda600b14450da65c489d88ed71313f0379e",
+      "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+      "src/learn/data/curriculum/blueprints/reductions-p-np-computational-intractability.js": "3287106311cec76776e2ca90955f8049b718b2c4120c3344b0a2b99e3a82f991",
+      "src/learn/data/intractability-examples.js": "9877de555b4d9733ac9aff60e55cad039d9a3f321b9321ae44a4d443e85ee22b"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:50.473Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/reductions-p-np-computational-intractability.jsx": "fdc5875df4716b099c7744fb0508eda600b14450da65c489d88ed71313f0379e",
+      "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+      "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+      "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+      "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+      "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+      "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+      "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+      "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+      "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+      "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+      "src/learn/components/lesson-labs/IntractabilityLabs.jsx": "3695031b8b45159aad797dbd58e399b7788ef8136c7337ca2a538ccb98bdd2fc",
+      "src/learn/data/intractability-models.js": "6bd3e87f56fd2a73c6dc279474e53ee6495a4e32bc54540216c3ec67fd96c168",
+      "src/learn/components/lesson-labs/intractability-labs.css": "af67fc775a82b26b81dbc59c22f00f8c0b5c414bfae14d5e573c883735edab2a",
+      "src/learn/data/intractability-examples.js": "9877de555b4d9733ac9aff60e55cad039d9a3f321b9321ae44a4d443e85ee22b",
+      "src/learn/data/practice/reductions-p-np-computational-intractability.js": "a46d15d2a9fb6008bd4320ed5a4e9c9bca812eec391a94f2199143917be5403e",
+      "src/learn/data/curriculum/blueprints/reductions-p-np-computational-intractability.js": "3287106311cec76776e2ca90955f8049b718b2c4120c3344b0a2b99e3a82f991"
+     }
+    },
+    "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+   }
+  ]
+ }
+}

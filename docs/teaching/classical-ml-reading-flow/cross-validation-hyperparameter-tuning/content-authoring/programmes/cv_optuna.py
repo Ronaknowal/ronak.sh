@@ -11,7 +11,9 @@ def objective(trial):
     model.set_params(
         classify__n_neighbors=trial.suggest_int("neighbors", 1, 21, step=2),
         classify__p=trial.suggest_int("distance_power", 1, 2),
-        classify__weights=trial.suggest_categorical("weights", ["uniform", "distance"]),
+        classify__weights=trial.suggest_categorical(
+            "weights", ["uniform", "distance"]
+        ),
     )
     scores = cross_val_score(
         model, X, y, cv=splits, scoring="accuracy", n_jobs=1,

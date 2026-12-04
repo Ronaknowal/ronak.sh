@@ -323,7 +323,7 @@ print("suggestions:", trie.suggestions("app", 3))
     expected: "shortest: a\nlongest: apple\nno match: None\nsuggestions: ['app', 'apple']",
   },
   smallestPractice: {
-    title: 'Solution: retain the smallest k occurrences',
+    title: 'Solution: retain the k fastest requests',
     code: `import heapq
 
 def smallest_k(values, k):
@@ -339,12 +339,13 @@ def smallest_k(values, k):
             heapq.heappushpop(negative_heap, -value)
     return sorted(-value for value in negative_heap)
 
-print(smallest_k([5, 1, 9, 3, 9, 2], 3))
-print(smallest_k([2, 2, -1], 4))
-print(smallest_k([5, 1], 0))
+latencies_ms = [420, 170, 580, 170, 330, 610, 250]
+print(smallest_k(latencies_ms, 3))
+print(smallest_k([800, 800, 95], 4))
+print(smallest_k([420, 170], 0))
 assert smallest_k([], 2) == []
 `,
-    expected: '[1, 2, 3]\n[-1, 2, 2]\n[]',
+    expected: '[170, 170, 250]\n[95, 800, 800]\n[]',
   },
   heapSort: {
     title: 'Optional: sort in place by shrinking a max-heap',

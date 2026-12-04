@@ -1,4 +1,4 @@
-"""N9: a source score times a decoder column is a channel contribution."""
+"""A source score times a decoder column is a channel contribution."""
 import numpy as np
 from sklearn.decomposition import FastICA
 from constructed_sources import constructed_sources
@@ -36,7 +36,7 @@ def main():
     reduced = PopulationWhitening.fit(plane, 2)
     query3 = np.array([[1., 2., 3.]])
     projected = reduced.inverse_transform(reduced.transform(query3))
-    print("retained_projection", projected, "residual", query3-projected,
+    print("kept_projection", projected, "residual", query3-projected,
           "restore_residual_policy", projected+(query3-projected))
     try:
         fitted.remove(query, [0, 0])

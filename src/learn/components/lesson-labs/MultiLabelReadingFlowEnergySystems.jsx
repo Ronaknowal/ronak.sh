@@ -58,16 +58,17 @@ function LinearCircuit({
   point,
   forward
 }) {
-  return <MultiLabelCanvas
+  return <><MultiLabelCanvas
     width={1420}
     height={1720}
+    bands={[[0, 110, 305, 1100], [300, 110, 316, 1100], [611, 110, 305, 1100], [916, 110, 420, 1100], [540, 1230, 336, 450], [876, 1230, 344, 450]]}
     title="Actual G3 linear fitted state: eight original inputs, sixteen encoded/scaled coordinates, two coefficient products per coordinate, connected sum and target inverse operations"
   >
     <text x={16} y={30}>Saved G3 · output Heating amber / Cooling blue · original CSV input has eight coordinates</text>
     <text x={16} y={85}>Feature assembly: 6 numeric + 4 orientation indicators + 6 distribution indicators = 16</text>
     <text x={16} y={141}>Original X1…X8</text>
-    <text x={314} y={141}>Encoded, training-scaled</text>
-    <text x={671} y={141}>Output coefficient × coordinate</text>
+    <text x={314} y={141}>encoded, scaled</text>
+    <text x={671} y={141}>coefficient × value</text>
     {point.map((value, j) => {
       const destinations = j < 5 ? [j] : j === 5 ? [6, 7, 8, 9] : j === 6 ? [5] : [10, 11, 12, 13, 14, 15];
       return <g key={j}>
@@ -115,11 +116,6 @@ function LinearCircuit({
         </g>)}
       </g>;
     })}
-    <text x={16} y={893}>Orientation X6 makes 4 indicators.</text>
-    <text x={16} y={933}>Distribution X8 makes 6 indicators.</text>
-    <text x={16} y={988}>Numeric order: X1–5, then X7.</text>
-    <text x={16} y={1034}>Every fitted zero is an actual 0,</text>
-    <text x={16} y={1074}>not an unavailable score.</text>
     {[0, 1].map(j => {
       const x = 738 + j * 293;
       return <g key={j}>
@@ -141,23 +137,26 @@ function LinearCircuit({
         <circle cx={x} cy={1377} r={21} fill="#111114" stroke={colors[j]} />
         <text x={x} y={1384} textAnchor="middle">+</text>
         <text
-          x={x + 35}
+          x={j ? x + 30 : x - 30}
+          textAnchor={j ? 'start' : 'end'}
           y={1384}
           style={{
             fill: colors[j]
           }}
-        >bias {number(saved.savedLinear.intercept[j])}</text>
+        >b {number(saved.savedLinear.intercept[j])}</text>
         <text
-          x={x - 120}
+          x={j ? x + 30 : x - 24}
           y={1429}
+          textAnchor={j ? 'start' : 'end'}
           style={{
             fill: colors[j]
           }}
-        >standardized {number(forward.standardized[j])}</text>
+        >scaled {number(forward.standardized[j])}</text>
         <circle cx={x} cy={1472} r={21} fill="#111114" stroke={colors[j]} />
         <text x={x} y={1479} textAnchor="middle">×</text>
         <text
-          x={x + 35}
+          x={j ? x + 30 : x - 30}
+          textAnchor={j ? 'start' : 'end'}
           y={1479}
           style={{
             fill: colors[j]
@@ -166,7 +165,8 @@ function LinearCircuit({
         <circle cx={x} cy={1558} r={21} fill="#111114" stroke={colors[j]} />
         <text x={x} y={1565} textAnchor="middle">+</text>
         <text
-          x={x + 35}
+          x={j ? x + 30 : x - 30}
+          textAnchor={j ? 'start' : 'end'}
           y={1565}
           style={{
             fill: colors[j]
@@ -178,14 +178,12 @@ function LinearCircuit({
           style={{
             fill: colors[j]
           }}
-        >{names[j]} prediction {number(forward.prediction[j])}</text>
+        >{names[j]} = {number(forward.prediction[j])}</text>
       </g>;
     })}
-    <text x={16} y={1370}>Only height has a nonzero coefficient row.</text>
-    <text x={16} y={1412}>Height mean 5.25 / scale 1.75 were</text>
-    <text x={16} y={1454}>fitted on training, not this query.</text>
-    <text x={16} y={1699}>Observed truth enters only the residual table below.</text>
-  </MultiLabelCanvas>;
+  </MultiLabelCanvas>
+    <p>Orientation X6 makes 4 indicators and distribution X8 makes 6; the numeric order is X1–5, then X7. Every fitted zero is an actual 0, not an unavailable score. Only height has a nonzero coefficient row, and its mean 5.25 and scale 1.75 were fitted on training rows, not on this query. Observed truth enters only the residual table below.</p>
+  </>;
 }
 function ForestCircuit({
   model,

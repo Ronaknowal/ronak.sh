@@ -1,0 +1,86 @@
+{
+  "base": "http://localhost:5967",
+  "when": "2026-11-27T10:24:23.925Z",
+  "runs": {
+    "real32-1280": {
+      "errors": [],
+      "problems": [],
+      "states": 46,
+      "fonts": {
+        "html": "32px",
+        "prose": "32px"
+      },
+      "figureMinLabel": 21.759890891790704,
+      "overflow": 0,
+      "tablesScrolling": [],
+      "labMinLabel": 21.759667104098515,
+      "leaks": [],
+      "practiceOpened": 7,
+      "practiceText": "4363 chars checked"
+    },
+    "real32-768": {
+      "errors": [],
+      "problems": [],
+      "states": 46,
+      "fonts": {
+        "html": "32px",
+        "prose": "32px"
+      },
+      "figureMinLabel": 21.759890891790704,
+      "overflow": 0,
+      "tablesScrolling": [],
+      "labMinLabel": 21.759667104098515,
+      "leaks": [],
+      "practiceOpened": 7,
+      "practiceText": "4363 chars checked"
+    },
+    "real32-390": {
+      "errors": [],
+      "problems": [],
+      "states": 46,
+      "fonts": {
+        "html": "32px",
+        "prose": "32px"
+      },
+      "figureMinLabel": 12.205128205128206,
+      "overflow": 0,
+      "tablesScrolling": [],
+      "labMinLabel": 12.395832840767191,
+      "leaks": [],
+      "practiceOpened": 7,
+      "practiceText": "4363 chars checked"
+    },
+    "default-1280": {
+      "errors": [],
+      "problems": [],
+      "states": 46,
+      "fonts": {
+        "html": "16px",
+        "prose": "16px"
+      },
+      "figureMinLabel": 10.879671605683782,
+      "overflow": 0,
+      "tablesScrolling": [],
+      "labMinLabel": 10.879556859351919,
+      "leaks": [],
+      "practiceOpened": 7,
+      "practiceText": "4363 chars checked"
+    },
+    "default-390": {
+      "errors": [],
+      "problems": [],
+      "states": 46,
+      "fonts": {
+        "html": "16px",
+        "prose": "16px"
+      },
+      "figureMinLabel": 10.879671605683782,
+      "overflow": 0,
+      "tablesScrolling": [],
+      "labMinLabel": 10.879556859351919,
+      "leaks": [],
+      "practiceOpened": 7,
+      "practiceText": "4363 chars checked"
+    }
+  }
+}

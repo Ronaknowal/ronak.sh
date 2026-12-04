@@ -1,0 +1,87 @@
+{
+  "anatomy": {
+    "size": 9,
+    "height": 3,
+    "edges": 8,
+    "depth13": 3,
+    "leaves": [
+      1,
+      4,
+      7,
+      13
+    ]
+  },
+  "search": {
+    "comparisons14": [
+      3,
+      9
+    ],
+    "insert5": "4 < key < 6, right link of 4",
+    "insert6": "duplicate"
+  },
+  "checkpoint": {
+    "replaces": 60,
+    "leftOf80": 70,
+    "inorder": [
+      30,
+      60,
+      65,
+      70,
+      80,
+      90
+    ]
+  },
+  "floor": {
+    "steps": [
+      "8",
+      "3:c",
+      "6",
+      "4:c"
+    ],
+    "candidate": 4
+  },
+  "shapes": {
+    "chainHeight": 6,
+    "rebuiltHeight": 2,
+    "find7": [
+      7,
+      3
+    ]
+  },
+  "diameter": {
+    "sample": 6,
+    "second": {
+      "diameter": 4,
+      "throughRoot": 3
+    }
+  },
+  "practiceA": [
+    25,
+    30,
+    70,
+    null
+  ],
+  "practiceB": {
+    "minimumNodes": 4,
+    "example": "40 → left 20 → right 30 → right 45"
+  },
+  "practiceC": {
+    "height": 5,
+    "diameter": 8,
+    "throughRoot": 6
+  },
+  "leakScan": {
+    "phrases": 11,
+    "sources": [
+      "body",
+      "bridge",
+      "labs",
+      "models",
+      "output",
+      "mechanisms",
+      "library",
+      "examples"
+    ],
+    "leaks": []
+  }
+}

@@ -1,6 +1,5 @@
 import { H2, H3 } from "../../components/content/Headings.jsx";
-import { Prose } from "../../components/content/Prose.jsx";
-import { NeuralTable } from "../../components/lesson-labs/NeuralLessonElements.jsx";
+import { Prose as BaseProse } from "../../components/content/Prose.jsx";
 import { Math as InlineMath, MathBlock } from "../../components/content/Math.jsx";
 import { CodeBlock } from "../../components/content/Code.jsx";
 import { MessageOutputFigure, VocabularyMatrixFigure, OutputKindsFigure, GroupBoundaryFigure, SupportAllocationFigure, ObservedMaskFigure } from "../../components/lesson-labs/MultiLabelReadingFlowFoundation.jsx";
@@ -29,6 +28,19 @@ import { RecordedTextInventoryFigure } from "../../components/lesson-labs/MultiL
 import { RecordedTextCostFigure, CensoredOutputContractFigure } from "../../components/lesson-labs/MultiLabelReadingFlowTextCost.jsx";
 import { MultiLabelSupportingFiles } from "../../components/lesson-labs/MultiLabelReadingFlowFiles.jsx";
 import { MultiLabelProgramSource } from "../../components/lesson-labs/MultiLabelReadingFlowPrograms.jsx";
+import { MultiLabelTable, Notation } from "../../components/lesson-labs/MultiLabelReadingFlowControls.jsx";
+
+// Topic tables wrap, then read as labelled rows when the column is too narrow; they never scroll sideways.
+function TopicTable({ caption, headers, rows }) {
+  return <MultiLabelTable caption={caption}>
+    <thead><tr>{headers.map((header, index) => <th key={index} scope="col">{header}</th>)}</tr></thead>
+    <tbody>{rows.map((row, index) => <tr key={index}>{row.map((cell, column) => column === 0 ? <th key={column} scope="row">{cell}</th> : <td key={column}>{cell}</td>)}</tr>)}</tbody>
+  </MultiLabelTable>;
+}
+
+function Prose({ children, ...props }) {
+  return <BaseProse {...props}><Notation>{children}</Notation></BaseProse>;
+}
 const contexts = [
   {
     "key": "section-1-0",
@@ -1564,7 +1576,7 @@ function MultiLabelFoundationContent() {
 
 <ObservedMaskFigure />
 
-<Prose>{"The mask M has the target's shape. M_ij=1 permits the loss term for an observed answer; M_ij=0 gates it out. Follow the surviving cells into each output's sum and count n_j=Σ_iM_ij. A zero n_j means that output has no observed training answers. It cannot support a supervised fit. Toggle a cell and inspect the changed denominator, then Reset to restore both mask and editor state."}</Prose>
+<Prose>{"The mask M has the target's shape. M_ij=1 permits the loss term for an observed answer; M_ij=0 gates it out. Follow the surviving cells into each output's sum and count n_j=Σ_i M_ij. A zero n_j means that output has no observed training answers. It cannot support a supervised fit. Toggle a cell and inspect the changed denominator, then Reset to restore both mask and editor state."}</Prose>
 
 <Prose>{"Two reductions answer different weighting questions. A mean over all observed cells weights labels in proportion to their observed counts. A sum of per-output observed means weights each supported output equally: J=Σ_j[n_j⁻¹Σ_i M_ij ℓ_ij]. Our observed-head program uses the latter. Section 4 derives its gradient. A mask is bookkeeping for observed risk; it does not correct a biased observation process. If people annotate only obvious urgent cases, the observed Urgent sample differs from the population. Recovering population risk needs assumptions about that selection mechanism—for example, known nonzero observation probabilities for importance weighting—not merely multiplication by M."}</Prose>
 
@@ -1713,7 +1725,7 @@ function MultiLabelFoundationContent() {
 
 <ChainAnatomyFigure />
 
-<Prose>{"A "}<strong>{"classifier chain"}</strong>{" orders the output questions. During teacher-forced training, stage A receives the original d features, stage B receives those features plus true A, and stage C receives the features plus true A/B. At serving, A is predicted first; B receives predicted A; C receives the predicted prefix. Follow the distinct true-bit and predicted-bit ports. Changing order changes stage widths and information available to each stage, while the final inverse permutation restores each output to its original named column."}</Prose>
+<Prose>{"A "}<strong>{"classifier chain"}</strong>{" orders the output questions. During teacher-forced training, stage A receives the original d features, stage B receives those features plus true A, and stage C receives the features plus true A/B. At serving, A is predicted first; B receives predicted A; C receives the predicted prefix. Follow the distinct true-bit ports y and predicted-bit ports ŷ. Changing order changes stage widths and information available to each stage, while the final inverse permutation restores each output to its original named column."}</Prose>
 
 <Prose>{"The probability chain rule writes a complete conditional law as P(y|x)=Π_j P(y_{π_j}|x,y_{π_1},…,y_{π_{j−1}}) for an order π. Every exact distribution has such a factorization. That algebra does not say one label causes another, nor that a fitted collection of restricted classifiers estimates every factor accurately. Hard sequential prediction uses one path through that law, not necessarily the best vector for the chosen loss."}</Prose>
 
@@ -1758,7 +1770,7 @@ function MultiLabelFoundationContent() {
 
 <Prose>{"The first two heads create coordinates u=OR(a,b) and v=AND(a,b), using scores a+b−.5 and a+b−1.5. The third head thresholds u−v−.5. Trace 01: OR score .5 gives u=1, AND score −.5 gives v=0, and XOR score .5 gives 1. At 11 the transformed point is (1,1), so the last score is −.5 and XOR is 0. The raw square and transformed plane keep corner IDs visible: 01 and 10 coincide at (1,0), with both source IDs attached. The new representation makes the desired boundary linear in its displayed coordinates."}</Prose>
 
-<NeuralTable caption={"OR/AND/XOR restricted-class witness · all four unperturbed corners"} headers={[<>{"Raw (a,b)"}</>,<>{"OR/A"}</>,<>{"AND/B"}</>,<>{"XOR/C"}</>,<>{"(u,v)"}</>,<>{"Last score"}</>]} rows={[[<>{"00"}</>,<>{"0"}</>,<>{"0"}</>,<>{"0"}</>,<>{"(0,0)"}</>,<>{"−.5"}</>],[<>{"01"}</>,<>{"1"}</>,<>{"0"}</>,<>{"1"}</>,<>{"(1,0)"}</>,<>{".5"}</>],[<>{"10"}</>,<>{"1"}</>,<>{"0"}</>,<>{"1"}</>,<>{"(1,0)"}</>,<>{".5"}</>],[<>{"11"}</>,<>{"1"}</>,<>{"1"}</>,<>{"0"}</>,<>{"(1,1)"}</>,<>{"−.5"}</>]]} />
+<TopicTable caption={"OR/AND/XOR restricted-class witness · all four unperturbed corners"} headers={[<>{"Raw (a,b)"}</>,<>{"OR/A"}</>,<>{"AND/B"}</>,<>{"XOR/C"}</>,<>{"(u,v)"}</>,<>{"Last score"}</>]} rows={[[<>{"00"}</>,<>{"0"}</>,<>{"0"}</>,<>{"0"}</>,<>{"(0,0)"}</>,<>{"−.5"}</>],[<>{"01"}</>,<>{"1"}</>,<>{"0"}</>,<>{"1"}</>,<>{"(1,0)"}</>,<>{".5"}</>],[<>{"10"}</>,<>{"1"}</>,<>{"0"}</>,<>{"1"}</>,<>{"(1,0)"}</>,<>{".5"}</>],[<>{"11"}</>,<>{"1"}</>,<>{"1"}</>,<>{"0"}</>,<>{"(1,1)"}</>,<>{"−.5"}</>]]} />
 
 <Prose>{"This is a fixed representation witness, not evidence that a particular fit discovered these heads. It can be written as chain A→B→C: B ignores A, while C ignores the raw inputs and uses A/B. Training with true prefixes supplies the desired transformed bits; serving must obtain them from previous heads. At raw 11, flip the served AND bit from 1 to 0 below the picture. The last score becomes +.5 and the XOR decision becomes 1 although the desired answer remains 0. The operation clarifies both useful representation and error propagation."}</Prose>
 
@@ -1774,7 +1786,7 @@ function MultiLabelFoundationContent() {
 
 <MultiLabelProgramSource context={contexts[15]} />
 
-<Prose>{"The exact-fraction program computes those masses. Practice E changes the mixture share. Statistical association alone does not tell us whether the appropriate improvement is a label interaction, a better measured context variable or a more expressive model of existing inputs."}</Prose>
+<Prose>{"The exact-fraction program computes those masses. Practice E gives the two labels different rates inside each context. Statistical association alone does not tell us whether the appropriate improvement is a label interaction, a better measured context variable or a more expressive model of existing inputs."}</Prose>
 
 <Prose>{"A shared multilabel tree also needs a declared criterion. Does adding marginal entropies assert a factorized joint distribution?"}</Prose>
 
@@ -2100,7 +2112,7 @@ function MultiLabelFoundationContent() {
 
 <Prose>{"Input covariance K=[[1,.8],[.8,1]] and output covariance B=[[1,ρ],[ρ,1]] produce point-major K⊗B on coordinates (x0,A),(x0,B),(x1,A),(x1,B). Follow each 2×2 block: same-input cross-output covariance is ρ, cross-input cross-output covariance is .8ρ. At ρ=.5, observing noiseless value 1 at (x0,A) yields conditional mean .4 at (x1,B), and variance 1−.4²=.84. Negative ρ changes the mean's sign; B=I removes this cross-output covariance. These are actual covariance entries and conditional operations, not a correlation-shaped decoration."}</Prose>
 
-<Prose>{"B has eigenvalues 1±ρ, so |ρ|≤1 is needed for positive semidefiniteness. Endpoint semidefinite matrices do not authorize arbitrary inversion. Our one-observation conditioning divides only by its explicitly positive observed marginal variance. "}<code>{"output_kernel"}</code>{" validates symmetric PSD operands and point-major labels; "}<code>{"condition_one"}</code>{" implements μ=cross/variance×observed_value and Σ_cond=Σ−cross·crossᵀ/variance. Full multi-observation solves or operator-valued kernel fitting need additional assumptions and code beyond this bounded mechanism."}</Prose>
+<Prose>{"B has eigenvalues 1±ρ, so |ρ|≤1 is needed for positive semidefiniteness. Endpoint semidefinite matrices do not authorize arbitrary inversion. Our one-observation conditioning divides only by its explicitly positive observed marginal variance. "}<code>{"output_kernel"}</code>{" validates symmetric PSD operands and point-major labels; "}<code>{"condition_one"}</code>{" implements μ=(cross/variance)×(observed value) and Σ_cond=Σ−cross·crossᵀ/variance. Full multi-observation solves or operator-valued kernel fitting need additional assumptions and code beyond this bounded mechanism."}</Prose>
 
 <Prose>{"The inspected ordinary "}<code>{"GaussianProcessRegressor"}</code>{" multi-target API uses a shared scalar input kernel with independent output covariance slices; supplying two target columns does not inject this arbitrary B. The "}<a href={"/learn/topic/gaussian-processes-regression-classification"}>{"Gaussian Processes lesson"}</a>{" provides the output-index kernel connection. Here the local constructor and conditional result are complete before that extension, and a nonzero cross-covariance is not itself evidence of improved prediction."}</Prose>
 
@@ -2143,9 +2155,9 @@ function MultiLabelFoundationContent() {
 
 <Prose>{"The completed fixed comparison below rounds displayed errors to six decimal places. Every candidate is valid and emitted no warning. Raw RMSE/MAE remain in supplied heating/cooling load units; only the two combined columns divide by the frozen training standard deviations. The mean baseline is a separate thirteenth report row, not a thirteenth fitted candidate."}</Prose>
 
-<NeuralTable caption={"16. Produce one honest real-data report and retain the text case"} headers={[<>{"Recipe"}</>,<>{"Validation Heating RMSE"}</>,<>{"Validation Cooling RMSE"}</>,<>{"Validation combined"}</>,<>{"Test Heating RMSE"}</>,<>{"Test Cooling RMSE"}</>,<>{"Test combined"}</>,<>{"Locked role"}</>]} rows={[[<>{"R1"}</>,<>{"6.170138"}</>,<>{"6.540458"}</>,<>{"0.601270"}</>,<>{"1.623205"}</>,<>{"2.030487"}</>,<>{"0.173217"}</>,<>{"Unselected"}</>],[<>{"R2"}</>,<>{"6.052515"}</>,<>{"6.397514"}</>,<>{"0.588922"}</>,<>{"1.672395"}</>,<>{"2.057911"}</>,<>{"0.176811"}</>,<>{"Unselected"}</>],[<>{"R3"}</>,<>{"5.232803"}</>,<>{"5.515026"}</>,<>{"0.508383"}</>,<>{"1.712937"}</>,<>{"2.060046"}</>,<>{"0.178780"}</>,<>{"R family"}</>],[<>{"S1"}</>,<>{"4.944657"}</>,<>{"5.286681"}</>,<>{"0.484045"}</>,<>{"9.944048"}</>,<>{"9.453105"}</>,<>{"0.916239"}</>,<>{"Unselected"}</>],[<>{"S2"}</>,<>{"4.841239"}</>,<>{"5.271282"}</>,<>{"0.478540"}</>,<>{"9.772437"}</>,<>{"9.367920"}</>,<>{"0.904210"}</>,<>{"S family"}</>],[<>{"S3"}</>,<>{"4.947310"}</>,<>{"5.287823"}</>,<>{"0.484223"}</>,<>{"9.948256"}</>,<>{"9.465176"}</>,<>{"0.917019"}</>,<>{"Unselected"}</>],[<>{"I1"}</>,<>{"4.561078"}</>,<>{"6.026999"}</>,<>{"0.502330"}</>,<>{"8.512216"}</>,<>{"9.517260"}</>,<>{"0.853485"}</>,<>{"Unselected"}</>],[<>{"I2"}</>,<>{"4.488988"}</>,<>{"5.936031"}</>,<>{"0.494598"}</>,<>{"8.504204"}</>,<>{"9.525014"}</>,<>{"0.853493"}</>,<>{"I family; strongest validation-selected independent"}</>],[<>{"I3"}</>,<>{"4.797559"}</>,<>{"6.194194"}</>,<>{"0.521323"}</>,<>{"8.831856"}</>,<>{"9.588333"}</>,<>{"0.871638"}</>,<>{"Unselected"}</>],[<>{"G1"}</>,<>{"5.849496"}</>,<>{"5.901050"}</>,<>{"0.555487"}</>,<>{"1.846383"}</>,<>{"2.288049"}</>,<>{"0.195984"}</>,<>{"Unselected"}</>],[<>{"G2"}</>,<>{"4.336582"}</>,<>{"4.402579"}</>,<>{"0.413164"}</>,<>{"1.643396"}</>,<>{"1.950524"}</>,<>{"0.170265"}</>,<>{"Unselected"}</>],[<>{"G3"}</>,<>{"3.901285"}</>,<>{"2.856064"}</>,<>{"0.318082"}</>,<>{"8.358228"}</>,<>{"7.881490"}</>,<>{"0.767012"}</>,<>{"Overall; G family"}</>],[<>{"dummy"}</>,<>{"5.486086"}</>,<>{"4.491020"}</>,<>{"0.470337"}</>,<>{"10.422045"}</>,<>{"9.889214"}</>,<>{"0.959394"}</>,<>{"Mean baseline"}</>]]} />
+<TopicTable caption={"16. Produce one honest real-data report and retain the text case"} headers={[<>{"Recipe"}</>,<>{"Validation Heating RMSE"}</>,<>{"Validation Cooling RMSE"}</>,<>{"Validation combined"}</>,<>{"Test Heating RMSE"}</>,<>{"Test Cooling RMSE"}</>,<>{"Test combined"}</>,<>{"Locked role"}</>]} rows={[[<>{"R1"}</>,<>{"6.170138"}</>,<>{"6.540458"}</>,<>{"0.601270"}</>,<>{"1.623205"}</>,<>{"2.030487"}</>,<>{"0.173217"}</>,<>{"Unselected"}</>],[<>{"R2"}</>,<>{"6.052515"}</>,<>{"6.397514"}</>,<>{"0.588922"}</>,<>{"1.672395"}</>,<>{"2.057911"}</>,<>{"0.176811"}</>,<>{"Unselected"}</>],[<>{"R3"}</>,<>{"5.232803"}</>,<>{"5.515026"}</>,<>{"0.508383"}</>,<>{"1.712937"}</>,<>{"2.060046"}</>,<>{"0.178780"}</>,<>{"R family"}</>],[<>{"S1"}</>,<>{"4.944657"}</>,<>{"5.286681"}</>,<>{"0.484045"}</>,<>{"9.944048"}</>,<>{"9.453105"}</>,<>{"0.916239"}</>,<>{"Unselected"}</>],[<>{"S2"}</>,<>{"4.841239"}</>,<>{"5.271282"}</>,<>{"0.478540"}</>,<>{"9.772437"}</>,<>{"9.367920"}</>,<>{"0.904210"}</>,<>{"S family"}</>],[<>{"S3"}</>,<>{"4.947310"}</>,<>{"5.287823"}</>,<>{"0.484223"}</>,<>{"9.948256"}</>,<>{"9.465176"}</>,<>{"0.917019"}</>,<>{"Unselected"}</>],[<>{"I1"}</>,<>{"4.561078"}</>,<>{"6.026999"}</>,<>{"0.502330"}</>,<>{"8.512216"}</>,<>{"9.517260"}</>,<>{"0.853485"}</>,<>{"Unselected"}</>],[<>{"I2"}</>,<>{"4.488988"}</>,<>{"5.936031"}</>,<>{"0.494598"}</>,<>{"8.504204"}</>,<>{"9.525014"}</>,<>{"0.853493"}</>,<>{"I family; strongest validation-selected independent"}</>],[<>{"I3"}</>,<>{"4.797559"}</>,<>{"6.194194"}</>,<>{"0.521323"}</>,<>{"8.831856"}</>,<>{"9.588333"}</>,<>{"0.871638"}</>,<>{"Unselected"}</>],[<>{"G1"}</>,<>{"5.849496"}</>,<>{"5.901050"}</>,<>{"0.555487"}</>,<>{"1.846383"}</>,<>{"2.288049"}</>,<>{"0.195984"}</>,<>{"Unselected"}</>],[<>{"G2"}</>,<>{"4.336582"}</>,<>{"4.402579"}</>,<>{"0.413164"}</>,<>{"1.643396"}</>,<>{"1.950524"}</>,<>{"0.170265"}</>,<>{"Unselected"}</>],[<>{"G3"}</>,<>{"3.901285"}</>,<>{"2.856064"}</>,<>{"0.318082"}</>,<>{"8.358228"}</>,<>{"7.881490"}</>,<>{"0.767012"}</>,<>{"Overall; G family"}</>],[<>{"dummy"}</>,<>{"5.486086"}</>,<>{"4.491020"}</>,<>{"0.470337"}</>,<>{"10.422045"}</>,<>{"9.889214"}</>,<>{"0.959394"}</>,<>{"Mean baseline"}</>]]} />
 
-<NeuralTable caption={"16. Produce one honest real-data report and retain the text case"} headers={[<>{"Recipe"}</>,<>{"Validation Heating MAE"}</>,<>{"Validation Cooling MAE"}</>,<>{"Test Heating MAE"}</>,<>{"Test Cooling MAE"}</>]} rows={[[<>{"R1"}</>,<>{"5.485628"}</>,<>{"6.195791"}</>,<>{"1.424748"}</>,<>{"1.411260"}</>],[<>{"R2"}</>,<>{"5.360749"}</>,<>{"6.042864"}</>,<>{"1.481165"}</>,<>{"1.497044"}</>],[<>{"R3"}</>,<>{"4.598695"}</>,<>{"5.187732"}</>,<>{"1.506374"}</>,<>{"1.668559"}</>],[<>{"S1"}</>,<>{"4.704005"}</>,<>{"5.203068"}</>,<>{"8.480469"}</>,<>{"8.105092"}</>],[<>{"S2"}</>,<>{"4.609130"}</>,<>{"5.101262"}</>,<>{"8.343950"}</>,<>{"8.017825"}</>],[<>{"S3"}</>,<>{"4.558311"}</>,<>{"5.077304"}</>,<>{"8.650426"}</>,<>{"8.159780"}</>],[<>{"I1"}</>,<>{"4.382851"}</>,<>{"5.854245"}</>,<>{"7.439253"}</>,<>{"8.180113"}</>],[<>{"I2"}</>,<>{"4.312843"}</>,<>{"5.715599"}</>,<>{"7.441375"}</>,<>{"8.139829"}</>],[<>{"I3"}</>,<>{"4.445314"}</>,<>{"5.899631"}</>,<>{"7.830177"}</>,<>{"8.264083"}</>],[<>{"G1"}</>,<>{"5.110817"}</>,<>{"5.508381"}</>,<>{"1.664840"}</>,<>{"1.911266"}</>],[<>{"G2"}</>,<>{"3.748310"}</>,<>{"4.117390"}</>,<>{"1.189122"}</>,<>{"1.411456"}</>],[<>{"G3"}</>,<>{"3.195781"}</>,<>{"2.388033"}</>,<>{"7.928273"}</>,<>{"7.444650"}</>],[<>{"dummy"}</>,<>{"4.841563"}</>,<>{"4.029303"}</>,<>{"10.000938"}</>,<>{"9.505469"}</>]]} />
+<TopicTable caption={"16. Produce one honest real-data report and retain the text case"} headers={[<>{"Recipe"}</>,<>{"Validation Heating MAE"}</>,<>{"Validation Cooling MAE"}</>,<>{"Test Heating MAE"}</>,<>{"Test Cooling MAE"}</>]} rows={[[<>{"R1"}</>,<>{"5.485628"}</>,<>{"6.195791"}</>,<>{"1.424748"}</>,<>{"1.411260"}</>],[<>{"R2"}</>,<>{"5.360749"}</>,<>{"6.042864"}</>,<>{"1.481165"}</>,<>{"1.497044"}</>],[<>{"R3"}</>,<>{"4.598695"}</>,<>{"5.187732"}</>,<>{"1.506374"}</>,<>{"1.668559"}</>],[<>{"S1"}</>,<>{"4.704005"}</>,<>{"5.203068"}</>,<>{"8.480469"}</>,<>{"8.105092"}</>],[<>{"S2"}</>,<>{"4.609130"}</>,<>{"5.101262"}</>,<>{"8.343950"}</>,<>{"8.017825"}</>],[<>{"S3"}</>,<>{"4.558311"}</>,<>{"5.077304"}</>,<>{"8.650426"}</>,<>{"8.159780"}</>],[<>{"I1"}</>,<>{"4.382851"}</>,<>{"5.854245"}</>,<>{"7.439253"}</>,<>{"8.180113"}</>],[<>{"I2"}</>,<>{"4.312843"}</>,<>{"5.715599"}</>,<>{"7.441375"}</>,<>{"8.139829"}</>],[<>{"I3"}</>,<>{"4.445314"}</>,<>{"5.899631"}</>,<>{"7.830177"}</>,<>{"8.264083"}</>],[<>{"G1"}</>,<>{"5.110817"}</>,<>{"5.508381"}</>,<>{"1.664840"}</>,<>{"1.911266"}</>],[<>{"G2"}</>,<>{"3.748310"}</>,<>{"4.117390"}</>,<>{"1.189122"}</>,<>{"1.411456"}</>],[<>{"G3"}</>,<>{"3.195781"}</>,<>{"2.388033"}</>,<>{"7.928273"}</>,<>{"7.444650"}</>],[<>{"dummy"}</>,<>{"4.841563"}</>,<>{"4.029303"}</>,<>{"10.000938"}</>,<>{"9.505469"}</>]]} />
 
 <Prose>{"Validation selects G3 at .318082, with I2 at .494598 as the strongest validation-selected independent comparator; the mean baseline is .470337. G3's descriptive test combined error is .767012, I2's .853493 and the mean baseline's .959394. On that fixed comparison G3 is lower than I2 and the baseline, but it is far from a general coupling guarantee. Unselected G2 has test .170265 and R1 .173217; these much smaller errors stay descriptive. Switching to either after viewing them would replace the declared validation selection with test selection."}</Prose>
 
@@ -2242,15 +2254,15 @@ function MultiLabelFoundationContent() {
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"C. Change the four probability masses"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"C. Four decisions from one changed law"}</H3>
 
-<Prose>{""}<strong>{"Question."}</strong>{" Counts of 00,01,10,11 are [4,1,2,3] out of 10. Find marginal threshold action, joint mode and greedy answer in both orders. Select 1 at a .5 binary tie."}</Prose>
+<Prose>{""}<strong>{"Question."}</strong>{" A different router reports masses .385, .065, .255 and .295 for AB=00, 01, 10 and 11. Find the per-label marginal action, the joint mode, and the greedy answer in order AB and in order BA. Which answer minimizes expected Hamming loss, and which minimizes subset 0/1 loss?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{""}<strong>{"Hint."}</strong>{" Marginals are .5 and .4; condition only after the first bit is fixed."}</Prose>
+<Prose>{""}<strong>{"Hint."}</strong>{" Add the two masses with A=1, then the two with B=1. A greedy stage conditions only on the bit it has already fixed."}</Prose>
 
 </details>
 
@@ -2258,7 +2270,7 @@ function MultiLabelFoundationContent() {
 
 <summary>Explained solution</summary>
 
-<Prose>{""}<strong>{"Solution."}</strong>{" Marginal thresholding gives 10; the joint mode is 00 with mass .4. Greedy AB chooses A=1 at its tie, then B=1 because 3/(2+3)=.6, giving 11. Greedy BA chooses B=0 then A=0 because 2/(4+2)=1/3, giving 00. Both A values minimize its marginal error at the tie: 00 and 10 both have Hamming risk .45 per label. The convention selects one optimal action without implying a unique optimum."}</Prose>
+<Prose>{""}<strong>{"Solution."}</strong>{" P(A=1)=.255+.295=.55 and P(B=1)=.065+.295=.36, so per-label thresholding returns 10. The joint mode is 00 with mass .385. Greedy AB fixes A=1 (.55), then P(B=1|A=1)=.295/.55≈.536 chooses B=1, giving 11. Greedy BA fixes B=0 (.64), then P(A=1|B=0)=.255/.64≈.398 chooses A=0, giving 00. Expected Hamming loss per label is .405 for 10, .455 for 00, .545 for 11 and .595 for 01, so 10 is the Hamming answer. Subset 0/1 risk is one minus the leaf mass, so the mode 00 wins at .615. Three procedures return three different vectors, and only the loss decides which one is right."}</Prose>
 
 </details></div>
 
@@ -2284,13 +2296,13 @@ function MultiLabelFoundationContent() {
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"E. A different mixture"}</H3>
 
-<Prose>{""}<strong>{"Question."}</strong>{" High context now has weight .25; within low/high contexts both labels are independent with positive probabilities .1/.9. Compute pooled P(A=1), P(A=1,B=1), P(B=1|A=1). Does association establish causation?"}</Prose>
+<Prose>{""}<strong>{"Question."}</strong>{" A second population has high-context share .4. Within each context A and B are independent, but their rates now differ: low context P(A=1)=.2 and P(B=1)=.3; high context P(A=1)=.7 and P(B=1)=.8. Compute pooled P(A=1), P(B=1), P(A=1,B=1), P(B=1|A=1) and the covariance. Does association establish causation?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{""}<strong>{"Hint."}</strong>{" Weight each independent table by .75 or .25 before taking a conditional ratio."}</Prose>
+<Prose>{""}<strong>{"Hint."}</strong>{" Inside one context the joint-positive mass is the product of its two rates. Weight each context by .6 or .4 before taking any ratio."}</Prose>
 
 </details>
 
@@ -2298,19 +2310,19 @@ function MultiLabelFoundationContent() {
 
 <summary>Explained solution</summary>
 
-<Prose>{""}<strong>{"Solution."}</strong>{" Marginal is .75×.1+.25×.9=.3. Joint-positive mass is .75×.01+.25×.81=.21. Conditional is .21/.3=.7, exceeding B's pooled marginal .3. Within either observed context the labels remain independent. Neither the association nor an arbitrary chain order establishes a causal effect."}</Prose>
+<Prose>{""}<strong>{"Solution."}</strong>{" P(A=1)=.6×.2+.4×.7=.40 and P(B=1)=.6×.3+.4×.8=.50. Joint-positive mass is .6×.06+.4×.56=.26, so P(B=1|A=1)=.26/.40=.65, above B's pooled .50, and the covariance is .26−.40×.50=.06. Within either observed context the labels remain independent. The association comes from mixing contexts; neither it nor an arbitrary chain order establishes a causal effect."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"F. A threshold cannot break a score tie"}</H3>
 
-<Prose>{""}<strong>{"Question."}</strong>{" Scores [.8,.8,.2], truth [1,0,1]. Compute F1 at cutoffs .2,.8,.81 with ≥. Can one cutoff select only the first .8 observation?"}</Prose>
+<Prose>{""}<strong>{"Question."}</strong>{" Four observations score [.6,.6,.6,.3] with truth [1,0,0,1]. Compute F1 with the ≥ rule at cutoffs .3, .6 and .61. Which cutoff is best, and why can no cutoff return only the positive member of the .6 group?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{""}<strong>{"Hint."}</strong>{" Equal-score groups move together. Use zero_division=0 for no predicted positives."}</Prose>
+<Prose>{""}<strong>{"Hint."}</strong>{" A cutoff either admits all three .6 scores or none of them. Use "}<code>{"zero_division=0"}</code>{" for no predicted positives."}</Prose>
 
 </details>
 
@@ -2318,19 +2330,19 @@ function MultiLabelFoundationContent() {
 
 <summary>Explained solution</summary>
 
-<Prose>{""}<strong>{"Solution."}</strong>{" At .2, TP=2,FP=1,FN=0 and F1=4/5. At .8, TP=1,FP=1,FN=1 and F1=1/2. At .81 nothing is selected, so F1=0. A scalar cutoff cannot distinguish the equal scores. A feature-based or randomized tie-break changes the procedure and needs its own justification/validation."}</Prose>
+<Prose>{""}<strong>{"Solution."}</strong>{" At .3 every row is selected: TP=2, FP=2, FN=0 and F1=4/6=2/3. At .6 the group of three is selected: TP=1, FP=2, FN=1 and F1=2/5. At .61 nothing is selected, so F1=0. The best cutoff here is the lowest one, which predicts every row positive. The three equal scores carry no ordering, so no scalar cutoff separates their positive member. A feature-based or randomized tie-break changes the procedure and needs its own justification and validation."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"G. Recover score meaning before applying cost"}</H3>
 
-<Prose>{""}<strong>{"Question."}</strong>{" True p=.2; training uses positive weight 4 and negative weight 1. Find the ideal weighted score. Deployment FN costs 3 and FP costs 1. Decide using original p."}</Prose>
+<Prose>{""}<strong>{"Question."}</strong>{" A screening model was trained with positive-example weight 6 and negative-example weight 2. At one input it outputs q=.6. Deployment costs a missed positive 3 and a false alarm 2. Recover the original-scale p under the ideal weighted-risk model, then decide. What would treating q as p decide?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{""}<strong>{"Hint."}</strong>{" Weighted q has a different event scale; original-probability cutoff is 1/4."}</Prose>
+<Prose>{""}<strong>{"Hint."}</strong>{" Only the ratio of the two weights rescales the odds. The cost cutoff on the original scale is c_FP/(c_FP+c_FN)."}</Prose>
 
 </details>
 
@@ -2338,7 +2350,7 @@ function MultiLabelFoundationContent() {
 
 <summary>Explained solution</summary>
 
-<Prose>{""}<strong>{"Solution."}</strong>{" q=.8/(.8+.8)=.5. Cost cutoff is .25, so p=.2 chooses 0: expected cost 3×.2=.6 versus 1×.8=.8 for choosing 1. Treating q as original p would reverse the comparison. The ideal mapping can be inverted under its assumptions; finite fitted score meaning still requires verification."}</Prose>
+<Prose>{""}<strong>{"Solution."}</strong>{" The weight ratio is 6/2=3. odds(q)=.6/.4=1.5, so odds(p)=1.5/3=.5 and p=1/3. The cost cutoff is 2/(2+3)=.4, so p=1/3 chooses 0: predicting 1 costs 2×2/3≈1.33 in expectation, predicting 0 costs 3×1/3=1. Treating q=.6 as p would cross .4 and choose 1, reversing the decision. The ideal mapping can be inverted under its assumptions; the meaning of a finite fitted score still requires verification."}</Prose>
 
 </details></div>
 
@@ -2364,13 +2376,13 @@ function MultiLabelFoundationContent() {
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"I. Change the measurement units"}</H3>
 
-<Prose>{""}<strong>{"Question."}</strong>{" Divide the four-row energy target by 10 instead of 100. Which shared cut wins? Do separate optimal cuts depend on positive rescaling?"}</Prose>
+<Prose>{""}<strong>{"Question."}</strong>{" A five-row study has x=0,1,2,3,4 with Temperature [0,0,2,2,2] °C and Energy [0,0,0,60,60] Wh. Which shared midpoint cut wins in these raw units? Which wins after Energy is recorded in kWh? Do the separate optimal cuts change?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{""}<strong>{"Hint."}</strong>{" Raw energy SSE at cuts .5/1.5/2.5 is 0/5000/(20000/3). Divide by 100 after squaring."}</Prose>
+<Prose>{""}<strong>{"Hint."}</strong>{" Compute each output's two-leaf SSE at cuts .5, 1.5, 2.5 and 3.5. Converting Wh to kWh divides Energy by 1000, so its SSE divides by 10⁶."}</Prose>
 
 </details>
 
@@ -2378,19 +2390,19 @@ function MultiLabelFoundationContent() {
 
 <summary>Explained solution</summary>
 
-<Prose>{""}<strong>{"Solution."}</strong>{" Combined losses are 8/3,50,8/3+200/3=208/3, so .5 wins. Temperature SSE at the last cut is 8/3. Separately, positive rescaling multiplies every candidate's output loss by the same positive constant, preserving its minimizing cuts and ties. A joint split responds to "}<strong>{"relative"}</strong>{" scales."}</Prose>
+<Prose>{""}<strong>{"Solution."}</strong>{" Temperature SSE at the four cuts is 3, 0, 8/3 and 4; raw Energy SSE is 3600, 2400, 0 and 2700. The raw totals 3603, 2400, 8/3 and 2704 choose 2.5, the Energy cut. In kWh the Energy SSE becomes .0036, .0024, 0 and .0027, giving totals ≈3.0036, .0024, 2.667 and 4.0027, so 1.5, the Temperature cut, wins. Separately, positive rescaling multiplies every candidate's loss for that output by the same constant, so Temperature keeps 1.5 and Energy keeps 2.5. A joint split responds to "}<strong>{"relative"}</strong>{" scales."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"J. A different grouped feature"}</H3>
 
-<Prose>{""}<strong>{"Question."}</strong>{" In an orthonormal design, one feature's unpenalized row is (−3,4), λ=1. Find grouped and separate solutions. Why does the formula not solve arbitrary correlated X?"}</Prose>
+<Prose>{""}<strong>{"Question."}</strong>{" A three-output problem has an orthonormal design. One feature's unpenalized coefficient row is (2,−1,2) across the outputs, with λ=1.2. Find the grouped and the separate solutions. Which output does each method switch off? Why does the formula not solve arbitrary correlated X?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{""}<strong>{"Hint."}</strong>{" Norm is 5; grouped shrink is radial, separate shrink subtracts 1 from each absolute coordinate."}</Prose>
+<Prose>{""}<strong>{"Hint."}</strong>{" Grouped shrinkage scales the whole row toward zero by one factor that depends on its norm; separate shrinkage subtracts λ from each absolute coordinate on its own."}</Prose>
 
 </details>
 
@@ -2398,7 +2410,7 @@ function MultiLabelFoundationContent() {
 
 <summary>Explained solution</summary>
 
-<Prose>{""}<strong>{"Solution."}</strong>{" Grouped factor .8 gives (−2.4,3.2); separate thresholds give (−2,3). The closed form used XᵀX/n=I. Correlated columns introduce cross terms between feature rows, so one shrink of arbitrary least-squares coefficients generally fails the full optimality conditions. Use the proximal iterations derived in section 13."}</Prose>
+<Prose>{""}<strong>{"Solution."}</strong>{" The row norm is √(4+1+4)=3, so the grouped factor is 1−1.2/3=.6 and the grouped row is (1.2,−.6,1.2): every output keeps the feature. Separate soft thresholds subtract 1.2 from each absolute value and stop at zero, giving (.8,0,.8): only the middle output drops it. The closed form used XᵀX/n=I. Correlated columns introduce cross terms between feature rows, so one shrink of arbitrary least-squares coefficients generally fails the full optimality conditions. Use the proximal iterations derived in section 13."}</Prose>
 
 </details></div>
 

@@ -1,0 +1,26 @@
+PASS t1 sources (2,-1)
+PASS t1 contributions
+PASS t8 scores (-3,2), column (2/3,1)
+PASS t2 variance 1, kappa 11/9
+PASS t3 r = 0
+PASS t5 extra (-.6,-1.8)
+PASS t7 SA^T and SA
+PASS t9 eigen .05/1.95, cond 39, error .2
+PASS t10 moments
+PASS t11 cells 5/32 and 3/32
+PASS t12 factor sqrt(5/4)
+PASS t13 projection (2,2,2), residual (0,-1,1)
+PASS t14 kurtosis 0, six atoms
+PASS t15 lag matrix
+PASS t16 movements
+PASS t17 residual and unit row
+PASS t18 polar factor
+PASS t18 parallel rows singular
+PASS t19 white (sqrt2/3, 2 sqrt2), source (7/3,-5/3), round trip
+PASS t20 assignment (C2,C1,C3) total 1.75
+PASS t22 norms
+PASS t23 area 2/3 density 3/2
+PASS t24 shift and direction
+PASS t25 lag-two spectrum
+phrases 34 leaks [] not found in practice (check spelling) []
+reachability notes 9

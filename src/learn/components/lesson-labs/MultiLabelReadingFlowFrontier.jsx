@@ -58,6 +58,7 @@ export function SplitGradientSketchFigure() {
     <MultiLabelCanvas
       width={1040}
       height={723}
+      bands={[[0, 55, 384, 322], [384, 55, 392, 290], [780, 110, 220, 90], [0, 392, 462, 248], [462, 392, 312, 212], [780, 452, 220, 90]]}
       title="Four actual gradient rows, selected-column search sketch and full diagonal-Hessian leaves with Hessian1 per row and penalty1"
     >
       <text x={16} y={30}>Output A amber / B blue / C violet. Search sketch uses {names[coordinate]}; leaf values retain A/B/C.</text>
@@ -73,7 +74,7 @@ export function SplitGradientSketchFigure() {
         strokeWidth={3}
       />
       <path d={`M10,${114 + cut * 43} H295`} stroke="#eee8f0" strokeWidth={2} strokeDasharray="4 3" />
-      <text x={16} y={326}>White cut after {cut} rows</text>
+      <text x={165} y={326}>white cut after {cut} rows</text>
       <path d="M289,199 H372" stroke={colors[coordinate]} fill="none" />
       <text x={322} y={180}>select</text>
       <text x={397} y={80}>Search sketch {names[coordinate]} · 4×1</text>
@@ -84,7 +85,7 @@ export function SplitGradientSketchFigure() {
         labels={[names[coordinate]]}
         columnColors={[colors[coordinate]]}
       />
-      <text x={642} y={80}>Selected-column child sums</text>
+      <text x={642} y={80}>child sums</text>
       <Cells
         rows={state.sketchSums.map(value => [value])}
         x={642}
@@ -96,22 +97,22 @@ export function SplitGradientSketchFigure() {
       <path d="M488,199 H560 V135 H633 M560,177 H633" stroke={colors[coordinate]} fill="none" />
       <text x={800} y={140}>left rows 0…{cut - 1}</text>
       <text x={800} y={184}>right rows {cut}…3</text>
-      <text x={397} y={326}>Sketch quadratic improvement: {number(state.sketchImprovement)}</text>
+      <text x={397} y={326}>sketch gain {number(state.sketchImprovement)}</text>
       <path d="M151,286 V365 H7 V494 H16" stroke="#d5c3df" fill="none" />
-      <text x={176} y={365}>Full G branch: no output columns discarded</text>
+      <text x={176} y={365}>full G kept</text>
       <text x={16} y={416}>Full child gradient sums</text>
       <Cells rows={[state.left, state.right]} x={16} y={451} />
       <text x={16} y={586}>Hessian sums: left [{cut}, {cut}, {cut}]</text>
       <text x={16} y={624}>right [{4 - cut}, {4 - cut}, {4 - cut}]</text>
       <path d="M289,494 H447" stroke="#d5c3df" fill="none" />
       <text x={322} y={473}>−G/(H+1)</text>
-      <text x={474} y={416}>Full three-component vector leaves</text>
+      <text x={474} y={416}>vector leaves</text>
       <Cells rows={state.leaves} x={474} y={451} />
       <text x={800} y={478}>left vector leaf</text>
       <text x={800} y={521}>right vector leaf</text>
-      <text x={474} y={586}>Full quadratic improvement: {number(state.fullImprovement)}</text>
-      <text x={16} y={692}>These hand sums explain a search sketch, not an executed boosting fit or speed/quality benchmark.</text>
-    </MultiLabelCanvas>
+      <text x={474} y={586}>full gain {number(state.fullImprovement)}</text>
+      </MultiLabelCanvas>
+    <p>Both gains are quadratic improvements. These hand sums explain a search sketch, not an executed boosting fit or a speed/quality benchmark.</p>
     <FlowControls>
       <label>Split-search sketch coordinate <select
         aria-label="Split-search sketch coordinate"
@@ -152,10 +153,11 @@ export function JoinedSharedPullbackFigure() {
     <MultiLabelCanvas
       width={1072}
       height={878}
+      cuts={[300, 690]}
       title="Supplied shared representation, three independent sigmoid sockets and actual mean-over-three-cell hidden pullback"
     >
-      <text x={16} y={30}>A amber / B blue / C violet. Divisor 3 is mean BCE across this one row's three outputs.</text>
-      <text x={16} y={79}>x=[1,−1] → supplied neutral h=[1,2]</text>
+      <text x={16} y={30}>Input x=[1,−1] gives the supplied neutral h=[1,2]. A amber / B blue / C violet; divisor 3 is the mean BCE over this row's three outputs.</text>
+      <text x={16} y={79}>supplied h=[1,2]</text>
       <Cells
         rows={[state.hidden]}
         x={16}
@@ -163,11 +165,11 @@ export function JoinedSharedPullbackFigure() {
         labels={['h0', 'h1']}
         columnColors={['#d5c3df', '#d5c3df']}
       />
-      <text x={347} y={79}>W · hidden rows × outputs</text>
+      <text x={347} y={79}>W · hidden × output</text>
       <Cells rows={sharedHiddenWeights} x={347} y={113} />
       <path d="M198,135 H338" stroke="#d5c3df" fill="none" />
       <text x={253} y={116}>hW</text>
-      <text x={765} y={79}>Three output logits · bias 0</text>
+      <text x={765} y={79}>logits · bias 0</text>
       <Cells rows={[state.logits]} x={765} y={113} />
       <path d="M620,156 H698 V135 H756" stroke="#d5c3df" fill="none" />
       {names.map((name, j) => <g key={name} opacity={selected === 'all' || selected === name ? 1 : .3}>
@@ -197,11 +199,9 @@ export function JoinedSharedPullbackFigure() {
       <text x={347} y={285}>δ=(σ(z)−y)/3</text>
       <Cells rows={[state.delta]} x={347} y={324} />
       <path d="M289,345 H338" stroke="#d5c3df" fill="none" />
-      <text x={715} y={376}>
-        <tspan x={715}>{'Separate sigmoid sockets; '}</tspan>
-        <tspan x={715} dy={26}>no softmax sum</tspan>
-      </text>
-      <text x={16} y={453}>Each output's signed hidden contribution</text>
+      <text x={765} y={376}>separate sigmoids</text>
+      <text x={765} y={402}>no softmax sum</text>
+      <text x={16} y={453}>signed contributions</text>
       {names.map((name, j) => <g key={name} opacity={selected === 'all' || selected === name ? 1 : .25}>
         <text
           x={16 + j * 344}
@@ -313,13 +313,14 @@ export function OutputCovarianceFigure() {
     <MultiLabelCanvas
       width={1090}
       height={793}
+      cuts={[412, 750]}
       title="K tensor B with labeled point-major blocks and one explicitly positive-marginal-variance Gaussian conditioning operation"
     >
       <text x={16} y={30}>A amber / B blue. Input index x0 or x1 remains explicit; block outlines identify input pairs.</text>
       <text x={16} y={79}>Input K · neutral x0 / x1</text>
       <Cells rows={state.input} x={16} y={113} labels={['x0', 'x1']} columnColors={['#d5c3df', '#d5c3df']} />
-      <text x={363} y={79}>Output B · A / B</text>
-      <Cells rows={state.output} x={363} y={113} labels={['A', 'B']} />
+      <text x={440} y={79}>Output B · A / B</text>
+      <Cells rows={state.output} x={440} y={113} labels={['A', 'B']} />
       <text x={16} y={243}>Joint K⊗B · four point-major coordinates</text>
       {state.labels.map((label, j) => <text
         key={label}
@@ -378,7 +379,7 @@ export function OutputCovarianceFigure() {
       <circle cx={824} cy={340} r={28} stroke={colors[state.observed]} fill="#111114" />
       <text x={824} y={347} textAnchor="middle">1</text>
       <path
-        d={`M${152 + (state.observed + 1) * 130},${323 + state.opposite * 53} V270 H984 V317`}
+        d={`M${152 + (state.observed + 1) * 130},${323 + state.opposite * 53} V258 H984 V317`}
         stroke="#ef8ca4"
         fill="none"
       />
@@ -390,7 +391,7 @@ export function OutputCovarianceFigure() {
       <path d="M984,363 V416" stroke="#d5c3df" fill="none" />
       <circle cx={984} cy={445} r={29} stroke="#d5c3df" fill="#111114" />
       <text x={984} y={452} textAnchor="middle">÷var</text>
-      <text x={760} y={511}>Observed marginal variance = 1</text>
+      <text x={966} y={511} textAnchor="end">observed variance = 1</text>
       <path d="M984,474 V545" stroke="#d5c3df" fill="none" />
       <circle cx={984} cy={590} r={45} stroke={colors[state.opposite % 2]} fill="#111114" />
       <text x={984} y={597} textAnchor="middle">

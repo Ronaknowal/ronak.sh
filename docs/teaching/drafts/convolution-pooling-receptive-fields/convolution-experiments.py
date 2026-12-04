@@ -61,7 +61,7 @@ def receptive_trace(layers):
     return records
 
 
-def fixtures():
+def mechanism_checks():
     dtype = torch.float64
     image = torch.tensor([[1.,2.,0.],[0.,1.,3.],[2.,1.,0.]],dtype=dtype)[None,None]
     kernel = torch.tensor([[1.,-1.],[0.,1.]],dtype=dtype)[None,None]
@@ -142,7 +142,7 @@ def fixtures():
         stride_after_shift=shift(checker).flatten()[::2].tolist(),
         lowpass_then_stride=lowpass(checker).flatten()[::2].tolist(),
         lowpass_shift_then_stride=lowpass(shift(checker)).flatten()[::2].tolist(),
-        pool_original=F.max_pool1d(torch.tensor([0.,1.,0.,0.])[None,None],2).flatten().tolist(),
+        pool_unshifted=F.max_pool1d(torch.tensor([0.,1.,0.,0.])[None,None],2).flatten().tolist(),
         pool_cross_boundary=F.max_pool1d(torch.tensor([0.,0.,1.,0.])[None,None],2).flatten().tolist())
     trace = receptive_trace([("conv1",3,1,1,1),("pool1",2,2,0,1),
                              ("conv2",3,1,1,1),("pool2",2,2,0,1),
@@ -212,16 +212,6 @@ def fixtures():
                                      gradient=gradient.tolist(),weight=updated_w.tolist(),
                                      output=updated_y.tolist(),
                                      updated_loss=(.5*(updated_y-target_tensor).square().sum()).item()))
-    changed_image = image.clone()
-    changed_image[0,0,1,1] = 2
-    diagonal_kernel = torch.tensor([[1.,0.],[0.,-1.]],dtype=dtype)[None,None]
-    contrast_fixtures = dict(
-        edited_center_output=F.conv2d(changed_image,kernel)[0,0].tolist(),
-        diagonal_output=F.conv2d(image,diagonal_kernel)[0,0].tolist(),
-        diagonal_edited_output=F.conv2d(changed_image,diagonal_kernel)[0,0].tolist(),
-        channel_task_inputs=[[2,3],[-1,4],[0,0]],
-        channel_task_outputs=[[5,-1],[3,-5],[0,0]],
-        practice_receptive_offsets=sorted(set(a+b for a in (-1,0,1) for b in (-4,0,4))))
     return dict(patch=dict(input=image[0,0].tolist(),kernel=kernel[0,0].tolist(),
                            output=F.conv2d(image,kernel)[0,0].tolist(),
                            unfolded=patches[0].tolist(),folded=folded[0,0].tolist(),
@@ -231,8 +221,7 @@ def fixtures():
                 dilation_offsets=dict(two_dilation_two=hole_offsets,one_then_two=filled_offsets),
                 transposed_coverage=transposed,batchnorm_fold_max_error=fold_error,
                 temperature_laplacian=float((laplace*temperature).sum()),
-                shape_cases=shape_cases,nulls=nulls,changed_updates=changed_updates,
-                contrasts=contrast_fixtures)
+                shape_cases=shape_cases,nulls=nulls,changed_updates=changed_updates)
 
 
 class DigitCNN(nn.Module):
@@ -332,5 +321,5 @@ def experiments():
 if __name__ == "__main__":
     output = dict(versions=dict(python=platform.python_version(),numpy=np.__version__,
                                  sklearn=sklearn.__version__,torch=torch.__version__),
-                  fixtures=fixtures(),experiment=experiments())
+                  mechanism_checks=mechanism_checks(),experiment=experiments())
     (HERE/"calculated-inputs.json").write_text(json.dumps(output,indent=2),encoding="utf-8")

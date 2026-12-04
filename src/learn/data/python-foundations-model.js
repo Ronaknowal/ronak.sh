@@ -15,7 +15,7 @@ export function referenceTrace(copy = false, action = "append") {
     capture(2, copy ? "append changes B in place. A stays unchanged because these are separate lists." : "append changes A in place. Both names now see the extra reading because both point to A.");
   } else {
     objects.C = [0]; names.backup = "C";
-    capture(2, "Assignment makes backup point to new list C. It does not edit A or move the readings reference. An unreferenced teaching object is hidden below; this diagram does not model garbage-collection timing.");
+    capture(2, copy ? "Assignment makes backup refer to new list C. It does not edit A or move readings. List B still exists, drawn in grey: no name refers to it any more, so Python can reclaim it." : "Assignment makes backup refer to new list C. It does not edit A or move readings; readings still reaches A.");
   }
   capture(3, `readings observes [${objects[names.readings].join(", ")}]; backup observes [${objects[names.backup].join(", ")}].`);
   return { code: ["readings = [18, 21]", copy ? "backup = readings.copy()" : "backup = readings", action === "append" ? "backup.append(24)" : "backup = [0]", "print(readings, backup)"], states };

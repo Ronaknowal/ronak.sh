@@ -1,0 +1,44 @@
+ok   checkpoint: [" -0.5", "", "3"] gives count 2, mean 1.25
+ok   checkpoint: ["\t"] gives "no readings"
+ok   practice: 1e400 rejected as not finite
+ok   practice: -inf rejected as not finite
+ok   practice: 'twenty one' is invalid
+ok   practice: mission mean 2.0
+ok   float("1e400") is inf
+ok   largest float is about 1.8 x 10^308
+ok   slice answers
+ok   indexing example sum 121
+ok   1.25 recomputes
+ok   traceback frames match the figure: [('report.py', '15', '<module>'), ('report.py', '5', 'main'), ('readings.py', '21', 'summarize'), ('readings.py', '13', 'parse_readings')]
+ok   traceback last line
+ok   practice phrase not in body: '1.25'
+ok   practice phrase not in body: '1e400'
+ok   practice phrase not in body: 'twenty one'
+ok   practice phrase not in body: '-inf'
+ok   practice phrase not in body: '−inf'
+ok   practice phrase not in body: '[21, 24, 27]'
+ok   practice phrase not in body: '-0.5'
+ok   practice phrase not in body: '−0.5'
+ok   practice phrase not in body: 'steady'
+ok   practice phrase not in body: '[-6.0, 0.0, 12.0]'
+ok   practice phrase not in body: '[−6.0, 0.0, 12.0]'
+ok   practice phrase not in body: 'mean 2.0'
+ok   practice phrase not in body: "'mean': 2.0"
+info 'undefined': 0 line(s) []
+info 'NaN': 1 line(s) ['The line from math import isfinite makes a standard-library function available. It rejects NaN and infinities: these can be parsed as floats but are not ordinary finite temperatures. A valid measurement can be zero; a blank is detected from its cleaned text before conversion. In the messages, !r applies repr to make the offending text visible.']
+info 'Infinity': 0 line(s) []
+info 'null': 0 line(s) []
+ok   removed text absent: 'python-generator-output.txt'
+ok   removed text absent: 'INVESTIGATION'
+ok   removed text absent: 'Readings[1:3]'
+ok   removed text absent: 'Type(value)'
+ok   removed text absent: 'Parse_readings'
+ok   removed text absent: 'Items() provides'
+ok   removed text absent: 'Enumerate provides'
+ok   removed text absent: 'Range excludes'
+ok   removed text absent: 'Len counts'
+ok   removed text absent: 'Repr makes'
+ok   removed text absent: 'Strip returns'
+ok   removed text absent: 'First first'
+ok   removed text absent: 'Else runs'
+FAILURES: 0

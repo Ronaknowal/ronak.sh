@@ -1,0 +1,128 @@
+{
+  "topicId": "algorithm-correctness-loop-invariants-termination",
+  "row": {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T17:46:31.000Z",
+      "manuscript": "src/learn/data/topics/algorithm-correctness-loop-invariants-termination.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/AlgorithmCorrectnessFigures.jsx",
+      "files": {
+        "src/learn/data/topics/algorithm-correctness-loop-invariants-termination.jsx": "4bad02bd11fd074b543c313b2902666f12a82970931a61c0d6b16a54762a473c",
+        "src/learn/components/lesson-labs/AlgorithmCorrectnessFigures.jsx": "cc1c79ae1f479c30b7feb961c44dc020f1a4788dd55e608ed1d8e668d648ffba",
+        "src/learn/components/lesson-labs/algorithm-correctness-figures.css": "1a87850bd62dae1c9e8bc448cb13fb14d0476e281c1555f369d87ab2d99fd292",
+        "src/learn/components/lesson-labs/AlgorithmCorrectnessLabs.jsx": "711dc15d4c4d0c18ddee073486f2680bdb03e79c19acc02ea7f51d9fa0cfe507",
+        "src/learn/data/algorithm-correctness-models.js": "4db80d130b7333cf0635cda61802ba49d1564b0bfa57170736a539da8fc1632a",
+        "src/learn/data/algorithm-correctness-examples.js": "bc2435e1dea4244533f91a4ddbe8c9e48e5eeb7991cf4b5b665f33e70c8ee085",
+        "src/learn/data/practice/algorithm-correctness-loop-invariants-termination.js": "09854968f76d2f25fdd6ec6c6af1572b413a75dbbc2197a3a4e6788c9b1cfbcd"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "docs/teaching/ALGORITHM-CORRECTNESS-VERIFICATION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.381Z",
+          "manuscript": "src/learn/data/topics/algorithm-correctness-loop-invariants-termination.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/algorithm-correctness-loop-invariants-termination.jsx": "e7052f4ed8a3c126423afa37be405f4ebb9f319005a3b6db884b96016c350f3d",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/algorithm-correctness-loop-invariants-termination.js": "4c0ee7d24f673d3663306ab91faa3a39edc1ee2fb6ddb0b8ab24f9bc758cc5f4",
+            "src/learn/data/algorithm-correctness-examples.js": "bd2b5d5a46c66f54653e78f7916bdc1c1ef680240253ec080d3262f1bda48f96"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.382Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/algorithm-correctness-loop-invariants-termination.jsx": "e7052f4ed8a3c126423afa37be405f4ebb9f319005a3b6db884b96016c350f3d",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/components/lesson-labs/AlgorithmCorrectnessLabs.jsx": "be35075f3d2f4a7da765d30155be2e2c533662a8284dc546dbec8d8db66c204b",
+            "src/learn/data/algorithm-correctness-models.js": "27747725d48d0f37f5fe662b95585a3a523a875d37ed3dd90f4e3009c9ccfbc2",
+            "src/learn/components/lesson-labs/algorithm-correctness-labs.css": "72f336da3665c79411aeb87f4d5adc77bd589a0dab69d0fe9d4f896e141169cb",
+            "src/learn/data/algorithm-correctness-examples.js": "bd2b5d5a46c66f54653e78f7916bdc1c1ef680240253ec080d3262f1bda48f96",
+            "src/learn/data/practice/algorithm-correctness-loop-invariants-termination.js": "0451767caa693d864f39469aa679f1b829cccf3253ad2a163f2a1f70de326dcc",
+            "src/learn/data/curriculum/blueprints/algorithm-correctness-loop-invariants-termination.js": "4c0ee7d24f673d3663306ab91faa3a39edc1ee2fb6ddb0b8ab24f9bc758cc5f4"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "manuscript": "src/learn/data/topics/algorithm-correctness-loop-invariants-termination.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/algorithm-correctness-loop-invariants-termination.jsx": "e7052f4ed8a3c126423afa37be405f4ebb9f319005a3b6db884b96016c350f3d",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/algorithm-correctness-loop-invariants-termination.js": "4c0ee7d24f673d3663306ab91faa3a39edc1ee2fb6ddb0b8ab24f9bc758cc5f4",
+            "src/learn/data/algorithm-correctness-examples.js": "bd2b5d5a46c66f54653e78f7916bdc1c1ef680240253ec080d3262f1bda48f96",
+            "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/algorithm-correctness-loop-invariants-termination.jsx": "e7052f4ed8a3c126423afa37be405f4ebb9f319005a3b6db884b96016c350f3d",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/components/lesson-labs/AlgorithmCorrectnessLabs.jsx": "be35075f3d2f4a7da765d30155be2e2c533662a8284dc546dbec8d8db66c204b",
+            "src/learn/data/algorithm-correctness-models.js": "27747725d48d0f37f5fe662b95585a3a523a875d37ed3dd90f4e3009c9ccfbc2",
+            "src/learn/components/lesson-labs/algorithm-correctness-labs.css": "3ca967b83f268239744080f2c49c54d210a03987cafbde67ff48605f54cae229",
+            "src/learn/data/algorithm-correctness-examples.js": "bd2b5d5a46c66f54653e78f7916bdc1c1ef680240253ec080d3262f1bda48f96",
+            "src/learn/data/practice/algorithm-correctness-loop-invariants-termination.js": "0451767caa693d864f39469aa679f1b829cccf3253ad2a163f2a1f70de326dcc",
+            "src/learn/data/curriculum/blueprints/algorithm-correctness-loop-invariants-termination.js": "4c0ee7d24f673d3663306ab91faa3a39edc1ee2fb6ddb0b8ab24f9bc758cc5f4"
+          }
+        },
+        "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+      }
+    ],
+    "nextAction": "Closure review of docs/teaching/skill-conformance-review/algorithm-correctness-loop-invariants-termination/review.md (Corrections), then coordinator CI and Reader check before recording implementation complete."
+  }
+}

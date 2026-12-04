@@ -21,6 +21,7 @@ export function StrictPrefixFigure() {
     <MultiLabelCanvas
       width={1160}
       height={790}
+      cuts={[420, 778]}
       title={`Fold ${fold + 1}: actual held rows and prefix-stage fit inputs; ${mode === 'strict' ? 'whole-prefix isolation' : 'possible stage-wise information path'}`}
     >
       <text x={16} y={31}>Original row identity</text>
@@ -61,14 +62,13 @@ export function StrictPrefixFigure() {
         {held.slice(start, start + 3).map(shortID).join(', ')}
       </text>)}
       {mode === 'stagewise' ? <g>
-        <text x={16} y={640} fill="#ef8ca4">Possible stage-wise dependency through another row's globally generated feature</text>
         <path
-          d="M161,695 H306 M358,695 H515 M567,695 H740 M792,695 H976"
+          d="M161,695 H306 M358,695 H515 M567,695 H824 M876,695 H1014"
           stroke="#ef8ca4"
           strokeDasharray="7 5"
           fill="none"
         />
-        {[140, 332, 541, 766, 1002].map((x, index) => <g key={x}>
+        {[140, 332, 541, 850, 1040].map((x, index) => <g key={x}>
           <circle cx={x} cy={695} r={26} fill="#111114" stroke="#ef8ca4" />
           <text x={x} y={701} textAnchor="middle">
             {index === 1 || index === 3 ? 'σ' : index === 2 ? 'ŷ' : 'h'}
@@ -77,18 +77,41 @@ export function StrictPrefixFigure() {
         <text x={84} y={752}>held answer</text>
         <text x={267} y={664}>fit for other fold</text>
         <text x={475} y={752}>other-row OOF</text>
-        <text x={709} y={664}>later fitted head</text>
-        <text x={946} y={752}>served h</text>
+        <text x={850} y={664} textAnchor="middle">later fitted head</text>
+        <text x={1040} y={752} textAnchor="middle">served h</text>
       </g> : <g>
-        <text x={16} y={646}>Strict construction: hold h out of the original-input scaler AND every fitted prefix stage.</text>
         <circle cx={124} cy={711} r={24} fill="#111114" stroke="#fff" />
         <text x={124} y={717} textAnchor="middle">h</text>
         <path d="M151,711 H285 M309,695 L340,727 M309,727 L340,695" stroke="#fff" fill="none" />
-        <text x={371} y={717}>No held-answer input into the prefix fit serving h.</text>
+        <text x={16} y={772}>no held input to the prefix fit</text>
       </g>}
-      <text x={16} y={554}>C/A: filled = prefix-fit input, open = held. B: all final training targets.</text>
-      <text x={16} y={590}>Final-stage fitting uses all training rows after fold-held prefixes are assembled; the grid concerns prefix construction.</text>
     </MultiLabelCanvas>
+    <p>In the C and A columns a filled mark is a prefix-fit input and an open mark is a held row; the B column marks every final training target. {mode === 'strict' ? 'Strict construction holds h out of the original-input scaler and out of every fitted prefix stage, so no held answer reaches the prefix that serves h.' : 'The red path is a possible stage-wise dependency: the held answer can reach h through another row’s globally generated feature.'} Final-stage fitting uses all training rows after the fold-held prefixes are assembled; the grid concerns prefix construction only.</p>
+    <FlowControls>
+      <label>Held fold<select
+        aria-label="Strict prefix held fold"
+        value={fold}
+        onChange={event => setFold(Number(event.target.value))}
+      >
+        {[0, 1, 2].map(value => <option key={value} value={value}>Fold {value + 1}</option>)}
+      </select></label>
+      <label>Provenance comparison<select
+        aria-label="Prefix isolation recipe"
+        value={mode}
+        onChange={event => setMode(event.target.value)}
+      >
+        <option value="strict">Whole-prefix isolation</option>
+        <option value="stagewise">Stage-wise possible path</option>
+      </select></label>
+      <button
+        type="button"
+        onClick={() => {
+          setFold(0);
+          setMode('strict');
+        }}
+      >Reset prefix provenance</button>
+    </FlowControls>
+    <FlowReadout>Fold {fold + 1} serves [{held.map(shortID).join(', ')}] from prefix states fit only on [{complement.map(shortID).join(', ')}]. {mode === 'strict' ? 'Their answers enter neither the prefix scaler nor any fitted prefix head used to serve them.' : 'The dashed comparison names a possible indirect dependency of globally generated stage-wise OOF columns; it is not a measured bias claim or another saved strict fit.'} The final training head can use all training targets after its isolated prefix features are assembled.</FlowReadout>
     <MultiLabelTable
       caption="Saved complete prefix states: every scaler and fitted stage has the same legal complement"
     >
@@ -116,31 +139,6 @@ export function StrictPrefixFigure() {
         </tr>)}
       </tbody>
     </MultiLabelTable>
-    <FlowControls>
-      <label>Held fold<select
-        aria-label="Strict prefix held fold"
-        value={fold}
-        onChange={event => setFold(Number(event.target.value))}
-      >
-        {[0, 1, 2].map(value => <option key={value} value={value}>Fold {value + 1}</option>)}
-      </select></label>
-      <label>Provenance comparison<select
-        aria-label="Prefix isolation recipe"
-        value={mode}
-        onChange={event => setMode(event.target.value)}
-      >
-        <option value="strict">Whole-prefix isolation</option>
-        <option value="stagewise">Stage-wise possible path</option>
-      </select></label>
-      <button
-        type="button"
-        onClick={() => {
-          setFold(0);
-          setMode('strict');
-        }}
-      >Reset prefix provenance</button>
-    </FlowControls>
-    <FlowReadout>Fold {fold + 1} serves [{held.map(shortID).join(', ')}] from prefix states fit only on [{complement.map(shortID).join(', ')}]. {mode === 'strict' ? 'Their answers enter neither the prefix scaler nor any fitted prefix head used to serve them.' : 'The dashed comparison names a possible indirect dependency of globally generated stage-wise OOF columns; it is not a measured bias claim or another saved strict fit.'} The final training head can use all training targets after its isolated prefix features are assembled.</FlowReadout>
     <figcaption>The source rows and all six prefix states come from the saved 16-row chain program. The displayed letters preserve original A/B/C identities; the fitted order is C→A→B. <a href="/learn-code/multi-label-multi-output-learning/chain-fit-and-decode.stdout.txt" download>Complete saved states</a>.</figcaption>
   </MultiLabelFigure>;
 }
@@ -176,7 +174,7 @@ function MemberBranch({
       <text x={130 + position * 155} y={y + 41} textAnchor="middle">σ</text>
       <text
         x={96 + position * 155}
-        y={y - 4}
+        y={y + 14}
         style={{
           fill: labels[stage.column].color
         }}
@@ -261,12 +259,13 @@ export function RecordedChainEnsembleFigure() {
     description="Three saved fitted chains have distinct bags, orders, parameters and restored outputs; hard votes and own-path masses are separate aggregation objects"
   >
     {saved.queries.map((query, queryIndex) => <div key={queryIndex}>
+      <p>Query [{query.join(', ')}] · white head outlines select member {selected + 1}.</p>
       <MultiLabelCanvas
         width={760}
-        height={850}
+        height={820}
+        cuts={[512]}
         title={`Recorded query ${queryIndex + 1} [${query.join(', ')}]: complete trained member branches restore A/B/C before pooling`}
       >
-        <text x={16} y={30}>Query [{query.join(', ')}] · white head outlines select member {selected + 1}</text>
         {saved.members.map((row, index) => <MemberBranch key={index} member={row} index={index} selected={selected === index} query={query} />)}
         <path
           d="M745,113 V643 H390 M745,303 H749 V643 M745,493 H753 V643 H749"
@@ -274,22 +273,19 @@ export function RecordedChainEnsembleFigure() {
           stroke="#e1d9e7"
         />
         <text x={16} y={680}>
-          {aggregation === 'hard' ? 'Restored bits → count positive votes for each output' : 'Each member scores its own chosen complete path.'}
+          {aggregation === 'hard' ? 'restored bits → positive votes per output' : 'each member scores its own chosen path'}
         </text>
-        {aggregation === 'hard' ? [0, 1, 2].map(output => <g key={output}>
-          <text
-            x={16 + output * 240}
-            y={724}
-            style={{
-              fill: labels[output].color
-            }}
-          >{labels[output].id}: ({saved.memberBits.map(bits => bits[queryIndex][output]).join(' + ')}) / 3</text>
-          <text x={16 + output * 240} y={765}>= {number(saved.hardVotes[queryIndex][output])}</text>
-          <text x={16 + output * 240} y={809}>≥ .5 → {saved.hardPrediction[queryIndex][output]}</text>
-        </g>) : <>
-          <text x={16} y={724}>Mean own-path joint score = {number(saved.meanChosenPathProbability[queryIndex])}</text>
-          <text x={16} y={765}>Members may score different leaves.</text>
-          <text x={16} y={809}>This scalar is not an output marginal.</text>
+        {aggregation === 'hard' ? [0, 1, 2].map(output => <text
+          key={output}
+          x={16}
+          y={724 + output * 38}
+          style={{
+            fill: labels[output].color
+          }}
+        >{labels[output].id}: ({saved.memberBits.map(bits => bits[queryIndex][output]).join(' + ')}) / 3 = {number(saved.hardVotes[queryIndex][output])} ≥ .5 → {saved.hardPrediction[queryIndex][output]}</text>) : <>
+          <text x={16} y={724}>mean own-path score = {number(saved.meanChosenPathProbability[queryIndex])}</text>
+          <text x={16} y={762}>members may score different leaves</text>
+          <text x={16} y={800}>not an output marginal</text>
         </>}
       </MultiLabelCanvas>
     </div>)}

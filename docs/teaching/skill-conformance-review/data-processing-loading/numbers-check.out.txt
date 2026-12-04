@@ -1,0 +1,2 @@
+padding-lab states sharing practice-2 totals (different sequences): [(41, 44)]
+27/27 checks ok

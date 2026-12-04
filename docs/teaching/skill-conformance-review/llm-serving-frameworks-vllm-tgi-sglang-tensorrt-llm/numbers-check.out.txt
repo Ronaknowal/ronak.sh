@@ -1,0 +1,17 @@
+§2 KV bytes per token 128 ; 1000 positions 128000
+§2 preallocated values 7x4 + 7x4 = 56
+§2 float64 eps 2.220446049250313e-16 ; float32 2^-26 1.4901161193847656e-08
+§3 free order, 8 pages [3, 0, 5, 2, 7, 4, 1, 6] -> A [3, 0] B [5]
+§3 lab A=5 B=3 page 2: {'counts': [3, 2], 'shared': 0, 'physical': 5, 'slots': 10, 'useful': 8, 'slack': 2} pool pages 16
+§3 lab A=5 B=3 page 4: {'counts': [2, 1], 'shared': 0, 'physical': 3, 'slots': 12, 'useful': 8, 'slack': 4} pool pages 8
+§3 lab A=5 B=3 page 8: {'counts': [1, 1], 'shared': 0, 'physical': 2, 'slots': 16, 'useful': 8, 'slack': 8} pool pages 4
+§3 sharing A=10 B=9 common 6 page 4: {'counts': [3, 3], 'shared': 1, 'physical': 5, 'slots': 20, 'useful': 15, 'slack': 5} B tables [3, 2, 7]
+§4 default trace continuous [{'A': 'P4'}, {'A': 'P2', 'B': 'P2'}, {'A': 'D1', 'B': 'D1'}, {'A': 'D1', 'C': 'P1'}, {'C': 'D1'}]
+§4 default trace static     [{'A': 'P4'}, {'A': 'P2'}, {'A': 'D1'}, {'A': 'D1'}, {'B': 'P2', 'C': 'P1'}, {'B': 'D1', 'C': 'D1'}]
+§4 default done continuous {'B': (2, 3, 1), 'A': (2, 4, 2), 'C': (4, 5, 2)} static {'A': (2, 4, 2), 'B': (5, 6, 4), 'C': (5, 6, 3)}
+§4 waits default ({'A': 2, 'B': 1, 'C': 2}, {'A': 2, 'B': 4, 'C': 3}, 5, 6)
+§4 waits prompt 10 ({'A': 3, 'B': 2, 'C': 3}, {'A': 3, 'B': 5, 'C': 4}, 6, 7)
+§4 waits arrival 0 ({'A': 2, 'B': 2, 'C': 2}, {'A': 2, 'B': 2, 'C': 3}, 5, 6)
+§4 waits budget 2 ({'A': 3, 'B': 4, 'C': 4}, {'A': 3, 'B': 5, 'C': 5}, 7, 8) vs budget 4 ({'A': 2, 'B': 1, 'C': 2}, {'A': 2, 'B': 4, 'C': 3}, 5, 6)
+Practice 1: {'counts': [3, 3, 3], 'shared': 2, 'physical': 5, 'slots': 80, 'useful': 48, 'slack': 32} references per shared page 3 pages saved 4
+Practice 1 unreachable in the lab: lab slots at most 32 < 80 and the lab has two requests

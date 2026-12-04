@@ -1,0 +1,400 @@
+[
+ {
+  "w": 390,
+  "errors": [],
+  "vw": 390,
+  "html": "32px",
+  "prose": 23.04,
+  "overflow": 0,
+  "wide": [
+   {
+    "tag": "TH",
+    "cls": "",
+    "right": 406,
+    "clip": "THEAD.",
+    "text": "Useful representation"
+   },
+   {
+    "tag": "TH",
+    "cls": "",
+    "right": 738,
+    "clip": "THEAD.",
+    "text": "Cost you must not hide"
+   },
+   {
+    "tag": "TH",
+    "cls": "",
+    "right": 691,
+    "clip": "THEAD.",
+    "text": "Time under constant-cost comparisons"
+   },
+   {
+    "tag": "TH",
+    "cls": "",
+    "right": 1028,
+    "clip": "THEAD.",
+    "text": "Space / useful property"
+   }
+  ],
+  "figs": [
+   {
+    "i": 0,
+    "label": "Boundary search investigation",
+    "min": 13.4,
+    "minText": "0",
+    "under12": 0,
+    "n": 18
+   },
+   {
+    "i": 1,
+    "label": "Prefix 2B, 4A followed by 4C, the record",
+    "min": 13.4,
+    "minText": "B",
+    "under12": 0,
+    "n": 40
+   },
+   {
+    "i": 2,
+    "label": "Stable merge investigation",
+    "min": 13.4,
+    "minText": "A",
+    "under12": 0,
+    "n": 20
+   },
+   {
+    "i": 3,
+    "label": "Bottom-up merge sort of 5A, 2B, 4C, 7D, ",
+    "min": 13.4,
+    "minText": "A",
+    "under12": 0,
+    "n": 74
+   },
+   {
+    "i": 4,
+    "label": "Before the swap: array 1, 4, 4, 6, 2, 4,",
+    "min": 13.4,
+    "minText": "swap",
+    "under12": 0,
+    "n": 43
+   },
+   {
+    "i": 5,
+    "label": "Pair elimination investigation",
+    "min": 13.4,
+    "minText": "j",
+    "under12": 0,
+    "n": 43
+   },
+   {
+    "i": 6,
+    "label": "Array 1, 2, 2, 2, 5. The write tag point",
+    "min": 13.4,
+    "minText": "copy 5",
+    "under12": 0,
+    "n": 32
+   },
+   {
+    "i": 7,
+    "label": "Closed intervals 1 to 4, 2 to 3, 4 to 5 ",
+    "min": 13.4,
+    "minText": "0",
+    "under12": 0,
+    "n": 16
+   },
+   {
+    "i": 8,
+    "label": "Values 3, −4, 5, 2, −1, 4. Upper row: th",
+    "min": 13.4,
+    "minText": "3 − 4 + 5 = 4",
+    "under12": 0,
+    "n": 17
+   },
+   {
+    "i": 9,
+    "label": "Moving window investigation",
+    "min": 13.4,
+    "minText": "0",
+    "under12": 0,
+    "n": 14
+   },
+   {
+    "i": 10,
+    "label": "Values 4, −2, 3, 1 as cells. Ticks betwe",
+    "min": 13.4,
+    "minText": "[1, 3) holds −2 and ",
+    "under12": 0,
+    "n": 20
+   },
+   {
+    "i": 11,
+    "label": "Values 2, −1, 2, −1 between boundaries 0",
+    "min": 13.8,
+    "minText": "0",
+    "under12": 0,
+    "n": 53
+   },
+   {
+    "i": 12,
+    "label": "Feasible rate investigation",
+    "min": 14.4,
+    "minText": "Job 1: 3 units → 1 s",
+    "under12": 0,
+    "n": 10
+   }
+  ],
+  "bad": [
+   "NaN"
+  ]
+ },
+ {
+  "w": 768,
+  "errors": [],
+  "vw": 768,
+  "html": "32px",
+  "prose": 23.04,
+  "overflow": 0,
+  "wide": [
+   {
+    "tag": "TH",
+    "cls": "",
+    "right": 781,
+    "clip": "THEAD.",
+    "text": "Cost you must not hide"
+   },
+   {
+    "tag": "TH",
+    "cls": "",
+    "right": 1070,
+    "clip": "THEAD.",
+    "text": "Space / useful property"
+   }
+  ],
+  "figs": [
+   {
+    "i": 0,
+    "label": "Boundary search investigation",
+    "min": 26.4,
+    "minText": "0",
+    "under12": 0,
+    "n": 18
+   },
+   {
+    "i": 1,
+    "label": "Prefix 2B, 4A followed by 4C, the record",
+    "min": 26.4,
+    "minText": "B",
+    "under12": 0,
+    "n": 40
+   },
+   {
+    "i": 2,
+    "label": "Stable merge investigation",
+    "min": 26.4,
+    "minText": "A",
+    "under12": 0,
+    "n": 20
+   },
+   {
+    "i": 3,
+    "label": "Bottom-up merge sort of 5A, 2B, 4C, 7D, ",
+    "min": 26.4,
+    "minText": "A",
+    "under12": 0,
+    "n": 74
+   },
+   {
+    "i": 4,
+    "label": "Before the swap: array 1, 4, 4, 6, 2, 4,",
+    "min": 26.4,
+    "minText": "swap",
+    "under12": 0,
+    "n": 43
+   },
+   {
+    "i": 5,
+    "label": "Pair elimination investigation",
+    "min": 26.4,
+    "minText": "j",
+    "under12": 0,
+    "n": 43
+   },
+   {
+    "i": 6,
+    "label": "Array 1, 2, 2, 2, 5. The write tag point",
+    "min": 26.4,
+    "minText": "copy 5",
+    "under12": 0,
+    "n": 32
+   },
+   {
+    "i": 7,
+    "label": "Closed intervals 1 to 4, 2 to 3, 4 to 5 ",
+    "min": 26.4,
+    "minText": "0",
+    "under12": 0,
+    "n": 16
+   },
+   {
+    "i": 8,
+    "label": "Values 3, −4, 5, 2, −1, 4. Upper row: th",
+    "min": 26.4,
+    "minText": "3 − 4 + 5 = 4",
+    "under12": 0,
+    "n": 17
+   },
+   {
+    "i": 9,
+    "label": "Moving window investigation",
+    "min": 26.4,
+    "minText": "0",
+    "under12": 0,
+    "n": 14
+   },
+   {
+    "i": 10,
+    "label": "Values 4, −2, 3, 1 as cells. Ticks betwe",
+    "min": 26.4,
+    "minText": "[1, 3) holds −2 and ",
+    "under12": 0,
+    "n": 20
+   },
+   {
+    "i": 11,
+    "label": "Values 2, −1, 2, −1 between boundaries 0",
+    "min": 27.2,
+    "minText": "0",
+    "under12": 0,
+    "n": 53
+   },
+   {
+    "i": 12,
+    "label": "Feasible rate investigation",
+    "min": 28.5,
+    "minText": "Job 1: 3 units → 1 s",
+    "under12": 0,
+    "n": 10
+   }
+  ],
+  "bad": [
+   "NaN"
+  ]
+ },
+ {
+  "w": 1280,
+  "errors": [],
+  "vw": 1280,
+  "html": "32px",
+  "prose": 23.04,
+  "overflow": 0,
+  "wide": [],
+  "figs": [
+   {
+    "i": 0,
+    "label": "Boundary search investigation",
+    "min": 28,
+    "minText": "Step 1 of 4",
+    "under12": 0,
+    "n": 18
+   },
+   {
+    "i": 1,
+    "label": "Prefix 2B, 4A followed by 4C, the record",
+    "min": 29.1,
+    "minText": "B",
+    "under12": 0,
+    "n": 40
+   },
+   {
+    "i": 2,
+    "label": "Stable merge investigation",
+    "min": 29.1,
+    "minText": "A",
+    "under12": 0,
+    "n": 20
+   },
+   {
+    "i": 3,
+    "label": "Bottom-up merge sort of 5A, 2B, 4C, 7D, ",
+    "min": 29.1,
+    "minText": "A",
+    "under12": 0,
+    "n": 74
+   },
+   {
+    "i": 4,
+    "label": "Before the swap: array 1, 4, 4, 6, 2, 4,",
+    "min": 29.1,
+    "minText": "swap",
+    "under12": 0,
+    "n": 43
+   },
+   {
+    "i": 5,
+    "label": "Pair elimination investigation",
+    "min": 28,
+    "minText": "Step 1 of 2",
+    "under12": 0,
+    "n": 43
+   },
+   {
+    "i": 6,
+    "label": "Array 1, 2, 2, 2, 5. The write tag point",
+    "min": 29.1,
+    "minText": "copy 5",
+    "under12": 0,
+    "n": 32
+   },
+   {
+    "i": 7,
+    "label": "Closed intervals 1 to 4, 2 to 3, 4 to 5 ",
+    "min": 29.1,
+    "minText": "0",
+    "under12": 0,
+    "n": 16
+   },
+   {
+    "i": 8,
+    "label": "Values 3, −4, 5, 2, −1, 4. Upper row: th",
+    "min": 29.1,
+    "minText": "3 − 4 + 5 = 4",
+    "under12": 0,
+    "n": 17
+   },
+   {
+    "i": 9,
+    "label": "Moving window investigation",
+    "min": 28,
+    "minText": "Step 1 of 15",
+    "under12": 0,
+    "n": 14
+   },
+   {
+    "i": 10,
+    "label": "Values 4, −2, 3, 1 as cells. Ticks betwe",
+    "min": 29.1,
+    "minText": "[1, 3) holds −2 and ",
+    "under12": 0,
+    "n": 20
+   },
+   {
+    "i": 11,
+    "label": "Values 2, −1, 2, −1 between boundaries 0",
+    "min": 29.9,
+    "minText": "0",
+    "under12": 0,
+    "n": 53
+   },
+   {
+    "i": 12,
+    "label": "Feasible rate investigation",
+    "min": 31.3,
+    "minText": "Job 1: 3 units → 1 s",
+    "under12": 0,
+    "n": 10
+   }
+  ],
+  "bad": [
+   "NaN"
+  ]
+ }
+]

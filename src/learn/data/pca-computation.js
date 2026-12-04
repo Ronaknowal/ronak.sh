@@ -68,10 +68,10 @@ export function rangeFinder(powers, oversampling) {
     const qz = reducedOrthonormalColumns(z);
     const y = multiply(rangeTable, qz);
     q = reducedOrthonormalColumns(y);
-    stages.push({ name: `Power${repeat + 1}: AᵀQ`, matrix: z },
-      { name: `Power${repeat + 1}: QR(AᵀQ)`, matrix: qz },
-      { name: `Power${repeat + 1}: A QR(AᵀQ)`, matrix: y },
-      { name: `Power${repeat + 1}: QR return`, matrix: q });
+    stages.push({ name: `Power ${repeat + 1}: AᵀQ`, matrix: z },
+      { name: `Power ${repeat + 1}: QR(AᵀQ)`, matrix: qz },
+      { name: `Power ${repeat + 1}: A QR(AᵀQ)`, matrix: y },
+      { name: `Power ${repeat + 1}: QR return`, matrix: q });
   }
   const small = multiply(transpose(q), rangeTable);
   const singular = tinyDirectSvd(small);

@@ -127,18 +127,15 @@ export function ImplicitCostFigure(){
     controls={<><fieldset className="rec-flow-quantity"><legend>Fixed item-array shape</legend>
       <RecQuantity label="Implicit item rows" integer value={items} min={1} max={30} revision={state.revision} onChange={items=>state.resize(items,d)} />
       <RecQuantity label="Implicit factor width" integer value={d} min={1} max={5} revision={state.revision} onChange={dimension=>state.resize(items,dimension)} /></fieldset>
-      <CountEditor state={state} /><RecExactObject label="Fixed Q item array" value={state.Q} revision={state.revision}
-        description={`${items} JSON rows of ${d} coordinates, each ±10000. New item rows/coordinates grow as zeros.`}
-        parse={text=>{const rows=JSON.parse(text);if(!Array.isArray(rows)||rows.length!==items)throw new Error(`Use ${items} rows.`);return rows.map(row=>parseRecVector(JSON.stringify(row),d,-1e4,1e4));}}
-        onChange={Q=>state.patch({Q})} /></>}
+      <CountEditor state={state} /></>}
     result={`I ${items}, d ${d}, nᵤ ${positive.length}: once Gram ${items*d*d} scalar products; user corrections ${positive.length*d*d}; direct solve order d³=${d**3}. These are algebraic work terms, not elapsed-time measurements. No positive cells still leaves the baseline Gram and yields p=0.`}>
+<RecOperands label="Exact array sizes and leading arithmetic terms" headers={['Stage','Stored scalars/entries','Leading work term']}
+        rows={[["Fixed Q",items*d,items*d*d],['Gram/work',d*d,positive.length*d*d],['Positive cell list',positive.length,positive.length*d],['Direct block solve',d*d,d**3]]} />
     <div className="rec-flow-array-operation"><RecMatrix
       columnHues={Array.from({ length: d }, (_, k) => itemHue(k))} rowHues={ids(items).map(([item]) => itemHue(item))} label="Every item row feeds the once-computed Gram" rows={state.Q} columns={coordinates(d)} rowNames={ids(items).map(([,label])=>label)} />
       <Wire down /><RecMatrix
       columnHues={Array.from({ length: d }, (_, k) => itemHue(k))} rowHues={Array.from({ length: d }, (_, k) => itemHue(k))} label="Once Gram: d×d cache" rows={assembly.gram} columns={coordinates(d)} rowNames={coordinates(d)} />
       <div className="rec-flow-values">{positive.map(term=><Port key={term.item} hue={term.item}>I{term.item}: count {n(term.count)}, c {n(term.confidence)}</Port>)}{!positive.length&&<span>Empty positive-cell list</span>}<Wire /><span>Only these cells add corrections/right-side terms</span><Wire /><strong>d×d solve</strong></div>
-      <RecOperands label="Exact array sizes and leading arithmetic terms" headers={['Stage','Stored scalars/entries','Leading work term']}
-        rows={[["Fixed Q",items*d,items*d*d],['Gram/work',d*d,positive.length*d*d],['Positive cell list',positive.length,positive.length*d],['Direct block solve',d*d,d**3]]} />
     </div>
   </RecFigure>;
 }
@@ -149,7 +146,7 @@ export function ImplicitContributionFigure(){
     controls={<><RecSelect label="Contribution target item" value={state.target} options={ids(state.Q.length)} onChange={target=>state.patch({target:Number(target)})} />
       <RecSelect label="Highlighted history item" value={state.term} options={ids(state.Q.length)} onChange={term=>state.patch({term:Number(term)})} /></>}
     result={result.available?`I${state.target}: Σ positive-history contributions ${n(result.total)} equals direct pᵀq ${n(result.direct)}. ${state.counts[state.term]>0?`Highlighted I${state.term} contribution ${n(result.contributions.find(term=>term.item===state.term)?.value)}.`:`I${state.term} has no positive history contribution.`} This is computational attribution, not a causal effect.`:result.reason}>
-    <div className="rec-flow-values"><Port hue={state.target}>Target q_I{state.target} ({state.Q[state.target].map(n).join(', ')})</Port><Wire /><span>A v = q_target</span><Wire />
+    <div className="rec-flow-values"><Port hue={state.target}>Target q<sub>I{state.target}</sub> ({state.Q[state.target].map(n).join(', ')})</Port><Wire /><span>A v = q<sub>target</sub></span><Wire />
       <strong>v {result.available?`(${result.v.map(n).join(', ')})`:'unavailable'}</strong></div>
     {result.available&&<><RecOperands
       rowHues={result.contributions.map(term => itemHue(term.item))} label="Each positive-history row supplies cᵢ(qᵢᵀv)" headers={['History item','Confidence','qᵢᵀv','Signed contribution']}

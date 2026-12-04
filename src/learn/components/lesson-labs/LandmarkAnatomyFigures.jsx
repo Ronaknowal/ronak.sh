@@ -16,6 +16,7 @@ import anatomy from '../../data/landmark-anatomy-data.json';
 import measured from '../../data/landmark-architecture-measurements.json';
 import { channelContext } from '../../data/landmark-architecture-models.js';
 import { FlowChoice, FlowControls, FlowReadout, FlowSlider, flowNumber } from './LessonFlow.jsx';
+import { LandmarkTable } from './LandmarkArchitectureLabs.jsx';
 import './landmark-anatomy.css';
 
 const fmt = value => value.toLocaleString('en-US');
@@ -65,7 +66,7 @@ function SkipBlock({ skipLabel, children }) {
 function GateRoute({ channels, squeeze, kind, activation, params }) {
   return <div className="la-gate">
     <div className="la-gateblock">
-      <div className="la-gate-main"><span>the {channels} maps continue unchanged to ⊗</span></div>
+      <div className="la-gate-main"><span>the {channels} maps go straight on to ⊗</span></div>
       <div className="la-gate-side"><span className="la-branch-name">gate route{params ? ` · ${fmt(params)} learned parameters for the whole route` : null}</span><Flow>
         <Op kind="pool">average each channel → {channels} numbers</Op>
         <Op kind={kind}>{kind === 'mix' ? '1 × 1' : 'linear'}, {channels} → {squeeze}, + {activation}</Op>
@@ -102,7 +103,7 @@ export function DiagramKey() {
       </div>
     </div>
     <dl className="la-key">
-      <div><dt><Tensor shape="12 × 4 × 4" /><Tensor shape="12 × 2 × 2" /></dt><dd>A <strong>tensor chip</strong> holds computed values: channels × height × width for one image. Its square grows with the logarithm of the grid’s height, so each halving (224 → 112 → 56 …) shrinks it by the same step; the number gives the exact size. A cyan chip is supplied to the drawing from outside: the input image, or, when one block is drawn on its own, the previous layer’s output entering it. Every chip computed inside the drawing is violet.</dd></div>
+      <div><dt><Tensor shape="12 × 4 × 4" /><Tensor shape="12 × 2 × 2" /></dt><dd>A <strong>tensor chip</strong> holds computed values: channels × height × width for one image. Its square grows with the logarithm of the grid’s height, so each halving (224 → 112 → 56 …) shrinks it by the same step; the number gives the exact size. A cyan chip enters the drawing from outside: the input image, or, when one block is drawn on its own, the previous layer’s output. Every chip computed inside the drawing is violet.</dd></div>
       <div><dt><Op kind="conv" params={1308}>3 × 3 conv, 12 → 12, + ReLU</Op></dt><dd>An <strong>operation box</strong> names what is computed. The tag above the text names its kind; the amber line counts the numbers it learns. <strong>“a → b”</strong> means a input channels become b output channels. <strong>“+ ReLU”</strong>, <strong>“+ BatchNorm”</strong> or <strong>“+ dropout”</strong> run right after that operation and keep its shape; they are always written inside the box, never as separate boxes.</dd></div>
       <div><dt><Arrow /></dt><dd>Data moves <strong>down</strong> the page, from the image toward class scores. During training the loss gradient travels the same connections upward.</dd></div>
       <div><dt className="la-key-merges"><Merge symbol="⊕">add matching values</Merge><Merge symbol="‖">concatenate channels</Merge><Merge symbol="⊗">multiply each channel by a gate</Merge><span className="la-key-rail">↓ from x · skip · ↓ into ⊕</span></dt><dd>Where two routes meet, the symbol says how they combine. A dashed side rail is a route that skips around the boxes beside it.</dd></div>
@@ -116,7 +117,7 @@ export function DiagramKey() {
 const bodyNames = { plain: 'Plain', residual: 'Residual', parallel: 'Parallel branches', inverted_gated: 'Inverted with gate' };
 function BodyDiagram({ kind }) {
   if (kind === 'plain') return <Flow><Op kind="conv">3 × 3 conv, 12 → 12, padding 1, + ReLU</Op><Op kind="conv">3 × 3 conv, 12 → 12, padding 1, + ReLU</Op></Flow>;
-  if (kind === 'residual') return <><SkipBlock skipLabel="skip: the 12 × 4 × 4 input, unchanged"><Flow><Op kind="conv">3 × 3 conv, 12 → 12, padding 1, + ReLU</Op><Op kind="conv">3 × 3 conv, 12 → 12, padding 1</Op></Flow></SkipBlock><Merge symbol="⊕">branch + input, then + ReLU</Merge></>;
+  if (kind === 'residual') return <><SkipBlock skipLabel="skip: the 12 × 4 × 4 input itself"><Flow><Op kind="conv">3 × 3 conv, 12 → 12, padding 1, + ReLU</Op><Op kind="conv">3 × 3 conv, 12 → 12, padding 1</Op></Flow></SkipBlock><Merge symbol="⊕">branch + input, then + ReLU</Merge></>;
   if (kind === 'parallel') {
     const branches = [
       ['1 × 1', [['mix', '1 × 1, 12 → 3']]],
@@ -140,13 +141,32 @@ function BodyDiagram({ kind }) {
   </Flow></SkipBlock><Merge symbol="⊕">branch + input</Merge></>;
 }
 
-export function SmallNetworkAnatomy({ selectable = false }) {
-  const [kind, setKind] = useState('plain');
+// §8: the four interchangeable bodies drawn together (no switch). Each sits between the
+// same 12 × 4 × 4 input and output; the stem, tail and head are the ones drawn in §1.
+function BodyCost(kind) {
   const fit = measured.fits.find(f => f.seed === 1 && f.kind === kind);
-  const layer = name => fit.cost.layers.find(l => l.layer === name);
   const body = fit.cost.layers.filter(l => l.layer.startsWith('body'));
-  const bodyParams = body.reduce((sum, l) => sum + l.parameters, 0), bodyMacs = body.reduce((sum, l) => sum + l.macs, 0);
-  return <figure className="la-figure" data-figure={selectable ? 'landmark-experiment-anatomy' : 'landmark-small-network'} aria-label={selectable ? 'The shared classifier frame with four interchangeable bodies' : 'The running example: a whole digit classifier, part by part'}>
+  return { fit, params: body.reduce((sum, l) => sum + l.parameters, 0), macs: body.reduce((sum, l) => sum + l.macs, 0) };
+}
+function FourBodies() {
+  return <figure className="la-figure" data-figure="landmark-experiment-anatomy" aria-label="The four interchangeable bodies, each between the same 12 × 4 × 4 input and output">
+    <div className="la-variants">{Object.entries(bodyNames).map(([kind, name]) => { const c = BodyCost(kind); return <div key={kind} className="la-variant la-role la-role--body">
+      <span className="la-role-name">body: {name.toLowerCase()}</span>
+      <Tensor shape="12 × 4 × 4" note="body input" />
+      <Arrow /><div className="la-body"><BodyDiagram kind={kind} /></div>
+      <p className="la-op-params">{fmt(c.params)} learned parameters · {fmt(c.macs)} counted multiply-accumulates in this body</p>
+      <p className="la-caption">Whole {name.toLowerCase()} model: <strong>{fmt(c.fit.cost.parameters)}</strong> parameters and <strong>{fmt(c.fit.cost.macs)}</strong> convolution/linear multiply-accumulates per image, as the program counts them.</p>
+    </div>; })}</div>
+    <p className="la-caption">The stem, tail and head contribute 2,034 parameters in every version; only the body changes.</p>
+  </figure>;
+}
+
+export function SmallNetworkAnatomy({ selectable = false }) {
+  if (selectable) return <FourBodies />;
+  const fit = measured.fits.find(f => f.seed === 1 && f.kind === 'plain');
+  const layer = name => fit.cost.layers.find(l => l.layer === name);
+  const { params: bodyParams, macs: bodyMacs } = BodyCost('plain');
+  return <figure className="la-figure" data-figure="landmark-small-network" aria-label="The running example: a whole digit classifier, part by part">
     <div className="la-roles">
       <div className="la-role"><span className="la-role-name">stem</span><Flow>
         <Tensor shape="1 × 8 × 8" note="one grayscale digit" supplied />
@@ -155,10 +175,11 @@ export function SmallNetworkAnatomy({ selectable = false }) {
         <Op kind="pool">2 × 2 max pool</Op>
       </Flow></div>
       <Arrow />
-      <div className="la-role la-role--body"><span className="la-role-name">body{selectable ? `: ${bodyNames[kind].toLowerCase()}` : ''}</span><Flow>
+      <div className="la-role la-role--body"><span className="la-role-name">body</span><Flow>
         <Tensor shape="12 × 4 × 4" note="same shape in and out of the body" />
-      </Flow><Arrow /><div className="la-body"><BodyDiagram kind={kind} /></div>
-        {!selectable && <p className="la-slot">This slot can hold any block that returns 12 × 4 × 4. Section 8 swaps in three other bodies and compares all four.</p>}
+      </Flow>
+        <Arrow /><div className="la-body"><BodyDiagram kind="plain" /></div>
+        <p className="la-slot">This slot can hold any block that returns 12 × 4 × 4. Section 8 swaps in three other bodies and compares all four.</p>
         <p className="la-op-params">{fmt(bodyParams)} learned parameters · {fmt(bodyMacs)} counted multiply-accumulates in this body</p></div>
       <Arrow />
       <div className="la-role"><span className="la-role-name">tail</span><Flow>
@@ -175,8 +196,7 @@ export function SmallNetworkAnatomy({ selectable = false }) {
         <Tensor shape="10" note="logits, one per digit" />
       </Flow></div>
     </div>
-    {selectable && <FlowControls><FlowChoice label="Body in the middle slot" value={kind} onChange={setKind} options={Object.entries(bodyNames)} /></FlowControls>}
-    <FlowReadout>This {selectable ? bodyNames[kind].toLowerCase() : 'plain'} model: <strong>{fmt(fit.cost.parameters)}</strong> parameters and <strong>{fmt(fit.cost.macs)}</strong> convolution/linear multiply-accumulates per image, from the recorded run. The stem, tail and head contribute 2,034 parameters in every version; only the body changes.</FlowReadout>
+    <FlowReadout>This plain model: <strong>{fmt(fit.cost.parameters)}</strong> parameters and <strong>{fmt(fit.cost.macs)}</strong> convolution/linear multiply-accumulates per image, as the experiment program counts them. The stem, tail and head contribute 2,034 parameters in every version; only the body changes.</FlowReadout>
   </figure>;
 }
 
@@ -227,55 +247,67 @@ export function VggFigure() {
       <Op kind="dense" params={anatomy.vgg16.head[2]}>dense 4,096 → 1,000</Op>
     </Flow></div>
     <p className="la-caption">The dashed group marks the convolution that repeats inside a stage; one pool ends each stage. Each stage count includes all its convolutions. Trunk {fmt(anatomy.vgg16.trunk)}; total {fmt(anatomy.vgg16.total)}.</p>
-    <div className="neural-table-scroll la-compare-scroll" role="region" tabIndex={0} aria-label="AlexNet beside VGG-16, compactly"><table className="la-compact-compare"><caption>What changed from AlexNet to VGG-16</caption><thead><tr><th scope="col">Part</th><th scope="col">AlexNet</th><th scope="col">VGG-16</th></tr></thead><tbody>
-      <tr><th scope="row">input</th><td>3 × 227 × 227</td><td>3 × 224 × 224</td></tr>
-      <tr><th scope="row">opening</th><td>one 11 × 11 conv, stride 4 → 96 × 55 × 55</td><td>two 3 × 3 convs (stage 1) → 64 × 224 × 224</td></tr>
-      <tr><th scope="row">conv layers</th><td>5, each designed separately</td><td>13, one 3 × 3 rule in 5 stages</td></tr>
-      <tr><th scope="row">last maps</th><td>256 × 6 × 6</td><td>512 × 7 × 7</td></tr>
-      <tr><th scope="row">parameters</th><td>{fmt(anatomy.alexnet.total)}</td><td>{fmt(anatomy.vgg16.total)}</td></tr>
-    </tbody></table></div>
+    <LandmarkTable caption="What changed from AlexNet to VGG-16" headers={['Part', 'AlexNet', 'VGG-16']} rows={[
+      ['input', '3 × 227 × 227', '3 × 224 × 224'],
+      ['opening', 'one 11 × 11 conv, stride 4 → 96 × 55 × 55', 'two 3 × 3 convs (stage 1) → 64 × 224 × 224'],
+      ['conv layers', '5, each designed separately', '13, one 3 × 3 rule in 5 stages'],
+      ['last maps', '256 × 6 × 6', '512 × 7 × 7'],
+      ['parameters', fmt(anatomy.alexnet.total), fmt(anatomy.vgg16.total)],
+    ]} />
   </figure>;
 }
 
-export function InceptionModuleFigure() {
-  const [mode, setMode] = useState('naive');
+// Both versions of inception (3a) drawn together (no switch), so each version's
+// numbers sit beside its own branches.
+function InceptionModule({ mode }) {
   const m = anatomy.inception3a, key = mode === 'reduced' ? 'reduced' : 'naive';
   const weights = mode === 'reduced' ? m.reducedWeights : m.naiveWeights;
-  const out = m.branches.reduce((sum, b) => sum + (mode === 'reduced' ? b.out : b.naiveOut), 0);
-  return <figure className="la-figure" data-figure="landmark-inception" aria-label="GoogLeNet inception (3a) module, with and without 1 × 1 reductions">
+  const widths = m.branches.map(b => (mode === 'reduced' ? b.out : b.naiveOut));
+  const out = widths.reduce((sum, c) => sum + c, 0);
+  return <div className="la-variant">
+    <p className="la-bridge-title">{mode === 'reduced' ? 'With 1 × 1 reductions (Figure 2b, the version used)' : 'Naive (Figure 2a)'}</p>
     <Tensor shape="192 × 28 × 28" note="the previous layer’s output" supplied />
     <p className="la-split-note">↙ ↓ ↓ ↘ the same input goes to all four branches at once</p>
     <div className="la-branchwrap"><div className="la-branches">{m.branches.map((b, i) => <div key={b.name} className="la-branch">
       <span className="la-branch-name">branch {i + 1} of 4 · {b.name}</span>
       <Flow>{b[key].map((op, j) => <Op key={j} kind={op.kind} detail={op.weights ? <span className="la-amber">{fmt(op.weights)} weights</span> : 'no weights'}>{op.label}</Op>)}</Flow>
-      <Tensor shape={`${mode === 'reduced' ? b.out : b.naiveOut} × 28 × 28`} />
+      <Tensor shape={`${widths[i]} × 28 × 28`} />
     </div>)}</div></div>
     <Merge symbol="‖">stack the four outputs along channels</Merge>
-    <div className="la-strip" aria-label={`Channel ranges: ${m.branches.map(b => mode === 'reduced' ? b.out : b.naiveOut).join(' + ')} = ${out}`}>{m.branches.map(b => { const c = mode === 'reduced' ? b.out : b.naiveOut; return <span key={b.name} style={{ flex: c }}>{c}</span>; })}</div>
+    <div className="la-strip" role="img" aria-label={`Channel ranges: ${widths.join(' + ')} = ${out}`}>{widths.map((c, i) => <span key={m.branches[i].name} style={{ flex: `${c} 1 0` }} />)}</div>
+    <div className="la-strip-labels" aria-hidden="true">{widths.map((c, i) => <span key={m.branches[i].name} style={{ flex: `${c} 1 0` }}>{c}</span>)}</div>
     <Tensor shape={`${out} × 28 × 28`} note="module output" />
-    <FlowControls><FlowChoice label="Module version" value={mode} onChange={setMode} options={[['naive', 'Naive (Figure 2a)'], ['reduced', 'With 1 × 1 reductions (Figure 2b, used)']]} /></FlowControls>
-    <FlowReadout>{mode === 'reduced' ? 'Reduced' : 'Naive'}: <strong>{fmt(weights)}</strong> convolution weights (biases excluded), {fmt(weights * m.positions)} multiply-accumulates over the 28 × 28 grid, <strong>{out}</strong> output channels.</FlowReadout>
+    <p className="la-caption">{mode === 'reduced' ? 'Reduced' : 'Naive'}: <strong className="la-amber">{fmt(weights)}</strong> convolution weights (biases excluded), {fmt(weights * m.positions)} multiply-accumulates over the 28 × 28 grid, <strong>{out}</strong> output channels.</p>
+  </div>;
+}
+export function InceptionModuleFigure() {
+  return <figure className="la-figure" data-figure="landmark-inception" aria-label="GoogLeNet inception (3a) module, without and with 1 × 1 reductions">
+    <div className="la-variants"><InceptionModule mode="naive" /><InceptionModule mode="reduced" /></div>
   </figure>;
 }
 
-export function ResidualBlockFigure() {
-  const [variant, setVariant] = useState('basic');
-  const r = anatomy.resnet;
-  const views = {
-    basic: { input: r.basic.shape, output: r.basic.shape, skip: 'identity: x itself, no parameters', params: r.basic.params, ops: [['conv', '3 × 3 conv, 64 → 64, + BatchNorm, + ReLU'], ['conv', '3 × 3 conv, 64 → 64, + BatchNorm']] },
-    projection: { input: r.projection.input, output: r.projection.output, skip: `projection: 1 × 1 conv, stride 2, 64 → 128, + BatchNorm (${fmt(r.projection.skipParams)} parameters)`, params: r.projection.params, ops: [['conv', '3 × 3 conv, stride 2, 64 → 128, + BatchNorm, + ReLU'], ['conv', '3 × 3 conv, 128 → 128, + BatchNorm']] },
-    bottleneck: { input: r.bottleneck.shape, output: r.bottleneck.shape, skip: 'identity: x itself, no parameters', params: r.bottleneck.params, ops: [['mix', '1 × 1 conv, 256 → 64 (reduce), + BatchNorm, + ReLU'], ['conv', '3 × 3 conv, 64 → 64, + BatchNorm, + ReLU'], ['mix', '1 × 1 conv, 64 → 256 (expand), + BatchNorm']] },
-  };
-  const v = views[variant];
-  return <figure className="la-figure" data-figure="landmark-resnet-block" aria-label="Inside a ResNet block: where the branch, the skip and the addition sit">
+// The three ResNet blocks drawn together (no switch).
+function ResidualVariant({ v }) {
+  return <div className="la-variant">
+    <p className="la-bridge-title">{v.title}</p>
     <Tensor shape={v.input} note="x, the block input" supplied />
     <Arrow />
     <SkipBlock skipLabel={v.skip}><span className="la-branch-name">branch F(x)</span><Flow>{v.ops.map(([k, t], i) => <Op key={i} kind={k}>{t}</Op>)}</Flow></SkipBlock>
     <Merge symbol="⊕">y = F(x) + skip, entry by entry, then + ReLU</Merge>
     <Arrow />
     <Tensor shape={v.output} note="block output" />
-    <FlowControls><FlowChoice label="Block variant" value={variant} onChange={setVariant} options={[['basic', 'Basic (ResNet-18/34)'], ['projection', 'Basic, changes shape'], ['bottleneck', 'Bottleneck (ResNet-50)']]} /></FlowControls>
-    <FlowReadout><strong>{fmt(v.params)}</strong> learned parameters in this whole block, BatchNorm scales and shifts included (torchvision count). {variant === 'projection' ? 'x no longer has the branch’s shape, so the skip becomes a learned 1 × 1 projection; the addition still needs identical shapes.' : variant === 'bottleneck' ? 'The 1 × 1 convolutions narrow 256 channels to 64 for the expensive 3 × 3, then widen back so the addition matches x.' : 'Both summands are 64 × 56 × 56, so the skip carries x itself with no parameters.'}</FlowReadout>
+    <p className="la-caption"><strong className="la-amber">{fmt(v.params)}</strong> learned parameters in this whole block, BatchNorm scales and shifts included (torchvision count). {v.note}</p>
+  </div>;
+}
+export function ResidualBlockFigure() {
+  const r = anatomy.resnet;
+  const views = [
+    { title: 'Basic block (ResNet-18/34)', input: r.basic.shape, output: r.basic.shape, skip: 'identity: x itself, no parameters', params: r.basic.params, ops: [['conv', '3 × 3 conv, 64 → 64, + BatchNorm, + ReLU'], ['conv', '3 × 3 conv, 64 → 64, + BatchNorm']], note: 'Both summands are 64 × 56 × 56, so the skip carries x itself with no parameters.' },
+    { title: 'Basic block that changes shape', input: r.projection.input, output: r.projection.output, skip: `projection: 1 × 1 conv, stride 2, 64 → 128, + BatchNorm (${fmt(r.projection.skipParams)} parameters)`, params: r.projection.params, ops: [['conv', '3 × 3 conv, stride 2, 64 → 128, + BatchNorm, + ReLU'], ['conv', '3 × 3 conv, 128 → 128, + BatchNorm']], note: 'x no longer has the branch’s shape, so the skip becomes a learned 1 × 1 projection; the addition still needs identical shapes.' },
+    { title: 'Bottleneck block (ResNet-50)', input: r.bottleneck.shape, output: r.bottleneck.shape, skip: 'identity: x itself, no parameters', params: r.bottleneck.params, ops: [['mix', '1 × 1 conv, 256 → 64 (reduce), + BatchNorm, + ReLU'], ['conv', '3 × 3 conv, 64 → 64, + BatchNorm, + ReLU'], ['mix', '1 × 1 conv, 64 → 256 (expand), + BatchNorm']], note: 'The 1 × 1 convolutions narrow 256 channels to 64 for the expensive 3 × 3, then widen back so the addition matches x.' },
+  ];
+  return <figure className="la-figure" data-figure="landmark-resnet-block" aria-label="Inside three ResNet blocks: where the branch, the skip and the addition sit">
+    <div className="la-variants">{views.map(v => <ResidualVariant key={v.title} v={v} />)}</div>
   </figure>;
 }
 
@@ -290,7 +322,6 @@ export function DepthwiseFigure() {
 }
 
 export function MbConvFigure() {
-  const [view, setView] = useState('inverted');
   const m = anatomy.mbconv;
   const inverted = <><Tensor shape={`${m.input} × ${m.size} × ${m.size}`} note="narrow input x" supplied /><Arrow />
     <SkipBlock skipLabel={`identity: x, ${m.input} channels`}><Flow>
@@ -308,12 +339,19 @@ export function MbConvFigure() {
       <Op kind="mix" width={1}>1 × 1 expand, 64 → 256, + BatchNorm</Op>
     </Flow></SkipBlock><Merge symbol="⊕">branch + x, then + ReLU</Merge><Arrow />
     <Tensor shape="256 × 56 × 56" note="block output" /></>;
-  return <figure className="la-figure" data-figure="landmark-mbconv" aria-label="MBConv's narrow-wide-narrow block beside ResNet's wide-narrow-wide bottleneck">
-    {view === 'inverted' ? inverted : bottleneck}
-    <FlowControls><FlowChoice label="Block" value={view} onChange={setView} options={[['inverted', 'MBConv (EfficientNet-B0)'], ['bottleneck', 'ResNet bottleneck']]} /></FlowControls>
-    <FlowReadout>{view === 'inverted'
-      ? <>Widths along the branch: {m.input} → {m.expanded} → {m.expanded} → {m.input}; the skip joins the two narrow ends. <strong>{fmt(m.total)}</strong> learned parameters: {fmt(m.parts.expand)} + {fmt(m.parts.depthwise)} + {fmt(m.parts.se)} (whole gate route) + {fmt(m.parts.project)} (torchvision EfficientNet-B0, stage 3, second block).</>
-      : <>Widths along the branch: 256 → 64 → 64 → 256; the skip joins the two wide ends.</>}</FlowReadout>
+  return <figure className="la-figure" data-figure="landmark-mbconv" aria-label="MBConv's narrow-wide-narrow block and ResNet's wide-narrow-wide bottleneck">
+    <div className="la-mb-pair">
+      <div className="la-mb-block">
+        <p className="la-bridge-title">MBConv (EfficientNet-B0, stage 3)</p>
+        {inverted}
+        <p className="la-caption">Widths along the branch: {m.input} → {m.expanded} → {m.expanded} → {m.input}; the skip joins the two narrow ends. <strong className="la-amber">{fmt(m.total)}</strong> learned parameters: {fmt(m.parts.expand)} + {fmt(m.parts.depthwise)} + {fmt(m.parts.se)} (whole gate route) + {fmt(m.parts.project)} (torchvision EfficientNet-B0, stage 3, second block).</p>
+      </div>
+      <div className="la-mb-block">
+        <p className="la-bridge-title">ResNet bottleneck (ResNet-50)</p>
+        {bottleneck}
+        <p className="la-caption">Widths along the branch: 256 → 64 → 64 → 256; the skip joins the two wide ends.</p>
+      </div>
+    </div>
   </figure>;
 }
 
@@ -323,23 +361,56 @@ const sePatterns = { flat: [2, 2, 2, 2], uneven: [0, 4, 2, 2] };
 function TileGrid({ values, label, gate }) {
   return <div className="la-se-grid"><span className="la-se-label">{label}</span><div className="la-tiles" role="img" aria-label={`${label}: ${values.map(v => flowNumber(v, 3)).join(', ')}`}>{values.map((v, i) => <span key={i} data-positive={v > 0} data-negative={v < 0}>{flowNumber(v, 3)}</span>)}</div>{gate != null && <i className="la-gate-bar" style={{ width: `${gate * 100}%` }} aria-hidden="true" />}</div>;
 }
+// Step 2 drawn as the tiny network itself: the two channel means (violet, computed) feed
+// one hidden ReLU unit through learned weights +1 and −1 (amber); the hidden value feeds
+// two sigmoid units through +1 and −1, giving one gate per channel (violet bars).
+function ExciteNetwork({ means, hidden, gates }) {
+  const r = value => flowNumber(value, 4);
+  const wire = (x1, y1, x2, y2) => <line x1={x1} y1={y1} x2={x2} y2={y2} className="la-se-wire" />;
+  const weight = (x, y, text, anchor) => <text x={x} y={y} textAnchor={anchor} className="la-se-weight">{text}</text>;
+  return <svg className="la-se-net" viewBox="0 0 340 242" role="img" aria-label={`Excitation network: channel means ${r(means[0])} and ${r(means[1])} enter one ReLU unit with weights +1 and −1, giving h = ${r(hidden)}; h enters two sigmoid units with weights +1 and −1, giving gates ${r(gates[0])} for A and ${r(gates[1])} for B`}>
+    {[[85, 'A’s mean', means[0]], [255, 'B’s mean', means[1]]].map(([x, label, value]) => <g key={label}>
+      <text x={x} y="14" textAnchor="middle" className="la-se-text">{label}</text>
+      <circle cx={x} cy="40" r="20" className="la-se-value" />
+      <text x={x} y="45" textAnchor="middle" className="la-se-text la-se-strong">{r(value)}</text>
+    </g>)}
+    {wire(85, 60, 140, 88)}{wire(255, 60, 200, 88)}
+    {weight(102, 82, '+1', 'end')}{weight(238, 82, '−1', 'start')}
+    <rect x="120" y="88" width="100" height="42" rx="6" className="la-se-box" />
+    <text x="170" y="105" textAnchor="middle" className="la-se-tag">ReLU</text>
+    <text x="170" y="123" textAnchor="middle" className="la-se-text la-se-strong">h = {r(hidden)}</text>
+    {wire(150, 130, 85, 158)}{wire(190, 130, 255, 158)}
+    {weight(108, 150, '+1', 'end')}{weight(232, 150, '−1', 'start')}
+    {[[85, gates[0], 'A'], [255, gates[1], 'B']].map(([x, gate, name]) => <g key={name}>
+      <rect x={x - 45} y="158" width="90" height="28" rx="6" className="la-se-box" />
+      <text x={x} y="177" textAnchor="middle" className="la-se-tag">sigmoid</text>
+      <rect x={x - 45} y="194" width="90" height="8" className="la-se-track" />
+      <rect x={x - 45} y="194" width={90 * gate} height="8" className="la-se-gatebar" />
+      <text x={x} y="220" textAnchor="middle" className="la-se-text">{name}’s gate</text>
+      <text x={x} y="238" textAnchor="middle" className="la-se-text la-se-strong">{r(gate)}</text>
+    </g>)}
+  </svg>;
+}
+
+// Steps 1 and 3 sit beside the network when the column is wide, and above and below it
+// when narrow; the two controls under all three change every part, so the whole figure
+// is kept within one usable screen.
 export function SqueezeExciteFigure() {
   const [pattern, setPattern] = useState('flat'), [level, setLevel] = useState(1);
   const maps = [sePatterns[pattern], [level, level, level, level]];
   const c = channelContext(maps);
   const r = value => flowNumber(value, 4);
   return <figure className="la-figure" data-figure="landmark-se" aria-label="Squeeze, excite and scale on a two-channel example">
-    <ol className="la-se">
-      <li><p className="la-se-step">1 · Feature maps U: two channels, each a 2 × 2 grid</p><div className="la-se-row"><TileGrid values={maps[0]} label="channel A" /><TileGrid values={maps[1]} label="channel B" /></div></li>
-      <li><p className="la-se-step">2 · Squeeze: average each channel</p><p><code>s = [{r(c.means[0])}, {r(c.means[1])}]</code>. Positions are discarded; one number per channel remains.</p></li>
-      <li><p className="la-se-step">3 · Excite: a tiny learned network turns s into one gate per channel</p><p>hidden <code>h = max(a − b, 0) = {r(c.hidden)}</code>, then <code>g = sigmoid([h, −h]) = [{r(c.gates[0])}, {r(c.gates[1])}]</code></p></li>
-      <li><p className="la-se-step">4 · Scale (⊗): multiply every cell of a channel by its gate; the bar is the gate</p><div className="la-se-row"><TileGrid values={c.output[0]} label={`A × ${r(c.gates[0])}`} gate={c.gates[0]} /><TileGrid values={c.output[1]} label={`B × ${r(c.gates[1])}`} gate={c.gates[1]} /></div></li>
-    </ol>
+    <div className="la-se-layout">
+      <div className="la-se-part la-se-in"><p className="la-se-step">1 · Feature maps U</p><div className="la-se-row"><TileGrid values={maps[0]} label="channel A" /><TileGrid values={maps[1]} label="channel B" /></div></div>
+      <div className="la-se-part la-se-mid"><p className="la-se-step">2 · Squeeze to means, excite to gates</p><ExciteNetwork means={c.means} hidden={c.hidden} gates={c.gates} /></div>
+      <div className="la-se-part la-se-out"><p className="la-se-step">3 · Scale (⊗) by the gates</p><div className="la-se-row"><TileGrid values={c.output[0]} label={`A × ${r(c.gates[0])}`} gate={c.gates[0]} /><TileGrid values={c.output[1]} label={`B × ${r(c.gates[1])}`} gate={c.gates[1]} /></div></div>
+    </div>
     <FlowControls>
+      <FlowChoice label="Channel A’s cells" value={pattern} onChange={setPattern} options={[['flat', 'all 2'], ['uneven', '0, 4, 2, 2']]} />
       <FlowSlider name="Every cell of channel B" value={level} onChange={setLevel} min={0} max={4} step={.25} format={value => flowNumber(value, 2)} />
-      <FlowChoice label="Channel A’s cells" value={pattern} onChange={setPattern} options={[['flat', 'all 2'], ['uneven', '0, 4, 2, 2 (same mean)']]} />
     </FlowControls>
-    <FlowReadout>Gates: A <strong>{r(c.gates[0])}</strong>, B <strong>{r(c.gates[1])}</strong>. {c.hidden > 0 ? <>Channel B’s mean ({r(c.means[1])}) is below A’s ({r(c.means[0])}), so h = {r(c.hidden)} pushes A’s gate up and B’s down: channel B’s level sets channel A’s gate too.</> : <>Channel B’s mean ({r(c.means[1])}) is at least A’s ({r(c.means[0])}), so the ReLU makes h = 0 and both gates sit at 0.5; raising B further changes nothing.</>} {pattern === 'uneven' ? 'A’s cells are rearranged but its mean is still 2, so the gates are the same as for an even channel A.' : ''}</FlowReadout>
+    <p className="la-caption">When channel B’s mean is below A’s, h = mean A − mean B is positive: it pushes A’s gate up and B’s down, so through the −1 wire channel B’s level sets channel A’s gate too. When B’s mean is at least A’s, the ReLU makes h = 0 and both gates sit at 0.5, so raising B further changes nothing. Rearranging A’s cells as 0, 4, 2, 2 keeps its mean at 2, so the gates match those for an even channel A.</p>
   </figure>;
 }
 
@@ -352,15 +423,15 @@ export function CompoundScalingFigure() {
   const layers = Math.round(s.baseLayers * d);
   const net = (depth, width, res, label) => <div className="la-scale-net"><p className="la-bridge-title">{label}</p>
     <div className="la-scale-bars">{Array.from({ length: depth }, (_, i) => <i key={i} style={{ width: `${Math.min(100, 45 * width)}%` }} />)}</div>
-    <div className="la-scale-res"><div className="la-scale-input" style={{ width: `${40 * res}px`, height: `${40 * res}px` }} aria-hidden="true" /><span>input image {Math.round(224 * res)} × {Math.round(224 * res)} px</span></div></div>;
+    <div className="la-scale-res"><div className="la-scale-input" style={{ width: `calc(${res} * min(4.5rem, 22vw))`, height: `calc(${res} * min(4.5rem, 22vw))` }} aria-hidden="true" /><span>input image {Math.round(224 * res)} × {Math.round(224 * res)} px</span></div></div>;
   return <figure className="la-figure" data-figure="landmark-compound-scaling" aria-label="Three ways to grow one network, and the compound rule">
     <div className="la-scale flow-columns-2">{net(s.baseLayers, 1, 1, 'Baseline')}{net(layers, w, r, 'Scaled')}</div>
-    <p className="la-caption">Each bar is one layer: the number of bars is depth and their common length is channel width. The square is the input image; its side is resolution. The drawing rounds layers to whole numbers, as real models round repeats and channels.</p>
     <FlowControls>
-      <FlowChoice label="What to scale" value={axis} onChange={setAxis} options={[['width', 'Width'], ['depth', 'Depth'], ['resolution', 'Resolution'], ['compound', 'All three']]} />
       <FlowSlider name="Scaling step φ" value={phi} onChange={setPhi} min={0} max={3} step={1} format={value => String(value)} />
+      <FlowChoice label="What to scale" value={axis} onChange={setAxis} options={[['width', 'Width'], ['depth', 'Depth'], ['resolution', 'Resolution'], ['compound', 'All three']]} />
     </FlowControls>
-    <FlowReadout>d = {d.toFixed(3)} ({layers} drawn layers from {s.baseLayers}), w = {w.toFixed(3)}, r = {r.toFixed(3)} → parameters × <strong>{(d * w * w).toFixed(3)}</strong>, convolution multiply-accumulates × <strong>{(d * w * w * r * r).toFixed(3)}</strong> under the dense-convolution approximation.</FlowReadout>
+    <FlowReadout>d = {d.toFixed(3)} ({layers} layers from {s.baseLayers}), w = {w.toFixed(3)}, r = {r.toFixed(3)} → parameters × <strong>{(d * w * w).toFixed(3)}</strong>, convolution MACs × <strong>{(d * w * w * r * r).toFixed(3)}</strong>.</FlowReadout>
+    <p className="la-caption">The two factors use the dense-convolution approximation. Each bar is one layer: the number of bars is depth and their common length is channel width. The square is the input image; its side is resolution. The drawing rounds layers to whole numbers, as real models round repeats and channels.</p>
   </figure>;
 }
 
@@ -384,7 +455,7 @@ export function RouteFamiliesFigure() {
     ['Chain', 'LeNet, AlexNet', 'conv + activation → pool, repeated, then dense layers', 'learn local features, combine them'],
     ['Repeated block', 'VGG', 'the same 3 × 3 convolution × n per stage', 'depth by one uniform rule'],
     ['Parallel, then ‖', 'Inception', 'several filter sizes side by side, stacked on channels', 'several scales at once; 1 × 1 keeps it affordable'],
-    ['Branch + skip, then ⊕', 'ResNet', 'a correction added to the unchanged input', 'very deep stacks stay trainable'],
+    ['Branch + skip, then ⊕', 'ResNet', 'a correction added to the input itself', 'very deep stacks stay trainable'],
     ['Narrow skip, wide middle, ⊗ gate', 'MobileNet V2, EfficientNet', 'expand, depthwise filter, gate channels, project back', 'accuracy per operation'],
     ['Scale the family', 'EfficientNet B1–B7', 'grow depth, width and resolution together', 'spend extra compute deliberately'],
   ];

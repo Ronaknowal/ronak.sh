@@ -1,0 +1,28 @@
+§2 table, q = (1, 1), A = (1, 0), B = (4, 1)
+ dot 1.0 5.0  cos 0.7071 0.8575  l2 1.0 9.0
+ cosine ranking ['D', 'F', 'B', 'A', 'C', 'E'] {'D': np.float64(1.0), 'F': np.float64(0.8944), 'B': np.float64(0.8575), 'A': np.float64(0.7071), 'C': np.float64(0.7071), 'E': np.float64(0.7071)}
+ filter first ['F', 'A']  top-2 then filter ['F']
+ squared L2 at q {'A': 1, 'B': 9, 'C': 2, 'D': 2, 'E': 5, 'F': 4}
+§1 record figure cosines
+  17-4 0.989
+  17-5 0.985
+  22-1 0.994
+§3 coarse lists
+ lists {'L0': ['A', 'D'], 'L1': ['B', 'C'], 'L2': ['E', 'F']}
+  probes 1: lists ['L1'], scored 2, top2 ['B', 'C'], exact ['B', 'A'], recall 1/2
+  probes 2: lists ['L1', 'L0'], scored 4, top2 ['B', 'A'], exact ['B', 'A'], recall 2/2
+  probes 3: lists ['L1', 'L0', 'L2'], scored 6, top2 ['B', 'A'], exact ['B', 'A'], recall 2/2
+§3 HNSW graph, q = (5, 1)
+ layer-0 links [('a', 'c'), ('a', 'i'), ('b', 'c'), ('b', 'd'), ('b', 'f'), ('b', 'i'), ('c', 'd'), ('e', 'f'), ('e', 't'), ('f', 'g'), ('f', 'h'), ('f', 't'), ('g', 'h')]
+ squared distances {'a': 20.29, 'i': 11.25, 'b': 4.64, 'c': 4.36, 'd': 1.0, 't': 0.64, 'f': 4.25, 'e': 4.42, 'h': 12.05, 'g': 21.2}
+  ef 2: layer 2 ends at a
+  ef 2: layer 1 ends at c
+  ef 2: layer 0 frontier ['d', 'c']; true nearest t
+  ef 3: layer 2 ends at a
+  ef 3: layer 1 ends at c
+  ef 3: layer 0 frontier ['t', 'd', 'f']; true nearest t
+§6 RRF, c = 60: {'A': 0.01639, 'B': 0.03226, 'C': 0.03227, 'D': 0.01587}
+Practice 2: binomial, p = 0.02, at least 3 eligible
+  n = 150: 0.579; smallest n with >= 0.99: 418 (0.9901); n - 1: 0.98999
+Practice 1: dot 3 1 cos A 1, B 0.9487 L2 0 5
+Practice 3: precision gain at recall -> 1: 0.02

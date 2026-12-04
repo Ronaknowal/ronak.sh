@@ -1,4 +1,4 @@
-"""N9: constructed pixels, two anomaly coordinates, time order and noise targets."""
+"""Constructed pixels, two anomaly coordinates, time order and noise targets."""
 
 import json
 from pathlib import Path

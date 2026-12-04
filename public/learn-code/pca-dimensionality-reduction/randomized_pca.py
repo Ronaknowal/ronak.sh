@@ -1,4 +1,4 @@
-"""N5: normalized randomized range finding on a centered table."""
+"""Normalized randomized range finding on a centered table."""
 
 import numpy as np
 

@@ -10,13 +10,7 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr));
 }
 .multilabel-reading-flow :is(p, figcaption, li, legend) {
-  overflow-wrap: anywhere;
-}
-.multilabel-reading-flow h2 {
-  font-size: 1.375rem !important;
-}
-.multilabel-reading-flow h3 {
-  font-size: 1.25rem !important;
+  overflow-wrap: break-word;
 }
 .reader-article .multilabel-reading-flow .lesson-code pre {
   font-size: .8125rem;
@@ -58,12 +52,46 @@
   outline: 2px solid #f0b45b;
   outline-offset: .25rem;
 }
+.mlf-canvas-flow {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: .9rem;
+  justify-items: start;
+}
+.multilabel-reading-flow .mlf-canvas-note {
+  margin: 0;
+  max-width: 100%;
+  line-height: 1.55;
+}
+.mlf-canvas-probe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
 .mlf-canvas {
   height: auto;
+  max-width: 100%;
   display: block;
   color: #ece8ef;
   font-family: inherit;
-  overflow: visible;
+  overflow: hidden;
+}
+.mlf-canvas-probe .mlf-canvas {
+  max-width: none;
+}
+.mlf-canvas .mlf-sub {
+  font-size: max(.85em, 16px);
+}
+.multilabel-reading-flow sub {
+  font-size: .8em;
+  line-height: 0;
 }
 .mlf-canvas text {
   fill: currentColor;
@@ -137,23 +165,84 @@
   font: inherit;
   white-space: normal;
 }
-.mlf-table-scroll table {
+.mlf-table-object {
+  max-width: 100%;
+  min-width: 0;
+}
+.mlf-table-fit {
+  max-width: 100%;
+  min-width: 0;
+}
+.mlf-table-fit table {
   border-collapse: collapse;
-  width: max-content;
-  min-width: 100%;
+  width: 100%;
   margin: .5rem 0;
 }
-.mlf-table-scroll caption {
+.mlf-table-fit caption {
   text-align: left;
   caption-side: top;
   margin-bottom: .65rem;
 }
-.mlf-table-scroll th,
-.mlf-table-scroll td {
+.mlf-table-fit th,
+.mlf-table-fit td {
   border-bottom: 1px solid #49444f;
   padding: .55rem .7rem;
   text-align: left;
   vertical-align: top;
+  overflow-wrap: break-word;
+}
+.mlf-table-fit.is-excerpt tbody tr:nth-child(n + 7) {
+  display: none;
+}
+.mlf-table-fit table.is-stacked thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.mlf-table-fit table.is-stacked,
+.mlf-table-fit table.is-stacked caption,
+.mlf-table-fit table.is-stacked tbody,
+.mlf-table-fit table.is-stacked tr,
+.mlf-table-fit table.is-stacked th,
+.mlf-table-fit table.is-stacked td {
+  display: block;
+  width: auto;
+  max-width: 100%;
+}
+.mlf-table-fit table.is-stacked tr {
+  border-top: 1px solid #49444f;
+  padding: .45rem 0;
+}
+.mlf-table-fit table.is-stacked th,
+.mlf-table-fit table.is-stacked td {
+  border: 0;
+  padding: .15rem 0;
+}
+.mlf-table-fit table.is-stacked [data-label]:not([data-label=""])::before {
+  content: attr(data-label) ": ";
+  color: #c7c0ce;
+}
+.mlf-table-fit.is-excerpt table.is-stacked tbody tr:nth-child(n + 7) {
+  display: none;
+}
+.multilabel-reading-flow .mlf-table-count {
+  margin: .2rem 0 1rem;
+}
+.multilabel-reading-flow .mlf-table-toggle {
+  font: inherit;
+  color: #f0b45b;
+  background: transparent;
+  border: 1px solid #f0b45b;
+  padding: .3rem .7rem;
+  margin-left: .2rem;
+  cursor: pointer;
+}
+.multilabel-reading-flow .mlf-table-toggle:focus-visible {
+  outline: 2px solid #f0b45b;
+  outline-offset: .2rem;
 }
 .mlf-bit {
   display: inline-flex;
@@ -256,7 +345,7 @@
   text-decoration-color: #ef8ca4;
   text-underline-offset: .2em;
 }
-.multilabel-reading-flow .mlf-table-scroll input {
+.multilabel-reading-flow .mlf-table-fit input {
   background: #151519;
   border: 1px solid #69616e;
   color: #eee8f0;

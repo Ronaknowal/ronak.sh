@@ -22,7 +22,7 @@ class ReadingLog:
 
     def add(self, value):
         if isinstance(value, bool) or not isinstance(value, (int, float)):
-            raise TypeError("expected int or float, not bool")
+            raise TypeError(f"expected int or float, not {type(value).__name__}")
         try:
             converted = float(value)
         except OverflowError:
@@ -137,7 +137,7 @@ print("current:", log.values)
 print("count:", len(log), "mean:", log.mean())
 print(repr(log))`, `0 None
 TypeError: expected int or float, not bool
-TypeError: expected int or float, not bool
+TypeError: expected int or float, not str
 ValueError: reading must be finite
 ValueError: reading must be finite
 ValueError: reading does not fit float storage
@@ -145,6 +145,29 @@ snapshot: (18.0,)
 current: (18.0, 24.0)
 count: 2 mean: 21.0
 ReadingLog(name='morning', count=2)`),
+
+  display: example("reading_display.py", `class Reading:
+    unit = "C"
+
+    def __init__(self, celsius):
+        self.celsius = celsius
+
+    def __repr__(self):
+        return f"Reading({self.celsius!r})"
+
+    def __str__(self):
+        return f"{self.celsius:.1f} {self.unit}"
+
+reading = Reading(20)
+print(repr(reading))
+print(str(reading))
+print(f"Now: {reading}")
+print([reading])
+print(reading.unit, Reading.unit, "unit" in reading.__dict__)`, `Reading(20)
+20.0 C
+Now: 20.0 C
+[Reading(20)]
+C C False`),
 
   composition: example("report_composition.py", `${compositionClasses}
 

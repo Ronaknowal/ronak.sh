@@ -1,0 +1,26 @@
+/* Residual Connections drawings: laid out in CSS pixels at their measured width
+   (ResidualDraw.jsx). No frame, fill or heading; labels carry a dark halo. */
+.residual-lesson .rd-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .6rem 0; contain: inline-size; overflow: hidden; }
+.residual-lesson .rd-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; overflow: visible; }
+.residual-lesson .rd-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; fill: #dedede; }
+.residual-lesson .rd-label { paint-order: stroke; stroke: #050505; stroke-width: 4px; stroke-linejoin: round; }
+
+/* Tables: cells wrap first; when a table still does not fit, each row becomes a labelled card. */
+.residual-lesson .rd-table-wrap { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.residual-lesson .rd-table { border-collapse: collapse; width: 100%; line-height: 1.55; }
+.residual-lesson .rd-table caption, .residual-lesson .rd-table-caption { text-align: left; color: #bdbdbd; padding: .4rem 0 .6rem; margin: 0; line-height: 1.55; }
+.residual-lesson .rd-table :is(th, td) { border-bottom: 1px solid #3a3a3a; padding: .5rem .6rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.residual-lesson .rd-cards ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.residual-lesson .rd-cards li { border-left: 2px solid #4a4a4a; padding: .3rem 0 .3rem .8rem; margin: 0; }
+.residual-lesson .rd-cards dl { margin: 0; display: grid; gap: .25rem; }
+.residual-lesson .rd-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; }
+.residual-lesson .rd-cards dt { color: #b4b4b4; }
+.residual-lesson .rd-cards dt::after { content: ':'; }
+.residual-lesson .rd-cards dd { margin: 0; overflow-wrap: break-word; min-width: 0; }
+
+/* Ablation: one button per trained model state, directly under the drawing. */
+.residual-lesson .rd-omit { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 0; }
+.residual-lesson .rd-omit button { font: inherit; font-size: .9rem; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; min-height: 2.4rem; padding: .2rem .6rem; cursor: pointer; }
+.residual-lesson .rd-omit button[aria-pressed='true'] { border-color: #e8c36f; background: #2b2415; color: #f6e3bd; outline: 2px solid #f2f2f2; outline-offset: 1px; }
+.residual-lesson .rd-omit button:focus-visible { outline: 3px solid #e2b55a; outline-offset: 3px; }
+.residual-lesson .rd-output-caption { color: #bdbdbd; line-height: 1.7; margin: 1rem 0 .4rem; }

@@ -1,9 +1,8 @@
 import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as InlineMath, MathBlock } from '../../components/content/Math.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { NeuralTable } from '../../components/lesson-labs/NeuralLessonElements.jsx';
 import { RecurrentDirectionProductFigure } from '../../components/lesson-labs/RecurrentIntuitionFigures.jsx';
-import { PenRepresentationLab, RecurrentProgram } from '../../components/lesson-labs/RecurrentLabs.jsx';
+import { PenRepresentationLab, RecurrentProgram, RecurrentTable } from '../../components/lesson-labs/RecurrentLabs.jsx';
 import { RecurrentFlowProvider, RecurrentForwardLab, RecurrentParameterLab, RecurrentCreditLab, LstmRetainLab, LstmMemoryLab, LstmReadoutLab, LstmRetentionLab, LstmWriteRetentionLab, GruBlendLab, GruResetLab, GruMixingLab, RecurrentPenLab, RecurrentBoundaryLab, RecurrentPaddingLab, RecurrentMeasuredLab, RecurrentClippingLab } from '../../components/lesson-labs/RecurrentFlowLabs.jsx';
 import { RecurrentSharedStateFigure, RecurrentAffineFigure, RecurrentGateFigure, RecurrentClassifierFigure, RecurrentBoundaryFigure, RecurrentDirectionsFigure, RecurrentStackFigure, LstmJacobianFigure, LstmPeepholeFigure, LstmProjectionFigure, RecurrentTruncationFigure, RecurrentCostFigure, LstmCellDrawing, RecurrentCreditPicture, GruCandidateFigure } from '../../components/lesson-labs/RecurrentDrawings.jsx';
 export default {
@@ -12,7 +11,7 @@ export default {
   hasIntegratedGuide: true,
   content: () => <RecurrentFlowProvider><div className="neural-lesson recurrent-lesson lesson-flow recurrent-flow-lesson">
     <LessonIntro prerequisites="Vectors, affine transforms, activations and the chain rule. Sequence axes, gates and state ownership are introduced here." sections={[["1-keep-a-running-description","1. Keep a running description"],["2-build-and-train-the-simplest-recurrence","2. Build and train the simplest recurrence"],["3-lstm-retain-write-then-expose","3. LSTM: retain, write, then expose"],["4-gru-blend-old-state-with-a-new-proposal","4. GRU: blend old state with a new proposal"],["5-recognize-real-pen-trajectories","5. Recognize real pen trajectories"],["6-state-belongs-to-a-stream","6. State belongs to a stream"],["7-different-lengths-stacks-and-directions","7. Different lengths, stacks and directions"],["translate-gate-equations-into-a-reusable-recurrent-implementation","Translate gate equations into a reusable recurrent implementation"],["8-deeper-questions-and-practical-model-choices","8. Deeper questions and practical model choices"],["9-practice-change-the-problem-before-checking-the-answer","9. Practice: change the problem before checking the answer"],["10-continue-and-learn-another-way","10. Continue and learn another way"]]}>Trace a sequence into state, follow how it learns, and control what crosses a boundary.</LessonIntro>
-<Prose opening="exploration">{""}<strong>{"Explore as you read."}</strong>{" Edit sequence entries, recurrent weights, LSTM gates, GRU reset placement and supported pen-trajectory coordinates. Update state trajectories, retained/injected terms, shared-weight credit and exact learned outputs. Follow all recomputed states and compare carry, detach and reset at chunk boundaries; padding and stream identity remain visible. The labs show current results as you work; you do not enter or submit a guess. Use those comparisons to choose what must persist or reset, and diagnose saturation, reset-order differences and accidental cross-sequence leakage."}</Prose>
+<Prose opening="exploration">{""}<strong>{"Explore as you read."}</strong>{" Edit sequence entries, recurrent weights, LSTM gates, GRU reset placement and supported pen-trajectory coordinates. Update state trajectories, kept and written terms, shared-weight credit and exact learned outputs. Follow all recomputed states and compare carry, detach and reset at chunk boundaries; padding and stream identity remain visible. The labs show current results as you work; you do not enter or submit a guess. Use those comparisons to choose what must persist or reset, and diagnose saturation, reset-order differences and accidental cross-sequence leakage."}</Prose>
 
 <Prose>{"A pen stroke is more than a collection of points. The order tells you how the pen travelled between them. A recurrent neural network processes that order by repeatedly updating a small collection of numbers: its current state. An LSTM or GRU changes the update rule so that the network can selectively retain, replace and expose information."}</Prose>
 
@@ -32,6 +31,7 @@ export default {
 
 <Prose>{"This distinction is useful beyond handwriting. A recurrent state can summarize successive machine measurements, maintain context during a conversation, or track what a controller has observed. The state is learned for the prediction objective. It is not a lossless recording of every past event, and it does not automatically represent a human-readable fact."}</Prose>
 
+<Prose>Does the order of the points carry information that a summary of them loses? Reverse or swap positions below and compare the ordered slots with the orderless statistics.</Prose>
 <PenRepresentationLab />
 
 <Prose>{"Let "}<InlineMath>{"x_t"}</InlineMath>{" be the observation at position "}<InlineMath>{"t"}</InlineMath>{". A state "}<InlineMath>{"h_t"}</InlineMath>{" is a vector produced after observing that input:"}</Prose>
@@ -46,7 +46,7 @@ export default {
 
 <Prose>{"There are several useful output arrangements:"}</Prose>
 
-<NeuralTable caption={"1. Keep a running description"} headers={[<>{"Input and output"}</>,<>{"Example"}</>,<>{"Which state is read?"}</>]} rows={[[<>{"Many observations → one label"}</>,<>{"A complete pen trace → digit"}</>,<>{"A summary after the valid final point"}</>],[<>{"One prediction per observation"}</>,<>{"A sensor prefix → current operating state"}</>,<>{"Each causal state "}<InlineMath>{"h_t"}</InlineMath>{""}</>],[<>{"Previous symbols → next symbol"}</>,<>{"A token prefix → a next-token distribution"}</>,<>{"State after the preceding symbols"}</>],[<>{"One sequence → another"}</>,<>{"A source sentence → a translation"}</>,<>{"An encoder and a separate decoder"}</>]]} />
+<RecurrentTable caption={"1. Keep a running description"} headers={[<>{"Input and output"}</>,<>{"Example"}</>,<>{"Which state is read?"}</>]} rows={[[<>{"Many observations → one label"}</>,<>{"A complete pen trace → digit"}</>,<>{"A summary after the valid final point"}</>],[<>{"One prediction per observation"}</>,<>{"A sensor prefix → current operating state"}</>,<>{"Each causal state "}<InlineMath>{"h_t"}</InlineMath>{""}</>],[<>{"Previous symbols → next symbol"}</>,<>{"A token prefix → a next-token distribution"}</>,<>{"State after the preceding symbols"}</>],[<>{"One sequence → another"}</>,<>{"A source sentence → a translation"}</>,<>{"An encoder and a separate decoder"}</>]]} />
 
 <Prose>{"The first is our complete experiment. The last is the "}<a href={"/learn/path/full-curriculum/sequence-to-sequence-encoder-decoder?module=deep-learning-fundamentals"}>{"next lesson"}</a>{". A recurrent layer is a reusable component, not a complete specification of what a model predicts."}</Prose>
 
@@ -72,10 +72,12 @@ export default {
 
 <Prose>{"Use "}<InlineMath>{"x=[0.4,-0.2,0.7]"}</InlineMath>{", input weight "}<InlineMath>{"w_x=0.8"}</InlineMath>{", recurrent weight "}<InlineMath>{"w_h=0.6"}</InlineMath>{", bias "}<InlineMath>{"b=0.1"}</InlineMath>{", and "}<InlineMath>{"h_0=0"}</InlineMath>{". These are deliberately constructed numbers, not fitted handwriting features."}</Prose>
 
-<RecurrentForwardLab />
-<Prose>Each circuit row is one use of the same rule. The first adds .8 × .4 + .6 × 0 + .1 = .42, then gives tanh(.42) = .396930. That output becomes the next row's old state. Editing the middle observation changes that row and its descendants while the first row stays fixed. The table preserves the original hand calculation alongside your current edits.</Prose>
+<Prose>What happens downstream when one observation changes? Pick an input position below, move its value, and follow which rows of the circuit change.</Prose>
 
-<NeuralTable caption={"Three observations, one state number"} headers={[<>{"Position"}</>,<>{"New input"}</>,<>{"Input contribution "}<InlineMath>{"0.8x_t"}</InlineMath>{""}</>,<>{"Previous-state contribution "}<InlineMath>{"0.6h_{t-1}"}</InlineMath>{""}</>,<>{""}<InlineMath>{"h_t"}</InlineMath>{" after adding bias and tanh"}</>]} rows={[[<>{"1"}</>,<>{"0.4"}</>,<>{"0.32"}</>,<>{"0"}</>,<>{"0.396930"}</>],[<>{"2"}</>,<>{"−0.2"}</>,<>{"−0.16"}</>,<>{"0.238158"}</>,<>{"0.176297"}</>],[<>{"3"}</>,<>{"0.7"}</>,<>{"0.56"}</>,<>{"0.105778"}</>,<>{"0.644468"}</>]]} />
+<RecurrentForwardLab />
+<Prose>Each circuit row is one use of the same rule. The first adds .8 × .4 + .6 × 0 + .1 = .42, then gives tanh(.42) = .396930. That output becomes the next row's old state. Editing the middle observation changes that row and its descendants while the first row stays fixed. The table below lists the default calculation, so you can compare it with your edits.</Prose>
+
+<RecurrentTable caption={"Three observations, one state number"} headers={[<>{"Position"}</>,<>{"New input"}</>,<>{"Input contribution "}<InlineMath>{"0.8x_t"}</InlineMath>{""}</>,<>{"Previous-state contribution "}<InlineMath>{"0.6h_{t-1}"}</InlineMath>{""}</>,<>{""}<InlineMath>{"h_t"}</InlineMath>{" after adding bias and tanh"}</>]} rows={[[<>{"1"}</>,<>{"0.4"}</>,<>{"0.32"}</>,<>{"0"}</>,<>{"0.396930"}</>],[<>{"2"}</>,<>{"−0.2"}</>,<>{"−0.16"}</>,<>{"0.238158"}</>,<>{"0.176297"}</>],[<>{"3"}</>,<>{"0.7"}</>,<>{"0.56"}</>,<>{"0.105778"}</>,<>{"0.644468"}</>]]} />
 
 <Prose>{"The second input is negative, yet the second state is positive. The state includes both the new observation and a transformed contribution from the past. It is not simply a copy of the current input."}</Prose>
 
@@ -92,7 +94,7 @@ export default {
 
 <Prose>{"Unroll the recurrence into three copies of the calculation. There are three state values, but still one shared input weight, one shared recurrent weight and one shared bias. "}<strong>{"Backpropagation through time (BPTT)"}</strong>{" is ordinary chain-rule backpropagation through this unrolled graph."}</Prose>
 
-<Prose>How do several uses train one weight? A gradient measures how the loss changes when a parameter changes. The original hand circuit below has one row of local contributions per position. Orange dashed arrows add contributions for the same parameter; they do not create independent weights. Read the columns as input weight, recurrent weight and bias, then follow each backwards contribution in the derivation.</Prose>
+<Prose>How do several uses train one weight? A gradient measures how the loss changes when a parameter changes. The default hand circuit below has one row of local contributions per position. Orange dashed arrows add contributions for the same parameter; they do not create independent weights. Read the columns as input weight, recurrent weight and bias, then follow each backwards contribution in the derivation.</Prose>
 <RecurrentCreditPicture />
 
 <Prose>{"Start with "}<InlineMath>{"\\partial L/\\partial h_3=h_3-y=0.344468"}</InlineMath>{". Since the derivative of tanh at "}<InlineMath>{"a_t"}</InlineMath>{" is "}<InlineMath>{"1-h_t^2"}</InlineMath>{", the credit arriving at the preactivation is"}</Prose>
@@ -101,14 +103,14 @@ export default {
 
 <Prose>{"Each use contributes "}<InlineMath>{"\\delta_tx_t"}</InlineMath>{" to the input-weight gradient, "}<InlineMath>{"\\delta_th_{t-1}"}</InlineMath>{" to the recurrent-weight gradient, and "}<InlineMath>{"\\delta_t"}</InlineMath>{" to the bias gradient. The previous state receives "}<InlineMath>{"w_h\\delta_t"}</InlineMath>{". Move backward and add the contributions from every use:"}</Prose>
 
-<NeuralTable caption={"Learning assigns credit to repeated uses of the same weight"} headers={[<>{"Shared parameter"}</>,<>{"Contribution at step 3"}</>,<>{"At step 2"}</>,<>{"At step 1"}</>,<>{"Total"}</>]} rows={[[<>{""}<InlineMath>{"w_x"}</InlineMath>{""}</>,<>{"0.140978"}</>,<>{"−0.023416"}</>,<>{"0.023673"}</>,<>{"0.141234"}</>],[<>{""}<InlineMath>{"w_h"}</InlineMath>{""}</>,<>{"0.035506"}</>,<>{"0.046474"}</>,<>{"0"}</>,<>{"0.081979"}</>],[<>{""}<InlineMath>{"b"}</InlineMath>{""}</>,<>{"0.201397"}</>,<>{"0.117082"}</>,<>{"0.059181"}</>,<>{"0.377661"}</>]]} />
+<RecurrentTable caption={"Learning assigns credit to repeated uses of the same weight"} headers={[<>{"Shared parameter"}</>,<>{"Contribution at step 3"}</>,<>{"At step 2"}</>,<>{"At step 1"}</>,<>{"Total"}</>]} rows={[[<>{""}<InlineMath>{"w_x"}</InlineMath>{""}</>,<>{"0.140978"}</>,<>{"−0.023416"}</>,<>{"0.023673"}</>,<>{"0.141234"}</>],[<>{""}<InlineMath>{"w_h"}</InlineMath>{""}</>,<>{"0.035506"}</>,<>{"0.046474"}</>,<>{"0"}</>,<>{"0.081979"}</>],[<>{""}<InlineMath>{"b"}</InlineMath>{""}</>,<>{"0.201397"}</>,<>{"0.117082"}</>,<>{"0.059181"}</>,<>{"0.377661"}</>]]} />
 
-<Prose>{"With learning rate "}<InlineMath>{"0.1"}</InlineMath>{", subtract "}<InlineMath>{"0.1"}</InlineMath>{" times each gradient. The updated parameters are approximately "}<InlineMath>{"(0.785877,0.591802,0.062234)"}</InlineMath>{"; recalculating the sequence gives loss "}<InlineMath>{"0.042839"}</InlineMath>{". The retained calculation agrees with automatic differentiation. This single successful step explains the mechanism; it does not establish that any learning rate will improve every step."}</Prose>
+<Prose>{"With learning rate "}<InlineMath>{"0.1"}</InlineMath>{", subtract "}<InlineMath>{"0.1"}</InlineMath>{" times each gradient. The updated parameters are approximately "}<InlineMath>{"(0.785877,0.591802,0.062234)"}</InlineMath>{"; recalculating the sequence gives loss "}<InlineMath>{"0.042839"}</InlineMath>{". Automatic differentiation gives the same gradient. This single successful step explains the mechanism; it does not establish that any learning rate will improve every step."}</Prose>
 
-<Prose>Now inspect backward contributions for this same current forward circuit. The three rows are three uses of the input weight, recurrent weight and bias; orange dashed arrows add them into one gradient. Changing only the target changes error and credit while leaving forward states fixed. A zero learning rate leaves the parameters unchanged.</Prose>
+<Prose>Now inspect backward contributions for this same current forward circuit. The three rows are three uses of the input weight, recurrent weight and bias; orange dashed arrows add them into one gradient. Changing only the target changes error and credit while leaving forward states fixed. A zero learning rate leaves the parameters where they are.</Prose>
 <RecurrentCreditLab />
 
-<Prose>{"If there are losses at several positions, add each position's direct loss gradient to the gradient arriving from the future before propagating backward. The "}<a href={"/learn/path/full-curriculum/backpropagation-automatic-differentiation?module=deep-learning-fundamentals"}>{"Backpropagation & Automatic Differentiation lesson"}</a>{" supplies the general graph perspective."}</Prose>
+<Prose>{"If there are losses at several positions, add each position's direct loss gradient to the gradient arriving from the future before propagating backward. The "}<a href={"/learn/path/full-curriculum/backpropagation-automatic-differentiation?module=deep-learning-fundamentals"}>{"Backpropagation & Automatic Differentiation lesson"}</a>{" gives the general graph perspective."}</Prose>
 
 <H3>{"Why distant credit can become difficult"}</H3>
 
@@ -126,9 +128,9 @@ export default {
 
 <Prose>{"An LSTM carries two vectors. The "}<strong>{"cell state"}</strong>{" "}<InlineMath>{"c_t"}</InlineMath>{" has an additive update path. The "}<strong>{"hidden state"}</strong>{" "}<InlineMath>{"h_t"}</InlineMath>{" is a transformed, gated view of that cell and is also used to compute the next update. Calling them “long-term” and “short-term” memory can be a starting analogy, but neither name guarantees a retention duration."}</Prose>
 
-<Prose>{"Before looking at the learned gates, consider one coordinate:"}</Prose>
+<Prose>{"Before looking at the learned gates, consider one coordinate of the cell update:"}</Prose>
 
-
+<div className="neural-equation"><MathBlock>{"c_t=f_tc_{t-1}+i_tg_t,\\qquad h_t=o_t\\tanh(c_t)."}</MathBlock></div>
 
 <Prose>{"Here "}<InlineMath>{"f_t"}</InlineMath>{" controls retention, "}<InlineMath>{"i_t"}</InlineMath>{" controls writing, "}<InlineMath>{"g_t"}</InlineMath>{" proposes a signed value, and "}<InlineMath>{"o_t"}</InlineMath>{" controls how much of the transformed cell is exposed. Each symbol is one coordinate here; a real layer performs these operations component by component."}</Prose>
 
@@ -142,8 +144,7 @@ export default {
 <ol start={1}><li>{"Keep "}<InlineMath>{"0.9\\times0.8=0.72"}</InlineMath>{" from the old cell."}</li><li>{"Write "}<InlineMath>{"0.2\\times(-0.5)=-0.10"}</InlineMath>{"."}</li><li>{"Add them to get "}<InlineMath>{"c=0.62"}</InlineMath>{"."}</li><li>{"Expose "}<InlineMath>{"h=0.6\\tanh(0.62)\\approx0.330677"}</InlineMath>{"."}</li></ol>
 <Prose>The last item is a separate read operation. Hold the stored cell at .62 to isolate it: pass it through tanh, then multiply by output factor o. The continuing cell rail and the hidden-output branch are different paths.</Prose>
 <LstmReadoutLab />
-<Prose>At o = .6 the hidden value is .330677. Changing this factor cannot change this step's stored cell, but it changes the hidden state that will help generate later gates. The two operations are written as:</Prose>
-<div className="neural-equation"><MathBlock>{"c_t=f_tc_{t-1}+i_tg_t,\\qquad h_t=o_t\\tanh(c_t)."}</MathBlock></div>
+<Prose>At o = .6 the hidden value is .330677. Changing this factor cannot change this step's stored cell, but it changes the hidden state that will help generate later gates. Storing and reading are the two halves of the cell equation at the start of this section.</Prose>
 
 <Prose>{"An output gate near zero can hide the cell from the current readout while leaving its stored value present. An input gate near zero can avoid writing a distracting candidate. The forget gate controls the old term; it does not itself decide what new value replaces it."}</Prose>
 
@@ -151,9 +152,7 @@ export default {
 
 <H3>{"The gates are computed, not hand-selected during prediction"}</H3>
 
-<Prose>{"The standard non-peephole LSTM used here computes four affine transforms of the current input and previous hidden state:"}</Prose>
-
-<Prose>The gate generator reuses the RNN's affine mixing. Its row groups produce four vectors. Sigmoid, shown as σ, maps a number into (0,1) for the three factors i, f and o; tanh gives candidate g its possible negative sign.</Prose>
+<Prose>The standard non-peephole LSTM used here computes four affine transforms of the current input and previous hidden state; the gate generator below draws them before the equations name them. It reuses the RNN's affine mixing. Its row groups produce four vectors. Sigmoid, shown as σ, maps a number into (0,1) for the three factors i, f and o; tanh gives candidate g its possible negative sign.</Prose>
 <RecurrentGateFigure />
 <Prose>This two-hidden-coordinate cutaway has eight matrix rows: two per i, f, g and o group. Each wide matrix has two source-coordinate columns; the separate thin column is its bias vector. The input and previous hidden state enter their own amber matrices and biases. Matching rows add; the result splits into i, f, g and o groups. Apply σ to the factor groups and tanh to the candidate group. The equations give each group's full calculation. Those same rows are reused at the next position.</Prose>
 
@@ -165,21 +164,22 @@ export default {
 
 <H3>{"“Almost one” still compounds"}</H3>
 
-<Prose>{"Hold the write contribution at zero and the forget factor constant. Starting at "}<InlineMath>{"c_0=1"}</InlineMath>{", the direct retained value after "}<InlineMath>{"T"}</InlineMath>{" steps is "}<InlineMath>{"f^T"}</InlineMath>{"."}</Prose>
+<Prose>{"Hold the write contribution at zero and the forget factor constant. Starting at "}<InlineMath>{"c_0=1"}</InlineMath>{", the direct kept value after "}<InlineMath>{"T"}</InlineMath>{" steps is "}<InlineMath>{"f^T"}</InlineMath>{"."}</Prose>
 
-<NeuralTable caption={"“Almost one” still compounds"} headers={[<>{"Fixed forget factor"}</>,<>{"After 10 steps"}</>,<>{"After 100 steps"}</>,<>{"Steps to halve the retained value"}</>]} rows={[[<>{"0.5"}</>,<>{"0.000977"}</>,<>{""}<InlineMath>{"7.89\\times10^{-31}"}</InlineMath>{""}</>,<>{"1"}</>],[<>{""}<InlineMath>{"\\sigma(1)\\approx0.731059"}</InlineMath>{""}</>,<>{"0.043604"}</>,<>{""}<InlineMath>{"2.48\\times10^{-14}"}</InlineMath>{""}</>,<>{"2.21"}</>],[<>{"0.99"}</>,<>{"0.904382"}</>,<>{"0.366032"}</>,<>{"68.97"}</>],[<>{"0.999"}</>,<>{"0.990045"}</>,<>{"0.904792"}</>,<>{"692.80"}</>]]} />
+<RecurrentTable caption={"“Almost one” still compounds"} headers={[<>{"Fixed forget factor"}</>,<>{"After 10 steps"}</>,<>{"After 100 steps"}</>,<>{"Steps to halve the kept value"}</>]} rows={[[<>{"0.5"}</>,<>{"0.000977"}</>,<>{""}<InlineMath>{"7.89\\times10^{-31}"}</InlineMath>{""}</>,<>{"1"}</>],[<>{""}<InlineMath>{"\\sigma(1)\\approx0.731059"}</InlineMath>{""}</>,<>{"0.043604"}</>,<>{""}<InlineMath>{"2.48\\times10^{-14}"}</InlineMath>{""}</>,<>{"2.21"}</>],[<>{"0.99"}</>,<>{"0.904382"}</>,<>{"0.366032"}</>,<>{"68.97"}</>],[<>{"0.999"}</>,<>{"0.990045"}</>,<>{"0.904792"}</>,<>{"692.80"}</>]]} />
 
 <Prose>{"These are exact-formula illustrations, not measured gradients of trained networks. A positive forget bias can initially favor retention, but bias 1 does not by itself preserve a signal for hundreds of steps. To retain half over 100 fixed-factor steps requires "}<InlineMath>{"f=0.5^{1/100}\\approx0.993092"}</InlineMath>{", corresponding to sigmoid preactivation about 4.968. Real gates also depend on inputs and state."}</Prose>
 
+<Prose>How close to one must a fixed factor be to keep a chosen fraction over a chosen number of positions? Set both below and read the required factor.</Prose>
 <LstmRetentionLab />
-<Prose>Retention affects a newly written value too. Switch deliberately to f = .99, a 100-position path and starting cell 1. A signed write at position k joins the cell once, then crosses 100 − k remaining retention multiplications. Its final contribution is write × .99<sup>100−k</sup>. A later write crosses fewer factors.</Prose>
+<Prose>Retention affects a newly written value too. Switch deliberately to f = .99, a 100-position path and starting cell 1. A signed write at position k joins the cell once, then crosses 100 − k remaining retention multiplications. Its final contribution is write × .99<sup>100−k</sup>. A later write crosses fewer factors. The lab below starts with a write of .3 at position 25; move it later, or set it to zero to make both curves identical.</Prose>
 <LstmWriteRetentionLab />
 
 <Prose>{"This controllable additive route helps with learning long dependencies. It is not a promise that every LSTM gradient stays constant: gates can close, output tanh can saturate, and the complete state has additional derivative paths."}</Prose>
 
 <H2>{"4. GRU: blend old state with a new proposal"}</H2>
 
-<Prose>{"A GRU carries one state vector. Define its update gate "}<InlineMath>{"z_t"}</InlineMath>{" as the fraction of old state retained:"}</Prose>
+<Prose>{"A GRU carries one state vector. Its update gate "}<InlineMath>{"z_t"}</InlineMath>{" sets the fraction of old state kept, and "}<InlineMath>{"1-z_t"}</InlineMath>{" the fraction replaced by a new proposal."}</Prose>
 
 <Prose>How much of an old value should a proposal replace? Our constructed coordinate has old state .8 and candidate −.4. The branches use z for the old value and 1 − z for the proposal, so their fractions add to one.</Prose>
 <GruBlendLab />
@@ -193,20 +193,18 @@ export default {
 
 <Prose>{"There is also a useful range invariant. This GRU update is a coordinatewise convex blend: its old-state and candidate coefficients add to one. If both values lie in [−1,1], the new value stays in that interval; zero initialization and tanh candidates preserve it at every step. An LSTM's retain and write gates are independent, so they can both be nearly one. Repeated positive writes can accumulate a cell value much larger than one, even though its exposed hidden value is bounded by the output gate and tanh. The GRU's one-state design and the LSTM's cell/readout separation therefore impose different update constraints, not merely different parameter counts."}</Prose>
 
-<Prose>{"For the PyTorch variant used in the program:"}</Prose>
-
-<Prose>The reset and retain factors come from sigmoid applied to summed input and hidden affine rows, just as the LSTM's factors did. Its candidate takes a different route: first form the hidden affine contribution, including its hidden bias, then multiply matching coordinates by reset r. The input affine contribution joins only after that multiplication.</Prose>
+<Prose>In the PyTorch variant used in the program, the reset and retain factors come from sigmoid applied to summed input and hidden affine rows, just as the LSTM's factors did. Its candidate takes a different route: first form the hidden affine contribution, including its hidden bias, then multiply matching coordinates by reset r. The input affine contribution joins only after that multiplication.</Prose>
 <GruCandidateFigure />
-<Prose>Blue x enters the input candidate rows Wₓₙ and bias bₓₙ. Purple old h enters hidden rows Wₕₙ and bias bₕₙ. The reset vector is itself computed by a sigmoid gate. The ⊙ node scales matching hidden-affine coordinates, then ⊕ adds the untouched input-affine result and tanh forms candidate n. Candidate n goes into the z-controlled blend already taught above. Neither closing r nor changing n directly removes the retained z h branch.</Prose>
+<Prose>Blue x enters the input candidate rows Wₓₙ and bias bₓₙ. Purple old h enters hidden rows Wₕₙ and bias bₕₙ. The reset vector is itself computed by a sigmoid gate. The ⊙ node scales matching hidden-affine coordinates, then ⊕ adds the untouched input-affine result and tanh forms candidate n. Candidate n goes into the z-controlled blend already taught above. Neither closing r nor changing n directly removes the kept z h branch.</Prose>
 
 <div className="neural-equation"><MathBlock>{"\\begin{aligned}\nr_t&=\\sigma(W_{xr}x_t+b_{xr}+W_{hr}h_{t-1}+b_{hr}),\\\\\nz_t&=\\sigma(W_{xz}x_t+b_{xz}+W_{hz}h_{t-1}+b_{hz}),\\\\\nn_t&=\\tanh(W_{xn}x_t+b_{xn}+r_t\\odot(W_{hn}h_{t-1}+b_{hn})).\n\\end{aligned}"}</MathBlock></div>
 
-<Prose>{"The "}<a href={"https://docs.pytorch.org/docs/2.14/generated/torch.nn.GRU.html"}>{"official GRU documentation"}</a>{" specifies this reset-after-recurrent-affine form. The "}<a href={"https://arxiv.org/abs/1406.1078"}>{"original encoder–decoder paper"}</a>{" uses a reset-before-matrix form. They are not interchangeable when copying weights between implementations."}</Prose>
+<Prose>{"The "}<a href={"https://docs.pytorch.org/docs/stable/generated/torch.nn.GRU.html"}>{"official GRU documentation"}</a>{" specifies this reset-after-recurrent-affine form. The "}<a href={"https://arxiv.org/abs/1406.1078"}>{"Cho et al. encoder–decoder paper"}</a>{" uses a reset-before-matrix form. They are not interchangeable when copying weights between implementations."}</Prose>
 
-<Prose>{"To see the difference without an entire network, let "}<InlineMath>{"h=[1,2]^T"}</InlineMath>{", "}<InlineMath>{"r=[0.2,0.8]^T"}</InlineMath>{", "}<InlineMath>{"W=\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}"}</InlineMath>{", and recurrent bias "}<InlineMath>{"b=[0.5,-0.5]^T"}</InlineMath>{". Then"}</Prose>
+<Prose>{"To see the difference without an entire network, let "}<InlineMath>{"h=[1,2]^T"}</InlineMath>{", "}<InlineMath>{"r=[0.2,0.8]^T"}</InlineMath>{", "}<InlineMath>{"W=\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}"}</InlineMath>{", and recurrent bias "}<InlineMath>{"b=[0.5,-0.5]^T"}</InlineMath>{". Does reset scale the sources or the mixed rows? The two panels below compute both orders for these values; the sliders under them change the reset factors."}</Prose>
 
 <GruResetLab />
-<Prose>Left: reset scales the sources to (.2, 1.6) before their outgoing wires. The first destination adds 1 × .2 + 2 × 1.6 + .5 = 3.9. Right: the unscaled sources first give 1 × 1 + 2 × 2 + .5 = 5.5, then reset gives .2 × 5.5 = 1.1. The second destination follows the other wires. These are recurrent contributions before the input-side term and final candidate tanh.</Prose>
+<Prose>In the panel titled “reset before mixing”, reset scales the sources to (.2, 1.6) before they enter the amber matrix W. Row 1 adds 1 × .2 + 2 × 1.6 + .5 = 3.9. In the panel titled “reset after mixing + hidden bias”, the unscaled sources first give row 1: 1 × 1 + 2 × 2 + .5 = 5.5; then reset gives .2 × 5.5 = 1.1. Row 2 uses the second matrix row and bias. These are recurrent contributions before the input-side term and final candidate tanh.</Prose>
 
 <div className="neural-equation"><MathBlock>{"W(r\\odot h)+b=[3.9,6.5]^T,\\qquad\nr\\odot(Wh+b)=[1.1,8.4]^T."}</MathBlock></div>
 
@@ -221,13 +219,13 @@ export default {
 
 <Prose>{"We now use actual handwriting coordinates instead of constructing a memory task whose answer is built into the setup."}</Prose>
 
-<Prose>{"The "}<a href={"https://archive.ics.uci.edu/dataset/81/pen+based+recognition+of+handwritten+digits"}>{"UCI Pen-Based Recognition of Handwritten Digits dataset"}</a>{" was contributed by E. Alpaydin and F. Alimoglu. Each row contains eight ordered "}<InlineMath>{"(x,y)"}</InlineMath>{" pairs and a digit label. The original collection separates writers between its training and test files. Our retained extract takes the first 60 specimens per class from the original training file and the first 30 per class from the original test file: 600 training and 300 "}<strong>{"development"}</strong>{" specimens."}</Prose>
+<Prose>{"The "}<a href={"https://archive.ics.uci.edu/dataset/81/pen+based+recognition+of+handwritten+digits"}>{"UCI Pen-Based Recognition of Handwritten Digits dataset"}</a>{" was contributed by E. Alpaydin and F. Alimoglu. Each row contains eight ordered "}<InlineMath>{"(x,y)"}</InlineMath>{" pairs and a digit label. The source collection separates writers between its training and test files. Our extract takes the first 60 specimens per class from the source training file and the first 30 per class from the source test file: 600 training and 300 "}<strong>{"development"}</strong>{" specimens."}</Prose>
 
 <Prose>{"We call the second set development because we inspect multiple architectures, seeds and input changes on it. It is no longer an untouched final test. Writer identifiers are absent from individual rows, so the inherited writer separation relies on the source's documented collection procedure. Exact coordinate-vector checks found no duplicates in either full source file and no duplicates across them."}</Prose>
 
 <Prose>{"The coordinates were normalized and resampled using each completed trace. We scale their provided range "}<InlineMath>{"0\\ldots100"}</InlineMath>{" to "}<InlineMath>{"[-1,1]"}</InlineMath>{" with "}<InlineMath>{"x/50-1"}</InlineMath>{". This is fixed arithmetic, with no learned normalization statistics. Because the source preprocessing uses the completed specimen, these results evaluate "}<strong>{"completed-trace classification"}</strong>{", not a live system observing an unfinished pen stroke."}</Prose>
 
-<Prose>{"The "}<a href={"/learn-assets/rnns-lstms-grus/pen-trajectories.csv"}>{"offline CSV"}</a>{", "}<a href={"/learn-assets/rnns-lstms-grus/data-provenance.md"}>{"provenance"}</a>{" and "}<a href={"/learn-assets/rnns-lstms-grus/data-extraction.json"}>{"exact extraction record"}</a>{" preserve the source rows, attribution and hashes. No pretrained model or new data download is needed to run the lesson experiment."}</Prose>
+<Prose>{"The "}<a href={"/learn-assets/rnns-lstms-grus/pen-trajectories.csv"}>{"offline CSV"}</a>{", "}<a href={"/learn-assets/rnns-lstms-grus/data-provenance.md"}>{"provenance"}</a>{" and "}<a href={"/learn-assets/rnns-lstms-grus/data-extraction.json"}>{"exact extraction record"}</a>{" document the source rows, attribution and hashes. No pretrained model or new data download is needed to run the lesson experiment."}</Prose>
 
 <H3>{"Fix the comparison before fitting"}</H3>
 <Prose>How does a recurrent component become a digit classifier? Separate the observations, final state, classification head and training label. The symbol ℓ followed by a digit names that digit's raw score:</Prose>
@@ -236,17 +234,17 @@ export default {
 
 <Prose>{"All three recurrent models use one unidirectional layer, input width 2, hidden width 32, and a linear ten-class head reading the final hidden output. They start at zero state for every specimen. Train each for 500 Adam updates at learning rate 0.005, batch size 64 sampled with replacement, and cross-entropy on the final digit. Clip the global gradient norm at 1 before each update. There is no dropout, augmentation, early stopping or best-seed selection."}</Prose>
 
-<Prose>{"Seeds 1, 2 and 3 each determine a new initialization. For a given seed, the batch generator supplies the same specimen indices across the three architectures. Their different parameter shapes prevent claiming identical initial weights. Native recurrent biases are set to zero, except for an effective LSTM forget bias of 1."}</Prose>
+<Prose>{"Seeds 1, 2 and 3 each determine a new initialization. For a given seed, the batch generator draws the same specimen indices across the three architectures. Their different parameter shapes prevent claiming identical initial weights. Native recurrent biases are set to zero, except for an effective LSTM forget bias of 1."}</Prose>
 
 <Prose>{"There are also two fixed logistic-regression baselines, each with scaling fitted only on training rows: one sees orderless coordinate statistics; the other sees all sixteen ordered coordinates. Neither is recurrent. They make the contribution of information representation visible."}</Prose>
 
 <H3>{"Complete program"}</H3>
 
-<Prose>{"Create a Python environment with NumPy, PyTorch and scikit-learn, then save the CSV beside the following file. The recorded run used Python 3.12.14, NumPy 2.3.5, PyTorch 2.14.0+cpu and scikit-learn 1.9.1. Run:"}</Prose>
+<Prose>{"Create a Python environment with NumPy, PyTorch and scikit-learn, then save the CSV beside the following file. The results below come from Python 3.12.14, NumPy 2.3.5, PyTorch 2.14.0+cpu and scikit-learn 1.9.1; a rerun with Python 3.12.8, NumPy 2.4.4, PyTorch 2.6.0 and scikit-learn 1.7.2 reproduced every count and cross-entropy. Run the program with this command."}</Prose>
 
-<CodeBlock language={"text"}>{"python pen-sequence-learning.py"}</CodeBlock>
+<CodeBlock language={"text"} filename={"run-pen-experiment.txt"}>{"python pen-sequence-learning.py"}</CodeBlock>
 
-<Prose>{"The program records every declared run, final probabilities, reversal and point-swap results, and the three seed-1 model weights in "}<code>{"calculated-inputs.json"}</code>{". It does not choose a winning model using development results."}</Prose>
+<Prose>{"The program writes every declared run, final probabilities, reversal and point-swap results, and the three seed-1 model weights in "}<code>{"calculated-inputs.json"}</code>{". It does not choose a winning model using development results."}</Prose>
 
 <RecurrentProgram file="pen-sequence-learning.py" title="Read the complete real-data training and evaluation program" />
 
@@ -254,27 +252,29 @@ export default {
 
 <H3>{"What actually happened"}</H3>
 
-<NeuralTable caption={"What actually happened"} headers={[<>{"Model"}</>,<>{"Trainable parameters"}</>,<>{"Development correct, seed 1"}</>,<>{"Seed 2"}</>,<>{"Seed 3"}</>]} rows={[[<>{"Orderless statistics + logistic regression"}</>,<>{"Baseline feature model"}</>,<>{"152/300"}</>,<>{"Same fixed baseline"}</>,<>{"Same fixed baseline"}</>],[<>{"Ordered coordinates + logistic regression"}</>,<>{"Baseline feature model"}</>,<>{"262/300"}</>,<>{"Same fixed baseline"}</>,<>{"Same fixed baseline"}</>],[<>{"Tanh RNN, 32 state features"}</>,<>{"1,482"}</>,<>{"268/300"}</>,<>{"267/300"}</>,<>{"274/300"}</>],[<>{"LSTM, 32 cell/hidden features"}</>,<>{"4,938"}</>,<>{"273/300"}</>,<>{"276/300"}</>,<>{"271/300"}</>],[<>{"GRU, 32 state features"}</>,<>{"3,786"}</>,<>{"279/300"}</>,<>{"276/300"}</>,<>{"275/300"}</>]]} />
+<RecurrentTable caption={"What actually happened"} headers={[<>{"Model"}</>,<>{"Trainable parameters"}</>,<>{"Development correct, seed 1"}</>,<>{"Seed 2"}</>,<>{"Seed 3"}</>]} rows={[[<>{"Orderless statistics + logistic regression"}</>,<>{"Baseline feature model"}</>,<>{"152/300"}</>,<>{"Same fixed baseline"}</>,<>{"Same fixed baseline"}</>],[<>{"Ordered coordinates + logistic regression"}</>,<>{"Baseline feature model"}</>,<>{"262/300"}</>,<>{"Same fixed baseline"}</>,<>{"Same fixed baseline"}</>],[<>{"Tanh RNN, 32 state features"}</>,<>{"1,482"}</>,<>{"268/300"}</>,<>{"267/300"}</>,<>{"274/300"}</>],[<>{"LSTM, 32 cell/hidden features"}</>,<>{"4,938"}</>,<>{"273/300"}</>,<>{"276/300"}</>,<>{"271/300"}</>],[<>{"GRU, 32 state features"}</>,<>{"3,786"}</>,<>{"279/300"}</>,<>{"276/300"}</>,<>{"275/300"}</>]]} />
 
 <Prose>{"The ordered baseline already gets many examples right. Recurrence is useful to investigate, but it is not necessary merely to make order available. These short traces also do not test whether a model can retain a cue over hundreds of steps."}</Prose>
 
 <Prose>{"Seed-1 development cross-entropies are approximately 0.3904 for RNN, 0.2629 for LSTM and 0.2611 for GRU; lower is better. The corresponding training correct counts are 597, 595 and 594 out of 600. Accuracy and cross-entropy measure different aspects: changing a probability can change the loss without changing the most likely digit."}</Prose>
 
-<Prose>{"All nine runs remain visible in the retained results. A few additional correct specimens in this small, inspected development set do not settle which architecture will work best on another task. No latency was measured, so these numbers support no hardware-speed claim."}</Prose>
+<Prose>{"All nine runs are in calculated-inputs.json. A few additional correct specimens in this small, inspected development set do not settle which architecture will work best on another task. No latency was measured, so these numbers support no hardware-speed claim."}</Prose>
 
+<Prose>How did each run's loss evolve, and how much do the seeds differ? Choose an architecture and a seed below; the selectors open saved runs.</Prose>
 <RecurrentMeasuredLab />
 
 <H3>{"Reverse the trace while keeping the fitted weights"}</H3>
 
 <Prose>{"The orderless model returns the same probabilities to floating-point precision when the eight points are reversed. The ordered baseline falls from 262 to 22 correct out of 300. The seed-1 RNN, LSTM and GRU fall from 268, 273 and 279 to 42, 39 and 37 respectively."}</Prose>
 
-<Prose>{"The digit label is retained for this constructed input transformation. The reversal uses the same set of points but changes traversal direction, including start and end. It is an explicit distribution-change probe, not a fresh natural handwriting benchmark. Reversing inputs at evaluation is also different from retraining on reversed inputs."}</Prose>
+<Prose>{"Each specimen keeps its digit label under this constructed input transformation. The reversal uses the same set of points but changes traversal direction, including start and end. It is an explicit distribution-change probe, not a fresh natural handwriting benchmark. Reversing inputs at evaluation is also different from retraining on reversed inputs."}</Prose>
 
 <Prose>{"Swapping only points 3 and 4 gives a milder but still meaningful change: seed-1 correct counts become 262, 239 and 259. The models depend on more than the unconnected point set."}</Prose>
 
+<Prose>Can an edit to a completed trace flip the fitted classifier's decision? Move a point, reverse the trace or swap points 3 and 4 below while the seed-1 weights stay fixed.</Prose>
 <RecurrentPenLab />
 
-<Prose>{"The checked edit that adds 0.2 in normalized units to point 3's x-coordinate changes probabilities for the first two retained specimens but does not need to change the predicted digit. That is a useful outcome: a visible input change is not evidence that the classifier must flip its decision."}</Prose>
+<Prose>{"The checked edit that adds 0.2 in normalized units to point 3's x-coordinate changes probabilities for both saved development specimens but does not need to change the predicted digit. That is a useful outcome: a visible input change is not evidence that the classifier must flip its decision."}</Prose>
 
 <Prose>{"The hidden-state readout after each intermediate point is a view into the same fitted classifier. It was trained for the final point and receives coordinates preprocessed from the complete trace. Treat those intermediate readouts as a mechanism illustration, not validated early-recognition probabilities."}</Prose>
 
@@ -287,12 +287,13 @@ export default {
 
 
 
-<NeuralTable caption={"6. State belongs to a stream"} headers={[<>{"Boundary operation"}</>,<>{"Forward state value"}</>,<>{"Credit to the earlier computation"}</>]} rows={[[<>{"Carry state"}</>,<>{"Preserved"}</>,<>{"Preserved if graph retained"}</>],[<>{"Carry detached state"}</>,<>{"Preserved"}</>,<>{"Cut at the boundary"}</>],[<>{"Reset state to zero"}</>,<>{"Replaced"}</>,<>{"Earlier state no longer used"}</>]]} />
+<RecurrentTable caption={"6. State belongs to a stream"} headers={[<>{"Boundary operation"}</>,<>{"Forward state value"}</>,<>{"Credit to the earlier computation"}</>]} rows={[[<>{"Carry state"}</>,<>{"Same value"}</>,<>{"Flows back if the graph is kept"}</>],[<>{"Carry detached state"}</>,<>{"Same value"}</>,<>{"Cut at the boundary"}</>],[<>{"Reset state to zero"}</>,<>{"Replaced"}</>,<>{"Earlier state no longer used"}</>]]} />
 
-<Prose>{"For a constructed five-observation GRU fixture, whole-sequence and carried-chunk outputs agree exactly in the retained calculation. Resetting changes the last hidden output by up to 0.046305. Detaching preserves the forward outputs exactly, but the later loss's gradients with respect to the first two inputs become zero."}</Prose>
+<Prose>{"For a constructed five-observation GRU sequence, whole-sequence and carried-chunk outputs agree exactly in our calculation. Resetting changes the last hidden output by up to 0.046305. Detaching preserves the forward outputs exactly, but the later loss's gradients with respect to the first two inputs become zero."}</Prose>
 
 <Prose>{"This is "}<strong>{"truncated BPTT"}</strong>{" when applied during training across chunk boundaries. It bounds how far the current loss directly backpropagates. It does not reset memory or prove that the model cannot learn any dependency longer than a chunk. The carried states and shared parameters can still support indirect learning; the truncated gradient differs from the full-sequence objective's gradient."}</Prose>
 
+<Prose>What does each boundary operation do to the final state and to the credit that reaches the first input? Move the boundary below and compare carry, detach and reset.</Prose>
 <RecurrentBoundaryLab />
 
 <Prose>{"For real independent pen specimens, reset for every specimen. Carrying state from one random specimen into another would make its prediction depend on an unrelated writer's previous digit. For a service managing several ongoing sessions, store state by session identity and gather the corresponding states when forming a batch. Reordering batch rows requires reordering states with their owners."}</Prose>
@@ -300,15 +301,15 @@ export default {
 <Prose>{"After correcting an earlier observation, recompute the affected suffix from a valid prior state. A state cached after the old observation no longer represents the corrected prefix. A model-weight update can also invalidate a stored state if exact agreement with a fresh run under the new model is required. Practical training often carries states across parameter updates as an approximation; it should not be described as the exact full-sequence computation."}</Prose>
 
 <H3>{"Global gradient clipping"}</H3>
-<Prose>We changed where credit travels. Clipping instead changes a calculated gradient's magnitude. Two gradient coordinates (3,4) have Euclidean length 5. Scaling both by one fraction preserves direction; clipping them independently need not.</Prose>
+<Prose>We changed where credit travels. Clipping instead changes a calculated gradient's magnitude. Two gradient coordinates (3,4) have Euclidean length 5. Scaling both by one fraction keeps their direction; clipping them independently need not. What does a global threshold do to this vector? Move the threshold below.</Prose>
 <RecurrentClippingLab />
-<Prose>The purple vector is (3,4), the orange dashed vector is globally scaled, and the amber vector is the fixed coordinate-clipped contrast (2,2). Threshold 2 gives scale 2/5 and coordinates (1.2,1.6). The formula expresses the shared scaling:</Prose>
+<Prose>The purple vector is (3,4), the orange dashed vector is globally scaled, and the amber vector is the fixed coordinate-clipped contrast (2,2). Threshold 2 gives scale 2/5 and coordinates (1.2,1.6). The formula below expresses that shared scaling.</Prose>
 
 <Prose>{"Treat all parameter gradients as one long vector "}<InlineMath>{"g"}</InlineMath>{". For threshold "}<InlineMath>{"\\tau>0"}</InlineMath>{","}</Prose>
 
 <div className="neural-equation"><MathBlock>{"g_{\\text{clipped}}=g\\min\\left(1,\\frac{\\tau}{\\|g\\|_2}\\right)"}</MathBlock></div>
 
-<Prose>Apply the formula to a nonzero finite gradient; leave the zero vector unchanged. Its single scale multiplies every supplied parameter gradient, rather than clipping each coordinate independently.</Prose>
+<Prose>Apply the formula to a nonzero finite gradient; leave the zero vector as it is. Its single scale multiplies every parameter gradient, rather than clipping each coordinate independently.</Prose>
 
 <Prose>{"Log the norm before clipping so that persistent oversized updates are visible. Clipping does not fix nonfinite gradients or recover missing long-range credit. In the handwriting runs, clipping was activated 136, 245 and 10 times for seed-1 RNN, LSTM and GRU; those counts describe this optimization setup, not an intrinsic ranking of gate quality."}</Prose>
 
@@ -320,25 +321,31 @@ export default {
 
 <Prose>{"For a right-padded unidirectional recurrence, valid outputs before the padding are unaffected by later padding. But reading the final padded position gives the state after extra updates. A backward recurrence encounters right padding before it reaches valid observations, so even its valid outputs can be contaminated."}</Prose>
 
-<Prose>{"Read the dependencies for a four-symbol sequence A B C D:"}</Prose>
+<Prose>{"The figure below reads the dependencies for a four-symbol sequence A B C D."}</Prose>
 
 <RecurrentDirectionsFigure />
 <Prose>The upper arrow reads A through D, ending with its full forward history at D. The lower arrow reads D through A, ending with its full backward history at A. Both enter the concatenated endpoint vector. Reading both halves at D would instead combine the whole forward summary with a backward summary that has only read D.</Prose>
 
 
-<Prose>{"Packing tells the native recurrent module each sequence's actual length. Here is a complete independent API example. The short sequences are constructed to teach batching, not a new dataset experiment:"}</Prose>
+<Prose>{"Packing tells the native recurrent module each sequence's actual length. What do padded updates change, and which states does packing protect? Set the number of valid positions and the padding value below; the note under the table also counts valid loss targets."}</Prose>
 
 <RecurrentPaddingLab />
 
-<CodeBlock language={"python"}>{"import torch\nfrom torch import nn\nfrom torch.nn.utils.rnn import pack_padded_sequence\n\ntorch.manual_seed(8)\nsequences = [\n    torch.tensor([[.2, -.1], [.8, .3], [-.4, .9], [.7, -.2], [.1, .5]]),\n    torch.tensor([[.2, -.1], [.8, .3], [-.4, .9]]),\n    torch.tensor([[.2, -.1]]),\n]\nlengths = torch.tensor([len(sequence) for sequence in sequences])\npadded = nn.utils.rnn.pad_sequence(sequences, batch_first=True)\nmodel = nn.GRU(2, 3, batch_first=True, bidirectional=True)\nmodel.eval()\nwith torch.no_grad():\n    packed = pack_padded_sequence(\n        padded, lengths.cpu(), batch_first=True, enforce_sorted=False)\n    _, final = model(packed)\n    # One layer: direction, specimen, feature.\n    summary = torch.cat([final[0], final[1]], dim=1)\n    separate = torch.stack([model(sequence[None])[1][:, 0]\n                            for sequence in sequences], dim=1)\nprint(padded.shape)   # torch.Size([3, 5, 2])\nprint(final.shape)    # torch.Size([2, 3, 3])\nprint(summary.shape)  # torch.Size([3, 6])\nprint(torch.allclose(final, separate, atol=1e-6))  # True"}</CodeBlock>
+<Prose>{"Here is a complete API example with three constructed sequences of lengths 5, 3 and 1; they teach batching, not a dataset experiment."}</Prose>
+
+<CodeBlock language={"python"} filename={"pack-bidirectional.py"}>{"import torch\nfrom torch import nn\nfrom torch.nn.utils.rnn import pack_padded_sequence\n\ntorch.manual_seed(8)\nsequences = [\n    torch.tensor([[.2, -.1], [.8, .3], [-.4, .9], [.7, -.2], [.1, .5]]),\n    torch.tensor([[.2, -.1], [.8, .3], [-.4, .9]]),\n    torch.tensor([[.2, -.1]]),\n]\nlengths = torch.tensor([len(sequence) for sequence in sequences])\npadded = nn.utils.rnn.pad_sequence(sequences, batch_first=True)\nmodel = nn.GRU(2, 3, batch_first=True, bidirectional=True)\nmodel.eval()\nwith torch.no_grad():\n    packed = pack_padded_sequence(\n        padded, lengths.cpu(), batch_first=True, enforce_sorted=False)\n    _, final = model(packed)\n    # One layer: direction, specimen, feature.\n    summary = torch.cat([final[0], final[1]], dim=1)\n    separate = torch.stack([model(sequence[None])[1][:, 0]\n                            for sequence in sequences], dim=1)\nprint(padded.shape)\nprint(final.shape)\nprint(summary.shape)\nprint(torch.allclose(final, separate, atol=1e-6))"}</CodeBlock>
+
+<Prose>{"Running it with Python 3.12.8 and PyTorch 2.6.0 printed the following four lines."}</Prose>
+
+<CodeBlock language={"text"} kind={"output"} filename={"pack-bidirectional-output.txt"}>{"torch.Size([3, 5, 2])\ntorch.Size([2, 3, 3])\ntorch.Size([3, 6])\nTrue"}</CodeBlock>
 
 <Prose>{"The summary concatenates the final forward and final backward states. It does not take both halves of the output at the last valid index: at that index, the backward component has only just started reading from the end."}</Prose>
 
-<NeuralTable caption={"7. Different lengths, stacks and directions"} headers={[<>{"Output position"}</>,<>{"Forward component has read"}</>,<>{"Backward component has read"}</>]} rows={[[<>{"A"}</>,<>{"A"}</>,<>{"D C B A"}</>],[<>{"B"}</>,<>{"A B"}</>,<>{"D C B"}</>],[<>{"C"}</>,<>{"A B C"}</>,<>{"D C"}</>],[<>{"D"}</>,<>{"A B C D"}</>,<>{"D"}</>]]} />
+<RecurrentTable caption={"7. Different lengths, stacks and directions"} headers={[<>{"Output position"}</>,<>{"Forward component has read"}</>,<>{"Backward component has read"}</>]} rows={[[<>{"A"}</>,<>{"A"}</>,<>{"D C B A"}</>],[<>{"B"}</>,<>{"A B"}</>,<>{"D C B"}</>],[<>{"C"}</>,<>{"A B C"}</>,<>{"D C"}</>],[<>{"D"}</>,<>{"A B C D"}</>,<>{"D"}</>]]} />
 
-<Prose>Native h_n gathers these directional endpoints in its layer/direction axis. The table describes dependencies; hidden states are learned summaries, not literal strings containing A, B, C and D.</Prose>
+<Prose>Native <code>h_n</code> gathers these directional endpoints in its layer/direction axis. The table describes dependencies; hidden states are learned summaries, not literal strings containing A, B, C and D.</Prose>
 
-<Prose>{"The "}<a href={"https://docs.pytorch.org/docs/2.14/generated/torch.nn.LSTM.html"}>{"PyTorch LSTM API"}</a>{" documents the hidden/cell shapes, projections and bidirectional final-state distinction. With "}<code>{"batch_first=True"}</code>{", inputs and sequence outputs use batch first, but final hidden states still use "}<InlineMath>{"[\\text{layers}\\times\\text{directions},B,H]"}</InlineMath>{". An LSTM additionally returns a cell-state tensor. With a projection, hidden width and cell width can differ."}</Prose>
+<Prose>{"The "}<a href={"https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html"}>{"PyTorch LSTM API"}</a>{" documents the hidden/cell shapes, projections and bidirectional final-state distinction. With "}<code>{"batch_first=True"}</code>{", inputs and sequence outputs use batch first, but final hidden states still use "}<InlineMath>{"[\\text{layers}\\times\\text{directions},B,H]"}</InlineMath>{". An LSTM additionally returns a cell-state tensor. With a projection, hidden width and cell width can differ."}</Prose>
 
 <Prose>Adding a layer creates a second direction of computation: depth, separate from sequence position.</Prose>
 <RecurrentStackFigure />
@@ -357,15 +364,15 @@ export default {
 <RecurrentProgram file="recurrent-cells.py" title="Explicit differentiable batched recurrent cells" />
 <Prose>Read the computation in dependency order. First project the entire input tensor: observations do not depend on previous hidden states, so their input-side matrix work can run together. Then unbind the position axis and loop over that unavoidable state dependence. Each iteration computes the hidden affine result. RNN adds and applies tanh. LSTM splits the four row groups, retains and writes its cell, then exposes its hidden state. GRU applies reset to the hidden candidate affine—including its hidden bias—before adding the input candidate term. The new state is reused in the next iteration.</Prose>
 <Prose>This route provides control over the equations and carries a differentiable state. It is an inspectable implementation, not a claim to beat native fused kernels. Preprojection allocates [batch, positions, groups × H] intermediate storage; for a genuinely incremental source, project only the arriving chunk. Setting return_sequence=False avoids collecting the hidden-output list, but it does not discard autograd history while gradients are enabled. Use no_grad() for inference that needs no reverse graph.</Prose>
-<Prose>The runnable example deliberately switches to a tiny two-coordinate, three-position input with hidden width 3. It starts the LSTM cell at .2, adds an ordinary two-class affine head and computes cross-entropy. With the stated seed and recorded PyTorch snapshot its final hidden vector is approximately (−.093299, −.142901, .234891), its final cell is (−.170366, −.273955, .549917), and the loss is .682833. The printed 12 × 2 input-weight gradient has one row per gate/hidden coordinate and one column per input coordinate.</Prose>
+<Prose>The runnable example deliberately switches to a tiny two-coordinate, three-position input with hidden width 3. It starts the LSTM cell at .2, adds an ordinary two-class affine head and computes cross-entropy. With the file's seed 7, our run under Python 3.12.8 and PyTorch 2.6.0 gives a final hidden vector of approximately (−.093299, −.142901, .234891), its final cell is (−.170366, −.273955, .549917), and the loss is .682833. The printed 12 × 2 input-weight gradient has one row per gate/hidden coordinate and one column per input coordinate.</Prose>
 <CodeBlock language="text" filename="run-recurrent-cells.txt">{"python recurrent-cells.py"}</CodeBlock>
 <Prose>To use the ordinary native route instead, create the corresponding nn.RNN, nn.LSTM or nn.GRU with batch_first=True, copy the same state dictionary, and add the native layer axis to the state. Native h has shape [1,batch,H] here, whereas the explicit cell accepts [batch,H]. With nonzero initial states and both biases, the explicit and native float64 calculations agree within numerical tolerance for every output, final state, input gradient, initial-state gradient and parameter gradient. Processing seven positions as chunks 3,3,1 gives the same forward results when the final state is carried.</Prose>
 
-<Prose>An independent NumPy route makes the forward arithmetic inspectable without autograd: <a href="/learn-assets/rnns-lstms-grus/recurrent-mechanics.py">recurrent-mechanics.py</a> evaluates all three gate equations using native parameter tensors and opens the scalar temporal derivative. The complete <a href="/learn-assets/rnns-lstms-grus/pen-sequence-learning.py">pen-sequence-learning.py</a> supplies ordinary native training, data preparation, loss, optimizer and evaluation. The routes implement the same stated conventions; their different roles let you check arithmetic, modify the cell or use the optimized library deliberately.</Prose>
+<Prose>An independent NumPy route makes the forward arithmetic inspectable without autograd: <a href="/learn-assets/rnns-lstms-grus/recurrent-mechanics.py">recurrent-mechanics.py</a> evaluates all three gate equations using native parameter tensors and opens the scalar temporal derivative. The complete <a href="/learn-assets/rnns-lstms-grus/pen-sequence-learning.py">pen-sequence-learning.py</a> provides ordinary native training, data preparation, loss, optimizer and evaluation. The routes implement the same stated conventions; their different roles let you check arithmetic, modify the cell or use the optimized library deliberately.</Prose>
 
 <RecurrentProgram start="def manual_sequence" end="def scalar_credit" title="Read the explicit NumPy RNN, LSTM and GRU cell equations" />
 
-<Prose>{"Read the gate ordering before copying state: LSTM uses input, forget, candidate and output slices; PyTorch GRU uses reset, update and candidate slices. There are separate input and hidden biases. In the native GRU candidate, reset multiplies the hidden affine result including its hidden bias. The earlier equation variant that resets the previous state before multiplication is not algebraically interchangeable. The supplied manual trace follows the native convention exactly and preserves both h and c for LSTM. A same-seed training score is not a gate-parity check."}</Prose>
+<Prose>{"Read the gate ordering before copying state: LSTM uses input, forget, candidate and output slices; PyTorch GRU uses reset, update and candidate slices. There are separate input and hidden biases. In the native GRU candidate, reset multiplies the hidden affine result including its hidden bias. The earlier equation variant that resets the previous state before multiplication is not algebraically interchangeable. The manual trace in recurrent-mechanics.py follows the native convention exactly and preserves both h and c for LSTM. A same-seed training score is not a gate-parity check."}</Prose>
 
 <RecurrentProgram start="def scalar_credit" end="def state_and_padding" title="Read the scratch temporal gradient and matched autograd check" />
 
@@ -387,7 +394,7 @@ export default {
 
 <summary>Solution and success criteria</summary>
 
-<Prose>{"Chunked forward outputs agree up to numerical kernel tolerance when the state is carried correctly, including a final short chunk. Detached-state forward outputs still agree, but a final loss cannot assign credit through the detached earlier chunks. Resetting at every boundary generally changes later outputs. Test a boundary at an interior time, not only an empty or whole-length chunk. This supplies a usable streaming implementation pattern without reimplementing the cell a second time."}</Prose>
+<Prose>{"Chunked forward outputs agree up to numerical kernel tolerance when the state is carried correctly, including a final short chunk. Detached-state forward outputs still agree, but a final loss cannot assign credit through the detached earlier chunks. Resetting at every boundary generally changes later outputs. Test a boundary at an interior time, not only an empty or whole-length chunk. This gives a usable streaming implementation pattern without reimplementing the cell a second time."}</Prose>
 
 </details>
 
@@ -421,7 +428,7 @@ export default {
 
 <div className="neural-equation"><MathBlock>{"\\frac{\\partial(h_t,c_t)}{\\partial(h_{t-1},c_{t-1})}\n=\n\\begin{bmatrix}\n\\partial h_t/\\partial h_{t-1}&\\partial h_t/\\partial c_{t-1}\\\\\n\\partial c_t/\\partial h_{t-1}&\\partial c_t/\\partial c_{t-1}\n\\end{bmatrix}."}</MathBlock></div>
 
-<Prose>{"For the explicitly defined scalar cell in the retained mechanics program, at "}<InlineMath>{"(h,c)=(0.2,0.8)"}</InlineMath>{" it is approximately"}</Prose>
+<Prose>{"For the explicitly defined scalar cell in recurrent-mechanics.py, at "}<InlineMath>{"(h,c)=(0.2,0.8)"}</InlineMath>{" it is approximately"}</Prose>
 
 <div className="neural-equation"><MathBlock>{"\\begin{bmatrix}0.169441&0.318697\\\\0.458119&0.746494\\end{bmatrix}."}</MathBlock></div>
 
@@ -454,8 +461,8 @@ export default {
 <Prose>Call one path's full derivative contribution g. If it survives with probability .5, doubling its surviving value gives 2g; a dropped path contributes zero. The mean is .5 × 2g + .5 × 0 = g. Without doubling, the mean would be .5g. This constructed one-path example teaches inverse-probability correction, not a complete training algorithm. <a href="https://arxiv.org/abs/1705.08209">Tallec and Ollivier's ARTBP</a> develops randomized truncation with correction. Random survival also increases variability, so unbiasedness alone is not a guarantee of efficient learning or convergence. The chunk task above implements ordinary detach-based truncation.</Prose>
 
 <Prose>A gate variant changes the forward rule instead. Standard LSTM can retain and write independently. What if its write factor is tied to 1 − f? The two circuits below hold old cell .8, candidate −.5 and retention .9 fixed; only the write rule changes.</Prose>
-<div className="flow-columns-2"><LstmCellDrawing read={false} /><LstmCellDrawing read={false} input={.1} /></div>
-<Prose>Left: independent i = .2 writes −.1 and gives cell .62. Right: coupled i = 1 − f = .1 writes −.05 and gives .67. Coupling makes the old/candidate weights sum to one, limiting independent retention and writing decisions. This contrasts one constructed update; it does not settle which variant will train best. <a href="https://colah.github.io/posts/2015-08-Understanding-LSTMs/">Olah's variant discussion</a> connects the coupled rule to the basic cell diagram.</Prose>
+<div className="flow-columns-2"><div><p className="flow-note">Independent write: i = .2</p><LstmCellDrawing read={false} /></div><div><p className="flow-note">Coupled write: i = 1 − f</p><LstmCellDrawing read={false} input={.1} /></div></div>
+<Prose>In the independent write, i = .2 writes −.1 and gives cell .62. In the coupled write, i = 1 − f = .1 writes −.05 and gives .67. Coupling makes the old/candidate weights sum to one, limiting independent retention and writing decisions. This contrasts one constructed update; it does not settle which variant will train best. <a href="https://colah.github.io/posts/2015-08-Understanding-LSTMs/">Olah's variant discussion</a> connects the coupled rule to the basic cell diagram.</Prose>
 
 <Prose>{"Orthogonal recurrent initialization can preserve norms for a linear transformation at initialization, but tanh derivatives and training updates still matter. The "}<a href={"/learn/path/full-curriculum/weight-initialization-xavier-kaiming-p?module=deep-learning-fundamentals"}>{"initialization lesson"}</a>{" explains the broader variance and singular-value picture."}</Prose>
 
@@ -467,7 +474,7 @@ export default {
 
 <Prose>What if a gate needs to inspect a stored value hidden from the readout? A peephole adds a direct cell-to-gate connection.</Prose>
 <LstmPeepholeFigure />
-<Prose>This peephole-edge cutaway highlights the added cell connections. Every gate, including the output gate, still receives the ordinary current-input and previous-hidden affine terms from the earlier gate generator; those unchanged paths are omitted here. Previous c enters input and forget gates before writing; updated c enters the output gate after writing. Using the old cell everywhere would implement a different rule. <a href="https://jmlr.org/papers/volume3/gers02a/gers02a.pdf">Gers, Schraudolph and Schmidhuber</a> describe this architecture and its historical training method.</Prose>
+<Prose>This peephole-edge cutaway highlights the added cell connections. Every gate, including the output gate, still receives the ordinary current-input and previous-hidden affine terms from the earlier gate generator; those ordinary paths are omitted here. Previous c enters input and forget gates before writing; updated c enters the output gate after writing. Using the old cell everywhere would implement a different rule. <a href="https://jmlr.org/papers/volume3/gers02a/gers02a.pdf">Gers, Schraudolph and Schmidhuber</a> describe this architecture and its historical training method.</Prose>
 
 <Prose>{"A peephole can let a gate react to a stored quantity even when the output gate has hidden it from h. For a constructed forget rule "}<InlineMath>{"f=\\sigma(c_{\\rm old})"}</InlineMath>{", cell values +2 and −2 produce factors about .881 and .119 despite an identical hidden output of zero. This is a direct cell-to-gate connection; the standard non-peephole equations above do not contain it. Changing that connection also changes the derivative paths."}</Prose>
 
@@ -477,19 +484,19 @@ export default {
 
 <Prose>{"A projection instead controls the cost of communicating state. With cell width H=32 and projected hidden width P=12, the ordinary gated cell first produces a 32-vector, then a learned 12×32 matrix forms the hidden output used by the next step and readout. The cell still carries 32 values. For input width D=2 and the two-bias native convention, the single-layer recurrent parameter count is "}<InlineMath>{"4H(D+P+2)+PH=2,432"}</InlineMath>{", compared with 4,608 without projection; a ten-class head now adds 130 rather than 330. The 12-dimensional feedback is a bottleneck, so a smaller count does not imply equal accuracy. The linked native LSTM documentation gives the distinct hidden/cell shapes and projection parameter explicitly."}</Prose>
 
-<Prose>{"Choose candidate architectures from the evidence and deployment constraints. Fixed-length ordered features can be a strong baseline; a causal recurrent state can serve streaming inputs; temporal convolutions supply local receptive fields; attention supplies direct content-dependent access to other positions. No length threshold makes one architecture automatically correct. Measure quality, memory and latency under the actual input-availability contract."}</Prose>
+<Prose>{"Choose candidate architectures from the evidence and deployment constraints. Fixed-length ordered features can be a strong baseline; a causal recurrent state can serve streaming inputs; temporal convolutions provide local receptive fields; attention provides direct content-dependent access to other positions. No length threshold makes one architecture automatically correct. Measure quality, memory and latency under the actual input-availability contract."}</Prose>
 
 <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>{"9. Practice: change the problem before checking the answer"}</H2>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Alter the middle observation"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Advance the two-coordinate state"}</H3>
 
-<Prose>{"In the scalar RNN from section 2, replace "}<InlineMath>{"x_2=-0.2"}</InlineMath>{" with "}<InlineMath>{"0.2"}</InlineMath>{", leaving all other inputs and weights fixed. Which state values change? Calculate the final value."}</Prose>
+<Prose>{"Continue the two-coordinate RNN drawn at the start of section 2. Keep its matrices "}<InlineMath>{"W_x"}</InlineMath>{" and "}<InlineMath>{"W_h"}</InlineMath>{" and its bias (0.1, −0.1). Start from the state it produced, approximately (0.529896, −0.019997), and feed a second input (−0.5, 0.3). Calculate the new preactivation and state. Which single entry of "}<InlineMath>{"W_h"}</InlineMath>{" would you set to zero so that the old second coordinate no longer reaches the new first coordinate, and what would the new first coordinate become?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Reuse the unchanged first state. Recompute the second preactivation, then use the new second state at step 3."}</Prose>
+<Prose>{"Work row by row: each row of "}<InlineMath>{"W_x"}</InlineMath>{" and "}<InlineMath>{"W_h"}</InlineMath>{" produces one new coordinate. Add the bias, then apply tanh to each coordinate separately."}</Prose>
 
 </details>
 
@@ -497,19 +504,19 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"Only "}<InlineMath>{"h_2"}</InlineMath>{" and "}<InlineMath>{"h_3"}</InlineMath>{" change. "}<InlineMath>{"h_2=\\tanh(0.16+0.6(0.396930432)+0.1)"}</InlineMath>{", and "}<InlineMath>{"h_3=\\tanh(0.56+0.6h_2+0.1)"}</InlineMath>{". The final state rises to approximately 0.733564. The earlier state cannot depend on a later input in this causal recurrence."}</Prose>
+<Prose>{""}<InlineMath>{"W_xx=(-0.52,\\ 0.08)"}</InlineMath>{" and "}<InlineMath>{"W_hh\\approx(0.315938,\\ -0.168967)"}</InlineMath>{". Adding the bias gives the preactivation ≈ (−0.104062, −0.188967), so the new state is ≈ (−0.103688, −0.186750). The first row of "}<InlineMath>{"W_h"}</InlineMath>{" is (0.6, 0.1); its second entry, 0.1, carries the old second coordinate into the new first coordinate. Setting it to zero removes 0.1 × (−0.019997), so the first preactivation becomes ≈ −0.102062 and the new first coordinate ≈ −0.101710. The second coordinate stays the same because it uses the second row."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"2. Retain a negative memory"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"2. A gate that reads the cell"}</H3>
 
-<Prose>{"Let "}<InlineMath>{"c_{\\text{old}}=-0.6,f=0.8,i=0.25,g=0.4,o=0.5"}</InlineMath>{". Calculate the retained term, write term, new cell and hidden output. Would changing only "}<InlineMath>{"o"}</InlineMath>{" change the new cell?"}</Prose>
+<Prose>{"A peephole LSTM coordinate computes its forget factor from the old cell: "}<InlineMath>{"f=\\sigma(0.5+1.5c_{\\text{old}})"}</InlineMath>{". Its other gates are "}<InlineMath>{"i=0.25"}</InlineMath>{", "}<InlineMath>{"g=0.4"}</InlineMath>{" and "}<InlineMath>{"o=0.5"}</InlineMath>{". For "}<InlineMath>{"c_{\\text{old}}=-0.6"}</InlineMath>{", calculate f, the kept term, the written term, the new cell and the hidden output. Repeat for "}<InlineMath>{"c_{\\text{old}}=+0.6"}</InlineMath>{". Why does the sign of the old cell change how much of it is kept?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"The output gate is applied after the cell update. Keep the signs of the two contributions separate."}</Prose>
+<Prose>{"Find f first, because it now depends on the stored value. Then keep the signs of the kept and written terms separate before adding them."}</Prose>
 
 </details>
 
@@ -517,19 +524,19 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"The retained term is −0.48 and the write is +0.10, so "}<InlineMath>{"c=-0.38"}</InlineMath>{" and "}<InlineMath>{"h=0.5\\tanh(-0.38)\\approx-0.18135"}</InlineMath>{". Changing only the output gate leaves this step's cell value unchanged. It changes "}<InlineMath>{"h"}</InlineMath>{", which can affect gates at later steps."}</Prose>
+<Prose>{"For −0.6: f = σ(−0.4) ≈ 0.401312, kept ≈ −0.240787, written 0.25 × 0.4 = 0.1, new cell ≈ −0.140787 and h = 0.5 tanh(c) ≈ −0.069932. For +0.6: f = σ(1.4) ≈ 0.802184, kept ≈ 0.481310, new cell ≈ 0.581310 and h ≈ 0.261809. The peephole makes retention depend on the stored value itself: with this rule a positive cell is kept about twice as strongly as a negative one of the same size, and the positive write then adds to it rather than partly cancelling it."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"3. A reset gate is not a reset command"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"3. A zero state that still remembers"}</H3>
 
-<Prose>{"A GRU coordinate has old state 0.8 and update/retain gate 0.9. After closing the candidate's reset gate, its candidate is −0.2. Is its new state zero? What update gate would retain none of the old state?"}</Prose>
+<Prose>{"A GRU coordinate has old state −0.3 and update gate "}<InlineMath>{"z=0.4"}</InlineMath>{". With reset "}<InlineMath>{"r=1"}</InlineMath>{" its candidate is 0.6; with the reset gate closed, "}<InlineMath>{"r=0"}</InlineMath>{", the candidate keeps only its input-side term and becomes 0.2. Calculate the new state in both cases. When the result is zero, has the old state been removed? For "}<InlineMath>{"r=0"}</InlineMath>{", which z gives new state 0.1?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"The candidate path and the final blend are separate. Apply the blend after finding the candidate."}</Prose>
+<Prose>{"Compute the kept term "}<InlineMath>{"z\\,h_{\\text{old}}"}</InlineMath>{" first. The reset gate changes only the candidate, not that kept branch."}</Prose>
 
 </details>
 
@@ -537,19 +544,19 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"The new state is "}<InlineMath>{"0.9(0.8)+0.1(-0.2)=0.7"}</InlineMath>{". Closing the reset gate does not erase the retained term. In our convention "}<InlineMath>{"z=0"}</InlineMath>{" makes the state equal to the candidate, which is still not necessarily zero."}</Prose>
+<Prose>{"The kept term is 0.4 × (−0.3) = −0.12 in both cases. With r = 1 the new state is −0.12 + 0.6 × 0.6 = 0.24. With r = 0 it is −0.12 + 0.6 × 0.2 = 0. That zero is a kept −0.12 cancelling a written +0.12; the old state still contributes, and any other candidate would expose it. For r = 0, "}<InlineMath>{"z(-0.3)+(1-z)(0.2)=0.2-0.5z=0.1"}</InlineMath>{" gives z = 0.2."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Longer retention without a promise"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. A forget factor that changes"}</H3>
 
-<Prose>{"You want a fixed direct cell path to retain 80% after 50 steps with no writes. Derive the forget factor. Explain why setting that bias does not guarantee 80% total gradient retention in a trained LSTM."}</Prose>
+<Prose>{"A direct cell path uses f = 0.995 for its first 20 steps and a constant factor "}<InlineMath>{"f_2"}</InlineMath>{" for the next 30, with no writes. What "}<InlineMath>{"f_2"}</InlineMath>{" keeps 65% of the starting value after all 50 steps? Give the sigmoid preactivation that produces "}<InlineMath>{"f_2"}</InlineMath>{" in isolation, and explain why setting that bias does not guarantee 65% total gradient retention in a trained LSTM."}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Solve "}<InlineMath>{"f^{50}=0.8"}</InlineMath>{". Then distinguish the controlled fixed-factor experiment from input-dependent gates and the full "}<InlineMath>{"(h,c)"}</InlineMath>{" state."}</Prose>
+<Prose>{"The phases multiply: "}<InlineMath>{"0.995^{20}f_2^{30}=0.65"}</InlineMath>{". Then distinguish the controlled fixed-factor experiment from input-dependent gates and the full "}<InlineMath>{"(h,c)"}</InlineMath>{" state."}</Prose>
 
 </details>
 
@@ -557,19 +564,19 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{""}<InlineMath>{"f=0.8^{1/50}\\approx0.99555"}</InlineMath>{". A sigmoid preactivation "}<InlineMath>{"\\log(f/(1-f))"}</InlineMath>{" produces that factor in isolation. Real preactivations also contain input and hidden-state terms, and full gradients include other paths. The calculation describes a specified direct-path experiment."}</Prose>
+<Prose>{""}<InlineMath>{"0.995^{20}\\approx0.904610"}</InlineMath>{", so "}<InlineMath>{"f_2^{30}\\approx0.718541"}</InlineMath>{" and "}<InlineMath>{"f_2\\approx0.989043"}</InlineMath>{". The preactivation "}<InlineMath>{"\\log(f_2/(1-f_2))\\approx4.5027"}</InlineMath>{" produces that factor on its own. Real preactivations also contain input and hidden-state terms, and full gradients include other paths, so the calculation describes only this specified direct-path experiment."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"5. The batch reordered itself"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"5. A session ends and its row is reused"}</H3>
 
-<Prose>{"Two ongoing sessions A and B occupy batch rows 0 and 1. The scheduler next returns rows B, A. An implementation passes its old state tensor unchanged. What is wrong, and what additional event requires more than swapping state rows?"}</Prose>
+<Prose>{"Sessions P, Q and R occupy batch rows 0, 1 and 2, each with a saved state. Session Q ends. A new session S starts, and the scheduler next returns rows in the order R, S, P. Which saved state, or which initial state, belongs in each row? What does each session receive if the code passes the old state tensor as it is?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Associate every state with the prefix that produced it, not with a permanent batch index."}</Prose>
+<Prose>{"Key every state by its session, not by its row. A session with no observations yet has no history to carry."}</Prose>
 
 </details>
 
@@ -577,19 +584,19 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"B receives A's history and A receives B's. Gather states by session identity in the new row order. If a previous observation was corrected, swapping rows is insufficient: recompute the affected state suffix from a valid prefix. Ending a session requires retiring its state before that identifier or slot is reused."}</Prose>
+<Prose>{"Row 0 (R) needs R's state from old row 2; row 1 (S) needs a fresh initial state, usually zeros; row 2 (P) needs P's state from old row 0. Passing the old tensor as it is gives R the history of P, gives the new session S the finished history of Q, and gives P the history of R. Retire Q's state when Q ends so that it cannot reach whichever session takes its row, and gather states by session identity whenever rows are reordered."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"6. Padding changes the wrong result"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"6. Padding at the front"}</H3>
 
-<Prose>{"You batch sequences of lengths 4 and 2 with right padding. Change only the second sequence's padded values. Run and explain the effects on its valid forward outputs, its padded final hidden state, and its valid backward outputs."}</Prose>
+<Prose>{"Some pipelines pad on the left: padding first, then the valid observations, so every sequence ends at the last storage position. You batch sequences of lengths 4 and 2 this way, run a bidirectional layer and do not pack. For the length-2 sequence, which direction's valid outputs can the padding values change? Which backward state is a clean summary of the two valid observations?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Follow which values each direction visits before reaching the valid position."}</Prose>
+<Prose>{"Number the storage positions 1–4 and list what each direction visits before it reaches the first valid position."}</Prose>
 
 </details>
 
@@ -597,19 +604,19 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"The valid forward outputs are unchanged. The padded final state can change because it includes the extra updates. Valid backward outputs can change because the reverse recurrence visits padding first. Packing with the true lengths removes those padding updates; reading the correct directional final states then represents the actual sequence."}</Prose>
+<Prose>{"The valid observations sit at positions 3 and 4. The forward recurrence visits padded positions 1 and 2 first, so its valid outputs at 3 and 4, including its final state, can change with the padding values. The backward recurrence starts at position 4, which is valid, and reaches padding only after both valid observations, so its valid outputs at 4 and 3 are unaffected. Its final state, however, is read after it has also passed positions 2 and 1, so it includes padded updates; the backward output at position 3 is the clean backward summary. Packing with the true lengths removes the padded updates from both directions."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"7. Detach or reset?"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"7. Credit across two chunk boundaries"}</H3>
 
-<Prose>{"A later-chunk loss should use preceding context, but you can retain an autograd graph for only the current chunk. Choose carry, detach-and-carry, or reset. What agreement can you expect with a whole-sequence evaluation before any optimizer update?"}</Prose>
+<Prose>{"You train on a long stream in chunks of 4 positions (1–4, 5–8, 9–12, …), carrying the hidden state and detaching it at every boundary. A loss at position 11 depends on the input at position 2. Does the forward value at position 11 depend on that input? Does this loss's gradient reach the input, or the weights' use, at position 2? With chunks still starting at position 1, what is the smallest chunk length that lets this loss's gradient reach position 2?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Ask separately whether the numbers and the derivative connections must survive."}</Prose>
+<Prose>{"Detaching keeps values and cuts derivative paths. Find the chunk that contains each of the two positions."}</Prose>
 
 </details>
 
@@ -617,19 +624,19 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"Detach and carry. With identical weights and deterministic behavior, forward outputs match the unbroken recurrence. Gradients through the detached boundary do not match full BPTT. Resetting would change the forward computation too."}</Prose>
+<Prose>{"Yes: the state carried out of position 8 depends on position 2, so the forward value at 11 does too. No: position 11 lies in chunk 9–12, and the detach between positions 8 and 9 stops its credit, so no gradient from this loss reaches position 2 or the weight uses there. Positions 2 and 11 share a chunk only when the first chunk, 1 to L, reaches 11, so the smallest length is 11. Shorter chunks can still learn this dependence only indirectly through carried states and shared weights, not through this loss's direct gradient."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"8. Design an honest follow-up"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"8. A claim about another population"}</H3>
 
-<Prose>{"You want to claim that a model recognizes a digit before the pen finishes and that it generalizes to new writers. Can you use the current intermediate probabilities as your evidence? Design the missing data and evaluation conditions."}</Prose>
+<Prose>{"A colleague reads our seed-1 GRU result, 279 of 300 development specimens correct, and claims about 93% accuracy for digits written by children on a different tablet. Give an approximate 95% interval for the development accuracy itself. Then say what that interval does not cover, and design the evaluation the claim needs."}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Inspect both the time at which preprocessing can be computed and the unit kept separate by the split."}</Prose>
+<Prose>{"A binomial standard error describes drawing more specimens like these. It says nothing about a change of writers, device, preprocessing or selection."}</Prose>
 
 </details>
 
@@ -637,7 +644,7 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"The current complete-trace normalization/resampling uses information unavailable at a live prefix, and the classifier was trained for final-trace output. Collect or retain raw timestamped prefixes, specify causal preprocessing and the prediction time, train the declared prefix objective, keep writers separate, and reserve an untouched writer holdout after development choices. Report accuracy and uncertainty by prefix availability, with an appropriate baseline. The current results motivate this study but do not perform it."}</Prose>
+<Prose>{"The accuracy is 279/300 = 0.93 with standard error "}<InlineMath>{"\\sqrt{0.93\\times0.07/300}\\approx0.0147"}</InlineMath>{", so roughly 0.93 ± 0.029, about 90.1% to 95.9%. That interval treats our 300 specimens as a random sample from one fixed source. It ignores that we inspected this development set for several choices, that our extract takes the first specimens per class rather than a random sample, and that children and another tablet change the writers, the sampling and possibly the coordinate preprocessing. Collect specimens from the new population on its own device, apply the same declared preprocessing, keep writers separate between training and evaluation, fix every model choice before scoring, and report accuracy on an untouched test set from that population, with its uncertainty and a baseline such as the ordered-coordinate logistic regression."}</Prose>
 
 </details>
 
@@ -650,7 +657,7 @@ export default {
 
 <Prose>{"For a different explanation or a deeper reference:"}</Prose>
 
-<ul><li>{""}<a href={"https://colah.github.io/posts/2015-08-Understanding-LSTMs/"}>{"Christopher Olah: Understanding LSTM Networks"}</a>{" is an approachable diagram-led walkthrough of cell, gate and output paths. Use it after section 3; read its strong long-memory intuition together with our fixed-gate and full-derivative qualifications."}</li><li>{""}<a href={"https://www.youtube.com/watch?v=6niqTuYFZLQ"}>{"Stanford CS231n Lecture 10: Recurrent Neural Networks"}</a>{", with "}<a href={"https://cs231n.stanford.edu/slides/2017/cs231n_2017_lecture10.pdf"}>{"official slides"}</a>{", offers a spoken route through recurrence, language modeling, image captioning and gated models. It is a 2017 conceptual lecture, not a current framework installation guide; its captioning/attention branches lead beyond this page."}</li><li>{""}<a href={"https://d2l.ai/chapter_recurrent-neural-networks/bptt.html"}>{"D2L: Backpropagation Through Time"}</a>{" develops the gradient chain and truncation more formally. Its surrounding chapters also provide text-model implementations; our real pen example offers a different applied route."}</li><li>{""}<a href={"https://docs.pytorch.org/docs/2.14/generated/torch.nn.GRU.html"}>{"PyTorch GRU"}</a>{" and "}<a href={"https://docs.pytorch.org/docs/2.14/generated/torch.nn.LSTM.html"}>{"LSTM"}</a>{" document the exact native gate conventions and tensor shapes used here. Check them when transferring weights or changing directions, layers or projections."}</li><li>{""}<a href={"https://proceedings.mlr.press/v28/pascanu13.pdf"}>{"Pascanu et al., On the Difficulty of Training Recurrent Neural Networks"}</a>{" is the mathematical route to temporal gradient products and clipping. "}<a href={"https://www.bioinf.jku.at/publications/older/2604.pdf"}>{"Hochreiter & Schmidhuber's LSTM paper"}</a>{" and "}<a href={"https://arxiv.org/abs/1406.1078"}>{"Cho et al.'s encoder–decoder paper"}</a>{" provide historical mechanisms; their original algorithms and experimental claims should be read in their own settings."}</li></ul>
+<ul><li>{""}<a href={"https://colah.github.io/posts/2015-08-Understanding-LSTMs/"}>{"Christopher Olah: Understanding LSTM Networks"}</a>{" is an approachable diagram-led walkthrough of cell, gate and output paths. Use it after section 3; read its strong long-memory intuition together with our fixed-gate and full-derivative qualifications."}</li><li>{""}<a href={"https://www.youtube.com/watch?v=6niqTuYFZLQ"}>{"Stanford CS231n Lecture 10: Recurrent Neural Networks"}</a>{", with "}<a href={"https://cs231n.stanford.edu/slides/2017/cs231n_2017_lecture10.pdf"}>{"official slides"}</a>{", offers a spoken route through recurrence, language modeling, image captioning and gated models. It is a 2017 conceptual lecture, not a current framework installation guide; its captioning/attention branches lead beyond this page."}</li><li>{""}<a href={"https://d2l.ai/chapter_recurrent-neural-networks/bptt.html"}>{"D2L: Backpropagation Through Time"}</a>{" develops the gradient chain and truncation more formally. Its surrounding chapters also provide text-model implementations; our real pen example offers a different applied route."}</li><li>{""}<a href={"https://docs.pytorch.org/docs/stable/generated/torch.nn.GRU.html"}>{"PyTorch GRU"}</a>{" and "}<a href={"https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html"}>{"LSTM"}</a>{" document the exact native gate conventions and tensor shapes used here. Check them when transferring weights or changing directions, layers or projections."}</li><li>{""}<a href={"https://proceedings.mlr.press/v28/pascanu13.pdf"}>{"Pascanu et al., On the Difficulty of Training Recurrent Neural Networks"}</a>{" is the mathematical route to temporal gradient products and clipping. "}<a href={"https://www.bioinf.jku.at/publications/older/2604.pdf"}>{"Hochreiter & Schmidhuber's LSTM paper"}</a>{" and "}<a href={"https://arxiv.org/abs/1406.1078"}>{"Cho et al.'s encoder–decoder paper"}</a>{" provide historical mechanisms; their algorithms and experimental claims should be read in their own settings."}</li></ul>
 
 <Prose>{"The "}<a href={"/learn-assets/rnns-lstms-grus/calculated-inputs.json"}>{"saved numerical results"}</a>{" and "}<a href={"/learn-assets/rnns-lstms-grus/mechanics-results.json"}>{"mechanics calculations"}</a>{" separate fitted-model evidence from exact constructed examples. They let you inspect the numbers behind the lesson rather than treating an attractive plot as evidence by itself."}</Prose></section>
   </div></RecurrentFlowProvider>,

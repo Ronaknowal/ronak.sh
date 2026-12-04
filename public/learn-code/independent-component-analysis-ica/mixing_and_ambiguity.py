@@ -1,4 +1,4 @@
-"""N1: row storage, known inversion, and compensating blind ambiguities."""
+"""Row storage, known inversion, and compensating blind ambiguities."""
 import numpy as np
 from centered_pca import real_table
 

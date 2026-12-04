@@ -1,0 +1,227 @@
+{
+ "390": {
+  "font": "32px",
+  "minLabelPx": 13.4615,
+  "pageIssues": [],
+  "labs": [
+   {
+    "id": "transfer-reuse",
+    "states": 2,
+    "issues": 0,
+    "drawingToControlMaxGap": 198
+   },
+   {
+    "id": "transfer-running-stats",
+    "states": 46,
+    "issues": 0,
+    "drawingToControlMaxGap": 334
+   },
+   {
+    "id": "transfer-freeze-switches",
+    "states": 72,
+    "issues": 0,
+    "drawingToControlMaxGap": 352
+   },
+   {
+    "id": "transfer-lora-count",
+    "states": 33,
+    "issues": 0,
+    "drawingToControlMaxGap": 74
+   },
+   {
+    "id": "transfer-lora",
+    "states": 100,
+    "issues": 0,
+    "drawingToControlMaxGap": 564
+   },
+   {
+    "id": "transfer-budget",
+    "states": 17,
+    "issues": 0,
+    "drawingToControlMaxGap": 74
+   },
+   {
+    "id": "transfer-budget-rule",
+    "states": 6,
+    "issues": 0,
+    "drawingToControlMaxGap": 110
+   },
+   {
+    "id": "transfer-evidence",
+    "states": 18,
+    "issues": 0,
+    "drawingToControlMaxGap": 682
+   },
+   {
+    "id": "transfer-checkpoint",
+    "states": 24,
+    "issues": 0,
+    "drawingToControlMaxGap": 562
+   }
+  ],
+  "scrolling": [
+   "PRE. 1463/348 python; scroll horizontally when needed",
+   "PRE. 1042/348 bash; scroll horizontally when needed",
+   "PRE. 1135/348 output; scroll horizontally when needed",
+   "PRE. 3070/348 output; scroll horizontally when needed",
+   "PRE. 2149/348 output; scroll horizontally when needed",
+   "DIV.transfer-equation 937/350 Equation; scroll horizontally if needed",
+   "PRE. 2336/348 output; scroll horizontally when needed",
+   "DIV.transfer-equation 995/350 Equation; scroll horizontally if needed",
+   "DIV.transfer-equation 1093/350 Equation; scroll horizontally if needed",
+   "DIV.transfer-equation 1180/350 Equation; scroll horizontally if needed"
+  ],
+  "clipped": [],
+  "errors": []
+ },
+ "768": {
+  "font": "32px",
+  "minLabelPx": 24,
+  "pageIssues": [],
+  "labs": [
+   {
+    "id": "transfer-reuse",
+    "states": 2,
+    "issues": 0,
+    "drawingToControlMaxGap": 113
+   },
+   {
+    "id": "transfer-running-stats",
+    "states": 46,
+    "issues": 0,
+    "drawingToControlMaxGap": 124
+   },
+   {
+    "id": "transfer-freeze-switches",
+    "states": 72,
+    "issues": 0,
+    "drawingToControlMaxGap": 294
+   },
+   {
+    "id": "transfer-lora-count",
+    "states": 33,
+    "issues": 0,
+    "drawingToControlMaxGap": 74
+   },
+   {
+    "id": "transfer-lora",
+    "states": 100,
+    "issues": 0,
+    "drawingToControlMaxGap": 401
+   },
+   {
+    "id": "transfer-budget",
+    "states": 17,
+    "issues": 0,
+    "drawingToControlMaxGap": 74
+   },
+   {
+    "id": "transfer-budget-rule",
+    "states": 6,
+    "issues": 0,
+    "drawingToControlMaxGap": 74
+   },
+   {
+    "id": "transfer-evidence",
+    "states": 18,
+    "issues": 0,
+    "drawingToControlMaxGap": 378
+   },
+   {
+    "id": "transfer-checkpoint",
+    "states": 24,
+    "issues": 0,
+    "drawingToControlMaxGap": 435
+   }
+  ],
+  "scrolling": [
+   "PRE. 1463/689 python; scroll horizontally when needed",
+   "PRE. 1042/689 bash; scroll horizontally when needed",
+   "PRE. 1135/689 output; scroll horizontally when needed",
+   "PRE. 3070/689 output; scroll horizontally when needed",
+   "PRE. 2149/689 output; scroll horizontally when needed",
+   "DIV.transfer-equation 937/691 Equation; scroll horizontally if needed",
+   "PRE. 2336/689 output; scroll horizontally when needed",
+   "DIV.transfer-equation 995/691 Equation; scroll horizontally if needed",
+   "DIV.transfer-equation 1093/691 Equation; scroll horizontally if needed",
+   "DIV.transfer-equation 1180/691 Equation; scroll horizontally if needed"
+  ],
+  "clipped": [],
+  "errors": []
+ },
+ "1280": {
+  "font": "32px",
+  "minLabelPx": 13.7692,
+  "pageIssues": [],
+  "labs": [
+   {
+    "id": "transfer-reuse",
+    "states": 2,
+    "issues": 0,
+    "drawingToControlMaxGap": 113
+   },
+   {
+    "id": "transfer-running-stats",
+    "states": 46,
+    "issues": 0,
+    "drawingToControlMaxGap": 124
+   },
+   {
+    "id": "transfer-freeze-switches",
+    "states": 72,
+    "issues": 0,
+    "drawingToControlMaxGap": 209
+   },
+   {
+    "id": "transfer-lora-count",
+    "states": 33,
+    "issues": 0,
+    "drawingToControlMaxGap": 74
+   },
+   {
+    "id": "transfer-lora",
+    "states": 100,
+    "issues": 0,
+    "drawingToControlMaxGap": 220
+   },
+   {
+    "id": "transfer-budget",
+    "states": 17,
+    "issues": 0,
+    "drawingToControlMaxGap": 74
+   },
+   {
+    "id": "transfer-budget-rule",
+    "states": 6,
+    "issues": 0,
+    "drawingToControlMaxGap": 74
+   },
+   {
+    "id": "transfer-evidence",
+    "states": 18,
+    "issues": 0,
+    "drawingToControlMaxGap": 294
+   },
+   {
+    "id": "transfer-checkpoint",
+    "states": 24,
+    "issues": 0,
+    "drawingToControlMaxGap": 435
+   }
+  ],
+  "scrolling": [
+   "PRE. 1467/758 python; scroll horizontally when needed",
+   "PRE. 1046/758 bash; scroll horizontally when needed",
+   "PRE. 1139/758 output; scroll horizontally when needed",
+   "PRE. 3074/758 output; scroll horizontally when needed",
+   "PRE. 2153/758 output; scroll horizontally when needed",
+   "DIV.transfer-equation 937/760 Equation; scroll horizontally if needed",
+   "PRE. 2340/758 output; scroll horizontally when needed",
+   "DIV.transfer-equation 995/760 Equation; scroll horizontally if needed",
+   "DIV.transfer-equation 1093/760 Equation; scroll horizontally if needed",
+   "DIV.transfer-equation 1180/760 Equation; scroll horizontally if needed"
+  ],
+  "clipped": [],
+  "errors": []
+ }
+}

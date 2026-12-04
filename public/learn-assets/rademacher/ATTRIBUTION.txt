@@ -22,7 +22,7 @@ What was retrieved
     member              SHA-256 d0539aaed2139ba7a587b3e34fb345ce503ff7d5d33dbf9912d8e195ce425cb9
 
 What was changed
-  The original file has 1,372 rows and no header. The file served here,
+  The source file has 1,372 rows and no header. The file served here,
   banknote-subset.csv, is a 480-row subset selected with
 
       numpy.random.default_rng(23).permutation(1372)[:480]
@@ -30,9 +30,9 @@ What was changed
   and written with a header row. Two columns were ADDED and no measurement was
   altered:
 
-    source_row   the one-based row number in the original file, retained so any
+    source_row   the one-based row number in the source file, kept so any
                  row can be traced back to the source
-    split        a historical pool/dev/test label from an earlier lesson that
+    split        an old pool/dev/test label from another lesson that
                  uses the same subset
 
   The four measurements and the class code are the source values, unmodified.
@@ -54,10 +54,10 @@ What the columns mean
       record does not state it, and nothing in the lesson depends on it.
 
 How this lesson uses it
-  The 480 retained rows are given four disjoint roles by position in the
-  retained order: rows 1-80 fit the feature means and scales, rows 81-320 fit
+  The 480 rows are given four disjoint roles by position in the
+  file order: rows 1-80 fit the feature means and scales, rows 81-320 fit
   the coefficients, rows 321-400 select the coefficient budget, and rows 401-480
-  are scored once at the end. The historical `split` column plays no part in
+  are scored once at the end. The old `split` column plays no part in
   that allocation.
 
   The row ids are disjoint; the feature vectors are not quite. Four pairs of
@@ -74,5 +74,5 @@ The two programs served beside this file
   complexity_calculations.py   exact sign enumeration and the small examples
   bounded_norm_experiment.py   the constrained-logistic experiment on this CSV
 
-  Both are the content packet's own programs, byte for byte. Run them in one
+  Both are the exact programs whose output the lesson shows. Run them in one
   directory together with this CSV; they need no network access.

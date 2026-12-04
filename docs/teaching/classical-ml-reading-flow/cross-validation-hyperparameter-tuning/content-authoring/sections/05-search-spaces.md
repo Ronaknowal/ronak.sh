@@ -1,8 +1,9 @@
 <a id="5-search-the-settings-you-actually-mean-to-compare"></a>
 <a id="search-spaces"></a>
+<a id="5-what-does-the-search-give-a-chance-to-win"></a>
 ## 5. What does the search give a chance to win?
 
-The inner loop compares recipes. Before choosing a search algorithm, write down what one recipe contains. In our six-card example, a card names both the neighbour count and the scaling rule. A scaler is part of the candidate even though it does not appear in the final voting formula: it changes the distances that determine the neighbours.
+The inner loop compares recipes. Before choosing a search algorithm, write down what one recipe contains. Think of each candidate recipe as a card. In the Penguins search of §6, a card names both the neighbour count and the scaling rule. A scaler is part of the candidate even though it does not appear in the final voting formula: it changes the distances that determine the neighbours.
 
 <!-- Drawing D22: visual-specifications.md#d22. -->
 
@@ -16,7 +17,7 @@ Imagine a two-parameter recipe when only the horizontal parameter affects the lo
 
 <!-- Drawing D23: visual-specifications.md#d23. -->
 
-The vertical stripes represent an **illustrative** loss that depends only on the horizontal coordinate. They are not measured performance. The grid's repeated horizontal positions coincide in the projection; the seeded random draws have nine distinct projected values. If both coordinates matter through a narrow interaction, this picture alone cannot establish which search will work better. Grid search remains useful for small meaningful discrete spaces and interpretable comparisons. Random search spends the budget across more values of potentially influential coordinates, provided its distribution assigns useful regions enough mass. Neither picture guarantees a better fitted model.
+The vertical stripes are a constructed loss that depends only on the horizontal coordinate. The grid's repeated horizontal positions coincide in the projection; the seeded random draws have nine distinct projected values. If both coordinates matter through a narrow interaction, this picture alone cannot establish which search will work better. Grid search remains useful for small meaningful discrete spaces and interpretable comparisons. Random search spends the budget across more values of potentially influential coordinates, provided its distribution assigns useful regions enough mass. Neither picture guarantees a better fitted model.
 
 ### A distribution is a scientific choice
 
@@ -40,7 +41,7 @@ Mark the sampler’s acceptable region and count attempts separately from their 
 
 <!-- Drawing D25: visual-specifications.md#d25. -->
 
-Call a region acceptable before computing the probability: perhaps all recipes within a specified loss tolerance under the declared selection protocol. Let p be the sampling distribution's mass in that region. With T **independent draws with replacement**, the probability of missing every time is (1−p)^T, so
+Call a region acceptable before computing the probability: perhaps all recipes within a specified loss tolerance under the declared selection protocol. Let p be the sampling distribution's mass in that region. With T **independent draws with replacement**, the probability of missing every time is (1−p)ᵀ, so
 
 \[
 \Pr(\text{at least one acceptable draw})=1-(1-p)^T.
@@ -52,11 +53,11 @@ Numerically, evaluate the independent formula as `-expm1(T*log1p(-p))` for inter
 
 <!-- Drawing D26: visual-specifications.md#d26. -->
 
-On six finite cards, two acceptable, three draws **without replacement**, there are binomial(6,3)=20 equally likely unordered triples and binomial(4,3)=4 all-unacceptable triples. The hit probability is 1−4/20=4/5. Independent replacement draws instead give 1−(4/6)^3=19/27≈0.703704. The adjacent finite investigation edits acceptable card membership, budget and seed; probabilities update from the current mass, while the actual sampled cards remain a separate random realization. Three draws might miss despite either positive probability. With zero draws or no acceptable cards the probability is zero; drawing all six without replacement hits whenever at least one is acceptable. Asking for more than six without replacement is a refusal, not a reason to silently change sampling mode.
+On six finite cards, two acceptable, three draws **without replacement**, there are binomial(6,3)=20 equally likely unordered triples and binomial(4,3)=4 all-unacceptable triples. The hit probability is 1−4/20=4/5. Independent replacement draws instead give 1−(4/6)³=19/27≈0.703704. How much does a bigger budget buy? In the finite investigation, mark which of the six cards are acceptable and change the number of draws and the seed. The two probabilities move with the acceptable mass and the budget; the seed changes only which cards were actually drawn, and three draws can still miss. Draw all six without replacement and the hit probability reaches 1 as soon as one card is acceptable.
 
-`parameter_spaces_and_sampling.py` implements these objects before invoking ordinary sampling tools. `cartesian_grid` enumerates complete cards, `conditional_grid` preserves branch structure, `finite_hit` uses exact integer combinations, and `log_uniform` implements the inverse transform with finite positive endpoint checks. The two-dimensional arrays printed at the end are the actual seeded points used in D23, with their projections counted directly.
+`parameter_spaces_and_sampling.py` implements these objects before invoking ordinary sampling tools. `cartesian_grid` enumerates complete cards, `conditional_grid` preserves branch structure, `finite_hit` uses exact integer combinations, and `log_uniform` implements the inverse transform with finite positive endpoint checks. The random points printed near the end are the seeded points drawn in the coverage picture above, with their distinct x values counted directly.
 
-<!-- Programme P08: insert parameter_spaces_and_sampling.py and actual full stdout here. -->
+<!-- Programme: parameter_spaces_and_sampling.py -->
 
 Read the sampled card IDs separately from the exact probabilities. Seed 19 produces the printed replacement and without-replacement lists, but a seed is not an extra guarantee. The ordinary comparisons use `ParameterGrid`, `ParameterSampler` and a configured `RandomizedSearchCV`; no estimator fit is needed to inspect what they propose. With only lists, `ParameterSampler` samples without replacement; introducing a distribution with `rvs` changes the route to replacement sampling. For a list of dictionaries, branch selection also affects per-setting mass. Check these documented semantics when constructing a space rather than transferring the finite-card formula to every API call. [ParameterSampler documentation](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.ParameterSampler.html).
 

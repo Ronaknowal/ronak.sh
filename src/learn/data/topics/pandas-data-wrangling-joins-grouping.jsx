@@ -4,8 +4,10 @@ import PythonExample from "../../components/lesson-labs/PythonExample";
 import PandasJoinLab from "../../components/lesson-labs/PandasJoinLab";
 import { pandasExamples } from "../pandas-examples";
 import { pandasPracticeExamples } from "../pandas-practice-examples.js";
+import { groupInputs, groupingModel } from "../pandas-foundations-model";
 import { PandasAlignmentLab, PandasCleaningLab, PandasGroupingLab } from "../../components/lesson-labs/PandasFoundationsLabs";
 import { PandasPivotLab } from "../../components/lesson-labs/PandasPivotLab.jsx";
+import { AsofTimeline, AuditWaterfall, DataFrameAnatomy, TransformDrawing } from "../../components/lesson-labs/PandasDrawings.jsx";
 import { LearningResources } from "../../components/lesson-labs/LessonInvestigation.jsx";
 
 export default {
@@ -14,15 +16,17 @@ export default {
   hasIntegratedGuide: true,
   content: () => <div className="lesson-pilot">
     <LessonIntro prerequisites="Python collections/functions and NumPy's shapes, masks and missing values. No SQL knowledge is required."
-      sections={[["1-start-with-the-question-and-the-row", "Table model"], ["3-labels-align-even-when-you-do-not-ask", "Alignment"], ["4-clean-with-an-explicit-missing-data-policy", "Clean"], ["7-joins-preserve-or-change-the-unit-of-analysis", "Explore joins"], ["8-group-with-the-right-denominator", "Group"], ["11-build-an-auditable-report", "Project"], ["12-practise-and-check", "Practise"]]}>
+      sections={[["1-start-with-the-question-and-the-row", "Table model"], ["2-select-rows-and-columns-deliberately", "Select"], ["3-labels-align-even-when-you-do-not-ask", "Alignment"], ["4-clean-with-an-explicit-missing-data-policy", "Clean"], ["5-parse-dates-before-grouping-by-time", "Dates"], ["6-resolve-duplicates-before-counting-or-joining", "Duplicates"], ["7-joins-preserve-or-change-the-unit-of-analysis", "Joins"], ["8-group-with-the-right-denominator", "Group"], ["9-reshape-a-table-without-silently-aggregating-it", "Reshape"], ["10-previous-values-and-running-summaries-need-order", "Order and windows"], ["11-build-an-auditable-report", "Project"], ["12-practise-and-check", "Practise"]]}>
       Turn messy orders and a customer lookup into an auditable regional report. Understand every row selected, matched, rejected and aggregated—not just how to produce a table that looks plausible.
     </LessonIntro>
     <Prose><strong>Your finish line:</strong> follow a record from arrival to a checked report, explain why each value was matched or excluded, and independently summarize a different dataset. Read the main route first; the calibration branch shows how the same matching idea extends to time.</Prose>
     <H2>1. Start with the question and the row</H2>
     <Prose>Suppose orders arrive as a CSV file and customer regions live in another table. You want total paid-order revenue by region. Before writing a chain of methods, define what one row represents: one order, not one customer or one product line. This unit is the table's <strong>grain</strong>. If one order can contain several lines, order counts and line counts are not interchangeable.</Prose>
-    <Prose>A DataFrame is a two-dimensional labelled table. Each column is a Series with its own dtype, and the row index provides labels used for selection and alignment. Unlike a single ordinary NumPy array, different columns may have different types. The row index need not be your business identifier and is not required to be unique unless you enforce that rule.</Prose>
-    <Prose>The examples run independently and include their data; no download is required. They were checked with Python 3.12.14 and Pandas 3.0.1. To recreate that Pandas version, use a Python 3.11+ virtual environment and its interpreter's <Code>-m pip install pandas==3.0.1</Code>. This records the tested version, not a claim that it is the newest. Copy-on-write behaviour below is specifically explained for Pandas 3.</Prose>
-    <PythonExample example={pandasExamples.inspect}><Prose>The table has three rows and three columns. Selecting amount with one pair of brackets returns a Series; selecting a list of column names returns a DataFrame even when there is only one column. Int64 with a capital I is a nullable integer dtype, allowing an integer column to represent an unknown value without inventing zero.</Prose></PythonExample>
+    <Prose>The first programme below builds a table of three orders. Here it is drawn with each of its parts labelled.</Prose>
+    <DataFrameAnatomy />
+    <Prose>A <strong>DataFrame</strong> is a two-dimensional labelled table. The shaded column on its left is the row <strong>index</strong>: the labels 0, 1 and 2, used for selection and alignment rather than stored as data. Above each data column sit its label and its <strong>dtype</strong>. Unlike a single NumPy array, each column has its own type: int64 for order_id, string for customer and the nullable Int64 for amount, whose missing value prints as &lt;NA&gt;. One column taken on its own is a <strong>Series</strong>: the same index plus one column of values, with a name and a dtype. The index need not be your business identifier, and it is not required to be unique unless you enforce that rule.</Prose>
+    <Prose>The examples run independently and include their data; no download is required. Their printed output comes from Python 3.12.14 with Pandas 3.0.1. To match it, install that version in a Python 3.11+ virtual environment with its interpreter's <Code>-m pip install pandas==3.0.1</Code>. The copy-on-write behaviour in §3 is described for Pandas 3.</Prose>
+    <PythonExample example={pandasExamples.inspect}><Prose>The printout matches the drawing: shape (3, 3), one dtype per column and one missing amount. Single brackets return the Series; a list of column names returns a DataFrame even when it holds only one column. Int64 with a capital I is a nullable integer dtype, so an integer column can record an unknown value without inventing zero.</Prose></PythonExample>
     <LessonTable caption="A useful first inspection" headers={["Question", "Tool", "What to watch for"]} rows={[
       ["How much data arrived?", "shape, len(df)", "Unexpected empty input or a large row-count change."],
       ["What columns and types arrived?", "columns, dtypes, info()", "IDs parsed as numbers, amounts left as text, surprising missing-value types."],
@@ -34,8 +38,7 @@ export default {
     <Prose>Info prints a structural summary and returns None; printing its return value adds a misleading extra None. For large data, <Code>memory_usage(deep=True)</Code> helps inspect memory, although it is still not a full process-memory measurement. Inspect the schema before fitting a model or plotting a summary.</Prose>
 
     <H2>2. Select rows and columns deliberately</H2>
-    <div className="nt-flow" aria-label="What changes in a table workflow"><span>Select<small>Keep particular rows or columns</small></span><span>Align / join<small>Connect values using labels or keys</small></span><span>Group / reduce<small>Turn members into a summary</small></span><span>Check<small>Account for records and meaning</small></span></div>
-    <Prose>Read a chain one operation at a time: what identifies a row now, what changed, and what should remain the same? A new index of 0, 1, 2 is only a set of row labels; it does not establish that the underlying orders are unique. The investigations keep source identities visible so these distinctions are concrete.</Prose>
+    <Prose>Read a chain one operation at a time: what identifies a row now, what changed, and what should remain the same? A new index of 0, 1, 2 is only a set of row labels; it does not establish that the underlying orders are unique. Throughout this lesson, follow each record by its order ID as it moves through a step.</Prose>
     <PythonExample example={pandasExamples.select}><Prose>Loc uses labels: the slice from a through b includes both endpoints here. Iloc uses integer positions: [0:1] includes position 0 and excludes position 1. A boolean mask keeps only order 102. The single loc assignment updates that row's amount in the original table.</Prose></PythonExample>
     <LessonTable caption="Selection syntax without guessing" headers={["Expression", "Meaning", "Typical result"]} rows={[
       ['df["amount"]', "One named column", "Series"],
@@ -48,9 +51,12 @@ export default {
     <Prose>Label slicing is easiest to reason about with a sorted, unique index. Duplicates and missing slice bounds have additional rules; do not assume every unordered index behaves like a Python list. Query can make some filters readable, but is unnecessary here and should not be fed untrusted expression strings.</Prose>
 
     <H2>3. Labels align even when you do not ask</H2>
+    <Prose>Arithmetic and Series assignment between Pandas objects pair values by index label, not by the order in which rows appear. Suppose the orders are listed b, then a, and a Series of fees arrives labelled a, then b. Adding the fees to the amounts matches label a with label a. Converting the fees to a NumPy array first removes their labels, so the values are then taken by position.</Prose>
+    <Prose>Which fee reaches each order? The fees and the order rows below are joined by one arrow per assignment. Switch the rule, then send fees whose labels do not cover every order.</Prose>
     <PandasAlignmentLab />
-    <PythonExample example={pandasExamples.alignment}><Prose>The first order has index b, so it receives fee 2 even though that fee is second in its Series. The second order has index a and receives fee 1. Converting fees to a NumPy array removes labels and assigns the sequence [1, 2] by position instead. Both assignments run, but they mean different things.</Prose></PythonExample>
-    <Prose>Arithmetic and Series assignment commonly align by index labels, not visual row order. Alignment can introduce missing values when labels do not match. Reindex requests an explicit label order and inserts missing entries for absent labels; it is not merely a positional shuffle. Reset_index moves the old index into a column unless drop=True is used. Set_index chooses columns as an index; check the resulting index.is_unique when uniqueness is required.</Prose>
+    <Prose>By label, the arrows cross: fee 1 belongs to a and fee 2 to b, whatever their positions. By position, they run straight across and order b receives 1. When the fees carry b and c, alignment leaves order a's fee unknown (NaN) rather than borrowing another row's value, and the unmatched label c is not stored in the table.</Prose>
+    <PythonExample example={pandasExamples.alignment}><Prose>The programme runs the drawn case. The first order has index b, so it receives fee 2 even though that fee is second in its Series; the second order has index a and receives fee 1. The NumPy array assigns [1, 2] by position instead. Both assignments run, but they mean different things.</Prose></PythonExample>
+    <Prose>Alignment can introduce missing values when labels do not match. Reindex requests an explicit label order and inserts missing entries for absent labels; it is not merely a positional shuffle. Reset_index moves the old index into a column unless drop=True is used. Set_index chooses columns as an index; check the resulting index.is_unique when uniqueness is required.</Prose>
     <H3>Copy-on-write changes the old “view or copy?” habit</H3>
     <Prose>In Pandas 3, an object derived by selection behaves independently when written through the Pandas API. The example changes part but leaves orders unchanged. Storage may be shared until a write requires a copy; behavioural independence does not promise eager physical copying. A plain alias such as <Code>other = orders</Code> is still the same object, not a derived one.</Prose>
     <Prose>Do not use chained assignment such as <Code>orders["amount"][mask] = 25</Code> to modify the original. Use <Code>orders.loc[mask, "amount"] = 25</Code> in one operation. Older tutorials based on Pandas 2's warning/view rules may describe different behaviour. An explicit copy is useful to express ownership, but it does not recursively duplicate arbitrary mutable Python objects stored inside object-dtype cells.</Prose>
@@ -59,10 +65,13 @@ export default {
     </Checkpoint>
 
     <H2>4. Clean with an explicit missing-data policy</H2>
+    <Prose>Columns often arrive as text. <Code>pd.to_numeric(errors="coerce")</Code> converts what it can and turns everything else into a missing value; <Code>astype("Float64")</Code> then stores the numbers in a nullable dtype whose missing value is pd.NA. This <strong>coercion</strong> keeps the pipeline running, but afterwards an empty field and an invalid token look the same. A comparison with a missing value gives &lt;NA&gt; rather than True or False, so a boolean mask built from a nullable column, a <strong>nullable mask</strong>, has three states.</Prose>
+    <Prose>Can a successful conversion hide a bad input? Four readings, "10", an empty string, "bad" and "0", are traced below from raw text to the rows a mask keeps. Switch between the two masks.</Prose>
     <PandasCleaningLab />
-    <PythonExample example={pandasPracticeExamples.nullable}><Prose>The capital-F Float64 dtype supports pd.NA. An unknown comparison stays unknown in the mask; selection with loc excludes it. The invalid-source mask singles out row 2, while preserving row 1 as an originally empty input. Conversion success and valid source data are different claims.</Prose></PythonExample>
+    <Prose>Rows 1 and 2 both become &lt;NA&gt;: the number column alone cannot say which was absent and which was invalid, so keep the raw text beside the converted value. With value &gt; 0, the two unknown comparisons are skipped by .loc, and the observed zero is dropped because it is not positive: rows leave for different reasons, which a rejected-row report should record.</Prose>
+    <PythonExample example={pandasPracticeExamples.nullable}><Prose>The programme prints each column of the drawing in turn. The invalid-source mask singles out row 2 while preserving row 1 as an originally empty input: conversion success and valid source data are different claims.</Prose></PythonExample>
     <PythonExample example={pandasExamples.cleaning}><Prose>We preserve amount_text while creating a parsed amount. Coercion turns both the malformed string and the missing input into missing numbers, but the invalid mask distinguishes the malformed source value "bad" from an originally absent value. Keeping that distinction makes a rejected-row report possible.</Prose></PythonExample>
-    <Prose>String accessors operate on a column: str.strip removes surrounding whitespace, str.upper normalises case and str.replace performs replacements. Normalisation must respect meaning—case-folding case-sensitive IDs would corrupt them. Map is useful for a known value-to-value lookup; unmapped values need a policy. Avoid astype(str) as a universal cleaner because it can turn missing markers into ordinary text in workflows using Python string conversion.</Prose>
+    <Prose>String accessors operate on a column: str.strip removes surrounding whitespace, str.upper normalises case and str.replace performs replacements. Normalisation must respect meaning—case-folding case-sensitive IDs would corrupt them. Map is useful for a known value-to-value lookup; unmapped values need a policy. Do not use astype(str) as a cleaner: in Pandas 2.3.3 it writes a float NaN as the text 'nan', None in an object column as 'None' and pd.NA in a string column as '&lt;NA&gt;', and none of these count as missing afterwards. Check isna() before and after any type conversion.</Prose>
     <Prose>Missingness depends on dtype: you may encounter pd.NA, NaN, NaT or None. Use isna/notna rather than equality comparisons to a sentinel. Nullable booleans can represent unknown as well as True/False; in a filter, explicitly decide whether unknown should be retained, rejected or separated. Zero remains valid data and must not be confused with missing.</Prose>
     <LessonTable caption="A cleaning operation is also a decision" headers={["Operation", "What it does", "What it does not justify"]} rows={[
       ["to_numeric(errors='coerce')", "Convert bad parses to missing", "Silently accepting or discarding the bad source rows."],
@@ -85,7 +94,9 @@ export default {
 
     <H2>7. Joins preserve or change the unit of analysis</H2>
     <Prose>A merge connects rows by key values. Here each order should acquire at most one region, so many orders may reference one customer row. That is a many-to-one relationship. If the lookup contains two C1 rows, each C1 order finds two matches and appears twice.</Prose>
+    <Prose>How many rows survive the join, and where does each come from? The orders and customers of the merge example below are drawn with a line from every result row back to the order row and the customer row it was built from. Under each source row, the count says how many result rows it produced.</Prose>
     <PandasJoinLab />
+    <Prose>Switch to inner and order 103 loses its only line: C9 has no customer row. Outer brings in C3 with no order at all, and sorts the result by key. Then add the second C1 row and turn validation off: two lines leave order 101, so the result holds more rows than there are orders.</Prose>
     <PythonExample example={pandasExamples.merge}><Prose>Left merge preserves the unmatched C9 order with an absent region and a left_only indicator. Inner merge drops it. Outer merge also includes C3 from the lookup, even though no order exists for it. Validation rejects duplicate lookup keys instead of producing a plausible but duplicated revenue table.</Prose></PythonExample>
     <LessonTable caption="Choose join type and cardinality separately" headers={["Choice", "Meaning", "Check"]} rows={[
       ["inner", "Keep matching keys", "Which source rows disappeared?"],
@@ -101,22 +112,28 @@ export default {
     <Prose>Indicator distinguishes both, left_only and right_only, which is more reliable than testing a payload column for missingness: a legitimately matched customer's region could itself be unknown. Validate that payload separately. Comparing row counts alone can also miss an error if some rows were duplicated while others disappeared.</Prose>
 
     <H2>8. Group with the right denominator</H2>
-    <Prose>Groupby splits rows by keys, performs an operation per group, then combines the results. It changes the grain when it aggregates: one row per order becomes one row per region. Decide which rows and missing values are eligible before choosing the statistic.</Prose>
+    <Prose>Groupby <strong>splits</strong> rows by keys, <strong>applies</strong> an operation to each group, then <strong>combines</strong> the results. It changes the grain when it aggregates: one row per order becomes one row per region. Decide which rows and missing values are eligible before choosing the statistic.</Prose>
+    <Prose>Which rows does each group's mean divide by? Four orders are split by region below; each group is reduced to its row count, its count of known amounts and a mean, and agg combines one row per group. Change what happens to the missing region and the missing amount.</Prose>
     <PandasGroupingLab />
+    <Prose>Size counts every row in a group; count and mean use only known amounts. Filling the missing amount with zero changes North's denominator without measuring anything, and dropna=True removes a whole group from the report, so its rows are no longer accounted for.</Prose>
     <PythonExample example={pandasExamples.group}><Prose>North has two rows but only one known amount, so size is 2, count is 1 and the mean is 10—not 5. Dropna=False retains the missing-region group; the default grouping would omit that key and account for only three source rows. Transform broadcasts each group mean back onto its member rows instead of shrinking the table.</Prose></PythonExample>
+    <Prose>Transform uses the same groups but sends each group's result back to every member row, so the four rows stay four:</Prose>
+    <TransformDrawing inputs={groupInputs} result={groupingModel(true, false)} />
     <LessonTable caption="Pick the grouping operation by its output shape" headers={["Operation", "Result grain", "Typical job"]} rows={[
       ["agg with named aggregations", "One row per group", "Report totals, means and counts with clear column names."],
       ["transform", "One result per original row for these column transformations", "Attach a group mean or normalise within a group."],
       ["filter", "Keep or discard complete groups", "Retain groups meeting a minimum size criterion."],
       ["apply", "Flexible, depends on the function", "Use only when the more explicit operations cannot express the task."],
     ]} />
-    <Prose>As_index=False keeps grouping keys as ordinary columns. Observed controls whether unused categorical combinations appear; it matters for categorical groupers, not ordinary text keys. The examples set observed explicitly rather than relying on a version-dependent default. Sort controls key ordering, not the chronological order inside each group.</Prose>
+    <Prose>As_index=False keeps grouping keys as ordinary columns. Observed controls whether unused categorical combinations appear; it matters for categorical groupers, not ordinary text keys. Set observed explicitly so a result does not depend on a version's default. Sort controls key ordering, not the chronological order inside each group.</Prose>
     <Prose>Averaging already-averaged groups weights each group equally, not each observation. To recover an observation-level mean, combine the relevant totals and known-value counts. For sum, consider min_count when groups may be entirely missing. Report coverage alongside the number so a mean based on one known value is not mistaken for a mean based on hundreds.</Prose>
 
     <H2>9. Reshape a table without silently aggregating it</H2>
     <Prose>A long table stores one region/month amount per record. A wide table uses region as the row label and month as the column label. Together, those two labels act as a destination address for the amount. A <strong>pivot</strong> changes that layout; an aggregation also decides how multiple records become one value.</Prose>
+    <Prose>Where does each long record land in the wide table? Select a cell of the grid to outline the records that land in it, then add a duplicate record or remove one and change the reshape rule.</Prose>
     <PandasPivotLab />
-    <PythonExample example={pandasExamples.reshape}><Prose>Pivot turns month values into columns when each region/month cell is unique. Melt reverses the layout into identifier, variable and value columns. Adding a duplicate North/Jan row makes pivot fail; pivot_table can resolve multiple cell values using an explicitly chosen aggregation. Here sum doubles that cell from 10 to 20.</Prose></PythonExample>
+    <Prose>With a second North/Jan record, pivot refuses to build any table, sum adds the two records and mean leaves the cell at 10 although the record count changed. Without the South/Feb record, its cell is missing, which is not the same claim as zero. The labels r1–r5 identify the records; they are not a column of the table.</Prose>
+    <PythonExample example={pandasExamples.reshape}><Prose>Pivot turns month values into columns when each region/month cell is unique; the reindex puts the months in calendar order. Melt reverses the layout into identifier, variable and value columns. Adding a duplicate North/Jan row makes pivot fail; pivot_table can resolve multiple cell values using an explicitly chosen aggregation. Here sum doubles that cell from 10 to 20.</Prose></PythonExample>
     <Prose>Pivot_table defaults to a mean if you do not specify aggfunc, which may be wrong for totals. A zero-filled missing cell asserts no activity, while an unknown cell asserts absent information; choose fill behaviour deliberately. Multiple index/column keys can create a MultiIndex, which is a hierarchy of labels rather than hidden nested tables.</Prose>
     <Prose>Stack/unstack move index levels between axes. Explode expands list-like cells into rows and therefore changes the grain and row count. Crosstab counts category combinations, and get_dummies builds indicator columns; neither removes the need to define the underlying unit of observation. Learn the shape contract before chaining these operations.</Prose>
 
@@ -126,8 +143,9 @@ export default {
 
     <section className="nt-deeper lesson-teaching-section" data-lesson-teaching=""><h3 className="lesson-teaching-section__title">A different use of matching: which calibration was active?</h3>
       <Prose>A reading and its calibration need not have identical timestamps. An equality merge would miss a reading at time 2 when the latest calibration was recorded at time 0. In this invented instrument example, an offset becomes applicable at its recorded time and expires after 3 ms. Subtract it from a reading only while it is recent enough.</Prose>
-      <LessonTable caption="Choose a prior calibration, then check its age" headers={['Reading time','Latest prior calibration','Age','Decision']} rows={[[2,'time 0: offset 1',2,'10 − 1 = 9'],[5,'time 4: offset 3',1,'12 − 3 = 9'],[9,'time 4: offset 3',5,'Too old: result unknown']]}/>
-      <Prose>Merge_asof searches an ordered time key. Backward means the right key must be less than or equal to the reading time; tolerance limits the distance. This is a matching policy, not interpolation. We chose 3 ms for the exercise, not as a physical recommendation. Sort the time key; for multiple instruments, use an appropriate by key and keep merge times globally sorted.</Prose>
+      <Prose>Each reading looks backward along the time axis for the latest calibration, and accepts it only if it is at most 3 ms old:</Prose>
+      <AsofTimeline />
+      <Prose>Merge_asof searches an ordered time key. Backward means the right key must be less than or equal to the reading time; tolerance limits the distance. This is a matching policy, not interpolation. The 3 ms limit is chosen for the exercise, not as a physical recommendation. Sort the time key; for multiple instruments, use an appropriate by key and keep merge times globally sorted.</Prose>
       <PythonExample example={pandasPracticeExamples.temporal}><Prose>Itertuples supplies one row object at a time, so row.time_ms reads a field. Retaining the right timestamp lets us inspect age. An unmatched offset produces an unknown corrected reading; it does not imply an offset of zero.</Prose></PythonExample>
       <Checkpoint prompt="What changes if tolerance becomes 5? What if the second calibration is only delivered at time 8?">
         <Prose>With tolerance 5, time 9 uses offset 3 and becomes 12. But a timestamp alone does not prove availability: if the time-4 calibration arrives at 8, a real-time decision at 5 cannot use it. Event time and availability time need a separate contract. This lesson teaches matching; <a href="/learn/topic/ml-problem-formulation-baselines-data-leakage">data leakage and prediction-time information</a> is the stronger home for that evaluation question.</Prose>
@@ -135,15 +153,17 @@ export default {
     </section>
     <H2>11. Build an auditable report</H2>
     <Prose>The complete example introduces six raw records: one repeated row, one malformed amount, one cancelled order, one paid order with an unknown customer and two accepted orders. Amounts are deliberately tiny integer cents. The goal is a report whose exclusions are visible, not a silent reduction from six rows to two.</Prose>
+    <Prose>Follow the six records through the checks. Each check removes one record, drawn dashed where it leaves, and the last column counts the rows that remain:</Prose>
+    <AuditWaterfall />
     <PythonExample example={pandasExamples.project}><Prose>The audit reconciles all six source records: 1 exact duplicate + 1 invalid amount + 1 not-paid record + 1 unmatched record + 2 accepted records. North and South each have one accepted order, totalling 10 and 20 cents respectively. Order 105 is explicitly quarantined, not treated as revenue belonging to an invented region.</Prose></PythonExample>
-    <LessonTable caption="Pipeline checkpoints and what each proves" headers={["Stage", "Rows remaining", "Evidence"]} rows={[
-      ["Read raw CSV", "6", "Identifiers loaded as strings."],
-      ["Remove exact repeated rows", "5", "One exact duplicate counted; conflicting IDs rejected."],
-      ["Reject invalid amounts", "4", "Original invalid row retained separately."],
-      ["Select paid orders", "3", "One valid but cancelled row excluded."],
-      ["Attach regions", "3", "Many-to-one validation prevents row multiplication."],
-      ["Separate unmatched customer", "2 accepted + 1 unmatched", "The indicator preserves the reason for exclusion."],
-      ["Aggregate", "2 region rows", "Accepted amount total reconciles with reported revenue."],
+    <LessonTable caption="What each pipeline check proves" headers={["Stage", "Evidence"]} rows={[
+      ["Read raw CSV", "Identifiers loaded as strings."],
+      ["Remove exact repeated rows", "One exact duplicate counted; conflicting IDs rejected."],
+      ["Reject invalid amounts", "Original invalid row retained separately."],
+      ["Select paid orders", "One valid but cancelled row excluded."],
+      ["Attach regions", "Many-to-one validation prevents row multiplication."],
+      ["Separate unmatched customer", "The indicator preserves the reason for exclusion."],
+      ["Aggregate", "Accepted amount total reconciles with reported revenue."],
     ]} />
     <Prose>Read_csv supports dtype, usecols, parse_dates and chunksize for controlling ingestion. Text identifiers can have meaningful leading zeros. Default CSV missing-value rules also interpret some tokens such as "NA" as missing; configure keep_default_na and na_values when those tokens are legitimate IDs. The inline StringIO supplies a file-like input without requiring a download.</Prose>
     <Prose>This example assumes small whole-cent amounts; fractional or out-of-range values need an explicit schema/rejection policy before conversion to Int64. Status handling is also deliberate: only exact paid values qualify here. Normalise or reject unexpected statuses according to the real data contract. Assertions demonstrate development checks; replace critical runtime validations with explicit exceptions because Python optimisation may remove asserts.</Prose>
@@ -153,11 +173,14 @@ export default {
     <Prose>Pandas is primarily in-memory. Select needed columns/dtypes early and measure memory. Chunked CSV reading helps only when the downstream algorithm can combine partial results correctly: partial sums and counts can combine, while a global exact median or unrestricted join needs more planning. Deduplication across chunks must also track keys across boundaries.</Prose>
 
     <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>12. Practise and check</H2>
-    <Checkpoint prompt="In the group example, why are North's row count, known count and mean 2, 1 and 10? What would replacing the missing amount with zero change?">
-      <Prose>One of North's two amounts is missing. Size counts both rows; count and mean use the one known measurement. Filling with zero would change the known count to 2 and mean to 5, asserting something different about the underlying data.</Prose>
+    <Checkpoint prompt="Air-quality readings are grouped by site. Site Alpha has three readings: 4, missing and 8 ppm; site Beta has one reading of 5 ppm. What are Alpha's size, count and mean? What would filling the missing reading with zero change?">
+      <Prose>Alpha: size 3, count 2, mean (4 + 8) ÷ 2 = 6. Filling with zero makes the count 3 and the mean 12 ÷ 3 = 4: it asserts a zero reading that nobody measured. Beta is unaffected: size 1, count 1, mean 5.</Prose>
     </Checkpoint>
-    <Checkpoint prompt="In the join explorer, add a second C1 lookup row. Predict the left-join row count with validation on, then off.">
-      <Prose>With validation on the merge fails because the right key is non-unique. With validation off it produces four rows: order 101 matches twice, order 102 once, and unmatched order 103 is preserved once. The extra row is not an extra order.</Prose>
+    <Checkpoint prompt="A tickets table has T1 and T2 handled by agent A7, T3 by A4 and T4 by A5. The shifts lookup lists A7 three times (early, late and night), A4 once and A6 once. Merging tickets with shifts on agent, predict the left-merge row count when validate is set to many_to_one, then without validation. What do inner and outer give?">
+      <Prose>With validation the merge raises MergeError, because A7 is not unique on the right. Without it, T1 and T2 each meet three A7 rows (2 × 3 = 6), T3 meets one and T4 has no match but is kept once: 8 rows for 4 tickets. Inner drops T4, giving 7. Outer also keeps A6 as a right_only row, giving 9.</Prose>
+    </Checkpoint>
+    <Checkpoint prompt="A long table records units sold by shop and quarter: Kiosk/Q1 6, Kiosk/Q2 3, Depot/Q1 5 and Depot/Q1 9. What does pivot do? What does pivot_table, with index shop, columns quarter and values units, put in Depot/Q1 and Depot/Q2, and what would you pass if the report needs total units?">
+      <Prose>Pivot raises ValueError because two records want the Depot/Q1 cell. Pivot_table with no aggfunc averages them, so Depot/Q1 is 7.0, and Depot/Q2 is NaN because no record lands there. For totals pass aggfunc='sum', which gives 14; leave Depot/Q2 missing unless a zero is known to be true.</Prose>
     </Checkpoint>
     <Checkpoint prompt="Change the final raw CSV's C9 customer to C2. Predict the complete audit and regional totals before rerunning.">
       <Prose>The duplicate, invalid and not-paid counts stay 1 each. Unmatched becomes 0 and accepted becomes 3. North remains one order / 10 cents; South becomes two orders / 60 cents. Update the expected-table and unmatched assertions deliberately to this new contract.</Prose>

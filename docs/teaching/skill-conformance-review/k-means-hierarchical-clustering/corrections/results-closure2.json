@@ -1,0 +1,41 @@
+{
+ "note": "Closure round 2. Real 32 px default font. control-gap files are ctrlgap2.cjs output (viewport 844 px; columns: screens, px, pictures above/below, lab). Sweep as in results.json.",
+ "390": {
+  "page": {
+   "html": "32px",
+   "scrollWidth": 390,
+   "clientWidth": 390
+  },
+  "consoleErrors": [],
+  "wordsPastViewport": [],
+  "nonSharedPanning": [],
+  "smallestDrawingLabelPx": 24,
+  "labsWithoutLeadQuestion": [],
+  "sweepStatesWithIssues": [
+   {
+    "id": "mechanism-d07",
+    "name": "input1=5",
+    "issues": [
+     "line-through-text:path:P2/P3"
+    ]
+   }
+  ]
+ },
+ "1280": {
+  "page": {
+   "html": "32px",
+   "scrollWidth": 1280,
+   "clientWidth": 1280
+  },
+  "consoleErrors": [],
+  "wordsPastViewport": [],
+  "nonSharedPanning": [],
+  "smallestDrawingLabelPx": 24,
+  "labsWithoutLeadQuestion": [],
+  "sweepStatesWithIssues": []
+ },
+ "proseMidWordBreaks": [
+  "390 BAD:presentative|s <h2.reader-section-headi>",
+  "390 BAD:presentation|s <h2.reader-section-headi>"
+ ]
+}

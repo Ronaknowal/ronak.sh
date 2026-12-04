@@ -1,0 +1,164 @@
+390 search [8, 3, 10, 1, 6, ] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":21,"circ":0,"n":28}
+390 search [-99, 99, -98, 98] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":17,"circ":0,"n":49}
+390 search [1, 2, 3, 4, 5, 6] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":17,"circ":0,"n":47}
+390 search [12, 11, 10, 9, 8] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":17,"circ":0,"n":38}
+390 search [50, 25, 75, 12, ] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":17,"circ":0,"n":27}
+390 search [] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":12}
+390 search 13 keys alert: Use at most 12 entries in this browser investigation. The displayed tree and trace were kept.
+390 trav preorder {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":29}
+390 trav inorder {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":29}
+390 trav postorder {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":29}
+390 trav level-order {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":29}
+390 del sample default {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":16.9,"circ":0,"n":7}
+390 del sample 3 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":16.9,"circ":0,"n":9}
+390 del sample 14 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":16.9,"circ":0,"n":6}
+390 del sample 1 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":16.9,"circ":0,"n":6}
+390 del sample 99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":16.9,"circ":0,"n":6}
+390 del sample -99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":16.9,"circ":0,"n":6}
+390 del successor default {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":8}
+390 del successor 3 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+390 del successor 14 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+390 del successor 1 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+390 del successor 99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":6}
+390 del successor -99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+390 del single default {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+390 del single 3 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+390 del single 14 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+390 del single 1 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+390 del single 99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+390 del single -99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+390 del one default {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+390 del one 3 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+390 del one 14 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+390 del one 1 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+390 del one 99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+390 del one -99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+390 del empty default {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+390 del empty 3 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+390 del empty 14 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+390 del empty 1 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+390 del empty 99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+390 del empty -99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+390 errors []
+768 search [8, 3, 10, 1, 6, ] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":28}
+768 search [-99, 99, -98, 98] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":49}
+768 search [1, 2, 3, 4, 5, 6] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":47}
+768 search [12, 11, 10, 9, 8] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":38}
+768 search [50, 25, 75, 12, ] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":27}
+768 search [] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":12}
+768 search 13 keys alert: Use at most 12 entries in this browser investigation. The displayed tree and trace were kept.
+768 trav preorder {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":29}
+768 trav inorder {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":29}
+768 trav postorder {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":29}
+768 trav level-order {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":29}
+768 del sample default {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":7}
+768 del sample 3 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":9}
+768 del sample 14 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":6}
+768 del sample 1 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":6}
+768 del sample 99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":6}
+768 del sample -99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":6}
+768 del successor default {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":8}
+768 del successor 3 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+768 del successor 14 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+768 del successor 1 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+768 del successor 99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":6}
+768 del successor -99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+768 del single default {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+768 del single 3 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+768 del single 14 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+768 del single 1 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+768 del single 99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+768 del single -99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+768 del one default {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+768 del one 3 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+768 del one 14 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+768 del one 1 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+768 del one 99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+768 del one -99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+768 del empty default {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+768 del empty 3 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+768 del empty 14 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+768 del empty 1 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+768 del empty 99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+768 del empty -99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+768 errors []
+1280 search [8, 3, 10, 1, 6, ] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":28}
+1280 search [-99, 99, -98, 98] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":49}
+1280 search [1, 2, 3, 4, 5, 6] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":47}
+1280 search [12, 11, 10, 9, 8] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":38}
+1280 search [50, 25, 75, 12, ] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":27}
+1280 search [] {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":12}
+1280 search 13 keys alert: Use at most 12 entries in this browser investigation. The displayed tree and trace were kept.
+1280 trav preorder {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":29}
+1280 trav inorder {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":29}
+1280 trav postorder {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":29}
+1280 trav level-order {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24,"circ":0,"n":29}
+1280 del sample default {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":7}
+1280 del sample 3 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":9}
+1280 del sample 14 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":6}
+1280 del sample 1 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":6}
+1280 del sample 99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":6}
+1280 del sample -99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":6}
+1280 del successor default {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":8}
+1280 del successor 3 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+1280 del successor 14 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+1280 del successor 1 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+1280 del successor 99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":6}
+1280 del successor -99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+1280 del single default {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+1280 del single 3 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+1280 del single 14 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+1280 del single 1 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+1280 del single 99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+1280 del single -99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+1280 del one default {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+1280 del one 3 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+1280 del one 14 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+1280 del one 1 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+1280 del one 99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":4}
+1280 del one -99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":5}
+1280 del empty default {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+1280 del empty 3 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+1280 del empty 14 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+1280 del empty 1 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+1280 del empty 99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+1280 del empty -99 {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":18,"circ":0,"n":3}
+1280 errors []
+390
+  0 Sample tree from inserting 8, 3, 10, 1,  | min 18.0 (left) under12 0/13 width 350
+  1 Ordered search tree during search of 7.  | min 24.0 (1) under12 0/9 width 350
+  2 Sample tree during inorder traversal. ke | min 24.0 (1) under12 0/9 width 350
+  3 Deletion of 8: node identities, keys and | min 16.9 (n4) under12 0/18 width 350
+  4 Invalid binary search tree: key 12 lies  | min 24.0 (5) under12 0/3 width 350
+  5 Floor query for 5 on the sample tree: pa | min 24.0 (1) under12 0/9 width 350
+  6 Keys 1 to 7 inserted in increasing order | min 24.0 (1) under12 0/7 width 350
+  7 Keys 1 to 7 rebuilt by choosing middle k | min 24.0 (1) under12 0/7 width 350
+  8 Before right rotation: root 30 with left | min 24.0 (10) under12 0/5 width 350
+  9 After right rotation: root 20 with left  | min 24.0 (10) under12 0/5 width 350
+  10 Expression tree: multiplication at the r | min 22.4 (×) under12 0/7 width 350
+  11 Sample tree with each node's edge height | min 12.0 (h 0) under12 0/18 width 350
+  12 Tree 9, 4, 2, 6, 1, 7 with edge heights. | min 18.0 (h 0) under12 0/12 width 350
+768
+  0 Sample tree from inserting 8, 3, 10, 1,  | min 18.0 (left) under12 0/13 width 691
+  1 Ordered search tree during search of 7.  | min 24.0 (1) under12 0/9 width 691
+  2 Sample tree during inorder traversal. ke | min 24.0 (1) under12 0/9 width 691
+  3 Deletion of 8: node identities, keys and | min 18.0 (n4) under12 0/18 width 691
+  4 Invalid binary search tree: key 12 lies  | min 24.0 (5) under12 0/3 width 691
+  5 Floor query for 5 on the sample tree: pa | min 24.0 (1) under12 0/9 width 691
+  6 Keys 1 to 7 inserted in increasing order | min 24.0 (1) under12 0/7 width 691
+  7 Keys 1 to 7 rebuilt by choosing middle k | min 24.0 (1) under12 0/7 width 691
+  8 Before right rotation: root 30 with left | min 24.0 (10) under12 0/5 width 691
+  9 After right rotation: root 20 with left  | min 24.0 (10) under12 0/5 width 691
+  10 Expression tree: multiplication at the r | min 32.7 (×) under12 0/7 width 512
+  11 Sample tree with each node's edge height | min 18.0 (h 0) under12 0/18 width 691
+  12 Tree 9, 4, 2, 6, 1, 7 with edge heights. | min 18.0 (h 0) under12 0/12 width 691
+1280 R6 [open ] stroke-through:3 <tree-band> ; stroke-through:6 <tree-band> ; stroke-through:4 <tree-band> ; stroke-through:8 <tree-band>
+1280 R9 [open ] stroke-through:× <line> ; stroke-through:+ <line> ; stroke-through:− <line> ; stroke-through:2 <line> ; stroke-through:3 <line> ; stroke-through:9 <line> ; stroke-through:4 <line>
+1280 R10 [open ] stroke-through:3 <tree-band> ; stroke-through:6 <tree-band> ; stroke-through:4 <tree-band> ; stroke-through:8 <tree-band> ; stroke-through:10 <tree-band> ; stroke-through:14 <tree-band> ; stroke-through:13 <tree-band> ; stroke-through:2 <tree-band> ; stroke-through:1 <tree-band> ; stroke-through:7 <tree-band>
+390 R6 [open ] stroke-through:3 <tree-band> ; stroke-through:6 <tree-band> ; stroke-through:4 <tree-band> ; stroke-through:8 <tree-band>
+390 R9 [open ] stroke-through:× <line> ; stroke-through:+ <line> ; stroke-through:− <line> ; stroke-through:2 <line> ; stroke-through:3 <line> ; stroke-through:9 <line> ; stroke-through:4 <line>
+390 R10 [open ] stroke-through:3 <tree-band> ; stroke-through:6 <tree-band> ; stroke-through:4 <tree-band> ; stroke-through:8 <tree-band> ; stroke-through:10 <tree-band> ; stroke-through:14 <tree-band> ; stroke-through:13 <tree-band> ; stroke-through:2 <tree-band> ; stroke-through:1 <tree-band> ; stroke-through:7 <tree-band>
+768 R6 [open ] stroke-through:3 <tree-band> ; stroke-through:6 <tree-band> ; stroke-through:4 <tree-band> ; stroke-through:8 <tree-band>
+768 R9 [open ] stroke-through:× <line> ; stroke-through:+ <line> ; stroke-through:− <line> ; stroke-through:2 <line> ; stroke-through:3 <line> ; stroke-through:9 <line> ; stroke-through:4 <line>
+768 R10 [open ] stroke-through:3 <tree-band> ; stroke-through:6 <tree-band> ; stroke-through:4 <tree-band> ; stroke-through:8 <tree-band> ; stroke-through:10 <tree-band> ; stroke-through:14 <tree-band> ; stroke-through:13 <tree-band> ; stroke-through:2 <tree-band> ; stroke-through:1 <tree-band> ; stroke-through:7 <tree-band>
+no text crossing box edges

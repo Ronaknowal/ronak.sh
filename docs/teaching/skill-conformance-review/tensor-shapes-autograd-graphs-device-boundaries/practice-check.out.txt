@@ -1,0 +1,7 @@
+paired [1.0, -1.0, 2.0] 1.0 [0.3333333333333333, -0.3333333333333333, 0.6666666666666666]
+cross [[1.0, 0.0, -1.0], [0.0, -1.0, -2.0], [4.0, 3.0, 2.0]] 2.0 [0.0, -0.3333333333333333, 0.9999999999999999]
+('direct', {'t_requires_grad': True, 't_grad_fn': 'AddmmBackward0', 't_device': 'cuda:0', 'teacher_grad_none': False, 'student_grad_none': False})
+('detach', {'t_requires_grad': False, 't_grad_fn': None, 't_device': 'cuda:0', 'teacher_grad_none': True, 'student_grad_none': False})
+('detach_cpu', 'error', 'Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!')
+('nograd', {'t_requires_grad': False, 't_grad_fn': None, 't_device': 'cuda:0', 'teacher_grad_none': True, 'student_grad_none': False})
+2.6.0+cu124 NVIDIA GeForce RTX 2060

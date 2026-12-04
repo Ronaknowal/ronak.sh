@@ -12,6 +12,7 @@ from importlib.metadata import version
 
 OWNER = Path(__file__).resolve().parent
 ALLOWED = {
+    "cv_tiny.py", "cv_penguins.py",
     "fold_fitted_pipeline.py", "split_information_contracts.py", "finite_selection_optimism.py",
     "nested_procedure_from_indices.py", "parameter_spaces_and_sampling.py", "search_results_and_refit.py",
     "risk_and_covariance_exact.py", "bootstrap_the_whole_statistic.py", "holdout_mse_identity.py",
@@ -28,7 +29,7 @@ def bind(path):
 def main():
     filename = sys.argv[1]
     if filename not in ALLOWED:
-        raise ValueError("Only this content phase's new programmes may be executed.")
+        raise ValueError("cv_optuna.py needs Optuna and is not run by this tool.")
     path = OWNER / "programmes" / filename
     receipt_dir = OWNER / "checks/programme-attempts"
     receipt_dir.mkdir(parents=True, exist_ok=True)
@@ -47,7 +48,7 @@ def main():
     attempt = len(prior) + 1
     env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1",
            "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
-    result = subprocess.run([sys.executable, str(path)], cwd=path.parent,
+    result = subprocess.run([sys.executable, "-B", str(path)], cwd=path.parent,
                             capture_output=True, env=env, timeout=90)
     prefix = receipt_dir / f"{filename}.{attempt}"
     stdout = prefix.with_name(prefix.name + ".stdout.txt")
@@ -56,7 +57,7 @@ def main():
     stderr.write_bytes(result.stderr)
     record = {"schema": "classical21-new-programme-execution/v1",
               "at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-              "source": identity, "python": sys.executable, "command": [sys.executable, str(path)],
+              "source": identity, "python": sys.executable, "command": [sys.executable, "-B", str(path)],
               "dependencies": dependencies,
               "versions": {"python": platform.python_version(), **{name: version(name) for name in ["numpy", "scipy", "pandas", "scikit-learn"]}},
               "returncode": result.returncode, "stdout": bind(stdout), "stderr": bind(stderr),

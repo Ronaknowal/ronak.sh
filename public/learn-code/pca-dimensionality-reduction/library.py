@@ -1,5 +1,8 @@
-# Continue the NumPy program above: X, mean and directions are already defined.
+import numpy as np
 from sklearn.decomposition import PCA
+
+# The same four constructed records as svd.py.
+X = np.array([[1., 1.], [2., 0.], [4., 4.], [5., 3.]])
 
 pca = PCA(n_components=1, svd_solver="full")
 scores = pca.fit_transform(X)

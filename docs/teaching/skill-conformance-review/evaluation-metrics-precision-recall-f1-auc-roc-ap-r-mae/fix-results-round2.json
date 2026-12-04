@@ -1,0 +1,391 @@
+{
+ "round": 2,
+ "generated": "2026-12-02",
+ "environment": "Python 3.12.8, NumPy 2.4.4, scikit-learn 1.7.2",
+ "widths": {
+  "390": {
+   "page": {
+    "svgs": 26,
+    "minLabel": 14.58,
+    "issues": [
+     "mark outside path in "
+    ],
+    "pageOverflow": 0
+   },
+   "labs": [
+    {
+     "lab": "threshold-gate",
+     "states": 5,
+     "minLabel": 14.58,
+     "issues": []
+    },
+    {
+     "lab": "ranking-blocks",
+     "states": 19,
+     "minLabel": 14.58,
+     "issues": []
+    },
+    {
+     "lab": "residual-forecast",
+     "states": 5,
+     "minLabel": 14.58,
+     "issues": []
+    },
+    {
+     "lab": "retrieval-shelf",
+     "states": 10,
+     "minLabel": 14.58,
+     "issues": []
+    }
+   ],
+   "gaps": [
+    {
+     "lab": "threshold-gate",
+     "firstToControls": 19,
+     "lastToControls": 19,
+     "vh": 0.02
+    },
+    {
+     "lab": "ranking-blocks",
+     "firstToControls": 19,
+     "lastToControls": 19,
+     "vh": 0.02
+    },
+    {
+     "lab": "residual-forecast",
+     "firstToControls": 19,
+     "lastToControls": 19,
+     "vh": 0.02
+    },
+    {
+     "lab": "retrieval-shelf",
+     "firstToControls": 19,
+     "lastToControls": 19,
+     "vh": 0.02
+    }
+   ],
+   "controls": [
+    {
+     "tag": "INPUT",
+     "type": "range",
+     "text": "Threshold t: 0.8",
+     "disabled": false,
+     "changedDrawings": 1,
+     "distance": 78,
+     "screens": 0.09
+    },
+    {
+     "tag": "SELECT",
+     "type": "select-one",
+     "text": "Scores as given\nC lowered to 0",
+     "disabled": false,
+     "changedDrawings": 3,
+     "distance": 48,
+     "screens": 0.06
+    },
+    {
+     "tag": "BUTTON",
+     "type": "button",
+     "text": "Back",
+     "disabled": false,
+     "changedDrawings": 3,
+     "distance": 38,
+     "screens": 0.05
+    },
+    {
+     "tag": "BUTTON",
+     "type": "button",
+     "text": "Admit the next block",
+     "disabled": false,
+     "changedDrawings": 3,
+     "distance": 146,
+     "screens": 0.17
+    },
+    {
+     "tag": "INPUT",
+     "type": "range",
+     "text": "A's forecast for T5, minutes: ",
+     "disabled": false,
+     "changedDrawings": 1,
+     "distance": 126,
+     "screens": 0.15
+    },
+    {
+     "tag": "SELECT",
+     "type": "select-one",
+     "text": "1 and 2\n2 and 3\n3 and 4\n4 and ",
+     "disabled": false,
+     "changedDrawings": 0,
+     "distance": null,
+     "screens": null
+    },
+    {
+     "tag": "BUTTON",
+     "type": "button",
+     "text": "Swap",
+     "disabled": false,
+     "changedDrawings": 1,
+     "distance": 192,
+     "screens": 0.23
+    }
+   ],
+   "errors": []
+  },
+  "768": {
+   "page": {
+    "svgs": 26,
+    "minLabel": 13.6,
+    "issues": [
+     "mark outside path in "
+    ],
+    "pageOverflow": 0
+   },
+   "labs": [
+    {
+     "lab": "threshold-gate",
+     "states": 5,
+     "minLabel": 24.01,
+     "issues": []
+    },
+    {
+     "lab": "ranking-blocks",
+     "states": 19,
+     "minLabel": 13.6,
+     "issues": []
+    },
+    {
+     "lab": "residual-forecast",
+     "states": 5,
+     "minLabel": 24.01,
+     "issues": []
+    },
+    {
+     "lab": "retrieval-shelf",
+     "states": 10,
+     "minLabel": 26.76,
+     "issues": []
+    }
+   ],
+   "gaps": [
+    {
+     "lab": "threshold-gate",
+     "firstToControls": 19,
+     "lastToControls": 19,
+     "vh": 0.02
+    },
+    {
+     "lab": "ranking-blocks",
+     "firstToControls": 19,
+     "lastToControls": 19,
+     "vh": 0.02
+    },
+    {
+     "lab": "residual-forecast",
+     "firstToControls": 19,
+     "lastToControls": 19,
+     "vh": 0.02
+    },
+    {
+     "lab": "retrieval-shelf",
+     "firstToControls": 19,
+     "lastToControls": 19,
+     "vh": 0.02
+    }
+   ],
+   "controls": [
+    {
+     "tag": "INPUT",
+     "type": "range",
+     "text": "Threshold t: 0.8",
+     "disabled": false,
+     "changedDrawings": 1,
+     "distance": 78,
+     "screens": 0.08
+    },
+    {
+     "tag": "SELECT",
+     "type": "select-one",
+     "text": "Scores as given\nC lowered to 0",
+     "disabled": false,
+     "changedDrawings": 3,
+     "distance": 48,
+     "screens": 0.05
+    },
+    {
+     "tag": "BUTTON",
+     "type": "button",
+     "text": "Back",
+     "disabled": false,
+     "changedDrawings": 3,
+     "distance": 38,
+     "screens": 0.04
+    },
+    {
+     "tag": "BUTTON",
+     "type": "button",
+     "text": "Admit the next block",
+     "disabled": false,
+     "changedDrawings": 3,
+     "distance": 38,
+     "screens": 0.04
+    },
+    {
+     "tag": "INPUT",
+     "type": "range",
+     "text": "A's forecast for T5, minutes: ",
+     "disabled": false,
+     "changedDrawings": 1,
+     "distance": 126,
+     "screens": 0.12
+    },
+    {
+     "tag": "SELECT",
+     "type": "select-one",
+     "text": "1 and 2\n2 and 3\n3 and 4\n4 and ",
+     "disabled": false,
+     "changedDrawings": 0,
+     "distance": null,
+     "screens": null
+    },
+    {
+     "tag": "BUTTON",
+     "type": "button",
+     "text": "Swap",
+     "disabled": false,
+     "changedDrawings": 1,
+     "distance": 192,
+     "screens": 0.19
+    }
+   ],
+   "errors": []
+  },
+  "1280": {
+   "page": {
+    "svgs": 26,
+    "minLabel": 15.03,
+    "issues": [
+     "mark outside path in "
+    ],
+    "pageOverflow": 0
+   },
+   "labs": [
+    {
+     "lab": "threshold-gate",
+     "states": 5,
+     "minLabel": 24,
+     "issues": []
+    },
+    {
+     "lab": "ranking-blocks",
+     "states": 19,
+     "minLabel": 15.03,
+     "issues": []
+    },
+    {
+     "lab": "residual-forecast",
+     "states": 5,
+     "minLabel": 24,
+     "issues": []
+    },
+    {
+     "lab": "retrieval-shelf",
+     "states": 10,
+     "minLabel": 29.42,
+     "issues": []
+    }
+   ],
+   "gaps": [
+    {
+     "lab": "threshold-gate",
+     "firstToControls": 19,
+     "lastToControls": 19,
+     "vh": 0.02
+    },
+    {
+     "lab": "ranking-blocks",
+     "firstToControls": 19,
+     "lastToControls": 19,
+     "vh": 0.02
+    },
+    {
+     "lab": "residual-forecast",
+     "firstToControls": 19,
+     "lastToControls": 19,
+     "vh": 0.02
+    },
+    {
+     "lab": "retrieval-shelf",
+     "firstToControls": 19,
+     "lastToControls": 19,
+     "vh": 0.02
+    }
+   ],
+   "controls": [
+    {
+     "tag": "INPUT",
+     "type": "range",
+     "text": "Threshold t: 0.8",
+     "disabled": false,
+     "changedDrawings": 1,
+     "distance": 78,
+     "screens": 0.09
+    },
+    {
+     "tag": "SELECT",
+     "type": "select-one",
+     "text": "Scores as given\nC lowered to 0",
+     "disabled": false,
+     "changedDrawings": 3,
+     "distance": 48,
+     "screens": 0.05
+    },
+    {
+     "tag": "BUTTON",
+     "type": "button",
+     "text": "Back",
+     "disabled": false,
+     "changedDrawings": 3,
+     "distance": 38,
+     "screens": 0.04
+    },
+    {
+     "tag": "BUTTON",
+     "type": "button",
+     "text": "Admit the next block",
+     "disabled": false,
+     "changedDrawings": 3,
+     "distance": 38,
+     "screens": 0.04
+    },
+    {
+     "tag": "INPUT",
+     "type": "range",
+     "text": "A's forecast for T5, minutes: ",
+     "disabled": false,
+     "changedDrawings": 1,
+     "distance": 78,
+     "screens": 0.09
+    },
+    {
+     "tag": "SELECT",
+     "type": "select-one",
+     "text": "1 and 2\n2 and 3\n3 and 4\n4 and ",
+     "disabled": false,
+     "changedDrawings": 0,
+     "distance": null,
+     "screens": null
+    },
+    {
+     "tag": "BUTTON",
+     "type": "button",
+     "text": "Swap",
+     "disabled": false,
+     "changedDrawings": 1,
+     "distance": 78,
+     "screens": 0.09
+    }
+   ],
+   "errors": []
+  }
+ }
+}

@@ -95,8 +95,8 @@ export const timeSeriesExamples = {
     }
   },
   "experiments": {
-    "title": "The complete author experiment behind every measured number on this page",
-    "question": "the six-candidate development comparison, the locked final replay, the exact constructed fixtures and every per-origin forecast, in one run. Does it still produce exactly the recorded results file?",
+    "title": "The complete experiment behind every measured number on this page",
+    "question": "the six-candidate development comparison, the locked final replay, the small constructed examples and every per-origin forecast, in one run. Does a fresh run write the same results file?",
     "section": "5",
     "file": "forecast-experiments.py",
     "language": "python",
@@ -111,7 +111,7 @@ export const timeSeriesExamples = {
       "scipy": "1.18.1"
     },
     "reproduces": "calculated-inputs.json",
-    "sourceSha256": "dd2ac9ff03e226b43859524bb260f442ee1e1c87718928a30778f4d21df75ee6"
+    "sourceSha256": "ee47cfc09c85573c6fd95f99ba4333d72a8ea74c582479e812a702e15817da43"
   },
   "rolling-illustration": {
     "title": "A historical seven-day mean, indexed by the target date",

@@ -1,0 +1,87 @@
+{
+  "revision": 3,
+  "deliveryMode": "full",
+  "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-11-27T07:17:51.000Z",
+    "manuscript": "src/learn/data/topics/iterators-iterables-generators.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/IteratorFigures.jsx",
+    "files": {
+      "src/learn/data/topics/iterators-iterables-generators.jsx": "438930ebd5cf037626884d03627d306e16924a7553ca939eea4d599993996efb",
+      "src/learn/components/lesson-labs/IteratorFigures.jsx": "f3906fab6e1296082ffb78331299ea4543b00781a7e551e2fa7d6e7bd5d5286f",
+      "src/learn/components/lesson-labs/IteratorLabs.jsx": "e45f3ff093f2022afa2c3d51a6fe22f980a9f2007a6cbf68630bcfe1e9b1b46b",
+      "src/learn/components/lesson-labs/iterators.css": "48702b65b56373bb4d7cfabb0bbd0e0da0e06bd9234152198ff34623726f4bc0",
+      "src/learn/data/iterator-models.js": "08683fe4fef3a31e3355107f58960b4ee9cb87a781b8269f435f07645057690e",
+      "src/learn/data/iterator-examples.js": "348fd33086367e95b378a4deb1e59317e8df8c5c586e04a8ac7347bfc7f15c91",
+      "src/learn/data/iterator-core-examples.js": "dfa629ca18e6ae9cd58e8b73f4eb9d10360ee1493d0fd32112db2557818f8cb3",
+      "src/learn/components/lesson-labs/PythonExample.jsx": "2391a0e88df62b57d5df8e8136f5424455c5bc580f403a4a712996c0c0fc526d",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+      "src/learn/components/lesson-labs/LessonInvestigation.jsx": "8f0bb21b780489be201496fed4adb6dc628c98a8e9736abda358db8a03e155f6"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+        "status": "complete"
+      },
+      "implementation": {
+        "status": "complete"
+      },
+      "record": "PROGRAMMING-MODULE-COMPLETION.md",
+      "legacyReview": true
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:49.659Z",
+        "manuscript": "src/learn/data/topics/iterators-iterables-generators.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/iterators-iterables-generators.jsx": "745df5fb05d3d5351428ed5072d6f11c5ce93aa3134df4e972a3fb91ab75b24d",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/iterators-iterables-generators.js": "276c551c30943da96de80a4304680cc08a18b3a83f95a483b7faf369812f7a7e",
+          "src/learn/data/iterator-examples.js": "c1c59ac3daae0bc5eaa939253e59aa981986874f6d3eb9069341b06bc34626d6",
+          "src/learn/data/iterator-core-examples.js": "77934acc7e8e52aa8549a36d99d28efa7ef76d59bcfd45cf43ef761f868e67d0"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:49.662Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/iterators-iterables-generators.jsx": "745df5fb05d3d5351428ed5072d6f11c5ce93aa3134df4e972a3fb91ab75b24d",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+          "src/learn/components/lesson-labs/IteratorLabs.jsx": "6fc148957ae52c22a692814a2b0656ebc525d882f65e553566b2eee8ea0452e4",
+          "src/learn/components/lesson-labs/LessonInvestigation.jsx": "0ade79e700801808e8b2de48818a5c9895ab04bdbf73251c0e13124ef0363bd5",
+          "src/learn/components/lesson-labs/lesson-investigations.css": "ea2d4645ec0cbaa96aa1833f9ff38d6f6b8c2f0d8882db8b6d76571bf7614c69",
+          "src/learn/data/iterator-models.js": "9ded1e1145d618376547446dd70377060533909b7e9b29a88558bcbd98eadf0e",
+          "src/learn/components/lesson-labs/iteration-decorators.css": "b8d18d6ec88921c7af8a520d493170db88fc4ef4d0414e8d5cc4fc5a6faffea9",
+          "src/learn/components/lesson-labs/IteratorFigures.jsx": "7be6f116bf3dcad95694db2a6114f080598e0c403fce86e9ee0f241ed1923e13",
+          "src/learn/components/lesson-labs/python-mechanism-figures.css": "86cdc9aa290bf50e8095d8c62949d5fed064cdda54284d7d345aad1614d97e13",
+          "src/learn/data/iterator-examples.js": "c1c59ac3daae0bc5eaa939253e59aa981986874f6d3eb9069341b06bc34626d6",
+          "src/learn/data/iterator-core-examples.js": "77934acc7e8e52aa8549a36d99d28efa7ef76d59bcfd45cf43ef761f868e67d0",
+          "src/learn/data/curriculum/blueprints/iterators-iterables-generators.js": "276c551c30943da96de80a4304680cc08a18b3a83f95a483b7faf369812f7a7e"
+        }
+      },
+      "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+    }
+  ],
+  "nextAction": "Skill-conformance fixes applied (docs/teaching/skill-conformance-review/iterators-iterables-generators/review.md#corrections); awaiting independent closure review of the corrections before implementation is marked complete."
+}

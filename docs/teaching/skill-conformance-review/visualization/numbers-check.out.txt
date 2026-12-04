@@ -1,0 +1,32 @@
+31 checks pass:
+ - first eight rows
+ - first eight are cultivar 0
+ - rows 1, 2, 4 in [13, 13.5)
+ - other five in [14, 14.5)
+ - bin [13, 13.5) holds 35 of 178
+ - height 0.393
+ - area 0.197 = 35/178
+ - max full-sample density below the 0.45 axis
+ - counts 2, 3, 3
+ - count-bar areas 4, 6, 12
+ - densities 0.125, 0.1875, 0.09375
+ - areas 2/8, 3/8, 3/8 sum to 1
+ - 25 -> pixel 140
+ - 10 is 9/99 linear and 1/2 logarithmic
+ - 5 sits in the first 5% of a linear 1..100 axis
+ - t(0.975, 9) constant
+ - mean 6, SD 2.211
+ - 8 of 10 inside mean ± SD
+ - CI half-width 1.58, 4.42 to 7.58
+ - PI half-width 5.25, 0.75 to 11.25
+ - mean ± SD 3.79 to 8.21
+ - means 13.745, 12.279, 13.154
+ - SDs 0.462, 0.538, 0.53
+ - cultivar 2 bar overlaps both; 0 and 1 do not overlap
+ - transposed table columns sum to the all-rows column
+ - group sizes 59, 71, 48
+ - pandas.cut right-closed counts 3, 2
+ - right-closed densities 1/5, 1/15, areas 3/5, 2/5
+ - left-closed counts 1, 4; densities 1/15, 2/15; areas 1/5, 4/5
+ - lengths 1 and 3 decades from 1; 2 and 4 from 0.1
+ - 10/sqrt(25) = 2; t(0.975, 24) * 2 = 4.13

@@ -1,14 +1,28 @@
 import { useState } from 'react';
 import { engineOrder, engineTrace, unitTwoOffThreshold, nudgeChain, tinyDefaults, tinyNetwork, tinyParameters } from '../../data/backprop-beginner-models.js';
-import { BackpropFigure, BackpropSteps } from './BackpropShared.jsx';
+import { BackpropFigure, BackpropSteps, Box, Canvas, Key, Label, Markers, ink } from './BackpropShared.jsx';
 import { FlowChoice, FlowControls, FlowLab, FlowReadout, FlowSlider } from './LessonFlow.jsx';
 import './backprop-beginner.css';
 
+const superscript = text => text.replace(/^\+/, '').replace(/-/g, '⁻').replace(/\d/g, digit => '⁰¹²³⁴⁵⁶⁷⁸⁹'[digit]);
+// One number format for the worked network's drawing, readout and collection lines. Exact
+// short values (weights, inputs, biases) print as they are; everything else keeps `places`
+// decimals (at least 2 significant figures from 0.001 up), with more decimals whenever
+// rounding would make a non-integer look like an integer; below 0.001 two significant
+// figures times a power of ten. Exact zeros print as 0.
 const d = (value, places = 4) => {
   if (value === 0 || Object.is(value, -0)) return '0';
-  const rounded = Number(value.toFixed(places));
-  const short = Number(value.toFixed(2)) === rounded;
-  const text = short ? String(rounded) : value.toFixed(places);
+  if (Math.abs(value) < 0.001) {
+    const [mantissa, exponent] = value.toExponential(1).split('e');
+    return `${mantissa.replace('-', '−')}×10${superscript(exponent)}`;
+  }
+  let text;
+  if (Math.abs(value * 100 - Math.round(value * 100)) < 1e-9) text = String(Number(value.toFixed(2)));
+  else {
+    let digits = places;
+    text = value.toFixed(digits);
+    while (digits < 9 && Number.isInteger(Number(text))) { digits += 1; text = value.toFixed(digits); }
+  }
   return text.replace('-', '−');
 };
 
@@ -44,24 +58,107 @@ export function NudgeChainFigure() {
   </BackpropFigure>;
 }
 
-const engineLabels = { x: 'x (leaf)', u: 'u = x × x', c: '2 (constant)', m: 'm = u × 2', L: 'L = u + m' };
+// §3: the downloadable engine's reverse sweep over §2's graph, drawn as that graph. Each
+// recorded value carries its .grad buffer under it; the badge gives its place in the sweep.
+const engineValues = { x: 'x = 3', u: 'u = 9', c: 'const 2', m: 'm = 18', L: 'L = 27' };
+const engineRoles = { x: 'data', u: 'computed', c: 'data', m: 'computed', L: 'computed' };
+const sweepOrder = [...engineOrder].reverse();
+// Backward arrows of each pullback: [from op, to value, contribution label, slot side].
+const pullbackEdges = {
+  L: [['plus', 'u', '+1'], ['plus', 'm', '+1']],
+  m: [['mul2', 'u', '+2'], ['mul2', 'c', 'dropped']],
+  u: [['mul1', 'x', '+9', 'left'], ['mul1', 'x', '+9', 'right']],
+};
 
-// §3: the downloadable engine's reverse sweep over §2's graph, one pullback at a time.
+function engineLayout(W, fs) {
+  const u = fs;
+  const boxW = 6.6 * u, boxH = 3.2 * u, opW = 2.4 * u, opH = 1.7 * u;
+  const cxM = 7.4 * u, cxR = cxM + boxW + 3.6 * u;
+  const width = cxR + boxW / 2 + 5.4 * u;
+  const off = Math.max(0, (W - width) / 2);
+  const X = value => value + off;
+  return {
+    u, boxW, boxH, opW, opH, height: 28.6 * u,
+    values: { x: [X(cxM), 2.0 * u], u: [X(cxM), 10.1 * u], c: [X(cxR), 10.1 * u], m: [X(cxR), 18.2 * u], L: [X(cxM), 26.3 * u] },
+    ops: { mul1: [X(cxM), 6.05 * u, '×'], mul2: [X(cxR), 14.15 * u, '×'], plus: [X(cxM), 22.25 * u, '+'] },
+  };
+}
+
+function EngineGraph({ stage }) {
+  const state = engineTrace[stage];
+  const previous = engineTrace[Math.max(0, stage - 1)].grads;
+  const describe = `The graph of u = x × x, L = u + m with m = u × 2, drawn top to bottom. Values with their gradient buffers after this step: ${engineOrder.map(name => `${engineValues[name]}, grad ${state.grads[name]}`).join('; ')}. Reverse sweep order: ${sweepOrder.map(name => (name === 'c' ? 'const 2' : name)).join(', ')}. ${state.node === 'seed' ? 'The seed has just set L.grad to 1.' : `The pullback of ${state.node === 'c' ? 'const 2' : state.node} has just run.`}`;
+  return <Canvas label={describe} maxWidth={560} size={(width, rem) => Math.max(13, Math.min(17, 0.75 * rem, width / 26.5))} height={(W, fs) => engineLayout(W, fs).height}>{({ width: W, fs }) => {
+    const G = engineLayout(W, fs);
+    const { u, boxW, boxH, opW, opH } = G;
+    const [xM] = G.values.x, [xR] = G.values.c;
+    const vTop = name => G.values[name][1] - boxH / 2, vBottom = name => G.values[name][1] + boxH / 2;
+    const oTop = name => G.ops[name][1] - opH / 2, oBottom = name => G.ops[name][1] + opH / 2;
+    // Forward wires, grey.
+    const wires = [
+      [xM - 0.9 * u, vBottom('x'), xM - 0.9 * u, oTop('mul1')], [xM + 0.9 * u, vBottom('x'), xM + 0.9 * u, oTop('mul1')],
+      [xM, oBottom('mul1'), xM, vTop('u')],
+      [xM, vBottom('u'), xM, oTop('plus')],
+      [xM + boxW / 2, G.values.u[1] + 0.6 * u, xR - opW / 2, G.ops.mul2[1] - 0.2 * u],
+      [xR, vBottom('c'), xR, oTop('mul2')],
+      [xR, oBottom('mul2'), xR, vTop('m')],
+      [xR - boxW / 2 + 0.6 * u, vBottom('m'), xM + opW / 2, G.ops.plus[1] - 0.1 * u],
+      [xM, oBottom('plus'), xM, vTop('L')],
+    ];
+    // Backward arrows of the pullback that just ran, offset beside their forward wires.
+    const reverse = {
+      'plus-u': { line: [xM - 0.5 * u, oTop('plus'), xM - 0.5 * u, vBottom('u')], label: [xM - 0.9 * u, (vBottom('u') + oTop('plus')) / 2 + 0.35 * u, 'end'] },
+      'plus-m': { line: [xM + opW / 2 + 0.2 * u, G.ops.plus[1] + 0.45 * u, xR - boxW / 2 + 0.9 * u, vBottom('m') + 0.5 * u], label: [(xM + xR) / 2 + 0.6 * u, G.ops.plus[1] + 1.7 * u, 'start'] },
+      'mul2-u': { line: [xR - opW / 2 - 0.1 * u, G.ops.mul2[1] + 0.45 * u, xM + boxW / 2 + 0.2 * u, G.values.u[1] + 1.25 * u], label: [(xM + xR) / 2 - 0.2 * u, G.ops.mul2[1] + 1.2 * u, 'end'] },
+      'mul2-c': { line: [xR + 0.5 * u, oTop('mul2'), xR + 0.5 * u, vBottom('c')], label: [xR + 0.9 * u, (vBottom('c') + oTop('mul2')) / 2 + 0.35 * u, 'start'] },
+      'mul1-x-left': { line: [xM - 1.4 * u, oTop('mul1'), xM - 1.4 * u, vBottom('x')], label: [xM - 2.5 * u, (vBottom('x') + oTop('mul1')) / 2 + 0.55 * u, 'end'] },
+      'mul1-x-right': { line: [xM + 1.4 * u, oTop('mul1'), xM + 1.4 * u, vBottom('x')], label: [xM + 2.5 * u, (vBottom('x') + oTop('mul1')) / 2 + 0.55 * u, 'start'] },
+    };
+    const active = pullbackEdges[state.node] || [];
+    const activeOp = { L: 'plus', m: 'mul2', u: 'mul1' }[state.node];
+    return <g>
+      <Markers id="bp-engine" />
+      {wires.map(([x1, y1, x2, y2], i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink.axis} strokeWidth="1.8" markerEnd="url(#bp-engine-fwd)" />)}
+      {active.map(([from, to, text, side]) => {
+        const edge = reverse[`${from}-${to}${side ? `-${side}` : ''}`];
+        const [x1, y1, x2, y2] = edge.line;
+        const [lx, ly, anchor] = edge.label;
+        return <g key={`${from}-${to}-${side || ''}`}>
+          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink.grad} strokeWidth="2.2" strokeDasharray="5 3" markerEnd={text === 'dropped' ? undefined : 'url(#bp-engine-grad)'} />
+          <Label x={lx} y={ly} anchor={anchor} fill={text === 'dropped' ? ink.muted : ink.grad} weight={600}>{text}</Label>
+        </g>;
+      })}
+      {Object.entries(G.ops).map(([name, [cx, cy, symbol]]) => <Box key={name} x={cx - opW / 2} y={cy - opH / 2} w={opW} h={opH} lines={[symbol]} fs={fs} stroke={name === activeOp ? ink.grad : ink.op} strokeWidth={name === activeOp ? 2.8 : 1.6} />)}
+      {engineOrder.map(name => {
+        const [cx, cy] = G.values[name];
+        const role = engineRoles[name];
+        const changed = state.node === 'seed' ? name === 'L' : state.grads[name] !== previous[name];
+        const isActive = state.node === name;
+        const order = sweepOrder.indexOf(name) + 1;
+        const x = cx - boxW / 2, y = cy - boxH / 2;
+        return <g key={name}>
+          <rect x={x} y={y} width={boxW} height={boxH} rx="6" fill={role === 'data' ? ink.dataFill : ink.computedFill} stroke={isActive ? ink.grad : ink[role]} strokeWidth={isActive ? 3 : 1.6} strokeDasharray={name === 'c' ? '5 3' : undefined} />
+          <line x1={x} x2={x + boxW} y1={cy} y2={cy} stroke={ink[role]} strokeWidth="1" />
+          <Label x={cx} y={y + 0.25 * boxH + 0.35 * fs} anchor="middle" fill={ink[role]}>{engineValues[name]}</Label>
+          <rect x={x + 0.25 * u} y={cy + 0.22 * u} width={boxW - 0.5 * u} height={boxH / 2 - 0.44 * u} rx="3" fill="none" stroke={changed ? ink.trace : 'none'} strokeWidth="2.2" />
+          <Label x={cx} y={cy + 0.25 * boxH + 0.35 * fs} anchor="middle" fill={ink.grad} weight={changed ? 700 : 400}>{`.grad ${state.grads[name]}`}</Label>
+          <circle cx={x - 1.15 * u} cy={cy} r={0.85 * u} fill={ink.ground} stroke={isActive ? ink.grad : ink.dim} strokeWidth={isActive ? 2.4 : 1.4} />
+          <Label x={x - 1.15 * u} y={cy + 0.35 * fs} anchor="middle" fill={isActive ? ink.grad : ink.muted}>{order}</Label>
+        </g>;
+      })}
+    </g>;
+  }}</Canvas>;
+}
+
 export function EngineOrderFigure() {
   const [stage, setStage] = useState(0);
   const state = engineTrace[stage];
-  const previous = engineTrace[Math.max(0, stage - 1)].grads;
-  const reverse = [...engineOrder].reverse();
   return <BackpropFigure id="engine-order" title="The engine's reverse sweep over u = x × x, L = u + 2u">
-    <p><span className="bpb-row-label">Recorded forward order</span> {engineOrder.map(name => <span key={name} className="bpb-chip">{engineLabels[name]}</span>)}</p>
-    <p><span className="bpb-row-label">Reverse sweep</span> {reverse.map(name => <span key={name} className={`bpb-chip ${state.node === name ? 'is-active' : ''}`}>{name}</span>)}</p>
-    <div className="backprop-table" role="region" aria-label="Gradient buffers after this step" tabIndex={0}><table className="bpb-buffers">
-      <thead><tr><th scope="col">buffer</th>{engineOrder.map(name => <th scope="col" key={name}>{engineLabels[name]}</th>)}</tr></thead>
-      <tbody><tr><th scope="row">.grad</th>{engineOrder.map(name => <td key={name} className={stage > 0 && state.grads[name] !== previous[name] ? 'is-changed' : ''}>{state.grads[name]}</td>)}</tr></tbody>
-    </table></div>
+    <EngineGraph stage={stage} />
+    <Key items={[{ mark: 'box', colour: ink.data, fill: ink.dataFill, name: 'leaf' }, { mark: 'box', colour: ink.computed, fill: ink.computedFill, name: 'computed result' }, { mark: 'box', colour: ink.grad, width: 2.6, name: 'node whose pullback runs' }, { line: true, colour: ink.grad, dash: '5 3', name: 'its contributions' }, { mark: 'box', colour: ink.trace, width: 2.2, name: 'buffer changed' }]} />
     <BackpropSteps index={stage} setIndex={setStage} count={engineTrace.length} name="Engine sweep" />
-    <FlowReadout><strong>{state.node === 'seed' ? 'Seed' : `Run ${state.node}.pullback()`}.</strong> {state.note}</FlowReadout>
-    <figcaption>Recorded by running the unchanged downloadable teaching-autodiff.py at x = 3 and reading every .grad buffer after each pullback. The orange outline marks a buffer that this step changed.</figcaption>
+    <FlowReadout><strong>{state.node === 'seed' ? 'Seed' : `Run ${state.node === 'c' ? 'const 2' : state.node}.pullback()`}.</strong> {state.note}</FlowReadout>
+    <figcaption>The same graph as §2, as the engine records it: the × c branch is the product m = u × 2 with a constant leaf. Each box shows the forward value on top and the .grad buffer below it. An orange outline marks the node whose pullback runs at this step; a white outline marks a buffer that this step changed. The numbered circles give the reverse sweep, the forward order read backwards. Every buffer value was read from teaching-autodiff.py after each pullback at x = 3.</figcaption>
   </BackpropFigure>;
 }
 
@@ -85,16 +182,35 @@ function WiringDiagram({ off, trueClass, r, view }) {
   const role = name => (name[0] === 'x' ? 'supplied' : 'computed');
   const unitOff = name => name[0] === 'h' && off[Number(name[1]) - 1];
   const description = backward
-    ? `Backward view. Logit sensitivities p minus target: A ${d(r.g2[0], 3)}, B ${d(r.g2[1], 3)}. Hidden activation sensitivities: h1 ${d(r.ga1[0], 3)}, h2 ${d(r.ga1[1], 3)}. Weight sensitivities: ${edges.map(([from, to, , g]) => `${from} to ${to} ${d(g, 3)}`).join(', ')}.`
+    ? `Backward view. Logit sensitivities p minus target: A ${d(r.g2[0])}, B ${d(r.g2[1])}. Hidden activation sensitivities: h1 ${d(r.ga1[0])}, h2 ${d(r.ga1[1])}. Weight sensitivities: ${edges.map(([from, to, , g]) => `${from} to ${to} ${d(g)}`).join(', ')}.`
     : `Network wiring with inputs ${d(r.x[0])} and ${d(r.x[1])}. Input to hidden weights: x1 to h1 ${W1[0][0]}, x2 to h1 ${W1[1][0]}, x1 to h2 ${W1[0][1]}, x2 to h2 ${W1[1][1]}. Hidden biases ${b1.join(' and ')}. Hidden to logit weights: h1 to A ${W2[0][0]}, h1 to B ${W2[0][1]}, h2 to A ${W2[1][0]}, h2 to B ${W2[1][1]}.`;
   return <svg className={`backprop-svg bpb-wiring-svg ${backward ? 'is-backward' : ''}`} viewBox="0 0 392 250" role="img" aria-label={description} data-view={view}>
     <defs>
       <marker id={`bpb-wiring-${view}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" className={backward ? 'bpb-back-head' : 'bpb-forward-head'} /></marker>
     </defs>
-    {edges.map(([from, to, weight, grad, [lx, ly]]) => <g key={from + to} className={unitOff(from) || unitOff(to) ? 'bpb-edge is-off' : 'bpb-edge'}>
-      <line x1={nodes[from][0] + 24} y1={nodes[from][1]} x2={nodes[to][0] - 24} y2={nodes[to][1]}
-        markerStart={backward ? `url(#bpb-wiring-${view})` : undefined} markerEnd={backward ? undefined : `url(#bpb-wiring-${view})`} />
-      <text x={lx} y={ly} textAnchor="middle" className={backward ? 'bpb-edge-sens' : 'bpb-edge-weight'}>{backward ? d(grad, 3) : d(weight)}</text></g>)}
+    {edges.map(([from, to, weight, grad, [lx, ly]]) => {
+      const text = backward ? d(grad) : d(weight);
+      const marker = `url(#bpb-wiring-${view})`;
+      const [x0, y0] = [nodes[from][0] + 24, nodes[from][1]];
+      const [x1, y1] = [nodes[to][0] - 24, nodes[to][1]];
+      const className = unitOff(from) || unitOff(to) ? 'bpb-edge is-off' : 'bpb-edge';
+      if (y0 === y1) {
+        return <g key={from + to} className={className}>
+          <line x1={x0} y1={y0} x2={x1} y2={y1} markerStart={backward ? marker : undefined} markerEnd={backward ? undefined : marker} />
+          <text x={lx} y={ly} textAnchor="middle" className={backward ? 'bpb-edge-sens' : 'bpb-edge-weight'}>{text}</text></g>;
+      }
+      // A crossing edge carries its label on the line itself, a quarter of the way from its
+      // source, and the line breaks around the label so no stroke runs through it.
+      const length = Math.hypot(x1 - x0, y1 - y0);
+      const [ux, uy] = [(x1 - x0) / length, (y1 - y0) / length];
+      const [cx, cy] = [x0 + 0.24 * length * ux, y0 + 0.24 * length * uy];
+      const halfWidth = text.length * 0.62 * 17 / 2 + 2, halfHeight = 10;
+      const gap = Math.min(halfWidth / Math.abs(ux), halfHeight / Math.abs(uy)) + 3;
+      return <g key={from + to} className={className}>
+        <line x1={x0} y1={y0} x2={cx - gap * ux} y2={cy - gap * uy} markerStart={backward ? marker : undefined} />
+        <line x1={cx + gap * ux} y1={cy + gap * uy} x2={x1} y2={y1} markerEnd={backward ? undefined : marker} />
+        <text x={cx} y={cy + 5.5} textAnchor="middle" className={backward ? 'bpb-edge-sens' : 'bpb-edge-weight'}>{text}</text></g>;
+    })}
     {Object.entries(nodes).map(([name, [cx, cy]]) => {
       const isTrue = (name === 'A' && trueClass === 0) || (name === 'B' && trueClass === 1);
       const isHidden = name[0] === 'h';
@@ -102,9 +218,9 @@ function WiringDiagram({ off, trueClass, r, view }) {
       return <g key={name} className={`bpb-wiring-node bpc-${role(name)} ${unitOff(name) ? 'is-off' : ''} ${isTrue ? 'is-true' : ''}`}>
         <circle cx={cx} cy={cy} r="22" /><text x={cx} y={unitOff(name) ? cy : cy + 6} textAnchor="middle" className="bpb-node-label">{label[name]}</text>
         {isHidden && !backward && <text x={cx} y={cy + 42} textAnchor="middle" className="bpb-bias">b = {d(b1[j])}</text>}
-        {isHidden && backward && <text x={cx} y={cy < 100 ? cy - 32 : cy + 42} textAnchor="middle" className="bpb-node-sens">∂L/∂a = {d(r.ga1[j], 3)}</text>}
-        {isHidden && unitOff(name) && <text x={cx} y={cy + 15} textAnchor="middle" className="bpb-off-label">off</text>}
-        {!isHidden && name[0] !== 'x' && backward && <text x={cx} y={cy < 100 ? cy - 46 : cy + 38} textAnchor="middle" className="bpb-node-sens"><tspan x={cx}>p − target</tspan><tspan x={cx} dy="15">= {d(r.g2[name === 'A' ? 0 : 1], 3)}</tspan></text>}
+        {isHidden && backward && <text x={cx} y={cy < 100 ? cy - 32 : cy + 42} textAnchor="middle" className="bpb-node-sens">∂L/⁠∂a = {d(r.ga1[j])}</text>}
+        {isHidden && unitOff(name) && <text x={cx} y={cy + 17} textAnchor="middle" className="bpb-off-label">off</text>}
+        {!isHidden && name[0] !== 'x' && backward && <text x={cx} y={cy < 100 ? cy - 46 : cy + 38} textAnchor="middle" className="bpb-node-sens"><tspan x={cx}>p − target</tspan><tspan x={cx} dy="15">= {d(r.g2[name === 'A' ? 0 : 1])}</tspan></text>}
         {isTrue && <text x={cx + 30} y={cy + 5} className="bpb-true-label">true</text>}
       </g>;
     })}
@@ -142,11 +258,11 @@ export function TinyNetworkLab() {
   const pTrue = r.p[label];
   const plural = offUnits.length > 1;
   const offText = offUnits.length === 0
-    ? `Both hidden units are on, so ReLU passes each collected sensitivity back unchanged and every weight receives a nonzero sensitivity. Unit 2's score is x₂ − x₁ − 1.5; lower x₂ to ${d(unitTwoOffThreshold(inputs.x1))} or below to switch it off again.`
+    ? `Both hidden units are on, so ReLU passes each collected sensitivity back as it is and every weight receives a nonzero sensitivity. Unit 2's score is x₂ − x₁ − 1.5; lower x₂ to ${d(unitTwoOffThreshold(inputs.x1))} or below to switch it off again.`
     : `Hidden unit${plural ? 's' : ''} ${listNames(offUnits)} ${plural ? 'have scores' : 'has a score'} ≤ 0${atCorner.length ? ` (unit ${listNames(atCorner)} is exactly 0, ReLU's corner, where the §2 convention sets the slope to 0)` : ''}, so ReLU outputs 0 with slope 0. ${plural ? 'Each still receives' : 'It still receives'} a sensitivity (${offUnits.map(j => d(r.ga1[j])).join(', ')}), but the slope 0 stops it: its incoming weights and bias get 0, and its outgoing weights get 0 because their input a is 0.${plural ? ' With both units off, every weight sensitivity is 0; only the output biases still receive p − target.' : ''}`;
   return <FlowLab id="tiny-network-lab" label="The worked network: change an input or the true class">
+    <p className="bpc-reading-key">Same wiring as the forward figure above, run backward: <span className="bpc-key-sens">orange</span> dashed arrows point toward the inputs. The number on each edge is ∂L/⁠∂(that weight); the number beside each node is the sensitivity arriving there, p − target at the class scores and ∂L/⁠∂a at the hidden units.</p>
     <WiringDiagram off={off} trueClass={label} r={r} view="backward" />
-    <p className="bpc-reading-key">Same wiring as the forward figure above, run backward: <span className="bpc-key-sens">orange</span> dashed arrows point toward the inputs. The number on each edge is ∂L/∂(that weight); the number beside each node is the sensitivity arriving there, p − target at the class scores and ∂L/∂a at the hidden units.</p>
     <FlowControls>
       <FlowChoice label="True class" options={[[0, 'A'], [1, 'B']]} value={label} onChange={setLabel} />
       <FlowSlider name="Input x₂ (x₁ stays 1)" value={x2} min={-3} max={4} step={0.25} onChange={setX2} format={value => d(value)} />

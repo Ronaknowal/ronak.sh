@@ -45,7 +45,7 @@ def run():
     report = {"tensorflow": tf.__version__, "keras": keras.__version__,
               "normal_custom_fit_weights_match": True,
               "weights": [weight.tolist() for weight in controlled.get_weights()],
-              "fixture_evaluation": controlled.evaluate(x, y, verbose=0, return_dict=True)}
+              "evaluation": controlled.evaluate(x, y, verbose=0, return_dict=True)}
     print(json.dumps(report, indent=2))
     return report
 

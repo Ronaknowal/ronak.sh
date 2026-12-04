@@ -1,19 +1,19 @@
 {
   "passed": true,
   "environment": {
-    "python": "3.12.14",
-    "torch": "2.14.0+cpu",
-    "torchvision": "0.29.0+cpu",
-    "numpy": "2.3.5",
-    "sklearn": "1.9.1"
+    "python": "3.12.8",
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "numpy": "2.4.4",
+    "sklearn": "1.7.2"
   },
   "checks": [
     "Complete saved twelve-fit replay equals every conserved packet value; producer/data bytes unchanged",
-    "Allfive full constructions run on meta tensors; four library counterparts match every copied component type/state shape and parameter count",
-    "Seven-class GAP modification has3591head parameters and batch2x7output at both64and96pixel sizes",
-    "Drop probability1 gives exact finite identity/input gradient and zero branch parameter gradients; invalid probabilities reject",
-    "Independent scalar-loop CAM reconstruction agrees with all80saved class logits within8e-6",
-    "StandaloneCAMcode reproduces the exact map and both2.5score routes"
+    "All five full constructions run on meta tensors; four library counterparts match every copied component type/state shape and parameter count",
+    "Twenty-class 2 x 2 pooled head has 40,980 head parameters and a batch 2 x 20 output at both 64 and 96 pixel sizes",
+    "Drop probability 1 gives exact finite identity/input gradient and zero branch parameter gradients; invalid probabilities reject",
+    "Independent scalar-loop CAM reconstruction agrees with all 80 saved class logits within 8e-6",
+    "Standalone CAM code reproduces the exact map and both 2.5 score routes"
   ],
   "constructions": [
     {
@@ -59,14 +59,14 @@
   ],
   "maximumDoubleCAMDifference": 7.099608438920768e-06,
   "sources": {
-    "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/architecture-experiments.py": "7d7f6192950bdb2f05ec778cd25c3fc0e9bb26872dea25294b38d26145c29a48",
-    "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/landmark_builders.py": "a2b4a7308d2e70c768dcea22d7d422cd7882d163d45e938ef31ce8c07d1c7cca",
+    "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/architecture-experiments.py": "da826b304ebb7d0b9c19284007bc3a770c90d6b6347f09070e65ac7fe5fd5df2",
+    "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/landmark_builders.py": "e7d6f297112e55a7fb5944941d9aecf339b9b6b56e778cd88030085de52e2363",
     "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
-    "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/calculated-inputs.json": "51315455bc810213960d6c571fa3322d3e4c838439f9d9c665faa4e622e5bc91"
+    "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/calculated-inputs.json": "51591ae65b01cccffe8a0e4564d2641714796040b80480e177d6d61d49925cf2"
   },
   "limits": [
-    "This verifier reuses saved fits; full producer was executed separately22September",
-    "The four actual CPU pairedforward --compare invocations are recorded in the design; this command checks allfive constructions and component shapes on meta tensors",
+    "This verifier reuses saved fits; the full producer is run separately",
+    "The four actual CPU paired forward --compare invocations are recorded in the design; this command checks all five constructions and component shapes on meta tensors",
     "No pretrained ImageNet weights or photograph example executed; no hardware benchmark claim"
   ]
 }

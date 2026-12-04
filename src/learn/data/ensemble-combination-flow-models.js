@@ -93,7 +93,7 @@ export function residualCombination(first, second, weight) {
     const scaledMemberLoss = weight * scaledA ** 2 + (1 - weight) * scaledB ** 2;
     const scaledDisagreement = weight * (scaledA - scaledMixture) ** 2 + (1 - weight) * (scaledB - scaledMixture) ** 2;
     return {
-      id: ['A', 'B', 'C', 'D'][index], a, b, mixture,
+      id: ['1', '2', '3', '4'][index], a, b, mixture,
       memberLoss, disagreement, mixtureLoss: mixture * mixture,
       scaledA, scaledB, scaledMixture, scaledMemberLoss, scaledDisagreement,
       scaledMixtureLoss: scaledMixture * scaledMixture

@@ -1,0 +1,7 @@
+session 1: interrupt {'plan': 1, 'approve': 1, 'apply': 0} counter 0
+  next after session 1: ('approve',)
+session 2 raised: Simulated crash after tool commit
+  after session 2: {'plan': 1, 'approve': 2, 'apply': 1} counter 1 next ('apply',) approved True
+session 3: {'plan': 1, 'approve': 2, 'apply': 2} counter 1 receipt {'key': 'ticket-1:apply:v1', 'counter_after': 1}
+ticket-2: {'plan': 2, 'approve': 4, 'apply': 2} counter 1 approved False False
+notices: ['ticket-1', 'ticket-1', 'ticket-2', 'ticket-2']

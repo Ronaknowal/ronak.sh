@@ -1,0 +1,491 @@
+{
+ "topicId": "depthwise-separable-dilated-convolutions",
+ "row": {
+  "revision": 8,
+  "deliveryMode": "full",
+  "record": "docs/teaching/skill-conformance-review/depthwise-separable-dilated-convolutions/review.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-12-03T16:18:47.759480+00:00",
+   "manuscript": "src/learn/data/topics/depthwise-separable-dilated-convolutions.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/DepthwiseDrawings.jsx",
+   "files": {
+    "src/learn/data/topics/depthwise-separable-dilated-convolutions.jsx": "3c6628224c992b5bcc53b2813c3e3454d714a67728af42adb0b389f1c1aa2b1e",
+    "src/learn/components/lesson-labs/DepthwiseDrawings.jsx": "95427374553bc469b92e161438af5a1581e812b5935dc118c28bfb1a7a89e1bf",
+    "src/learn/components/lesson-labs/DepthwiseFlowFigures.jsx": "d15d844ee7a7de8ce19359a8a4859d4890acac2b159e41d21afe1ad7bd55337a",
+    "src/learn/components/lesson-labs/DepthwiseConvolutionLabs.jsx": "2109a4bd73e94673028d63885e2c53b6fd765fed86a27b310c1a9e51c7fb39eb",
+    "src/learn/components/lesson-labs/depthwise-drawings.css": "4f80af870a8a4e7a5f95b6c3b98a77fe8442446e9f5d92b80a07cb39f9f51561",
+    "src/learn/components/lesson-labs/depthwise-flow.css": "60b697e6a9bed983fcf81c9fed341acf98529a06d1955e5192cafb2f2af15693",
+    "src/learn/data/depthwise-convolution-models.js": "14425c18fa8839b9e1818cf8c4fdcd9afae538aa76e2a1892f849ad72bbfd088",
+    "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+    "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+    "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+    "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+    "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838",
+    "public/learn-code/depthwise-separable-dilated-convolutions/block-check-results.json": "aec99dbeedbc39eb2755815b38305300f6a5a737b746e464a99ab1d00882f130",
+    "public/learn-code/depthwise-separable-dilated-convolutions/calculated-inputs.json": "6eb77106cd6a4dfb8a378e04d5b930c4ce422be561536bfe44522e7cb56eb449",
+    "public/learn-code/depthwise-separable-dilated-convolutions/context-blocks.py": "cd3030bae2584c9ff74aa677fc43b6b2e2b6de4cdc335b6ccf9d6af7633716df",
+    "public/learn-code/depthwise-separable-dilated-convolutions/convolution-factorization.py": "d4b0b0c3101f55bc9f127f5a14ec237453eccea261eccbd37684179acb180e0e",
+    "public/learn-code/depthwise-separable-dilated-convolutions/data-provenance.md": "e3eea06ae963f65404347b96010913ef74872855186ed51462407cb5ca867cc8",
+    "public/learn-code/depthwise-separable-dilated-convolutions/digit-inference.json": "4edd9bf474ee0b5b064b88dceaf1ba4fe6ef8575ea4a2111686d7fcd56d3a52d",
+    "public/learn-code/depthwise-separable-dilated-convolutions/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+    "public/learn-code/depthwise-separable-dilated-convolutions/direct-loop-reference-results.json": "c99fc17959fcf3c7bb501449f44fff0d14733ce8ec344cc7d1f1fd2bbd3b1a93",
+    "public/learn-code/depthwise-separable-dilated-convolutions/direct-loop-reference.py": "abc28b2196adfbbca6c5656784593735423336db5dae6f6a015e5e308be6c8dc",
+    "public/learn-code/depthwise-separable-dilated-convolutions/separable-convolution.py": "ba3c49098b7f7c895e47c8106d8b9eedd71f700578c6d4ce7cbed3817ed4b8b4",
+    "public/learn-code/depthwise-separable-dilated-convolutions/separable-library-parity.py": "ffc5eee4c02f3652348c57490e27078ab0d39f27a71fe5736c722b8cccf6a174"
+   }
+  },
+  "implementation": {
+   "status": "in-progress",
+   "reviewedFiles": {
+    "src/learn/data/topics/depthwise-separable-dilated-convolutions.jsx": "7098d5d3fc55e0bc095cfbd98ad82c43c8d792afbd082c595fc08cbb8d5055af",
+    "src/learn/components/lesson-labs/DepthwiseConvolutionLabs.jsx": "1084ba488ea5a20acb54a13903dbfa30d3951527d323ecf0231acf116f23bfc6",
+    "src/learn/components/lesson-labs/DepthwiseFlowFigures.jsx": "f7caa45e7ab13faa658db9424a2166dd89510bf71c2227b9640bfd9d9c5cca79",
+    "src/learn/components/lesson-labs/depthwise-flow.css": "98d0dc292e86b558510c541531efa5294c9f0834e5e80ca8ca76aeb682a0411f",
+    "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+    "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+    "src/learn/data/depthwise-convolution-models.js": "14425c18fa8839b9e1818cf8c4fdcd9afae538aa76e2a1892f849ad72bbfd088",
+    "src/learn/data/curriculum/blueprints/depthwise-separable-dilated-convolutions.js": "0aeda40afde207ef41193977d9ebada0a6a54f21240435ed4f1d28d6c53fedfe",
+    "scripts/generate-depthwise-convolution-lesson.mjs": "60a0c949b4dd6d65e2cdc06c5eb6c621b9de1eb2b30de923c6d535dd09f4a436",
+    "scripts/verify-depthwise-reading-flow.mjs": "ac11f9d3e52e038c674759c2817b7e0450f3f905b79c30ad2cdad4f871146af0",
+    "scripts/verify-depthwise-reading-flow-browser.cjs": "5aedafd26788fcc183e320c22f1b504c311f027cd528d6194989971f2cd94513",
+    "scripts/verify-depthwise-flow-native.py": "c291e811920e88b75b23e56c28d4c9a5a5dff84f0bc268ca451853c8940dfd4c",
+    "public/learn-code/depthwise-separable-dilated-convolutions/separable-convolution.py": "ba3c49098b7f7c895e47c8106d8b9eedd71f700578c6d4ce7cbed3817ed4b8b4",
+    "public/learn-code/depthwise-separable-dilated-convolutions/separable-library-parity.py": "ffc5eee4c02f3652348c57490e27078ab0d39f27a71fe5736c722b8cccf6a174",
+    "public/learn-code/depthwise-separable-dilated-convolutions/author-check-results.json": "fd3d7950e934000f8ebed3a4a89cd5315d93050f721c0be53c8ca7f18b55cdfa",
+    "public/learn-code/depthwise-separable-dilated-convolutions/author-checks.py": "f1b060cc258dc4968fbf9f07a1efacfc51b06eeed5b242ee4f9c9fb04f16c281",
+    "public/learn-code/depthwise-separable-dilated-convolutions/block-check-results.json": "aec99dbeedbc39eb2755815b38305300f6a5a737b746e464a99ab1d00882f130",
+    "public/learn-code/depthwise-separable-dilated-convolutions/calculated-inputs.json": "6eb77106cd6a4dfb8a378e04d5b930c4ce422be561536bfe44522e7cb56eb449",
+    "public/learn-code/depthwise-separable-dilated-convolutions/context-blocks.py": "cd3030bae2584c9ff74aa677fc43b6b2e2b6de4cdc335b6ccf9d6af7633716df",
+    "public/learn-code/depthwise-separable-dilated-convolutions/convolution-factorization.py": "d4b0b0c3101f55bc9f127f5a14ec237453eccea261eccbd37684179acb180e0e",
+    "public/learn-code/depthwise-separable-dilated-convolutions/data-provenance.md": "b414f60b7eae6a57f516f6739827e98feca62cd160f4571551c192fe1a29439f",
+    "public/learn-code/depthwise-separable-dilated-convolutions/digit-inference.json": "4edd9bf474ee0b5b064b88dceaf1ba4fe6ef8575ea4a2111686d7fcd56d3a52d",
+    "public/learn-code/depthwise-separable-dilated-convolutions/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-revision.md": "b035c9fe4a8001a3d0f7225207a05ebaacd895575908e594046be578c8c23954",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-review.md": "946ddd59760fb1d658d74a1a5e107e5b2670a859f70520950df1a3c0ae83a163",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-native.json": "f5e8c59caeab23f02cf2f0d7605efe58fd1034777a32b847bf5b36f5cfed89ce",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-models.json": "60f31cd4c2419b3a21d0bef2cb064daabbfcd4e34a7d72b9fae69dff599fbcf9",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-browser.json": "fcb81229eff907aa760061370a78393087ef7ff52611332995aa68eb2aaff69a",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-layout.json": "446d8e738db815593622cdb190e72bd2e54a43c72efe5ea8ffeab7987a51e9bb",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-loading.json": "2e7c08de2752158432d798da101103099bbd5002080de35bc77c347db6ac6fde",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-integration.json": "0935af845cb0fe3ea30b8b3cb90175b2dd7954ac3195ee168c2ca813a7838adc",
+    "scripts/verify-depthwise-review-fixes.mjs": "ec55d41c3a951de5aca5fce151f1fe2bcba564958b997f0280708efb0eff277c",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/review-fixes-checks.json": "302f7eebf79a1737c0aafd8d22f0601d200f14b317a196bf75e5ff8796e4db2a",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/review-fixes-models.json": "22c9967bb84ec64c79f718c0ce3bbad8a4cd6a340fb4ef8fcf88b30662957019",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/review-fixes-browser.json": "6b18cfdf20327ecf983d910808c80c65debc64c6331ba0b65e4552d14c2d0449",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/review-fixes.md": "8c43076b36d7dadcb0ad86053b810895ae063b07c6fe95781ea78790bc27ec0d",
+    "src/learn/components/lesson-labs/DepthwiseDrawings.jsx": "786f7248a2e07c8f2287e6609a5db6dd52163bc500f5004d04159cccd1fba847",
+    "src/learn/components/lesson-labs/depthwise-drawings.css": "a45e3051cddd5cbee4c9c5be3f0467dab70582e2aef1f20b1c1c0171a3f9f15f",
+    "scripts/verify-depthwise-drawings.py": "0904bd6b2639f42be910c1ee5f623c9806838bf50b6823b191cebd865dcfd883",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/drawings-checks.json": "e1be2b7391b1ec41f340d6b5ddf36987f0ed3a9c067a6e95126e365ac132dd5c",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/drawings-models.json": "ccbc91fe0d2948f358063991cd97128183295c87b648208ae550a9f08cb4e71d",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/drawings-review-fixes-checks.json": "fea912b70093ffefe465af983eacde2e9b027d4226b27743ce5464f3ea024aac",
+    "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/drawings-revision.md": "c760126d6b147a8e555023c37cef5d001a397dd82be7b3167b361013e625809c",
+    "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-integration.json": "855ec5862ea162cd7e8befd883dce7599ddc2bc00bd24184e9be8a1bab5bda7e",
+    "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-loading.json": "4a0ab80aee42a724b3ce6ecdd5ba93b0c5aeb8847382fa36c62fce1d568f5a42"
+   },
+   "completedAt": "2026-10-04T20:07:38.926Z",
+   "integrationFollowup": {
+    "record": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-integration.json",
+    "reason": "Existing revision7 build/loading blocker closed with scoped ConvNeXt integration. No Depthwise teaching source changed."
+   },
+   "presentationReviews": [
+    {
+     "date": "2026-10-22",
+     "record": "docs/teaching/reader-text-size/presentation-review.json",
+     "review": "docs/teaching/reader-text-size/README.md",
+     "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+    }
+   ]
+  },
+  "nextAction": "Closure review of the round-2 corrections (doubled TeX escapes, practice block removed from the reference program, learner file names, practice 8 moved to 48 channels), then integrate.",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "content-first",
+    "record": "docs/teaching/drafts/depthwise-separable-dilated-convolutions/design.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "docs/teaching/drafts/depthwise-separable-dilated-convolutions/lesson.md",
+     "visualSpecifications": "docs/teaching/drafts/depthwise-separable-dilated-convolutions/visual-specifications.md",
+     "files": {
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/author-check-results.json": "fd3d7950e934000f8ebed3a4a89cd5315d93050f721c0be53c8ca7f18b55cdfa",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/author-checks.py": "3109cf739adaeebadcfaec2b851ef75497c23281ab8c0f1a0bf46e6b5dd246ec",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/block-check-results.json": "aec99dbeedbc39eb2755815b38305300f6a5a737b746e464a99ab1d00882f130",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/calculated-inputs.json": "6eb77106cd6a4dfb8a378e04d5b930c4ce422be561536bfe44522e7cb56eb449",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/context-blocks.py": "6fd160b263d7dc581e753e4986d8345d08fa7d4200731946ce0884f1e7562721",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/convolution-factorization.py": "5b89c0f3b7cf4d1e662afa93695dbc971d8f5290e33a9be89bf3e97d8105e2d1",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/data-provenance.md": "15e079280e021c1f517cd91d3c0a29968577be795674df6ea6278f03db577396",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/design.md": "5db985d23eca0981d3323b5ae14cceb6787b3455aa0835a9fc586f3a4c14b49f",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/lesson.md": "2a618faf890a6c334d8c1356e50b1366cd77db5e4bf0803696c1512cd5448b8f",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/visual-specifications.md": "f80635fb8047767842ec8f490e9cd551e68d9ebfb3a042fc401b7e2eaf4deba2"
+     },
+     "completedAt": "2026-09-13T00:55:37.318Z"
+    },
+    "implementation": {
+     "status": "not-started"
+    },
+    "nextAction": "On an explicit finish request, pass --work finish and consume the complete manuscript, specifications, design/research and offline inputs. Implement the lesson and visuals/labs, execute final displayed programs, complete independent correctness and learning-experience review, applicable fixes/checks and integration. Content is complete; implementation has not started."
+   },
+   {
+    "revision": 2,
+    "deliveryMode": "content-first",
+    "record": "docs/teaching/drafts/depthwise-separable-dilated-convolutions/design.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "docs/teaching/drafts/depthwise-separable-dilated-convolutions/lesson.md",
+     "visualSpecifications": "docs/teaching/drafts/depthwise-separable-dilated-convolutions/visual-specifications.md",
+     "files": {
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/author-check-results.json": "fd3d7950e934000f8ebed3a4a89cd5315d93050f721c0be53c8ca7f18b55cdfa",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/author-checks.py": "3109cf739adaeebadcfaec2b851ef75497c23281ab8c0f1a0bf46e6b5dd246ec",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/block-check-results.json": "aec99dbeedbc39eb2755815b38305300f6a5a737b746e464a99ab1d00882f130",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/calculated-inputs.json": "6eb77106cd6a4dfb8a378e04d5b930c4ce422be561536bfe44522e7cb56eb449",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/context-blocks.py": "6fd160b263d7dc581e753e4986d8345d08fa7d4200731946ce0884f1e7562721",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/convolution-factorization.py": "5b89c0f3b7cf4d1e662afa93695dbc971d8f5290e33a9be89bf3e97d8105e2d1",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/data-provenance.md": "15e079280e021c1f517cd91d3c0a29968577be795674df6ea6278f03db577396",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/design.md": "14603c05e1ce405c7e6f1d54acfce5d96dbb8bcc295d32199952d65aa251d946",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/lesson.md": "46079f650af0ae95b79378ebf62d62dda38f3c350d533ac2d37277722b09f589",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/visual-specifications.md": "fd52478714c2fffe3e4f12f741b48f53bb3a4f85fa835db7bebd32c68f0207a2"
+     },
+     "completedAt": "2026-09-21T15:07:05.762Z"
+    },
+    "implementation": {
+     "status": "not-started"
+    },
+    "nextAction": "Content and topic-specific live-exploration specifications are complete. Under an authorized finish request, implement the prepared packet without learner prediction inputs or gates, then complete model/runtime, independent, accessibility and production review. See docs/teaching/LIVE-EXPLORATION-PREPARED-CONTENT.md."
+   },
+   {
+    "revision": 3,
+    "deliveryMode": "content-first",
+    "record": "docs/teaching/DEEP-LEARNING-SEQUENCE-IMPLEMENTATION.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "docs/teaching/drafts/depthwise-separable-dilated-convolutions/lesson.md",
+     "visualSpecifications": "docs/teaching/drafts/depthwise-separable-dilated-convolutions/visual-specifications.md",
+     "files": {
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/author-check-results.json": "fd3d7950e934000f8ebed3a4a89cd5315d93050f721c0be53c8ca7f18b55cdfa",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/author-checks.py": "3109cf739adaeebadcfaec2b851ef75497c23281ab8c0f1a0bf46e6b5dd246ec",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/block-check-results.json": "aec99dbeedbc39eb2755815b38305300f6a5a737b746e464a99ab1d00882f130",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/calculated-inputs.json": "6eb77106cd6a4dfb8a378e04d5b930c4ce422be561536bfe44522e7cb56eb449",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/context-blocks.py": "6fd160b263d7dc581e753e4986d8345d08fa7d4200731946ce0884f1e7562721",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/convolution-factorization.py": "5b89c0f3b7cf4d1e662afa93695dbc971d8f5290e33a9be89bf3e97d8105e2d1",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/data-provenance.md": "15e079280e021c1f517cd91d3c0a29968577be795674df6ea6278f03db577396",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/design.md": "e6b98c9958579a2dcfc995ddf4fef43650c8e32522572d7341628e8095ba44dd",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/lesson.md": "e01002d2c11eff861cadd491a5642592db77432a749c407280d5eda0dbbf6a11",
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/visual-specifications.md": "9be67113598d7fb4f3f2bf2c6350ddfc30067807186616db0ebe94e5c6d94065"
+     },
+     "completedAt": "2026-09-21T21:02:01.458Z"
+    },
+    "implementation": {
+     "status": "complete",
+     "reviewedFiles": {
+      "src/learn/data/topics/depthwise-separable-dilated-convolutions.jsx": "e996d422c08ef8acc3ae71bc2a445743fcab42c0c56574edd89ac3ec51fef38f",
+      "src/learn/components/lesson-labs/DepthwiseConvolutionLabs.jsx": "191a8472e294d88d23ae8121b80c5b0aff263294173c68c154125868a504f791",
+      "src/learn/components/lesson-labs/depthwise-convolutions.css": "b91f08bbb7ff3a8f974f48f0e796e2e530dd188455e349e0967ad325228ddc2d",
+      "src/learn/data/curriculum/blueprints/depthwise-separable-dilated-convolutions.js": "0aeda40afde207ef41193977d9ebada0a6a54f21240435ed4f1d28d6c53fedfe",
+      "src/learn/data/depthwise-convolution-models.js": "3ab5780ba00a4cff9a9a6d378246ca6c2df506bd512cedac51c84595682efdee",
+      "public/learn-code/depthwise-separable-dilated-convolutions/author-check-results.json": "fd3d7950e934000f8ebed3a4a89cd5315d93050f721c0be53c8ca7f18b55cdfa",
+      "public/learn-code/depthwise-separable-dilated-convolutions/author-checks.py": "3109cf739adaeebadcfaec2b851ef75497c23281ab8c0f1a0bf46e6b5dd246ec",
+      "public/learn-code/depthwise-separable-dilated-convolutions/block-check-results.json": "aec99dbeedbc39eb2755815b38305300f6a5a737b746e464a99ab1d00882f130",
+      "public/learn-code/depthwise-separable-dilated-convolutions/calculated-inputs.json": "6eb77106cd6a4dfb8a378e04d5b930c4ce422be561536bfe44522e7cb56eb449",
+      "public/learn-code/depthwise-separable-dilated-convolutions/context-blocks.py": "6fd160b263d7dc581e753e4986d8345d08fa7d4200731946ce0884f1e7562721",
+      "public/learn-code/depthwise-separable-dilated-convolutions/convolution-factorization.py": "5b89c0f3b7cf4d1e662afa93695dbc971d8f5290e33a9be89bf3e97d8105e2d1",
+      "public/learn-code/depthwise-separable-dilated-convolutions/data-provenance.md": "15e079280e021c1f517cd91d3c0a29968577be795674df6ea6278f03db577396",
+      "public/learn-code/depthwise-separable-dilated-convolutions/digit-inference.json": "cda4964748b78e8be3142d00235271f3aeb2b2a03e2c1e76ee2a51ffb9dbabd2",
+      "public/learn-code/depthwise-separable-dilated-convolutions/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "scripts/generate-depthwise-convolution-lesson.mjs": "93595c71bd73677d3f7484bab44371d1374309732e53d6cd1cf93d2bf45c3f95"
+     },
+     "completedAt": "2026-09-22T05:58:21.693Z"
+    },
+    "nextAction": "Both phases complete for this revision. Reuse the current independent/native/browser evidence in the implementation record. Next unimplemented module topic is Attention Mechanism (Bahdanau, Luong), only under a new user-scoped finish request."
+   },
+   {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/depthwise-separable-dilated-convolutions/review.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:07:53.773Z",
+     "manuscript": "docs/teaching/drafts/depthwise-separable-dilated-convolutions/lesson.md",
+     "visualSpecifications": "docs/teaching/concept-intuition/depthwise-separable-dilated-convolutions/review.md",
+     "files": {
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/lesson.md": "9e2ffafa8e11dcbab93e526385f09c7925667c7a69ca0eb07f765ad84d36e5b3",
+      "docs/teaching/concept-intuition/depthwise-separable-dilated-convolutions/review.md": "5faf6c230102fb4d62e8bf247b0baca690a966750640815066ea1a0cde74a509",
+      "docs/teaching/concept-intuition/depthwise-separable-dilated-convolutions/author-checks.json": "fa25609eff372b0bc396ee2ac627054e359b29a7cc2115e12cd3fe31775ec18a",
+      "src/learn/data/topics/depthwise-separable-dilated-convolutions.jsx": "a3a3ff80c3239f31dfeeeb638568b6dee9ea0fcb6b51a26f2d77681dcd9fb822",
+      "src/learn/components/lesson-labs/DepthwiseIntuitionFigures.jsx": "aac8f12c5248a9cce19bce018922e0b9cd0014bb5f40172bb7089aa5e00a575e",
+      "src/learn/components/lesson-labs/depthwise-intuition.css": "780aec098bc3b585f863f87df59b9ec0fb38193150070a74e635e44e37fd6f86",
+      "scripts/generate-depthwise-convolution-lesson.mjs": "d10ca21a70d2aab3bde50eb457d843a70d8cdd934529acc41a88b4a627780b9f"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:12:08.509Z",
+     "reviewedFiles": {
+      "docs/teaching/drafts/depthwise-separable-dilated-convolutions/lesson.md": "9e2ffafa8e11dcbab93e526385f09c7925667c7a69ca0eb07f765ad84d36e5b3",
+      "docs/teaching/concept-intuition/depthwise-separable-dilated-convolutions/review.md": "5faf6c230102fb4d62e8bf247b0baca690a966750640815066ea1a0cde74a509",
+      "docs/teaching/concept-intuition/depthwise-separable-dilated-convolutions/author-checks.json": "fa25609eff372b0bc396ee2ac627054e359b29a7cc2115e12cd3fe31775ec18a",
+      "src/learn/data/topics/depthwise-separable-dilated-convolutions.jsx": "a3a3ff80c3239f31dfeeeb638568b6dee9ea0fcb6b51a26f2d77681dcd9fb822",
+      "src/learn/components/lesson-labs/DepthwiseIntuitionFigures.jsx": "aac8f12c5248a9cce19bce018922e0b9cd0014bb5f40172bb7089aa5e00a575e",
+      "src/learn/components/lesson-labs/depthwise-intuition.css": "780aec098bc3b585f863f87df59b9ec0fb38193150070a74e635e44e37fd6f86",
+      "scripts/generate-depthwise-convolution-lesson.mjs": "d10ca21a70d2aab3bde50eb457d843a70d8cdd934529acc41a88b4a627780b9f",
+      "docs/teaching/concept-intuition/depthwise-separable-dilated-convolutions/independent-review.md": "59f09433f7c275b3ccb6d1db9f14cf4d97ce136530ed42f52ad397953c608536",
+      "scripts/review-convolution-sequence-intuition.mjs": "4b0e76a35ef4ecc4904244361dd2b381bf93f18b90168612d7ba41e4c7b3ce06",
+      "docs/teaching/concept-intuition/depthwise-separable-dilated-convolutions/independent-checks.json": "37690c12f5ae3fc255d1c838247a430c4b325835737c5b597c35cbcd79e998a3",
+      "docs/teaching/concept-intuition/depthwise-separable-dilated-convolutions/browser-checks.json": "b665b785c126c6b6a54be36eecdb1cc9cbe39fcba5fe2456e2bbe971775bbaa7",
+      "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+      "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+      "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+      "scripts/lib/lesson-opening-annotations.mjs": "b88656acef65c27dc1c34921a2b9df6e6e1dc3aa849d84692fb4b6f6bd47a990",
+      "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+      "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+      "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+     },
+     "evidence": {
+      "author": "docs/teaching/concept-intuition/depthwise-separable-dilated-convolutions/author-checks.json",
+      "independent": "docs/teaching/concept-intuition/depthwise-separable-dilated-convolutions/independent-checks.json",
+      "browser": "docs/teaching/concept-intuition/depthwise-separable-dilated-convolutions/browser-checks.json",
+      "integration": "docs/teaching/concept-intuition/integration-checks.json"
+     },
+     "presentationReviews": [
+      "docs/teaching/lesson-navigation/presentation-review.json",
+      "docs/teaching/lesson-endings/presentation-review.json",
+      "docs/teaching/lesson-code-access/presentation-review.json",
+      "docs/teaching/lesson-code-access/copy-feedback-review.json"
+     ]
+    },
+    "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+   },
+   {
+    "revision": 5,
+    "deliveryMode": "full",
+    "record": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-revision.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-10-04T16:09:19.336Z",
+     "manuscript": "src/learn/data/topics/depthwise-separable-dilated-convolutions.jsx",
+     "visualSpecifications": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-revision.md",
+     "files": {
+      "src/learn/data/topics/depthwise-separable-dilated-convolutions.jsx": "a39f5a9e28b724fd8f5eea790b5d2818f9ef14d30e3b1d209d1ab4973275cba3",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-revision.md": "b035c9fe4a8001a3d0f7225207a05ebaacd895575908e594046be578c8c23954",
+      "public/learn-code/depthwise-separable-dilated-convolutions/separable-convolution.py": "ba3c49098b7f7c895e47c8106d8b9eedd71f700578c6d4ce7cbed3817ed4b8b4",
+      "public/learn-code/depthwise-separable-dilated-convolutions/separable-library-parity.py": "ffc5eee4c02f3652348c57490e27078ab0d39f27a71fe5736c722b8cccf6a174"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-10-04T16:24:47.265Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/depthwise-separable-dilated-convolutions.jsx": "a39f5a9e28b724fd8f5eea790b5d2818f9ef14d30e3b1d209d1ab4973275cba3",
+      "src/learn/components/lesson-labs/DepthwiseConvolutionLabs.jsx": "6977d89c165f369e19e1332eb487c7095d4d6087b1cb23d4ff07037ac633d9de",
+      "src/learn/components/lesson-labs/DepthwiseFlowFigures.jsx": "a78dc751fa9596cf0ebc286eff1b72ca565f20da91da1b7f54de7bfce3a87709",
+      "src/learn/components/lesson-labs/depthwise-flow.css": "81430e49102f7ab25a683b426ad21313adef55ac0cd7ddce70be216c40da444c",
+      "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+      "src/learn/components/lesson-labs/lesson-flow.css": "ebd046da719336c4e3f83ad0073c280ea6da5564de9bb00c80ee60ac9290b2b5",
+      "src/learn/data/depthwise-convolution-models.js": "14425c18fa8839b9e1818cf8c4fdcd9afae538aa76e2a1892f849ad72bbfd088",
+      "src/learn/data/curriculum/blueprints/depthwise-separable-dilated-convolutions.js": "0aeda40afde207ef41193977d9ebada0a6a54f21240435ed4f1d28d6c53fedfe",
+      "scripts/generate-depthwise-convolution-lesson.mjs": "60a0c949b4dd6d65e2cdc06c5eb6c621b9de1eb2b30de923c6d535dd09f4a436",
+      "scripts/verify-depthwise-reading-flow.mjs": "b90529278ac75e9023b8d4c26c55c52bc9b0852d80859b750dec75169403c8f7",
+      "scripts/verify-depthwise-reading-flow-browser.cjs": "5aedafd26788fcc183e320c22f1b504c311f027cd528d6194989971f2cd94513",
+      "scripts/verify-depthwise-flow-native.py": "c291e811920e88b75b23e56c28d4c9a5a5dff84f0bc268ca451853c8940dfd4c",
+      "public/learn-code/depthwise-separable-dilated-convolutions/separable-convolution.py": "ba3c49098b7f7c895e47c8106d8b9eedd71f700578c6d4ce7cbed3817ed4b8b4",
+      "public/learn-code/depthwise-separable-dilated-convolutions/separable-library-parity.py": "ffc5eee4c02f3652348c57490e27078ab0d39f27a71fe5736c722b8cccf6a174",
+      "public/learn-code/depthwise-separable-dilated-convolutions/author-check-results.json": "fd3d7950e934000f8ebed3a4a89cd5315d93050f721c0be53c8ca7f18b55cdfa",
+      "public/learn-code/depthwise-separable-dilated-convolutions/author-checks.py": "f1b060cc258dc4968fbf9f07a1efacfc51b06eeed5b242ee4f9c9fb04f16c281",
+      "public/learn-code/depthwise-separable-dilated-convolutions/block-check-results.json": "aec99dbeedbc39eb2755815b38305300f6a5a737b746e464a99ab1d00882f130",
+      "public/learn-code/depthwise-separable-dilated-convolutions/calculated-inputs.json": "6eb77106cd6a4dfb8a378e04d5b930c4ce422be561536bfe44522e7cb56eb449",
+      "public/learn-code/depthwise-separable-dilated-convolutions/context-blocks.py": "cd3030bae2584c9ff74aa677fc43b6b2e2b6de4cdc335b6ccf9d6af7633716df",
+      "public/learn-code/depthwise-separable-dilated-convolutions/convolution-factorization.py": "d4b0b0c3101f55bc9f127f5a14ec237453eccea261eccbd37684179acb180e0e",
+      "public/learn-code/depthwise-separable-dilated-convolutions/data-provenance.md": "b414f60b7eae6a57f516f6739827e98feca62cd160f4571551c192fe1a29439f",
+      "public/learn-code/depthwise-separable-dilated-convolutions/digit-inference.json": "4edd9bf474ee0b5b064b88dceaf1ba4fe6ef8575ea4a2111686d7fcd56d3a52d",
+      "public/learn-code/depthwise-separable-dilated-convolutions/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-revision.md": "b035c9fe4a8001a3d0f7225207a05ebaacd895575908e594046be578c8c23954",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-review.md": "946ddd59760fb1d658d74a1a5e107e5b2670a859f70520950df1a3c0ae83a163",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-native.json": "f5e8c59caeab23f02cf2f0d7605efe58fd1034777a32b847bf5b36f5cfed89ce",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-models.json": "60f31cd4c2419b3a21d0bef2cb064daabbfcd4e34a7d72b9fae69dff599fbcf9",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-browser.json": "fcb81229eff907aa760061370a78393087ef7ff52611332995aa68eb2aaff69a",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-layout.json": "446d8e738db815593622cdb190e72bd2e54a43c72efe5ea8ffeab7987a51e9bb",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-loading.json": "2e7c08de2752158432d798da101103099bbd5002080de35bc77c347db6ac6fde",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-integration.json": "0935af845cb0fe3ea30b8b3cb90175b2dd7954ac3195ee168c2ca813a7838adc"
+     },
+     "evidence": {
+      "independent": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-review.md",
+      "native": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-native.json",
+      "models": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-models.json",
+      "browser": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-browser.json",
+      "layout": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-layout.json",
+      "loading": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-loading.json",
+      "integration": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-integration.json"
+     }
+    },
+    "nextAction": "Reading-flow revision5 complete; user review remains separate. Position12 ConvNeXt is outside this request and may be revised only when requested."
+   },
+   {
+    "revision": 6,
+    "deliveryMode": "full",
+    "record": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/review-fixes.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-10-04T16:57:45.080Z",
+     "manuscript": "src/learn/data/topics/depthwise-separable-dilated-convolutions.jsx",
+     "visualSpecifications": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-revision.md",
+     "files": {
+      "src/learn/data/topics/depthwise-separable-dilated-convolutions.jsx": "835d5e3ed2a383e93fbd45cfce00b3761362932d2bf2c37f6eddea865086a260",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-revision.md": "b035c9fe4a8001a3d0f7225207a05ebaacd895575908e594046be578c8c23954",
+      "public/learn-code/depthwise-separable-dilated-convolutions/separable-convolution.py": "ba3c49098b7f7c895e47c8106d8b9eedd71f700578c6d4ce7cbed3817ed4b8b4",
+      "public/learn-code/depthwise-separable-dilated-convolutions/separable-library-parity.py": "ffc5eee4c02f3652348c57490e27078ab0d39f27a71fe5736c722b8cccf6a174",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/review-fixes.md": "37e7fedc9b17a48874f22e6ee7ffa7982908cec3fcfc1a0724483d410e3a60af"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-10-04T16:57:45.080Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/depthwise-separable-dilated-convolutions.jsx": "835d5e3ed2a383e93fbd45cfce00b3761362932d2bf2c37f6eddea865086a260",
+      "src/learn/components/lesson-labs/DepthwiseConvolutionLabs.jsx": "6977d89c165f369e19e1332eb487c7095d4d6087b1cb23d4ff07037ac633d9de",
+      "src/learn/components/lesson-labs/DepthwiseFlowFigures.jsx": "dcbf23c715e801b1d15498381733ee7434498bff8d438bd6fccd02c1e330eed4",
+      "src/learn/components/lesson-labs/depthwise-flow.css": "81430e49102f7ab25a683b426ad21313adef55ac0cd7ddce70be216c40da444c",
+      "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+      "src/learn/components/lesson-labs/lesson-flow.css": "ebd046da719336c4e3f83ad0073c280ea6da5564de9bb00c80ee60ac9290b2b5",
+      "src/learn/data/depthwise-convolution-models.js": "14425c18fa8839b9e1818cf8c4fdcd9afae538aa76e2a1892f849ad72bbfd088",
+      "src/learn/data/curriculum/blueprints/depthwise-separable-dilated-convolutions.js": "0aeda40afde207ef41193977d9ebada0a6a54f21240435ed4f1d28d6c53fedfe",
+      "scripts/generate-depthwise-convolution-lesson.mjs": "60a0c949b4dd6d65e2cdc06c5eb6c621b9de1eb2b30de923c6d535dd09f4a436",
+      "scripts/verify-depthwise-reading-flow.mjs": "b90529278ac75e9023b8d4c26c55c52bc9b0852d80859b750dec75169403c8f7",
+      "scripts/verify-depthwise-reading-flow-browser.cjs": "5aedafd26788fcc183e320c22f1b504c311f027cd528d6194989971f2cd94513",
+      "scripts/verify-depthwise-flow-native.py": "c291e811920e88b75b23e56c28d4c9a5a5dff84f0bc268ca451853c8940dfd4c",
+      "public/learn-code/depthwise-separable-dilated-convolutions/separable-convolution.py": "ba3c49098b7f7c895e47c8106d8b9eedd71f700578c6d4ce7cbed3817ed4b8b4",
+      "public/learn-code/depthwise-separable-dilated-convolutions/separable-library-parity.py": "ffc5eee4c02f3652348c57490e27078ab0d39f27a71fe5736c722b8cccf6a174",
+      "public/learn-code/depthwise-separable-dilated-convolutions/author-check-results.json": "fd3d7950e934000f8ebed3a4a89cd5315d93050f721c0be53c8ca7f18b55cdfa",
+      "public/learn-code/depthwise-separable-dilated-convolutions/author-checks.py": "f1b060cc258dc4968fbf9f07a1efacfc51b06eeed5b242ee4f9c9fb04f16c281",
+      "public/learn-code/depthwise-separable-dilated-convolutions/block-check-results.json": "aec99dbeedbc39eb2755815b38305300f6a5a737b746e464a99ab1d00882f130",
+      "public/learn-code/depthwise-separable-dilated-convolutions/calculated-inputs.json": "6eb77106cd6a4dfb8a378e04d5b930c4ce422be561536bfe44522e7cb56eb449",
+      "public/learn-code/depthwise-separable-dilated-convolutions/context-blocks.py": "cd3030bae2584c9ff74aa677fc43b6b2e2b6de4cdc335b6ccf9d6af7633716df",
+      "public/learn-code/depthwise-separable-dilated-convolutions/convolution-factorization.py": "d4b0b0c3101f55bc9f127f5a14ec237453eccea261eccbd37684179acb180e0e",
+      "public/learn-code/depthwise-separable-dilated-convolutions/data-provenance.md": "b414f60b7eae6a57f516f6739827e98feca62cd160f4571551c192fe1a29439f",
+      "public/learn-code/depthwise-separable-dilated-convolutions/digit-inference.json": "4edd9bf474ee0b5b064b88dceaf1ba4fe6ef8575ea4a2111686d7fcd56d3a52d",
+      "public/learn-code/depthwise-separable-dilated-convolutions/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-revision.md": "b035c9fe4a8001a3d0f7225207a05ebaacd895575908e594046be578c8c23954",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-review.md": "946ddd59760fb1d658d74a1a5e107e5b2670a859f70520950df1a3c0ae83a163",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-native.json": "f5e8c59caeab23f02cf2f0d7605efe58fd1034777a32b847bf5b36f5cfed89ce",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-models.json": "60f31cd4c2419b3a21d0bef2cb064daabbfcd4e34a7d72b9fae69dff599fbcf9",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-browser.json": "fcb81229eff907aa760061370a78393087ef7ff52611332995aa68eb2aaff69a",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-layout.json": "446d8e738db815593622cdb190e72bd2e54a43c72efe5ea8ffeab7987a51e9bb",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-loading.json": "2e7c08de2752158432d798da101103099bbd5002080de35bc77c347db6ac6fde",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-integration.json": "0935af845cb0fe3ea30b8b3cb90175b2dd7954ac3195ee168c2ca813a7838adc",
+      "scripts/verify-depthwise-review-fixes.mjs": "cee48514d84adefa38513283892939daf980a071bec07d07e68c5b045db55425",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/review-fixes-checks.json": "302f7eebf79a1737c0aafd8d22f0601d200f14b317a196bf75e5ff8796e4db2a",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/review-fixes-models.json": "22c9967bb84ec64c79f718c0ce3bbad8a4cd6a340fb4ef8fcf88b30662957019",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/review-fixes-browser.json": "6b18cfdf20327ecf983d910808c80c65debc64c6331ba0b65e4552d14c2d0449",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/review-fixes.md": "37e7fedc9b17a48874f22e6ee7ffa7982908cec3fcfc1a0724483d410e3a60af"
+     },
+     "evidence": {
+      "independent": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-review.md",
+      "native": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-native.json",
+      "models": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-models.json",
+      "browser": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-browser.json",
+      "layout": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-layout.json",
+      "loading": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-loading.json",
+      "integration": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-integration.json"
+     }
+    },
+    "nextAction": "Independent review fixes (revision 6) complete; user review remains separate. Position 12 ConvNeXt is outside this request and may be revised only when requested."
+   },
+   {
+    "revision": 7,
+    "deliveryMode": "full",
+    "record": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/drawings-revision.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-10-04T18:15:22.922Z",
+     "manuscript": "src/learn/data/topics/depthwise-separable-dilated-convolutions.jsx",
+     "visualSpecifications": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/drawings-revision.md",
+     "files": {
+      "src/learn/data/topics/depthwise-separable-dilated-convolutions.jsx": "7098d5d3fc55e0bc095cfbd98ad82c43c8d792afbd082c595fc08cbb8d5055af",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/drawings-revision.md": "c760126d6b147a8e555023c37cef5d001a397dd82be7b3167b361013e625809c",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-revision.md": "b035c9fe4a8001a3d0f7225207a05ebaacd895575908e594046be578c8c23954",
+      "public/learn-code/depthwise-separable-dilated-convolutions/separable-convolution.py": "ba3c49098b7f7c895e47c8106d8b9eedd71f700578c6d4ce7cbed3817ed4b8b4",
+      "public/learn-code/depthwise-separable-dilated-convolutions/separable-library-parity.py": "ffc5eee4c02f3652348c57490e27078ab0d39f27a71fe5736c722b8cccf6a174"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "reviewedFiles": {
+      "src/learn/data/topics/depthwise-separable-dilated-convolutions.jsx": "7098d5d3fc55e0bc095cfbd98ad82c43c8d792afbd082c595fc08cbb8d5055af",
+      "src/learn/components/lesson-labs/DepthwiseConvolutionLabs.jsx": "1084ba488ea5a20acb54a13903dbfa30d3951527d323ecf0231acf116f23bfc6",
+      "src/learn/components/lesson-labs/DepthwiseFlowFigures.jsx": "f7caa45e7ab13faa658db9424a2166dd89510bf71c2227b9640bfd9d9c5cca79",
+      "src/learn/components/lesson-labs/depthwise-flow.css": "98d0dc292e86b558510c541531efa5294c9f0834e5e80ca8ca76aeb682a0411f",
+      "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+      "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+      "src/learn/data/depthwise-convolution-models.js": "14425c18fa8839b9e1818cf8c4fdcd9afae538aa76e2a1892f849ad72bbfd088",
+      "src/learn/data/curriculum/blueprints/depthwise-separable-dilated-convolutions.js": "0aeda40afde207ef41193977d9ebada0a6a54f21240435ed4f1d28d6c53fedfe",
+      "scripts/generate-depthwise-convolution-lesson.mjs": "60a0c949b4dd6d65e2cdc06c5eb6c621b9de1eb2b30de923c6d535dd09f4a436",
+      "scripts/verify-depthwise-reading-flow.mjs": "ac11f9d3e52e038c674759c2817b7e0450f3f905b79c30ad2cdad4f871146af0",
+      "scripts/verify-depthwise-reading-flow-browser.cjs": "5aedafd26788fcc183e320c22f1b504c311f027cd528d6194989971f2cd94513",
+      "scripts/verify-depthwise-flow-native.py": "c291e811920e88b75b23e56c28d4c9a5a5dff84f0bc268ca451853c8940dfd4c",
+      "public/learn-code/depthwise-separable-dilated-convolutions/separable-convolution.py": "ba3c49098b7f7c895e47c8106d8b9eedd71f700578c6d4ce7cbed3817ed4b8b4",
+      "public/learn-code/depthwise-separable-dilated-convolutions/separable-library-parity.py": "ffc5eee4c02f3652348c57490e27078ab0d39f27a71fe5736c722b8cccf6a174",
+      "public/learn-code/depthwise-separable-dilated-convolutions/author-check-results.json": "fd3d7950e934000f8ebed3a4a89cd5315d93050f721c0be53c8ca7f18b55cdfa",
+      "public/learn-code/depthwise-separable-dilated-convolutions/author-checks.py": "f1b060cc258dc4968fbf9f07a1efacfc51b06eeed5b242ee4f9c9fb04f16c281",
+      "public/learn-code/depthwise-separable-dilated-convolutions/block-check-results.json": "aec99dbeedbc39eb2755815b38305300f6a5a737b746e464a99ab1d00882f130",
+      "public/learn-code/depthwise-separable-dilated-convolutions/calculated-inputs.json": "6eb77106cd6a4dfb8a378e04d5b930c4ce422be561536bfe44522e7cb56eb449",
+      "public/learn-code/depthwise-separable-dilated-convolutions/context-blocks.py": "cd3030bae2584c9ff74aa677fc43b6b2e2b6de4cdc335b6ccf9d6af7633716df",
+      "public/learn-code/depthwise-separable-dilated-convolutions/convolution-factorization.py": "d4b0b0c3101f55bc9f127f5a14ec237453eccea261eccbd37684179acb180e0e",
+      "public/learn-code/depthwise-separable-dilated-convolutions/data-provenance.md": "b414f60b7eae6a57f516f6739827e98feca62cd160f4571551c192fe1a29439f",
+      "public/learn-code/depthwise-separable-dilated-convolutions/digit-inference.json": "4edd9bf474ee0b5b064b88dceaf1ba4fe6ef8575ea4a2111686d7fcd56d3a52d",
+      "public/learn-code/depthwise-separable-dilated-convolutions/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-revision.md": "b035c9fe4a8001a3d0f7225207a05ebaacd895575908e594046be578c8c23954",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-review.md": "946ddd59760fb1d658d74a1a5e107e5b2670a859f70520950df1a3c0ae83a163",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-native.json": "f5e8c59caeab23f02cf2f0d7605efe58fd1034777a32b847bf5b36f5cfed89ce",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-models.json": "60f31cd4c2419b3a21d0bef2cb064daabbfcd4e34a7d72b9fae69dff599fbcf9",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-browser.json": "fcb81229eff907aa760061370a78393087ef7ff52611332995aa68eb2aaff69a",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-layout.json": "446d8e738db815593622cdb190e72bd2e54a43c72efe5ea8ffeab7987a51e9bb",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-loading.json": "2e7c08de2752158432d798da101103099bbd5002080de35bc77c347db6ac6fde",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/reading-flow-integration.json": "0935af845cb0fe3ea30b8b3cb90175b2dd7954ac3195ee168c2ca813a7838adc",
+      "scripts/verify-depthwise-review-fixes.mjs": "ec55d41c3a951de5aca5fce151f1fe2bcba564958b997f0280708efb0eff277c",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/review-fixes-checks.json": "302f7eebf79a1737c0aafd8d22f0601d200f14b317a196bf75e5ff8796e4db2a",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/review-fixes-models.json": "22c9967bb84ec64c79f718c0ce3bbad8a4cd6a340fb4ef8fcf88b30662957019",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/review-fixes-browser.json": "6b18cfdf20327ecf983d910808c80c65debc64c6331ba0b65e4552d14c2d0449",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/review-fixes.md": "8c43076b36d7dadcb0ad86053b810895ae063b07c6fe95781ea78790bc27ec0d",
+      "src/learn/components/lesson-labs/DepthwiseDrawings.jsx": "786f7248a2e07c8f2287e6609a5db6dd52163bc500f5004d04159cccd1fba847",
+      "src/learn/components/lesson-labs/depthwise-drawings.css": "a45e3051cddd5cbee4c9c5be3f0467dab70582e2aef1f20b1c1c0171a3f9f15f",
+      "scripts/verify-depthwise-drawings.py": "0904bd6b2639f42be910c1ee5f623c9806838bf50b6823b191cebd865dcfd883",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/drawings-checks.json": "e1be2b7391b1ec41f340d6b5ddf36987f0ed3a9c067a6e95126e365ac132dd5c",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/drawings-models.json": "ccbc91fe0d2948f358063991cd97128183295c87b648208ae550a9f08cb4e71d",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/drawings-review-fixes-checks.json": "fea912b70093ffefe465af983eacde2e9b027d4226b27743ce5464f3ea024aac",
+      "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/drawings-revision.md": "c760126d6b147a8e555023c37cef5d001a397dd82be7b3167b361013e625809c",
+      "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-integration.json": "855ec5862ea162cd7e8befd883dce7599ddc2bc00bd24184e9be8a1bab5bda7e",
+      "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-loading.json": "4a0ab80aee42a724b3ce6ecdd5ba93b0c5aeb8847382fa36c62fce1d568f5a42"
+     },
+     "completedAt": "2026-10-04T20:07:38.926Z",
+     "integrationFollowup": {
+      "record": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-integration.json",
+      "reason": "Existing revision7 build/loading blocker closed with scoped ConvNeXt integration. No Depthwise teaching source changed."
+     },
+     "presentationReviews": [
+      {
+       "date": "2026-10-22",
+       "record": "docs/teaching/reader-text-size/presentation-review.json",
+       "review": "docs/teaching/reader-text-size/README.md",
+       "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+      }
+     ]
+    },
+    "nextAction": "Depthwise drawings revision7 complete, including previously blocked production/site/repository/loading checks. User review is separate; no further topic rewrite authorized by this follow-up."
+   }
+  ]
+ }
+}

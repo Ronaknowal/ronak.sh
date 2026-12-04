@@ -1,0 +1,461 @@
+{
+  "revision": 7,
+  "deliveryMode": "full",
+  "record": "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/reading-flow-revision.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-12-03T18:38:56.000Z",
+    "manuscript": "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/LandmarkAnatomyFigures.jsx",
+    "files": {
+      "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx": "c64efb1bb494071f417ac6f96371ffa1d09666e2f5745526567e9d169378a73b",
+      "src/learn/components/lesson-labs/LandmarkAnatomyFigures.jsx": "805ec83968ec5c2f94cf156c1ab54b5cb3e028bd32bcbe683d0cfce4d05d6378",
+      "src/learn/components/lesson-labs/LandmarkArchitectureLabs.jsx": "b0403450f2bed931e01ff55b20c20648539a6241802dfe6c2b0281970a744317",
+      "src/learn/components/lesson-labs/LandmarkFamilyIntuition.jsx": "3d5e3c9ae0ecbf5a5144fadcac61b3f6c2b5f0f3d8db7d3272e1ff387dd043e6",
+      "src/learn/components/lesson-labs/landmark-anatomy.css": "8e11b8286bbfe08a40a134d374628656ed2ab103a981cd0e2f0fed57eca3ccd2",
+      "src/learn/components/lesson-labs/landmark-architectures.css": "f8225a14533cf221cd30016f365c6298348880224bf39ba90c85e938a02a9167",
+      "src/learn/components/lesson-labs/landmark-family-intuition.css": "37865bcbeda898f33e31dd4f96346d8f6ace7137cf17dd9ef8d3debbf15761fd",
+      "src/learn/data/landmark-anatomy-data.json": "9b45e43e737685caa91b357571bcdfc2a8aa9e1210ddee3cdbad61458b92e0f5",
+      "src/learn/data/landmark-architecture-measurements.json": "fd07f3545fa4eb84637da8297fd0551404e462ffd2b6cd425f1f5c3b04099876",
+      "src/learn/data/landmark-architecture-models.js": "f75253f9afcd2b933b2db0d1a46647817067117f5e9355163accb8ef99795d23",
+      "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/architecture-experiments.py": "da826b304ebb7d0b9c19284007bc3a770c90d6b6347f09070e65ac7fe5fd5df2",
+      "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/calculated-inputs.json": "51591ae65b01cccffe8a0e4564d2641714796040b80480e177d6d61d49925cf2",
+      "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/data-provenance.md": "80be9fc61586f9b3067a0808a91e218697194a168944bf1baa2f4f77931bfcb6",
+      "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/landmark_builders.py": "e7d6f297112e55a7fb5944941d9aecf339b9b6b56e778cd88030085de52e2363",
+      "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/saved-feature-maps.json": "dfbb57b6363604059cf412edc206ce93e60f9d037734b2da9e914b4cd5c6c06f"
+    }
+  },
+  "implementation": {
+    "status": "in-progress",
+    "reviewedFiles": {
+      "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/author-checks-flow.json": "942d3ec7c893e47a727496e00e34a40134c8078b9844d6f623e52c66883206be",
+      "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/reading-flow-review.md": "b9fa5a60085a353d134953917df0ccec664bf28b9796bb73e60ffdb9d958e9b5",
+      "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/reading-flow-revision.md": "66770f6019c71f53c6389ae16b424cdf14c49fd91016c0eab90ad505c803aa36",
+      "docs/teaching/deep-learning-beginner/reading-flow-checks.json": "a485047de79156b7de04ce236a37407598cf3b7317dfc41f91fd96eb70ba2817",
+      "docs/teaching/deep-learning-beginner/reading-flow.md": "23896b3fb228efc2f80f1283ec33319faea8529cc8f36aa56328148e97048dab",
+      "docs/teaching/deep-learning-beginner/visual-vocabulary.md": "175f9b38a2db3182381992b57c1fbdf2d78d9bfe1aede2ba0131b5049797b37d",
+      "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/architecture-experiments.py": "553ed8083880c241c50d0fb0c9876c03d2599248b2aaef3cd87b633fa521312c",
+      "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/calculated-inputs.json": "51315455bc810213960d6c571fa3322d3e4c838439f9d9c665faa4e622e5bc91",
+      "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/data-provenance.md": "e350d04de348d9969543bd2688c42db4506039df61f9d0d0253d24148fc0b456",
+      "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/landmark_builders.py": "e7d6f297112e55a7fb5944941d9aecf339b9b6b56e778cd88030085de52e2363",
+      "scripts/verify-landmark-flow.mjs": "b15260491fa031f9336b4e3f8c74c702384c1609535c47791d65bc41d4468ab2",
+      "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+      "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+      "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+      "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+      "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+      "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+      "src/learn/components/lesson-endings.css": "62ca8c3249d3e360b0198e60c20ae6e459b5cf519233cb79f8fdc2be247e4f2a",
+      "src/learn/components/lesson-guide.css": "39ee8bb8a81f4a65517702cafe897c74967af59989cc0a0c64a747be3d0de6d1",
+      "src/learn/components/lesson-labs/LandmarkAnatomyFigures.jsx": "34b83deb50808310b2d49e57e4ef5205b62e7d3ff5c01422c587beb191492359",
+      "src/learn/components/lesson-labs/LandmarkArchitectureLabs.jsx": "02cdca094edf74aca9131ce8a454ee60630111ac82481e5364520400347b8df7",
+      "src/learn/components/lesson-labs/LandmarkFamilyIntuition.jsx": "8f1b78005962b2a71f055f666dadb86f04d1888f31ad7ae6c48fae9a5f97b22e",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+      "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+      "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+      "src/learn/components/lesson-labs/landmark-anatomy.css": "e3ce54442afc98116b176cb8d5f63f293ced9687c453a63812ba0324e50b5bd2",
+      "src/learn/components/lesson-labs/landmark-architectures.css": "ea84d605f79d13d88a33ee93925bb8a9411606e38d74724760796a22e94816cf",
+      "src/learn/components/lesson-labs/landmark-family-intuition.css": "37865bcbeda898f33e31dd4f96346d8f6ace7137cf17dd9ef8d3debbf15761fd",
+      "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+      "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+      "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+      "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/data/landmark-anatomy-data.json": "02384fb121c8c494cbcce79294276b6b34f80cb07178be1bc1003a18c4217dcc",
+      "src/learn/data/landmark-architecture-measurements.json": "4f2e93335ec3ce52affbf903514cda7211c37bd42f9b60d77cc86e131bc9a7dc",
+      "src/learn/data/landmark-architecture-models.js": "f75253f9afcd2b933b2db0d1a46647817067117f5e9355163accb8ef99795d23",
+      "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx": "fb6b0e0f00760d7c1154b916d3ebbc4fba004bc8273e4922c6e3aaa08526804d",
+      "src/learn/learning-base.css": "78c1e8b17f8595cd67dc5c2515b9215de404adbf9b13f84f4b6a90f23e119d34",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+      "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/proposed-reconciliation-packet.json": "f0997fe6a934359b582244070833b6e135fe35390426dc90e9ee5237f9dcc014",
+      "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/report.md": "77e1b1b5375773669ade95cb009824ce59f7e6b5e6f5b10d6a64e13a6d9eb07f",
+      "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-reconciliation-acceptance.json": "e7bf0a244d3d46fb7c7bc9083e93df62068bd33d440bd7fbb87283a5452ea298"
+    },
+    "evidence": {
+      "author": "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/author-checks-flow.json",
+      "independent": "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/reading-flow-review.md",
+      "integration": "docs/teaching/deep-learning-beginner/reading-flow-checks.json"
+    },
+    "presentationReviews": [
+      "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-reconciliation-acceptance.json",
+      {
+        "date": "2026-10-22",
+        "record": "docs/teaching/reader-text-size/presentation-review.json",
+        "review": "docs/teaching/reader-text-size/README.md",
+        "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+      },
+      {
+        "date": "2026-11-27",
+        "record": "docs/teaching/table-presentation/presentation-review.json",
+        "review": "docs/teaching/table-presentation/README.md",
+        "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+      },
+      {
+        "date": "2026-11-27",
+        "record": "docs/teaching/code-presentation/presentation-review.json",
+        "review": "docs/teaching/code-presentation/README.md",
+        "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+      }
+    ]
+  },
+  "nextAction": "Closure review round 2 of the skill-conformance corrections (review.md, Corrections (closure round 2)), then integrate.",
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "content-first",
+      "record": "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/design.md",
+      "content": {
+        "status": "complete",
+        "manuscript": "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/lesson.md",
+        "visualSpecifications": "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/visual-specifications.md",
+        "files": {
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/architecture-experiments.py": "7d7f6192950bdb2f05ec778cd25c3fc0e9bb26872dea25294b38d26145c29a48",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/author-check-results.json": "71ad0139a27a3ce12d7797468a094d066bd3f6deaf5a82ec03d387897a6e1b75",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/author-checks.py": "9eafd7834e79848accf5b449b8d3b44e94dfe8d2a41c4844af8da0374af4633a",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/calculated-inputs.json": "51315455bc810213960d6c571fa3322d3e4c838439f9d9c665faa4e622e5bc91",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/data-provenance.md": "81c2de5a60ec12bbbc8b1ea578433160bf194d0e89bb23cabc5db56c80cc308f",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/design.md": "b5b441dd90c5a3eee8ba5a7dbe1d7a9a067c0f62ef4527f838ca2c2d7e3ad9c6",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/lesson.md": "ea2f23e3aab30aa3ada52bd687d1e33b8a6fef2b39e0c27d2ed9b78a8b424d57",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/visual-specifications.md": "356deb541d9f45799476f30408a8b55df4276fc33f18854209d84fd04e0091b3"
+        },
+        "completedAt": "2026-09-13T00:36:25.468Z"
+      },
+      "implementation": {
+        "status": "not-started"
+      },
+      "nextAction": "On an explicit finish request, pass --work finish and consume the complete manuscript, specifications, design/research and offline inputs. Implement the lesson and visuals/labs, execute final displayed programs, complete independent correctness and learning-experience review, applicable fixes/checks and integration. Content is complete; implementation has not started."
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "content-first",
+      "record": "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/design.md",
+      "content": {
+        "status": "complete",
+        "manuscript": "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/lesson.md",
+        "visualSpecifications": "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/visual-specifications.md",
+        "files": {
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/architecture-experiments.py": "7d7f6192950bdb2f05ec778cd25c3fc0e9bb26872dea25294b38d26145c29a48",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/author-check-results.json": "71ad0139a27a3ce12d7797468a094d066bd3f6deaf5a82ec03d387897a6e1b75",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/author-checks.py": "9eafd7834e79848accf5b449b8d3b44e94dfe8d2a41c4844af8da0374af4633a",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/calculated-inputs.json": "51315455bc810213960d6c571fa3322d3e4c838439f9d9c665faa4e622e5bc91",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/data-provenance.md": "81c2de5a60ec12bbbc8b1ea578433160bf194d0e89bb23cabc5db56c80cc308f",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/design.md": "9f014726a390d551ef12259103e24c4008b629bf1185bb02ac524e4e4a48a7e2",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/lesson.md": "197af0f301c6f6127e3600242d5addcd19761327d4ec4638c003f6bc50297781",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/visual-specifications.md": "f1eccdc3fb0ba63d54d560afd3896768c49c67f858a06c629573147f1ff05d9f"
+        },
+        "completedAt": "2026-09-21T15:07:05.752Z"
+      },
+      "implementation": {
+        "status": "not-started"
+      },
+      "nextAction": "Content and topic-specific live-exploration specifications are complete. Under an authorized finish request, implement the prepared packet without learner prediction inputs or gates, then complete model/runtime, independent, accessibility and production review. See docs/teaching/LIVE-EXPLORATION-PREPARED-CONTENT.md."
+    },
+    {
+      "revision": 3,
+      "deliveryMode": "content-first",
+      "record": "docs/teaching/DEEP-LEARNING-CNN-IMPLEMENTATION.md",
+      "content": {
+        "status": "complete",
+        "manuscript": "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/lesson.md",
+        "visualSpecifications": "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/visual-specifications.md",
+        "files": {
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/architecture-experiments.py": "7d7f6192950bdb2f05ec778cd25c3fc0e9bb26872dea25294b38d26145c29a48",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/author-check-results.json": "71ad0139a27a3ce12d7797468a094d066bd3f6deaf5a82ec03d387897a6e1b75",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/author-checks.py": "9eafd7834e79848accf5b449b8d3b44e94dfe8d2a41c4844af8da0374af4633a",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/calculated-inputs.json": "51315455bc810213960d6c571fa3322d3e4c838439f9d9c665faa4e622e5bc91",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/data-provenance.md": "81c2de5a60ec12bbbc8b1ea578433160bf194d0e89bb23cabc5db56c80cc308f",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/design.md": "9e3bad3d5e31e94c51fa433b40b75e1f17f907baaa1301cea62d328d0938841e",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/lesson.md": "fd28f128876bdf2ee74b5504075c8b1bc68ef853bd33ba99c9de97118730d611",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/visual-specifications.md": "19ce104a68bbad2af61c5ab4cc9345a4974bef32b8e35d047d84b9dca746d760",
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/landmark_builders.py": "8f56bacf8c71e65b87ed5d199c86b043884a92f3aed953e9c56dcce7ab0c9401"
+        },
+        "completedAt": "2026-09-21T21:02:01.458Z"
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-22T00:09:20.072759+00:00",
+        "reviewedFiles": {
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/architecture-experiments.py": "7d7f6192950bdb2f05ec778cd25c3fc0e9bb26872dea25294b38d26145c29a48",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/calculated-inputs.json": "51315455bc810213960d6c571fa3322d3e4c838439f9d9c665faa4e622e5bc91",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/data-provenance.md": "aa8d31526555be4ad7d5f96845cb7ce7725d1a7a151c8a23d78130fe45a72703",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/landmark_builders.py": "a2b4a7308d2e70c768dcea22d7d422cd7882d163d45e938ef31ce8c07d1c7cca",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/native-verification.json": "28b4e0d2c3ad324c42edcb79abf45795b595ac5e2a5bfd056cfb5c75748b2a42",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/recorded-feature-maps.json": "baa449c329e8aeca0a6c2b5415566c807c06536f548873ca47dff65374062911",
+          "src/learn/components/lesson-labs/LandmarkArchitectureLabs.jsx": "f0e3747cb5067975e4a9e7bed240f842c49a9513c5418ced9cd8d66e4e174843",
+          "src/learn/components/lesson-labs/landmark-architectures.css": "dd9c6afc446e87e8520f8d4121eda867714bcf9f0269ed26b0f5de3753506674",
+          "src/learn/data/curriculum/blueprints/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.js": "8135787c85babfe5dc056e7db1398e1a775439b8ee59d07ea07beb035e44ae1a",
+          "src/learn/data/landmark-architecture-measurements.json": "4f2e93335ec3ce52affbf903514cda7211c37bd42f9b60d77cc86e131bc9a7dc",
+          "src/learn/data/landmark-architecture-models.js": "3770bbbfb9426b2ba4870a753c6918088542114b0497bf7e16f242279723be28",
+          "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx": "1930fb8b84725d60380bc69c54cd934c21b4c1bbf7698f55a62ea6883b878545"
+        },
+        "independentReview": "docs/teaching/evidence/landmark-architectures-independent-review.json",
+        "integrationRecord": "docs/teaching/DEEP-LEARNING-CNN-IMPLEMENTATION.md"
+      },
+      "nextAction": "Both phases complete at revision 3. Preserve the original prepared checkpoint and reuse source-bound verification. New changes require a scoped request; learner/user acceptance is separate."
+    },
+    {
+      "revision": 4,
+      "deliveryMode": "full",
+      "record": "docs/teaching/concept-intuition/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/review.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-26T16:07:53.767Z",
+        "manuscript": "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/lesson.md",
+        "visualSpecifications": "docs/teaching/concept-intuition/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/review.md",
+        "files": {
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/lesson.md": "8d8acf2ae87189c9c6c25b8425479ac77d030e4c75623f7edd1ec6be28a3a126",
+          "docs/teaching/concept-intuition/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/review.md": "f50b2fd3f1195dc5665b5aa7e67b241c627158eeedc73b232884e3d969c94942",
+          "docs/teaching/concept-intuition/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/author-checks.json": "9a1747cf543d3c4caa3a0570b08cf3dd833a347874653789839dc5d389ef7036",
+          "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx": "6682262591d615ed137e1f30f8d31b591a7638fade2384b3c0cb1c3b1187eef6",
+          "src/learn/components/lesson-labs/LandmarkFamilyIntuition.jsx": "a6ba7f3e9784668a267e23c6ed7197f594fdd4db3f2e64c28a39165b418cc0a8",
+          "src/learn/components/lesson-labs/landmark-family-intuition.css": "99805f37e048160eab52f30f2ec4a5a1e15ebf90079c93715d80718b88abe5c3",
+          "scripts/generate-landmark-architecture-lesson.mjs": "3a7f306a0bbf22c556c624f968dc989574ee800b1e5fa21844896921a54aabdf"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-26T16:12:08.490Z",
+        "reviewedFiles": {
+          "docs/teaching/drafts/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/lesson.md": "8d8acf2ae87189c9c6c25b8425479ac77d030e4c75623f7edd1ec6be28a3a126",
+          "docs/teaching/concept-intuition/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/review.md": "f50b2fd3f1195dc5665b5aa7e67b241c627158eeedc73b232884e3d969c94942",
+          "docs/teaching/concept-intuition/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/author-checks.json": "9a1747cf543d3c4caa3a0570b08cf3dd833a347874653789839dc5d389ef7036",
+          "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx": "6682262591d615ed137e1f30f8d31b591a7638fade2384b3c0cb1c3b1187eef6",
+          "src/learn/components/lesson-labs/LandmarkFamilyIntuition.jsx": "a6ba7f3e9784668a267e23c6ed7197f594fdd4db3f2e64c28a39165b418cc0a8",
+          "src/learn/components/lesson-labs/landmark-family-intuition.css": "99805f37e048160eab52f30f2ec4a5a1e15ebf90079c93715d80718b88abe5c3",
+          "scripts/generate-landmark-architecture-lesson.mjs": "3a7f306a0bbf22c556c624f968dc989574ee800b1e5fa21844896921a54aabdf",
+          "docs/teaching/concept-intuition/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/independent-review.md": "49d02072506b196c96978370ba32989434237bebefa9bdbd029f30828c17936e",
+          "scripts/review-network-architecture-intuition.mjs": "5185333ed3ee2340f3d1f1d25474db08870c76a3bd6fee4311dac897be3a78c7",
+          "docs/teaching/concept-intuition/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/independent-checks.json": "b00950da0d3a3eb957f173f34c45dc6f8ab044a7b9d57721276fe986dbed666f",
+          "docs/teaching/concept-intuition/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/browser-checks.json": "6f7eebeb52da50b9cbb11b57c6acee616b05409f475a31af201711446a81528d",
+          "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+          "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+          "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+          "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+          "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+          "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+          "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+          "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+          "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+          "scripts/lib/lesson-opening-annotations.mjs": "b88656acef65c27dc1c34921a2b9df6e6e1dc3aa849d84692fb4b6f6bd47a990",
+          "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+          "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+          "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+          "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+          "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+          "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+          "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+        },
+        "evidence": {
+          "author": "docs/teaching/concept-intuition/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/author-checks.json",
+          "independent": "docs/teaching/concept-intuition/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/independent-checks.json",
+          "browser": "docs/teaching/concept-intuition/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/browser-checks.json",
+          "integration": "docs/teaching/concept-intuition/integration-checks.json"
+        },
+        "presentationReviews": [
+          "docs/teaching/lesson-navigation/presentation-review.json",
+          "docs/teaching/lesson-endings/presentation-review.json",
+          "docs/teaching/lesson-code-access/presentation-review.json",
+          "docs/teaching/lesson-code-access/copy-feedback-review.json"
+        ]
+      },
+      "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+    },
+    {
+      "revision": 5,
+      "deliveryMode": "full",
+      "record": "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/beginner-revision.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-29T16:16:57.121Z",
+        "manuscript": "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx",
+        "visualSpecifications": "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/beginner-revision.md",
+        "files": {
+          "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/beginner-revision.md": "ac1fa55e34a9d8bcb9db2551f0c33d29af4ddffd8a1e24f6071bb971e5beb82d",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/architecture-experiments.py": "553ed8083880c241c50d0fb0c9876c03d2599248b2aaef3cd87b633fa521312c",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/calculated-inputs.json": "51315455bc810213960d6c571fa3322d3e4c838439f9d9c665faa4e622e5bc91",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/data-provenance.md": "e350d04de348d9969543bd2688c42db4506039df61f9d0d0253d24148fc0b456",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/landmark_builders.py": "e7d6f297112e55a7fb5944941d9aecf339b9b6b56e778cd88030085de52e2363",
+          "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx": "ea01c1c4a0752b96e4b61533eaca554fd9988d4abebbb8ad2565f70e9bee4ac2"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-29T16:16:57.121Z",
+        "reviewedFiles": {
+          "docs/teaching/deep-learning-beginner/initialization-to-landmark-cnns-checks.json": "24f5d276886423c3c1ea80369b36019af5db8211490c2bcf63903c98b576745e",
+          "docs/teaching/deep-learning-beginner/initialization-to-landmark-cnns.md": "b78406dedd289b0667caf8f789ec8ae478bd320f40a0184f7945a814135dfa14",
+          "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/author-checks.json": "b0a37e92f1577e428bff0ffb1af5c6c42939d887c02778640622e9946fab7443",
+          "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/beginner-review.md": "67180dc52b3b43d916e0aaf5b46a290e944cbd6440e73528961910115d2f222a",
+          "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/beginner-revision.md": "ac1fa55e34a9d8bcb9db2551f0c33d29af4ddffd8a1e24f6071bb971e5beb82d",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/architecture-experiments.py": "553ed8083880c241c50d0fb0c9876c03d2599248b2aaef3cd87b633fa521312c",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/calculated-inputs.json": "51315455bc810213960d6c571fa3322d3e4c838439f9d9c665faa4e622e5bc91",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/data-provenance.md": "e350d04de348d9969543bd2688c42db4506039df61f9d0d0253d24148fc0b456",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/landmark_builders.py": "e7d6f297112e55a7fb5944941d9aecf339b9b6b56e778cd88030085de52e2363",
+          "scripts/generate-landmark-architecture-lesson.mjs": "b8eb4c515d69832136869468658bca400b24980d6ee30d13fccdf00741addf4d",
+          "scripts/verify-landmark-beginner.py": "106b2ebce475fd70a2238eb36b4d35d152169af1f0b4106568b780870f188943",
+          "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+          "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+          "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+          "src/learn/components/content/Callout.jsx": "810f228309aa7c3e616fcbbb87bc76e768e1ef5c599e57699a9595bee873e758",
+          "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+          "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+          "src/learn/components/content/Math.jsx": "427a466aaa33b2733c7b87cf9c2c8e2ed338a2f234764590b69fafc1b5952459",
+          "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+          "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+          "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+          "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+          "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+          "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+          "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+          "src/learn/components/lesson-labs/LandmarkAnatomyFigures.jsx": "99e8a21d430bb73c761e9facc9ad9fc0e61bbbfb3ae0b560f899990ef73eba00",
+          "src/learn/components/lesson-labs/LandmarkArchitectureLabs.jsx": "e1ed1e3e15eb67dc5da97b67b42db977f2feb66d7003d88063456b80141820c7",
+          "src/learn/components/lesson-labs/LandmarkFamilyIntuition.jsx": "a6ba7f3e9784668a267e23c6ed7197f594fdd4db3f2e64c28a39165b418cc0a8",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+          "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+          "src/learn/components/lesson-labs/landmark-anatomy.css": "7c9024182458244810bfbe7fdcd4fa86eb953a8b1d810594af25d64983b09f9d",
+          "src/learn/components/lesson-labs/landmark-architectures.css": "8cf9bb85cf36ba496ff485fb1b7230fdbc2d6ecfc384209b9f6d35859bb15136",
+          "src/learn/components/lesson-labs/landmark-family-intuition.css": "99805f37e048160eab52f30f2ec4a5a1e15ebf90079c93715d80718b88abe5c3",
+          "src/learn/components/lesson-labs/lessons.css": "83fec316b8b2c2665fba9ac98e68fbb961d90e7e6570bc416aed9f9f97369764",
+          "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+          "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838",
+          "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+          "src/learn/data/landmark-anatomy-data.json": "02384fb121c8c494cbcce79294276b6b34f80cb07178be1bc1003a18c4217dcc",
+          "src/learn/data/landmark-architecture-measurements.json": "4f2e93335ec3ce52affbf903514cda7211c37bd42f9b60d77cc86e131bc9a7dc",
+          "src/learn/data/landmark-architecture-models.js": "f75253f9afcd2b933b2db0d1a46647817067117f5e9355163accb8ef99795d23",
+          "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx": "ea01c1c4a0752b96e4b61533eaca554fd9988d4abebbb8ad2565f70e9bee4ac2",
+          "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+        },
+        "evidence": {
+          "author": "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/author-checks.json",
+          "independent": "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/beginner-review.md",
+          "integration": "docs/teaching/deep-learning-beginner/initialization-to-landmark-cnns-checks.json"
+        }
+      },
+      "nextAction": "Beginner buildup revision 5 (foundational anatomy, traced operation, composition and contrast throughout) is implemented, independently reviewed and integrated. User acceptance remains separate; revision 4 and the protected rollback copies are preserved. Further topics need a new scoped request."
+    },
+    {
+      "revision": 6,
+      "deliveryMode": "full",
+      "record": "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/reading-flow-revision.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-10-04T14:09:51.410Z",
+        "manuscript": "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx",
+        "visualSpecifications": "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/reading-flow-revision.md",
+        "files": {
+          "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/reading-flow-revision.md": "66770f6019c71f53c6389ae16b424cdf14c49fd91016c0eab90ad505c803aa36",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/architecture-experiments.py": "553ed8083880c241c50d0fb0c9876c03d2599248b2aaef3cd87b633fa521312c",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/calculated-inputs.json": "51315455bc810213960d6c571fa3322d3e4c838439f9d9c665faa4e622e5bc91",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/data-provenance.md": "e350d04de348d9969543bd2688c42db4506039df61f9d0d0253d24148fc0b456",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/landmark_builders.py": "e7d6f297112e55a7fb5944941d9aecf339b9b6b56e778cd88030085de52e2363",
+          "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx": "fb6b0e0f00760d7c1154b916d3ebbc4fba004bc8273e4922c6e3aaa08526804d"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-10-04T14:09:51.410Z",
+        "reviewedFiles": {
+          "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/author-checks-flow.json": "942d3ec7c893e47a727496e00e34a40134c8078b9844d6f623e52c66883206be",
+          "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/reading-flow-review.md": "b9fa5a60085a353d134953917df0ccec664bf28b9796bb73e60ffdb9d958e9b5",
+          "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/reading-flow-revision.md": "66770f6019c71f53c6389ae16b424cdf14c49fd91016c0eab90ad505c803aa36",
+          "docs/teaching/deep-learning-beginner/reading-flow-checks.json": "a485047de79156b7de04ce236a37407598cf3b7317dfc41f91fd96eb70ba2817",
+          "docs/teaching/deep-learning-beginner/reading-flow.md": "23896b3fb228efc2f80f1283ec33319faea8529cc8f36aa56328148e97048dab",
+          "docs/teaching/deep-learning-beginner/visual-vocabulary.md": "175f9b38a2db3182381992b57c1fbdf2d78d9bfe1aede2ba0131b5049797b37d",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/architecture-experiments.py": "553ed8083880c241c50d0fb0c9876c03d2599248b2aaef3cd87b633fa521312c",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/calculated-inputs.json": "51315455bc810213960d6c571fa3322d3e4c838439f9d9c665faa4e622e5bc91",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/data-provenance.md": "e350d04de348d9969543bd2688c42db4506039df61f9d0d0253d24148fc0b456",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "public/learn-assets/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/landmark_builders.py": "e7d6f297112e55a7fb5944941d9aecf339b9b6b56e778cd88030085de52e2363",
+          "scripts/verify-landmark-flow.mjs": "b15260491fa031f9336b4e3f8c74c702384c1609535c47791d65bc41d4468ab2",
+          "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+          "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+          "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+          "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+          "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+          "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+          "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+          "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+          "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+          "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+          "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+          "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+          "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+          "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+          "src/learn/components/lesson-endings.css": "62ca8c3249d3e360b0198e60c20ae6e459b5cf519233cb79f8fdc2be247e4f2a",
+          "src/learn/components/lesson-guide.css": "39ee8bb8a81f4a65517702cafe897c74967af59989cc0a0c64a747be3d0de6d1",
+          "src/learn/components/lesson-labs/LandmarkAnatomyFigures.jsx": "34b83deb50808310b2d49e57e4ef5205b62e7d3ff5c01422c587beb191492359",
+          "src/learn/components/lesson-labs/LandmarkArchitectureLabs.jsx": "02cdca094edf74aca9131ce8a454ee60630111ac82481e5364520400347b8df7",
+          "src/learn/components/lesson-labs/LandmarkFamilyIntuition.jsx": "8f1b78005962b2a71f055f666dadb86f04d1888f31ad7ae6c48fae9a5f97b22e",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+          "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+          "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+          "src/learn/components/lesson-labs/landmark-anatomy.css": "e3ce54442afc98116b176cb8d5f63f293ced9687c453a63812ba0324e50b5bd2",
+          "src/learn/components/lesson-labs/landmark-architectures.css": "ea84d605f79d13d88a33ee93925bb8a9411606e38d74724760796a22e94816cf",
+          "src/learn/components/lesson-labs/landmark-family-intuition.css": "37865bcbeda898f33e31dd4f96346d8f6ace7137cf17dd9ef8d3debbf15761fd",
+          "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+          "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+          "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+          "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838",
+          "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+          "src/learn/data/landmark-anatomy-data.json": "02384fb121c8c494cbcce79294276b6b34f80cb07178be1bc1003a18c4217dcc",
+          "src/learn/data/landmark-architecture-measurements.json": "4f2e93335ec3ce52affbf903514cda7211c37bd42f9b60d77cc86e131bc9a7dc",
+          "src/learn/data/landmark-architecture-models.js": "f75253f9afcd2b933b2db0d1a46647817067117f5e9355163accb8ef99795d23",
+          "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx": "fb6b0e0f00760d7c1154b916d3ebbc4fba004bc8273e4922c6e3aaa08526804d",
+          "src/learn/learning-base.css": "78c1e8b17f8595cd67dc5c2515b9215de404adbf9b13f84f4b6a90f23e119d34",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/proposed-reconciliation-packet.json": "f0997fe6a934359b582244070833b6e135fe35390426dc90e9ee5237f9dcc014",
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/report.md": "77e1b1b5375773669ade95cb009824ce59f7e6b5e6f5b10d6a64e13a6d9eb07f",
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-reconciliation-acceptance.json": "e7bf0a244d3d46fb7c7bc9083e93df62068bd33d440bd7fbb87283a5452ea298"
+        },
+        "evidence": {
+          "author": "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/author-checks-flow.json",
+          "independent": "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/reading-flow-review.md",
+          "integration": "docs/teaching/deep-learning-beginner/reading-flow-checks.json"
+        },
+        "presentationReviews": [
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-reconciliation-acceptance.json",
+          {
+            "date": "2026-10-22",
+            "record": "docs/teaching/reader-text-size/presentation-review.json",
+            "review": "docs/teaching/reader-text-size/README.md",
+            "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+          },
+          {
+            "date": "2026-11-27",
+            "record": "docs/teaching/table-presentation/presentation-review.json",
+            "review": "docs/teaching/table-presentation/README.md",
+            "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+          },
+          {
+            "date": "2026-11-27",
+            "record": "docs/teaching/code-presentation/presentation-review.json",
+            "review": "docs/teaching/code-presentation/README.md",
+            "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+          }
+        ]
+      },
+      "nextAction": "Reading-flow revision (picture first, no card chrome, minimal in-flow labs, continuous bridges, module visual vocabulary) is implemented, independently reviewed with confirmed closure, and integrated. User acceptance remains separate; earlier revisions and the protected rollback copies are preserved. Further topics need a new scoped request."
+    }
+  ]
+}

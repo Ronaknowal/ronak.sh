@@ -1,4 +1,4 @@
-"""N3: immutable population whitening using the exact taught PCA dependencies."""
+"""Read-only population whitening built on the PCA lesson's files."""
 from dataclasses import dataclass
 import numpy as np
 from centered_pca import CenteredPCA, real_table
@@ -26,10 +26,10 @@ class PopulationWhitening:
     def fit(cls, values, k):
         x = real_table(values)
         if isinstance(k, bool) or not isinstance(k, (int, np.integer)) or k < 1:
-            raise ValueError("ICA requires a positive integer retained count")
+            raise ValueError("ICA requires a positive integer kept count")
         base = CenteredPCA.fit(x, k)
         if k > base.numerical_rank:
-            raise ValueError("Retained count exceeds positive numerical rank")
+            raise ValueError("Kept count exceeds positive numerical rank")
         sample = WhitenedPCA.from_fitted(base)
         conversion = np.sqrt(base.n / (base.n - 1))
         K = conversion * base.directions / sample.factors[:, None]
@@ -65,7 +65,7 @@ def main():
     print("query_white", model.transform(query), "query_roundtrip", model.inverse_transform(model.transform(query)))
     plane = np.column_stack([S, np.zeros(4)])
     fitted_plane = PopulationWhitening.fit(plane, 2)
-    print("plane_query_retained", fitted_plane.inverse_transform(fitted_plane.transform([[1., -1., 1.]])))
+    print("plane_query_kept", fitted_plane.inverse_transform(fitted_plane.transform([[1., -1., 1.]])))
     for label, values, k in [("rank", plane, 3), ("zero_count", x, 0), ("constant", np.ones((4, 2)), 1)]:
         try:
             PopulationWhitening.fit(values, k)

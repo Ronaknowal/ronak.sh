@@ -1,0 +1,605 @@
+{
+ "url": "http://localhost:7051/learn/topic/vector-databases",
+ "widths": {
+  "390": {
+   "htmlFont": "32px",
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "column": 350,
+   "cut": {
+    "words": [],
+    "wordsInScrollers": 1
+   },
+   "tables": [
+    {
+     "mode": "cards",
+     "overflow": 0
+    },
+    {
+     "mode": "cards",
+     "overflow": 0
+    },
+    {
+     "mode": "cards",
+     "overflow": 0
+    },
+    {
+     "mode": "cards",
+     "overflow": 0
+    }
+   ],
+   "drawings": [
+    {
+     "name": "A passage from document 17, version v3, page 4 is ",
+     "width": 350,
+     "height": 871,
+     "minLabel": 14.5833
+    },
+    {
+     "name": "Six records on a 0 to 5 grid: A at (1, 0), public;",
+     "width": 350,
+     "height": 353,
+     "minLabel": 14.5833
+    },
+    {
+     "name": "Three centroids, L0 at (0, 0), L1 at (4, 0), L2 at",
+     "width": 350,
+     "height": 353,
+     "minLabel": 14.5833
+    },
+    {
+     "name": "A ten-node graph drawn three times as layers 2, 1 ",
+     "width": 350,
+     "height": 528,
+     "minLabel": 14.5833
+    },
+    {
+     "name": "Two ranked lists. Lexical: A, B, C. Vector: C, B, ",
+     "width": 350,
+     "height": 307,
+     "minLabel": 14.5833
+    }
+   ],
+   "defaultIssues": [],
+   "minLabel": 14.5833,
+   "labs": [
+    {
+     "lab": 0,
+     "sync": true,
+     "states": 15606,
+     "minLabel": 14.5833,
+     "sweepIssues": [],
+     "sweepIssueCount": 0,
+     "fullStates": 54,
+     "fullIssues": [],
+     "fullIssueCount": 0,
+     "controls": [
+      {
+       "control": "Cosine",
+       "changedDrawings": 1,
+       "distance": 317
+      },
+      {
+       "control": "Dot product",
+       "changedDrawings": 1,
+       "distance": 400
+      },
+      {
+       "control": "Squared L2",
+       "changedDrawings": 1,
+       "distance": 483
+      },
+      {
+       "control": "Public only",
+       "changedDrawings": 1,
+       "distance": 624
+      },
+      {
+       "control": "All six",
+       "changedDrawings": 1,
+       "distance": 707
+      },
+      {
+       "control": "Query x: 1",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Query y: 1",
+       "changedDrawings": 1,
+       "distance": 195
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 866,
+      "drawingHeight": 353,
+      "screen": 844
+     }
+    },
+    {
+     "lab": 1,
+     "sync": true,
+     "states": 7803,
+     "minLabel": 14.5833,
+     "sweepIssues": [],
+     "sweepIssueCount": 0,
+     "fullStates": 27,
+     "fullIssues": [],
+     "fullIssueCount": 0,
+     "controls": [
+      {
+       "control": "1",
+       "changedDrawings": 1,
+       "distance": 365
+      },
+      {
+       "control": "2",
+       "changedDrawings": 1,
+       "distance": 365
+      },
+      {
+       "control": "3",
+       "changedDrawings": 1,
+       "distance": 365
+      },
+      {
+       "control": "Query x: 2.1",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Query y: 0",
+       "changedDrawings": 1,
+       "distance": 195
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 524,
+      "drawingHeight": 353,
+      "screen": 844
+     }
+    }
+   ],
+   "errors": []
+  },
+  "768": {
+   "htmlFont": "32px",
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "column": 691,
+   "cut": {
+    "words": [],
+    "wordsInScrollers": 1
+   },
+   "tables": [
+    {
+     "mode": "table",
+     "overflow": 0
+    },
+    {
+     "mode": "cards",
+     "overflow": 0
+    },
+    {
+     "mode": "table",
+     "overflow": 0
+    },
+    {
+     "mode": "cards",
+     "overflow": 0
+    }
+   ],
+   "drawings": [
+    {
+     "name": "A passage from document 17, version v3, page 4 is ",
+     "width": 691,
+     "height": 1433,
+     "minLabel": 24
+    },
+    {
+     "name": "Six records on a 0 to 5 grid: A at (1, 0), public;",
+     "width": 521,
+     "height": 528,
+     "minLabel": 24
+    },
+    {
+     "name": "Three centroids, L0 at (0, 0), L1 at (4, 0), L2 at",
+     "width": 521,
+     "height": 528,
+     "minLabel": 24
+    },
+    {
+     "name": "A ten-node graph drawn three times as layers 2, 1 ",
+     "width": 691,
+     "height": 869,
+     "minLabel": 24
+    },
+    {
+     "name": "Two ranked lists. Lexical: A, B, C. Vector: C, B, ",
+     "width": 691,
+     "height": 504,
+     "minLabel": 24
+    }
+   ],
+   "defaultIssues": [],
+   "minLabel": 24,
+   "labs": [
+    {
+     "lab": 0,
+     "sync": true,
+     "states": 15606,
+     "minLabel": 24,
+     "sweepIssues": [],
+     "sweepIssueCount": 0,
+     "fullStates": 54,
+     "fullIssues": [],
+     "fullIssueCount": 0,
+     "controls": [
+      {
+       "control": "Cosine",
+       "changedDrawings": 1,
+       "distance": 317
+      },
+      {
+       "control": "Dot product",
+       "changedDrawings": 1,
+       "distance": 317
+      },
+      {
+       "control": "Squared L2",
+       "changedDrawings": 1,
+       "distance": 317
+      },
+      {
+       "control": "Public only",
+       "changedDrawings": 1,
+       "distance": 458
+      },
+      {
+       "control": "All six",
+       "changedDrawings": 1,
+       "distance": 458
+      },
+      {
+       "control": "Query x: 1",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Query y: 1",
+       "changedDrawings": 1,
+       "distance": 195
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 528,
+      "drawingHeight": 528,
+      "screen": 1024
+     }
+    },
+    {
+     "lab": 1,
+     "sync": true,
+     "states": 7803,
+     "minLabel": 24,
+     "sweepIssues": [],
+     "sweepIssueCount": 0,
+     "fullStates": 27,
+     "fullIssues": [],
+     "fullIssueCount": 0,
+     "controls": [
+      {
+       "control": "1",
+       "changedDrawings": 1,
+       "distance": 317
+      },
+      {
+       "control": "2",
+       "changedDrawings": 1,
+       "distance": 317
+      },
+      {
+       "control": "3",
+       "changedDrawings": 1,
+       "distance": 317
+      },
+      {
+       "control": "Query x: 2.1",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Query y: 0",
+       "changedDrawings": 1,
+       "distance": 195
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 387,
+      "drawingHeight": 528,
+      "screen": 1024
+     }
+    }
+   ],
+   "errors": []
+  },
+  "1280": {
+   "htmlFont": "32px",
+   "scrollWidth": 1280,
+   "clientWidth": 1280,
+   "column": 760,
+   "cut": {
+    "words": [],
+    "wordsInScrollers": 1
+   },
+   "tables": [
+    {
+     "mode": "table",
+     "overflow": 0
+    },
+    {
+     "mode": "cards",
+     "overflow": 0
+    },
+    {
+     "mode": "table",
+     "overflow": 0
+    },
+    {
+     "mode": "table",
+     "overflow": 0
+    }
+   ],
+   "drawings": [
+    {
+     "name": "A passage from document 17, version v3, page 4 is ",
+     "width": 760,
+     "height": 1433,
+     "minLabel": 24
+    },
+    {
+     "name": "Six records on a 0 to 5 grid: A at (1, 0), public;",
+     "width": 521,
+     "height": 528,
+     "minLabel": 24
+    },
+    {
+     "name": "Three centroids, L0 at (0, 0), L1 at (4, 0), L2 at",
+     "width": 521,
+     "height": 528,
+     "minLabel": 24
+    },
+    {
+     "name": "A ten-node graph drawn three times as layers 2, 1 ",
+     "width": 760,
+     "height": 869,
+     "minLabel": 24
+    },
+    {
+     "name": "Two ranked lists. Lexical: A, B, C. Vector: C, B, ",
+     "width": 760,
+     "height": 504,
+     "minLabel": 24
+    }
+   ],
+   "defaultIssues": [],
+   "minLabel": 24,
+   "labs": [
+    {
+     "lab": 0,
+     "sync": true,
+     "states": 15606,
+     "minLabel": 24,
+     "sweepIssues": [],
+     "sweepIssueCount": 0,
+     "fullStates": 54,
+     "fullIssues": [],
+     "fullIssueCount": 0,
+     "controls": [
+      {
+       "control": "Cosine",
+       "changedDrawings": 1,
+       "distance": 317
+      },
+      {
+       "control": "Dot product",
+       "changedDrawings": 1,
+       "distance": 317
+      },
+      {
+       "control": "Squared L2",
+       "changedDrawings": 1,
+       "distance": 317
+      },
+      {
+       "control": "Public only",
+       "changedDrawings": 1,
+       "distance": 458
+      },
+      {
+       "control": "All six",
+       "changedDrawings": 1,
+       "distance": 458
+      },
+      {
+       "control": "Query x: 1",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Query y: 1",
+       "changedDrawings": 1,
+       "distance": 195
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 528,
+      "drawingHeight": 528,
+      "screen": 900
+     }
+    },
+    {
+     "lab": 1,
+     "sync": true,
+     "states": 7803,
+     "minLabel": 24,
+     "sweepIssues": [],
+     "sweepIssueCount": 0,
+     "fullStates": 27,
+     "fullIssues": [],
+     "fullIssueCount": 0,
+     "controls": [
+      {
+       "control": "1",
+       "changedDrawings": 1,
+       "distance": 317
+      },
+      {
+       "control": "2",
+       "changedDrawings": 1,
+       "distance": 317
+      },
+      {
+       "control": "3",
+       "changedDrawings": 1,
+       "distance": 317
+      },
+      {
+       "control": "Query x: 2.1",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Query y: 0",
+       "changedDrawings": 1,
+       "distance": 195
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 387,
+      "drawingHeight": 528,
+      "screen": 900
+     }
+    }
+   ],
+   "errors": []
+  }
+ },
+ "text": {
+  "rawNotation": [
+   "oading program…Download vector_retrieval.pyThe scratch funct",
+   "programme printed:Outputvector_retrieval-output.txtCopyDownl",
+   "ddata provenanceDownloadvector_retrieval.pyDownload vector_r",
+   "or_retrieval.pyDownload vector_retrieval.pyDownload○ Mark as"
+  ],
+  "processWords": [
+   " · Faiss examples run in your own environment.Change the ava",
+   " recall on filtered workloads.Authorization filters must be ",
+   "periment lets Faiss train its own three centroids. Keeping t"
+  ],
+  "runOns": [
+   "cs on this routeLearning compass11 sectionsFollow one query ",
+   "ge.doc-17 · version v3 · page 4passage text and its sourceen",
+   "n “papers”dim 4 · cosineIDvector17-40.1−0.40.90.2access: pub",
+   "cosineIDvector17-40.1−0.40.90.2access: public · v317-50−0.30",
+   "ess: public · v317-50−0.30.90.2access: public · v322-10.2−0.",
+   "s: public · v322-10.2−0.30.80.3access: restricted · v1index ",
+   ".30.80.3access: restricted · v1index over the IDs17-417-522-",
+   "ry q, same encoder0.1−0.30.80.3qscore with the index22-10.99",
+   "1−0.30.80.3qscore with the index22-10.994restricted: removed",
+   "3qscore with the index22-10.994restricted: removed17-40.9891",
+   "ndex22-10.994restricted: removed17-40.98917-50.985eligible o",
+   "cted: removed17-40.98917-50.985eligible only, top 2117-4217-",
+   "5eligible only, top 2117-4217-5fetch the source by IDdoc-17 ",
+   ".layer 2: entry layeragqlayer 1achgqlayer 0: every nodeaibcd",
+   "ector list C, B, D.lexicalvector11/61AC1/6121/62BB1/6231/63C",
+   "/61AC1/6121/62BB1/6231/63CD1/63fused: add 1/(60 + rank)1C1/6"
+  ],
+  "leftRight": [
+   "over a NumPy array can be the right baseline; a database is ",
+   ".Now add eligibility. The map below holds six records, four ",
+   "cord, exactly as in the table above.Why a filter belongs ins",
+   "der. Deleting one returned ID left 119 records. Faiss IVFFla",
+   "n a local programme; the maps above do not contain their inp",
+   "ion, labs, code and exercises above are self-contained.Code "
+  ]
+ },
+ "leaks": [
+  {
+   "task": 1,
+   "hits": []
+  },
+  {
+   "task": 2,
+   "hits": []
+  },
+  {
+   "task": 3,
+   "hits": [
+    "0.29 … : every nodeaibcdtfehgqSquared distances to q: a 20.29, i 11.25, b 4.64, c 4.36, d 1, t 0."
+   ]
+  },
+  {
+   "task": 4,
+   "hits": []
+  }
+ ],
+ "practiceText": "8. Practice: defend a retrieval contract\n\nSolve these on paper or in a local programme; the maps above do not contain their inputs.\n\n1. A length-sensitive winner\n\nFor q = (1, 0), compare A = (1, 0) and B = (3, 1) using dot product, cosine and squared L2. Which rankings change after normalizing both records?\n\nSolution\n\nDot: B wins 3 versus 1. Cosine: A wins 1 versus 3/√10. L2: A wins 0 versus 5. Unit-normalized records make dot equal cosine for this unit query, and normalized squared L2 = 2 − 2 cos; all prefer A. The normalization changes the retrieval contract.\n\n2. Size the fetch for a selective tenant\n\nA support-ticket index serves many tenants. One tenant has 2% of the tickets, and its queries need k = 3 results. Suppose the search fetches the global top n and then filters, and treat each fetched ticket as belonging to the tenant independently with probability 0.02. Fetching 3/0.02 = 150 sounds enough. What is the probability that 150 fetched tickets contain at least three of the tenant's? What is the smallest n that makes it at least 0.99, and what does the remaining 1% mean?\n\nHint\n\nThe number of eligible tickets among n is binomial with p = 0.02. Compute 1 − P(0) − P(1) − P(2).\n\nSolution\n\nWith n = 150, P(at least 3) = 1 − 0.98¹⁵⁰ − 150 · 0.02 · 0.98¹⁴⁹ − (150 · 149 / 2) · 0.02² · 0.98¹⁴⁸ ≈ 0.579: more than four queries in ten come back short. The probability first reaches 0.99 at n = 418 (0.9901; n = 417 gives 0.98999). Even then about one query in a hundred returns fewer than three tickets, and the independence assumption is optimistic: if the tenant's tickets lie far from typical queries, the fetched prefix holds fewer of them. Filtering inside the search returns the tenant's best three whenever three exist.\n\n3. Predict what a wider graph search can buy\n\nOn 200 judged queries, exact search reaches precision@5 = 0.31 and an HNSW index with ef = 64 reaches 0.29; the HNSW results have recall@5 = 0.96 against exact search. A colleague proposes ef = 512 to fix the poor precision. What is the most that change can do, and where should the next experiment go?\n\nHint\n\nAs ef grows, what does the HNSW result list converge to?\n\nSolution\n\nRaising ef pushes recall toward 1, so the HNSW results converge to the exact results and precision@5 converges to 0.31: about two more relevant results per hundred retrieved, at a higher query cost. Exact search itself is poor, so the problem lies upstream of the index: the encoder, query and document processing, chunking, corpus coverage or the relevance definition. Run the next experiment there, and keep reporting both precision and ANN recall so the two failures stay separate.\n\n4. Extend the runnable collection\n\nAdd a source-version payload, exclude one version, and compare filtered library results with the exact oracle. Test no eligible records, k larger than eligible count, duplicate vectors, a zero cosine query and deletion of an unknown ID.\n\nAcceptance criteria\n\nThe two implementations agree on scores and eligibility; tie ordering is explicitly handled. Empty results are valid, not padded. The scratch cosine query rejects zero. The database's unknown-ID delete behavior is taken from the actual API. Changing metadata changes eligibility without silently altering stored vectors.",
+ "errors": [],
+ "labelcheck": {
+  "labelcheck-390.json": [],
+  "labelcheck-768.json": [],
+  "labelcheck-1280.json": [],
+  "labelcheck-fill-390.json": [],
+  "labelcheck-fill-768.json": [],
+  "labelcheck-fill-1280.json": []
+ },
+ "labelcheckLabs": {
+  "labelcheck-390.json": [
+   [
+    125,
+    0
+   ],
+   [
+    122,
+    0
+   ]
+  ],
+  "labelcheck-1280.json": [
+   [
+    125,
+    0
+   ],
+   [
+    123,
+    0
+   ]
+  ],
+  "labelcheck-fill-390.json": [
+   [
+    125,
+    0
+   ],
+   [
+    122,
+    0
+   ]
+  ],
+  "labelcheck-fill-1280.json": [
+   [
+    125,
+    0
+   ],
+   [
+    123,
+    0
+   ]
+  ]
+ }
+}

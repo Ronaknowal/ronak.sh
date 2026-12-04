@@ -1,0 +1,17 @@
+{
+  "build": "dist-fix-imb, production build of the working tree, served on port 7023; Edge persistent profile default_font_size 32; computed html 32px at 390, 768, 1280",
+  "pageErrors": {"390": 0, "768": 0, "1280": 0},
+  "pageOverflowPx": {"390": 0, "768": 0, "1280": 0},
+  "sidewaysScrollersInLesson": {"390": 0, "768": 0, "1280": 0},
+  "minimumDrawingLabelPx": {"390": 12.4, "768": 24.4, "1280": 26.8},
+  "labelcheck": {"svgs": 16, "texts": 214, "labStatesSwept390": 180, "issues": {"390": 0, "768": 0, "1280": 0}, "sweep": "every select option, 21 values per slider, all sliders at max and at min, Reset"},
+  "controlDistance_ctrldiffg": {"390": {"controls": 17, "overOneScreen": 0, "largestPx": 536, "screen": 844}, "1280": {"controls": 17, "overOneScreen": 0, "largestPx": 388, "screen": 900}, "noDrawingChange": ["Show all 200 (table excerpt button, changes no drawing by design)"]},
+  "drawingToControlsGap_ctrlgap2": {"390": "28px for all five labs", "1280": "28px for all five labs"},
+  "textclip": {"390": 0, "768": 0, "1280": 0},
+  "selectOptionWidth": {"390": 0, "768": 0, "1280": 0},
+  "renderedNotationHits": "19 per width, all underscores in file names (imbalance_models.py) and protein IDs (PMP1_YEAST) or the function name average_precision_score; no raw TeX, ^ or braces",
+  "literalWords": {"NaN": 0, "Infinity": 0, "null": 0, "undefined": "5, all explanatory prose (precision is undefined when nothing is selected, and similar)"},
+  "revisionWords": "only 'new sensor' in practice 10 (subject matter)",
+  "practiceLeakCheck": "node docs/teaching/skill-conformance-review/imbalanced-learning-smote-cost-sensitive-learning/practice-leak-check.mjs -> pass",
+  "jsxCommaText": "node scripts/find-jsx-comma-text.mjs on the four changed .jsx files -> no findings"
+}

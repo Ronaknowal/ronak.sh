@@ -25,15 +25,12 @@ print("column with axis:", X[:, :1].tolist(), X[:, :1].shape)
 row_mask = X[:, 0] >= 24
 print("row mask:", row_mask.tolist())
 print("whole rows:", X[row_mask].tolist(), X[row_mask].shape)
-print("cells:", X[X >= 24].tolist(), X[X >= 24].shape)
-both = (X[:, 0] >= 24) & (X[:, 1] < 30)
-print("both conditions:", X[both].tolist())`,
+print("cells:", X[X >= 24].tolist(), X[X >= 24].shape)`,
     output: `column: [18.0, 24.0, 30.0] (3,)
 column with axis: [[18.0], [24.0], [30.0]] (3, 1)
 row mask: [False, True, True]
 whole rows: [[24.0, 26.0], [30.0, 32.0]] (2, 2)
-cells: [24.0, 26.0, 30.0, 32.0] (4,)
-both conditions: [[24.0, 26.0]]`,
+cells: [24.0, 26.0, 30.0, 32.0] (4,)`,
   },
   memory: {
     code: `import numpy as np
@@ -65,12 +62,12 @@ direct assignment: [7.0, 99.0, 7.0]`,
 X = np.array([[18, 20], [24, 26], [30, 32]], dtype=np.float64)
 offsets = np.array([2, 4])
 print("per sensor:", (X - offsets).tolist())
-time_offsets = np.array([1, 2, 3])
+t = np.array([1, 2, 3])  # one offset per time
 try:
-    X - time_offsets
+    X - t
 except ValueError:
     print("(3, 2) and (3,) do not broadcast")
-print("per time:", (X - time_offsets[:, None]).tolist())
+print("per time:", (X - t[:, None]).tolist())
 v = np.array([18, 24, 30])
 print("pairwise:", (v[:, None] - v).tolist())`,
     output: `per sensor: [[16.0, 16.0], [22.0, 22.0], [28.0, 28.0]]
@@ -146,6 +143,8 @@ array sensor means: [22.0, 22.0]`,
 X = np.array([[18, 20], [24, 26], [30, 32]], dtype=np.float64)
 print("transpose:", X.T.tolist())
 print("reshape:", X.reshape(2, 3).tolist())
+print("views:", np.shares_memory(X, X.T), np.shares_memory(X, X.reshape(2, 3)))
+print("strides:", X.T.strides, X.reshape(2, 3).strides)
 v = X[:, 0]
 print("v and v.T:", v.shape, v.T.shape)
 print("new column axis:", v[:, None].shape)
@@ -155,6 +154,8 @@ print("two runs:", np.stack([X, X], axis=0).shape)
 print("regular samples:", np.linspace(0, 1, 3).tolist())`,
     output: `transpose: [[18.0, 24.0, 30.0], [20.0, 26.0, 32.0]]
 reshape: [[18.0, 20.0, 24.0], [26.0, 30.0, 32.0]]
+views: True True
+strides: (8, 16) (24, 8)
 v and v.T: (3,) (3,)
 new column axis: (3, 1)
 another time: (4, 2)

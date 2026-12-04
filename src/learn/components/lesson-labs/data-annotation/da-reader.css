@@ -1,0 +1,72 @@
+/* Data Annotation lesson: inline drawings, the judgment board and tables.
+   Neutral charcoal ground with the site amber for agreement and focus. Colour
+   roles are declared in DaShared.jsx; every colour also has a label or shape. */
+
+.da-lesson { min-width: 0; }
+.da-lesson > * { min-width: 0; max-width: 100%; }
+.da-lesson p, .da-lesson li, .da-lesson figcaption { overflow-wrap: break-word; }
+.da-lesson a, .da-lesson code { overflow-wrap: anywhere; }
+.da-lesson .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .3em; }
+
+/* Drawings: laid out in CSS pixels at their measured width. */
+.da-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .6rem 0; contain: inline-size; overflow: hidden; }
+.da-lesson .da-canvas svg { display: block; width: auto; max-width: 100%; height: auto; margin: 0; overflow: visible; }
+.da-lesson .da-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; fill: #d6d6d6; }
+.da-label { paint-order: stroke; stroke: #050505; stroke-width: 4px; stroke-linejoin: round; }
+
+/* Figures sit in the reading flow: no frame, no fill. */
+.da-figure { margin: 2rem 0 1.6rem; padding: 0; border: 0; min-width: 0; max-width: 100%; }
+.da-figure figcaption { margin: .8rem 0 1rem; line-height: 1.7; }
+
+/* Controls directly under the drawing they change. */
+.da-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .8rem 1.4rem; margin: .6rem 0 .9rem; max-width: 100%; }
+.da-field { display: flex; flex-direction: column; gap: .35rem; flex: 1 1 13rem; max-width: 26rem; min-width: 0; line-height: 1.5; }
+.da-field output { color: #f0ce82; font-variant-numeric: tabular-nums; }
+.da-field input[type="range"] { width: 100%; min-width: 0; accent-color: #e0b16c; min-height: 2.2rem; padding: 0; border: 0; background: none; }
+.da-choice-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+.da-lesson :is(.da-controls, .da-excerpt) button {
+  font: inherit; color: #e5ddce; background: #151515; border: 1px solid #5a5f65; border-radius: 3px;
+  min-height: 2.75rem; padding: .4rem .7rem; max-width: 100%; box-sizing: border-box; cursor: pointer;
+  white-space: normal; text-align: left;
+}
+.da-lesson .da-controls button[aria-pressed="true"] { border-color: #e0b16c; background: #2b2415; color: #f6e3bd; }
+.da-lesson :is(.da-controls, .da-excerpt) :is(button, input):focus-visible { outline: 3px solid #e0b16c; outline-offset: 3px; }
+.da-readout { border-left: 2px solid #e0b16c; padding-left: .85rem; line-height: 1.75; margin: .6rem 0 1rem; }
+
+/* Tables: wrap first, then cards; long tables show a bounded excerpt. */
+.da-table-wrap { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.da-table { border-collapse: collapse; width: 100%; line-height: 1.55; }
+.da-table caption, .da-table-caption { text-align: left; font-weight: 500; padding: .4rem 0 .6rem; margin: 0; line-height: 1.55; }
+.da-table :is(th, td) { border-bottom: 1px solid #3a3e43; padding: .5rem .6rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.da-table th { font-weight: 500; }
+.da-table thead th { color: #c9ccd0; }
+.da-cards ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.da-cards li { border-left: 2px solid #4a4f55; padding: .3rem 0 .3rem .8rem; }
+.da-cards dl { margin: 0; display: grid; gap: .25rem; }
+.da-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; }
+.da-cards dt { color: #aeb3b8; }
+.da-cards dt::after { content: ':'; }
+.da-cards dd { margin: 0; overflow-wrap: break-word; min-width: 0; }
+.da-excerpt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; line-height: 1.6; }
+
+/* Practice keeps its disclosures. */
+.da-practice details { border-left: 2px solid #77623b; padding: .7rem 1rem; }
+.da-practice summary { color: #e2b55a; cursor: pointer; line-height: 1.6; }
+.da-practice details + details { margin-top: .65rem; }
+
+.da-key { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .3rem 0 .6rem; font-size: .85rem; line-height: 1.6; color: #c9ccd0; }
+.da-key > span { display: inline-flex; align-items: center; gap: .4rem; }
+.da-lesson .da-key svg { flex: none; width: 30px; height: 14px; max-width: none; margin: 0; display: inline-block; }
+
+.da-reset { flex: 0 0 auto; }
+.da-figure figcaption + figcaption { margin-top: 0; }
+
+/* Judgment board: each cell is a button inside the drawing. */
+.da-lesson .da-canvas svg .da-cell { cursor: pointer; }
+.da-lesson .da-canvas svg .da-cell:focus { outline: none; }
+.da-lesson .da-canvas svg .da-cell:focus-visible .da-cell-ring { stroke: #ffffff; stroke-width: 3px; }
+.da-lesson .da-canvas svg .da-cell:hover .da-cell-ring { stroke-width: 2.6px; }
+.da-lesson .da-derivation { margin: 1rem 0 1.2rem; }
+.da-lesson .da-messages { margin: .4rem 0 1.2rem; padding-left: 1.8rem; line-height: 1.7; }
+.da-lesson .da-messages li { padding-block: .1rem; }
+.da-lesson .da-messages strong { color: #7cc4d0; font-weight: 500; }

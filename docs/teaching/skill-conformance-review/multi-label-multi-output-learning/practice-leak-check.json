@@ -1,0 +1,48 @@
+{
+ "arithmetic": {
+  "calc C marginals": true,
+  "calc C mode": true,
+  "calc C greedy AB": true,
+  "calc C greedy BA": true,
+  "calc C hamming": true,
+  "calc C subset": true,
+  "calc E": true,
+  "calc F": true,
+  "calc G": true,
+  "calc I raw": true,
+  "calc I kWh": true,
+  "calc J": true
+ },
+ "reach": {
+  "reach C counts editor": true,
+  "reach E context lab uses one rate for both labels": true,
+  "reach G weighting lab has one positive weight and no cost decision": true,
+  "reach I partition labs hold four rows": true,
+  "reach J feature-row lab has two output columns": true
+ },
+ "phrases": {
+  ".385": [],
+  ".065": [],
+  ".255": [],
+  ".295": [],
+  ".536": [],
+  ".398": [],
+  "router": [],
+  ".6,.6,.6": [],
+  "[.6,.6,.6,.3]": [],
+  "weight 6": [],
+  "q=.6": [],
+  "screening": [],
+  "0,0,2,2,2": [],
+  "[0,0,0,60,60]": [],
+  "3603": [],
+  "2704": [],
+  "4.0027": [],
+  "(2,−1,2)": [],
+  "1.2,−.6,1.2": [],
+  ".8,0,.8": [],
+  "λ=1.2": [],
+  ".26/.40": []
+ },
+ "failures": []
+}

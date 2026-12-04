@@ -1,84 +1,91 @@
-.python-foundations .pyf-lab { margin: 28px 0; padding: clamp(15px, 3vw, 25px); border: 1px solid #55472f; background: #151512; border-radius: 8px; color: #cec9bd; }
-.pyf-lab h3 { color: #f0eadf; margin: 5px 0 14px; font-size: 21px; line-height: 1.35; }
-.pyf-lab p { font-size: 14px; line-height: 1.75; }
-.pyf-eyebrow { font-size: 10px !important; letter-spacing: .14em; color: #c9a963; margin: 0; }
-.pyf-predict { margin: 0 0 18px; }
-.pyf-options { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
-.pyf-options label { flex: 1 1 180px; display: grid; gap: 7px; font-size: 12px; color: #d6c8a9; }
-.pyf-options select { width: 100%; min-width: 0; min-height: 44px; padding: 9px 10px; color: #eee8dd; background: #21211b; border: 1px solid #655639; border-radius: 5px; font: inherit; }
-.pyf-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 18px 0 12px; }
-.pyf-controls button { min-height: 44px; border: 1px solid #6b5837; border-radius: 4px; background: #29251b; color: #f0deaf; padding: 9px 12px; font: inherit; font-size: 12px; cursor: pointer; }
-.pyf-controls button:disabled { opacity: .45; cursor: default; }
-.pyf-controls span { font-size: 11px; font-variant-numeric: tabular-nums; color: #bcb7aa; margin-left: auto; }
-.python-foundations :is(button, select, summary, [tabindex]):focus-visible { outline: 2px solid #efd492; outline-offset: 3px; }
-.pyf-code { overflow-x: auto; padding: 11px 0; background: #0e100e; border: 1px solid #35372d; border-radius: 5px; font-size: 12px; line-height: 1.85; }
-.pyf-code > div { display: flex; min-width: max-content; padding: 2px 12px 2px 0; border-left: 3px solid transparent; }
-.pyf-code > div > span { color: #848577; width: 30px; flex: 0 0 30px; text-align: center; }
-.pyf-code code { white-space: pre; background: none; color: #dedacc; padding: 0; font-size: inherit; }
-.pyf-code > .is-active { background: #363022; border-left-color: #d0ac67; }
+/* Python basics lesson: drawings and investigations sit in the reading flow (no card frame).
+   Sizes are in em of the reader's prose size, so they follow the reader's text setting.
+   Palette: neutral charcoal structure, amber for change/selection/path taken, grey dashes for finished or unreachable. */
+.python-foundations .pyf-fig,
+.python-foundations .pyf-lab { margin: 1.6em 0 1.9em; font-size: clamp(1rem, 1.25vw, 1.08rem); color: #d8d3c6; line-height: 1.6; }
+
+/* SVG drawings: width in em so 14-unit labels render near 0.9em of prose, capped by the column. */
+.pyf-svg { display: block; width: min(100%, var(--pyf-w, 22em)); height: auto; margin: 0 auto; overflow: visible; }
+.pyf-svg text { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; fill: #ece6d6; font-variant-ligatures: none; }
+.pyf-svg .pyf-t-s { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: #b9b3a4; }
+.pyf-svg .pyf-t-big { font-size: 16px; font-weight: 600; fill: #f3ede0; }
+.pyf-svg .pyf-t-amber { fill: #e9bf68; }
+.pyf-svg .pyf-t-dim { fill: #8a867c; }
+.pyf-ln { fill: none; stroke-width: 1.7; }
+.pyf-ln--n { stroke: #bdb6a6; }
+.pyf-ln--a { stroke: #e2b55a; stroke-width: 2.2; }
+.pyf-ln--d { stroke: #6c685f; stroke-dasharray: 4 3; }
+.pyf-dash { stroke-dasharray: 5 4; }
+.pyf-head { fill: #bdb6a6; }
+.pyf-head--amber { fill: #e2b55a; }
+.pyf-head--dim { fill: #6c685f; }
+.pyf-name rect { fill: #24221d; stroke: #8f8676; stroke-width: 1.2; }
+.pyf-name--d rect { fill: none; stroke: #5f5b52; stroke-dasharray: 4 3; }
+.pyf-name--d text { fill: #8a867c; }
+.pyf-obj rect { fill: #191816; stroke: #7d776b; stroke-width: 1.2; }
+.pyf-obj--d rect { fill: none; stroke: #5f5b52; stroke-dasharray: 4 3; }
+.pyf-obj--d text { fill: #8a867c; }
+.pyf-cell rect { fill: #262420; stroke: #5d584e; }
+.pyf-obj--d .pyf-cell rect { fill: none; }
+.pyf-cell.is-new rect { fill: #3a2f19; stroke: #e2b55a; stroke-width: 1.6; }
+.pyf-cell.is-new text { fill: #f6d58f; }
+.pyf-dot { fill: #bdb6a6; }
+.pyf-tick { stroke: #77716a; stroke-width: 1; }
+.pyf-tick--a { stroke: #e2b55a; stroke-width: 2.2; }
+.pyf-frame rect { fill: none; stroke: #6f695e; stroke-width: 1.2; }
+.pyf-frame.is-active rect { stroke: #e2b55a; stroke-width: 1.8; }
+.pyf-frame.is-finished rect { stroke: #5f5b52; stroke-dasharray: 5 4; }
+.pyf-frame.is-finished text { fill: #8a867c; }
+.pyf-node rect { fill: #1d1c19; stroke: #7d776b; stroke-width: 1.2; }
+.pyf-node.is-active rect { fill: #2c2517; stroke: #e2b55a; stroke-width: 2; }
+.pyf-node.is-error rect { fill: #2c2517; stroke: #e2b55a; stroke-width: 2; }
+
+/* Multi-state figures: states sit side by side when there is room and stack otherwise. */
+.pyf-panels { display: flex; flex-wrap: wrap; gap: 1.2em 2em; justify-content: center; }
+.pyf-panel { flex: 1 1 16em; min-width: 0; max-width: 100%; }
+.pyf-state { margin: 0 0 .5em; text-align: center; font-size: .8em; color: #c9c3b4; }
+.pyf-state code, .pyf-live code { color: #ecd49a; background: none; padding: 0; font-size: .95em; overflow-wrap: anywhere; }
+.pyf-note { margin: .4em 0 0; text-align: center; font-size: .9em; color: #b9b3a4; }
+
+/* Investigations: code beside the drawing when there is room; controls in one row beneath. */
+.pyf-lab-visual { display: flex; flex-wrap: wrap; gap: 1.1em 1.6em; align-items: flex-start; }
+.pyf-lab-visual > .pyf-code { flex: 1 1 15em; min-width: 0; }
+.pyf-lab-visual > .pyf-svg { flex: 1 1 16em; width: auto; max-width: var(--pyf-w); margin: 0 auto; }
+.pyf-code { overflow-x: auto; padding: .6em 0; background: #121210; border-left: 2px solid #3d3a33; font-size: .82em; line-height: 1.8; }
+.pyf-code > div { display: flex; min-width: max-content; padding: 0 .8em 0 0; border-left: 3px solid transparent; }
+.pyf-code > div > span { color: #85817a; width: 2.2em; flex: 0 0 2.2em; text-align: center; }
+.pyf-code code { font-variant-ligatures: none; white-space: pre; background: none; color: #dedacc; padding: 0; font-size: inherit; }
+.pyf-code > .is-active { background: #322a1b; border-left-color: #e2b55a; }
 .pyf-code > .is-active > span { color: #eac77e; }
-.pyf-object-map { max-width: 490px; margin: 12px auto; }
-.pyf-object-map svg { display: block; width: 100%; height: auto; color: #d4b36d; }
-.pyf-object-map text { fill: #eee7d4; font: 15px ui-monospace, monospace; }
-.pyf-object-map .pyf-svg-label { fill: #aaa695; font: 10px system-ui, sans-serif; letter-spacing: .04em; }
-.pyf-svg-name { fill: #25231b; stroke: #887243; }
-.pyf-svg-object { fill: #1d2923; stroke: #748977; }
-.pyf-svg-cell { fill: #24362b; stroke: #607560; }
-.pyf-svg-arrow { fill: none; stroke: currentColor; stroke-width: 2; }
-.pyf-feedback { border-left: 3px solid #b5975d; padding: 9px 0 9px 13px; margin: 14px 0; min-height: 65px; }
-.pyf-output { background: #0d120e; border: 1px solid #405540; padding: 12px 14px; display: grid; gap: 9px; overflow-wrap: anywhere; }
-.pyf-output > span { font-size: 10px; letter-spacing: .06em; color: #a7b7a4; }
-.pyf-output code, .pyf-output pre { background: none; color: #d2e2c9; font-size: 13px; line-height: 1.8; margin: 0; white-space: pre-wrap; }
-.pyf-lab .pyf-boundary { font-size: 11px; color: #a6a395; border-top: 1px solid #36382e; padding-top: 12px; margin-bottom: 0; }
-.pyf-transfer { color: #d7c6a1; }
-.pyf-input-strip { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0; }
-.pyf-input-strip > div { flex: 1 1 66px; display: grid; text-align: center; gap: 6px; padding: 10px 5px; border: 1px solid #4d4f42; border-radius: 4px; }
-.pyf-input-strip small { font-size: 10px; color: #a9a798; }
-.pyf-input-strip strong { font: 17px ui-monospace, monospace; }
-.pyf-input-strip span { font-size: 10px; }
-.pyf-input-strip > .is-current { outline: 2px solid #ddba71; outline-offset: 1px; }
-.pyf-input-strip > .kept { background: #23362b; }
-.pyf-input-strip > .missing, .pyf-input-strip > .below { background: #302b25; }
-.pyf-flow-map { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1.2fr) 22px minmax(0, 1.2fr) 22px minmax(0, 1fr); align-items: stretch; gap: 3px; margin: 21px 0; }
-.pyf-flow-map > div { padding: 10px; border: 1px solid #4a4d3e; background: #1c211a; border-radius: 4px; min-width: 0; }
-.pyf-flow-map > span { align-self: center; text-align: center; transform: rotate(-90deg); }
-.pyf-flow-map small, .pyf-frame small, .pyf-module-map small { display: block; color: #a8b49d; font-size: 9px; line-height: 1.5; letter-spacing: .04em; margin-bottom: 8px; }
-.pyf-flow-map strong { display: block; font: 12px ui-monospace, monospace; overflow-wrap: anywhere; }
-.pyf-flow-map em { display: block; margin-top: 7px; color: #f0d28c; font: 11px ui-monospace, monospace; line-height: 1.5; }
-.pyf-flow-map p { margin: 8px 0 0; font-size: 10px; line-height: 1.65; }
-.pyf-flow-map .is-active, .pyf-frame.is-active { border-color: #ddba71; box-shadow: inset 0 0 0 1px #ddba71; background: #302d20; }
-.pyf-call-map { display: grid; grid-template-columns: minmax(0, 1fr) 100px minmax(0, 1.2fr); align-items: stretch; gap: 9px; margin: 20px 0; }
-.pyf-frame { padding: 15px; background: #1b241c; border: 1px solid #4e604d; border-radius: 4px; min-width: 0; }
-.pyf-frame p { margin: 7px 0; font-size: 12px; overflow-wrap: anywhere; }
-.pyf-frame code { font-size: 12px; }
-.pyf-call-arrow { align-self: center; display: grid; gap: 9px; text-align: center; color: #d4b978; font-size: 11px; }
-.pyf-module-figure { margin: 24px 0; padding: 20px; background: #171b16; border: 1px solid #4f5b43; border-radius: 6px; }
-.pyf-module-figure figcaption { font-size: 15px; color: #e0e6d2; margin-bottom: 16px; }
-.pyf-module-map { display: grid; grid-template-columns: minmax(0, 1fr) 140px minmax(0, 1fr); gap: 12px; align-items: center; }
-.pyf-module-map > div:not(.pyf-module-link) { padding: 14px; border: 1px solid #526047; min-width: 0; }
-.pyf-module-map p, .pyf-module-figure > p { font-size: 12px; line-height: 1.75; overflow-wrap: anywhere; }
-.pyf-module-link { display: grid; gap: 15px; text-align: center; font-size: 11px; color: #cbb67d; }
-.pyf-deeper { border-left: 2px solid #685735; padding: 12px 0 12px 18px; margin: 24px 0; }
-.pyf-deeper > summary { cursor: pointer; color: #d6bc85; line-height: 1.6; font-size: 14px; }
-.pyf-mission { border: 1px solid #596347; background: #171c15; border-radius: 6px; padding: clamp(16px, 3vw, 25px); margin: 26px 0; }
-.pyf-mission > h3 { color: #e0e5cd; font-size: 21px; margin-top: 0; }
-.pyf-mission p, .pyf-mission li { font-size: 14px; line-height: 1.9; }
+.pyf-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .55em .7em; margin: .9em 0 .2em; }
+.pyf-select { display: grid; gap: .25em; font-size: .85em; color: #c9c3b4; flex: 1 1 11em; min-width: 0; }
+.pyf-select select { width: 100%; min-height: 2.6em; padding: .35em .5em; color: #eee8dd; background: #1e1d1a; border: 1px solid #6b5a38; border-radius: 4px; font: inherit; }
+.pyf-row button { min-height: 2.6em; border: 1px solid #6b5837; border-radius: 4px; background: #24211a; color: #f0deaf; padding: .4em .8em; font: inherit; font-size: .85em; cursor: pointer; }
+.pyf-row button:disabled { opacity: .45; cursor: default; }
+.pyf-row button[aria-pressed="true"] { background: #3a2f19; border-color: #e2b55a; color: #fbe6b3; }
+.pyf-count { font-size: .8em; font-variant-numeric: tabular-nums; color: #b4afa2; margin-left: auto; align-self: center; }
+.python-foundations :is(.pyf-row button, .pyf-select select, .pyf-code):focus-visible { outline: 2px solid #efd492; outline-offset: 3px; }
+.pyf-live { margin: .6em 0; padding-left: .8em; border-left: 2px solid #b5975d; min-height: 3.2em; font-size: .95em; }
+.pyf-console-label { margin: .6em 0 .2em; font-size: .8em; color: #a9a497; }
+.pyf-console { margin: .4em 0 0; padding: .6em .8em; background: #121210; border-left: 2px solid #3d3a33; color: #e2dccb; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .82em; line-height: 1.7; white-space: pre; overflow-x: auto; }
+.pyf-fig .pyf-console { margin-top: 1em; }
+
+/* Input strip of the loop investigation. */
+.pyf-strip { list-style: none; display: flex; flex-wrap: wrap; gap: .35em; margin: 0 0 1em; padding: 0; }
+.pyf-strip > li { flex: 1 1 3.6em; display: grid; justify-items: center; gap: .15em; padding: .45em .2em; border: 1px solid #4d4a42; border-radius: 4px; }
+.pyf-strip small { font-size: .72em; color: #a9a497; }
+.pyf-strip strong { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 1em; color: #efe9dc; }
+.pyf-strip span { font-size: .72em; color: #b9b3a4; }
+.pyf-strip > .is-current { outline: 2px solid #e2b55a; outline-offset: 1px; }
+.pyf-strip > .is-kept { background: #2e2618; border-color: #b8913f; }
+.pyf-strip > .is-kept span { color: #f0cd84; }
+.pyf-strip > .is-missing { border-style: dashed; }
+.pyf-strip > .is-missing span, .pyf-strip > .is-below span { color: #8f8a7f; }
+
+/* Visible deeper sections and practice blocks. */
+.pyf-deeper { border-left: 2px solid #685735; padding: .2em 0 .2em 1.1em; margin: 1.5em 0; }
+.pyf-mission { border: 1px solid #4a4436; background: #151412; border-radius: 6px; padding: clamp(16px, 3vw, 25px); margin: 26px 0; }
+.pyf-mission > h3 { color: #ece5d4; font-size: 1.3rem; margin-top: 0; }
+.pyf-mission p, .pyf-mission li { font-size: 1rem; line-height: 1.85; }
 .pyf-mission details { margin: 16px 0; }
 .pyf-mission summary { cursor: pointer; color: #d9c184; padding: 9px 0; }
-.pyf-program-flow { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; align-items: center; }
-.pyf-program-flow > div { flex: 1 1 140px; padding: 14px; border: 1px solid #4f543f; background: #191c14; }
-.pyf-program-flow strong, .pyf-program-flow code { display: block; font-size: 12px; margin: 6px 0; }
-.pyf-program-flow > span { color: #ceb272; }
-@media (max-width: 720px) {
-  .pyf-flow-map { grid-template-columns: minmax(0, 1fr); gap: 5px; }
-  .pyf-flow-map > div { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: center; gap: 4px 12px; padding: 12px; }
-  .pyf-flow-map > div p { grid-column: 2; margin-top: 0; }
-  .pyf-flow-map > div small { margin: 0; }
-  .pyf-flow-map > span { transform: none; }
-  .pyf-flow-map strong { font-size: 13px; }
-  .pyf-flow-map p { font-size: 11px; }
-  .pyf-call-map, .pyf-module-map { grid-template-columns: minmax(0, 1fr); }
-  .pyf-call-arrow, .pyf-module-link { padding: 6px; }
-  .pyf-call-arrow { grid-template-columns: 1fr 1fr; }
-  .pyf-module-link { gap: 6px; }
-}

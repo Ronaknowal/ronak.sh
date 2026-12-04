@@ -1,0 +1,84 @@
+{
+  "topicId": "hashing-collision-resolution-amortized-analysis",
+  "row": {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/hashing-collision-resolution-amortized-analysis/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T16:13:43.648Z",
+      "manuscript": "src/learn/data/topics/hashing-collision-resolution-amortized-analysis.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/HashingAmortizedFigures.jsx",
+      "files": {
+        "src/learn/data/topics/hashing-collision-resolution-amortized-analysis.jsx": "2c2c3e4c4392755478773b9a9c3a4fce2ead8a3cfc8bfadc3daa4f84b8f09b54",
+        "src/learn/components/lesson-labs/HashingAmortizedFigures.jsx": "b5abc638e5dabf8bd81a71d50cc0a16c61ef2e94e5322938b21ddb67e39aff7e",
+        "src/learn/components/lesson-labs/HashingAmortizedLabs.jsx": "e81c8d748d39a60a83cb0acca96e7ef7d92cc1635c890ce8c10ce5f1e5664a28",
+        "src/learn/components/lesson-labs/hashing-amortized-labs.css": "277f39512423bac2f50ce6a37c96fd973c83a0465ec2871c2f44a8171a40307c",
+        "src/learn/data/hashing-amortized-models.js": "50d0538e1637b91dfc029f2cb6ad87e040361da3c41513c17622c5fe518ce21b",
+        "src/learn/data/hashing-amortized-examples.js": "46640a332e47afcc454b83bf18ce2232e531fbf9f1db4dd872573fbe26e1e897",
+        "src/learn/data/practice/hashing-collision-resolution-amortized-analysis.js": "921e329a2bfc8d0b44300e0c7115caa23b2715484c9c87d98143878c47c46d72"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "docs/teaching/HASHING-AMORTIZED-VERIFICATION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.402Z",
+          "manuscript": "src/learn/data/topics/hashing-collision-resolution-amortized-analysis.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/hashing-collision-resolution-amortized-analysis.jsx": "7a58c6ef9473c605b1d58d6407f3b25b70eacadfb59f4d281028c19edad2f0e9",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/hashing-collision-resolution-amortized-analysis.js": "b7ba51b384b9b18b2f908b27e597fc30ad4c2026b73a3b379896d81ab39486ad",
+            "src/learn/data/hashing-amortized-examples.js": "5aff2763bcaa5d1c8b0741274e4f8edcfe0c410028a01aef721d042c75f01c0e"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.403Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/hashing-collision-resolution-amortized-analysis.jsx": "7a58c6ef9473c605b1d58d6407f3b25b70eacadfb59f4d281028c19edad2f0e9",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/components/lesson-labs/HashingAmortizedLabs.jsx": "110b09c84aecc6b73bd41aca3e8ed3bfec158010b5c0b08ee2cef1268360c923",
+            "src/learn/data/hashing-amortized-models.js": "5c80c4f925a40ec64a31cef051051c197f04b869507f9f2202ce1a1ae0d93393",
+            "src/learn/components/lesson-labs/hashing-amortized-labs.css": "c77fd154a35f38eb1bb22a19ebb1fabcba8818378388ec8f39d10f4dd7a6a545",
+            "src/learn/data/hashing-amortized-examples.js": "5aff2763bcaa5d1c8b0741274e4f8edcfe0c410028a01aef721d042c75f01c0e",
+            "src/learn/data/practice/hashing-collision-resolution-amortized-analysis.js": "d719b273557fc2fcf3d3d68a7dbc0cb8aee364978dc3143a0ee022434c78af9e",
+            "src/learn/data/curriculum/blueprints/hashing-collision-resolution-amortized-analysis.js": "b7ba51b384b9b18b2f908b27e597fc30ad4c2026b73a3b379896d81ab39486ad"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      }
+    ],
+    "nextAction": "Skill-conformance fixes applied (see review.md Corrections); closure review of the rebuilt figures, labs and rewritten practice A–E is next."
+  }
+}

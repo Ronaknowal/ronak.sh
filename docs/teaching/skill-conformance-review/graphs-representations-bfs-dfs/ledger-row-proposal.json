@@ -1,0 +1,199 @@
+{
+  "revision": 4,
+  "deliveryMode": "full",
+  "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-11-27T20:16:32.972Z",
+    "manuscript": "src/learn/data/topics/graphs-representations-bfs-dfs.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/GraphTraversalLabs.jsx",
+    "files": {
+      "src/learn/data/topics/graphs-representations-bfs-dfs.jsx": "fe436b8ec675caac8717b3d66a9f0bce0e8fbc8a7a1f4d1f48ec82bdfc965483",
+      "src/learn/components/lesson-labs/GraphTraversalLabs.jsx": "91796da32a743b670b1bcdaacf9414973b98909e19724b279b3139ef2ebb0eed",
+      "src/learn/components/lesson-labs/GraphTraversalFigures.jsx": "66c817b2a77791d682f81754f99b726e52e0c29107d4bd67a34e6e64813916a6",
+      "src/learn/components/lesson-labs/GraphCloneFigure.jsx": "1b41f6fa262bda82187ec7557ddc41459410fc3fd5818456e70c017b0d0ee881",
+      "src/learn/components/lesson-labs/GraphTraversalLibraryBridge.jsx": "c490d7e2f85dc68464b0512b5ba3d915e3eb9aeeacbcfa8f52547dfc7f51a6cc",
+      "src/learn/components/lesson-labs/graph-traversal-labs.css": "93ce7b77a2efc00b38697eb13759a2e0ed3acfba785dd71c73226bafc3f30a89",
+      "src/learn/data/graph-traversal-models.js": "0d871d914960a3718e3f6f0dd9401ee80b2af14f3ae7beba37b9e756bf0b597e",
+      "src/learn/data/graph-traversal-examples.js": "44e959fa748c49e104fbd5eb4d3e5869daaf8070b4b3bdda8d47285419d7da42",
+      "src/learn/data/graph-traversal-library-output.json": "12947f06f69d289ad6c7068cf9d9d5800cee41ca67d20da2783e3184ae812b08",
+      "src/learn/data/practice/graphs-representations-bfs-dfs.js": "5b4ae3bd1d35f9a26647cc6c803b4f5bd2149eff1e45cc794bc331329ca0571e",
+      "public/learn-assets/graphs-representations-bfs-dfs/graph_library.py": "64f4f9f12580d7cd041deea0472a70c315220696c2ace4bb524d8da486536a41",
+      "public/learn-assets/graphs-representations-bfs-dfs/graph_traversal_mechanisms.py": "33644f1f0045e90abb60df6e313f3260dd1a9511d9c06dc8d3e6fbcf0989acae"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+        "status": "complete"
+      },
+      "implementation": {
+        "status": "complete"
+      },
+      "record": "DSA-CORE-STRUCTURES-IMPLEMENTATION.md",
+      "legacyReview": true
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.174Z",
+        "manuscript": "src/learn/data/topics/graphs-representations-bfs-dfs.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/graphs-representations-bfs-dfs.jsx": "a31ebc46c4f6337d94a377a67c540efefee53f2e143e5b29e2ded1331b7017ca",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/graphs-representations-bfs-dfs.js": "5cb67e5c04d7eae4cdab01268c2c1e785f7893cc92b04eb93238e3e134f4ab6d",
+          "src/learn/data/graph-traversal-examples.js": "8da68b6bd503f5d3f69a02e814fbdf678c4ab783f53c04882a98f13b6cc6f6f8"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.176Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/graphs-representations-bfs-dfs.jsx": "a31ebc46c4f6337d94a377a67c540efefee53f2e143e5b29e2ded1331b7017ca",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/GraphTraversalLabs.jsx": "383e5c9f72d501afcfe6cefacfc5e04a12ecc8dde6e076f98e672eb65b8fff6a",
+          "src/learn/data/graph-traversal-models.js": "711b7fed497e77b234c41a8f78ccbb8a21c09dec6756c4f76612f6c344fdebec",
+          "src/learn/components/lesson-labs/graph-traversal-labs.css": "fe4209de92d125d4aaa451de7f11cac8dee37b69199d8766c94c373eac111703",
+          "src/learn/components/lesson-labs/GraphCloneFigure.jsx": "5775441fdc571281f15e76970b5be11a86af28418d911c1ec0c806b82230d31b",
+          "src/learn/data/graph-traversal-examples.js": "8da68b6bd503f5d3f69a02e814fbdf678c4ab783f53c04882a98f13b6cc6f6f8",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/data/practice/graphs-representations-bfs-dfs.js": "ed9c88f8a3f4cd2edd3e8b16f396cf4905697c4961788e80bcf5415881d0e062",
+          "src/learn/data/curriculum/blueprints/graphs-representations-bfs-dfs.js": "5cb67e5c04d7eae4cdab01268c2c1e785f7893cc92b04eb93238e3e134f4ab6d"
+        }
+      },
+      "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+    },
+    {
+      "revision": 3,
+      "deliveryMode": "full",
+      "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:19.873Z",
+        "manuscript": "src/learn/data/topics/graphs-representations-bfs-dfs.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/graphs-representations-bfs-dfs.jsx": "08c959bc0453e0a0e00287712c07f0da0734522e3da3ba510813dae05158f5ba",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/graphs-representations-bfs-dfs.js": "5cb67e5c04d7eae4cdab01268c2c1e785f7893cc92b04eb93238e3e134f4ab6d",
+          "src/learn/data/graph-traversal-examples.js": "8da68b6bd503f5d3f69a02e814fbdf678c4ab783f53c04882a98f13b6cc6f6f8",
+          "src/learn/components/lesson-labs/GraphTraversalLibraryBridge.jsx": "59c71cc7ccf3eb9107f4f39210119e8c0a0783a4558adb25c2f559d8d2a9eed9",
+          "src/learn/data/graph-traversal-library-output.json": "fef17a6eb6eeadbe55ab8c8a042293b3b42d3b9b437e4e7d2c3d3af6de6f8001",
+          "public/learn-assets/graphs-representations-bfs-dfs/graph_library.py": "6040f9a74aff935e5fea4771f8b0f250ad8f44023e1b4f1f864e37c375c9ef91",
+          "public/learn-assets/graphs-representations-bfs-dfs/graph_traversal_mechanisms.py": "2f4358605d331ef71c1600672665dc3449e60f51ad5a8d8db3de72706a6a7b12"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:19.907Z",
+        "reviewedFiles": {
+          "public/learn-assets/graphs-representations-bfs-dfs/graph_library.py": "6040f9a74aff935e5fea4771f8b0f250ad8f44023e1b4f1f864e37c375c9ef91",
+          "public/learn-assets/graphs-representations-bfs-dfs/graph_traversal_mechanisms.py": "2f4358605d331ef71c1600672665dc3449e60f51ad5a8d8db3de72706a6a7b12",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/GraphCloneFigure.jsx": "5775441fdc571281f15e76970b5be11a86af28418d911c1ec0c806b82230d31b",
+          "src/learn/components/lesson-labs/GraphTraversalLabs.jsx": "383e5c9f72d501afcfe6cefacfc5e04a12ecc8dde6e076f98e672eb65b8fff6a",
+          "src/learn/components/lesson-labs/GraphTraversalLibraryBridge.jsx": "59c71cc7ccf3eb9107f4f39210119e8c0a0783a4558adb25c2f559d8d2a9eed9",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/MechanismProgram.jsx": "347fde8eefd4ce624c0db36597d4a421412a7c70a60e4a553a708f30f4b9d920",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/components/lesson-labs/graph-traversal-labs.css": "fe4209de92d125d4aaa451de7f11cac8dee37b69199d8766c94c373eac111703",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/mechanism-program.css": "a2758dfc67cd54052aebf4f753b08fa66a054766da862bdb9aa6fa0c54e83316",
+          "src/learn/data/curriculum/blueprints/graphs-representations-bfs-dfs.js": "5cb67e5c04d7eae4cdab01268c2c1e785f7893cc92b04eb93238e3e134f4ab6d",
+          "src/learn/data/graph-traversal-examples.js": "8da68b6bd503f5d3f69a02e814fbdf678c4ab783f53c04882a98f13b6cc6f6f8",
+          "src/learn/data/graph-traversal-library-output.json": "fef17a6eb6eeadbe55ab8c8a042293b3b42d3b9b437e4e7d2c3d3af6de6f8001",
+          "src/learn/data/graph-traversal-models.js": "711b7fed497e77b234c41a8f78ccbb8a21c09dec6756c4f76612f6c344fdebec",
+          "src/learn/data/practice/graphs-representations-bfs-dfs.js": "ed9c88f8a3f4cd2edd3e8b16f396cf4905697c4961788e80bcf5415881d0e062",
+          "src/learn/data/topics/graphs-representations-bfs-dfs.jsx": "08c959bc0453e0a0e00287712c07f0da0734522e3da3ba510813dae05158f5ba",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+        }
+      },
+      "previousRevisions": [
+        {
+          "revision": 1,
+          "deliveryMode": "full",
+          "content": {
+            "status": "complete"
+          },
+          "implementation": {
+            "status": "complete"
+          },
+          "record": "DSA-CORE-STRUCTURES-IMPLEMENTATION.md",
+          "legacyReview": true
+        },
+        {
+          "revision": 2,
+          "deliveryMode": "full",
+          "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "content": {
+            "status": "complete",
+            "completedAt": "2026-09-21T15:16:50.174Z",
+            "manuscript": "src/learn/data/topics/graphs-representations-bfs-dfs.jsx",
+            "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+            "files": {
+              "src/learn/data/topics/graphs-representations-bfs-dfs.jsx": "a31ebc46c4f6337d94a377a67c540efefee53f2e143e5b29e2ded1331b7017ca",
+              "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+              "src/learn/data/curriculum/blueprints/graphs-representations-bfs-dfs.js": "5cb67e5c04d7eae4cdab01268c2c1e785f7893cc92b04eb93238e3e134f4ab6d",
+              "src/learn/data/graph-traversal-examples.js": "8da68b6bd503f5d3f69a02e814fbdf678c4ab783f53c04882a98f13b6cc6f6f8"
+            }
+          },
+          "implementation": {
+            "status": "complete",
+            "completedAt": "2026-09-21T15:16:50.176Z",
+            "reviewedFiles": {
+              "src/learn/data/topics/graphs-representations-bfs-dfs.jsx": "a31ebc46c4f6337d94a377a67c540efefee53f2e143e5b29e2ded1331b7017ca",
+              "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+              "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+              "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+              "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+              "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+              "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+              "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+              "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+              "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+              "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+              "src/learn/components/lesson-labs/GraphTraversalLabs.jsx": "383e5c9f72d501afcfe6cefacfc5e04a12ecc8dde6e076f98e672eb65b8fff6a",
+              "src/learn/data/graph-traversal-models.js": "711b7fed497e77b234c41a8f78ccbb8a21c09dec6756c4f76612f6c344fdebec",
+              "src/learn/components/lesson-labs/graph-traversal-labs.css": "fe4209de92d125d4aaa451de7f11cac8dee37b69199d8766c94c373eac111703",
+              "src/learn/components/lesson-labs/GraphCloneFigure.jsx": "5775441fdc571281f15e76970b5be11a86af28418d911c1ec0c806b82230d31b",
+              "src/learn/data/graph-traversal-examples.js": "8da68b6bd503f5d3f69a02e814fbdf678c4ab783f53c04882a98f13b6cc6f6f8",
+              "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+              "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+              "src/learn/data/practice/graphs-representations-bfs-dfs.js": "ed9c88f8a3f4cd2edd3e8b16f396cf4905697c4961788e80bcf5415881d0e062",
+              "src/learn/data/curriculum/blueprints/graphs-representations-bfs-dfs.js": "5cb67e5c04d7eae4cdab01268c2c1e785f7893cc92b04eb93238e3e134f4ab6d"
+            }
+          },
+          "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+        }
+      ],
+      "nextAction": "Scoped implementation-depth revision complete; retain source-bound evidence. User acceptance remains separate."
+    }
+  ],
+  "nextAction": "Closure review of docs/teaching/skill-conformance-review/graphs-representations-bfs-dfs/review.md (Corrections); coordinator: update the mechanisms header in scripts/build-dsa-library-bridges.mjs and switch scripts/verify-graph-traversal-native.py to cornerSafePractice, then CI and Reader check before recording implementation complete."
+}

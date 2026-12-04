@@ -1,21 +1,22 @@
 import { Callout, H2, H3, Prose, Code } from '../../components/content';
+import { CodeBlock } from '../../components/content/Code.jsx';
 import { Math, MathBlock } from '../../components/content/Math.jsx';
-import { LessonIntro, Checkpoint, Sources } from '../../components/lesson-labs/LessonElements.jsx';
+import { LessonIntro, Sources } from '../../components/lesson-labs/LessonElements.jsx';
 import { RunnableExample } from '../../components/lesson-labs/RunnableExample.jsx';
 import {
-  IntervalLab, MonotoneLab, RankLab, ReliabilityLab,
+  ApsLab, IntervalLab, MonotoneLab, RankLab, ReliabilityLab, TemperatureLab,
 } from '../../components/lesson-labs/CalibrationLabs.jsx';
 import {
-  ApsFigure, ConditioningForkFigure, GroupMosaicFigure, LabelRolesFigure, MapComparisonFigure,
-  MeasuredClassificationFigure, MeasuredIntervalsFigure, ProbabilityLayersFigure, ResidualGeometryFigure,
-  ResolutionFigure, ScoreSetFigure, TemperatureFigure,
+  ClassThresholdFigure, ConditioningForkFigure, CqrFigure, GroupMosaicFigure, LabelRolesFigure, MapComparisonFigure,
+  MeasuredClassificationFigure, MeasuredIntervalsFigure, ProbabilityLayersFigure, RegressionRolesFigure,
+  ResolutionFigure, ScoreSetFigure,
 } from '../../components/lesson-labs/CalibrationFigures.jsx';
-import { KindTag, Table, round } from '../../components/lesson-labs/CalibrationShared.jsx';
+import { KindTag, Table } from '../../components/lesson-labs/CalibrationShared.jsx';
 import { calibrationExamples } from '../calibration-examples.js';
 import { calibrationData } from '../calibration-data.js';
 import { PinballTiltFigure, JackknifePairedCandidatesFigure } from '../../components/lesson-labs/CalibrationIntuitionFigures.jsx';
 import {
-  brierLoss, classSets, conformalRank, conformalThreshold, conformalRank as rankOf, cqrInterval,
+  brierLoss, classSets, conditioningFork, conformalRank, conformalThreshold, cqrInterval,
   fitPav, fixtures, floatingBoundaryCheck, isotonicPredict, mosaicMarginal, normalizedInterval,
   positivePredictiveValue, reliability, resolutionComparison, rocAuc, softmaxAt,
 } from '../calibration-models.js';
@@ -26,7 +27,12 @@ const num = value => String(Number(value.toFixed(9))).replace('-', '−');
    object: writing `Math.round` here resolves to that component and silently
    yields `undefined` rather than a number. Anything that would reach for the
    global `Math` gets an explicit, shadow-proof helper instead. */
+const num3 = value => num(Number(value.toFixed(3)));
+const num4 = value => num(Number(value.toFixed(4)));
+const texFraction = value => ({ 0.5: '\\tfrac12', 1: '1', 0: '0' }[value]
+  ?? (value > 0.33333 && value < 0.33334 ? '\\tfrac13' : num3(value)));
 const percent = (value, digits = 2) => String(Number((100 * value).toFixed(digits)));
+const setText = (included, names) => `{${included.map((keep, index) => (keep ? names[index] : null)).filter(Boolean).join(', ')}}`;
 
 const classification = calibrationData.classification;
 const regression = calibrationData.regression;
@@ -46,7 +52,6 @@ const aucRepaired = rocAuc(fixtures.repairedForecasts, outcomes);
 const resolution = resolutionComparison(fixtures.resolution);
 const pav = fitPav(fixtures.pavScores, fixtures.pavLabels);
 const pavTies = fitPav(fixtures.tiedScores, fixtures.tiedLabels);
-const practicePav = fitPav(fixtures.practicePavScores, fixtures.practicePavLabels);
 const coolTemperature = softmaxAt(fixtures.temperatureLogits, 1);
 const warmTemperature = softmaxAt(fixtures.temperatureLogits, 2);
 
@@ -56,9 +61,6 @@ const tinyAlphaRank = conformalRank(fixtures.calibrationScores.length, 0.05);
 const normalizedScores = fixtures.residuals.map((residual, index) => residual / fixtures.localScales[index]);
 const absoluteThreshold = conformalThreshold(fixtures.residuals, fixtures.intervalAlpha);
 const normalizedThreshold = conformalThreshold(normalizedScores, fixtures.intervalAlpha);
-const changedThreshold = conformalThreshold(
-  fixtures.changedResiduals.map((residual, index) => residual / fixtures.localScales[index]),
-  fixtures.intervalAlpha);
 const easyInterval = normalizedInterval(fixtures.queries[0].centre, fixtures.queries[0].localScale, normalizedThreshold.q);
 const hardInterval = normalizedInterval(fixtures.queries[1].centre, fixtures.queries[1].localScale, normalizedThreshold.q);
 const easyAbsolute = normalizedInterval(fixtures.queries[0].centre, 1, absoluteThreshold.q);
@@ -68,12 +70,30 @@ const ppvHalf = positivePredictiveValue(fixtures.labelShift.sensitivity, fixture
 const ppvTenth = positivePredictiveValue(fixtures.labelShift.sensitivity, fixtures.labelShift.falsePositiveRate, 0.1);
 const boundary = floatingBoundaryCheck(fixtures.floatingBoundary.positiveProbability);
 
-const practiceRankTwenty = rankOf(14, 0.2);
-const practiceRankTwo = rankOf(14, 0.02);
-const practiceCqr = conformalThreshold(fixtures.cqrScores, fixtures.cqrAlpha);
-const practiceCqrInterval = cqrInterval(fixtures.cqrBase.lower, fixtures.cqrBase.upper, practiceCqr.q);
+/* Practice tasks use their own numbers: none of them is drawn, worked or
+   reachable in a lab on this page. */
+const practiceFork = conditioningFork([
+  { name: 'small group', share: 0.25, forecast: 0.1, positiveRate: 0.25 },
+  { name: 'large group', share: 0.75, forecast: 0.9, positiveRate: 0.95 },
+]);
+const practicePavScores = [1, 2, 3, 4, 5, 6, 7];
+const practicePavLabels = [0, 1, 1, 0, 0, 1, 1];
+const practicePav = fitPav(practicePavScores, practicePavLabels);
+const practiceRankScores = Array.from({ length: 19 }, (_value, index) => (index + 1) / 2);
+const practiceRankTen = conformalThreshold(practiceRankScores, 0.1);
+const practiceRankFour = conformalThreshold(practiceRankScores, 0.04);
+const practiceRankFive = conformalThreshold(practiceRankScores, 0.05);
+const practiceCqrBase = { lower: 40, upper: 64 };
+const practiceCqrScores = [-6, -3, -1, 2, 4];
+const practiceCqrHalf = conformalThreshold(practiceCqrScores, 0.5);
+const practiceCqrHalfInterval = cqrInterval(practiceCqrBase.lower, practiceCqrBase.upper, practiceCqrHalf.q);
+const practiceCqrFifth = conformalThreshold(practiceCqrScores, 0.2);
+const practiceCqrFifthInterval = cqrInterval(practiceCqrBase.lower, practiceCqrBase.upper, practiceCqrFifth.q);
 const practiceVectorSets = classSets(fixtures.practiceVector, fixtures.practiceQ);
 const practiceVectorNarrower = classSets(fixtures.practiceVector, 0.6);
+const triage = { coverageA: 95, sizeA: 2.4, coverageB: 85, sizeB: 1.1 };
+const triageCost = (coverage, size, missCost) => (100 - coverage) * missCost + (size - 1) * 100;
+const triageTie = ((triage.sizeA - triage.sizeB) * 100) / ((100 - triage.coverageB) - (100 - triage.coverageA));
 
 const sigmoidRow = classification.methods.sigmoid;
 const isotonicRow = classification.methods.isotonic;
@@ -112,6 +132,13 @@ function Practice({ title, question, hint, revealLabel = 'Show the explained sol
   </section>;
 }
 
+const windowsSetup = [
+  'py -3.12 -m venv .venv',
+  `.venv\\Scripts\\python -m pip install numpy==${provenance.environment.numpy} scipy==${provenance.environment.scipy} scikit-learn==${provenance.environment.scikitLearn}`,
+  '.venv\\Scripts\\python calibration_calculations.py',
+  '.venv\\Scripts\\python uncertainty_experiments.py',
+].join('\n');
+
 const calibrationContent = {
   title: 'Calibration & Conformal Prediction',
   readTime: '~55 min first pass · ~110 min complete read + 70–110 min code and practice',
@@ -124,7 +151,7 @@ const calibrationContent = {
         Learning &amp; VC Dimension</a> lesson concerned population error and variation across training samples;
         this one asks what a single predicted number means.{' '}
         <a href="/learn/path/full-curriculum/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae?module=classical-ml">Evaluation
-        Metrics</a> and logistic regression help, and the operations they supply are refreshed where they are
+        Metrics</a> and logistic regression help, and the operations they contribute are refreshed where they are
         needed. Reliability diagrams, the pool-adjacent-violators algorithm, temperature scaling, nonconformity
         scores and the split-conformal rank are all introduced here.</>}
       sections={headings.map(heading => [headingId(heading), heading.replace(/^\d+\. /, '')])}>
@@ -132,10 +159,10 @@ const calibrationContent = {
       returns a set: {'{'}loose bearing, rubbing belt{'}'}. A third predicts tomorrow's sound level as 120 dB with
       an interval from 113 to 127 dB. All three communicate uncertainty and all three make different promises. You
       will build a reliability diagram from ten cards and watch its error vanish without a single forecast
-      changing, pool a monotone map by hand, calculate the exact rank {' '}
+      changing, pool a monotone map by hand, calculate the exact rank{' '}
       <Math>{'k=\\lceil (n+1)(1-\\alpha)\\rceil'}</Math> that reserves a place for an example you have not seen,
       turn a residual scale into a physical interval, and then read two complete experiments on real data in which
-      the best-covering method is not the most useful one. The investigations update their calculations and visual explanations as you change valid inputs.
+      the best-covering method is not the most useful one.
     </LessonIntro>
 
     <div className="cal-route"><Prose opening="route"><strong>First pass.</strong> Read sections 1–8 and do practice 1–6. That
@@ -155,11 +182,11 @@ const calibrationContent = {
     <Callout title="Three kinds of number live on this page, and they are never the same thing">
       An <strong>exact constructed population</strong> quantity is a designed teaching value: the two forecast
       groups in section 1, the group mosaic in section 8 and the prevalence example carry no sampling error at
-      all. A <strong>calibration</strong> quantity is learned from held-out rows — a fitted map, a rank, a
-      threshold — and would be a different number on another sample. An <strong>assessment</strong> quantity is a
+      all. A <strong>calibration</strong> quantity is learned from held-out rows (a fitted map, a rank, a
+      threshold) and would be a different number on another sample. An <strong>assessment</strong> quantity is a
       finite count of recorded outcomes with a denominator, such as 71 of 80. Conformal validity is{' '}
       <em>marginal</em> and rests on exchangeability, so an assessment count read as a conditional or future
-      guarantee is the single most consequential mistake available here. Every number below carries its kind, and
+      guarantee is the single most consequential mistake available here. The measured tables name their kind, and
       the rest of the lesson refers back to this rather than repeating the warning.
     </Callout>
 
@@ -182,16 +209,19 @@ const calibrationContent = {
       predicts class 0, its top-class confidence is .8. A plot of <Math>{'p'}</Math> against the frequency
       of <strong>class 1</strong> is therefore a different plot from one of maximum confidence
       against <strong>whether the selected class was correct</strong>.</Prose>
-    <Prose>That distinction can conceal real errors. Take two equally common forecast groups. One
-      receives {num(fixtures.forecastGroups[0].forecast)} but has a true positive rate
-      of {num(fixtures.forecastGroups[0].positiveRate)}; the other
-      receives {num(fixtures.forecastGroups[1].forecast)} with a true positive rate
-      of {num(fixtures.forecastGroups[1].positiveRate)}. Class-1 probabilities are too low in both groups. Yet
-      top-class confidence is .8 for everyone, and the average correctness is .8 as well. A confidence-only
-      diagram looks perfect because it merges two different mistakes.</Prose>
+    <Prose>That distinction can conceal real errors. Take two equally common forecast groups. Group A
+      receives {num(fixtures.forecastGroups[0].forecast)} but has a true class-1 rate
+      of {num(fixtures.forecastGroups[0].positiveRate)}; group B
+      receives {num(fixtures.forecastGroups[1].forecast)} with a true class-1 rate
+      of {num(fixtures.forecastGroups[1].positiveRate)}. Class-1 probabilities are too low in both groups. Plot
+      the same two groups both ways and compare where the points land.</Prose>
 
     <ConditioningForkFigure />
 
+    <Prose>In the class-1 reading each group is its own point, and each sits .1 above the dashed diagonal: the
+      forecast understates how often class 1 happens. In the confidence reading both groups have top-class
+      confidence .8, so they pool into one point, and the pooled rate of being right is also .8. A confidence-only
+      diagram looks perfect because it merges two different mistakes.</Prose>
     <Prose>For several classes, useful questions include calibration of each class's probability against that
       class's indicator, calibration of top confidence against correctness, and calibration of the entire
       predicted probability vector. These condition on different information. To examine the forecast for
@@ -211,20 +241,21 @@ const calibrationContent = {
     <Prose>Suppose releasing a faulty item costs {fixtures.resolution.releaseCost} units, releasing a sound item
       costs nothing, and quarantining any item costs {fixtures.resolution.quarantineCost}. Release has expected
       cost <Math>{'80p'}</Math> and quarantine costs 20, so the threshold
-      is <Math>{'p=' + num(resolution.decideThreshold)}</Math>. The coarse score releases everyone, costing{' '}
-      {num(resolution.coarseCost)} on average. Using the two rates releases the lower group and quarantines the
-      higher one, costing {num(resolution.fullCost)}.</Prose>
-    <Prose>Recall that Brier loss is the average squared probability error, <Math>{'(p-y)^2'}</Math>. In a group
+      is <Math>{'p=' + num(resolution.decideThreshold)}</Math>. Here are both forecasts against that threshold, and
+      what each one costs.</Prose>
+
+    <ResolutionFigure />
+
+    <Prose>The coarse score releases everyone, costing {num(resolution.coarseCost)} on average. Using the two
+      rates releases the lower group and quarantines the higher one, costing {num(resolution.fullCost)}.
+      Recall that Brier loss is the average squared probability error, <Math>{'(p-y)^2'}</Math>. In a group
       whose positive rate is <Math>{'r'}</Math>, forecasting <Math>{'p'}</Math> has expected
       loss <Math>{'r(1-p)^2+(1-r)p^2'}</Math>: weight the error for each possible outcome by how often it occurs.
       Averaging across the two equally common groups gives {num(resolution.coarseBrier)} for the constant score
       and {num(resolution.fullBrier)} for the two exact group rates. Both forecasts are calibrated. The better
       proper score reflects additional useful information, not a calibration repair.</Prose>
-
-    <ResolutionFigure />
-
     <Prose>Calibration supports sensible decisions using the information in a score; it does not guarantee that
-      the score preserves everything useful for the decision. That is the distinction between ranking, probability
+      the score keeps everything useful for the decision. That is the distinction between ranking, probability
       quality and operational cost developed
       in <a href="/learn/path/full-curriculum/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae?module=classical-ml">Evaluation
       Metrics</a> and put to work
@@ -233,38 +264,41 @@ const calibrationContent = {
 
     {/* ============================================================ §2 */}
     <H2>{headings[1]}</H2>
-    <Prose>Use this small <strong>constructed sample</strong>. There are five observations with
-      forecast {num(fixtures.cards[0].forecast)}, of which {twoBins.bins[0].positive} are positive, and five with
-      forecast {num(fixtures.cards[5].forecast)}, of which {twoBins.bins[1].positive} are positive.</Prose>
+    <Prose>Use this small <strong>constructed sample</strong> of ten cards, A to J. Five cards carry
+      forecast {num(fixtures.cards[0].forecast)}, of which {twoBins.bins[0].positive} turned out positive, and five
+      carry forecast {num(fixtures.cards[5].forecast)}, of which {twoBins.bins[1].positive} turned out
+      positive.</Prose>
+    <Prose>A reliability diagram groups the forecasts into bins, then places each bin's mean predicted class-1
+      probability on the horizontal axis and its observed class-1 fraction on the vertical axis. The dashed
+      diagonal is where the two agree. What happens to the diagram, and to its summary error, when one card's
+      forecast crosses a bin edge? The upper drawing is the reliability diagram the cards produce; the lower one shows the ten
+      cards themselves on the forecast axis, filled blue for outcome 1 and hollow rose for outcome 0.
+      Choose a card and move its forecast underneath.</Prose>
 
-    <Table caption="Ten forecast cards in two bins, with the signed gap in the last column"
-      headings={['forecast', 'count', 'positive outcomes', 'observed positive fraction', 'observed − forecast']}
-      rows={twoBins.bins.map(bin => [
-        num(bin.meanP), String(bin.count), String(bin.positive),
-        num(bin.fractionPositive), num(bin.gap),
-      ])}
-      kind={twoBins.kind} />
+    <ReliabilityLab />
 
-    <Prose>A reliability diagram places the mean predicted class-1 probability on the horizontal axis and the
-      observed class-1 fraction on the vertical axis. The points are{' '}
+    <Prose>At the opening state the two bins give the points{' '}
       ({num(twoBins.bins[0].meanP)}, {num(twoBins.bins[0].fractionPositive)})
-      and ({num(twoBins.bins[1].meanP)}, {num(twoBins.bins[1].fractionPositive)}). The diagonal represents matching
-      values. At <Math>{'x=' + num(twoBins.bins[1].meanP)}</Math>, {' '}
+      and ({num(twoBins.bins[1].meanP)}, {num(twoBins.bins[1].fractionPositive)}).
+      At <Math>{'x=' + num(twoBins.bins[1].meanP)}</Math>,{' '}
       <Math>{'y=' + num(twoBins.bins[1].fractionPositive)}</Math> is <strong>below</strong> the diagonal: the
       positive probability is overestimated. At <Math>{'x=' + num(twoBins.bins[0].meanP)}</Math> the point is
       above: it is underestimated. On a top-confidence diagram, below the diagonal specifically means
-      overconfidence about the selected class.</Prose>
-    <Prose>The accompanying count strip matters. Two positives out of five are weak evidence about a precise
+      overconfidence about the selected class. Move card J, an outcome-0 card, down to .45: it joins the lower
+      bin, which then holds six cards with mean forecast .2417 and observed fraction 1/3, and the upper bin's
+      observed fraction rises to .75. A forecast of exactly .5 belongs to the bin on its right, and a forecast of
+      exactly 1 to the last bin.</Prose>
+    <Prose>The count row under the diagram matters. Two positives out of five are weak evidence about a precise
       population rate; two hundred out of five hundred are substantially more precise. A dot without its
-      denominator hides that difference. Empty bins have no estimated fraction and should not be mistaken for bins
-      with zero positive outcomes.</Prose>
+      denominator hides that difference. An empty bin has no estimated fraction, so it gets no point; it is not a
+      bin with zero positive outcomes.</Prose>
 
     <H3>What binned Expected Calibration Error measures</H3>
     <Prose>For bins <Math>{'B_b'}</Math>, define the sample summary</Prose>
     <MathBlock>{'\\begin{gathered}\\widehat{\\mathrm{ECE}}\\\\[4pt]=\\sum_b\\frac{n_b}{n}\\left|\\bar y_b-\\bar p_b\\right|.\\end{gathered}'}</MathBlock>
-    <Prose>With one bin for each forecast group, ECE is {num(twoBins.ece)}. Merge the entire sample into one bin
-      and both means become {num(oneBin.bins[0].meanP)}, giving an ECE of exactly {num(oneBin.ece)}. The model did
-      not change. The binning erased two opposing local discrepancies.</Prose>
+    <Prose>With one bin for each forecast group, ECE is {num(twoBins.ece)}. Switch the lab to one bin: both means
+      become {num(oneBin.bins[0].meanP)}, giving an ECE of exactly {num(oneBin.ece)}. The model did not change.
+      The binning erased two opposing local discrepancies.</Prose>
     <Prose>Binning creates two competing problems: wide bins hide variation, while small bins have noisy outcome
       counts. Even a perfectly calibrated population can produce a nonzero empirical ECE, and a zero empirical ECE
       for a particular binning does not prove calibration. Report the population, the forecast definition, the
@@ -273,7 +307,7 @@ const calibrationContent = {
       selection.{' '}
       <a href="https://proceedings.mlr.press/v89/vaicenavicius19a/vaicenavicius19a.pdf">Section 4 of the primary
       evaluation study</a> discusses these estimation effects.</Prose>
-    <Prose>For our two-bin sample, replacing {num(fixtures.cards[0].forecast)} and {num(fixtures.cards[5].forecast)} with
+    <Prose>For the two-bin sample, replacing {num(fixtures.cards[0].forecast)} and {num(fixtures.cards[5].forecast)} with
       the observed fractions {num(repaired.bins[0].meanP)} and {num(repaired.bins[1].meanP)} gives
       zero <strong>in-sample</strong> ECE. Brier loss falls from {num(brierBefore)} to {num(brierRepaired)}, while
       ROC AUC stays at {num(aucBefore.value)} before and {num(aucRepaired.value)} after, because replacing each
@@ -281,14 +315,13 @@ const calibrationContent = {
       fitting and judging the repair on the same ten outcomes would not establish generalisation.</Prose>
 
     <Program example={calibrationExamples.reliability}>
-      <Prose>The guard block at the top of <Code>reliability</Code> is the complete program's own, and it earns
-        its place here: a learner who edits the boundaries can easily supply a list that does not span the whole
+      <Prose>The guard block at the top of <Code>reliability</Code> belongs to the complete program, and it earns
+        its place here: a learner who edits the boundaries can easily pass a list that does not span the whole
         probability scale, which would drop observations in silence rather than raising anything. Note the last
-        line of the output. The boundary fixture has forecasts 0, .5 and 1; a rule that excluded forecasts exactly
-        equal to 1 would report two cards instead of three, and the ones it lost would be the most confident.</Prose>
+        line of the output. The boundary example has forecasts 0, .5 and 1. The bin [0, .5) holds the 0, and the
+        bin [.5, 1] holds both .5 and 1, so the counts are [1, 2]. A rule that excluded a forecast of exactly 1
+        would count one card in the second bin, and the card it lost would be the most confident one.</Prose>
     </Program>
-
-    <ReliabilityLab />
 
     {/* ============================================================ §3 */}
     <H2>{headings[2]}</H2>
@@ -304,7 +337,7 @@ const calibrationContent = {
     <MathBlock>{'q(s)=\\sigma(as+b).'}</MathBlock>
     <Prose>The slope controls how quickly probabilities change with the score; the offset moves the probability
       scale. At <Math>{'q=.5'}</Math>, <Math>{'as+b=0'}</Math>, so changing <Math>{'b'}</Math> can change
-      predicted classes under a .5 threshold. A positive <Math>{'a'}</Math> preserves the score order, a
+      predicted classes under a .5 threshold. A positive <Math>{'a'}</Math> keeps the score order, a
       negative <Math>{'a'}</Math> reverses it, and a zero <Math>{'a'}</Math> produces a constant. Multiclass
       one-versus-rest mappings followed by normalisation have additional interactions, and their effects cannot be
       read off one binary curve.</Prose>
@@ -317,19 +350,19 @@ const calibrationContent = {
       receive <Math>{'(N_+{+}1)/(N_+{+}2)'}</Math> and negatives <Math>{'1/(N_-{+}2)'}</Math>. Smoothing
       discourages infinite logits on a separable calibration sample. It is part of the stated fit, not a promise
       of exact calibration.</Prose>
-    <Prose>A calibration sample with only one outcome class supplies no evidence about the missing class.
-      This lesson's sigmoid fitter therefore requires both classes and declines to fit otherwise; investigation
-      2's “make every label 1” button demonstrates that evidence policy. It is not a claim that smoothing has no
-      numerical solution. With a constant smoothed target <Math>{'t\\in(0,1)'}</Math>, the constant map
-      <Math>{'a=0,\\ b=\\log(t/(1-t))'}</Math> minimises the loss; when scores vary, the two parameters are
-      uniquely determined. For six positive labels, for example, <Math>{'t=7/8'}</Math> and
-      <Math>{'b=\\log 7'}</Math>. <a href="https://www.csie.ntu.edu.tw/~htlin/paper/doc/plattprob.pdf">Lin, Lin and
-      Weng's analysis</a> gives the convexity condition. ROC AUC has a different problem: with only one class
-      there is no positive–negative pair to compare, so AUC itself is undefined. A rare class missing from a
-      calibration split is an ordinary way to encounter both issues.</Prose>
+    <Prose>A calibration sample with only one outcome class carries no evidence about the missing class, so the
+      sigmoid fitter in this lesson's program requires both classes and declines to fit otherwise. That is an
+      evidence policy, not a claim that smoothing has no numerical solution. With a constant smoothed
+      target <Math>{'t\\in(0,1)'}</Math>, the constant map <Math>{'a=0,\\ b=\\log(t/(1-t))'}</Math> minimises the
+      loss; when scores vary, the two parameters are uniquely determined. For six positive labels, for
+      example, <Math>{'t=7/8'}</Math> and <Math>{'b=\\log 7'}</Math>.{' '}
+      <a href="https://www.csie.ntu.edu.tw/~htlin/paper/doc/plattprob.pdf">Lin, Lin and Weng's analysis</a> gives
+      the convexity condition. ROC AUC has a different problem: with only one class there is no
+      positive–negative pair to compare, so AUC itself is undefined. A rare class missing from a calibration split
+      is an ordinary way to encounter both issues.</Prose>
     <Prose>For scores <Math>{'[-3,-2,-1,0,1,2,3,4]'}</Math> and
       labels <Math>{'[0,1,0,0,1,0,1,1]'}</Math>, the fit
-      obtains <Math>{'a\\approx' + num(record.sigmoid.a)}</Math> and <Math>{'b\\approx' + num(record.sigmoid.b)}</Math>.
+      obtains <Math>{'a\\approx' + num4(record.sigmoid.a)}</Math> and <Math>{'b\\approx' + num4(record.sigmoid.b)}</Math>.
       These are fitted values for a constructed example, not an independently measured improvement.</Prose>
 
     <H3>Isotonic calibration: pool a local contradiction</H3>
@@ -340,29 +373,40 @@ const calibrationContent = {
     <Prose>Start with each distinct score as a block. A block's fitted probability is its fraction of positive
       outcomes. If a left block's mean exceeds its right neighbour's, the required monotonicity is violated: merge
       them and replace both estimates by their combined, count-weighted mean, then continue backwards if the merge
-      creates a new violation. That is the pool-adjacent-violators algorithm.</Prose>
+      creates a further violation. That is the pool-adjacent-violators algorithm.</Prose>
     <Prose>In the eight-score example the sequence of raw label means
       is <Math>{'[0,1,0,0,1,0,1,1]'}</Math>. The 1 followed by 0 merges to <Math>{'\\tfrac12'}</Math>, then that
       block and the next 0 merge to <Math>{'\\tfrac13'}</Math>; the later 1, 0 pair merges
       to <Math>{'\\tfrac12'}</Math>. The fitted values become</Prose>
     <MathBlock>{'[0,\\tfrac13,\\tfrac13,\\tfrac13,\\tfrac12,\\tfrac12,1,1].'}</MathBlock>
+    <Prose>Here is that fit drawn beside the two-parameter sigmoid on the same eight observations.</Prose>
+
+    <MapComparisonFigure />
+
     <Prose>Equal raw scores must receive equal fitted values.
       For scores <Math>{'[-2,-2,0,1]'}</Math> with labels <Math>{'[1,0,0,1]'}</Math>, group the
       two <Math>{'-2'}</Math> observations first: their mean is {num(0.5)} with weight 2. Pooling with the zero at
-      score 0 gives {num(pavTies.fitted[0])} with weight {pavTies.blocks[0].weight}. The fitted values at the
+      score 0 gives 1/3 with weight {pavTies.blocks[0].weight}. The fitted values at the
       distinct scores <Math>{'[-2,0,1]'}</Math> are{' '}
-      <Math>{'[' + pavTies.fitted.map(value => num(value)).join(',') + ']'}</Math>. Averaging block means without
+      <Math>{'[' + pavTies.fitted.map(value => texFraction(value)).join(',') + ']'}</Math>. Averaging block means without
       their counts would give {num((0.5 + 0) / 2)}, which is the wrong answer.</Prose>
+    <Prose>Which pair merges first, and what does each merge pool to? Step the algorithm one merge at a time. It
+      opens on six scores of its own; the eight scores above and the four with a tie are in the list.</Prose>
 
-    <MapComparisonFigure />
+    <MonotoneLab />
+
+    <Prose>On the six scores, the first violation is the 1 at score −2 followed by the 0 at −1; they pool to 1/2.
+      The next is the 1 at 0 followed by the 0 at 1, which also pools to 1/2, and then nothing violates. Back on
+      the four tied scores, the first stage already shows the two −2 observations as one block at 1/2 with weight
+      2, before any merge.</Prose>
 
     <Program example={calibrationExamples.monotone}>
       <Prose>The stack implementation is linear after sorting; sorting ordinarily
         costs <Math>{'O(n\\log n)'}</Math>. The fitted values are defined at the observed knots and are constant
-        within pooled blocks. A library must additionally specify how to predict between knots and outside the
-        observed range: our practical example uses scikit-learn's interpolation with endpoint clipping, so halfway
-        between the first two knots the value
-        is {num(isotonicPredict(pav.knots, pav.fitted, (pav.knots[0] + pav.knots[1]) / 2))} rather than either
+        within pooled blocks. A library must also specify how to predict between knots and outside the observed
+        range: the complete program uses scikit-learn's interpolation with endpoint clipping, so halfway between
+        the first two knots the value
+        is {num4(isotonicPredict(pav.knots, pav.fitted, (pav.knots[0] + pav.knots[1]) / 2))} rather than either
         neighbour. The result need not be a staircase between every pair of distinct knots.</Prose>
     </Program>
 
@@ -373,28 +417,30 @@ const calibrationContent = {
       <a href="https://scikit-learn.org/stable/modules/calibration.html">Scikit-learn's calibration guide</a> sets
       out both methods.</Prose>
 
-    <MonotoneLab />
-
     <H3>Temperature scaling: change confidence while keeping the winning logit</H3>
     <Prose>A multiclass model often produces logits <Math>{'z_1,\\dots,z_K'}</Math>, and softmax turns them into
       positive numbers summing to one. <strong>Temperature scaling</strong> uses one positive <Math>{'T'}</Math>:</Prose>
     <MathBlock>{'q_k=\\frac{\\exp(z_k/T)}{\\sum_j\\exp(z_j/T)}.'}</MathBlock>
     <Prose>For logits <Math>{'[3,1,0]'}</Math>, <Math>{'T=1'}</Math> produces
-      approximately <Math>{'[' + coolTemperature.map(value => num(value)).join(',') + ']'}</Math>.
-      With <Math>{'T=2'}</Math> it becomes <Math>{'[' + warmTemperature.map(value => num(value)).join(',') + ']'}</Math>.
-      The leading class stays first. Dividing all logits by the same positive number preserves their
-      within-example order and their ties, so the top-1 class and its accuracy are unchanged under the same tie
-      rule. Probability thresholds and cost-sensitive decisions can still change.</Prose>
+      approximately <Math>{'[' + coolTemperature.map(value => num3(value)).join(',') + ']'}</Math>.
+      With <Math>{'T=2'}</Math> it becomes <Math>{'[' + warmTemperature.map(value => num3(value)).join(',') + ']'}</Math>.
+      The leading class stays first. Dividing all logits by the same positive number keeps their
+      within-example order and their ties, so the top-1 class and its accuracy stay the same under the same tie
+      rule. Can a probability threshold still change its decision? Each bar below splits one unit of probability
+      among A, B and C at one temperature; the light line is a threshold on A's probability.</Prose>
 
-    <TemperatureFigure />
+    <TemperatureLab />
 
+    <Prose>At a threshold of .7, A clears it at <Math>{'T=.5'}</Math> and <Math>{'T=1'}</Math> and misses it
+      at <Math>{'T=2'}</Math> and <Math>{'T=4'}</Math>, although A wins every row. A claim about top-1 accuracy is
+      not a claim about every downstream action.</Prose>
     <Prose>Fit <Math>{'T'}</Math> by minimising held-out multiclass log loss. Using inverse
       temperature <Math>{'\\beta=1/T'}</Math>, the objective is the average
       of <Code>logsumexp(beta*z) - beta*z_true</Code>, whose derivative compares the probability-weighted mean
-      logit with the true-class logit. Our instructional fit uses a declared positive search range and reports
-      whether the answer lands near its boundary: on the four constructed rows it
-      returns <Math>{'T\\approx' + num(record.temperatureFit.temperature)}</Math>, moving the log loss
-      from {num(record.temperatureFit.nllBefore)} to {num(record.temperatureFit.nllAfter)} with the search
+      logit with the true-class logit. The program's fit searches a declared positive range and reports whether
+      the answer lands near its boundary: on four constructed rows it
+      returns <Math>{'T\\approx' + num4(record.temperatureFit.temperature)}</Math>, moving the log loss
+      from {num4(record.temperatureFit.nllBefore)} to {num4(record.temperatureFit.nllAfter)} with the search
       boundary {record.temperatureFit.nearSearchBoundary ? 'reached' : 'not reached'}. The base model's logits are
       cached, so fitting <Math>{'T'}</Math> need not repeatedly run the whole network.</Prose>
     <Prose>The method can soften or sharpen probabilities, but one scalar cannot repair arbitrary class-specific
@@ -405,46 +451,57 @@ const calibrationContent = {
 
     {/* ============================================================ §4 */}
     <H2>{headings[3]}</H2>
-    <Prose>A clear data-flow diagram is more valuable than a method name when you are looking for leakage. In our
-      classification experiment, labels have four separate jobs.</Prose>
+    <Prose>A clear data-flow diagram is more valuable than a method name when you are looking for leakage. In the
+      classification experiment of section 7, labels have four separate jobs, each assigned a block of rows by
+      position before anything is fitted.</Prose>
 
     <LabelRolesFigure />
 
-    <Prose>The third role is separate because probability calibration is itself training. Reusing its outcomes to
-      compute an ordinary split-conformal threshold treats those observations differently from a fresh test
-      example. Holding out only the original classifier's training data is not enough. Likewise, hyperparameter
-      selection and early stopping consume label information: either account for them within a suitable nested
-      procedure, or complete them before using genuinely separate calibration observations.{' '}
+    <Prose>Read the lanes from the top. Lane 1 fits the scaler and the classifier and hands on the frozen pipeline.
+      Lane 2 fits the probability map on that pipeline's scores and hands on the frozen map. Lane 3 is separate
+      from lane 2 because probability calibration is itself training: reusing its outcomes to compute an ordinary
+      split-conformal threshold would treat those observations differently from a fresh test example. Holding out
+      only the base classifier's training data is not enough. Lane 4 is read once, after the threshold is fixed.
+      Likewise, hyperparameter selection and early stopping consume label information: either account for them
+      within a suitable nested procedure, or complete them before using genuinely separate calibration
+      observations.{' '}
       <a href="/learn/path/full-curriculum/cross-validation-hyperparameter-tuning?module=classical-ml">Cross-Validation
       &amp; Hyperparameter Tuning</a> develops the nested version.</Prose>
+    <Prose>A leak can enter before any lane is drawn. Suppose a team fits a text classifier with a TF-IDF
+      vocabulary and then builds calibration folds over the same documents. Fitting the vocabulary (or any
+      supervised feature selection) before the folds are constructed lets each fold's calibrator see information
+      derived from its own held-out rows. There are two ways out. Either the extraction lives inside the estimator
+      that is cloned for every fold, so each clone builds its vocabulary from that fold's training part only; or a
+      genuinely independent calibration split is scored by a frozen, already fitted complete pipeline, which is
+      what section 7 does. Calibration folds also do not undo hyperparameter selection that already used their
+      outcomes.</Prose>
+    <Table caption="Two ways to use cross-validation instead of a frozen model, which are not the same procedure"
+      headings={['setting', 'what fits the calibrator', 'what predicts afterwards', 'what it does not undo']}
+      rows={[
+        ['ensemble = False', 'out-of-fold scores from every fold', 'one base estimator refitted on all the training data',
+          'hyperparameter selection that already used these outcomes'],
+        ['ensemble = True', 'each fold’s own held-out scores', 'the fold-specific calibrated models, averaged',
+          'the same selection; it is also a different inference procedure from one frozen model'],
+      ]} />
     <Prose>Scikit-learn {provenance.environment.scikitLearn} supports{' '}
       <Code>CalibratedClassifierCV(FrozenEstimator(fitted_pipeline), method="sigmoid")</Code>. The wrapper holds
-      the fitted pipeline fixed and uses the observations you supply to fit calibration. It cannot determine
-      whether you supplied an honest independent split. The estimator's score interface matters: sigmoid
+      the fitted pipeline fixed and uses the observations you pass to fit calibration. It cannot determine
+      whether you passed an honest independent split. The estimator's score interface matters: sigmoid
       calibration uses <Code>decision_function</Code> when one is available and otherwise
       uses <Code>predict_proba</Code>. GaussianNB has no decision function, so this is not automatically a sigmoid
       of its generative log odds, and saturated probabilities and unsaturated log odds carry different usable
-      numerical information — a point developed
+      numerical information, a point developed
       in <a href="/learn/path/full-curriculum/naive-bayes-probabilistic-classifiers?module=classical-ml">Naive
       Bayes</a>.</Prose>
-    <Prose>The current API also supports <Code>method="temperature"</Code>; for probability-only estimators it
-      constructs log-probability logits with a numerical safeguard. SVC's <Code>probability</Code> parameter is
-      deprecated in 1.9 and scheduled for removal in 1.11, so our example uses an explicit calibration wrapper
-      instead — see <a href="/learn/path/full-curriculum/support-vector-machines-svm?module=classical-ml">Support
-      Vector Machines</a>. These are versioned software contracts, not timeless properties of the mathematics.{' '}
+    <Prose>Since scikit-learn 1.8 the wrapper also accepts <Code>method="temperature"</Code>; for
+      probability-only estimators it constructs log-probability logits with a numerical safeguard. Releases
+      before 1.8 reject that value. SVC's <Code>probability</Code> parameter is deprecated in 1.9 and scheduled for
+      removal in 1.11, so the experiment uses an explicit calibration wrapper instead; see{' '}
+      <a href="/learn/path/full-curriculum/support-vector-machines-svm?module=classical-ml">Support Vector
+      Machines</a>. These are versioned software contracts, not timeless properties of the mathematics.{' '}
       <a href="https://scikit-learn.org/stable/modules/generated/sklearn.calibration.CalibratedClassifierCV.html">CalibratedClassifierCV</a> and{' '}
       <a href="https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html">SVC</a> carry the current
       signatures.</Prose>
-
-    <Checkpoint prompt={'A team fits a text classifier with a TF-IDF vocabulary, then builds calibration folds '
-      + 'over the same documents. Name the step that has already leaked, and the two ways out.'}>
-      <Prose>Fitting the vocabulary — or any supervised feature selection — before the folds are constructed lets
-        each fold's calibrator see information derived from its own held-out rows. The extraction must live{' '}
-        <em>inside</em> the estimator that is cloned for every fold, so each clone builds its vocabulary from that
-        fold's training part only. The alternative is a genuinely independent calibration split scored by a frozen
-        already-fitted complete pipeline, which is what section 7 does. Calibration folds also do not undo
-        hyperparameter selection that already used their outcomes.</Prose>
-    </Checkpoint>
 
     {/* ============================================================ §5 */}
     <H2>{headings[4]}</H2>
@@ -459,37 +516,49 @@ const calibrationContent = {
     <Prose>For a desired coverage of <Math>{'1-\\alpha=' + num(1 - fixtures.defaultAlpha)}</Math>,
       calculate <Math>{'k=\\lceil (n+1)(1-\\alpha)\\rceil=\\lceil 10\\times.8\\rceil=' + workedThreshold.k}</Math>.
       The threshold is the {workedThreshold.k}th smallest score, <Math>{'q=' + num(workedThreshold.q)}</Math>. For a
-      new input, include every candidate <Math>{'y'}</Math> satisfying <Math>{'s(x,y)\\le ' + num(workedThreshold.q)}</Math>.</Prose>
+      fresh input, include every candidate <Math>{'y'}</Math> satisfying <Math>{'s(x,y)\\le ' + num(workedThreshold.q)}</Math>.
+      The drawing puts the nine scores on one axis and then turns three candidate inputs, each with class
+      probabilities for A, B and C, into scores on the same axis.</Prose>
 
     <ScoreSetFigure />
 
-    <Prose>Equality is included. The empty row is not a contradiction: this particular score can return an empty
-      set when no class reaches the learned threshold. A larger set is not automatically produced for every
-      difficult input. Empty, singleton and large sets all deserve interpretation, and a singleton is not
-      automatically a label with {percent(1 - fixtures.defaultAlpha, 0)}% conditional probability of correctness —
-      the theorem concerns a different probability.</Prose>
+    <Prose>The confident candidate keeps only A. The candidate with two plausible classes keeps A and B, because
+      B's score equals the threshold and equality is included. The nearly uniform candidate gets the empty set:
+      no class reaches the learned threshold. That is not a contradiction, and a larger set is not automatically
+      produced for every difficult input. Empty, singleton and large sets all deserve interpretation, and a
+      singleton is not automatically a label with {percent(1 - fixtures.defaultAlpha, 0)}% conditional probability
+      of correctness; the theorem concerns a different probability.</Prose>
 
     <H3>Why <Math>{'n+1'}</Math> appears</H3>
     <Prose>Imagine including the next example's true-label score alongside the <Math>{'n'}</Math> calibration
-      scores. If these <Math>{'n+1'}</Math> scores are exchangeable and have no ties, the next score is equally
-      likely to occupy any of their <Math>{'n+1'}</Math> ranks. For <Math>{'k\\le n'}</Math>, the event that it is
-      no greater than the <Math>{'k'}</Math>th calibration score corresponds to its combined rank being at
-      most <Math>{'k'}</Math>, whose probability is <Math>{'k/(n+1)'}</Math> — at least <Math>{'1-\\alpha'}</Math> by
-      our choice of <Math>{'k'}</Math>.</Prose>
+      scores. If these <Math>{'n+1'}</Math> scores are exchangeable and have no ties, the unseen score is equally
+      likely to occupy any of their <Math>{'n+1'}</Math> ranks. Nine sorted scores leave ten places for it: below
+      the first, between each neighbouring pair, and above the last. How many of those ten places does the
+      threshold cover? Move the unseen score through its places, and change α.</Prose>
+
+    <RankLab />
+
+    <Prose>At α = .2 the threshold is the eighth score, so places 1 to 8 lie at or below it and places 9 and 10
+      lie above it: 8 of the 10 equally likely places are covered, which is .8. In general, for{' '}
+      <Math>{'k\\le n'}</Math>, the event that the unseen score is no greater than the <Math>{'k'}</Math>th
+      calibration score is the event that its combined rank is at most <Math>{'k'}</Math>, whose probability
+      is <Math>{'k/(n+1)'}</Math>, at least <Math>{'1-\\alpha'}</Math> by the choice of <Math>{'k'}</Math>. Push α
+      down to .05 and <Math>{'k'}</Math> becomes 10, one more than the nine scores available: the threshold is
+      infinite and all ten places are covered.</Prose>
     <Prose>The next example's true label is unknown when predicting. The algorithm therefore tests each possible
-      label and retains those that would pass this same score comparison. Exactly when the true label passes, the
+      label and keeps those that would pass this same score comparison. Exactly when the true label passes, the
       set covers it.</Prose>
     <Prose>Here <strong>exchangeable</strong> means that permuting the observations leaves their joint
-      distribution unchanged. Independent draws from one distribution are a common sufficient condition, but
+      distribution the same. Independent draws from one distribution are a common sufficient condition, but
       exchangeability can also hold for dependent observations, such as a uniformly randomised ordering of a fixed
       finite collection. It is not a property created by shuffling an arbitrary time series before forecasting its
       future.</Prose>
     <Prose>Conditional on any independent base-training and probability-calibration work, if the conformal
-      observations and the new example are exchangeable and are scored by the same fixed rule,</Prose>
+      observations and the next example are exchangeable and are scored by the same fixed rule,</Prose>
     <MathBlock>{'\\begin{gathered}\\Pr\\{Y_{\\rm new}\\in C(X_{\\rm new})\\}\\\\[4pt]\\ge 1-\\alpha.\\end{gathered}'}</MathBlock>
-    <Prose>The probability averages over the conformal calibration data <em>and</em> the new example. It is not a
+    <Prose>The probability averages over the conformal calibration data <em>and</em> the next example. It is not a
       claim about each individual input, nor about every realised calibration set. With ties, including equality
-      preserves the lower guarantee and can produce extra coverage; the familiar upper
+      keeps the lower guarantee and can produce extra coverage; the familiar upper
       limit <Math>{'1-\\alpha+1/(n+1)'}</Math> additionally needs a no-ties condition or a suitable randomised
       construction. If every possible score equals .2, the non-randomised set rule covers every true label:
       coverage is 1, even when the target was .8.{' '}
@@ -508,14 +577,11 @@ const calibrationContent = {
         about {num(0.633333)}, while <Code>method="higher"</Code> at the same level returns {num(0.9)}. Neither is
         the eighth order statistic {num(workedThreshold.q)}: quantile conventions use different indexing rules.
         Rather than rely on a remembered recipe, the function computes <Math>{'k'}</Math> and selects the exact
-        indexed value, which also lets it handle the infinity case explicitly. The last two lines show the rotation
-        you can explore in the investigation below.</Prose>
+        indexed value, which also lets it handle the infinity case explicitly. The last two lines are the place
+        argument done by enumeration: add a tenth score, hold each of the ten out in turn as the unseen one, and
+        count how often it is covered. That is an exact count over one fixed multiset of scores, not a simulation
+        claiming to verify all exchangeable populations.</Prose>
     </Program>
-
-    <RankLab />
-
-    <Prose>The rotations illustrate the symmetry behind the proof. They are an exact enumeration over a fixed
-      multiset of cards, not a simulation claiming to verify all exchangeable populations.</Prose>
 
     {/* ============================================================ §6 */}
     <H2>{headings[5]}</H2>
@@ -529,30 +595,36 @@ const calibrationContent = {
       posterior.</Prose>
 
     <H3>Normalise by a local scale</H3>
-    <Prose>Suppose an independent training procedure supplies a positive scale <Math>{'u(x)'}</Math>, large in
+    <Prose>Suppose an independent training procedure gives a positive scale <Math>{'u(x)'}</Math>, large in
       regions expected to have bigger errors. Use <Math>{'s(x,y)=|y-m(x)|/u(x)'}</Math>. The calibration scores
       are now dimensionless and the final interval is</Prose>
     <MathBlock>{'[m(x)-q\\,u(x),\\ m(x)+q\\,u(x)].'}</MathBlock>
     <Prose>The local scale need not be the true standard deviation for marginal conformal validity; its quality
       affects usefulness. It must be fixed before ordinary conformal calibration, and finite and positive.
       Training outcomes may be used to fit it, but tuning it with the conformal calibration outcomes changes the
-      procedure the ordinary split-conformal proof covers. Zero or negative scales are invalid here and this
-      lesson's controls refuse them rather than substituting a small number.</Prose>
+      procedure the ordinary split-conformal proof covers. Zero or negative scales are invalid.</Prose>
     <Prose>Consider residual magnitudes{' '}
       <Math>{'[' + fixtures.residuals.map(value => num(value)).join(',') + ']'}</Math> and corresponding scales{' '}
       <Math>{'[' + fixtures.localScales.map(value => num(value)).join(',') + ']'}</Math>, in the same physical
       units. At <Math>{'\\alpha=' + num(fixtures.intervalAlpha)}</Math>, the absolute-residual threshold
       is {num(absoluteThreshold.q)} and the normalised threshold is {num(normalizedThreshold.q)}. Predictions
-      of {num(fixtures.queries[0].centre)} with scale {num(fixtures.queries[0].localScale)}
+      of {num(fixtures.queries[0].centre)} with scale {num(fixtures.queries[0].localScale)}{' '}
       and {num(fixtures.queries[1].centre)} with scale {num(fixtures.queries[1].localScale)} receive intervals
       [{num(easyInterval.lower)}, {num(easyInterval.upper)}] and
       [{num(hardInterval.lower)}, {num(hardInterval.upper)}]. The absolute method gives
       [{num(easyAbsolute.lower)}, {num(easyAbsolute.upper)}] and the same
-      [{num(hardInterval.lower)}, {num(hardInterval.upper)}]. This construction explains how useful scale
-      information can avoid giving easy cases unnecessarily large intervals; it does not claim that this scale
-      model was learned accurately from data.</Prose>
+      [{num(hardInterval.lower)}, {num(hardInterval.upper)}].</Prose>
+    <Prose>What does one local scale do to its interval, and what does it leave alone? The upper two rails are the
+      nine calibration scores under each definition, with their thresholds; below them, each query gets both
+      intervals on one response axis. Change the hard case's scale.</Prose>
 
-    <ResidualGeometryFigure />
+    <IntervalLab />
+
+    <Prose>The thresholds never move, because the calibration pairs did not change: the slider changes only the
+      hard case's normalised half-width, {num(normalizedThreshold.q)} × u, while its absolute interval stays the
+      same width whatever u is. This construction explains how useful scale information can avoid giving easy
+      cases unnecessarily large intervals; it does not claim that this scale model was learned accurately from
+      data.</Prose>
 
     <H3>Conformalised quantile regression</H3>
     <Prose>A different approach learns lower and upper conditional quantile
@@ -562,20 +634,34 @@ const calibrationContent = {
       a continuous distribution with a strictly increasing cumulative probability near <Math>{'q'}</Math>, that
       probability equals <Math>{'\\tau'}</Math>. <strong>Pinball loss</strong> weights an underprediction
       by <Math>{'\\tau'}</Math> and an overprediction by <Math>{'1-\\tau'}</Math>, so fitting it targets a quantile
-      rather than a mean.</Prose>
+      rather than a mean. The drawing shows the loss for one outcome, y = 2, at two levels.</Prose>
     <PinballTiltFigure />
-    <Prose>For a continuous response distribution, move the proposed quantile q slightly upward. Outcomes below q increase loss at rate 1−τ; outcomes above q decrease it at rate τ. The expected slope is therefore (1−τ)F(q)−τ(1−F(q))=F(q)−τ. The balance occurs at F(q)=τ. With atoms, the crossing condition uses one-sided slopes, matching the quantile definition rather than demanding an impossible exact fraction.</Prose>
-    <Prose>Approximate .05 and .95 quantiles supply an initial 90% interval, but fitted endpoints do not
+    <Prose>For a continuous response distribution, move the proposed quantile <Math>{'q'}</Math> slightly upward.
+      Outcomes below <Math>{'q'}</Math> increase loss at rate <Math>{'1-\\tau'}</Math>; outcomes above it decrease
+      loss at rate <Math>{'\\tau'}</Math>. The expected slope is
+      therefore <Math>{'(1-\\tau)F(q)-\\tau(1-F(q))=F(q)-\\tau'}</Math>, and the balance occurs
+      at <Math>{'F(q)=\\tau'}</Math>. With atoms, the crossing condition uses one-sided slopes, matching the
+      quantile definition rather than demanding an impossible exact fraction.</Prose>
+    <Prose>Approximate .05 and .95 quantiles give an initial 90% interval, but fitted endpoints do not
       automatically have finite-sample coverage. Conformalised quantile regression, or <strong>CQR</strong>,
       calibrates the score</Prose>
     <MathBlock>{'s(x,y)=\\max\\{L(x)-y,\\ y-U(x)\\}.'}</MathBlock>
     <Prose>If <Math>{'y'}</Math> lies outside the initial interval, this is the distance beyond the nearer
       violated endpoint; inside, it is non-positive. The final set
       is <Math>{'[L(x)-q,\\ U(x)+q]'}</Math>. A positive <Math>{'q'}</Math> expands the endpoints; a
-      negative <Math>{'q'}</Math> can shrink an over-wide initial interval. The score definition admits an empty
-      result if shrunken endpoints cross. Expanding such a set for a declared practical policy preserves
+      negative <Math>{'q'}</Math> can shrink an over-wide initial interval. Read the maximum as two simultaneous
+      constraints: to have <Math>{'\\max(L-y,\\,y-U)\\le q'}</Math>, both <Math>{'L-y\\le q'}</Math>{' '}
+      and <Math>{'y-U\\le q'}</Math> must hold, so <Math>{'y\\ge L-q'}</Math> and <Math>{'y\\le U+q'}</Math>. Here
+      is that reading for base endpoints 10 and 20 and a threshold of −2.</Prose>
+
+    <CqrFigure />
+
+    <Prose>A candidate <Math>{'y=12'}</Math> has score <Math>{'\\max(-2,-8)=-2'}</Math>, so the threshold −2 keeps
+      it exactly at the conformalised lower boundary 12; a candidate <Math>{'y=11'}</Math> scores −1 and is
+      excluded. The negative sign is an inward distance to the nearer endpoint. The score definition admits an
+      empty result if shrunken endpoints cross. Expanding such a set for a declared practical policy keeps
       inclusion, but its width and coverage should then be evaluated as that enlarged procedure.</Prose>
-    <Prose>Our training code resolves crossed <strong>base</strong> quantile estimates by a fixed pointwise
+    <Prose>The training code resolves crossed <strong>base</strong> quantile estimates by a fixed pointwise
       minimum/maximum rearrangement before computing any scores, and applies the same transformation at
       prediction. It never sorts each endpoint differently using the true answer. CQR adapts widths through its
       initial quantile fits while keeping a marginal guarantee under the same exchangeability conditions; it does
@@ -583,51 +669,46 @@ const calibrationContent = {
       <a href="https://proceedings.neurips.cc/paper/2019/file/5103c3584b063c431bd1268e9b5e76fb-Paper.pdf">Romano,
       Patterson and Candès</a> give the score and the construction.</Prose>
 
-    <Prose>Read the CQR maximum as two simultaneous constraints. To have max(L−y,y−U)≤q, both L−y≤q and y−U≤q must hold, so y≥L−q and y≤U+q. For base endpoints 10 and 20, a candidate y=12 has score max(−2,−8)=−2. A threshold −2 keeps it exactly at the new lower boundary 12; a candidate y=11 scores −1 and is excluded. The negative sign is an inward distance to the nearer endpoint.</Prose>
-    <IntervalLab />
-
     {/* ============================================================ §7 */}
     <H2>{headings[6]}</H2>
     <Prose>Download <a href={provenance.files['calibration_calculations.py'].file} download>calibration_calculations.py</a>,{' '}
       <a href={provenance.files['uncertainty_experiments.py'].file} download>uncertainty_experiments.py</a>,{' '}
       <a href={provenance.files['banknote-subset.csv'].file} download>banknote-subset.csv</a> and{' '}
       <a href={provenance.files['airfoil-subset.csv'].file} download>airfoil-subset.csv</a> into one folder. The
-      first program contains the complete numerical mechanisms — including the three excerpts shown above — and
-      the second imports them and runs both data experiments. Neither downloads data or needs access to this site.
-      The <a href={provenance.attribution}>attribution file</a> gives the creators, licences, original row
+      first program contains the complete numerical mechanisms, including the three excerpts shown above, and the
+      second imports them and runs both data experiments. Neither downloads data or needs access to this site.
+      The <a href={provenance.attribution}>attribution file</a> gives the creators, licences, source row
       identifiers, selection rules, units and hashes.</Prose>
-    <Prose>Use Python {provenance.environment.python} and a virtual environment. On Windows:</Prose>
-    <Code>{'py -3.12 -m venv .venv'}</Code>
-    <Prose>then install the pinned versions and run the two files in order — the first
-      writes <Code>checked-results.json</Code>; the second imports functions from <Code>calibration_calculations.py</Code> and
-      writes <Code>experiment-results.json</Code>:</Prose>
-    <Code>{'.venv\\Scripts\\python -m pip install numpy==' + provenance.environment.numpy
-      + ' scipy==' + provenance.environment.scipy + ' scikit-learn==' + provenance.environment.scikitLearn}</Code>
-    <Code>{'.venv\\Scripts\\python calibration_calculations.py'}</Code>
-    <Code>{'.venv\\Scripts\\python uncertainty_experiments.py'}</Code>
+    <Prose><strong>Version requirement:</strong> <Code>uncertainty_experiments.py</Code> needs scikit-learn 1.8 or
+      later, because it calls <Code>CalibratedClassifierCV(..., method="temperature")</Code>. On scikit-learn 1.7
+      it stops with an <Code>InvalidParameterError</Code> before printing anything;{' '}
+      <Code>calibration_calculations.py</Code> also runs on 1.7. Use Python {provenance.environment.python} and a
+      virtual environment, install the versions below, and run the two files in order. The first
+      writes <Code>checked-results.json</Code>; the second imports functions from{' '}
+      <Code>calibration_calculations.py</Code> and writes <Code>experiment-results.json</Code>. On Windows:</Prose>
+    <CodeBlock language="powershell" filename="setup-and-run-windows.ps1" title="Create the environment and run both programs">{windowsSetup}</CodeBlock>
     <Prose>On macOS or Linux, create the environment with <Code>python3 -m venv .venv</Code> and
-      use <Code>.venv/bin/python</Code> in place of <Code>{'.venv\\Scripts\\python'}</Code>. The first program's summary
-      line is its own check that nothing drifted:</Prose>
-    <Code>{calibrationExamples.calculations.expected}</Code>
+      use <Code>.venv/bin/python</Code> in place of <Code>{'.venv\\Scripts\\python'}</Code>. The first program's
+      summary line is its own check that nothing drifted:</Prose>
+    <CodeBlock language="output" filename="calibration_calculations-output.txt" title="calibration_calculations.py prints">{calibrationExamples.calculations.expected}</CodeBlock>
     <Program example={calibrationExamples.experiments}>
-      <Prose>Under NumPy {provenance.environment.numpy}, SciPy {provenance.environment.scipy} and
-        scikit-learn {provenance.environment.scikitLearn}, both programs reproduce this lesson's recorded results
-        byte for byte; that equality is rechecked whenever the page's verifiers run. A different library version
-        can move the last digits of a fitted optimum, and no claim is made about those. Read the four label roles
-        off <Code>classification_experiment</Code>: the four index ranges are assigned before any model is fitted,
-        and the same score computation is used for calibration and for prediction so that the tied boundary below
-        cannot go missing.</Prose>
+      <Prose>Running both programs with NumPy {provenance.environment.numpy}, SciPy {provenance.environment.scipy}{' '}
+        and scikit-learn {provenance.environment.scikitLearn} prints the results shown here and writes the numbers
+        used in this section. Other library versions can change fitted models: on scikit-learn 1.7.2 the gradient-boosted quantile intervals come out about 0.03 dB wider on average (raw 14.381674 and CQR 15.914376 dB against the 14.353792 and 15.886494 shown here), while the constant and ridge rows match exactly. Read the
+        four label roles off <Code>classification_experiment</Code>: the four index ranges are assigned before any
+        model is fitted, and the same score computation is used for calibration and for prediction so that the
+        tied boundary below cannot go missing.</Prose>
     </Program>
 
     <H3>Classification: separate two meanings of calibration</H3>
     <Prose>The Banknote Authentication data contain four wavelet-derived image features and binary class codes.
-      We keep codes 0 and 1 as supplied; the dataset metadata does not say which physical condition each names, so
-      we do not infer one. Each row is one observation. Our retained{' '}
-      {provenance.banknote.retainedRows}-row subset uses the
-      first {classification.roleSizes.train} for the base pipeline, the
+      We keep codes 0 and 1 as given; the dataset metadata does not say which physical condition each names, so
+      we do not infer one. Each row is one observation. This {provenance.banknote.retainedRows}-row subset uses the
+      first {classification.roleSizes.train} rows for the base pipeline, the
       next {classification.roleSizes.probability_calibration} for probability calibration, the
       next {classification.roleSizes.conformal} for conformal calibration, and the
-      last {classification.roleSizes.test} for assessment. These allocations precede the comparisons.</Prose>
+      last {classification.roleSizes.test} for assessment, the four lanes of section 4. These allocations precede
+      the comparisons.</Prose>
     <Prose>The base pipeline is <Code>StandardScaler</Code> followed by an RBF SVC
       with <Math>{'C=' + classification.baseParameters.C}</Math>. We predeclare sigmoid calibration as the primary
       procedure, and also report isotonic, temperature, a naive sigmoid of the raw decision score, and the
@@ -636,7 +717,10 @@ const calibrationContent = {
     <Prose>For each method, the true-class conformal scores on its
       separate {classification.roleSizes.conformal} examples
       determine <Math>{'k=\\lceil 81\\times.9\\rceil=' + classification.rank}</Math>. The
-      last {classification.roleSizes.test} observations assess both its probabilities and its sets.</Prose>
+      last {classification.roleSizes.test} observations assess both its probabilities and its sets. For the chosen
+      procedure, the drawing gives the reliability diagram on the assessment rows with its per-bin counts, and
+      under it the {classification.roleSizes.conformal} conformal calibration scores with the selected rank
+      marked: two different groups of eighty rows.</Prose>
 
     <MeasuredClassificationFigure />
 
@@ -656,44 +740,48 @@ const calibrationContent = {
       at <Math>{'q=1-103/240'}</Math>. Rearranging it to <Code>probability &gt;= 1 - q</Code> can fail by one
       floating-point rounding unit, because the second subtraction is not exact: on this machine the first
       comparison is {String(boundary.scoreComparison)} and the second
-      is {String(boundary.rearrangedComparison)}. We use the same score computation for calibration and for
-      prediction, and the small program retains this boundary fixture. Algebraic equivalence does not excuse
-      dropping a tied boundary in an implementation.</Prose>
+      is {String(boundary.rearrangedComparison)}. Both programs use the same score computation for calibration
+      and for prediction, and the complete program records this boundary check. Algebraic equivalence does not
+      excuse dropping a tied boundary in an implementation.</Prose>
 
     <H3>Regression: sound pressure in an airfoil experiment</H3>
     <Prose>The Airfoil Self-Noise dataset records wind-tunnel measurements. The inputs
       are {provenance.airfoil.features.join(', ')}. The target
-      is <strong>{provenance.airfoil.target}</strong>, the quantity the dataset supplies; an interval width in dB
-      is not a linear acoustic-pressure difference. UCI lists {provenance.airfoil.sourceRows} observations. We
-      retain {provenance.airfoil.retainedRows} randomly ordered
-      rows: {regression.roleSizes.train} for fitting, {regression.roleSizes.conformal} for conformal calibration
-      and {regression.roleSizes.test} for final assessment.{' '}
-      <a href={provenance.airfoil.record}>The UCI record</a> carries the data description and
-      attribution.</Prose>
-    <Prose>We compare a constant predictor with absolute-residual intervals, a standardised ridge model with
+      is <strong>{provenance.airfoil.target}</strong>, the quantity the dataset records; an interval width in dB
+      is not a linear acoustic-pressure difference. UCI lists {provenance.airfoil.sourceRows} observations. This
+      subset holds {provenance.airfoil.retainedRows} randomly ordered rows with three roles, and the same drawing
+      as section 4 shows them.</Prose>
+
+    <RegressionRolesFigure />
+
+    <Prose>The first {regression.roleSizes.train} rows fit the models, the next {regression.roleSizes.conformal}{' '}
+      calibrate the conformal thresholds and the last {regression.roleSizes.test} assess them.{' '}
+      <a href={provenance.airfoil.record}>The UCI record</a> carries the data description and attribution. We
+      compare a constant predictor with absolute-residual intervals, a standardised ridge model with
       absolute-residual intervals, raw {regression.parameters.quantileLevels.join('/')} gradient-boosted quantile
       estimates, and CQR around those same quantile estimates. The quantile models
       have {regression.parameters.trees} trees of depth {regression.parameters.maxDepth} and fixed seeds; no test
       outcomes selected these settings. CQR uses rank {regression.rank} of {regression.roleSizes.conformal} scores,
-      so its <Math>{'q'}</Math> is {num(regression.qCqr)} dB and it expands both raw endpoints by that
-      amount.</Prose>
+      so its <Math>{'q'}</Math> is {num(regression.qCqr)} dB and it expands both raw endpoints by that amount.
+      For the chosen procedure, the upper drawing gives every assessment row's interval, sorted by the observed
+      value, with misses in rose; the lower one plots each interval's width against frequency.</Prose>
 
     <MeasuredIntervalsFigure />
 
     <Prose>CQR improves this sample's coverage over the unadjusted quantiles, from {rawQuantileRow.covered} to{' '}
       {cqrRow.covered} of {cqrRow.n}, and remains slightly narrower on average than the ridge intervals. It also
-      covers fewer observed responses than the ridge procedure does. The table preserves that tradeoff: shorter
+      covers fewer observed responses than the ridge procedure does. The table keeps that tradeoff in view: shorter
       intervals are not automatically better if they miss the outcomes the task needs to cover. Ridge's point mean
       absolute error is about {num(regression.pointMae)} dB compared with {num(regression.constantMae)} for the
       training-mean baseline, and point-error metrics and interval metrics answer different questions.</Prose>
     <Prose>The randomised allocation supports an exchangeability interpretation for predicting a randomly selected
       held-out row from this fixed corpus, conditional on the separately fitted model. Measurements share
       experimental conditions, so this does not establish an iid sample of future wind-tunnel campaigns, or
-      performance on a new airfoil design. An intended deployment on new experimental settings would need that
-      grouping to determine the split and the validation unit. This is a concrete distinction between a
+      performance on a different airfoil design. An intended deployment on unseen experimental settings would
+      need that grouping to determine the split and the validation unit. This is a concrete distinction between a
       reproducible corpus experiment and its possible real-world generalisation.</Prose>
     <Prose>Frequency groups below {regression.frequencySplitHz} Hz and at least {regression.frequencySplitHz} Hz
-      are declared diagnostic slices. For ridge the two coverage counts
+      are declared diagnostic slices, shaded under the assessment lane above. For ridge the two coverage counts
       are {ridgeRow.frequencyGroups.below_2000_hz.covered}/{ridgeRow.frequencyGroups.below_2000_hz.n}{' '}
       and {ridgeRow.frequencyGroups.at_least_2000_hz.covered}/{ridgeRow.frequencyGroups.at_least_2000_hz.n},
       despite an overall {ridgeRow.covered}/{ridgeRow.n}. The same overall score hides quite different local
@@ -701,11 +789,13 @@ const calibrationContent = {
 
     {/* ============================================================ §8 */}
     <H2>{headings[7]}</H2>
+    <Prose>One percentage sign can stand for three different quantities. Keep them apart before reading any
+      coverage number.</Prose>
 
     <ProbabilityLayersFigure />
 
     <Prose>At a .9 target, a reported 92 of 100 is an observation, not a proof. A reported 87 of 100 is a reason
-      to examine uncertainty, data roles, dependence, score versions and shifts — not by itself a mathematical
+      to examine uncertainty, data roles, dependence, score versions and shifts, not by itself a mathematical
       refutation. Under iid continuous scores and a fixed independently trained model, the conditional coverage
       for the <Math>{'k'}</Math>th order statistic follows a <Math>{'\\mathrm{Beta}(k,n+1-k)'}</Math> distribution
       when <Math>{'k\\le n'}</Math>, with mean <Math>{'k/(n+1)'}</Math>; that explains variation between
@@ -720,12 +810,13 @@ const calibrationContent = {
     <H3>Marginal coverage does not protect every group</H3>
     <Prose>If {percent(fixtures.mosaic[0].share, 0)}% of a population belongs to group A with coverage{' '}
       {num(fixtures.mosaic[0].coverage)}, and {percent(fixtures.mosaic[1].share, 0)}% belongs to group B with
-      coverage {num(fixtures.mosaic[1].coverage)}, the marginal coverage is {num(mosaic.marginal)}. Half of group
-      B's answers are missed.</Prose>
+      coverage {num(fixtures.mosaic[1].coverage)}, the marginal coverage is {num(mosaic.marginal)}. Draw each group
+      as a column as wide as its share and filled as high as its coverage.</Prose>
 
     <GroupMosaicFigure />
 
-    <Prose>A <strong>group-conditional</strong> or Mondrian construction can compute a separate rank threshold
+    <Prose>The marginal number is the filled area, and it looks healthy while half of group B's answers are
+      missed. A <strong>group-conditional</strong> or Mondrian construction can compute a separate rank threshold
       within each predeclared group. The group definition and the score must be fixed independently of that
       group's conformal outcomes, and the calibration and future examples need the appropriate within-group
       exchangeability. Small groups can require infinity to support a demanding coverage target. A guarantee for
@@ -734,36 +825,39 @@ const calibrationContent = {
     <Prose>Class-conditional conformal prediction is a related construction:
       compute <Math>{'q_k'}</Math> from calibration observations whose true class is <Math>{'k'}</Math>, then test
       candidate class <Math>{'k'}</Math> against <Math>{'q_k'}</Math> at prediction. The future label is unknown,
-      but each candidate uses its own class threshold. This is quite different from the mistaken class-calibration
-      plot of section 1, which discards all the negative outcomes for a class.</Prose>
+      but each candidate uses its own class threshold. Here is one input whose forecast probabilities for A, B
+      and C are .6, .3 and .1, tested against three constructed class thresholds .3, .8 and .95.</Prose>
 
-    <Table caption="Class-conditional testing still works when the true class is unknown" headings={['Candidate label', 'Forecast probability', 'Score 1−p', 'Its class threshold', 'Include?']} rows={[
-      ['A', '.6', '.4', '.3', 'no'], ['B', '.3', '.7', '.8', 'yes'], ['C', '.1', '.9', '.95', 'yes'],
-    ]} />
-    <Prose>These are constructed thresholds from separately calibrated class groups. The set is {'{B,C}'}, even though A had the largest probability: each class is tested against its own reference score distribution. This demonstrates the candidate-by-candidate mechanism, not correctness for this particular input. A rare class may need a large or infinite threshold because its calibration evidence is limited.</Prose>
+    <ClassThresholdFigure />
+
+    <Prose>The set is {'{B, C}'}, even though A had the largest probability: each class is tested against its own
+      reference score distribution. This demonstrates the candidate-by-candidate mechanism, not correctness for
+      this particular input. A rare class may need a large or infinite threshold because its calibration evidence
+      is limited. This is quite different from the mistaken class-calibration plot of section 1, which discards
+      all the negative outcomes for a class.</Prose>
 
     <H3>A singleton is a selection event</H3>
     <Prose>Keeping only singleton sets changes the population under discussion. Ordinary marginal coverage does
-      not guarantee the same rate among those retained predictions. A selective system should report how many
+      not guarantee the same rate among those kept predictions. A selective system should report how many
       observations it acts on, the error among acted-on observations, and how empty or multiple-label sets are
       handled. If that selected population needs its own guarantee, use a construction that targets the
-      corresponding conditional risk; the original marginal claim cannot simply be renamed.</Prose>
+      corresponding conditional risk; the marginal claim cannot simply be renamed.</Prose>
 
     <H3>Changing the population or the procedure</H3>
     <Prose>A simple label-shift example makes the calibration issue tangible. Suppose a binary test has
       sensitivity {num(fixtures.labelShift.sensitivity)} and false-positive
-      rate {num(fixtures.labelShift.falsePositiveRate)}, unchanged between populations. With event
+      rate {num(fixtures.labelShift.falsePositiveRate)}, the same in both populations. With event
       prevalence {num(0.5)}, the positive predictive value is {num(ppvHalf.value)}. With prevalence {num(0.1)}, it
       becomes about {num(ppvTenth.value)}. The class-conditional test behaviour stayed fixed; the posterior
       meaning of its positive result changed.{' '}
       <a href="/learn/path/full-curriculum/probability-distributions-bayes-theorem?module=math-foundations">Probability
       Distributions &amp; Bayes' Theorem</a> develops that algebra.</Prose>
-    <Prose>Conformal guarantees also depend on the relevant joint sampling structure. A new population, a changed
-      preprocessing rule, a refitted model, an updated probability map, or a score selected using conformal labels
-      can each invalidate the old threshold's argument. Re-estimating a threshold on recent data helps only if the
-      intended sampling assumptions and selection procedure are appropriate. For sequential data, a time-aware
+    <Prose>Conformal guarantees also depend on the relevant joint sampling structure. A different population, a
+      changed preprocessing rule, a refitted model, an updated probability map, or a score selected using conformal
+      labels can each invalidate the threshold's argument. Re-estimating a threshold on recent data helps only if
+      the intended sampling assumptions and selection procedure are appropriate. For sequential data, a time-aware
       method must state its own guarantee; repeatedly shuffling observations does not turn next-month forecasting
-      into the original exchangeable setting.</Prose>
+      into an exchangeable setting.</Prose>
 
     <Table caption="What an acceptable uncertainty report names"
       headings={['item', 'why it is in the report']}
@@ -778,10 +872,9 @@ const calibrationContent = {
         ['the set-size or width distribution', 'perfect coverage with uninformative sets is not useful'],
         ['important slices', 'marginal coverage never promised any of them'],
         ['the sampling interpretation', 'what exchangeability is being assumed, and over what'],
-        ['what will trigger a new evaluation', 'a threshold is only as current as the procedure it came from'],
+        ['what will trigger a fresh evaluation', 'a threshold is only as current as the procedure it came from'],
       ]}
-      footnote={'No universal ECE threshold, percentage drop or mandatory calibration method replaces that '
-        + 'reasoning.'} />
+      footnote="No universal ECE threshold, percentage drop or mandatory calibration method replaces that reasoning." />
 
     {/* ============================================================ §9 */}
     <H2>{headings[8]}</H2>
@@ -792,11 +885,17 @@ const calibrationContent = {
     <H3>Adaptive classification sets and regularisation</H3>
     <Prose>The score <Math>{'1-p_y'}</Math> tests each class against a common probability
       cutoff. <strong>Adaptive prediction sets</strong>, or APS, instead use the cumulative probability mass up to
-      a candidate class after sorting classes by descending probability. The score incorporates the competition
-      among labels rather than only one probability.</Prose>
+      a candidate class after sorting classes by descending probability. The score includes the competition
+      among labels rather than only one probability. Which classes does a cutoff keep? The bar below stacks the
+      sorted probabilities .5, .3 and .2; each class's score is the cumulative mass at its right end.</Prose>
 
-    <ApsFigure />
+    <ApsLab />
 
+    <Prose>At a cutoff of .8 the direct rule keeps A and B, whose cumulative scores are .5 and .8; the
+      boundary-expanded variant also keeps C, the first class that crosses the cutoff, which guarantees a
+      non-empty set and is more conservative. These are two different procedures. A result labelled only “APS”,
+      without its tie and boundary rules, cannot be reproduced; randomised variants need matching conventions at
+      calibration and at prediction time.</Prose>
     <Prose>RAPS adds a non-negative penalty to cumulative scores for labels beyond a chosen rank, encouraging
       efficiency in large label spaces. Penalty and rank choices consume tuning information: freeze them before
       ordinary conformal calibration, or use an analysis that accounts for their selection. Better adaptivity is a
@@ -810,34 +909,41 @@ const calibrationContent = {
       implementations may refit for every test-and-candidate-label combination. Continuous regression labels
       require additional computational structure or a justified approximation, not a finite class loop.</Prose>
     <Prose>Jackknife+ fits leave-one-out models and combines each omitted observation's residual with that model's
-      prediction at the new <Math>{'x'}</Math>. This is not merely adding leave-one-out residuals around one final
+      prediction at the query <Math>{'x'}</Math>. This is not merely adding leave-one-out residuals around one final
       fit. Under exchangeability and a symmetric fitting algorithm, its basic worst-case guarantee
-      is <Math>{'1-2\\alpha'}</Math> in the original parameterisation, although performance can be closer
+      is <Math>{'1-2\\alpha'}</Math> in the paper's parameterisation, although performance can be closer
       to <Math>{'1-\\alpha'}</Math> under further conditions. CV+ substitutes fold-specific fits and has its own
       finite-sample correction. Neither should inherit the split-conformal <Math>{'1-\\alpha'}</Math> formula by
       analogy. Linear least-squares shortcuts need their own algebra, and ordinary logistic regression does not
       have a general exact ridge-style hat-matrix leave-one-out formula.{' '}
       <a href="https://stat.cmu.edu/~ryantibs/papers/jackknife.pdf">Barber and colleagues</a> give the
-      construction and the theorems.</Prose>
+      construction and the theorems. Three leave-one-out fits at one query input show what is kept.</Prose>
 
     <JackknifePairedCandidatesFigure />
+
     <H3>Shift, unusual applications, and what the guarantee targets</H3>
     <Prose>Under covariate shift, <Math>{'P(X)'}</Math> changes while <Math>{'P(Y\\mid X)'}</Math> stays fixed.
       Weighted conformal methods can account for known density ratios and support conditions using a weighted
-      score distribution, including weight associated with the new input. Estimated ratios add an estimation
-      problem, and arbitrary dataset shifts are not repaired by putting weights on the old quantile. The original
+      score distribution, including weight associated with the test input. Estimated ratios add an estimation
+      problem, and arbitrary dataset shifts are not repaired by putting weights on the old quantile. The
       weighted-conformal study itself uses airfoil measurements, which makes it a useful next experiment after
       this lesson's unweighted protocol.{' '}
       <a href="https://proceedings.neurips.cc/paper/2019/file/8fb21ee7a2207526da55a679f0332de2-Paper.pdf">Tibshirani
       and colleagues</a> set out the setting.</Prose>
-    <Table caption="The future input contributes mass to a weighted conformal threshold" headings={['Score location', 'Calibration weight', 'Mass when new weight is 1', 'Mass when new weight is 6']} rows={[
-      ['1', '1', '1/5', '1/10'], ['2', '1', '1/5', '1/10'], ['3', '2', '2/5', '2/10'], ['∞: new input', 'new weight', '1/5', '6/10'],
-    ]} />
-    <Prose>For this constructed known-weight example, the .8 weighted quantile is 3 in the first column: cumulative finite mass reaches 4/5 there. In the second it is infinity: finite scores carry only 4/10. A test input with little relative representation in calibration can demand an uninformative set. Omitting its mass would falsely produce a finite threshold. These weights represent the specified covariate density ratio; they cannot be invented merely to obtain a desirable answer.</Prose>
-    <Prose>One useful extension is anomaly detection. If larger scores indicate more unusual behaviour, a new
+    <Table caption="The test input contributes mass to a weighted conformal threshold"
+      headings={['score location', 'calibration weight', 'mass when the test weight is 1', 'mass when the test weight is 6']}
+      rows={[
+        ['1', '1', '1/5', '1/10'], ['2', '1', '1/5', '1/10'], ['3', '2', '2/5', '2/10'], ['∞ (test input)', 'test weight', '1/5', '6/10'],
+      ]} />
+    <Prose>For this constructed known-weight example, the .8 weighted quantile is 3 in the first mass column:
+      cumulative finite mass reaches 4/5 there. In the second it is infinity: finite scores carry only 4/10. A test
+      input with little relative representation in calibration can demand an uninformative set. Omitting its mass
+      would falsely produce a finite threshold. These weights represent the specified covariate density ratio; they
+      cannot be invented merely to obtain a desirable answer.</Prose>
+    <Prose>One useful extension is anomaly detection. If larger scores indicate more unusual behaviour, a fresh
       score <Math>{'s'}</Math> can be compared with <Math>{'n'}</Math> exchangeable reference scores
       using <Math>{'p=(1+\\#\\{\\text{reference scores}\\ge s\\})/(n+1)'}</Math>. Flagging a small{' '}
-      <Math>{'p'}</Math> controls a marginal false-flag probability for a new in-distribution observation under
+      <Math>{'p'}</Math> controls a marginal false-flag probability for an in-distribution observation under
       that setup. It does not establish that a flagged item is faulty, and many simultaneous or repeated flags
       require a corresponding multiple-testing or sequential analysis. The extra one and the tie direction echo
       the same rank logic as prediction sets.</Prose>
@@ -845,7 +951,7 @@ const calibrationContent = {
       an exact label. <strong>Conformal risk control</strong> replaces the binary miscoverage loss with a
       specified bounded monotone loss over a nested family, under its stated conditions. A segmentation task might
       care about the fraction of missed relevant pixels. A selective classifier might instead care about errors
-      among accepted cases; that loss need not satisfy the basic monotonicity condition and requires an
+      among the cases it acts on; that loss need not satisfy the basic monotonicity condition and requires an
       appropriate procedure for the selected population, potentially a more general risk-control framework. Define
       the loss and the randomness being controlled before translating “90%” into a product claim. Venn predictors
       are another probabilistic framework, and are not a synonym for ordinary group-conditional conformal sets.{' '}
@@ -858,13 +964,12 @@ const calibrationContent = {
       and then <Code>predict_set</Code> or <Code>predict_interval</Code>. Choose the conformity score explicitly
       and inspect the output shape: a classification set array has axes for observation, class and confidence
       level, and its classes must be aligned with the estimator's class order rather than assumed to be
-      consecutive integers. The <a href="https://mapie.readthedocs.io/en/stable/api/classification/">current
-      classifier API</a> and <a href="https://mapie.readthedocs.io/en/v1.5.0/content/getting-started/quick-start/">quick
-      start</a> offer a library route after the exact from-scratch rank calculation. This page's executed programs
-      use NumPy and scikit-learn only; the MAPIE route is documentation-based guidance and is not a claimed
-      executed benchmark here.</Prose>
+      consecutive integers. The <a href="https://mapie.readthedocs.io/en/stable/api/classification/">classifier
+      API</a> and <a href="https://mapie.readthedocs.io/en/v1.5.0/content/getting-started/quick-start/">quick
+      start</a> offer a library route after the exact from-scratch rank calculation. The programs on this page use
+      NumPy, SciPy and scikit-learn only; they do not run MAPIE.</Prose>
     <Prose>A frozen sigmoid or temperature map is small, but fitting involves optimisation iterations. Isotonic
-      needs sorting and stored knots, and a fold ensemble retains several base models. Split conformal requires
+      needs sorting and stored knots, and a fold ensemble keeps several base models. Split conformal requires
       calibration predictions and an order statistic, plus storing or summarising the scores according to the
       application. Class-set construction evaluates <Math>{'K'}</Math> candidates per observation for the simple
       score, while APS additionally sorts the classes. Local scale or quantile models add their own training and
@@ -876,45 +981,57 @@ const calibrationContent = {
     <Prose>Work through 1–6 before the deeper problems. Each one changes a quantity or an assumption rather than
       repeating a trace above it.</Prose>
 
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="1. A misleading confidence diagram"
-      question={<>In two equally common groups, forecasts for class 1
-        are {num(fixtures.practiceForecastGroups[0].forecast)} and {num(fixtures.practiceForecastGroups[1].forecast)},
-        but the true positive rates
-        are {num(fixtures.practiceForecastGroups[0].positiveRate)} and {num(fixtures.practiceForecastGroups[1].positiveRate)}.
-        What does a top-confidence diagram show? What does a class-1 diagram reveal?</>}
-      hint={<>The first group predicts class 0, so its correctness is one minus its positive rate.</>}>
-      <Prose>Both groups have top confidence {num(0.9)}. Their correctness rates are {num(0.8)} and {num(1)},
-        averaging {num(0.9)}, so the confidence-only diagram matches the diagonal exactly. The class-1 points
-        are ({num(0.1)}, {num(0.2)}) and ({num(0.9)}, {num(1)}), each {num(0.1)} above the diagonal. The different
-        conditioning quantities conceal miscalibration when merged. Figure 1 has this exact pair as its second
-        setting, so you can compare both readings side by side.</Prose>
+    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="1. A misleading confidence diagram with unequal groups"
+      question={<>A loan model sends a quarter of applications a class-1 (default) forecast
+        of {num(practiceFork.rows[0].forecast)}; their true default rate is {num(practiceFork.rows[0].positiveRate)}.
+        The other three quarters receive {num(practiceFork.rows[1].forecast)}, and their true default rate
+        is {num(practiceFork.rows[1].positiveRate)}. What does a top-confidence diagram show? What does a class-1
+        diagram reveal?</>}
+      hint={<>The first group predicts class 0, so its correctness is one minus its default rate. Weight each group
+        by its share when you pool.</>}>
+      <Prose>Both groups have top confidence {num(practiceFork.rows[0].confidence)}, so the confidence diagram has
+        a single point. The correctness rates are {num(practiceFork.rows[0].correctness)} and{' '}
+        {num(practiceFork.rows[1].correctness)}; weighted by the shares,{' '}
+        <Math>{'.25\\times.75+.75\\times.95=.9'}</Math>, which matches the confidence exactly, so the point sits on
+        the diagonal. The class-1 diagram has two points, ({num(practiceFork.rows[0].forecast)},{' '}
+        {num(practiceFork.rows[0].positiveRate)}) and ({num(practiceFork.rows[1].forecast)},{' '}
+        {num(practiceFork.rows[1].positiveRate)}), {num(practiceFork.rows[0].classOneGap)} and{' '}
+        {num(practiceFork.rows[1].classOneGap)} above the diagonal: default is understated in both groups, by
+        different amounts. Pooling by confidence weighted a large underconfident group against a small
+        overconfident one until they cancelled.</Prose>
     </Practice></div>
 
     <div className="lesson-exercise" data-lesson-exercise=""><Practice title="2. Construct a different isotonic fit"
-      question={<>Scores <Math>{'[1,2,3,4,5,6]'}</Math> have labels <Math>{'[0,1,0,1,0,1]'}</Math>. Find the
-        monotone least-squares probabilities. Explain whether permuting the input row order changes the
-        result.</>}
-      hint={<>Pool adjacent violations after sorting by score, and keep each block's count.</>}>
-      <Prose>The fit is <Math>{'[' + practicePav.fitted.map(value => num(value)).join(',') + ']'}</Math>. Each
-        1-then-0 pair averages to {num(0.5)}; adjacent blocks whose means are equal may remain separately
-        represented without changing the predictions, because a tie is not a violation. Row order has no effect
-        when the scores and labels stay attached and ties are handled correctly. This fit is not an independent
-        demonstration of population calibration. Investigation 2 has this fixture as a preset, and also a
-        “reverse the row order” button whose result is an exact null.</Prose>
+      question={<>A fraud score takes the values <Math>{'[' + practicePavScores.join(',') + ']'}</Math> on seven
+        transactions whose fraud labels are <Math>{'[' + practicePavLabels.join(',') + ']'}</Math>. Find the
+        monotone least-squares probabilities, listing every merge in order. Explain whether permuting the input row
+        order changes the result.</>}
+      hint={<>Pool adjacent violations after sorting by score, keep each block's count, and after every merge look
+        back at the block on its left.</>}>
+      <Prose>Scanning from the left, the blocks 0, 1, 1 are in order. The 0 at score 4 violates: the 1 at score 3
+        and that 0 pool to 1/2. Looking back, the 1 at score 2 now exceeds 1/2, so it joins: (1 + 1 + 0)/3 = 2/3.
+        The 0 at score 5 violates that block, and pooling gives (1 + 1 + 0 + 0)/4 = 1/2, which the 0 at score 1 does
+        not exceed. The 1s at scores 6 and 7 are in order. The fit
+        is <Math>{'[' + practicePav.fitted.map(value => num(value)).join(',') + ']'}</Math>, after three merges.
+        The middle merge is the look-back: without it the fit would not be monotone. Row order has no effect when
+        the scores and labels stay attached and ties are handled correctly. This fit is not an independent
+        demonstration of population calibration.</Prose>
     </Practice></div>
 
     <div className="lesson-exercise" data-lesson-exercise=""><Practice title="3. Compute a rank without a percentile shortcut"
-      question={<>Fourteen calibration scores are the integers 1 through 14.
-        For <Math>{'\\alpha=.2'}</Math>, compute <Math>{'k'}</Math> and <Math>{'q'}</Math>.
-        For <Math>{'\\alpha=.02'}</Math>, what changes? Is the <Math>{'k'}</Math>th score counted from the largest
+      question={<>Nineteen calibration residuals, in millimetres, are 0.5, 1.0, 1.5, …, 9.5.
+        For <Math>{'\\alpha=.1'}</Math>, compute <Math>{'k'}</Math> and <Math>{'q'}</Math>.
+        For <Math>{'\\alpha=.04'}</Math>, what changes? Is the <Math>{'k'}</Math>th score counted from the largest
         or from the smallest?</>}
-      hint={<>Include the unseen next observation in the rank denominator.</>}>
-      <Prose><Math>{'k=\\lceil 15\\times.8\\rceil=' + practiceRankTwenty}</Math>,
-        so <Math>{'q=' + practiceRankTwenty}</Math> — the {practiceRankTwenty}th <em>smallest</em> score,
-        which on these particular data happens to equal the rank itself.
-        At <Math>{'\\alpha=.02'}</Math>, <Math>{'k=\\lceil 14.7\\rceil=' + practiceRankTwo}</Math>, larger than
-        the fourteen available scores, so <Math>{'q'}</Math> is infinity and every candidate answer is included.
-        Clipping to 14 is a different procedure and loses the rank argument that justified the target.</Prose>
+      hint={<>Include the unseen next observation in the rank denominator: there are 20 places, not 19.</>}>
+      <Prose><Math>{'k=\\lceil 20\\times.9\\rceil=' + practiceRankTen.k}</Math>,
+        so <Math>{'q=' + num(practiceRankTen.q)}</Math> mm, the {practiceRankTen.k}th <em>smallest</em> residual.
+        At <Math>{'\\alpha=.04'}</Math>, <Math>{'k=\\lceil 19.2\\rceil=' + practiceRankFour.k}</Math>, larger than
+        the nineteen available residuals, so <Math>{'q'}</Math> is infinity and every candidate answer is
+        included. At <Math>{'\\alpha=.05'}</Math> it would still be finite, <Math>{'k=19'}</Math> and{' '}
+        <Math>{'q=' + num(practiceRankFive.q)}</Math>: the step to infinity happens once the target asks for more
+        than 19 of the 20 places. Clipping to 19 is a different procedure and loses the rank argument that justified
+        the target.</Prose>
     </Practice></div>
 
     <div className="lesson-exercise" data-lesson-exercise=""><Practice title="4. Turn class scores into a set"
@@ -927,41 +1044,48 @@ const calibrationContent = {
       hint={<>Use the weak inequality on the
         scores <Math>{'[' + practiceVectorSets.scores.map(value => num(value)).join(',') + ']'}</Math>.</>}>
       <Prose>At {num(fixtures.practiceQ)} the set
-        is {'{' + practiceVectorSets.included.map((keep, index) =>
-          (keep ? fixtures.classNames[index] : null)).filter(Boolean).join(', ') + '}'}, including the class whose
-        score is exactly equal to the threshold. At {num(0.6)} only{' '}
-        {'{' + practiceVectorNarrower.included.map((keep, index) =>
-          (keep ? fixtures.classNames[index] : null)).filter(Boolean).join(', ') + '}'} remains. Its singleton
-        status does not establish {percent(1 - fixtures.defaultAlpha, 0)}% correctness conditional on that status
-        or on that input. The nominal conformal coverage belongs to the sampling procedure and the specified
-        score, not to each displayed set.</Prose>
+        is {setText(practiceVectorSets.included, fixtures.classNames)}, including the class whose score is exactly
+        equal to the threshold. At {num(0.6)} only {setText(practiceVectorNarrower.included, fixtures.classNames)}{' '}
+        remains. Its singleton status does not establish {percent(1 - fixtures.defaultAlpha, 0)}% correctness
+        conditional on that status or on that input. The nominal conformal coverage belongs to the sampling
+        procedure and the specified score, not to each displayed set.</Prose>
     </Practice></div>
 
     <div className="lesson-exercise" data-lesson-exercise=""><Practice title="5. A negative CQR adjustment"
-      question={<>An initial interval
-        is <Math>{'[' + fixtures.cqrBase.lower + ',' + fixtures.cqrBase.upper + ']'}</Math>. Five calibration CQR
-        scores are <Math>{'[' + fixtures.cqrScores.join(',') + ']'}</Math> and <Math>{'\\alpha=' + num(fixtures.cqrAlpha)}</Math>.
-        Find the conformalised interval. Why can the score be negative?</>}
-      hint={<><Math>{'k=\\lceil 6\\times.6\\rceil'}</Math>, and the score measures how far a label lies beyond — or
-        within — the endpoints.</>}>
-      <Prose><Math>{'k=' + practiceCqr.k}</Math> and <Math>{'q=' + num(practiceCqr.q)}</Math>. The final interval
-        is <Math>{'[10-(-2),\\,20+(-2)]=[' + num(practiceCqrInterval.lower) + ',' + num(practiceCqrInterval.upper) + ']'}</Math>.
-        Negative scores arise when outcomes fall inside their initial intervals, so calibration can shrink excess
-        width. This constructed sample does not prove that every future response lies in the shrunken interval,
-        and if the endpoints had crossed the answer would be an empty set rather than a negative width.
-        Investigation 4's CQR branch has a preset that makes exactly that happen.</Prose>
+      question={<>For a delivery-time model, an initial quantile interval
+        is <Math>{'[' + practiceCqrBase.lower + ',' + practiceCqrBase.upper + ']'}</Math> hours. Five calibration CQR
+        scores are <Math>{'[' + practiceCqrScores.join(',') + ']'}</Math>. Find the conformalised interval
+        at <Math>{'\\alpha=.5'}</Math> and at <Math>{'\\alpha=.2'}</Math>. Why can the threshold be negative, and
+        what does a negative threshold do to the interval?</>}
+      hint={<><Math>{'k=\\lceil 6(1-\\alpha)\\rceil'}</Math>, and the score measures how far a label lies beyond (or
+        within) the endpoints.</>}>
+      <Prose>At <Math>{'\\alpha=.5'}</Math>, <Math>{'k=\\lceil 3\\rceil=' + practiceCqrHalf.k}</Math> and{' '}
+        <Math>{'q=' + num(practiceCqrHalf.q)}</Math>, so the interval
+        is <Math>{'[40-(-1),\\,64+(-1)]=[' + num(practiceCqrHalfInterval.lower) + ',' + num(practiceCqrHalfInterval.upper) + ']'}</Math>,
+        two hours narrower. At <Math>{'\\alpha=.2'}</Math>, <Math>{'k=\\lceil 4.8\\rceil=' + practiceCqrFifth.k}</Math>{' '}
+        and <Math>{'q=' + num(practiceCqrFifth.q)}</Math>, so the interval widens
+        to <Math>{'[' + num(practiceCqrFifthInterval.lower) + ',' + num(practiceCqrFifthInterval.upper) + ']'}</Math>.
+        Negative scores arise when outcomes fall inside their initial intervals; when enough of them do, the
+        threshold itself is negative and calibration removes excess width from both ends. This constructed sample
+        does not prove that every future delivery lies in the narrower interval, and if a negative threshold made
+        the endpoints cross, the answer would be an empty set rather than a negative width.</Prose>
     </Practice></div>
 
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="6. A data-flow bug"
-      question={<>A team fits a neural network, chooses an epoch using validation labels, fits temperature on
-        those same labels, and computes a split-conformal threshold from the same observations. A new independent
-        test set is untouched. Which step needs redesign for the ordinary split-conformal argument?</>}
-      hint={<>Consider the entire final score function, not only the original network weights.</>}>
-      <Prose>The conformal observations helped select the model and fit the temperature, so they are not scored
-        symmetrically with new test examples by an independently fixed rule. Complete the selection and the
-        probability fitting first, then use separate conformal observations — or use a specifically justified
-        alternative procedure. An untouched test set measures the resulting system, but it does not retroactively
-        validate the threshold construction. Figure 5 is the four-lane version of exactly this argument.</Prose>
+    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="6. Cleaning the calibration set"
+      question={<>Before computing a split-conformal threshold, a team removes from its conformal calibration set
+        every example the frozen model misclassified, calling them label noise. Test examples are not filtered.
+        What happens to the threshold and to coverage, and why does the ordinary argument no longer apply? What
+        should they do instead?</>}
+      hint={<>Which examples have the largest scores <Math>{'1-p_y'}</Math>? Could the same filter be applied to a
+        test example at prediction time?</>}>
+      <Prose>Misclassified examples are exactly those whose true class got a low probability, so they carry the
+        largest scores. Removing them shifts every order statistic down, so the threshold shrinks and sets become
+        smaller; coverage on unfiltered test examples falls below the target, because the test examples still
+        include hard cases. The rank argument needs the calibration scores and the test score to be exchangeable,
+        and a filter that looks at the label breaks that: it cannot be applied to a test example, whose label is
+        unknown. Keep every calibration example. If label noise is a real concern, clean labels with a procedure
+        that does not depend on the model's own errors, apply it before the data are split, and report it as part
+        of the procedure.</Prose>
     </Practice></div>
 
     <div className="lesson-exercise" data-lesson-exercise=""><Practice title="7. Evaluate the acoustic intervals"
@@ -976,23 +1100,30 @@ const calibrationContent = {
         and the higher-frequency slice
         is {percent(ridgeRow.frequencyGroups.at_least_2000_hz.covered / ridgeRow.frequencyGroups.at_least_2000_hz.n)}%
         on this fixed assessment sample. These measurements identify uneven behaviour; they neither prove exact
-        population coverage nor supply a conditional guarantee for either slice.</Prose>
+        population coverage nor give a conditional guarantee for either slice.</Prose>
       <Prose>A useful next development experiment examines residual patterns and the relevant experimental groups,
         designs a scale-normalised, quantile-based or group-specific procedure using development data, and then
-        obtains an appropriate new independent assessment — rather than tuning on this final table.</Prose>
+        obtains an appropriate independent assessment, rather than tuning on this final table.</Prose>
     </Practice></div>
 
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="8. Can a narrower set be worse?"
-      question={<>One system always returns all five labels. Another returns one label per observation but omits
-        the true label on 30% of them. Which uncertainty report is more useful, and what is missing from that
-        question?</>}
-      hint={<>There is no single scalar objective without a task and an error tolerance.</>}>
-      <Prose>The first has perfect coverage and no discrimination; the second is selective but misses many
-        answers. Compare coverage, size, the consequence of an omission, the downstream action and the requested
-        guarantee under a declared task. Neither perfect coverage nor minimal set size alone determines
-        usefulness. A method that targets an appropriate loss or acceptance policy may be needed — and the
-        training-prior row of section 7 is the first system, measured: it covers all {classification.roleSizes.test} rows
-        and returns both labels every time.</Prose>
+    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="8. When is a narrower set worth its misses?"
+      question={<>Two triage systems sort 100 support tickets into four queues. System A covers the right queue
+        for {triage.coverageA} tickets with an average set size of {triage.sizeA}; system B covers {triage.coverageB}{' '}
+        with an average size of {triage.sizeB}. Every queue beyond the first in a set costs one unit of reviewer
+        time, and every ticket whose set misses its queue costs <Math>{'c'}</Math> units. Compare the two at{' '}
+        <Math>{'c=20'}</Math> and <Math>{'c=5'}</Math>, find the miss cost at which they tie, and say what this
+        comparison still leaves out.</>}
+      hint={<>Per 100 tickets, the review cost is (average size − 1) × 100 and the miss cost is (100 − covered) ×{' '}
+        <Math>{'c'}</Math>.</>}>
+      <Prose>At <Math>{'c=20'}</Math>, A costs {num(triageCost(triage.coverageA, triage.sizeA, 20))} and B
+        costs {num(triageCost(triage.coverageB, triage.sizeB, 20))}, so the wider sets win. At{' '}
+        <Math>{'c=5'}</Math>, A costs {num(triageCost(triage.coverageA, triage.sizeA, 5))} and B
+        costs {num(triageCost(triage.coverageB, triage.sizeB, 5))}, so the narrower sets win. They tie
+        when <Math>{'5c+140=15c+10'}</Math>, at <Math>{'c=' + num(triageTie)}</Math>. Neither coverage nor set
+        size alone decides; the task's cost of an omission does. The comparison still leaves out where the misses
+        fall (a system whose misses concentrate on urgent tickets is worse at the same count), how the averages
+        vary across ticket types, and whether either coverage figure is a measured count with its denominator or a
+        guarantee under a stated procedure.</Prose>
     </Practice></div>
 
     {/* ============================================================ §11 */}</section>
@@ -1007,32 +1138,33 @@ const calibrationContent = {
       headings={['you should be able to', 'where it was taught']}
       rows={[
         ['Say what a probability forecast conditions on, and read a reliability diagram in the stated direction',
-          'Section 1, figure 1; section 2'],
+          'Sections 1 and 2'],
         ['Distinguish a class-1 diagram from a top-confidence diagram, and say what merging them hides',
-          'Section 1, figure 1, practice 1'],
+          'Section 1, the two readings; practice 1'],
         ['Separate calibration from resolution, and price the difference against a stated cost',
-          'Section 1, figure 2'],
+          'Section 1, the two production lines'],
         ['Report an empty bin as having no observed fraction, rather than a fraction of zero',
-          'Section 2, investigation 1'],
+          'Section 2, the ten-card diagram'],
         ['Make a binned ECE vanish by rebinning, and explain why the model did not change',
-          'Section 2, investigation 1'],
+          'Section 2, the ten-card diagram'],
         ['Pool adjacent violators with their counts, and group equal scores before merging',
-          'Section 3, figure 3, investigation 2, practice 2'],
+          'Section 3, the stepped merges; practice 2'],
         ['Say what a sigmoid offset can change, and what temperature scaling cannot',
-          'Section 3, figure 4'],
-        ['Trace four label roles and name which step a leak entered', 'Section 4, figure 5, practice 6'],
+          'Section 3, the temperature bars'],
+        ['Trace four label roles and name which step a leak entered', 'Section 4, the four lanes'],
         ['Compute the exact rank including its infinity case, and not reach for a percentile',
-          'Section 5, figure 6, investigation 3, practice 3'],
+          'Section 5, the ten places; practice 3'],
         ['Form a class set under the weak comparison, including at exact equality',
-          'Section 5, investigation 3, practice 4'],
-        ['Explain the n+1 by the combined rank of the unseen example', 'Section 5, investigation 3'],
+          'Section 5, the three candidates; practice 4'],
+        ['Explain the n+1 by the combined rank of the unseen example, and what breaks exchangeability with it',
+          'Section 5, the ten places; practice 6'],
         ['Turn a dimensionless threshold into a physical half-width, and say what a change of units does not do',
-          'Section 6, figure 7, investigation 4'],
+          'Section 6, the local-scale intervals'],
         ['Read a negative CQR adjustment, and recognise an empty set rather than a negative width',
-          'Section 6, investigation 4, practice 5'],
+          'Section 6, the CQR constraints; practice 5'],
         ['Read a measured comparison where the best-covering method is not the most useful',
-          'Section 7, figures 8 and 9, practice 8'],
-        ['Keep marginal, conditional and observed coverage apart', 'Section 8, figures 10 and 11, practice 7'],
+          'Section 7; practice 8'],
+        ['Keep marginal, conditional and observed coverage apart', 'Section 8; practice 7'],
         ['Say why a singleton-only report is a selection event', 'Section 8'],
       ]} />
 
@@ -1047,11 +1179,10 @@ const calibrationContent = {
       offers a second explanation or a fuller reference.</Prose><ul>
       <li><a href="https://www.youtube.com/watch?v=nql000Lu_iE">A Tutorial on Conformal Prediction</a> and{' '}
         <a href="https://www.youtube.com/watch?v=TRx4a2u-j7M">Part 2: Conditional Coverage and Diagnostics</a>,
-        the authors' own recorded talks, identified from their{' '}
-        <a href="https://stephenbates19.github.io/videos.html">official video listing</a>. Reconstruct the ten-card
-        rotation in investigation 3 before moving to the second talk, then compare its conditioning language with
-        the frequency slices of section 7. Video, roughly an hour each; the recordings were identified from the
-        authors' page rather than watched through, so treat the timings as unverified.</li>
+        the authors' own recorded talks, listed on their{' '}
+        <a href="https://stephenbates19.github.io/videos.html">video page</a>. Work through the ten places of
+        section 5 before the second talk, then compare its conditioning language with the frequency slices of
+        section 7. Video, roughly an hour each.</li>
       <li><a href="https://scikit-learn.org/stable/modules/calibration.html">Scikit-learn's calibration guide</a>.
         Read its definition and proper-score discussion before copying a wrapper. It is the reference for the
         sigmoid, isotonic and temperature contracts this lesson uses, and it is version-sensitive: the page
@@ -1063,25 +1194,24 @@ const calibrationContent = {
         sections 2 and 4.</li>
     </ul></>}>
       <li><a href="https://proceedings.mlr.press/v89/vaicenavicius19a/vaicenavicius19a.pdf">Evaluating model
-        calibration in classification</a>, Vaicenavicius and colleagues — why a single binned statistic misses
+        calibration in classification</a>, Vaicenavicius and colleagues: why a single binned statistic misses
         part of calibration, and the estimation effects of section 2's binning discussion.</li>
       <li><a href="https://proceedings.mlr.press/v70/guo17a/guo17a.pdf">On Calibration of Modern Neural
-        Networks</a>, Guo and colleagues — the temperature method and an actual empirical study. Its findings
-        describe the models and datasets examined there; they are not a property of every later architecture.</li>
+        Networks</a>, Guo and colleagues: the temperature method and an empirical study. Its findings describe
+        the models and datasets examined there; they are not a property of every later architecture.</li>
       <li><a href="https://proceedings.neurips.cc/paper/2019/file/5103c3584b063c431bd1268e9b5e76fb-Paper.pdf">Conformalized
         Quantile Regression</a>, Romano, Patterson and Candès, and{' '}
         <a href="https://stat.cmu.edu/~ryantibs/papers/jackknife.pdf">Predictive inference with the jackknife+</a>,
         Barber, Candès, Ramdas and Tibshirani, and{' '}
         <a href="https://proceedings.neurips.cc/paper/2019/file/8fb21ee7a2207526da55a679f0332de2-Paper.pdf">Conformal
-        prediction under covariate shift</a>, Tibshirani and colleagues — the three papers behind section 6 and
+        prediction under covariate shift</a>, Tibshirani and colleagues: the three papers behind section 6 and
         section 9, each changing one specific part of the procedure.</li>
-      <li><a href="https://mapie.readthedocs.io/en/stable/api/classification/">MAPIE 1.5 classifier API</a> —
-        a library route after the from-scratch rank. Documentation inspected; the library is not installed or
-        executed anywhere on this page.</li>
+      <li><a href="https://mapie.readthedocs.io/en/stable/api/classification/">MAPIE 1.5 classifier API</a>: a
+        library route after the from-scratch rank. The programs on this page do not use it.</li>
       <li><a href={provenance.banknote.doi}>UCI Banknote Authentication</a>, {provenance.banknote.creator}, and{' '}
         <a href={provenance.airfoil.doi}>UCI Airfoil Self-Noise</a>, {provenance.airfoil.creator}, both
-        licensed <a href={provenance.airfoil.licenseUrl}>{provenance.airfoil.license}</a> — the actual
-        observations. This page serves its own copies,{' '}
+        licensed <a href={provenance.airfoil.licenseUrl}>{provenance.airfoil.license}</a>: the observations
+        themselves. This page serves its own copies,{' '}
         <a href={provenance.files['banknote-subset.csv'].file} download>banknote-subset.csv</a>{' '}
         ({provenance.files['banknote-subset.csv'].bytes.toLocaleString('en-US')} bytes,
         SHA-256 <Code>{provenance.files['banknote-subset.csv'].sha256}</Code>) and{' '}
@@ -1091,14 +1221,13 @@ const calibrationContent = {
         their <a href={provenance.attribution}>attribution</a>.</li>
     </Sources>
 
-    <Prose>The forecast cards, the eight-score fixture, the nine calibration scores, the residual-and-scale pairs,
-      the group mosaic and every practice fixture on this page
-      are <strong>exact constructed calculations</strong>, not measurements. The banknote and airfoil results
-      are calculations on the two identified real datasets under one declared protocol, with
-      the {classification.roleSizes.test} and {regression.roleSizes.test} reserved assessment rows never reachable
-      from any investigation on this page — every lab above runs on constructed fixtures only. Every coverage
-      figure in section 7 is a count with its denominator attached, on one realised split. None of it is a
-      benchmark, and none of it is a claim about any future dataset.</Prose>
+    <Prose>The forecast cards, the eight-score example, the nine calibration scores, the residual-and-scale pairs,
+      the group mosaic and every practice task on this page are <strong>exact constructed calculations</strong>,
+      not measurements. The banknote and airfoil results are calculations on the two identified real datasets
+      under one declared protocol, with the {classification.roleSizes.test} and {regression.roleSizes.test}{' '}
+      assessment rows never used by any lab on this page; every lab runs on constructed examples only. Every
+      coverage figure in section 7 is a count with its denominator attached, on one realised split. None of it is
+      a benchmark, and none of it is a claim about any future dataset.</Prose>
     <KindTag kind="assessment"
       extra={`${classification.roleSizes.test} banknote rows and ${regression.roleSizes.test} airfoil rows, each `
         + 'scored exactly once, after every method and threshold had been fixed.'} />

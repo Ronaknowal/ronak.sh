@@ -1,0 +1,595 @@
+{
+ "checkedAt": "2026-11-27T06:41:53.838Z",
+ "server": "vite preview of dist-fix-oop (port 5962), Edge persistent profiles with default_font_size 16 and 32",
+ "checks": "every .oop-figure/.oop-lab; every select option x every button pressed up to 4 times; arrow paths sampled against all text rects and non-endpoint boxes; boxes overlapping; text outside the lab; literal undefined/null/NaN/Infinity; drawing scroll; console errors",
+ "font32_final": [
+  {
+   "font": 32,
+   "width": 1280,
+   "id": "class-instances",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 1280,
+   "id": "binding",
+   "layout": "stack",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 40,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 1280,
+   "id": "bound-method",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 2,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 1280,
+   "id": "lookup",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 27,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 1280,
+   "id": "validation",
+   "layout": "stack",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 7,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 1280,
+   "id": "composition",
+   "layout": "stack",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 19,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 1280,
+   "id": "record-identity",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 1280,
+   "id": "inheritance-mro",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 768,
+   "id": "class-instances",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 768,
+   "id": "binding",
+   "layout": "stack",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 40,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 768,
+   "id": "bound-method",
+   "layout": "stack",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 2,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 768,
+   "id": "lookup",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 27,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 768,
+   "id": "validation",
+   "layout": "stack",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 7,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 768,
+   "id": "composition",
+   "layout": "stack",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 19,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 768,
+   "id": "record-identity",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 768,
+   "id": "inheritance-mro",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 390,
+   "id": "class-instances",
+   "layout": "stack",
+   "fit": "0.829",
+   "labelPx": 21.2224,
+   "prosePx": 32,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 390,
+   "id": "binding",
+   "layout": "stack",
+   "fit": "0.695",
+   "labelPx": 17.792,
+   "prosePx": 32,
+   "statesChecked": 40,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 390,
+   "id": "bound-method",
+   "layout": "stack",
+   "fit": "0.829",
+   "labelPx": 21.2224,
+   "prosePx": 32,
+   "statesChecked": 2,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 390,
+   "id": "lookup",
+   "layout": "stack",
+   "fit": "0.925",
+   "labelPx": 23.68,
+   "prosePx": 32,
+   "statesChecked": 27,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 390,
+   "id": "validation",
+   "layout": "stack",
+   "fit": "0.644",
+   "labelPx": 16.4864,
+   "prosePx": 32,
+   "statesChecked": 7,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 390,
+   "id": "composition",
+   "layout": "stack",
+   "fit": "0.592",
+   "labelPx": 15.1552,
+   "prosePx": 32,
+   "statesChecked": 19,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 390,
+   "id": "record-identity",
+   "layout": "stack",
+   "fit": "1",
+   "labelPx": 25.6,
+   "prosePx": 32,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 32,
+   "width": 390,
+   "id": "inheritance-mro",
+   "layout": "stack",
+   "fit": "0.747",
+   "labelPx": 19.1232,
+   "prosePx": 32,
+   "statesChecked": 10,
+   "problems": []
+  }
+ ],
+ "font16_previousBuild": [
+  {
+   "font": 16,
+   "width": 1280,
+   "id": "class-instances",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 1280,
+   "id": "binding",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 40,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 1280,
+   "id": "bound-method",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 2,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 1280,
+   "id": "lookup",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 27,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 1280,
+   "id": "validation",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 7,
+   "problems": "option label NaN (since renamed float(\"nan\"))"
+  },
+  {
+   "font": 16,
+   "width": 1280,
+   "id": "composition",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 19,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 1280,
+   "id": "record-identity",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 1280,
+   "id": "inheritance-mro",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 768,
+   "id": "class-instances",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 768,
+   "id": "binding",
+   "layout": "stack",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 40,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 768,
+   "id": "bound-method",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 2,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 768,
+   "id": "lookup",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 27,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 768,
+   "id": "validation",
+   "layout": "stack",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 7,
+   "problems": "option label NaN (since renamed float(\"nan\"))"
+  },
+  {
+   "font": 16,
+   "width": 768,
+   "id": "composition",
+   "layout": "stack",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 19,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 768,
+   "id": "record-identity",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 768,
+   "id": "inheritance-mro",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 390,
+   "id": "class-instances",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 390,
+   "id": "binding",
+   "layout": "stack",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 40,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 390,
+   "id": "bound-method",
+   "layout": "stack",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 2,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 390,
+   "id": "lookup",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 27,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 390,
+   "id": "validation",
+   "layout": "stack",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 7,
+   "problems": "option label NaN (since renamed float(\"nan\"))"
+  },
+  {
+   "font": 16,
+   "width": 390,
+   "id": "composition",
+   "layout": "stack",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 19,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 390,
+   "id": "record-identity",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 10,
+   "problems": []
+  },
+  {
+   "font": 16,
+   "width": 390,
+   "id": "inheritance-mro",
+   "layout": "side",
+   "fit": "1",
+   "labelPx": 12.8,
+   "prosePx": 16,
+   "statesChecked": 10,
+   "problems": []
+  }
+ ],
+ "consoleErrors": [
+  {
+   "size": 32,
+   "w": 1280,
+   "errors": []
+  },
+  {
+   "size": 32,
+   "w": 768,
+   "errors": []
+  },
+  {
+   "size": 32,
+   "w": 390,
+   "errors": []
+  },
+  {
+   "size": 16,
+   "w": 1280,
+   "errors": []
+  },
+  {
+   "size": 16,
+   "w": 768,
+   "errors": []
+  },
+  {
+   "size": 16,
+   "w": 390,
+   "errors": []
+  },
+  {
+   "size": 32,
+   "w": 1280,
+   "errors": []
+  },
+  {
+   "size": 32,
+   "w": 768,
+   "errors": []
+  },
+  {
+   "size": 32,
+   "w": 390,
+   "errors": []
+  }
+ ],
+ "pageTextScan768": {
+  "predictInLabs": "none (one prose sentence in the frozen-dataclass deeper section remains)",
+  "literalNaN": "prose about NaN only",
+  "pageOverflowPx": 0,
+  "strReportedAsBool": false
+ },
+ "scripts": [
+  "scripts/verify-oop-foundations.mjs (Python 3.10.0, 3.11.9, 3.12.8: passed)",
+  "docs/teaching/skill-conformance-review/object-oriented-programming-in-python/check-oop-fixes.mjs (3.10.0, 3.12.8: passed)",
+  "node scripts/find-jsx-comma-text.mjs on the four changed .jsx files: no hits"
+ ]
+}

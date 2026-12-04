@@ -1,0 +1,268 @@
+{
+ "merge_events": [
+  {
+   "emit": 1,
+   "i": 0,
+   "add": 3,
+   "partners": [
+    2,
+    6,
+    8
+   ]
+  },
+  {
+   "emit": 5,
+   "i": 1,
+   "add": 2,
+   "partners": [
+    6,
+    8
+   ]
+  },
+  {
+   "emit": 7,
+   "i": 2,
+   "add": 1,
+   "partners": [
+    8
+   ]
+  }
+ ],
+ "merge_output": [
+  1,
+  2,
+  5,
+  6,
+  7,
+  8
+ ],
+ "merge_crossing_bruteforce": 6,
+ "inversion_tree": [
+  [
+   [
+    3,
+    1
+   ],
+   [
+    1,
+    3
+   ],
+   0,
+   0,
+   1,
+   1
+  ],
+  [
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   0,
+   0,
+   1,
+   1
+  ],
+  [
+   [
+    3,
+    1,
+    2,
+    1
+   ],
+   [
+    1,
+    1,
+    2,
+    3
+   ],
+   1,
+   1,
+   2,
+   4
+  ]
+ ],
+ "inversions_3121": 4,
+ "position_tree_leaves": 6,
+ "position_tree_spelled": [
+  "112",
+  "121",
+  "112",
+  "121",
+  "211",
+  "211"
+ ],
+ "frequency_tree_leaves": [
+  "112",
+  "121",
+  "211"
+ ],
+ "aba_witness_valid": [
+  "A",
+  "B",
+  "A"
+ ],
+ "abab_extension_possible": false,
+ "ababx_prefix_through_01_finishes": false,
+ "ababx_prefix_through_10_finishes": true,
+ "exercise_d_conflicting_states": [
+  "(1, 1)|3",
+  "(1, 2)|4"
+ ],
+ "exercise_d_detail": {
+  "(1, 2)|4": [
+   [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    true
+   ],
+   [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    false
+   ],
+   [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    false
+   ]
+  ],
+  "(1, 1)|3": [
+   [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    true
+   ],
+   [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    false
+   ]
+  ]
+ },
+ "exercise_d_witness": true,
+ "exB_brute [10, 0, -10, 10]": [
+  10,
+  0,
+  4
+ ],
+ "exB_summary [10, 0, -10, 10]": [
+  10,
+  0,
+  4
+ ],
+ "exB_lab_rule_would_give [10, 0, -10, 10]": [
+  10,
+  0,
+  1
+ ],
+ "exB_outside_lab_range [10, 0, -10, 10]": true,
+ "exB_brute [-12, -7, -7, -15]": [
+  -7,
+  1,
+  2
+ ],
+ "exB_summary [-12, -7, -7, -15]": [
+  -7,
+  1,
+  2
+ ],
+ "exB_lab_rule_would_give [-12, -7, -7, -15]": [
+  -7,
+  1,
+  2
+ ],
+ "exB_outside_lab_range [-12, -7, -7, -15]": true,
+ "exB_brute [0, -11, 0, 0]": [
+  0,
+  2,
+  4
+ ],
+ "exB_summary [0, -11, 0, 0]": [
+  0,
+  2,
+  4
+ ],
+ "exB_lab_rule_would_give [0, -11, 0, 0]": [
+  0,
+  0,
+  1
+ ],
+ "exB_outside_lab_range [0, -11, 0, 0]": true,
+ "exB_random_crosscheck_cases": 3000
+}

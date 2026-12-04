@@ -1,4 +1,4 @@
-"""Declared new finite fixture; independent generators are not exact sample moments."""
+"""Constructed finite experiment; independent generators do not give exact sample moments."""
 from dataclasses import dataclass
 import numpy as np
 

@@ -7,8 +7,8 @@
 
 .linear-logistic-lesson .regression-flow-drawing svg {
   display: block;
+  width: 100%;
   height: auto;
-  max-width: none;
   overflow: visible;
 }
 
@@ -17,22 +17,18 @@
   font-size: 16px;
 }
 
+/* Drawings fit the column: they shrink with it rather than scroll. */
 .linear-logistic-lesson .regression-flow-surface,
 .linear-logistic-lesson .regression-flow-plot-surface {
-  overflow-x: auto;
-  padding: .5rem .25rem;
-  scrollbar-color: var(--accent, #efbb53) #111;
+  max-width: 100%;
+  padding: .5rem 0;
+  overflow-x: clip;
+  overflow-clip-margin: .25rem;
 }
 
-.linear-logistic-lesson .regression-flow-surface:focus-visible,
-.linear-logistic-lesson .regression-flow-plot-surface:focus-visible {
-  outline: 2px solid var(--accent, #efbb53);
-  outline-offset: 4px;
-}
-
+/* Plot marks beyond a fixed close view are clipped; they must not widen the page. */
 .linear-logistic-lesson .regression-flow-plot-surface svg {
-  width: 100%;
-  min-width: 17.5rem;
+  overflow: hidden;
 }
 
 .linear-logistic-lesson .regression-flow-drawing figcaption {
@@ -63,8 +59,8 @@
 
 .linear-logistic-lesson .regression-flow-error-areas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.5rem), 1fr));
+  gap: 1rem 1.5rem;
   margin: 1.5rem 0;
 }
 
@@ -77,14 +73,22 @@
 
 .linear-logistic-lesson .regression-flow-error-areas svg {
   display: block;
-  width: 7.875rem;
-  height: 7.875rem;
+  width: 100%;
+  max-width: 7.875rem;
+  height: auto;
+  aspect-ratio: 1;
 }
 
 .linear-logistic-lesson .regression-flow-select {
   display: flex;
   flex-direction: column;
   gap: .5rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.linear-logistic-lesson .regression-flow-select select {
+  max-width: 100%;
 }
 
 .linear-logistic-lesson .regression-flow-select select,

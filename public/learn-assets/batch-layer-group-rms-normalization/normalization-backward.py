@@ -1,7 +1,7 @@
 """Explicit normalization VJPs in NumPy, matched to torch modules.
 
-Run python normalization-backward.py; numpy2.3.5, torch2.14.0+cpu.
-PyTorch performs only the library comparison. All fixtures are float64.
+Run python normalization-backward.py. PyTorch performs only the library
+comparison. Every example uses float64.
 """
 import json
 import numpy as np

@@ -1,0 +1,27 @@
+no stroke-through-text hits
+no text crossing box edges
+1280 R2 [open ] word-broken:built-in
+390 prose 23.04
+   0 api-checking-paths min 12.0 (one source file) median 12.3
+   1 api-contract-anatomy min 19.6 (def mean_ms(​) median 19.6
+   2 Who observes an append? min 18.4 (function shared) median 20.5
+   3 api-protocol-match min 15.3 (class Reader(Protoco) median 17.0
+   4 api-loader-stages min 15.8 (file bytes) median 16.2
+   5 Can filtering conceal an invalid score? min 15.6 (decoded Python objec) median 17.3
+   6 Can a change type-check and still break  min 12.2 (unchanged caller) median 12.5
+768 prose 23.04
+   0 api-checking-paths min 23.0 (one source file) median 23.6
+   1 api-contract-anatomy min 25.6 (def mean_ms(​) median 25.6
+   2 Who observes an append? min 23.0 (function shared) median 25.6
+   3 api-protocol-match min 23.0 (class Reader(Protoco) median 25.6
+   4 api-loader-stages min 23.0 (file bytes) median 23.6
+   5 Can filtering conceal an invalid score? min 23.0 (decoded Python objec) median 25.6
+   6 Can a change type-check and still break  min 23.0 (unchanged caller) median 23.6
+1280 prose 23.04
+   0 api-checking-paths min 23.0 (one source file) median 23.6
+   1 api-contract-anatomy min 25.6 (def mean_ms(​) median 25.6
+   2 Who observes an append? min 23.0 (function shared) median 25.6
+   3 api-protocol-match min 23.0 (class Reader(Protoco) median 25.6
+   4 api-loader-stages min 23.0 (file bytes) median 23.6
+   5 Can filtering conceal an invalid score? min 23.0 (decoded Python objec) median 25.6
+   6 Can a change type-check and still break  min 23.0 (unchanged caller) median 23.6

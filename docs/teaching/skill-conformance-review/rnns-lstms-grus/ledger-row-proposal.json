@@ -1,0 +1,442 @@
+{
+  "topicId": "rnns-lstms-grus",
+  "row": {
+    "revision": 6,
+    "deliveryMode": "full",
+    "record": "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-revision.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-03T16:49:47.000Z",
+      "manuscript": "src/learn/data/topics/rnns-lstms-grus.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/RecurrentDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/rnns-lstms-grus.jsx": "bffbd3f557d76a09e33b29b1bde79766b7b00e5a0a126db5e8610b09acbaca2c",
+        "src/learn/components/lesson-labs/RecurrentDrawings.jsx": "666ee58fd7d9242e5c6be68ac64b9d49e79f48d42fc2f80823a7660a693f4dd5",
+        "src/learn/components/lesson-labs/RecurrentFlowLabs.jsx": "6bc5025ea37b0b2e9dca1bcc524f5ee7ea0039c908d97a93e93948f72480a272",
+        "src/learn/components/lesson-labs/RecurrentLabs.jsx": "463b03d38877b1cbd142bdca0d00e62a0a349b93fc52aecfb8b0e6131454de4d",
+        "src/learn/components/lesson-labs/RecurrentIntuitionFigures.jsx": "a0a35c91b7a4f2a13bbe2e1dff0196ae16a43b472b1f56100fbde4306afa2b11",
+        "src/learn/components/lesson-labs/recurrent-flow.css": "b4476e160c283cc21e1eacbaa778e1b6fd61a205c9c7360e43900a9076acf7d4",
+        "src/learn/components/lesson-labs/recurrent-labs.css": "e73a137de65b3ff369833cdd66132ec71556b7c90f8a513b5937f62a933de366",
+        "src/learn/components/lesson-labs/recurrent-intuition.css": "e23b6208dd1b9525e7ec2f949bb0591f03040e92bfeac387e3f8b7475d236fbd",
+        "src/learn/data/recurrent-models.js": "3f0b7cdad82e1d5a59feb2883ac3bf03a1791f7c62ac21cd55817b7c0267cbcc",
+        "public/learn-assets/rnns-lstms-grus/recurrent-cells.py": "2bc0e123a5cf3d8b7bcd402542be2dc4fb6a9ccb172e8a682a12f95e267f0237",
+        "public/learn-assets/rnns-lstms-grus/recurrent-mechanics.py": "d51cdf19a5d41e15b34e877848ea84156b897b8fd8ba1407f3b8c5eec825e735",
+        "public/learn-assets/rnns-lstms-grus/pen-sequence-learning.py": "03e93d983b2c2a45f59619028a805f05852a518bda8846c224abe3a482c038ef",
+        "public/learn-assets/rnns-lstms-grus/pen-models.json": "00fcd0c1cceb0d54b255f5ebcc93666d0222d5256c8a97836bf8851502354c3f",
+        "public/learn-assets/rnns-lstms-grus/recurrent-evidence.json": "f143d85ec776ab8253ba239d8b5d8c7e8ee3f3e819f98d37388acf09bc73c854",
+        "public/learn-assets/rnns-lstms-grus/calculated-inputs.json": "b1bd25234d563a878af2023b2c86a1e9569e63e878d5a3be41233f17d14d48ef",
+        "public/learn-assets/rnns-lstms-grus/mechanics-results.json": "e8ca63f2993b7adacd8476ee00d3e6524365eec8962035f548f44a846d95988b",
+        "public/learn-assets/rnns-lstms-grus/pen-trajectories.csv": "e9f7d82554a7704edd3d63b07f62b575572675bfa6927e8fea3c52ec879be82f",
+        "public/learn-assets/rnns-lstms-grus/data-extraction.json": "c4b80343999af7390175c5b0758cd783449fe93f3be03e7a669ab772f2d70b48",
+        "public/learn-assets/rnns-lstms-grus/data-provenance.md": "e052a9406f624fc56fb012fb5aa6253b4b83f8a144b2b6f2f3ebc22c42eb3f11"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "completedAt": "2026-10-05",
+      "reviewedFiles": {
+        "src/learn/data/topics/rnns-lstms-grus.jsx": "74cbc7cee3c0a41df7f435f5383fb2feedc535e6579823a3bd65cc6abedb680d",
+        "src/learn/components/lesson-labs/RecurrentDrawings.jsx": "6f2b1a0a717afef259023eacb0d50c38ab1c4751219f52c6a54c076424292351",
+        "src/learn/components/lesson-labs/RecurrentFlowLabs.jsx": "e69fb5f9b1288c1478383c14cb17c1c2e76524d0ab93033a18fe6ad0eb972e16",
+        "src/learn/components/lesson-labs/RecurrentLabs.jsx": "9e9334f5ca7a10b8a5505c044bbe42682b75fa31a344e3039804551fa6c7258d",
+        "src/learn/components/lesson-labs/RecurrentIntuitionFigures.jsx": "a0a35c91b7a4f2a13bbe2e1dff0196ae16a43b472b1f56100fbde4306afa2b11",
+        "src/learn/components/lesson-labs/recurrent-flow.css": "07385318e434a1a784a96086b06d574a38f383276475ef520ee08757d28c6959",
+        "src/learn/components/lesson-labs/recurrent-intuition.css": "bf6c4582fb894f47899e53370288a2bddb62959d5eb2c6e48f8691ada177c081",
+        "src/learn/components/lesson-labs/recurrent-labs.css": "c4537e68fe8f54ea0ee4ac2a37b8bd1876ee79271ba225cd41a19927a4c10850",
+        "public/learn-assets/rnns-lstms-grus/recurrent-cells.py": "2bc0e123a5cf3d8b7bcd402542be2dc4fb6a9ccb172e8a682a12f95e267f0237",
+        "scripts/verify-recurrent-reading-source.mjs": "f94ad855d956432e682f6a98063fd9054e8bb3296d28f7ec48aaf0e2c78ad51a",
+        "public/learn-assets/rnns-lstms-grus/recurrent-mechanics.py": "064b62ec4e4e9bc6e3ca02d7305db09bc4dea9bd1d070ce7c916c958008ef657",
+        "public/learn-assets/rnns-lstms-grus/pen-sequence-learning.py": "03e93d983b2c2a45f59619028a805f05852a518bda8846c224abe3a482c038ef",
+        "public/learn-assets/rnns-lstms-grus/pen-models.json": "00fcd0c1cceb0d54b255f5ebcc93666d0222d5256c8a97836bf8851502354c3f",
+        "public/learn-assets/rnns-lstms-grus/recurrent-evidence.json": "f143d85ec776ab8253ba239d8b5d8c7e8ee3f3e819f98d37388acf09bc73c854",
+        "public/learn-assets/rnns-lstms-grus/calculated-inputs.json": "b1bd25234d563a878af2023b2c86a1e9569e63e878d5a3be41233f17d14d48ef",
+        "public/learn-assets/rnns-lstms-grus/pen-trajectories.csv": "e9f7d82554a7704edd3d63b07f62b575572675bfa6927e8fea3c52ec879be82f",
+        "scripts/verify-recurrent-reading-models.mjs": "903981f514672eb24515fd5766be55753318172e4ff8c5ecc3167cf603fc7704",
+        "src/learn/data/recurrent-models.js": "3f0b7cdad82e1d5a59feb2883ac3bf03a1791f7c62ac21cd55817b7c0267cbcc",
+        "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-revision.md": "cf137c7858654fb00feba9493cde9ff81d9be247e998add6483253e2aa980bad",
+        "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-review.md": "6c822a9296ddb92c2c83de035016150648a99d4a96518299e98b71db3eb799ab",
+        "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-source.json": "20a754ed080b74cce62862c0afa35d44d18c99cc9db68c82ad21105aad98c665",
+        "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-scientific-dependencies.json": "76d5a3bad28ffbbb264cbcf6795831dcd04ff54d7424b9a239b3aecf99b8b262",
+        "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-cells-native.json": "8180f8a6ca3e2632cbd5528b001c22c46678f711aa7f3b0474e8c75e7e9c7c00",
+        "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-models.json": "4dddcd173146f79215feda20d2ea0a102843f621eb9b61a83e04d714090a9ed7",
+        "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-independent-models.json": "45e7b641b03c7835da43dc73bd126ef3d6c701c652500325e56bf83ed3fb5547",
+        "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-independent-numerics.json": "d2bf0be7c83b1ba036c1eee0bd3d345779d4bd8026cfed4fd846dc1d4e35cce1",
+        "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-browser.json": "add48176a7759348c599ca9b864ff033c0fda41bd768baff27e05c568e293b40",
+        "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-build.json": "97a8d2dc16388322d985ad10a662915c4cd6fa21aaf74a603ffc0c9e5a4ad126",
+        "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-resilience.json": "47d51855b28d49c5c60e48d893bc56a7aa33394e24389e7779ce4e960f77f5b5",
+        "docs/teaching/deep-learning-beginner/integration/2026-10-04T23-36-39.868Z.json": "00e16b145b2627564b94af6edb38d994704c5ca12f021ecf5e4071a098019074",
+        "docs/teaching/deep-learning-beginner/integration/2026-10-04T23-36-39.868Z-loading.json": "4aacb9451794d0feb9138438398900f55d4b71321d04117ea55edd373cbac5c2",
+        "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+        "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+        "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+        "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+        "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+        "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+        "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+        "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+        "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+        "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+        "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+        "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+        "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+        "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+        "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+        "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838",
+        "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/current-consumer-classification-proposal.json": "de169b18a9b6530e99a500b4522ade6885cea897e05875a663a5a17c83842923",
+        "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/current-consumer-classification-independent-review-packet.json": "8362b8ac0842b692b697495e62007b467fbfc6586971225b35b677343e16e2a2",
+        "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/current-consumer-classification-independent-report-erratum.json": "4ed81a755eedb53d031da8e2d54d6f8ca6b246b35acf609adda0991466f55863",
+        "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-current-consumer-classification-acceptance.json": "5f18dd2294964119dae955f8f5ab2e6439c9f269704f681fe27d591d7c4949e2",
+        "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/current-consumer-rnns-lstms-grus.json": "19a1635629ee72586110a99225b67b2fff3a8b00cf5113cb8d8e64bd09bf23b3"
+      },
+      "dependencyBindings": [
+        {
+          "scope": "Different-reviewed current consumer continuity; old operational runner is historical execution provenance, not a learner runtime dependency.",
+          "role": "historical-operational-execution",
+          "path": "scripts/verify-reading-flow-integration.cjs",
+          "sha256": "04bafcfe620596b470b16cabbb5f7abca1fcba0e753b27972040802bf3a176a7",
+          "sourceAvailable": false,
+          "equivalentToCurrentTool": false,
+          "record": "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-current-consumer-classification-acceptance.json",
+          "date": "2026-10-07",
+          "preserveOriginalCompletedAt": true
+        }
+      ],
+      "presentationReviews": [
+        {
+          "date": "2026-10-22",
+          "record": "docs/teaching/reader-text-size/presentation-review.json",
+          "review": "docs/teaching/reader-text-size/README.md",
+          "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+        },
+        {
+          "date": "2026-11-27",
+          "record": "docs/teaching/table-presentation/presentation-review.json",
+          "review": "docs/teaching/table-presentation/README.md",
+          "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+        },
+        {
+          "date": "2026-11-27",
+          "record": "docs/teaching/code-presentation/presentation-review.json",
+          "review": "docs/teaching/code-presentation/README.md",
+          "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+        }
+      ]
+    },
+    "nextAction": "Closure review of the skill-conformance corrections (docs/teaching/skill-conformance-review/rnns-lstms-grus/review.md), then integrate.",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/drafts/rnns-lstms-grus/design.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/rnns-lstms-grus/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/rnns-lstms-grus/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/rnns-lstms-grus/author-check-results.json": "6dc846e17533ea60c904d62c6ae2f67bfe9191f0f7a8e13d9ed133e9f173390b",
+            "docs/teaching/drafts/rnns-lstms-grus/author-checks.py": "dd9fc424efccf0ed1c2226bf54d188270add5bee1f8e1145c5b4ba14cdfae1e3",
+            "docs/teaching/drafts/rnns-lstms-grus/calculated-inputs.json": "b1bd25234d563a878af2023b2c86a1e9569e63e878d5a3be41233f17d14d48ef",
+            "docs/teaching/drafts/rnns-lstms-grus/data-extraction.json": "c4b80343999af7390175c5b0758cd783449fe93f3be03e7a669ab772f2d70b48",
+            "docs/teaching/drafts/rnns-lstms-grus/data-provenance.md": "7af62ab35a3d459ce56ee03774120a4ae14a0d71b8661d42169dbe9b818d169a",
+            "docs/teaching/drafts/rnns-lstms-grus/design.md": "a903cf3bcc05c81364a787d5ca5d22a6febea38ed5bf730fa911af0121f00c4a",
+            "docs/teaching/drafts/rnns-lstms-grus/fresh-investigation-fixtures.json": "5ccba13f29ec4e186ba751f8255280a30a3dbf2df77ab6f30f3342a492064111",
+            "docs/teaching/drafts/rnns-lstms-grus/fresh-investigation-fixtures.py": "e785bbbd686d20406f1c8df9c239520c048b484ae36a52369bec1c0eb4ebbf93",
+            "docs/teaching/drafts/rnns-lstms-grus/lesson.md": "536c64e5ea51bdffcc5083811eca16309d8d10cafa534deb2b375e8da07875ce",
+            "docs/teaching/drafts/rnns-lstms-grus/mechanics-results.json": "e8ca63f2993b7adacd8476ee00d3e6524365eec8962035f548f44a846d95988b",
+            "docs/teaching/drafts/rnns-lstms-grus/pen-sequence-learning.py": "8c7e93494612478e11136da96599084c12219da9d7bff0fcaf6e077aee4ce053",
+            "docs/teaching/drafts/rnns-lstms-grus/pen-trajectories.csv": "e9f7d82554a7704edd3d63b07f62b575572675bfa6927e8fea3c52ec879be82f",
+            "docs/teaching/drafts/rnns-lstms-grus/prepare-pen-data.py": "baddaf3aef0a377055c864c0cf9ccca6a4f3d7583f4d0a08bd3481cad5c3e782",
+            "docs/teaching/drafts/rnns-lstms-grus/recurrent-mechanics.py": "b75b269b9e0daf8c0811a5373c2442d80ced0c584ffd980ef305aa1c7a107c80",
+            "docs/teaching/drafts/rnns-lstms-grus/visual-specifications.md": "48b38e4b1fec6a470a77942895d51bfa038ccea9a18f823dc5d48270525de051"
+          },
+          "completedAt": "2026-09-13T03:14:39.208Z"
+        },
+        "implementation": {
+          "status": "not-started"
+        },
+        "nextAction": "On an explicit finish request, pass --work finish and consume the complete manuscript, specifications, design/research and offline inputs. Implement the lesson and visuals/labs, execute final displayed programs, complete independent correctness and learning-experience review, applicable fixes/checks and integration. Content is complete; implementation has not started."
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/drafts/rnns-lstms-grus/design.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/rnns-lstms-grus/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/rnns-lstms-grus/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/rnns-lstms-grus/author-check-results.json": "6dc846e17533ea60c904d62c6ae2f67bfe9191f0f7a8e13d9ed133e9f173390b",
+            "docs/teaching/drafts/rnns-lstms-grus/author-checks.py": "dd9fc424efccf0ed1c2226bf54d188270add5bee1f8e1145c5b4ba14cdfae1e3",
+            "docs/teaching/drafts/rnns-lstms-grus/calculated-inputs.json": "b1bd25234d563a878af2023b2c86a1e9569e63e878d5a3be41233f17d14d48ef",
+            "docs/teaching/drafts/rnns-lstms-grus/data-extraction.json": "c4b80343999af7390175c5b0758cd783449fe93f3be03e7a669ab772f2d70b48",
+            "docs/teaching/drafts/rnns-lstms-grus/data-provenance.md": "7af62ab35a3d459ce56ee03774120a4ae14a0d71b8661d42169dbe9b818d169a",
+            "docs/teaching/drafts/rnns-lstms-grus/design.md": "18378e6c1fe1611f686428fbacf0936b66acc03d31111c306e504cc0cd6d8852",
+            "docs/teaching/drafts/rnns-lstms-grus/fresh-investigation-fixtures.json": "5ccba13f29ec4e186ba751f8255280a30a3dbf2df77ab6f30f3342a492064111",
+            "docs/teaching/drafts/rnns-lstms-grus/fresh-investigation-fixtures.py": "e785bbbd686d20406f1c8df9c239520c048b484ae36a52369bec1c0eb4ebbf93",
+            "docs/teaching/drafts/rnns-lstms-grus/lesson.md": "65bc87f79f91bcfefd56f3c8ef4677a471d3af5f2a3858d6f28d7a347f2e7df3",
+            "docs/teaching/drafts/rnns-lstms-grus/mechanics-results.json": "e8ca63f2993b7adacd8476ee00d3e6524365eec8962035f548f44a846d95988b",
+            "docs/teaching/drafts/rnns-lstms-grus/pen-sequence-learning.py": "8c7e93494612478e11136da96599084c12219da9d7bff0fcaf6e077aee4ce053",
+            "docs/teaching/drafts/rnns-lstms-grus/pen-trajectories.csv": "e9f7d82554a7704edd3d63b07f62b575572675bfa6927e8fea3c52ec879be82f",
+            "docs/teaching/drafts/rnns-lstms-grus/prepare-pen-data.py": "baddaf3aef0a377055c864c0cf9ccca6a4f3d7583f4d0a08bd3481cad5c3e782",
+            "docs/teaching/drafts/rnns-lstms-grus/recurrent-mechanics.py": "b75b269b9e0daf8c0811a5373c2442d80ced0c584ffd980ef305aa1c7a107c80",
+            "docs/teaching/drafts/rnns-lstms-grus/visual-specifications.md": "e5a82e1a9d86f992fcb4d7f21193062be7bd9da6cdc1afa8003522d967233883"
+          },
+          "completedAt": "2026-09-21T15:07:05.810Z"
+        },
+        "implementation": {
+          "status": "not-started"
+        },
+        "nextAction": "Content and topic-specific live-exploration specifications are complete. Under an authorized finish request, implement the prepared packet without learner prediction inputs or gates, then complete model/runtime, independent, accessibility and production review. See docs/teaching/LIVE-EXPLORATION-PREPARED-CONTENT.md."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/DEEP-LEARNING-SEQUENCE-IMPLEMENTATION.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/rnns-lstms-grus/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/rnns-lstms-grus/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/rnns-lstms-grus/author-check-results.json": "6dc846e17533ea60c904d62c6ae2f67bfe9191f0f7a8e13d9ed133e9f173390b",
+            "docs/teaching/drafts/rnns-lstms-grus/author-checks.py": "dd9fc424efccf0ed1c2226bf54d188270add5bee1f8e1145c5b4ba14cdfae1e3",
+            "docs/teaching/drafts/rnns-lstms-grus/calculated-inputs.json": "b1bd25234d563a878af2023b2c86a1e9569e63e878d5a3be41233f17d14d48ef",
+            "docs/teaching/drafts/rnns-lstms-grus/data-extraction.json": "c4b80343999af7390175c5b0758cd783449fe93f3be03e7a669ab772f2d70b48",
+            "docs/teaching/drafts/rnns-lstms-grus/data-provenance.md": "7af62ab35a3d459ce56ee03774120a4ae14a0d71b8661d42169dbe9b818d169a",
+            "docs/teaching/drafts/rnns-lstms-grus/design.md": "5064983ff486f68ad242bb4227f58da36c952d7dd9c5e45ab87ce1f42d0b3de8",
+            "docs/teaching/drafts/rnns-lstms-grus/fresh-investigation-fixtures.json": "5ccba13f29ec4e186ba751f8255280a30a3dbf2df77ab6f30f3342a492064111",
+            "docs/teaching/drafts/rnns-lstms-grus/fresh-investigation-fixtures.py": "e785bbbd686d20406f1c8df9c239520c048b484ae36a52369bec1c0eb4ebbf93",
+            "docs/teaching/drafts/rnns-lstms-grus/lesson.md": "2626761c8592629be8a0c191234778f0b2b652032a3fcbacf3ec692152681bf2",
+            "docs/teaching/drafts/rnns-lstms-grus/mechanics-results.json": "e8ca63f2993b7adacd8476ee00d3e6524365eec8962035f548f44a846d95988b",
+            "docs/teaching/drafts/rnns-lstms-grus/pen-sequence-learning.py": "8c7e93494612478e11136da96599084c12219da9d7bff0fcaf6e077aee4ce053",
+            "docs/teaching/drafts/rnns-lstms-grus/pen-trajectories.csv": "e9f7d82554a7704edd3d63b07f62b575572675bfa6927e8fea3c52ec879be82f",
+            "docs/teaching/drafts/rnns-lstms-grus/prepare-pen-data.py": "baddaf3aef0a377055c864c0cf9ccca6a4f3d7583f4d0a08bd3481cad5c3e782",
+            "docs/teaching/drafts/rnns-lstms-grus/recurrent-mechanics.py": "b75b269b9e0daf8c0811a5373c2442d80ced0c584ffd980ef305aa1c7a107c80",
+            "docs/teaching/drafts/rnns-lstms-grus/visual-specifications.md": "ce2a55f4dbc71f6333523bcd12cfc1440e620410a0a0d132165eaf05ef242b7d"
+          },
+          "completedAt": "2026-09-21T21:02:01.458Z"
+        },
+        "implementation": {
+          "status": "complete",
+          "reviewedFiles": {
+            "src/learn/data/topics/rnns-lstms-grus.jsx": "69fced28d9ee2b37c54666c10176a61caab53ac8a14c0e56fa4f3928944e93d8",
+            "src/learn/components/lesson-labs/RecurrentLabs.jsx": "7bfcf6adccaa26728aa52ff1d223d5ec83dba739ef4a7ed398d0398f441e9276",
+            "src/learn/components/lesson-labs/recurrent-labs.css": "78463cb6944ebd44d4d11640638fd54aa035888cfe48b443e0e8782b0b1bb2a5",
+            "src/learn/data/curriculum/blueprints/rnns-lstms-grus.js": "46c4795a36eb98f5298ceecfb63b614bed9a9cd1339ccf6397c55b47d2d0379c",
+            "src/learn/data/recurrent-models.js": "9b74f52243f47af00bd032ea403720e1a4eb06320de945320940ef6476c01226",
+            "public/learn-assets/rnns-lstms-grus/calculated-inputs.json": "b1bd25234d563a878af2023b2c86a1e9569e63e878d5a3be41233f17d14d48ef",
+            "public/learn-assets/rnns-lstms-grus/data-extraction.json": "c4b80343999af7390175c5b0758cd783449fe93f3be03e7a669ab772f2d70b48",
+            "public/learn-assets/rnns-lstms-grus/data-provenance.md": "38bef483e4f68c9ae485c94be652ef38cf3b938504beedda6db7c5e86833b670",
+            "public/learn-assets/rnns-lstms-grus/mechanics-results.json": "e8ca63f2993b7adacd8476ee00d3e6524365eec8962035f548f44a846d95988b",
+            "public/learn-assets/rnns-lstms-grus/pen-models.json": "725b7e38c88a0d530cb220d1f6bcc8a17591265b38f9c335a9f35557898adad6",
+            "public/learn-assets/rnns-lstms-grus/pen-sequence-learning.py": "8c7e93494612478e11136da96599084c12219da9d7bff0fcaf6e077aee4ce053",
+            "public/learn-assets/rnns-lstms-grus/pen-trajectories.csv": "e9f7d82554a7704edd3d63b07f62b575572675bfa6927e8fea3c52ec879be82f",
+            "public/learn-assets/rnns-lstms-grus/recurrent-evidence.json": "67392580677778d744975127b4905e7cecf3778136ab86cdf5102208c04af42e",
+            "public/learn-assets/rnns-lstms-grus/recurrent-mechanics.py": "b75b269b9e0daf8c0811a5373c2442d80ced0c584ffd980ef305aa1c7a107c80",
+            "scripts/render-recurrent-lesson.mjs": "5d2b9ebbe564f37bcb91c5a21bd645477122b1a0a1159df780a32d5ea78d01ff"
+          },
+          "completedAt": "2026-09-22T05:58:21.824Z"
+        },
+        "nextAction": "Both phases complete for this revision. Reuse the current independent/native/browser evidence in the implementation record. Next unimplemented module topic is Attention Mechanism (Bahdanau, Luong), only under a new user-scoped finish request."
+      },
+      {
+        "revision": 4,
+        "deliveryMode": "full",
+        "record": "docs/teaching/concept-intuition/rnns-lstms-grus/review.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:07:53.794Z",
+          "manuscript": "docs/teaching/drafts/rnns-lstms-grus/lesson.md",
+          "visualSpecifications": "docs/teaching/concept-intuition/rnns-lstms-grus/review.md",
+          "files": {
+            "docs/teaching/drafts/rnns-lstms-grus/lesson.md": "d3013a99c4af5e989137ffd0a9b56774356b0d3c40046680e0f0bbb82c1c6b6f",
+            "docs/teaching/concept-intuition/rnns-lstms-grus/review.md": "f3947c437dec8db9eb73c2c7604ee93543106019ba401fb02a7b89b938ed6adb",
+            "docs/teaching/concept-intuition/rnns-lstms-grus/author-checks.json": "ec301e29e6ac0265c549b8df17d3b6a1b6e2c6193475976423514006f736a373",
+            "src/learn/data/topics/rnns-lstms-grus.jsx": "ec5788767ff67001e15e00edd50297cf43f5da76078149f1bfefff708dbb1dc9",
+            "src/learn/components/lesson-labs/RecurrentIntuitionFigures.jsx": "d36b234a7dd927a6cec39b54a3974e7eec4322e3166350bad6ac03fa3fc2f808",
+            "src/learn/components/lesson-labs/recurrent-intuition.css": "34f5947cd6c588a1d20c6a624c3aec06ec9b8e2e1f380e87f6a143beb0b7fe4f",
+            "scripts/render-recurrent-lesson.mjs": "c8b9b7e6f490474f0b1c655c800ca3fcbefa5408602bb362c6c401be92945914"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:12:08.569Z",
+          "reviewedFiles": {
+            "docs/teaching/drafts/rnns-lstms-grus/lesson.md": "d3013a99c4af5e989137ffd0a9b56774356b0d3c40046680e0f0bbb82c1c6b6f",
+            "docs/teaching/concept-intuition/rnns-lstms-grus/review.md": "f3947c437dec8db9eb73c2c7604ee93543106019ba401fb02a7b89b938ed6adb",
+            "docs/teaching/concept-intuition/rnns-lstms-grus/author-checks.json": "ec301e29e6ac0265c549b8df17d3b6a1b6e2c6193475976423514006f736a373",
+            "src/learn/data/topics/rnns-lstms-grus.jsx": "ec5788767ff67001e15e00edd50297cf43f5da76078149f1bfefff708dbb1dc9",
+            "src/learn/components/lesson-labs/RecurrentIntuitionFigures.jsx": "d36b234a7dd927a6cec39b54a3974e7eec4322e3166350bad6ac03fa3fc2f808",
+            "src/learn/components/lesson-labs/recurrent-intuition.css": "34f5947cd6c588a1d20c6a624c3aec06ec9b8e2e1f380e87f6a143beb0b7fe4f",
+            "scripts/render-recurrent-lesson.mjs": "c8b9b7e6f490474f0b1c655c800ca3fcbefa5408602bb362c6c401be92945914",
+            "docs/teaching/concept-intuition/rnns-lstms-grus/independent-review.md": "ab5b6276597820791ffda5e855c028a891a36cb72f54f2f53ea128f8f5934f0a",
+            "scripts/review-convolution-sequence-intuition.mjs": "4b0e76a35ef4ecc4904244361dd2b381bf93f18b90168612d7ba41e4c7b3ce06",
+            "docs/teaching/concept-intuition/rnns-lstms-grus/independent-checks.json": "1824471aeb17ce7ea252c43da0b291805dde3e40a668891826cf0f88ea4267f6",
+            "docs/teaching/concept-intuition/rnns-lstms-grus/browser-checks.json": "bc6e818c65ee95bd71730d5e3d71e182cb493fd0af95005b28e13192c37525d6",
+            "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+            "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+            "scripts/lib/lesson-opening-annotations.mjs": "b88656acef65c27dc1c34921a2b9df6e6e1dc3aa849d84692fb4b6f6bd47a990",
+            "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+            "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+          },
+          "evidence": {
+            "author": "docs/teaching/concept-intuition/rnns-lstms-grus/author-checks.json",
+            "independent": "docs/teaching/concept-intuition/rnns-lstms-grus/independent-checks.json",
+            "browser": "docs/teaching/concept-intuition/rnns-lstms-grus/browser-checks.json",
+            "integration": "docs/teaching/concept-intuition/integration-checks.json"
+          },
+          "presentationReviews": [
+            "docs/teaching/lesson-navigation/presentation-review.json",
+            "docs/teaching/lesson-endings/presentation-review.json",
+            "docs/teaching/lesson-code-access/presentation-review.json",
+            "docs/teaching/lesson-code-access/copy-feedback-review.json"
+          ]
+        },
+        "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+      },
+      {
+        "revision": 5,
+        "deliveryMode": "full",
+        "record": "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-revision.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-10-05",
+          "manuscript": "src/learn/data/topics/rnns-lstms-grus.jsx",
+          "visualSpecifications": "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-revision.md",
+          "files": {
+            "src/learn/data/topics/rnns-lstms-grus.jsx": "74cbc7cee3c0a41df7f435f5383fb2feedc535e6579823a3bd65cc6abedb680d",
+            "src/learn/components/lesson-labs/RecurrentDrawings.jsx": "6f2b1a0a717afef259023eacb0d50c38ab1c4751219f52c6a54c076424292351",
+            "src/learn/components/lesson-labs/RecurrentFlowLabs.jsx": "e69fb5f9b1288c1478383c14cb17c1c2e76524d0ab93033a18fe6ad0eb972e16",
+            "src/learn/components/lesson-labs/RecurrentLabs.jsx": "9e9334f5ca7a10b8a5505c044bbe42682b75fa31a344e3039804551fa6c7258d",
+            "src/learn/components/lesson-labs/RecurrentIntuitionFigures.jsx": "a0a35c91b7a4f2a13bbe2e1dff0196ae16a43b472b1f56100fbde4306afa2b11",
+            "src/learn/components/lesson-labs/recurrent-flow.css": "07385318e434a1a784a96086b06d574a38f383276475ef520ee08757d28c6959",
+            "src/learn/components/lesson-labs/recurrent-intuition.css": "bf6c4582fb894f47899e53370288a2bddb62959d5eb2c6e48f8691ada177c081",
+            "src/learn/components/lesson-labs/recurrent-labs.css": "c4537e68fe8f54ea0ee4ac2a37b8bd1876ee79271ba225cd41a19927a4c10850",
+            "public/learn-assets/rnns-lstms-grus/recurrent-cells.py": "2bc0e123a5cf3d8b7bcd402542be2dc4fb6a9ccb172e8a682a12f95e267f0237",
+            "scripts/verify-recurrent-reading-source.mjs": "f94ad855d956432e682f6a98063fd9054e8bb3296d28f7ec48aaf0e2c78ad51a",
+            "public/learn-assets/rnns-lstms-grus/recurrent-mechanics.py": "064b62ec4e4e9bc6e3ca02d7305db09bc4dea9bd1d070ce7c916c958008ef657",
+            "public/learn-assets/rnns-lstms-grus/pen-sequence-learning.py": "03e93d983b2c2a45f59619028a805f05852a518bda8846c224abe3a482c038ef",
+            "public/learn-assets/rnns-lstms-grus/pen-models.json": "00fcd0c1cceb0d54b255f5ebcc93666d0222d5256c8a97836bf8851502354c3f",
+            "public/learn-assets/rnns-lstms-grus/recurrent-evidence.json": "f143d85ec776ab8253ba239d8b5d8c7e8ee3f3e819f98d37388acf09bc73c854",
+            "public/learn-assets/rnns-lstms-grus/calculated-inputs.json": "b1bd25234d563a878af2023b2c86a1e9569e63e878d5a3be41233f17d14d48ef",
+            "public/learn-assets/rnns-lstms-grus/pen-trajectories.csv": "e9f7d82554a7704edd3d63b07f62b575572675bfa6927e8fea3c52ec879be82f",
+            "scripts/verify-recurrent-reading-models.mjs": "903981f514672eb24515fd5766be55753318172e4ff8c5ecc3167cf603fc7704",
+            "src/learn/data/recurrent-models.js": "3f0b7cdad82e1d5a59feb2883ac3bf03a1791f7c62ac21cd55817b7c0267cbcc",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-revision.md": "cf137c7858654fb00feba9493cde9ff81d9be247e998add6483253e2aa980bad",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-review.md": "6c822a9296ddb92c2c83de035016150648a99d4a96518299e98b71db3eb799ab",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-source.json": "20a754ed080b74cce62862c0afa35d44d18c99cc9db68c82ad21105aad98c665",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-scientific-dependencies.json": "76d5a3bad28ffbbb264cbcf6795831dcd04ff54d7424b9a239b3aecf99b8b262",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-cells-native.json": "8180f8a6ca3e2632cbd5528b001c22c46678f711aa7f3b0474e8c75e7e9c7c00",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-models.json": "4dddcd173146f79215feda20d2ea0a102843f621eb9b61a83e04d714090a9ed7",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-independent-models.json": "45e7b641b03c7835da43dc73bd126ef3d6c701c652500325e56bf83ed3fb5547",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-independent-numerics.json": "d2bf0be7c83b1ba036c1eee0bd3d345779d4bd8026cfed4fd846dc1d4e35cce1"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-10-05",
+          "reviewedFiles": {
+            "src/learn/data/topics/rnns-lstms-grus.jsx": "74cbc7cee3c0a41df7f435f5383fb2feedc535e6579823a3bd65cc6abedb680d",
+            "src/learn/components/lesson-labs/RecurrentDrawings.jsx": "6f2b1a0a717afef259023eacb0d50c38ab1c4751219f52c6a54c076424292351",
+            "src/learn/components/lesson-labs/RecurrentFlowLabs.jsx": "e69fb5f9b1288c1478383c14cb17c1c2e76524d0ab93033a18fe6ad0eb972e16",
+            "src/learn/components/lesson-labs/RecurrentLabs.jsx": "9e9334f5ca7a10b8a5505c044bbe42682b75fa31a344e3039804551fa6c7258d",
+            "src/learn/components/lesson-labs/RecurrentIntuitionFigures.jsx": "a0a35c91b7a4f2a13bbe2e1dff0196ae16a43b472b1f56100fbde4306afa2b11",
+            "src/learn/components/lesson-labs/recurrent-flow.css": "07385318e434a1a784a96086b06d574a38f383276475ef520ee08757d28c6959",
+            "src/learn/components/lesson-labs/recurrent-intuition.css": "bf6c4582fb894f47899e53370288a2bddb62959d5eb2c6e48f8691ada177c081",
+            "src/learn/components/lesson-labs/recurrent-labs.css": "c4537e68fe8f54ea0ee4ac2a37b8bd1876ee79271ba225cd41a19927a4c10850",
+            "public/learn-assets/rnns-lstms-grus/recurrent-cells.py": "2bc0e123a5cf3d8b7bcd402542be2dc4fb6a9ccb172e8a682a12f95e267f0237",
+            "scripts/verify-recurrent-reading-source.mjs": "f94ad855d956432e682f6a98063fd9054e8bb3296d28f7ec48aaf0e2c78ad51a",
+            "public/learn-assets/rnns-lstms-grus/recurrent-mechanics.py": "064b62ec4e4e9bc6e3ca02d7305db09bc4dea9bd1d070ce7c916c958008ef657",
+            "public/learn-assets/rnns-lstms-grus/pen-sequence-learning.py": "03e93d983b2c2a45f59619028a805f05852a518bda8846c224abe3a482c038ef",
+            "public/learn-assets/rnns-lstms-grus/pen-models.json": "00fcd0c1cceb0d54b255f5ebcc93666d0222d5256c8a97836bf8851502354c3f",
+            "public/learn-assets/rnns-lstms-grus/recurrent-evidence.json": "f143d85ec776ab8253ba239d8b5d8c7e8ee3f3e819f98d37388acf09bc73c854",
+            "public/learn-assets/rnns-lstms-grus/calculated-inputs.json": "b1bd25234d563a878af2023b2c86a1e9569e63e878d5a3be41233f17d14d48ef",
+            "public/learn-assets/rnns-lstms-grus/pen-trajectories.csv": "e9f7d82554a7704edd3d63b07f62b575572675bfa6927e8fea3c52ec879be82f",
+            "scripts/verify-recurrent-reading-models.mjs": "903981f514672eb24515fd5766be55753318172e4ff8c5ecc3167cf603fc7704",
+            "src/learn/data/recurrent-models.js": "3f0b7cdad82e1d5a59feb2883ac3bf03a1791f7c62ac21cd55817b7c0267cbcc",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-revision.md": "cf137c7858654fb00feba9493cde9ff81d9be247e998add6483253e2aa980bad",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-review.md": "6c822a9296ddb92c2c83de035016150648a99d4a96518299e98b71db3eb799ab",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-source.json": "20a754ed080b74cce62862c0afa35d44d18c99cc9db68c82ad21105aad98c665",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-scientific-dependencies.json": "76d5a3bad28ffbbb264cbcf6795831dcd04ff54d7424b9a239b3aecf99b8b262",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-cells-native.json": "8180f8a6ca3e2632cbd5528b001c22c46678f711aa7f3b0474e8c75e7e9c7c00",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-models.json": "4dddcd173146f79215feda20d2ea0a102843f621eb9b61a83e04d714090a9ed7",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-independent-models.json": "45e7b641b03c7835da43dc73bd126ef3d6c701c652500325e56bf83ed3fb5547",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-independent-numerics.json": "d2bf0be7c83b1ba036c1eee0bd3d345779d4bd8026cfed4fd846dc1d4e35cce1",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-browser.json": "add48176a7759348c599ca9b864ff033c0fda41bd768baff27e05c568e293b40",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-build.json": "97a8d2dc16388322d985ad10a662915c4cd6fa21aaf74a603ffc0c9e5a4ad126",
+            "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-resilience.json": "47d51855b28d49c5c60e48d893bc56a7aa33394e24389e7779ce4e960f77f5b5",
+            "docs/teaching/deep-learning-beginner/integration/2026-10-04T23-36-39.868Z.json": "00e16b145b2627564b94af6edb38d994704c5ca12f021ecf5e4071a098019074",
+            "docs/teaching/deep-learning-beginner/integration/2026-10-04T23-36-39.868Z-loading.json": "4aacb9451794d0feb9138438398900f55d4b71321d04117ea55edd373cbac5c2",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+            "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+            "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+            "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+            "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+            "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+            "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+            "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838",
+            "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/current-consumer-classification-proposal.json": "de169b18a9b6530e99a500b4522ade6885cea897e05875a663a5a17c83842923",
+            "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/current-consumer-classification-independent-review-packet.json": "8362b8ac0842b692b697495e62007b467fbfc6586971225b35b677343e16e2a2",
+            "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/current-consumer-classification-independent-report-erratum.json": "4ed81a755eedb53d031da8e2d54d6f8ca6b246b35acf609adda0991466f55863",
+            "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-current-consumer-classification-acceptance.json": "5f18dd2294964119dae955f8f5ab2e6439c9f269704f681fe27d591d7c4949e2",
+            "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/current-consumer-rnns-lstms-grus.json": "19a1635629ee72586110a99225b67b2fff3a8b00cf5113cb8d8e64bd09bf23b3"
+          },
+          "dependencyBindings": [
+            {
+              "scope": "Different-reviewed current consumer continuity; old operational runner is historical execution provenance, not a learner runtime dependency.",
+              "role": "historical-operational-execution",
+              "path": "scripts/verify-reading-flow-integration.cjs",
+              "sha256": "04bafcfe620596b470b16cabbb5f7abca1fcba0e753b27972040802bf3a176a7",
+              "sourceAvailable": false,
+              "equivalentToCurrentTool": false,
+              "record": "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-current-consumer-classification-acceptance.json",
+              "date": "2026-10-07",
+              "preserveOriginalCompletedAt": true
+            }
+          ],
+          "presentationReviews": [
+            {
+              "date": "2026-10-22",
+              "record": "docs/teaching/reader-text-size/presentation-review.json",
+              "review": "docs/teaching/reader-text-size/README.md",
+              "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+            },
+            {
+              "date": "2026-11-27",
+              "record": "docs/teaching/table-presentation/presentation-review.json",
+              "review": "docs/teaching/table-presentation/README.md",
+              "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+            },
+            {
+              "date": "2026-11-27",
+              "record": "docs/teaching/code-presentation/presentation-review.json",
+              "review": "docs/teaching/code-presentation/README.md",
+              "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+            }
+          ]
+        },
+        "nextAction": "Both phases complete for the independently reviewed reading-flow revision5. Preserve evidence; continue authorized DL sequence only. User acceptance is separate."
+      }
+    ]
+  }
+}

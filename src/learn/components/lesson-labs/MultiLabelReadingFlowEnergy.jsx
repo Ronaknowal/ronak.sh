@@ -252,7 +252,7 @@ function ErrorBars({
             >{names[j]} {number(value)}</text>
           </g>;
         })}
-        <text x={202} y={y + 66}>
+        <text x={206} y={y + 66} style={{ paintOrder: 'stroke', stroke: '#050505', strokeWidth: 8, strokeLinejoin: 'round' }}>
           {lockedEnergyRole(saved, row.id)}
         </text>
       </g>;

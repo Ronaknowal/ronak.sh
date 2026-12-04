@@ -1,0 +1,89 @@
+{
+ "390": {
+  "vw": 390,
+  "colRight": 370,
+  "sw": 390,
+  "past": [],
+  "symbols": [],
+  "scrolling": [
+   {
+    "cap": "Every validation outcome; winner locked before tes",
+    "scroll": true,
+    "stacked": false,
+    "sw": 1048,
+    "cw": 350,
+    "captionRight": 0
+   },
+   {
+    "cap": "Untouched test: distinct accuracy, proper losses a",
+    "scroll": true,
+    "stacked": false,
+    "sw": 1477,
+    "cw": 350,
+    "captionRight": 0
+   }
+  ],
+  "stacked": 22,
+  "tables": 26,
+  "captionCut": [],
+  "errors": []
+ },
+ "768": {
+  "vw": 768,
+  "colRight": 730,
+  "sw": 768,
+  "past": [],
+  "symbols": [],
+  "scrolling": [
+   {
+    "cap": "Every validation outcome; winner locked before tes",
+    "scroll": true,
+    "stacked": false,
+    "sw": 1048,
+    "cw": 691,
+    "captionRight": 0
+   },
+   {
+    "cap": "Untouched test: distinct accuracy, proper losses a",
+    "scroll": true,
+    "stacked": false,
+    "sw": 1477,
+    "cw": 691,
+    "captionRight": 0
+   }
+  ],
+  "stacked": 10,
+  "tables": 26,
+  "captionCut": [],
+  "errors": []
+ },
+ "1280": {
+  "vw": 1280,
+  "colRight": 824,
+  "sw": 1280,
+  "past": [],
+  "symbols": [],
+  "scrolling": [
+   {
+    "cap": "Every validation outcome; winner locked before tes",
+    "scroll": true,
+    "stacked": false,
+    "sw": 1048,
+    "cw": 760,
+    "captionRight": 0
+   },
+   {
+    "cap": "Untouched test: distinct accuracy, proper losses a",
+    "scroll": true,
+    "stacked": false,
+    "sw": 1477,
+    "cw": 760,
+    "captionRight": 0
+   }
+  ],
+  "stacked": 8,
+  "tables": 26,
+  "captionCut": [],
+  "errors": []
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "labStates": 214,
+ "hits": {
+  "A": [
+   {
+    "needle": "2.88",
+    "body": 0,
+    "labStates": 1
+   }
+  ],
+  "B": [
+   {
+    "needle": "0.25",
+    "body": 0,
+    "labStates": 15
+   }
+  ],
+  "C": [],
+  "D": []
+ }
+}

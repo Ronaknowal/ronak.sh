@@ -1,0 +1,248 @@
+== width 390 screen 844 controls 107 over one screen 70
+folds true | Reset | 6148 | svg. 
+folds true | Baseline: three consecutive folds | null |  
+folds true | Contrast: training row 3 relabelled | 4485 | svg. 
+folds true | Null: row 0’s own label changed | 4380 | svg. 
+folds true | Null: every x shifted by +10 | 5427 | TABLE. 
+folds true | Alternative assignment: interleaved fold | 3269 | DIV.cv-matrix 
+folds true | feature x of row 0 | 3359 | svg. 
+folds true | label y of row 0 | 5327 | TABLE. 
+folds true | validation fold of row 0 | 2518 | DIV.cv-matrix 
+folds true | feature x of row 1 | 3006 | svg. 
+folds true | label y of row 1 | 3006 | svg. 
+folds true | validation fold of row 1 | 2165 | DIV.cv-matrix 
+folds true | feature x of row 2 | 2653 | svg. 
+folds true | label y of row 2 | 2653 | svg. 
+folds true | validation fold of row 2 | 1812 | DIV.cv-matrix 
+folds true | feature x of row 3 | 2301 | svg. 
+folds true | label y of row 3 | 4268 | TABLE. 
+folds true | validation fold of row 3 | 1460 | DIV.cv-matrix 
+folds true | feature x of row 4 | 1948 | svg. 
+folds true | label y of row 4 | 1948 | svg. 
+folds true | validation fold of row 4 | 1107 | DIV.cv-matrix 
+folds true | feature x of row 5 | 1595 | svg. 
+folds true | label y of row 5 | 1595 | svg. 
+folds true | validation fold of row 5 | 754 | DIV.cv-matrix 
+folds true | feature x of row 6 | 1242 | svg. 
+folds true | label y of row 6 | 3210 | TABLE. 
+folds true | validation fold of row 6 | 401 | DIV.cv-matrix 
+folds true | Row to inspect | 870 | svg. 
+selection tr | Reset | 5198 | TABLE. 
+selection tr | Baseline: two constant rules | null |  
+selection tr | Null: add a duplicate rule | 3532 | TABLE. 
+selection tr | All sixteen prediction patterns | 4626 | TABLE. 
+selection tr | Fixture: labels 0,1,0,1 | 3324 | TABLE. 
+selection tr | Fixture plus a matching rule | 3010 | TABLE. 
+selection tr | validation label, case 1 | 2898 | TABLE. 
+selection tr | validation label, case 2 | 2679 | TABLE. 
+selection tr | validation label, case 3 | 2460 | TABLE. 
+selection tr | validation label, case 4 | 2242 | TABLE. 
+selection tr | candidate A, case 1, prediction 0 | 1722 | TABLE. 
+selection tr | candidate A, case 2, prediction 0 | 1722 | TABLE. 
+selection tr | candidate A, case 3, prediction 0 | 1722 | TABLE. 
+selection tr | candidate A, case 4, prediction 0 | 1722 | TABLE. 
+selection tr | remove candidate A | 1622 | TABLE. 
+selection tr | candidate B, case 1, prediction 0 | 1522 | TABLE. 
+selection tr | candidate B, case 2, prediction 1 | 1779 | TABLE. 
+selection tr | candidate B, case 3, prediction 0 | 1522 | TABLE. 
+selection tr | candidate B, case 4, prediction 1 | 1522 | TABLE. 
+selection tr | remove candidate B | 1421 | TABLE. 
+nested true | Reset | 4526 | TABLE. 
+nested true | Baseline | null |  
+nested true | Contrast: row 3 relabelled | 2606 | TABLE. 
+nested true | Null: row 2 relabelled | 2656 | TABLE. 
+nested true | Role swap: row 7 relabelled | 3027 | TABLE. 
+nested true | Outer fold to open | 2412 | TABLE. 
+nested true | Output to inspect | null |  
+nested true | Protected row to inspect | null |  
+nested true | feature x of row 0 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 0 | 4416 | TABLE. 
+nested true | feature x of row 1 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 1 | 1216 | TABLE. 
+nested true | feature x of row 2 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 2 | 3840 | TABLE. 
+nested true | feature x of row 3 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 3 | 640 | TABLE. 
+nested true | feature x of row 4 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 4 | 3264 | TABLE. 
+nested true | feature x of row 5 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 5 | 64 | TABLE. 
+nested true | feature x of row 6 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 6 | 2688 | TABLE. 
+nested true | feature x of row 7 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 7 | 0 | TABLE. 
+nested true | feature x of row 8 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 8 | 2112 | TABLE. 
+nested true | feature x of row 9 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 9 | 0 | TABLE. 
+nested true | feature x of row 10 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 10 | 1536 | TABLE. 
+nested true | feature x of row 11 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 11 | 23 | TABLE. 
+nested true | feature x of row 12 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 12 | 960 | TABLE. 
+nested true | feature x of row 13 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 13 | 598 | TABLE. 
+nested true | feature x of row 14 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 14 | 384 | TABLE. 
+nested true | feature x of row 15 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+halving true | Reset | 6098 | TABLE. 
+halving true | Baseline: decide at budget 10 | null |  
+halving true | Decide at budget 30 instead | 4229 | TABLE. 
+halving true | Null: change a value nobody paid for | 4226 | TABLE. 
+halving true | Contrast: change a value it did pay for | 3812 | TABLE. 
+halving true | Nine candidates, factor 3 | 6617 | TABLE. 
+halving true | First comparison at budget | 6157 | TABLE. 
+halving true | Survival factor | 5938 | TABLE. 
+halving true | candidate A loss at budget 10 | 5526 | TABLE. 
+halving true | candidate A loss at budget 30 | 6605 | TABLE. 
+halving true | candidate A loss at budget 90 | 6594 | TABLE. 
+halving true | candidate B loss at budget 10 | null |  
+halving true | candidate B loss at budget 30 | null |  
+halving true | candidate B loss at budget 90 | null |  
+halving true | candidate C loss at budget 10 | 4521 | TABLE. 
+halving true | candidate C loss at budget 30 | 5600 | TABLE. 
+halving true | candidate C loss at budget 90 | 5590 | TABLE. 
+halving true | candidate D loss at budget 10 | null |  
+halving true | candidate D loss at budget 30 | null |  
+halving true | candidate D loss at budget 90 | null |  
+== width 1280 screen 900 controls 107 over one screen 55
+folds true | Reset | 3674 | svg. 
+folds true | Baseline: three consecutive folds | null |  
+folds true | Contrast: training row 3 relabelled | 2990 | svg. 
+folds true | Null: row 0’s own label changed | 2937 | svg. 
+folds true | Null: every x shifted by +10 | 3490 | TABLE. 
+folds true | Alternative assignment: interleaved fold | 1982 | DIV.cv-matrix 
+folds true | feature x of row 0 | 2226 | svg. 
+folds true | label y of row 0 | 3548 | TABLE. 
+folds true | validation fold of row 0 | 1532 | DIV.cv-matrix 
+folds true | feature x of row 1 | 2021 | svg. 
+folds true | label y of row 1 | 2021 | svg. 
+folds true | validation fold of row 1 | 1327 | DIV.cv-matrix 
+folds true | feature x of row 2 | 1815 | svg. 
+folds true | label y of row 2 | 1815 | svg. 
+folds true | validation fold of row 2 | 1122 | DIV.cv-matrix 
+folds true | feature x of row 3 | 1610 | svg. 
+folds true | label y of row 3 | 2932 | TABLE. 
+folds true | validation fold of row 3 | 916 | DIV.cv-matrix 
+folds true | feature x of row 4 | 1404 | svg. 
+folds true | label y of row 4 | 1404 | svg. 
+folds true | validation fold of row 4 | 711 | DIV.cv-matrix 
+folds true | feature x of row 5 | 1199 | svg. 
+folds true | label y of row 5 | 1199 | svg. 
+folds true | validation fold of row 5 | 505 | DIV.cv-matrix 
+folds true | feature x of row 6 | 994 | svg. 
+folds true | label y of row 6 | 2316 | TABLE. 
+folds true | validation fold of row 6 | 300 | DIV.cv-matrix 
+folds true | Row to inspect | 820 | svg. 
+selection tr | Reset | 2701 | TABLE. 
+selection tr | Baseline: two constant rules | null |  
+selection tr | Null: add a duplicate rule | 1963 | TABLE. 
+selection tr | All sixteen prediction patterns | 3161 | TABLE. 
+selection tr | Fixture: labels 0,1,0,1 | 1756 | TABLE. 
+selection tr | Fixture plus a matching rule | 1648 | TABLE. 
+selection tr | validation label, case 1 | 1432 | TABLE. 
+selection tr | validation label, case 2 | 1432 | TABLE. 
+selection tr | validation label, case 3 | 1432 | TABLE. 
+selection tr | validation label, case 4 | 1213 | TABLE. 
+selection tr | candidate A, case 1, prediction 0 | 897 | TABLE. 
+selection tr | candidate A, case 2, prediction 0 | 897 | TABLE. 
+selection tr | candidate A, case 3, prediction 0 | 897 | TABLE. 
+selection tr | candidate A, case 4, prediction 0 | 897 | TABLE. 
+selection tr | remove candidate A | 797 | TABLE. 
+selection tr | candidate B, case 1, prediction 0 | 697 | TABLE. 
+selection tr | candidate B, case 2, prediction 1 | 800 | TABLE. 
+selection tr | candidate B, case 3, prediction 0 | 697 | TABLE. 
+selection tr | candidate B, case 4, prediction 1 | 697 | TABLE. 
+selection tr | remove candidate B | 597 | TABLE. 
+nested true | Reset | 2091 | TABLE. 
+nested true | Baseline | null |  
+nested true | Contrast: row 3 relabelled | 1307 | TABLE. 
+nested true | Null: row 2 relabelled | 1305 | TABLE. 
+nested true | Role swap: row 7 relabelled | 1355 | TABLE. 
+nested true | Outer fold to open | 946 | TABLE. 
+nested true | Output to inspect | null |  
+nested true | Protected row to inspect | null |  
+nested true | feature x of row 0 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 0 | 2887 | TABLE. 
+nested true | feature x of row 1 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 1 | 377 | TABLE. 
+nested true | feature x of row 2 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 2 | 2476 | TABLE. 
+nested true | feature x of row 3 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 3 | 0 | TABLE. 
+nested true | feature x of row 4 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 4 | 2065 | TABLE. 
+nested true | feature x of row 5 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 5 | 0 | TABLE. 
+nested true | feature x of row 6 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 6 | 1654 | TABLE. 
+nested true | feature x of row 7 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 7 | 0 | TABLE. 
+nested true | feature x of row 8 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 8 | 1243 | TABLE. 
+nested true | feature x of row 9 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 9 | 0 | TABLE. 
+nested true | feature x of row 10 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 10 | 833 | TABLE. 
+nested true | feature x of row 11 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 11 | 36 | TABLE. 
+nested true | feature x of row 12 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 12 | 422 | TABLE. 
+nested true | feature x of row 13 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 13 | 216 | TABLE. 
+nested true | feature x of row 14 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+nested true | label y of row 14 | 11 | TABLE. 
+nested true | feature x of row 15 | null |  could not operate: TimeoutError: elementHandle.fill: Timeout 30000ms exceeded.
+
+halving true | Reset | 3115 | TABLE. 
+halving true | Baseline: decide at budget 10 | null |  
+halving true | Decide at budget 30 instead | 2277 | TABLE. 
+halving true | Null: change a value nobody paid for | 2275 | TABLE. 
+halving true | Contrast: change a value it did pay for | 2016 | TABLE. 
+halving true | Nine candidates, factor 3 | 3464 | TABLE. 
+halving true | First comparison at budget | 3055 | TABLE. 
+halving true | Survival factor | 3159 | TABLE. 
+halving true | candidate A loss at budget 10 | 2693 | TABLE. 
+halving true | candidate A loss at budget 30 | 3669 | TABLE. 
+halving true | candidate A loss at budget 90 | 4014 | TABLE. 
+halving true | candidate B loss at budget 10 | null |  
+halving true | candidate B loss at budget 30 | null |  
+halving true | candidate B loss at budget 90 | null |  
+halving true | candidate C loss at budget 10 | 2192 | TABLE. 
+halving true | candidate C loss at budget 30 | 3169 | TABLE. 
+halving true | candidate C loss at budget 90 | 3513 | TABLE. 
+halving true | candidate D loss at budget 10 | null |  
+halving true | candidate D loss at budget 30 | null |  
+halving true | candidate D loss at budget 90 | null |  

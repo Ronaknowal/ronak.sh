@@ -1,0 +1,797 @@
+{
+ "note": "Production build dist-fix-pca on :7011, Edge persistent profile with default_font_size 32 (computed html 32px). Scripts in the fixer scratchpad: scan.cjs, sweep.cjs, ctrlgap.cjs.",
+ "scan": {
+  "390": {
+   "html": "32px",
+   "docOverflow": 0,
+   "scrollingTablesOrDrawings": [],
+   "sharedEquationScrollers": 26,
+   "figures": 60,
+   "minSvgLabelPx": 13.2,
+   "figuresUnder12px": [],
+   "svgIssues": [
+    "D55 stroke-through:y = 1 <path>",
+    "D55 stroke-through:y = 0 <path>",
+    "D55 stroke-through:y = 4 <path>",
+    "D55 stroke-through:y = 3 <path>"
+   ],
+   "literalWords": [
+    "ss, any rank-k candidate has a null vector in the span o",
+    "lity/repeated data, a suitable null/noise model, known m"
+   ],
+   "consoleErrors": []
+  },
+  "768": {
+   "html": "32px",
+   "docOverflow": 0,
+   "scrollingTablesOrDrawings": [],
+   "sharedEquationScrollers": 18,
+   "figures": 60,
+   "minSvgLabelPx": 19.2,
+   "figuresUnder12px": [],
+   "svgIssues": [
+    "D55 stroke-through:y = 1 <path>",
+    "D55 stroke-through:y = 0 <path>",
+    "D55 stroke-through:y = 4 <path>",
+    "D55 stroke-through:y = 3 <path>"
+   ],
+   "literalWords": [
+    "ss, any rank-k candidate has a null vector in the span o",
+    "lity/repeated data, a suitable null/noise model, known m"
+   ],
+   "consoleErrors": []
+  },
+  "1280": {
+   "html": "32px",
+   "docOverflow": 0,
+   "scrollingTablesOrDrawings": [],
+   "sharedEquationScrollers": 15,
+   "figures": 60,
+   "minSvgLabelPx": 16.9,
+   "figuresUnder12px": [],
+   "svgIssues": [
+    "D55 stroke-through:y = 1 <path>",
+    "D55 stroke-through:y = 0 <path>",
+    "D55 stroke-through:y = 4 <path>",
+    "D55 stroke-through:y = 3 <path>"
+   ],
+   "literalWords": [
+    "ss, any rank-k candidate has a null vector in the span o",
+    "lity/repeated data, a suitable null/noise model, known m"
+   ],
+   "consoleErrors": []
+  }
+ },
+ "sweep": {
+  "390": {
+   "consoleErrors": [],
+   "labs": [
+    {
+     "job": "D07",
+     "states": 8,
+     "inputs": [
+      [
+       "Ruler angle in degrees0 ≤ valu",
+       "0",
+       "180"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D08",
+     "states": 16,
+     "inputs": [
+      [
+       "Record D x measurement-10 ≤ va",
+       "-10",
+       "10"
+      ],
+      [
+       "Record D y measurement-10 ≤ va",
+       "-10",
+       "10"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D09",
+     "states": 8,
+     "inputs": [
+      [
+       "Number of retained coordinates",
+       "0",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D16",
+     "states": 12,
+     "inputs": [
+      [
+       "Query x measurement-10 ≤ value",
+       "-10",
+       "10"
+      ],
+      [
+       "Query y measurement-10 ≤ value",
+       "-10",
+       "10"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D19",
+     "states": 8,
+     "inputs": [
+      [
+       "Positive y-unit multiplier m0.",
+       "0.1",
+       "10"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D23",
+     "states": 21,
+     "inputs": [
+      [
+       "Wine record ID0 ≤ value ≤ 177;",
+       "0",
+       "177"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D26",
+     "states": 12,
+     "inputs": [
+      [
+       "Maximum validation loss ratio0",
+       "0",
+       "1"
+      ],
+      [
+       "Independent inspection count k",
+       "0",
+       "13"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D27",
+     "states": 25,
+     "inputs": [
+      [
+       "Validation position0 ≤ value ≤",
+       "0",
+       "44"
+      ],
+      [
+       "Decoded kept count k0 ≤ value ",
+       "0",
+       "13"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D29",
+     "states": 16,
+     "inputs": [
+      [
+       "Observation count n1 ≤ value ≤",
+       "1",
+       "10000"
+      ],
+      [
+       "Feature count d1 ≤ value ≤ 500",
+       "1",
+       "500"
+      ],
+      [
+       "Stored kept count k0 ≤ value ≤",
+       "0",
+       "500"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D32",
+     "states": 7,
+     "inputs": [],
+     "issues": []
+    },
+    {
+     "job": "D33",
+     "states": 11,
+     "inputs": [
+      [
+       "Horizontal spread1 ≤ value ≤ 2",
+       "1",
+       "20"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D38a",
+     "states": 12,
+     "inputs": [
+      [
+       "Tied square ruler angle0 ≤ val",
+       "0",
+       "180"
+      ],
+      [
+       "Tied square kept count0 ≤ valu",
+       "0",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D40",
+     "states": 8,
+     "inputs": [
+      [
+       "Whitened kept count1 ≤ value ≤",
+       "1",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D42",
+     "states": 12,
+     "inputs": [
+      [
+       "Posterior query x-10 ≤ value ≤",
+       "-10",
+       "10"
+      ],
+      [
+       "Posterior query y-10 ≤ value ≤",
+       "-10",
+       "10"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D43b",
+     "states": 8,
+     "inputs": [
+      [
+       "Noise amount a0 ≤ value ≤ 2",
+       "0",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D44b",
+     "states": 16,
+     "inputs": [
+      [
+       "First image pattern weight a-0",
+       "-0.5",
+       "0.5"
+      ],
+      [
+       "Second image pattern weight b-",
+       "-0.5",
+       "0.5"
+      ],
+      [
+       "Image kept count1 ≤ value ≤ 2;",
+       "1",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D45",
+     "states": 12,
+     "inputs": [
+      [
+       "Diagnostic query x-4 ≤ value ≤",
+       "-4",
+       "4"
+      ],
+      [
+       "Diagnostic query y-4 ≤ value ≤",
+       "-4",
+       "4"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D48",
+     "states": 12,
+     "inputs": [
+      [
+       "Normalized power repetitions q",
+       "0",
+       "3"
+      ],
+      [
+       "Range oversampling p0 ≤ value ",
+       "0",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D49",
+     "states": 12,
+     "inputs": [
+      [
+       "New batch mean x-3 ≤ value ≤ 3",
+       "-3",
+       "3"
+      ],
+      [
+       "Batch retained count1 ≤ value ",
+       "1",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D51",
+     "states": 8,
+     "inputs": [
+      [
+       "Future kernel query x-2 ≤ valu",
+       "-2",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D52",
+     "states": 8,
+     "inputs": [
+      [
+       "Serving ridge rho0 ≤ value ≤ 1",
+       "0",
+       "1"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D53b",
+     "states": 8,
+     "inputs": [
+      [
+       "Common comparison threshold ta",
+       "0",
+       "3"
+      ]
+     ],
+     "issues": []
+    }
+   ],
+   "staticFigureIssues": [
+    {
+     "job": "D55",
+     "issues": [
+      "default -> stroke-through:y = 1",
+      "default -> stroke-through:y = 0",
+      "default -> stroke-through:y = 4",
+      "default -> stroke-through:y = 3"
+     ]
+    }
+   ]
+  },
+  "1280": {
+   "consoleErrors": [],
+   "labs": [
+    {
+     "job": "D07",
+     "states": 8,
+     "inputs": [
+      [
+       "Ruler angle in degrees0 ≤ valu",
+       "0",
+       "180"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D08",
+     "states": 16,
+     "inputs": [
+      [
+       "Record D x measurement-10 ≤ va",
+       "-10",
+       "10"
+      ],
+      [
+       "Record D y measurement-10 ≤ va",
+       "-10",
+       "10"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D09",
+     "states": 8,
+     "inputs": [
+      [
+       "Number of retained coordinates",
+       "0",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D16",
+     "states": 12,
+     "inputs": [
+      [
+       "Query x measurement-10 ≤ value",
+       "-10",
+       "10"
+      ],
+      [
+       "Query y measurement-10 ≤ value",
+       "-10",
+       "10"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D19",
+     "states": 8,
+     "inputs": [
+      [
+       "Positive y-unit multiplier m0.",
+       "0.1",
+       "10"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D23",
+     "states": 21,
+     "inputs": [
+      [
+       "Wine record ID0 ≤ value ≤ 177;",
+       "0",
+       "177"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D26",
+     "states": 12,
+     "inputs": [
+      [
+       "Maximum validation loss ratio0",
+       "0",
+       "1"
+      ],
+      [
+       "Independent inspection count k",
+       "0",
+       "13"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D27",
+     "states": 25,
+     "inputs": [
+      [
+       "Validation position0 ≤ value ≤",
+       "0",
+       "44"
+      ],
+      [
+       "Decoded kept count k0 ≤ value ",
+       "0",
+       "13"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D29",
+     "states": 16,
+     "inputs": [
+      [
+       "Observation count n1 ≤ value ≤",
+       "1",
+       "10000"
+      ],
+      [
+       "Feature count d1 ≤ value ≤ 500",
+       "1",
+       "500"
+      ],
+      [
+       "Stored kept count k0 ≤ value ≤",
+       "0",
+       "500"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D32",
+     "states": 7,
+     "inputs": [],
+     "issues": []
+    },
+    {
+     "job": "D33",
+     "states": 11,
+     "inputs": [
+      [
+       "Horizontal spread1 ≤ value ≤ 2",
+       "1",
+       "20"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D38a",
+     "states": 12,
+     "inputs": [
+      [
+       "Tied square ruler angle0 ≤ val",
+       "0",
+       "180"
+      ],
+      [
+       "Tied square kept count0 ≤ valu",
+       "0",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D40",
+     "states": 8,
+     "inputs": [
+      [
+       "Whitened kept count1 ≤ value ≤",
+       "1",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D42",
+     "states": 12,
+     "inputs": [
+      [
+       "Posterior query x-10 ≤ value ≤",
+       "-10",
+       "10"
+      ],
+      [
+       "Posterior query y-10 ≤ value ≤",
+       "-10",
+       "10"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D43b",
+     "states": 8,
+     "inputs": [
+      [
+       "Noise amount a0 ≤ value ≤ 2",
+       "0",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D44b",
+     "states": 16,
+     "inputs": [
+      [
+       "First image pattern weight a-0",
+       "-0.5",
+       "0.5"
+      ],
+      [
+       "Second image pattern weight b-",
+       "-0.5",
+       "0.5"
+      ],
+      [
+       "Image kept count1 ≤ value ≤ 2;",
+       "1",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D45",
+     "states": 12,
+     "inputs": [
+      [
+       "Diagnostic query x-4 ≤ value ≤",
+       "-4",
+       "4"
+      ],
+      [
+       "Diagnostic query y-4 ≤ value ≤",
+       "-4",
+       "4"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D48",
+     "states": 12,
+     "inputs": [
+      [
+       "Normalized power repetitions q",
+       "0",
+       "3"
+      ],
+      [
+       "Range oversampling p0 ≤ value ",
+       "0",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D49",
+     "states": 12,
+     "inputs": [
+      [
+       "New batch mean x-3 ≤ value ≤ 3",
+       "-3",
+       "3"
+      ],
+      [
+       "Batch retained count1 ≤ value ",
+       "1",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D51",
+     "states": 8,
+     "inputs": [
+      [
+       "Future kernel query x-2 ≤ valu",
+       "-2",
+       "2"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D52",
+     "states": 8,
+     "inputs": [
+      [
+       "Serving ridge rho0 ≤ value ≤ 1",
+       "0",
+       "1"
+      ]
+     ],
+     "issues": []
+    },
+    {
+     "job": "D53b",
+     "states": 8,
+     "inputs": [
+      [
+       "Common comparison threshold ta",
+       "0",
+       "3"
+      ]
+     ],
+     "issues": []
+    }
+   ],
+   "staticFigureIssues": [
+    {
+     "job": "D55",
+     "issues": [
+      "default -> stroke-through:y = 1",
+      "default -> stroke-through:y = 0",
+      "default -> stroke-through:y = 4",
+      "default -> stroke-through:y = 3"
+     ]
+    }
+   ]
+  }
+ },
+ "ctrlgap": {
+  "390": [
+   "390 D19 gap vh 0.7 gap 591 drawing-top..controls-bottom vh 1.53 pics above 2 below 1",
+   "390 D08 gap vh 0.56 gap 471 drawing-top..controls-bottom vh 1.8 pics above 2 below 1",
+   "390 D16 gap vh 0.47 gap 397 drawing-top..controls-bottom vh 1.3 pics above 2 below 0",
+   "390 D42 gap vh 0.37 gap 316 drawing-top..controls-bottom vh 1.35 pics above 2 below 0",
+   "390 D33 gap vh 0.29 gap 242 drawing-top..controls-bottom vh 1.24 pics above 2 below 1",
+   "390 D43b gap vh 0.24 gap 198 drawing-top..controls-bottom vh 0.95 pics above 1 below 1",
+   "390 D45 gap vh 0.24 gap 198 drawing-top..controls-bottom vh 1.21 pics above 1 below 2",
+   "390 D48 gap vh 0.03 gap 26 drawing-top..controls-bottom vh 1.38 pics above 1 below 8",
+   "390 D07 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 0.77 pics above 1 below 1",
+   "390 D09 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 0.82 pics above 1 below 1",
+   "390 D23 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 1.05 pics above 1 below 1",
+   "390 D26 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 1.11 pics above 1 below 1",
+   "390 D27 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 1.21 pics above 1 below 4",
+   "390 D29 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 1.3 pics above 1 below 0",
+   "390 D32 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 0.87 pics above 1 below 4",
+   "390 D38a gap vh 0.02 gap 19 drawing-top..controls-bottom vh 1.14 pics above 1 below 2",
+   "390 D40 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 0.61 pics above 1 below 4",
+   "390 D44b gap vh 0.02 gap 19 drawing-top..controls-bottom vh 1.4 pics above 1 below 2",
+   "390 D49 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 1.02 pics above 1 below 2",
+   "390 D51 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 0.62 pics above 1 below 1",
+   "390 D52 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 0.74 pics above 1 below 4",
+   "390 D53b gap vh 0.02 gap 19 drawing-top..controls-bottom vh 0.84 pics above 1 below 1",
+   "text passing the column: 0 []"
+  ],
+  "1280": [
+   "1280 D19 gap vh 0.72 gap 610 drawing-top..controls-bottom vh 1.47 pics above 2 below 1",
+   "1280 D08 gap vh 0.68 gap 570 drawing-top..controls-bottom vh 1.83 pics above 2 below 1",
+   "1280 D16 gap vh 0.59 gap 496 drawing-top..controls-bottom vh 1.57 pics above 2 below 0",
+   "1280 D42 gap vh 0.59 gap 496 drawing-top..controls-bottom vh 1.57 pics above 2 below 0",
+   "1280 D33 gap vh 0.54 gap 452 drawing-top..controls-bottom vh 1.46 pics above 2 below 1",
+   "1280 D43b gap vh 0.14 gap 118 drawing-top..controls-bottom vh 0.89 pics above 1 below 1",
+   "1280 D45 gap vh 0.14 gap 118 drawing-top..controls-bottom vh 1.13 pics above 1 below 2",
+   "1280 D48 gap vh 0.03 gap 26 drawing-top..controls-bottom vh 0.91 pics above 1 below 8",
+   "1280 D07 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 0.78 pics above 1 below 1",
+   "1280 D09 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 0.82 pics above 1 below 1",
+   "1280 D23 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 1.06 pics above 1 below 1",
+   "1280 D26 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 1.1 pics above 1 below 1",
+   "1280 D27 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 1.18 pics above 1 below 4",
+   "1280 D29 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 1.24 pics above 1 below 0",
+   "1280 D32 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 0.83 pics above 1 below 4",
+   "1280 D38a gap vh 0.02 gap 19 drawing-top..controls-bottom vh 1.01 pics above 1 below 2",
+   "1280 D40 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 0.7 pics above 1 below 4",
+   "1280 D44b gap vh 0.02 gap 19 drawing-top..controls-bottom vh 1.29 pics above 1 below 2",
+   "1280 D49 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 1.01 pics above 1 below 2",
+   "1280 D51 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 0.78 pics above 1 below 1",
+   "1280 D52 gap vh 0.02 gap 19 drawing-top..controls-bottom vh 0.78 pics above 1 below 4",
+   "1280 D53b gap vh 0.02 gap 19 drawing-top..controls-bottom vh 0.82 pics above 1 below 1",
+   "text passing the column: 0 []"
+  ]
+ }
+}

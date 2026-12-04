@@ -1,0 +1,53 @@
+4.2 gap 3494 firstSvgTop->ctrl 4.2 above 1 below 0 | an-figure | INPUT:Distance block size b | P0=0 · P1=0.7 · P2=2.3 · P3=8.1 · P4=12.8 · P5=20.2
+3.64 gap 2982 firstSvgTop->ctrl 3.64 above 1 below 0 | an-figure | INPUT:Query Q | P0=0 · P1=1 · P2=2 · P3=20 · P4=24 · P5=28 · Q=4
+3.45 gap 2816 firstSvgTop->ctrl 3.45 above 1 below 0 | an-figure | INPUT:Trees included (1 or2) | F0=0 · F1=1 · F2=2 · F3=10 · Q=10
+3.09 gap 2491 firstSvgTop->ctrl 3.09 above 1 below 0 | an-figure | INPUT:Common saved-score calibration qua | Min=0.376541 · Max=0.720071 · τ=0.555565
+2.77 gap 1806 firstSvgTop->ctrl 2.77 above 1 below 0 | an-figure | INPUT:Reference count n | Common scale: 0 to 1. Zero has no filled length.
+2.63 gap 1845 firstSvgTop->ctrl 2.63 above 1 below 0 | an-figure | INPUT:Recorded feature-row index | Plum predecessor: 2013-12-02 21:15:00; amber current: 2013-1
+2.49 gap 1704 firstSvgTop->ctrl 2.49 above 1 below 0 | an-figure | INPUT:Trailing half-hour intervals | Varying: 40, 42, 39, 43, 41, 38, 42 · Flat: 40, 40, 40, 40, 
+2.46 gap 1928 firstSvgTop->ctrl 2.46 above 1 below 0 | an-figure | INPUT:ν for fixed reference | R0=-1 · R1=0 · R2=1 · Q=0.25
+2.37 gap 1846 firstSvgTop->ctrl 2.37 above 1 below 1 | an-figure | INPUT:Common saved-score calibration qua | Min=0.376541 · Max=0.720071 · τ=0.555565
+2.35 gap 1829 firstSvgTop->ctrl 2.77 above 2 below 0 | an-figure | INPUT:Query Q | P0=0 · P1=1 · P2=2 · P3=3 · Q=2
+2.3 gap 1778 firstSvgTop->ctrl 2.71 above 2 below 0 | an-figure | BUTTON:Back path edge | P0=0 · P1=1 · P2=2 · P3=3 · Q=2
+2.16 gap 1656 firstSvgTop->ctrl 2.84 above 2 below 0 | an-figure | INPUT:Maximum episode gap (minutes) | A3=3 · A4=4 · A5=5 · A9=9 · A10=10 · A11=11
+2.14 gap 1069 firstSvgTop->ctrl 2.14 above 1 below 0 | an-figure | INPUT:RBF γ | Solid blue curve: .5K(Q,−a); dashed plum curve: .5K(Q,+a); l
+2.09 gap 1097 firstSvgTop->ctrl 4.79 above 4 below 0 | an-figure | INPUT:Positive scale a | P0=0 · P1=1 · P2=2 · P3=3 · P4=12 · Q=12 · τ=6
+2.05 gap 1163 firstSvgTop->ctrl 4.89 above 4 below 0 | an-figure | INPUT:Query Q | Edited query Q=4; both query lanes use the same coordinate b
+1.98 gap 1496 firstSvgTop->ctrl 1.98 above 1 below 0 | an-figure | INPUT:Sample size ψ | Population identities; R8/R9 form the rare pocket
+1.98 gap 1269 firstSvgTop->ctrl 6.56 above 5 below 0 | an-figure | INPUT:Time window (0 whole stream;1–4 an | Recorded temperature levels. Left: 2013-12-02 22:15:00; righ
+1.95 gap 1464 firstSvgTop->ctrl 1.95 above 1 below 0 | an-figure | INPUT:Query Q | P0=0 · P1=1 · P2=2 · P3=20 · P4=24 · P5=28 · Q=4
+1.9 gap 1416 firstSvgTop->ctrl 1.9 above 1 below 0 | an-figure | INPUT:Neighbor count k | P0=0 · P1=1 · P2=2 · P3=20 · P4=24 · P5=28
+1.88 gap 1404 firstSvgTop->ctrl 1.88 above 1 below 0 | an-figure | INPUT:Visited cut1 coordinate | P0=0 · P1=1 · P2=2 · P3=3 · P4=12 · Q=12 · τ=6
+1.82 gap 1123 firstSvgTop->ctrl 2.7 above 2 below 0 | an-figure | INPUT:Constructed reviewed-update row | Left row0 / level40; right row12 / level50. Shared vertical 
+1.78 gap 1309 firstSvgTop->ctrl 1.78 above 1 below 0 | an-figure | INPUT:Illustrative intercept ρ | R0 (Raw R0)=0.5 · R1 (Raw R1)=0.5 · ρ=0.5
+1.76 gap 947 firstSvgTop->ctrl 1.76 above 1 below 0 | an-figure | INPUT:Feature query φ1 | Both feature axes share the same coordinate scale -1…2. Dash
+1.73 gap 1269 firstSvgTop->ctrl 1.73 above 1 below 0 | an-figure | INPUT:Requested sample ψ | Available reference: n=5. Blue selected identities illustrat
+1.7 gap 1243 firstSvgTop->ctrl 2.54 above 2 below 0 | an-figure | INPUT:Gaussian query Q | Blue solid: .5f0, mean−1; plum dashed: .5f1, mean+1; light s
+1.63 gap 951 firstSvgTop->ctrl 1.63 above 1 below 0 | an-figure | INPUT:Annotation window1–4 | Actual inclusive window with outside context. Left: 2013-12-
+1.6 gap 1153 firstSvgTop->ctrl 2.28 above 2 below 0 | an-figure | INPUT:Maximum episode gap (minutes) | A3=3 · A4=4 · A5=5 · A9=9 · A10=10 · A11=11
+1.5 gap 733 firstSvgTop->ctrl 1.5 above 1 below 0 | an-figure | INPUT:Query level Q | Both known-context diamonds share the same level. The amber 
+1.44 gap 1007 firstSvgTop->ctrl 1.85 above 2 below 0 | an-figure | INPUT:Neighbor count k | P0=0 · P1=1 · P2=2 · P3=20 · P4=24 · P5=28
+1.44 gap 1007 firstSvgTop->ctrl 2.27 above 3 below 0 | an-figure | INPUT:Neighbor count k | P0=0 · P1=1 · P2=2 · P3=20 · P4=24 · P5=28
+1.39 gap 959 firstSvgTop->ctrl 1.39 above 1 below 0 | an-figure | INPUT:Loose-group scale about24 | P0=0 · P1=1 · P2=2 · P3=20 · P4=24 · P5=28
+1.38 gap 706 firstSvgTop->ctrl 2.15 above 2 below 0 | an-figure | INPUT:Query Q | Solid blue curve: .5K(Q,−a); dashed plum curve: .5K(Q,+a); l
+1.32 gap 899 firstSvgTop->ctrl 2.28 above 2 below 0 | an-figure | INPUT:Training reference ID | Training identity P1: own ID is crossed out; k=2 remains vis
+1.32 gap 899 firstSvgTop->ctrl 2.28 above 2 below 0 | an-figure | INPUT:Training reference ID | Training identity P0: own ID is crossed out; k=2 remains vis
+1.29 gap 874 firstSvgTop->ctrl 3.96 above 3 below 0 | an-figure | INPUT:Query Q | P0=0 · P1=1 · P2=2 · P3=3 · Q=2
+1.29 gap 794 firstSvgTop->ctrl 2.31 above 2 below 0 | an-figure | INPUT:RBF γ | R0=-1 · R1=1 · Q=0
+1.21 gap 546 firstSvgTop->ctrl 1.21 above 1 below 0 | an-figure | INPUT:RBF γ | Solid blue curve: .5K(Q,−a); dashed plum curve: .5K(Q,+a); l
+1.19 gap 784 firstSvgTop->ctrl 1.78 above 2 below 0 | an-figure | SELECT:Highlighted membership question | Mixed collection: queried member R4 is also in fitting.
+1.12 gap 466 firstSvgTop->ctrl 1.12 above 1 below 0 | an-figure | INPUT:Causal current row ID (2=01:00;3=0 | A missing exact lag is neither interpolated nor replaced by 
+1.11 gap 782 firstSvgTop->ctrl 1.54 above 2 below 0 | an-figure | INPUT:Query Q | P0=0 · P1=1 · P2=2 · P3=20 · P4=24 · P5=28 · Q=4
+1.07 gap 677 firstSvgTop->ctrl 1.49 above 2 below 0 | an-figure | INPUT:Offset b | u=-0.6 · b=-0.5
+1.03 gap 635 firstSvgTop->ctrl 1.03 above 1 below 0 | an-figure | INPUT:Score threshold τ | A=1 · B=1 · C (C target)=2 · D (D target)=4 · E=4 · τ=2
+0.97 gap 584 firstSvgTop->ctrl 0.97 above 1 below 0 | an-figure | INPUT:Calibration quantile q | A=1 · B=1 · C=2 · D=4 · E=4 · τ=4
+0.78 gap 414 firstSvgTop->ctrl 0.78 above 1 below 0 | an-figure | INPUT:P4 coordinate | P0=0 · P1=1 · P2=2 · P3=3 · P4=12
+0.71 gap 350 firstSvgTop->ctrl 4.79 above 4 below 0 | an-figure | INPUT:Second pair row ID (first row0) | α0 gains δ and α2 loses δ; the untouched column keeps its ma
+0.71 gap 350 firstSvgTop->ctrl 4.88 above 4 below 0 | an-figure | INPUT:Second pair row ID (first row0) | α0 gains δ and α2 loses δ; the untouched column keeps its ma
+0.69 gap 334 firstSvgTop->ctrl 4.87 above 4 below 0 | an-figure | INPUT:Recorded feature-row index | Frozen reference level distribution: all 885 actual referenc
+0.65 gap 294 firstSvgTop->ctrl 0.65 above 1 below 0 | an-figure | INPUT:P4 coordinate | P0=0 · P1=1 · P2=2 · P3=3 · P4=12 · τ=6
+0.65 gap 294 firstSvgTop->ctrl 1.52 above 2 below 0 | an-figure | INPUT:Common positive coordinate scale | Base=1.458333 · ε0=1.458333 · εfix=1.458333
+0.54 gap 198 firstSvgTop->ctrl 5.11 above 2 below 0 | an-figure | INPUT:P4 coordinate | P0=0 · P1=1 · P2=2 · P3=3 · P4=12
+0.5 gap 158 firstSvgTop->ctrl 1.54 above 2 below 0 | an-figure | INPUT:Action threshold τ | Reference rows feed different kinds of stored state; these t
+0.5 gap 158 firstSvgTop->ctrl 0.5 above 1 below 0 | an-figure | INPUT:Threshold τ | A=1 · B=1 · C=2 · D=4 · E=4 · τ=2
+0.5 gap 158 firstSvgTop->ctrl 1 above 2 below 0 | an-figure | INPUT:Corrected mean path h | h0=0 · hc=2.566667 · Q=2.566667

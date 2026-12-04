@@ -1,0 +1,216 @@
+{
+  "topicId": "arrays-strings-hash-maps",
+  "row": {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/arrays-strings-hash-maps/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T12:28:06.000Z",
+      "manuscript": "src/learn/data/topics/arrays-strings-hash-maps.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ArrayMapFigures.jsx",
+      "files": {
+        "src/learn/data/topics/arrays-strings-hash-maps.jsx": "d3c66b8687321558e478b0cf85fbf71b596e5554f3b5260b9fdd8777b36a33cf",
+        "src/learn/components/lesson-labs/ArrayMapFigures.jsx": "d3368b004735f5a6621ad8017f5ff0133272e69ba1e16bcc8e05aa3d24d29fd9",
+        "src/learn/components/lesson-labs/array-map-figures.css": "625454afc2891416cfe7693cb30a5891250d9b5e96aa31324821045ae49c46d9",
+        "src/learn/components/lesson-labs/ArrayMapFoundationsLabs.jsx": "74438e1d1c72ddc9fd8ce8e3ed7f4b0fc0ea0d94fdbe96b62a04e5e2dcffebea",
+        "src/learn/components/lesson-labs/BitwiseFoundationsLabs.jsx": "275e06a1013d8a67dd4d9889bd266cdb1e086abf40e21ca2935c6e584974272a",
+        "src/learn/components/lesson-labs/bitwise-foundations-labs.css": "1b3a6999d5f0a9eb1bc26d546163c223672e3608614f63d71ca638ed8a038891",
+        "src/learn/data/array-map-foundations-model.js": "63384b733bb523905c05657ff7e9f1554409b9f5237333b4b78308104bb9445f",
+        "src/learn/data/bitwise-foundations-models.js": "5e2b72f9c34b206e29a876a092df3f08e4a632a61354ba84447fafe194f5bcec",
+        "src/learn/data/array-map-foundations-examples.js": "9a4e17aebbb262188da193df78fb4c3253bfeb5397b499a847cfe4620faefb16",
+        "src/learn/data/bitwise-foundations-examples.js": "1b07dd88e48dc3ac79eb80fd53c0bebfd3a87cd4d2a5c66f26ee9403eec3489a",
+        "src/learn/data/practice/arrays-strings-hash-maps.js": "3f3dd033b8d0914bcfd40d4fc6a64ef4beaaff4106526a8bdd28688761585d36"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "docs/teaching/BITWISE-FOUNDATIONS-INDEPENDENT-REVIEW.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.055Z",
+          "manuscript": "src/learn/data/topics/arrays-strings-hash-maps.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/arrays-strings-hash-maps.jsx": "8e6ab3e6fc03b5563bb1b8123aeecef17b8bfb9e8a88df4122a592e9c65bba7a",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/arrays-strings-hash-maps.js": "813f12b6105312874dc528ba3c2b9a0ed838c63ac11c88a83eb33c6226904582",
+            "src/learn/data/array-map-foundations-examples.js": "a836e5fdaa05a26bea81562fa9bb796758790fbc1b81538ba8ab4e0b0dbf21e2",
+            "src/learn/data/bitwise-foundations-examples.js": "1b07dd88e48dc3ac79eb80fd53c0bebfd3a87cd4d2a5c66f26ee9403eec3489a"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.057Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/arrays-strings-hash-maps.jsx": "8e6ab3e6fc03b5563bb1b8123aeecef17b8bfb9e8a88df4122a592e9c65bba7a",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/LessonInvestigation.jsx": "0ade79e700801808e8b2de48818a5c9895ab04bdbf73251c0e13124ef0363bd5",
+            "src/learn/components/lesson-labs/lesson-investigations.css": "ea2d4645ec0cbaa96aa1833f9ff38d6f6b8c2f0d8882db8b6d76571bf7614c69",
+            "src/learn/components/lesson-labs/ArrayMapFoundationsLabs.jsx": "f3ac8bcef8983c8cf3c30f0156ecfb8a2d42c2e0b3b4bbc27d20d0d2bcacd5fc",
+            "src/learn/data/array-map-foundations-model.js": "d7f6296609374210a83f9d9b9c02f749aeeb6029fd48bf2621ab3431d00c670c",
+            "src/learn/components/lesson-labs/systems-structures.css": "f527533566232abe4779693b0bd9d82bbe78c8cd7390fc7b0cfc260055130b97",
+            "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+            "src/learn/data/array-map-foundations-examples.js": "a836e5fdaa05a26bea81562fa9bb796758790fbc1b81538ba8ab4e0b0dbf21e2",
+            "src/learn/components/lesson-labs/SystemsMechanismFigures.jsx": "8bab3f7e3310876a59e6896f4572821e71f4be5feb1205642eb4a76faebb8e4f",
+            "src/learn/components/lesson-labs/mechanism-figures.css": "d08c67822d24fa5e4b3b2df5e351656a81829f85d61787a61e6151f93af55266",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/data/practice/arrays-strings-hash-maps.js": "7f74c4ec69e181d495bf3dc771282e2ed526be530eb966c01adffd41eb4e3330",
+            "src/learn/components/lesson-labs/BitwiseFoundationsLabs.jsx": "b774007e463a7f1b9c0dbb80a34396cfd26fc73d7a1aec785fddfefe98d58dc6",
+            "src/learn/data/bitwise-foundations-models.js": "0c95980acc1152a9b3259aee0f957365df95149f1309d88a700f1ffb2dceafc3",
+            "src/learn/components/lesson-labs/bitwise-foundations-labs.css": "6d9be37c1b48dedeb22a6b426e5acfa29f10c501f8637fd4ec5b6972a3e109d4",
+            "src/learn/data/bitwise-foundations-examples.js": "1b07dd88e48dc3ac79eb80fd53c0bebfd3a87cd4d2a5c66f26ee9403eec3489a",
+            "src/learn/data/curriculum/blueprints/arrays-strings-hash-maps.js": "813f12b6105312874dc528ba3c2b9a0ed838c63ac11c88a83eb33c6226904582"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "manuscript": "src/learn/data/topics/arrays-strings-hash-maps.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/arrays-strings-hash-maps.jsx": "8e6ab3e6fc03b5563bb1b8123aeecef17b8bfb9e8a88df4122a592e9c65bba7a",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/arrays-strings-hash-maps.js": "813f12b6105312874dc528ba3c2b9a0ed838c63ac11c88a83eb33c6226904582",
+            "src/learn/data/array-map-foundations-examples.js": "a836e5fdaa05a26bea81562fa9bb796758790fbc1b81538ba8ab4e0b0dbf21e2",
+            "src/learn/data/bitwise-foundations-examples.js": "1b07dd88e48dc3ac79eb80fd53c0bebfd3a87cd4d2a5c66f26ee9403eec3489a",
+            "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/arrays-strings-hash-maps.jsx": "8e6ab3e6fc03b5563bb1b8123aeecef17b8bfb9e8a88df4122a592e9c65bba7a",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/LessonInvestigation.jsx": "0ade79e700801808e8b2de48818a5c9895ab04bdbf73251c0e13124ef0363bd5",
+            "src/learn/components/lesson-labs/lesson-investigations.css": "ea2d4645ec0cbaa96aa1833f9ff38d6f6b8c2f0d8882db8b6d76571bf7614c69",
+            "src/learn/components/lesson-labs/ArrayMapFoundationsLabs.jsx": "f3ac8bcef8983c8cf3c30f0156ecfb8a2d42c2e0b3b4bbc27d20d0d2bcacd5fc",
+            "src/learn/data/array-map-foundations-model.js": "d7f6296609374210a83f9d9b9c02f749aeeb6029fd48bf2621ab3431d00c670c",
+            "src/learn/components/lesson-labs/systems-structures.css": "f527533566232abe4779693b0bd9d82bbe78c8cd7390fc7b0cfc260055130b97",
+            "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+            "src/learn/data/array-map-foundations-examples.js": "a836e5fdaa05a26bea81562fa9bb796758790fbc1b81538ba8ab4e0b0dbf21e2",
+            "src/learn/components/lesson-labs/SystemsMechanismFigures.jsx": "8bab3f7e3310876a59e6896f4572821e71f4be5feb1205642eb4a76faebb8e4f",
+            "src/learn/components/lesson-labs/mechanism-figures.css": "d08c67822d24fa5e4b3b2df5e351656a81829f85d61787a61e6151f93af55266",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/data/practice/arrays-strings-hash-maps.js": "7f74c4ec69e181d495bf3dc771282e2ed526be530eb966c01adffd41eb4e3330",
+            "src/learn/components/lesson-labs/BitwiseFoundationsLabs.jsx": "a063a37f3bf10b68261a43c5948d0d075799fe7949a5c6f31e2bb60e3a4407a0",
+            "src/learn/data/bitwise-foundations-models.js": "0c95980acc1152a9b3259aee0f957365df95149f1309d88a700f1ffb2dceafc3",
+            "src/learn/components/lesson-labs/bitwise-foundations-labs.css": "6d9be37c1b48dedeb22a6b426e5acfa29f10c501f8637fd4ec5b6972a3e109d4",
+            "src/learn/data/bitwise-foundations-examples.js": "1b07dd88e48dc3ac79eb80fd53c0bebfd3a87cd4d2a5c66f26ee9403eec3489a",
+            "src/learn/data/curriculum/blueprints/arrays-strings-hash-maps.js": "813f12b6105312874dc528ba3c2b9a0ed838c63ac11c88a83eb33c6226904582"
+          }
+        },
+        "previousRevisions": [
+          {
+            "revision": 1,
+            "deliveryMode": "full",
+            "content": {
+              "status": "complete"
+            },
+            "implementation": {
+              "status": "complete"
+            },
+            "record": "docs/teaching/BITWISE-FOUNDATIONS-INDEPENDENT-REVIEW.md",
+            "legacyReview": true
+          },
+          {
+            "revision": 2,
+            "deliveryMode": "full",
+            "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+            "content": {
+              "status": "complete",
+              "completedAt": "2026-09-21T15:16:50.055Z",
+              "manuscript": "src/learn/data/topics/arrays-strings-hash-maps.jsx",
+              "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+              "files": {
+                "src/learn/data/topics/arrays-strings-hash-maps.jsx": "8e6ab3e6fc03b5563bb1b8123aeecef17b8bfb9e8a88df4122a592e9c65bba7a",
+                "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+                "src/learn/data/curriculum/blueprints/arrays-strings-hash-maps.js": "813f12b6105312874dc528ba3c2b9a0ed838c63ac11c88a83eb33c6226904582",
+                "src/learn/data/array-map-foundations-examples.js": "a836e5fdaa05a26bea81562fa9bb796758790fbc1b81538ba8ab4e0b0dbf21e2",
+                "src/learn/data/bitwise-foundations-examples.js": "1b07dd88e48dc3ac79eb80fd53c0bebfd3a87cd4d2a5c66f26ee9403eec3489a"
+              }
+            },
+            "implementation": {
+              "status": "complete",
+              "completedAt": "2026-09-21T15:16:50.057Z",
+              "reviewedFiles": {
+                "src/learn/data/topics/arrays-strings-hash-maps.jsx": "8e6ab3e6fc03b5563bb1b8123aeecef17b8bfb9e8a88df4122a592e9c65bba7a",
+                "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+                "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+                "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+                "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+                "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+                "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+                "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+                "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+                "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+                "src/learn/components/lesson-labs/LessonInvestigation.jsx": "0ade79e700801808e8b2de48818a5c9895ab04bdbf73251c0e13124ef0363bd5",
+                "src/learn/components/lesson-labs/lesson-investigations.css": "ea2d4645ec0cbaa96aa1833f9ff38d6f6b8c2f0d8882db8b6d76571bf7614c69",
+                "src/learn/components/lesson-labs/ArrayMapFoundationsLabs.jsx": "f3ac8bcef8983c8cf3c30f0156ecfb8a2d42c2e0b3b4bbc27d20d0d2bcacd5fc",
+                "src/learn/data/array-map-foundations-model.js": "d7f6296609374210a83f9d9b9c02f749aeeb6029fd48bf2621ab3431d00c670c",
+                "src/learn/components/lesson-labs/systems-structures.css": "f527533566232abe4779693b0bd9d82bbe78c8cd7390fc7b0cfc260055130b97",
+                "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+                "src/learn/data/array-map-foundations-examples.js": "a836e5fdaa05a26bea81562fa9bb796758790fbc1b81538ba8ab4e0b0dbf21e2",
+                "src/learn/components/lesson-labs/SystemsMechanismFigures.jsx": "8bab3f7e3310876a59e6896f4572821e71f4be5feb1205642eb4a76faebb8e4f",
+                "src/learn/components/lesson-labs/mechanism-figures.css": "d08c67822d24fa5e4b3b2df5e351656a81829f85d61787a61e6151f93af55266",
+                "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+                "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+                "src/learn/data/practice/arrays-strings-hash-maps.js": "7f74c4ec69e181d495bf3dc771282e2ed526be530eb966c01adffd41eb4e3330",
+                "src/learn/components/lesson-labs/BitwiseFoundationsLabs.jsx": "b774007e463a7f1b9c0dbb80a34396cfd26fc73d7a1aec785fddfefe98d58dc6",
+                "src/learn/data/bitwise-foundations-models.js": "0c95980acc1152a9b3259aee0f957365df95149f1309d88a700f1ffb2dceafc3",
+                "src/learn/components/lesson-labs/bitwise-foundations-labs.css": "6d9be37c1b48dedeb22a6b426e5acfa29f10c501f8637fd4ec5b6972a3e109d4",
+                "src/learn/data/bitwise-foundations-examples.js": "1b07dd88e48dc3ac79eb80fd53c0bebfd3a87cd4d2a5c66f26ee9403eec3489a",
+                "src/learn/data/curriculum/blueprints/arrays-strings-hash-maps.js": "813f12b6105312874dc528ba3c2b9a0ed838c63ac11c88a83eb33c6226904582"
+              }
+            },
+            "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+          }
+        ],
+        "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+      }
+    ],
+    "nextAction": "Closure review of docs/teaching/skill-conformance-review/arrays-strings-hash-maps/review.md (Corrections), then coordinator CI and Reader check before recording implementation complete."
+  }
+}

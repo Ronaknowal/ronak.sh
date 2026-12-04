@@ -1,0 +1,62 @@
+{
+ "real32-1280": {
+  "html": "32px",
+  "prosePx": 32,
+  "minLabel": 23.04,
+  "maxLabel": 25.6,
+  "openProblems": [],
+  "states": 117,
+  "sweepProblems": [],
+  "leaks": [],
+  "rawNotation": [],
+  "errors": []
+ },
+ "real32-768": {
+  "html": "32px",
+  "prosePx": 32,
+  "minLabel": 23.04,
+  "maxLabel": 25.6,
+  "openProblems": [],
+  "states": 117,
+  "sweepProblems": [],
+  "leaks": [],
+  "rawNotation": [],
+  "errors": []
+ },
+ "real32-390": {
+  "html": "32px",
+  "prosePx": 32,
+  "minLabel": 13.0176,
+  "maxLabel": 18.5344,
+  "openProblems": [],
+  "states": 117,
+  "sweepProblems": [],
+  "leaks": [],
+  "rawNotation": [],
+  "errors": []
+ },
+ "default-1280": {
+  "html": "16px",
+  "prosePx": 16,
+  "minLabel": 11.52,
+  "maxLabel": 12.8,
+  "openProblems": [],
+  "states": 117,
+  "sweepProblems": [],
+  "leaks": [],
+  "rawNotation": [],
+  "errors": []
+ },
+ "default-390": {
+  "html": "16px",
+  "prosePx": 16,
+  "minLabel": 11.52,
+  "maxLabel": 12.8,
+  "openProblems": [],
+  "states": 117,
+  "sweepProblems": [],
+  "leaks": [],
+  "rawNotation": [],
+  "errors": []
+ }
+}

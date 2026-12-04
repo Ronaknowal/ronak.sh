@@ -1,0 +1,41 @@
+{
+  "schema": "classical21-new-programme-execution/v1",
+  "at": "2026-12-01T17:56:39.428754+00:00",
+  "source": {
+    "file": "search_results_and_refit.py",
+    "bytes": 6842,
+    "sha256": "a0e3d95bbe8dc6bd6d6b9f01d7b384ca9653f82210883a838ddf0b1d4f36fffc"
+  },
+  "python": "C:\\Users\\ronak\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "command": [
+    "C:\\Users\\ronak\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "C:\\Personal Projects and files\\Portfolio\\Portfolio\\docs\\teaching\\classical-ml-reading-flow\\cross-validation-hyperparameter-tuning\\content-authoring\\programmes\\search_results_and_refit.py"
+  ],
+  "dependencies": [
+    {
+      "file": "fold_fitted_pipeline.py",
+      "bytes": 13464,
+      "sha256": "9a1fa248fdb4f90850fbebcaec5ed6859d9fa0ec845766928129ec422adbf3a5"
+    }
+  ],
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.4.4",
+    "scipy": "1.16.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "returncode": 0,
+  "stdout": {
+    "file": "search_results_and_refit.py.2.stdout.txt",
+    "bytes": 1350,
+    "sha256": "b894a9c1a55ee112622a063f0e3c1212e2b6ac359acf84acdcf565f3e02d58d9"
+  },
+  "stderr": {
+    "file": "search_results_and_refit.py.2.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": "One new constructed educational programme; no retained science or checker execution"
+}

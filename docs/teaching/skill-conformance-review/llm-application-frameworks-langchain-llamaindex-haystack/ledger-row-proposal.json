@@ -1,0 +1,153 @@
+{
+ "topicId": "llm-application-frameworks-langchain-llamaindex-haystack",
+ "row": {
+  "revision": 2,
+  "deliveryMode": "full",
+  "record": "docs/teaching/core-frameworks/llm-application-frameworks-langchain-llamaindex-haystack/design.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-12-02T20:46:37.426539+00:00",
+   "manuscript": "src/learn/data/topics/llm-application-frameworks-langchain-llamaindex-haystack.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/application-frameworks/AppFigures.jsx",
+   "files": {
+    "src/learn/data/topics/llm-application-frameworks-langchain-llamaindex-haystack.jsx": "9a27e57c74e4d15462c03f5992591c1102e8d4370e7e70c16998b1490f318c82",
+    "src/learn/components/lesson-labs/ApplicationFrameworkLabs.jsx": "a3d8620218ae792d022e65c480869e1f4cbcf1a39acd2efd771bcf238ac98c9d",
+    "src/learn/components/lesson-labs/application-frameworks/AppFigures.jsx": "fe785fa2859ec672e4cfc8d75bf532d6993083d3d78e2a7090df9d5e348f5975",
+    "src/learn/components/lesson-labs/application-frameworks/AppShared.jsx": "022c0ecd57bd63be47a540514f6bdd3202eaecece990d7f835a073e6246116d5",
+    "src/learn/components/lesson-labs/application-frameworks/afw-reader.css": "e81b9c1d593988ade4b39eb9f2890e2998181bc7c1a1eaf9d97196275bbc6b8c",
+    "src/learn/data/application-framework-models.js": "d4673150a66eeba393f0194012a92d0bddf38d33476214275b9a8a36baeb5b9c",
+    "public/learn-code/llm-application-frameworks-langchain-llamaindex-haystack/retrieval_pipeline.py": "e5a8734ccd7538025d0aab366f1017958d44da0f8e2606517db6d4a7c3951d41",
+    "public/learn-code/llm-application-frameworks-langchain-llamaindex-haystack/framework_retrieval.py": "ec2d6c7fa2f8fe7f2b6cdc98585ae0d5a72cb49693c9753ef9d1c0b67dd5ffae",
+    "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/serving_client.py": "e6e0c97e659c9fa1fada0aaedb1eb06f0c1b8594a8e5ca495b960c18770722e9"
+   }
+  },
+  "implementation": {
+   "status": "in-progress",
+   "completedAt": "2026-09-28T06:02:23.925Z",
+   "reviewedFiles": {
+    "public/learn-code/llm-application-frameworks-langchain-llamaindex-haystack/framework_retrieval.py": "ec2d6c7fa2f8fe7f2b6cdc98585ae0d5a72cb49693c9753ef9d1c0b67dd5ffae",
+    "public/learn-code/llm-application-frameworks-langchain-llamaindex-haystack/retrieval_pipeline.py": "f6cfae5fa6224dec2d954c513ea99351a843978cc3d0b9e64f2af6ea44b520af",
+    "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/serving_client.py": "e6e0c97e659c9fa1fada0aaedb1eb06f0c1b8594a8e5ca495b960c18770722e9",
+    "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+    "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+    "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+    "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+    "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+    "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+    "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+    "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+    "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+    "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+    "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+    "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+    "src/learn/components/lesson-labs/ApplicationFrameworkLabs.jsx": "2be425d6b2b68103f00ae211291bc45cde00e07dc58dd560a777037f58fedafe",
+    "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+    "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+    "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+    "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+    "src/learn/components/lesson-labs/neural-lesson-neutral.css": "d4273f8dee9703647c6e54762c7f0e79ccaf1d2e868a31a3f9f7a82aa2758063",
+    "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+    "src/learn/components/topic-content.css": "4826ddca9aa3f0c25afe5b8d0e2271b79d4ba99191fa04089608e991810a0ce6",
+    "src/learn/data/application-framework-models.js": "737ea9f928f04682e8050f76a347ffcb990a4fbf6a445be8291780c30045586f",
+    "src/learn/data/curriculum/blueprints/llm-application-frameworks-langchain-llamaindex-haystack.js": "d5144b15c208db9f8a2bd07cd7f1f519a16d597414d1f775be6990075890a586",
+    "src/learn/data/topics/llm-application-frameworks-langchain-llamaindex-haystack.jsx": "05678eccf680adece4f66526ae7be7e9c8c24a3e2db7c52f5ecd09922c0af3ad",
+    "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+   },
+   "presentationReviews": [
+    {
+     "date": "2026-10-22",
+     "record": "docs/teaching/reader-text-size/presentation-review.json",
+     "review": "docs/teaching/reader-text-size/README.md",
+     "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+    },
+    {
+     "date": "2026-11-27",
+     "record": "docs/teaching/table-presentation/presentation-review.json",
+     "review": "docs/teaching/table-presentation/README.md",
+     "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+    },
+    {
+     "date": "2026-11-27",
+     "record": "docs/teaching/code-presentation/presentation-review.json",
+     "review": "docs/teaching/code-presentation/README.md",
+     "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+    }
+   ]
+  },
+  "nextAction": "Independent closure review of the 2026-12-02 skill-conformance corrections (pipeline, authorization, inverted-index drawings; inline retrieval and packing labs with BM25 curves and a labelled to-scale window; rewritten practice 1-3), then implementation verification and integration.",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/core-frameworks/llm-application-frameworks-langchain-llamaindex-haystack/design.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "src/learn/data/topics/llm-application-frameworks-langchain-llamaindex-haystack.jsx",
+     "visualSpecifications": "docs/teaching/core-frameworks/llm-application-frameworks-langchain-llamaindex-haystack/design.md",
+     "files": {
+      "docs/teaching/core-frameworks/llm-application-frameworks-langchain-llamaindex-haystack/design.md": "aa00454609e0f54155d6e1fc168d2d18efb5d05f020724596579a81742752bb0",
+      "public/learn-code/llm-application-frameworks-langchain-llamaindex-haystack/framework_retrieval.py": "ec2d6c7fa2f8fe7f2b6cdc98585ae0d5a72cb49693c9753ef9d1c0b67dd5ffae",
+      "public/learn-code/llm-application-frameworks-langchain-llamaindex-haystack/retrieval_pipeline.py": "f6cfae5fa6224dec2d954c513ea99351a843978cc3d0b9e64f2af6ea44b520af",
+      "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/serving_client.py": "e6e0c97e659c9fa1fada0aaedb1eb06f0c1b8594a8e5ca495b960c18770722e9",
+      "src/learn/data/topics/llm-application-frameworks-langchain-llamaindex-haystack.jsx": "05678eccf680adece4f66526ae7be7e9c8c24a3e2db7c52f5ecd09922c0af3ad"
+     },
+     "completedAt": "2026-09-28T05:30:52.906Z"
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-28T06:02:23.925Z",
+     "reviewedFiles": {
+      "public/learn-code/llm-application-frameworks-langchain-llamaindex-haystack/framework_retrieval.py": "ec2d6c7fa2f8fe7f2b6cdc98585ae0d5a72cb49693c9753ef9d1c0b67dd5ffae",
+      "public/learn-code/llm-application-frameworks-langchain-llamaindex-haystack/retrieval_pipeline.py": "f6cfae5fa6224dec2d954c513ea99351a843978cc3d0b9e64f2af6ea44b520af",
+      "public/learn-code/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/serving_client.py": "e6e0c97e659c9fa1fada0aaedb1eb06f0c1b8594a8e5ca495b960c18770722e9",
+      "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+      "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+      "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+      "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+      "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+      "src/learn/components/lesson-labs/ApplicationFrameworkLabs.jsx": "2be425d6b2b68103f00ae211291bc45cde00e07dc58dd560a777037f58fedafe",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+      "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+      "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+      "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+      "src/learn/components/lesson-labs/neural-lesson-neutral.css": "d4273f8dee9703647c6e54762c7f0e79ccaf1d2e868a31a3f9f7a82aa2758063",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/components/topic-content.css": "4826ddca9aa3f0c25afe5b8d0e2271b79d4ba99191fa04089608e991810a0ce6",
+      "src/learn/data/application-framework-models.js": "737ea9f928f04682e8050f76a347ffcb990a4fbf6a445be8291780c30045586f",
+      "src/learn/data/curriculum/blueprints/llm-application-frameworks-langchain-llamaindex-haystack.js": "d5144b15c208db9f8a2bd07cd7f1f519a16d597414d1f775be6990075890a586",
+      "src/learn/data/topics/llm-application-frameworks-langchain-llamaindex-haystack.jsx": "05678eccf680adece4f66526ae7be7e9c8c24a3e2db7c52f5ecd09922c0af3ad",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+     },
+     "presentationReviews": [
+      {
+       "date": "2026-10-22",
+       "record": "docs/teaching/reader-text-size/presentation-review.json",
+       "review": "docs/teaching/reader-text-size/README.md",
+       "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+      },
+      {
+       "date": "2026-11-27",
+       "record": "docs/teaching/table-presentation/presentation-review.json",
+       "review": "docs/teaching/table-presentation/README.md",
+       "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+      },
+      {
+       "date": "2026-11-27",
+       "record": "docs/teaching/code-presentation/presentation-review.json",
+       "review": "docs/teaching/code-presentation/README.md",
+       "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+      }
+     ]
+    },
+    "nextAction": "None for this completed module request. Further work requires a new user request."
+   }
+  ]
+ }
+}

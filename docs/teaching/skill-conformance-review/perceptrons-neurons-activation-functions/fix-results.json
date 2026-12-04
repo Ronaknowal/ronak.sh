@@ -1,0 +1,43 @@
+{
+ "topic": "perceptrons-neurons-activation-functions",
+ "date": "2026-12-03",
+ "build": "dist-fix-dl01 on port 7058, Edge, default font 32 px",
+ "checks": {
+  "scan16": "overflow 0, sideways scrollers 0 at 390/768/1280",
+  "textclip": "0 clipped words at 390/768/1280; page width equals viewport",
+  "minfont": "no figure text below 12 px at 390/768/1280",
+  "labelcheck-fill": "37 SVGs, 384 labels: 0 issues at 390/768/1280, 0 lab issues",
+  "labelcheck-tsne": "0 issues at 390 and 1280",
+  "gridsweep": "9 labs/interactive figures, 4094 states per width, 0 issues, 0 page errors at 390/768/1280",
+  "ctrldiffg": "64 controls, 0 more than one screen from the drawing they change at 390 and 1280",
+  "boxedge": "no text crossing box edges",
+  "wordbreak": "0 broken words in the redrawn figures",
+  "arrowtext": "hits only from the hidden circuit variant (display:none svg); see Corrections",
+  "prosescan": "no revision or process words in rendered text",
+  "practice-leak-check.mjs": "no practice 3 or 9 answer or setup phrase in the body or any lab state",
+  "programmes": "perceptron_trace.py, neuron_core.py, compare_activations.py, swiglu_block.py byte-identical here; activation-mechanisms.py identical except ELU value_max_error 5.551e-17 (stated on the page)",
+  "find-jsx-comma-text": "no hits",
+  "control-bytes": "0 in edited files"
+ },
+ "rawOutputs": "scratchpad/fix-dl01/final/, scratchpad/fix-dl01/prog/",
+ "closureRound2": {
+  "date": "2026-12-03",
+  "build": "dist-fix-dl01 on port 7058, Edge, default font 32 px, direct loads",
+  "practiceLeak": "no leak; all ten practices checked against the body, drawing/lab files, programme and provenance note; practice 1 (factor 10) against every Investigation B state",
+  "bpsweep": "360-1280 step 10: 0 label issues, 0 overflow",
+  "labelcheck-fill": "37 SVGs, 384 labels, 0 issues, 0 lab issues at 390/768/1280",
+  "labelcheck-tsne": "0 issues at 390/1280",
+  "gridsweep": "9 labs, 4094 states per width, 0 issues, 0 errors at 390/768/1280",
+  "ctrldiffg": "64 controls, 0 over one screen at 390/1280 (3 no-op default selections)",
+  "ctrlgap2": "max 0.5 screen",
+  "textclip": "0 at 390/768/1280",
+  "minfont": "min 13.2 px, none below 12 px",
+  "scan16": "overflow 0, scrollers 0",
+  "wordbreak/boxedge/arrowtext": "no hits (after non-breaking hyphen in the CSV link and skipping display:none SVG variants in arrowtext)",
+  "screenshots": [
+   "fix-r2-hidden-space-768-32px.png",
+   "fix-r2-hidden-space-1280-32px.png",
+   "fix-r2-training-step-390-32px.png"
+  ]
+ }
+}

@@ -5,8 +5,9 @@ export function coordinateModel(view='full') {
   return { ...settings,points:[10,20].map(value=>({value,fraction:(transform(value)-transform(settings.min))/(transform(settings.max)-transform(settings.min))})) };
 }
 export const histogramValues=[1,2,2,3,7,9];
+export const histogramEdges={three:[0,3,6,10],two:[0,2,10],narrow:[0,1.5,2.5,10]};
 export function histogramModel(layout='three', density=false) {
-  const edges=layout==='three'?[0,3,6,10]:[0,2,10];
+  const edges=histogramEdges[layout];
   return edges.slice(0,-1).map((lo,i)=>{
     const hi=edges[i+1],indices=histogramValues.map((v,j)=>v>=lo&&(v<hi||(i===edges.length-2&&v===hi))?j:-1).filter(j=>j>=0);
     const count=indices.length,width=hi-lo;

@@ -1,0 +1,39 @@
+390 prose 23.04
+   0 np-fig | min 12.4 (axis 1: sensor) median 12.4 | <12px: 0/21
+   1 lesson-lab nt-lab | min 12.4 (X (3, 2)) median 12.4 | <12px: 0/28
+   2 np-fig | min 12.4 (shape (3, 2) · strides () median 12.4 | <12px: 0/29
+   3 lesson-lab nt-lab | min 12.4 (X's buffer) median 12.4 | <12px: 0/33
+   4 np-fig | min 12.4 (shapes aligned from the ) median 15.2 | <12px: 0/37
+   5 lesson-lab nt-lab | min 12.4 (shapes aligned from the ) median 15.2 | <12px: 0/40
+   6 lesson-lab nt-lab | min 12.4 (X (3, 2)) median 12.4 | <12px: 0/28
+   7 np-fig | min 12.4 (runs (2, 3, 2): run, tim) median 15.2 | <12px: 0/27
+   8 np-fig np-fig--pair | min 12.4 (shape (2, 3) · strides () median 12.4 | <12px: 0/58
+   9 np-fig | min 12.4 (X * w: one contribution ) median 15.2 | <12px: 0/35
+   10 np-fig | min 12.4 (raw (4, 2)) median 15.2 | <12px: 0/32
+   11 np-fig | min 12.4 (clean) median 12.4 | <12px: 0/53
+768 prose 23.04
+   0 np-fig | min 24.4 (axis 1: sensor) median 24.4 | <12px: 0/21
+   1 lesson-lab nt-lab | min 24.4 (X (3, 2)) median 24.4 | <12px: 0/28
+   2 np-fig | min 24.4 (shape (3, 2) · strides () median 24.4 | <12px: 0/29
+   3 lesson-lab nt-lab | min 24.4 (X's buffer) median 24.4 | <12px: 0/33
+   4 np-fig | min 24.4 (shapes aligned from the ) median 30.1 | <12px: 0/37
+   5 lesson-lab nt-lab | min 24.4 (shapes aligned from the ) median 30.1 | <12px: 0/40
+   6 lesson-lab nt-lab | min 24.4 (X (3, 2)) median 24.4 | <12px: 0/28
+   7 np-fig | min 24.4 (runs (2, 3, 2): run, tim) median 30.1 | <12px: 0/27
+   8 np-fig np-fig--pair | min 24.4 (shape (2, 3) · strides () median 24.4 | <12px: 0/58
+   9 np-fig | min 24.4 (X * w: one contribution ) median 30.1 | <12px: 0/35
+   10 np-fig | min 24.4 (raw (4, 2)) median 30.1 | <12px: 0/32
+   11 np-fig | min 24.4 (clean) median 24.4 | <12px: 0/53
+1280 prose 23.04
+   0 np-fig | min 26.8 (axis 1: sensor) median 26.8 | <12px: 0/21
+   1 lesson-lab nt-lab | min 26.8 (X (3, 2)) median 26.8 | <12px: 0/28
+   2 np-fig | min 26.8 (shape (3, 2) · strides () median 26.8 | <12px: 0/29
+   3 lesson-lab nt-lab | min 26.8 (X's buffer) median 26.8 | <12px: 0/33
+   4 np-fig | min 26.8 (shapes aligned from the ) median 33.0 | <12px: 0/37
+   5 lesson-lab nt-lab | min 26.8 (shapes aligned from the ) median 33.0 | <12px: 0/40
+   6 lesson-lab nt-lab | min 26.8 (X (3, 2)) median 26.8 | <12px: 0/28
+   7 np-fig | min 26.8 (runs (2, 3, 2): run, tim) median 33.0 | <12px: 0/27
+   8 np-fig np-fig--pair | min 26.8 (shape (2, 3) · strides () median 26.8 | <12px: 0/58
+   9 np-fig | min 26.8 (X * w: one contribution ) median 33.0 | <12px: 0/35
+   10 np-fig | min 26.8 (raw (4, 2)) median 33.0 | <12px: 0/32
+   11 np-fig | min 26.8 (clean) median 26.8 | <12px: 0/53

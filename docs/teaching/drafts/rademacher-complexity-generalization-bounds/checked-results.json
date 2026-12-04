@@ -1167,7 +1167,7 @@
       0.0
     ]
   },
-  "scalar_margin_fixture": {
+  "scalar_margin_example": {
     "x": [
       -0.2,
       0.1,
@@ -1260,7 +1260,7 @@
     "expected_rademacher": 0.375,
     "twice_expected_rademacher": 0.75
   },
-  "practice": {
+  "further_examples": {
     "thresholds_n2": {
       "values": [
         [

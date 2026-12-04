@@ -1,0 +1,22 @@
+{
+ "tasks": [
+  "1",
+  "2",
+  "5",
+  "7",
+  "8",
+  "12",
+  "13"
+ ],
+ "sources_scanned": 82,
+ "hits": [],
+ "unreachable": {
+  "1": "Weighted-curve labs fix the means at −2 and +2 (D17, D22); the task uses means 1 and 4.",
+  "2": "No lab edits fractional shares; the effective-count drawings are fixed at .8/.4/.1 and the A–D rows.",
+  "5": "No lab selects among saved candidates. The grid table lists every candidate and its scores as data (for example the row tied K = 2); the answer is the selection rule applied to them, which the page never performs for this restriction.",
+  "7": "The distance lab fixes centres 0 and 3 with equal priors; the task uses centres 1 and 5 with priors .4/.6.",
+  "8": "The conditional labs fix the means at (0,0) and (2,4); the task uses (0,0) and (3,−2).",
+  "12": "The permutation lab fixes means ±2 and its own batches; the task uses means −1 and 3.",
+  "13": "The block-size lab uses the 64-row grid with three components; the task uses four new rows and two components."
+ }
+}

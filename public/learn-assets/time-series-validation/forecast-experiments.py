@@ -1,4 +1,4 @@
-"""Content-author calculations. No network, website runtime or model persistence."""
+"""Every calculation behind the lesson's measured numbers. No network access and no saved models."""
 from pathlib import Path
 import hashlib
 import json
@@ -95,14 +95,14 @@ def evaluate(counts, dates, origins, methods):
             for name, rows in records.items()}
 
 
-def toy_fixtures():
+def toy_examples():
     history = np.array([10, 20, 10, 20, 12, 22], dtype=float)
     future = np.array([12, 22, 12, 22], dtype=float)
     base = baseline_forecasts(history, 4, 2)
     changed = history.copy()
     changed[-2] = 18
     changed_base = baseline_forecasts(changed, 4, 2)
-    # Original recursion example: one-step rule (last + 2), not a fitted model.
+    # Recursion example: one-step rule (last + 2), not a fitted model.
     recursive = [24, 26, 28, 30]
     teacher_forced = [24, 14, 24, 14]
     changed_future = np.array([22, 24, 26, 28], dtype=float)
@@ -192,7 +192,7 @@ def main():
             "prediction_postprocessing": "Clip drift and ridge below zero",
         },
         "development": development, "selected_method": selected, "final": final,
-        "toy": toy_fixtures(), "real_investigation": investigations,
+        "toy": toy_examples(), "real_investigation": investigations,
         "future_edit_null": {
             "origin": 364, "edited_row": 365, "increment": 1000,
             "prediction_before": null_before.tolist(),

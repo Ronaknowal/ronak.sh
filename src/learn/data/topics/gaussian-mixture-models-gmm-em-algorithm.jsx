@@ -1,27 +1,28 @@
 import React from 'react';
 import {H2,H3} from "../../components/content/Headings.jsx";
 import {Prose} from "../../components/content/Prose.jsx";
-import {NeuralTable} from "../../components/lesson-labs/NeuralLessonElements.jsx";
 import {CodeBlock} from "../../components/content/Code.jsx";
 import RemoteCodeBlock from "../../components/content/RemoteCodeBlock.jsx";
 import {Math as InlineMath,MathBlock} from "../../components/content/Math.jsx";
+import {GaussianTable} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianTableRegion.jsx";
+import {GaussianEmOnPlane} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianEmPlaneFigures.jsx";
 import "../../components/lesson-labs/lesson-flow.css";
 import "../../components/lesson-labs/gaussian-mixture-reading-flow/gaussian-mixture-reading-flow.css";
 import {GaussianObservedPlant,GaussianObservationRoles} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianObservationFigures.jsx";
-import {GaussianCentreSpread,GaussianDensityCircuit,GaussianIntervalArea,GaussianUnitRulers} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianScalarFigures.jsx";
-import {GaussianCovarianceObject,GaussianResidualOuterProduct,GaussianEigenaxisGeometry,GaussianDirectionalCosts,GaussianCorrelationComparison,GaussianRegionMass,GaussianTriangularSolve} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianCovarianceFigures.jsx";
+import {GaussianCentreSpread,GaussianDensityCircuit,GaussianIntervalArea,GaussianNarrowPeak,GaussianUnitRulers} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianScalarFigures.jsx";
+import {GaussianCovarianceObject,GaussianResidualOuterProduct,GaussianEigenaxisGeometry,GaussianDirectionalCosts,GaussianCorrelationComparison,GaussianRegionMass,GaussianFixedFactor,GaussianTriangularSolve} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianCovarianceFigures.jsx";
 import {GaussianMixtureGenerator,GaussianWeightedCurveSum,GaussianChooseVersusAverage,GaussianMixtureWeightLab} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianMixtureFigures.jsx";
-import {GaussianCommonDenominator,GaussianAllocationRows,GaussianRareMembershipLab,GaussianSpreadShareLab} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianAllocationFigures.jsx";
-import {GaussianBoundaryLab,GaussianStationaryAllocations,GaussianEffectiveCounts,GaussianWeightedCentres,GaussianNewCentreScatter,GaussianWeightedOuterScatter,GaussianAllocationTimestamps,GaussianEmHalfSteps,GaussianSingleEntityEm,GaussianStationaryEm} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianEmFigures.jsx";
-import {GaussianRepeatedRowFloorLab,GaussianRecordedObjectiveTrace,GaussianObjectiveTraceLab,GaussianFlatObjectiveReference} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianObjectiveFigures.jsx";
-import {GaussianCollapseContextLab,GaussianCollapseLikelihood,GaussianVarianceConstraintLab,GaussianSpectralFloorComparison} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianConstraintFigures.jsx";
-import {GaussianComponentPermutation,GaussianCovarianceFamilies,GaussianScatterRestrictions,GaussianParameterCounts,GaussianDiagonalDependence,GaussianTwoPassBuffers} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianCovarianceFamilyFigures.jsx";
+import {GaussianCommonDenominator,GaussianAllocationRows,GaussianRareMembershipLab,GaussianSpreadShareLab,GaussianIdenticalSources} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianAllocationFigures.jsx";
+import {GaussianBoundaryAnatomy,GaussianBoundaryLab,GaussianBoundaryWitnesses,GaussianStationaryAllocations,GaussianEffectiveCounts,GaussianWeightedCentres,GaussianNewCentreScatter,GaussianWeightedOuterScatter,GaussianAllocationTimestamps,GaussianHalfStepCircuit,GaussianObjectivePorts,GaussianObjectiveReductions,GaussianEmHalfSteps,GaussianSingleEntityEm,GaussianStationaryEm} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianEmFigures.jsx";
+import {GaussianRepeatedRows,GaussianRepeatedRowFloorLab,GaussianRecordedObjectiveTrace,GaussianObjectiveTraceLab,GaussianFlatObjectiveReference} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianObjectiveFigures.jsx";
+import {GaussianCollapseContextLab,GaussianCollapseBroadSource,GaussianCollapseLikelihood,GaussianVarianceConstraintLab,GaussianSpectralFloorComparison} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianConstraintFigures.jsx";
+import {GaussianComponentPermutation,GaussianPartialSwaps,GaussianCovarianceFamilies,GaussianScatterInputs,GaussianScatterRestrictions,GaussianParameterCounts,GaussianDiagonalDependence,GaussianTwoPassBuffers,GaussianTwoPassNotes} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianCovarianceFamilyFigures.jsx";
 import {GaussianInformationCriteria,GaussianDensityUnits,GaussianSavedTrainingTransform,GaussianSavedModelGrid,GaussianNarrowFittedComponent,GaussianReservedTestResult} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianModelSelectionFigures.jsx";
-import {GaussianSavedPartition,GaussianSavedQueryLab,GaussianOperationRoles} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianInferenceFigures.jsx";
+import {GaussianSavedPartition,SavedTestRows,GaussianSavedQueryLab,GaussianOperationRoles} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianInferenceFigures.jsx";
 import {GaussianTrialBoundLab,GaussianTouchingBoundLadder,GaussianJensenGeometry} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianBoundFigures.jsx";
-import {GaussianDistanceMembershipLab,GaussianHardSoftCentreComparison} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianDistanceFigures.jsx";
+import {GaussianDistanceMembershipLab,GaussianDistanceTie,GaussianHardSoftCentreComparison} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianDistanceFigures.jsx";
 import {GaussianCoordinateSlice,GaussianConditionalSolves,GaussianConditionalSpread} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianConditionalFigures.jsx";
-import {GaussianBayesianParameterPlate,GaussianDirichletEvidence,GaussianNormalWishartUpdate,GaussianVariationalAssignmentBound,GaussianFiniteStickWeights,GaussianPredictiveIntegration,GaussianRepresentationOperations} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianBayesianFigures.jsx";
+import {GaussianBayesianParameterPlate,GaussianDirichletEvidence,GaussianNormalWishartUpdate,GaussianVariationalToyObjects,GaussianVariationalAssignmentBound,GaussianVariationalElbo,GaussianStickConventions,GaussianFiniteStickWeights,GaussianPredictiveIntegration,GaussianRepresentationOperations} from "../../components/lesson-labs/gaussian-mixture-reading-flow/GaussianBayesianFigures.jsx";
 function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening="summary">{"Can several overlapping Gaussian descriptions predict unseen flower measurements better than one Gaussian? We will build the descriptions, learn how an observation divides its contribution between them, and inspect a complete reserved-data comparison. A more flexible model is useful only when the question and evidence support it."}</Prose>
 
 <Prose opening="prerequisites">{"You need arithmetic, logarithms and basic arrays. We refresh probability density, weighted averages and covariance before using them. "}<a href={"/learn/path/full-curriculum/matrix-decompositions-svd-qr-cholesky-lu?module=math-foundations"}>{"Matrix Decompositions"}</a>{" supplies the Cholesky factor in its covariance section; "}<a href={"/learn/path/full-curriculum/pca-dimensionality-reduction?module=classical-ml"}>{"PCA"}</a>{" supplies eigenaxis geometry; "}<a href={"/learn/path/full-curriculum/clustering-evaluation-validation-silhouette-ari-nmi?module=classical-ml"}>{"Clustering Evaluation"}</a>{" supplies the pair-based interpretation of ARI. Each use is also traced here."}</Prose>
@@ -34,7 +35,7 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <GaussianObservedPlant />
 
-<Prose>{"The two entries beside observation "}<strong>{"ID 34"}</strong>{" are sepal length "}<strong>{"5.5 cm"}</strong>{" and sepal width "}<strong>{"4.2 cm"}</strong>{". Follow each ruler guide to their intersection. The point is one recorded plant; its ID tells us which row supplied it. The ID is not a third fitting coordinate. ID 35 is a different plant at 4.9 cm by 3.1 cm. Looking up an array position instead of its row ID would silently exchange the two."}</Prose>
+<Prose>{"The two entries beside observation "}<strong>{"ID 34"}</strong>{" are sepal length "}<strong>{"5.5 cm"}</strong>{" and sepal width "}<strong>{"4.2 cm"}</strong>{". Follow each ruler guide to their intersection. The point is one recorded plant; its ID tells us which row it came from. The ID is not a third fitting coordinate. ID 35 is a different plant at 4.9 cm by 3.1 cm. Looking up an array position instead of its row ID would silently exchange the two."}</Prose>
 
 <Prose>{"The collection has 150 observations, with two chosen features per observation. A feature is a measured coordinate; a model is a rule assigning density to possible coordinate pairs. We will allow several Gaussian components in that rule. A component is a possible generating description, not a species label."}</Prose>
 
@@ -42,11 +43,13 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"The three strips show exclusive roles. The 90 training IDs supply the fitted parameters and the mean/scales of preprocessing. The 30 validation IDs select among declared candidates. The remaining 30 test IDs answer the reserved comparison after that choice. ID 34 belongs to test, whereas ID 35 belongs to training. Moving a point between roles changes what information was available when the model was chosen."}</Prose>
 
-<Prose>{"A fixed, label-blind permutation with seed 16 supplied these roles. Species annotations do not enter fitting, scaling or selection. They will later help ask a different question about the selected component partition. For now, no fitted contours, component shares or reserved outcomes are needed: first we must understand one Gaussian description."}</Prose>
+<Prose>{"A fixed, label-blind permutation with seed 16 assigned these roles. Species annotations do not enter fitting, scaling or selection. They will later help ask a different question about the selected component partition. For now, no fitted contours, component shares or reserved outcomes are needed: first we must understand one Gaussian description."}</Prose>
 
 <H2>{"2. One Gaussian has a centre, spread and area"}</H2>
 
 <Prose>{"Before combining descriptions, draw one whose height and width we can interpret. We temporarily switch from the flower's two measurements to a constructed one-dimensional ruler in arbitrary coordinate units. A centre of zero and a width of one make the arithmetic easy to follow; these are not the flower's raw centimetres or an unannounced preprocessing of Iris. We will return to the real measurements after building the mechanism."}</Prose>
+
+<Prose>{"How do the centre and the spread change the curve, and how far is a query from the centre? Move the mean, the standard deviation and the query below the drawing."}</Prose>
 
 <GaussianCentreSpread />
 
@@ -62,13 +65,21 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"The exponent has no units: squared displacement and variance have the same units. The height has reciprocal measurement units. It is a density, not the probability of that exact point."}</Prose>
 
+<Prose>{"Which part of the picture is a probability: the height of the curve or the shaded area under it? Move the two interval endpoints."}</Prose>
+
 <GaussianIntervalArea />
+
+<Prose>{"A second, narrower Gaussian on the same ruler shows the height question from the other side."}</Prose>
+
+<GaussianNarrowPeak />
 
 <Prose>{"The shaded area between -1 and 1 is .682689492. Moving either endpoint changes that area; coincident endpoints give zero. Height at zero is .398942280, a different quantity. A narrow Gaussian with standard deviation .25 has peak 1.595769122 and still has total area one. A continuous variable has zero probability at one exact point; positive probability comes from integrating height across an interval. Density exceeding one is therefore legitimate."}</Prose>
 
 <Prose>{"If "}<InlineMath>{"\\Phi"}</InlineMath>{" denotes the standard-normal cumulative area, then"}</Prose>
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Equation 2; scroll horizontally when needed"><MathBlock>{"P(a\\le X\\le b)=\\Phi((b-\\mu)/\\sigma)-\\Phi((a-\\mu)/\\sigma)."}</MathBlock></div>
+
+<Prose>{"What happens to height, width and area when the same measurements are written in millimetres instead of centimetres? Switch the unit."}</Prose>
 
 <GaussianUnitRulers />
 
@@ -92,6 +103,8 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"The mean is the cross at (0,0). The point at (1,1) has a displacement arrow from that cross. The tilted ellipse and its adjacent covariance cells describe the same Gaussian: diagonal entries 1 give each marginal variance, while the equal off-diagonal entries .75 couple the coordinates. The drawing keeps equal physical axis scales. Tilt is a property of the whole matrix, not a separate angle stored in one cell."}</Prose>
 
+<Prose>{"How does one residual become a covariance contribution? Change the residual's two coordinates and watch its four products."}</Prose>
+
 <GaussianResidualOuterProduct />
 
 <Prose>{"A residual (2,-1) becomes a column and its matching row. Their four products are"}</Prose>
@@ -114,9 +127,13 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"The cross entries have another useful interpretation: "}<strong>{"correlation"}</strong>{", written "}<InlineMath>{"\\rho"}</InlineMath>{", is covariance divided by the product of the two marginal standard deviations. Here each marginal variance is one, so each standard deviation is one and "}<InlineMath>{"\\rho"}</InlineMath>{" equals the matrix's cross entry. Changing it changes how the same fixed measurements travel together; it does not move their coordinates."}</Prose>
 
+<Prose>{"Does correlation change which of two fixed points is more plausible? Change ρ, or move P; the zero-correlation reference follows the readout."}</Prose>
+
 <GaussianCorrelationComparison />
 
-<Prose>{"The zero-correlation panel remains beside the changed panel. With correlation zero, P and Q both have squared covariance distance 2 and density .058549832. Negative correlation tilts the wide direction toward Q and reverses the default ordering. The local editor changes only correlation and P's two coordinates; Q stays at its explicitly fixed coordinates. It does not regenerate a scatter cloud or introduce an extra hidden selector."}</Prose>
+<Prose>{"In the zero-correlation reference, P and Q both have squared covariance distance 2 and density .058549832. Negative correlation tilts the wide direction toward Q and reverses the default ordering. The controls change only the correlation and P's two coordinates; Q stays at (1,−1). Nothing regenerates a scatter cloud or adds a hidden selector."}</Prose>
+
+<Prose>{"How much probability does an ellipse enclose as it grows? Change the standardized radius R."}</Prose>
 
 <GaussianRegionMass />
 
@@ -124,7 +141,7 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"Now give the matrix its computational meaning. A covariance must be symmetric positive definite for an ordinary nonsingular Gaussian density. Its determinant scales volume; its inverse is called precision. The logarithm of its determinant can be negative without invalidity: a determinant between zero and one has a negative log. A determinant's sign alone cannot certify positive definiteness."}</Prose>
 
-<GaussianTriangularSolve />
+<GaussianFixedFactor />
 
 <Prose>{"The lower Cholesky factor of this covariance is"}</Prose>
 
@@ -132,11 +149,15 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"Solve "}<InlineMath>{"Ly=x-\\mu"}</InlineMath>{", first "}<InlineMath>{"y_1=d_1"}</InlineMath>{", then "}<InlineMath>{"y_2=(d_2-.75y_1)/(\\sqrt7/4)"}</InlineMath>{". At P the coordinates are "}<InlineMath>{"(1,1/\\sqrt7)"}</InlineMath>{"; their squared norm is "}<InlineMath>{"8/7"}</InlineMath>{". The log determinant is twice the sum of logs of the positive diagonal factors. We never need to form the full covariance inverse for a query."}</Prose>
 
+<Prose>{"Change the query below and follow the two triangular solves: the first row gives y₁ directly, and the second row reuses it."}</Prose>
+
+<GaussianTriangularSolve />
+
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Equation 5; scroll horizontally when needed"><MathBlock>{"\\log p(x)=-\\tfrac12[d\\log(2\\pi)+2\\sum_j\\log L_{jj}+\\|L^{-1}(x-\\mu)\\|^2]."}</MathBlock></div>
 
 <Prose>{""}<code>{"GaussianFactor"}</code>{" prepares the factor once, then solves for a whole q-by-d query batch. Its factor costs O(d³), storage O(d²), and queries O(qd²). "}<code>{"symmetric_spd"}</code>{" separately checks symmetry and permits averaging paired entries only within the declared relative roundoff tolerance "}<InlineMath>{"10^{-12}\\max(1,\\max_{i,j}|\\Sigma_{ij}|)"}</InlineMath>{". It rejects genuinely asymmetric, singular and nonfinite state. This small symmetry policy also admits negligible paired-entry discrepancies in retained state. The "}<code>{"symmetric_part"}</code>{" helper averages the paired entries: it keeps the ordinary sum-then-half calculation when finite, and halves the two entries first only where their sum overflows. This preserves very small entries while avoiding an infinite average of two large finite entries; it does not add regularization. It is not a general repair for invalid covariance."}</Prose>
 
-<Prose>{"SciPy's "}<code>{"multivariate_normal.logpdf(..., allow_singular=False)"}</code>{" is the ordinary supplied-state comparison. Validate symmetry before calling it: this API uses the lower triangular entries and does not check whether paired entries agree. "}<code>{"allow_singular=False"}</code>{" therefore does not replace the separate symmetry check. Cholesky and triangular solves are reused maintained linear algebra primitives; the mechanism here is their complete assembly into Gaussian log density, traced after the prerequisite's covariance/factor anatomy."}</Prose>
+<Prose>{"SciPy's "}<code>{"multivariate_normal.logpdf(..., allow_singular=False)"}</code>{" is the ordinary comparison for a given state. Validate symmetry before calling it: this API uses the lower triangular entries and does not check whether paired entries agree. "}<code>{"allow_singular=False"}</code>{" therefore does not replace the separate symmetry check. Cholesky and triangular solves are reused maintained linear algebra primitives; the mechanism here is their complete assembly into Gaussian log density, traced after the prerequisite's covariance/factor anatomy."}</Prose>
 
 <Prose>{"Complete source and full recorded output from the declared small example."}</Prose>
 
@@ -180,6 +201,8 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <CodeBlock language={"python"}>{"    def sample(self, count, seed=16):\n        if not isinstance(count, int) or count < 0:\n            raise ValueError(\"nonnegative integer sample count required\")\n        rng = np.random.default_rng(seed)\n        ids = rng.choice(self.components, size=count, p=self.weights)\n        rows = np.empty((count, self.dimension))\n        for k in range(self.components):\n            selected = ids == k\n            lower = np.linalg.cholesky(self.covariance_matrix(k))\n            rows[selected] = self.means[k] + rng.standard_normal((selected.sum(), self.dimension)) @ lower.T\n        return rows, ids"}</CodeBlock>
 
+<Prose>{"How does a mixing weight change each source's contribution, and their sum, at one query? Change Left's weight and the query."}</Prose>
+
 <GaussianMixtureWeightLab />
 
 <Prose>{"Changing Left's weight changes its area, the opposing weight and the sum at the same query. The .5/.5 model stays visible as a baseline. A zero Left weight removes its contribution and gives responsibility zero; its ID can remain on the diagram. These endpoints are useful inference degenerations. An active fitting start will require positive weights. No permitted weight vector is all zero."}</Prose>
@@ -204,6 +227,8 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"For rows A–D at -2,-1,1,2 under means -1/+1, each row has two shares summing to one. Left's column is [.982013790,.880797078,.119202922,.017986210]; Right is its complement. The columns are component identities, while A–D identify observations. Reordering observations moves the ID, measurement and both cells together. A column sum is not another per-row probability; it will soon become an effective count."}</Prose>
 
+<Prose>{"Does a decisive share mean the observation is common? Move the query and compare its log density with the fixed point at x = 8."}</Prose>
+
 <GaussianRareMembershipLab />
 
 <Prose>{"The fixed comparison at x=8 and the query at x=2 strongly favour the same Right component. Yet their total log densities are approximately -19.612086 and -1.611750. The former lies far into both tails. A responsibility near one means “this source dominates the others under this state”; it does not imply that the measurement is common, that a biological class is certain, or that fitted parameters have no uncertainty."}</Prose>
@@ -214,13 +239,27 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"The maximum shift prevents unnecessarily huge/small intermediate exponentials. A zero weight has log weight "}<InlineMath>{"-\\infty"}</InlineMath>{" and contributes exactly zero. An all-negative-infinite row signals a representability failure, not an excuse to return uniform shares. The final display may round a share to 1 while retaining a small complement internally; log density remains independently meaningful."}</Prose>
 
+<Prose>{"How does one source's spread change its share at a query? Change Left's variance and the query."}</Prose>
+
 <GaussianSpreadShareLab />
 
-<Prose>{"At x=0, broadening only Left's variance to 4 gives Left share .691438454, compared with the equal-variance baseline's .5. The normalizing height as well as the distance penalty changes. In the separately named identical-component example, both densities are the same and shares are exactly the mixing priors .2/.8 at every query. The parameter values remain visible; a model change cannot leave an old comparison labelled current."}</Prose>
+<Prose>{"The next drawing holds both densities identical, with weights .2 and .8, and draws Left's share across every query."}</Prose>
+
+<GaussianIdenticalSources />
+
+<Prose>{"At x = 0, broadening only Left's variance to 4 gives Left share .691438454, compared with the equal-variance baseline's .5. The normalizing height as well as the distance penalty changes. In the identical-component drawing, both densities are the same and the shares are exactly the mixing priors .2/.8 at every query: the flat line never moves."}</Prose>
+
+<Prose>{"Where do the two weighted heights cross? Four fixed cases first:"}</Prose>
+
+<GaussianBoundaryAnatomy />
+
+<Prose>{"Equal variances can give one crossing; unequal variances can give two, none, or a tangent. Identical components with equal priors tie everywhere; identical components with unequal priors never cross. The plotted roots mark equality of "}<strong>{"weighted"}</strong>{" heights before we name its equation."}</Prose>
+
+<Prose>{"Now choose your own Left variance and weight. Where do the heights cross, and which source is higher at the query? A root far outside the main window still appears on the supplementary extent below the readout."}</Prose>
 
 <GaussianBoundaryLab />
 
-<Prose>{"Equal variances can give one crossing; unequal variances can give two, none, or a tangent. Identical components with equal priors tie everywhere; identical components with unequal priors never cross. The plotted roots mark equality of "}<strong>{"weighted"}</strong>{" heights before we name its equation. The main query window remains usable even if another root lies far outside it: its coordinate appears in the supplementary root extent and table."}</Prose>
+<GaussianBoundaryWitnesses />
 
 <Prose>{"Taking the difference of log weighted heights gives a quadratic "}<InlineMath>{"ax^2+bx+c=0"}</InlineMath>{", with"}</Prose>
 
@@ -232,7 +271,7 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"The complete source can decode four ways of storing an already declared covariance. A "}<strong>{"full"}</strong>{" state stores K separate d-by-d matrices like the one in section 3. A "}<strong>{"tied"}</strong>{" state stores one such matrix shared by every component. A "}<strong>{"diagonal"}</strong>{" state stores each matrix's d positive diagonal cells, with both cross cells zero in two dimensions; "}<strong>{"spherical"}</strong>{" stores one positive variance multiplying the identity for each component. For example, the two-dimensional diagonal vector (2,1) represents [[2,0],[0,1]], while spherical variance 2 represents [[2,0],[0,2]]. These are input shapes for the inference decoder, not four fitting results. Section 9 will draw and compare their geometric freedoms and learning updates before the general fitter uses them."}</Prose>
 
-<Prose>{""}<code>{"GaussianMixtureState"}</code>{" now supplies the complete mixture route: means K-by-d, weights K, covariance shapes determined by the named family, weighted log terms, row normalization, moments and generation. Full and tied state use prepared factors; diagonal/spherical queries dispatch directly through their coordinate/scalar variances. "}<code>{"predict_proba"}</code>{" returns conditional component shares, "}<code>{"predict"}</code>{" chooses the largest supported weighted log term, and "}<code>{"score_samples"}</code>{" returns log density. The hard and soft routes both refuse an unsupported all-negative-infinite row. "}<code>{"score"}</code>{" averages the row log densities. It keeps the ordinary mean when finite; if the intermediate sum overflows, it divides the scores by their largest absolute value, averages these bounded numbers, then restores the scale. This changes the arithmetic route, not the quantity being averaged. SciPy densities plus the same sum/division give an ordinary supplied-state route; section 9 will expose the full learned-estimator workflow after all covariance families are taught."}</Prose>
+<Prose>{""}<code>{"GaussianMixtureState"}</code>{" now supplies the complete mixture route: means K-by-d, weights K, covariance shapes determined by the named family, weighted log terms, row normalization, moments and generation. Full and tied state use prepared factors; diagonal/spherical queries dispatch directly through their coordinate/scalar variances. "}<code>{"predict_proba"}</code>{" returns conditional component shares, "}<code>{"predict"}</code>{" chooses the largest supported weighted log term, and "}<code>{"score_samples"}</code>{" returns log density. The hard and soft routes both refuse an unsupported all-negative-infinite row. "}<code>{"score"}</code>{" averages the row log densities. It keeps the ordinary mean when finite; if the intermediate sum overflows, it divides the scores by their largest absolute value, averages these bounded numbers, then restores the scale. This changes the arithmetic route, not the quantity being averaged. SciPy densities plus the same sum/division give an ordinary route for a given state; section 9 will expose the full learned-estimator workflow after all covariance families are taught."}</Prose>
 
 <Prose>{""}<code>{"argmax"}</code>{" chooses the first "}<strong>{"array position"}</strong>{" at an exact tie. Permuting all component parameters preserves density and reorders share columns, but positional tie decisions may change the hard partition. We examine the untied guarantee and its exact-tie exception in section 8; tolerance labels never alter the literal decision."}</Prose>
 
@@ -284,7 +323,7 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Equation 13; scroll horizontally when needed"><MathBlock>{"\\Sigma_L'=\\begin{bmatrix}144/169&-16/169\\\\-16/169&48/169\\end{bmatrix}."}</MathBlock></div>
 
-<Prose>{"The negative cross cells record opposing coordinate residuals. Removing them would silently switch to a restricted covariance family. This is one supplied-allocation update, not a new fitted experiment."}</Prose>
+<Prose>{"The negative cross cells record opposing coordinate residuals. Removing them would silently switch to a restricted covariance family. This is one update from a given allocation, not a fitted experiment."}</Prose>
 
 <Prose>{"For a full covariance the maximum-likelihood update is"}</Prose>
 
@@ -310,9 +349,15 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"EM repeats two operations while holding a different object fixed in each."}</Prose>
 
-<GaussianEmHalfSteps />
+<GaussianHalfStepCircuit />
 
-<Prose>{"Follow the four fixed rows A=-2, B=-1, C=1 and D=2 into the objective ports before alternating steps. Under the initial weights .5/.5, means -1/+1 and variances 1, each row first receives a mixture density: add its two weighted component heights. Call that value "}<InlineMath>{"p_\\theta(x_i)"}</InlineMath>{". We hold the observed rows fixed and ask how plausible their joint measurements are under different parameter states "}<InlineMath>{"\\theta=(\\pi,\\mu,\\Sigma)"}</InlineMath>{"."}</Prose>
+<Prose>{"Read it from the top. The E-step holds the parameters θ fixed and gives every row its shares r. The M-step holds those used shares fixed and computes a new θ. The next E-step then evaluates that new θ. To tell whether a cycle helped, we need one score for a complete parameter state."}</Prose>
+
+<Prose>{"Start with the four fixed rows A = −2, B = −1, C = 1 and D = 2 under the initial weights .5/.5, means −1/+1 and variances 1. Each row first receives a mixture density: add its two weighted component heights, then take a log."}</Prose>
+
+<GaussianObjectivePorts />
+
+<Prose>{"Call each row's summed height "}<InlineMath>{"p_\\theta(x_i)"}</InlineMath>{". We hold the observed rows fixed and ask how plausible their joint measurements are under different parameter states "}<InlineMath>{"\\theta=(\\pi,\\mu,\\Sigma)"}</InlineMath>{"."}</Prose>
 
 <Prose>{"The fitted model assumes observations are independently sampled from this same mixture conditional on those shared parameters. Under that assumption the "}<strong>{"likelihood"}</strong>{", regarded as a function of the parameters, multiplies the per-row densities:"}</Prose>
 
@@ -326,35 +371,55 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"Each row's component sum remains INSIDE its log. It cannot be replaced by a sum of component logs: the hidden alternatives couple the parameters. For these fixed rows, the ports contain:"}</Prose>
 
-<NeuralTable caption={"7. Alternate allocations and parameters without mixing times"} headers={[<>{"Observed ID"}</>,<>{"x"}</>,<>{"Mixture density under initial parameters"}</>,<>{"Natural log of that density"}</>]} rows={[[<>{"A"}</>,<>{"-2"}</>,<>{".123201286466"}</>,<>{"-2.093935785847"}</>],[<>{"B"}</>,<>{"-1"}</>,<>{".226466623457"}</>,<>{"-1.485157702722"}</>],[<>{"C"}</>,<>{"1"}</>,<>{".226466623457"}</>,<>{"-1.485157702722"}</>],[<>{"D"}</>,<>{"2"}</>,<>{".123201286466"}</>,<>{"-2.093935785847"}</>]]} />
+<GaussianTable caption="Each row's mixture density and its log under the initial parameters" headers={["Observed ID","x","Mixture density","Natural log"]} rows={[["A","−2",".123201286","−2.093935786"],["B","−1",".226466623","−1.485157703"],["C","1",".226466623","−1.485157703"],["D","2",".123201286","−2.093935786"]]} />
 
-<Prose>{"Multiply the four densities to obtain approximately .000778464649, or add the four logs to obtain total -7.158186977. A and D have equal densities but remain two observed rows, so both contribute. Dividing by four gives mean -1.789546744 nats per row. These displayed operands are rounded; reductions use their full values. In "}<code>{"em_1d.py"}</code>{", "}<code>{"log_density"}</code>{" holds these four per-row logs and "}<code>{"log_density.sum()"}</code>{" is precisely the outer reduction. "}<code>{"GaussianMixtureState.score_samples"}</code>{" supplies row logs, while its "}<code>{"score"}</code>{" takes their mean. D33 will retain both reductions beside the trace. Logs also avoid multiplying many tiny floating-point densities; the earlier stable inner log-sum-exp computes each row's mixture log before this outer sum."}</Prose>
+<Prose>{"Multiply the four densities to obtain approximately .000778464649, or add the four logs to obtain total −7.158186977. A and D have equal densities but remain two observed rows, so both contribute. Dividing by four gives mean −1.789546744 nats per row. The displayed operands are rounded; the reductions use their full values."}</Prose>
+
+<GaussianObjectiveReductions />
+
+<Prose>{"In "}<code>{"em_1d.py"}</code>{", "}<code>{"log_density"}</code>{" holds these four per-row logs and "}<code>{"log_density.sum()"}</code>{" is precisely the outer reduction. "}<code>{"GaussianMixtureState.score_samples"}</code>{" supplies row logs, while its "}<code>{"score"}</code>{" takes their mean. The objective trace later in this section keeps both reductions beside it. Logs also avoid multiplying many tiny floating-point densities; the earlier stable inner log-sum-exp computes each row's mixture log before this outer sum."}</Prose>
 
 <Prose>{"In the E-step, old parameters stay fixed while every row gets its conditional allocation. In the M-step, those used allocations stay fixed while the parameters change. A fresh E-step then evaluates the new parameters. After the first parameter update the same rows have total log likelihood -6.461856301. An E-step alone changes no fitted parameter and therefore no model likelihood."}</Prose>
 
+<Prose>{"Step through the alternation yourself. Which object does each button change, and when does the total log likelihood move?"}</Prose>
+
+<GaussianEmHalfSteps />
+
 <Prose>{"The name "}<strong>{"expectation–maximization"}</strong>{", or EM, describes this alternating calculation. The expectation step averages a complete-data log expression over the unobserved source labels; the maximization step improves it with those conditional shares fixed. For now, the visible operation is enough. Section 12 will construct the full common bound that explains its improvement."}</Prose>
+
+<Prose>{"What changes if one row or one starting centre is different? The first editor chooses an observation ID and moves that observation; the second chooses a component ID and moves its starting mean. Editing either restarts the history at step zero; E, M, Back and Reset then work as before."}</Prose>
 
 <GaussianSingleEntityEm />
 
-<Prose>{"The two local editors ask different questions. One chooses an observation ID and edits that observation's x. The other chooses a component ID and edits its starting mean. Editing either restarts the coherent state at step zero. E, M, Back and Reset show actual changes; no answer is hidden. Reset clears invalid drafts even if the last valid value already equals its default, and restores the selected IDs and history."}</Prose>
-
 <Prose>{"Change D from 2 to 3 while keeping the other setup fixed. The first Right count becomes 2.015513587, its mean 1.844792261 and its variance 1.582910448. The changed row carries its ID through all products. Choosing another observation loads its own value; it must not inherit D's draft."}</Prose>
+
+<Prose>{"Does a flat objective prove a maximum? Set the starting separation to zero, then compare a separated start."}</Prose>
 
 <GaussianStationaryEm />
 
-<Prose>{"At zero separation with both means 0 and variances 2.5, all shares are .5. The M-step returns means 0 and variances 2.5. Its total log likelihood is ℓ = -7.508335597, unchanged through the cycle. A plateau can be an exactly stationary symmetric description, not proof that a strict local or global maximum was found. The ordinary separated variance-1 example stays a separately named reference because it changes more than separation."}</Prose>
+<Prose>{"At zero separation with both means 0 and variances 2.5, all shares are .5. The M-step returns means 0 and variances 2.5. Its total log likelihood is ℓ = −7.508335597, unchanged through the cycle. A plateau can be an exactly stationary symmetric description, not proof that a strict local or global maximum was found."}</Prose>
+
+<GaussianRepeatedRows />
+
+<Prose>{"These four rows collapse onto two coordinates. What does a minimum variance do to the first update? Change the minimum."}</Prose>
 
 <GaussianRepeatedRowFloorLab />
 
 <Prose>{"Repeated rows -2,-2,2,2 with means -2/+2 produce a tiny raw first scatter, about .0053638. With variance floor .25, the used variance is .25 and its drawn standard deviation is .5. The floor replaces only a scatter below its constraint; it does not add .25 to every result."}</Prose>
 
-<GaussianRecordedObjectiveTrace /><GaussianObjectiveTraceLab /><GaussianFlatObjectiveReference />
+<Prose>{"Which stored parameter state does each point belong to, and how do its row logs reduce to ℓ and ℓ/n? Choose a stored state."}</Prose>
 
-<Prose>{"The objective trace marks parameter states, total log likelihood ℓ, mean log likelihood ℓ/n and signed log-likelihood gain. Divide the total log likelihood by the number of observations n to obtain the mean, in nats per row. Negative values of log likelihood need an ordinary linear vertical scale, not a logarithmic axis applied to negative numbers. Tick decimation affects only labels; all stored states remain available. A flat trace has a disclosed narrow range rather than fabricated wiggles."}</Prose>
+<GaussianObjectiveTraceLab />
 
-<Prose>{"Here is the complete preserved scalar NumPy program and its six recorded log-likelihood states. Its "}<code>{"expectation"}</code>{" function uses weighted log terms and row normalization. The loop then computes the new weighted centre and scatter with its explicit .05 floor, and calls "}<code>{"expectation"}</code>{" again on the new state. It prints the objective under each updated state, rather than mixing an old score with new means. It needs NumPy and no sibling data file. These are the original source and full original output; the general multidimensional implementation will appear after section 9's family and memory anatomy."}</Prose>
+<GaussianFlatObjectiveReference />
 
-<Prose>{"Complete original source and its retained historical full stdout."}</Prose>
+<Prose>{"The objective trace marks parameter states, total log likelihood ℓ, mean log likelihood ℓ/n and signed log-likelihood gain. The second, flat trace is the zero-separation start from the stationary example: its range is expanded around a true constant. Divide the total log likelihood by the number of observations n to obtain the mean, in nats per row. Negative values of log likelihood need an ordinary linear vertical scale, not a logarithmic axis applied to negative numbers. Tick decimation affects only labels; all stored states remain available. A flat trace has a disclosed narrow range rather than fabricated wiggles."}</Prose>
+
+<Prose>{"Here is the complete scalar NumPy program em_1d.py and its six printed log-likelihood states. Its "}<code>{"expectation"}</code>{" function uses weighted log terms and row normalization. The loop then computes the new weighted centre and scatter with its explicit .05 floor, and calls "}<code>{"expectation"}</code>{" again on the new state. It prints the objective under each updated state, rather than mixing an old score with new means. It needs NumPy and no other data file; the general multidimensional implementation appears after section 9's family and memory anatomy."}</Prose>
+
+<GaussianRecordedObjectiveTrace />
+
+<Prose>{"Complete source and its full printed output."}</Prose>
 
 <RemoteCodeBlock filename="em_1d.py" language="python" source="/learn-code/gaussian-mixture-models-gmm-em-algorithm/programs/em_1d.py" />
 
@@ -366,15 +431,23 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"Likelihood can rise when a component shrinks onto one recorded observation."}</Prose>
 
+<Prose>{"What happens as one component narrows onto a single observation? Shrink Left's standard deviation and watch its peak."}</Prose>
+
 <GaussianCollapseContextLab />
+
+<GaussianCollapseBroadSource />
 
 <Prose>{"Left is centred at -2 while Right keeps a broad variance 4. As Left's standard deviation shrinks, its half-unit area stays fixed and its peak grows as "}<InlineMath>{".5/(\\sigma\\sqrt{2\\pi})"}</InlineMath>{". The common physical ruler shows the shrinking width; the separately labelled magnification makes the narrow spike readable without broadening the fitted curve. Exact peak text supplements finite plotting resolution."}</Prose>
 
 <GaussianCollapseLikelihood />
 
-<Prose>{"At standard deviations 1,.1,.01,.001, the preserved total log-likelihood values are -8.122121377,-6.945323529,-4.669586147,-2.369725898. The horizontal ticks are logarithmic SD values; the vertical axis shows total log likelihood on an ordinary linear scale. These four computations illustrate the limit. Analytically, the density at the centred observation diverges as its width goes to zero, while the broad component keeps positive density at the other observations. Thus an unconstrained mixture likelihood can have no finite maximizing state."}</Prose>
+<Prose>{"At standard deviations 1,.1,.01,.001, the computed total log-likelihood values are −8.122121377, −6.945323529, −4.669586147 and −2.369725898. The horizontal ticks are logarithmic SD values; the vertical axis shows total log likelihood on an ordinary linear scale. These four computations illustrate the limit. Analytically, the density at the centred observation diverges as its width goes to zero, while the broad component keeps positive density at the other observations. Thus an unconstrained mixture likelihood can have no finite maximizing state."}</Prose>
 
-<GaussianVarianceConstraintLab /><GaussianSpectralFloorComparison />
+<Prose>{"Is clipping at a minimum the same as adding it? Change the raw scatter and the minimum."}</Prose>
+
+<GaussianVarianceConstraintLab />
+
+<GaussianSpectralFloorComparison />
 
 <Prose>{"The raw scalar scatter is s=.02 and the feasible variance must satisfy "}<InlineMath>{"v\\ge\\varepsilon=.05"}</InlineMath>{". The fixed-allocation variance objective, ignoring constants independent of v, is"}</Prose>
 
@@ -386,11 +459,17 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"Exact E/M improves or preserves the "}<strong>{"same"}</strong>{" objective when both steps optimize it under the same domain. A fixed positive scalar floor bounds density and the exact constrained M-step supports the analogous constrained monotonic argument. Additive regularization, reseeding, approximate steps or changed domains need their own qualification. Bounded objective values alone do not prove parameter convergence or a maximum; the stationary example already shows why strict improvement is not guaranteed."}</Prose>
 
+<Prose>{"What survives when you swap the complete component arrays, and what can change at an exact tie? Switch the array order."}</Prose>
+
 <GaussianComponentPermutation />
+
+<Prose>{"Two further cases are fixed: swapping only the means under unequal priors, and two coincident components."}</Prose>
+
+<GaussianPartialSwaps />
 
 <Prose>{"Permuting all component weights, means, covariances and share columns preserves density. On the untied batch [-3,-1,1,3] under means -2/+2, unit variances and equal weights, labels [0,0,1,1] become [1,1,0,0]: the partition is purely renamed. On [-3,0,3], first-array-position argmax instead gives [0,0,1] before and [1,0,0] after, rather than the pure rename [1,1,0]. The tied middle row joins a different physical group. Density and column invariance still hold; hard-partition invariance is not guaranteed under positional ties."}</Prose>
 
-<Prose>{"Swapping means alone is not generally a harmless rename because weights and covariances may differ. Equal weights and identical covariances are an exception: their means-only swap still gives the same density. The supplied unequal-weight example [.25,.75] changes query .25's density from .0726429020788005 to .045374068583378446. Coincident components give another nonunique description: redistributing their weights preserves the density. These identity issues and multiple starts explain why “the learned component names are unique” is an inappropriate claim."}</Prose>
+<Prose>{"Swapping means alone is not generally a harmless rename because weights and covariances may differ. Equal weights and identical covariances are an exception: their means-only swap still gives the same density. The fixed unequal-weight example [.25,.75] changes query .25's density from .0726429020788005 to .045374068583378446. Coincident components give another nonunique description: redistributing their weights preserves the density. These identity issues and multiple starts explain why “the learned component names are unique” is an inappropriate claim."}</Prose>
 
 <Prose>{""}<code>{"gaussian_failure_modes.py"}</code>{" supplies the collapse values, exact scalar Q comparison, stationary update and empty-component status. It evaluates fixed states, not a new real-data fit. Numerical underflow and mathematical singularity differ: log-sum-exp fixes avoidable normalization underflow, whereas an invalid covariance requires a declared modelling constraint or rejection. A guard must not silently fabricate a supported density."}</Prose>
 
@@ -410,9 +489,15 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"Each matrix is paired with the ellipse it actually produces, under common equal-scale axes. "}<strong>{"Full"}</strong>{" gives each component its own symmetric covariance. "}<strong>{"Tied"}</strong>{" shares one complete matrix, so both ellipses have the same shape and orientation. "}<strong>{"Diagonal"}</strong>{" removes cross cells in the original feature coordinates, while retaining separate coordinate widths. "}<strong>{"Spherical"}</strong>{" uses one variance per component and a circular contour; the two circles can have different radii. Tied does not mean diagonal, and spherical does not mean one fixed common variance."}</Prose>
 
+<GaussianScatterInputs />
+
+<Prose>{"Hold that allocation fixed: how does each family restrict the same scatter? Choose a restriction."}</Prose>
+
 <GaussianScatterRestrictions />
 
-<Prose>{"Keep the supplied rows, shares and new means fixed. Full keeps each weighted centered scatter. Diagonal retains its diagonal. Spherical averages its coordinate variances using trace/d. Tied sums every component's centered scatter numerator and divides by n, not by K. An unweighted average of per-component covariance would be wrong when effective counts differ. The named .05 addition occurs after the selected restriction. These are four updates of one supplied allocation, not four newly fitted rankings."}</Prose>
+<Prose>{"Keep the given rows, shares and new means fixed. Full keeps each weighted centered scatter. Diagonal retains its diagonal. Spherical averages its coordinate variances using trace/d. Tied sums every component's centered scatter numerator and divides by n, not by K. An unweighted average of per-component covariance would be wrong when effective counts differ. The named .05 addition occurs after the selected restriction. These are four updates of one fixed allocation, not four newly fitted rankings."}</Prose>
+
+<Prose>{"How many independent values does each family need? Change K, d and the family."}</Prose>
 
 <GaussianParameterCounts />
 
@@ -422,7 +507,11 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"Two diagonal identity components centred at (-2,-2)/(2,2) have within covariance I, but their mixture has between covariance [[4,4],[4,4]], hence total [[5,4],[4,5]]. Its cross covariance is 4. Coordinate independence inside each component does not imply independence after selecting a shared hidden source. The aggregate moment-matching Gaussian ellipse is labelled separately; it is not an exact isodensity contour of the mixture. PCA's zero-covariance dependence example explains why the converse implication also fails in general."}</Prose>
 
+<Prose>{"Does processing the rows in blocks change the update? Change the block size B."}</Prose>
+
 <GaussianTwoPassBuffers />
+
+<GaussianTwoPassNotes />
 
 <Prose>{"The data array has n rows and d columns, while a working block has B rows. Freeze the old fitted state. In pass one, each B-by-K responsibility block adds effective counts and stable weighted centres. Once all new centres are known, pass two recomputes responsibilities from that "}<strong>{"same old state"}</strong>{" and accumulates scatter around the new centres. Only after pass two do all weights, means and covariances update together. Inserting new parameters midway would define a different online algorithm."}</Prose>
 
@@ -430,7 +519,13 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"Full-covariance work per cycle is O(nKd²+Kd³), with working storage O(B(d+K)+Kd²+Kd+K), excluding input and requested output. It does not construct a giant n-by-K-by-d residual array. Diagonal and spherical operations dispatch through coordinate/scalar variances and use O(nKd+Kd) arithmetic. Tied density evaluation can whiten each block once, O(nd²+nKd+d³); the transparent centered tied M-step still accumulates O(nKd²). This reference chooses stability and inspectability; these are algorithmic costs, not measured speed claims or a distributed-training promise."}</Prose>
 
-<Prose>{"Now introduce the new six-row toy: (-2,-1),(-2,1),(-1,0),(1,0),(2,-1),(2,1), starting means (-1,0)/(1,0), identity covariances and equal weights. "}<code>{"gaussian_em.py"}</code>{" implements the complete prepared-state inference, two-pass updates, trace, stopping and empty-mass policy. It adds .05 regularization, uses a block of 2, a budget of 50 cycles and an absolute/relative mean-score tolerance of "}<InlineMath>{"10^{-8}"}</InlineMath>{". It keeps initial and post-update objectives distinct and retains signed decreases as diagnostics. Its recorded full-family toy stops after 5 updates at mean score -2.5871652954984796. That convergence flag means its declared numerical rule."}</Prose>
+<Prose>{"Now put every piece together on a two-dimensional cloud: six points P1 (−2,−1), P2 (−2,1), P3 (−1,0), P4 (1,0), P5 (2,−1) and P6 (2,1), starting means (−1,0)/(1,0), identity covariances and equal weights. Each update adds .05 to the new covariance diagonals. The four panels show the start and the states after one, two and five updates."}</Prose>
+
+<GaussianEmOnPlane />
+
+<Prose>{"Read the panels in order. At θ₀ the two unit circles sit on the starting means, so the inner points are split: P3's disc is .880797 teal and P4's is .119203 teal, while the outer points are already .982014 one colour. After one update, θ₁, the arrows from the faint θ₀ crosses show each mean moving outward to ±1.539235, and each ellipse narrowing horizontally to variance .680756 while its vertical variance is .716667. Under θ₁, P3's Left share rises to .989251. By θ₂ every disc is one colour to within 2×10⁻⁵, the means sit at ±1.659186 and the horizontal variance has fallen to .297102. After five updates the means are ±1.666663, almost the group average 5/3, and the horizontal variance is .272233: the group's own spread 2/9 plus the added .05. The mean log likelihood under each panel rises from −3.1433 to −2.8088, −2.5968 and −2.5872."}</Prose>
+
+<Prose>{""}<code>{"gaussian_em.py"}</code>{" implements the complete prepared-state inference, two-pass updates, trace, stopping and empty-mass policy. It adds .05 regularization, uses a block of 2, a budget of 50 cycles and an absolute/relative mean-score tolerance of "}<InlineMath>{"10^{-8}"}</InlineMath>{". It keeps initial and post-update objectives distinct and keeps signed decreases as diagnostics. On the six-point cloud the full-family fit stops after 5 updates at mean score −2.587165295, the last panel above. That convergence flag means its declared numerical rule."}</Prose>
 
 <Prose>{"Complete source and full recorded output from the declared small example."}</Prose>
 
@@ -462,15 +557,17 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"These criteria trade fit and complexity under their assumptions; they are not model probabilities or guarantees of the true number of sources. Mixtures can be singular and nonidentifiable, so classical regular asymptotic arguments need care. We will use one explicit validation rule for the real comparison, while retaining training BIC as a separate diagnostic."}</Prose>
 
+<Prose>{"Does changing units change which model is better? Switch both coordinates between centimetres and millimetres."}</Prose>
+
 <GaussianDensityUnits />
 
 <Prose>{"Convert both coordinates from centimetres to millimetres. The Jacobian determinant is 100, so the same model's log density changes by "}<InlineMath>{"-\\log100"}</InlineMath>{" per row. Total log likelihood ℓ changes by "}<InlineMath>{"-n\\log100"}</InlineMath>{". Equivalently, the likelihood product L is multiplied by "}<InlineMath>{"100^{-n}"}</InlineMath>{"; this multiplicative change becomes an additive shift after taking its logarithm. A common conversion preserves relative ordering between models on the same observations; comparing uncorrected scores across different representations changes the question. The train-owned standardization below is another coordinate transform. Its reported scores are explicitly in standardized coordinates."}</Prose>
 
+<Prose>{"Where does one measured ID land after the saved training standardization? Enter an observed ID."}</Prose>
+
 <GaussianSavedTrainingTransform />
 
 <Prose>{"Return to observed ID 34: (5.5 cm,4.2 cm), test. The training means and scales place it at approximately (-.328032669,2.660974021) in standardized coordinates. The fixed 90/30/30 ID lists remain beside the rows. Neither this observation nor a selected query refits the scaler. A covariance transforms with its coordinates: if raw coordinates equal a diagonal scale D times standardized coordinates plus a mean, then "}<InlineMath>{"\\Sigma_{raw}=D\\Sigma_{standardized}D^T"}</InlineMath>{"."}</Prose>
-
-<NeuralTable caption={"10. Choose a density model with an explicit evidence boundary"} headers={[<>{"Role"}</>,<>{"All original row IDs"}</>]} rows={[[<>{"train"}</>,<>{"71, 132, 135, 149, 110, 69, 30, 4, 112, 68, 101, 79, 56, 41, 97, 36, 6, 24, 89, 127, 60, 81, 118, 7, 75, 85, 5, 103, 124, 12, 17, 26, 128, 138, 15, 113, 55, 108, 28, 46, 23, 141, 53, 133, 9, 76, 25, 40, 87, 48, 77, 145, 92, 27, 65, 143, 21, 1, 8, 140, 136, 73, 61, 91, 20, 2, 72, 122, 114, 47, 42, 35, 95, 80, 31, 39, 19, 45, 121, 54, 78, 82, 125, 18, 94, 100, 37, 144, 105, 52"}</>],[<>{"validation"}</>,<>{"137, 11, 107, 32, 44, 147, 131, 62, 50, 49, 57, 98, 83, 142, 64, 117, 93, 43, 58, 16, 70, 66, 63, 116, 14, 115, 33, 22, 51, 134"}</>],[<>{"test"}</>,<>{"34, 148, 123, 74, 126, 104, 119, 130, 29, 59, 90, 3, 10, 13, 86, 88, 38, 102, 129, 120, 109, 84, 139, 99, 96, 106, 146, 111, 150, 67"}</>]]} />
 
 <GaussianSavedModelGrid />
 
@@ -478,13 +575,11 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"Training BIC selects full K=4 at 461.59516764543383, a different rule from validation density. It remains a diagnostic, not a second opportunity to choose after seeing the test set. Convergence and iteration counts are recorded for every candidate. Species labels were not used in any choice."}</Prose>
 
-<NeuralTable caption={"10. Choose a density model with an explicit evidence boundary"} headers={[<>{"Family"}</>,<>{"K"}</>,<>{"Train mean log density"}</>,<>{"Validation mean log density"}</>,<>{"Train AIC"}</>,<>{"Train BIC"}</>,<>{"Converged"}</>,<>{"Iterations"}</>]} rows={[[<>{"full"}</>,<>{"1"}</>,<>{"-2.8374392739288776"}</>,<>{"-2.9348813779345044"}</>,<>{"520.739069307198"}</>,<>{"533.2381176588493"}</>,<>{"True"}</>,<>{"2"}</>],[<>{"full"}</>,<>{"2"}</>,<>{"-2.45141736683905"}</>,<>{"-2.668799817608869"}</>,<>{"463.255126031029"}</>,<>{"490.75303240466195"}</>,<>{"True"}</>,<>{"16"}</>],[<>{"full"}</>,<>{"3"}</>,<>{"-2.3351934494132025"}</>,<>{"-2.671121581431881"}</>,<>{"454.33482089437643"}</>,<>{"496.8315852899909"}</>,<>{"True"}</>,<>{"7"}</>],[<>{"full"}</>,<>{"4"}</>,<>{"-1.9894419179324319"}</>,<>{"-3.2567488104878586"}</>,<>{"404.0995452278377"}</>,<>{"461.59516764543383"}</>,<>{"True"}</>,<>{"198"}</>],[<>{"tied"}</>,<>{"1"}</>,<>{"-2.8374392739288776"}</>,<>{"-2.9348813779345044"}</>,<>{"520.739069307198"}</>,<>{"533.2381176588493"}</>,<>{"True"}</>,<>{"2"}</>],[<>{"tied"}</>,<>{"2"}</>,<>{"-2.578660526953492"}</>,<>{"-2.7297286031377186"}</>,<>{"480.1588948516286"}</>,<>{"500.1573722142707"}</>,<>{"True"}</>,<>{"4"}</>],[<>{"tied"}</>,<>{"3"}</>,<>{"-2.483945952736711"}</>,<>{"-2.741335717952299"}</>,<>{"469.11027149260804"}</>,<>{"496.60817786624096"}</>,<>{"True"}</>,<>{"13"}</>],[<>{"tied"}</>,<>{"4"}</>,<>{"-2.4261654956281946"}</>,<>{"-2.787304712288306"}</>,<>{"464.70978921307506"}</>,<>{"499.7071245976988"}</>,<>{"True"}</>,<>{"31"}</>],[<>{"diag"}</>,<>{"1"}</>,<>{"-2.837877071408679"}</>,<>{"-2.9396602159528853"}</>,<>{"518.8178728535622"}</>,<>{"528.8171115348833"}</>,<>{"True"}</>,<>{"2"}</>],[<>{"diag"}</>,<>{"2"}</>,<>{"-2.713786310370273"}</>,<>{"-2.9636114626055714"}</>,<>{"506.4815358666491"}</>,<>{"528.9798228996215"}</>,<>{"True"}</>,<>{"25"}</>],[<>{"diag"}</>,<>{"3"}</>,<>{"-2.6352380435622584"}</>,<>{"-3.2537749616508695"}</>,<>{"502.3428478412065"}</>,<>{"537.3401832258302"}</>,<>{"True"}</>,<>{"22"}</>],[<>{"diag"}</>,<>{"4"}</>,<>{"-2.532802268351415"}</>,<>{"-2.820248255687074"}</>,<>{"493.90440830325474"}</>,<>{"541.4007920395297"}</>,<>{"True"}</>,<>{"20"}</>],[<>{"spherical"}</>,<>{"1"}</>,<>{"-2.837877071408679"}</>,<>{"-2.9396602159528853"}</>,<>{"516.8178728535622"}</>,<>{"524.3173018645531"}</>,<>{"True"}</>,<>{"2"}</>],[<>{"spherical"}</>,<>{"2"}</>,<>{"-2.753109233310528"}</>,<>{"-2.922017643949057"}</>,<>{"509.55966199589506"}</>,<>{"527.0583296882069"}</>,<>{"True"}</>,<>{"70"}</>],[<>{"spherical"}</>,<>{"3"}</>,<>{"-2.654197021883031"}</>,<>{"-2.9687638211874097"}</>,<>{"499.7554639389456"}</>,<>{"527.2533703125785"}</>,<>{"True"}</>,<>{"43"}</>],[<>{"spherical"}</>,<>{"4"}</>,<>{"-2.582306920332409"}</>,<>{"-2.925479969633843"}</>,<>{"494.81524565983364"}</>,<>{"532.3123907147876"}</>,<>{"True"}</>,<>{"97"}</>]]} />
-
 <GaussianNarrowFittedComponent />
 
-<Prose>{"Inspect the full K=4 diagnostic's retained component 0. Its weight is .148476513 and its standardized covariance is approximately diag(1.313807522156,.0001). After converting back, its raw width mean is 3 cm and width SD is .004208985 cm, much smaller than the .1 cm recording resolution. A full-context ellipse and a labelled magnification both show that actual width. The drawing never widens its covariance for visibility."}</Prose>
+<Prose>{"Inspect component 0 of the saved full K=4 diagnostic. Its weight is .148476513 and its standardized covariance is approximately diag(1.313807522156,.0001). After converting back, its raw width mean is 3 cm and width SD is .004208985 cm, much smaller than the .1 cm recording resolution. A full-context ellipse and a labelled magnification both show that actual width. The drawing never widens its covariance for visibility."}</Prose>
 
-<Prose>{"Training observations recorded with width exactly 3 cm are measurement facts. The historical analysis also reports fourteen training assignments to this component, but that ID list was not retained. We can preserve the attributed aggregate without pretending the missing per-ID membership is saved state. Quantization and narrow fit geometry help explain why a high training density may not transfer well."}</Prose>
+<Prose>{"Training observations recorded with width exactly 3 cm are measurement facts. The saved fit stores this component's parameters, not a list of the training rows it claimed, so those points are not reconstructed assignments. Quantization and narrow fit geometry help explain why a high training density may not transfer well."}</Prose>
 
 <GaussianReservedTestResult />
 
@@ -492,23 +587,23 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <GaussianSavedPartition />
 
-<Prose>{"The thirty saved component IDs form a partition, while species annotations form a different partition with counts 6,9,15. Their complete contingency cells support the retained adjusted Rand index .4334462099505079. ARI compares agreements among observation pairs with chance adjustment; it is not a density or species posterior. A pure renaming of "}<strong>{"already saved"}</strong>{" component IDs preserves the partition and ARI. Recomputing positional argmax after a parameter permutation can have the exact-tie exception from section 8, so those two operations are not conflated."}</Prose>
+<Prose>{"The thirty saved component IDs form a partition, while species annotations form a different partition with counts 6,9,15. Their complete contingency cells support the saved adjusted Rand index .4334462099505079. ARI compares agreements among observation pairs with chance adjustment; it is not a density or species posterior. A pure renaming of "}<strong>{"already saved"}</strong>{" component IDs preserves the partition and ARI. Recomputing positional argmax after a parameter permutation can have the exact-tie exception from section 8, so those two operations are not conflated."}</Prose>
 
-<NeuralTable caption={"10. Choose a density model with an explicit evidence boundary"} headers={[<>{"Observed ID"}</>,<>{"Species annotation"}</>,<>{"Saved component ID"}</>,<>{"Saved standardized log density"}</>,<>{"Saved responsibilities, component order"}</>]} rows={[[<>{"34"}</>,<>{"setosa"}</>,<>{"0"}</>,<>{"-4.861127656094386"}</>,<>{"[0.9999999640076982, 3.599230175087111e-08]"}</>],[<>{"148"}</>,<>{"virginica"}</>,<>{"1"}</>,<>{"-1.6762987141540497"}</>,<>{"[4.683585173019182e-14, 0.9999999999999531]"}</>],[<>{"123"}</>,<>{"virginica"}</>,<>{"1"}</>,<>{"-7.09187787320219"}</>,<>{"[5.808392740499048e-39, 1.0]"}</>],[<>{"74"}</>,<>{"versicolor"}</>,<>{"1"}</>,<>{"-1.623133763191841"}</>,<>{"[2.5377714093999767e-11, 0.9999999999746223]"}</>],[<>{"126"}</>,<>{"virginica"}</>,<>{"1"}</>,<>{"-2.6160837769634826"}</>,<>{"[2.625377880170956e-22, 1.0]"}</>],[<>{"104"}</>,<>{"virginica"}</>,<>{"1"}</>,<>{"-1.6025821472697688"}</>,<>{"[1.2583325568686903e-12, 0.9999999999987417]"}</>],[<>{"119"}</>,<>{"virginica"}</>,<>{"1"}</>,<>{"-9.44145997432594"}</>,<>{"[1.1340660471594801e-42, 1.0]"}</>],[<>{"130"}</>,<>{"virginica"}</>,<>{"1"}</>,<>{"-3.095713504753416"}</>,<>{"[1.9801976094510884e-25, 1.0]"}</>],[<>{"29"}</>,<>{"setosa"}</>,<>{"0"}</>,<>{"-1.633627370131325"}</>,<>{"[0.9993359006143201, 0.0006640993856799408]"}</>],[<>{"59"}</>,<>{"versicolor"}</>,<>{"1"}</>,<>{"-1.8783346112961252"}</>,<>{"[6.934852370045681e-17, 1.0]"}</>],[<>{"90"}</>,<>{"versicolor"}</>,<>{"1"}</>,<>{"-2.250397670786697"}</>,<>{"[3.724466075671096e-08, 0.9999999627553391]"}</>],[<>{"3"}</>,<>{"setosa"}</>,<>{"0"}</>,<>{"-1.6516444680533833"}</>,<>{"[0.9997726572379464, 0.0002273427620535542]"}</>],[<>{"10"}</>,<>{"setosa"}</>,<>{"0"}</>,<>{"-1.9736595085487412"}</>,<>{"[0.99501827936098, 0.004981720639019914]"}</>],[<>{"13"}</>,<>{"setosa"}</>,<>{"0"}</>,<>{"-2.325810798849463"}</>,<>{"[0.9895481830668081, 0.010451816933192092]"}</>],[<>{"86"}</>,<>{"versicolor"}</>,<>{"1"}</>,<>{"-4.441724731446318"}</>,<>{"[0.0023727823230005676, 0.9976272176769992]"}</>],[<>{"88"}</>,<>{"versicolor"}</>,<>{"1"}</>,<>{"-4.6642938043106685"}</>,<>{"[7.049342647967378e-21, 1.0]"}</>],[<>{"38"}</>,<>{"setosa"}</>,<>{"0"}</>,<>{"-1.9864664360034878"}</>,<>{"[0.9999974136126923, 2.5863873075097594e-06]"}</>],[<>{"102"}</>,<>{"virginica"}</>,<>{"1"}</>,<>{"-1.782869335257327"}</>,<>{"[5.180618268127463e-09, 0.9999999948193816]"}</>],[<>{"129"}</>,<>{"virginica"}</>,<>{"1"}</>,<>{"-1.8209545883988603"}</>,<>{"[2.5072586146616247e-15, 0.9999999999999976]"}</>],[<>{"120"}</>,<>{"virginica"}</>,<>{"1"}</>,<>{"-4.604256761694943"}</>,<>{"[7.100591371841683e-18, 1.0]"}</>],[<>{"109"}</>,<>{"virginica"}</>,<>{"1"}</>,<>{"-4.398230037702578"}</>,<>{"[2.1470157038732916e-24, 1.0]"}</>],[<>{"84"}</>,<>{"versicolor"}</>,<>{"1"}</>,<>{"-1.7354772038016044"}</>,<>{"[2.4793749978588448e-11, 0.9999999999752063]"}</>],[<>{"139"}</>,<>{"virginica"}</>,<>{"1"}</>,<>{"-1.9356135186794088"}</>,<>{"[9.6273799680274e-08, 0.9999999037262004]"}</>],[<>{"99"}</>,<>{"versicolor"}</>,<>{"1"}</>,<>{"-2.8924023008693234"}</>,<>{"[0.00011273984407850083, 0.9998872601559216]"}</>],[<>{"96"}</>,<>{"versicolor"}</>,<>{"1"}</>,<>{"-2.6003642368907953"}</>,<>{"[0.00011135568940513764, 0.9998886443105951]"}</>],[<>{"106"}</>,<>{"virginica"}</>,<>{"1"}</>,<>{"-4.840474916948212"}</>,<>{"[2.9450640263636172e-33, 1.0]"}</>],[<>{"146"}</>,<>{"virginica"}</>,<>{"1"}</>,<>{"-1.869648695787464"}</>,<>{"[5.281757836875666e-17, 1.0]"}</>],[<>{"111"}</>,<>{"virginica"}</>,<>{"1"}</>,<>{"-2.021291772887461"}</>,<>{"[1.930065931486285e-11, 0.9999999999806994]"}</>],[<>{"150"}</>,<>{"virginica"}</>,<>{"1"}</>,<>{"-2.1147936945882226"}</>,<>{"[1.1613611444172678e-06, 0.9999988386388556]"}</>],[<>{"67"}</>,<>{"versicolor"}</>,<>{"1"}</>,<>{"-2.906090184832405"}</>,<>{"[0.0008845243596339308, 0.9991154756403662]"}</>]]} />
+<SavedTestRows />
 
 <Prose>{"The cells below count the already saved IDs; they do not rerun fitting or score the reserved rows again."}</Prose>
 
-<NeuralTable caption={"10. Choose a density model with an explicit evidence boundary"} headers={[<>{"Species annotation"}</>,<>{"Component 0"}</>,<>{"Component 1"}</>]} rows={[[<>{"setosa"}</>,<>{"6"}</>,<>{"0"}</>],[<>{"versicolor"}</>,<>{"0"}</>,<>{"9"}</>],[<>{"virginica"}</>,<>{"0"}</>,<>{"15"}</>]]} />
+<GaussianTable caption="Species annotation against saved component ID, reserved test rows" headers={["Species annotation","Component 0","Component 1"]} rows={[["setosa","6","0"],["versicolor","0","9"],["virginica","0","15"]]} />
 
-<Prose>{"The complete ordinary "}<code>{"iris_density.py"}</code>{" gives the actual original recipe: load the corrected CSV, form sepal columns, permute without labels, fit the training scaler, fit the declared sixteen candidates, select only by validation score, then report the selected and baseline test scores and ARI. Its complete original output follows. If you run that recipe independently, record your environment and result separately rather than assuming the saved numbers must be identical on every software version."}</Prose>
+<Prose>{"The complete ordinary "}<code>{"iris_density.py"}</code>{" gives the complete recipe: load the corrected CSV, form sepal columns, permute without labels, fit the training scaler, fit the declared sixteen candidates, select only by validation score, then report the selected and baseline test scores and ARI. Its complete output follows. If you run that recipe yourself, record your environment and result separately rather than assuming the saved numbers must be identical on every software version."}</Prose>
 
-<Prose>{"Complete original source and its retained historical full stdout."}</Prose>
+<Prose>{"Complete source and its full output."}</Prose>
 
 <RemoteCodeBlock filename="iris_density.py" language="python" source="/learn-code/gaussian-mixture-models-gmm-em-algorithm/programs/iris_density.py" />
 
 <CodeBlock kind="output" filename="iris_density.stdout" language="output" downloadUrl="/learn-code/gaussian-mixture-models-gmm-em-algorithm/outputs/iris_density.stdout">{"covariance K validation_log_density training_BIC\nfull 1 -2.934881 533.238\nfull 2 -2.668800 490.753\nfull 3 -2.671122 496.832\nfull 4 -3.256749 461.595\ntied 1 -2.934881 533.238\ntied 2 -2.729729 500.157\ntied 3 -2.741336 496.608\ntied 4 -2.787305 499.707\ndiag 1 -2.939660 528.817\ndiag 2 -2.963611 528.980\ndiag 3 -3.253775 537.340\ndiag 4 -2.820248 541.401\nspherical 1 -2.939660 524.317\nspherical 2 -2.922018 527.058\nspherical 3 -2.968764 527.253\nspherical 4 -2.925480 532.312\nselected full 2\ntest log-density -3.011223\nbaseline test log-density -2.887249\ntest ARI 0.433446\nfirst test ID 34\nresponsibilities [1. 0.]\nlog-density -4.861128"}</CodeBlock>
 
-<Prose>{"For inspecting the existing result, "}<code>{"saved_iris_mixture.py"}</code>{" and "}<code>{"gmm_saved_iris.json"}</code>{" provide a portable alternative that loads the full-precision state and original reported outcomes. "}<code>{"--report"}</code>{" prints the saved grid and comparison; it does not fit or recompute test aggregates. The JSON includes every candidate's parameter arrays and all retained per-row test outcomes. The original browser's nine-decimal representation is a separately rounded serialization, with a separately named tolerance. It does not replace the surviving full-precision Python state. All file dependencies and data attribution accompany the download."}</Prose>
+<Prose>{"For inspecting the existing result, "}<code>{"saved_iris_mixture.py"}</code>{" and "}<code>{"gmm_saved_iris.json"}</code>{" provide a portable alternative that loads the saved fit (scikit-learn 1.9.1) at full precision with its reported outcomes. "}<code>{"--report"}</code>{" prints the saved grid and comparison; it does not fit or recompute test aggregates. The JSON includes every candidate's parameter arrays and every per-row test outcome. The tables on this page round those values to about nine significant digits; the JSON keeps full precision. All file dependencies and data attribution accompany the download."}</Prose>
 
 <Prose>{"Complete saved-outcome reader; full output for --report --query 5.5 4.2. The last query is a separate unlabelled forward evaluation."}</Prose>
 
@@ -522,6 +617,8 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"Density, component membership and generation are different operations on one fitted model."}</Prose>
 
+<Prose>{"What do density and membership say about a new, unlabelled flower? Move the query's sepal length and width."}</Prose>
+
 <GaussianSavedQueryLab />
 
 <Prose>{"The default diamond copies ID 34's 5.5/4.2 cm coordinates into a separate "}<strong>{"unlabelled hypothetical query"}</strong>{". It is not a newly measured test observation or a known species. Apply the saved training transform, compute both weighted log terms, take their log-sum-exp, then normalize them. The executed query gives standardized log density -4.861127656094387, NLL 4.861127656094387, and shares approximately (.9999999640076982,.00000003599230175). A high conditional share and a relatively low density can coexist."}</Prose>
@@ -532,7 +629,7 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"The five branches identify actual array roles. "}<code>{"score_samples"}</code>{" maps q-by-d rows to q log densities; "}<code>{"score"}</code>{" reduces their mean to one scalar. "}<code>{"predict_proba"}</code>{" maps to q-by-K conditional component shares; "}<code>{"predict"}</code>{" returns q argmax IDs. "}<code>{"sample"}</code>{" first selects a source and then returns q-by-d generated rows with their source IDs. It does not return an average of every component mean. "}<code>{"GaussianMixture"}</code>{" has no ordinary "}<code>{"partial_fit"}</code>{" route; changing data is not automatically an online update."}</Prose>
 
-<Prose>{"The supplied three-component responsibility row "}<strong>{"(.40,.35,.25)"}</strong>{" makes one distinction visible. No entry exceeds .5, yet component 0 is the largest and wins argmax. Compare each segment's "}<strong>{"individual value"}</strong>{", not its cumulative position in the unit bar, with a .5 threshold. That threshold is a different rule that could abstain. Changing the row to (.35,.40,.25) selects component 1, still with no entry above .5. These are constructed responsibility rows, not invented three-component Iris predictions. A share threshold also differs from D50's NLL threshold."}</Prose>
+<Prose>{"The constructed three-component responsibility row "}<strong>{"(.40,.35,.25)"}</strong>{" makes one distinction visible. No entry exceeds .5, yet component 0 is the largest and wins argmax. Compare each segment's "}<strong>{"individual value"}</strong>{", not its cumulative position in the unit bar, with a .5 threshold. That threshold is a different rule that could abstain. Changing the row to (.35,.40,.25) selects component 1, still with no entry above .5. These are constructed responsibility rows, not invented three-component Iris predictions. A share threshold also differs from the NLL threshold in the query lab above."}</Prose>
 
 <Prose>{"Membership is conditional on one parameter state. It does not quantify uncertainty about that state. Component IDs are exchangeable model labels rather than biological classes. Density depends on coordinate units; fitted preprocessing belongs to training. The unfavorable reserved result remains part of the answer to our opening question."}</Prose>
 
@@ -541,6 +638,8 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 <H2>{"12. Deeper: one touching bound explains the two steps"}</H2>
 
 <Prose>{"The two operations can improve a common bound while keeping different objects fixed."}</Prose>
+
+<Prose>{"How far below the log likelihood does the bound sit for a given trial share? Change the trial Left share q."}</Prose>
 
 <GaussianTrialBoundLab />
 
@@ -570,7 +669,7 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"For q=(.5,.5), the positive ratios joint/q are .6/.2. Their weighted coordinate is .4; concavity of log puts log .4 above the average of log .6 and log .2. This is Jensen's inequality behind the same bound. Posterior q makes supported ratios equal, hence equality. A q=0 term is a limiting case and not a finite plotted ratio. The concavity of log here does not make the full mixture likelihood globally concave in every parameter."}</Prose>
 
-<Prose>{"Keep section 7's notation: "}<InlineMath>{"L"}</InlineMath>{" is the product likelihood and "}<InlineMath>{"\\ell=\\log L"}</InlineMath>{" is log likelihood. Every value on this bound's vertical axis is in log units. "}<code>{"mixture_lower_bound.py"}</code>{" retains the dictionary key "}<code>{"\"L\""}</code>{" for log likelihood, so that "}<strong>{"code key corresponds to "}<InlineMath>{"\\ell"}</InlineMath>{""}</strong>{", not to the likelihood product. It computes Q,H,F,ℓ and KL from actual log joint rows and q, then traces the whole supplied four-row cycle using the already taught fractional update. Its positive-q/zero-joint output is an explicit support status. Given joint values, decomposition costs O(nK). Independent scalar sums and the KL identity check it directly from the fixed parameters without iterative fitting. Log-sum-exp is the ordinary stable reduction for ℓ; no special optimizer is needed for this fixed-state calculation."}</Prose>
+<Prose>{"Keep section 7's notation: "}<InlineMath>{"L"}</InlineMath>{" is the product likelihood and "}<InlineMath>{"\\ell=\\log L"}</InlineMath>{" is log likelihood. Every value on this bound's vertical axis is in log units. "}<code>{"mixture_lower_bound.py"}</code>{" retains the dictionary key "}<code>{"\"L\""}</code>{" for log likelihood, so that "}<strong>{"code key corresponds to "}<InlineMath>{"\\ell"}</InlineMath>{""}</strong>{", not to the likelihood product. It computes Q,H,F,ℓ and KL from actual log joint rows and q, then traces the whole fixed four-row cycle using the already taught fractional update. Its positive-q/zero-joint output is an explicit support status. Given joint values, decomposition costs O(nK). Independent scalar sums and the KL identity check it directly from the fixed parameters without iterative fitting. Log-sum-exp is the ordinary stable reduction for ℓ; no special optimizer is needed for this fixed-state calculation."}</Prose>
 
 <Prose>{"Complete source and full recorded output from the declared small example."}</Prose>
 
@@ -584,7 +683,11 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"A small fixed shared variance makes a unique nearest centre dominate."}</Prose>
 
+<Prose>{"How does a smaller shared variance sharpen membership? Move the query and change the variance."}</Prose>
+
 <GaussianDistanceMembershipLab />
+
+<GaussianDistanceTie />
 
 <Prose>{"This example deliberately changes centres to 0 and 3. Query 1 has squared distances 1 and 4. With equal weights and shared variance v, its first-component shares are .592666600 at v=4, .817574476 at v=1 and .997527377 at v=.25. The difference of distance penalties, not a new fitted result, creates this sharpening."}</Prose>
 
@@ -620,11 +723,15 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"These equations identify the operation; implementation solves the observed block with its Cholesky factor rather than forming an inverse per query. The subtracted term is the reduction in remaining uncertainty from observing u."}</Prose>
 
+<Prose>{"Observing u changes each component's distribution for v and also the source weights. Change the observed u."}</Prose>
+
 <GaussianConditionalSolves />
 
 <Prose>{"Now use two components with means(0,0)/(2,4), the same covariance and initial weights .5/.5. At u=1, the conditional means are .5/3.5, both variances .75. Each marginal-u density is equal, so the updated source weights stay .5/.5. At u=0, the means become 0/3, but Right's updated weight is .119202922 because u=0 favours Left's marginal. Keeping the original weights would condition the component shapes but miss the change in source plausibility."}</Prose>
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Equation 24; scroll horizontally when needed"><MathBlock>{"\\widetilde\\pi_k(u)=\\frac{\\pi_kN(u;\\mu_{uk},\\Sigma_{uu,k})}{\\sum_j\\pi_jN(u;\\mu_{uj},\\Sigma_{uu,j})}."}</MathBlock></div>
+
+<Prose>{"How spread out is v after observing u? Change u and watch the within-source and between-source parts."}</Prose>
 
 <GaussianConditionalSpread />
 
@@ -656,15 +763,17 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"where "}<InlineMath>{"\\Lambda_k"}</InlineMath>{" is precision. The mean and precision of one component remain a joint factor; the approximation separates that factor from other components and assignments. Coordinate ascent improves an evidence lower bound within this chosen family. It need not recover the exact posterior, guarantee the true K or remove initialization sensitivity and model misspecification."}</Prose>
 
+<Prose>{"How strongly does the prior concentration α₀ pull the weights when the counts are fixed? Change α₀."}</Prose>
+
 <GaussianDirichletEvidence />
 
-<Prose>{"A finite Dirichlet prior puts positive concentration "}<InlineMath>{"\\alpha_0"}</InlineMath>{" on each weight. Fractional counts enter the evidence lane. With K=2, "}<InlineMath>{"\\alpha_0=1"}</InlineMath>{", the count pair (N₁,N₂)=(2,2) gives posterior concentrations (α₁,α₂)=(3,3) and mean weights (Eπ₁,Eπ₂)=(.5,.5). Changing the count pair to (1,3) gives concentrations (2,4), whose total 6 gives mean weights (1/3,2/3). Do not add the counts a second time after forming posterior concentration."}</Prose>
+<Prose>{"A finite Dirichlet prior puts positive concentration "}<InlineMath>{"\\alpha_0"}</InlineMath>{" on each weight. Fractional counts enter the evidence lane. With K=2, "}<InlineMath>{"\\alpha_0=1"}</InlineMath>{", the count pair (N₁, N₂) = (2, 2) gives posterior concentrations (α₁, α₂) = (3, 3) and mean weights (Eπ₁, Eπ₂) = (.5, .5). Changing the count pair to (1,3) gives concentrations (2,4), whose total 6 gives mean weights (1/3,2/3). Do not add the counts a second time after forming posterior concentration."}</Prose>
 
 <Prose>{"The Dirichlet density is proportional to "}<InlineMath>{"\\prod_k\\pi_k^{\\alpha_k-1}"}</InlineMath>{" on the simplex. Combining its exponent with the assignment counts gives "}<InlineMath>{"\\alpha_k=\\alpha_0+N_k"}</InlineMath>{". Its normalized mean is "}<InlineMath>{"\\alpha_k/\\sum_j\\alpha_j"}</InlineMath>{", while the expectation needed in a log assignment is"}</Prose>
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Equation 26; scroll horizontally when needed"><MathBlock>{"E\\log\\pi_k=\\psi(\\alpha_k)-\\psi(\\sum_j\\alpha_j)."}</MathBlock></div>
 
-<Prose>{"Here "}<InlineMath>{"\\Gamma"}</InlineMath>{" generalizes the factorial, and "}<InlineMath>{"\\psi(t)=\\frac{d}{dt}\\log\\Gamma(t)"}</InlineMath>{" is the digamma function. Differentiating the Dirichlet normalizer gives that expected log. It is not "}<InlineMath>{"\\log E\\pi_k"}</InlineMath>{". For the concentration pair (α₁,α₂)=(3,3), the expected log is "}<InlineMath>{"\\psi3-\\psi6=-.783333333"}</InlineMath>{", different from "}<InlineMath>{"\\log.5"}</InlineMath>{". The recurrence "}<InlineMath>{"\\psi(t+1)=\\psi(t)+1/t"}</InlineMath>{" lets us hand-check differences before using the maintained special function."}</Prose>
+<Prose>{"Here "}<InlineMath>{"\\Gamma"}</InlineMath>{" generalizes the factorial, and "}<InlineMath>{"\\psi(t)=\\frac{d}{dt}\\log\\Gamma(t)"}</InlineMath>{" is the digamma function. Differentiating the Dirichlet normalizer gives that expected log. It is not "}<InlineMath>{"\\log E\\pi_k"}</InlineMath>{". For the concentration pair (α₁, α₂) = (3, 3), the expected log is "}<InlineMath>{"\\psi3-\\psi6=-.783333333"}</InlineMath>{", different from "}<InlineMath>{"\\log.5"}</InlineMath>{". The recurrence "}<InlineMath>{"\\psi(t+1)=\\psi(t)+1/t"}</InlineMath>{" lets us hand-check differences before using the maintained special function."}</Prose>
 
 <GaussianNormalWishartUpdate />
 
@@ -686,9 +795,9 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"The prior centre must be a one-dimensional coordinate vector. Each fractional scatter must be symmetric positive semidefinite: its quadratic form is a sum of nonnegative weighted squared displacements. Zero scatter is valid; a genuinely negative direction is not. The implementation rejects nonfinite state and checks paired entries and eigenvalues with the declared relative roundoff tolerance "}<InlineMath>{"10^{-12}\\max(1,\\max_{i,j}|S_{ij}|)"}</InlineMath>{". This admits numerical roundoff, rather than silently turning an invalid statistic into evidence."}</Prose>
 
-<GaussianVariationalAssignmentBound />
+<GaussianVariationalToyObjects />
 
-<Prose>{"Now use the separately declared six-row toy from section 9, with initial hard shares on its first three versus last three rows, "}<InlineMath>{"\\alpha_0=\\beta_0=1"}</InlineMath>{", "}<InlineMath>{"m_0=0"}</InlineMath>{", "}<InlineMath>{"\\nu_0=3"}</InlineMath>{", "}<InlineMath>{"W_0=I"}</InlineMath>{". Each count is 3, its centre is (±5/3, 0), and its scatter is diag(2/9, 2/3). The resulting concentrations are 4, mean-factor strengths "}<InlineMath>{"\\beta"}</InlineMath>{" are 4, means are (±1.25, 0), degrees are 6 and inverse scales are diag(15/4, 3). These are shown before the expected-log assignment. The scalar "}<InlineMath>{"\\beta"}</InlineMath>{" multiplies the conditional precision of the mean; it is distinct from the random precision matrix and its Wishart mean "}<InlineMath>{"\\nu W"}</InlineMath>{". This is not the different one-factor D62 state or a retained Iris fit."}</Prose>
+<Prose>{"Now use the six-point cloud from section 9, with initial hard shares on its first three versus last three rows, "}<InlineMath>{"\\alpha_0=\\beta_0=1"}</InlineMath>{", "}<InlineMath>{"m_0=0"}</InlineMath>{", "}<InlineMath>{"\\nu_0=3"}</InlineMath>{", "}<InlineMath>{"W_0=I"}</InlineMath>{". Each count is 3, its centre is (±5/3, 0), and its scatter is diag(2/9, 2/3). The resulting concentrations are 4, mean-factor strengths "}<InlineMath>{"\\beta"}</InlineMath>{" are 4, means are (±1.25, 0), degrees are 6 and inverse scales are diag(15/4, 3). These are shown before the expected-log assignment. The scalar "}<InlineMath>{"\\beta"}</InlineMath>{" multiplies the conditional precision of the mean; it is distinct from the random precision matrix and its Wishart mean "}<InlineMath>{"\\nu W"}</InlineMath>{". This is neither the one-factor update above nor a saved Iris fit."}</Prose>
 
 <Prose>{"Each component's log assignment is"}</Prose>
 
@@ -698,13 +807,19 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Equation 31; scroll horizontally when needed"><MathBlock>{"E\\log|\\Lambda_k|=\\sum_{i=1}^d\\psi((\\nu_k+1-i)/2)+d\\log2+\\log|W_k|."}</MathBlock></div>
 
-<Prose>{"The term d/β remains even at x=m because the mean itself is uncertain. For this toy it is .5. Normalize logρ using the same row log-sum-exp. At query (0,0) the shares are equal; at (.5,0), Right's log odds are 2 and its share is .880797078. A mean uncertainty penalty is not a secretly added covariance diagonal."}</Prose>
+<Prose>{"Which factor claims a query, and by how much? Move the query x₁ and x₂."}</Prose>
+
+<GaussianVariationalAssignmentBound />
+
+<Prose>{"The term d/β remains even at x = m because the mean itself is uncertain. For this toy it is .5. Normalize logρ using the same row log-sum-exp. At query (0,0) the shares are equal; at (.5,0), Right's log odds are 2 and its share is .880797078. A mean uncertainty penalty is not a secretly added covariance diagonal."}</Prose>
 
 <Prose>{"The complete evidence lower bound has seven factor terms:"}</Prose>
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Equation 32; scroll horizontally when needed"><MathBlock>{"\\mathcal L=E\\log p(X\\mid Z,\\mu,\\Lambda)+E\\log p(Z\\mid\\pi)\n+E\\log p(\\pi)+E\\log p(\\mu,\\Lambda)\n-E\\log q(Z)-E\\log q(\\pi)-E\\log q(\\mu,\\Lambda)."}</MathBlock></div>
 
-<Prose>{"The first term weights each expected Gaussian log likelihood by r. The second weights expected log mixture weights by the counts. The next two score prior weight and parameter factors. The last three subtract the corresponding variational log factors, adding their entropy. The ownership lanes identify each object rather than displaying an unexplained seven-number total."}</Prose>
+<Prose>{"The first term weights each expected Gaussian log likelihood by r. The second weights expected log mixture weights by the counts. The next two score prior weight and parameter factors. The last three subtract the corresponding variational log factors, adding their entropy. Each bar names its factor rather than showing an unexplained seven-number total."}</Prose>
+
+<GaussianVariationalElbo />
 
 <Prose>{"For a Dirichlet factor, its log normalizer is "}<InlineMath>{"\\log\\Gamma(\\sum\\alpha)-\\sum\\log\\Gamma(\\alpha_k)"}</InlineMath>{". For the precision factor,"}</Prose>
 
@@ -712,7 +827,7 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"and "}<InlineMath>{"\\log p(\\Lambda)=\\log B+(\\nu-d-1)\\log|\\Lambda|/2-\\operatorname{tr}(W^{-1}\\Lambda)/2"}</InlineMath>{". "}<InlineMath>{"\\Gamma_d"}</InlineMath>{" is the multivariate gamma normalizer, evaluated by a maintained special function. Under the posterior factor, "}<InlineMath>{"E\\Lambda=\\nu W"}</InlineMath>{"; its own trace term is "}<InlineMath>{"\\nu d"}</InlineMath>{". For the conditional mean factor, the expected squared distance from prior m0 is "}<InlineMath>{"d/\\beta_k+\\nu_k(m_k-m_0)^TW_k(m_k-m_0)"}</InlineMath>{"; for its own m it is d/β. These identities compute the prior and q terms without dropping constants or sampling a Wishart matrix."}</Prose>
 
-<Prose>{""}<code>{"finite_variational_gmm.py"}</code>{" implements all statistics, factors, expected logs, assignments, seven normalised terms, coordinate ascent and integrated prediction. Its dense arithmetic remains "}<InlineMath>{"O(nKd^2+Kd^3)"}</InlineMath>{" per coordinate-ascent cycle. Its factor state is "}<InlineMath>{"O(Kd^2)"}</InlineMath>{", including both scale matrices, means and scalar parameters; retaining the final n-by-K assignment array brings retained model/assignment state to "}<InlineMath>{"O(nK+Kd^2)"}</InlineMath>{". That is not the peak working-space bound. In "}<code>{"fractional_statistics"}</code>{", "}<code>{"rows-origin"}</code>{", the residual and its weighted product are n-by-d temporaries for one component at a time. In "}<code>{"expected_log_density"}</code>{", the centred rows and transformed coordinates also need n-by-d workspace. The n-by-K component terms and assignments remain present as well. Thus the current dense route needs "}<InlineMath>{"O(nd+nK+Kd^2)"}</InlineMath>{" peak working storage, apart from the separately supplied X, returned query arrays and requested trace. It avoids an n-by-K-by-d tensor but does not avoid n-by-d arrays. A float64 shape illustration with n=100000, d=100 and K=2 makes ONE n-by-d temporary 80000000 bytes, whereas "}<InlineMath>{"(nK+Kd^2)\\times8"}</InlineMath>{" is only 1760000 bytes; these are symbolic counts, not measured allocation or timing, and simultaneous arrays add constants. The stored trace has one fixed-size seven-term record per iteration, "}<InlineMath>{"O(T)"}</InlineMath>{" for T retained steps. A requested q-row component result adds "}<InlineMath>{"O(qK)"}</InlineMath>{" output and evaluation may use "}<InlineMath>{"O(qd)"}</InlineMath>{" workspace. Input, persistent factors/assignments, transient workspace, output and trace therefore have distinct owners; this file does not implement blocked VI. SciPy supplies digamma/log-gamma/multivariate log-gamma primitives; the updates and bound are locally implemented. The recorded new toy starts at ELBO -26.907594654511843 and ends at -26.86698662386796 after 4 updates under its stated relative tolerance. All seven terms and gains are retained. A bound with constants dropped cannot be compared numerically with this one across K."}</Prose>
+<Prose>{""}<code>{"finite_variational_gmm.py"}</code>{" implements all statistics, factors, expected logs, assignments, seven normalised terms, coordinate ascent and integrated prediction. Its dense arithmetic remains "}<InlineMath>{"O(nKd^2+Kd^3)"}</InlineMath>{" per coordinate-ascent cycle. Its factor state is "}<InlineMath>{"O(Kd^2)"}</InlineMath>{", including both scale matrices, means and scalar parameters; retaining the final n-by-K assignment array brings retained model/assignment state to "}<InlineMath>{"O(nK+Kd^2)"}</InlineMath>{". That is not the peak working-space bound. In "}<code>{"fractional_statistics"}</code>{", "}<code>{"rows-origin"}</code>{", the residual and its weighted product are n-by-d temporaries for one component at a time. In "}<code>{"expected_log_density"}</code>{", the centred rows and transformed coordinates also need n-by-d workspace. The n-by-K component terms and assignments remain present as well. Thus the current dense route needs "}<InlineMath>{"O(nd+nK+Kd^2)"}</InlineMath>{" peak working storage, apart from the input X, returned query arrays and requested trace. It avoids an n-by-K-by-d tensor but does not avoid n-by-d arrays. A float64 shape illustration with n=100000, d=100 and K=2 makes ONE n-by-d temporary 80000000 bytes, whereas "}<InlineMath>{"(nK+Kd^2)\\times8"}</InlineMath>{" is only 1760000 bytes; these are symbolic counts, not measured allocation or timing, and simultaneous arrays add constants. The stored trace has one fixed-size seven-term record per iteration, "}<InlineMath>{"O(T)"}</InlineMath>{" for T retained steps. A requested q-row component result adds "}<InlineMath>{"O(qK)"}</InlineMath>{" output and evaluation may use "}<InlineMath>{"O(qd)"}</InlineMath>{" workspace. Input, persistent factors and assignments, transient workspace, output and trace are therefore separate costs; this file does not implement blocked VI. SciPy supplies digamma/log-gamma/multivariate log-gamma primitives; the updates and bound are locally implemented. The recorded toy run starts at ELBO -26.907594654511843 and ends at -26.86698662386796 after 4 updates under its stated relative tolerance. All seven terms and gains are retained. A bound with constants dropped cannot be compared numerically with this one across K."}</Prose>
 
 <Prose>{"Complete source and full recorded output from the declared small example."}</Prose>
 
@@ -724,15 +839,15 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"The package takes 5 iterations here, with final means approximately ±1.238650436 rather than the scratch criterion's ±1.238655818. Close results are a deliberate comparison under different stopping details, not a false claim of identical trajectories. Its expected-log query score near 0 is -3.064667777; the scratch corresponding score is -3.064687679. That is a third numerical operation beside an integrated predictive density and a plug-in Gaussian."}</Prose>
 
-<GaussianFiniteStickWeights />
+<GaussianStickConventions />
 
-<Prose>{"A finite Dirichlet distributes one unit across K weights. A stick construction instead emits a fraction of the remaining mass at each ordered break. Six supplied breaks .5 emit [32,16,8,4,2,1]/64 with leftover 1/64. A final-residual convention fixes the sixth break to 1 and emits [16,8,4,2,1,1]/32 with no leftover. The inspected ordinary package uses six Beta factors and normalizes the emitted mean masses; its supplied .5 example becomes [32,16,8,4,2,1]/63. These are different finite-cap conventions, shown separately."}</Prose>
+<Prose>{"A finite Dirichlet distributes one unit across K weights. A stick construction instead emits a fraction of the remaining mass at each ordered break. Six given breaks of .5 emit [32,16,8,4,2,1]/64 with leftover 1/64. A final-residual convention fixes the sixth break to 1 and emits [16,8,4,2,1,1]/32 with no leftover. The inspected ordinary package uses six Beta factors and normalizes the emitted mean masses; its .5 example becomes [32,16,8,4,2,1]/63. These are different finite-cap conventions, shown separately."}</Prose>
 
 <Prose>{"For its truncated stick prior, posterior break factors use "}<InlineMath>{"a_k=1+N_k"}</InlineMath>{", "}<InlineMath>{"b_k=\\gamma+\\sum_{j>k}N_j"}</InlineMath>{". Expected log weights add digamma expectations of the current break and preceding remainders. They are not logs of the normalized mean weights. Order and finite cap change the represented approximation; the cap does not affect only cost."}</Prose>
 
-<Prose>{"The original six-component Iris appendix tried concentrations .01,1,10. Its three complete saved weight vectors and convergence statuses remain visible. Counting weights strictly above .01 gives 3,3,4; strictly above .05 gives 2 for every setting. The threshold and recorded setting can change a count, but it is not proof of true K. No unretained Bayesian means/covariances are inferred from these weight vectors."}</Prose>
+<Prose>{"The six-component Iris appendix tried concentrations .01, 1 and 10. Its three saved weight vectors and convergence statuses are drawn below. Counting weights strictly above .01 gives 3, 3 and 4; strictly above .05 gives 2 for every setting. The threshold and setting can change a count, but a count is not proof of the true K, and no Bayesian means or covariances are inferred from these weights. Change the threshold that counts a weight as active."}</Prose>
 
-<NeuralTable caption={"15. Deeper: parameters can have distributions too"} headers={[<>{"Concentration"}</>,<>{"All six saved mean weights, in stored order"}</>,<>{"Saved count > .01"}</>,<>{"Count > .05 from these weights"}</>,<>{"Saved convergence"}</>]} rows={[[<>{"0.01"}</>,<>{"[0.011766109554147355, 0.37484691453806224, 0.6132801979520509, 0.00010572085086849469, 1.0467410977083283e-06, 1.0363773244639192e-08]"}</>,<>{"3"}</>,<>{"2"}</>,<>{"True"}</>],[<>{"1"}</>,<>{"[0.011654658058646229, 0.37127737953073353, 0.6074948486339005, 0.005493675813647216, 0.0027228124159074663, 0.0013566255471650901]"}</>,<>{"3"}</>,<>{"2"}</>,<>{"True"}</>],[<>{"10"}</>,<>{"[0.011429709465857772, 0.3642662349577417, 0.5969498285922453, 0.01005173101065236, 0.009086231719607287, 0.008216264253895496]"}</>,<>{"4"}</>,<>{"2"}</>,<>{"True"}</>]]} />
+<GaussianFiniteStickWeights />
 
 <GaussianPredictiveIntegration />
 
@@ -740,7 +855,7 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <div className="neural-equation" role="region" tabIndex={0} aria-label="Equation 34; scroll horizontally when needed"><MathBlock>{"P=\\frac{f\\beta}{1+\\beta}W."}</MathBlock></div>
 
-<Prose>{"Mix these components with posterior mean weights "}<InlineMath>{"\\alpha_k/\\sum\\alpha"}</InlineMath>{". For D62, f=4 and P=diag(9/8,2). The predictive covariance is "}<InlineMath>{"f/(f-2)P^{-1}=\\operatorname{diag}(16/9,1)"}</InlineMath>{". It has heavier tails than the separately named plug-in Gaussian covariance "}<InlineMath>{"W^{-1}/\\nu=\\operatorname{diag}(8/15,3/10)"}</InlineMath>{". A Student-t location exists for every positive f, but its mean requires f>1 and its covariance requires f>2. The code reports unsupported moment requests rather than inventing a finite variance."}</Prose>
+<Prose>{"Mix these components with posterior mean weights "}<InlineMath>{"\\alpha_k/\\sum\\alpha"}</InlineMath>{". For the one-factor update above, f = 4 and P = diag(9/8, 2). The predictive covariance is "}<InlineMath>{"f/(f-2)P^{-1}=\\operatorname{diag}(16/9,1)"}</InlineMath>{". It has heavier tails than the separately named plug-in Gaussian covariance "}<InlineMath>{"W^{-1}/\\nu=\\operatorname{diag}(8/15,3/10)"}</InlineMath>{". A Student-t location exists for every positive f, but its mean requires f>1 and its covariance requires f>2. The code reports unsupported moment requests rather than inventing a finite variance."}</Prose>
 
 <Prose>{""}<code>{"predictive_log_terms"}</code>{" uses the full Student-t normalizer, Cholesky squared coordinates and "}<code>{"log1p"}</code>{" for its tail term, then mixes using log-sum-exp. Ordinary Bayesian mixture "}<code>{"score_samples"}</code>{" and "}<code>{"predict_proba"}</code>{" instead normalize expected-log component terms; they are not this integrated predictive. Its "}<code>{"sample"}</code>{" uses its plug-in Gaussian arrays. A generated sample from that route cannot certify posterior predictive calibration."}</Prose>
 
@@ -752,13 +867,13 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <CodeBlock kind="output" filename="ordinary_variational_gmm.stdout" language="output" downloadUrl="/learn-code/gaussian-mixture-models-gmm-em-algorithm/outputs/ordinary_variational_gmm.stdout">{"ordinary finite convergence True iterations 5\nordinary finite concentrations [4.000000000000002, 4.000000000000002]\nordinary finite mean precision [4.000000000000002, 4.000000000000002]\nordinary finite means [[-1.2386504360184099, 0.0], [1.23865043601841, 0.0]]\nordinary finite degrees [6.000000000000002, 6.000000000000002]\nordinary covariance representation [[[0.6438300649009328, 0.0], [-2.5235040747281427e-18, 0.4999999999999997]], [[0.643830064900933, 0.0], [2.525429313918054e-18, 0.4999999999999997]]]\nordinary expected-log scores [-3.0646677773853614, -2.8537144998285693, -5.97559351293064]\nordinary assignments [[0.49999999999999994, 0.49999999999999994], [0.12742975332294929, 0.8725702466770505], [9.701043245229247e-06, 0.9999902989567546]]\nordinary plug-in sample IDs [0, 1, 1, 1]\nordinary plug-in samples [[-3.400665552319597, 0.870440067163949], [1.3445821903716684, -0.30457958589272466], [0.6669635509005025, -0.7392278893133127], [1.1607998016027634, 0.4751145695097418]]\nstick final-residual False emitted [0.5, 0.25, 0.125, 0.0625, 0.03125, 0.015625] leftover 0.015625 normalized [0.5079365079365079, 0.25396825396825395, 0.12698412698412698, 0.06349206349206349, 0.031746031746031744, 0.015873015873015872]\nstick final-residual True emitted [0.5, 0.25, 0.125, 0.0625, 0.03125, 0.03125] leftover 0.0 normalized [0.5, 0.25, 0.125, 0.0625, 0.03125, 0.03125]"}</CodeBlock>
 
-<Prose>{"The complete original "}<code>{"bayesian_weights.py"}</code>{" is a "}<strong>{"continuation"}</strong>{" of "}<code>{"iris_density.py"}</code>{": it needs the earlier namespace's "}<code>{"np"}</code>{", standardized Z and training indices. It is preserved with its full original stream. Run the two complete texts in one namespace when independently reproducing that recipe:"}</Prose>
+<Prose>{"The complete "}<code>{"bayesian_weights.py"}</code>{" is a "}<strong>{"continuation"}</strong>{" of "}<code>{"iris_density.py"}</code>{": it needs the namespace left by iris_density.py: "}<code>{"np"}</code>{", standardized Z and training indices. Run the two complete texts in one namespace to reproduce that recipe:"}</Prose>
 
 <CodeBlock language={"python"}>{"from pathlib import Path\nnamespace = {\"__name__\": \"__main__\"}\nexec(Path(\"iris_density.py\").read_text(encoding=\"utf-8\"), namespace)\nexec(Path(\"bayesian_weights.py\").read_text(encoding=\"utf-8\"), namespace)"}</CodeBlock>
 
-<Prose>{"This recipe retains the first program's output prefix and then the appendix. The exact CSV and ordinary dependencies accompany both. "}<code>{"bayesian_weights.py"}</code>{" alone does not define its data state; it requires the first program's complete state. The complete retained outcomes are attributed to their original execution, independently of the new finite toy."}</Prose>
+<Prose>{"This recipe retains the first program's output prefix and then the appendix. The exact CSV and ordinary dependencies accompany both. "}<code>{"bayesian_weights.py"}</code>{" alone does not define its data state; it requires the first program's complete state. Its printed weights are the saved outcomes drawn in the threshold lab above, separate from the finite toy."}</Prose>
 
-<Prose>{"Complete original source and its retained historical full stdout."}</Prose>
+<Prose>{"Complete source and its full output."}</Prose>
 
 <RemoteCodeBlock filename="bayesian_weights.py" language="python" source="/learn-code/gaussian-mixture-models-gmm-em-algorithm/programs/bayesian_weights.py" />
 
@@ -774,45 +889,45 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{"In the final drawing, the same query feeds a density curve and a unit membership row, while the generator selects one source and then draws a measurement from it. Those operations answer different questions. The additive construction instead sums scaled columns; each linked factor model imposes its own assumptions on those contributions. A manifold method studies neighbourhood geometry. Choose the representation for the question you need to answer, rather than the visual similarity of a cloud plot."}</Prose>
 
-<Prose>{"For the original Iris question, the selected mixture lost to the K=1 baseline on the reserved split. Explain this together with the held-out rule and narrow-component diagnostic; do not erase the unfavorable outcome. You can reconstruct a share, hand-update a centre and covariance, trace a stable EM step, choose an ordinary estimator deliberately, and distinguish a density from a component decision and a parameter posterior."}</Prose>
+<Prose>{"For the opening Iris question, the selected mixture lost to the K=1 baseline on the reserved split. Explain this together with the held-out rule and narrow-component diagnostic; do not erase the unfavorable outcome. You can reconstruct a share, hand-update a centre and covariance, trace a stable EM step, choose an ordinary estimator deliberately, and distinguish a density from a component decision and a parameter posterior."}</Prose>
 
 <Prose>{"The following independent tasks change operands or assumptions. Hints and solutions are separate from the visible teaching, so you can attempt each transfer first. Deeper tasks name the branch they require."}</Prose>
 
 <section className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Unequal source weights and a tie"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" Two components have means 0 and 2, variance 1 each, and weights .25/.75. At x=1, compute density and both responsibilities, then find their equal-contribution query. Use section 5's same-denominator rule. These operands differ from the ±2 live model; the complete supplied-state program can represent them directly."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" A sensor reports one reading from either a cold or a warm source. The cold source has mean 1, the warm source mean 4, both variance 1, and prior weights .3/.7. For the reading 2.5, compute the mixture density and both responsibilities, then find the reading at which the two weighted contributions are equal. Use section 5's same-denominator rule."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"The distances at 1 are equal. For the crossing, subtract log weighted heights before exponentiating."}</Prose>
+<Prose>{"The reading 2.5 is equally far from both means. For the crossing, subtract the log weighted heights before exponentiating."}</Prose>
 
 </details>
 
 <details><summary>Worked solution</summary>
 
-<Prose>{"Each unweighted height at 1 is .241970725. The weights sum to 1, so total density is the same .241970725. The weighted heights are one-quarter and three-quarters of it, giving r=(.25,.75). Equality requires "}<InlineMath>{"\\log(.25/.75)-[x^2-(x-2)^2]/2=0"}</InlineMath>{", or "}<InlineMath>{"-\\log3-2x+2=0"}</InlineMath>{". Thus "}<InlineMath>{"x=1-\\log3/2=.450693856"}</InlineMath>{". Unequal priors move the crossing toward the smaller component's centre."}</Prose>
+<Prose>{"Each unweighted height at 2.5 is N(1.5; 0, 1) = .129517596. The weights sum to 1, so the mixture density is the same .129517596, and the responsibilities are the weights themselves, (.3, .7). Equality requires log(.3/.7) − [(x−1)² − (x−4)²]/2 = 0. The bracket is 6x − 15, so x = 2.5 + log(3/7)/3 = 2.217567380. The smaller prior pulls the crossing toward its own centre, 1."}</Prose>
 
 </details>
 
 </section><section className="lesson-exercise" data-lesson-exercise=""><H3>{"2. Changed fractional M-step"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" Use observations 0,2,5 with Left shares .8,.4,.1. Compute its count, mixture weight, new mean and raw variance, then impose variance floor 3. Trace products rather than editing the wrong fixture in section 6."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" Three readings 1, 4 and 6 carry Left shares .5, .25 and .75. Compute Left's effective count, mixing weight, new mean and raw variance, then impose a minimum variance of 6. Trace the products rather than reusing section 6's fixture."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Count is fractional. Measure scatter about the new mean."}</Prose>
+<Prose>{"The count is fractional. Measure the scatter about the new mean, not about zero."}</Prose>
 
 </details>
 
 <details><summary>Worked solution</summary>
 
-<Prose>{""}<InlineMath>{"N_L=.8+.4+.1=1.3=13/10"}</InlineMath>{", and "}<InlineMath>{"\\pi_L=N_L/3=13/30"}</InlineMath>{". Signed products are 0,.8,.5, so their sum 1.3 divided by 1.3 gives mean 1. Squared residual contributions are .8×1=.8, .4×1=.4, .1×16=1.6; sum 2.8 divided by 1.3 gives variance 28/13. Equivalently, raw second moment(1.6+2.5)/1.3=41/13 minus the squared mean "}<InlineMath>{"1^2"}</InlineMath>{" gives 28/13. The used floor variance is max(28/13,3)=3, with SD√3. The other column's shares are the complements; total effective mass still equals 3."}</Prose>
+<Prose>{"N = .5 + .25 + .75 = 1.5, so the mixing weight is 1.5/3 = .5. The weighted readings are .5, 1 and 4.5; their sum 6 divided by 1.5 gives mean 4. The weighted squared residuals are .5×9 = 4.5, .25×0 = 0 and .75×4 = 3; their sum 7.5 divided by 1.5 gives raw variance 5. Equivalently, the weighted second moment (.5 + 4 + 27)/1.5 = 21 minus 4² gives 5. The used variance is max(5, 6) = 6, with SD √6 = 2.449489743. The other column's shares are the complements, and the total effective mass is still 3."}</Prose>
 
 </details>
 
 </section><section className="lesson-exercise" data-lesson-exercise=""><H3>{"3. Diagnose numerical and model failures"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" A program exponentiates very negative joint logs, divides by an epsilon-clipped sum, and reports an all-zero responsibility row. Another accepts a singular covariance. A third rejects every negative log determinant. Diagnose each independently using sections 3,5 and 8."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" A program exponentiates very negative joint logs, divides by an epsilon-clipped sum, and reports an all-zero responsibility row. Another accepts a singular covariance. A third rejects every negative log determinant. Diagnose each independently using sections 3, 5 and 8."}</Prose>
 
 <details><summary>Hint</summary>
 
@@ -828,7 +943,7 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 </section><section className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Changed points and correlation"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" Under covariance[[1,ρ],[ρ,1]], compare P=(2,1) and Q=(2,-1) at ρ=.5, then at-.5 and 0. Give squared covariance distances and ordering. The P-only editor does not make Q editable; use this supplied comparison or "}<code>{"GaussianFactor"}</code>{"."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" Under covariance [[1, ρ], [ρ, 1]], compare P = (2, 1) and Q = (2, −1) at ρ = .5, then at −.5 and 0. Give squared covariance distances and ordering. The P-only editor does not make Q editable; use this fixed comparison or "}<code>{"GaussianFactor"}</code>{"."}</Prose>
 
 <details><summary>Hint</summary>
 
@@ -838,23 +953,23 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <details><summary>Worked solution</summary>
 
-<Prose>{"At+.5, P's contributions are(9/2)/1.5=3 and(1/2)/.5=1, summing 4. Q's are(1/2)/1.5=1/3 and(9/2)/.5=9, summing 28/3. Both Euclidean squared distances are 5. With determinant .75 shared, P has larger density. Negativeρ interchanges the two directional variances and reverses the ordering. Atρ=0 both squared covariance distances are 5. The coordinates did not change; the cost of displacement in each direction did."}</Prose>
+<Prose>{"At ρ = .5, P's contributions are (9/2)/1.5 = 3 and (1/2)/.5 = 1, summing to 4. Q's are (1/2)/1.5 = 1/3 and (9/2)/.5 = 9, summing to 28/3. Both Euclidean squared distances are 5. With determinant .75 shared, P has the larger density. Negative ρ interchanges the two directional variances and reverses the ordering. At ρ = 0 both squared covariance distances are 5. The coordinates did not change; the cost of displacement in each direction did."}</Prose>
 
 </details>
 
-</section><section className="lesson-exercise" data-lesson-exercise=""><H3>{"5. Independently restrict the real-data choice"}</H3>
+</section><section className="lesson-exercise" data-lesson-exercise=""><H3>{"5. Restrict the real-data choice"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" Inspect only K=1/2 within the four original saved covariance families. Select by their mean validation log density, then report the reserved comparison. If independently running the complete ordinary recipe, label your new outcomes with your environment and keep the split/selection protocol fixed."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" Suppose only the tied and spherical families had been declared. Using the saved candidate grid in section 10, which candidate does mean validation log density select, and which does training BIC select? What would you have to run before you could report a reserved test score for that choice?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Choose before reading the test column. Do not use training BIC as an unannounced substitute."}</Prose>
+<Prose>{"Choose with the validation column only; BIC is a separate rule. The saved test score belongs to the full K = 2 choice alone."}</Prose>
 
 </details>
 
 <details><summary>Worked solution</summary>
 
-<Prose>{"The saved restricted grid still selects full K=2 at validation -2.668799817608869. Its saved reserved mean score is -3.0112234685906634, below the full K=1 baseline -2.8872488178783784. The difference is -.123974650712285 nats/row. The restricted question produces the same saved choice here; it does not license choosing after seeing the unfavorable answer. A new independently executed recipe is a separate outcome, not a replacement for this reference."}</Prose>
+<Prose>{"Among the eight tied and spherical candidates, the highest validation mean log density is tied K = 2 at −2.729728603, so validation selects it. Training BIC is smallest at tied K = 3, 496.608178; the two rules disagree. The saved reserved score belongs only to the full K = 2 model, so no test number for tied K = 2 exists yet. Rerun iris_density.py with the same split, scaler, seeds and budget, restricted to these two families, and only then read its test score against the K = 1 baseline. Choosing among families after seeing a test score would break the protocol."}</Prose>
 
 </details>
 
@@ -876,39 +991,39 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 </section><section className="lesson-exercise" data-lesson-exercise=""><H3>{"7. Changed small-variance query"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" Under section 13's means 0/3, equal weights and fixed shared variances 1/.25, change query 1 to .5. Compute the "}<strong>{"first"}</strong>{" share, then compare the exact midpoint 1.5."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" Two fixed centres sit at 1 and 5 with unequal priors .4/.6 and a shared variance v. For the query 2, compute the first component's share at v = 1 and at v = .25. Then evaluate the exact midpoint 3."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"The squared distances are .25 and 6.25, so first log odds are 3/v."}</Prose>
+<Prose>{"The squared distances are 1 and 9, so the first log odds are log(.4/.6) + 4/v."}</Prose>
 
 </details>
 
 <details><summary>Worked solution</summary>
 
-<Prose>{"The first share is "}<InlineMath>{"1/(1+e^{-3/v})"}</InlineMath>{", giving .952574127 at v=1 and .999993856 at v=.25. At midpoint 1.5, distances are equal and shares stay .5/.5. A unique nearer centre dominates as v→0 with fixed positive priors; an exact tie does not choose a unique source in soft inference. Hard first-position tie-breaking is a different operation. Do not evaluate a Gaussian density at v=0."}</Prose>
+<Prose>{"At v = 1 the log odds are −.405465 + 4 = 3.594535, so the share is 1/(1 + e^(−3.594535)) = .973261150. At v = .25 the log odds are −.405465 + 16 and the share is .999999831. At the midpoint 3 the distances tie at 4 and 4, so the share stays at the prior .4 for every positive v. A unique nearer centre dominates as v shrinks; an exact tie keeps the prior ratio, and hard first-position tie-breaking is a different operation."}</Prose>
 
 </details>
 
 </section><section className="lesson-exercise" data-lesson-exercise=""><H3>{"8. Changed conditional query"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" In section 14's joint mixture, change observed u=1 to 0. Find the conditional component means, variances, weights, mixture mean and total variance."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" A new joint mixture has two components with means (0, 0) and (3, −2), the same covariance [[1, .5], [.5, 1]] and weights .5/.5. Observe u = 1.2. Find each component's conditional mean and variance for v, the updated source weights, the mixture mean and the total variance."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Condition each component and then use marginal-u evidence to update source weights."}</Prose>
+<Prose>{"Condition each component first, then reweight the sources by their marginal densities of u."}</Prose>
 
 </details>
 
 <details><summary>Worked solution</summary>
 
-<Prose>{"The common correlation .5 gives conditional means 0 and 3, and variance .75 for each. Right's marginal likelihood relative to Left is exp(-2), so its weight is "}<InlineMath>{"1/(1+e^2)=.119202922"}</InlineMath>{"; Left is its complement. The mixture mean is 3 times that weight, .357608766. Total variance is "}<InlineMath>{".75+9w(1-w)"}</InlineMath>{", approximately 1.694942269. Keeping weights .5/.5 would incorrectly give mean 1.5; retaining only within variance would miss the between-source uncertainty."}</Prose>
+<Prose>{"The gain is .5, so the conditional means are 0 + .5(1.2 − 0) = .6 and −2 + .5(1.2 − 3) = −2.9, each with variance 1 − .25 = .75. The log ratio of the Right to the Left marginal density is −(1.8)²/2 + (1.2)²/2 = −.9, so the Right weight is 1/(1 + e^.9) = .289050497 and Left is .710949503. The mixture mean is .710949503 × .6 + .289050497 × (−2.9) = −.411676741. The total variance is .75 + w(1 − w)(3.5)² = .75 + 2.517378765 = 3.267378765. Keeping the weights at .5/.5 would give mean −1.15, and keeping only the within variance would miss the between-source spread."}</Prose>
 
 </details>
 
 </section><section className="lesson-exercise" data-lesson-exercise=""><H3>{"9. Units change density, not area"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" A Gaussian has mean 2 cm, SD .5 cm, query 2 cm and interval[1.5,2.5]cm. Convert to millimetres and interpret both peak and area."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" A Gaussian has mean 2 cm, SD .5 cm, query 2 cm and interval [1.5, 2.5] cm. Convert to millimetres and interpret both peak and area."}</Prose>
 
 <details><summary>Hint</summary>
 
@@ -918,13 +1033,13 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <details><summary>Worked solution</summary>
 
-<Prose>{"Mean 20 mm, SD 5 mm, variance 25mm² and endpoints 15/25 mm describe the same physical distribution. The peak changes from .797884561/cm to .079788456/mm. Both intervals span one SD on either side and have area .682689492. In the integral, density scaling 1/10 and width scaling 10 cancel."}</Prose>
+<Prose>{"Mean 20 mm, SD 5 mm, variance 25 mm² and endpoints 15/25 mm describe the same physical distribution. The peak changes from .797884561/cm to .079788456/mm. Both intervals span one SD on either side and have area .682689492. In the integral, density scaling 1/10 and width scaling 10 cancel."}</Prose>
 
 </details>
 
 </section><section className="lesson-exercise" data-lesson-exercise=""><H3>{"10. A different triangular factor"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" For covariance[[4,2],[2,2]] and displacement(2,2), trace the factor, whitened coordinates, squared distance and log density. Also explain why an asymmetric matrix must be rejected."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" For covariance [[4, 2], [2, 2]] and displacement (2, 2), trace the factor, whitened coordinates, squared distance and log density. Also explain why an asymmetric matrix must be rejected."}</Prose>
 
 <details><summary>Hint</summary>
 
@@ -934,13 +1049,13 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <details><summary>Worked solution</summary>
 
-<Prose>{""}<InlineMath>{"L=[[2,0],[1,1]]"}</InlineMath>{", so y1=2/2=1 and y2=(2-1×1)/1=1. D²=2 and logdet=2log2=log 4. In two dimensions, log density is "}<InlineMath>{"-[2\\log(2π)+\\log4+2]/2"}</InlineMath>{". Covariance symmetry represents the same paired cross moment in both cells; a genuinely asymmetric array is not that covariance. The factor domain check precedes returning a density."}</Prose>
+<Prose>{""}<InlineMath>{"L=[[2,0],[1,1]]"}</InlineMath>{", so y₁ = 2/2 = 1 and y₂ = (2 − 1×1)/1 = 1. D² = 2 and log det = 2 log 2 = log 4. In two dimensions, log density is "}<InlineMath>{"-[2\\log(2π)+\\log4+2]/2"}</InlineMath>{". Covariance symmetry represents the same paired cross moment in both cells; a genuinely asymmetric array is not that covariance. The factor domain check precedes returning a density."}</Prose>
 
 </details>
 
 </section><section className="lesson-exercise" data-lesson-exercise=""><H3>{"11. Independent components, dependent mixture"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" Two Gaussians have means(-1,-2)/(1,2), identity covariances and weights .5/.5. Compute total mean/covariance and diagnose independence."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" Two Gaussians have means (−1, −2)/(1, 2), identity covariances and weights .5/.5. Compute total mean/covariance and diagnose independence."}</Prose>
 
 <details><summary>Hint</summary>
 
@@ -950,13 +1065,13 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <details><summary>Worked solution</summary>
 
-<Prose>{"Mean 0. Each offset outer product is[[1,2],[2,4]], so total covariance is I plus that matrix, [[2,2],[2,5]]. Cross covariance 2 establishes marginal dependence even though coordinates are independent conditional on each component. The common hidden selector couples them."}</Prose>
+<Prose>{"Mean 0. Each offset outer product is [[1, 2], [2, 4]], so the total covariance is I plus that matrix, [[2, 2], [2, 5]]. Cross covariance 2 establishes marginal dependence even though coordinates are independent conditional on each component. The common hidden selector couples them."}</Prose>
 
 </details>
 
 </section><section className="lesson-exercise" data-lesson-exercise=""><H3>{"12. Permutation, ties and an output decision"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" (a) Fix means[-2,2], equal weights and unit variances. Use queries[-3,-1,1,3] and reference partition[0,0,1,1]. Swap all component state arrays and compare density, responsibilities, hard partition and ARI. Then inspect the separate exact-tie batch[-3,0,3] and a means-only swap with unequal weights. (b) Choose the argmax of(.40,.35,.25), then(.35,.40,.25), and compare each individual share with .5."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" (a) Two components have means −1 and 3, equal weights and unit variances. For the queries −2, 0, 2 and 4, swap the complete component arrays and compare density, responsibilities and hard labels. Then score the batch 5, 1, −3, whose middle query is an exact tie, before and after the swap. Finally, with weights .4/.6, swap only the means and compare the density at query 0. (b) A four-component share row is (.30, .28, .22, .20); then it becomes (.28, .30, .22, .20). Give the argmax each time and compare each share with .5."}</Prose>
 
 <details><summary>Hint</summary>
 
@@ -966,23 +1081,23 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <details><summary>Worked solution</summary>
 
-<Prose>{"(a) The untied labels are[0,0,1,1] before and[1,1,0,0] after. Density is unchanged and columns reverse; every same-group pair is preserved, so both partitions have ARI 1 relative to the declared reference. With the exact middle tie, first-position labels instead become[0,0,1]→[1,0,0], while pure renaming would give[1,1,0]. That middle observation changes groups, so unchanged ARI is not guaranteed for recomputed tied predictions. Density and column invariance remain true. Means-only swapping is not generally harmless, but equal weights and identical covariances are an exception. At query .25 with weights .25/.75, the supplied density changes .0726429020788005→.045374068583378446. (b) Winners are 0 then 1 even though no individual share exceeds .5. A separate threshold rule could abstain; it is not argmax or an NLL rule. These two rows are supplied responsibility examples, not fitted Iris outcomes."}</Prose>
+<Prose>{"(a) The untied labels are 0, 0, 1, 1 before the swap and 1, 1, 0, 0 after; the density at each query is unchanged (.120986106 at −2 and 4, .123201286 at 0 and 2) and the share columns exchange. For the tie batch, first-position argmax gives 1, 0, 0 before and 0, 0, 1 after; a pure renaming would give 0, 1, 1. The tied query 1 joins a different physical group, so an unchanged partition is not guaranteed under positional ties. Swapping only the means with weights .4/.6 changes the density at 0 from .099447399 to .146955174, so a partial swap is not a renaming. (b) The winners are component 0 and then component 1, although no share exceeds .5. A separate .5 threshold would abstain; it is neither argmax nor an NLL rule."}</Prose>
 
 </details>
 
 </section><section className="lesson-exercise" data-lesson-exercise=""><H3>{"13. Two passes and block size"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" On the six-row toy in section 9, compare one full-covariance update using block sizes 1 and 3 at regularization .05. Explain parameter, responsibility and centre timestamps, then give a memory argument."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" Four paired rows are (−2, 1), (−1, −1), (0, 0) and (2, 1). Start from means (−1, 0)/(1, 0), identity covariances and equal weights, and run one full-covariance update with .05 added to each new diagonal, once with blocks of 1 row and once with blocks of 2. Explain which state each pass uses, then give a memory argument."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Both passes must use the old state; the second uses newly computed centres."}</Prose>
+<Prose>{"Both passes evaluate shares under the old state; the second pass measures residuals from the new centres."}</Prose>
 
 </details>
 
 <details><summary>Worked solution</summary>
 
-<Prose>{"Pass 1 sums the same old responsibilities and merges their weighted centres. Pass 2 recomputes those same shares and sums residual products about the resulting new means. Both sizes give means approximately±1.539234825 with zero second coordinate and covariance diagonal(.680756152,.716666667); tiny cross entries reflect floating summation. The exact algebra is independent of partitioning the sum. A tolerance comparison, e.g1e-12 on this moderate fixture, admits roundoff without claiming bitwise equality. Reusing new parameters for a later block would change its shares and algorithm. Working storage keeps only B(d+K) row state plus Kd² parameter/scatter objects, not nKd residuals; X and requested output are separately accounted for."}</Prose>
+<Prose>{"Under the old state the Left shares are .982014, .880797, .5 and .017986, so the effective counts are 2.380797 and 1.619203 and the new weights are .595199 and .404801. The new means are (−1.179795, .050068) and (1.117125, .543970). Pass 2 recomputes the same old shares and accumulates residual products about those means; after dividing by N and adding .05, Left's covariance is [[.708152, −.380807], [−.380807, .837479]] and Right's is [[1.346001, .656680], [.656680, .445303]]. Both block sizes agree to within 3×10⁻¹⁶, because the algebra does not depend on how the sum is partitioned. Reusing new parameters for a later block would change its shares and define a different algorithm. Working storage needs only B(d + K) row state plus Kd² parameter and scatter objects, never an n × K × d residual array."}</Prose>
 
 </details>
 
@@ -998,7 +1113,7 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <details><summary>Worked solution</summary>
 
-<Prose>{"Weights 1 plus means 6 plus covariance 12/6/6/2 gives full 19,tied 13,diagonal 13,spherical 9. A shared matrix[[1,.5,0],[.5,1,0],[0,0,1]] is allowed by tied but its cross cells violate diagonal. Separate diagonal matrices diag(1,2,3) and diag(3,2,1) are allowed by diagonal but violate tied's shared-shape constraint. Both examples are positive definite. Equal dimension of a parameter space does not identify its members."}</Prose>
+<Prose>{"Weights 1 plus means 6 plus covariance 12/6/6/2 gives full 19, tied 13, diagonal 13 and spherical 9. A shared matrix [[1, .5, 0], [.5, 1, 0], [0, 0, 1]] is allowed by tied but its cross cells violate diagonal. Separate diagonal matrices diag(1,2,3) and diag(3,2,1) are allowed by diagonal but violate tied's shared-shape constraint. Both examples are positive definite. Equal dimension of a parameter space does not identify its members."}</Prose>
 
 </details>
 
@@ -1030,13 +1145,13 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <details><summary>Worked solution</summary>
 
-<Prose>{"Validation chooses full K=2; training BIC chooses full K=4. The reserved difference is -3.0112234685906634 minus(-2.8872488178783784)=-.123974650712285. The mixture lost to the baseline on these reserved rows. Recording resolution and the narrow component are useful diagnostics. They do not permit reselecting after test or converting an attributed historical aggregate into an absent saved membership list."}</Prose>
+<Prose>{"Validation chooses full K = 2; training BIC chooses full K = 4. The reserved difference is −3.011223469 − (−2.887248818) = −.123974651 nats per row. The mixture lost to the baseline on these reserved rows. Recording resolution and the narrow component are useful diagnostics. They do not permit reselecting after the test, and they do not turn the narrow component's parameters into a list of member rows."}</Prose>
 
 </details>
 
 </section><section className="lesson-exercise" data-lesson-exercise=""><H3>{"17. A new conditional block"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" One joint Gaussian has mean 0 and covariance[[4,2],[2,2]]. Observe u=2 and predict v. Explain empty-observed and repeated-index cases."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" One joint Gaussian has mean 0 and covariance [[4, 2], [2, 2]]. Observe u=2 and predict v. Explain empty-observed and repeated-index cases."}</Prose>
 
 <details><summary>Hint</summary>
 
@@ -1068,7 +1183,7 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 </section><section className="lesson-exercise" data-lesson-exercise=""><H3>{"19. A stronger mean prior"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" Change D62's prior mean strength "}<InlineMath>{"\\beta_0"}</InlineMath>{" from 1 to 2, keeping count 2, centre(1,0), scatter diag(.5,.25), prior mean 0, degrees 3 and W0=I. Compute the posterior factors and the mean-uncertainty term at its centre."}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" In the one-factor normal-Wishart update of section 15, change the prior mean strength "}<InlineMath>{"\\beta_0"}</InlineMath>{" from 1 to 2, keeping count 2, centre (1, 0), scatter diag(.5, .25), prior mean 0, degrees 3 and W₀ = I. Compute the posterior factors and the mean-uncertainty term at its centre."}</Prose>
 
 <details><summary>Hint</summary>
 
@@ -1078,13 +1193,13 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <details><summary>Worked solution</summary>
 
-<Prose>{"β=4, m=(.5,0), ν=5. The inverse scale is I+diag(1,.5)+(2×2/4)diag(1,0)=diag(3,1.5), hence W=diag(1/3,2/3). At x=m the displacement term is 0, but d/β=2/4=.5 remains. A query at the posterior centre does not remove uncertainty in the mean parameter."}</Prose>
+<Prose>{"β = 4, m = (.5, 0), ν = 5. The inverse scale is I + diag(1, .5) + (2×2/4)diag(1, 0) = diag(3, 1.5), hence W = diag(1/3, 2/3). At x = m the displacement term is 0, but d/β = 2/4 = .5 remains. A query at the posterior centre does not remove uncertainty in the mean parameter."}</Prose>
 
 </details>
 
 </section><section className="lesson-exercise" data-lesson-exercise=""><H3>{"20. A valid predictive with undefined variance"}</H3>
 
-<Prose>{""}<strong>{"Task."}</strong>{" A factor has ν=3,d2,β=1,W=I. Give its Student-t degrees and precision, then assess mean and covariance. Does ordinary BGM score or sample implement that integration?"}</Prose>
+<Prose>{""}<strong>{"Task."}</strong>{" A factor has ν = 3, d = 2, β = 1 and W = I. Give its Student-t degrees and precision, then assess mean and covariance. Does ordinary BGM score or sample implement that integration?"}</Prose>
 
 <details><summary>Hint</summary>
 
@@ -1094,7 +1209,7 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <details><summary>Worked solution</summary>
 
-<Prose>{"f=ν+1-d=2 and precision fβ/(1+β)W=I. The density is valid. Its mean exists because f>1, but covariance is not finite because f is not greater than 2. Ordinary expected-log scoring and plug-in Gaussian sampling are different computations, so neither can be called this integrated predictive without changing its implementation."}</Prose>
+<Prose>{"f = ν + 1 − d = 2 and the precision is fβ/(1+β)W = I. The density is valid. Its mean exists because f>1, but covariance is not finite because f is not greater than 2. Ordinary expected-log scoring and plug-in Gaussian sampling are different computations, so neither can be called this integrated predictive without changing its implementation."}</Prose>
 
 </details>
 
@@ -1104,9 +1219,9 @@ function Content(){return <div className="lesson-flow gmm-lesson"><Prose opening
 
 <Prose>{""}<strong>{"Hint."}</strong>{" Keep the training transform and reserved boundary fixed. A prospective recipe without results is not yet an experiment."}</Prose>
 
-<Prose>{""}<strong>{"Worked answer."}</strong>{" The complete answer file uses a deliberately "}<strong>{"constructed shifted stress fixture"}</strong>{", not a random sample or a real deployment: training values[-3,-2.5,-2,-1.5,1.5,2,2.5,3], validation[-2.25,-1.75,1.75,2.25], and a reserved central stress set[-.5,0,.5,1], in one declared arbitrary unit. No preprocessing changes these raw units. The two candidates are full scalar K=1 and K=2, one explicit start each, variance addition .05, seed 16,tolerance 1e-8,budget 50. Mean validation score selects K before stress evaluation. The reserved shift intentionally probes failure to transfer from separated groups into the centre; it is not an exchangeable generalization estimate."}</Prose>
+<Prose>{""}<strong>{"Worked answer."}</strong>{" The complete answer file uses a deliberately "}<strong>{"constructed shifted stress fixture"}</strong>{", not a random sample or a real deployment: training values [−3, −2.5, −2, −1.5, 1.5, 2, 2.5, 3], validation [−2.25, −1.75, 1.75, 2.25], and a reserved central stress set [−.5, 0, .5, 1], in one declared arbitrary unit. No preprocessing changes these raw units. The two candidates are full scalar K=1 and K=2, one explicit start each, variance addition .05, seed 16, tolerance 1e-8 and budget 50. Mean validation score selects K before stress evaluation. The reserved shift intentionally probes failure to transfer from separated groups into the centre; it is not an exchangeable generalization estimate."}</Prose>
 
-<Prose>{"K=1 records train/validation scores -2.2598391879870587/-2.1388714460515748 and 3 iterations. K=2 records -1.535754797399725/-1.2771341251319084 and 4 iterations; both converged by their ordinary numerical rule. Validation selects K=2. On the already declared shifted stress set it scores -5.32697716966358, versus baseline -1.799009694899501, difference -3.5279674747640795. A new query .25 has log density -6.578045695518035 and positional component ID 1. That ID is not proof that the central query is common. The diagnosed limitation is the changed sampling region, visible through density rather than concealed by a confident component choice. All choices and all outcomes are preserved below."}</Prose>
+<Prose>{"K=1 records train/validation scores -2.2598391879870587/-2.1388714460515748 and 3 iterations. K=2 records -1.535754797399725/-1.2771341251319084 and 4 iterations; both converged by their ordinary numerical rule. Validation selects K=2. On the already declared shifted stress set it scores -5.32697716966358, versus baseline -1.799009694899501, difference -3.5279674747640795. A new query .25 has log density -6.578045695518035 and positional component ID 1. That ID is not proof that the central query is common. The diagnosed limitation is the changed sampling region, visible through density rather than concealed by a confident component choice. All choices and all outcomes are listed below."}</Prose>
 
 <Prose>{"Complete worked-answer source and full recorded output for the separately declared shifted stress fixture."}</Prose>
 

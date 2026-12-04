@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import { cases, finite } from "../../../data/knn-reading-flow-model.js";
+import { LessonTable } from "../LessonElements.jsx";
 import { useReadingState } from "./Examples.jsx";
 export const num = (v, d = 6) => {
   if (v === null || v === undefined) return 'unavailable';
@@ -16,12 +17,13 @@ export function Figure({
 }) {
   return <figure className="knf-figure" data-knn-drawing={id} aria-label={label}>{children}<figcaption>{caption}</figcaption></figure>;
 }
+// Tables use the shared reader table, which stacks rows with their column labels in narrow columns.
 export function Table({
   headers,
   rows,
   caption
 }) {
-  return <div className="knf-scroll" tabIndex={0} role="region" aria-label={caption + '; horizontally scrollable'}><table><caption>{caption}</caption><thead><tr>{headers.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((row, i) => <tr key={i}>{row.map((v, j) => <td key={j}>{v}</td>)}</tr>)}</tbody></table></div>;
+  return <LessonTable caption={caption} headers={headers} rows={rows} />;
 }
 export function Numeric({
   label,
@@ -55,7 +57,7 @@ export function Numeric({
     setInvalid(false);
     onChange(next);
   };
-  return <div className="knf-number"><label htmlFor={id}>{label} ({bounds ?? min + "…" + max}{integer ? ", integer" : ""})</label><span className="knf-number-row"><button type="button" aria-label={'Decrease ' + label} onClick={() => navigate(-step)}>−</button><input id={id} type="number" step="any" value={draft} aria-invalid={invalid} aria-describedby={id + '-status'} onChange={e => update(e.target.value)} /><button type="button" aria-label={'Increase ' + label} onClick={() => navigate(step)}>+</button></span><span id={id + '-status'} className={invalid ? 'knf-error' : 'knf-valid'}>{invalid ? 'Invalid draft; retaining ' + num(value, 12) : 'Current: ' + num(value, 12)}</span></div>;
+  return <div className="knf-number"><label htmlFor={id}>{label} ({bounds ?? num(min) + "…" + num(max)}{integer ? ", integer" : ""})</label><span className="knf-number-row"><button type="button" aria-label={'Decrease ' + label} disabled={value <= min} onClick={() => navigate(-step)}>−</button><input id={id} type="number" step="any" min={min} max={max} value={draft} aria-invalid={invalid} aria-describedby={id + '-status'} onChange={e => update(e.target.value)} /><button type="button" aria-label={'Increase ' + label} disabled={value >= max} onClick={() => navigate(step)}>+</button></span><span id={id + '-status'} className={invalid ? 'knf-error' : 'knf-valid'}>{invalid ? 'Invalid draft; retaining ' + num(value, 12) : 'Current: ' + num(value, 12)}</span></div>;
 }
 export function Choices({
   label,
@@ -63,7 +65,7 @@ export function Choices({
   onChange,
   options
 }) {
-  return <div className="knf-choice" role="group" aria-label={label}><span>{label}</span><div>{options.map(([v, text]) => <button type="button" key={v} aria-pressed={value === v} onClick={() => onChange(v)}>{text}</button>)}</div></div>;
+  return <div className="knf-choice" role="group" aria-label={label}><span>{label}</span><div>{options.map(([v, text]) => <button type="button" key={String(v)} aria-pressed={value === v} onClick={() => onChange(v)}>{text}</button>)}</div></div>;
 }
 export function QueryControls({
   state,
@@ -71,17 +73,25 @@ export function QueryControls({
 }) {
   return <div className="knf-controls"><Numeric label="Query x₁" value={state.query[0]} min={0} max={6} onChange={v => state.setQuery([v, state.query[1]])} resetKey={state.resetKey} /><Numeric label="Query x₂" value={state.query[1]} min={0} max={6} onChange={v => state.setQuery([state.query[0], v])} resetKey={state.resetKey} />{extra}<button type="button" onClick={state.reset}>Reset connected query</button></div>;
 }
+// A drawing keeps its 16-unit labels at 1 CSS px per unit at the default text size, grows with
+// larger text, and shrinks to the column width instead of scrolling.
 export function Scene({
   label,
   width = 420,
   height = 420,
+  className = '',
   children
 }) {
-  return <div className="knf-scroll knf-scene" tabIndex={0} role="region" aria-label={label + '; horizontally scrollable'}><svg width={width} height={height} style={{
-      width: width / 16 + 'rem',
-      height: 'auto'
+  return <div className={'knf-scene ' + className}><svg width={width} height={height} style={{
+      width: width / 16 + 'rem'
     }} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}><title>{label}</title>{children}</svg></div>;
 }
+// Subscript inside an SVG label: a small downward shift with no added spacing, then the rest of
+// the label back on the baseline. 15 units keeps the subscript at 12 CSS px or more in a 390 px column.
+export const Sub = ({
+  children,
+  after = ''
+}) => <><tspan dy={3} fontSize={15}>{children}</tspan><tspan dy={-3}>{after}</tspan></>;
 export function Mark({
   row,
   x,
@@ -89,16 +99,16 @@ export function Mark({
   dim = false
 }) {
   const [dx, dy] = {
-    A1: [-12, 5],
-    A2: [12, 24],
-    A3: [-12, -13],
-    B1: [13, -10],
-    B2: [10, 22],
-    B3: [-12, -13],
-    C1: [-15, -15],
-    C2: [15, 23]
+    A1: [-12, 18],
+    A2: [12, 22],
+    A3: [-12, -10],
+    B1: [12, -10],
+    B2: [12, 20],
+    B3: [-12, -10],
+    C1: [-12, -12],
+    C2: [12, -8]
   }[row.id] || [10, -12];
-  return <g opacity={dim ? .3 : 1} className={'knf-class-' + row.label}>{row.label === 'A' ? <circle cx={x} cy={y} r={6} /> : row.label === 'B' ? <rect x={x - 6} y={y - 6} width={12} height={12} /> : <path d={`M${x},${y - 7}l7,13h-14Z`} />}<text x={x + dx} y={y + dy} textAnchor={dx < 0 ? 'end' : 'start'}>{row.id}</text></g>;
+  return <g opacity={dim ? .55 : 1} className={'knf-class-' + row.label}>{row.label === 'A' ? <circle cx={x} cy={y} r={6} /> : row.label === 'B' ? <rect x={x - 6} y={y - 6} width={12} height={12} /> : <path d={`M${x},${y - 7}l7,13h-14Z`} />}<text x={x + dx} y={y + dy} textAnchor={dx < 0 ? 'end' : 'start'}>{row.id}</text></g>;
 }
 export function Map({
   query = [3.1, 2.9],
@@ -114,7 +124,8 @@ export function Map({
     y = v => 355 - v * 50;
   return <Scene label={label}>
  <defs><clipPath id={clip}><rect x={60} y={55} width={300} height={300} /></clipPath></defs>
- {[0, 1, 2, 3, 4, 5, 6].map(v => <g key={v}><line className="knf-grid" x1={x(v)} x2={x(v)} y1={55} y2={355} /><line className="knf-grid" x1={60} x2={360} y1={y(v)} y2={y(v)} /><text x={x(v)} y={378} textAnchor="middle">{v}</text><text x={49} y={y(v) + 5} textAnchor="end">{v}</text></g>)}
+ <rect className="knf-frame" x={60} y={55} width={300} height={300} />
+ {[0, 1, 2, 3, 4, 5, 6].map(v => <g key={v}><line className="knf-tick" x1={x(v)} x2={x(v)} y1={355} y2={362} /><line className="knf-tick" x1={53} x2={60} y1={y(v)} y2={y(v)} /><text x={x(v)} y={380} textAnchor="middle">{v}</text><text x={47} y={y(v) + 5} textAnchor="end">{v}</text></g>)}
  <g clipPath={`url(#${clip})`}>{radius !== null && (metric === 'euclidean' ? <circle className="knf-contour" cx={x(query[0])} cy={y(query[1])} r={50 * radius} /> : <polygon className="knf-contour" points={(metric === 'manhattan' ? [[radius, 0], [0, radius], [-radius, 0], [0, -radius]] : [[radius, radius], [-radius, radius], [-radius, -radius], [radius, -radius]]).map(([dx, dy]) => `${x(query[0] + dx)},${y(query[1] + dy)}`).join(' ')} />)}
  {split && (split.axis === 0 ? <line className="knf-split" x1={x(split.split)} x2={x(split.split)} y1={55} y2={355} /> : <line className="knf-split" x1={60} x2={360} y1={y(split.split)} y2={y(split.split)} />)}
  {children?.({
@@ -123,11 +134,11 @@ export function Map({
       })}</g>
  {cases.map(row => <Mark key={row.id} row={row} x={x(row.point[0])} y={y(row.point[1])} dim={!selected.some(r => r.id === row.id)} />)}
  <path className="knf-query" d={`M${x(query[0]) - 7},${y(query[1]) - 7}l14,14m-14,0l14,-14`} />
- <text x={210} y={406} textAnchor="middle">Feature x₁ · equal axis units</text><text x={18} y={205} textAnchor="middle" transform="rotate(-90 18 205)">Feature x₂</text>
+ <text x={210} y={408} textAnchor="middle">Feature x₁ · equal axis units</text><text x={18} y={205} textAnchor="middle" transform="rotate(-90 18 205)">Feature x₂</text>
  </Scene>;
 }
 export function Legend() {
-  return <p className="knf-legend">● A · ■ B · ▲ C · × query; faded marks are excluded.</p>;
+  return <p className="knf-legend"><span className="knf-key-A">● A</span> · <span className="knf-key-B">■ B</span> · <span className="knf-key-C">▲ C</span> · × query; dashed amber line: the kth-row cutoff; faded marks are excluded.</p>;
 }
 export function Steps({
   items
@@ -143,10 +154,20 @@ export function Bars({
           width: Math.max(0, Math.min(100, value / max * 100)) + '%'
         }} /></div><output>{num(value)}</output></div>)}</div>;
 }
+const cellText = v => typeof v === 'number' ? num(v) : typeof v === 'string' ? v : null;
+// Every cell of a matrix gets the width of its widest short entry, so columns stay aligned when a
+// long row wraps onto further lines in a narrow column.
 export function Matrix({
   rows,
   label
 }) {
-  return <div className="knf-matrix-wrap"><span>{label}</span><div className="knf-scroll" tabIndex={0} role="region" aria-label={label + '; horizontally scrollable'}><div className="knf-matrix">{rows.map((row, i) => <div key={i}>{row.map((v, j) => <span key={j}>{typeof v === 'number' ? num(v) : v}</span>)}</div>)}</div></div></div>;
+  const widths = rows.flat().map(cellText).filter(t => t !== null && t.length <= 14).map(t => t.length);
+  const cell = Math.max(2, ...widths) * .72 + 1.1;
+  return <div className="knf-matrix-wrap"><span>{label}</span><div className="knf-matrix" role="group" aria-label={label} style={{
+      '--knf-cell': cell + 'em'
+    }}>{rows.map((row, i) => <div key={i}>{row.map((v, j) => {
+          const text = cellText(v);
+          return <span key={j} className={text !== null && text.length > 14 ? 'knf-text' : typeof v === 'number' ? 'knf-numeric' : undefined}>{typeof v === 'number' ? num(v) : v}</span>;
+        })}</div>)}</div></div>;
 }
 export { useReadingState };

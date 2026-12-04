@@ -1,0 +1,145 @@
+{
+ "topicId": "training-acceleration",
+ "row": {
+  "revision": 2,
+  "deliveryMode": "full",
+  "record": "docs/teaching/core-frameworks/training-acceleration/README.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-12-02T14:35:39.879798+00:00",
+   "manuscript": "src/learn/data/topics/training-acceleration.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/training-acceleration/TaFigures.jsx",
+   "files": {
+    "src/learn/data/topics/training-acceleration.jsx": "8fe46288eacaf1d2b0fa864d6d180a1a80037a1b91934437888856a52190b1a5",
+    "src/learn/components/lesson-labs/TrainingAccelerationLabs.jsx": "edc0cbe835172d2d35c89f1187bbccc6c58df55f7cacc1b4e3c37c7954baf563",
+    "src/learn/components/lesson-labs/training-acceleration/TaFigures.jsx": "b7e9db648081e3449cf1c11f585d0a80fd84587b7f484994da7bce131a8dad94",
+    "src/learn/components/lesson-labs/training-acceleration/TaShared.jsx": "fa2fd78dd00909ba5b1468982be08b1a60ade64b296d36404b9e16ae903d0ba4",
+    "src/learn/components/lesson-labs/training-acceleration/ta-reader.css": "3c3eec1153ba3114a5aa3edc1da4be0215e2ad6ca86f847467016816a73ecee9",
+    "src/learn/data/training-acceleration-models.js": "d9bff9abfff1975852a622421853a570e5c40114c52df030152d8510097d48ab",
+    "public/learn-code/training-acceleration/accumulation_bridge.py": "63a2ac2a39aedd70411243499ed2fa7c4d4db25375be721fa422e5d30285468f",
+    "public/learn-code/training-acceleration/checkpoint_bridge.py": "7e2734735c9eb58ecd6485affc4a1ca298bd779a0a1ce3d99f5840f4636a5cae"
+   }
+  },
+  "implementation": {
+   "status": "in-progress",
+   "reviewedFiles": {
+    "public/learn-code/training-acceleration/accumulation_bridge.py": "63a2ac2a39aedd70411243499ed2fa7c4d4db25375be721fa422e5d30285468f",
+    "public/learn-code/training-acceleration/checkpoint_bridge.py": "7e2734735c9eb58ecd6485affc4a1ca298bd779a0a1ce3d99f5840f4636a5cae",
+    "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+    "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+    "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+    "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+    "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+    "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+    "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+    "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+    "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+    "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+    "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+    "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+    "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+    "src/learn/components/lesson-labs/TrainingAccelerationLabs.jsx": "7d6c49e666cd03987010b7339b20c33b1764b3d62eeb9da5e53f2484580e2f1c",
+    "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+    "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+    "src/learn/components/lesson-labs/neural-lesson-neutral.css": "d4273f8dee9703647c6e54762c7f0e79ccaf1d2e868a31a3f9f7a82aa2758063",
+    "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+    "src/learn/data/curriculum/blueprints/training-acceleration.js": "fe846a5abc5769f095e5f20aad4d7f9a39a2b681e4604b1f7e51f39f3d5a9008",
+    "src/learn/data/topics/training-acceleration.jsx": "bcd3379310cd8d65cf59943a1ddb45b9d1176b0480b14e27313fd92a80851521",
+    "src/learn/data/training-acceleration-models.js": "486f90cf0aa574108ef7feaf7cfb37350c90d0e98f4c21fdc247a415387e8731",
+    "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+   },
+   "completedAt": "2026-09-28",
+   "presentationReviews": [
+    {
+     "date": "2026-10-22",
+     "record": "docs/teaching/reader-text-size/presentation-review.json",
+     "review": "docs/teaching/reader-text-size/README.md",
+     "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+    },
+    {
+     "date": "2026-11-27",
+     "record": "docs/teaching/table-presentation/presentation-review.json",
+     "review": "docs/teaching/table-presentation/README.md",
+     "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+    },
+    {
+     "date": "2026-11-27",
+     "record": "docs/teaching/code-presentation/presentation-review.json",
+     "review": "docs/teaching/code-presentation/README.md",
+     "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+    }
+   ]
+  },
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/core-frameworks/training-acceleration/README.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "src/learn/data/topics/training-acceleration.jsx",
+     "visualSpecifications": "docs/teaching/core-frameworks/training-acceleration/README.md",
+     "files": {
+      "docs/teaching/core-frameworks/training-acceleration/README.md": "04877bd56ee1aa8d82c4850815b261741f3ad4791aed601e80cf013c3c800e9a",
+      "public/learn-code/training-acceleration/accumulation_bridge.py": "63a2ac2a39aedd70411243499ed2fa7c4d4db25375be721fa422e5d30285468f",
+      "public/learn-code/training-acceleration/checkpoint_bridge.py": "7e2734735c9eb58ecd6485affc4a1ca298bd779a0a1ce3d99f5840f4636a5cae",
+      "src/learn/data/topics/training-acceleration.jsx": "bcd3379310cd8d65cf59943a1ddb45b9d1176b0480b14e27313fd92a80851521"
+     },
+     "completedAt": "2026-09-28"
+    },
+    "implementation": {
+     "status": "complete",
+     "reviewedFiles": {
+      "public/learn-code/training-acceleration/accumulation_bridge.py": "63a2ac2a39aedd70411243499ed2fa7c4d4db25375be721fa422e5d30285468f",
+      "public/learn-code/training-acceleration/checkpoint_bridge.py": "7e2734735c9eb58ecd6485affc4a1ca298bd779a0a1ce3d99f5840f4636a5cae",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+      "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+      "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+      "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+      "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+      "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+      "src/learn/components/lesson-labs/TrainingAccelerationLabs.jsx": "7d6c49e666cd03987010b7339b20c33b1764b3d62eeb9da5e53f2484580e2f1c",
+      "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+      "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+      "src/learn/components/lesson-labs/neural-lesson-neutral.css": "d4273f8dee9703647c6e54762c7f0e79ccaf1d2e868a31a3f9f7a82aa2758063",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/data/curriculum/blueprints/training-acceleration.js": "fe846a5abc5769f095e5f20aad4d7f9a39a2b681e4604b1f7e51f39f3d5a9008",
+      "src/learn/data/topics/training-acceleration.jsx": "bcd3379310cd8d65cf59943a1ddb45b9d1176b0480b14e27313fd92a80851521",
+      "src/learn/data/training-acceleration-models.js": "486f90cf0aa574108ef7feaf7cfb37350c90d0e98f4c21fdc247a415387e8731",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+     },
+     "completedAt": "2026-09-28",
+     "presentationReviews": [
+      {
+       "date": "2026-10-22",
+       "record": "docs/teaching/reader-text-size/presentation-review.json",
+       "review": "docs/teaching/reader-text-size/README.md",
+       "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+      },
+      {
+       "date": "2026-11-27",
+       "record": "docs/teaching/table-presentation/presentation-review.json",
+       "review": "docs/teaching/table-presentation/README.md",
+       "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+      },
+      {
+       "date": "2026-11-27",
+       "record": "docs/teaching/code-presentation/presentation-review.json",
+       "review": "docs/teaching/code-presentation/README.md",
+       "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+      }
+     ]
+    },
+    "nextAction": "None for this completed increment; do not begin another topic without a new user request."
+   }
+  ],
+  "nextAction": "Independent closure review of the skill-conformance corrections (step memory timeline, accumulation lab with buffer tracks, DDP all-reduce and unequal-count drawings, activation checkpointing, ZeRO stages, bit layouts, per-GPU memory lab with capacity line, rewritten practice 1 and 2), then promote implementation to complete."
+ }
+}

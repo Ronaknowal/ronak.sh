@@ -1,0 +1,45 @@
+{
+ "date": "2026-11-28",
+ "server": "vite preview of dist-fix-dsu on 5991, Edge persistent profile default_font_size 32",
+ "sweep": {
+  "390": {
+   "htmlFont": "32px",
+   "states": 49,
+   "statesWithIssues": 0,
+   "islandCounts": {
+    "checkerboard": "13 islands",
+    "all": "1 island"
+   },
+   "consoleErrors": 0
+  },
+  "768": {
+   "htmlFont": "32px",
+   "states": 49,
+   "statesWithIssues": 0,
+   "islandCounts": {
+    "checkerboard": "13 islands",
+    "all": "1 island"
+   },
+   "consoleErrors": 0
+  },
+  "1280": {
+   "htmlFont": "32px",
+   "states": 49,
+   "statesWithIssues": 0,
+   "islandCounts": {
+    "checkerboard": "13 islands",
+    "all": "1 island"
+   },
+   "consoleErrors": 0
+  }
+ },
+ "sweepChecks": "page overflow with all details open; SVG wider than column; text or circles outside SVG; text-text overlap; text on another node; line through text; line through a non-endpoint node; rows, tables and grid wider than column; literal undefined/null/NaN/Infinity. States: union lab 2 policies x 4 starts at both trace ends, plus 13 typed links including (7,7), 9, -1 and x; compression lab find 0-7 and find again on each result; islands ring plus centre, checkerboard, all open.",
+ "minfont": "smallest drawing label 15 px (root tags) at 390, 768 and 1280; island cell labels 26 px; no label under 12 px",
+ "closure": {
+  "wordbreak": "no broken words (after retitling two hyphenated panel titles)",
+  "boxedge": "no text crossing box edges",
+  "arrowtext": "no stroke-through-text hits"
+ },
+ "practice": "check-practice.mjs: answers recomputed, no leaks; see practice-check.json",
+ "verifiers": "scripts/verify-union-find-models.mjs passed; find-jsx-comma-text clean on both changed jsx files"
+}

@@ -1,0 +1,59 @@
+width 390 (screen 844): 32 controls, 28 over one screen, 4 changed no drawing
+  Move one prediction; watch which term moves: 15 controls; over 14; none 1; max 4839; min 975
+      Reset 4839
+      Prediction D1 3176
+      Prediction D2 2995
+      Prediction D3 2815
+      True target mean f 2634
+      Fresh-outcome spread σ 3445
+      Baseline: predictions 8, 10, 12 2176
+      Move the dots inward: 9, 10, 11 2020
+      Move them outward: 6, 10, 14 1863
+      Same average, no spread: 10, 10, 10 1706
+      Same spread, shifted up: 9, 11, 13 1497
+      Procedure B: 9, 9, 9 1340
+      Null: the same dots reordered, 12, 10, 8 1132
+      Null: move everything up 2 975
+  Enumerate every possible tiny training set: 17 controls; over 14; none 3; max 6842; min 2201
+      Reset 6842
+      Flat truth: curvature 0 4681
+      Null: probe 0, constant against line 4415
+      Null: no noise and no curvature 4201
+      Louder noise: σ = 1 4159
+      Five training inputs, constant against q 3930
+      Negative curvature: c = −1 3742
+      Edge probe: x = −1.5 3585
+      Training noise σ 3306
+      Probe input x 3125
+      Training designthree inputs at −1, 0, 1  2958
+      Reference degree0 · constant1 · line2 ·  2791
+      Candidate degree0 · constant1 · line2 ·  2624
+      Inspect one training worldworld 1: targe 2201
+width 1280 (screen 900): 32 controls, 24 over one screen, 4 changed no drawing
+  Move one prediction; watch which term moves: 15 controls; over 10; none 1; max 2287; min 482
+      Reset 2287
+      Prediction D1 1614
+      Prediction D2 1614
+      Prediction D3 1614
+      True target mean f 1338
+      Fresh-outcome spread σ 1338
+      Baseline: predictions 8, 10, 12 1217
+      Move the dots inward: 9, 10, 11 1155
+      Move them outward: 6, 10, 14 1050
+      Same average, no spread: 10, 10, 10 945
+  Enumerate every possible tiny training set: 17 controls; over 14; none 3; max 3123; min 1141
+      Reset 3123
+      Flat truth: curvature 0 2313
+      Null: probe 0, constant against line 2208
+      Null: no noise and no curvature 2103
+      Louder noise: σ = 1 1998
+      Five training inputs, constant against q 1931
+      Negative curvature: c = −1 1737
+      Edge probe: x = −1.5 1632
+      Training noise σ 1444
+      Probe input x 1308
+      Training designthree inputs at −1, 0, 1  1366
+      Reference degree0 · constant1 · line2 ·  1186
+      Candidate degree0 · constant1 · line2 ·  1141
+      Inspect one training worldworld 1: targe 1662
+

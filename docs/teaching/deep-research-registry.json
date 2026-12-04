@@ -1,14 +1,18 @@
 {
   "purpose": "Lessons that no longer need the full deep-dive research pass. Before revising a lesson, look up its stable ID here. If it is absent, the revision must start with the full deep-dive research (skills/lesson-authoring/references/teaching.md, 'Go deep on every topic') and record a coverage map; when the revision is complete, add the lesson here. If it is present, research only what the revision changes, new claims and time-sensitive material.",
-  "updatedOn": "2026-10-22",
+  "updatedOn": "2026-12-03",
   "topics": {
     "perceptrons-neurons-activation-functions": {
       "basis": "user decision",
-      "record": "docs/teaching/deep-learning-beginner/reading-flow.md"
+      "record": "docs/teaching/deep-learning-beginner/reading-flow.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/perceptrons-neurons-activation-functions/review.md"
     },
     "backpropagation-automatic-differentiation": {
       "basis": "user decision",
-      "record": "docs/teaching/deep-learning-beginner/reading-flow.md"
+      "record": "docs/teaching/deep-learning-beginner/reading-flow.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/backpropagation-automatic-differentiation/review.md"
     },
     "loss-functions-ce-mse-focal-contrastive-triplet": {
       "basis": "user decision",
@@ -16,19 +20,27 @@
     },
     "batch-layer-group-rms-normalization": {
       "basis": "user decision",
-      "record": "docs/teaching/deep-learning-beginner/reading-flow.md"
+      "record": "docs/teaching/deep-learning-beginner/reading-flow.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/batch-layer-group-rms-normalization/review.md"
     },
     "transfer-learning-fine-tuning-strategies": {
       "basis": "user decision",
-      "record": "docs/teaching/deep-learning-beginner/reading-flow.md"
+      "record": "docs/teaching/deep-learning-beginner/reading-flow.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/transfer-learning-fine-tuning-strategies/review.md"
     },
     "weight-initialization-xavier-kaiming-p": {
       "basis": "user decision",
-      "record": "docs/teaching/deep-learning-beginner/reading-flow.md"
+      "record": "docs/teaching/deep-learning-beginner/reading-flow.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/weight-initialization-xavier-kaiming-p/review.md"
     },
     "residual-connections-skip-connections": {
       "basis": "user decision",
-      "record": "docs/teaching/deep-learning-beginner/reading-flow.md"
+      "record": "docs/teaching/deep-learning-beginner/reading-flow.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/residual-connections-skip-connections/review.md"
     },
     "dropout-droppath-stochastic-depth": {
       "basis": "user decision",
@@ -144,7 +156,9 @@
     },
     "linear-logistic-regression": {
       "basis": "Full canonical treatments, original regression/existence/high-dimensional papers and current official solver/API research; complete14-section reading-flow manuscript and specialist coverage independently accepted, with five bounded findings closed. Shared integration remains separate.",
-      "record": "docs/teaching/classical-ml-reading-flow/linear-logistic-regression/reading-flow-revision.md"
+      "record": "docs/teaching/classical-ml-reading-flow/linear-logistic-regression/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/linear-logistic-regression/review.md"
     },
     "titans-multi-memory-architecture": {
       "basis": "Completed full deep-research reading-flow revision4 with independent design and complete-source closure; exact preserved science and current production/loading.",
@@ -162,7 +176,9 @@
       "basis": "Completed full specialist canonical/original-paper/official-doc research with complete reading-flow design, independent whole-source/correction closure and current production/loading integration.",
       "record": "docs/teaching/classical-ml-reading-flow/decision-trees-random-forests/reading-flow-integration.md",
       "coverageMap": "docs/teaching/classical-ml-reading-flow/decision-trees-random-forests/reading-flow-revision.md",
-      "review": "docs/teaching/classical-ml-reading-flow/decision-trees-random-forests/reading-flow-independent-review.md"
+      "review": "docs/teaching/classical-ml-reading-flow/decision-trees-random-forests/reading-flow-independent-review.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/decision-trees-random-forests/review.md"
     },
     "mini-batches-training-loops-gradient-accumulation": {
       "basis": "Full specialist research/design, independently assessed complete manuscript/source and correction closure, current production integration",
@@ -172,7 +188,9 @@
       "basis": "Completed full specialist canonical/original-paper/official-doc research, independent entire source and bounded correction review, and actual shared production/loading integration.",
       "record": "docs/teaching/classical-ml-reading-flow/k-nearest-neighbors-knn/reading-flow-integration.md",
       "coverageMap": "docs/teaching/classical-ml-reading-flow/k-nearest-neighbors-knn/reading-flow-design.md",
-      "review": "docs/teaching/classical-ml-reading-flow/k-nearest-neighbors-knn/reading-flow-independent-review.md"
+      "review": "docs/teaching/classical-ml-reading-flow/k-nearest-neighbors-knn/reading-flow-independent-review.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/k-nearest-neighbors-knn/review.md"
     },
     "neural-training-diagnostics-reproducible-experiments": {
       "basis": "Completed full specialist canonical/original-paper/official-doc research, independent entire source and bounded correction review, and actual shared production/loading integration.",
@@ -261,7 +279,9 @@
       "basis": "Completed full canonical/original-paper/official-documentation research, different whole-source review, bounded correction closure, current scoped production/loading and complementary actual-reader verification.",
       "record": "docs/teaching/classical-ml-reading-flow/gradient-boosted-trees-xgboost-lightgbm-catboost/reading-flow-integration.md",
       "coverageMap": "docs/teaching/classical-ml-reading-flow/gradient-boosted-trees-xgboost-lightgbm-catboost/reading-flow-design.md",
-      "review": "docs/teaching/classical-ml-reading-flow/gradient-boosted-trees-xgboost-lightgbm-catboost/reading-flow-independent-review.md"
+      "review": "docs/teaching/classical-ml-reading-flow/gradient-boosted-trees-xgboost-lightgbm-catboost/reading-flow-independent-review.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/gradient-boosted-trees-xgboost-lightgbm-catboost/review.md"
     },
     "spectral-graph-theory": {
       "basis": "Primary graph-spectrum/clustering/signal/electrical treatments and exact independently checked complete content/runtime/actual diagrams, canonical maintained library, documented NetworkX3.6.1 dataset provenance and source-current normal-production integration. Accessed passages and honest scope remain in research.md.",
@@ -329,14 +349,18 @@
       "record": "docs/teaching/classical-ml-reading-flow/support-vector-machines-svm/reading-flow-integration.md",
       "coverageMap": "docs/teaching/classical-ml-reading-flow/support-vector-machines-svm/reading-flow-design.md",
       "research": "docs/teaching/classical-ml-reading-flow/support-vector-machines-svm/reading-flow-research.md",
-      "review": "docs/teaching/classical-ml-reading-flow/support-vector-machines-svm/reading-flow-runtime-independent-review.md"
+      "review": "docs/teaching/classical-ml-reading-flow/support-vector-machines-svm/reading-flow-runtime-independent-review.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/support-vector-machines-svm/review.md"
     },
     "naive-bayes-probabilistic-classifiers": {
       "basis": "Completed full canonical/original-paper/official-documentation specialist research with entire independently accepted content and runtime, same-reviewer correction closure, and actual normal production/Reader/loading acceptance.",
       "record": "docs/teaching/classical-ml-reading-flow/naive-bayes-probabilistic-classifiers/reading-flow-integration.md",
       "coverageMap": "docs/teaching/classical-ml-reading-flow/naive-bayes-probabilistic-classifiers/reading-flow-design.md",
       "research": "docs/teaching/classical-ml-reading-flow/naive-bayes-probabilistic-classifiers/reading-flow-research.md",
-      "review": "docs/teaching/classical-ml-reading-flow/naive-bayes-probabilistic-classifiers/reading-flow-runtime-independent-review.md"
+      "review": "docs/teaching/classical-ml-reading-flow/naive-bayes-probabilistic-classifiers/reading-flow-runtime-independent-review.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/naive-bayes-probabilistic-classifiers/review.md"
     },
     "complex-numbers-fourier-laplace-transforms": {
       "basis": "Source-current canonical complex/Fourier/Laplace treatments, complete accepted437-line manuscript and all24 scratch/library programmes, fixed recorded-data/licence scope, complete source and separately inspected native/overview representation behavior, current normal-production/loading integration.",
@@ -412,7 +436,9 @@
       "record": "docs/teaching/classical-ml-reading-flow/ensemble-methods-stacking/reading-flow-integration.md",
       "coverageMap": "docs/teaching/classical-ml-reading-flow/ensemble-methods-stacking/reading-flow-design.md",
       "research": "docs/teaching/classical-ml-reading-flow/ensemble-methods-stacking/reading-flow-research.md",
-      "review": "docs/teaching/classical-ml-reading-flow/ensemble-methods-stacking/publication/normal-reader-integration-review.md"
+      "review": "docs/teaching/classical-ml-reading-flow/ensemble-methods-stacking/publication/normal-reader-integration-review.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/ensemble-methods-stacking/review.md"
     },
     "moe-training-expert-load-balancing": {
       "basis": "deep-dive coverage map",
@@ -459,7 +485,9 @@
     },
     "pca-dimensionality-reduction": {
       "basis": "Completed canonical treatments/original papers/official documentation, whole coverage/content/runtime review and current normal Reader integration",
-      "record": "docs/teaching/classical-ml-reading-flow/pca-dimensionality-reduction/publication/root-normal-integration-acceptance.json"
+      "record": "docs/teaching/classical-ml-reading-flow/pca-dimensionality-reduction/publication/root-normal-integration-acceptance.json",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/pca-dimensionality-reduction/review.md"
     },
     "dpo-direct-preference-optimization": {
       "basis": "deep-dive coverage map",
@@ -497,7 +525,9 @@
       "record": "docs/teaching/classical-ml-reading-flow/multi-label-multi-output-learning/reading-flow-integration.md",
       "coverageMap": "docs/teaching/classical-ml-reading-flow/multi-label-multi-output-learning/reading-flow-design.md",
       "research": "docs/teaching/classical-ml-reading-flow/multi-label-multi-output-learning/reading-flow-design-author-report.md",
-      "review": "docs/teaching/classical-ml-reading-flow/multi-label-multi-output-learning/publication/normal-layout-correction/independent-review/review.md"
+      "review": "docs/teaching/classical-ml-reading-flow/multi-label-multi-output-learning/publication/normal-layout-correction/independent-review/review.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/multi-label-multi-output-learning/review.md"
     },
     "stochastic-processes-markov-chains-brownian-motion-poisson": {
       "basis": "Complete researched reading-flow revision with different entire source/actual-paint acceptance and current normal delivery",
@@ -532,7 +562,9 @@
       "record": "docs/teaching/classical-ml-reading-flow/recommender-systems-collaborative-filtering-matrix-factorization/reading-flow-integration.md",
       "coverageMap": "docs/teaching/classical-ml-reading-flow/recommender-systems-collaborative-filtering-matrix-factorization/reading-flow-design.md",
       "research": "docs/teaching/classical-ml-reading-flow/recommender-systems-collaborative-filtering-matrix-factorization/reading-flow-research.md",
-      "review": "docs/teaching/classical-ml-reading-flow/recommender-systems-collaborative-filtering-matrix-factorization/publication/normal-reader-independent-review/normal-layout-closure.md"
+      "review": "docs/teaching/classical-ml-reading-flow/recommender-systems-collaborative-filtering-matrix-factorization/publication/normal-reader-independent-review/normal-layout-closure.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/recommender-systems-collaborative-filtering-matrix-factorization/review.md"
     },
     "grpo-rloo-kto-advanced-preference-methods": {
       "basis": "deep-dive coverage map",
@@ -559,7 +591,9 @@
       "record": "docs/teaching/classical-ml-reading-flow/survival-analysis-cox-regression-kaplan-meier-hazard-models/reading-flow-integration.md",
       "coverageMap": "docs/teaching/classical-ml-reading-flow/survival-analysis-cox-regression-kaplan-meier-hazard-models/reading-flow-design.md",
       "research": "docs/teaching/classical-ml-reading-flow/survival-analysis-cox-regression-kaplan-meier-hazard-models/reading-flow-scratch-research.md",
-      "review": "docs/teaching/classical-ml-reading-flow/survival-analysis-cox-regression-kaplan-meier-hazard-models/independent-content-review/normal-integration/closure/same-closure.md"
+      "review": "docs/teaching/classical-ml-reading-flow/survival-analysis-cox-regression-kaplan-meier-hazard-models/independent-content-review/normal-integration/closure/same-closure.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/survival-analysis-cox-regression-kaplan-meier-hazard-models/review.md"
     },
     "random-matrix-theory": {
       "basis": "Full primary research/complete content and source-bound different entire reading-flow integration",
@@ -573,7 +607,9 @@
       "record": "docs/teaching/classical-ml-reading-flow/clustering-evaluation-validation-silhouette-ari-nmi/reading-flow-integration.md",
       "coverageMap": "docs/teaching/classical-ml-reading-flow/clustering-evaluation-validation-silhouette-ari-nmi/reading-flow-design.md",
       "research": "docs/teaching/classical-ml-reading-flow/clustering-evaluation-validation-silhouette-ari-nmi/reading-flow-research-conservation.md",
-      "review": "docs/teaching/classical-ml-reading-flow/clustering-evaluation-validation-silhouette-ari-nmi/independent-normal-integration-review/review.md"
+      "review": "docs/teaching/classical-ml-reading-flow/clustering-evaluation-validation-silhouette-ari-nmi/independent-normal-integration-review/review.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/clustering-evaluation-validation-silhouette-ari-nmi/review.md"
     },
     "partial-differential-equations-conservation-boundary-conditions": {
       "basis": "Full primary research, complete explained content and DIFFERENT entire source/actual normal reading-flow integration",

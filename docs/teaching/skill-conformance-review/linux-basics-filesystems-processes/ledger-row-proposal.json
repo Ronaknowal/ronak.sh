@@ -1,0 +1,113 @@
+{
+  "revision": 3,
+  "deliveryMode": "full",
+  "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-11-27T10:28:19.000Z",
+    "manuscript": "src/learn/data/topics/linux-basics-filesystems-processes.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/LinuxFigures.jsx",
+    "files": {
+      "src/learn/data/topics/linux-basics-filesystems-processes.jsx": "1ee6243c315f9827654fcd5364cf3ac9ff6ab742b00582cdb40c55949829b20a",
+      "src/learn/components/lesson-labs/LinuxFigures.jsx": "38d024975dcb83042cde2a068ebe097c64bd25c1a748c172c916e40b05c3da5f",
+      "src/learn/components/lesson-labs/LinuxPathLab.jsx": "8bd25ff5e1d606ee43836b553c88304cefbac1c8aba2f0a18b26568f45c6cc1d",
+      "src/learn/components/lesson-labs/LinuxStreamsLab.jsx": "3d3518468bda5d39189eb14cb01093eb647e779060fdd35bd2133f4f728f89e9",
+      "src/learn/components/lesson-labs/LinuxProcessLab.jsx": "9f1ca9760b99307a44a088f759738ec9e838f0a4a3dcba539d283453d9c07481",
+      "src/learn/components/lesson-labs/PermissionLab.jsx": "2505874badc7a923f17aa87cce35b025923d38d30dcdbb1baa6ff17f20548260",
+      "src/learn/components/lesson-labs/linux-drawing.css": "87d9c6a39e4e2ce091d8c8b1ede1b2d37e32af85ab6d6457c4722e4c4b971691",
+      "src/learn/data/linux-command-examples.js": "dca5e5e84f3fa3949f1864690e4f17d681fc22a839db89c1b8914120378450f6",
+      "src/learn/data/linux-practice-examples.js": "81e8e069a09db0ecf689378ce074b40ace93acf272bb90393c0fcf50f09bfb56",
+      "src/learn/data/linux-path-model.js": "55e9075f0f41e66ef7908542984f3e4cdb0b7461792ead189cd694be7d7474cf",
+      "src/learn/data/linux-stream-model.js": "5dabd0d5eba577b56c72a92ab3601b26ce556705b78ff16039108822038267b0",
+      "src/learn/data/linux-process-model.js": "18a2b1ff92f7d286e7a7585d5e173632d81991b5ef80674f68322a941a5c1ee7",
+      "src/learn/data/linux-permission-model.js": "5a56d7365e1c484ad1a577913de0e617fc96990f75d4a4c8986341ea357562e0",
+      "src/learn/data/system-lesson-models.js": "737d99268fc8aa314220ae891a94425ff85a3686bb6f4bf1f303c0f63b2349d5"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+        "status": "complete"
+      },
+      "implementation": {
+        "status": "complete"
+      },
+      "record": "PROGRAMMING-REWRITE-LINUX.md",
+      "legacyReview": true
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:49.944Z",
+        "manuscript": "src/learn/data/topics/linux-basics-filesystems-processes.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/linux-basics-filesystems-processes.jsx": "5a44275c9838eda2024085f9f861024cdcd8cef3f86ae9bc9d9e05acae231804",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/linux-basics-filesystems-processes.js": "3dc45215ac4c44ecd41aba334d5b60a851476845478fa5694055e601d3ef5a62",
+          "src/learn/data/linux-command-examples.js": "61f0d9e6c02db72186a75ff9f8eb3997a0dc7bad15a8464e4e8876f8931b052c",
+          "src/learn/data/linux-practice-examples.js": "3b084e067369660093ef17ef83cbda1ba69934993dae6c8e8a87cbe9dacd461d"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:49.946Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/linux-basics-filesystems-processes.jsx": "5a44275c9838eda2024085f9f861024cdcd8cef3f86ae9bc9d9e05acae231804",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/LessonInvestigation.jsx": "0ade79e700801808e8b2de48818a5c9895ab04bdbf73251c0e13124ef0363bd5",
+          "src/learn/components/lesson-labs/lesson-investigations.css": "ea2d4645ec0cbaa96aa1833f9ff38d6f6b8c2f0d8882db8b6d76571bf7614c69",
+          "src/learn/components/lesson-labs/TerminalExample.jsx": "4abb94a941aa8d1d4086aea4879b05d0d36117aec1035676126b4407917c2784",
+          "src/learn/components/lesson-labs/PermissionLab.jsx": "d1e316014951872b0dc6d2497d7fd72cbc5e95a8c9e1260f96ff909d5953af33",
+          "src/learn/data/system-lesson-models.js": "ec44cceb082e350a59154481b2d2556fcb2384c767e7c86a9e5d952820a94936",
+          "src/learn/data/linux-permission-model.js": "063a998af9be107c8d703c9e9e42c9a2a2db6dd41e7818ac89d681beeabab14a",
+          "src/learn/components/lesson-labs/linux-permission-lab.css": "9e9133b0fe26cead4fdd91e21ad948f68ac731a4fe1013aba90727e38e72fc40",
+          "src/learn/components/lesson-labs/LinuxPathLab.jsx": "cb91c74a101e8a1f1e2a40b41cb157490342c4af65a040dbe8e0e60d13efd628",
+          "src/learn/data/linux-path-model.js": "3378a0c15e1e3add68948b4627ba559ffce0bbb0577ce7fadc597692aecdf5a5",
+          "src/learn/components/lesson-labs/linux-path-lab.css": "ee2c3f84719ec8e94e306c677843f4a6620604a41f34bd09f1ddd40f990852ba",
+          "src/learn/components/lesson-labs/LinuxStreamsLab.jsx": "067a839a7add3d0b3c21f8c4f20a5c64b42f0de498517e8e69f08303c89939fd",
+          "src/learn/data/linux-stream-model.js": "f85111a63d7ab25fc70dfbe0941ab35fb405856520059fab626d93cf8878f384",
+          "src/learn/components/lesson-labs/linux-streams-lab.css": "a07a6952a91334d44a1bcf1ae96607a9a30873162763a7ee5ede4ac7ec057691",
+          "src/learn/components/lesson-labs/LinuxProcessLab.jsx": "7173c63a8372384248d385a59d718a0a59cf7d3ee5f79ce4c4569caf9def8730",
+          "src/learn/data/linux-process-model.js": "0ded525abc162fca6b53de5746888fb56999b93bebdf6a228db488a0ad0390cd",
+          "src/learn/components/lesson-labs/linux-lesson.css": "fc6038c3495829cc802c73262418c37c3a5a55e4854729db4abb4a40bd344474",
+          "src/learn/data/linux-command-examples.js": "61f0d9e6c02db72186a75ff9f8eb3997a0dc7bad15a8464e4e8876f8931b052c",
+          "src/learn/data/linux-practice-examples.js": "3b084e067369660093ef17ef83cbda1ba69934993dae6c8e8a87cbe9dacd461d",
+          "src/learn/data/curriculum/blueprints/linux-basics-filesystems-processes.js": "3dc45215ac4c44ecd41aba334d5b60a851476845478fa5694055e601d3ef5a62"
+        }
+      },
+      "previousRevisions": [
+        {
+          "revision": 1,
+          "deliveryMode": "full",
+          "content": {
+            "status": "complete"
+          },
+          "implementation": {
+            "status": "complete"
+          },
+          "record": "PROGRAMMING-REWRITE-LINUX.md",
+          "legacyReview": true
+        }
+      ],
+      "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+    }
+  ],
+  "nextAction": "Closure review of docs/teaching/skill-conformance-review/linux-basics-filesystems-processes/review.md (Corrections), then coordinator CI and Reader check before recording implementation complete."
+}

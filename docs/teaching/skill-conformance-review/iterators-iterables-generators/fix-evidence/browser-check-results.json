@@ -1,0 +1,287 @@
+{
+ "real32-1280": {
+  "problems": [],
+  "sizes": {
+   "cursor-ownership": [
+    [
+     24.8,
+     28.9
+    ]
+   ],
+   "for-loop": [
+    [
+     24.8,
+     28.9
+    ]
+   ],
+   "generator-frame": [
+    [
+     22.7,
+     28.9
+    ]
+   ],
+   "eager-lazy": [
+    [
+     24.8,
+     26.8
+    ]
+   ],
+   "pipeline": [
+    [
+     24.8,
+     28.9
+    ]
+   ],
+   "tee-buffer": [
+    [
+     24.8,
+     28.9
+    ]
+   ],
+   "reusable-source": [
+    [
+     24.8,
+     28.9
+    ],
+    [
+     24.8,
+     28.9
+    ]
+   ]
+  },
+  "prosePx": "32px",
+  "html": "32px",
+  "overflow": 0,
+  "errors": [],
+  "sweepStates": 146,
+  "sweepProblems": []
+ },
+ "real32-768": {
+  "problems": [],
+  "sizes": {
+   "cursor-ownership": [
+    [
+     24.4,
+     28.5
+    ]
+   ],
+   "for-loop": [
+    [
+     24.4,
+     28.5
+    ]
+   ],
+   "generator-frame": [
+    [
+     22.4,
+     28.5
+    ]
+   ],
+   "eager-lazy": [
+    [
+     24.4,
+     26.4
+    ]
+   ],
+   "pipeline": [
+    [
+     24.4,
+     28.5
+    ]
+   ],
+   "tee-buffer": [
+    [
+     24.4,
+     28.5
+    ]
+   ],
+   "reusable-source": [
+    [
+     24.8,
+     28.9
+    ],
+    [
+     24.8,
+     28.9
+    ]
+   ]
+  },
+  "prosePx": "32px",
+  "html": "32px",
+  "overflow": 0,
+  "errors": [],
+  "sweepStates": 146,
+  "sweepProblems": []
+ },
+ "real32-390": {
+  "problems": [],
+  "sizes": {
+   "cursor-ownership": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "for-loop": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "generator-frame": [
+    [
+     11.3,
+     14.4
+    ]
+   ],
+   "eager-lazy": [
+    [
+     12.4,
+     13.4
+    ]
+   ],
+   "pipeline": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "tee-buffer": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "reusable-source": [
+    [
+     14,
+     16.3
+    ],
+    [
+     14,
+     16.3
+    ]
+   ]
+  },
+  "prosePx": "32px",
+  "html": "32px",
+  "overflow": 0,
+  "errors": [],
+  "sweepStates": 146,
+  "sweepProblems": []
+ },
+ "default-1280": {
+  "problems": [],
+  "sizes": {
+   "cursor-ownership": [
+    [
+     12.4,
+     14.5
+    ]
+   ],
+   "for-loop": [
+    [
+     12.4,
+     14.5
+    ]
+   ],
+   "generator-frame": [
+    [
+     11.4,
+     14.5
+    ]
+   ],
+   "eager-lazy": [
+    [
+     12.4,
+     13.4
+    ]
+   ],
+   "pipeline": [
+    [
+     12.4,
+     14.5
+    ]
+   ],
+   "tee-buffer": [
+    [
+     12.4,
+     14.5
+    ]
+   ],
+   "reusable-source": [
+    [
+     12.4,
+     14.4
+    ],
+    [
+     12.4,
+     14.4
+    ]
+   ]
+  },
+  "prosePx": "16px",
+  "html": "16px",
+  "overflow": 0,
+  "errors": [],
+  "sweepStates": 146,
+  "sweepProblems": []
+ },
+ "default-390": {
+  "problems": [],
+  "sizes": {
+   "cursor-ownership": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "for-loop": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "generator-frame": [
+    [
+     11.3,
+     14.4
+    ]
+   ],
+   "eager-lazy": [
+    [
+     12.4,
+     13.4
+    ]
+   ],
+   "pipeline": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "tee-buffer": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "reusable-source": [
+    [
+     12.4,
+     14.4
+    ],
+    [
+     12.4,
+     14.4
+    ]
+   ]
+  },
+  "prosePx": "16px",
+  "html": "16px",
+  "overflow": 0,
+  "errors": [],
+  "sweepStates": 146,
+  "sweepProblems": []
+ }
+}

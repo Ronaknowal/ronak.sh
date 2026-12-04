@@ -1,0 +1,172 @@
+{
+ "390": {
+  "tables": 63,
+  "wider": [],
+  "overflowCells": [],
+  "stacked": 63,
+  "excerpts": 11,
+  "scrollers": [
+   "",
+   ""
+  ],
+  "pan": 0,
+  "pageOverflow": 0,
+  "worstGaps": [
+   {
+    "job": "D20",
+    "gapPx": 880,
+    "screens": 0.88
+   },
+   {
+    "job": "D28",
+    "gapPx": 868,
+    "screens": 0.87
+   },
+   {
+    "job": "D49",
+    "gapPx": 676,
+    "screens": 0.68
+   },
+   {
+    "job": "D64",
+    "gapPx": 668,
+    "screens": 0.67
+   },
+   {
+    "job": "D19",
+    "gapPx": 582,
+    "screens": 0.58
+   },
+   {
+    "job": "D08",
+    "gapPx": 508,
+    "screens": 0.51
+   },
+   {
+    "job": "D06",
+    "gapPx": 466,
+    "screens": 0.47
+   },
+   {
+    "job": "D25",
+    "gapPx": 348,
+    "screens": 0.35
+   }
+  ],
+  "gapsOverOneScreen": []
+ },
+ "768": {
+  "tables": 63,
+  "wider": [],
+  "overflowCells": [],
+  "stacked": 40,
+  "excerpts": 11,
+  "scrollers": [
+   "",
+   ""
+  ],
+  "pan": 0,
+  "pageOverflow": 0,
+  "worstGaps": [
+   {
+    "job": "D20",
+    "gapPx": 490,
+    "screens": 0.49
+   },
+   {
+    "job": "D28",
+    "gapPx": 428,
+    "screens": 0.43
+   },
+   {
+    "job": "D19",
+    "gapPx": 373,
+    "screens": 0.37
+   },
+   {
+    "job": "D49",
+    "gapPx": 356,
+    "screens": 0.36
+   },
+   {
+    "job": "D64",
+    "gapPx": 348,
+    "screens": 0.35
+   },
+   {
+    "job": "D08",
+    "gapPx": 268,
+    "screens": 0.27
+   },
+   {
+    "job": "D06",
+    "gapPx": 259,
+    "screens": 0.26
+   },
+   {
+    "job": "D43",
+    "gapPx": 192,
+    "screens": 0.19
+   }
+  ],
+  "gapsOverOneScreen": []
+ },
+ "1280": {
+  "tables": 63,
+  "wider": [],
+  "overflowCells": [
+   "Preserved 120-row construction: 90 training/30 hel"
+  ],
+  "stacked": 36,
+  "excerpts": 11,
+  "scrollers": [
+   "",
+   ""
+  ],
+  "pan": 0,
+  "pageOverflow": 0,
+  "worstGaps": [
+   {
+    "job": "D20",
+    "gapPx": 490,
+    "screens": 0.49
+   },
+   {
+    "job": "D28",
+    "gapPx": 388,
+    "screens": 0.39
+   },
+   {
+    "job": "D19",
+    "gapPx": 373,
+    "screens": 0.37
+   },
+   {
+    "job": "D64",
+    "gapPx": 348,
+    "screens": 0.35
+   },
+   {
+    "job": "D49",
+    "gapPx": 316,
+    "screens": 0.32
+   },
+   {
+    "job": "D08",
+    "gapPx": 228,
+    "screens": 0.23
+   },
+   {
+    "job": "D06",
+    "gapPx": 207,
+    "screens": 0.21
+   },
+   {
+    "job": "D45",
+    "gapPx": 188,
+    "screens": 0.19
+   }
+  ],
+  "gapsOverOneScreen": []
+ }
+}

@@ -1,4 +1,6 @@
-"""Bounded content calculations; no web/runtime implementation."""
+"""Fit the constant baseline and both logistic pipelines on bank-additional.csv,
+evaluate the calibration timelines and the capacity examples, and write every
+per-case result to calculated-inputs.json beside this file."""
 from pathlib import Path
 import json
 import numpy as np
@@ -59,7 +61,7 @@ for name, duration in [("candidate_pre_call", False), ("unavailable_duration", T
     results[name]["iterations"] = model[-1].n_iter_.tolist()
     results[name]["featureNames"] = model[0].get_feature_names_out().tolist()
 
-# Original event/knowledge-time fixture; arrival versions never overwrite history.
+# The calibration history: each arrival is its own version and never overwrites history.
 records = [
     {"entity": "sensor_A", "event": 1, "available": 1, "version": 1, "value": 10},
     {"entity": "sensor_A", "event": 4, "available": 8, "version": 1, "value": 20},

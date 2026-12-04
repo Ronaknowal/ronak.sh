@@ -21,10 +21,10 @@ function Arrow({ from, to, color = INK, dashed = false }) {
     <path d={`M${to[0] - length * ux - 4 * uy},${to[1] - length * uy + 4 * ux} L${to[0]},${to[1]} L${to[0] - length * ux + 4 * uy},${to[1] - length * uy - 4 * ux}`} /></g>;
 }
 
-function Diamond({ plane, x, y, name, color = INK, radius = 6 }) {
+function Diamond({ plane, x, y, name, color = INK, radius = 6, labelDy }) {
   const cx = plane.X(x), cy = plane.Y(y), right = x > 1.8;
   return <g><path d={`M${cx},${cy - radius} l${radius},${radius} l${-radius},${radius} l${-radius},${-radius} Z`} fill="none" stroke={color} strokeWidth="2" />
-    {name && <text x={cx + (right ? -11 : 11)} y={cy + (y < 0 ? 25 : -10)} textAnchor={right ? 'end' : 'start'} fill={color}>{name}</text>}</g>;
+    {name && <text x={cx + (right ? -11 : 11)} y={cy + (labelDy ?? (y < 0 ? 25 : -10))} textAnchor={right ? 'end' : 'start'} fill={color}>{name}</text>}</g>;
 }
 
 function Plane({ width, correlation = 0.75, radius = 1, fill = false, showContour = true, coordinates = ['x₁', 'x₂'], meanLabelY = 405, children }) {
@@ -34,9 +34,9 @@ function Plane({ width, correlation = 0.75, radius = 1, fill = false, showContou
     <line x1={p.cx} x2={p.cx} y1={p.Y(3)} y2={p.Y(-3)} stroke={SECOND} />
     {[-3, -2, -1, 1, 2, 3].map(value => <g key={value}>
       <line x1={p.X(value)} x2={p.X(value)} y1={p.cy - 3} y2={p.cy + 3} stroke={FIRST} />
-      <text x={p.X(value)} y={p.cy + 25} textAnchor="middle" fill={FIRST}>{value}</text>
+      {Math.abs(value) > 1 && <text x={p.X(value)} y={p.cy + 25} textAnchor="middle" fill={FIRST}>{value < 0 ? '−' : ''}{Math.abs(value)}</text>}
       <line x1={p.cx - 3} x2={p.cx + 3} y1={p.Y(value)} y2={p.Y(value)} stroke={SECOND} />
-      <text x={p.cx - 13} y={p.Y(value) + 5} textAnchor="end" fill={SECOND}>{value}</text>
+      {Math.abs(value) > 1 && <text x={p.cx - 13} y={p.Y(value) + 5} textAnchor="end" fill={SECOND}>{value < 0 ? '−' : ''}{Math.abs(value)}</text>}
     </g>)}
     <text x={p.X(3) + 12} y={p.cy + 5} fill={FIRST}>{coordinates[0]}</text>
     <text x={p.cx + 12} y={p.Y(3) - 16} fill={SECOND}>{coordinates[1]}</text>
@@ -67,7 +67,7 @@ export function GaussianCovarianceObject() {
   const state = correlatedGaussian(1, 1);
   return <div>
     <GaussianDrawing id="D07" title="One paired measurement under a tilted density contour" width={430} height={width => geometry(width).Y(-3) + 105} adaptive
-      description="Constructed coordinate units on equal-aspect axes. Peach x1 and blue x2 retain their meanings in the covariance matrix below. Mean cross (0,0), query diamond (1,1), true displacement arrow and amber equal-density ellipse for covariance [[1,.75],[.75,1]].">
+      description="Constructed coordinate units on equal-aspect axes. Peach x₁ and blue x₂ keep their meanings in the covariance matrix below. Mean cross at (0,0), query diamond at (1,1), the displacement arrow between them and the amber equal-density ellipse for covariance [[1, 0.75], [0.75, 1]].">
       {width => <><text x="20" y="28">One pair of coordinates</text><Plane width={width} meanLabelY={geometry(width).Y(-3) + 85}>{p => <>
         <Arrow from={[p.cx, p.cy]} to={[p.X(1), p.Y(1)]} /><Diamond plane={p} x={1} y={1} name="(1, 1)" />
         <path d={`M${p.X(-1)},${p.Y(-3) + 20} v9 H${p.X(1)} v-9`} fill="none" stroke={FIRST} />
@@ -77,7 +77,7 @@ export function GaussianCovarianceObject() {
       </>}</Plane></>}
     </GaussianDrawing>
     <GaussianDrawing id="D07-matrix" title="The same coordinate order in covariance rows and columns" width={320} height={220} adaptive
-      description="Row and column one are peach x1; row and column two are blue x2. Diagonal cells are variances1,1. Both cross cells are covariance.75 and jointly determine the tilted shape."><Matrix values={state.covariance} /></GaussianDrawing>
+      description="Row and column one are peach x₁; row and column two are blue x₂. The diagonal cells are variances 1 and 1. Both cross cells are covariance 0.75 and together determine the tilted shape."><Matrix values={state.covariance} /></GaussianDrawing>
     <p className="gmm-figure-key"><span style={{ color: FIRST }}>Peach x₁</span> and <span style={{ color: SECOND }}>blue x₂</span> name the same coordinates on the plane and matrix. Diagonal variances are 1 and 1; both cross cells are 0.75. <span style={{ color: AMBER }}>Amber</span> traces equal density, rather than a class boundary.</p>
   </div>;
 }
@@ -93,24 +93,23 @@ export function GaussianResidualOuterProduct() {
       </>}</Plane></>}
     </GaussianDrawing>
     <GaussianDrawing id="D08-products" title="A column times the matching row produces four signed cells" width={320} height={310} adaptive
-      description={`Column d and row d transpose both have peach coordinate${number(x)} and blue coordinate${number(y)}. Four row-column products are${matrix.flat().map(number).join(', ')}.`}>
+      description={`Column d and row dᵀ both have peach coordinate ${number(x)} and blue coordinate ${number(y)}. The four row-column products are ${matrix.flat().map(number).join(', ')}.`}>
       <Matrix values={matrix} operands={residual} label="Column d × row dᵀ" />
       <text x="20" y="240">Each cell: row × column</text><text x="20" y="275">Cross: {number(x)} × {number(y)} = {number(matrix[0][1])}</text>
     </GaussianDrawing>
-    <p>Matrix operands and products are shown to four decimal places; the live result retains more digits and calculations use unrounded values.</p>
     <FlowControls key={reset}>
       <GaussianQuantity name="Residual coordinate 1" value={x} onChange={update(0)} min={-3} max={3} />
       <GaussianQuantity name="Residual coordinate 2" value={y} onChange={update(1)} min={-3} max={3} />
       <button type="button" onClick={() => { setResidual([2, -1]); setReset(v => v + 1); }}>Reset</button>
     </FlowControls>
-    <FlowReadout>The residual is <strong>({residual.map(number).join(', ')})</strong>; its outer product is <strong>[{matrix[0].map(number).join(', ')}; {matrix[1].map(number).join(', ')}]</strong>. Peach and blue operands retain their coordinate identity in both orientations. {x === 0 && y === 0 ? 'The zero residual contributes a zero matrix.' : 'This single rank-one contribution cannot be a nonsingular Gaussian covariance.'}</FlowReadout>
+    <FlowReadout>The residual is <strong>({residual.map(number).join(', ')})</strong>; its outer product is <strong>[{matrix[0].map(number).join(', ')}; {matrix[1].map(number).join(', ')}]</strong>. Peach and blue operands retain their coordinate identity in both orientations. {x === 0 && y === 0 ? 'The zero residual contributes a zero matrix.' : 'This single rank-one contribution cannot be a nonsingular Gaussian covariance.'} The drawing rounds operands to four decimals; the calculation uses unrounded values.</FlowReadout>
   </FlowLab>;
 }
 
 export function GaussianEigenaxisGeometry() {
   const major = Math.sqrt(1.75), minor = 0.5;
   return <div>
-    <GaussianDrawing id="D09" title="Wide and narrow directions supply two semiaxes" width={430} height={420} adaptive description="Orthogonal u plus and u minus directions. Amber wide radius sqrt1.75 and white narrow radius .5 run from mean to contour D squared1; dashed opposite halves complete their axes.">
+    <GaussianDrawing id="D09" title="Wide and narrow directions supply two semiaxes" width={430} height={420} adaptive description="Orthogonal directions u₊ and u₋. The amber wide radius √1.75 and the white narrow radius 0.5 run from the mean to the D² = 1 contour; dashed opposite halves complete their axes.">
       {width => <><text x="20" y="28">D² = 1; radii from the mean</text><Plane width={width}>{p => <>
         {[[major, major, AMBER, 'u₊'], [minor, -minor, INK, 'u₋']].map(([a, b, color, name]) => <g key={name}>
           <Arrow color={color} from={[p.cx, p.cy]} to={[p.X(a / Math.SQRT2), p.Y(b / Math.SQRT2)]} />
@@ -120,24 +119,24 @@ export function GaussianEigenaxisGeometry() {
       </>}</Plane></>}
     </GaussianDrawing>
     <GaussianDrawing id="D09-products" title="Matrix rows multiply each direction into a scaled copy" width={320} height={540} adaptive
-      description="The same covariance multiplies column u plus (1,1)/sqrt2 into (1.75,1.75)/sqrt2, hence1.75u plus. Column u minus (1,-1)/sqrt2 gives (.25,-.25)/sqrt2, hence.25u minus. Each output is the dot product of one matrix row with the input column.">
+      description="The same covariance multiplies the column u₊ = (1,1)/√2 into (1.75,1.75)/√2, which is 1.75 u₊. The column u₋ = (1,−1)/√2 gives (0.25,−0.25)/√2, which is 0.25 u₋. Each output is the dot product of one matrix row with the input column.">
       {[['u₊', ['1/√2', '1/√2'], ['1.75/√2', '1.75/√2'], '1.75'], ['u₋', ['1/√2', '−1/√2'], ['0.25/√2', '−0.25/√2'], '0.25']].map(([axis, vector, result, variance], index) => {
         const y = 70 + index * 255;
         return <g key={axis}>
           <text x="20" y={y - 42}>Multiply Σ by {axis}</text>
           <text x="48" y={y}>1</text><text x="82" y={y}>.75</text><text x="40" y={y + 56}>.75</text><text x="88" y={y + 56}>1</text>
           <path d={`M32,${y - 19} h-6 v88 h6 M107,${y - 19} h6 v88 h-6`} fill="none" stroke={INK} />
-          <text x="122" y={y + 28} textAnchor="middle">×</text>
-          {vector.map((v, row) => <text key={row} x="167" y={y + row * 56} textAnchor="middle">{v}</text>)}
-          <path d={`M135,${y - 19} h-5 v88 h5 M197,${y - 19} h5 v88 h-5`} fill="none" stroke={INK} />
-          <text x="213" y={y + 28}>=</text>
-          {result.map((v, row) => <text key={row} x="270" y={y + row * 56} textAnchor="middle">{v}</text>)}
+          <text x="120" y={y + 28} textAnchor="middle">×</text>
+          {vector.map((v, row) => <text key={row} x="160" y={y + row * 56} textAnchor="middle">{v}</text>)}
+          <path d={`M132,${y - 19} h-5 v88 h5 M188,${y - 19} h5 v88 h-5`} fill="none" stroke={INK} />
+          <text x="200" y={y + 28}>=</text>
+          {result.map((v, row) => <text key={row} x="250" y={y + row * 56} textAnchor="middle">{v}</text>)}
           <text x="20" y={y + 113}>Each output: row · column</text><text x="20" y={y + 151}>The result is {variance} {axis}</text>
         </g>;
       })}
     </GaussianDrawing>
     <p>Along u₊, Σu₊ = 1.75u₊ and radius √1.75 = <strong>{number(major)}</strong>: standardized squared contributions are 1.75 ÷ 1.75 = 1 and 0. Along u₋, Σu₋ = 0.25u₋ and radius 0.5: contributions are 0 and 0.25 ÷ 0.25 = 1. Both endpoints lie on D² = 1.</p>
-    <GaussianDrawing id="D09-identity" title="Identity covariance has equal radii and no preferred basis" width={320} height={260} adaptive description="Separate identity covariance: radius-one circle illustrated with the same diagonal orthogonal basis. Either axis can reverse sign or the basis rotate without changing the circle.">
+    <GaussianDrawing id="D09-identity" title="Identity covariance has equal radii and no preferred basis" width={320} height={260} adaptive description="A separate identity covariance: a radius-one circle drawn with the same diagonal orthogonal basis. Either axis can reverse sign, or the basis can rotate, without changing the circle.">
       <text x="20" y="28">Separate case: Σ = I</text><circle cx="160" cy="135" r="70" fill="none" stroke={AMBER} />
       <path d="M110.5025,184.4975 L209.4975,85.5025 M110.5025,85.5025 L209.4975,184.4975" stroke={INK} strokeDasharray="4 3" fill="none" />
       <path d="M154,135 h12 M160,129 v12" stroke={AMBER} /><text x="213" y="81">u₊</text><text x="213" y="205">u₋</text><text x="20" y="245">Equal radii: 1 and 1</text>
@@ -150,14 +149,14 @@ function ProjectionSum({ name, state, color }) {
   const squares = state.projections.map(value => value * value);
   return <div>
     <GaussianDrawing id={`D10-${name}`} title={`${name}'s two standardized contributions enter one sum`} width={400} height={300} adaptive
-      description={`${name} projections (${state.projections.map(number).join(', ')}); their squares divide by (1.75,.25), giving (${state.contributions.map(number).join(', ')}); sum${number(state.squaredDistance)}.`}>
+      description={`${name} projections (${state.projections.map(number).join(', ')}); their squares divide by 1.75 and 0.25, giving (${state.contributions.map(number).join(', ')}); sum ${number(state.squaredDistance)}.`}>
       {width => <>
         <text x="20" y="28" fill={color}>{name}: square, divide, add</text>
         {[['u₊', squares[0], 1.75], ['u₋', squares[1], 0.25]].map(([axis, square, variance], index) => {
           const x = index ? width - 72 : 72;
           return <g key={axis}><text x={x} y="69" textAnchor="middle">{axis}</text>
             <text x={x} y="105" textAnchor="middle">{flowNumber(square, 6)} ÷ {variance}</text>
-            <text x={x} y="141" textAnchor="middle">{number(state.contributions[index])}</text><path d={`M${x},155 V185 H${width / 2}`} fill="none" stroke={color} /></g>;
+            <text x={x} y="141" textAnchor="middle">{number(state.contributions[index])}</text><path d={`M${x},155 V185 H${width / 2 + (index ? 12 : -12)}`} fill="none" stroke={color} /></g>;
         })}
         <circle cx={width / 2} cy="185" r="12" fill="#090909" stroke={color} /><text x={width / 2} y="191" textAnchor="middle">+</text>
         <Arrow from={[width / 2, 198]} to={[width / 2, 226]} color={color} /><text x={width / 2} y="257" textAnchor="middle">D² = {number(state.squaredDistance)}</text>
@@ -170,13 +169,13 @@ function ProjectionSum({ name, state, color }) {
 export function GaussianDirectionalCosts() {
   const p = correlatedGaussian(1, 1), q = correlatedGaussian(1, -1);
   return <div>
-    <GaussianDrawing id="D10" title="Equal-length queries have different directional projections" width={430} height={420} adaptive description="White P(1,1) and rose Q(1,-1) both have squared ordinary distance2. P projects onto itself along u plus and onto the mean along u minus; Q has the reverse feet. Nested rings retain the two zero feet.">
+    <GaussianDrawing id="D10" title="Equal-length queries have different directional projections" width={430} height={420} adaptive description="White P (1,1) and rose Q (1,−1) both have ordinary squared distance 2. P projects onto itself along u₊ and onto the mean along u₋; Q has the reverse feet. Nested rings mark the two zero feet.">
       {width => <><text x="20" y="28">Same length: P and Q</text><Plane width={width}>{g => <>
         <line x1={g.X(-2)} x2={g.X(2)} y1={g.Y(-2)} y2={g.Y(2)} stroke={MUTED} strokeDasharray="4 4" />
         <line x1={g.X(-2)} x2={g.X(2)} y1={g.Y(2)} y2={g.Y(-2)} stroke={MUTED} strokeDasharray="2 3" />
         <Arrow from={[g.cx, g.cy]} to={[g.X(1), g.Y(1)]} dashed /><Arrow from={[g.cx, g.cy]} to={[g.X(1), g.Y(-1)]} color={QUERY_Q} dashed />
         <circle cx={g.cx} cy={g.cy} r="9" fill="none" stroke={INK} /><circle cx={g.cx} cy={g.cy} r="5" fill="none" stroke={QUERY_Q} />
-        <Diamond plane={g} x={1} y={1} name="P" /><Diamond plane={g} x={1} y={-1} name="Q" color={QUERY_Q} />
+        <Diamond plane={g} x={1} y={1} name="P" labelDy={6} /><Diamond plane={g} x={1} y={-1} name="Q" color={QUERY_Q} labelDy={-4} />
         <text x={g.X(2)} y={g.Y(2) - 8}>u₊</text><text x={g.X(2)} y={g.Y(-2) + 23}>u₋</text>
       </>}</Plane></>}
     </GaussianDrawing>
@@ -186,16 +185,16 @@ export function GaussianDirectionalCosts() {
   </div>;
 }
 
-function CorrelationPanel({ correlation, point, reference }) {
+function CorrelationPanel({ correlation, point, reference, caption = true }) {
   const p = correlatedGaussian(...point, correlation), q = correlatedGaussian(1, -1, correlation), coincident = point[0] === 1 && point[1] === -1;
   return <div>
     <GaussianDrawing id={reference ? 'D11-reference' : 'D11-current'} title={reference ? 'Fixed zero-correlation reference' : 'Changed correlation with the same query identities'} width={430} height={420} adaptive
-      description={`Correlation${number(correlation)}, fixed marginal variances1,1. White P(${point.map(number).join(', ')}) and rose Q(1,-1) retain actual coordinates. Coincident queries have nested diamonds.`}>
+      description={`Correlation ${number(correlation)}, fixed marginal variances 1 and 1. White P (${point.map(number).join(', ')}) and rose Q (1, −1) keep their coordinates. Coincident queries have nested diamonds.`}>
       {width => <><text x="20" y="28">{reference ? 'Fixed reference: ρ = 0' : `Changed: ρ = ${number(correlation)}`}</text><Plane width={width} correlation={correlation}>{g => <>
         <Diamond plane={g} x={point[0]} y={point[1]} name={coincident ? '' : 'P'} /><Diamond plane={g} x={1} y={-1} name={coincident ? 'P = Q' : 'Q'} radius={coincident ? 3 : 6} color={QUERY_Q} />
       </>}</Plane></>}
     </GaussianDrawing>
-    <p>Σ = [1, {number(correlation)}; {number(correlation)}, 1]. White P: D² <strong>{number(p.squaredDistance)}</strong>, density <strong>{number(p.density)}</strong>. Rose Q: D² <strong>{number(q.squaredDistance)}</strong>, density <strong>{number(q.density)}</strong>. Density units are reciprocal square coordinate units.</p>
+    {caption && <p>Σ = [1, {number(correlation)}; {number(correlation)}, 1]. White P: D² <strong>{number(p.squaredDistance)}</strong>, density <strong>{number(p.density)}</strong>. Rose Q: D² <strong>{number(q.squaredDistance)}</strong>, density <strong>{number(q.density)}</strong>. Density units are reciprocal square coordinate units.</p>}
   </div>;
 }
 
@@ -204,14 +203,15 @@ export function GaussianCorrelationComparison() {
   const p = correlatedGaussian(state.x, state.y, state.correlation), q = correlatedGaussian(1, -1, state.correlation);
   const update = key => value => setState(prior => ({ ...prior, [key]: value }));
   return <FlowLab id="gmm-d11" label="Change correlation beside the fixed independent reference">
-    <div className="gmm-correlation-planes"><CorrelationPanel correlation={0} point={[state.x, state.y]} reference /><CorrelationPanel correlation={state.correlation} point={[state.x, state.y]} /></div>
+    <CorrelationPanel correlation={state.correlation} point={[state.x, state.y]} caption={false} />
     <FlowControls key={reset}>
       <GaussianQuantity name="Correlation ρ" value={state.correlation} onChange={update('correlation')} min={-0.9} max={0.9} step={0.05} />
       <GaussianQuantity name="P coordinate 1" value={state.x} onChange={update('x')} min={-3} max={3} />
       <GaussianQuantity name="P coordinate 2" value={state.y} onChange={update('y')} min={-3} max={3} />
       <button type="button" onClick={() => { setState({ correlation: 0.75, x: 1, y: 1 }); setReset(v => v + 1); }}>Reset</button>
     </FlowControls>
-    <FlowReadout>Cross covariance <strong>{number(state.correlation)}</strong>; both marginal variances stay one. P density <strong>{number(p.density)}</strong>; Q density <strong>{number(q.density)}</strong>. {state.x === 1 && state.y === -1 ? 'The queries coincide and have equal density.' : p.density === q.density ? 'Their heights are equal.' : `${p.density > q.density ? 'P' : 'Q'} has the higher density.`} The fixed reference shares these same query coordinates.</FlowReadout>
+    <FlowReadout>Σ = [1, {number(state.correlation)}; {number(state.correlation)}, 1]; both marginal variances stay one. White P: D² <strong>{number(p.squaredDistance)}</strong>, density <strong>{number(p.density)}</strong>. Rose Q: D² <strong>{number(q.squaredDistance)}</strong>, density <strong>{number(q.density)}</strong> per square coordinate unit. {state.x === 1 && state.y === -1 ? 'The queries coincide and have equal density.' : p.density === q.density ? 'Their heights are equal.' : `${p.density > q.density ? 'P' : 'Q'} has the higher density.`} The zero-correlation reference below uses the same query coordinates.</FlowReadout>
+    <CorrelationPanel correlation={0} point={[state.x, state.y]} reference />
   </FlowLab>;
 }
 
@@ -219,16 +219,24 @@ export function GaussianRegionMass() {
   const [radius, setRadius] = useState(1), [reset, setReset] = useState(0);
   const probability = radius === 0 ? 0 : -Math.expm1(-(radius ** 2) / 2), oneDimensional = normalInterval(-radius, radius);
   return <FlowLab id="gmm-d12" label="Change the radius of a two-dimensional Gaussian probability region">
-    <div className="gmm-correlation-planes">{[[0.75, 'original', ['x₁', 'x₂']], [0, 'whitened', ['y₁', 'y₂']]].map(([correlation, name, axes]) =>
-      <GaussianDrawing key={name} id={`D12-${name}`} title={name === 'original' ? 'Radius stretches the Gaussian ellipse' : 'The same radius in whitened coordinates'} width={430} height={420} adaptive
-        description={`${name} coordinates, standardized radius${number(radius)}. Shaded probability${number(probability)}; zero has no enclosed region.`}>
-        {width => <><text x="20" y="28">{name === 'original' ? 'Original coordinates: ellipse' : 'Whitened coordinates: circle'}</text><Plane width={width} correlation={correlation} radius={radius} fill coordinates={axes} /></>}
-      </GaussianDrawing>)}
-    </div>
-    <p>Both regions represent two-dimensional probability <strong>{number(probability)}</strong>, although coordinate areas differ. The one-dimensional interval [−R, R] has probability <strong>{number(oneDimensional)}</strong>: a different event in a different dimension.</p>
+    <GaussianDrawing id={'D12-original'} title="Radius stretches the Gaussian ellipse" width={430} height={420}
+      description={`Original coordinates, standardized radius ${number(radius)}. Shaded probability ${number(probability)}; radius zero has no enclosed region.`}>
+      {width => <><text x="20" y="28">Original coordinates: ellipse</text><Plane width={width} correlation={0.75} radius={radius} fill coordinates={['x₁', 'x₂']} /></>}
+    </GaussianDrawing>
     <FlowControls key={reset}><GaussianQuantity name="Standardized radius R" value={radius} onChange={setRadius} min={0} max={3} /><button type="button" onClick={() => { setRadius(1); setReset(v => v + 1); }}>Reset</button></FlowControls>
     <FlowReadout>Radius <strong>{number(radius)}</strong> encloses two-dimensional probability <strong>{number(probability)}</strong>. {radius === 0 ? 'The region has zero area and probability.' : `Ellipse semiaxes: ${number(radius * Math.sqrt(1.75))} and ${number(radius * 0.5)} coordinate units.`} A density region is not an uncertainty interval for an estimated mean.</FlowReadout>
+    <GaussianDrawing id={'D12-whitened'} title="The same radius in whitened coordinates" width={430} height={420}
+      description={`Whitened coordinates, standardized radius ${number(radius)}. Shaded probability ${number(probability)}; radius zero has no enclosed region.`}>
+      {width => <><text x="20" y="28">Whitened coordinates: circle</text><Plane width={width} correlation={0} radius={radius} fill coordinates={['y₁', 'y₂']} /></>}
+    </GaussianDrawing>
+    <p>Both regions represent two-dimensional probability <strong>{number(probability)}</strong>, although coordinate areas differ. The one-dimensional interval [−R, R] has probability <strong>{number(oneDimensional)}</strong>: a different event in a different dimension.</p>
   </FlowLab>;
+}
+
+export function GaussianFixedFactor() {
+  return <GaussianDrawing id="D13-factor" title="The lower factor keeps its zero upper cell" width={320} height={250} description="Fixed L = [[1, 0], [0.75, √7/4]] with positive diagonals; its product with its transpose is the covariance [[1, 0.75], [0.75, 1]]. The displayed lower diagonal is rounded to 0.6614; the solve uses the exact value √7/4.">
+    <Matrix values={[[1, 0], [0.75, Math.sqrt(7) / 4]]} label="Lower factor L" rowLabels={['d₁', 'd₂']} columnLabels={['y₁', 'y₂']} /><text x="20" y="239">Σ = L Lᵀ; upper entry is 0</text>
+  </GaussianDrawing>;
 }
 
 export function GaussianTriangularSolve() {
@@ -237,11 +245,7 @@ export function GaussianTriangularSolve() {
   const squared = y1 * y1 + y2 * y2, logdet = 2 * Math.log(diagonal), state = correlatedGaussian(...query);
   const update = index => value => setQuery(prior => prior.map((entry, slot) => slot === index ? value : entry));
   return <FlowLab id="gmm-d13" label="Solve through a fixed Cholesky factor for a changed query">
-    <GaussianDrawing id="D13-factor" title="The lower factor retains its zero upper cell" width={320} height={250} adaptive description="Fixed L[[1,0],[.75,sqrt7/4]], positive diagonals; product with its transpose is covariance[[1,.75],[.75,1]].">
-      <Matrix values={[[1, 0], [0.75, diagonal]]} label="Lower factor L" rowLabels={['d₁', 'd₂']} columnLabels={['y₁', 'y₂']} /><text x="20" y="239">Σ = L Lᵀ; upper entry is 0</text>
-    </GaussianDrawing>
-    <p>The displayed lower diagonal is rounded to 0.6614; the solve uses its exact value √7/4.</p>
-    <GaussianDrawing id="D13" title="The first solved coordinate feeds the second row" width={400} height={480} adaptive description={`y1=d1=${number(y1)}; y2=(d2-.75y1)/(sqrt7/4)=${number(y2)}. Squared norm${number(squared)}, log determinant${number(logdet)}, log density${number(state.logDensity)}.`}>
+    <GaussianDrawing id="D13" title="The first solved coordinate feeds the second row" width={400} height={480} adaptive description={`y₁ = d₁ = ${number(y1)}; y₂ = (d₂ − 0.75 y₁)/(√7/4) = ${number(y2)}. Squared norm ${number(squared)}, log determinant ${number(logdet)}, log density ${number(state.logDensity)}.`}>
       {width => <>
         <text x="20" y="28">First row: y₁ = d₁</text><text x="20" y="62">y₁ = {number(y1)}</text><Arrow from={[55, 78]} to={[55, 111]} color={FIRST} />
         <text x="20" y="140">Second row: reuse y₁</text><text x="20" y="174">d₂ − 0.75 y₁ = {number(query[1] - 0.75 * y1)}</text><Arrow from={[55, 189]} to={[55, 222]} color={SECOND} />
@@ -251,7 +255,7 @@ export function GaussianTriangularSolve() {
         {[[55, SECOND, 'y₂'], [width - 30, FIRST, 'y₁']].map(([x, color, name]) => <g key={name}>
           <circle cx={x} cy="322" r="14" fill="#090909" stroke={color} /><text x={x} y="327" textAnchor="middle">²</text>
           <text x={x + (name === 'y₁' ? -20 : 20)} y="327" textAnchor={name === 'y₁' ? 'end' : 'start'} fill={color}>{name}</text>
-          <path d={`M${x},336 V360 H${width / 2}`} fill="none" stroke={color} />
+          <path d={`M${x},336 V360 H${width / 2 + (x < width / 2 ? -13 : 13)}`} fill="none" stroke={color} />
         </g>)}
         <circle cx={width / 2} cy="360" r="13" fill="#090909" stroke={INK} /><text x={width / 2} y="366" textAnchor="middle">+</text>
         <text x="20" y="415">y₁² + y₂² = {number(squared)}</text><text x="20" y="457">D² is the squared solve norm</text>

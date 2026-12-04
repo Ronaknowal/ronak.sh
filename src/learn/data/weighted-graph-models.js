@@ -6,6 +6,12 @@ export const FOREST_TEXT = 'A B 4\nA C 2\nB C 1\nB D 5\nC D 8\nC E 10\nD E 2\nD 
 export const DEPENDENCY_TEXT = 'A C\nB C\nB D\nC E\nD E\nE F';
 export const DEPENDENCY_CYCLE_TEXT = `${DEPENDENCY_TEXT}\nE C`;
 export const JOB_DURATIONS = Object.freeze([3, 2, 4, 6, 2, 1]);
+/** Learner-facing number: ∞, −∞ and negative values with a true minus sign (U+2212). */
+export function formatCost(value) {
+  if (value === Infinity) return '∞';
+  if (value === -Infinity) return '−∞';
+  return value < 0 ? `−${-value}` : String(value);
+}
 export function parseWeightedEdges(text, {
   weighted = true,
   directed = true,
@@ -119,7 +125,7 @@ export function dijkstraTrace(n, edges, source) {
           ticket: ticket++
         });
       }
-      record(improved ? 'improve' : 'keep', `${GRAPH_LABELS[u] ?? u} → ${GRAPH_LABELS[edge.v] ?? edge.v}: ${distances[u]} + ${edge.weight} = ${candidate}; ${improved ? `improve ${old === Infinity ? '∞' : old} to ${candidate} and queue a new entry.` : 'keep the current best.'}`, u, edge.id);
+      record(improved ? 'improve' : 'keep', `${GRAPH_LABELS[u] ?? u} → ${GRAPH_LABELS[edge.v] ?? edge.v}: ${distances[u]} + ${edge.weight} = ${candidate}; ${improved ? `improve ${formatCost(old)} to ${candidate} and queue a new entry.` : `keep the current best, ${formatCost(distances[edge.v])}.`}`, u, edge.id);
     }
   }
   record('done', 'The queue is empty. Finite distances are final; ∞ means unreachable.');
@@ -250,7 +256,7 @@ export function spanningForestTrace(n, edges, method = 'kruskal') {
     while (remaining.length) {
       const edge = remaining.shift();
       const added = join(edge);
-      record(added ? `Accept ${GRAPH_LABELS[edge.u] ?? edge.u}—${GRAPH_LABELS[edge.v] ?? edge.v}: joins different components; add ${edge.weight}.` : `Reject ${GRAPH_LABELS[edge.u] ?? edge.u}—${GRAPH_LABELS[edge.v] ?? edge.v}: its endpoints already have an accepted route.`, edge.id, remaining.map(item => item.id), added ? 'accept' : 'reject');
+      record(added ? `Accept ${GRAPH_LABELS[edge.u] ?? edge.u}—${GRAPH_LABELS[edge.v] ?? edge.v}: joins different components; add ${formatCost(edge.weight)}.` : `Reject ${GRAPH_LABELS[edge.u] ?? edge.u}—${GRAPH_LABELS[edge.v] ?? edge.v}: its endpoints already have an accepted route.`, edge.id, remaining.map(item => item.id), added ? 'accept' : 'reject');
     }
   } else if (method === 'prim') {
     const lists = adjacency(n, edges, false);
@@ -273,11 +279,11 @@ export function spanningForestTrace(n, edges, method = 'kruskal') {
         }
         join(edge);
         enter(visited[edge.u] ? edge.v : edge.u);
-        record(`Accept a lightest crossing edge of weight ${edge.weight}; grow this tree by one vertex.`, edge.id, queue.map(item => item.id), 'accept');
+        record(`Accept a lightest crossing edge of weight ${formatCost(edge.weight)}; grow this tree by one vertex.`, edge.id, queue.map(item => item.id), 'accept');
       }
     }
   } else throw new Error('Choose Kruskal or Prim.');
-  record(`Finished: ${accepted.length} accepted edges, total ${total}. Isolated vertices remain components.`, null, [], 'done');
+  record(`Finished: ${accepted.length} accepted edges, total ${formatCost(total)}. Isolated vertices remain components.`, null, [], 'done');
   return Object.freeze(states);
 }
 export function directedCycle(n, edges, excluded = []) {

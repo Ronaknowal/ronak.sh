@@ -1,0 +1,145 @@
+{
+ "topicId": "llm-fine-tuning-platforms",
+ "row": {
+  "revision": 2,
+  "deliveryMode": "full",
+  "record": "docs/teaching/core-frameworks/llm-fine-tuning-platforms/README.md",
+  "content": {
+   "status": "complete",
+   "manuscript": "src/learn/data/topics/llm-fine-tuning-platforms.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/fine-tuning-reading-flow/FineTuningFigures.jsx",
+   "files": {
+    "src/learn/data/topics/llm-fine-tuning-platforms.jsx": "e3ec69c26f73680e3d5ef40020ec15c20cff53e6024c297e498fb81598f10f20",
+    "src/learn/components/lesson-labs/FineTuningPlatformLabs.jsx": "d7dc55e7408406c472d211258e4a61d683c2d85d2281ae97112d3438a670a149",
+    "src/learn/components/lesson-labs/fine-tuning-reading-flow/FineTuningFigures.jsx": "4a6604df11d5f2daa86a150d968d0377f1349c5c0e5838fc1938f11a08d729fa",
+    "src/learn/components/lesson-labs/fine-tuning-reading-flow/FineTuningShared.jsx": "dedb0e03898ce4707bbeed1dae2646f3937ce62de233e577b6ddc3adfc15541d",
+    "src/learn/components/lesson-labs/fine-tuning-reading-flow/fine-tuning-reader.css": "aa2eb3a8a4a4c1bf2bd23af96fe027c88388eed09f3745e85f4f59efc4c74e87",
+    "src/learn/data/fine-tuning-platform-models.js": "58340ac69f8b8dc84e264985f97c7fb17327e0004599d9d44f504e179c1c8562",
+    "public/learn-code/llm-fine-tuning-platforms/adapter_bridge.py": "047ebfbc8f13c484d1a7621158b41742d811186d85202fe458edf730ef2d681f",
+    "public/learn-code/llm-fine-tuning-platforms/tiny_causal_finetune.py": "6da6ad7ae956dddb2be54af39c3fb77ad12a72d8b376dd594d6acb2fe85f46fa"
+   },
+   "completedAt": "2026-12-02T14:42:56+00:00"
+  },
+  "implementation": {
+   "status": "in-progress",
+   "reviewedFiles": {
+    "public/learn-code/llm-fine-tuning-platforms/adapter_bridge.py": "047ebfbc8f13c484d1a7621158b41742d811186d85202fe458edf730ef2d681f",
+    "public/learn-code/llm-fine-tuning-platforms/tiny_causal_finetune.py": "d1a69b3cca9a888c7f5d93ce015f22ca05d8aadba85bfeca0145730cf18749b5",
+    "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+    "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+    "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+    "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+    "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+    "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+    "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+    "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+    "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+    "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+    "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+    "src/learn/components/lesson-labs/FineTuningPlatformLabs.jsx": "c724ce1b902ac338a29961027698196d294152a41e65cfd2efdb3e47931142e5",
+    "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+    "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+    "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+    "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+    "src/learn/components/lesson-labs/neural-lesson-neutral.css": "d4273f8dee9703647c6e54762c7f0e79ccaf1d2e868a31a3f9f7a82aa2758063",
+    "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+    "src/learn/data/curriculum/blueprints/llm-fine-tuning-platforms.js": "ab6c962044a5f552db5e362f42df03032837c43576b19b34cd4bd580af888386",
+    "src/learn/data/fine-tuning-platform-models.js": "2830cf8759003658bf8d588450dfb55d19ad15551b035c8362ae02dbd6e37764",
+    "src/learn/data/topics/llm-fine-tuning-platforms.jsx": "a6a388be982534c3791fcbc3d4993ebe97419308075828572a911ba576f14cee",
+    "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+   },
+   "completedAt": "2026-09-28",
+   "presentationReviews": [
+    {
+     "date": "2026-10-22",
+     "record": "docs/teaching/reader-text-size/presentation-review.json",
+     "review": "docs/teaching/reader-text-size/README.md",
+     "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+    },
+    {
+     "date": "2026-11-27",
+     "record": "docs/teaching/table-presentation/presentation-review.json",
+     "review": "docs/teaching/table-presentation/README.md",
+     "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+    },
+    {
+     "date": "2026-11-27",
+     "record": "docs/teaching/code-presentation/presentation-review.json",
+     "review": "docs/teaching/code-presentation/README.md",
+     "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+    }
+   ]
+  },
+  "nextAction": "Independent closure review of the skill-conformance corrections (drawn shifted-target and LoRA-block investigations, packing, zero-initialization and adapter-artifact drawings, rewritten practice 1 and 2, run numbers labelled with their environment), then promote implementation to complete.",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/core-frameworks/llm-fine-tuning-platforms/README.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "src/learn/data/topics/llm-fine-tuning-platforms.jsx",
+     "visualSpecifications": "docs/teaching/core-frameworks/llm-fine-tuning-platforms/README.md",
+     "files": {
+      "docs/teaching/core-frameworks/llm-fine-tuning-platforms/README.md": "85a1edc32a7c87dd870b5ab438a1ad643da6da79d914c34b87e9be5b5db35a99",
+      "public/learn-code/llm-fine-tuning-platforms/adapter_bridge.py": "047ebfbc8f13c484d1a7621158b41742d811186d85202fe458edf730ef2d681f",
+      "public/learn-code/llm-fine-tuning-platforms/tiny_causal_finetune.py": "d1a69b3cca9a888c7f5d93ce015f22ca05d8aadba85bfeca0145730cf18749b5",
+      "src/learn/data/topics/llm-fine-tuning-platforms.jsx": "a6a388be982534c3791fcbc3d4993ebe97419308075828572a911ba576f14cee"
+     },
+     "completedAt": "2026-09-28"
+    },
+    "implementation": {
+     "status": "complete",
+     "reviewedFiles": {
+      "public/learn-code/llm-fine-tuning-platforms/adapter_bridge.py": "047ebfbc8f13c484d1a7621158b41742d811186d85202fe458edf730ef2d681f",
+      "public/learn-code/llm-fine-tuning-platforms/tiny_causal_finetune.py": "d1a69b3cca9a888c7f5d93ce015f22ca05d8aadba85bfeca0145730cf18749b5",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+      "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+      "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+      "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+      "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+      "src/learn/components/lesson-labs/FineTuningPlatformLabs.jsx": "c724ce1b902ac338a29961027698196d294152a41e65cfd2efdb3e47931142e5",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+      "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+      "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+      "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+      "src/learn/components/lesson-labs/neural-lesson-neutral.css": "d4273f8dee9703647c6e54762c7f0e79ccaf1d2e868a31a3f9f7a82aa2758063",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/data/curriculum/blueprints/llm-fine-tuning-platforms.js": "ab6c962044a5f552db5e362f42df03032837c43576b19b34cd4bd580af888386",
+      "src/learn/data/fine-tuning-platform-models.js": "2830cf8759003658bf8d588450dfb55d19ad15551b035c8362ae02dbd6e37764",
+      "src/learn/data/topics/llm-fine-tuning-platforms.jsx": "a6a388be982534c3791fcbc3d4993ebe97419308075828572a911ba576f14cee",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+     },
+     "completedAt": "2026-09-28",
+     "presentationReviews": [
+      {
+       "date": "2026-10-22",
+       "record": "docs/teaching/reader-text-size/presentation-review.json",
+       "review": "docs/teaching/reader-text-size/README.md",
+       "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+      },
+      {
+       "date": "2026-11-27",
+       "record": "docs/teaching/table-presentation/presentation-review.json",
+       "review": "docs/teaching/table-presentation/README.md",
+       "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+      },
+      {
+       "date": "2026-11-27",
+       "record": "docs/teaching/code-presentation/presentation-review.json",
+       "review": "docs/teaching/code-presentation/README.md",
+       "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+      }
+     ]
+    },
+    "nextAction": "None for this completed increment; do not begin another topic without a new user request."
+   }
+  ]
+ }
+}

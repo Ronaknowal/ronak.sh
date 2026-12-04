@@ -1,0 +1,39 @@
+390 prose 23.04
+   0 lx-fig | min 16.2 (theme, font: change only) median 16.2 | <12px: 0/25
+   1 Where does this path go? | min 21.8 (file) median 27.2 | <12px: 0/20
+   2 lx-fig | min 12.4 (opened by name) median 13.4 | <12px: 0/26
+   3 Where does each output stream go? | min 12.4 (· one program) median 13.4 | <12px: 0/22
+   4 Does the order of two redirections matter? | min 28.8 (fd 1 → terminal) median 32.0 | <12px: 0/18
+   5 Which status does a pipeline report? | min 12.4 (process 1) median 13.4 | <12px: 0/28
+   7 Which check stops cat? | min 12.4 (group bits used for you) median 13.4 | <12px: 0/25
+   8 Which digit applies, and what does it allow? | min 12.4 (used for you) median 13.4 | <12px: 0/27
+   9 lx-fig | min 12.4 (directory: name) median 13.4 | <12px: 0/40
+   10 lx-fig | min 12.4 (terminal window) median 12.4 | <12px: 0/23
+   11 Paused is not finished | min 16.2 (child sleep 60 · PID 420) median 16.2 | <12px: 0/21
+   12 Linux project investigation | min 24.0 (reports) median 30.4 | <12px: 0/29
+768 prose 23.04
+   0 lx-fig | min 24.8 (theme, font: change only) median 24.8 | <12px: 0/25
+   1 Where does this path go? | min 21.8 (file) median 27.2 | <12px: 0/20
+   2 lx-fig | min 24.4 (opened by name) median 26.4 | <12px: 0/26
+   3 Where does each output stream go? | min 24.4 (· one program) median 26.4 | <12px: 0/22
+   4 Does the order of two redirections matter? | min 28.8 (fd 1 → terminal) median 32.0 | <12px: 0/18
+   5 Which status does a pipeline report? | min 24.4 (process 1) median 26.4 | <12px: 0/28
+   7 Which check stops cat? | min 24.4 (group bits used for you) median 26.4 | <12px: 0/25
+   8 Which digit applies, and what does it allow? | min 24.4 (used for you) median 26.4 | <12px: 0/27
+   9 lx-fig | min 24.4 (directory: name) median 26.4 | <12px: 0/40
+   10 lx-fig | min 24.4 (terminal window) median 24.4 | <12px: 0/23
+   11 Paused is not finished | min 24.8 (child sleep 60 · PID 420) median 24.8 | <12px: 0/21
+   12 Linux project investigation | min 24.0 (reports) median 30.4 | <12px: 0/29
+1280 prose 23.04
+   0 lx-fig | min 24.8 (theme, font: change only) median 24.8 | <12px: 0/25
+   1 Where does this path go? | min 24.3 (file) median 30.4 | <12px: 0/20
+   2 lx-fig | min 24.8 (opened by name) median 26.8 | <12px: 0/26
+   3 Where does each output stream go? | min 24.8 (· one program) median 26.8 | <12px: 0/22
+   4 Does the order of two redirections matter? | min 28.8 (fd 1 → terminal) median 32.0 | <12px: 0/18
+   5 Which status does a pipeline report? | min 24.8 (process 1) median 26.8 | <12px: 0/28
+   7 Which check stops cat? | min 24.8 (group bits used for you) median 26.8 | <12px: 0/25
+   8 Which digit applies, and what does it allow? | min 24.8 (used for you) median 26.8 | <12px: 0/27
+   9 lx-fig | min 24.8 (directory: name) median 26.8 | <12px: 0/40
+   10 lx-fig | min 24.8 (terminal window) median 24.8 | <12px: 0/23
+   11 Paused is not finished | min 24.8 (child sleep 60 · PID 420) median 24.8 | <12px: 0/21
+   12 Linux project investigation | min 24.0 (reports) median 30.4 | <12px: 0/29

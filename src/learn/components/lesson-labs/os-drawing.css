@@ -1,0 +1,83 @@
+/* OS processes lesson: drawings and labs sit in the reading flow (no card frame, banner or fill).
+   Sizes are in em of the reader's prose size, so they follow the reader's text setting.
+   Every drawing is at most 360 units wide and its smallest label is 13 units, so labels stay at
+   12 CSS px or larger when a drawing shrinks to a 350 px column.
+   Vocabulary: amber and blue tell two processes apart (A / the parent is amber, B / the child is blue)
+   and keep the same meaning in every drawing; physical memory frames and kernel parts are neutral
+   charcoal; a filled page is resident in RAM, an outlined (dashed) page is valid but not resident;
+   grey hatching is unmapped; a pale outline marks the current selection; salmon with a drawn x marks
+   a fault that stops an access. No green or olive. */
+.os-lesson .os-fig,
+.os-lesson .os-lab-body { margin: 1.6em 0 1.9em; font-size: clamp(1rem, 1.25vw, 1.08rem); color: #d8d3c6; line-height: 1.6; }
+.os-lesson p { overflow-wrap: break-word; }
+.os-lesson p code { overflow-wrap: anywhere; }
+
+.os-lesson .os-svg { display: block; width: min(100%, var(--os-w, 22em)); height: auto; margin: 0 auto; overflow: visible; }
+.os-lesson .os-svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13px; fill: #ece6d6; }
+.os-lesson .os-svg .os-t-m { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-ligatures: none; }
+.os-lesson .os-svg .os-t-b { font-weight: 600; fill: #f3ede0; }
+.os-lesson .os-svg .os-t-h { font-size: 14px; font-weight: 600; fill: #f3ede0; }
+.os-lesson .os-svg .os-t-s { fill: #bdb7a8; }
+.os-lesson .os-svg .os-t-a { fill: #ecc06a; }
+.os-lesson .os-svg .os-t-bl { fill: #a9cde3; }
+.os-lesson .os-svg .os-t-dim { fill: #8f8a80; }
+.os-lesson .os-svg .os-t-stop { fill: #f0b8a0; }
+.os-lesson .os-svg .os-t-dark { fill: #17140e; font-weight: 600; }
+.os-lesson .os-svg .os-t-strike { fill: #8f8a80; text-decoration: line-through; }
+
+.os-ln { fill: none; stroke-width: 1.7; stroke: #bdb6a6; }
+.os-ln--a { stroke: #e2b55a; stroke-width: 2.2; }
+.os-ln--b { stroke: #8fbcd8; stroke-width: 2.2; }
+.os-ln--d { stroke: #77726a; stroke-dasharray: 5 4; }
+.os-head { fill: #bdb6a6; }
+.os-head--a { fill: #e2b55a; }
+.os-head--b { fill: #8fbcd8; }
+.os-head--d { fill: #77726a; }
+.os-stop-mark { stroke: #f0b8a0; stroke-width: 2.4; stroke-linecap: round; fill: none; }
+
+/* Boxes: neutral structure, then identity tints for process A (amber) and B (blue). */
+.os-box { fill: #1d1c19; stroke: #7d776b; stroke-width: 1.2; }
+.os-box--band { fill: #151412; stroke: #5d584e; }
+.os-box--a { fill: #2a2214; stroke: #c99c48; }
+.os-box--b { fill: #172129; stroke: #7aa6c2; }
+.os-box--ghost { fill: none; stroke: #77726a; stroke-dasharray: 5 4; }
+.os-box--stop { fill: #261b17; stroke: #c98d79; stroke-width: 1.6; }
+.os-fill-a { fill: #5a4520; stroke: #e2b55a; stroke-width: 1.3; }
+.os-fill-b { fill: #24435a; stroke: #8fbcd8; stroke-width: 1.3; }
+.os-fill-n { fill: #3a3730; stroke: #a59d8c; stroke-width: 1.2; }
+.os-out-a { fill: #1d1a14; stroke: #e2b55a; stroke-width: 1.3; stroke-dasharray: 4 3; }
+.os-out-b { fill: #151b20; stroke: #8fbcd8; stroke-width: 1.3; stroke-dasharray: 4 3; }
+.os-out-n { fill: #1a1916; stroke: #8d8676; stroke-width: 1.2; stroke-dasharray: 4 3; }
+.os-wait { stroke: #e2b55a; stroke-width: 1.3; stroke-dasharray: 4 3; }
+.os-hatch { stroke: #6b665d; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.os-pill { fill: #262420; stroke: #8f8676; stroke-width: 1.1; }
+.os-pill--on { fill: #e9dfc8; stroke: #f5efe0; }
+.os-select { fill: none; stroke: #f5efe0; stroke-width: 2.6; }
+.os-band-col { fill: rgba(245, 239, 224, 0.07); stroke: #f5efe0; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.os-node { fill: #1d1c19; stroke: #8d8676; stroke-width: 1.3; }
+.os-node--on { fill: #2b2820; stroke: #f5efe0; stroke-width: 2.2; }
+.os-token-a { fill: #e2b55a; }
+.os-token-b { fill: #8fbcd8; }
+
+/* Interactive cells inside a drawing (radio buttons drawn in SVG). */
+.os-lesson .os-svg [role="radio"] { cursor: pointer; }
+.os-lesson .os-svg [role="radio"]:focus { outline: none; }
+.os-lesson .os-svg [role="radio"]:focus-visible .os-focus { stroke: #f0c86a; stroke-width: 2.4; stroke-dasharray: none; fill: none; }
+.os-lesson .os-svg .os-focus { fill: none; stroke: none; }
+
+/* Labs: controls directly under the drawing they change; the result is one live sentence. */
+.os-lesson .os-lab-body :is(button, select) { font: inherit; font-size: 0.9em; color: #e5ddce; background: #191711; border: 1px solid #726345; border-radius: 3px; min-height: 44px; padding: 0.35em 0.65em; max-width: 100%; min-width: 0; cursor: pointer; }
+.os-lesson .os-lab-body button:hover:not(:disabled),
+.os-lesson .os-lab-body button[aria-pressed="true"] { border-color: #e0b853; background: #2b2415; color: #f3dba8; }
+.os-lesson .os-lab-body button:disabled { opacity: .45; cursor: not-allowed; }
+.os-lesson .os-lab-body :focus-visible { outline: 2px solid #f0c86a; outline-offset: 3px; }
+.os-controls { display: flex; flex-wrap: wrap; gap: 0.5em 0.9em; margin: 0.9em 0 0.4em; align-items: flex-end; }
+.os-controls > div { display: flex; flex-wrap: wrap; gap: 0.4em; align-items: center; }
+.os-controls .os-group-label { font-size: 0.9em; color: #bdb7a8; margin-right: 0.15em; }
+.os-controls label { display: grid; gap: 0.25em; font-size: 0.9em; min-width: 0; }
+.os-controls label > select { font-size: 1em; }
+.os-readout { margin: 0.6em 0 0; }
+.os-readout strong { color: #f3ede0; }
+.os-step { color: #bdb7a8; font-size: 0.9em; }
+
+.os-lesson .os-deeper { border-left: 2px solid #685735; padding: .2em 0 .2em 1.1em; margin: 1.5em 0; }

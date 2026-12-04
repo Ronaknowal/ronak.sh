@@ -1,4 +1,4 @@
-"""N6: mean-corrected dense row batches with separately retained total scatter."""
+"""Mean-corrected dense row batches with separately retained total scatter."""
 
 from dataclasses import dataclass, field
 import numpy as np

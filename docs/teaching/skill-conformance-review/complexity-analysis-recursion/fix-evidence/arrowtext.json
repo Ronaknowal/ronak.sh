@@ -1,0 +1,647 @@
+[
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open chainConstant,1",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open chainConstant,2",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open chainConstant,4",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open chainConstant,8",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open chainConstant,16",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open chainLinear,1",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open chainLinear,2",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open chainLinear,4",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open chainLinear,8",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open chainLinear,16",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open halfConstant,1",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open halfConstant,2",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open halfConstant,4",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open halfConstant,8",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open halfConstant,16",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open halfLinear,1",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open halfLinear,2",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open halfLinear,4",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open halfLinear,8",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open halfLinear,16",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open twoHalfLinear,1",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open twoHalfLinear,2",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open twoHalfLinear,4",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open twoHalfLinear,8",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 1280,
+  "root": 7,
+  "state": "open twoHalfLinear,16",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open chainConstant,1",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open chainConstant,2",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open chainConstant,4",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open chainConstant,8",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open chainConstant,16",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open chainLinear,1",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open chainLinear,2",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open chainLinear,4",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open chainLinear,8",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open chainLinear,16",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open halfConstant,1",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open halfConstant,2",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open halfConstant,4",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open halfConstant,8",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open halfConstant,16",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open halfLinear,1",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open halfLinear,2",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open halfLinear,4",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open halfLinear,8",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open halfLinear,16",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open twoHalfLinear,1",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open twoHalfLinear,2",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open twoHalfLinear,4",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open twoHalfLinear,8",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 390,
+  "root": 7,
+  "state": "open twoHalfLinear,16",
+  "hits": [
+   "stroke-through:Live tree <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-axis>",
+   "stroke-through:Recurrence level investi <cr-edge>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open chainConstant,1",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open chainConstant,2",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open chainConstant,4",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open chainConstant,8",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open chainConstant,16",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open chainLinear,1",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open chainLinear,2",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open chainLinear,4",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open chainLinear,8",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open chainLinear,16",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open halfConstant,1",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open halfConstant,2",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open halfConstant,4",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open halfConstant,8",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open halfConstant,16",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open halfLinear,1",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open halfLinear,2",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open halfLinear,4",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open halfLinear,8",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open halfLinear,16",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open twoHalfLinear,1",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open twoHalfLinear,2",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open twoHalfLinear,4",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open twoHalfLinear,8",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ },
+ {
+  "w": 768,
+  "root": 7,
+  "state": "open twoHalfLinear,16",
+  "hits": [
+   "stroke-through:Recurrence level investi <cr-axis>"
+  ]
+ }
+]

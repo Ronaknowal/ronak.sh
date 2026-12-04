@@ -42,23 +42,30 @@
 
 /* Branch and skip sit side by side while the branch keeps a readable width; with
    large text or a narrow screen the skip note wraps below the branch instead. */
-.la-skipblock { display: flex; flex-wrap: wrap; gap: 10px; max-width: 42rem; margin: 0 auto; }
-.la-skip-main { flex: 999 1 11rem; min-width: 0; }
-.la-skip-rail { flex: 1 1 6rem; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding-left: 10px; border-left: 2px dashed var(--la-line); font-size: .78rem; color: #d6d6d6; line-height: 1.45; min-width: 0; }
-.la-skip-from, .la-skip-join { font-size: .72rem; color: #a8a8a8; }
+.la-skipblock { display: grid; grid-template-columns: minmax(0, 3fr) minmax(min-content, 1fr); gap: 10px; max-width: 42rem; margin: 0 auto; }
+.la-skip-main { min-width: 0; }
+.la-skip-rail { display: flex; overflow-wrap: normal; word-break: normal; hyphens: none; flex-direction: column; justify-content: space-between; gap: 10px; padding-left: 10px; border-left: 2px dashed var(--la-line); font-size: min(.78rem, 4.4vw); color: #d6d6d6; line-height: 1.45; min-width: 0; }
+.la-skip-from, .la-skip-join { font-size: min(.72rem, 4.2vw); color: #a8a8a8; }
 .la-branch-name { display: block; font-size: .78rem; color: #a8a8a8; margin: 4px 0; }
 
 .la-split-note { text-align: center; font-size: .8rem; color: #b8b8b8; margin: 6px 0; }
 .la-branchwrap { container-type: inline-size; }
 .la-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @container (min-width: 34rem) { .la-branches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@container (max-width: 15rem) { .la-branches { grid-template-columns: minmax(0, 1fr); } }
+/* Narrow columns keep a 2 × 2 grid of branches (smaller text, chips may wrap) so the
+   control under the branches stays within one screen of every branch it changes. */
+@container (max-width: 24rem) { .la-branch { font-size: .78em; padding: 6px; } .la-branch .la-op { padding: 5px 6px; } .la-branch .la-tensor { flex-wrap: wrap; } }
 /* A branch outline marks one parallel route (a data boundary, not a card). */
 .la-branch { display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px dashed #5a5a5a; border-radius: 6px; min-width: 0; }
 .la-branch .la-tensor { margin-top: auto; flex-wrap: nowrap; padding: 2px 8px; gap: 5px; font-size: .9em; }
 .la-branch .la-footprint { font-size: .7em; }
-.la-strip { display: flex; height: 2rem; max-width: 34rem; margin: 8px auto; }
-.la-strip > span { display: grid; place-items: center; min-width: 2.2rem; border: 1px solid var(--la-computed); font-size: .78rem; color: #e8e8e8; }
+.la-strip { display: flex; width: 100%; height: 2rem; max-width: 34rem; margin: 8px auto 2px; box-sizing: border-box; }
+.la-strip { height: 1.2rem; }
+.la-strip > span { min-width: 0; outline: 1px solid var(--la-computed); outline-offset: -1px; background: #1d1726; }
+/* Channel counts sit under the strip, centred on their exact-width cells, so a narrow
+   cell never has to grow to fit its number. */
+.la-strip-labels { display: flex; width: 100%; max-width: 34rem; margin: 0 auto 8px; box-sizing: border-box; }
+.la-strip-labels > span { min-width: 0; display: flex; justify-content: center; white-space: nowrap; overflow: visible; font-size: .75rem; color: #e8e8e8; font-variant-numeric: tabular-nums; }
 
 .la-gate { display: flex; flex-direction: column; gap: 4px; }
 .la-gateblock { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -122,12 +129,15 @@
 .la-dw-in { padding: 2px 8px; border: 1px dashed var(--la-computed); font-size: .8rem; color: #f2f2f2; }
 .la-dw p { margin: 0; font-size: .86rem; color: #c8c8c8; }
 
-.la-se { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; max-width: 36rem; margin: 0 auto; }
-.la-se p { margin: 4px 0 0; font-size: .88rem; }
+.la-se-layout { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 10px 16px; align-items: start; }
+.la-se-part { min-width: 0; }
+.la-se-in, .la-se-out { width: min-content; }
+.la-se-in .la-se-row, .la-se-out .la-se-row { flex-direction: column; gap: 8px; }
+.la-se-layout p { margin: 0 0 4px; font-size: .8rem; }
 .la-se-step { color: #e8e8e8; }
 .la-se-row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 6px; }
 .la-se-grid { display: grid; gap: 4px; min-width: 6.5rem; }
-.la-se-label { font-size: .8rem; color: #b8b8b8; }
+.la-se-label { font-size: .75rem; color: #b8b8b8; white-space: nowrap; }
 .la-tiles { display: grid; grid-template-columns: repeat(2, 2.6rem); gap: 3px; }
 .la-tiles span { display: grid; place-items: center; height: 2.2rem; border: 1px solid var(--la-computed); font-size: .8rem; color: #f2f2f2; font-variant-numeric: tabular-nums; }
 .la-gate-bar { display: block; height: 4px; background: var(--la-computed); }
@@ -163,3 +173,48 @@
 .la-scale-input { flex: none; }
 /* A chip whose note wraps at large text keeps its contents inside the outline. */
 .la-tensor { border-radius: 1rem; }
+
+/* The excitation network of the SE figure: the two channel means are computed values
+   (violet), the wire weights are learned (amber), the gates are computed (violet bars).
+   Text stays at 14 user units with a dark halo, so it is at least 12 CSS px at 390 px. */
+.la-se-net { display: block; width: 100%; max-width: 380px; height: auto; margin: 4px auto 0; }
+.la-se-net text { font: 14px 'JetBrains Mono', 'Fira Code', monospace; fill: #d6d6d6; paint-order: stroke; stroke: #050505; stroke-width: 3px; stroke-linejoin: round; }
+.la-se-net .la-se-strong { fill: #f2f2f2; }
+.la-se-net .la-se-tag { fill: #b8b8b8; }
+.la-se-net .la-se-weight { fill: var(--la-learned); font-weight: 600; }
+.la-se-wire { stroke: #cfcfcf; stroke-width: 1.5; }
+.la-se-value { fill: #1d1726; stroke: var(--la-computed); stroke-width: 1.5; }
+.la-se-box { fill: #121212; stroke: var(--la-op-line); stroke-width: 1; }
+.la-se-track { fill: #242424; }
+.la-se-gatebar { fill: var(--la-computed); }
+
+/* MBConv and the ResNet bottleneck drawn together: side by side when both fit, stacked otherwise. */
+.la-mb-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 24px 28px; align-items: start; }
+.la-mb-block { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.la-mb-block > .la-tensor, .la-mb-block > .la-merge { margin-left: auto; margin-right: auto; width: fit-content; }
+.la-role--body > .flow-controls { margin: .5rem 0; }
+
+/* The SE channel grids stay side by side in narrow columns. */
+.la-se-row { flex-wrap: nowrap; }
+.la-se-grid { min-width: 0; }
+.la-tiles { grid-template-columns: repeat(2, minmax(2.2rem, max-content)); }
+.la-tiles span { white-space: nowrap; overflow-wrap: normal; word-break: normal; padding: 0 .15rem; }
+
+/* Variants drawn together: side by side when each has room, stacked otherwise. */
+.la-variants { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 28px 28px; align-items: start; }
+.la-variant { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.la-variant > .la-tensor, .la-variant > .la-merge, .la-variant > .la-arrow { margin-left: auto; margin-right: auto; }
+.la-variant > .la-tensor, .la-variant > .la-merge { width: fit-content; }
+/* The body choice: two buttons per row in narrow columns. */
+.landmark-lesson .la-role--body .flow-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+.landmark-lesson .la-role--body .flow-choice .flow-choice-label { grid-column: 1 / -1; }
+.la-variant.la-role { padding-top: 1.9rem; }
+
+/* Narrow column: steps 1 and 3 become rows above and below the network. */
+@container (max-width: 600px) {
+  .la-se-layout { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .la-se-in, .la-se-out { width: auto; }
+  .la-se-in .la-se-row, .la-se-out .la-se-row { flex-direction: row; gap: 14px; }
+  .la-tiles span { height: 1.5rem; font-size: min(.8rem, 4.2vw); }
+  .la-se-net { max-width: 300px; }
+}

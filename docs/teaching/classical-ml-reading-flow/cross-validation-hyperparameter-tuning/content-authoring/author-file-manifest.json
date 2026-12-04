@@ -1,0 +1,514 @@
+{
+  "schema": "cv-author-file-manifest/v2",
+  "audience": "authors and implementers only",
+  "files": [
+    {
+      "path": "programmes/cv_tiny.py",
+      "bytes": 1070,
+      "sha256": "fc3e23ffcf7ff5601e64657073ab4a14d64fc2e6989f6b7587d1f54d1be77e5d",
+      "id": "P01",
+      "section": 2,
+      "local_dependencies": [],
+      "execution": "python -B via run-new-programme.py",
+      "receipt": {
+        "path": "checks/programme-attempts/cv_tiny.py.1.json",
+        "bytes": 1259,
+        "sha256": "5627d6483fcc29ab757f473b887ddca0e189d481e1293493c2e8a8b895860286"
+      }
+    },
+    {
+      "path": "programmes/cv_tiny.py.stdout.txt",
+      "bytes": 112,
+      "sha256": "26e21d30245a103116e2456926790d0dfb91a8aa67958ad4c216705f4f448e51",
+      "id": "P01",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/cv_tiny.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "P01",
+      "role": "stderr capture (empty)"
+    },
+    {
+      "path": "programmes/cv_penguins.py",
+      "bytes": 4452,
+      "sha256": "358e6d3294fdc1bd77f63f2a4299a888ac1b9a051cc2ab6490a04e9411b29b94",
+      "id": "P02",
+      "section": 6,
+      "local_dependencies": [],
+      "execution": "python -B via run-new-programme.py",
+      "receipt": {
+        "path": "checks/programme-attempts/cv_penguins.py.1.json",
+        "bytes": 1275,
+        "sha256": "159298a097597ed1a6ef4ec943f1b2f2ef70d456cbb3142ed585ce77a0083ed4"
+      }
+    },
+    {
+      "path": "programmes/cv_penguins.py.stdout.txt",
+      "bytes": 242,
+      "sha256": "d13a22dfeb28c768a5ebd349debbfb0b0a8c9c5828340e90b7dfb04344cc8cd2",
+      "id": "P02",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/cv_penguins.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "P02",
+      "role": "stderr capture (empty)"
+    },
+    {
+      "path": "programmes/cv_optuna.py",
+      "bytes": 984,
+      "sha256": "8d314771249f94c3900fb43f0a1a5c6906c2c35fede8ab3b644df15250747a08",
+      "id": "P03",
+      "section": 8,
+      "local_dependencies": [
+        "cv_penguins.py"
+      ],
+      "execution": "not rerun in revision 4 (Optuna not installed); output from the requirements-optuna.txt environment"
+    },
+    {
+      "path": "programmes/cv_optuna.py.stdout.txt",
+      "bytes": 112,
+      "sha256": "c6ca28777c32fd132b48db85a2a9d5462e3ee78d265d3a851d52aaee8d365637",
+      "id": "P03",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/fold_fitted_pipeline.py",
+      "bytes": 13464,
+      "sha256": "9a1fa248fdb4f90850fbebcaec5ed6859d9fa0ec845766928129ec422adbf3a5",
+      "id": "P04",
+      "section": 2,
+      "local_dependencies": [],
+      "execution": "python -B via run-new-programme.py",
+      "receipt": {
+        "path": "checks/programme-attempts/fold_fitted_pipeline.py.4.json",
+        "bytes": 1312,
+        "sha256": "6648f4b3db49a8e77dace7198012c35b8f1f57e0bf62b420768a70143794c924"
+      }
+    },
+    {
+      "path": "programmes/fold_fitted_pipeline.py.stdout.txt",
+      "bytes": 592,
+      "sha256": "c840dce084fa2fc7cfb914fb63826c18bb862cc2b6b6698ba4269c82f5deed1d",
+      "id": "P04",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/fold_fitted_pipeline.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "P04",
+      "role": "stderr capture (empty)"
+    },
+    {
+      "path": "programmes/split_information_contracts.py",
+      "bytes": 6885,
+      "sha256": "16d0fcc49e9e126c4ac7dc6360679962eef59c59cb86f46317ef6fe16827bc6c",
+      "id": "P05",
+      "section": 3,
+      "local_dependencies": [
+        "fold_fitted_pipeline.py"
+      ],
+      "execution": "python -B via run-new-programme.py",
+      "receipt": {
+        "path": "checks/programme-attempts/split_information_contracts.py.3.json",
+        "bytes": 1507,
+        "sha256": "66d7383f1f26d9aaf903409c16d47063a9f98fbcc5dcaeea3310279020012b2f"
+      }
+    },
+    {
+      "path": "programmes/split_information_contracts.py.stdout.txt",
+      "bytes": 1350,
+      "sha256": "1e7ae61cefd858fe84bf665b980284e93838d9113862692cee37dcd0b406507a",
+      "id": "P05",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/split_information_contracts.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "P05",
+      "role": "stderr capture (empty)"
+    },
+    {
+      "path": "programmes/finite_selection_optimism.py",
+      "bytes": 2678,
+      "sha256": "726a767123f07580e8b9bee8962085d2dfe0a6a512a59399cda75f64b950e1dd",
+      "id": "P06",
+      "section": 4,
+      "local_dependencies": [],
+      "execution": "python -B via run-new-programme.py",
+      "receipt": {
+        "path": "checks/programme-attempts/finite_selection_optimism.py.2.json",
+        "bytes": 1331,
+        "sha256": "7aee500616ce3f12c27cd74932e54cb5aa01613d3590807fff01e1cef1ad58af"
+      }
+    },
+    {
+      "path": "programmes/finite_selection_optimism.py.stdout.txt",
+      "bytes": 858,
+      "sha256": "6ac405b3b7575bdd21dc7777214311f226ed97d6da2bf10a138ded0adac73045",
+      "id": "P06",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/finite_selection_optimism.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "P06",
+      "role": "stderr capture (empty)"
+    },
+    {
+      "path": "programmes/nested_procedure_from_indices.py",
+      "bytes": 6215,
+      "sha256": "386d1f2262fff513b93e69301e02d263231de1ec866b62277d35b53094054d45",
+      "id": "P07",
+      "section": 4,
+      "local_dependencies": [
+        "fold_fitted_pipeline.py"
+      ],
+      "execution": "python -B via run-new-programme.py",
+      "receipt": {
+        "path": "checks/programme-attempts/nested_procedure_from_indices.py.3.json",
+        "bytes": 1515,
+        "sha256": "b8356a4285496b8952d695a52dbd4d294a29734ff23262847300c06e9bf11e9b"
+      }
+    },
+    {
+      "path": "programmes/nested_procedure_from_indices.py.stdout.txt",
+      "bytes": 2296,
+      "sha256": "3f8a9674f8b670c0fb49cc16eb3b80b2315c7825eac7c26df8c7ed48deeff4b6",
+      "id": "P07",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/nested_procedure_from_indices.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "P07",
+      "role": "stderr capture (empty)"
+    },
+    {
+      "path": "programmes/parameter_spaces_and_sampling.py",
+      "bytes": 4609,
+      "sha256": "10feddb693aa6dc1b67b6f20f3e88d375791696419d3fdb13658b80aafa166e7",
+      "id": "P08",
+      "section": 5,
+      "local_dependencies": [],
+      "execution": "python -B via run-new-programme.py",
+      "receipt": {
+        "path": "checks/programme-attempts/parameter_spaces_and_sampling.py.4.json",
+        "bytes": 1348,
+        "sha256": "a93bb21e7af4a3a64f526c8a582f9d5e66a54d3c40d8e799865810a1e16f0e54"
+      }
+    },
+    {
+      "path": "programmes/parameter_spaces_and_sampling.py.stdout.txt",
+      "bytes": 1650,
+      "sha256": "2e6fa54b4ba50e629099634ee2d341850ab56fc8c5a22a69e64e1bf458aed045",
+      "id": "P08",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/parameter_spaces_and_sampling.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "P08",
+      "role": "stderr capture (empty)"
+    },
+    {
+      "path": "programmes/search_results_and_refit.py",
+      "bytes": 6842,
+      "sha256": "a0e3d95bbe8dc6bd6d6b9f01d7b384ca9653f82210883a838ddf0b1d4f36fffc",
+      "id": "P09",
+      "section": 6,
+      "local_dependencies": [
+        "fold_fitted_pipeline.py"
+      ],
+      "execution": "python -B via run-new-programme.py",
+      "receipt": {
+        "path": "checks/programme-attempts/search_results_and_refit.py.2.json",
+        "bytes": 1495,
+        "sha256": "8aa198e1316263c9b381cc3265680d9263301286d92268330ee2c66ffa8a1491"
+      }
+    },
+    {
+      "path": "programmes/search_results_and_refit.py.stdout.txt",
+      "bytes": 1350,
+      "sha256": "b894a9c1a55ee112622a063f0e3c1212e2b6ac359acf84acdcf565f3e02d58d9",
+      "id": "P09",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/search_results_and_refit.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "P09",
+      "role": "stderr capture (empty)"
+    },
+    {
+      "path": "programmes/risk_and_covariance_exact.py",
+      "bytes": 2669,
+      "sha256": "5fc4e94820c71255b0fcee7c55fdc93235a7293734b0e112108d03159d24bfa3",
+      "id": "P10",
+      "section": 7,
+      "local_dependencies": [],
+      "execution": "python -B via run-new-programme.py",
+      "receipt": {
+        "path": "checks/programme-attempts/risk_and_covariance_exact.py.2.json",
+        "bytes": 1331,
+        "sha256": "cb0ffa76ee6354dedbf5ccf77acab112b9dfa0f969f9cfb3fa15925ec82ffc4c"
+      }
+    },
+    {
+      "path": "programmes/risk_and_covariance_exact.py.stdout.txt",
+      "bytes": 577,
+      "sha256": "e45618d6f3ee83f3c1882e5ad2c76a1bd36585ba9271fafd0eacc6153149c3d6",
+      "id": "P10",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/risk_and_covariance_exact.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "P10",
+      "role": "stderr capture (empty)"
+    },
+    {
+      "path": "programmes/bootstrap_the_whole_statistic.py",
+      "bytes": 8948,
+      "sha256": "c959a11ed95201d94f68517a299d8c502ca4afd510e73b05cf11d591919b247a",
+      "id": "P11",
+      "section": 7,
+      "local_dependencies": [
+        "fold_fitted_pipeline.py"
+      ],
+      "execution": "python -B via run-new-programme.py",
+      "receipt": {
+        "path": "checks/programme-attempts/bootstrap_the_whole_statistic.py.4.json",
+        "bytes": 1515,
+        "sha256": "af68c23db79980cf8de326af8d6e0b3ec9fa47ff97f8365c06fc857f0ff58751"
+      }
+    },
+    {
+      "path": "programmes/bootstrap_the_whole_statistic.py.stdout.txt",
+      "bytes": 1698,
+      "sha256": "6f70c2f6554e7de0652762149fe57452d24461528dc3b36071ddf252f19ba773",
+      "id": "P11",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/bootstrap_the_whole_statistic.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "P11",
+      "role": "stderr capture (empty)"
+    },
+    {
+      "path": "programmes/holdout_mse_identity.py",
+      "bytes": 3041,
+      "sha256": "ed34a5add63f26a8897f2282f1041f9b12ebd1dd7239ba2df13d7b05298ef8ed",
+      "id": "P12",
+      "section": 7,
+      "local_dependencies": [],
+      "execution": "python -B via run-new-programme.py",
+      "receipt": {
+        "path": "checks/programme-attempts/holdout_mse_identity.py.3.json",
+        "bytes": 1311,
+        "sha256": "ccfbe9050a0b83e33a053d202a55d88795072a1de69544bd69565a997ccb82f7"
+      }
+    },
+    {
+      "path": "programmes/holdout_mse_identity.py.stdout.txt",
+      "bytes": 321,
+      "sha256": "915dcfc0bac301552e6427a70c41ce3eb4300ada3651ec535950af71690881c9",
+      "id": "P12",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/holdout_mse_identity.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "P12",
+      "role": "stderr capture (empty)"
+    },
+    {
+      "path": "programmes/discrete_adaptive_search.py",
+      "bytes": 6602,
+      "sha256": "2b9ccf0ef95bf9109d4e64c9aef714c5e7cabc26134e4417cdecd87e4927f7d9",
+      "id": "P13",
+      "section": 8,
+      "local_dependencies": [],
+      "execution": "python -B via run-new-programme.py",
+      "receipt": {
+        "path": "checks/programme-attempts/discrete_adaptive_search.py.2.json",
+        "bytes": 1328,
+        "sha256": "99064533a08ab8c22ea1a598839f08ffe43ab6684e5841075a8539ffc4e2070f"
+      }
+    },
+    {
+      "path": "programmes/discrete_adaptive_search.py.stdout.txt",
+      "bytes": 1782,
+      "sha256": "f256630cb2985fc84cf846925e5ab6be823302f978f07a1a3582659de1fe003f",
+      "id": "P13",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/discrete_adaptive_search.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "P13",
+      "role": "stderr capture (empty)"
+    },
+    {
+      "path": "programmes/resource_tournaments.py",
+      "bytes": 6542,
+      "sha256": "35e3796caea119f1ce60ff7e6ea745b30d0af71889ec987330346214eb5328e3",
+      "id": "P14",
+      "section": 8,
+      "local_dependencies": [],
+      "execution": "python -B via run-new-programme.py",
+      "receipt": {
+        "path": "checks/programme-attempts/resource_tournaments.py.3.json",
+        "bytes": 1312,
+        "sha256": "e32588bade6d049f3e91cca2f45e9ae9e4e5ae085b210c717af0eb7fed42a785"
+      }
+    },
+    {
+      "path": "programmes/resource_tournaments.py.stdout.txt",
+      "bytes": 1324,
+      "sha256": "14fc7524dc2fa3535e11d3ba06d62d97cd09661de1c18dc12f3e2341a1e539c5",
+      "id": "P14",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/resource_tournaments.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "P14",
+      "role": "stderr capture (empty)"
+    },
+    {
+      "path": "programmes/ordinary_halving_audit.py",
+      "bytes": 2743,
+      "sha256": "8229ea3322d8692d37057bed49724c0579b5e9f1c17c1afd7b53ff5c496d56c8",
+      "id": "P15",
+      "section": 8,
+      "local_dependencies": [],
+      "execution": "python -B via run-new-programme.py",
+      "receipt": {
+        "path": "checks/programme-attempts/ordinary_halving_audit.py.2.json",
+        "bytes": 1320,
+        "sha256": "f70a40b648ccec40ce7d54c9a54471b1d4dfc8d7323157d28dd3ca61ad23ca4a"
+      }
+    },
+    {
+      "path": "programmes/ordinary_halving_audit.py.stdout.txt",
+      "bytes": 1092,
+      "sha256": "6c659d6517705a9e1cead4f165c3b350af4fc1eb84969e4f666d2fa9f398a109",
+      "id": "P15",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/ordinary_halving_audit.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "P15",
+      "role": "stderr capture (empty)"
+    },
+    {
+      "path": "programmes/practice_answers.py",
+      "bytes": 6735,
+      "sha256": "304b1e27fa49f799e1b7203b243bac837e9ea0c5498f10a6a690d9ed884dc5f5",
+      "id": "A01",
+      "section": 10,
+      "local_dependencies": [
+        "bootstrap_the_whole_statistic.py",
+        "finite_selection_optimism.py",
+        "fold_fitted_pipeline.py",
+        "holdout_mse_identity.py",
+        "resource_tournaments.py",
+        "search_results_and_refit.py",
+        "split_information_contracts.py"
+      ],
+      "execution": "python -B via run-new-programme.py",
+      "receipt": {
+        "path": "checks/programme-attempts/practice_answers.py.6.json",
+        "bytes": 2466,
+        "sha256": "88429cf992231d0f51223947b3477b92a102453af45e6cf06f7009ddd7797600"
+      }
+    },
+    {
+      "path": "programmes/practice_answers.py.stdout.txt",
+      "bytes": 1430,
+      "sha256": "ba108dcb795c9e5f952ac5a0df8d15f84036d3912142810e4016f8cc695fcff2",
+      "id": "A01",
+      "role": "stdout shown in lesson"
+    },
+    {
+      "path": "programmes/practice_answers.py.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "id": "A01",
+      "role": "stderr capture (empty)"
+    },
+    {
+      "path": "programmes/nested_lineage.json",
+      "bytes": 132585,
+      "sha256": "b90e6b861e5026ef94fba33f158fea287a57b7bce9b218f023159730c808b6af",
+      "role": "written by nested_procedure_from_indices.py"
+    },
+    {
+      "path": "programmes/bootstrap_audit.json",
+      "bytes": 25232,
+      "sha256": "a7370ba10f28e8429a164f1c5e0a3e84312a7c935353741b2a524fb620a5e8bb",
+      "role": "written by bootstrap_the_whole_statistic.py"
+    },
+    {
+      "path": "programmes/penguins.csv",
+      "bytes": 15586,
+      "sha256": "79995be0ba7a6df1e9309e399a23438c0854f959d29950885dafb94ab881be68",
+      "role": "offline Palmer Penguins data (CRLF bytes; LF-normalized hash matches data-provenance.md)"
+    },
+    {
+      "path": "programmes/nested-experiment.json",
+      "bytes": 16989,
+      "sha256": "fd53f72e89cb511f68646a4a8fa81f0a5f6ef125c5141a4bd164c7b6a48d0499",
+      "role": "Penguins nested experiment arrays from the revision-1 calculation"
+    },
+    {
+      "path": "programmes/calculated-inputs.json",
+      "bytes": 82281,
+      "sha256": "dc0311a0c1ba7a72d45708ee2d76f847ad87004108ce99018a549e8b22f51f54",
+      "role": "revision-1 calculated inputs and worked-example arrays"
+    },
+    {
+      "path": "programmes/data-provenance.md",
+      "bytes": 1802,
+      "sha256": "e90659e79a21efe5248ced387b408d83cf0eabc8335de51ddfa9b19bc56643f7",
+      "role": "data source and licence note"
+    },
+    {
+      "path": "programmes/README.md",
+      "bytes": 4187,
+      "sha256": "d7757353c10ca0d9c2b50532262dc2b1871be9f2a517d102232fcb0380bdb9e3",
+      "role": "learner run instructions"
+    },
+    {
+      "path": "programmes/requirements.txt",
+      "bytes": 61,
+      "sha256": "d1b95913483130595ec3ec43d46ada537702c30b5cdf92a2835e0d06e960b037",
+      "role": "pins of the environment that produced every displayed output except cv_optuna.py"
+    },
+    {
+      "path": "programmes/requirements-optuna.txt",
+      "bytes": 142,
+      "sha256": "4d6879ba5ee454eab32efdf11c8116ed05f6eab5ef8af6cf5c15fa4867a1695f",
+      "role": "pins of the earlier environment that produced cv_optuna.py output (Optuna not installed for revision 4)"
+    }
+  ]
+}

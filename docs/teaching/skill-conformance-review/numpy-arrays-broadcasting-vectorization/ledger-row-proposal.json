@@ -1,0 +1,133 @@
+{
+  "topicId": "numpy-arrays-broadcasting-vectorization",
+  "row": {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/numpy-arrays-broadcasting-vectorization/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T11:40:45.000Z",
+      "manuscript": "src/learn/data/topics/numpy-arrays-broadcasting-vectorization.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/NumpyFigures.jsx",
+      "files": {
+        "src/learn/data/topics/numpy-arrays-broadcasting-vectorization.jsx": "77bc9b675f1e9ecbd652923ca2f63ea9489fa145f655da6dd6fed5a8b2c57939",
+        "src/learn/components/lesson-labs/NumpyFigures.jsx": "e4aa63816746dc2335809f6ea7d81cac1707e32cada77fbaf026b66ded1df4f8",
+        "src/learn/components/lesson-labs/numpy-foundations-labs.jsx": "712509c5cdac40e605a8509aa1dd0e5f1f55f8f5821a0f0aad1d2c9c9644d57d",
+        "src/learn/components/lesson-labs/numpy-foundations-labs.css": "6b14e76006da6018f1d1e78ea318f30a4010f1e609d56b8bbfb9293def285e4c",
+        "src/learn/components/lesson-labs/numpy-foundations-deeper.jsx": "11426ebf827e6242c42d7ba7cf974e1856b1c506c056f898c1c8e89c8fef7f83",
+        "src/learn/data/numpy-foundations-model.js": "948fab4264abdfafe898670a1da8c0abc9732db02d266039c15833958e66ba36",
+        "src/learn/data/numpy-foundations-examples.js": "0b227c17ef9f2cb2bc6effdbc65cb408bee203439b1a3a8ebceeb130b90d92d4",
+        "src/learn/data/numpy-reference-examples.js": "4ca36fd5b006d5298422d61211f0af612a6d0e1c53ffe7c92da2509b3773876d"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "FIRST-FIVE-REIMPLEMENTATION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.738Z",
+          "manuscript": "src/learn/data/topics/numpy-arrays-broadcasting-vectorization.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/numpy-arrays-broadcasting-vectorization.jsx": "24f9c1ab817802ac57cc473fc235d429fafb11db41e8ef21b3460ecabc6d7722",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/numpy-arrays-broadcasting-vectorization.js": "2da9fdcf02b1d94dfd40a5095a498553ca8f6fb9d386438853692cd2f5eea9fc",
+            "src/learn/data/numpy-reference-examples.js": "7658f844956a854a171aa946a1960acdbcd1d8bb519a667d1341473a751bc0ad",
+            "src/learn/data/numpy-foundations-examples.js": "0f79b996d3cb118e85d6c28b651a884d79dcfebfbb9976dbc7965cd2d5f19250"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.740Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/numpy-arrays-broadcasting-vectorization.jsx": "24f9c1ab817802ac57cc473fc235d429fafb11db41e8ef21b3460ecabc6d7722",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+            "src/learn/components/lesson-labs/numpy-foundations-labs.jsx": "2d86858bda0d477ee740539479e5391a06d8ab455d27fc3a1386f8df33acdad1",
+            "src/learn/data/numpy-foundations-model.js": "454c07f5bbaff054def1b5af873c430ea05f67ce6df5bda73b92f24cbcb46f3c",
+            "src/learn/components/lesson-labs/numpy-foundations-labs.css": "3ba4d286a3f682acfa9643671a46d4f5acd67b83ed89a83f2ca92a2bb7160bc3",
+            "src/learn/components/lesson-labs/NumpyFigures.jsx": "727fd6971accfbb6daa8a2e2d17b86dfe1bb12609d36aa9933ebcf2ca912376b",
+            "src/learn/components/lesson-labs/scientific-concept-visuals.css": "6ee7e1cee6f26992fa7cc4457573d982661478a156a1d3fd1fd38299499f45ea",
+            "src/learn/components/lesson-labs/numpy-foundations-deeper.jsx": "49b17971028cc8a6e558b2962c2bd6bc7d5ad806a4f365629bb4491b5e4eb654",
+            "src/learn/data/numpy-reference-examples.js": "7658f844956a854a171aa946a1960acdbcd1d8bb519a667d1341473a751bc0ad",
+            "src/learn/data/numpy-foundations-examples.js": "0f79b996d3cb118e85d6c28b651a884d79dcfebfbb9976dbc7965cd2d5f19250",
+            "src/learn/data/curriculum/blueprints/numpy-arrays-broadcasting-vectorization.js": "2da9fdcf02b1d94dfd40a5095a498553ca8f6fb9d386438853692cd2f5eea9fc"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/implementation-depth/numpy-arrays-broadcasting-vectorization.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T18:52:04.274Z",
+          "manuscript": "src/learn/data/topics/numpy-arrays-broadcasting-vectorization.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "docs/teaching/implementation-depth/numpy-arrays-broadcasting-vectorization.md": "fd71913925caac2f6e5367e224564916d9fcb54d90df68670c3cb9f00af19cc7",
+            "src/learn/data/curriculum/blueprints/numpy-arrays-broadcasting-vectorization.js": "2da9fdcf02b1d94dfd40a5095a498553ca8f6fb9d386438853692cd2f5eea9fc",
+            "src/learn/data/numpy-foundations-examples.js": "68bcbf0a78fd59c1cf72de5a8ff74e060d73a84a8553c609d711c3b5c60b6d4d",
+            "src/learn/data/numpy-reference-examples.js": "7658f844956a854a171aa946a1960acdbcd1d8bb519a667d1341473a751bc0ad",
+            "src/learn/data/topics/numpy-arrays-broadcasting-vectorization.jsx": "568dced21a2eecb5a4e4379f1e915a89cd6acd7f6e5cf73ae225e3424e0cdeaf"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T18:52:04.274Z",
+          "reviewedFiles": {
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/NumpyFigures.jsx": "727fd6971accfbb6daa8a2e2d17b86dfe1bb12609d36aa9933ebcf2ca912376b",
+            "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/numpy-foundations-deeper.jsx": "49b17971028cc8a6e558b2962c2bd6bc7d5ad806a4f365629bb4491b5e4eb654",
+            "src/learn/components/lesson-labs/numpy-foundations-labs.css": "3ba4d286a3f682acfa9643671a46d4f5acd67b83ed89a83f2ca92a2bb7160bc3",
+            "src/learn/components/lesson-labs/numpy-foundations-labs.jsx": "2d86858bda0d477ee740539479e5391a06d8ab455d27fc3a1386f8df33acdad1",
+            "src/learn/components/lesson-labs/scientific-concept-visuals.css": "6ee7e1cee6f26992fa7cc4457573d982661478a156a1d3fd1fd38299499f45ea",
+            "src/learn/data/curriculum/blueprints/numpy-arrays-broadcasting-vectorization.js": "2da9fdcf02b1d94dfd40a5095a498553ca8f6fb9d386438853692cd2f5eea9fc",
+            "src/learn/data/numpy-foundations-examples.js": "68bcbf0a78fd59c1cf72de5a8ff74e060d73a84a8553c609d711c3b5c60b6d4d",
+            "src/learn/data/numpy-foundations-model.js": "454c07f5bbaff054def1b5af873c430ea05f67ce6df5bda73b92f24cbcb46f3c",
+            "src/learn/data/numpy-reference-examples.js": "7658f844956a854a171aa946a1960acdbcd1d8bb519a667d1341473a751bc0ad",
+            "src/learn/data/topics/numpy-arrays-broadcasting-vectorization.jsx": "568dced21a2eecb5a4e4379f1e915a89cd6acd7f6e5cf73ae225e3424e0cdeaf",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+          }
+        },
+        "nextAction": "This focused implementation-depth revision is complete with native, independent and production evidence. Read docs/teaching/IMPLEMENTATION-DEPTH-REVIEW.md for broader unresolved coverage; no next-topic queue is implied. User acceptance is separate."
+      }
+    ],
+    "nextAction": "Closure review of the skill-conformance corrections (broadcast, strides, report, weighted and runs drawings; inline labs; new diagnose checkpoint), then record implementation complete."
+  }
+}

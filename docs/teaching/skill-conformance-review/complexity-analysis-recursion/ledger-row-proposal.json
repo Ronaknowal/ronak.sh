@@ -1,0 +1,128 @@
+{
+  "topicId": "complexity-analysis-recursion",
+  "row": {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/complexity-analysis-recursion/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T12:33:54.370Z",
+      "manuscript": "src/learn/data/topics/complexity-analysis-recursion.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ComplexityRecursionFigures.jsx",
+      "files": {
+        "src/learn/data/topics/complexity-analysis-recursion.jsx": "fa454cb6c1bfe872fd04e133a72a17e1c95b4c92056add07b0aecf78b8a396ad",
+        "src/learn/components/lesson-labs/ComplexityRecursionFigures.jsx": "ec8f5d2111ff48cd03bf179335037403791f1e4adb48fcfe5d3eb4399ac78c6e",
+        "src/learn/components/lesson-labs/ComplexityRecursionLabs.jsx": "78b5fb5f9d1d31d373843f447bca1c8792dbba282606d456136ff201ad34d665",
+        "src/learn/components/lesson-labs/complexity-recursion-labs.css": "e4439a0bbbc97abfa6c2a06852bc1b5cac06dfd4be039f751e8f4d095f9b24c3",
+        "src/learn/data/complexity-recursion-models.js": "ff26d1a71f43ba553bcfd6f0b96512ddc4b5b51c9157a317862d6d326730333d",
+        "src/learn/data/complexity-recursion-examples.js": "81fa6fe0e51a203f6e8341e9d70ea15ae6f1d3131e97ddb0acc3f7d29303af75",
+        "src/learn/data/practice/complexity-analysis-recursion.js": "024550d86227fdf0bbd22d6f8bd9b83eb419bdf22320502e3ad0b3dd61fd3b0e"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "docs/teaching/COMPLEXITY-RECURSION-VERIFICATION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.223Z",
+          "manuscript": "src/learn/data/topics/complexity-analysis-recursion.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/complexity-analysis-recursion.jsx": "8d4c074c80f995d4450f5efc8a4210e8462a4b6972b97286ee2e85a6a39d95aa",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/complexity-analysis-recursion.js": "81f5622b48834896a8694777b64c1b43b2dc1f4b764fb70c9d6a5029baf4dbc4",
+            "src/learn/data/complexity-recursion-examples.js": "69b26a5ed54ecbbc3ddae7feef54e46df8c0c69bcc261cc5bd5b098635170bcc"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.225Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/complexity-analysis-recursion.jsx": "8d4c074c80f995d4450f5efc8a4210e8462a4b6972b97286ee2e85a6a39d95aa",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/ComplexityRecursionLabs.jsx": "d5070141ac53b2e66733a270cde2a7df18fd4abb03461f3f96b36ee68b243c13",
+            "src/learn/data/complexity-recursion-models.js": "0643a855829079cfa3473b8b27ad25963635797f2b825fd4f1b192ed38f6b72b",
+            "src/learn/components/lesson-labs/complexity-recursion-labs.css": "88fe71c88adffa90141c7c6453ab4ea22adaec7b9ccf195a563f277c1f4a6842",
+            "src/learn/data/complexity-recursion-examples.js": "69b26a5ed54ecbbc3ddae7feef54e46df8c0c69bcc261cc5bd5b098635170bcc",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/data/practice/complexity-analysis-recursion.js": "47a7932dae718d4608024d9ee861782ece855f3ee6e74b54e2574be0ffa99dc7",
+            "src/learn/data/curriculum/blueprints/complexity-analysis-recursion.js": "81f5622b48834896a8694777b64c1b43b2dc1f4b764fb70c9d6a5029baf4dbc4"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "manuscript": "src/learn/data/topics/complexity-analysis-recursion.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/complexity-analysis-recursion.jsx": "8d4c074c80f995d4450f5efc8a4210e8462a4b6972b97286ee2e85a6a39d95aa",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/complexity-analysis-recursion.js": "81f5622b48834896a8694777b64c1b43b2dc1f4b764fb70c9d6a5029baf4dbc4",
+            "src/learn/data/complexity-recursion-examples.js": "69b26a5ed54ecbbc3ddae7feef54e46df8c0c69bcc261cc5bd5b098635170bcc",
+            "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/complexity-analysis-recursion.jsx": "8d4c074c80f995d4450f5efc8a4210e8462a4b6972b97286ee2e85a6a39d95aa",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/ComplexityRecursionLabs.jsx": "d5070141ac53b2e66733a270cde2a7df18fd4abb03461f3f96b36ee68b243c13",
+            "src/learn/data/complexity-recursion-models.js": "0643a855829079cfa3473b8b27ad25963635797f2b825fd4f1b192ed38f6b72b",
+            "src/learn/components/lesson-labs/complexity-recursion-labs.css": "8549f4765ff4cd5f28f511c97297a15083b6d273a3843dda7b478cf91cde2c66",
+            "src/learn/data/complexity-recursion-examples.js": "69b26a5ed54ecbbc3ddae7feef54e46df8c0c69bcc261cc5bd5b098635170bcc",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/data/practice/complexity-analysis-recursion.js": "47a7932dae718d4608024d9ee861782ece855f3ee6e74b54e2574be0ffa99dc7",
+            "src/learn/data/curriculum/blueprints/complexity-analysis-recursion.js": "81f5622b48834896a8694777b64c1b43b2dc1f4b764fb70c9d6a5029baf4dbc4"
+          }
+        },
+        "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+      }
+    ],
+    "nextAction": "Independent closure review of the skill-conformance corrections (review.md ## Corrections), then implementation sign-off."
+  }
+}

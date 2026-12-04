@@ -1,0 +1,330 @@
+{
+ "390": {
+  "page": {
+   "html": "32px",
+   "scrollWidth": 390,
+   "clientWidth": 390
+  },
+  "consoleErrors": [],
+  "wordsPastViewport": [],
+  "panningRegions": [
+   "neural-equation:431/350:d(x,z)=∑r=1d(xr−zr)2.  d(x,z)=\\sqrt{\\sum_{r=1}^{d}",
+   "neural-equation:548/350:dv(x,z)2=∑rvr(xr−zr)2=∥v⊙x−v⊙z∥2.\\begin{aligned}\nd",
+   "neural-equation:392/350:ai=argmin⁡0≤j<k∥xi−μj∥2.  a_i=\\operatorname*{argmi",
+   "neural-equation:415/350:J(z,μ)=∑i=1n∥xi−μzi∥22.J(z,\\mu)=\\sum_{i=1}^{n}\\lVe",
+   "neural-equation:564/350:∑i∈S∥xi−c∥2=∑i∈S∥(xi−xˉ)+(xˉ−c)∥2=∑i∈S∥xi−xˉ∥2+2(x",
+   "neural-equation:587/350:xˉw=∑i∈SwixiW,∑i∈Swi∥xi−c∥2=∑i∈Swi∥xi−xˉw∥2+W∥xˉw−",
+   "neural-equation:624/350:∑i∈S∥xi−xˉ∥2=1m∑i<j, i,j∈S∥xi−xj∥2=12m∑i,j∈S∥xi−xj",
+   "neural-equation:435/350:Pr⁡(i∣C)=Di2∑rDr2,Di2=min⁡c∈C∥xi−c∥2.\\begin{aligne",
+   "neural-table-scroll:434/350:Setting or operationMeaning in the center fitn_clu",
+   "neural-equation:529/350:dsingle(A,B)=min⁡i∈A,j∈B∥xi−xj∥.d_{\\rm single}(A,B",
+   "neural-equation:568/350:dcomplete(A,B)=max⁡i∈A,j∈B∥xi−xj∥.d_{\\rm complete}",
+   "neural-equation:672/350:daverage(A,B)=1∣A∣∣B∣∑i∈A,j∈B∥xi−xj∥.d_{\\rm averag",
+   "neural-equation:611/350:SSE⁡(A∪B)=SSE⁡(A)+SSE⁡(B)+nA∥μA−μ∥2+nB∥μB−μ∥2,μ=nA",
+   "neural-table-scroll:392/350:InterfaceEndpoint interpretationfcluster(Z, t, cri",
+   "neural-equation:671/350:complete:d(A∪B,C)=max⁡(d(A,C),d(B,C)),average:d(A∪",
+   "neural-equation:632/350:q(A∪B,C)=1nA+nB+nC×[(nA+nC) q(A,C)+(nB+nC) q(B,C)−",
+   "neural-equation:482/350:ARI⁡=T−AB/N(A+B)/2−AB/N.\\operatorname{ARI}=\\frac{T",
+   "neural-table-scroll:371/350:RealizationFour prescribed coordinate pairs0(.1,.2",
+   "neural-equation:573/350:Gap⁡(k)=1B∑b=1Blog⁡Wkb∗−log⁡Wk.\\operatorname{Gap}(",
+   "neural-equation:562/350:sk=1+1/B 1B∑b=1B(ℓb−ℓˉ)2.s_k=\\sqrt{1+1/B}\\,\n\\sqrt{",
+   "neural-table-scroll:796/350:kValidation silhouetteValidation mean squared dist",
+   "neural-table-scroll:914/350:kTraining sizesValidation sizesMean squared distan",
+   "neural-equation:538/350:payload bits=24k+N⌈log⁡2k⌉.\\text{payload bits}=24k",
+   "neural-equation:624/350:μnew=tμ+wxt+w=μ+wt+w(x−μ).\\mu_{\\rm new}=\\frac{t\\mu",
+   "neural-equation:579/350:μ=μA+NBNδ,M2=M2A+M2B+NANBN∥δ∥2.\\begin{aligned}\n\\mu",
+   "neural-equation:585/350:∥ϕ(q)−μ∥2=K(q,q)−2k(q,X)α+α⊤K(X,X)α.\\begin{aligned",
+   "neural-equation:473/350:rj(q)=πje−∥q−μj∥2/(2σ2)∑aπae−∥q−μa∥2/(2σ2).r_j(q)="
+  ],
+  "tables": 119,
+  "tablesStacked": 110,
+  "labsWithoutLeadQuestion": [],
+  "smallestDrawingLabelPx": 24,
+  "figureIssues": {
+   "D40": [
+    "literal:undefined"
+   ],
+   "D41": [
+    "literal:undefined"
+   ]
+  },
+  "sweepStatesWithIssues": [
+   {
+    "id": "mechanism-d07",
+    "name": "input1=5",
+    "issues": [
+     "line-through-text:path:P2/P3"
+    ]
+   },
+   {
+    "id": "mechanism-d40",
+    "name": "select0=linear",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d40",
+    "name": "select0=log",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d40",
+    "name": "input0=1",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d40",
+    "name": "input0=8",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d41",
+    "name": "select0=separated",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d41",
+    "name": "select0=misassigned",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d41",
+    "name": "select0=singleton",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d41",
+    "name": "select0=coincident",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d41",
+    "name": "input0=0",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d41",
+    "name": "input0=3",
+    "issues": [
+     "literal:undefined"
+    ]
+   }
+  ],
+  "sweepRun": true,
+  "processPhrases": [
+   "C0\n0\n9\nLiteral coordinate values and identities\narrival 0\n0\narrival 1\n6\narrival 2\n9\nC0 representative\n5\nCommitted cumulative update states\n0\n0\n1\n0\nunavailable\n1",
+   "C0\n0\n9\nLiteral coordinate values and identities\narrival 0\n0\narrival 1\n6\narrival 2\n9\nC0 representative\n5\nCommitted cumulative update states\n0\n0\n1\n0\nunavailable\n1",
+   "Separate three meanings of error: exact error on the current incoming batch, a smoothed estimate accumulated from batch reports, and exact inertia on the full r",
+   "C0\n0\n2\nLiteral coordinate values and identities\nrow 0\n0\nrow 1\n2\nC0 representative\n1\nLiteral member rows in this illustration\n0\n2\nCount, add coordinates, add coo",
+   "The arrival is retained in either case.",
+   "When using batches, distinguish labels for the processed batch from a fresh prediction pass over any full retained dataset.",
+   "Large retained variation does not guarantee task-relevant retention."
+  ],
+  "runTogetherTokens": [
+   "mulberry32",
+   "float64",
+   "binary64",
+   "float32",
+   "int64"
+  ]
+ },
+ "768": {
+  "page": {
+   "html": "32px",
+   "scrollWidth": 768,
+   "clientWidth": 768
+  },
+  "consoleErrors": [],
+  "wordsPastViewport": [],
+  "panningRegions": [
+   "neural-table-scroll:796/691:kValidation silhouetteValidation mean squared dist",
+   "neural-table-scroll:914/691:kTraining sizesValidation sizesMean squared distan"
+  ],
+  "tables": 119,
+  "tablesStacked": 28,
+  "labsWithoutLeadQuestion": [],
+  "smallestDrawingLabelPx": 24,
+  "figureIssues": {
+   "D40": [
+    "literal:undefined"
+   ],
+   "D41": [
+    "literal:undefined"
+   ]
+  },
+  "sweepStatesWithIssues": [
+   {
+    "id": "mechanism-d40",
+    "name": "select0=linear",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d40",
+    "name": "select0=log",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d40",
+    "name": "input0=1",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d40",
+    "name": "input0=8",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d41",
+    "name": "select0=separated",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d41",
+    "name": "select0=misassigned",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d41",
+    "name": "select0=singleton",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d41",
+    "name": "select0=coincident",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d41",
+    "name": "input0=0",
+    "issues": [
+     "literal:undefined"
+    ]
+   },
+   {
+    "id": "mechanism-d41",
+    "name": "input0=3",
+    "issues": [
+     "literal:undefined"
+    ]
+   }
+  ],
+  "sweepRun": true,
+  "processPhrases": [
+   "C0\n0\n9\nLiteral coordinate values and identities\nObject\tcoordinate\narrival 0\t0\narrival 1\t6\narrival 2\t9\nC0 representative\t5\nCommitted cumulative update states\n0\n0",
+   "C0\n0\n9\nLiteral coordinate values and identities\nObject\tcoordinate\narrival 0\t0\narrival 1\t6\narrival 2\t9\nC0 representative\t5\nCommitted cumulative update states\n0\n0",
+   "Separate three meanings of error: exact error on the current incoming batch, a smoothed estimate accumulated from batch reports, and exact inertia on the full r",
+   "C0\n0\n2\nLiteral coordinate values and identities\nObject\tcoordinate\nrow 0\t0\nrow 1\t2\nC0 representative\t1\nLiteral member rows in this illustration\n0\n2\nCount, add co",
+   "The arrival is retained in either case.",
+   "When using batches, distinguish labels for the processed batch from a fresh prediction pass over any full retained dataset.",
+   "Large retained variation does not guarantee task-relevant retention."
+  ],
+  "runTogetherTokens": [
+   "mulberry32",
+   "float64",
+   "binary64",
+   "float32",
+   "int64"
+  ]
+ },
+ "1280": {
+  "page": {
+   "html": "32px",
+   "scrollWidth": 1280,
+   "clientWidth": 1280
+  },
+  "consoleErrors": [],
+  "wordsPastViewport": [],
+  "panningRegions": [
+   "neural-table-scroll:796/760:kValidation silhouetteValidation mean squared dist",
+   "neural-table-scroll:914/760:kTraining sizesValidation sizesMean squared distan"
+  ],
+  "tables": 119,
+  "tablesStacked": 23,
+  "labsWithoutLeadQuestion": [],
+  "smallestDrawingLabelPx": 24,
+  "figureIssues": {
+   "D40": [
+    "literal:undefined"
+   ],
+   "D41": [
+    "literal:undefined"
+   ]
+  },
+  "sweepStatesWithIssues": [],
+  "sweepRun": false,
+  "processPhrases": [
+   "C0\n0\n9\nLiteral coordinate values and identities\nObject\tcoordinate\narrival 0\t0\narrival 1\t6\narrival 2\t9\nC0 representative\t5\nCommitted cumulative update states\n0\n0",
+   "C0\n0\n9\nLiteral coordinate values and identities\nObject\tcoordinate\narrival 0\t0\narrival 1\t6\narrival 2\t9\nC0 representative\t5\nCommitted cumulative update states\n0\n0",
+   "Separate three meanings of error: exact error on the current incoming batch, a smoothed estimate accumulated from batch reports, and exact inertia on the full r",
+   "C0\n0\n2\nLiteral coordinate values and identities\nObject\tcoordinate\nrow 0\t0\nrow 1\t2\nC0 representative\t1\nLiteral member rows in this illustration\n0\n2\nCount, add co",
+   "The arrival is retained in either case.",
+   "When using batches, distinguish labels for the processed batch from a fresh prediction pass over any full retained dataset.",
+   "Large retained variation does not guarantee task-relevant retention."
+  ],
+  "runTogetherTokens": [
+   "mulberry32",
+   "float64",
+   "binary64",
+   "float32",
+   "int64"
+  ]
+ },
+ "note": "Edge persistent profile with default_font_size 32 (html 32px). Sweep: every select option, both ends of every number input, each action button pressed up to 8 times, per lab. 'literal:undefined' hits in D40/D41 are the intended prose 'silhouette undefined for k=1'. neural-table-scroll and neural-equation regions are the shared NeuralTable/MathBlock components. processPhrases are natural uses of 'retained' (kept) and table text captured by the N-digit pattern.",
+ "leakCheck": {
+  "1": [
+   "3.75 …  3 0.5 2 P2, P3 7 0 1 0.707107 2 P0, P1 8 4 5 0.707107 2 P4, P5 9 6 7 3.758324 4 P2, P3, P0, P1 Group 0 P2 P3 P0 P1 Grou"
+  ],
+  "7": [],
+  "12": [
+   "2.5 … 0.5 50.5 C0 0.5 P2 8 25 C0 8 P3 10.25 21.25 C0 10.25 P4 61 0 C1 0 P5 72.5 0.5 C1 0.5 Total nearest-center SSE 19.25 P2 c",
+   "1.25 … d contribution P0 0 61 C0 0 P1 0.5 50.5 C0 0.5 P2 8 25 C0 8 P3 10.25 21.25 C0 10.25 P4 61 0 C1 0 P5 72.5 0.5 C1 0.5 Tota"
+  ],
+  "15": [
+   "−.7 … tdout.txt Its actual scratch gap values at k=1/2/3 are approximately −.756490, .696715 and −.116747, selecting k=2. The",
+   ".56 … 2.017 52 1.867 48 4.833 80 1.833 59 \" \"4.783 90 4.35 80 1.883 58 4.567 84 1.75 58 4.533 73 3.317 83 3.833 64 2.1 53 ",
+   ".58 …  \" \"4.083 93 1.8 53 3.967 89 2.2 45 4.15 86 2 58 3.833 78 3.5 66 4.583 76 2.367 63 5 88 \" \"1.933 52 4.617 93 1.9",
+   ".44 … 184, R212, R92, R220 65 9 43 0.363443 4 R76, R258, R71, R123 66 6 60 0.445285 5 R69, R223, R249, R206, R215 67 56 58 0.4",
+   ".51 … 6 3.6 83 4.133 75 4.333 82 4.1 70 2.633 65 4.067 73 4.933 88 3.95 76 4.517 80 \" \"2.167 48 4 86 2.2 60 4.333 90 1.867",
+   ".55 … umns → population mean and scale mean 5 20.333333 variance 8.666667 73.555556 scale 2.94392 8.576454 Held-out Q 5 20 sub"
+  ],
+  "17": [],
+  "18": [
+   "9.2 … 25 C0 10.25 P4 61 0 C1 0 P5 72.5 0.5 C1 0.5 Total nearest-center SSE 19.25 P2 candidate squared distances 8 25 argmin; s",
+   "1.9 …  \"3.6 79 1.8 54 3.333 74 2.283 62 4.533 85 2.883 55 4.7 88 3.6 85 1.95 51 4.35 85 \" \"1.833 54 3.917 84 4.2 78 1."
+  ]
+ },
+ "leakCheckNote": "Every hit is an incidental substring of unrelated numbers (data tables, CSV values); no setup or answer phrase of tasks 1, 7, 12, 15, 17 or 18 appears outside practice."
+}

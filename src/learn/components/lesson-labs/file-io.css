@@ -1,0 +1,70 @@
+/* Scientific file formats lesson: drawings and labs sit in the reading flow (no card frame, banner or fill).
+   Sizes are in em of the reader's prose size, so they follow the reader's text setting.
+   Every SVG drawing is at most 368 units wide and its smallest label is 13 units, so labels stay at
+   12 CSS px or larger when a drawing shrinks to a 350 px column.
+   Vocabulary: neutral charcoal boxes are bytes, cells and files. Amber marks the value being followed
+   (a comma that is data, the temperature field, the published name, sensor 001). Blue marks the second
+   identity in a contrast (sensor 002, the staging file, the new version). A pale outline marks a boundary
+   or a query. Salmon with a drawn x marks a failure that stops the value. No green or olive. */
+.file-io-lesson .fio-fig,
+.file-io-lesson .fio-lab-body { margin: 1.6em 0 1.9em; color: #d8d3c6; line-height: 1.6; }
+.file-io-lesson p { overflow-wrap: break-word; }
+.file-io-lesson p code { overflow-wrap: anywhere; }
+
+.file-io-lesson .fio-svg { display: block; width: min(100%, var(--fio-w, 23.7em)); height: auto; margin: 0 auto; overflow: visible; }
+.file-io-lesson .fio-svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13px; fill: #ece6d6; }
+.file-io-lesson .fio-svg .fio-m { font-family: "JetBrains Mono", "Fira Code", ui-monospace, Consolas, monospace; font-variant-ligatures: none; }
+.file-io-lesson .fio-svg .fio-big { font-size: 16px; font-weight: 600; }
+.file-io-lesson .fio-svg .fio-h { font-size: 14px; font-weight: 600; fill: #f3ede0; }
+.file-io-lesson .fio-svg .fio-s { fill: #bdb7a8; }
+.file-io-lesson .fio-svg .fio-ta { fill: #ecc06a; }
+.file-io-lesson .fio-svg .fio-tb { fill: #a9cde3; }
+.file-io-lesson .fio-svg .fio-tx { fill: #f0b8a0; }
+.file-io-lesson .fio-svg .fio-dim { fill: #8f8a80; }
+
+.fio-ln { fill: none; stroke: #bdb6a6; stroke-width: 1.6; }
+.fio-ln--a { stroke: #e2b55a; stroke-width: 2; }
+.fio-ln--b { stroke: #8fbcd8; stroke-width: 2; }
+.fio-ln--x { stroke: #e39c86; stroke-width: 1.8; stroke-dasharray: 5 4; }
+.fio-ln--d { stroke: #8d8676; stroke-dasharray: 5 4; }
+.fio-head { fill: #bdb6a6; }
+.fio-head--a { fill: #e2b55a; }
+.fio-head--b { fill: #8fbcd8; }
+.fio-head--x { fill: #e39c86; }
+.fio-head--d { fill: #8d8676; }
+.fio-box { fill: #1d1c19; stroke: #7d776b; stroke-width: 1.2; }
+.fio-box--ghost { fill: #141311; stroke: #6f6a60; stroke-width: 1.2; stroke-dasharray: 4 3; }
+.fio-box--edge { fill: #1d1c19; stroke: #f5efe0; stroke-width: 2.2; }
+.fio-box--a { fill: #3d2f15; stroke: #e2b55a; stroke-width: 1.6; }
+.fio-box--b { fill: #1b2a35; stroke: #8fbcd8; stroke-width: 1.6; }
+.fio-box--x { fill: #2a1b17; stroke: #e39c86; stroke-width: 1.8; }
+.fio-box--read { fill: #4a3816; stroke: #e2b55a; stroke-width: 1.3; }
+.fio-chunk { fill: none; stroke: #f5efe0; stroke-width: 2; }
+.fio-grid { fill: none; stroke: #4e4a42; stroke-width: 0.8; }
+.fio-query { fill: none; stroke: #f5efe0; stroke-width: 2.4; stroke-dasharray: 4 3; }
+.fio-check { fill: none; stroke: #ecc06a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.fio-cross { fill: none; stroke: #f0b8a0; stroke-width: 2.4; stroke-linecap: round; }
+.fio-hl-a { fill: #5a4520; }
+.fio-box--split { fill: #1f1814; stroke: #c98d79; stroke-width: 1.5; stroke-dasharray: 5 3; }
+.file-io-lesson .fio-svg .fio-pre { white-space: pre; }
+
+/* Labs: the drawing, then one compact control row, then one live sentence. */
+.file-io-lesson .fio-lab-body :is(button, select) { font: inherit; font-size: 0.9em; color: #e5ddce; background: #191711; border: 1px solid #726345; border-radius: 3px; min-height: 44px; padding: 0.35em 0.65em; max-width: 100%; min-width: 0; cursor: pointer; }
+.file-io-lesson .fio-lab-body button:hover:not(:disabled),
+.file-io-lesson .fio-lab-body button[aria-pressed="true"] { border-color: #e0b853; background: #2b2415; color: #f3dba8; }
+.file-io-lesson .fio-lab-body button:disabled { opacity: .45; cursor: not-allowed; }
+.file-io-lesson .fio-lab-body :focus-visible { outline: 2px solid #f0c86a; outline-offset: 3px; }
+.fio-controls { display: flex; flex-wrap: wrap; gap: 0.5em 0.9em; margin: 0.9em 0 0.4em; align-items: flex-end; }
+.fio-controls > div { display: flex; flex-wrap: wrap; gap: 0.4em; align-items: center; }
+.fio-controls label { display: grid; gap: 0.25em; font-size: 0.9em; min-width: 0; max-width: 100%; }
+.fio-controls label > select { font-size: 1em; }
+.fio-group-label { font-size: 0.9em; color: #bdb7a8; margin-right: 0.15em; }
+.fio-step { color: #bdb7a8; font-size: 0.9em; }
+.fio-readout { margin: 0.6em 0 0; }
+.fio-readout strong { color: #f3ede0; }
+.fio-readout.is-error strong { color: #f0b8a0; }
+
+.file-io-lesson .fio-deeper { border-left: 2px solid #685735; padding: 0.2em 0 0.2em 1.1em; margin: 1.5em 0; }
+@media (max-width: 40em) { .file-io-lesson .fio-deeper { padding-left: 0.6em; } }
+.file-io-lesson .fio-disclosure { margin: 1.2em 0; }
+.file-io-lesson .fio-disclosure > summary { color: #e2b55a; cursor: pointer; min-height: 44px; padding: 0.4em 0; }

@@ -1,8 +1,9 @@
 .capsule-lesson.lesson-flow .capsule-flow-figure { margin: 1.25rem 0; padding: 0; border: 0; background: transparent; min-width: 0; }
-.capsule-lesson .capsule-flow-figure > svg { display: block; width: min(100%, 24rem); height: auto; overflow: visible; margin-inline: auto; }
-.capsule-lesson .capsule-flow-figure text { font: 15px 'JetBrains Mono', monospace; }
+/* Drawings never grow past 512 px, so a tall drawing and the controls under it stay within one screen. */
+.capsule-lesson .capsule-flow-figure > svg { display: block; width: min(100%, 24rem, 512px); height: auto; overflow: visible; margin-inline: auto; }
+.capsule-lesson .capsule-flow-figure text { font: 15px 'JetBrains Mono', monospace; paint-order: stroke; stroke: #050505; stroke-width: 4px; stroke-linejoin: round; }
 .capsule-lesson .capsule-flow-figure text.capsule-flow-small { font-size: 12.5px; }
-.capsule-lesson.lesson-flow .capsule-flow-select { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+.capsule-lesson.lesson-flow .capsule-flow-select { display: flex; flex-direction: column; gap: .4rem; min-width: 0; max-width: 100%; }
 .capsule-lesson.lesson-flow .capsule-flow-select select { min-height: 44px; max-width: 100%; padding: .5rem; }
 .capsule-lesson.lesson-flow .capsule-pixels-editable { width: min(100%, 22rem); max-width: 22rem; }
 .capsule-lesson.lesson-flow .capsule-pixels-editable button { min-width: 0; min-height: 0; border: 1px solid #555; color: inherit; }
@@ -11,7 +12,36 @@
 .capsule-lesson.lesson-flow .capsule-pixels figure { margin: 0; }
 .capsule-lesson.lesson-flow .capsule-pixel-scroll { padding: 3px; }
 .capsule-lesson .capsule-flow-evidence text { font-size: 13px; }
-.capsule-lesson .capsule-flow-series { display: grid; gap: .8rem; container-type: inline-size; }
+.capsule-lesson .capsule-flow-series { display: grid; gap: .8rem; }
 .capsule-lesson .capsule-flow-series > * { min-width: 0; }
 .capsule-lesson .capsule-flow-series > p { margin: 0; }
 .capsule-lesson.lesson-flow .neural-equation { min-width: 0; max-width: 100%; overflow-x: auto; }
+
+/* Panels side by side only while each column keeps the drawing at 320 px or wider. */
+.capsule-lesson .capsule-cols { container-type: inline-size; min-width: 0; }
+.capsule-lesson .capsule-cols-grid { display: grid; gap: 1.25rem; align-items: start; grid-template-columns: minmax(0, 1fr); }
+.capsule-lesson .capsule-cols-grid > * { min-width: 0; margin-block: 0; }
+@container (min-width: 700px) { .capsule-lesson .capsule-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 1040px) { .capsule-lesson .capsule-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Pixel images: as many per row as fit at a readable size. */
+.capsule-lesson .capsule-pixel-row { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(45%, 9rem), 1fr)); align-items: start; }
+.capsule-lesson .capsule-pixel-row > figure { margin: 0; min-width: 0; }
+.capsule-lesson .capsule-pixel-row figcaption { overflow-wrap: break-word; }
+
+/* Tables: cells wrap; in narrow columns every row becomes a labelled card. */
+.capsule-lesson .capsule-table { margin: 1rem 0 1.25rem; padding: 0; border: 0; container-type: inline-size; min-width: 0; }
+.capsule-lesson .capsule-table-caption { margin: 0 0 .4rem; color: #c9c3ba; font-size: .95em; }
+.capsule-lesson .capsule-table table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.capsule-lesson .capsule-table :is(th, td) { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #333; overflow-wrap: anywhere; vertical-align: top; }
+.capsule-lesson .capsule-table thead th { color: #b9b5af; font-weight: 500; font-size: .9em; }
+.capsule-lesson .capsule-table tbody th { color: #eee5d3; font-weight: 600; }
+.capsule-lesson .capsule-table-more { color: #b9b5af; font-size: .95em; }
+.capsule-lesson .capsule-table-more button { margin-left: .5rem; padding: .3rem .7rem; border: 1px solid #5a5a5a; border-radius: 4px; }
+@container (max-width: 34rem) {
+  .capsule-lesson .capsule-table thead { display: none; }
+  .capsule-lesson .capsule-table :is(table, tbody, tr, th, td) { display: block; }
+  .capsule-lesson .capsule-table tr { border: 1px solid #333; border-radius: 6px; padding: .4rem .6rem; margin-bottom: .6rem; }
+  .capsule-lesson .capsule-table :is(th, td) { border: 0; padding: .15rem 0; }
+  .capsule-lesson .capsule-table :is(th, td)[data-label]::before { content: attr(data-label) ': '; color: #b9b5af; font-weight: 400; }
+}

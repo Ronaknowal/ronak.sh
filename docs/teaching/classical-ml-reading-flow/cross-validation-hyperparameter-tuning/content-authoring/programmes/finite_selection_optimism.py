@@ -1,39 +1,81 @@
-"""Exact criterion learning with four fair labels; no model fitting."""
+"""Exact criterion learning with fair validation labels; no fitting."""
+
 from itertools import product
 from fractions import Fraction
 
 
+def validate_patterns(labels, candidates):
+    """Input contract for selected_score."""
+    if not labels or any(value not in (0, 1) for value in labels):
+        raise ValueError("Need nonempty binary validation labels.")
+    if not candidates:
+        raise ValueError("Need at least one candidate.")
+    for row in candidates:
+        if len(row) != len(labels) or any(v not in (0, 1) for v in row):
+            raise ValueError(
+                "Each candidate predicts one bit per case."
+            )
+
+
 def selected_score(labels, candidates):
     labels = tuple(labels)
-    if not labels or any(value not in (0, 1) for value in labels) or not candidates:
-        raise ValueError("Need nonempty binary labels and candidate predictions.")
-    if any(len(row) != len(labels) or any(value not in (0, 1) for value in row) for row in candidates):
-        raise ValueError("Each candidate must predict one binary label per case.")
-    scores = [Fraction(sum(a == b for a, b in zip(labels, row)), len(labels)) for row in candidates]
+    validate_patterns(labels, candidates)
+    scores = [
+        Fraction(sum(a == b for a, b in zip(labels, row)), len(labels))
+        for row in candidates
+    ]
+    # max keeps the first index among equal scores: input-order ties.
     selected = max(range(len(scores)), key=lambda i: scores[i])
     return selected, scores[selected], scores
 
 
 def exact_mean(candidates, n=4):
-    return sum((selected_score(labels, candidates)[1] for labels in product([0, 1], repeat=n)), Fraction(0)) / 2**n
+    outcomes = list(product([0, 1], repeat=n))
+    total = sum(
+        (selected_score(labels, candidates)[1] for labels in outcomes),
+        Fraction(0),
+    )
+    return total / len(outcomes)
 
 
 def fresh_accuracy(prediction):
     n = len(prediction)
-    return sum((Fraction(sum(a == b for a, b in zip(prediction, fresh)), n)
-                for fresh in product([0, 1], repeat=n)), Fraction(0)) / 2**n
+    outcomes = list(product([0, 1], repeat=n))
+    total = sum(
+        (
+            Fraction(sum(a == b for a, b in zip(prediction, fresh)), n)
+            for fresh in outcomes
+        ),
+        Fraction(0),
+    )
+    return total / len(outcomes)
+
+
+def bits(row):
+    return "".join(map(str, row))
 
 
 def main():
     candidates = [(0,) * 4, (1,) * 4]
+    print("labels  0000  1111  winner  selected  fresh")
     for labels in product([0, 1], repeat=4):
         winner, score, scores = selected_score(labels, candidates)
-        print("labels", labels, "scores", [str(s) for s in scores], "winner", winner,
-              "selected", str(score), "fresh", str(fresh_accuracy(candidates[winner])))
-    print("constant rules mean", str(exact_mean(candidates)))
-    print("duplicate rule mean", str(exact_mean(candidates + [candidates[0]])))
-    print("all patterns mean", str(exact_mean(list(product([0, 1], repeat=4)))))
-    print("changed pattern", selected_score((0, 1, 0, 1), candidates + [(0, 1, 0, 1)])[:2])
+        fresh = fresh_accuracy(candidates[winner])
+        print(
+            f"{bits(labels)}    {str(scores[0]):>4}"
+            f"  {str(scores[1]):>4}"
+            f"  {bits(candidates[winner])}    {str(score):>4}"
+            f"      {fresh}"
+        )
+    print("constant rules mean", exact_mean(candidates))
+    print(
+        "with duplicate 0000", exact_mean(candidates + [candidates[0]])
+    )
+    all_patterns = list(product([0, 1], repeat=4))
+    print("all 16 patterns mean", exact_mean(all_patterns))
+    added = candidates + [(0, 1, 0, 1)]
+    winner, score, _ = selected_score((0, 1, 0, 1), added)
+    print("labels 0101 with 0101 added: winner", winner, "score", score)
 
 
 if __name__ == "__main__":

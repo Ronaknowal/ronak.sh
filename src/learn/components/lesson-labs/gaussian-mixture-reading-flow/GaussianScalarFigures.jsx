@@ -12,58 +12,43 @@ const densityPath = (mean, sd, scaleX, scaleY, lower = -6, upper = 6) =>
     return `${index ? 'L' : 'M'}${scaleX(x)},${scaleY(gaussianDetails(x, mean, sd).density)}`;
   }).join(' ');
 
-export function GaussianDrawing({ id, title, description, width = 700, height = 410, adaptive = false, children }) {
+export function GaussianDrawing({ id, title, description, width = 700, height = 410, minimum = 300, children }) {
   const unique = useId();
   const region = useRef(null), fontProbe = useRef(null);
   const [available, setAvailable] = useState(width);
+  // Choose the layout width from the column measured in rem, never below a readable
+  // minimum; the SVG then scales to the column, so nothing pans sideways.
   useLayoutEffect(() => {
-    if (!adaptive) return undefined;
     const measure = () => {
       const rem = fontProbe.current?.getBoundingClientRect().width || 16;
-      const next = Math.max(300, Math.min(width, Math.floor(region.current.clientWidth * 16 / rem)));
+      const next = Math.max(Math.min(minimum, width), Math.min(width, Math.floor(region.current.clientWidth * 16 / rem)));
       setAvailable(prior => prior === next ? prior : next);
     };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(region.current); observer.observe(fontProbe.current);
     return () => observer.disconnect();
-  }, [adaptive, width]);
-  const extent = adaptive ? available : width;
+  }, [width, minimum]);
+  const extent = available;
   const drawingHeight = typeof height === 'function' ? height(extent) : height;
-  return <div ref={region} className="gmm-drawing-region" role="region" tabIndex={0} aria-label={`${id}: ${title}; scroll horizontally when needed`}>
-    {adaptive && <span ref={fontProbe} className="gmm-font-probe" aria-hidden="true" />}
+  return <div ref={region} className="gmm-drawing-region">
+    <span ref={fontProbe} className="gmm-font-probe" aria-hidden="true" />
     <svg className="gmm-drawing" data-drawing={id} viewBox={`0 0 ${extent} ${drawingHeight}`}
-      style={{ width: `${extent / 16}rem`, height: `${drawingHeight / 16}rem` }} role="img" aria-labelledby={`${unique}-title ${unique}-description`}>
+      style={{ maxWidth: `${extent / 16}rem`, aspectRatio: `${extent} / ${drawingHeight}` }} role="img" aria-labelledby={`${unique}-title ${unique}-description`}>
       <title id={`${unique}-title`}>{title}</title><desc id={`${unique}-description`}>{description}</desc>
       <g fontSize="16" fill={INK}>{typeof children === 'function' ? children(extent) : children}</g>
     </svg>
   </div>;
 }
 
-// One taught quantity has a range control and an immediately applied decimal
-// entry. Invalid drafts retain the named last-valid model instead of coercing
-// empty strings to zero. The parent's Reset key clears every draft and error.
+// One taught quantity is one slider with its current value beside the label. A value
+// that breaks the lab's own constraint is refused with a short status message.
 export function GaussianQuantity({ name, value, onChange, min, max, step = 0.25, validate = () => null }) {
-  const unique = useId();
-  const [draft, setDraft] = useState(String(value));
-  const parsed = draft.trim() === '' || !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(draft.trim()) ? NaN : Number(draft);
-  const error = !Number.isFinite(parsed) || parsed < min || parsed > max
-    ? `Enter a finite value from ${min} to ${max}; the picture keeps ${number(value)}.`
-    : validate(parsed) || (parsed !== value ? `This draft has not been applied; the picture keeps ${number(value)}. Edit it to apply a valid value.` : null);
-  const update = text => {
-    setDraft(text);
-    const validSyntax = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text.trim());
-    const next = validSyntax ? Number(text) : NaN;
-    if (Number.isFinite(next) && next >= min && next <= max && !validate(next)) onChange(next);
-  };
+  const [error, setError] = useState(null);
   return <div className="gmm-quantity">
     <FlowSlider name={name} value={value} min={min} max={max} step={step}
-      onChange={next => { setDraft(String(next)); if (!validate(next)) onChange(next); }} />
-    <label htmlFor={`${unique}-decimal`}>Exact {name}
-      <input id={`${unique}-decimal`} type="text" inputMode="decimal" value={draft}
-        onChange={event => update(event.target.value)} aria-invalid={Boolean(error)} aria-describedby={error ? `${unique}-error` : undefined} />
-    </label>
-    {error && <p id={`${unique}-error`} className="gmm-input-error" role="status">{error}</p>}
+      onChange={next => { const problem = validate(next); setError(problem); if (!problem) onChange(next); }} />
+    {error && <p className="gmm-input-error" role="status">{error}</p>}
   </div>;
 }
 
@@ -197,12 +182,11 @@ export function GaussianIntervalArea() {
     setBounds(prior => prior.map((entry, slot) => slot === index ? value : entry));
   };
   return <FlowLab id="gmm-d05" label="Distinguish density height from interval probability">
-    <GaussianDrawing id="D05" title="Height is different from shaded area" width={700} height={835} adaptive
-      description={`Standard normal interval [${number(lower)}, ${number(upper)}] has probability ${number(area)}. Density at zero is ${number(gaussianDetails(0).density)} per unit. Below, a narrow normal with standard deviation one quarter has peak ${number(gaussianDetails(0, 0, 0.25).density)} per unit and full real-line area one. Its solid curve and dashed standard-normal reference share the same [-4,4] coordinate ruler and density scale. Coincident endpoints have zero interval area.`}>
+    <GaussianDrawing id="D05" title="Height is different from shaded area" width={700} height={425}
+      description={`Standard normal interval from ${number(lower)} to ${number(upper)} has probability ${number(area)}. Density at zero is ${number(gaussianDetails(0).density)} per unit. Coincident endpoints have zero interval area.`}>
       {width => {
       const scaleX = x => 60 + (x + 4) * (width - 90) / 8;
       const scaleY = density => 245 - density * 400;
-      const narrowY = density => 672 - density * 100;
       const areaCurve = densityPath(0, 1, scaleX, scaleY, lower, upper);
       return <>
       <text x="60" y="26">Standard normal · SD 1</text>
@@ -218,34 +202,47 @@ export function GaussianIntervalArea() {
       <line x1={scaleX(0)} x2={scaleX(0)} y1={scaleY(gaussianDetails(0).density)} y2="245" stroke={INK} />
       <Ruler scaleX={scaleX} y={245} lower={-4} upper={4} step={width < 500 ? 2 : 1} unit="constructed coordinate units" />
       <text x="20" y="325">Solid: lower; dashed: upper</text>
-      <text x="20" y="354">Lower: {number(lower)}; upper: {number(upper)}</text>
-      <text x="20" y="382">Height at 0: {number(gaussianDetails(0).density)}</text>
-      <text x="20" y="410">Area: {number(area)} (no units)</text>
-      <text x="60" y="468">Narrow normal · SD 0.25</text>
-      <text x="60" y="494">Density per coordinate unit</text>
-      <line x1="60" x2="60" y1="512" y2="672" stroke={REFERENCE} />
+      <text x="20" y="354">Height at 0: {number(gaussianDetails(0).density)}</text>
+      <text x="20" y="383" fill={AMBER}>Shaded area: {number(area)}</text>
+      <text x="20" y="412">Area has no units</text>
+      </>;
+      }}
+    </GaussianDrawing>
+    <FlowControls key={reset}>
+      <GaussianQuantity name="Lower endpoint" value={lower} onChange={update(0)} min={-3} max={3}
+        validate={value => value > upper ? `Lower must not exceed upper; the picture keeps ${number(lower)} to ${number(upper)}.` : null} />
+      <GaussianQuantity name="Upper endpoint" value={upper} onChange={update(1)} min={-3} max={3}
+        validate={value => value < lower ? `Upper must not be below lower; the picture keeps ${number(lower)} to ${number(upper)}.` : null} />
+      <button type="button" onClick={() => { setBounds([-1, 1]); setReset(prior => prior + 1); }}>Reset</button>
+    </FlowControls>
+    <FlowReadout>The interval probability is <strong>{number(area)}</strong>. The density at zero stays <strong>{number(gaussianDetails(0).density)}</strong> per unit because moving interval boundaries does not change the Gaussian.</FlowReadout>
+  </FlowLab>;
+}
+
+// A narrower Gaussian has a taller peak but the same total area.
+export function GaussianNarrowPeak() {
+  return <GaussianDrawing id="D05-narrow" title="A narrow Gaussian has a peak above one and total area one" width={700} height={375}
+    description={`A narrow normal with standard deviation one quarter has peak ${number(gaussianDetails(0, 0, 0.25).density)} per unit and full real-line area one. Its solid curve and the dashed standard-normal reference share the same coordinate ruler from minus four to four and the same density scale.`}>
+    {width => {
+      const scaleX = x => 60 + (x + 4) * (width - 90) / 8;
+      const narrowY = density => 222 - density * 100;
+      return <>
+      <text x="60" y="18">Narrow normal · SD 0.25</text>
+      <text x="60" y="44">Density per coordinate unit</text>
+      <line x1="60" x2="60" y1="62" y2="222" stroke={REFERENCE} />
       {[0, 1, 1.6].map(value => <g key={value}>
         <line x1="55" x2="60" y1={narrowY(value)} y2={narrowY(value)} stroke={REFERENCE} />
         <text x="49" y={narrowY(value) + 5} textAnchor="end">{value}</text>
       </g>)}
       <path data-width-reference="true" d={densityPath(0, 1, scaleX, narrowY, -4, 4)} fill="none" stroke={REFERENCE} strokeDasharray="5 5" />
       <path data-narrow-density="true" d={densityPath(0, 0.25, scaleX, narrowY, -4, 4)} fill="none" stroke={INK} />
-      <Ruler scaleX={scaleX} y={672} lower={-4} upper={4} step={width < 500 ? 2 : 1} unit="constructed coordinate units" />
-      <text x="20" y="751">Solid: SD 0.25; dashed: SD 1</text>
-      <text x="20" y="779">Peak: {number(gaussianDetails(0, 0, 0.25).density)}</text>
-      <text x="20" y="807">Full real-line area = 1</text>
+      <Ruler scaleX={scaleX} y={222} lower={-4} upper={4} step={width < 500 ? 2 : 1} unit="constructed coordinate units" />
+      <text x="20" y="303">Solid: SD 0.25; dashed: SD 1</text>
+      <text x="20" y="331">Peak: {number(gaussianDetails(0, 0, 0.25).density)}</text>
+      <text x="20" y="359">Full real-line area = 1</text>
       </>;
-      }}
-    </GaussianDrawing>
-    <FlowControls key={reset}>
-      <GaussianQuantity name="Lower endpoint" value={lower} onChange={update(0)} min={-3} max={3}
-        validate={value => value > upper ? `Lower must not exceed upper; picture keeps [${number(lower)}, ${number(upper)}].` : null} />
-      <GaussianQuantity name="Upper endpoint" value={upper} onChange={update(1)} min={-3} max={3}
-        validate={value => value < lower ? `Upper must not be below lower; picture keeps [${number(lower)}, ${number(upper)}].` : null} />
-      <button type="button" onClick={() => { setBounds([-1, 1]); setReset(prior => prior + 1); }}>Reset</button>
-    </FlowControls>
-    <FlowReadout>The interval probability is <strong>{number(area)}</strong>. The density at zero stays <strong>{number(gaussianDetails(0).density)}</strong> per unit because moving interval boundaries does not change the Gaussian.</FlowReadout>
-  </FlowLab>;
+    }}
+  </GaussianDrawing>;
 }
 
 export function GaussianUnitRulers() {

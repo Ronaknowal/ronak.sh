@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { FlowControls } from '../LessonFlow.jsx';
 import './survival-reading-flow.css';
 
@@ -32,6 +32,34 @@ export function QuantityControl({ label, value, onChange, min, max, step = .25, 
       }} />
     {!valid && <span id={`${id}-error`} className="survival-error" role="status">Use {integer ? 'an integer from ' : ''}{min} through {max}; the drawing keeps the last valid value.</span>}
   </div><button type="button" onClick={() => { setDraft(null); reset(); }}>Reset</button></FlowControls>;
+}
+
+// A table keeps its columns while every column fits without breaking words. When the
+// reading column is too narrow it becomes one labelled card per row. Long record tables
+// can show a bounded excerpt with a count and an expand button.
+export function SurvivalTable({ caption, headers, rows, limit, compact = false, selected }) {
+  const wrap = useRef(null), table = useRef(null), [stacked, setStacked] = useState(false), [open, setOpen] = useState(false);
+  const measure = () => {
+    const element = table.current, box = wrap.current; if (!element || !box) return;
+    const was = element.classList.contains('survival-table--stacked'); if (was) element.classList.remove('survival-table--stacked');
+    const font = parseFloat(getComputedStyle(element).fontSize) || 16;
+    const narrow = element.offsetWidth > box.clientWidth + 1 || box.clientWidth / headers.length < 3.2 * font;
+    if (was) element.classList.add('survival-table--stacked');
+    setStacked(narrow);
+  };
+  useLayoutEffect(measure);
+  useEffect(() => { if (typeof ResizeObserver === 'undefined') return undefined; const observer = new ResizeObserver(measure); observer.observe(wrap.current); return () => observer.disconnect(); }, []);
+  const shown = limit && !open ? rows.slice(0, limit) : rows;
+  const label = j => stacked && <span className="survival-table-label">{headers[j]}: </span>;
+  return <div ref={wrap} className={'survival-table' + (compact ? ' survival-table--compact' : '')}>
+    <table ref={table} className={stacked ? 'survival-table--stacked' : ''}><caption>{caption}{limit && rows.length > limit && <span className="survival-table-count">{open ? ` All ${rows.length} rows shown.` : ` Showing ${limit} of ${rows.length} rows.`}</span>}</caption>
+      <thead><tr>{headers.map((header, i) => <th key={i} scope="col">{header}</th>)}</tr></thead>
+      <tbody>{shown.map((row, i) => <tr key={i}>{row.map((value, j) => j === 0
+        ? <th scope="row" key={j}>{label(j)}{value}</th>
+        : <td key={j} className={selected === j ? 'survival-selected-cell' : undefined}>{label(j)}{value}</td>)}</tr>)}</tbody>
+    </table>
+    {limit && rows.length > limit && <button type="button" className="survival-table-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? `Show the first ${limit} rows` : `Show all ${rows.length} rows`}</button>}
+  </div>;
 }
 
 export function Pump({ id, failed = false, failurePart = 'seal', logger = true, label }) {
@@ -88,7 +116,7 @@ export function CurvePlot({ lines, xMin = 0, xMax = 9, yMin = 0, yMax = 1, xLabe
         {lines.map((line, index) => <polyline key={index} points={line.points.map(([a,b]) => `${x(a)},${y(b)}`).join(' ')} fill="none" stroke={line.color || colors.observed} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeDasharray={line.dashed ? '5 4' : undefined} />)}
         {cursor != null && <line x1={x(cursor)} x2={x(cursor)} y1="0" y2="100" stroke={colors.event} strokeWidth="1.5" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />}
       </svg>{points.map((point,index) => <span key={index} className="survival-plot-point" style={{ left: `${x(point[0])}%`, top: `${y(point[1])}%`, background: point[3] === 'open' ? '#090909' : point[2] || colors.event, border: point[3] === 'open' ? `2px solid ${point[2] || colors.event}` : undefined }} />)}
-      {censorMarks.map(mark=><span key={mark.id} className={`survival-curve-censor${mark.time===xMax?' survival-curve-censor--end':''}`} style={{left:`${x(mark.time)}%`,top:`${y(mark.survival)}%`}}><i/><span>{mark.id} · {formatNumber(mark.time)}</span></span>)}</div>
+      {censorMarks.map(mark=><span key={mark.id} className={`survival-curve-censor${mark.time===xMax?' survival-curve-censor--end':''}`} style={{left:`${x(mark.time)}%`,top:`${y(mark.survival)}%`}}><i/>{mark.label!==false&&<span>{mark.id} · {formatNumber(mark.time)}</span>}</span>)}</div>
     </div><div className="survival-plot-x"><TimeAxis min={xMin} max={xMax} ticks={xTicks} unit={xLabel} /></div>
     <div className="survival-mass-key">{lines.filter(line => line.label).map((line,index) => <span key={index}><i style={{ background: line.color || colors.observed }} />{line.label}</span>)}</div>
   </div>;

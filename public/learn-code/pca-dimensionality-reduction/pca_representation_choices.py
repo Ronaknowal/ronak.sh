@@ -1,4 +1,4 @@
-"""N11: explicit finite-grid metric and alternative representation objectives."""
+"""Explicit finite-grid metric and alternative representation objectives."""
 
 import numpy as np
 

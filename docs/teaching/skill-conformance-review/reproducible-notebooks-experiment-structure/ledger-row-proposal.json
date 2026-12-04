@@ -1,0 +1,104 @@
+{
+  "topicId": "reproducible-notebooks-experiment-structure",
+  "row": {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/reproducible-notebooks-experiment-structure/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T10:53:34.232Z",
+      "manuscript": "src/learn/data/topics/reproducible-notebooks-experiment-structure.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/NotebookDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/reproducible-notebooks-experiment-structure.jsx": "fae5bf283a09b3220646c37f7e810a788e28bf110ac91b8591b5ab6308ec1b0e",
+        "src/learn/components/lesson-labs/NotebookDrawings.jsx": "389173034c65258141edb08b0f1919ecf6b3b7b05c1d6662c5b199a83520c452",
+        "src/learn/components/lesson-labs/notebook-drawing.css": "759eee1f84c1b44179ea5e8952bf93aa0c955052dc50ad48d0c9be520098aca6",
+        "src/learn/components/lesson-labs/NotebookLabs.jsx": "93330053bac7220bb933638ae992526f14532c8ba6d538f9a2962203d243e4cc",
+        "src/learn/data/notebook-models.js": "eac0d750bda51dd4c79f24e66778a8c6f904052cfe693c7e9fe97707a59eb047",
+        "src/learn/data/notebook-examples.js": "aca3ddec6c690846612eb4c02c3b8646fb821d92dbd3388c9ca1731c8b306f10",
+        "src/learn/data/notebook-practice-examples.js": "48ad76ed00e5e152bb6bc238506a4c4f82a02c1455feab216b82f2515d0e9b3c",
+        "public/learn-assets/notebooks/offset-analysis.ipynb": "4a4f89b10c457e74b4c1a050c3e141d8b1d01e0fb32b0091d02ff4ca7322f9a0",
+        "public/learn-assets/notebooks/offset-analysis.executed.ipynb": "cbdc42a10affe40f923aeb62cea83b50c5ac5b87b82b2bb93f74ca5ab65c0151"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "PROGRAMMING-MODULE-COMPLETION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.865Z",
+          "manuscript": "src/learn/data/topics/reproducible-notebooks-experiment-structure.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/reproducible-notebooks-experiment-structure.jsx": "23fef6ac3bffe2a63266d68c1424e35fa4be6d1313fd157cfc6cc1e6ce39184d",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/reproducible-notebooks-experiment-structure.js": "0ba11f66452bc8d7343023737b18ba9f6c8882e99cbd409a63da014dd16793bc",
+            "src/learn/data/notebook-examples.js": "118c110bb21a8326ef0aabda705f9d981da582a9a3ebfd5c5845c9c2ff6a7e41",
+            "src/learn/data/notebook-practice-examples.js": "052b822b4c88a2c1f319bc67b61566d2fb124c208b95e0b856bd8d693682dd10"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.867Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/reproducible-notebooks-experiment-structure.jsx": "23fef6ac3bffe2a63266d68c1424e35fa4be6d1313fd157cfc6cc1e6ce39184d",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+            "src/learn/components/lesson-labs/NotebookLabs.jsx": "0f68c405b4f48c75fdb74ccb170a13d89b2ec93245e60fa30ecc3010c872f539",
+            "src/learn/components/lesson-labs/LabControls.jsx": "f8b51453dca386a9540f09369a28459077c754d2877989a89db8ad2d63b9b63b",
+            "src/learn/components/lesson-labs/LessonInvestigation.jsx": "0ade79e700801808e8b2de48818a5c9895ab04bdbf73251c0e13124ef0363bd5",
+            "src/learn/components/lesson-labs/lesson-investigations.css": "ea2d4645ec0cbaa96aa1833f9ff38d6f6b8c2f0d8882db8b6d76571bf7614c69",
+            "src/learn/data/notebook-models.js": "d2cb74ea32a1caad0351710524310e7b55804259ac299a7fc2037b97fd010320",
+            "src/learn/components/lesson-labs/reliability.css": "f514d223780fdf05bda2546b86ab0c728e3f3b1b3a8ffa8b95fd9c6ac645e72d",
+            "src/learn/data/notebook-examples.js": "118c110bb21a8326ef0aabda705f9d981da582a9a3ebfd5c5845c9c2ff6a7e41",
+            "src/learn/data/notebook-practice-examples.js": "052b822b4c88a2c1f319bc67b61566d2fb124c208b95e0b856bd8d693682dd10",
+            "src/learn/components/lesson-labs/NotebookFigures.jsx": "34537536a33929c65e45b0294ad6b03697a4f404c5237bc17c94b50bc7fd657c",
+            "src/learn/components/lesson-labs/workflow-figures.css": "5701223d90a1e4172d5e06edc5ae6c6cbbdbf9a0a20b79e4bd6dcbac7a5a3f34",
+            "src/learn/data/curriculum/blueprints/reproducible-notebooks-experiment-structure.js": "0ba11f66452bc8d7343023737b18ba9f6c8882e99cbd409a63da014dd16793bc"
+          }
+        },
+        "previousRevisions": [
+          {
+            "revision": 1,
+            "deliveryMode": "full",
+            "content": {
+              "status": "complete"
+            },
+            "implementation": {
+              "status": "complete"
+            },
+            "record": "PROGRAMMING-MODULE-COMPLETION.md",
+            "legacyReview": true
+          }
+        ],
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      }
+    ],
+    "nextAction": "Closure review of the skill-conformance corrections (new drawings, kernel/stream/provenance labs, new practice fixture); the nbconvert execute programme is unchanged and still unexecuted here (nbformat/nbconvert not installed)."
+  }
+}

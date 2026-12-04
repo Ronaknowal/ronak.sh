@@ -1,0 +1,57 @@
+{
+ "generated": "2026-11-27T18:49:22.548Z",
+ "server": "vite preview of dist-fix-dp on port 5988 (production build)",
+ "browser": "Edge persistent profile, default_font_size 32",
+ "page": {
+  "390": {
+   "rootFont": "32px",
+   "docOverflowClosed": 0,
+   "docOverflowSolutionsOpen": 0,
+   "overflowingText": 0,
+   "scrollers": 0,
+   "literalUndefinedNaN": 0,
+   "consoleErrors": 0,
+   "svgCount": 17,
+   "svgWithIssues": 0,
+   "smallestSvgLabelPx": 14.4
+  },
+  "768": {
+   "rootFont": "32px",
+   "docOverflowClosed": 0,
+   "docOverflowSolutionsOpen": 0,
+   "overflowingText": 0,
+   "scrollers": 0,
+   "literalUndefinedNaN": 0,
+   "consoleErrors": 0,
+   "svgCount": 17,
+   "svgWithIssues": 0,
+   "smallestSvgLabelPx": 28
+  },
+  "1280": {
+   "rootFont": "32px",
+   "docOverflowClosed": 0,
+   "docOverflowSolutionsOpen": 0,
+   "overflowingText": 0,
+   "scrollers": 0,
+   "literalUndefinedNaN": 0,
+   "consoleErrors": 0,
+   "svgCount": 17,
+   "svgWithIssues": 0,
+   "smallestSvgLabelPx": 28
+  }
+ },
+ "labSweep": {
+  "widths": [
+   390,
+   768,
+   1280
+  ],
+  "states": 2430,
+  "findings": 0
+ },
+ "wordBreak": {
+  "rootsChecked": 132,
+  "brokenWords": 0
+ },
+ "practiceLeakCheck": "practice_leak_check.py: 0 failures"
+}

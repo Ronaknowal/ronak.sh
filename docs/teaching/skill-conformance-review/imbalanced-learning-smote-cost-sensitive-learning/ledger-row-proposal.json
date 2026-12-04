@@ -1,0 +1,194 @@
+{
+  "imbalanced-learning-smote-cost-sensitive-learning": {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/imbalanced-learning-smote-cost-sensitive-learning/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-01T20:25:13.720604Z",
+      "manuscript": "src/learn/data/topics/imbalanced-learning-smote-cost-sensitive-learning.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ImbalanceFigures.jsx",
+      "files": {
+        "src/learn/data/topics/imbalanced-learning-smote-cost-sensitive-learning.jsx": "a5fd4fb86c829c7d6307330de7686be2e3b6840d8bba7af55f2497e12fb5430e",
+        "src/learn/components/lesson-labs/ImbalanceLabs.jsx": "2934db4da5926aa7bc310c6f1ce76bb4ef81586e20014ae3fa71267c0ead5cfe",
+        "src/learn/components/lesson-labs/ImbalanceFigures.jsx": "e6d774beadd61522b2ac6d2582a204a47f72a17b6da21625b8297229e3d9698c",
+        "src/learn/components/lesson-labs/ImbalanceShared.jsx": "cf1cf31deb2f089216262f82d5b64bd409df05529bd98d23c1c6b99e762cdb93",
+        "src/learn/components/lesson-labs/imbalance-labs.css": "414858d36a3709d5eac419322cfc0cb31f6614079da5aec00536147b4a8e939d",
+        "src/learn/data/imbalance-models.js": "072c9ca9162d6d7234335699f36cfb39ef39059a514db720eb9b5b492a6f35ad",
+        "src/learn/data/imbalance-data.js": "062720e7852af13358dd6b7bb02f60f50209fa73a4040cc6f123f327ed82b275",
+        "src/learn/data/imbalance-examples.js": "ded33f255fdb85694d94bb873938c8fa009b5a0faa4a7574f2ac2e0b9f55422d",
+        "public/learn-assets/imbalanced-learning/yeast.data": "ffcc661b7d4f114d568ab89c41ec5a99a4553fc929c78597210f4e6fc4d845e3",
+        "public/learn-assets/imbalanced-learning/ATTRIBUTION.txt": "3df179819e5b3308734482960cd233f80d559e89c92d210845aeb51aa58aa62c"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Skill-conformance fix applied (practice leaks, inline labs, tuning and prior-odds drawings, tables, colour, notation, wording); independent re-review of the closure bar is next.",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/design.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/author-calculations.py": "51a35a5e017af417594c63a58d07b6fb4d0fa816c8b707c44f4e1d0810bfdc8c",
+            "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/calculated-inputs.json": "1e48991ae587815a31535b9e4e27be678d64a42bc98b26b729df5ed9199fbfc3",
+            "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/data-provenance.md": "d8431d6aaa02435b1986010cb63cea7fdc31ba15d9100ba533665a4dab20fbca",
+            "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/design.md": "fb21a28b93c4be4b8ca4d5689c3c6ac47df07b6cda880afe4d545d4ddf2ab3ca",
+            "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/lesson.md": "6ea57a4ce4be9a7fa6c7e07cdfb10439b928a3868da0e8bef633fd6be95d4bae",
+            "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/visual-specifications.md": "1a7cc9dda96d1bf21856e9a1ce2ca8aad91236fb840194f4a4eecd24a3d4fa22",
+            "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/yeast.data": "7cf61776fc04f527f93bf57a327b863893a1225d82df02d457e8950173218258"
+          },
+          "completedAt": "2026-09-12T14:30:45.505Z",
+          "correctedAt": "2026-09-15T19:36:53.864757+00:00",
+          "corrections": "Phase two appended its implementation section and the disposition of the independent review to the design record. The manuscript, visual specifications, recorded calculations, provenance and dataset are unchanged."
+        },
+        "implementation": {
+          "status": "complete",
+          "reviewedFiles": {
+            "src/learn/data/topics/imbalanced-learning-smote-cost-sensitive-learning.jsx": "5c10bc50794b982aaf4714d122592c5318a04ed4e85940ebced0c72fcf3e9705",
+            "src/learn/data/imbalance-models.js": "072c9ca9162d6d7234335699f36cfb39ef39059a514db720eb9b5b492a6f35ad",
+            "src/learn/data/imbalance-data.js": "02c9bb5eeee3e0266e3a9ec741155c646ee88bdd3686142ab81739ae5ac498c6",
+            "src/learn/data/imbalance-examples.js": "59345b538c693efed7b5950cbfadd2a15e38884a91e76f5a18430f1ad331813d",
+            "src/learn/components/lesson-labs/ImbalanceShared.jsx": "31af6b98ab12f2f62a87abb68cf029bd48cb70fba580ff3d30df4dfe39059eec",
+            "src/learn/components/lesson-labs/ImbalanceLabs.jsx": "884d5857b644229efecfbfbbc02d238b3197f18c8a7339a49f20ff38f742cef0",
+            "src/learn/components/lesson-labs/ImbalanceFigures.jsx": "c4e9581cd000175bf22548020c43f12aa5d078590fff7ddd489e83c05a74c8e1",
+            "src/learn/components/lesson-labs/imbalance-labs.css": "68fcb3313bbd5353f07d6b463f38689b68a0400e0f81b83ead2aa99a26476fa4",
+            "src/learn/data/curriculum/blueprints/imbalanced-learning-smote-cost-sensitive-learning.js": "0eea6e7d7f79fb4816704987ae5e7e5f86ae8cf3e7048552f61034fd2560a02d",
+            "public/learn-assets/imbalanced-learning/yeast.data": "7cf61776fc04f527f93bf57a327b863893a1225d82df02d457e8950173218258",
+            "public/learn-assets/imbalanced-learning/ATTRIBUTION.txt": "2f3a596fa9c3561dee711c4574e5afd1844ffa86de25bd850334b9c713a68884"
+          },
+          "completedAt": "2026-09-15T19:36:53.864757+00:00",
+          "evidence": [
+            "docs/teaching/evidence/imbalance-models.json",
+            "docs/teaching/evidence/imbalance-native.json",
+            "docs/teaching/evidence/imbalance-data.json",
+            "docs/teaching/evidence/imbalance-browser.json",
+            "docs/teaching/IMBALANCED-LEARNING-INDEPENDENT-REVIEW.md"
+          ]
+        },
+        "nextAction": "Sequential audit completed 16 September; see docs/teaching/evidence/sequential-imbalance-review.md. Reuse source-current checks."
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:48.874Z",
+          "manuscript": "src/learn/data/topics/imbalanced-learning-smote-cost-sensitive-learning.jsx",
+          "visualSpecifications": "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/live-exploration.md",
+          "files": {
+            "src/learn/data/topics/imbalanced-learning-smote-cost-sensitive-learning.jsx": "67a535c943b30422a2bb00bf30c6fa5a7f45f1eae6b5d9a750f6b73020c130fd",
+            "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/live-exploration.md": "1a7031ab3ebfe51fd6fd5ebc6cdb04add5ee5a5aac47c2ae33b518b8f6e846aa",
+            "src/learn/data/curriculum/blueprints/imbalanced-learning-smote-cost-sensitive-learning.js": "3f8f8db2ade8deb1368016ce5a2ad3dbe5e517e4239caac621f75c7991965685",
+            "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/author-calculations.py": "51a35a5e017af417594c63a58d07b6fb4d0fa816c8b707c44f4e1d0810bfdc8c",
+            "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/calculated-inputs.json": "1e48991ae587815a31535b9e4e27be678d64a42bc98b26b729df5ed9199fbfc3",
+            "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/data-provenance.md": "d8431d6aaa02435b1986010cb63cea7fdc31ba15d9100ba533665a4dab20fbca",
+            "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/design.md": "7f6d6db0e384cdd10844724b64ab7160c25e2d83541093dd5593ce8fad64e427",
+            "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/lesson.md": "5658bd5c0b6302412a5fc1ebefff3872c0ce502450b138914336daae8a8adf66",
+            "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/visual-specifications.md": "0008c3b433584598ad0d23de09b03dd15d66945666b4fd066e19dd70f31fcca0",
+            "docs/teaching/drafts/imbalanced-learning-smote-cost-sensitive-learning/yeast.data": "7cf61776fc04f527f93bf57a327b863893a1225d82df02d457e8950173218258",
+            "src/learn/data/imbalance-examples.js": "59345b538c693efed7b5950cbfadd2a15e38884a91e76f5a18430f1ad331813d"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:48.883Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/imbalanced-learning-smote-cost-sensitive-learning.jsx": "67a535c943b30422a2bb00bf30c6fa5a7f45f1eae6b5d9a750f6b73020c130fd",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/ImbalanceLabs.jsx": "ea0f6d3e0800313eea5821e3c501542c00fc99a9bdb1fbf7b4eab06d37185ce3",
+            "src/learn/data/imbalance-models.js": "072c9ca9162d6d7234335699f36cfb39ef39059a514db720eb9b5b492a6f35ad",
+            "src/learn/data/imbalance-data.js": "02c9bb5eeee3e0266e3a9ec741155c646ee88bdd3686142ab81739ae5ac498c6",
+            "src/learn/components/lesson-labs/ImbalanceShared.jsx": "b007fb975e6869a55d0868967a8cee67c0366e7d5a6f12ec70f2440ca8b7f4d4",
+            "src/learn/components/lesson-labs/LiveInvestigationState.js": "6ab50dd99db7c00d09a0a36057f584f516e93958b5d935b0bcdada076b60dd16",
+            "src/learn/components/lesson-labs/imbalance-labs.css": "68fcb3313bbd5353f07d6b463f38689b68a0400e0f81b83ead2aa99a26476fa4",
+            "src/learn/components/lesson-labs/ImbalanceFigures.jsx": "c4e9581cd000175bf22548020c43f12aa5d078590fff7ddd489e83c05a74c8e1",
+            "src/learn/data/imbalance-examples.js": "59345b538c693efed7b5950cbfadd2a15e38884a91e76f5a18430f1ad331813d",
+            "src/learn/data/curriculum/blueprints/imbalanced-learning-smote-cost-sensitive-learning.js": "3f8f8db2ade8deb1368016ce5a2ad3dbe5e517e4239caac621f75c7991965685"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/concept-intuition/imbalanced-learning-smote-cost-sensitive-learning/review.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:07:53.511Z",
+          "manuscript": "src/learn/data/topics/imbalanced-learning-smote-cost-sensitive-learning.jsx",
+          "visualSpecifications": "docs/teaching/concept-intuition/imbalanced-learning-smote-cost-sensitive-learning/review.md",
+          "files": {
+            "src/learn/data/topics/imbalanced-learning-smote-cost-sensitive-learning.jsx": "23a96d3eff1c576ccb3faf3427b607deb5cbb1a696738aebb868f4163f3bfbb2",
+            "docs/teaching/concept-intuition/imbalanced-learning-smote-cost-sensitive-learning/review.md": "88456d4d815363092141aca57949b6992c536dcd7dfeaf5a1cb3263c4f333451",
+            "docs/teaching/concept-intuition/imbalanced-learning-smote-cost-sensitive-learning/author-checks.json": "72cc544cd32e616dbc0c8edcaeef2ab600458acbe1ff07695cfd37e0d32ce837",
+            "src/learn/data/curriculum/blueprints/imbalanced-learning-smote-cost-sensitive-learning.js": "512f7e1c62ea355ee351cb2e7e87d22ca4f3d41f27489ebab7abe9c5edd7bfbc",
+            "src/learn/data/imbalance-examples.js": "ded33f255fdb85694d94bb873938c8fa009b5a0faa4a7574f2ac2e0b9f55422d",
+            "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:12:07.845Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/imbalanced-learning-smote-cost-sensitive-learning.jsx": "23a96d3eff1c576ccb3faf3427b607deb5cbb1a696738aebb868f4163f3bfbb2",
+            "docs/teaching/concept-intuition/imbalanced-learning-smote-cost-sensitive-learning/review.md": "88456d4d815363092141aca57949b6992c536dcd7dfeaf5a1cb3263c4f333451",
+            "docs/teaching/concept-intuition/imbalanced-learning-smote-cost-sensitive-learning/author-checks.json": "72cc544cd32e616dbc0c8edcaeef2ab600458acbe1ff07695cfd37e0d32ce837",
+            "src/learn/data/curriculum/blueprints/imbalanced-learning-smote-cost-sensitive-learning.js": "512f7e1c62ea355ee351cb2e7e87d22ca4f3d41f27489ebab7abe9c5edd7bfbc",
+            "src/learn/data/imbalance-examples.js": "ded33f255fdb85694d94bb873938c8fa009b5a0faa4a7574f2ac2e0b9f55422d",
+            "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92",
+            "docs/teaching/concept-intuition/imbalanced-learning-smote-cost-sensitive-learning/independent-checks.json": "016164f3351a6bb7f31c50ca2917eb05a82c080016115323e8f7ba9aa1e0190e",
+            "docs/teaching/concept-intuition/imbalanced-learning-smote-cost-sensitive-learning/independent-review.md": "c4ace31d8b1eccbf4b8d60c7e27ebb44622781a2ac4b7889cdd3f73a4e8e3db2",
+            "docs/teaching/concept-intuition/imbalanced-learning-smote-cost-sensitive-learning/browser-checks.json": "d6a74bc926640714f5db4da89986df927530e66fea88f031e03cb101b63afca5",
+            "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+            "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+            "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+            "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+          },
+          "evidence": {
+            "author": "docs/teaching/concept-intuition/imbalanced-learning-smote-cost-sensitive-learning/author-checks.json",
+            "independent": "docs/teaching/concept-intuition/imbalanced-learning-smote-cost-sensitive-learning/independent-checks.json",
+            "browser": "docs/teaching/concept-intuition/imbalanced-learning-smote-cost-sensitive-learning/browser-checks.json",
+            "integration": "docs/teaching/concept-intuition/integration-checks.json"
+          },
+          "presentationReviews": [
+            "docs/teaching/lesson-navigation/presentation-review.json",
+            "docs/teaching/lesson-endings/presentation-review.json",
+            "docs/teaching/lesson-code-access/presentation-review.json",
+            "docs/teaching/lesson-code-access/copy-feedback-review.json"
+          ]
+        },
+        "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+      }
+    ]
+  }
+}

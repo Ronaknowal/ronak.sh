@@ -1,0 +1,7 @@
+task A: hits outside practice: 2.5; answer values: 2.5; lab reach: needs two measurements (−1, 0) and (1, 4); the gradient lab data are fixed at four other measurements
+   "2.5" in: …nit step along that direction; it is not the finite change f(2.5) − f(2).The next program checks bot…
+task B: hits outside practice: none; answer values: none; lab reach: needs a stacked tree of three calibrations and the batch x = 0, 1, 3; no lab maps parameters
+task C: hits outside practice: positive_mean; answer values: none; lab reach: the cache lab sums squares; no lab averages selected entries
+   "positive_mean" in: …oad jax_per_example.py Download jax_random_keys.py Download positive_mean.py Lesson navigation param…
+task D: hits outside practice: none; answer values: none; lab reach: no lab
+answer values found for 1 task(s): read each hit in context above

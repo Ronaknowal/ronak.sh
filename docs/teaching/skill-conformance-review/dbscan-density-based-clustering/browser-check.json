@@ -1,0 +1,64 @@
+{
+ "build": "dist-fix-dbscan on port 7013, Edge persistent profile with default_font_size 32, computed html 32px",
+ "audit_390": {
+  "docScrollWidth": 390,
+  "viewport": 390,
+  "consoleErrors": [],
+  "maxNearestDrawingToControlScreens": 0.94,
+  "minSvgLabelPx": 24,
+  "figuresWithIssues": []
+ },
+ "audit_768": {
+  "docScrollWidth": 768,
+  "viewport": 768,
+  "consoleErrors": [],
+  "maxNearestDrawingToControlScreens": 0.67,
+  "minSvgLabelPx": 24,
+  "figuresWithIssues": []
+ },
+ "audit_1280": {
+  "docScrollWidth": 1280,
+  "viewport": 1280,
+  "consoleErrors": [],
+  "maxNearestDrawingToControlScreens": 0.77,
+  "minSvgLabelPx": 24,
+  "figuresWithIssues": []
+ },
+ "controls_390": {
+  "controls": 38,
+  "maxFarthestChangedDrawingScreens": 0.91,
+  "noDrawingChange": [
+   "D05 BUTTON:button:Step"
+  ],
+  "rangeExtremeIssues": [],
+  "errors": []
+ },
+ "controls_1280": {
+  "controls": 38,
+  "maxFarthestChangedDrawingScreens": 0.83,
+  "noDrawingChange": [
+   "D05 BUTTON:button:Step"
+  ],
+  "rangeExtremeIssues": [],
+  "errors": []
+ },
+ "sweeps": {
+  "390": {
+   "labs": 35,
+   "states": 319,
+   "issues": [],
+   "errors": []
+  },
+  "768": {
+   "labs": 35,
+   "states": 299,
+   "issues": [],
+   "errors": []
+  }
+ },
+ "closure": {
+  "wordbreak": "breaks only at existing hyphens (non-steep, fourth-neighbour, on-demand ...)",
+  "boxedge": "no text crossing box edges",
+  "arrowtext": "no stroke-through-text hits (1280/390/768, all button states)"
+ }
+}

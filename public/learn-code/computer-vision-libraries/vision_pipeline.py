@@ -63,10 +63,19 @@ def main():
     scratch = correlate_valid(gray, kernel)
     reference = cv2.filter2D(gray, cv2.CV_64F, kernel, borderType=cv2.BORDER_CONSTANT)[1:-1, 1:-1]
     np.testing.assert_allclose(scratch, reference)
+    # A symmetric kernel cannot reveal a reversed kernel; an asymmetric one can.
+    difference = np.array([[-1, 0, 1]] * 3, dtype=np.float64)
+    scratch_difference = correlate_valid(gray, difference)
+    library_difference = cv2.filter2D(gray, cv2.CV_64F, difference, borderType=cv2.BORDER_CONSTANT)[1:-1, 1:-1]
+    np.testing.assert_allclose(scratch_difference, library_difference)
+    reversed_difference = correlate_valid(gray, difference[::-1, ::-1])
+    assert (library_difference > 0).all() and (reversed_difference < 0).all()
     print("RGB / BGR:", rgb[1, 1].tolist(), bgr[1, 1].tolist())
     print("float CHW:", list(normalized.shape), normalized[:, 1, 1].tolist())
     print("flipped box:", expected.tolist())
     print("valid mean filter:", scratch.tolist())
+    print("OpenCV difference filter:", library_difference.tolist())
+    print("reversed kernel:", reversed_difference.tolist())
     print("cropped box:", crop_flip_box(box, 2, 0, 3, 4).tolist())
 
 

@@ -22,7 +22,7 @@ def load_dependency(filename):
     path = Path(__file__).with_name(filename)
     spec = importlib.util.spec_from_file_location(filename.replace("-", "_"), path)
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)  # Guarded module import; never its historical main.
+    spec.loader.exec_module(module)  # Guarded module import; its example main does not run.
     return module
 
 

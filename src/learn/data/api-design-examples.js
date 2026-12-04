@@ -13,14 +13,21 @@ print(double("ha"))`,
 from math import isfinite
 import doctest
 
-def mean_ms(values: Sequence[float], *, offset_ms: float = 0.0) -> float:
-    """Return the mean measurement minus an offset, in milliseconds.
+def mean_ms(
+    values: Sequence[float],
+    *,
+    offset_ms: float = 0.0,
+) -> float:
+    """Return the mean minus an offset, in ms.
 
-    Inputs must be finite; values must be nonempty. Neither input is mutated.
-    Raises ValueError for empty input or non-finite numbers.
-    Raises TypeError for values other than built-in int/float (bool is rejected).
+    values must be nonempty and every input finite.
+    Neither input is mutated.
+    Raises ValueError for empty or non-finite input.
+    Raises TypeError unless each input is a built-in
+    int or float (bool is rejected).
 
-    >>> mean_ms([10.0, 20.0, 30.0], offset_ms=2.0)
+    >>> mean_ms([10, 20, 30],
+    ...         offset_ms=2)
     18.0
     >>> mean_ms([5.0])
     5.0
@@ -29,7 +36,7 @@ def mean_ms(values: Sequence[float], *, offset_ms: float = 0.0) -> float:
         raise ValueError("at least one measurement is required")
     for value in [*values, offset_ms]:
         if type(value) not in (int, float):
-            raise TypeError("measurements must be built-in int or float, not bool")
+            raise TypeError("measurements must be built-in int or float (bool is rejected)")
         if not isfinite(value):
             raise ValueError("measurements must be finite")
     return sum(values) / len(values) - offset_ms
@@ -43,7 +50,7 @@ if __name__ == "__main__":
             mean_ms(bad)
         except (ValueError, TypeError) as error:
             print(type(error).__name__ + ": " + str(error))`,
-    output: "18.0\ndoctests: 2 failures: 0\nValueError: at least one measurement is required\nValueError: measurements must be finite\nTypeError: measurements must be built-in int or float, not bool",
+    output: "18.0\ndoctests: 2 failures: 0\nValueError: at least one measurement is required\nValueError: measurements must be finite\nTypeError: measurements must be built-in int or float (bool is rejected)",
   },
   optional: {
     code: `from collections.abc import Mapping
@@ -141,5 +148,42 @@ if __name__ == "__main__":
         except FileNotFoundError:
             print("missing file: FileNotFoundError")`,
     output: "{'larger': 0.86}\nValueError: score names must be nonblank and values numeric\nmissing file: FileNotFoundError",
+  },
+  deprecation: {
+    code: `from collections.abc import Mapping
+import warnings
+
+def select_scores(
+    scores: Mapping[str, float],
+    *,
+    min_score: float | None = None,
+    minimum: float | None = None,
+) -> dict[str, float]:
+    """Return the scores at or above min_score (inclusive).
+
+    minimum is the old name for min_score. It still works
+    for one release but warns with DeprecationWarning.
+    """
+    if minimum is not None:
+        if min_score is not None:
+            raise TypeError("pass min_score only; minimum is its old name")
+        warnings.warn("minimum= is deprecated; use min_score=",
+                      DeprecationWarning, stacklevel=2)
+        min_score = minimum
+    threshold = 0.0 if min_score is None else min_score
+    return {name: s for name, s in scores.items() if s >= threshold}
+
+if __name__ == "__main__":
+    scores = {"baseline": 0.81, "larger": 0.86}
+    print("new name:", select_scores(scores, min_score=0.85))
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        print("old name:", select_scores(scores, minimum=0.85))
+    print(caught[0].category.__name__ + ":", caught[0].message)
+    try:
+        select_scores(scores, min_score=0.85, minimum=0.85)
+    except TypeError as error:
+        print("TypeError:", error)`,
+    output: "new name: {'larger': 0.86}\nold name: {'larger': 0.86}\nDeprecationWarning: minimum= is deprecated; use min_score=\nTypeError: pass min_score only; minimum is its old name",
   },
 };

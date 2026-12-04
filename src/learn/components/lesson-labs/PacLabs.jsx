@@ -1,593 +1,342 @@
 import { useState } from 'react';
+import { Investigation } from './LessonInvestigation.jsx';
 import {
-  BitRow, Investigation, LabelChoice, NumberField, NumberLine, LiveResult, Select, Table,
-  asInput, fixed, round, useInvestigation,
+  Axes, Canvas, Choice, Hatch, Key, Label, LabelMark, NumberSlider, asInput, axisFoot, axisHead, axisScale,
+  clampX, fixed, ink, polyline, round, textWidth,
 } from './PacShared.jsx';
 import {
-  finiteWorldInputs, finiteWorldProbability, finiteWorldRun, fixtures, intervalExperiment, intervalPatterns,
-  manualIntervalRequest, movementOf, requestVerdict, seededUniformSample, stripGeometry,
-  thresholdPatterns, unchangedTolerance, witnessPredictions,
+  finiteClassFailureBound, finiteWorldProbability, finiteWorldRun, fixtures, intervalExperiment, requestVerdict,
+  twoStripBound,
 } from '../../data/pac-models.js';
 
+const short = value => (Number.isInteger(value) ? String(value) : asInput(value).replace(/^0\./, '.').replace(/^−0\./, '−.'));
 
+/* ============================================================ §3 · four-input world */
 
-const sampleKey = state => JSON.stringify(state);
+const WORLD_TARGET = fixtures.finiteWorld.target;
+const WORLD_EPSILON = fixtures.finiteWorld.epsilon;
+const WORLD_START = { sample: fixtures.finiteWorld.sample, stream: 0, cursor: 0 };
+const MAX_DRAWS = 24;
 
-/* ============================================================ investigation 1 */
+/** The k-th draw of stream s: a reproducible uniform choice among the four inputs. */
+function drawInput(stream, k) {
+  let state = (Math.imul(stream + 1, 0x9e3779b1) + Math.imul(k + 1, 0x85ebca6b)) >>> 0;
+  state = Math.imul(state ^ (state >>> 16), 0x7feb352d) >>> 0;
+  state = Math.imul(state ^ (state >>> 15), 0x846ca68b) >>> 0;
+  state = (state ^ (state >>> 16)) >>> 0;
+  return state % 4;
+}
 
-const FINITE_PRESETS = [
-  ['Add input 2, the first positive', draft => ({ ...draft, sample: [...draft.sample, 2] })],
-  ['Repeat an input you already have',
-    draft => ({ ...draft, sample: [...draft.sample, draft.sample[0] ?? 0] }),
-    draft => draft.sample.length === 0],
-  ['Observe all four inputs', draft => ({ ...draft, sample: [0, 1, 2, 3] })],
-  ['Change the target to 0000', draft => ({ ...draft, target: [0, 0, 0, 0] })],
-];
+function worldLayout(W, fs) {
+  const gutter = textWidth('target', fs) + 14;
+  const cell = Math.max(2.2 * fs, Math.min(4.2 * fs, (W - gutter - 4) / 4));
+  const gap = 0.5 * fs;
+  const head = fs + 8;
+  const rowY = index => head + index * (cell * 0.8 + gap);
+  return { gutter, cell, cellH: cell * 0.8, gap, head, rowY, height: head + 3 * (cell * 0.8 + gap) + 1.1 * fs + 2.4 * fs };
+}
 
 export function FiniteWorldLab() {
-  const state = useInvestigation({ ...fixtures.finiteWorld, probabilityN: 4 }, sampleKey);
-  const draft = state.draft;
-  const tooLong = draft.sample.length > 24;
-  /* An empty observation sequence is allowed on purpose: "what does this learner
-     return before it has seen anything" is a real question in this world, and
-     the answer -- the all-zero rule -- is the reason the default matters. */
-  const problem = tooLong ? 'This world takes at most 24 observations.' : null;
-
-  const calculateInputs = inputs => {
-    const run = finiteWorldRun(inputs);
-    return {
-      outcome: run.meetsTarget ? 'meets' : 'fails',
-      value: run.risk,
-      run,
-      explain: `The first consistent rule is ${run.ruleText}. It differs from the target at `
-        + `${run.wrong.length ? `input${run.wrong.length === 1 ? '' : 's'} ${run.wrong.join(', ')}` : 'no input'}, `
-        + `so its population risk is ${run.wrong.length}/4 = ${fixed(run.risk, 6)}, and ε is ${asInput(run.epsilon)}. `
-        + `Training error is ${fixed(run.empiricalRisk, 6)} either way: this setting is realizable, so a `
-        + 'consistent rule always exists and fitting the sample perfectly is not the achievement.',
-    };
-  };
-
-  const shown = state.result;
-  const run = shown?.calculation.run ?? null;
-  const probability = shown
-    ? finiteWorldProbability({ target: shown.inputs.target, n: shown.inputs.probabilityN, epsilon: shown.inputs.epsilon })
-    : null;
-
-  return <Investigation title="Investigation 1 · which observations remove the uncertainty?"
-    question={'Four inputs 0, 1, 2 and 3 are equally likely. All sixteen binary rules on them are candidates, '
-      + 'fixed before anything is seen, and the learner returns the first consistent one in the order below — '
-      + 'which means it predicts 0 wherever it has seen nothing. Choose what to observe and inspect the fitted rule, its mistakes and its population risk.'}
-    role={{ kind: 'constructed', text: 'A constructed world with a known target, so the population risk is an '
-      + 'exact count and not an estimate. The learner never reads a label it has not observed.' }}
-    note="Reset returns the target to 0011, the sample to 0 then 1, and ε to .25."
-    onReset={state.reset}>
-
+  const [state, setState] = useState(WORLD_START);
+  const run = finiteWorldRun({ target: WORLD_TARGET, sample: state.sample, epsilon: WORLD_EPSILON });
+  const counts = [0, 1, 2, 3].map(input => state.sample.filter(value => value === input).length);
+  const draw = () => setState(current => (current.sample.length >= MAX_DRAWS ? current : {
+    ...current, sample: [...current.sample, drawInput(current.stream, current.cursor)], cursor: current.cursor + 1,
+  }));
+  const fresh = () => setState(current => ({ sample: [], stream: current.stream + 1, cursor: 0 }));
+  const describe = `Four equally likely inputs 0 to 3 with target labels ${WORLD_TARGET.join('')}. Times each input has been observed: `
+    + `${counts.join(', ')}. The returned rule is ${run.ruleText}; it is wrong at ${run.wrong.length ? `input${run.wrong.length === 1 ? '' : 's'} ${run.wrong.join(', ')}` : 'no input'}, `
+    + `drawn with rose cells. The risk bar below has one quarter per input: ${run.wrong.length}/4 against the amber ε = ${asInput(WORLD_EPSILON)}.`;
+  return <Investigation id="finite-world" kicker="Investigation" title="Which observations remove the uncertainty?">
+    <Canvas label={describe} maxWidth={620} height={(W, fs) => worldLayout(W, fs).height}>{({ width: W, fs }) => {
+      const L = worldLayout(W, fs);
+      const x = index => L.gutter + index * L.cell;
+      const rows = [
+        { name: 'target', cells: WORLD_TARGET.map(bit => ({ text: String(bit), fill: bit ? ink.blueFill : ink.cell, stroke: ink.axis })) },
+        { name: 'seen', cells: counts.map(count => ({ text: count ? `${count}×` : '—', fill: ink.cell, stroke: count ? ink.amber : ink.grid, width: count ? 2.6 : 1, colour: count ? ink.amber : ink.muted })) },
+        { name: 'rule', cells: run.rule.map((bit, index) => {
+          const wrong = run.wrong.includes(index);
+          return { text: String(bit), fill: wrong ? ink.roseFill : ink.violetFill, stroke: wrong ? ink.rose : ink.violet, width: wrong ? 2.2 : 1.2, colour: wrong ? ink.rose : ink.text };
+        }) },
+      ];
+      const barY = L.rowY(3) + 0.2 * fs;
+      const barH = 1.1 * fs;
+      const over = run.risk > WORLD_EPSILON;
+      return <>
+        {[0, 1, 2, 3].map(index => <Label key={index} x={x(index) + L.cell / 2} y={fs} anchor="middle">{index}</Label>)}
+        <Label x={2} y={fs} fill={ink.text}>input</Label>
+        {rows.map((row, rowIndex) => <g key={row.name}>
+          <Label x={2} y={L.rowY(rowIndex) + L.cellH / 2 + 0.35 * fs} fill={ink.text}>{row.name}</Label>
+          {row.cells.map((cell, index) => <g key={index}>
+            <rect x={x(index) + 2} y={L.rowY(rowIndex)} width={L.cell - 4} height={L.cellH} fill={cell.fill} stroke={cell.stroke} strokeWidth={cell.width || 1} />
+            <Label x={x(index) + L.cell / 2} y={L.rowY(rowIndex) + L.cellH / 2 + 0.35 * fs} anchor="middle" fill={cell.colour || ink.text}>{cell.text}</Label>
+          </g>)}
+        </g>)}
+        <Label x={2} y={barY + barH / 2 + 0.35 * fs} fill={ink.text}>risk</Label>
+        <rect x={x(0) + 2} y={barY} width={4 * L.cell - 4} height={barH} fill={ink.cell} stroke={ink.grid} />
+        {run.wrong.length > 0 && <rect x={x(0) + 2} y={barY} width={run.wrong.length * L.cell - 4} height={barH} fill={over ? ink.rose : ink.blue} />}
+        <line x1={x(0) + 2 + WORLD_EPSILON * (4 * L.cell - 4)} x2={x(0) + 2 + WORLD_EPSILON * (4 * L.cell - 4)} y1={barY - 4} y2={barY + barH + 4}
+          stroke={ink.amber} strokeWidth="2.4" strokeDasharray="4 3" />
+        <Label x={clampX(x(0) + 2 + WORLD_EPSILON * (4 * L.cell - 4), textWidth('ε = .25', fs), W)} y={barY + barH + 1.4 * fs} anchor="middle" fill={ink.amber}>ε = .25</Label>
+        <Label x={x(4) - 2} y={barY + barH + 1.4 * fs} anchor="end" fill={over ? ink.rose : ink.blue}>{run.wrong.length}/4</Label>
+      </>;
+    }}</Canvas>
     <div className="pac-controls">
-      {finiteWorldInputs.map(input => <LabelChoice key={input} label={`target label at input ${input}`}
-        value={draft.target[input]}
-        onChange={value => state.edit({
-          target: draft.target.map((bit, index) => (index === input ? value : bit)),
-        })} />)}
+      <button type="button" onClick={draw} disabled={state.sample.length >= MAX_DRAWS}>Draw one observation</button>
+      <button type="button" onClick={fresh}>Start another sample</button>
+      <button type="button" onClick={() => setState(WORLD_START)}>Reset</button>
     </div>
-
-    <div className="pac-controls">
-      <NumberField label="ε, the population-error target" value={draft.epsilon} min={0.05} max={0.5}
-        decimals={2} onChange={value => state.edit({ epsilon: value })}
-        hint="Risk exactly equal to ε counts as meeting it: the comparison is ≤, not <." />
-    </div>
-
-    <p className="pac-caption">Observation sequence, in the order drawn:</p>
-    <div className="pac-presets">
-      {draft.sample.map((input, index) => <button key={`${input}-${index}`} type="button"
-        onClick={() => state.edit({ sample: draft.sample.filter((_value, position) => position !== index) })}>
-        input {input} ✕
-      </button>)}
-      {!draft.sample.length && <span className="pac-caption">nothing observed yet</span>}
-    </div>
-    <div className="pac-presets">
-      {finiteWorldInputs.map(input => <button key={input} type="button" disabled={draft.sample.length >= 24}
-        onClick={() => state.edit({ sample: [...draft.sample, input] })}>add an observation at {input}</button>)}
-    </div>
-    <div className="pac-presets">
-      {FINITE_PRESETS.map(([label, apply, unavailable]) => <button key={label} type="button"
-        disabled={Boolean(unavailable && unavailable(draft)) || apply(draft).sample.length > 24}
-        onClick={() => state.suggest(apply(draft))}>{label}</button>)}
-    </div>
-    {problem && <p className="pac-note" role="status">{problem}</p>}
-
-    <Table caption="The sixteen candidate rules, fixed before any observation, with their own error regions"
-      headings={['Rule', 'Differs from the target at', 'Population risk']}
-      rows={Array.from({ length: 16 }, (_unused, code) => {
-        const rule = [0, 1, 2, 3].map(index => (code >> (3 - index)) & 1);
-        const wrong = [0, 1, 2, 3].filter(index => rule[index] !== draft.target[index]);
-        return [
-          <BitRow key={code} bits={rule} highlight={wrong} />,
-          wrong.length ? `inputs ${wrong.join(', ')}` : 'nowhere',
-          fixed(wrong.length / 4, 2),
-        ];
-      })}
-      footnote={'This table describes the class against the target you set. It says nothing about which rule '
-        + 'your sample selects; that is the question.'} />
-
-    <LiveResult
-      
-      
-      state={state} calculateInputs={calculateInputs}
-      
-      blocked={problem}
-       />
-
-    {run && <div className="pac-reveal">
-      <dl>
-        <dt>Rule returned</dt>
-        <dd><BitRow bits={run.rule} highlight={run.wrong} /> ({run.ruleText})</dd>
-        <dt>Inputs observed</dt>
-        <dd>{run.seen.length ? run.seen.join(', ') : 'none'}{run.repeatedObservations
-          ? ` (${run.repeatedObservations} repeated observation${run.repeatedObservations === 1 ? '' : 's'} revealed no new label)`
-          : ''}</dd>
-        <dt>Inputs never seen</dt>
-        <dd>{run.unseen.length ? `${run.unseen.join(', ')} — predicted 0 by default` : 'none'}</dd>
-        <dt>Training error</dt>
-        <dd>{fixed(run.empiricalRisk, 6)}</dd>
-        <dt>Population risk</dt>
-        <dd>{fixed(run.risk, 6)}</dd>
-        <dt>Meets ε = {asInput(run.epsilon)}</dt>
-        <dd>{run.meetsTarget ? 'yes' : 'no'}</dd>
-      </dl>
-    </div>}
-
-    {probability && <>
-      <p className="pac-caption">
-        Now the other level of randomness. Holding the same target and ε, and drawing n observations
-        independently and uniformly from the four inputs, the exact probability that this learner ends up above
-        ε is computed below by tracking which inputs have been seen. It is exact rational arithmetic on a
-        sixteen-state space, so there is no sampling noise in it at all.
-      </p>
-      <div className="pac-controls">
-        <NumberField label="n, independent draws" value={draft.probabilityN} min={0} max={40} decimals={0}
-          onChange={value => state.edit({ probabilityN: value })}
-          hint="Changing n updates the repeated-sampling comparison above." />
-      </div>
-      <div className="pac-strip">
-        <span className="pac-strip-cell is-used">exact failure probability<b>{probability.failureExact}</b></span>
-        <span className="pac-strip-cell">as a decimal<b>{fixed(probability.failure, 9)}</b></span>
-        <span className="pac-strip-cell">16 e<sup>−nε</sup>, raw<b>{fixed(probability.bound.raw, 6)}</b></span>
-        <span className="pac-strip-cell">the same, clipped to a probability<b>{fixed(probability.bound.clipped, 6)}</b></span>
-      </div>
-      <p className="pac-caption">
-        {probability.bound.vacuous
-          ? 'At this n the generic finite-class bound is above 1, so it restricts nothing. That is not a wrong '
-            + 'bound and not evidence that learning has failed — it is a valid statement carrying no information.'
-          : `At this n the bound is below 1 and does restrict the failure probability. The exact value is `
-            + `${probability.failureExact}, far below it: a general bound that holds for every target and every `
-            + 'consistent learner has to be loose for this particular one.'}
-      </p>
-      <Table caption="Every reachable seen-set at this n, its exact probability, and what the learner then returns"
-        headings={['Inputs seen', 'Probability', 'Rule returned', 'Population risk', 'Above ε?']}
-        rowClass={index => (probability.states[index].fails ? 'is-failing' : undefined)}
-        rows={probability.states.map(entry => [
-          entry.seen.length ? entry.seen.join(', ') : 'none',
-          entry.probability,
-          entry.ruleText,
-          entry.riskExact,
-          entry.fails ? 'yes' : 'no',
-        ])}
-        footnote={'The probabilities are exact fractions and sum to exactly 1. The failing rows are the ones '
-          + 'the failure probability adds up.'} />
-    </>}
+    <p className="pac-readout" aria-live="polite">
+      Draws so far: {state.sample.length ? state.sample.join(', ') : 'none'}.
+      {' '}{run.unseen.length ? `Never seen: ${run.unseen.join(', ')}, predicted 0 by default. ` : 'Every input has been seen. '}
+      The returned rule {run.ruleText} is wrong at {run.wrong.length ? `input${run.wrong.length === 1 ? '' : 's'} ${run.wrong.join(', ')}` : 'no input'},
+      so its population risk is {run.wrong.length}/4, which {run.meetsTarget ? 'meets' : 'misses'} ε = .25.
+      Its training error is 0 either way.
+      {state.sample.length >= MAX_DRAWS ? ' This world takes at most 24 draws; start a new sample to continue.' : ''}
+    </p>
   </Investigation>;
 }
 
-/* ============================================================ investigation 2 */
+/* ========================================== §3 · the exact failure probability */
 
-const NAMES = ['A', 'B', 'C', 'D', 'E', 'F'];
+const sup = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+const power10 = exponent => (exponent === 0 ? '1' : exponent === 1 ? '10' : `10${[...String(exponent)].map(character => sup[character]).join('')}`);
 
-const WITNESS_PRESETS = [
-  ['Repair B to positive: 111', draft => ({
-    ...draft, points: draft.points.map(point => (point.id === 'B' ? { ...point, label: 1 } : point)),
-  })],
-  ['Move all three left, keeping order: .1 / .4 / .9', draft => ({
-    ...draft, points: draft.points.map((point, index) => ({ ...point, x: [0.1, 0.4, 0.9][index] ?? point.x })),
-  })],
-  ['Translate everything by +2', draft => ({
-    ...draft, points: draft.points.map(point => ({ ...point, x: Number((point.x + 2).toFixed(3)) })),
-  })],
-  ['Move B past C, to .95', draft => ({
-    ...draft, points: draft.points.map(point => (point.id === 'B' ? { ...point, x: 0.95 } : point)),
-  })],
-];
+export function FailureProbabilityLab() {
+  const [n, setN] = useState(4);
+  const exact = finiteWorldProbability({ target: WORLD_TARGET, n, epsilon: WORLD_EPSILON });
+  const bound = finiteClassFailureBound(16, n, WORLD_EPSILON);
+  const ns = Array.from({ length: MAX_DRAWS + 1 }, (_unused, index) => index);
+  const exactAt = m => 0.5 ** m;
+  const boundAt = m => finiteClassFailureBound(16, m, WORLD_EPSILON).raw;
+  const describe = `Two curves against n from 0 to 24 on a logarithmic vertical axis. Blue dots: the exact failure probability (1/2)ⁿ of this learner in this world. `
+    + `Dashed peach: the generic bound 16·exp(−n/4), which stays above the dotted line at 1 until n = 12. The amber line marks n = ${n}: exact ${exact.failureExact}, bound ${fixed(bound.raw, 6)}.`;
+  return <Investigation id="failure-probability" kicker="Investigation" title="How fast does the failure probability fall?">
+    <Key items={[
+      { name: 'exact failure probability', colour: ink.blue, mark: 'dot' },
+      { name: 'finite-class bound 16·exp(−nε), raw', colour: ink.peach, dash: '6 4' },
+      { name: 'probability 1', colour: ink.muted, dash: '2 3' },
+    ]} />
+    <Canvas label={describe} maxWidth={760} height={(W, fs) => axisHead(fs) + Math.max(170, Math.min(250, 0.5 * W)) + axisFoot(fs)}>{({ width: W, fs }) => {
+      const box = { left: textWidth('10⁻⁸', fs) + 12, right: W - 10, top: axisHead(fs), bottom: axisHead(fs) + Math.max(170, Math.min(250, 0.5 * W)) };
+      const sx = axisScale([0, MAX_DRAWS], [box.left + 6, box.right - 6]);
+      const sy = axisScale([1e-8, 100], [box.bottom, box.top], true);
+      return <>
+        <line x1={box.left} x2={box.right} y1={sy(1)} y2={sy(1)} stroke={ink.muted} strokeDasharray="2 3" />
+        <polyline fill="none" stroke={ink.peach} strokeWidth="2.2" strokeDasharray="6 4" points={polyline(ns.map(m => [sx(m), sy(boundAt(m))]))} />
+        <polyline fill="none" stroke={ink.blue} strokeWidth="1.6" points={polyline(ns.map(m => [sx(m), sy(exactAt(m))]))} />
+        {ns.map(m => <circle key={m} cx={sx(m)} cy={sy(exactAt(m))} r="3" fill={ink.blue} />)}
+        <line x1={sx(n)} x2={sx(n)} y1={box.top} y2={box.bottom} stroke={ink.amber} strokeWidth="2" />
+        <circle cx={sx(n)} cy={sy(exactAt(n))} r="6" fill="none" stroke={ink.amber} strokeWidth="2" />
+        <Axes box={box} sx={sx} sy={sy} xTicks={[0, 4, 8, 12, 16, 20, 24]} yTicks={[1e-8, 1e-6, 1e-4, 1e-2, 1, 100]} fs={fs} width={W}
+          formatX={value => String(value)} formatY={value => power10(Math.round(Math.log10(value)))}
+          xTitle="n independent draws" yTitle="probability (log scale)" />
+      </>;
+    }}</Canvas>
+    <div className="pac-controls">
+      <NumberSlider label="n, independent draws" value={n} min={0} max={MAX_DRAWS} step={1} decimals={0} onChange={setN} />
+      <button type="button" onClick={() => setN(4)}>Reset</button>
+    </div>
+    <p className="pac-readout" aria-live="polite">
+      At n = {n} the exact probability that this learner ends above ε = .25 is {exact.failureExact}
+      {n ? ` = ${round(exact.failure, 9)}` : ''}. The bound 16e<sup>{n ? `−${asInput(0.25 * n)}` : '0'}</sup> is {fixed(bound.raw, 6)}
+      {bound.vacuous
+        ? ', above 1, so after clipping it says only “at most 1”: a valid statement that restricts nothing.'
+        : `, below 1 and a real restriction, yet about ${Math.round(bound.raw / exact.failure).toLocaleString('en-US')} times the exact value: a bound that holds for every target and every consistent learner must be loose for this one.`}
+    </p>
+  </Investigation>;
+}
+
+/* ============================================================ §5 · witness or obstruction */
+
+const LABELLINGS = Array.from({ length: 8 }, (_unused, code) => [0, 1, 2].map(index => (code >> (2 - index)) & 1));
+const B_PLACES = [['middle', '.5, middle', 0.5], ['left', '.1, left of A', 0.1], ['right', '.9, right of C', 0.9]];
+
+function witnessState(bits, family, bx) {
+  const points = [{ id: 'A', x: 0.2, label: bits[0] }, { id: 'B', x: bx, label: bits[1] }, { id: 'C', x: 0.8, label: bits[2] }];
+  return { points, verdict: requestVerdict({ points, family }) };
+}
 
 export function WitnessLab() {
-  const state = useInvestigation(fixtures.request, sampleKey);
-  const draft = state.draft;
-  const shown = state.result;
-  const coordinates = draft.points.map(point => point.x);
-  const clash = coordinates.find((value, index) => coordinates.indexOf(value) !== index);
-  const problem = clash !== undefined
-    ? `Two points share the coordinate ${clash}. Separate them: this mode needs distinct positions, because `
-      + 'two labels at one position is a different question from a class being unable to realize a pattern.'
-    : null;
-
-  const calculateInputs = inputs => {
-    const verdict = requestVerdict(inputs);
-    const count = inputs.family === 'interval'
-      ? intervalPatterns(inputs.points.length).length
-      : thresholdPatterns(inputs.points.length).length;
-    return {
-      outcome: verdict.feasible ? 'possible' : 'impossible',
-      value: count,
-      verdict,
-      count,
-      total: 2 ** inputs.points.length,
-      explain: verdict.explain,
-    };
-  };
-
-  const verdict = shown?.calculation.verdict ?? null;
-  const predictions = verdict ? witnessPredictions(verdict.witness, shown.inputs.points) : null;
-
-  return <Investigation title="Investigation 2 · build the witness, or name the obstruction"
-    question={'Place the points, attach the labels you want, and choose the class. Before touching an '
-      + 'endpoint, say whether any member of that class can produce those labels — and how many of the 2ⁿ '
-      + 'labelings it could produce on these points altogether.'}
-    role={{ kind: 'constructed', text: 'Exact enumeration on the points you set. A witness here is a real rule '
-      + 'with its predictions shown point by point, not a search that gave up.' }}
-    note="Reset returns to A, B, C at .2, .5, .8 with the labels 1, 0, 1 and the interval class."
-    onReset={state.reset}>
-
-    <div className="pac-controls is-wide">
-      <Select label="Class" value={draft.family}
-        options={[['interval', 'One closed interval, including the empty positive region'],
-          ['threshold', 'Increasing threshold, h(x) = 1 when x ≥ a']]}
-        onChange={value => state.edit({ family: value })} />
-    </div>
-
+  const [code, setCode] = useState('101');
+  const [family, setFamily] = useState('interval');
+  const [place, setPlace] = useState('middle');
+  const bits = [...code].map(Number);
+  const bx = B_PLACES.find(entry => entry[0] === place)[2];
+  const { points, verdict } = witnessState(bits, family, bx);
+  const realizable = LABELLINGS.filter(labels => witnessState(labels, family, bx).verdict.feasible).length;
+  const byId = Object.fromEntries(points.map(point => [point.id, point]));
+  const witnessText = !verdict.feasible
+    ? (family === 'interval' ? 'no interval' : 'no threshold')
+    : verdict.witness.kind === 'threshold'
+      ? (verdict.witness.empty ? 'a above every point' : `x ≥ ${short(verdict.witness.threshold)}`)
+      : verdict.witness.empty ? 'empty region' : `[${short(verdict.witness.interval[0])}, ${short(verdict.witness.interval[1])}]`;
+  const describe = `A line from 0 to 1 with A at .2, B at ${short(bx)} and C at .8, requested labels A ${bits[0]}, B ${bits[1]}, C ${bits[2]} `
+    + `(filled blue circle for 1, open square for 0). Class: ${family === 'interval' ? 'one closed interval' : 'increasing threshold'}. `
+    + (verdict.feasible ? `Witness drawn in violet: ${witnessText}.` : `No member produces it: the dashed rose bracket shows the region any member would have to cover, and the amber ring marks ${verdict.obstruction.negative}, the negative point inside it.`);
+  return <Investigation id="witness" kicker="Investigation" title="Find a rule that produces the labels, or name the obstruction">
+    <Canvas label={describe} maxWidth={620} height={(W, fs) => 6.8 * fs + 10}>{({ width: W, fs }) => {
+      const sx = axisScale([0, 1], [14, W - 14]);
+      const laneY = 3.3 * fs;
+      const bracketY = 2.1 * fs;
+      let bracket = null;
+      if (verdict.feasible && verdict.witness.kind === 'interval' && !verdict.witness.empty) {
+        bracket = { from: sx(verdict.witness.interval[0]) - 8, to: sx(verdict.witness.interval[1]) + 8, colour: ink.violet, dash: undefined, open: false };
+      } else if (verdict.feasible && verdict.witness.kind === 'threshold' && !verdict.witness.empty) {
+        bracket = { from: sx(verdict.witness.threshold) - 8, to: sx(1), colour: ink.violet, dash: undefined, open: true };
+      } else if (!verdict.feasible) {
+        const ids = family === 'interval' ? [verdict.obstruction.betweenLeft, verdict.obstruction.betweenRight] : [verdict.obstruction.positive];
+        const xs = ids.map(id => sx(byId[id].x));
+        bracket = family === 'interval'
+          ? { from: Math.min(...xs) - 8, to: Math.max(...xs) + 8, colour: ink.rose, dash: '5 3', open: false }
+          : { from: xs[0] - 8, to: sx(1), colour: ink.rose, dash: '5 3', open: true };
+      }
+      const labelX = bracket ? (bracket.from + bracket.to) / 2 : W / 2;
+      return <>
+        <line x1={sx(0)} x2={sx(1)} y1={laneY} y2={laneY} stroke={ink.axis} strokeWidth="1.4" />
+        <line x1={sx(0)} x2={sx(0)} y1={laneY - 5} y2={laneY + 5} stroke={ink.axis} />
+        <line x1={sx(1)} x2={sx(1)} y1={laneY - 5} y2={laneY + 5} stroke={ink.axis} />
+        {bracket && <g>
+          {bracket.open && <rect x={bracket.from} y={bracketY} width={bracket.to - bracket.from} height={laneY - bracketY - 9} fill={verdict.feasible ? ink.violetFill : 'none'} opacity="0.7" />}
+          <line x1={bracket.from} x2={bracket.to} y1={bracketY} y2={bracketY} stroke={bracket.colour} strokeWidth="2.4" strokeDasharray={bracket.dash} />
+          <line x1={bracket.from} x2={bracket.from} y1={bracketY} y2={bracketY + 0.5 * fs} stroke={bracket.colour} strokeWidth="2.4" />
+          {!bracket.open && <line x1={bracket.to} x2={bracket.to} y1={bracketY} y2={bracketY + 0.5 * fs} stroke={bracket.colour} strokeWidth="2.4" />}
+        </g>}
+        <Label x={clampX(labelX, textWidth(witnessText, fs), W)} y={fs} anchor="middle" fill={verdict.feasible ? ink.violet : ink.rose}>{witnessText}</Label>
+        {!verdict.feasible && <circle cx={sx(byId[verdict.obstruction.negative].x)} cy={laneY} r={Math.max(6, 0.4 * fs) + 6} fill="none" stroke={ink.amber} strokeWidth="2.2" />}
+        {points.map(point => <g key={point.id}>
+          <LabelMark x={sx(point.x)} y={laneY} label={point.label} r={Math.max(6, 0.4 * fs)} />
+          <Label x={clampX(sx(point.x), textWidth(`${point.id} ${short(point.x)}`, fs), W)} y={laneY + (point.id === 'B' && place !== 'middle' ? 3.1 : 1.9) * fs} anchor="middle" fill={ink.text}>{point.id} {short(point.x)}</Label>
+        </g>)}
+      </>;
+    }}</Canvas>
     <div className="pac-controls">
-      {draft.points.map((point, index) => <NumberField key={point.id} label={`${point.id} coordinate`}
-        value={point.x} min={-5} max={5} decimals={3}
-        onChange={value => state.edit({
-          points: draft.points.map((entry, position) => (position === index ? { ...entry, x: value } : entry)),
-        })} />)}
+      <Choice label="Labels of A, B, C" value={code} onChange={setCode}
+        options={LABELLINGS.map(labels => [labels.join(''), labels.join(' ')])} />
+      <Choice label="Class" value={family} onChange={setFamily}
+        options={[['interval', 'one interval'], ['threshold', 'threshold x ≥ a']]} />
+      <Choice label="Where B sits" value={place} onChange={setPlace}
+        options={B_PLACES.map(([key, text]) => [key, text])} />
     </div>
-    <div className="pac-controls">
-      {draft.points.map((point, index) => <LabelChoice key={point.id} label={`${point.id} requested label`}
-        value={point.label}
-        onChange={value => state.edit({
-          points: draft.points.map((entry, position) => (position === index ? { ...entry, label: value } : entry)),
-        })} />)}
-    </div>
-
-    <div className="pac-presets">
-      <button type="button" disabled={draft.points.length >= 6}
-        onClick={() => state.edit({
-          points: [...draft.points, {
-            id: NAMES[draft.points.length],
-            x: Math.max(...coordinates) <= 4.8
-              ? Number((Math.max(...coordinates) + 0.2).toFixed(3))
-              : [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].find(value => !coordinates.includes(value)),
-            label: 0,
-          }],
-        })}>Add a point</button>
-      <button type="button" disabled={draft.points.length <= 2}
-        onClick={() => state.edit({ points: draft.points.slice(0, -1) })}>Remove the last point</button>
-      {WITNESS_PRESETS.map(([label, apply]) => <button key={label} type="button"
-        disabled={apply(draft).points.some(point => point.x < -5 || point.x > 5)}
-        onClick={() => state.suggest(apply(draft))}>{label}</button>)}
-    </div>
-    {problem && <p className="pac-note" role="status">{problem}</p>}
-
-    <Table caption="The request as it stands, sorted by coordinate — the order is what decides feasibility"
-      headings={['Point', 'Coordinate', 'Requested label']}
-      rows={[...draft.points].sort((left, right) => left.x - right.x).map(point => [
-        point.id, asInput(point.x), point.label === 1 ? '1 · positive' : '0 · negative',
-      ])}
-      footnote={'Sorted here so the run of positives is visible. Identities stay attached: moving a point past '
-        + 'another changes the sorted pattern without changing which label belongs to which name.'} />
-
-    <LiveResult
-      
-      
-      state={state}
-      calculateInputs={inputs => (problem ? { outcome: null, value: NaN, verdict: null, explain: problem } : calculateInputs(inputs))}
-      blocked={problem}
-      
-       />
-
-    {verdict && <div className="pac-reveal">
-      <dl>
-        <dt>Sorted order</dt>
-        <dd>{verdict.order.join(' < ')}</dd>
-        <dt>Requested pattern</dt>
-        <dd><BitRow bits={verdict.pattern} /></dd>
-        <dt>Verdict</dt>
-        <dd>{verdict.feasible ? 'realizable' : 'not realizable by this class'}</dd>
-        <dt>Witness</dt>
-        <dd>{verdict.feasible
-          ? (verdict.witness.kind === 'threshold'
-            ? `h(x) = 1 when x ≥ ${verdict.witness.threshold}`
-            : verdict.witness.empty
-              ? 'the empty positive region'
-              : `the interval [${verdict.witness.interval[0]}, ${verdict.witness.interval[1]}]`)
-          : 'none exists'}</dd>
-        <dt>Realizable labelings</dt>
-        <dd>{shown.calculation.count} of {shown.calculation.total}</dd>
-      </dl>
-      <p className="pac-caption">{verdict.explain}</p>
-      {predictions && <Table caption="What the witness actually predicts, point by point"
-        headings={['Point', 'Requested', 'Predicted by the witness']}
-        rows={predictions.map((entry, index) => [
-          entry.id,
-          String([...shown.inputs.points].find(point => point.id === entry.id).label),
-          String(entry.predicted),
-        ])} />}
-      <p className="pac-caption">
-        One feasible request is not shattering. Shattering this set would mean every one of
-        the {shown.calculation.total} labelings has a witness, and this class manages {shown.calculation.count} of them.
-        Neither is a statement about the class's VC dimension, which quantifies over <em>all</em> point sets.
-      </p>
-    </div>}
+    <p className="pac-readout" aria-live="polite">
+      {verdict.explain} In coordinate order the request reads {verdict.pattern.join('')}.
+      {' '}On these three points the class produces {realizable} of the 8 labellings, so it {realizable === 8 ? 'shatters' : 'does not shatter'} them.
+    </p>
   </Investigation>;
 }
 
-/* ============================================================ investigation 3 */
+/* ============================================================ §8 · the interval strip */
 
-const INTERVAL_PRESETS = [
-  ['Add two positives near the edges: .31 and .69', draft => ({
-    ...draft, points: [...draft.points, 0.31, 0.69].sort((left, right) => left - right),
-  })],
-  ['Add two negatives far outside: .01 and .99', draft => ({
-    ...draft, points: [...draft.points, 0.01, 0.99].sort((left, right) => left - right),
-  })],
-  ['Remove every positive observation', draft => ({
-    ...draft, points: draft.points.filter(x => x < draft.target[0] || x > draft.target[1]),
-  })],
-  ['Move the target to [.25, .75]', draft => ({ ...draft, target: [0.25, 0.75] })],
-];
+/* Coordinate labels use at most three rows; a crowded value left unlabelled is still listed in the readout. */
+const MAX_LABEL_ROWS = 3;
+
+function labelRows(points, sx, fs) {
+  const unique = [...new Set(points)].sort((left, right) => left - right);
+  const lastRight = [];
+  return unique.map(value => {
+    const text = short(value);
+    const w = 1.2 * textWidth(text, fs);
+    const left = sx(value) - w / 2;
+    let row = lastRight.findIndex(right => left > right + 0.5 * fs);
+    if (row === -1 && lastRight.length < MAX_LABEL_ROWS) { row = lastRight.length; lastRight.push(-Infinity); }
+    if (row === -1) return null;
+    lastRight[row] = left + w;
+    return { value, text, row };
+  }).filter(Boolean);
+}
+
+function stripLayout(W, fs, points) {
+  const gutter = textWidth('target', fs) + 12;
+  const sx = axisScale([0, 1], [gutter + 10, W - 14]);
+  const labels = labelRows(points, sx, fs);
+  const rowsUsed = Math.max(1, ...labels.map(label => label.row + 1));
+  const obsY = rowsUsed * 1.45 * fs + 0.9 * fs;
+  const band = 1.1 * fs;
+  const lane = index => obsY + 1.2 * fs + index * 1.6 * fs;
+  const axisY = lane(4) + 0.2 * fs;
+  return { gutter, sx, labels, obsY, band, lane, axisY, height: axisY + fs + 16 };
+}
+
+export function StripLine({ experiment, next = null, label }) {
+  const segments = experiment.segments;
+  return <Canvas label={label} maxWidth={760} height={(W, fs) => stripLayout(W, fs, experiment.points).height}>{({ width: W, fs }) => {
+    const L = stripLayout(W, fs, experiment.points);
+    const { sx } = L;
+    const bandRect = (from, to, index, fill, stroke, hatch) => <g key={`${index}-${from}`}>
+      <rect x={sx(from)} y={L.lane(index)} width={Math.max(1, sx(to) - sx(from))} height={L.band} fill={fill} stroke={stroke} strokeWidth="1" />
+      {hatch && <Hatch x={sx(from)} y={L.lane(index)} width={Math.max(1, sx(to) - sx(from))} height={L.band} colour={stroke} step={5} />}
+    </g>;
+    return <>
+      {['target', 'strips', 'wrong', 'fit'].map((name, index) => <Label key={name} x={2} y={L.lane(index) + L.band / 2 + 0.35 * fs}
+        fill={[ink.blue, ink.cyan, ink.rose, ink.violet][index]}>{name}</Label>)}
+      <line x1={sx(0)} x2={sx(1)} y1={L.obsY} y2={L.obsY} stroke={ink.grid} />
+      {bandRect(experiment.target[0], experiment.target[1], 0, ink.blueFill, ink.blue, false)}
+      {experiment.strips.map(strip => bandRect(strip.from, strip.to, 1, ink.cyanFill, ink.cyan, true))}
+      {segments.map(segment => bandRect(segment.from, segment.to, 2, ink.roseFill, ink.rose, true))}
+      {experiment.interval && bandRect(experiment.interval[0], experiment.interval[1], 3, ink.violetFill, ink.violet, false)}
+      {next !== null && <line x1={sx(next)} x2={sx(next)} y1={L.obsY - 0.5 * fs} y2={L.axisY} stroke={ink.amber} strokeWidth="2" strokeDasharray="4 3" />}
+      {experiment.points.map((value, index) => <LabelMark key={`${value}-${index}`} x={sx(value)} y={L.obsY} label={experiment.labels[index]} r={Math.max(6, 0.36 * fs)} />)}
+      {L.labels.map(entry => <Label key={entry.value} x={clampX(sx(entry.value), textWidth(entry.text, fs), W)} y={(entry.row + 1) * 1.45 * fs - 0.1 * fs}
+        anchor="middle" fill={ink.text}>{entry.text}</Label>)}
+      <Axes box={{ left: sx(0), right: sx(1), top: L.axisY, bottom: L.axisY }} sx={sx} sy={() => L.axisY}
+        xTicks={[0, 0.2, 0.4, 0.6, 0.8, 1]} yTicks={[]} fs={fs} width={W} formatX={short} />
+    </>;
+  }}</Canvas>;
+}
+
+const stripKey = <Key items={[
+  { name: 'label 1', colour: ink.blue, line: false, mark: 'dot' },
+  { name: 'label 0', colour: ink.neutral, line: false, mark: 'square' },
+  { name: 'target region', colour: ink.blue, line: false, mark: 'block', fill: ink.blueFill },
+  { name: 'ε/2 strips inside its edges', colour: ink.cyan, line: false, mark: 'hatch', fill: ink.cyanFill },
+  { name: 'where the fit is wrong', colour: ink.rose, line: false, mark: 'hatch', fill: ink.roseFill },
+  { name: 'fitted interval', colour: ink.violet, line: false, mark: 'block', fill: ink.violetFill },
+]} />;
+
+const describeStrip = experiment => `A unit line. Observations at ${experiment.points.map(short).join(', ')}, positive ones as filled blue circles. `
+  + `Target region [${short(experiment.target[0])}, ${short(experiment.target[1])}]; ε/2 strips just inside each target edge; `
+  + `${experiment.segments.length ? `the fit is wrong on ${experiment.segments.map(segment => `[${round(segment.from, 4)}, ${round(segment.to, 4)}]`).join(' and ')}` : 'the fit is wrong nowhere'}; `
+  + `fitted interval ${experiment.interval ? `[${short(experiment.interval[0])}, ${short(experiment.interval[1])}]` : 'empty'}.`;
+
+export function BoundaryStripFigure() {
+  const experiment = intervalExperiment(fixtures.interval);
+  const strip = twoStripBound(experiment.epsilon, experiment.points.length);
+  return <figure className="pac-figure">
+    {stripKey}
+    <StripLine experiment={experiment} label={describeStrip(experiment)} />
+    <figcaption>
+      Every training label is right, yet the fit [{short(experiment.interval[0])}, {short(experiment.interval[1])}] misses
+      two pieces of the target of length {experiment.segments.map(segment => round(segment.to - segment.from, 6)).join(' + ')} = {fixed(experiment.segmentTotal, 6)}:
+      under a uniform input distribution that length is its population risk. The cyan strips have width
+      ε/2 = {short(experiment.epsilon / 2)}; landing at least one observation in each forces risk at most ε. The strips are closed, so an observation on a strip's
+      edge counts: here .35 and .65 sit on the inner edges, both strips are hit, and the risk equals ε exactly. Before this
+      sample was drawn, the bound min(1, 2(1 − ε/2)ⁿ) at n = {experiment.points.length} is {fixed(strip.clipped, 6)}
+      {strip.vacuous ? ', the trivial value' : ''}.
+    </figcaption>
+  </figure>;
+}
+
+const STRIP_START = fixtures.interval.points;
 
 export function BoundaryStripLab() {
-  const initial = {
-    ...fixtures.interval, mode: 'generated', labels: null, seed: 7, drawSize: 8,
-  };
-  const state = useInvestigation(initial, sampleKey);
-  const draft = state.draft;
-  const shown = state.result;
-  const [seedDraft, setSeedDraft] = useState(7);
-  const [sizeDraft, setSizeDraft] = useState(8);
-
-  const targetBad = draft.target[0] > draft.target[1];
-  const empty = draft.points.length === 0;
-  const problem = targetBad ? 'The target needs its left endpoint at or below its right one.'
-    : draft.points.length > 24 ? 'This investigation takes at most 24 observations.'
-    : empty ? 'Add at least one observation.' : null;
-
-  
-  const applied = state.active;
-  const comparisonBase = applied.mode === 'generated' ? applied : draft;
-  const hasBaseline = shown?.calculation.experiment ? Boolean(shown.calculation.before) : applied.mode === 'generated';
-  const appliedExperiment = applied.mode === 'generated' && applied.points.length && applied.target[0] <= applied.target[1]
-    ? intervalExperiment({ points: applied.points, target: applied.target, epsilon: applied.epsilon })
-    : null;
-
-  const calculateInputs = (inputs, previous) => {
-    if (inputs.mode === 'manual') {
-      const request = manualIntervalRequest({ points: inputs.points, labels: inputs.labels });
-      return {
-        outcome: request.feasible ? 'possible' : 'impossible',
-        value: NaN,
-        request,
-        explain: `${request.explain} The realizable guarantee of the section above does not apply to a request `
-          + 'no member of the class can fit: it assumed the labels came from some interval.',
-      };
-    }
-    const now = intervalExperiment({ points: inputs.points, target: inputs.target, epsilon: inputs.epsilon });
-    const before = previous.mode === 'generated' && previous.points.length && previous.target[0] <= previous.target[1]
-      ? intervalExperiment({ points: previous.points, target: previous.target, epsilon: previous.epsilon })
-      : null;
-    const movement = before ? movementOf(before.risk, now.risk) : null;
-    return {
-      outcome: movement ? movement.outcome : 'baseline',
-      value: now.risk,
-      experiment: now,
-      before,
-      movement,
-      explain: `The tight fit is ${now.interval ? `[${now.interval[0]}, ${now.interval[1]}]` : 'the empty positive region'} `
-        + `and its population risk is ${fixed(now.risk, 6)}`
-        + (before ? `, against ${fixed(before.risk, 6)} before. ` : '. ')
-        + (movement && movement.outcome === 'unchanged'
-          ? `The two risks differ by ${fixed(Math.abs(movement.rawDifference), 12)}, inside the tolerance `
-            + `${unchangedTolerance}, so this is reported as unchanged. Training error was 0 both times, and `
-            + 'that is exactly why training error could not have told you.'
-          : before ? 'Training error is 0 in both cases, so it could not have told you which way this went.'
-            : 'This establishes a new generated-label baseline. The previous manual-label task had no population risk to compare.'),
-    };
-  };
-
-  const experiment = shown?.calculation.experiment ?? null;
-  const request = shown?.calculation.request ?? null;
-
-  return <Investigation title="Investigation 3 · explore what one more observation can change"
-    question={'The target interval generates every label, so the fit is always consistent with the sample and '
-      + 'its training error is always 0. Change the sample or the target and watch which inputs become mistakes '
-      + "and how their population mass changes the risk."}
-    role={{ kind: 'constructed', text: 'A constructed world: X is uniform on [0, 1] and the target is an '
-      + 'interval, so a length is exactly a probability and the risk is computed rather than estimated.' }}
-    note={'The drawing below shows the state currently APPLIED, whose fit section 8 has already worked '
-      + 'through. Editing the sample or target updates the fit and population risk. Reset returns to the worked sample and target [.3, .7].'}
-    onReset={() => { state.reset(); setSeedDraft(7); setSizeDraft(8); }}>
-
-    <div className="pac-controls is-wide">
-      <Select label="Where the labels come from" value={draft.mode}
-        options={[['generated', 'Generated by the target — the realizable setting'],
-          ['manual', 'Typed by hand — consistency becomes a question']]}
-        onChange={value => state.edit({
-          mode: value,
-          labels: value === 'manual'
-            ? draft.points.map(x => (x >= draft.target[0] && x <= draft.target[1] ? 1 : 0))
-            : null,
-        })} />
-    </div>
-
+  const [points, setPoints] = useState(STRIP_START);
+  const [next, setNext] = useState(0.32);
+  const experiment = intervalExperiment({ points, target: fixtures.interval.target, epsilon: fixtures.interval.epsilon });
+  const hits = experiment.strips.map(strip => points.some(x => x >= strip.from && x <= strip.to));
+  const full = points.length >= 24;
+  return <Investigation id="interval-strip" kicker="Investigation" title="What can one more observation change?">
+    <StripLine experiment={experiment} next={next} label={`${describeStrip(experiment)} The dashed amber line marks the next observation, at ${short(next)}.`} />
     <div className="pac-controls">
-      <NumberField label="target left endpoint" value={draft.target[0]} min={0} max={1} decimals={3}
-        disabled={draft.mode === 'manual'}
-        onChange={value => state.edit({ target: [value, draft.target[1]] })} />
-      <NumberField label="target right endpoint" value={draft.target[1]} min={0} max={1} decimals={3}
-        disabled={draft.mode === 'manual'}
-        onChange={value => state.edit({ target: [draft.target[0], value] })} />
-      <NumberField label="ε, the risk target" value={draft.epsilon} min={0.01} max={0.9} decimals={2}
-        disabled={draft.mode === 'manual'}
-        onChange={value => state.edit({ epsilon: value })} />
+      <NumberSlider label="Next observation x" value={next} min={0} max={1} step={0.01} decimals={2} onChange={setNext} />
+      <button type="button" disabled={full} onClick={() => setPoints(current => [...current, next].sort((left, right) => left - right))}>Add it</button>
+      <button type="button" onClick={() => { setPoints(STRIP_START); setNext(0.32); }}>Reset</button>
     </div>
-
-    <p className="pac-caption">Observations, each in [0, 1]:</p>
-    <div className="pac-controls">
-      {draft.points.map((x, index) => <NumberField key={index} label={`observation ${index + 1}`} value={x}
-        min={0} max={1} decimals={3}
-        onChange={value => state.edit({
-          points: draft.points.map((entry, position) => (position === index ? value : entry)),
-        })} />)}
-    </div>
-    {draft.mode === 'manual' && <div className="pac-controls">
-      {draft.points.map((x, index) => <LabelChoice key={index} label={`label you request at ${asInput(x)}`}
-        value={draft.labels[index]}
-        onChange={value => state.edit({
-          labels: draft.labels.map((entry, position) => (position === index ? value : entry)),
-        })} />)}
-    </div>}
-
-    <div className="pac-presets">
-      <button type="button" disabled={draft.points.length >= 24}
-        onClick={() => state.edit({
-          points: [...draft.points, 0.5],
-          labels: draft.mode === 'manual' ? [...draft.labels, 1] : null,
-        })}>Add an observation at .5</button>
-      <button type="button" disabled={draft.points.length <= 1}
-        onClick={() => state.edit({
-          points: draft.points.slice(0, -1),
-          labels: draft.mode === 'manual' ? draft.labels.slice(0, -1) : null,
-        })}>Remove the last observation</button>
-      {/* Built from the APPLIED state, not the draft.
-          These presets are comparisons: "add two negatives far outside" is the
-          button section 8 and practice 8 both present as the demonstration that
-          an exterior negative leaves the fit untouched. Composed onto a dirty
-          draft it stopped demonstrating that -- an edited target plus the
-          preset moved the risk, and the verdict correctly said "it falls",
-          which is a correct answer to a question the learner did not think they
-          had asked. Applying them to `state.active` discards pending edits so
-          the button restores the null it promises. */}
-      {draft.mode === 'generated' && INTERVAL_PRESETS.map(([label, apply]) => <button key={label} type="button"
-        disabled={apply(comparisonBase).points.length === 0 || apply(comparisonBase).points.length > 24}
-        onClick={() => state.suggest(apply(comparisonBase))}>
-        {label.startsWith('Add two positives') && !(comparisonBase.target[0] <= .31 && comparisonBase.target[1] >= .69)
-          ? 'Add observations at .31 and .69 (labels follow the current target)'
-          : label.startsWith('Add two negatives') && !(comparisonBase.target[0] > .01 && comparisonBase.target[1] < .99)
-            ? 'Add observations at .01 and .99 (labels follow the current target)' : label}
-      </button>)}
-      {draft.mode === 'manual' && <button type="button"
-        onClick={() => state.suggest({
-          ...draft, points: [0.2, 0.5, 0.8], labels: [1, 0, 1],
-        })}>Request positives at .2 and .8 with a negative at .5</button>}
-    </div>
-    {draft.mode === 'generated' && <p className="pac-caption">
-      Each of the four setups above describes a change from the state currently applied, so choosing one
-      replaces any edits you have typed but not yet applied. Adding .01 and .99 is an exact null when both
-      lie outside the applied target. If the target includes either point, its generated label changes too.
-    </p>}
-
-    {draft.mode === 'generated' && <div className="pac-controls">
-      <NumberField label="RNG seed" value={seedDraft} min={0} max={999999} decimals={0}
-        onChange={setSeedDraft} />
-      <NumberField label="how many points to draw" value={sizeDraft} min={1} max={24} decimals={0}
-        onChange={setSizeDraft} />
-      <div className="pac-buttons">
-        <button type="button"
-          onClick={() => state.suggest({ ...draft, seed: seedDraft, drawSize: sizeDraft,
-            points: seededUniformSample(seedDraft, sizeDraft) })}>
-          Draw a fresh independent sample
-        </button>
-      </div>
-    </div>}
-    {draft.mode === 'generated' && <p className="pac-caption">
-      The draw uses a mulberry32 generator in your browser, seeded by the number above and reproducible from
-      it. It is <em>not</em> NumPy's generator: the retained seed-41 experiment in figure 9 cannot be
-      reproduced here, and this control never claims to. A drawn sample is an input like any other — you still
-      change it and inspect the recalculated result.
-    </p>}
-    {problem && <p className="pac-note" role="status">{problem}</p>}
-
-    {appliedExperiment && <>
-      <NumberLine geometry={stripGeometry({ experiment: appliedExperiment })} showStrips={appliedExperiment.strips.length > 0}
-        caption={`The state currently applied: target [${asInput(applied.target[0])}, ${asInput(applied.target[1])}], `
-          + `${applied.points.length} observation${applied.points.length === 1 ? '' : 's'}, fit `
-          + (appliedExperiment.interval
-            ? `[${appliedExperiment.interval[0]}, ${appliedExperiment.interval[1]}]`
-            : 'the empty positive region')}
-        describe={'A unit line carrying the target band, the fitted band, the disagreement strips and the '
-          + 'observations as filled circles for positive and open squares for negative.'} />
-      <div className="pac-strip">
-        <span className="pac-strip-cell">applied training error<b>{fixed(appliedExperiment.empiricalRisk, 6)}</b></span>
-        <span className="pac-strip-cell">applied population risk<b>{fixed(appliedExperiment.risk, 6)}</b></span>
-      </div>
-      {!appliedExperiment.strips.length && <p className="pac-caption">
-        ε is at least as large as the target width. This tight learner cannot miss more than that width,
-        so every sample meets the risk target; the two-strip sufficient event is unnecessary here.
-      </p>}
-    </>}
-    {state.pending && <p className="pac-pending" role="status">
-      The drawing above still shows the applied state. Your edits are held in the fields and will be used the
-      moment you apply.
-    </p>}
-
-    <LiveResult
-      
-      
-      state={state}
-      calculateInputs={(inputs, previous) => (problem
-        ? { outcome: null, value: NaN, explain: problem }
-        : calculateInputs(inputs, previous))}
-      blocked={problem}
-      
-      
-      
-      
-       />
-
-    {experiment && <div className="pac-reveal">
-      <dl>
-        <dt>Fit after the change</dt>
-        <dd>{experiment.interval
-          ? `[${experiment.interval[0]}, ${experiment.interval[1]}]`
-          : 'the empty positive region'}</dd>
-        <dt>Training error</dt>
-        <dd>{fixed(experiment.empiricalRisk, 6)}</dd>
-        <dt>Population risk</dt>
-        <dd>{fixed(experiment.risk, 6)}</dd>
-        <dt>Where it is wrong</dt>
-        <dd>{experiment.segments.length
-          ? experiment.segments.map(segment =>
-            `${segment.kind === 'missed' ? 'missed' : 'invented'} [${round(segment.from, 6)}, ${round(segment.to, 6)}]`).join('; ')
-          : 'nowhere — the fit and the target agree exactly'}</dd>
-        <dt>Those lengths add to</dt>
-        <dd>{fixed(experiment.segmentTotal, 6)}</dd>
-        <dt>Meets ε = {asInput(experiment.epsilon)}</dt>
-        <dd>{experiment.meetsTarget ? 'yes' : 'no'}</dd>
-      </dl>
-      <NumberLine geometry={stripGeometry({ experiment })} showStrips={experiment.strips.length > 0}
-        caption="The current valid state after the change"
-        describe={'The same unit line redrawn for the current valid inputs, with the fitted band and the '
-          + 'disagreement strips in their new positions.'} />
-    </div>}
-
-    {request && <div className="pac-reveal">
-      <dl>
-        <dt>Requested labels</dt>
-        <dd><BitRow bits={request.pattern} /></dd>
-        <dt>Consistent interval</dt>
-        <dd>{request.feasible
-          ? (request.witness.empty ? 'the empty positive region' : `[${request.witness.interval[0]}, ${request.witness.interval[1]}]`)
-          : 'none exists'}</dd>
-      </dl>
-      <p className="pac-caption">{request.explain}</p>
-    </div>}
+    <p className="pac-readout" aria-live="polite">
+      Observations: {points.map(short).join(', ')}. The next one, at {short(next)}, would be labelled {next >= 0.3 && next <= 0.7 ? '1' : '0'} by the target.
+      {' '}The fit is {experiment.interval ? `[${short(experiment.interval[0])}, ${short(experiment.interval[1])}]` : 'the empty region'} with
+      training error 0 and population risk {fixed(experiment.risk, 6)}, which {experiment.meetsTarget ? 'meets' : 'misses'} ε = .1.
+      {' '}Left strip {hits[0] ? 'hit' : 'empty'}, right strip {hits[1] ? 'hit' : 'empty'} (the strips are closed, so an observation on an edge counts).
+      {full ? ' This line takes at most 24 observations; Reset to start again.' : ''}
+    </p>
   </Investigation>;
 }

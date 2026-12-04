@@ -1,13 +1,13 @@
-// Exact privately staged files; the shared reader owns the single file index.
+// Companion programs, outputs and data; the shared reader owns the single file index.
 export const pcaFiles = [
   {
     "url": "/learn-code/pca-dimensionality-reduction/svd.py",
-    "description": "Complete original-programs/svd.py; companions listed in PCA-SETUP.md",
+    "description": "Complete svd.py; companions listed in PCA-SETUP.md",
     "filename": "svd.py"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/svd.stdout.txt",
-    "description": "Retained historical output",
+    "description": "Recorded output of svd.py",
     "filename": "svd.stdout.txt"
   },
   {
@@ -17,17 +17,17 @@ export const pcaFiles = [
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/centered_pca.stdout.txt",
-    "description": "Selected recorded reference output; same operations as the recorded calculation",
+    "description": "Recorded output of centered_pca.py",
     "filename": "centered_pca.stdout.txt"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/library.py",
-    "description": "Complete original-programs/library.py; companions listed in PCA-SETUP.md",
+    "description": "Complete library.py; companions listed in PCA-SETUP.md",
     "filename": "library.py"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/library.stdout.txt",
-    "description": "Retained historical output",
+    "description": "Recorded output of library.py",
     "filename": "library.stdout.txt"
   },
   {
@@ -37,37 +37,37 @@ export const pcaFiles = [
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/pca_metrics.stdout.txt",
-    "description": "Recorded new instructional output",
+    "description": "Recorded output of pca_metrics.py",
     "filename": "pca_metrics.stdout.txt"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/wineScaling.py",
-    "description": "Complete original-programs/wineScaling.py; companions listed in PCA-SETUP.md",
+    "description": "Complete wineScaling.py; companions listed in PCA-SETUP.md",
     "filename": "wineScaling.py"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/wineScaling.stdout.txt",
-    "description": "Retained historical output",
+    "description": "Recorded output of wineScaling.py",
     "filename": "wineScaling.stdout.txt"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/budget.py",
-    "description": "Complete original-programs/budget.py; companions listed in PCA-SETUP.md",
+    "description": "Complete budget.py; companions listed in PCA-SETUP.md",
     "filename": "budget.py"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/budget.stdout.txt",
-    "description": "Retained historical output",
+    "description": "Recorded output of budget.py",
     "filename": "budget.stdout.txt"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/originalUnits.py",
-    "description": "Complete original-programs/originalUnits.py; companions listed in PCA-SETUP.md",
+    "description": "Complete originalUnits.py; companions listed in PCA-SETUP.md",
     "filename": "originalUnits.py"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/originalUnits.stdout.txt",
-    "description": "Retained historical output",
+    "description": "Recorded output of originalUnits.py",
     "filename": "originalUnits.stdout.txt"
   },
   {
@@ -77,7 +77,7 @@ export const pcaFiles = [
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/saved_pca_queries.stdout.txt",
-    "description": "Selected recorded reference output; same operations as the recorded calculation",
+    "description": "Recorded output of saved_pca_queries.py",
     "filename": "saved_pca_queries.stdout.txt"
   },
   {
@@ -87,27 +87,27 @@ export const pcaFiles = [
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/saved_pca_correlations.stdout.txt",
-    "description": "Selected recorded reference output; same operations as the recorded calculation",
+    "description": "Recorded output of saved_pca_correlations.py",
     "filename": "saved_pca_correlations.stdout.txt"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/pipeline.py",
-    "description": "Complete original-programs/pipeline.py; companions listed in PCA-SETUP.md",
+    "description": "Complete pipeline.py; companions listed in PCA-SETUP.md",
     "filename": "pipeline.py"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/pipeline.stdout.txt",
-    "description": "Retained historical output",
+    "description": "Recorded output of pipeline.py",
     "filename": "pipeline.stdout.txt"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/eigen.py",
-    "description": "Complete original-programs/eigen.py; companions listed in PCA-SETUP.md",
+    "description": "Complete eigen.py; companions listed in PCA-SETUP.md",
     "filename": "eigen.py"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/eigen.stdout.txt",
-    "description": "Retained historical output",
+    "description": "Recorded output of eigen.py",
     "filename": "eigen.stdout.txt"
   },
   {
@@ -117,7 +117,7 @@ export const pcaFiles = [
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/pca_two_columns.stdout.txt",
-    "description": "Recorded new instructional output",
+    "description": "Recorded output of pca_two_columns.py",
     "filename": "pca_two_columns.stdout.txt"
   },
   {
@@ -127,7 +127,7 @@ export const pcaFiles = [
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/pca_whitening.stdout.txt",
-    "description": "Selected recorded reference output; same operations as the recorded calculation",
+    "description": "Recorded output of pca_whitening.py",
     "filename": "pca_whitening.stdout.txt"
   },
   {
@@ -137,17 +137,17 @@ export const pcaFiles = [
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/probabilistic_pca.stdout.txt",
-    "description": "Recorded new instructional output",
+    "description": "Recorded output of probabilistic_pca.py",
     "filename": "probabilistic_pca.stdout.txt"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/gaussian.py",
-    "description": "Complete original-programs/gaussian.py; companions listed in PCA-SETUP.md",
+    "description": "Complete gaussian.py; companions listed in PCA-SETUP.md",
     "filename": "gaussian.py"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/gaussian.stdout.txt",
-    "description": "Retained historical output",
+    "description": "Recorded output of gaussian.py",
     "filename": "gaussian.stdout.txt"
   },
   {
@@ -157,7 +157,7 @@ export const pcaFiles = [
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/saved_pca_outcomes.stdout.txt",
-    "description": "Selected recorded reference output; same operations as the recorded calculation",
+    "description": "Recorded output of saved_pca_outcomes.py",
     "filename": "saved_pca_outcomes.stdout.txt"
   },
   {
@@ -167,7 +167,7 @@ export const pcaFiles = [
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/pca_applications.stdout.txt",
-    "description": "Recorded new instructional output",
+    "description": "Recorded output of pca_applications.py",
     "filename": "pca_applications.stdout.txt"
   },
   {
@@ -177,7 +177,7 @@ export const pcaFiles = [
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/randomized_pca.stdout.txt",
-    "description": "Recorded new instructional output",
+    "description": "Recorded output of randomized_pca.py",
     "filename": "randomized_pca.stdout.txt"
   },
   {
@@ -187,7 +187,7 @@ export const pcaFiles = [
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/incremental_pca.stdout.txt",
-    "description": "Recorded new instructional output",
+    "description": "Recorded output of incremental_pca.py",
     "filename": "incremental_pca.stdout.txt"
   },
   {
@@ -197,7 +197,7 @@ export const pcaFiles = [
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/kernel_pca.stdout.txt",
-    "description": "Recorded new instructional output",
+    "description": "Recorded output of kernel_pca.py",
     "filename": "kernel_pca.stdout.txt"
   },
   {
@@ -207,7 +207,7 @@ export const pcaFiles = [
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/pca_structured_variants.stdout.txt",
-    "description": "Recorded new instructional output",
+    "description": "Recorded output of pca_structured_variants.py",
     "filename": "pca_structured_variants.stdout.txt"
   },
   {
@@ -217,7 +217,7 @@ export const pcaFiles = [
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/pca_representation_choices.stdout.txt",
-    "description": "Recorded new instructional output",
+    "description": "Recorded output of pca_representation_choices.py",
     "filename": "pca_representation_choices.stdout.txt"
   },
   {
@@ -227,17 +227,17 @@ export const pcaFiles = [
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/pca_saved_state.json",
-    "description": "Exact saved Wine/Gaussian state and fold outcomes",
+    "description": "Saved Wine and Gaussian fitted state and fold outcomes",
     "filename": "pca_saved_state.json"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/wine.csv",
-    "description": "Offline Wine measurements with retained provenance",
+    "description": "Offline Wine measurements (UCI Wine, CC BY 4.0)",
     "filename": "wine.csv"
   },
   {
     "url": "/learn-code/pca-dimensionality-reduction/PCA-SETUP.md",
-    "description": "Setup and exact local import/data groups",
+    "description": "How to run the programs and which files belong together",
     "filename": "PCA-SETUP.md"
   }
 ];

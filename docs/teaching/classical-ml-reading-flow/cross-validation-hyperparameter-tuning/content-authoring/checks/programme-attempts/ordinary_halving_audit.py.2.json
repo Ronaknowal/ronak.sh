@@ -1,0 +1,35 @@
+{
+  "schema": "classical21-new-programme-execution/v1",
+  "at": "2026-12-01T17:57:01.841754+00:00",
+  "source": {
+    "file": "ordinary_halving_audit.py",
+    "bytes": 2743,
+    "sha256": "8229ea3322d8692d37057bed49724c0579b5e9f1c17c1afd7b53ff5c496d56c8"
+  },
+  "python": "C:\\Users\\ronak\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "command": [
+    "C:\\Users\\ronak\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "C:\\Personal Projects and files\\Portfolio\\Portfolio\\docs\\teaching\\classical-ml-reading-flow\\cross-validation-hyperparameter-tuning\\content-authoring\\programmes\\ordinary_halving_audit.py"
+  ],
+  "dependencies": [],
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.4.4",
+    "scipy": "1.16.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "returncode": 0,
+  "stdout": {
+    "file": "ordinary_halving_audit.py.2.stdout.txt",
+    "bytes": 1092,
+    "sha256": "6c659d6517705a9e1cead4f165c3b350af4fc1eb84969e4f666d2fa9f398a109"
+  },
+  "stderr": {
+    "file": "ordinary_halving_audit.py.2.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": "One new constructed educational programme; no retained science or checker execution"
+}

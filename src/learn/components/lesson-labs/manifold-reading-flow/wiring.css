@@ -1,6 +1,13 @@
-.manifold-fit-topology { max-width: 100%; overflow-x: auto; margin-block: 1.5rem; }
-.manifold-fit-topology svg { display: block; width: 100%; min-width: 52rem; height: auto; fill: #d3d5db; }
+/* The fixed-state pipeline drawings: a wide composition for wide columns, a vertical stack for narrow ones. */
+.manifold-fit-topology { max-width: 100%; margin-block: 1.5rem; container-type: inline-size; }
+.manifold-fit-topology svg { display: block; width: 100%; height: auto; fill: #d3d5db; }
 .manifold-fit-topology svg text { font: 15px system-ui, sans-serif; }
+.manifold-fit-topology .manifold-topology-wide { display: none; }
+.manifold-fit-topology .manifold-topology-tall { max-width: min(30rem, 420px); margin-inline: auto; }
+@container (min-width: 720px) {
+  .manifold-fit-topology .manifold-topology-wide { display: block; }
+  .manifold-fit-topology .manifold-topology-tall { display: none; }
+}
 .manifold-fit-detail { margin-block: 1.25rem; }
 .manifold-preview-controls { margin: 1rem; color: #c4c4c4; font: 14px system-ui, sans-serif; }
 .manifold-preview-controls select { margin-left: .5rem; background: #191919; border: 1px solid #777; color: #e7b54a; padding: .4rem; }

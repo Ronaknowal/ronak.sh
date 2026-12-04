@@ -77,6 +77,81 @@ function Products({ state, pair = selected(state), label = 'Matching coordinates
       <Wire /><strong>Rating score {n(result.score)}</strong></div></>;
 }
 
+// The rating grid R and its approximation drawn as blocks to scale: P (users × d) on the left,
+// Qᵀ (d × items) above, their product where a P row meets a Qᵀ column, and the two bias strips.
+// One cell size is shared by every block, so the thin factor slabs visibly have d columns or rows.
+const blockNumber = value => {
+  const rounded = Number(value.toFixed(2));
+  if (rounded === 0) return '0';
+  const text = String(Math.abs(rounded)).replace(/^0\./, '.');
+  return `${rounded < 0 ? '−' : ''}${text}`;
+};
+
+const signedText = (value, wrap = false) => value < 0 ? (wrap ? `(−${n(-value)})` : `−${n(-value)}`) : n(value);
+
+export function FactorBlocksFigure() {
+  const state = useRecFactors();
+  const users = state.evidence.matrix.length, items = state.evidence.matrix[0].length, d = state.dimension;
+  const { user, item } = state.evidence;
+  const P = resizeFactorRows(state.P, users, d), Q = resizeFactorRows(state.Q, items, d);
+  const product = P.map(p => Q.map(q => dot(p, q)));
+  const drawable = users <= 8 && items <= 10;
+  const labelWidth = 30, gap = 8;
+  const cell = Math.max(14, Math.min(34, Math.floor((360 - labelWidth - 3 * gap) / (d + items + 1))));
+  const showNumbers = cell >= 30;
+  const productX = labelWidth + d * cell + gap;
+  const rTop = 46, rBottom = rTop + users * cell;
+  const eqY = rBottom + 28;
+  const qTop = eqY + 30, pTop = qTop + d * cell + gap, pBottom = pTop + users * cell;
+  const biasX = productX + items * cell + gap;
+  const stripTop = pBottom + gap;
+  const height = stripTop + cell + 26;
+  const selectedRow = <rect x={labelWidth} y={pTop + user * cell} width={d * cell} height={cell} fill="none" stroke="#e8b44a" strokeWidth="3" />;
+  const selectedColumn = <rect x={productX + item * cell} y={qTop} width={cell} height={d * cell} fill="none" stroke="#e8b44a" strokeWidth="3" />;
+  const grid = (x, y, rows, columns, value, key) => rows.flatMap((_, r) => columns.map((__, c) => {
+    const entry = value(r, c);
+    return <g key={`${key}-${r}-${c}`}>
+      <rect x={x + c * cell} y={y + r * cell} width={cell} height={cell} fill={entry === null ? 'none' : '#1b1b1b'}
+        stroke={entry === null ? '#7a7a7a' : '#4f4f4f'} strokeDasharray={entry === null ? '3 3' : undefined} />
+      {entry !== null && (showNumbers || key === 'R') && <text className="rec-block-number" x={x + c * cell + cell / 2} y={y + r * cell + cell / 2 + 5} textAnchor="middle">{key === 'R' ? n(entry) : blockNumber(entry)}</text>}
+    </g>;
+  }));
+  const userRows = Array.from({ length: users }), itemColumns = Array.from({ length: items }), coordinates = Array.from({ length: d });
+  const pq = dot(P[user], Q[item]);
+  const score = state.mu + (state.userBias[user] ?? 0) + (state.itemBias[item] ?? 0) + pq;
+  return <RecFigure id="D13a" label="Rating grid approximated by user-factor and item-factor blocks drawn to scale"
+    controls={<Lookup state={state} />}
+    result={`Row U${user} of P (${P[user].map(v => signedText(v)).join(', ')}) meets column I${item} of Qᵀ (${Q[item].map(v => signedText(v)).join(', ')}): ${P[user].map((value, k) => `${signedText(value, true)}×${signedText(Q[item][k], true)}`).join(' + ')} = ${signedText(pq)}. Adding μ ${signedText(state.mu)}, bᵤ ${signedText(state.userBias[user] ?? 0)} and bᵢ ${signedText(state.itemBias[item] ?? 0)} gives ${signedText(score)} at U${user}/I${item}, where R ${state.evidence.matrix[user][item] === null ? 'has no rating' : `records ${n(state.evidence.matrix[user][item])}`}.`}>
+    {drawable ? <div className="rec-flow-plot">
+      <svg className="rec-flow-drawing" viewBox={`0 0 360 ${height}`} role="img"
+        aria-label={`R, ${users} by ${items}, approximated by P, ${users} by ${d}, times Q transpose, ${d} by ${items}, plus bias strips. Selected row U${user} and column I${item}.`}>
+        <text x={productX} y="16">R: {users} users × {items} items</text>
+        {itemColumns.map((_, c) => <text key={c} x={productX + c * cell + cell / 2} y={rTop - 8} textAnchor="middle" fill={itemHue(c)}>I{c}</text>)}
+        {userRows.map((_, r) => <text key={r} x={productX - 6} y={rTop + r * cell + cell / 2 + 5} textAnchor="end">U{r}</text>)}
+        {grid(productX, rTop, userRows, itemColumns, (r, c) => state.evidence.matrix[r][c], 'R')}
+        <rect x={productX + item * cell} y={rTop + user * cell} width={cell} height={cell} fill="none" stroke="#e8b44a" strokeWidth="3" />
+        <text x="6" y={eqY}>R ≈ μ + bᵤ + bᵢ + P × Qᵀ</text>
+        <text x={productX} y={qTop - 8}>Qᵀ: {d} × {items}</text>
+        {coordinates.map((_, k) => <text key={k} x={productX - 6} y={qTop + k * cell + cell / 2 + 5} textAnchor="end" fill={itemHue(k)}>k{k}</text>)}
+        {grid(productX, qTop, coordinates, itemColumns, (r, c) => Q[c][r], 'Q')}
+        {selectedColumn}
+        {userRows.map((_, r) => <text key={r} x={labelWidth - 6} y={pTop + r * cell + cell / 2 + 5} textAnchor="end">U{r}</text>)}
+        {grid(labelWidth, pTop, userRows, coordinates, (r, c) => P[r][c], 'P')}
+        {selectedRow}
+        {grid(productX, pTop, userRows, itemColumns, (r, c) => product[r][c], 'PQ')}
+        <rect x={productX + item * cell} y={pTop + user * cell} width={cell} height={cell} fill="none" stroke="#e8b44a" strokeWidth="3" />
+        <text x={biasX + cell / 2} y={pTop - 8} textAnchor="middle">bᵤ</text>
+        {grid(biasX, pTop, userRows, [0], r => state.userBias[r] ?? 0, 'BU')}
+        {grid(productX, stripTop, [0], itemColumns, (r, c) => state.itemBias[c] ?? 0, 'BI')}
+        <text x={biasX + cell / 2} y={stripTop + cell / 2 + 5} textAnchor="middle">bᵢ</text>
+        <text x={labelWidth} y={height - 6}>P: {users} × {d}</text>
+        <text x={productX} y={height - 6}>P × Qᵀ: {users} × {items}</text>
+      </svg>
+      <p className="rec-flow-drawing-note">Every block uses the same cell size. Dashed cells in R have no rating. The amber outlines mark the selected user row of P, item column of Qᵀ, and the cell where they meet in both R and P × Qᵀ. {showNumbers ? 'Factor values are rounded to two decimals here; the tables below give them exactly.' : `With ${d} coordinates the cells are too small for numbers; the tables below list every value.`}</p>
+    </div> : <p>The block drawing covers up to 8 users and 10 items; the tables below cover the current larger matrix.</p>}
+  </RecFigure>;
+}
+
 export function FactorScoreFigure() {
   const state = useRecFactors();
   const pair = selected(state);
@@ -105,6 +180,7 @@ export function FactorMatrixFigure() {
     controls={<><RecQuantity label="Factor dimension" integer value={state.dimension} min={1} max={5} revision={state.revision}
       onChange={state.setDimension} /><Lookup state={state} /></>}
     result={`P ${users}×${state.dimension} × Qᵀ ${state.dimension}×${items} → ${users}×${items}. Factor-product rank ≤${state.dimension}; the separate bias broadcasts can raise the full-score rank. Growth adds zero coordinates; shrink drops them.`}>
+    <Products state={state} label={`Selected cell U${state.evidence.user}/I${state.evidence.item} aligns P and Qᵀ`} />
     <div className="rec-flow-parallel"><RecMatrix
       columnHues={Array.from({ length: state.dimension }, (_, k) => itemHue(k))} label={`P: ${users} user rows × ${state.dimension} coordinates`} rows={P} columns={names(state.dimension)}
       rowNames={options(users, 'U').map(([, label]) => label)} selected={[state.evidence.user, null]} />
@@ -113,7 +189,6 @@ export function FactorMatrixFigure() {
     <Wire down /><RecMatrix
       columnHues={options(items, 'I').map(([id]) => itemHue(id))} rowHues={Array.from({ length: state.dimension }, (_, k) => itemHue(k))} label={`Qᵀ: transpose preserves each I ID in its column`} rows={Array.from({ length: state.dimension }, (_, coordinate) => Q.map(q => q[coordinate]))}
       columns={options(items, 'I').map(([, label]) => label)} rowNames={names(state.dimension)} />
-    <Products state={state} label={`Selected cell U${state.evidence.user}/I${state.evidence.item} aligns P and Qᵀ`} />
     <RecMatrix
       columnHues={options(items, 'I').map(([id]) => itemHue(id))} label="P Qᵀ: factor contribution only" rows={product} columns={options(items, 'I').map(([, label]) => label)} rowNames={options(users, 'U').map(([, label]) => label)} selected={[state.evidence.user, state.evidence.item]} />
     <div className="rec-flow-values"><span>Every cell: μ {n(state.mu)}</span><span className="rec-flow-operator">+</span><span>its user-row bias</span><span className="rec-flow-operator">+</span><span>its item-column bias</span><Wire /></div>
@@ -166,7 +241,7 @@ export function FactorRescaleFigure() {
       columnHues={[itemHue(0), itemHue(1), itemHue(0), itemHue(1), undefined]} label="Transformed pair reads inverse action on q" headers={['Coordinate', 'p', 'q', 'A p', 'A⁻ᵀ q', 'New product']}
       rows={pair.p.map((value, coordinate) => [`k${coordinate}`, value, pair.q[coordinate], result.p[coordinate], result.q[coordinate], result.p[coordinate] * result.q[coordinate]])} />
       <RecPlane label="First two actual transformed coordinates" vectors={[{ id:'p′', xy:result.p.slice(0,2), hue:0 }, { id:'q′', xy:result.q.slice(0,2), hue:1 }]} /></> : <strong>{result.reason}</strong>}
-    <RecOperands label="Separate retained counterexample p=q=(1,0), a=2" headers={['Term', 'Old', 'New']}
+    <RecOperands label="Separate counterexample p=q=(1,0), a=2" headers={['Term', 'Old', 'New']}
       rows={[["Dot",1,1], ["‖p‖² + ‖q‖²",2,17/4]]} />
   </RecFigure>;
 }
@@ -271,7 +346,7 @@ export function CoordinateMinimizerFigure() {
     controls={<><RecSelect label="Selected coordinate k" value={state.coordinate} options={options(state.dimension,'k')} onChange={value=>state.patch({coordinate:Number(value)})} />
       <RecQuantity label="Block penalty λ" value={state.blockLambda} min={0} max={10} revision={state.revision} onChange={blockLambda=>state.patch({blockLambda})} />
       <RecExactObject label="Independent fixed-side block arrays" value={{p:state.blockP,Q:state.blockQ,ratings:state.blockRatings}} revision={state.revision}
-        description={`JSON {p,Q,ratings}: dimension ${state.dimension}, 1–30 item rows; factor coordinates ±10000; ratings −10–10. This fixture is separate from the edited rating matrix.`}
+        description={`A JSON object with keys p, Q and ratings: dimension ${state.dimension}, 1–30 item rows; factor coordinates ±10000; ratings −10–10. This fixture is separate from the edited rating matrix.`}
         parse={text=>{const value=JSON.parse(text);const p=parseRecVector(JSON.stringify(value.p),state.dimension,-1e4,1e4);
           if(!Array.isArray(value.Q)||value.Q.length<1||value.Q.length>30)throw new Error('Use 1–30 fixed item rows.');
           const Q=value.Q.map(row=>parseRecVector(JSON.stringify(row),state.dimension,-1e4,1e4));
@@ -282,7 +357,7 @@ export function CoordinateMinimizerFigure() {
       rowHues={result.terms.map(term => itemHue(term.item))} label="Observed fixed-side terms before summing" headers={['Item','qᵢk','Other-coordinate score','Residual without k','qᵢk × residual','qᵢk²']}
       rows={result.terms.map(term=>[`I${term.item}`,term.q,term.other,term.residual,term.product,term.square])} />
     <div className="rec-flow-values"><Port>Σ products {n(result.numerator)}</Port><Wire /><span className="rec-flow-operator">÷</span>
-      <Port hue={1}>Σ qᵢk² + λ = {n(result.denominator)}</Port><Wire /><strong>p_k {n(result.value)}</strong></div>
+      <Port hue={1}>Σ qᵢk² + λ = {n(result.denominator)}</Port><Wire /><strong>p<sub>k</sub> {n(result.value)}</strong></div>
   </RecFigure>;
 }
 
@@ -298,6 +373,8 @@ export function ObservedBlockFigure() {
       <RecSelect label="Block penalty convention" value={state.convention} options={[['entity','Once per entity'],['record','Once per record']]}
         onChange={convention=>state.patch({convention})} /></>}
     result={`Biasless edited E user U${state.evidence.user} and current Q: ${result.contributions.length} observed rows, diagonal penalty ${n(result.penalty)}. ${result.available?`p=(${result.p.map(n).join(', ')}); residual Ap−b=(${result.residual.map(n).join(', ')}).`:result.reason} Solve threshold ${n(result.tolerance)} follows actual matrix scale.`}>
+    <RecOperands rowHues={result.A.map((_, coordinate) => itemHue(coordinate))} label={`U${state.evidence.user}: the assembled block and its solution`} headers={['Coordinate', 'A row', 'b', 'Solved p']}
+      rows={result.A.map((row, coordinate) => [`k${coordinate}`, row.map(n).join(', '), result.b[coordinate], result.available ? result.p[coordinate] : null])} />
     <div className="rec-flow-array-operation">{result.contributions.map(entry=><div key={entry.item} className="rec-flow-parallel">
       <RecMatrix
       columnHues={Array.from({ length: state.dimension }, (_, k) => itemHue(k))} rowHues={Array.from({ length: state.dimension }, (_, k) => itemHue(k))} label={`I${entry.item}: qᵢ qᵢᵀ outer product`} rows={entry.outer} columns={names(state.dimension)} rowNames={names(state.dimension)} />

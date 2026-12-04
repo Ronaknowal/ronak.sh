@@ -1,0 +1,137 @@
+{
+ "server": "http://localhost:7024 serving dist-fix-reg (production build of the edited source), Edge persistent profile with default_font_size 32; computed html 32px at 390, 768 and 1280",
+ "checks": {
+  "control_distance_390": {
+   "screen": 844,
+   "controls_changing_a_drawing": 12,
+   "over_one_screen": 0,
+   "largest_px": 454,
+   "changed_no_drawing": [
+    "Show all 18",
+    "Show all 20",
+    "Back to 1,250 Hz",
+    "Show all 20",
+    "Training masks"
+   ]
+  },
+  "control_distance_1280": {
+   "screen": 900,
+   "controls_changing_a_drawing": 12,
+   "over_one_screen": 0,
+   "largest_px": 250,
+   "changed_no_drawing": [
+    "Show all 18",
+    "Show all 20",
+    "Back to 1,250 Hz",
+    "Show all 20",
+    "Training masks"
+   ]
+  },
+  "layout_390": {
+   "html": "32px",
+   "page_overflow": 0,
+   "table_or_figure_scrollers": [],
+   "remaining_scrollers_shared": "KaTeX display equations and code pre blocks only (shared follow-ups)"
+  },
+  "labelcheck_390": {
+   "page_issues": 0,
+   "lab_states": 48,
+   "lab_issues": 0,
+   "errors": 0,
+   "note": "tsne/labelcheck.cjs: strokes through labels, overlaps, labels outside, labels under 12 px, literal undefined/NaN/Infinity/null; labs swept at every select option and each slider at min and max, then all min and all max"
+  },
+  "layout_768": {
+   "html": "32px",
+   "page_overflow": 0,
+   "table_or_figure_scrollers": [],
+   "remaining_scrollers_shared": "KaTeX display equations and code pre blocks only (shared follow-ups)"
+  },
+  "labelcheck_768": {
+   "page_issues": 0,
+   "lab_states": 47,
+   "lab_issues": 0,
+   "errors": 0,
+   "note": "tsne/labelcheck.cjs: strokes through labels, overlaps, labels outside, labels under 12 px, literal undefined/NaN/Infinity/null; labs swept at every select option and each slider at min and max, then all min and all max"
+  },
+  "layout_1280": {
+   "html": "32px",
+   "page_overflow": 0,
+   "table_or_figure_scrollers": [],
+   "remaining_scrollers_shared": "KaTeX display equations and code pre blocks only (shared follow-ups)"
+  },
+  "labelcheck_1280": {
+   "page_issues": 0,
+   "lab_states": 48,
+   "lab_issues": 0,
+   "errors": 0,
+   "note": "tsne/labelcheck.cjs: strokes through labels, overlaps, labels outside, labels under 12 px, literal undefined/NaN/Infinity/null; labs swept at every select option and each slider at min and max, then all min and all max"
+  },
+  "textclip": "0 clipped visible words at 390, 768 and 1280 with every solution open; the only reports are the visually hidden lab titles (h3.rg-sr, screen-reader only)",
+  "select_widths": "every option text fits its select at 390, 768 and 1280 (selw.cjs)",
+  "words": "no new/original/unchanged/earlier/retained/preserved/supplied/recorded/manuscript/author/inspected/fixture/owner in rendered text; no run-ons outside KaTeX annotations",
+  "practice_leaks": {
+   "p1": {
+    "ridge": -2.4545454545454546,
+    "lasso": -4.2,
+    "elastic": -3.0000000000000004
+   },
+   "p2": {
+    "slopes": [
+     0.0,
+     0.3999999999999999
+    ],
+    "intercept": 3.0,
+    "shifted_intercept": 7.0
+   },
+   "p4": {
+    "sum": 2.25,
+    "objective": 2.375
+   },
+   "p5": {
+    "clean": -0.5,
+    "expected": -0.5000000000000001,
+    "clean_loss": 0.5,
+    "expected_loss": 2.5833333333333335
+   },
+   "p7": {
+    "product": 1.4,
+    "magnitude": 1.1832159566199232,
+    "data": 0.18000000000000005,
+    "penalty": 0.84,
+    "total": 1.02
+   },
+   "p10": {
+    "difference": [
+     10.5,
+     11.0,
+     10.5
+    ],
+    "identity": [
+     5.0,
+     6.0,
+     5.0
+    ]
+   },
+   "lab_domains": {
+    "threshold z range": [
+     -4,
+     4
+    ],
+    "coordinate rows": [
+     "3.4, 2.6, -2.6, -3.4 orthogonal",
+     "13.4, 11, 9, 6.6 correlated"
+    ],
+    "dropout": "x = (2, 1), w = (1, -1), y = 1, two inputs; q from 0.05 to 1"
+   },
+   "body_hits": {}
+  },
+  "programs": "coordinate_regularization.py and dropout_masks.py rerun with Python 3.12 / NumPy 2.4.4: output identical to the shown output; airfoil program changed only in a comment",
+  "models": "node scripts/verify-regularization-models.mjs: PASS 115 grouped checks after the duplicateAnalysis λ=0 fix",
+  "comma_text": "node scripts/find-jsx-comma-text.mjs on the four changed .jsx files: clean"
+ },
+ "closure_round_2": {
+  "gridcheck": "reviewer gridcheck.cjs on this build: page 0 issues; labs 27/50/54/5/10 states, 0 issues, 0 errors at 390, 768 and 1280",
+  "coordsweep": "both row sets x lambda {0,0.5,0.8,1,1.5,3} x visits {1,1/4,1/2,3/4,last}: 36 states, 0 issues, 0 errors at 390, 768 and 1280",
+  "practice_check": "split at the 10. Practice heading; full body plus 454 lab states: only coincidental substrings (5.45, -4.201222, -3.100262, total 2.25, [-0.75, 0.75]); no leak in context"
+ }
+}

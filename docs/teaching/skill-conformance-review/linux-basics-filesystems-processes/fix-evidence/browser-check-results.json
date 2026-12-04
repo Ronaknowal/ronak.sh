@@ -1,0 +1,333 @@
+{
+  "real32-1280": {
+    "html": "32px",
+    "prosePx": "32px",
+    "overflow": 0,
+    "svgLabelPx": {
+      "layers": [
+        [
+          24.8,
+          27.9
+        ]
+      ],
+      "pipeline": [
+        [
+          24.8,
+          27.9
+        ]
+      ],
+      "streams": [
+        [
+          24.8,
+          27.9
+        ]
+      ],
+      "pipeline-status": [
+        [
+          24.8,
+          27.9
+        ]
+      ],
+      "permission-path": [
+        [
+          24.8,
+          26.8
+        ]
+      ],
+      "permission-mode": [
+        [
+          24.8,
+          27.9
+        ]
+      ],
+      "inodes": [
+        [
+          24.8,
+          27.9
+        ]
+      ],
+      "process-tree": [
+        [
+          24.8,
+          26.8
+        ]
+      ],
+      "process": [
+        [
+          24.8,
+          27.9
+        ]
+      ]
+    },
+    "problems": [],
+    "sweptStates": 185,
+    "sweepProblems": [],
+    "errors": []
+  },
+  "real32-768": {
+    "html": "32px",
+    "prosePx": "32px",
+    "overflow": 0,
+    "svgLabelPx": {
+      "layers": [
+        [
+          24.8,
+          27.9
+        ]
+      ],
+      "pipeline": [
+        [
+          24.4,
+          27.4
+        ]
+      ],
+      "streams": [
+        [
+          24.4,
+          27.4
+        ]
+      ],
+      "pipeline-status": [
+        [
+          24.4,
+          27.4
+        ]
+      ],
+      "permission-path": [
+        [
+          24.4,
+          26.4
+        ]
+      ],
+      "permission-mode": [
+        [
+          24.4,
+          27.4
+        ]
+      ],
+      "inodes": [
+        [
+          24.4,
+          27.4
+        ]
+      ],
+      "process-tree": [
+        [
+          24.4,
+          26.4
+        ]
+      ],
+      "process": [
+        [
+          24.8,
+          27.9
+        ]
+      ]
+    },
+    "problems": [],
+    "sweptStates": 185,
+    "sweepProblems": [],
+    "errors": []
+  },
+  "real32-390": {
+    "html": "32px",
+    "prosePx": "32px",
+    "overflow": 0,
+    "svgLabelPx": {
+      "layers": [
+        [
+          16.2,
+          18.2
+        ]
+      ],
+      "pipeline": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "streams": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "pipeline-status": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "permission-path": [
+        [
+          12.4,
+          13.4
+        ]
+      ],
+      "permission-mode": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "inodes": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "process-tree": [
+        [
+          12.4,
+          13.4
+        ]
+      ],
+      "process": [
+        [
+          16.2,
+          18.2
+        ]
+      ]
+    },
+    "problems": [],
+    "sweptStates": 185,
+    "sweepProblems": [],
+    "errors": []
+  },
+  "default-1280": {
+    "html": "16px",
+    "prosePx": "16px",
+    "overflow": 0,
+    "svgLabelPx": {
+      "layers": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "pipeline": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "streams": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "redirect-order": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "pipeline-status": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "permission-path": [
+        [
+          12.4,
+          13.4
+        ]
+      ],
+      "permission-mode": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "inodes": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "process-tree": [
+        [
+          12.4,
+          13.4
+        ]
+      ],
+      "process": [
+        [
+          12.4,
+          13.9
+        ]
+      ]
+    },
+    "problems": [],
+    "sweptStates": 185,
+    "sweepProblems": [],
+    "errors": []
+  },
+  "default-390": {
+    "html": "16px",
+    "prosePx": "16px",
+    "overflow": 0,
+    "svgLabelPx": {
+      "layers": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "pipeline": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "streams": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "pipeline-status": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "permission-path": [
+        [
+          12.4,
+          13.4
+        ]
+      ],
+      "permission-mode": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "inodes": [
+        [
+          12.4,
+          13.9
+        ]
+      ],
+      "process-tree": [
+        [
+          12.4,
+          13.4
+        ]
+      ],
+      "process": [
+        [
+          12.4,
+          13.9
+        ]
+      ]
+    },
+    "problems": [],
+    "sweptStates": 185,
+    "sweepProblems": [],
+    "errors": []
+  }
+}

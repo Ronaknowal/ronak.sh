@@ -1,0 +1,28 @@
+{
+ "server": "vite preview of dist-fix-llist on 5980, Edge profile default_font_size 32",
+ "checks": "stroke-through-text, text-crosses-box, word-broken, drawing text <12px, literal undefined/NaN/Infinity/null, out-of-root marks, internal scrollers, page overflow, console errors",
+ "w390": {
+  "states": 4444,
+  "errors": [],
+  "flags": {
+   "390 ll-figure word-broken:two-way": 2,
+   "390 ll-figure stroke-through:b <ll-strike>": 2,
+   "390 Next greater unresolved-index  word-broken:comma-separated": 64,
+   "390 Nearest smaller boundaries and word-broken:comma-separated": 64
+  },
+  "note": "run before two wording fixes: the hyphen breaks two-way (LRU caption) and comma-separated (parse error message) were removed by rewording; rebuilt and re-served before the 768/1280 run"
+ },
+ "w768_1280": {
+  "states": 7068,
+  "errors": [],
+  "flags": {
+   "768 ll-figure stroke-through:b <ll-strike>": 2,
+   "1280 ll-figure stroke-through:b <ll-strike>": 2
+  }
+ },
+ "minLabelPx": {
+  "w390": 12.6,
+  "w768": 24.8
+ },
+ "intentional": "stroke-through:b <ll-strike> is the stroked x marking the evicted key b in the LRU figure"
+}

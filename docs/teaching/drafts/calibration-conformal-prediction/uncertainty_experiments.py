@@ -40,7 +40,7 @@ def load_rows(filename, features, target):
 def classification_experiment():
     rows, ids, x, y = load_rows("banknote-subset.csv",["variance","skewness","curtosis","entropy"],"class")
     y = y.astype(int)
-    # First 320 legacy 'pool' rows are split without inspecting their outcomes.
+    # The first 320 rows (split value 'pool') are divided by position without inspecting their outcomes.
     train, probability_calibration = np.arange(240), np.arange(240,320)
     conformal, test = np.arange(320,400), np.arange(400,480)
     groups = [train,probability_calibration,conformal,test]

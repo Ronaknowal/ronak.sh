@@ -1,174 +1,388 @@
 import { useState } from "react";
-import { CodeBlock } from "../content";
 import { initialObjectState, methodCallFrames, initialLookupState, lookupValues, lookupAction, readingCandidates, validateReading, compositionFrames } from "../../data/oop-foundations-model";
+import { ObjectDrawing, Box, Row, DictLabel, Names, Cells, ArrowKey } from "./oop-drawing.jsx";
 import "./oop-foundations.css";
+
 const valuesText = values => `[${values.join(", ")}]`;
-function StepControls({
-  step,
-  setStep,
-  last = 4,
-  reset,
-  extra
-}) {
-  return <div className="oop-controls">
-    <button type="button" onClick={() => setStep(step - 1)} disabled={step === 0}>Back one step</button>
-    <button type="button" onClick={() => setStep(step + 1)} disabled={step === last}>Step forward</button>
-    <button type="button" onClick={reset}>Reset investigation</button>
-    {extra}
-  </div>;
+const toneOf = id => (id === "A" ? "a" : "b");
+const nameArrow = (from, to, layout, extra = {}) => ({ from, to, fromSide: layout === "stack" ? "bottom" : "right", toSide: layout === "stack" ? "top" : "left", ...extra });
+const loop = (from, to, extra = {}) => ({ from, to, fromSide: "right", toSide: "right", ...extra });
+
+function LogInstance({ id, name, linkActive, active }) {
+  return <Box node={`obj${id}`} area={`o${id}`} tone={toneOf(id)} title={`instance ${id}`} active={active}>
+    <Row link k="__class__" port={`p${id}class`} active={linkActive} />
+    <DictLabel />
+    <Row k="name" v={`'${name}'`} />
+    <Row k="values" port={`p${id}values`} />
+  </Box>;
 }
-function Arrow({
-  children,
-  returning = false
-}) {
-  return <div className={`oop-arrow${returning ? " oop-arrow--return" : ""}`}><span aria-hidden="true" className="oop-arrow__wide">{returning ? "←" : "→"}</span><span aria-hidden="true" className="oop-arrow__narrow">↓</span><small>{children}</small></div>;
+
+function ListBox({ id, label, tone, values, fresh = -1, hidden, active }) {
+  return <Box node={`list${id}`} area={`l${id}`} tone={tone} title={label} hidden={hidden} active={active}>
+    <div className="oopd-list-body"><Cells values={values} fresh={fresh} /></div>
+  </Box>;
 }
+
+function ReadingLogClass({ activeMethod }) {
+  return <Box node="cls" area="cls" tone="c" title="class ReadingLog">
+    <DictLabel />
+    {["__init__", "add", "mean"].map(method => <Row key={method} node={`cls-${method}`} k={method} v="function" active={activeMethod === method} />)}
+  </Box>;
+}
+
+const logArrows = (layout, { names, activeName, activeObject, linkActive, dimLinks }) => [
+  ...names.map(([nameId, objectId]) => nameArrow(`n-${nameId}`, `obj${objectId}`, layout, { active: activeName === nameId })),
+  loop("pAvalues", "listA", { active: activeObject === "A" && linkActive === "values" }),
+  loop("pBvalues", "listB", { active: activeObject === "B" && linkActive === "values" }),
+  loop("pAclass", "cls", { kind: "class", toAt: 0.16, active: linkActive === "classA", muted: dimLinks && linkActive !== "classA" }),
+  loop("pBclass", "cls", { kind: "class", toAt: 0.84, active: linkActive === "classB", muted: dimLinks && linkActive !== "classB" }),
+];
+
+const LOG_AREAS = {
+  side: `"nA oA" ". lA" ". cls" "nB oB" ". lB"`,
+  stack: `"nA" "oA" "lA" "cls" "nB" "oB" "lB"`,
+};
+
+const ARROW_KEY = [["ref", "solid: refers to"], ["class", "dashed: __class__, where attribute lookup continues"]];
+
+export function ClassInstanceFigure() {
+  const [late, setLate] = useState(true);
+  const listA = late ? [18, 24, 30] : [18, 24];
+  return <figure className="oop-figure" data-oop-figure="class-instances">
+    <ObjectDrawing label={`Names morning${late ? " and alias" : ""} refer to instance A; evening refers to instance B. Each instance has its own __dict__ with name and values, and a __class__ link to the one class ReadingLog, which holds __init__, add and mean. List A holds ${valuesText(listA)}; list B is empty.`}
+      layouts={["side", "stack"]} areas={LOG_AREAS}
+      arrows={layout => logArrows(layout, { names: late ? [["morning", "A"], ["alias", "A"], ["evening", "B"]] : [["morning", "A"], ["evening", "B"]] })}
+      after={<ArrowKey items={ARROW_KEY} />}>
+      {layout => <>
+        <Names area="nA" stack={layout === "stack"} names={[{ id: "n-morning", text: "morning" }, ...(late ? [{ id: "n-alias", text: "alias" }] : [])]} />
+        <LogInstance id="A" name="morning" />
+        <ListBox id="A" label="list A" tone="a" values={listA} fresh={late ? 2 : -1} />
+        <ReadingLogClass />
+        <Names area="nB" stack={layout === "stack"} names={[{ id: "n-evening", text: "evening" }]} />
+        <LogInstance id="B" name="evening" />
+        <ListBox id="B" label="list B" tone="b" values={[]} />
+      </>}
+    </ObjectDrawing>
+    <div className="oop-controls" role="group" aria-label="Program state shown">
+      <button type="button" aria-pressed={!late} onClick={() => setLate(false)}>After morning.add(24)</button>
+      <button type="button" aria-pressed={late} onClick={() => setLate(true)}>After alias = morning; alias.add(30)</button>
+    </div>
+  </figure>;
+}
+
+const READINGS = [18, 24, 30];
+const BINDING_AREAS = {
+  side: `"nA oA" ". lA" "fr cls" "nB oB" ". lB"`,
+  stack: `"fr" "nA" "oA" "lA" "cls" "nB" "oB" "lB"`,
+};
+
 export function OopBindingLab() {
   const [state, setState] = useState(initialObjectState);
   const [receiver, setReceiver] = useState("morning");
-  const [value, setValue] = useState(18);
-  const [step, setStep] = useState(0);
+  const [kept, setKept] = useState(0);
+  const [step, setStep] = useState(4);
+  const value = READINGS[kept % READINGS.length];
   const frames = methodCallFrames(state, receiver, value);
   const frame = frames[step];
-  const change = (setter, value) => {
-    setter(value);
-    setStep(0);
-  };
-  const reset = () => {
-    setState(initialObjectState());
-    setReceiver("morning");
-    setValue(18);
-    setStep(0);
-  };
-  return <section data-live-exploration className="oop-lab" aria-labelledby="oop-binding-title" data-oop-lab="binding">
-    <p className="lesson-eyebrow">INVESTIGATE · WHICH OBJECT CHANGES?</p>
-    <h3 id="oop-binding-title">Follow the receiver into self</h3>
-    <p>There are two log objects and two lists. The names <code>morning</code> and <code>alias</code> both point to A. Change the receiver and input, then follow the four stages of one method call.</p>
-    <div className="oop-controls oop-controls--inputs">
-      <label>Receiving name<select aria-label="Receiving name" value={receiver} onChange={e => change(setReceiver, e.target.value)}><option>morning</option><option>evening</option><option>alias</option></select></label>
-      <label>Reading to add<select aria-label="Reading to add" value={value} onChange={e => change(setValue, Number(e.target.value))}>{[18, 24, 30].map(number => <option key={number} value={number}>{number}</option>)}</select></label>
-    </div>
-    <div className="oop-reference-map" aria-label="Names refer to log objects; each log refers to its own list">
-      {["A", "B"].map(id => <div className={`oop-reference-row ${step > 0 && frame.object === id ? "oop-reference-row--selected" : ""}`} key={id}>
-        <div className="oop-names"><span className="oop-label">NAMES</span>{(id === "A" ? ["morning", "alias"] : ["evening"]).map(name => <code key={name} className={name === receiver ? "oop-selected-name" : ""}>{name}</code>)}</div>
-        <span className="oop-reference-arrow" aria-hidden="true">→</span>
-        <div className="oop-object"><span className="oop-label">LOG OBJECT {id}</span><strong>ReadingLog</strong><div className="oop-owned-list"><code>values</code><span aria-hidden="true"> → </span><span>list {id} <strong>{valuesText(frame.state[id])}</strong></span></div></div>
-      </div>)}
-    </div>
-    <div className="oop-call-strip">
-      <div className={`oop-node ${step >= 2 ? "oop-node--active" : ""}`}><span className="oop-label">BOUND METHOD</span><code>{receiver}.add</code><p>function: <code>ReadingLog.add</code><br />receiver: object {frame.object}</p></div>
-      <Arrow>call with {value}</Arrow>
-      <div className={`oop-node ${step >= 3 ? "oop-node--active" : ""}`}><span className="oop-label">LOCAL NAMES IN THIS CALL</span><code>self → object {frame.object}</code><br /><code>value → {value}</code><p>The same log, reached inside the function.</p></div>
-    </div>
-    <p className="oop-command"><code>{step >= 3 ? `ReadingLog.add(${receiver}, ${value})` : `${receiver}.add(${value})`}</code>{step >= 3 && <span> equivalent call for this ordinary instance method</span>}</p>
-    <StepControls step={step} setStep={setStep} reset={reset} extra={<button type="button" disabled={step !== 4} onClick={() => {
-      setState(frames[4].state);
-      setStep(0);
-    }}>Keep result; prepare another call</button>} />
-    <div className="oop-feedback" aria-live="polite" aria-atomic="true"><strong>{frame.title}</strong><p>{frame.note}</p></div>
-    <details className="oop-deeper"><summary>Transfer: add through alias, then through evening</summary><p>Keep the first result. Select alias and add 24; then keep that result and add 30 through evening. Before each call, identify self. The final lists should be A = [18, 24] and B = [30]. Alias adds no new object.</p></details>
-    <p className="lesson-note">Model boundary: these are the fixed methods shown in the example, not a Python interpreter. Boxes identify objects; their area does not measure memory. Changing a selector starts a fresh call from the last kept state. Back reverses the displayed trace; it is not a Python undo operation.</p>
-  </section>;
-}
-export function OopLookupLab() {
-  const [state, setState] = useState(() => initialLookupState());
-  const [receiver, setReceiver] = useState("A");
-  const [history, setHistory] = useState([]);
-  const [message, setMessage] = useState("Append 18 through A and inspect what B reads from the shared or separate list.");
-  const chosen = lookupValues(state, receiver);
-  const act = action => {
-    setHistory([...history, state]);
-    setState(lookupAction(state, receiver, action));
-    setMessage(action === "assign" ? `${receiver.toLowerCase()}.values = [99] creates an instance attribute on object ${receiver}. The class list and the other object's attribute do not change.` : `${receiver.toLowerCase()}.values was found on the ${chosen.source}. append(18) mutates list ${chosen.listId}; it does not assign a new attribute.`);
-  };
-  const mode = nextMode => {
-    setState(initialLookupState(nextMode));
-    setHistory([]);
-    setMessage(nextMode === "class" ? "Reset: both objects must look up values on the class." : "Reset: __init__ has created one values list per instance.");
-  };
-  return <section data-live-exploration className="oop-lab" aria-labelledby="oop-lookup-title" data-oop-lab="lookup">
-    <p className="lesson-eyebrow">INVESTIGATE · SHARED STATE</p><h3 id="oop-lookup-title">A lookup is different from an assignment</h3>
-    <p>Start with the class-list bug. Append through A, inspect B, then assign a new list through B. Which arrow changes on assignment? Compare with the per-instance version.</p>
-    <div className="oop-controls oop-controls--inputs">
-      <label>Where lists begin<select aria-label="Where lists begin" value={state.mode} onChange={e => mode(e.target.value)}><option value="class">One class list · bug for independent logs</option><option value="instance">One list per instance · intended design</option></select></label>
-      <label>Receiving object<select aria-label="Receiving object" value={receiver} onChange={e => setReceiver(e.target.value)}><option value="A">a · object A</option><option value="B">b · object B</option></select></label>
-    </div>
-    <CodeBlock language="python" filename="instance-storage.py">{state.mode === "class" ? "class Log:\n    values = []\n\na = Log()\nb = Log()" : "class Log:\n    def __init__(self):\n        self.values = []\n\na = Log()\nb = Log()"}</CodeBlock>
-    <div className="oop-lookup-map">
-      <div className="oop-lookup-map__instances">{["A", "B"].map(id => {
-          const found = lookupValues(state, id);
-          return <div className={`oop-node ${receiver === id ? "oop-node--active" : ""}`} key={id}><span className="oop-label">OBJECT {id} · name {id.toLowerCase()}</span><p>Own <code>values</code>: {found.source === "instance" ? <><strong>list {id}</strong> {valuesText(found.values)}</> : <strong>absent</strong>}</p><p className="oop-lookup-route">{found.source === "class" ? "↓ not here: follow class lookup" : `↳ found here: stop at list ${id}`}</p><p><code>{id.toLowerCase()}.values</code> reads <strong>{valuesText(found.values)}</strong></p></div>;
-        })}</div>
-      <div className="oop-node oop-class-node"><span className="oop-label">CLASS Log · ordinary attribute fallback</span>{state.mode === "class" ? <p><code>values</code> <span aria-hidden="true">→ </span> list C <strong>{valuesText(state.shared)}</strong></p> : <p>No <code>values</code> attribute on the class. Both instances already own their own list.</p>}<p>{state.mode === "class" ? `Objects using C: ${["A", "B"].filter(id => lookupValues(state, id).source === "class").join(", ") || "neither"}.` : "No shared list exists in this version."}</p></div>
-    </div>
+  const target = frame.object;
+  const reset = () => { setState(initialObjectState()); setReceiver("morning"); setKept(0); setStep(4); };
+  const lists = frame.state;
+  const freshA = step === 4 && target === "A" ? lists.A.length - 1 : -1;
+  const freshB = step === 4 && target === "B" ? lists.B.length - 1 : -1;
+  return <section data-live-exploration className="oop-lab" aria-label="Which object does a method call change?" data-oop-lab="binding">
+    <ObjectDrawing label={`${receiver} refers to instance ${target}. Step ${step} of 4: ${frame.title}. List A ${valuesText(lists.A)}, list B ${valuesText(lists.B)}.`}
+      layouts={["side", "stack"]} areas={BINDING_AREAS}
+      arrows={layout => [
+        ...logArrows(layout, { names: [["morning", "A"], ["alias", "A"], ["evening", "B"]], activeName: step >= 1 ? receiver : null, activeObject: step >= 4 ? target : null, linkActive: step === 2 ? `class${target}` : step >= 4 ? "values" : null, dimLinks: step >= 2 }),
+        layout === "stack" ? loop("pFself", `obj${target}`, { toAt: 0.06, active: step === 3 }) : { from: "pFself", to: `obj${target}`, fromSide: "right", toSide: "left", toAt: target === "A" ? 0.86 : 0.18, active: step === 3 },
+        layout === "stack" ? loop("pFruns", "cls-add", { kind: "call" }) : { from: "pFruns", to: "cls-add", fromSide: "right", toSide: "left", kind: "call" },
+      ]}>
+      {layout => {
+        const selfFirst = layout === "stack" ? target === "B" : target === "A";
+        const selfRow = <Row key="self" k="self" port="pFself" active={step === 3} />;
+        const runsRow = <Row key="runs" k="runs" v="ReadingLog.add" port="pFruns" />;
+        return <>
+          <Box node="frame" area="fr" kind="frame" title={`frame: ${receiver}.add(${value})`} hidden={step < 3}>
+            {selfFirst ? [selfRow, runsRow] : [runsRow, selfRow]}
+            <Row k="value" v={String(value)} />
+          </Box>
+          <Names area="nA" stack={layout === "stack"} names={[{ id: "n-morning", text: "morning", active: step >= 1 && receiver === "morning" }, { id: "n-alias", text: "alias", active: step >= 1 && receiver === "alias" }]} />
+          <LogInstance id="A" name="morning" active={step >= 1 && target === "A"} linkActive={step === 2 && target === "A"} />
+          <ListBox id="A" label="list A" tone="a" values={lists.A} fresh={freshA} />
+          <ReadingLogClass activeMethod={step >= 2 ? "add" : null} />
+          <Names area="nB" stack={layout === "stack"} names={[{ id: "n-evening", text: "evening", active: step >= 1 && receiver === "evening" }]} />
+          <LogInstance id="B" name="evening" active={step >= 1 && target === "B"} linkActive={step === 2 && target === "B"} />
+          <ListBox id="B" label="list B" tone="b" values={lists.B} fresh={freshB} />
+        </>;
+      }}
+    </ObjectDrawing>
     <div className="oop-controls">
-      <button type="button" onClick={() => act("append")}>Append 18 through {receiver.toLowerCase()}</button>
-      <button type="button" onClick={() => act("assign")}>Assign [99] to {receiver.toLowerCase()}.values</button>
-      <button type="button" disabled={!history.length} onClick={() => {
-        setState(history.at(-1));
-        setHistory(history.slice(0, -1));
-        setMessage("Previous model state restored. Re-read where each object finds values.");
-      }}>Undo action</button>
-      <button type="button" onClick={() => {
-        setReceiver("A");
-        mode("class");
-      }}>Reset investigation</button>
+      <label>Receiving name<select aria-label="Receiving name" value={receiver} onChange={e => { setReceiver(e.target.value); setStep(4); }}><option>morning</option><option>evening</option><option>alias</option></select></label>
+      <button type="button" onClick={() => setStep(step - 1)} disabled={step === 0}>Back one step</button>
+      <button type="button" onClick={() => setStep(step + 1)} disabled={step === 4}>Step forward</button>
+      <button type="button" onClick={() => { setState(frames[4].state); setKept(kept + 1); setStep(4); }}>Keep result; make the next call</button>
+      <button type="button" onClick={reset}>Reset</button>
     </div>
-    <div className="oop-feedback" aria-live="polite" aria-atomic="true"><strong>Follow the lookup, then the operation</strong><p>{message}</p></div>
-    <details className="oop-deeper"><summary>Check a changed case: both objects shadow the class list</summary><p>Assign [99] through A and B in the class-list version. Appending through either now changes only its own list. Log.values still refers to the original class list. Assignment changed the references; it did not delete the class attribute.</p></details>
-    <p className="lesson-note">This model covers plain data attributes and list append/assignment only. Properties and other descriptors can change lookup and assignment behaviour. The property later in this lesson is one such deliberate exception.</p>
+    <div className="oop-readout oop-feedback" aria-live="polite" aria-atomic="true">
+      <p><code>{receiver}.add({value})</code> · step {step} of 4 · <strong>{frame.title.replace(/^\d · /, "")}.</strong> {frame.note}{step >= 3 ? <> For this ordinary method it is the same call as <code>ReadingLog.add({receiver}, {value})</code>.</> : null}</p>
+    </div>
   </section>;
 }
+
+const lookupAreas = (ownA, ownB) => ({
+  side: ['"na oA"', ownA ? '". lA"' : "", '"nb oB"', ownB ? '". lB"' : "", '". cls"', '". lC"'].filter(Boolean).join(" "),
+  stack: ['"na"', '"oA"', ownA ? '"lA"' : "", '"nb"', '"oB"', ownB ? '"lB"' : "", '"cls"', '"lC"'].filter(Boolean).join(" "),
+});
+const OWN_LIST = { A: "E", B: "D" };
+
+function SharedInstance({ id, own, traced }) {
+  const miss = traced && own === null;
+  return <Box node={`obj${id}`} area={`o${id}`} tone={toneOf(id)} title={`instance ${id}`} active={traced}>
+    <Row link k="__class__" port={`p${id}class`} active={miss} />
+    <DictLabel />
+    {own === null ? <Row k="no 'values' key" miss={miss} /> : <Row k="values" port={`p${id}values`} active={traced} />}
+  </Box>;
+}
+
+export function OopLookupLab() {
+  const start = initialLookupState("class");
+  const [state, setState] = useState(() => lookupAction(start, "A", "append"));
+  const [receiver, setReceiver] = useState("A");
+  const [history, setHistory] = useState(() => [start]);
+  const [message, setMessage] = useState("a.values was not in A's __dict__, so lookup followed __class__ to SharedLog and found list C. append(18) changed list C, which b.values also reaches.");
+  const chosen = lookupValues(state, receiver);
+  const r = receiver.toLowerCase();
+  const listName = found => (found.source === "class" ? "list C" : `list ${OWN_LIST[found.listId]}`);
+  const act = action => {
+    const next = lookupAction(state, receiver, action);
+    setHistory([...history, state]);
+    setState(next);
+    setMessage(action === "assign"
+      ? `${r}.values = [99] wrote a new key into ${receiver}'s own __dict__, pointing at new list ${OWN_LIST[receiver]}. SharedLog.values still refers to list C; the other instance is unchanged.`
+      : chosen.source === "class"
+        ? `${r}.values was not in ${receiver}'s __dict__, so lookup followed __class__ to SharedLog and found list C. append(18) changed list C itself; nothing was assigned.`
+        : `${r}.values was found in ${receiver}'s own __dict__ (list ${OWN_LIST[receiver]}), so lookup stopped there. append(18) changed only that list.`);
+  };
+  const reset = () => { setReceiver("A"); setState(lookupAction(start, "A", "append")); setHistory([start]); setMessage("Reset to the state after a.values.append(18): both instances still reach list C."); };
+  const traceA = receiver === "A", traceB = receiver === "B";
+  return <section data-live-exploration className="oop-lab" aria-label="Attribute lookup versus assignment" data-oop-lab="lookup">
+    <ObjectDrawing label={`Tracing ${r}.values: found on the ${chosen.source}, ${listName(chosen)} ${valuesText(chosen.values)}. List C ${valuesText(state.shared)}.`}
+      layouts={["side", "stack"]} areas={lookupAreas(state.ownA !== null, state.ownB !== null)}
+      arrows={layout => [
+        nameArrow("n-a", "objA", layout, { active: traceA }),
+        nameArrow("n-b", "objB", layout, { active: traceB }),
+        loop("pAvalues", "listA", { active: traceA && chosen.source === "instance" }),
+        loop("pBvalues", "listB", { active: traceB && chosen.source === "instance" }),
+        loop("pAclass", "cls", { kind: "class", toAt: 0.14, active: traceA && chosen.source === "class", muted: !(traceA && chosen.source === "class") }),
+        loop("pBclass", "cls", { kind: "class", toAt: 0.34, active: traceB && chosen.source === "class", muted: !(traceB && chosen.source === "class") }),
+        loop("pCvalues", "listC", { active: chosen.source === "class" }),
+      ]}>
+      {layout => <>
+        <Names area="na" stack={layout === "stack"} names={[{ id: "n-a", text: "a", active: traceA }]} />
+        <SharedInstance id="A" own={state.ownA} traced={traceA} />
+        {state.ownA !== null && <ListBox id="A" label={`list ${OWN_LIST.A}`} tone="a" values={state.ownA} active={traceA} />}
+        <Names area="nb" stack={layout === "stack"} names={[{ id: "n-b", text: "b", active: traceB }]} />
+        <SharedInstance id="B" own={state.ownB} traced={traceB} />
+        {state.ownB !== null && <ListBox id="B" label={`list ${OWN_LIST.B}`} tone="b" values={state.ownB} active={traceB} />}
+        <Box node="cls" area="cls" tone="c" title="class SharedLog">
+          <DictLabel />
+          <Row k="values" port="pCvalues" active={chosen.source === "class"} />
+        </Box>
+        <ListBox id="C" label="list C" tone="c" values={state.shared} active={chosen.source === "class"} />
+      </>}
+    </ObjectDrawing>
+    <div className="oop-controls">
+      <label>Name to use<select aria-label="Name to use" value={receiver} onChange={e => setReceiver(e.target.value)}><option value="A">a</option><option value="B">b</option></select></label>
+      <button type="button" onClick={() => act("append")}><code>{r}.values.append(18)</code></button>
+      <button type="button" onClick={() => act("assign")}><code>{r}.values = [99]</code></button>
+      <button type="button" disabled={!history.length} onClick={() => { setState(history.at(-1)); setHistory(history.slice(0, -1)); setMessage("Previous state restored."); }}>Undo</button>
+      <button type="button" onClick={reset}>Reset</button>
+    </div>
+    <div className="oop-readout oop-feedback" aria-live="polite" aria-atomic="true">
+      <p><code>{r}.values</code> now reads <strong>{valuesText(chosen.values)}</strong> from {listName(chosen)}. {message}</p>
+    </div>
+  </section>;
+}
+
 export function OopValidationLab() {
   const [candidate, setCandidate] = useState("bool");
   const result = validateReading(candidate);
-  return <section data-live-exploration className="oop-lab" aria-labelledby="oop-validation-title" data-oop-lab="validation">
-    <p className="lesson-eyebrow">INVESTIGATE · A VALID STATE</p><h3 id="oop-validation-title">Where must the operation stop?</h3>
-    <p>The log starts with [18.0]. Change the candidate input and inspect the first failing check and resulting list immediately. Every attempt uses that same starting state, so the comparison isolates validation.</p>
-    <div className="oop-controls oop-controls--inputs"><label>Candidate reading<select aria-label="Candidate reading" value={candidate} onChange={e => {
-          setCandidate(e.target.value);
-        }}>{readingCandidates.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label><button type="button" onClick={() => {
-        setCandidate("bool");
-      }}>Reset investigation</button></div>
-    <p className="oop-command"><code>log.add({result.candidate.code})</code></p>
-    <ol className="oop-gates" aria-label="Checks before mutation">{result.gates.map((gate, index) => <li key={gate.label} className={`oop-gate--${gate.status}`}><span className="oop-gate-number">{index + 1}</span><div><strong>{gate.label}</strong><span>{gate.status === "passed" ? "✓ Passed" : gate.status === "blocked" ? "✕ Stop here" : "Not reached"}</span></div>{index < 3 && <span className="oop-gate-arrow" aria-hidden="true">↓</span>}</li>)}</ol>
-    <div className="oop-before-after"><div><span className="oop-label">BEFORE · internal list</span><code>[18.0]</code></div><Arrow>successful checks permit mutation</Arrow><div><span className="oop-label">AFTER · internal list</span><code>{result.error ? "[18.0]" : "[18.0, 24.0]"}</code></div></div>
-    <div className="oop-feedback" aria-live="polite" aria-atomic="true"><><strong>{result.error || "Accepted: the method returns None"}</strong><p>{result.error ? "The exception ends add before append. The original reading remains, and count and mean are unchanged." : "24 becomes 24.0 in float storage. Only after all checks pass does append change the list; the count becomes 2 and the mean 21.0."}</p></></div>
-    <section className="oop-deeper lesson-teaching-section" data-lesson-teaching=""><h4 className="lesson-teaching-section__title">Explain the different failures</h4><p>True and the text "24" violate this class's accepted-type contract. NaN and infinity have float type, but fail the finite-value requirement. The huge integer passes the type check and fails float conversion. Validation tests meaning as well as type.</p></section>
-    <p className="lesson-note">Six fixed Python inputs are modelled; the dropdown is not a general expression evaluator. The browser reproduces the checked method's error policy. It does not measure sensor quality or choose a scientifically valid temperature range.</p>
+  const blocked = result.gates.findIndex(gate => gate.status === "blocked");
+  const rows = ["in", "g1", "g2", "g3", "g4", "out"];
+  const errorRow = blocked >= 0 ? blocked + 1 : rows.length - 1;
+  const side = rows.map((row, index) => `"${row} ${index === errorRow ? "err" : "."}"`).join(" ");
+  const stack = [...rows, "err"].map(row => `"${row}"`).join(" ");
+  const after = result.error ? [18] : [18, 24];
+  const fmt = values => values.map(v => v.toFixed(1));
+  return <section data-live-exploration className="oop-lab" aria-label="Where must add stop?" data-oop-lab="validation">
+    <ObjectDrawing label={`log.add(${result.candidate.code}): ${result.error || "all checks pass and append runs"}. The list is ${valuesText(fmt(after))}.`}
+      layouts={["side", "stack"]} areas={{ side, stack }}
+      arrows={layout => [
+        { from: "in", to: "g1", fromSide: "bottom", toSide: "top", fromAt: 0.2, toAt: 0.2 },
+        ...[0, 1, 2].map(i => ({ from: `g${i + 1}`, to: `g${i + 2}`, fromSide: "bottom", toSide: "top", fromAt: 0.2, toAt: 0.2, muted: result.gates[i].status !== "passed" })),
+        { from: "g4", to: "out", fromSide: "bottom", toSide: "top", fromAt: 0.2, toAt: 0.2, muted: !!result.error, active: !result.error },
+        ...(blocked >= 0 ? [layout === "stack" ? loop(`g${blocked + 1}`, "err", { active: true }) : { from: `g${blocked + 1}`, to: "err", fromSide: "right", toSide: "left", active: true }] : []),
+      ]}>
+      <Box node="in" area="in" kind="frame" title="call"><Row k={`log.add(${result.candidate.code})`} /></Box>
+      {result.gates.map((gate, index) => <Box key={gate.label} node={`g${index + 1}`} area={`g${index + 1}`} kind="wrap" tone={gate.status === "blocked" ? "a" : "n"} active={gate.status === "blocked"} muted={gate.status === "waiting"} title={`check ${index + 1} · ${gate.status === "passed" ? "passed" : gate.status === "blocked" ? "stops here" : "not reached"}`}>
+        <Row k={gate.label} />
+      </Box>)}
+      <Box node="out" area="out" tone="a" title="self._values afterwards"><div className="oopd-list-body"><Cells values={fmt(after)} fresh={result.error ? -1 : 1} /></div></Box>
+      <Box node="err" area="err" kind="wrap" tone="a" className="oop-error-box" title="raise" hidden={!result.error}><Row k={result.error || "no exception"} /></Box>
+    </ObjectDrawing>
+    <div className="oop-controls">
+      <label>Candidate reading<select aria-label="Candidate reading" value={candidate} onChange={e => setCandidate(e.target.value)}>{readingCandidates.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+    </div>
+    <div className="oop-readout oop-feedback" aria-live="polite" aria-atomic="true">
+      <p><strong>{result.error || "Accepted: add returns None."}</strong> {result.error ? "The exception ends add before append, so the list keeps [18.0]; count and mean are unchanged." : "24 becomes 24.0 in float storage. Only after every check passes does append change the list: the count becomes 2 and the mean 21.0."}</p>
+    </div>
   </section>;
 }
+
+const COMPOSITION_AREAS = {
+  side: `"nR oR" "F1 fC" "F2 fF"`,
+  stack: `"nR" "oR" "fC" "fF" "F1" "F2"`,
+};
+
 export function OopCompositionLab() {
   const [formatter, setFormatter] = useState("celsius");
-  const [value, setValue] = useState(20);
-  const [step, setStep] = useState(0);
-  const frame = compositionFrames(value, formatter)[step];
-  const name = formatter === "celsius" ? "CelsiusFormatter" : "FahrenheitFormatter";
-  const change = (setter, value) => {
-    setter(value);
-    setStep(0);
-  };
-  return <section data-live-exploration className="oop-lab" aria-labelledby="oop-composition-title" data-oop-lab="composition">
-    <p className="lesson-eyebrow">INVESTIGATE · ONE JOB PER OBJECT</p><h3 id="oop-composition-title">Change a collaborator, keep the report</h3>
-    <p>The caller has a temperature in degrees Celsius. The report adds a label; its formatter turns the number into text. Change the input and formatter, then step into and back out of the two calls to trace the output.</p>
-    <div className="oop-controls oop-controls--inputs"><label>Formatter object<select aria-label="Formatter object" value={formatter} onChange={e => change(setFormatter, e.target.value)}><option value="celsius">CelsiusFormatter</option><option value="fahrenheit">FahrenheitFormatter</option></select></label><label>Input in degrees Celsius<select aria-label="Input in degrees Celsius" value={value} onChange={e => change(setValue, Number(e.target.value))}>{[0, 20, 30].map(number => <option key={number}>{number}</option>)}</select></label></div>
-    <div className="oop-collaboration-map">
-      <div className={`oop-node ${step === 1 || step === 4 ? "oop-node--active" : ""}`}><span className="oop-label">REPORT OBJECT</span><code>render({value})</code><p><code>self</code> here refers to <strong>report</strong>.</p><code>formatter → {name}</code><p>Responsibility: add <code>Reading:</code></p></div>
-      <Arrow>calls format({value})</Arrow>
-      <div className={`oop-node ${step === 2 || step === 3 ? "oop-node--active" : ""}`}><span className="oop-label">FORMATTER OBJECT</span><strong>{name}</strong><p><code>self</code> here refers to the <strong>formatter</strong>.</p><code>{formatter === "celsius" ? `${value} → ${value.toFixed(1)} C` : `${value} × 9 / 5 + 32`}</code><p>Responsibility: return temperature text.</p></div>
+  const [step, setStep] = useState(4);
+  const value = 20;
+  const frames = compositionFrames(value, formatter);
+  const frame = frames[step];
+  const formatted = frames[3].output;
+  const chosenNode = formatter === "celsius" ? "fC" : "fF";
+  return <section data-live-exploration className="oop-lab" aria-label="Change a collaborator, keep the report" data-oop-lab="composition">
+    <ObjectDrawing label={`report.formatter refers to the ${formatter === "celsius" ? "CelsiusFormatter" : "FahrenheitFormatter"} instance. Step ${step} of 4: ${frame.title}.`}
+      layouts={["side", "stack"]} areas={COMPOSITION_AREAS}
+      arrows={layout => [
+        nameArrow("n-report", "oR", layout),
+        loop("pRformatter", chosenNode, { active: step === 2 }),
+        layout === "stack" ? loop("pF1self", "oR", { toAt: 0.12, active: step === 1 }) : { from: "pF1self", to: "oR", fromSide: "right", toSide: "left", toAt: 0.8, active: step === 1 },
+        layout === "stack" ? loop("pF2self", chosenNode, { toAt: 0.12, active: step === 2 }) : { from: "pF2self", to: chosenNode, fromSide: "right", toSide: "left", active: step === 2 },
+        { from: "F1", to: "F2", fromSide: "bottom", toSide: "top", fromAt: 0.22, toAt: 0.22, kind: "call", active: step === 2 },
+        { from: "F2", to: "F1", fromSide: "top", toSide: "bottom", fromAt: 0.62, toAt: 0.62, kind: "return", active: step === 3 },
+      ]}>
+      {layout => <>
+        <Names area="nR" stack={layout === "stack"} names={[{ id: "n-report", text: "report" }]} />
+        <Box node="oR" area="oR" tone="a" title="Report instance" active={step === 1}>
+          <DictLabel />
+          <Row k="formatter" port="pRformatter" active={step === 2} />
+        </Box>
+        {[["fC", "celsius", "CelsiusFormatter"], ["fF", "fahrenheit", "FahrenheitFormatter"]].map(([node, id, label]) => <Box key={node} node={node} area={node} tone="b" title={`${label} instance`} active={formatter === id && step === 2} muted={formatter !== id}>
+          <Row k="format(celsius)" v={id === "celsius" ? "keeps C" : "C × 9/5 + 32"} />
+        </Box>)}
+        <Box node="F1" area="F1" kind="frame" title="frame: render(self, celsius)" hidden={step < 1}>
+          <Row k="self" port="pF1self" active={step === 1} />
+          <Row k="celsius" v={String(value)} />
+          <Row k="text" v={step >= 3 ? `'${formatted}'` : "waiting"} fresh={step === 3} />
+          <Row k="returns" v={step >= 4 ? `'Reading: ${formatted}'` : "—"} fresh={step === 4} />
+        </Box>
+        <Box node="F2" area="F2" kind="frame" title="frame: format(self, celsius)" hidden={step < 2}>
+          <Row k="self" port="pF2self" active={step === 2} />
+          <Row k="celsius" v={String(value)} />
+          <Row k="returns" v={step >= 3 ? `'${formatted}'` : "—"} fresh={step === 3} />
+        </Box>
+      </>}
+    </ObjectDrawing>
+    <ArrowKey items={[["call", "call into format"], ["return", "value returned to render"]]} />
+    <div className="oop-controls">
+      <label>Formatter object<select aria-label="Formatter object" value={formatter} onChange={e => { setFormatter(e.target.value); setStep(4); }}><option value="celsius">CelsiusFormatter</option><option value="fahrenheit">FahrenheitFormatter</option></select></label>
+      <button type="button" onClick={() => setStep(step - 1)} disabled={step === 0}>Back one step</button>
+      <button type="button" onClick={() => setStep(step + 1)} disabled={step === 4}>Step forward</button>
     </div>
-    <div className="oop-return-flow"><span aria-hidden="true">↩</span><p>{step >= 3 ? <>Return to report: <code>{compositionFrames(value, formatter)[3].output}</code></> : "The formatter's return value will travel back to Report.render."}</p></div>
-    <p className="oop-command">Caller receives: <code>{step === 4 ? frame.output : "waiting for the report to return"}</code></p>
-    <StepControls step={step} setStep={setStep} reset={() => {
-      setFormatter("celsius");
-      setValue(20);
-      setStep(0);
-    }} />
-    <div className="oop-feedback" aria-live="polite" aria-atomic="true"><strong>{frame.title}</strong><p>{frame.note}</p></div>
-    <details className="oop-deeper"><summary>Transfer: plug in a Kelvin formatter</summary><p>Keep render unchanged. A KelvinFormatter with format(celsius) should return a string containing celsius + 273.15 and unit K. For 0°C, a two-decimal implementation returns "273.15 K"; the report then returns "Reading: 273.15 K". A method returning a bare number would violate this formatter contract even if its name were format.</p></details>
-    <p className="lesson-note">The fixed formatters use modest exact inputs and one decimal place. This diagram models nested synchronous calls, not threads. The arrows show references and call/return direction, not inheritance or copying.</p>
+    <div className="oop-readout oop-feedback" aria-live="polite" aria-atomic="true">
+      <p><code>report.render(20)</code> · step {step} of 4 · <strong>{frame.title.replace(/^\d · /, "")}.</strong> {frame.note}{step === 4 ? <> The caller receives <code>"{frame.output}"</code>.</> : null}</p>
+    </div>
   </section>;
 }
+
+const RECORD_AREAS = {
+  side: `"na oA" ". lA" "nb oB" ". lB"`,
+  stack: `"na" "oA" "lA" "nb" "oB" "lB"`,
+};
+
 export function OopRecordDiagram() {
-  return <figure className="oop-static" aria-labelledby="oop-record-caption"><figcaption id="oop-record-caption"><strong>Same field values, different objects</strong></figcaption><div className="oop-record-pair"><div className="oop-node"><span className="oop-label">NAME a → READING A</span><code>celsius = 20.0</code><p><code>tags</code> → list A <strong>[]</strong></p></div><div className="oop-node"><span className="oop-label">NAME b → READING B</span><code>celsius = 20.0</code><p><code>tags</code> → list B <strong>[]</strong></p></div></div><p><code>a is b</code> is <strong>False</strong>: these names reach different objects. With the dataclass equality generated here, <code>a == b</code> is <strong>True</strong>: the same-type records have equal fields. Append to list A and equality becomes False; identity is still different.</p></figure>;
+  const [reviewed, setReviewed] = useState(false);
+  const tagsA = reviewed ? ["'reviewed'"] : [];
+  return <figure className="oop-figure" data-oop-figure="record-identity">
+    <ObjectDrawing label={`a refers to Reading A and b to Reading B. Both have celsius 20.0; A's tags list ${reviewed ? "holds 'reviewed'" : "is empty"}, B's tags list is empty.`}
+      layouts={["side", "stack"]} areas={RECORD_AREAS}
+      arrows={layout => [nameArrow("n-a", "objA", layout), nameArrow("n-b", "objB", layout), loop("pAtags", "listA"), loop("pBtags", "listB")]}>
+      {layout => <>
+        <Names area="na" stack={layout === "stack"} names={[{ id: "n-a", text: "a" }]} />
+        <Box node="objA" area="oA" tone="a" title="Reading object A"><Row k="celsius" v="20.0" /><Row k="tags" port="pAtags" /></Box>
+        <ListBox id="A" label="list A" tone="a" values={tagsA} fresh={reviewed ? 0 : -1} />
+        <Names area="nb" stack={layout === "stack"} names={[{ id: "n-b", text: "b" }]} />
+        <Box node="objB" area="oB" tone="b" title="Reading object B"><Row k="celsius" v="20.0" /><Row k="tags" port="pBtags" /></Box>
+        <ListBox id="B" label="list B" tone="b" values={[]} />
+      </>}
+    </ObjectDrawing>
+    <div className="oop-controls" role="group" aria-label="Program state shown">
+      <button type="button" aria-pressed={!reviewed} onClick={() => setReviewed(false)}>Just created</button>
+      <button type="button" aria-pressed={reviewed} onClick={() => setReviewed(true)}>After a.tags.append("reviewed")</button>
+    </div>
+    <dl className="oop-compare" aria-live="polite">
+      <dt><code>a == b</code> compares fields, one pair at a time</dt>
+      <dd>celsius: 20.0 and 20.0 are equal · tags: {reviewed ? "['reviewed'] and [] differ" : "[] and [] are equal"} → <strong>{reviewed ? "False" : "True"}</strong></dd>
+      <dt><code>a is b</code> asks whether both arrows reach one object</dt>
+      <dd>a reaches object A and b reaches object B → <strong>False</strong></dd>
+    </dl>
+  </figure>;
+}
+
+const SENSOR_AREAS = {
+  side: `"ns oS" ". cCal" ". cSen" ". cObj"`,
+  stack: `"ns" "oS" "cCal" "cSen" "cObj"`,
+};
+
+export function InheritanceFigure() {
+  const [trace, setTrace] = useState("correct");
+  const correct = trace === "correct";
+  return <figure className="oop-figure" data-oop-figure="inheritance-mro">
+    <ObjectDrawing label={`sensor refers to an instance whose __dict__ holds name 'room' and offset -0.5. Its __class__ is CalibratedSensor, whose base is Sensor, whose base is object. Tracing ${correct ? "sensor.correct(24)" : "sensor.describe()"}.`}
+      layouts={["side", "stack"]} areas={SENSOR_AREAS}
+      arrows={layout => [
+        nameArrow("n-sensor", "oS", layout, { active: true }),
+        loop("pSclass", "cCal", { kind: "class", toAt: 0.1, active: true }),
+        loop("pCalbase", "cSen", { kind: "base", toAt: 0.1, active: !correct, muted: correct }),
+        loop("pSenbase", "cObj", { kind: "base", toAt: 0.12, muted: true }),
+      ]}>
+      {layout => <>
+        <Names area="ns" stack={layout === "stack"} names={[{ id: "n-sensor", text: "sensor", active: true }]} />
+        <Box node="oS" area="oS" tone="a" title="instance of CalibratedSensor" active>
+          <Row link k="__class__" port="pSclass" active />
+          <DictLabel />
+          <Row k="name" v="'room'" />
+          <Row k="offset" v="-0.5" />
+        </Box>
+        <Box node="cCal" area="cCal" tone="c" title="MRO 1 · class CalibratedSensor">
+          <Row link k="__bases__" port="pCalbase" active={!correct} />
+          <DictLabel />
+          <Row k="__init__" v="function" />
+          <Row k="correct" v="function" active={correct} />
+          <Row k="describe" v="function" active={!correct} />
+        </Box>
+        <Box node="cSen" area="cSen" tone="c" title="MRO 2 · class Sensor" muted={correct}>
+          <Row link k="__bases__" port="pSenbase" />
+          <DictLabel />
+          <Row k="__init__" v="function" />
+          <Row k="correct" v="function" />
+          <Row k="describe" v="function" active={!correct} />
+        </Box>
+        <Box node="cObj" area="cObj" tone="c" title="MRO 3 · class object" muted>
+          <DictLabel />
+          <Row k="__init__" v="function" />
+          <Row k="__repr__ …" v="functions" />
+        </Box>
+      </>}
+    </ObjectDrawing>
+    <div className="oop-controls" role="group" aria-label="Lookup to trace">
+      <button type="button" aria-pressed={correct} onClick={() => setTrace("correct")}>Trace sensor.correct(24)</button>
+      <button type="button" aria-pressed={!correct} onClick={() => setTrace("describe")}>Trace sensor.describe()</button>
+    </div>
+    <p className="oop-readout" aria-live="polite">{correct
+      ? <>correct is not in the instance's <code>__dict__</code>, so the search follows <code>__class__</code> to MRO 1. CalibratedSensor defines correct, so the search stops there and returns 24 + (−0.5) = 23.5. Sensor.correct is never reached: it is <strong>overridden</strong>.</>
+      : <>The search finds describe in MRO 1, so CalibratedSensor.describe runs. Its <code>super().describe()</code> restarts the search at the class <em>after</em> CalibratedSensor in the MRO. That is MRO 2, so Sensor.describe runs and returns "Sensor room". CalibratedSensor.describe then adds its offset and returns "Sensor room (offset -0.5)".</>}</p>
+  </figure>;
 }

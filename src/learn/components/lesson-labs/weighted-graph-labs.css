@@ -1,376 +1,105 @@
-.weighted-graph-lab,.weighted-graph-figure {
-  margin: 2rem 0;
-  padding: 1.3rem;
-  border: 1px solid #323630;
-  background: #0b100f;
-  border-radius: 5px;
-  color: #d6ddd6;
-  font-size: .93rem;
-  line-height: 1.65;
-  min-width: 0;
-}
-.weighted-graph-lab h3 {
-  font-size: 1.3rem;
-  color: #f0eee5;
-  line-height: 1.35;
-  margin: .5rem 0;
-}
-.weighted-graph-lab h4,.weighted-graph-figure h4 {
-  font-size: 1rem;
-  color: #e7ece6;
-  margin: 1rem 0 .5rem;
-}
-.weighted-graph-lab p,.weighted-graph-figure p {
-  margin: .65rem 0;
-}
-.weighted-graph-eyebrow {
-  font-family: var(--font-mono,monospace);
-  font-size: .73rem;
-  letter-spacing: .06em;
-  color: #dcb365;
-  text-transform: uppercase;
-}
-.weighted-graph-split {
-  display: grid;
-  grid-template-columns: minmax(250px,.85fr) minmax(0,1.15fr);
-  gap: 1.3rem;
-  align-items: start;
-}
-.weighted-graph-split>div {
-  min-width: 0;
-}
-.weighted-graph-picture {
-  max-width: 330px;
-  min-width: 250px;
-  margin: 0 auto;
-  width: 100%;
-}
-.weighted-graph-picture svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.weighted-graph-edge {
-  fill: none;
-  stroke: #6b807a;
-  stroke-width: 1.8;
-}
-.is-selected .weighted-graph-edge {
-  stroke: #6dd6a2;
-  stroke-width: 4;
-}
-.is-current .weighted-graph-edge {
-  stroke: #f4bf57;
-  stroke-width: 4;
-  stroke-dasharray: 6 3;
-}
-.weighted-graph-weight rect {
-  fill: #0b100f;
-  stroke: #43554e;
-  stroke-width: 1;
-}
-.weighted-graph-weight text {
-  fill: #e7eee8;
-  font-family: var(--font-mono,monospace);
-  font-size: 13px;
-  text-anchor: middle;
-}
-.is-current .weighted-graph-weight rect {
-  stroke: #f4bf57;
-}
-.weighted-graph-vertex circle {
-  fill: #10201c;
-  stroke: #86a294;
-  stroke-width: 1.8;
-}
-.weighted-graph-vertex text {
-  fill: #f0efe7;
-  text-anchor: middle;
-  font-family: var(--font-mono,monospace);
-  font-size: 16px;
-}
-.weighted-graph-vertex.final circle,.weighted-graph-vertex.ready circle,.weighted-graph-vertex.inside circle {
-  stroke: #6dd6a2;
-  stroke-width: 3;
-}
-.weighted-graph-vertex.unbounded circle {
-  stroke: #f0a289;
-  stroke-dasharray: 4 2;
-}
-.weighted-graph-vertex.emitted circle {
-  fill: #253d32;
-}
-.weighted-graph-lab table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: .84rem;
-  margin: .75rem 0;
-}
-.weighted-graph-lab th,.weighted-graph-lab td {
-  padding: .45rem .42rem;
-  text-align: left;
-  border-bottom: 1px solid #314038;
-  white-space: normal;
-}
-.weighted-graph-lab th {
-  font-weight: 600;
-  color: #e0e8e0;
-}
-.weighted-graph-scroll {
-  max-width: 100%;
-  overflow-x: auto;
-}
-.weighted-graph-scroll table {
-  min-width: 290px;
-}
-.weighted-graph-generations table {
-  min-width: 250px;
-}
-.weighted-graph-scroll:focus-visible {
-  outline: 2px solid #f4bf57;
-  outline-offset: 3px;
-}
-.is-current-row {
-  background: #273326;
-}
-.weighted-graph-lab label {
-  display: flex;
-  flex-direction: column;
-  gap: .35rem;
-  font-size: .85rem;
-  max-width: 100%;
-}
-.weighted-graph-lab select,.weighted-graph-lab textarea {
-  font: inherit;
-  background: #101917;
-  color: #e8eee8;
-  border: 1px solid #647c70;
-  border-radius: 3px;
-  padding: .55rem .65rem;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-.weighted-graph-lab select {
-  min-height: 44px;
-  width: fit-content;
-}
-.weighted-graph-lab textarea {
-  width: 100%;
-  font-family: var(--font-mono,monospace);
-  resize: vertical;
-  line-height: 1.7;
-}
-.weighted-graph-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .7rem;
-  align-items: center;
-  margin: 1rem 0;
-}
-.weighted-graph-controls span {
-  font-size: .82rem;
-}
-.weighted-graph-lab button {
-  font: inherit;
-  font-size: .82rem;
-  padding: .6rem .8rem;
-  min-height: 44px;
-  border: 1px solid #7b906c;
-  background: #17231b;
-  color: #e9d295;
-  border-radius: 3px;
-  cursor: pointer;
-}
-.weighted-graph-lab button:disabled {
-  opacity: .42;
-  cursor: default;
-}
-.weighted-graph-lab button:focus-visible,.weighted-graph-lab select:focus-visible,.weighted-graph-lab textarea:focus-visible,.weighted-graph-lab summary:focus-visible {
-  outline: 2px solid #f4bf57;
-  outline-offset: 3px;
-}
-.weighted-graph-lab details {
-  margin: .9rem 0;
-  border-top: 1px solid #334237;
-  padding-top: .75rem;
-}
-.weighted-graph-lab summary {
-  cursor: pointer;
-  min-height: 30px;
-  color: #dccc9d;
-}
-.weighted-graph-small,.weighted-graph-lab .weighted-graph-small,.weighted-graph-figure figcaption {
-  font-size: .81rem;
-  line-height: 1.6;
-  color: #b6c4ba;
-}
-.weighted-graph-event {
-  border-left: 3px solid #e4b85d;
-  padding: .7rem .9rem;
-  background: #172016;
-  min-height: 3rem;
-}
-.weighted-graph-error {
-  color: #ffc0a9;
-}
-.weighted-graph-frontier {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-  padding: 0;
-  list-style: none;
-  min-height: 1rem;
-}
-.weighted-graph-frontier li {
-  border: 1px solid #607a64;
-  padding: .45rem .55rem;
-  background: #14251c;
-}
-.weighted-graph-frontier li span {
-  display: block;
-  font-size: .72rem;
-  color: #c5cec2;
-}
-.weighted-graph-frontier li.is-stale {
-  border-style: dashed;
-  border-color: #b59573;
-  background: #272016;
-}
-.weighted-graph-frontier li.is-stale strong {
-  text-decoration: line-through;
-}
-.weighted-graph-total {
-  font: 2.8rem var(--font-mono,monospace);
-  color: #d7bb75;
-}
-.weighted-graph-total span {
-  display: block;
-  font: .8rem var(--font-mono,monospace);
-  color: #bdcaba;
-  margin-top: .35rem;
-}
-.weighted-graph-components {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .45rem;
-  padding: 0;
-  list-style: none;
-}
-.weighted-graph-components li {
-  padding: .3rem .6rem;
-  border-bottom: 2px solid #78b59a;
-  font-family: var(--font-mono,monospace);
-}
-.weighted-graph-edge-queue {
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: .3rem;
-}
-.weighted-graph-edge-queue li {
-  padding: .2rem .5rem;
-  border: 1px solid #3b4a40;
-  display: flex;
-  justify-content: space-between;
-  gap: .5rem;
-  font-family: var(--font-mono,monospace);
-}
-.weighted-graph-ready {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-}
-.weighted-graph-order {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  list-style: none;
-  padding: 0;
-}
-.weighted-graph-order li {
-  width: 2.2rem;
-  height: 2.2rem;
-  display: grid;
-  place-items: center;
-  border-bottom: 2px solid #6dd6a2;
-  font-family: var(--font-mono,monospace);
-  background: #172c22;
-}
-.weighted-graph-objectives {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-}
-.weighted-graph-objectives .weighted-graph-picture svg {
-  max-height: 265px;
-  object-fit: cover;
-  object-position: top;
-}
-.weighted-graph-objectives figcaption {
-  grid-column: 1/-1;
-}
-.weighted-graph-timeline {
-  display: grid;
-  gap: .65rem;
-  margin: 1.3rem 0;
-}
-.weighted-graph-time-row {
-  display: grid;
-  grid-template-columns: 1rem minmax(0,1fr) 3.4rem;
-  gap: .7rem;
-  align-items: center;
-  font-family: var(--font-mono,monospace);
-  font-size: .84rem;
-}
-.weighted-graph-time-track {
-  height: 25px;
-  background: repeating-linear-gradient(90deg,#25362d 0,#25362d 1px,transparent 1px,transparent 9.09%);
-  border-bottom: 1px solid #59685c;
-}
-.weighted-graph-time-track>span {
-  height: 20px;
-  display: block;
-  background: #70ae96;
-  box-sizing: border-box;
-  border: 1px solid #abc8b4;
-}
-.weighted-graph-time-track>span.is-critical {
-  background: #d2a353;
-  border-color: #f3d7a3;
-}
-@media(max-width:700px) {
-  .weighted-graph-split,.weighted-graph-objectives {
-    grid-template-columns: 1fr;
-  }
-  .weighted-graph-lab,.weighted-graph-figure {
-    padding: 1rem .65rem;
-  }
-  .weighted-graph-split {
-    gap: .3rem;
-  }
-  .weighted-graph-lab table {
-    font-size: .8rem;
-  }
-  .weighted-graph-lab th,.weighted-graph-lab td {
-    padding: .4rem .28rem;
-  }
-  .weighted-graph-objectives {
-    gap: .4rem;
-  }
-  .weighted-graph-objectives .weighted-graph-picture {
-    max-width: 290px;
-  }
-  .weighted-graph-controls {
-    gap: .5rem;
-  }
-  .weighted-graph-lab button {
-    padding: .6rem .65rem;
-  }
-}
-@media(prefers-reduced-motion:reduce) {
-  .weighted-graph-lab * {
-    scroll-behavior: auto;
-  }
+/* Shortest Paths, Spanning Trees & Topological Ordering: figures and labs sit inline in the reading
+   flow (no frames, banners or filled panels). Text follows the reader's size (em). Palette: charcoal
+   and sand structure, amber for the active step and for chosen routes/accepted edges (a band), blue
+   for pending work, dashed and dimmed for finalized items, light neutral fill for emitted output.
+   No green or olive. SVG text sizes are explicit classes so shared narrow-width rules do not apply. */
+.wg-lab, .wg-figure { margin: 1.6em 0; padding: 0; min-width: 0; max-width: 100%; color: #ddd6c9; line-height: 1.65; }
+.wg-lab *, .wg-figure * { box-sizing: border-box; }
+.wg-figure figcaption { margin: .5em 0 0; color: #c9c0b0; font-size: .92em; line-height: 1.65; }
+.wg-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Drawings */
+.wg-svg { display: block; width: 100%; height: auto; margin: .4em 0; overflow: visible; }
+.wg-svg text { font-family: inherit; fill: #e6dccb; }
+.wg-svg .wg-t13 { font-size: 13px; }
+.wg-svg .wg-t14 { font-size: 14px; }
+.wg-svg .wg-t16 { font-size: 16px; }
+.wg-svg .wg-mid { text-anchor: middle; }
+.wg-svg .wg-end { text-anchor: end; }
+.wg-svg .wg-mono { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; font-variant-ligatures: none; }
+.wg-svg .wg-id { font-weight: 650; fill: #f3ead7; }
+.wg-svg .wg-value { fill: #e6dccb; }
+.wg-svg .wg-tag { fill: #d9cfbd; }
+.wg-svg .wg-amber { fill: #efc469; font-weight: 650; }
+.wg-svg .wg-blue { fill: #a9c6ec; font-weight: 650; }
+
+.wg-edge path { fill: none; stroke: #8f8676; stroke-width: 1.8; }
+.wg-edge.is-strong path { stroke: #d9cfbd; stroke-width: 2.6; }
+.wg-edge.is-dim path { stroke: #5d574c; stroke-width: 1.4; }
+.wg-edge.is-current path { stroke: #efc469; stroke-width: 3; stroke-dasharray: 6 3; }
+.wg-edge.is-struck path { stroke: #6f6556; stroke-width: 1.6; stroke-dasharray: 4 3; }
+.wg-edge .wg-cross { stroke: #c9bfae; stroke-width: 2; stroke-dasharray: none; }
+.wg-band { fill: none; stroke: rgba(239, 196, 105, .38); stroke-width: 10; stroke-linecap: round; }
+.wg-head { fill: #8f8676; }
+.wg-head.is-amber { fill: #efc469; }
+.wg-head.is-dim { fill: #5d574c; }
+
+.wg-leader { stroke: #8f8676; stroke-width: 1.2; }
+.wg-weight rect { fill: #14120e; stroke: #5d574c; stroke-width: 1; }
+.wg-weight.is-current rect { stroke: #efc469; stroke-width: 1.6; }
+.wg-weight.is-dim text, .wg-weight.is-struck text { fill: #b3a994; }
+
+.wg-vertex circle { fill: #1c1a17; stroke: #8f8676; stroke-width: 1.8; }
+.wg-vertex.is-pending circle { stroke: #7fa7d9; stroke-width: 2.6; }
+.wg-vertex.is-done circle { stroke: #6f6556; stroke-dasharray: 4 3; fill: #15130f; }
+.wg-svg .wg-vertex.is-done .wg-id, .wg-svg .wg-vertex.is-done .wg-value { fill: #bfb39c; }
+.wg-vertex.is-active circle { fill: #3b2d15; stroke: #efc469; stroke-width: 3.2; stroke-dasharray: none; }
+.wg-vertex.is-emitted circle { fill: #e3d8c3; stroke: #efe6d4; }
+.wg-svg .wg-vertex.is-emitted text { fill: #1a1712; }
+.wg-vertex .wg-ring { fill: none; stroke: #d9cfbd; stroke-width: 1.6; }
+
+.wg-cloud { fill: rgba(217, 207, 189, .09); stroke: #6f6556; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.wg-hypothetical { fill: none; stroke: #c9bfae; stroke-width: 1.8; stroke-dasharray: 2 4; stroke-linecap: round; }
+.wg-cut { fill: none; stroke: #c9bfae; stroke-width: 1.6; stroke-dasharray: 7 5; }
+.wg-cycle { fill: rgba(239, 196, 105, .1); stroke: none; }
+.wg-order-arc { fill: none; stroke: #8f8676; stroke-width: 1.8; }
+.wg-order-arc.is-current { stroke: #efc469; stroke-width: 2.4; stroke-dasharray: 6 3; }
+
+/* Gantt */
+.wg-grid { stroke: #2d2a24; stroke-width: 1; }
+.wg-bar rect { fill: #1c1a17; stroke: #8f8676; stroke-width: 1.4; }
+.wg-bar.is-critical rect { fill: #3b2d15; stroke: #efc469; stroke-width: 2; }
+.wg-svg .wg-bar-text { fill: #e6dccb; }
+.wg-dep { stroke: #b9a983; stroke-width: 1.8; }
+.wg-dep.is-amber { stroke: #efc469; }
+
+/* Panels stack when two drawings do not fit side by side. */
+.wg-panels { display: flex; flex-wrap: wrap; gap: .4em 1.6em; align-items: flex-start; }
+.wg-panel { flex: 1 1 16em; min-width: 0; max-width: 25em; }
+.wg-panel-note { margin: .2em 0 .6em; font-size: .92em; color: #d0c7b6; }
+
+/* Controls and readouts, directly under the drawing */
+.wg-controls { display: flex; flex-wrap: wrap; gap: .5em .65em; align-items: flex-end; margin: .5em 0 .4em; }
+.wg-lab button, .wg-lab select, .wg-lab textarea { font: inherit; font-size: .9em; color: #e5ddce; background: #191711; border: 1px solid #726345; border-radius: 3px; min-height: 44px; padding: .4em .7em; max-width: 100%; }
+.wg-lab button { cursor: pointer; }
+.wg-lab button:hover:not(:disabled) { border-color: #e0b853; background: #2b2415; }
+.wg-lab button:disabled { opacity: .42; cursor: default; }
+.wg-lab :focus-visible { outline: 2px solid #f0c86a; outline-offset: 3px; }
+.wg-select { display: flex; flex-direction: column; gap: .2em; font-size: .9em; }
+.wg-select select, .wg-select textarea { font-size: 1em; }
+.wg-steps { display: flex; flex-wrap: wrap; align-items: center; gap: .5em .65em; }
+.wg-count { font-size: .9em; color: #c9c0b0; }
+.wg-lab textarea { width: 100%; font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; font-variant-ligatures: none; line-height: 1.7; resize: vertical; }
+.wg-live { margin: .5em 0; padding: .1em 0 .1em .8em; border-left: 3px solid #e4b85d; min-height: 1.7em; }
+.wg-readout { margin: .45em 0; }
+.wg-chips { display: inline-flex; flex-wrap: wrap; gap: .3em .45em; vertical-align: baseline; }
+.wg-chips > span { border-bottom: 2px solid #8a7d63; padding: 0 .3em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wg-chips > span.is-stale { border-bottom-style: dashed; color: #b3a994; text-decoration: line-through; }
+.wg-error { color: #f0c2b1; }
+
+/* Tables: inside their own scroll wrapper, never wider than the page */
+.wg-scroll { max-width: 100%; overflow-x: auto; margin: .5em 0; }
+.wg-scroll:focus-visible { outline: 2px solid #f0c86a; outline-offset: 3px; }
+.wg-table { border-collapse: collapse; font-size: .88em; }
+.wg-table th, .wg-table td { padding: .3em .55em; text-align: left; border-bottom: 1px solid #3a352c; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wg-table th { font-weight: 600; color: #e6dccb; }
+.wg-rows th, .wg-rows td { padding: .25em .4em; text-align: right; }
+.wg-rows th:first-child { text-align: left; }
+.wg-table .is-current-row { background: #2b2415; }
+.wg-details { margin: .6em 0; }
+.wg-details > summary { cursor: pointer; color: #e2bd6e; min-height: 44px; padding: .5em 0; }
+.wg-details p { margin: .4em 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wg-lab * { scroll-behavior: auto; }
 }

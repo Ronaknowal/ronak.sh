@@ -1,0 +1,165 @@
+/* Drawings for the Git lesson. Every size is in em so labels follow the reader's text size.
+   Vocabulary: neutral structure; amber = what HEAD has checked out or the step in progress;
+   blue = the shared repository and its remote-tracking reference; violet = file contents (blobs). */
+.gitd { --gitd-n: #b9b2a3; --gitd-n-dim: #6f6a60; --gitd-a: #e8b85c; --gitd-a-fill: #3a2f19; --gitd-b: #8fbbec; --gitd-b-fill: #16202c;
+  --gitd-v: #bba8ee; --gitd-v-fill: #1d1928; --gitd-hot: #fff1cf; --gitd-ink: #ebe6da; --gitd-mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  margin: 1.5em 0 1em; color: var(--gitd-ink); min-width: 0; max-width: 100%; }
+.gitd .gitd-scene { display: block; max-width: 100%; height: auto; overflow: visible; margin: 0 auto 0 0; font-family: var(--gitd-mono); }
+.gitd .gitd-scene text { fill: var(--gitd-ink); }
+
+.gitd .gitd-region rect { fill: none; stroke: var(--gitd-n-dim); stroke-width: .05; stroke-dasharray: .3 .22; }
+.gitd .gitd-region__label { font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: .78px; fill: #d6cfbf !important; }
+.gitd .gitd-region.gitd-tone-b rect { stroke: #5d7898; }
+.gitd .gitd-region.gitd-tone-b .gitd-region__label { fill: var(--gitd-b) !important; }
+
+.gitd .gitd-commit circle { fill: #151517; stroke: var(--gitd-n); stroke-width: .09; }
+.gitd .gitd-commit__label { font-size: .95px; font-weight: 600; }
+.gitd .gitd-commit.gitd-tone-a circle { fill: var(--gitd-a-fill); stroke: var(--gitd-a); }
+.gitd .gitd-commit.gitd-tone-a .gitd-commit__label { fill: #ffe2a6; }
+.gitd .gitd-commit.gitd-tone-b circle { fill: var(--gitd-b-fill); stroke: var(--gitd-b); }
+.gitd .gitd-commit.is-dashed circle { stroke-dasharray: .25 .18; stroke: var(--gitd-n-dim); }
+.gitd .gitd-commit.is-dashed .gitd-commit__label { fill: #9d978b; }
+.gitd .gitd-commit__ring { fill: none !important; stroke: var(--gitd-hot) !important; stroke-width: .1 !important; }
+
+.gitd .gitd-box rect { fill: #141416; stroke: var(--gitd-n); stroke-width: .06; }
+.gitd .gitd-box__row { font-size: .74px; fill: #ddd6c8; }
+.gitd .gitd-box__title { fill: #f2ead8 !important; font-weight: 600; }
+.gitd .gitd-box.gitd-tone-a rect { stroke: var(--gitd-a); fill: var(--gitd-a-fill); }
+.gitd .gitd-box.gitd-tone-b rect { stroke: var(--gitd-b); fill: var(--gitd-b-fill); }
+.gitd .gitd-box.gitd-tone-b .gitd-box__title { fill: #cfe2f7 !important; }
+.gitd .gitd-box.gitd-tone-v rect { stroke: var(--gitd-v); fill: var(--gitd-v-fill); }
+.gitd .gitd-box.gitd-tone-v .gitd-box__title { fill: #ddd2fb !important; }
+.gitd .gitd-box.is-dashed rect { stroke-dasharray: .25 .18; }
+.gitd .gitd-box.is-active rect { stroke: var(--gitd-hot); stroke-width: .12; }
+.gitd .gitd-box .is-hot { fill: var(--gitd-hot) !important; }
+.gitd .gitd-box .is-dim { fill: #9d978b !important; }
+
+.gitd .gitd-tag rect { fill: #121214; stroke: var(--gitd-n); stroke-width: .07; }
+.gitd .gitd-tag text { font-size: .8px; fill: #ece5d5; }
+.gitd .gitd-tag--head rect { fill: var(--gitd-a); stroke: var(--gitd-a); }
+.gitd .gitd-tag--head text { fill: #19150c; font-weight: 700; }
+.gitd .gitd-tag--remote rect { stroke: var(--gitd-b); fill: var(--gitd-b-fill); }
+.gitd .gitd-tag--remote text { fill: #cfe2f7; }
+.gitd .gitd-tag--named rect { stroke: var(--gitd-a); stroke-width: .11; }
+.gitd .gitd-tag.is-active rect { stroke: var(--gitd-hot); stroke-width: .13; }
+
+.gitd .gitd-edge__line { fill: none; stroke: var(--gitd-n); stroke-width: .08; }
+.gitd .gitd-edge__head { fill: var(--gitd-n); }
+.gitd .gitd-edge--ref .gitd-edge__line { stroke: #d8cdb4; stroke-width: .07; }
+.gitd .gitd-edge--ref .gitd-edge__head { fill: #d8cdb4; }
+.gitd .gitd-edge--head .gitd-edge__line { stroke: var(--gitd-a); stroke-width: .09; }
+.gitd .gitd-edge--head .gitd-edge__head { fill: var(--gitd-a); }
+.gitd .gitd-edge--remote .gitd-edge__line { stroke: var(--gitd-b); }
+.gitd .gitd-edge--remote .gitd-edge__head { fill: var(--gitd-b); }
+.gitd .gitd-edge--entry .gitd-edge__line { stroke: var(--gitd-v); stroke-width: .07; }
+.gitd .gitd-edge--entry .gitd-edge__head { fill: var(--gitd-v); }
+.gitd .gitd-edge--op .gitd-edge__line { stroke: #9c9487; stroke-width: .08; stroke-dasharray: .3 .2; }
+.gitd .gitd-edge--op .gitd-edge__head { fill: #9c9487; }
+.gitd .gitd-edge.is-dashed .gitd-edge__line { stroke-dasharray: .25 .2; }
+.gitd .gitd-edge.is-active .gitd-edge__line { stroke: var(--gitd-hot); stroke-width: .13; stroke-dasharray: none; }
+.gitd .gitd-edge.is-active .gitd-edge__head { fill: var(--gitd-hot); }
+.gitd .gitd-edge.is-muted { opacity: .45; }
+
+.gitd .gitd-text { font-size: .74px; fill: #d6cfbf; }
+.gitd .gitd-text.is-small { font-size: .68px; fill: #bdb5a5; }
+.gitd .gitd-text.is-hot { fill: var(--gitd-hot); }
+.gitd .gitd-text.is-amber { fill: #f0c978; }
+.gitd .gitd-text.is-blue { fill: var(--gitd-b); }
+.gitd .gitd-text.is-violet { fill: #d4c7f7; }
+.gitd .gitd-text.is-sans { font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; }
+
+.gitd .gitd-line { fill: none; stroke: #8e8778; stroke-width: .08; }
+.gitd .gitd-line.is-amber { stroke: var(--gitd-a); }
+
+/* Working tree, index and repository. */
+.gitd-areas-wrap { container-type: inline-size; }
+.gitd-areas { display: grid; grid-template-columns: minmax(8.6em, 1fr) minmax(6em, 8em) minmax(8.6em, 1fr) minmax(6em, 8em) minmax(8.6em, 1fr); align-items: stretch; font-size: .9em; }
+.gitd-area { display: flex; flex-direction: column; gap: .15em; min-width: 0; padding: .55em .7em .65em; border: 1px solid var(--gitd-n-dim); border-top: .22em solid var(--gitd-n); }
+.gitd-area--tree { border-top-color: #cfc6b4; }
+.gitd-area--index { border-top-color: var(--gitd-v); }
+.gitd-area--repo { border-top-color: var(--gitd-a); }
+.gitd-area.is-changed { border-color: var(--gitd-hot); box-shadow: 0 0 0 .1em var(--gitd-hot) inset; }
+.gitd-area__name { font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; font-weight: 600; color: #f2ead8; line-height: 1.25; }
+.gitd-area__sub { color: #b8b0a1; font-size: .85em; line-height: 1.3; }
+.gitd-area__body { margin-top: .4em; line-height: 1.35; overflow-wrap: normal; }
+.gitd-file { display: block; overflow-wrap: normal; word-break: normal; font-family: var(--gitd-mono); font-size: .85em; color: #cfc8b8; }
+.gitd-version { display: block; white-space: nowrap; font-family: var(--gitd-mono); font-size: 1.45em; line-height: 1.15; color: #fff3d6; }
+.gitd-version small { font-size: .5em; color: #b8b0a1; }
+.gitd-pre { margin: .3em 0 0; font-family: var(--gitd-mono); font-size: .85em; line-height: 1.45; white-space: pre-wrap; overflow-wrap: normal; color: #f1ead9; }
+.gitd-pre .is-marker { color: #f0c978; }
+.gitd-stages { list-style: none; margin: .3em 0 0; padding: 0; display: grid; gap: .2em; font-size: .85em; }
+.gitd-stages li { font-family: var(--gitd-mono); padding: .1em .3em; border-left: .2em solid var(--gitd-v); overflow-wrap: normal; }
+.gitd-stages li span { color: #b8b0a1; }
+
+.gitd-link { display: flex; flex-direction: column; justify-content: center; gap: .65em; padding: .3em .45em; min-width: 0; }
+.gitd-op { display: flex; flex-direction: column; align-items: stretch; gap: .1em; color: #a9a193; }
+.gitd-op__label { font-family: var(--gitd-mono); font-size: .8em; text-align: center; color: #d6cfbf; background: none; padding: 0; white-space: normal; overflow-wrap: normal; line-height: 1.25; }
+.gitd-op__arrow { position: relative; display: block; height: 0; border-top: .13em solid currentColor; margin: .2em .45em .25em; }
+.gitd-op__arrow::after { content: ""; position: absolute; top: calc(-.36em - .065em); border-top: .36em solid transparent; border-bottom: .36em solid transparent; }
+.gitd-op--fwd .gitd-op__arrow::after { right: -.45em; border-left: .6em solid currentColor; }
+.gitd-op--back .gitd-op__arrow::after { left: -.45em; border-right: .6em solid currentColor; }
+.gitd-op.is-active { color: var(--gitd-hot); }
+.gitd-op.is-active .gitd-op__label { color: var(--gitd-hot); font-weight: 700; }
+.gitd-op.is-active .gitd-op__arrow { border-top-width: .2em; }
+.gitd-status { display: flex; align-items: center; justify-content: center; gap: .4em; margin-top: .2em; }
+.gitd-status__cell { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; border: 1px solid #8e8778; font-family: var(--gitd-mono); font-size: 1.05em; color: #fff3d6; }
+.gitd-status__label { font-size: .75em; color: #b8b0a1; line-height: 1.2; }
+
+@container (max-width: 42em) {
+  .gitd-areas { grid-template-columns: minmax(0, 1fr); }
+  .gitd-link { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3em 1.4em; padding: .35em 0; }
+  .gitd-op { flex-direction: row; align-items: center; gap: .45em; }
+  .gitd-op__arrow { width: 0; height: 2.1em; border-top: 0; border-left: .13em solid currentColor; margin: .45em .3em; }
+  .gitd-op.is-active .gitd-op__arrow { border-left-width: .2em; }
+  .gitd-op__arrow::after { top: auto; left: calc(-.36em - .065em) !important; right: auto !important; border-left: .36em solid transparent !important; border-right: .36em solid transparent !important; }
+  .gitd-op--fwd .gitd-op__arrow::after { bottom: -.45em; border-top: .6em solid currentColor; border-bottom: 0; }
+  .gitd-op--back .gitd-op__arrow::after { top: -.45em; border-bottom: .6em solid currentColor; border-top: 0; }
+  .gitd-op--back { flex-direction: row-reverse; }
+  .gitd-status { margin: 0; }
+}
+
+/* Which places each undo tool changes. */
+.gitd-layers-wrap { container-type: inline-size; }
+.gitd-layers { display: grid; gap: .75em; font-size: .9em; }
+.gitd-nowrap { white-space: nowrap; }
+.gitd-layer__area { display: none; color: #b8b0a1; }
+.gitd-layer { display: grid; grid-template-columns: minmax(9em, 1.1fr) repeat(3, minmax(0, 1fr)); gap: .3em; align-items: stretch; }
+.gitd-layer--head { font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: .85em; color: #d6cfbf; }
+.gitd-layer--head span { padding: 0 .3em; border-top: .22em solid var(--gitd-n); }
+.gitd-layer--head span:nth-child(2) { border-top-color: #cfc6b4; }
+.gitd-layer--head span:nth-child(3) { border-top-color: var(--gitd-v); }
+.gitd-layer--head span:nth-child(4) { border-top-color: var(--gitd-a); }
+.gitd-layer--head span:first-child { border-top-color: transparent; }
+.gitd-layer__tool { font-family: var(--gitd-mono); font-size: .85em; color: #f1ead9; align-self: center; overflow-wrap: normal; }
+.gitd-layer__cell { padding: .35em .45em; border: 1px dashed #4d4a44; color: #8f897d; font-size: .82em; line-height: 1.3; overflow-wrap: normal; hyphens: none; }
+.gitd-layer__cell.is-changed { border: 1px solid var(--gitd-a); background: var(--gitd-a-fill); color: #ffe7b5; }
+.gitd-layer__cell.is-changed.is-danger { border-color: #e59a7a; background: #2c1a14; color: #ffd8c6; }
+/* Narrow column: each tool becomes a short list of "place: effect" lines. */
+@container (max-width: 30em) {
+  .gitd-layer { grid-template-columns: minmax(0, 1fr); gap: .25em; }
+  .gitd-layer--head { display: none; }
+  .gitd-layer__area { display: inline; }
+  .gitd-layer__cell.is-changed .gitd-layer__area { color: inherit; opacity: .8; }
+}
+
+
+.gitd code { font-family: var(--gitd-mono); font-size: .88em; }
+.gitd-readout { margin: .7em 0 0; line-height: 1.6; }
+.gitd-readout code, .gitd-command code { font-family: var(--gitd-mono); font-size: .9em; }
+.gitd-command { margin: 0 0 .6em; color: #d6cfbf; }
+.gitd-lab .nt-controls { margin: .9em 0 .4em; }
+.gitd-lab .nt-stepper { margin-top: .7em; padding-top: .7em; font-size: .9em; }
+.gitd-lab .nt-controls label { font-size: .9em; }
+.gitd-lab .nt-feedback { margin: .2em 0 0; padding-top: .6em; }
+
+/* Tables that become one block per row in a narrow column. */
+.gitd-table { container-type: inline-size; }
+@container (max-width: 30em) {
+  .gitd-table .lesson-table-wrap { overflow-x: visible; }
+  .gitd-table table, .gitd-table tbody, .gitd-table tr, .gitd-table th, .gitd-table td { display: block; width: auto; }
+  .gitd-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gitd-table caption { display: block; text-align: left; }
+  .gitd-table tr { padding: .5em 0; border-bottom: 1px solid #3b3934; }
+  .gitd-table tbody th, .gitd-table td { border: 0 !important; padding: .1em 0 !important; text-align: left; }
+  .gitd-table td::before { content: attr(data-label) ": "; color: #a8a296; }
+}

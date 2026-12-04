@@ -1,5 +1,13 @@
-.rec-flow-drawing { width: 100%; min-width: 48rem; display: block; fill: #eee; overflow: visible; }
-.rec-flow-drawing text { font: 18px "Space Grotesk", sans-serif; }
+.rec-flow-plot { min-width: 0; max-width: 100%; }
+.rec-flow-drawing { width: 100%; max-width: 30em; height: auto; display: block; fill: #eee; overflow: visible; }
+.rec-flow-drawing--square { max-width: 26em; }
+.rec-flow-drawing text { font: 14px "Space Grotesk", sans-serif; }
+.rec-flow-drawing-title { margin: 0 0 .6rem; line-height: 1.6; color: #ddd; }
+.rec-flow-drawing-note { margin: .6rem 0 0; line-height: 1.6; color: #cfcfcf; }
+.rec-flow-key { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; line-height: 1.6; }
+.rec-flow-key li { display: inline-flex; align-items: center; gap: .45rem; }
+.rec-flow-key-mark { width: 1.75em; height: .875em; flex: 0 0 auto; overflow: visible; }
 .rec-flow-array-operation { display: grid; gap: 1.4rem; min-width: 0; }
 .rec-flow-array-operation > * { min-width: 0; }
 .rec-flow-array-operation .rec-flow-wire { justify-self: start; }
+.rec-flow-drawing text.rec-block-number { font-size: 13px; }

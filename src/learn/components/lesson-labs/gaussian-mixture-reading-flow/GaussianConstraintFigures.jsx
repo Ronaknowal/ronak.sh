@@ -30,24 +30,18 @@ function CoordinateRuler({scaleX,y,ticks}) {
 export function GaussianCollapseContextLab() {
   const [logDeviation,setLogDeviation]=useState(-1), state=collapseState(10**logDeviation);
   return <FlowLab id="gmm-d34" label="Narrow one source on a fixed coordinate ruler and inspect its labelled magnification">
-    <GaussianDrawing id="D34" title="A shrinking component keeps half the full area while its peak grows" width={850} height={1230} adaptive
-      description={`Supplied Left mean minus two, weight one half, standard deviation ${state.standardDeviation}; peak ${state.peak}, full area one half. Separate Left and unchanged Right context plots share x from minus five to five but use different labelled vertical density scales. Left's standard-deviation bracket uses its actual physical width, without a minimum displayed width. Right mean zero and standard deviation two. The supplementary zoom spans ${state.zoomLower} to ${state.zoomUpper}, four Left standard deviations each side, and does not replace the full context.`}>
+    <GaussianDrawing id="D34" title="A shrinking component keeps half the full area while its peak grows" width={850} height={445}
+      description={`Left has mean minus two, weight one half, standard deviation ${state.standardDeviation}; peak ${state.peak}, full area one half. The x ruler runs from minus five to five. The bracket under the ruler is one actual Left standard deviation wide, with no minimum displayed width.`}>
       {width=>{
         const xScale=x=>85+(x+5)*(width-115)/10;
         const leftY=density=>335-density/state.peak*190;
-        const rightY=density=>690-density/0.11*130;
-        const zoomX=x=>85+(x-state.zoomLower)/(state.zoomUpper-state.zoomLower)*(width-115);
-        const zoomY=density=>1050-density/state.peak*190;
-        const rightCurve=Array.from({length:241},(_,index)=>{
-          const x=-5+index/24;return `${index?'L':'M'}${xScale(x)},${rightY(0.5*gaussianDetails(x,0,2).density)}`;
-        }).join(' ');
         return <>
           <text x="20" y="25" fill={LEFT}>Left: mean −2, weight 0.5</text>
           <text data-collapse-sd={state.standardDeviation} x="20" y="54" fill={LEFT}>SD: {number(state.standardDeviation)}</text>
           <text data-collapse-peak={state.peak} x="20" y="83" fill={LEFT}>Peak / unit: {number(state.peak)}</text>
           <text x="20" y="112">Full coordinate context</text>
           <line x1="85" x2="85" y1="140" y2="335" stroke={REFERENCE}/>
-          {[0,0.5,1].map(fraction=><text key={fraction} x="73" y={leftY(state.peak*fraction)+5} textAnchor="end">{flowNumber(state.peak*fraction,3)}</text>)}
+          {[0,0.5,1].map(fraction=><text key={fraction} x="73" y={leftY(state.peak*fraction)+5} textAnchor="end">{flowNumber(state.peak*fraction,state.peak*fraction>=100?0:2)}</text>)}
           <path data-left-collapse-curve="true" d={collapseCurve(state,xScale,leftY,-5,5)} fill="none" stroke={LEFT} strokeWidth="2"/>
           <line x1={xScale(-2)} x2={xScale(-2)} y1="145" y2="335" stroke={LEFT} strokeDasharray="2 4"/>
           <CoordinateRuler scaleX={xScale} y={335} ticks={[-5,-2,0,2,5]}/>
@@ -55,29 +49,7 @@ export function GaussianCollapseContextLab() {
             <line data-sd-bracket="true" x1={xScale(-2)} x2={xScale(-2+state.standardDeviation)} y1="389" y2="389" stroke={LEFT}/>
             {[-2,-2+state.standardDeviation].map((x,index)=><line key={index} x1={xScale(x)} x2={xScale(x)} y1="384" y2="394" stroke={LEFT}/>)}
           </g>
-          <text x="20" y="426">Bracket = one actual Left SD</text>
-          <text x="20" y="455">Both contexts: x in [−5,5]</text>
-          <text x="20" y="484">Density scales differ.</text>
-          <text x="20" y="523" fill={RIGHT}>Right: mean 0, SD 2, weight 0.5</text>
-          <line x1="85" x2="85" y1="545" y2="690" stroke={REFERENCE}/>
-          {[0,0.05,0.1].map(density=><text key={density} x="73" y={rightY(density)+5} textAnchor="end">{density}</text>)}
-          <path data-fixed-broad-curve="true" d={rightCurve} fill="none" stroke={RIGHT} strokeDasharray="7 4" strokeWidth="2"/>
-          <CoordinateRuler scaleX={xScale} y={690} ticks={[-5,-2,0,2,5]}/>
-          <text x="20" y="752">Right stays broad and unchanged.</text>
-          <text x="20" y="792">Supplementary Left magnification</text>
-          <text data-zoom-lower={state.zoomLower} data-zoom-upper={state.zoomUpper} x="20" y="821">x: {number(state.zoomLower)} to {number(state.zoomUpper)}</text>
-          <line x1="85" x2="85" y1="855" y2="1050" stroke={REFERENCE}/>
-          {[0,0.5,1].map(fraction=><text key={fraction} x="73" y={zoomY(state.peak*fraction)+5} textAnchor="end">{flowNumber(state.peak*fraction,3)}</text>)}
-          <path data-magnified-left-curve="true" d={collapseCurve(state,zoomX,zoomY,state.zoomLower,state.zoomUpper)} fill="none" stroke={LEFT} strokeWidth="2"/>
-          <line x1="85" x2={width-30} y1="1050" y2="1050" stroke={REFERENCE}/>
-          {[-4,-2,0,2,4].map(multiple=><g key={multiple}>
-            <line x1={zoomX(-2+multiple*state.standardDeviation)} x2={zoomX(-2+multiple*state.standardDeviation)} y1="1050" y2="1055" stroke={REFERENCE}/>
-            <text x={zoomX(-2+multiple*state.standardDeviation)} y="1080" textAnchor="middle">{multiple===0?'centre':`${multiple>0?'+':''}${multiple} SD`}</text>
-          </g>)}
-          <text x="20" y="1127">Zoom spans ±4 Left SD.</text>
-          <text data-full-left-area={state.area} x="20" y="1156">Whole Left area stays 0.5.</text>
-          <text x="20" y="1185">Zoom width changes with SD;</text>
-          <text x="20" y="1214">the context width stays fixed.</text>
+          <text x="20" y="432">Bracket = one actual Left SD</text>
         </>;
       }}
     </GaussianDrawing>
@@ -85,18 +57,58 @@ export function GaussianCollapseContextLab() {
       <FlowSlider name="Left standard deviation" value={logDeviation} onChange={setLogDeviation} min={-3} max={0} step={0.1} format={value=>flowNumber(10**value,4)}/>
       <button type="button" onClick={()=>setLogDeviation(-1)}>Reset</button>
     </FlowControls>
-    <FlowReadout>Left's standard deviation is <strong>{number(state.standardDeviation)}</strong> and its peak is <strong>{number(state.peak)}</strong> per unit. Its full area remains <strong>0.5</strong>. Equal movements on this logarithmic slider multiply the width by equal factors: moving from SD 0.01 to 0.1 makes it ten times wider. The fixed-coordinate context shows that physical change, while the supplementary zoom changes its ruler to show the curve's shape.</FlowReadout>
+    <FlowReadout>Left's standard deviation is <strong>{number(state.standardDeviation)}</strong> and its peak is <strong>{number(state.peak)}</strong> per unit. Its full area remains <strong>0.5</strong>. Equal movements on this logarithmic slider multiply the width by equal factors: moving from SD 0.01 to 0.1 makes it ten times wider. The fixed ruler shows that physical change; the magnification below changes its ruler to show the curve's shape.</FlowReadout>
+    <GaussianDrawing id="D34-zoom" title="The same Left curve in a magnified window of four standard deviations each side" width={850} height={370}
+      description={`The magnified window spans ${state.zoomLower} to ${state.zoomUpper}, four Left standard deviations each side of minus two. It changes with the standard deviation; the full context above keeps its fixed ruler.`}>
+      {width=>{
+        const zoomX=x=>85+(x-state.zoomLower)/(state.zoomUpper-state.zoomLower)*(width-115);
+        const zoomY=density=>275-density/state.peak*190;
+        return <>
+          <text x="20" y="25">Magnified Left window</text>
+          <text data-zoom-lower={state.zoomLower} data-zoom-upper={state.zoomUpper} x="20" y="54">x: {number(state.zoomLower)} to {number(state.zoomUpper)}</text>
+          <line x1="85" x2="85" y1="80" y2="275" stroke={REFERENCE}/>
+          {[0,0.5,1].map(fraction=><text key={fraction} x="73" y={zoomY(state.peak*fraction)+5} textAnchor="end">{flowNumber(state.peak*fraction,state.peak*fraction>=100?0:2)}</text>)}
+          <path data-magnified-left-curve="true" d={collapseCurve(state,zoomX,zoomY,state.zoomLower,state.zoomUpper)} fill="none" stroke={LEFT} strokeWidth="2"/>
+          <line x1="85" x2={width-30} y1="275" y2="275" stroke={REFERENCE}/>
+          {(width<500?[-4,0,4]:[-4,-2,0,2,4]).map(multiple=><g key={multiple}>
+            <line x1={zoomX(-2+multiple*state.standardDeviation)} x2={zoomX(-2+multiple*state.standardDeviation)} y1="275" y2="280" stroke={REFERENCE}/>
+            <text x={zoomX(-2+multiple*state.standardDeviation)} y="303" textAnchor="middle">{multiple===0?'centre':`${multiple>0?'+':'−'}${Math.abs(multiple)} SD`}</text>
+          </g>)}
+          <text data-full-left-area={state.area} x="20" y="345">Whole Left area stays 0.5.</text>
+        </>;
+      }}
+    </GaussianDrawing>
   </FlowLab>;
+}
+
+export function GaussianCollapseBroadSource() {
+  return <GaussianDrawing id="D34-right" title="The broad Right component stays unchanged" width={850} height={280}
+    description="Right has mean zero, standard deviation two and weight one half on the same x ruler from minus five to five. Its vertical density scale is labelled separately from Left's.">
+    {width=>{
+      const xScale=x=>85+(x+5)*(width-115)/10, rightY=density=>200-density/0.11*130;
+      const rightCurve=Array.from({length:241},(_,index)=>{
+        const x=-5+index/24;return `${index?'L':'M'}${xScale(x)},${rightY(0.5*gaussianDetails(x,0,2).density)}`;
+      }).join(' ');
+      return <>
+        <text x="20" y="25" fill={RIGHT}>Right: mean 0, SD 2, weight 0.5</text>
+        <line x1="85" x2="85" y1="55" y2="200" stroke={REFERENCE}/>
+        {[0,0.05,0.1].map(density=><text key={density} x="73" y={rightY(density)+5} textAnchor="end">{density}</text>)}
+        <path data-fixed-broad-curve="true" d={rightCurve} fill="none" stroke={RIGHT} strokeDasharray="7 4" strokeWidth="2"/>
+        <CoordinateRuler scaleX={xScale} y={200} ticks={[-5,-2,0,2,5]}/>
+        <text x="20" y="265">Same x ruler; its own density scale.</text>
+      </>;
+    }}
+  </GaussianDrawing>;
 }
 
 export function GaussianCollapseLikelihood() {
   return <GaussianDrawing id="D35" title="Four recorded log likelihoods rise as one source shrinks on observation A" width={760} height={800} adaptive
-    description="Preserved supplied-state N8 results: standard deviations one, point one, point zero one, point zero zero one give total log likelihoods minus8.122121376997402, minus6.945323529427528, minus4.669586146668674, minus2.3697258984019505. Horizontal SD ticks are logarithmic; negative total log likelihood is on an ordinary linear vertical scale. The observed row at minus two receives the growing Left peak; Right remains positive at the other observed rows. Four computations illustrate rather than prove the unbounded limit.">
+    description="Computed by gaussian_failure_modes.py: standard deviations 1, 0.1, 0.01 and 0.001 give total log likelihoods −8.122121377, −6.945323529, −4.669586147 and −2.369725898. Horizontal SD ticks are logarithmic; negative total log likelihood is on an ordinary linear vertical scale. The observed row at minus two receives the growing Left peak; Right remains positive at the other observed rows. Four computations illustrate rather than prove the unbounded limit.">
     {width=>{
       const xScale=sd=>65-Math.log10(sd)*(width-100)/3, yScale=log=>350-(log+9)/8*240;
       const rowX=x=>65+(x+3)*(width-100)/6;
       return <>
-        <text x="20" y="25">Four recorded supplied-state values</text>
+        <text x="20" y="25">Four computed states</text>
         <text x="20" y="54">Total log likelihood ℓ (nats)</text>
         <text x="20" y="83">Ordinary linear vertical scale</text>
         <line x1="65" x2="65" y1="110" y2="350" stroke={REFERENCE}/>
@@ -129,7 +141,7 @@ export function GaussianVarianceConstraintLab() {
   const state=varianceConstraint(inputs.scatter,inputs.floor);
   return <FlowLab id="gmm-d36" label="Compare an exact minimum-variance constraint with adding the same amount">
     <GaussianDrawing id="D36" title="Clipping at a positive minimum maximizes the fixed-allocation scalar objective" width={850} height={840} adaptive
-      description={`Raw scatter ${state.scatter}, minimum variance ${state.floor}, effective count two. The variance ruler uses zero to1.6. The objective curve shows only feasible positive variances from the floor to1.6; the vertical scale is labelled and recomputed for visibility. Exact constrained variance ${state.exact.variance} gives Q ${state.exact.objective}; adding the floor gives variance ${state.additive.variance} and Q ${state.additive.objective}. Raw zero scatter has no positive unconstrained stationary variance, but the positive boundary remains the constrained maximizer.`}>
+      description={`Raw scatter ${state.scatter}, minimum variance ${state.floor}, effective count two. The variance ruler runs from zero to 1.6. The objective curve shows only feasible positive variances from the floor to 1.6; the vertical scale is labelled and recomputed for visibility. Exact constrained variance ${state.exact.variance} gives Q ${state.exact.objective}; adding the floor gives variance ${state.additive.variance} and Q ${state.additive.objective}. Raw zero scatter has no positive unconstrained stationary variance, but the positive boundary remains the constrained maximizer.`}>
       {width=>{
         const xScale=v=>65+v*(width-100)/1.6;
         const candidates=Array.from({length:241},(_,index)=>state.floor+(1.6-state.floor)*index/240);

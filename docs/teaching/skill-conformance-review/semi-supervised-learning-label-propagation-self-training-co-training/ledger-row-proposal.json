@@ -1,0 +1,253 @@
+{
+ "topicId": "semi-supervised-learning-label-propagation-self-training-co-training",
+ "row": {
+  "revision": 4,
+  "deliveryMode": "full",
+  "record": "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/review.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-12-02T03:23:29.009180+00:00",
+   "manuscript": "src/learn/data/topics/semi-supervised-learning-label-propagation-self-training-co-training.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/SemiSupervisedFigures.jsx",
+   "files": {
+    "src/learn/data/topics/semi-supervised-learning-label-propagation-self-training-co-training.jsx": "b4e98f30e52b79e31ed90c748e0194b8c2a81570ac6592811337c3520a246e61",
+    "src/learn/components/lesson-labs/SemiSupervisedFigures.jsx": "cdb7db3843747690eaa2f5cc26febf7df6ca640533da0ad06df4b9ebe933f230",
+    "src/learn/components/lesson-labs/SemiSupervisedLabs.jsx": "013478d552d6e5f194554664df113009426029039f78da5ee5a009c2af7146fc",
+    "src/learn/components/lesson-labs/SemiSupervisedIntuition.jsx": "4196d7a10f3481d5b04aba9fe7f030de6b820697365f26d10c207ffe2feddf0b",
+    "src/learn/components/lesson-labs/SemiSupervisedShared.jsx": "fe23a5ce9d10189009d4029d4065398099aeb1ce19e92f74962fefc51e3504c4",
+    "src/learn/components/lesson-labs/semi-supervised.css": "dc9cb872739a2b7440a9a17253f4671f74c5715bc44830cd84799193c0aa3df1",
+    "src/learn/data/semi-supervised-models.js": "fa464536ac4079aa6869bafcf3862d52c4bc7ddf588605f8b06c6108b35bc2bb",
+    "src/learn/data/semi-supervised-banknote-view.js": "21483fec1b2435a69f6e52b2b3c68fb0d817280ebcbf1dd99f0e01ad5d7c3760",
+    "src/learn/data/semi-supervised-examples.js": "0976f44f4478530c459413f1c165d7cdae6f09dd0f861092802cc323a2e6f2f8",
+    "public/learn-assets/semi-supervised-learning/graph-solutions.py": "533be03c1b65e2e295980dc0008bc5b765cca050765aaa8ac86dacb227349354",
+    "public/learn-assets/semi-supervised-learning/cotrain-categories.py": "670d4f0afe9db0f5a2912bdaebdce4c903a9d06d02edae5d501e12537fc3b2c4",
+    "public/learn-assets/semi-supervised-learning/banknote-experiment.py": "c33420820e0fd8afc3f2c64e0d0a05d831ad080d32c39e1472a938ea01cc9cce",
+    "public/learn-assets/semi-supervised-learning/banknote-subset.csv": "c2e95d0eb93487babbb052b42ee34c4edf619f417e01aaaef2ff15bd6c7bcef5",
+    "public/learn-assets/semi-supervised-learning/data-provenance.md": "c79b75b8a58996c548b66ab224056d1aff9dc8d9d812d0dafa1571af8a7eabdf"
+   }
+  },
+  "implementation": {
+   "status": "in-progress",
+   "completedAt": "2026-09-26T16:12:08.005Z",
+   "reviewedFiles": {
+    "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/lesson.md": "4cc67d263fe6f08c0b393f841d361b3a181dcd185cfeffb93c00a3b35676887b",
+    "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/review.md": "21dbf732f5d536adf4eaa45ea41808a57c1c5a97accbc946517995e2aa41482d",
+    "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/author-checks.json": "9fb57aa4a97a2b7f24b3c9d27b37dfef4f538b338a0470b3b8d67baa8f991028",
+    "src/learn/data/topics/semi-supervised-learning-label-propagation-self-training-co-training.jsx": "4dd6ead3a64ebcddb3f9122863b663a4230c585a4e1576400fa7006b3ed530a2",
+    "src/learn/data/curriculum/blueprints/semi-supervised-learning-label-propagation-self-training-co-training.js": "0f8b67c32bf596dd15b4bb71970b6341e8d844b2d4fba09d2d42ea7e1377e5e1",
+    "src/learn/data/semi-supervised-examples.js": "7f89fc0a0c39944c87691a1e5419073a1b53eb196fb570a9d2db301d88c46505",
+    "src/learn/components/lesson-labs/SemiSupervisedIntuition.jsx": "e3add9d0953804b340da2934090e69761d00102cd89228a2c6d0b738af8e53f7",
+    "src/learn/components/lesson-labs/semi-supervised-intuition.css": "3dc0c83844a5a720bc846877f30f8ac0a4a342220ad619cea474bc720d278aa6",
+    "scripts/generate-semi-supervised-lesson.mjs": "68450405122fe43b8361a0bd4ddce711966c2664df65f59075cf139ded4be2b1",
+    "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/independent-review.md": "beeea083222cd5fe958a97c917970b6567b4aacfef17c94adb2f4498b983ca0e",
+    "scripts/review-probabilistic-learning-intuition.mjs": "a49b42abfdb91cae81d578068628788f50b5b4f6e825ddca795e29ff19b4f106",
+    "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/independent-checks.json": "55e9bba9ded3697b4e60d28b11fa9f38bd08803813b6112fe558e941c79f4714",
+    "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/browser-checks.json": "c73abdf85d903c427a75dd93c229c99fa375d5241b62c8d14c411818e44d4d73",
+    "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+    "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+    "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+    "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+    "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+    "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+    "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+    "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+    "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+    "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+    "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+    "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+    "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+    "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+    "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+    "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+    "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+   },
+   "evidence": {
+    "author": "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/author-checks.json",
+    "independent": "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/independent-checks.json",
+    "browser": "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/browser-checks.json",
+    "integration": "docs/teaching/concept-intuition/integration-checks.json"
+   },
+   "presentationReviews": [
+    "docs/teaching/lesson-navigation/presentation-review.json",
+    "docs/teaching/lesson-endings/presentation-review.json",
+    "docs/teaching/lesson-code-access/presentation-review.json",
+    "docs/teaching/lesson-code-access/copy-feedback-review.json"
+   ]
+  },
+  "nextAction": "Reading-flow rework from docs/teaching/skill-conformance-review/semi-supervised-learning-label-propagation-self-training-co-training/review.md is applied (see its Corrections); an independent closure review of that record is next.",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "content-first",
+    "record": "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/implementation.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/lesson.md",
+     "visualSpecifications": "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/visual-specifications.md",
+     "files": {
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/author-calculations.py": "f0936f25c18e3d3a372cecb0076d6d628dfeea2d2c5b541eaf466f34f733d6b1",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/banknote-experiment.py": "36f4da5f6f3f8c16ee0ae6ceda14fa14860fa5b4da93b3c77c1b7ade2b25b8a3",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/checked-results.json": "157fb035d1148b52d7d75496c87540527f8de1546230d4a5d5a5567e545c2adf",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/cotrain-categories.py": "6756e540fabe7b7e020d3c3c515ee4d628c8d81bb393f85bc4f515623367c322",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/data-provenance.md": "d4db5ef557ab7ebaf4b654520b3c8940708fe63738945b9a7330a607fb23fe24",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/data-source.json": "6317c8fbf52bfaa03b76eade0c73d759e3b0c5763ca20ea897db8ca4408f66fb",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/design.md": "e75f24ed6bb08913b23a3e26602223d5ae85ef1743cb13297d8a2c9e66993618",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/graph-solutions.py": "97b1947eaf22fcba2ec4652e7b5838fe0e72802890a9a3388dea536ef67ca014",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/lesson.md": "26fdb59ce147f5a1657d6879e50e0a72a8e5c6a890e8c0f9e872f0743ab3e304",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/visual-specifications.md": "69ea78f09b8d57f4bf87c016798a2e8fb0fed303a23700e6d24df38fd88e721b"
+     },
+     "completedAt": "2026-09-12T12:48:34.003Z"
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-19T10:18:41.484Z",
+     "reviewedFiles": {
+      "src/learn/data/curriculum/blueprints/semi-supervised-learning-label-propagation-self-training-co-training.js": "15caeef40b92fb9f3dafab4b01fba0463e41dddbc357fa05738cb13282234d1a",
+      "src/learn/data/topics/semi-supervised-learning-label-propagation-self-training-co-training.jsx": "9e5edd57de95b0ebdf5074de2ac527fa307ea5e26942f614ed6a32f14579bfd4",
+      "src/learn/data/semi-supervised-models.js": "fa464536ac4079aa6869bafcf3862d52c4bc7ddf588605f8b06c6108b35bc2bb",
+      "src/learn/data/semi-supervised-examples.js": "7f89fc0a0c39944c87691a1e5419073a1b53eb196fb570a9d2db301d88c46505",
+      "src/learn/components/lesson-labs/SemiSupervisedFigures.jsx": "f3845bbfddd3a8c143ba8620717c85d14937a9a3f9485e4a55b517d5b59228c1",
+      "src/learn/components/lesson-labs/SemiSupervisedLabs.jsx": "23fef8854a893c33f3b2159c7d8e7b53b4db2833a329d60bee385108893bfaaa",
+      "src/learn/components/lesson-labs/semi-supervised.css": "05e1b4f04cd6a4d21ac4351be6cdb560d7968096be45a11a6cc56f8ddb2c292a",
+      "public/learn-assets/semi-supervised-learning/graph-solutions.py": "97b1947eaf22fcba2ec4652e7b5838fe0e72802890a9a3388dea536ef67ca014",
+      "public/learn-assets/semi-supervised-learning/cotrain-categories.py": "6756e540fabe7b7e020d3c3c515ee4d628c8d81bb393f85bc4f515623367c322",
+      "public/learn-assets/semi-supervised-learning/banknote-experiment.py": "36f4da5f6f3f8c16ee0ae6ceda14fa14860fa5b4da93b3c77c1b7ade2b25b8a3",
+      "public/learn-assets/semi-supervised-learning/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+      "public/learn-assets/semi-supervised-learning/data-provenance.md": "d4db5ef557ab7ebaf4b654520b3c8940708fe63738945b9a7330a607fb23fe24"
+     },
+     "evidence": [
+      "docs/teaching/evidence/semi-supervised-author-review.json",
+      "docs/teaching/SEMI-SUPERVISED-INDEPENDENT-REVIEW.md",
+      "docs/teaching/evidence/classical-query-evaluation-integration.json"
+     ]
+    },
+    "nextAction": "Both phases complete for the reviewed source. Reuse the implementation and independent-review records; user acceptance is separate."
+   },
+   {
+    "revision": 2,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:49.188Z",
+     "manuscript": "src/learn/data/topics/semi-supervised-learning-label-propagation-self-training-co-training.jsx",
+     "visualSpecifications": "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/live-exploration.md",
+     "files": {
+      "src/learn/data/topics/semi-supervised-learning-label-propagation-self-training-co-training.jsx": "0f7a82d8118b913b1a56af5bb9afc342f4806e9068642374088147a267ebeee8",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/live-exploration.md": "d3ec14003b8850f014e93d33e422c26c624d3b1cf44ebbdc33f8afff1589f1a2",
+      "src/learn/data/curriculum/blueprints/semi-supervised-learning-label-propagation-self-training-co-training.js": "c7e5e05450d5af5a8d87a4473282d4b0abe3578ad55b9763902156513e3440e5",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/author-calculations.py": "f0936f25c18e3d3a372cecb0076d6d628dfeea2d2c5b541eaf466f34f733d6b1",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/banknote-experiment.py": "36f4da5f6f3f8c16ee0ae6ceda14fa14860fa5b4da93b3c77c1b7ade2b25b8a3",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/checked-results.json": "157fb035d1148b52d7d75496c87540527f8de1546230d4a5d5a5567e545c2adf",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/cotrain-categories.py": "6756e540fabe7b7e020d3c3c515ee4d628c8d81bb393f85bc4f515623367c322",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/data-provenance.md": "d4db5ef557ab7ebaf4b654520b3c8940708fe63738945b9a7330a607fb23fe24",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/data-source.json": "6317c8fbf52bfaa03b76eade0c73d759e3b0c5763ca20ea897db8ca4408f66fb",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/design.md": "b7f1ddfe73d13fdf898a09ea4f603cce0b659ca6d0b698a848310022cadbc4b9",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/graph-solutions.py": "97b1947eaf22fcba2ec4652e7b5838fe0e72802890a9a3388dea536ef67ca014",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/lesson.md": "4f260b2aa3c6c24bf65470f93deb185c32a7294b0d46270aa6e038c3a978ca74",
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/visual-specifications.md": "ec6b8c652095290fdff7884cb367a71480b004be1228d50ff7031a3405f0db0d",
+      "src/learn/data/semi-supervised-examples.js": "7f89fc0a0c39944c87691a1e5419073a1b53eb196fb570a9d2db301d88c46505"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:49.200Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/semi-supervised-learning-label-propagation-self-training-co-training.jsx": "0f7a82d8118b913b1a56af5bb9afc342f4806e9068642374088147a267ebeee8",
+      "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+      "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+      "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+      "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+      "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+      "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+      "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+      "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+      "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+      "src/learn/components/lesson-labs/SemiSupervisedFigures.jsx": "f3845bbfddd3a8c143ba8620717c85d14937a9a3f9485e4a55b517d5b59228c1",
+      "src/learn/data/semi-supervised-models.js": "fa464536ac4079aa6869bafcf3862d52c4bc7ddf588605f8b06c6108b35bc2bb",
+      "src/learn/components/lesson-labs/semi-supervised.css": "05e1b4f04cd6a4d21ac4351be6cdb560d7968096be45a11a6cc56f8ddb2c292a",
+      "src/learn/components/lesson-labs/SemiSupervisedLabs.jsx": "e9e0fef7a0b7b5fcaccf52a94cb1cb3e2def9bb3e53f4c9bc399a12716608277",
+      "src/learn/data/semi-supervised-examples.js": "7f89fc0a0c39944c87691a1e5419073a1b53eb196fb570a9d2db301d88c46505",
+      "src/learn/data/curriculum/blueprints/semi-supervised-learning-label-propagation-self-training-co-training.js": "c7e5e05450d5af5a8d87a4473282d4b0abe3578ad55b9763902156513e3440e5"
+     }
+    },
+    "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+   },
+   {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/review.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:07:53.563Z",
+     "manuscript": "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/lesson.md",
+     "visualSpecifications": "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/review.md",
+     "files": {
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/lesson.md": "4cc67d263fe6f08c0b393f841d361b3a181dcd185cfeffb93c00a3b35676887b",
+      "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/review.md": "21dbf732f5d536adf4eaa45ea41808a57c1c5a97accbc946517995e2aa41482d",
+      "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/author-checks.json": "9fb57aa4a97a2b7f24b3c9d27b37dfef4f538b338a0470b3b8d67baa8f991028",
+      "src/learn/data/topics/semi-supervised-learning-label-propagation-self-training-co-training.jsx": "4dd6ead3a64ebcddb3f9122863b663a4230c585a4e1576400fa7006b3ed530a2",
+      "src/learn/data/curriculum/blueprints/semi-supervised-learning-label-propagation-self-training-co-training.js": "0f8b67c32bf596dd15b4bb71970b6341e8d844b2d4fba09d2d42ea7e1377e5e1",
+      "src/learn/data/semi-supervised-examples.js": "7f89fc0a0c39944c87691a1e5419073a1b53eb196fb570a9d2db301d88c46505",
+      "src/learn/components/lesson-labs/SemiSupervisedIntuition.jsx": "e3add9d0953804b340da2934090e69761d00102cd89228a2c6d0b738af8e53f7",
+      "src/learn/components/lesson-labs/semi-supervised-intuition.css": "3dc0c83844a5a720bc846877f30f8ac0a4a342220ad619cea474bc720d278aa6",
+      "scripts/generate-semi-supervised-lesson.mjs": "68450405122fe43b8361a0bd4ddce711966c2664df65f59075cf139ded4be2b1"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:12:08.005Z",
+     "reviewedFiles": {
+      "docs/teaching/drafts/semi-supervised-learning-label-propagation-self-training-co-training/lesson.md": "4cc67d263fe6f08c0b393f841d361b3a181dcd185cfeffb93c00a3b35676887b",
+      "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/review.md": "21dbf732f5d536adf4eaa45ea41808a57c1c5a97accbc946517995e2aa41482d",
+      "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/author-checks.json": "9fb57aa4a97a2b7f24b3c9d27b37dfef4f538b338a0470b3b8d67baa8f991028",
+      "src/learn/data/topics/semi-supervised-learning-label-propagation-self-training-co-training.jsx": "4dd6ead3a64ebcddb3f9122863b663a4230c585a4e1576400fa7006b3ed530a2",
+      "src/learn/data/curriculum/blueprints/semi-supervised-learning-label-propagation-self-training-co-training.js": "0f8b67c32bf596dd15b4bb71970b6341e8d844b2d4fba09d2d42ea7e1377e5e1",
+      "src/learn/data/semi-supervised-examples.js": "7f89fc0a0c39944c87691a1e5419073a1b53eb196fb570a9d2db301d88c46505",
+      "src/learn/components/lesson-labs/SemiSupervisedIntuition.jsx": "e3add9d0953804b340da2934090e69761d00102cd89228a2c6d0b738af8e53f7",
+      "src/learn/components/lesson-labs/semi-supervised-intuition.css": "3dc0c83844a5a720bc846877f30f8ac0a4a342220ad619cea474bc720d278aa6",
+      "scripts/generate-semi-supervised-lesson.mjs": "68450405122fe43b8361a0bd4ddce711966c2664df65f59075cf139ded4be2b1",
+      "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/independent-review.md": "beeea083222cd5fe958a97c917970b6567b4aacfef17c94adb2f4498b983ca0e",
+      "scripts/review-probabilistic-learning-intuition.mjs": "a49b42abfdb91cae81d578068628788f50b5b4f6e825ddca795e29ff19b4f106",
+      "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/independent-checks.json": "55e9bba9ded3697b4e60d28b11fa9f38bd08803813b6112fe558e941c79f4714",
+      "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/browser-checks.json": "c73abdf85d903c427a75dd93c229c99fa375d5241b62c8d14c411818e44d4d73",
+      "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+      "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+      "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+      "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+      "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+      "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+     },
+     "evidence": {
+      "author": "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/author-checks.json",
+      "independent": "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/independent-checks.json",
+      "browser": "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/browser-checks.json",
+      "integration": "docs/teaching/concept-intuition/integration-checks.json"
+     },
+     "presentationReviews": [
+      "docs/teaching/lesson-navigation/presentation-review.json",
+      "docs/teaching/lesson-endings/presentation-review.json",
+      "docs/teaching/lesson-code-access/presentation-review.json",
+      "docs/teaching/lesson-code-access/copy-feedback-review.json"
+     ]
+    },
+    "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+   }
+  ]
+ }
+}

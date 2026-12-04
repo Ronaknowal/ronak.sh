@@ -385,7 +385,7 @@ const geometryCases = [
   },
   { name: 'zero sample', vectors: [[0]], radius: 1, expected: 0, packet: checked.geometry.zero_sample },
   { name: 'appended nonzero', vectors: [[0], [1]], radius: 1, expected: 0.5, packet: checked.geometry.added_nonzero },
-  { name: 'practice 3', vectors: [[3, 0], [0, 4]], radius: 2, expected: 5, packet: checked.practice.linear_3_4 },
+  { name: 'practice 3', vectors: [[3, 0], [0, 4]], radius: 2, expected: 5, packet: checked.further_examples.linear_3_4 },
 ];
 nonEmpty(geometryCases, 7, 'geometry cases');
 for (const entry of geometryCases) {
@@ -597,7 +597,7 @@ assert(massartCases >= 54, `only ${massartCases} Massart cases ran`);
 close(massartSignBound(1, 100), 0, 'a singleton class has bound exactly zero, with no division by zero', 0);
 close(massartBound(5, 0, 10), 0, 'and a zero radius likewise', 0);
 close(massartSignBound(16, 100), checked.massart.M16_n100, 'the packet\'s M=16, n=100 value');
-close(massartSignBound(8, 200), checked.practice.massart_M8_n200, 'the packet\'s M=8, n=200 value');
+close(massartSignBound(8, 200), checked.further_examples.massart_M8_n200, 'the packet\'s M=8, n=200 value');
 close(Number(massartSignBound(16, 100).toFixed(6)), 0.235482, 'which the manuscript prints as .235482');
 close(Number(massartSignBound(8, 200).toFixed(6)), 0.144203, 'and .144203');
 assert(massartSignBound(1008, 200) > massartSignBound(8, 200),
@@ -719,11 +719,11 @@ refuses(() => rampLoss([0.5], -1), 'a negative margin threshold');
 vector(rampLoss(recordedFixtures.scalarMargins, 0.5), checked.margins.ramp, 'the packet\'s default ramp');
 close(rampLoss(recordedFixtures.scalarMargins, 0.5).reduce((sum, value) => sum + value, 0) / 4,
   checked.margins.ramp_mean, 'and its mean');
-vector(rampLoss(recordedFixtures.scalarMargins, 0.25), checked.scalar_margin_fixture.smaller_rho_ramp,
+vector(rampLoss(recordedFixtures.scalarMargins, 0.25), checked.scalar_margin_example.smaller_rho_ramp,
   'the packet\'s rho = .25 ramp');
-vector(rampLoss([0.2, 0.1, 0.4, 1.2], 0.5), checked.scalar_margin_fixture.edited_first_ramp,
+vector(rampLoss([0.2, 0.1, 0.4, 1.2], 0.5), checked.scalar_margin_example.edited_first_ramp,
   'the packet\'s edited-first-input ramp');
-vector(rampLoss([-0.1, 0.2, 0.8], 0.4), checked.practice.ramp, 'and practice 5\'s ramp');
+vector(rampLoss([-0.1, 0.2, 0.8], 0.4), checked.further_examples.ramp, 'and practice 5\'s ramp');
 record('ramp');
 
 // The scale null: multiplying scores, budget and threshold by one factor moves
@@ -753,10 +753,10 @@ for (let step = 1; step <= 30; step += 1) {
 assert.equal(scaleNulls, 30, 'the scale null was checked across the whole factor grid');
 record('scale null');
 
-close(featureEnergy(recordedFixtures.scalarMargins.map(value => [value])), checked.scalar_margin_fixture.energy,
+close(featureEnergy(recordedFixtures.scalarMargins.map(value => [value])), checked.scalar_margin_example.energy,
   'the scalar fixture\'s feature energy');
 close(2 * featureEnergy(recordedFixtures.scalarMargins.map(value => [value])) / 0.5,
-  checked.scalar_margin_fixture.default_complexity_addend, 'and its complexity addend');
+  checked.scalar_margin_example.default_complexity_addend, 'and its complexity addend');
 record('margin bound');
 
 // The confidence term, and what K costs.
@@ -1630,10 +1630,10 @@ const sources = [
   'src/learn/data/rademacher-models.js',
   'src/learn/data/rademacher-data.js',
   'src/learn/data/rademacher-examples.js',
-  'src/learn/components/lesson-labs/RademacherShared.jsx',
-  'src/learn/components/lesson-labs/RademacherLabs.jsx',
-  'src/learn/components/lesson-labs/RademacherFigures.jsx',
-  'src/learn/components/lesson-labs/rademacher-labs.css',
+  'src/learn/components/lesson-labs/rademacher-reading-flow/RademacherKit.jsx',
+  'src/learn/components/lesson-labs/rademacher-reading-flow/RademacherLabs.jsx',
+  'src/learn/components/lesson-labs/rademacher-reading-flow/RademacherFigures.jsx',
+  'src/learn/components/lesson-labs/rademacher-reading-flow/rademacher-reader.css',
   'src/learn/data/topics/rademacher-complexity-generalization-bounds.jsx',
   'src/learn/data/curriculum/blueprints/rademacher-complexity-generalization-bounds.js',
   'public/learn-assets/rademacher/banknote-subset.csv',

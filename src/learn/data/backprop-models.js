@@ -57,7 +57,7 @@ export const directionalProducts = (() => {
 
 // Structural schedule, not measured bytes. Slots are explicitly unique activation states.
 export const checkpointSchedule = [
-  { title: 'Forward complete', boundaries: [0, 4, 8], regenerated: [], reverse: [], note: 'Compute operations 1–8; retain states 0, 4 and 8, and discard interior states 1–3 and 5–7.' },
+  { title: 'Forward complete', boundaries: [0, 4, 8], regenerated: [], reverse: [], note: 'Compute operations 1–8; keep states 0, 4 and 8, and discard interior states 1–3 and 5–7.' },
   { title: 'Recompute second segment', boundaries: [0, 4, 8], regenerated: [5, 6, 7], reverse: [], note: 'Start from saved state 4. Re-run operations 5–7; state 8 is already saved. Local pullbacks now have states 4–8.' },
   { title: 'Reverse second segment', boundaries: [0, 4], regenerated: [], reverse: [8, 7, 6, 5], note: 'Apply pullbacks 8, 7, 6, 5 in this order. Accumulate sensitivity at state 4, then release states 5–8.' },
   { title: 'Recompute first segment', boundaries: [0, 4], regenerated: [1, 2, 3], reverse: [], note: 'Start from saved state 0. Re-run operations 1–3. Local pullbacks have states 0–4.' },

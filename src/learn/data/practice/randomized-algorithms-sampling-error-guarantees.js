@@ -11,7 +11,7 @@ export default {
       title: 'Shuffle an Array',
       slug: 'shuffle-an-array',
       difficulty: 'Medium',
-      focus: 'Return every permutation with equal probability while preserving a resettable original configuration. The official array entries are distinct.',
+      focus: 'Return every permutation with equal probability while preserving a resettable original configuration. The official array entries are distinct. The Fisher–Yates programme in section 3 already solves it almost verbatim, so treat it as a reconstruction task: close the lesson and rebuild it from the fixed-suffix invariant.',
       hint: 'Which positions have already received their final items? How many equally eligible occurrences remain?',
       transfer: 'Permit duplicate values while retaining occurrence identity. Enumerate all paths for three labeled items, and explain why uniform single-position counts do not prove a uniform permutation. Mutate the returned list to test whether the original snapshot is truly independent.'
     }, {
@@ -19,7 +19,7 @@ export default {
       title: 'Random Pick with Weight',
       slug: 'random-pick-with-weight',
       difficulty: 'Medium',
-      focus: 'Choose an index in proportion to its positive integer weight. A random outcome sequence is not a fixed expected-output sequence.',
+      focus: 'Choose an index in proportion to its positive integer weight. A random outcome sequence is not a fixed expected-output sequence. The integer-ticket programme in section 2 is nearly the solution, so rebuild it from the interval invariant without looking.',
       hint: 'Can a uniform integer ticket represent more than one ticket for a heavier index? What happens exactly at a cumulative boundary?',
       transfer: 'Add zero weights and reject a zero total. Enumerate every ticket on a tiny example. If weights change frequently, adapt the prefix lookup to the previously taught Fenwick tree and justify the search invariant.'
     }, {
@@ -40,7 +40,7 @@ export default {
       title: 'Linked List Random Node',
       slug: 'linked-list-random-node',
       difficulty: 'Medium',
-      focus: 'Choose every node with equal probability, then return its value. The unknown-length, constant-extra-space follow-up motivates a one-pass reservoir; repeated values do not merge node identities.',
+      focus: 'Choose every node with equal probability, then return its value. The unknown-length, constant-extra-space follow-up motivates a one-pass reservoir; repeated values do not merge node identities. This is the single-slot reservoir of section 4; reconstruct it from the 1/t invariant rather than copying the programme.',
       hint: 'After seeing one more node, what replacement probability makes both old and new occurrences equally likely?',
       transfer: 'Keep a uniform unordered set of k nodes and prove the joint subset distribution. Explain the cost of one getRandom call versus caching all nodes, and distinguish independent fresh full passes from correlated maintained stream snapshots.'
     }, {
@@ -48,7 +48,7 @@ export default {
       title: 'Random Pick Index',
       slug: 'random-pick-index',
       difficulty: 'Medium',
-      focus: 'Return an index uniformly among occurrences matching an existing target. The target is guaranteed present in the official statement.',
+      focus: 'Return an index uniformly among occurrences matching an existing target. The target is guaranteed present in the official statement. The filtered-reservoir programme in section 4 is close to a solution, so rebuild it from the eligible-count invariant.',
       hint: 'Should the denominator count all scanned positions or only eligible occurrences?',
       transfer: 'Define an absent-target policy, compare preprocessing each value’s occurrence list with per-query reservoir scans, and test a target appearing only late in the array. State time and memory under repeated queries.'
     }, {

@@ -57,4 +57,4 @@ if __name__ == "__main__":
                 print(f"    bin {row['bin']}: empty, so it has no observed fraction")
     boundary = reliability([0, .5, 1], [0, 1, 1], [0, .5, 1])
     counts = [row["count"] for row in boundary["bins"]]
-    print(f"boundary fixture: counts {counts}, ECE {boundary['ece']:.6f}")
+    print(f"boundary example: counts {counts}, ECE {boundary['ece']:.6f}")

@@ -30,50 +30,39 @@
 .backprop-svg .bp-label-current { fill: var(--bpb-computed); }
 .backprop-svg .bp-label-target { fill: var(--bpb-value); }
 .backprop-svg .bp-label-residual { fill: #d89181; }
-.backprop-table { max-width: 100%; overflow-x: auto; margin: .6rem 0 1rem; padding-bottom: .4rem; }
-.backprop-table table { border-collapse: collapse; width: 100%; min-width: 30rem; font-size: .85rem; text-align: left; }
-.backprop-table-title { margin: 1rem 0 .3rem; color: var(--bp-muted); font-size: .9rem; }
-.backprop-scroll-hint { display: none; }
-.backprop-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.backprop-table :is(th, td) { padding: .55rem .6rem; border-bottom: 1px solid var(--bp-line); vertical-align: top; line-height: 1.65; }
+/* Tables: cells wrap first; when a table still cannot fit its column, each row becomes a
+   labelled card (BackpropTable switches mode), so nothing scrolls sideways. */
+.backprop-table-shell { max-width: 100%; min-width: 0; margin: .8rem 0 1.2rem; }
+.backprop-table { border-collapse: collapse; width: 100%; font-size: .9rem; text-align: left; line-height: 1.6; }
+.backprop-table caption, .backprop-table-title { text-align: left; caption-side: top; margin: 0; padding: .3rem 0 .5rem; color: var(--bp-muted); font-size: .9rem; }
+.backprop-table :is(th, td) { padding: .5rem .55rem; border-bottom: 1px solid var(--bp-line); vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; }
 .backprop-table th { color: var(--bp-amber); font-weight: 500; }
 .backprop-table td { color: var(--bp-paper); }
+.backprop-cards ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.backprop-cards li { border-left: 2px solid #5a5246; padding: .3rem 0 .3rem .8rem; }
+.backprop-cards dl { margin: 0; display: grid; gap: .25rem; }
+.backprop-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.6; font-size: .9rem; }
+.backprop-cards dt { color: var(--bp-amber); }
+.backprop-cards dt::after { content: ':'; }
+.backprop-cards dd { margin: 0; min-width: 0; overflow-wrap: break-word; }
+/* Drawings laid out in CSS pixels at their measured width (BackpropShared Canvas). */
+.bp-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .7rem 0; contain: inline-size; overflow: hidden; }
+.backprop-lesson .bp-canvas svg { display: block; max-width: 100%; height: auto; margin: 0 auto; overflow: visible; }
+.backprop-lesson .bp-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; fill: var(--bp-paper); }
+.bp-halo { paint-order: stroke; stroke: #0b0b0b; stroke-width: 4px; stroke-linejoin: round; }
+.bp-key { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .3rem 0 .6rem; font-size: .85rem; line-height: 1.6; color: var(--bp-muted); }
+.bp-key > span { display: inline-flex; align-items: center; gap: .4rem; }
+.backprop-lesson .bp-key svg { flex: none; width: 30px; height: 14px; max-width: none; margin: 0; display: inline-block; }
+.bp-equation { line-height: 1.7; margin: .4rem 0 1rem; font-variant-numeric: tabular-nums; }
+.bp-c-grad { color: var(--bpb-sens); }
+.bp-c-computed { color: var(--bpb-computed); }
 .backprop-exact { margin: .6rem 0; }
 .backprop-exact > div { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: .6rem; padding: .3rem 0; border-bottom: 1px solid var(--bp-line); font-size: .85rem; line-height: 1.6; }
 .backprop-exact dt { color: var(--bp-muted); }
 .backprop-exact dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-/* Broadcast figure: the bias value, its three uses, and the collected sum. */
-.backprop-bias { padding: .4rem .2rem; text-align: center; font-size: .92rem; color: var(--bpb-param); }
-.backprop-fan, .backprop-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; gap: .35rem; }
-.backprop-fan { font-size: 1.3rem; color: var(--bp-muted); }
-.backprop-fan.is-backward { color: var(--bpb-sens); }
-.backprop-cells > div { display: flex; flex-direction: column; gap: .2rem; min-width: 0; overflow-wrap: anywhere; padding: .4rem .2rem; font-size: .85rem; color: var(--bpb-sens); }
-.backprop-cells > div span { color: var(--bp-muted); }
-.backprop-bias.is-total { color: var(--bpb-sens); }
-/* Shape figure: each stage pairs a forward step with its backward step. */
-.backprop-shape-stage { padding: .3rem 0 .6rem; border-bottom: 1px solid var(--bp-line); }
-.backprop-shape-stage p { overflow-wrap: anywhere; margin: .3rem 0; }
-.backprop-shape-stage .is-forward strong { color: var(--bpb-computed); }
-.backprop-shape-stage .is-backward strong { color: var(--bpb-sens); }
 .backprop-training-panel + .backprop-training-panel { margin-top: 1.4rem; }
-.backprop-bar-row { margin: .9rem 0; font-size: .85rem; }
-.backprop-bar-track { height: 18px; background: #24211c; margin-top: .4rem; position: relative; }
-.backprop-zero { position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid #d6c7ac; }
-.backprop-bar { position: absolute; height: 12px; top: 3px; background: var(--bpb-sens); }
-.backprop-bar.is-forward { background: var(--bpb-computed); }
-.backprop-bar-scale { display: flex; justify-content: space-between; font-size: .8rem; color: var(--bp-muted); }
-/* Checkpoint chain: solid = saved, hatched = recomputed, dashed = not stored. */
-.backprop-checkpoint-chain { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .4rem; margin: .8rem 0; }
-.backprop-checkpoint-chain li { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: .5rem .2rem; border: 1px dashed #5a5246; text-align: center; font-size: .8rem; }
-.backprop-checkpoint-chain .is-saved { border-style: solid; border-color: var(--bp-amber); }
-.backprop-checkpoint-chain .is-regenerated { border-style: solid; border-color: var(--bpb-computed); background: repeating-linear-gradient(135deg, #2c2638 0, #2c2638 4px, transparent 4px, transparent 8px); }
-.backprop-checkpoint-chain .is-absent { color: #9a9285; }
-.backprop-checkpoint-chain .is-reversing { outline: 2px solid var(--bpb-sens); outline-offset: 2px; }
 .backprop-lesson .lesson-exercise details, .backprop-lesson #backprop-code-route details { margin: .8rem 0; padding: .65rem .9rem; border: 1px solid #4a4438; border-radius: .2rem; }
 .backprop-lesson summary { cursor: pointer; color: var(--bp-amber); }
-@container (max-width: 34rem) {
-  .backprop-checkpoint-chain { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 700px) {
-  .backprop-scroll-hint { display: block; font-size: .78rem; color: var(--bp-muted); }
-}
+/* Investigation A: larger plot labels so they stay readable when the plot shrinks to a
+   narrow column. */
+.backprop-svg.backprop-fit-svg text { font-size: 15px; }

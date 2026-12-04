@@ -1,0 +1,52 @@
+/* Agent & Workflow Frameworks lesson: inline drawings, investigations and tables.
+   Neutral charcoal ground; colour roles are declared in AgwShared.jsx and every colour
+   also has a printed label. */
+
+.agw-lesson { min-width: 0; }
+.agw-lesson > * { min-width: 0; max-width: 100%; }
+.agw-lesson p, .agw-lesson li, .agw-lesson figcaption { overflow-wrap: break-word; }
+.agw-lesson a, .agw-lesson code { overflow-wrap: anywhere; }
+
+/* Drawings: laid out in CSS pixels at their measured width. */
+.agw-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .6rem 0; contain: inline-size; overflow: hidden; }
+.agw-lesson .agw-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; overflow: visible; }
+.agw-lesson .agw-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; fill: #d6d6d6; }
+.agw-label { paint-order: stroke; stroke: #050505; stroke-width: 4px; stroke-linejoin: round; }
+
+/* Figures sit in the reading flow: no frame, no fill. */
+.agw-figure { margin: 2rem 0 1.6rem; padding: 0; border: 0; min-width: 0; max-width: 100%; }
+.agw-figure figcaption { margin: .8rem 0 1rem; line-height: 1.7; }
+
+/* Controls directly under the drawing they change. */
+.agw-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem 1.2rem; margin: .6rem 0 .9rem; max-width: 100%; }
+.agw-field { display: flex; flex-direction: column; gap: .2rem; flex: 1 1 13rem; max-width: 30rem; min-width: 0; line-height: 1.5; }
+.agw-choice-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+.agw-lesson :is(.agw-controls, .agw-excerpt) button {
+  font: inherit; color: #e5ddce; background: #151515; border: 1px solid #5a5f65; border-radius: 3px;
+  min-height: 2.2rem; min-width: 2.4rem; padding: .2rem .6rem; max-width: 100%; box-sizing: border-box; cursor: pointer;
+  white-space: normal; text-align: left;
+}
+.agw-lesson .agw-controls button[aria-pressed="true"] { border-color: #e0b16c; background: #2b2415; color: #f6e3bd; }
+.agw-lesson :is(.agw-controls, .agw-excerpt) :is(button, input):focus-visible { outline: 3px solid #e0b16c; outline-offset: 3px; }
+.agw-readout { border-left: 2px solid #e0b16c; padding-left: .85rem; line-height: 1.75; margin: .6rem 0 1rem; }
+
+/* Tables: wrap first, then cards; long tables show a bounded excerpt. */
+.agw-table-wrap { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.agw-table { border-collapse: collapse; width: 100%; line-height: 1.55; }
+.agw-table caption, .agw-table-caption { text-align: left; font-weight: 500; padding: .4rem 0 .6rem; margin: 0; line-height: 1.55; }
+.agw-table :is(th, td) { border-bottom: 1px solid #3a3e43; padding: .5rem .6rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.agw-table th { font-weight: 500; }
+.agw-table thead th { color: #c9ccd0; }
+.agw-cards ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.agw-cards li { border-left: 2px solid #4a4f55; padding: .3rem 0 .3rem .8rem; }
+.agw-cards dl { margin: 0; display: grid; gap: .25rem; }
+.agw-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; }
+.agw-cards dt { color: #aeb3b8; }
+.agw-cards dt::after { content: ':'; }
+.agw-cards dd { margin: 0; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
+.agw-excerpt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; line-height: 1.6; }
+
+/* Practice keeps its disclosures. */
+.agw-practice details { border-left: 2px solid #77623b; padding: .7rem 1rem; }
+.agw-practice summary { color: #e2b55a; cursor: pointer; line-height: 1.6; }
+.agw-practice details + details { margin-top: .65rem; }

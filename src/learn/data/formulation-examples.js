@@ -63,7 +63,7 @@ export const formulationExamples = {
     question: "the two fixed splits, both logistic fits, the constant baseline, the six calibration fixtures and the action-set fixtures, in one run. Does it still produce exactly the recorded results?",
     file: "formulation-calculations.py",
     path: "/learn-assets/problem-formulation/formulation-calculations.py",
-    sha256: "7a5f34931369f274e2de608c92c269fa40f0f215012a00409aadc0dace85dda0",
+    sha256: "77a5cd0143d6bda2b07e1c4732b60f37ebc049cf66153e1c3a41fd08aec437ff",
     produces: "calculated-inputs.json",
     producesSha256: "d694b6546ba00e7bc6d4592d21e973a4f7faa3d81551b252762b5b7d26b405a7",
     producesBytes: 168884,

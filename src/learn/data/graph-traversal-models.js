@@ -237,7 +237,7 @@ export function directedCycleExamples() {
   const vertices = ['A', 'B', 'C', 'D'];
   return {
     dag: buildGraph([['A', 'B'], ['A', 'C'], ['B', 'D'], ['C', 'D']], true, vertices),
-    cycle: buildGraph([['A', 'B'], ['B', 'D'], ['D', 'A']], true, vertices),
+    cycle: buildGraph([['A', 'B'], ['A', 'C'], ['B', 'D'], ['C', 'D'], ['D', 'A']], true, vertices),
     dagRevisit: ['C', 'D'],
     backEdge: ['D', 'A']
   };

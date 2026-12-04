@@ -73,9 +73,10 @@ export function deflate(angle, exactParallel = false) {
   const residual = subtract(candidate, overlap);
   return { p, candidate, overlap, residual, length: norm(residual), normalized: unit(residual) };
 }
-export function ambiguity(value, swap = false) {
+// A scale whose magnitude is below the floor counts as a lost coordinate (its reciprocal column would exceed 2/floor).
+export function ambiguity(value, swap = false, floor = 0) {
   const scores = SOURCE.map(([s1, s2]) => swap ? [s2, value * s1] : [value * s1, s2]);
-  if (value === 0) return { scores, decoder: null, correlations: swap ? [[0, null], [1, null]] : [[null, 0], [null, 1]], usable: false };
+  if (value === 0 || Math.abs(value) < floor) return { scores, decoder: null, correlations: swap ? [[0, null], [1, null]] : [[null, 0], [null, 1]], usable: false };
   const decoder = swap ? [[1, 2 / value], [2, 1 / value]] : [[2 / value, 1], [1 / value, 2]];
   return { scores, decoder, correlations: swap ? [[0, Math.sign(value)], [1, 0]] : [[Math.sign(value), 0], [0, 1]], usable: true,
     rows: scores.map(row => multiply(decoder, row)) };

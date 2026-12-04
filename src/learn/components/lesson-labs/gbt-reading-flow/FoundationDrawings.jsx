@@ -46,15 +46,15 @@ export function EnsembleSum() {
   const { state, model } = useReading(), query = state.found.query;
   const raw = model.trees.slice(0, 2).map(tree => predictCorrection(tree, query)), values = [model.base, ...raw.map(v => model.rate * v)];
   const totals = values.map((_, i) => sum(values.slice(0, i + 1)));
-  return <Figure id="D03" label="Two saved trees and one intercept" caption={<>Blue tree1 and violet tree2 retain their text hues into the matching scaled contributions; amber marks the active path. Both paths use x={n(query)}. The intercept contributes once; each raw response is multiplied by η={n(model.rate)} once. F₂={n(totals.at(-1))}. These trees were learned sequentially, and these paths now use their saved rules.</>}>
+  return <Figure id="D03" label="Two saved trees and one intercept" caption={<>Blue tree 1 and violet tree 2 retain their text hues into the matching scaled contributions; amber marks the active path. Both paths use x={n(query)}. The intercept contributes once; each raw response is multiplied by η={n(model.rate)} once. F₂={n(totals.at(-1))}. These trees were learned sequentially, and these paths now use their saved rules.</>}>
     <div className="gbf-panels">{model.trees.slice(0, 2).map((tree, i) => <div key={i} className={'gbf-tree'+(i+1)}><p>Saved tree {i + 1}</p><SavedTree tree={tree} query={query} label={'Saved tree ' + (i + 1)} /></div>)}
       <Scene label="Intercept and two scaled contributions enter the connected sum" height={368}>
         <rect x={104} y={20} width={156} height={40} /><text x={182} y={46} textAnchor="middle">F₀ = {n(totals[0])}</text>
         {[1, 2].map(i => { const offset = (i - 1) * 144; return <g key={i}>
           <Arrow x1={182} y1={60 + offset} x2={182} y2={102 + offset} active />
-          <text className={'gbf-tree'+i} x={8} y={78 + offset}>η f{i} = {n(values[i])}</text><Arrow x1={78} y1={88 + offset} x2={164} y2={120 + offset} active />
+          <text className={'gbf-tree'+i} x={8} y={78 + offset}>η f{'₀₁₂'[i]} = {n(values[i])}</text><Arrow x1={78} y1={88 + offset} x2={164} y2={120 + offset} active />
           <circle cx={182} cy={120 + offset} r={18} /><text x={182} y={126 + offset} textAnchor="middle">+</text><Arrow x1={182} y1={138 + offset} x2={182} y2={164 + offset} active />
-          <rect x={104} y={164 + offset} width={156} height={40} /><text x={182} y={190 + offset} textAnchor="middle">F{i} = {n(totals[i])}</text>
+          <rect x={104} y={164 + offset} width={156} height={40} /><text x={182} y={190 + offset} textAnchor="middle">F{'₀₁₂'[i]} = {n(totals[i])}</text>
         </g>; })}
       </Scene>
     </div><Controls group="found"><Query /></Controls>
@@ -64,9 +64,9 @@ export function ResidualRows() {
   const { state, update, resets, model } = useReading(), current = model.stages[state.found.round], row = state.found.row;
   const leaf = current.tree.leaf ? current.tree : model.x[row] <= current.tree.threshold ? current.tree.left : current.tree.right;
   const numerator = sum(leaf.indices.map(i => current.residual[i]));
-  return <Figure id="D04" label="Aligned residual requests and applied updates" caption={<>Round {current.round}, row {row + 1}: target minus current score gives the request. The saved leaf supplies a shared raw answer; η={n(model.rate)} scales it before addition. A valid target vector is applied together and restarts round1. Row selection only changes emphasis.</>}>
+  return <Figure id="D04" label="Aligned residual requests and applied updates" caption={<>Round {current.round}, row {row + 1}: target minus current score gives the request. The saved leaf supplies a shared raw answer; η={n(model.rate)} scales it before addition. A valid target vector is applied together and restarts round 1. Row selection only changes emphasis.</>}>
     <Table caption={'Current fitted round ' + current.round + '; score/residual units'} headers={['row', 'x', 'target y', 'before F', 'r=y−F', 'raw f', 'η f', 'after F']} rows={model.x.map((x, i) => [i === row ? '→ ' + (i + 1) : i + 1, n(x), n(model.y[i]), n(current.before[i]), n(current.residual[i]), n(current.correction[i]), n(model.rate * current.correction[i]), n(current.prediction[i])])} />
-    <Scene label={'Actual arithmetic route for row ' + (row + 1)} height={512}>
+    <Scene label={'Arithmetic route for row ' + (row + 1)} height={512}>
       <text x={8} y={22}>y = {n(model.y[row])}</text><text x={151} y={22}>F = {n(current.before[row])}</text>
       <Arrow x1={55} y1={30} x2={118} y2={74} active /><Arrow x1={205} y1={30} x2={154} y2={74} active />
       <circle cx={136} cy={82} r={19} /><text x={136} y={88} textAnchor="middle">−</text><Arrow x1={136} y1={101} x2={136} y2={129} active />

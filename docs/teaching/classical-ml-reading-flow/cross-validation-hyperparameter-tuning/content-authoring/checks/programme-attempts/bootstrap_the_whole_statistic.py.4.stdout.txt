@@ -1,0 +1,39 @@
+[default] draw [0, 0, 2, 2]
+  weights [2, 0, 2, 0] out of bag [1, 3]
+  k=1: held correct 0/2 + 0/2, pooled 0.0
+  k=2: held correct 0/2 + 0/2, pooled 0.0
+  select k=1; refit mean 1.0, variance 1.0
+  query 1.5: neighbours [2], T = 1.0, resubstitution 1.0
+[changed] draw [0, 1, 2, 3]
+  weights [1, 1, 1, 1] out of bag []
+  k=1: held correct 1/2 + 2/2, pooled 0.75
+  k=2: held correct 1/2 + 1/2, pooled 0.5
+  select k=1; refit mean 1.5, variance 1.25
+  query 1.5: neighbours [1], T = 0.0, resubstitution 1.0
+[permuted] draw [2, 0, 2, 0]
+  weights [2, 0, 2, 0] out of bag [1, 3]
+  k=1: held correct 0/2 + 0/2, pooled 0.0
+  k=2: held correct 0/2 + 0/2, pooled 0.0
+  select k=1; refit mean 1.0, variance 1.0
+  query 1.5: neighbours [2], T = 1.0, resubstitution 1.0
+[k=2 ineligible] draw [0, 0, 0, 2]
+  weights [3, 0, 1, 0] out of bag [1, 3]
+  k=1: held correct 0/3 + 0/1, pooled 0.0
+  k=2: ineligible (k > training copies)
+  select k=1; refit mean 0.5, variance 0.75
+  query 1.5: neighbours [2], T = 1.0, resubstitution 1.0
+[one source] draw [0, 0, 0, 0]
+  weights [4, 0, 0, 0] out of bag [1, 2, 3]
+  T undefined: fewer than two distinct sampling units
+[groups A, B] draw [0, 1, 2, 3]
+  weights [1, 1, 1, 1] out of bag []
+  k=1: held correct 0/2 + 0/2, pooled 0.0
+  k=2: held correct 0/2 + 0/2, pooled 0.0
+  select k=1; refit mean 1.5, variance 1.25
+  query 1.5: neighbours [1], T = 0.0, resubstitution 1.0
+full audit written to bootstrap_audit.json
+wrong occurrence split accuracy 1.0
+T over 256 ordered draws {'0.0': 188, '1.0': 64, 'undefined': 4}
+undefined mass 4/256; defined draws 252
+mean statistic 3.0 numpy 3.0
+resample IDs [1, 2, 1, 2] counts [0, 2, 2, 0]

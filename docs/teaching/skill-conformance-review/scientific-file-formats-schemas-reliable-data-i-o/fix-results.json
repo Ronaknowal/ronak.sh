@@ -1,0 +1,131 @@
+{
+  "date": "2026-11-27",
+  "sourceSha256": {
+    "src/learn/data/topics/scientific-file-formats-schemas-reliable-data-i-o.jsx": "e4011ac26be831f9471c2bb6999a66f4dbe2aa508b306295479e55a03a3aa38e",
+    "src/learn/components/lesson-labs/ScientificFileFigures.jsx": "477fb4530127e3ba37252737f055e08128b64bd858e2539e31f4cbfed6d52f48",
+    "src/learn/components/lesson-labs/ScientificFileLabs.jsx": "539de4f0302aeb490e73c1f953cb2d63843c5a5cc5959665fe1124617001b5c8",
+    "src/learn/components/lesson-labs/file-io.css": "6fcc545afd9daa385191d3f9ca511e1ff8a84165de1c45f33ff2dcf4a3c4b38e",
+    "src/learn/data/scientific-file-examples.js": "59df2c7bbf9da9e3acbada69960d7aa46b9209942e7c48311c536941dccc01fe",
+    "src/learn/data/scientific-file-models.js": "29e8a478ec548d746616bb536614081854b57f58c262874a0af194b47d116af2",
+    "src/learn/data/csv-parsing-model.js": "cc7b1f64f572dd40083b123447191623c95d265642460dab47e800ff9003914b"
+  },
+  "programmes": {
+    "python_numpy": "3.12.8 2.4.4",
+    "results": {
+      "encoding": {
+        "file": "decode_bytes.py",
+        "match": true,
+        "output": "b'\\xc2\\xb0C'\n°C\nÂ°C\nUnicodeDecodeError: invalid start byte"
+      },
+      "parse": {
+        "file": "parse_fields.py",
+        "match": true,
+        "output": "{'sample_id': '001', 'temperature': '18.5', 'site': 'room,north'}\nstr str\n19.5"
+      },
+      "roundtrip": {
+        "file": "roundtrip_data.py",
+        "match": true,
+        "output": "['001', '002', '003']\nrows: 3 measured: 2\nmean: 9.25 C\nsemantic round trip: True"
+      },
+      "missing": {
+        "file": "missing_batch.py",
+        "match": true,
+        "output": "rows: 2\nmean: unavailable"
+      },
+      "array": {
+        "file": "array_storage.py",
+        "match": true,
+        "output": "(2, 2) float32\n[[18.5, 20.0], [19.0, 21.5]]\n['minute', 'sensor'] C"
+      },
+      "publish": {
+        "file": "publish_data.py",
+        "match": true,
+        "output": "before: 1\nafter: 2\nstaging name exists: False"
+      },
+      "practice": {
+        "file": "check_rain_batch.py",
+        "match": true,
+        "output": "['210', '211', '212']\nrows: 3 measured: 2 missing: 1\nmean: 1.75 mm\nrejected: record 3: wrong field count"
+      }
+    }
+  },
+  "schemaLabVsPythonImporter": {
+    "valid": {
+      "python": "OK 3 2",
+      "model": "OK 3 2",
+      "agree": true
+    },
+    "number": {
+      "python": "ERR record 1: invalid numeric text 'eighteen'",
+      "model": "ERR record 1: invalid numeric text",
+      "agree": true
+    },
+    "nonfinite": {
+      "python": "ERR record 1: invalid temperature",
+      "model": "ERR record 1: invalid temperature",
+      "agree": true
+    },
+    "unit": {
+      "python": "ERR record 3: invalid unit or site",
+      "model": "ERR record 3: invalid unit or site",
+      "agree": true
+    },
+    "duplicate": {
+      "python": "ERR record 3: invalid or duplicate ID",
+      "model": "ERR record 3: invalid or duplicate ID",
+      "agree": true
+    }
+  },
+  "browser": {
+    "profile": "Edge persistent profile, default_font_size 32",
+    "pages": {
+      "390": {
+        "htmlFont": "32px",
+        "docWidth": 390,
+        "sectionIndex": 10,
+        "consoleErrors": 0,
+        "internalScrollers": [
+          "PRE.",
+          "PRE.",
+          "PRE.",
+          "PRE.",
+          "PRE.",
+          "PRE.",
+          "PRE.",
+          "PRE.",
+          "PRE."
+        ]
+      },
+      "768": {
+        "htmlFont": "32px",
+        "docWidth": 768,
+        "sectionIndex": 10,
+        "consoleErrors": 0,
+        "internalScrollers": [
+          "PRE.",
+          "PRE.",
+          "PRE."
+        ]
+      },
+      "1280": {
+        "htmlFont": "32px",
+        "docWidth": 1280,
+        "sectionIndex": 10,
+        "consoleErrors": 0,
+        "internalScrollers": [
+          "PRE.",
+          "PRE."
+        ]
+      }
+    }
+  },
+  "minLabel390px": "12.4 (all ten figures/labs; chunk figure 12.7)",
+  "sweeps": {
+    "allstates": "159 states x 3 widths: no stroke-through, box-crossing, broken words, small text, outside-root or overflow; only intended subject words NaN (lab option/readout) and null (JSON figure)",
+    "wordbreak": "no broken words",
+    "boxedge": "no text crossing box edges",
+    "arrowtext": "no stroke-through-text hits"
+  },
+  "practiceLeaks": "check-practice-leaks.mjs: none",
+  "jsxCommaText": "no findings"
+}

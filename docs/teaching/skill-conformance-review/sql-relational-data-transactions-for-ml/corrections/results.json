@@ -1,0 +1,54 @@
+{
+ "date": "2026-11-27",
+ "build": "vite build --outDir dist-fix-sql (final source), served on port 5977, Edge persistent profile default_font_size 32 (html 32px, prose 23.04px)",
+ "programmes": "node scripts/verify-data-foundations.mjs with PYTHONUTF8=1: PASS; Python 3.12.8, SQLite 3.45.3; sql-select, sql-features, sql-transaction, sql-practice, sql-repair, sql-retry outputs match; 16 join variants and 4 transaction traces match native SQLite",
+ "practiceLeaks": "node docs/teaching/skill-conformance-review/sql-relational-data-transactions-for-ml/check-practice-leaks.mjs: PASS (27 phrases; 6 join states; 20 transaction states)",
+ "jsxCommaScan": "node scripts/find-jsx-comma-text.mjs on the topic entry, SqlLabs.jsx, SqlFigures.jsx, SqlDrawings.jsx: no findings",
+ "sweep": {
+  "widths": [
+   1280,
+   390,
+   768
+  ],
+  "states": 126,
+  "flagged": 0,
+  "coverage": "4 static figures; join lab LEFT/INNER x second A row x every selectable result row; keyboard Enter selects a row; transaction lab boundary x second update x steps 1-5",
+  "checks": "smallest SVG label, text-text overlap, strokes through text, marks outside the svg, literal undefined/NaN/Infinity/null, page overflow, console errors",
+  "minLabelPx": {
+   "1280 sql-relationship": 22.4,
+   "1280 sql-query-stages": 22.4,
+   "1280 sql-filter-placement": 22.4,
+   "1280 sql-aggregation": 22.4,
+   "1280 join": 22.4,
+   "1280 tx": 22.4,
+   "390 sql-relationship": 12.2,
+   "390 sql-query-stages": 12.2,
+   "390 sql-filter-placement": 12.3,
+   "390 sql-aggregation": 12.3,
+   "390 join": 12.2,
+   "390 tx": 12.3,
+   "768 sql-relationship": 22.4,
+   "768 sql-query-stages": 22.4,
+   "768 sql-filter-placement": 22.4,
+   "768 sql-aggregation": 22.4,
+   "768 join": 22.4,
+   "768 tx": 22.4
+  },
+  "consoleErrors": 0
+ },
+ "reviewerScripts": {
+  "minfont 390/768": "0 labels under 12 px in all 6 drawings (min 12.2 px at 390)",
+  "wordbreak": "no broken words",
+  "boxedge": "no text crossing box edges",
+  "arrowtext": "only hit: the visually hidden lab heading 'Why did three sensors become four result rows?' (1 px clip-path box from the shared MechanismLab) at 390; not rendered text, false positive"
+ },
+ "renderedText": "all disclosures opened at 390: no undefined/NaN/Infinity/raw TeX; the only lowercase null is the prose phrase 'null rules'; page overflow 0 after shortening the repair programme filename",
+ "screenshots": [
+  "sql-aggregation-390.png",
+  "sql-filter-placement-390.png",
+  "sql-join-390.png",
+  "sql-relationship-1280.png",
+  "state-join-duplicate-row5-1280.png",
+  "state-tx-atomic-pending-1280.png"
+ ]
+}

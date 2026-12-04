@@ -1,0 +1,412 @@
+{
+ "390": {
+  "rootFont": "32px",
+  "svgs": 74,
+  "pageIssues": [],
+  "clipped": [],
+  "docOverflow": 0,
+  "selectsNotFitting": [],
+  "consoleErrors": [],
+  "smallestText": 12,
+  "labs": [
+   {
+    "id": "ssl-graph",
+    "states": 516,
+    "drawingToControlsGap": 77,
+    "issues": [],
+    "controls": [
+     {
+      "control": "EdgeA–BB–CC–DB–D shortcut",
+      "changedDrawings": 1,
+      "distance": 77
+     },
+     {
+      "control": "B–D shortcut weight: 0",
+      "changedDrawings": 1,
+      "distance": 293
+     },
+     {
+      "control": "Hard clamping",
+      "changedDrawings": 0,
+      "distance": null
+     },
+     {
+      "control": "Soft, α = 0.8",
+      "changedDrawings": 1,
+      "distance": 512
+     },
+     {
+      "control": "Reset",
+      "changedDrawings": 0,
+      "distance": null
+     }
+    ]
+   },
+   {
+    "id": "ssl-self-training",
+    "states": 55,
+    "drawingToControlsGap": 125,
+    "issues": [],
+    "controls": [
+     {
+      "control": "Fourth unlabelled point: 3",
+      "changedDrawings": 1,
+      "distance": 125
+     },
+     {
+      "control": "Reset",
+      "changedDrawings": 0,
+      "distance": null
+     }
+    ]
+   },
+   {
+    "id": "ssl-co-training",
+    "states": 8,
+    "drawingToControlsGap": 19,
+    "issues": [],
+    "controls": [
+     {
+      "control": "Back one round",
+      "changedDrawings": 1,
+      "distance": 19
+     },
+     {
+      "control": "Next round",
+      "changedDrawings": 1,
+      "distance": 130
+     },
+     {
+      "control": "Reset",
+      "changedDrawings": 0,
+      "distance": null
+     }
+    ]
+   },
+   {
+    "id": "ssl-banknote",
+    "states": 10,
+    "drawingToControlsGap": 125,
+    "issues": [],
+    "controls": [
+     {
+      "control": "Show guesses through round: 3",
+      "changedDrawings": 1,
+      "distance": 125
+     },
+     {
+      "control": "Reset",
+      "changedDrawings": 0,
+      "distance": null
+     }
+    ]
+   },
+   {
+    "id": "ssl-consistency",
+    "states": 127,
+    "drawingToControlsGap": 125,
+    "issues": [],
+    "controls": [
+     {
+      "control": "Weak-view class-1 probability:",
+      "changedDrawings": 1,
+      "distance": 125
+     },
+     {
+      "control": "Threshold τ: 0.95",
+      "changedDrawings": 1,
+      "distance": 275
+     },
+     {
+      "control": "Strong-view class-1 probabilit",
+      "changedDrawings": 1,
+      "distance": 474
+     },
+     {
+      "control": "Reset",
+      "changedDrawings": 0,
+      "distance": null
+     }
+    ]
+   }
+  ]
+ },
+ "768": {
+  "rootFont": "32px",
+  "svgs": 74,
+  "pageIssues": [],
+  "clipped": [],
+  "docOverflow": 0,
+  "selectsNotFitting": [],
+  "consoleErrors": [],
+  "smallestText": 17.5,
+  "labs": [
+   {
+    "id": "ssl-graph",
+    "states": 516,
+    "drawingToControlsGap": 77,
+    "issues": [],
+    "controls": [
+     {
+      "control": "EdgeA–BB–CC–DB–D shortcut",
+      "changedDrawings": 1,
+      "distance": 77
+     },
+     {
+      "control": "B–D shortcut weight: 0",
+      "changedDrawings": 1,
+      "distance": 245
+     },
+     {
+      "control": "Hard clamping",
+      "changedDrawings": 0,
+      "distance": null
+     },
+     {
+      "control": "Soft, α = 0.8",
+      "changedDrawings": 1,
+      "distance": 354
+     },
+     {
+      "control": "Reset",
+      "changedDrawings": 0,
+      "distance": null
+     }
+    ]
+   },
+   {
+    "id": "ssl-self-training",
+    "states": 55,
+    "drawingToControlsGap": 77,
+    "issues": [],
+    "controls": [
+     {
+      "control": "Fourth unlabelled point: 3",
+      "changedDrawings": 1,
+      "distance": 77
+     },
+     {
+      "control": "Reset",
+      "changedDrawings": 0,
+      "distance": null
+     }
+    ]
+   },
+   {
+    "id": "ssl-co-training",
+    "states": 8,
+    "drawingToControlsGap": 19,
+    "issues": [],
+    "controls": [
+     {
+      "control": "Back one round",
+      "changedDrawings": 1,
+      "distance": 19
+     },
+     {
+      "control": "Next round",
+      "changedDrawings": 1,
+      "distance": 19
+     },
+     {
+      "control": "Reset",
+      "changedDrawings": 0,
+      "distance": null
+     }
+    ]
+   },
+   {
+    "id": "ssl-banknote",
+    "states": 10,
+    "drawingToControlsGap": 77,
+    "issues": [],
+    "controls": [
+     {
+      "control": "Show guesses through round: 3",
+      "changedDrawings": 1,
+      "distance": 77
+     },
+     {
+      "control": "Reset",
+      "changedDrawings": 0,
+      "distance": null
+     }
+    ]
+   },
+   {
+    "id": "ssl-consistency",
+    "states": 127,
+    "drawingToControlsGap": 77,
+    "issues": [],
+    "controls": [
+     {
+      "control": "Weak-view class-1 probability:",
+      "changedDrawings": 1,
+      "distance": 77
+     },
+     {
+      "control": "Threshold τ: 0.95",
+      "changedDrawings": 1,
+      "distance": 227
+     },
+     {
+      "control": "Strong-view class-1 probabilit",
+      "changedDrawings": 1,
+      "distance": 426
+     },
+     {
+      "control": "Reset",
+      "changedDrawings": 0,
+      "distance": null
+     }
+    ]
+   }
+  ]
+ },
+ "1280": {
+  "rootFont": "32px",
+  "svgs": 74,
+  "pageIssues": [],
+  "clipped": [],
+  "docOverflow": 0,
+  "selectsNotFitting": [],
+  "consoleErrors": [],
+  "smallestText": 17.5,
+  "labs": [
+   {
+    "id": "ssl-graph",
+    "states": 516,
+    "drawingToControlsGap": 77,
+    "issues": [],
+    "controls": [
+     {
+      "control": "EdgeA–BB–CC–DB–D shortcut",
+      "changedDrawings": 1,
+      "distance": 77
+     },
+     {
+      "control": "B–D shortcut weight: 0",
+      "changedDrawings": 1,
+      "distance": 245
+     },
+     {
+      "control": "Hard clamping",
+      "changedDrawings": 0,
+      "distance": null
+     },
+     {
+      "control": "Soft, α = 0.8",
+      "changedDrawings": 1,
+      "distance": 354
+     },
+     {
+      "control": "Reset",
+      "changedDrawings": 0,
+      "distance": null
+     }
+    ]
+   },
+   {
+    "id": "ssl-self-training",
+    "states": 55,
+    "drawingToControlsGap": 77,
+    "issues": [],
+    "controls": [
+     {
+      "control": "Fourth unlabelled point: 3",
+      "changedDrawings": 1,
+      "distance": 77
+     },
+     {
+      "control": "Reset",
+      "changedDrawings": 0,
+      "distance": null
+     }
+    ]
+   },
+   {
+    "id": "ssl-co-training",
+    "states": 8,
+    "drawingToControlsGap": 19,
+    "issues": [],
+    "controls": [
+     {
+      "control": "Back one round",
+      "changedDrawings": 1,
+      "distance": 19
+     },
+     {
+      "control": "Next round",
+      "changedDrawings": 1,
+      "distance": 19
+     },
+     {
+      "control": "Reset",
+      "changedDrawings": 0,
+      "distance": null
+     }
+    ]
+   },
+   {
+    "id": "ssl-banknote",
+    "states": 10,
+    "drawingToControlsGap": 77,
+    "issues": [],
+    "controls": [
+     {
+      "control": "Show guesses through round: 3",
+      "changedDrawings": 1,
+      "distance": 77
+     },
+     {
+      "control": "Reset",
+      "changedDrawings": 0,
+      "distance": null
+     }
+    ]
+   },
+   {
+    "id": "ssl-consistency",
+    "states": 127,
+    "drawingToControlsGap": 77,
+    "issues": [],
+    "controls": [
+     {
+      "control": "Weak-view class-1 probability:",
+      "changedDrawings": 1,
+      "distance": 77
+     },
+     {
+      "control": "Threshold τ: 0.95",
+      "changedDrawings": 1,
+      "distance": 227
+     },
+     {
+      "control": "Strong-view class-1 probabilit",
+      "changedDrawings": 1,
+      "distance": 378
+     },
+     {
+      "control": "Reset",
+      "changedDrawings": 0,
+      "distance": null
+     }
+    ]
+   }
+  ]
+ },
+ "programs": {
+  "graph-solutions.py": {
+   "codeMatchesFile": true,
+   "expectedMatchesRun": true
+  },
+  "cotrain-categories.py": {
+   "codeMatchesFile": true,
+   "expectedMatchesRun": true
+  },
+  "banknote-experiment.py": {
+   "codeMatchesFile": true,
+   "expectedMatchesRun": true
+  }
+ }
+}

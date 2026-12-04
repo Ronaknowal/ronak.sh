@@ -1,18 +1,20 @@
 .wc-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:12px; margin:16px 0; }
-.wc-state { border:1px solid #343830; padding:14px; border-radius:6px; background:#131612; min-width:0; overflow-wrap:anywhere; }
+.wc-state { border:1px solid #39332a; padding:14px; border-radius:6px; background:#14130f; min-width:0; overflow-wrap:anywhere; }
 .wc-state strong { display:block; color:#e2cf9e; margin-bottom:8px; }
-.wc-state code { color:#a5d3ac; white-space:pre-wrap; }
-.wc-lab { margin:28px 0; border:1px solid #474938; border-radius:8px; background:#101410; padding:clamp(16px,3vw,26px); }
-.wc-lab h3 { margin-top:0; color:#e3d8b9; }
-.wc-lab p { line-height:1.75; color:#bebfb6; }
+.wc-state code { color:#e0c685; white-space:pre-wrap; }
+/* Inline in the reading flow: no frame, fill or padding. The title is visually hidden but
+   remains the section's heading and accessible name. */
+.wc-lab { margin:28px 0; }
+.wc-lab > .wc-lab-label { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+.wc-lab p { line-height:1.75; color:#c9c3b5; }
 .wc-lab label { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:12px 0; color:#d7d3c3; }
-.wc-lab select,.wc-lab button { font:inherit; background:#22291f; color:#e7dfc7; padding:8px 12px; border:1px solid #5c634a; border-radius:4px; max-width:100%; }
+.wc-lab select,.wc-lab button { font:inherit; background:#191711; color:#e7dfc7; padding:8px 12px; border:1px solid #726345; border-radius:4px; max-width:100%; }
 .wc-lab button { cursor:pointer; }
 .wc-lab button:disabled { opacity:.45; cursor:default; }
 .wc-lab[data-investigation^="thread-"] :is(button,select) { min-height:44px; }
 .wc-lab :is(button,select):focus-visible { outline:2px solid #e1ba6e; outline-offset:3px; }
 .wc-controls { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; }
-.wc-feedback { border-left:3px solid #afbf80; padding:10px 16px; background:#1c2319; }
+.wc-feedback { border-left:3px solid #ac8b48; padding:10px 16px; background:#1a1812; }
 .wc-timeline { list-style:none; padding:0; counter-reset:wc-step; }
-.wc-timeline li { counter-increment:wc-step; border-left:2px solid #69754e; padding:8px 12px; margin-left:12px; color:#bfc8b4; }
+.wc-timeline li { counter-increment:wc-step; border-left:2px solid #726345; padding:8px 12px; margin-left:12px; color:#c9c3b5; }
 .wc-timeline li::before { content:counter(wc-step) ". "; color:#dec289; }

@@ -1,6 +1,6 @@
 """Restart a small stochastic CPU training run at a completed-update boundary.
 
-Install torch. Run python exact_resume.py. No dataset/model downloads. All data
+Install torch==2.6.0. Run python exact_resume.py. No dataset/model downloads. All data
 are constructed to test state continuation, not predictive generalization.
 """
 import copy
@@ -112,7 +112,7 @@ def restore(state, omit=None):
 
 
 def atomic_save(state, destination):
-    # Same-directory replacement prevents exposing a partially written new file.
+    # Same-directory replacement prevents exposing a partially written file.
     # It is not a promise of crash durability on every filesystem/storage service.
     temporary = destination.with_suffix(".tmp")
     torch.save(state, temporary)
@@ -120,10 +120,10 @@ def atomic_save(state, destination):
 
 
 def scalar_trace(interrupt=3, omit="none", momentum=.8):
-    """Browser's constructed scalar experiment, with an explicit small RNG.
+    """The lesson's scalar lab as a function, with an explicit small RNG.
 
     g=(w*x-y)*x for half-squared error; v=mu*v+g; w-=lr*v.
-    y=2*x_original; tiny input noise comes from an LCG, not PyTorch dropout.
+    y=2*x_clean; tiny input noise comes from an LCG, not PyTorch dropout.
     """
     initial = {"w": .5, "v": 0., "cursor": 0, "rng": 7, "clock": 0}
     order = [2, 0, 3, 1]
@@ -188,7 +188,7 @@ def run():
     return {"torch": torch.__version__, "device": "cpu", "dtype": "float64", "interrupt_after_update": 5,
             "compared_next_updates": 7, "complete_resume_max_parameter_error": 0.0,
             "next_ids": resumed_trace[0]["ids"], "next_loss": resumed_trace[0]["loss"],
-            "omissions": omissions, "scalar_fixture": complete_scalar}
+            "omissions": omissions, "scalar_model": complete_scalar}
 
 
 if __name__ == "__main__":

@@ -1,0 +1,270 @@
+{
+ "python": "3.12.8",
+ "checks": [
+  {
+   "name": "program iterProtocol",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "program iterYield",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "program iterExpressions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "program iterPipeline",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "program iterBatches",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "program iterTools",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "program iterCustom",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "program iterDelegate",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "program iterSend",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "program iterPractice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "program frame",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "program pull",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "program tee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "program alarm",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "s3 load(missing) raises only when the loop starts",
+   "ok": true,
+   "detail": "['created', 'FileNotFoundError']"
+  },
+  {
+   "name": "s3 after the error the generator is closed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "genexp leftmost open(missing) raises at construction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "batches(range(10), 4)",
+   "ok": true,
+   "detail": "[(0, 1, 2, 3), (4, 5, 6, 7), (8, 9)]"
+  },
+  {
+   "name": "zip(batches(..., -1), 'ab') raises at the first next, not at zip()",
+   "ok": true,
+   "detail": "['zip built', 'ValueError']"
+  },
+  {
+   "name": "with inside a generator: file still open after one next",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "with inside a generator: close() closes the file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "contextlib.closing closes the generator and file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "eager list: nothing uploaded before ValueError",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "lazy generator: 18.0 uploaded before ValueError",
+   "ok": true,
+   "detail": "[18.0]"
+  },
+  {
+   "name": "tee sum(a) then count(b) gives both answers",
+   "ok": true,
+   "detail": "499500, 1000"
+  },
+  {
+   "name": "after sum(a), b still yields all 1000 values",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "__getitem__ sequence protocol makes an object iterable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "iter(callable, sentinel) reads chunks",
+   "ok": true,
+   "detail": "['abc', 'def', 'g']"
+  },
+  {
+   "name": "frame lab: created state has start but not remaining",
+   "ok": true,
+   "detail": "('GEN_CREATED', {'start': 2})"
+  },
+  {
+   "name": "frame lab: suspended on line 5 (yield) with remaining 2 then 1",
+   "ok": true,
+   "detail": "[(2, 'GEN_SUSPENDED', 5, {'start': 2, 'remaining': 2}), (1, 'GEN_SUSPENDED', 5, {'start': 2, 'remaining': 1})]"
+  },
+  {
+   "name": "frame lab: cleanup not run after the last item, run on the next request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "frame lab: close after start runs finally",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "frame lab: close before start skips finally",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tee lab opening: a reads twice, 2 held",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tee lab: alternating holds at most 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tee lab: a reads all 8, 8 held",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "leak scan: 'missing-readings' absent before section 10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "leak scan: 'range(10)' absent before section 10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "leak scan: '(8, 9)' absent before section 10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "leak scan: '-1)' absent before section 10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "leak scan: 'zip(batches' absent before section 10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "leak scan: 'log_lines' absent before section 10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "leak scan: 'closing(' absent before section 10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "leak scan: 'upload' absent before section 10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "leak scan: '\"x\"' absent before section 10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "leak scan: '499500' absent before section 10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "leak scan: 'sum(a)' absent before section 10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "leak scan: '1,000,000' absent before section 10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "leak scan: 'nsmallest' absent before section 10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rendered text has no literal undefined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rendered text has no literal NaN",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rendered text has no literal null",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rendered text has no literal Infinity",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

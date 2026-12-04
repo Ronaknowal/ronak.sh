@@ -1,0 +1,111 @@
+{
+  "base": "http://localhost:5971",
+  "when": "2026-11-27T10:14:41.941Z",
+  "runs": {
+    "real32-1280": {
+      "errors": [],
+      "problems": [],
+      "states": 125,
+      "opening": {
+        "thread-race": "Finished: two increments ran but the counter is 1. B's write replaced a result it never read.",
+        "thread-condition": "The producer takes the lock, appends 7 and calls notify(). C1 leaves the wait set but cannot run until the lock is free.",
+        "thread-deadlock": "B acquires L2."
+      },
+      "fonts": {
+        "html": "32px",
+        "prose": "32px",
+        "columnEm": 23.75
+      },
+      "figureMinLabel": 24.96,
+      "overflow": 0,
+      "tablesScrolling": [],
+      "codeScrolling": 0,
+      "labMinLabel": 24.96,
+      "answerLeaks": []
+    },
+    "real32-768": {
+      "errors": [],
+      "problems": [],
+      "states": 125,
+      "opening": {
+        "thread-race": "Finished: two increments ran but the counter is 1. B's write replaced a result it never read.",
+        "thread-condition": "The producer takes the lock, appends 7 and calls notify(). C1 leaves the wait set but cannot run until the lock is free.",
+        "thread-deadlock": "B acquires L2."
+      },
+      "fonts": {
+        "html": "32px",
+        "prose": "32px",
+        "columnEm": 21.6
+      },
+      "figureMinLabel": 24.96,
+      "overflow": 0,
+      "tablesScrolling": [],
+      "codeScrolling": 0,
+      "labMinLabel": 24.96,
+      "answerLeaks": []
+    },
+    "real32-390": {
+      "errors": [],
+      "problems": [],
+      "states": 225,
+      "opening": {
+        "thread-race": "Finished: two increments ran but the counter is 1. B's write replaced a result it never read.",
+        "thread-condition": "The producer takes the lock, appends 7 and calls notify(). C1 leaves the wait set but cannot run until the lock is free.",
+        "thread-deadlock": "B acquires L2."
+      },
+      "fonts": {
+        "html": "32px",
+        "prose": "32px",
+        "columnEm": 10.94
+      },
+      "figureMinLabel": 12.792,
+      "overflow": 0,
+      "tablesScrolling": [],
+      "codeScrolling": 7,
+      "labMinLabel": 13.65,
+      "answerLeaks": []
+    },
+    "default-1280": {
+      "errors": [],
+      "problems": [],
+      "states": 3,
+      "opening": {
+        "thread-race": "Finished: two increments ran but the counter is 1. B's write replaced a result it never read.",
+        "thread-condition": "The producer takes the lock, appends 7 and calls notify(). C1 leaves the wait set but cannot run until the lock is free.",
+        "thread-deadlock": "B acquires L2."
+      },
+      "fonts": {
+        "html": "16px",
+        "prose": "16px",
+        "columnEm": 47.5
+      },
+      "figureMinLabel": 12.48,
+      "overflow": 0,
+      "tablesScrolling": [],
+      "codeScrolling": 0,
+      "labMinLabel": 12.48,
+      "answerLeaks": []
+    },
+    "default-390": {
+      "errors": [],
+      "problems": [],
+      "states": 225,
+      "opening": {
+        "thread-race": "Finished: two increments ran but the counter is 1. B's write replaced a result it never read.",
+        "thread-condition": "The producer takes the lock, appends 7 and calls notify(). C1 leaves the wait set but cannot run until the lock is free.",
+        "thread-deadlock": "B acquires L2."
+      },
+      "fonts": {
+        "html": "16px",
+        "prose": "16px",
+        "columnEm": 21.88
+      },
+      "figureMinLabel": 12.48,
+      "overflow": 0,
+      "tablesScrolling": [],
+      "codeScrolling": 7,
+      "labMinLabel": 12.48,
+      "answerLeaks": []
+    }
+  }
+}

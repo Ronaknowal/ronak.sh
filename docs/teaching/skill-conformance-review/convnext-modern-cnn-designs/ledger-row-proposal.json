@@ -1,0 +1,323 @@
+{
+  "revision": 6,
+  "deliveryMode": "full",
+  "record": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-revision.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-12-03T17:35:42.000Z",
+    "manuscript": "src/learn/data/topics/convnext-modern-cnn-designs.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/ConvNeXtDrawings.jsx",
+    "files": {
+      "src/learn/data/topics/convnext-modern-cnn-designs.jsx": "4f2a0b58491455a60e41f46851dd5b3f3206bcfaa4ad49d74f27bc2912ef4a02",
+      "src/learn/components/lesson-labs/ConvNeXtDrawings.jsx": "d2323dde9acde39ab38a6a016cac54557ddd30e20843bdef85fd0ff0000418e7",
+      "src/learn/components/lesson-labs/ConvNeXtLabs.jsx": "0e7ff0979c28701ba3faf6df5b412e6a05a688fe172831d90e2d270011a1739a",
+      "src/learn/components/lesson-labs/convnext.css": "c709208909f212d58b2156b03b04b27d98cb244b7aed3730fdf54787fa72a0b0",
+      "src/learn/components/lesson-labs/convnext-flow.css": "3347cdfd58de8a1149607d20513eeb1719b1613e72782ae7e821b86a0a7ea573",
+      "src/learn/data/convnext-models.js": "b0cfb9910170a6873f506834236966fbc81dc8e724d06cc023a47643a7e3aaa1",
+      "src/learn/data/convnext-measurements.json": "436fc8d9139e89b30ed25a9b6132115dd947eaf4a92005cc46e963f68e561ecd",
+      "public/learn-assets/convnext-modern-cnn-designs/block-check-results.json": "8f6d60c1448874a52f870ffd2c9ef4be90d6bb9892b4cb94d845855141efd206",
+      "public/learn-assets/convnext-modern-cnn-designs/calculated-inputs.json": "ead661c7bb067947f7bd81a2e699cb446d7e7e8ddc9954b115aeef4dd7061243",
+      "public/learn-assets/convnext-modern-cnn-designs/convnext-blocks.py": "68f3903dfdd21652afe6067a4e1213a4abb5f1db60bb60c51788220d2c7227ce",
+      "public/learn-assets/convnext-modern-cnn-designs/convnext-worked-block.py": "71445021e9e112dd976a87ce97b7e1d9f4949265573cf811f6f9a2951725ef79",
+      "public/learn-assets/convnext-modern-cnn-designs/convnext_library_bridge.py": "63618cc69044a8b4974dbf0cc411780f71bb9dd90467d1fb0c33e32b3253e958",
+      "public/learn-assets/convnext-modern-cnn-designs/data-provenance.md": "d5c8876179e49032afcda0e31b5cae0e9654eb1f287384b32b13d71ad11d2a7d",
+      "public/learn-assets/convnext-modern-cnn-designs/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "public/learn-assets/convnext-modern-cnn-designs/masked-reconstruction.py": "232a5f6092c89019664de0ce3cc8285395fd6d2d7fa02a3218789abb4844aab2",
+      "public/learn-assets/convnext-modern-cnn-designs/saved-models.json": "e4bf99e8dc4ac9ffe10c0a849b4eaac818dd0cf633051c9e41bce04bd2dd97c3",
+      "public/learn-assets/convnext-modern-cnn-designs/scalar-loop-check-results.json": "acb092164b170d93bae7d55550fbac609cb8612555dbd319e228bfbf1dd3ca24",
+      "public/learn-assets/convnext-modern-cnn-designs/scalar-loop-checks.py": "7170d2c17a589697f2b741d1d72248ed80c3f80197063a2e2bda3f82090425c9"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "nextAction": "Skill-conformance fixes applied (docs/teaching/skill-conformance-review/convnext-modern-cnn-designs/review.md, Corrections, closure rounds 2 and 3); independent closure review next.",
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "content-first",
+      "record": "docs/teaching/drafts/convnext-modern-cnn-designs/design.md",
+      "content": {
+        "status": "complete",
+        "manuscript": "docs/teaching/drafts/convnext-modern-cnn-designs/lesson.md",
+        "visualSpecifications": "docs/teaching/drafts/convnext-modern-cnn-designs/visual-specifications.md",
+        "files": {
+          "docs/teaching/drafts/convnext-modern-cnn-designs/author-check-results.json": "a2435ab6c8db3414dbdd696b8ad86ff473424c140ea5f624a4b40d31441e7263",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/author-checks.py": "533827c9a1e5e7ae031e5250ad31e5a6e3c94d0f4d634f965d410f1acbc05497",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/block-check-results.json": "8f6d60c1448874a52f870ffd2c9ef4be90d6bb9892b4cb94d845855141efd206",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/calculated-inputs.json": "ead661c7bb067947f7bd81a2e699cb446d7e7e8ddc9954b115aeef4dd7061243",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/convnext-blocks.py": "b60eda661e5572b5f2731c4628fdb0dbf6b472acbd208196ffe2ee30c892df4e",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/data-provenance.md": "3833e0e663de6b6d90bd6d671c0e15edde5d8bc740005854ce4aee16cdb13aa3",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/design.md": "b99241910320b76da2f0ae7450483cd3e647c01b6d19a74f5c7af3ecb891ca39",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/lesson.md": "68c8e64e536269a97f8f188bea3e9c0332911cf31f4be6cfbbb630d81487a3b3",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/masked-reconstruction.py": "3ffa2afa8d9b71b82adde610192955ba3ef4f4e9609401f0fb6223aabd153417",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/visual-specifications.md": "81f8dc527fe35fb9b8ec337efe757aeef8c0c04d92233909e3178608aed9d958"
+        },
+        "completedAt": "2026-09-13T01:32:30.970Z"
+      },
+      "implementation": {
+        "status": "not-started"
+      },
+      "nextAction": "On an explicit finish request, pass --work finish and consume the complete manuscript, specifications, design/research and offline inputs. Implement the lesson and visuals/labs, execute final displayed programs, complete independent correctness and learning-experience review, applicable fixes/checks and integration. Content is complete; implementation has not started."
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "content-first",
+      "record": "docs/teaching/drafts/convnext-modern-cnn-designs/design.md",
+      "content": {
+        "status": "complete",
+        "manuscript": "docs/teaching/drafts/convnext-modern-cnn-designs/lesson.md",
+        "visualSpecifications": "docs/teaching/drafts/convnext-modern-cnn-designs/visual-specifications.md",
+        "files": {
+          "docs/teaching/drafts/convnext-modern-cnn-designs/author-check-results.json": "a2435ab6c8db3414dbdd696b8ad86ff473424c140ea5f624a4b40d31441e7263",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/author-checks.py": "533827c9a1e5e7ae031e5250ad31e5a6e3c94d0f4d634f965d410f1acbc05497",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/block-check-results.json": "8f6d60c1448874a52f870ffd2c9ef4be90d6bb9892b4cb94d845855141efd206",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/calculated-inputs.json": "ead661c7bb067947f7bd81a2e699cb446d7e7e8ddc9954b115aeef4dd7061243",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/convnext-blocks.py": "b60eda661e5572b5f2731c4628fdb0dbf6b472acbd208196ffe2ee30c892df4e",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/data-provenance.md": "3833e0e663de6b6d90bd6d671c0e15edde5d8bc740005854ce4aee16cdb13aa3",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/design.md": "d27f6feb4f118807b07f02c25cd46e7860416c50cd0f020175120983498b3e55",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/lesson.md": "b12a3312ab87fcd44ba9ac863c7b973de52882ec8f98eba313e3403838113420",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/masked-reconstruction.py": "3ffa2afa8d9b71b82adde610192955ba3ef4f4e9609401f0fb6223aabd153417",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/visual-specifications.md": "503f546280f5b9a60a60b4b5cd09fb1ea823d9430acbd8ebaa45d83cd534f540"
+        },
+        "completedAt": "2026-09-21T15:07:05.772Z"
+      },
+      "implementation": {
+        "status": "not-started"
+      },
+      "nextAction": "Content and topic-specific live-exploration specifications are complete. Under an authorized finish request, implement the prepared packet without learner prediction inputs or gates, then complete model/runtime, independent, accessibility and production review. See docs/teaching/LIVE-EXPLORATION-PREPARED-CONTENT.md."
+    },
+    {
+      "revision": 3,
+      "deliveryMode": "content-first",
+      "record": "docs/teaching/DEEP-LEARNING-SEQUENCE-IMPLEMENTATION.md",
+      "content": {
+        "status": "complete",
+        "manuscript": "docs/teaching/drafts/convnext-modern-cnn-designs/lesson.md",
+        "visualSpecifications": "docs/teaching/drafts/convnext-modern-cnn-designs/visual-specifications.md",
+        "files": {
+          "docs/teaching/drafts/convnext-modern-cnn-designs/author-check-results.json": "a2435ab6c8db3414dbdd696b8ad86ff473424c140ea5f624a4b40d31441e7263",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/author-checks.py": "533827c9a1e5e7ae031e5250ad31e5a6e3c94d0f4d634f965d410f1acbc05497",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/block-check-results.json": "8f6d60c1448874a52f870ffd2c9ef4be90d6bb9892b4cb94d845855141efd206",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/calculated-inputs.json": "ead661c7bb067947f7bd81a2e699cb446d7e7e8ddc9954b115aeef4dd7061243",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/convnext-blocks.py": "b60eda661e5572b5f2731c4628fdb0dbf6b472acbd208196ffe2ee30c892df4e",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/data-provenance.md": "3833e0e663de6b6d90bd6d671c0e15edde5d8bc740005854ce4aee16cdb13aa3",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/design.md": "6d7cda973959fa89ed1ea7c1de814bd264f6ba927d2b14a5472c3c494a49e223",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/lesson.md": "909676524ee278714653cfa918e585e4f68212969e8834243f5b1b4f1ecef08c",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/masked-reconstruction.py": "3ffa2afa8d9b71b82adde610192955ba3ef4f4e9609401f0fb6223aabd153417",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/visual-specifications.md": "5ffeb45b0264401c3eb770ef4372c6daa2563d99ea118e492391fb6987d7b22e",
+          "docs/teaching/drafts/convnext-modern-cnn-designs/convnext_library_bridge.py": "a66031470ef8b9b223d6e7eca2f6ad7f20cbbc1efd3a974f8c0bffd08d08ad54"
+        },
+        "completedAt": "2026-09-21T21:02:01.458Z"
+      },
+      "implementation": {
+        "status": "complete",
+        "reviewedFiles": {
+          "src/learn/data/topics/convnext-modern-cnn-designs.jsx": "bfedbb1e54cd1397ef1b0c27c05c671787f86d6d7579ac837e5facd4924a8e73",
+          "src/learn/components/lesson-labs/ConvNeXtLabs.jsx": "2f9ff9755b0d3e9c3ef645be6ed67c83b3d5cc9dad0c5e48b09b9c9d37d0792c",
+          "src/learn/components/lesson-labs/convnext.css": "befbaa5b4d07c0da12cc17ceb7adfe8f94be7986564de61dcc85307def107ce2",
+          "src/learn/data/curriculum/blueprints/convnext-modern-cnn-designs.js": "5a707cec701d11c890327083d64d44c5d3f545b75ff9a3d40881e8caa097601d",
+          "src/learn/data/convnext-models.js": "c19b8aa44bcb736828ae978e8f1efb8904571d2a854e8ae3621400491be9642b",
+          "src/learn/data/convnext-measurements.json": "66a5da7104b7a1e140a63964658f5cdffca38547e2c773b059a7e42377ec85fb",
+          "public/learn-assets/convnext-modern-cnn-designs/author-check-results.json": "a2435ab6c8db3414dbdd696b8ad86ff473424c140ea5f624a4b40d31441e7263",
+          "public/learn-assets/convnext-modern-cnn-designs/author-checks.py": "533827c9a1e5e7ae031e5250ad31e5a6e3c94d0f4d634f965d410f1acbc05497",
+          "public/learn-assets/convnext-modern-cnn-designs/block-check-results.json": "8f6d60c1448874a52f870ffd2c9ef4be90d6bb9892b4cb94d845855141efd206",
+          "public/learn-assets/convnext-modern-cnn-designs/calculated-inputs.json": "ead661c7bb067947f7bd81a2e699cb446d7e7e8ddc9954b115aeef4dd7061243",
+          "public/learn-assets/convnext-modern-cnn-designs/convnext-blocks.py": "b60eda661e5572b5f2731c4628fdb0dbf6b472acbd208196ffe2ee30c892df4e",
+          "public/learn-assets/convnext-modern-cnn-designs/convnext_library_bridge.py": "a66031470ef8b9b223d6e7eca2f6ad7f20cbbc1efd3a974f8c0bffd08d08ad54",
+          "public/learn-assets/convnext-modern-cnn-designs/data-provenance.md": "3833e0e663de6b6d90bd6d671c0e15edde5d8bc740005854ce4aee16cdb13aa3",
+          "public/learn-assets/convnext-modern-cnn-designs/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "public/learn-assets/convnext-modern-cnn-designs/masked-reconstruction.py": "3ffa2afa8d9b71b82adde610192955ba3ef4f4e9609401f0fb6223aabd153417",
+          "public/learn-assets/convnext-modern-cnn-designs/native-verification.json": "dd63cd5eaec3178ac4d27c3ffa90cd4ba7ef67858278477a43624f110e1a1bde",
+          "public/learn-assets/convnext-modern-cnn-designs/saved-models.json": "bcfce5d210555ecea52050c1aacad564eab6d558f0b0af55e6f22e3fd2b95d9a",
+          "scripts/generate-convnext-lesson.mjs": "6eb49d66b89d1bd88c179ef50fe0ab14e1dfe03af1621711d8792ae18ebfabe3"
+        },
+        "completedAt": "2026-09-22T05:58:21.735Z"
+      },
+      "nextAction": "Both phases complete for this revision. Reuse the current independent/native/browser evidence in the implementation record. Next unimplemented module topic is Attention Mechanism (Bahdanau, Luong), only under a new user-scoped finish request."
+    },
+    {
+      "revision": 4,
+      "deliveryMode": "full",
+      "record": "docs/teaching/concept-intuition/convnext-modern-cnn-designs/review.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-26T16:07:53.779Z",
+        "manuscript": "docs/teaching/drafts/convnext-modern-cnn-designs/lesson.md",
+        "visualSpecifications": "docs/teaching/concept-intuition/convnext-modern-cnn-designs/review.md",
+        "files": {
+          "docs/teaching/drafts/convnext-modern-cnn-designs/lesson.md": "2d3bbfeedb3288dc8f0fcbc469217c5731f657087466de4e193905912c16fa63",
+          "docs/teaching/concept-intuition/convnext-modern-cnn-designs/review.md": "fa82779b778048a5ad80a86ee8d2431c8f0af83a803217fedaafc8831f7e0986",
+          "docs/teaching/concept-intuition/convnext-modern-cnn-designs/author-checks.json": "37ddc4aee6ee44c77ed9f029b2a965381241b8cc285067deee3750977d56ee21",
+          "src/learn/data/topics/convnext-modern-cnn-designs.jsx": "d8561400e1c3aacb9e3a992dc6e75506b436044fbcd03d0fc0cc01fd223ef061",
+          "src/learn/components/lesson-labs/ConvNeXtIntuitionFigures.jsx": "f581a43af1f57718930d8502ba2f229fcb3017000aebb34fd86cf4e7d3bda17d",
+          "src/learn/components/lesson-labs/convnext-intuition.css": "1215d206995dbd34284be49872e17008d08db2bf3a33eb90286ed2a2cfef10f4",
+          "scripts/generate-convnext-lesson.mjs": "67bbc054144291bd309771398f2aafe3144eee813b152a6f40146384730e3f9b"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-26T16:12:08.527Z",
+        "reviewedFiles": {
+          "docs/teaching/drafts/convnext-modern-cnn-designs/lesson.md": "2d3bbfeedb3288dc8f0fcbc469217c5731f657087466de4e193905912c16fa63",
+          "docs/teaching/concept-intuition/convnext-modern-cnn-designs/review.md": "fa82779b778048a5ad80a86ee8d2431c8f0af83a803217fedaafc8831f7e0986",
+          "docs/teaching/concept-intuition/convnext-modern-cnn-designs/author-checks.json": "37ddc4aee6ee44c77ed9f029b2a965381241b8cc285067deee3750977d56ee21",
+          "src/learn/data/topics/convnext-modern-cnn-designs.jsx": "d8561400e1c3aacb9e3a992dc6e75506b436044fbcd03d0fc0cc01fd223ef061",
+          "src/learn/components/lesson-labs/ConvNeXtIntuitionFigures.jsx": "f581a43af1f57718930d8502ba2f229fcb3017000aebb34fd86cf4e7d3bda17d",
+          "src/learn/components/lesson-labs/convnext-intuition.css": "1215d206995dbd34284be49872e17008d08db2bf3a33eb90286ed2a2cfef10f4",
+          "scripts/generate-convnext-lesson.mjs": "67bbc054144291bd309771398f2aafe3144eee813b152a6f40146384730e3f9b",
+          "docs/teaching/concept-intuition/convnext-modern-cnn-designs/independent-review.md": "33d0ee0d89cd5ce928262529e60910a9f2a3ee7a4a1f036ec295e1386ca0be37",
+          "scripts/review-convolution-sequence-intuition.mjs": "4b0e76a35ef4ecc4904244361dd2b381bf93f18b90168612d7ba41e4c7b3ce06",
+          "docs/teaching/concept-intuition/convnext-modern-cnn-designs/independent-checks.json": "ae457ab4617b7febb7d0c9fd8cafe4191263a5aab73f70a99c0ae9348e7f42a3",
+          "docs/teaching/concept-intuition/convnext-modern-cnn-designs/browser-checks.json": "f7100ebd6041510937ed8dee856abbf14cea9481cdab0466dfb15d629f52f998",
+          "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+          "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+          "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+          "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+          "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+          "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+          "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+          "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+          "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+          "scripts/lib/lesson-opening-annotations.mjs": "b88656acef65c27dc1c34921a2b9df6e6e1dc3aa849d84692fb4b6f6bd47a990",
+          "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+          "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+          "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+          "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+          "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+          "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+          "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+        },
+        "evidence": {
+          "author": "docs/teaching/concept-intuition/convnext-modern-cnn-designs/author-checks.json",
+          "independent": "docs/teaching/concept-intuition/convnext-modern-cnn-designs/independent-checks.json",
+          "browser": "docs/teaching/concept-intuition/convnext-modern-cnn-designs/browser-checks.json",
+          "integration": "docs/teaching/concept-intuition/integration-checks.json"
+        },
+        "presentationReviews": [
+          "docs/teaching/lesson-navigation/presentation-review.json",
+          "docs/teaching/lesson-endings/presentation-review.json",
+          "docs/teaching/lesson-code-access/presentation-review.json",
+          "docs/teaching/lesson-code-access/copy-feedback-review.json"
+        ]
+      },
+      "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+    },
+    {
+      "revision": 5,
+      "deliveryMode": "full",
+      "record": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-revision.md",
+      "content": {
+        "status": "complete",
+        "manuscript": "src/learn/data/topics/convnext-modern-cnn-designs.jsx",
+        "visualSpecifications": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-revision.md",
+        "completedAt": "2026-10-04T19:36:41.990Z",
+        "files": {
+          "src/learn/data/topics/convnext-modern-cnn-designs.jsx": "da3c0578cb1bb1733aa27d2def05050a2d2bc452c905837b961a794cd1358d95",
+          "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-revision.md": "b608dea4fc96fc7f59cf46b78b5869a613eb335a843b9e9fc99f74e599e4cf88",
+          "public/learn-assets/convnext-modern-cnn-designs/author-check-results.json": "a2435ab6c8db3414dbdd696b8ad86ff473424c140ea5f624a4b40d31441e7263",
+          "public/learn-assets/convnext-modern-cnn-designs/author-checks.py": "f717b203059763c10b8c3e48b5ec1d86bf2c74e13b74cdc62bb85ff4270bba96",
+          "public/learn-assets/convnext-modern-cnn-designs/block-check-results.json": "8f6d60c1448874a52f870ffd2c9ef4be90d6bb9892b4cb94d845855141efd206",
+          "public/learn-assets/convnext-modern-cnn-designs/calculated-inputs.json": "ead661c7bb067947f7bd81a2e699cb446d7e7e8ddc9954b115aeef4dd7061243",
+          "public/learn-assets/convnext-modern-cnn-designs/convnext-blocks.py": "68f3903dfdd21652afe6067a4e1213a4abb5f1db60bb60c51788220d2c7227ce",
+          "public/learn-assets/convnext-modern-cnn-designs/convnext-worked-block.py": "71445021e9e112dd976a87ce97b7e1d9f4949265573cf811f6f9a2951725ef79",
+          "public/learn-assets/convnext-modern-cnn-designs/convnext_library_bridge.py": "63618cc69044a8b4974dbf0cc411780f71bb9dd90467d1fb0c33e32b3253e958",
+          "public/learn-assets/convnext-modern-cnn-designs/data-provenance.md": "5f1e6d8fdaa01dbb85c9d258edb08f3d6a302bbcc3b0399f367a9eaba31a2942",
+          "public/learn-assets/convnext-modern-cnn-designs/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "public/learn-assets/convnext-modern-cnn-designs/masked-reconstruction.py": "232a5f6092c89019664de0ce3cc8285395fd6d2d7fa02a3218789abb4844aab2",
+          "public/learn-assets/convnext-modern-cnn-designs/native-verification.json": "dd63cd5eaec3178ac4d27c3ffa90cd4ba7ef67858278477a43624f110e1a1bde",
+          "public/learn-assets/convnext-modern-cnn-designs/saved-models.json": "e4bf99e8dc4ac9ffe10c0a849b4eaac818dd0cf633051c9e41bce04bd2dd97c3",
+          "src/learn/data/convnext-models.js": "b0cfb9910170a6873f506834236966fbc81dc8e724d06cc023a47643a7e3aaa1",
+          "src/learn/data/convnext-measurements.json": "436fc8d9139e89b30ed25a9b6132115dd947eaf4a92005cc46e963f68e561ecd"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-10-04T20:07:38.870Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/convnext-modern-cnn-designs.jsx": "da3c0578cb1bb1733aa27d2def05050a2d2bc452c905837b961a794cd1358d95",
+          "src/learn/components/lesson-labs/ConvNeXtDrawings.jsx": "d1fef83f1dc429c3455d6865e9c22b8342df46f499de485a0cfd4c24197af882",
+          "src/learn/components/lesson-labs/ConvNeXtLabs.jsx": "64c0463c4e4af3f93a39715bb3d2fcc30008892ae9f73a7677317fb8118f70db",
+          "src/learn/components/lesson-labs/convnext-flow.css": "e2b51dcdd0b8f368009e55b6bee69ed3851e8fcb4fbbe7f9acfc2c48f6ea2954",
+          "src/learn/components/lesson-labs/convnext.css": "c709208909f212d58b2156b03b04b27d98cb244b7aed3730fdf54787fa72a0b0",
+          "src/learn/data/convnext-models.js": "b0cfb9910170a6873f506834236966fbc81dc8e724d06cc023a47643a7e3aaa1",
+          "src/learn/data/convnext-measurements.json": "436fc8d9139e89b30ed25a9b6132115dd947eaf4a92005cc46e963f68e561ecd",
+          "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+          "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+          "scripts/verify-convnext-flow-browser.cjs": "7bfbb851b66b5f37c4c8858189fe212d84c5498e41234a19193390aee0341bf9",
+          "scripts/verify-convnext-flow-loading.cjs": "335a510e4e5434af5ea2d3e7b9d3e76e1f7c9af3cccfac38de1c40bc9653e3fa",
+          "scripts/verify-convnext-flow-models.mjs": "0e55540f49245c6474d5e9e8d8430a713217c779b09304471c36c340468abeeb",
+          "scripts/verify-convnext-flow-native.py": "b614a2a21c2a8fe6d31047880af48d56f780281f2bdedbd99025291f7f4d327c",
+          "scripts/verify-convnext-reading-source.mjs": "a04138d8310111e191e18684b7b5b125ca0b3fec0b08b2cae33bcab19af97fab",
+          "scripts/generate-convnext-lesson.mjs": "f53aea224b7ff1875a30008df4f0df6044580e54a03b8a682c27193f944f3ede",
+          "public/learn-assets/convnext-modern-cnn-designs/author-check-results.json": "a2435ab6c8db3414dbdd696b8ad86ff473424c140ea5f624a4b40d31441e7263",
+          "public/learn-assets/convnext-modern-cnn-designs/author-checks.py": "f717b203059763c10b8c3e48b5ec1d86bf2c74e13b74cdc62bb85ff4270bba96",
+          "public/learn-assets/convnext-modern-cnn-designs/block-check-results.json": "8f6d60c1448874a52f870ffd2c9ef4be90d6bb9892b4cb94d845855141efd206",
+          "public/learn-assets/convnext-modern-cnn-designs/calculated-inputs.json": "ead661c7bb067947f7bd81a2e699cb446d7e7e8ddc9954b115aeef4dd7061243",
+          "public/learn-assets/convnext-modern-cnn-designs/convnext-blocks.py": "68f3903dfdd21652afe6067a4e1213a4abb5f1db60bb60c51788220d2c7227ce",
+          "public/learn-assets/convnext-modern-cnn-designs/convnext-worked-block.py": "71445021e9e112dd976a87ce97b7e1d9f4949265573cf811f6f9a2951725ef79",
+          "public/learn-assets/convnext-modern-cnn-designs/convnext_library_bridge.py": "63618cc69044a8b4974dbf0cc411780f71bb9dd90467d1fb0c33e32b3253e958",
+          "public/learn-assets/convnext-modern-cnn-designs/data-provenance.md": "5f1e6d8fdaa01dbb85c9d258edb08f3d6a302bbcc3b0399f367a9eaba31a2942",
+          "public/learn-assets/convnext-modern-cnn-designs/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "public/learn-assets/convnext-modern-cnn-designs/masked-reconstruction.py": "232a5f6092c89019664de0ce3cc8285395fd6d2d7fa02a3218789abb4844aab2",
+          "public/learn-assets/convnext-modern-cnn-designs/native-verification.json": "dd63cd5eaec3178ac4d27c3ffa90cd4ba7ef67858278477a43624f110e1a1bde",
+          "public/learn-assets/convnext-modern-cnn-designs/saved-models.json": "e4bf99e8dc4ac9ffe10c0a849b4eaac818dd0cf633051c9e41bce04bd2dd97c3",
+          "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-revision.md": "b608dea4fc96fc7f59cf46b78b5869a613eb335a843b9e9fc99f74e599e4cf88",
+          "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-review.md": "35c217433541e7da2e40a8c706817674f7c63ac8e2fcff101fe40c3e062045ae",
+          "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-source-check.json": "2aef72ba981324bab863d8aa724d0a330d40318f5fc36cd498ddec32d60133be",
+          "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-layout-source.json": "4ef9bee42fa0e8cd01b5923ece46d4bda1cfbf04de7180205f573c694ff90293",
+          "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-native.json": "e7ca45c763a224ae79dc03ac437b265e23644ba6bad2e4ec0372164d7bd4aae8",
+          "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-independent-native.json": "c0e79b4c32a7c2206f9530b85b9d96b010febe303b237279083a8eb79715b02a",
+          "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-models.json": "dcf602a1995bb06c17a48ad0fa75ecefe57364423a044fdb145a75173c8c7d9f",
+          "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-independent-models.json": "d342fcc93c516d1ce91590bedc72e18a7e97daa3c869c95ad7ff728d872a0aa8",
+          "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-browser.json": "cc99ad58df70c0fe42a5644d239890552f45cb26ca2b074a923c102224c689bb",
+          "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-layout.json": "aa2ffbd20b736786365f42f7c8ec3b2a1339de8176e817f5158185780347b039",
+          "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-loading.json": "4a0ab80aee42a724b3ce6ecdd5ba93b0c5aeb8847382fa36c62fce1d568f5a42",
+          "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-integration.json": "855ec5862ea162cd7e8befd883dce7599ddc2bc00bd24184e9be8a1bab5bda7e"
+        },
+        "evidence": {
+          "siteBuild": {
+            "command": "node scripts/verify-site-build.mjs",
+            "passed": true
+          },
+          "repository": {
+            "command": "node scripts/verify-repository-files.mjs",
+            "passed": true,
+            "currentFiles": 9979,
+            "futurePathProbes": 9
+          },
+          "artifacts": {
+            "command": "node scripts/verify-learning-artifacts.mjs",
+            "passed": true,
+            "topics": 1461,
+            "modules": 29,
+            "published": 253,
+            "outlines": 482
+          },
+          "source": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-source-check.json",
+          "independent": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-review.md",
+          "native": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-native.json",
+          "independentNativeReplay": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-independent-native.json",
+          "models": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-models.json",
+          "independentModelReplay": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-independent-models.json",
+          "browser": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-browser.json",
+          "layout": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-layout.json",
+          "loading": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-loading.json"
+        },
+        "presentationReviews": [
+          {
+            "date": "2026-10-22",
+            "record": "docs/teaching/reader-text-size/presentation-review.json",
+            "review": "docs/teaching/reader-text-size/README.md",
+            "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+          }
+        ]
+      },
+      "nextAction": "ConvNeXt revision5 complete after independent source, geometry and CSS closure plus current production/native/model/browser/loading checks. User review remains separate. Stop here; wider DL/Classical rollout is paused."
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+ "page_390": {
+  "font": "32px",
+  "sw": 390,
+  "cw": 390,
+  "tables": 56,
+  "cards": 40,
+  "over": [],
+  "figs": [],
+  "errors": [],
+  "sideways_scrollers_outside_code": [
+   [
+    "neural-equation",
+    432,
+    350
+   ],
+   [
+    "neural-equation",
+    431,
+    350
+   ],
+   [
+    "neural-equation",
+    465,
+    350
+   ],
+   [
+    "neural-equation",
+    608,
+    350
+   ],
+   [
+    "neural-equation",
+    568,
+    350
+   ],
+   [
+    "neural-equation",
+    541,
+    350
+   ],
+   [
+    "neural-equation",
+    666,
+    350
+   ],
+   [
+    "neural-equation",
+    505,
+    350
+   ]
+  ]
+ },
+ "page_768": {
+  "font": "32px",
+  "sw": 768,
+  "cw": 768,
+  "tables": 56,
+  "cards": 11,
+  "over": [],
+  "figs": [],
+  "errors": [],
+  "sideways_scrollers_outside_code": []
+ },
+ "page_1280": {
+  "font": "32px",
+  "sw": 1280,
+  "cw": 1280,
+  "tables": 56,
+  "cards": 8,
+  "over": [],
+  "figs": [],
+  "errors": [],
+  "sideways_scrollers_outside_code": []
+ },
+ "control_distance_390": {
+  "screen": 844,
+  "controls": 33,
+  "over_one_screen": [],
+  "max": 739,
+  "errors": []
+ },
+ "control_distance_1280": {
+  "screen": 900,
+  "controls": 33,
+  "over_one_screen": [],
+  "max": 546,
+  "errors": []
+ },
+ "textclip_390": {
+  "W": 390,
+  "sw": 390,
+  "n": 245,
+  "out": [],
+  "hiddenHead": 245,
+  "note": "all 245 hits are the visually hidden table heads of card-mode tables"
+ },
+ "minfont_390_smallest_svg_text_px": 14.6,
+ "lab_sweep_390": [
+  {
+   "li": 0,
+   "label": "ica-d02",
+   "ctrls": {
+    "sel": 1,
+    "rng": 0,
+    "num": 1,
+    "btn": 1
+   },
+   "unbounded": [],
+   "nStates": 10,
+   "issues": [],
+   "errors": []
+  },
+  {
+   "li": 1,
+   "label": "ica-d06",
+   "ctrls": {
+    "sel": 0,
+    "rng": 0,
+    "num": 1,
+    "btn": 1
+   },
+   "unbounded": [],
+   "nStates": 6,
+   "issues": [],
+   "errors": []
+  },
+  {
+   "li": 2,
+   "label": "ica-d08",
+   "ctrls": {
+    "sel": 0,
+    "rng": 0,
+    "num": 1,
+    "btn": 1
+   },
+   "unbounded": [],
+   "nStates": 6,
+   "issues": [],
+   "errors": []
+  },
+  {
+   "li": 3,
+   "label": "ica-d14",
+   "ctrls": {
+    "sel": 0,
+    "rng": 0,
+    "num": 1,
+    "btn": 1
+   },
+   "unbounded": [],
+   "nStates": 6,
+   "issues": [],
+   "errors": []
+  },
+  {
+   "li": 4,
+   "label": "ica-d16",
+   "ctrls": {
+    "sel": 0,
+    "rng": 0,
+    "num": 1,
+    "btn": 1
+   },
+   "unbounded": [],
+   "nStates": 6,
+   "issues": [],
+   "errors": []
+  },
+  {
+   "li": 5,
+   "label": "ica-d19",
+   "ctrls": {
+    "sel": 0,
+    "rng": 0,
+    "num": 1,
+    "btn": 1
+   },
+   "unbounded": [],
+   "nStates": 6,
+   "issues": [],
+   "errors": []
+  },
+  {
+   "li": 6,
+   "label": "ica-d21",
+   "ctrls": {
+    "sel": 0,
+    "rng": 0,
+    "num": 1,
+    "btn": 2
+   },
+   "unbounded": [],
+   "nStates": 8,
+   "issues": [],
+   "errors": []
+  },
+  {
+   "li": 7,
+   "label": "ica-d23",
+   "ctrls": {
+    "sel": 1,
+    "rng": 0,
+    "num": 1,
+    "btn": 1
+   },
+   "unbounded": [],
+   "nStates": 8,
+   "issues": [],
+   "errors": []
+  },
+  {
+   "li": 8,
+   "label": "ica-d27",
+   "ctrls": {
+    "sel": 0,
+    "rng": 0,
+    "num": 1,
+    "btn": 2
+   },
+   "unbounded": [],
+   "nStates": 7,
+   "issues": [],
+   "errors": []
+  },
+  {
+   "li": 9,
+   "label": "ica-d31",
+   "ctrls": {
+    "sel": 3,
+    "rng": 0,
+    "num": 0,
+    "btn": 1
+   },
+   "unbounded": [],
+   "nStates": 14,
+   "issues": [],
+   "errors": []
+  },
+  {
+   "li": 10,
+   "label": "ica-d35",
+   "ctrls": {
+    "sel": 0,
+    "rng": 0,
+    "num": 1,
+    "btn": 1
+   },
+   "unbounded": [],
+   "nStates": 6,
+   "issues": [],
+   "errors": []
+  },
+  {
+   "li": 11,
+   "label": "ica-d41",
+   "ctrls": {
+    "sel": 0,
+    "rng": 0,
+    "num": 1,
+    "btn": 1
+   },
+   "unbounded": [],
+   "nStates": 6,
+   "issues": [],
+   "errors": []
+  },
+  {
+   "li": 12,
+   "label": "ica-d42",
+   "ctrls": {
+    "sel": 1,
+    "rng": 0,
+    "num": 0,
+    "btn": 1
+   },
+   "unbounded": [],
+   "nStates": 5,
+   "issues": [],
+   "errors": []
+  },
+  {
+   "done": true,
+   "errors": []
+  }
+ ],
+ "notes": "Edge persistent profile, default_font_size 32; dist-fix-ica on port 7017. Shared follow-ups not fixed: MathBlock equations pan at 390; lesson-code filename header can break long file names."
+}

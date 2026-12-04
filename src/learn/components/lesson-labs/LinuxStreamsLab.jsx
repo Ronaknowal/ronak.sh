@@ -1,109 +1,148 @@
-import { CodeBlock } from '../content/Code.jsx';
-import { useId, useState } from "react";
+import { useState } from "react";
 import { LINUX_STREAM_ROUTES, linuxStreamModel } from "../../data/linux-stream-model";
-import "./linux-streams-lab.css";
-function FlowArrow({
-  label
-}) {
-  return <div className="linux-stream-arrow" aria-hidden="true"><span>{label}</span><i /></div>;
+import { Arrow, Drawing, LinuxPipelineFigure, Markers, useMarkers, useNarrow } from "./LinuxFigures.jsx";
+import "./linux-drawing.css";
+
+const basicRoutes = LINUX_STREAM_ROUTES.filter(route => !route.advanced);
+const orderRoutes = LINUX_STREAM_ROUTES.filter(route => route.advanced);
+const PROGRAM = "bash -c '…'";
+
+function Port({ x, y, n, tone }) {
+  return <g className={`lx-port is-${tone}`}><circle cx={x} cy={y} r="9" /><text x={x} y={y + 4} textAnchor="middle">{n}</text></g>;
 }
-function StreamRoute({
-  stream,
-  destination,
-  text,
-  pipe = false
-}) {
-  return <div className={`linux-stream-route linux-stream-route--${stream}`}>
-    <div className="linux-stream-port">
-      <span className="linux-stream-small">Program writes to</span>
-      <strong>{stream} <span>({stream === "stdout" ? "1" : "2"})</span></strong>
-      <code>{text.trim()}</code>
+
+/** Where descriptor 1 and descriptor 2 of one program end up, for one routing instruction. */
+function RoutingDrawing({ model }) {
+  const ids = useMarkers();
+  const pipe = model.id === "pipe";
+  const boxes = [
+    { key: "wc -l", title: "wc -l", kind: "second process", y: 116, h: 48 },
+    { key: "terminal", title: "terminal", kind: "screen", y: 186, h: 64 },
+    { key: "result.txt", title: "result.txt", kind: "file", y: 266, h: 48 },
+    { key: "errors.txt", title: "errors.txt", kind: "file", y: 330, h: 48 },
+  ];
+  const mid = key => { const box = boxes.find(item => item.key === key); return box.y + box.h / 2; };
+  const terminalLines = model.terminal.map(item => ({ text: item.content.trim(), tone: item.stream === "stdout" ? "lx-t-amber" : item.stream === "stderr" ? "lx-t-blue" : "" }));
+  const used = key => key === "terminal" || model.stdout === key || model.stderr === key;
+  const label = `${model.summary} The program writes metric=18 on descriptor 1 and warning: tiny sample on descriptor 2.`;
+  return <Drawing W={340} H={382} label={label}>
+    <Markers ids={ids} />
+    <g className="lx-box"><rect x="30" y="0" width="280" height="96" rx="5" /></g>
+    <text className="lx-t-b" x="42" y="22">{PROGRAM}<tspan className="lx-t-s"> · one program</tspan></text>
+    <Port x={30} y={50} n="1" tone="out" />
+    <text x="48" y="54"><tspan className="lx-t-s">stdout </tspan><tspan className="lx-t-amber">metric=18</tspan></text>
+    <Port x={310} y={78} n="2" tone="err" />
+    <text x="48" y="82"><tspan className="lx-t-s">stderr </tspan><tspan className="lx-t-blue">warning: tiny sample</tspan></text>
+
+    {boxes.map(box => {
+      const on = used(box.key);
+      const lines = box.key === "terminal" ? terminalLines
+        : box.key === "wc -l" ? (pipe ? [{ text: "reads metric=18 on stdin (0)", tone: "lx-t-amber" }] : [])
+        : model.files[box.key] ? model.files[box.key].trim().split("\n").map(text => ({ text, tone: model.stdout === box.key ? "lx-t-amber" : "lx-t-blue" })) : [];
+      return <g key={box.key} className={`lx-box${on ? "" : " is-unused"}`}>
+        <rect x="40" y={box.y} width="260" height={box.h} rx="4" />
+        <text className="lx-t-h" x="52" y={box.y + 19}>{box.title}</text>
+        <text className="lx-t-s" x="290" y={box.y + 19} textAnchor="end">{box.kind}</text>
+        {lines.length ? lines.map((line, i) => <text key={i} className={line.tone} x="52" y={box.y + 38 + i * 17}>{line.text}</text>)
+          : <text className="lx-t-s lx-t-dim" x="52" y={box.y + 38}>{box.key === "wc -l" ? "not started" : box.key === "terminal" ? "nothing printed" : "not created"}</text>}
+      </g>;
+    })}
+    <Arrow ids={ids} tone="a" d={`M21,50 L12,50 L12,${mid(model.stdout)} L38,${mid(model.stdout)}`} />
+    <Arrow ids={ids} tone="b" d={`M319,78 L328,78 L328,${mid(model.stderr)} L302,${mid(model.stderr)}`} />
+    {pipe && <>
+      <Arrow ids={ids} d="M170,164 L170,184" />
+      <text className="lx-t-s" x="178" y="179">wc writes 1 on its stdout</text>
+    </>}
+  </Drawing>;
+}
+
+export default function LinuxStreamsLab() {
+  const [routeId, setRouteId] = useState("stdout-file");
+  const model = linuxStreamModel(routeId, 0);
+  return <section className="lx-lab" data-live-exploration data-lx-lab="streams" aria-label="Where does each output stream go?">
+    <RoutingDrawing model={model} />
+    <div className="lx-controls" role="group" aria-label="Routing instruction after the program">
+      {basicRoutes.map(route => <button key={route.id} type="button" aria-pressed={routeId === route.id} onClick={() => setRouteId(route.id)}>{route.label}<code>{route.suffix || "(none)"}</code></button>)}
     </div>
-    <FlowArrow label={"goes to"} />
-    <div className="linux-stream-destination">
-      <>
-        <span className="linux-stream-small">{pipe ? "Next program's input" : destination === "terminal" ? "On screen" : "Saved file"}</span>
-        <strong>{pipe ? "wc -l · stdin (0)" : destination === "terminal" ? "Your terminal" : destination}</strong>
-        <span>{pipe ? "Receives 1 newline" : destination === "terminal" ? "Visible immediately" : "Receives this stream"}</span>
-      </>
-    </div>
-    {pipe && true && <div className="linux-stream-pipe-result"><FlowArrow label="stdout (1)" /><div className="linux-stream-destination"><span className="linux-stream-small">On screen</span><strong>Your terminal</strong><code>1</code></div></div>}
+    <p className="lx-readout" aria-live="polite" aria-atomic="true">Command: <code>{PROGRAM}{model.suffix ? ` ${model.suffix}` : ""}</code>. {model.explanation}</p>
+  </section>;
+}
+
+/** The descriptor table, step by step, for the two orders of > file and 2>&1. */
+function OrderDrawing({ route }) {
+  const reverse = route.id === "reverse";
+  const tokens = reverse ? ["2>&1", "> combined.txt"] : ["> combined.txt", "2>&1"];
+  const rows = reverse
+    ? [["start", "terminal", "terminal"], ["1. " + tokens[0], "terminal", "terminal"], ["2. " + tokens[1], "combined.txt", "terminal"]]
+    : [["start", "terminal", "terminal"], ["1. " + tokens[0], "combined.txt", "terminal"], ["2. " + tokens[1], "combined.txt", "combined.txt"]];
+  // The step's token decides which descriptor it sets: 2>&1 sets 2, > combined.txt sets 1.
+  const written = (r, c) => r > 0 && (tokens[r - 1] === "2>&1" ? c === 1 : c === 0);
+  const terminal = reverse ? ["warning: tiny sample"] : [];
+  const file = reverse ? ["metric=18"] : ["metric=18", "warning: tiny sample"];
+  return <Drawing W={370} H={258} label={`Descriptor table for ${route.suffix}. ${rows.map(row => `${row[0]}: descriptor 1 to ${row[1]}, descriptor 2 to ${row[2]}`).join(". ")}. Result: the terminal shows ${terminal.length ? terminal.join(", ") : "nothing"}; combined.txt holds ${file.join(" then ")}.`}>
+    <text className="lx-t-s" x="2" y="16">step, left to right</text>
+    <text className="lx-t-b lx-t-amber" x="199" y="16" textAnchor="middle">1 stdout</text>
+    <text className="lx-t-b lx-t-blue" x="309" y="16" textAnchor="middle">2 stderr</text>
+    {rows.map(([name, one, two], r) => <g key={name}>
+      <text x="0" y={45 + r * 34} className={r ? "lx-t-amber" : "lx-t-s"}>{name}</text>
+      {[one, two].map((value, c) => <g key={c} className={`lx-cell${written(r, c) ? " is-active" : ""}`}>
+        <rect x={144 + c * 112} y={26 + r * 34} width="110" height="28" />
+        <text x={199 + c * 112} y={45 + r * 34} textAnchor="middle">{value}</text>
+      </g>)}
+    </g>)}
+    <text className="lx-t-s" x="2" y="146">what each destination receives</text>
+    <g className="lx-box"><rect x="0" y="156" width="364" height="38" rx="4" /></g>
+    <text className="lx-t-h" x="10" y="180">terminal</text>
+    {terminal.length ? <text className="lx-t-blue" x="120" y="180">{terminal[0]}</text> : <text className="lx-t-s lx-t-dim" x="120" y="180">nothing printed</text>}
+    <g className="lx-box"><rect x="0" y="202" width="364" height="56" rx="4" /></g>
+    <text className="lx-t-h" x="10" y="226">combined.txt</text>
+    {file.map((line, i) => <text key={line} className={i ? "lx-t-blue" : "lx-t-amber"} x="120" y={226 + i * 20}>{line}</text>)}
+  </Drawing>;
+}
+
+/** Narrow columns: the same descriptor table as rows of full-size text, one row per step. */
+function OrderSteps({ route }) {
+  const reverse = route.id === "reverse";
+  const steps = reverse
+    ? [["start", "terminal", "terminal", null], ["2>&1", "terminal", "terminal", 2], ["> combined.txt", "combined.txt", "terminal", 1]]
+    : [["start", "terminal", "terminal", null], ["> combined.txt", "combined.txt", "terminal", 1], ["2>&1", "combined.txt", "combined.txt", 2]];
+  const fd = (n, value, set) => <span className={`lx-fd${set ? " is-set" : ""}`}>fd {n} → {value}</span>;
+  return <div className="lx-order-steps" role="img" aria-label={`Descriptor table for ${route.suffix}, step by step.`}>
+    <ol>{steps.map(([token, one, two, set], i) => <li key={token}>
+      <span className="lx-order-token">{i ? <><span className="lx-order-n">{i}.</span> <code>{token}</code></> : "start"}</span>
+      <span className="lx-order-fds">{fd(1, one, set === 1)}{fd(2, two, set === 2)}</span>
+    </li>)}</ol>
+    <p><span className="lx-order-dest">terminal:</span> {reverse ? <code className="lx-err">warning: tiny sample</code> : <span className="lx-dim">nothing printed</span>}</p>
+    <p><span className="lx-order-dest">combined.txt:</span> <code className="lx-out">metric=18</code>{reverse ? "" : <>, then <code className="lx-err">warning: tiny sample</code></>}</p>
   </div>;
 }
-export default function LinuxStreamsLab() {
-  const id = useId();
-  const [routeId, setRouteId] = useState("stdout-file");
-  const [fails, setFails] = useState(false);
-  const model = linuxStreamModel(routeId, fails ? 7 : 0);
-  const chooseRoute = next => {
-    setRouteId(next);
-  };
-  const reset = () => {
-    chooseRoute("stdout-file");
-    setFails(false);
-  };
-  return <section className="lesson-lab linux-stream-lab" data-live-exploration aria-labelledby={`${id}-title`}>
-    <span className="lesson-eyebrow">STREAM ROUTING LAB</span>
-    <h3 id={`${id}-title`}>Two outputs. Choose where each goes.</h3>
-    <p>A program has two output channels: it writes one metric to <strong>stdout</strong> and one warning to <strong>stderr</strong>. Keep the messages fixed and change the connections the shell makes.</p>
-    <p className="lesson-note">This is a browser model of six fixed commands. It does not run a shell or write files; each trace starts with fresh modeled destinations.</p>
-    <fieldset className="linux-stream-presets">
-      <legend>Choose a routing instruction</legend>
-      <div>{LINUX_STREAM_ROUTES.filter(route => !route.advanced).map(route => <button key={route.id} type="button" aria-pressed={routeId === route.id} onClick={() => chooseRoute(route.id)}>{route.label}<code>{route.suffix || "no redirection"}</code></button>)}</div>
-    </fieldset>
 
-    <section className="linux-stream-deeper lesson-teaching-section" data-lesson-teaching="">
-      <h4 className="lesson-teaching-section__title">Deeper: why redirection order matters</h4>
-      <p><code>2&gt;&amp;1</code> gives stderr the destination stdout has <em>at that moment</em>. Compare these two instructions from left to right.</p>
-      <div className="linux-stream-order">{LINUX_STREAM_ROUTES.filter(route => route.advanced).map(route => <button key={route.id} type="button" aria-pressed={routeId === route.id} onClick={() => chooseRoute(route.id)}>{route.label}<code>{route.suffix}</code></button>)}</div>
-    </section>
-
-    <section className="linux-stream-deeper lesson-teaching-section" data-lesson-teaching="">
-    <h4 className="lesson-teaching-section__title">See the complete Bash command</h4>
-    <p className="linux-stream-command-label">The complete command · <strong>{model.label}</strong></p>
-    <CodeBlock language="bash" filename="linux-stream-command.sh">{model.command}</CodeBlock>
-    <p className="lesson-note">Inside this small program, <code>&gt;&amp;2</code> sends the warning to stderr. The instruction after the closing quote sets the destinations for the whole program.</p>
-    </section>
-
-    
-    <div className="linux-stream-actions"><button type="button" onClick={reset}>Reset streams</button></div>
-
-    <figure className="linux-stream-diagram" aria-label={model.summary}>
-      <div className="linux-stream-source"><strong>One program</strong><span>Two separately routable streams</span></div>
-      <StreamRoute stream="stdout" text={model.stdoutText} destination={model.stdout} pipe={model.id === "pipe"} />
-      <StreamRoute stream="stderr" text={model.stderrText} destination={model.stderr} />
-      <figcaption>Solid gold = stdout; dashed pale blue = stderr. Arrows show connections, not elapsed time.</figcaption>
-    </figure>
-
-    <div className="linux-stream-feedback" aria-live="polite" aria-atomic="true"><p><strong>{"Follow descriptor 2. "}</strong>{model.explanation}</p></div>
-
-    <div className="linux-stream-results">
-      <h4>What arrives at each destination</h4>
-      <div className="linux-stream-output-grid">
-        <div className="linux-stream-output"><strong>Your terminal</strong>{model.terminal.length ? model.terminal.map(item => <div key={item.stream}><span className="linux-stream-small">From {item.stream}</span><CodeBlock language="text" kind="output" filename={`terminal-${item.stream}.txt`}>{item.content}</CodeBlock></div>) : <p>No output from this command.</p>}</div>
-        {Object.entries(model.files).map(([filename, content]) => <div className="linux-stream-output" key={filename}><strong>{filename}</strong><CodeBlock language="text" kind="output" filename={filename}>{content}</CodeBlock></div>)}
-      </div>
-      {model.id === "pipe" && <p className="lesson-note">The terminal receives a warning and the count. Their on-screen order can vary because the two programs run concurrently; they are grouped by source here. Only the metric enters wc.</p>}
-      <div className="linux-stream-status"><span>Program exit status <strong>{model.producerStatus}</strong></span><span>{model.id === "pipe" ? "Pipeline status" : "Shell's command status"} <strong>{model.shellStatus}</strong></span></div>
-      <p>{fails ? model.id === "pipe" ? "The producer exits 7, but wc succeeds. With Bash's pipefail disabled, the pipeline reports the last command's 0. A successful count does not prove the producer succeeded." : "The program exits 7 even though it produced output. Changing the destination of a message does not repair a failure." : "The warning is diagnostic text. This program deliberately exits 0, so the warning alone does not mean the command failed."}</p>
+export function LinuxRedirectOrderLab() {
+  const [routeId, setRouteId] = useState("merge");
+  const [ref, narrow] = useNarrow();
+  const route = orderRoutes.find(item => item.id === routeId);
+  return <section className="lx-lab" data-live-exploration data-lx-lab="redirect-order" aria-label="Does the order of two redirections matter?" ref={ref}>
+    {narrow ? <OrderSteps route={route} /> : <OrderDrawing route={route} />}
+    <div className="lx-controls" role="group" aria-label="Order of the two redirections">
+      {orderRoutes.map(item => <button key={item.id} type="button" aria-pressed={routeId === item.id} onClick={() => setRouteId(item.id)}>{item.label}<code>{item.suffix}</code></button>)}
     </div>
+    <p className="lx-readout" aria-live="polite" aria-atomic="true">{linuxStreamModel(routeId, 0).explanation}</p>
+  </section>;
+}
 
-    <section className="linux-stream-deeper lesson-teaching-section" data-lesson-teaching="">
-      <h4 className="lesson-teaching-section__title">Deeper: can useful output come from a failed command?</h4>
-      <p>Try “Count result lines”, then make the producer fail after printing. Watch the count and reported status as you change the exit behavior.</p>
-      <label className="linux-stream-failure"><input type="checkbox" checked={fails} onChange={event => {
-          setFails(event.target.checked);
-        }} />Exit 7 after printing the same messages</label>
-      <p className="lesson-note">This lab assumes successful file access, a successful wc, and Bash with pipefail disabled. A real redirection or program can fail for other reasons. pipefail and error handling are explored further in the Bash lesson.</p>
-    </section>
-
-    <section className="linux-stream-deeper lesson-teaching-section" data-lesson-teaching="">
-      <h4 className="lesson-teaching-section__title">Try it in your own terminal</h4>
-      <p>This browser lab models six fixed commands; it does not execute a shell or write files. To reproduce the selected command, start a disposable directory in a Linux Bash terminal:</p>
-      <CodeBlock language="bash" filename="linux-stream-workspace.sh">{'lab=$(mktemp -d)\ncd "$lab" || exit 1\nset +o pipefail'}</CodeBlock>
-      <p>Run the complete command shown above. Immediately run <code>{'printf "status: %s\\n" "$?"'}</code> to inspect its status. Use <code>cat</code> with the output filename to inspect any file it created.</p>
-      <p><code>&gt;</code> creates or truncates its destination before the program runs. Use this new directory so existing work is not overwritten. Each browser trace starts with fresh modeled files.</p>
-    </section>
-    <p className="lesson-note">Transfer: you need a machine-readable metric file and a separate warning log. Choose a route, then explain why plain <code>| wc -l</code> would leave the warning visible. Compare the routes directly in the diagram.</p>
+export function LinuxPipelineStatusLab() {
+  const [fails, setFails] = useState(false);
+  const [pipefail, setPipefail] = useState(false);
+  const producer = fails ? 7 : 0;
+  const final = pipefail && producer ? producer : 0;
+  return <section className="lx-lab" data-live-exploration data-lx-lab="pipeline-status" aria-label="Which status does a pipeline report?">
+    <figure className="lx-fig" style={{ margin: 0 }}><LinuxPipelineFigure variant="producer" producerStatus={producer} pipefail={pipefail} /></figure>
+    <div className="lx-checks">
+      <label><input type="checkbox" checked={fails} onChange={event => setFails(event.target.checked)} /><span>The program ends with <code>exit 7</code> after printing</span></label>
+      <label><input type="checkbox" checked={pipefail} onChange={event => setPipefail(event.target.checked)} /><span><code>set -o pipefail</code> before the pipeline</span></label>
+    </div>
+    <p className="lx-readout" aria-live="polite" aria-atomic="true"><code>{"${PIPESTATUS[@]}"}</code> is <code>{producer} 0</code> and <code>$?</code> is <code>{final}</code>. {fails
+      ? pipefail ? "With pipefail, the pipeline reports the last nonzero status, so the failure is visible." : "The count still arrives, and $? is wc's 0: the program's failure is hidden unless you look at PIPESTATUS."
+      : "Both commands succeed, so every status is 0."}</p>
   </section>;
 }

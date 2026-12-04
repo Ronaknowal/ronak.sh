@@ -1,4 +1,4 @@
-"""Constructed capsule fixtures: routing, geometry, derivatives and diagonal EM."""
+"""Constructed capsule examples: routing, geometry, derivatives and diagonal EM."""
 from pathlib import Path
 import json
 import numpy as np

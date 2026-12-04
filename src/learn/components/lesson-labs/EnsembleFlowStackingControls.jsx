@@ -56,9 +56,8 @@ export function CombinerMatrixEntry({ problem, onChange, revision }) {
     previous.current = { serial, revision };
   }, [serial, revision]);
   return <fieldset className="ensemble-flow-quantity ensemble-stacking-matrix-entry">
-    <legend>Prediction matrix and targets</legend>
-    <label htmlFor={id}>One row per line: 2–5 forecasts separated by commas, then =&gt; target; 1–20 rows, finite values within ±1e6</label>
-    <textarea id={id} rows={6} value={draft} aria-label="Combiner matrix and targets" aria-invalid={Boolean(error)}
+        <label htmlFor={id}>Rows of P and y: forecasts =&gt; target</label>
+    <textarea id={id} rows={3} value={draft} aria-label="Combiner matrix and targets" aria-invalid={Boolean(error)}
       aria-describedby={error ? `${id}-error` : undefined} onChange={event => {
         const text = event.target.value;
         setDraft(text);

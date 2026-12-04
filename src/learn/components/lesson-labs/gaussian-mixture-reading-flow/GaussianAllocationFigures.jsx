@@ -15,7 +15,7 @@ function ShareStrip({ x, y, width, shares, role }) {
     <line x1={x} x2={x + width} y1={y + 19} y2={y + 19} stroke={REFERENCE} />
     {[0,0.25,0.5,0.75,1].map(value => <g key={value}>
       <line x1={x + width * value} x2={x + width * value} y1={y + 19} y2={y + 24} stroke={REFERENCE} />
-      <text x={x + width * value} y={y + 45} textAnchor="middle">{value}</text>
+      {(width >= 260 || value * 2 === Math.round(value * 2)) && <text x={x + width * value} y={y + 45} textAnchor="middle">{value}</text>}
     </g>)}
   </g>;
 }
@@ -66,28 +66,28 @@ export function GaussianCommonDenominator() {
 export function GaussianAllocationRows() {
   const rows = overlappingAllocationRows();
   const sums = [0,1].map(column => rows.reduce((total, row) => total + row.components[column].share, 0));
-  return <GaussianDrawing id="D19" title="Four observed rows allocate separately between two component columns" width={760} height={670} adaptive
+  return <GaussianDrawing id="D19" title="Four observed rows allocate separately between two component columns" width={760} height={width => width < 520 ? 985 : 670}
     description="Separately constructed overlapping model: means minus one and one, both variances one and weights one half. Observation IDs A B C D stay with measurements minus two, minus one, one, two. Each row's Left/Right shares sum to one. Each component's column sum is two across the four observations, which is not another per-row probability. All magnitude bars share zero-to-one scales.">
     {width => {
-      const span = (width - 80) / 2, columns = [25, width / 2 + 15];
+      const narrow = width < 520, span = narrow ? width - 50 : (width - 80) / 2, columns = narrow ? [25, 25] : [25, width / 2 + 15], stride = narrow ? 215 : 133, shift = narrow ? 79 : 0;
       return <>
         <text x="20" y="24">Closer centres: −1 and +1</text>
         {rows.map((row, index) => {
-          const y = 67 + index * 133;
+          const y = 67 + index * stride;
           return <g key={row.id} data-allocation-row={row.id} data-observation-query={row.query}>
             <text x="20" y={y}>Observation {row.id}: x = {row.query}</text>
             {row.components.map((component, column) => <g key={component.id} data-responsibility-cell={component.id} data-share={component.share}>
-              <text x={columns[column]} y={y + 29} fill={column ? RIGHT : LEFT}>{component.id}: {number(component.share)}</text>
-              <line x1={columns[column]} x2={columns[column] + span} y1={y + 48} y2={y + 48} stroke={REFERENCE} />
-              <line x1={columns[column]} x2={columns[column] + span * component.share} y1={y + 48} y2={y + 48} stroke={column ? RIGHT : LEFT} strokeWidth="9" />
-              {[0,0.25,0.5,0.75,1].map(value => <g key={value}><line x1={columns[column] + span * value} x2={columns[column] + span * value} y1={y + 55} y2={y + 60} stroke={REFERENCE} /><text x={columns[column] + span * value} y={y + 79} textAnchor="middle">{value}</text></g>)}
+              <text x={columns[column]} y={y + 29 + column * shift} fill={column ? RIGHT : LEFT}>{component.id}: {number(component.share)}</text>
+              <line x1={columns[column]} x2={columns[column] + span} y1={y + 48 + column * shift} y2={y + 48 + column * shift} stroke={REFERENCE} />
+              <line x1={columns[column]} x2={columns[column] + span * component.share} y1={y + 48 + column * shift} y2={y + 48 + column * shift} stroke={column ? RIGHT : LEFT} strokeWidth="9" />
+              {(span >= 200 ? [0,0.25,0.5,0.75,1] : [0,0.5,1]).map(value => <g key={value}><line x1={columns[column] + span * value} x2={columns[column] + span * value} y1={y + 55 + column * shift} y2={y + 60 + column * shift} stroke={REFERENCE} /><text x={columns[column] + span * value} y={y + 79 + column * shift} textAnchor={value === 0 ? 'start' : value === 1 ? 'end' : 'middle'}>{value}</text></g>)}
             </g>)}
-            <text data-row-share-sum={row.components[0].share + row.components[1].share} x="20" y={y + 108}>Row sum: 1</text>
+            <text data-row-share-sum={row.components[0].share + row.components[1].share} x="20" y={y + 108 + shift}>Row sum: 1</text>
           </g>;
         })}
-        <text x="20" y="622">Sum over the four observations</text>
-        <text data-column-share-sum={sums[0]} x="25" y="652" fill={LEFT}>Left: {number(sums[0])}</text>
-        <text data-column-share-sum={sums[1]} x={width / 2 + 15} y="652" fill={RIGHT}>Right: {number(sums[1])}</text>
+        <text x="20" y={narrow ? 930 : 622}>Sum over the four observations</text>
+        <text data-column-share-sum={sums[0]} x="25" y={narrow ? 962 : 652} fill={LEFT}>Left: {number(sums[0])}</text>
+        <text data-column-share-sum={sums[1]} x={narrow ? width / 2 + 15 : width / 2 + 15} y={narrow ? 962 : 652} fill={RIGHT}>Right: {number(sums[1])}</text>
       </>;
     }}
   </GaussianDrawing>;
@@ -98,7 +98,7 @@ export function GaussianRareMembershipLab() {
   const selected = scalarMixture(query), reference = scalarMixture(8);
   return <FlowLab id="gmm-d20" label="Compare how common an observation is with which source dominates its density">
     <GaussianDrawing id="D20" title="A decisive conditional share can accompany very small density" width={780} height={910} adaptive
-      description={`Same constructed model, means minus two and two, variances one, weights one half. Selected query ${query} has log density ${selected.logDensity} and Right share ${selected.components[1].share}. Fixed reference eight has log density ${reference.logDensity} and Right share ${reference.components[1].share}; its Left complement remains ${reference.components[0].share}. Positions share one coordinate ruler; log densities share a separate minus35-to-zero ruler, and normalized shares share zero-to-one bars.`}>
+      description={`Same constructed model, means minus two and two, variances one, weights one half. Selected query ${query} has log density ${selected.logDensity} and Right share ${selected.components[1].share}. Fixed reference eight has log density ${reference.logDensity} and Right share ${reference.components[1].share}; its Left complement remains ${reference.components[0].share}. Positions share one coordinate ruler; log densities share a separate minus 35-to-zero ruler, and normalized shares share zero-to-one bars.`}>
       {width => {
         const coordinate = x => 55 + (x + 10) / 20 * (width - 85), logScale = x => 55 + (x + 35) / 35 * (width - 85);
         return <>
@@ -148,9 +148,8 @@ function AllocationBells({ width, offset, state, baseline, title, role }) {
     <text x="20" y={offset + 25}>{title}</text>
     <text x="20" y={offset + 52} fill={LEFT}>Left: μ {state.means[0]}, v {number(state.variances[0])}, weight {state.weights[0]}</text>
     <text x="20" y={offset + 79} fill={RIGHT}>Right: μ {state.means[1]}, v {state.variances[1]}, weight {state.weights[1]}</text>
-    <text x="20" y={offset + 107}>◇ shared query x = {number(state.query)}</text>
+    <text x="20" y={offset + 107}>◇ query x = {number(state.query)}</text>
     <text x="55" y={offset + 132}>Weighted density / unit</text>
-    <text x={width - 30} y={offset + 132} textAnchor="end" fill={SUM}>sum</text>
     <line x1="55" x2="55" y1={offset + 140} y2={offset + 335} stroke={REFERENCE} />
     {[0,0.2,0.4].map(value => <text key={value} x="43" y={scaleY(value) + 5} textAnchor="end">{value}</text>)}
     {state.components.map((component, index) => <path key={component.id} d={curve(x => contribution(x, component))} fill="none" stroke={index ? RIGHT : LEFT} strokeDasharray={index ? '7 4' : undefined} strokeWidth="2" />)}
@@ -160,37 +159,58 @@ function AllocationBells({ width, offset, state, baseline, title, role }) {
     <path d={`M${scaleX(state.query)},${scaleY(state.density) - 6} l6,6 l-6,6 l-6,-6 Z`} fill={SUM} />
     <line x1="55" x2={width - 30} y1={offset + 335} y2={offset + 335} stroke={REFERENCE} />
     {[-6,-3,0,3,6].map(x => <text key={x} x={scaleX(x)} y={offset + 360} textAnchor="middle">{x}</text>)}
-    {state.components.map((component, index) => <g key={component.id} data-spread-numerator={component.id} data-weighted-density={component.weightedDensity}>
-      <text x={width / 4 + index * width / 2} y={offset + 399} textAnchor="middle" fill={index ? RIGHT : LEFT}>{component.id} height / unit</text>
-      <text x={width / 4 + index * width / 2} y={offset + 426} textAnchor="middle" fill={index ? RIGHT : LEFT}>{number(component.weightedDensity)}</text>
-    </g>)}
-    <ShareStrip x={55} y={offset + 453} width={width - 85} shares={state.components.map(component => component.share)} role={role} />
-    <text x="20" y={offset + 529} fill={LEFT}>Left share: {number(state.components[0].share)}</text>
-    <text x="20" y={offset + 556} fill={RIGHT}>Right share: {number(state.components[1].share)}</text>
+    <ShareStrip x={55} y={offset + 385} width={width - 85} shares={state.components.map(component => component.share)} role={role} />
+    <text x="20" y={offset + 461} fill={LEFT}>Left share: {number(state.components[0].share)}</text>
+    <text x="20" y={offset + 488} fill={RIGHT}>Right share: {number(state.components[1].share)}</text>
     {baseline && <>
-      <text x="20" y={offset + 585} fill={REFERENCE}>Dotted: Left variance 1 reference</text>
-      <text data-baseline-left-share={baseline.components[0].share} x="20" y={offset + 612} fill={REFERENCE}>Reference Left share: {number(baseline.components[0].share)}</text>
+      <text x="20" y={offset + 517} fill={REFERENCE}>Dotted: Left variance 1</text>
+      <text data-baseline-left-share={baseline.components[0].share} x="20" y={offset + 544} fill={REFERENCE}>Its Left share: {number(baseline.components[0].share)}</text>
     </>}
   </g>;
 }
 
 export function GaussianSpreadShareLab() {
   const [state, setState] = useState({ query: 0, leftVariance: 4 }), [reset, setReset] = useState(0);
-  const spread = scalarMixture(state.query, 0.5, state.leftVariance), baseline = scalarMixture(state.query), identical = identicalGaussianComparison(state.query);
-  return <FlowLab id="gmm-d21" label="Compare a changed source spread with sources whose densities coincide">
-    <GaussianDrawing id="D21" title="Spread changes a source's conditional share; identical sources retain their mixing shares" width={780} height={1290} adaptive
-      description={`Upper spread example: means minus two and two, weights one half, Left variance ${state.leftVariance}, Right variance one. Shared query ${state.query}; Left share ${spread.components[0].share}, equal-variance reference ${baseline.components[0].share}. Lower distinct comparison: both means zero, variances one, weights .2 and .8. Same query, constant shares .2 and .8. The Left variance control changes only the upper example. Both full models and zero-to-one share scales remain visible.`}>
-      {width => <>
-        <AllocationBells width={width} offset={0} state={spread} baseline={baseline} title="Different source spreads" role="spread" />
-        <AllocationBells width={width} offset={663} state={identical} title="Identical source densities" role="identical" />
-        <text x="20" y="1265">Same density: shares follow weights.</text>
-      </>}
+  const spread = scalarMixture(state.query, 0.5, state.leftVariance), baseline = scalarMixture(state.query);
+  return <FlowLab id="gmm-d21" label="Compare a changed source spread with the equal-variance reference">
+    <GaussianDrawing id="D21" title="Spread changes a source's conditional share" width={780} height={560}
+      description={`Means minus two and two, weights one half, Left variance ${state.leftVariance}, Right variance one. Query ${state.query}; Left share ${spread.components[0].share}; the equal-variance reference gives ${baseline.components[0].share}. Shares use a zero-to-one strip.`}>
+      {width => <AllocationBells width={width} offset={0} state={spread} baseline={baseline} title="Different source spreads" role="spread" />}
     </GaussianDrawing>
     <FlowControls key={reset}>
-      <GaussianQuantity name="Shared query x" value={state.query} min={-4} max={4} step={0.25} onChange={query => setState(previous => ({ ...previous, query }))} />
-      <GaussianQuantity name="Left variance in upper example" value={state.leftVariance} min={0.25} max={4} step={0.25} onChange={leftVariance => setState(previous => ({ ...previous, leftVariance }))} />
+      <GaussianQuantity name="Query x" value={state.query} min={-4} max={4} step={0.25} onChange={query => setState(previous => ({ ...previous, query }))} />
+      <GaussianQuantity name="Left variance" value={state.leftVariance} min={0.25} max={4} step={0.25} onChange={leftVariance => setState(previous => ({ ...previous, leftVariance }))} />
       <button type="button" onClick={() => { setState({ query: 0, leftVariance: 4 }); setReset(previous => previous + 1); }}>Reset</button>
     </FlowControls>
-    <FlowReadout>At the shared x = <strong>{number(state.query)}</strong>, upper Left share is <strong>{number(spread.components[0].share)}</strong>, compared with <strong>{number(baseline.components[0].share)}</strong> under equal variances. The lower identical-density comparison retains shares <strong>{number(identical.components[0].share)}</strong> and <strong>{number(identical.components[1].share)}</strong>; the upper variance control does not change its parameters.</FlowReadout>
+    <FlowReadout>At x = <strong>{number(state.query)}</strong>, Left's share is <strong>{number(spread.components[0].share)}</strong>, compared with <strong>{number(baseline.components[0].share)}</strong> when both variances are 1.</FlowReadout>
   </FlowLab>;
+}
+
+// Identical source densities: the shares equal the mixing weights at every query.
+export function GaussianIdenticalSources() {
+  const queries = Array.from({ length: 33 }, (_, index) => -4 + index / 4);
+  const rows = queries.map(query => identicalGaussianComparison(query));
+  return <GaussianDrawing id="D21-identical" title="Identical source densities keep their mixing shares at every query" width={780} height={440}
+    description="Both sources have mean zero and variance one, with weights 0.2 and 0.8. Their weighted curves have the same shape at two heights. The lower plot draws Left's conditional share across queries from minus four to four: it stays at 0.2 everywhere.">
+    {width => {
+      const scaleX = x => 55 + (x + 4) * (width - 85) / 8, curveY = height => 200 - height / 0.4 * 140, shareY = share => 360 - share * 100;
+      const curve = weight => queries.map((query, index) => `${index ? 'L' : 'M'}${scaleX(query)},${curveY(weight * gaussianDetails(query, 0, 1).density)}`).join(' ');
+      return <>
+        <text x="20" y="25" fill={LEFT}>Left: μ 0, v 1, weight 0.2</text>
+        <text x="20" y="52" fill={RIGHT}>Right: μ 0, v 1, weight 0.8</text>
+        <line x1="55" x2="55" y1="60" y2="200" stroke={REFERENCE} />
+        <path d={curve(0.2)} fill="none" stroke={LEFT} strokeWidth="2" />
+        <path d={curve(0.8)} fill="none" stroke={RIGHT} strokeWidth="2" strokeDasharray="7 4" />
+        <line x1="55" x2={width - 30} y1="200" y2="200" stroke={REFERENCE} />
+        <text x="20" y="236">Left share at each query</text>
+        <line x1="55" x2="55" y1="255" y2="360" stroke={REFERENCE} />
+        {[0, 1].map(value => <text key={value} x="45" y={shareY(value) + 5} textAnchor="end">{value}</text>)}
+        <path data-identical-share="true" d={rows.map((row, index) => `${index ? 'L' : 'M'}${scaleX(row.query)},${shareY(row.components[0].share)}`).join(' ')} fill="none" stroke={LEFT} strokeWidth="2" />
+        <text x={width - 30} y={shareY(0.2) - 10} textAnchor="end" fill={LEFT}>0.2</text>
+        <line x1="55" x2={width - 30} y1="360" y2="360" stroke={REFERENCE} />
+        {[-4, 0, 4].map(x => <text key={x} x={scaleX(x)} y="385" textAnchor="middle">{x}</text>)}
+        <text x="20" y="425">Query x · constructed units</text>
+      </>;
+    }}
+  </GaussianDrawing>;
 }

@@ -1,4 +1,4 @@
-import { cloneElement, isValidElement, useId, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import './regularization-labs.css';
 
 /** Every printed number uses a typographic minus sign, matching the prose. */
@@ -23,106 +23,104 @@ export const signed = (value, digits = 6) => (value >= 0 ? `+${round(value, digi
 /** An exact zero is said, not shaded. A tiny nonzero value is never printed as 0. */
 export const coefficientText = (value, digits = 6) => (value === 0 ? 'exactly 0' : round(value, digits));
 
-export function Investigation({ title, question, note, children, onReset }) {
+/** A lab sits inline in the reading flow: no frame, no banner and no visible
+ * heading. Its title stays as the section's accessible name; the prose just
+ * before it states the question. */
+export function Lab({ title, children, className = '' }) {
   const id = useId();
-  return <section className="rg-investigation" aria-labelledby={id} data-live-exploration>
-    <header><h3 id={id}>{title}</h3><button type="button" onClick={onReset}>Reset</button></header>
-    {question && <p className="rg-question">{question}</p>}
-    {note && <p className="rg-note">{note}</p>}
+  return <section className={`rg-lab ${className}`.trim()} aria-labelledby={id} data-live-exploration>
+    <h3 id={id} className="rg-sr">{title}</h3>
     {children}
   </section>;
 }
 
-/** A labelled control. The id is explicit so the label describes the control
- * rather than the output that echoes its value. */
-export function Field({ label, value, error, children }) {
+/** One labelled slider with its current value printed beside the label. */
+export function Slider({ label, value, min, max, step, onChange, format = v => round(v, 4), name }) {
   const id = useId();
-  const control = isValidElement(children) && typeof children.type === 'string'
-    ? cloneElement(children, { id, 'aria-describedby': error ? `${id}-error` : undefined })
-    : children;
-  return <label className={`rg-field${error ? ' is-invalid' : ''}`} htmlFor={id}>
-    <span>{label}{value !== undefined && <output htmlFor={id}>{value}</output>}</span>
-    {control}
-    {error && <span className="rg-field-error" id={`${id}-error`}>{error}</span>}
+  return <label className="rg-field" htmlFor={id}>
+    <span>{label} <output htmlFor={id}>{format(value)}</output></span>
+    <input id={id} type="range" name={name} min={min} max={max} step={step} value={value}
+      onChange={event => onChange(Number(event.target.value))} />
   </label>;
 }
 
-/** A number field that publishes only a valid value. An unparsable or
- * out-of-range draft stays on screen with an explanation, and the model keeps
- * its last good state instead of being handed a silent substitute. */
-export function NumberField({ label, value, onChange, min, max, step = 'any', decimals = 2, suffix, disabled = false }) {
-  const [draft, setDraft] = useState(null);
-  const shown = draft === null ? String(value) : draft;
-  const problem = (() => {
-    if (draft === null) return null;
-    const trimmed = draft.trim();
-    if (trimmed === '' || trimmed === '-' || trimmed === '−') return 'Type a number.';
-    const parsed = Number(trimmed);
-    if (!Number.isFinite(parsed)) return 'That is not a number.';
-    if (parsed < min || parsed > max) return `Keep it between ${min} and ${max}.`;
-    if (Math.abs(parsed * 10 ** decimals - Math.round(parsed * 10 ** decimals)) > 1e-9) {
-      return `Use at most ${decimals} decimal place${decimals === 1 ? '' : 's'}.`;
-    }
-    return null;
-  })();
-  return <div><Field label={label} error={problem} value={suffix}>
-    <input type="number" inputMode="decimal" min={min} max={max} step={step} value={shown} disabled={disabled}
-      onChange={event => {
-        setDraft(event.target.value);
-        const parsed = Number(event.target.value);
-        if (event.target.value.trim() !== '' && Number.isFinite(parsed) && parsed >= min && parsed <= max
-          && Math.abs(parsed * 10 ** decimals - Math.round(parsed * 10 ** decimals)) <= 1e-9) {
-          onChange(Number(parsed.toFixed(decimals)));
-        }
-      }}
-      onBlur={() => setDraft(null)} aria-invalid={Boolean(problem)} />
-  </Field>{/Data preference|Strength|Mixing fraction|Keep probability/i.test(label) && Number.isFinite(value) && Number.isFinite(min) && Number.isFinite(max) && <input type="range" aria-label={label + ' slider'} min={min} max={max} step={step} value={value} disabled={disabled} style={{width:'100%',accentColor:'var(--accent, #e7b94a)'}} onChange={event => {setDraft(null);onChange(Number(event.target.value));}} />}</div>;
+export function Choice({ label, value, options, onChange }) {
+  const id = useId();
+  return <label className="rg-field" htmlFor={id}>
+    <span>{label}</span>
+    <select id={id} value={value} onChange={event => onChange(event.target.value)}>
+      {options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
+    </select>
+  </label>;
 }
 
-export function Table({ caption, headings, rows, rowClass = () => undefined, scroll = false }) {
-  return <div className={`rg-table-scroll${scroll ? ' rg-rows' : ''}`} role="region" aria-label={caption} tabIndex={0}>
-    <table>
-      <caption>{caption}</caption>
-      <thead><tr>{headings.map(heading => <th key={heading} scope="col">{heading}</th>)}</tr></thead>
-      <tbody>{rows.map((row, index) => <tr key={index} className={rowClass(index)}>{row.map((cell, column) => <td key={column}>{cell}</td>)}</tr>)}</tbody>
-    </table>
+const signature = rows => rows.map(row => row.map(cell => (typeof cell === 'string' || typeof cell === 'number' ? cell : '·')).join('|')).join('/');
+const cellText = value => (value === '' || value === null || value === undefined ? '—' : value);
+
+/** A table that wraps its cells, becomes one labelled card per row when it still
+ * cannot fit, and shows a bounded excerpt when it is long. It never scrolls. */
+export function Table({ caption, headings, rows, rowClass = () => undefined, limit = 12 }) {
+  const ref = useRef(null);
+  const [mode, setMode] = useState('table');
+  const [width, setWidth] = useState(0);
+  const [open, setOpen] = useState(false);
+  const long = rows.length > limit + 2;
+  const shown = long && !open ? rows.slice(0, limit) : rows;
+  const key = signature(shown);
+  useLayoutEffect(() => {
+    if (!ref.current || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => setWidth(ref.current ? ref.current.clientWidth : 0));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  useLayoutEffect(() => { setMode('table'); }, [width, key]);
+  useLayoutEffect(() => {
+    if (mode !== 'table' || !ref.current) return;
+    const table = ref.current.querySelector('table');
+    if (table && table.scrollWidth > ref.current.clientWidth + 1) setMode('cards');
+  }, [mode, width, key]);
+  return <div ref={ref} className="rg-table-wrap">
+    {mode === 'table'
+      ? <table className="rg-table"><caption>{caption}</caption>
+        <thead><tr>{headings.map((heading, index) => <th key={index} scope="col">{heading}</th>)}</tr></thead>
+        <tbody>{shown.map((row, index) => <tr key={index} className={rowClass(index)}>{row.map((cell, column) => <td key={column}>{cellText(cell)}</td>)}</tr>)}</tbody>
+      </table>
+      : <div className="rg-cards"><p className="rg-table-caption">{caption}</p>
+        <ul>{shown.map((row, index) => <li key={index} className={rowClass(index)}><dl>{row.map((cell, column) => <div key={column}><dt>{headings[column]}</dt><dd>{cellText(cell)}</dd></div>)}</dl></li>)}</ul>
+      </div>}
+    {long && <p className="rg-excerpt"><span>{open ? `All ${rows.length} rows shown.` : `Showing ${limit} of ${rows.length} rows.`}</span>{' '}
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? `Show the first ${limit}` : `Show all ${rows.length}`}</button></p>}
   </div>;
 }
 
-export function useInvestigation(initial) {
-  const [draft, setDraft] = useState(initial);
-  return { draft, active: draft,
-    edit: update => setDraft(current => ({ ...current, ...update })),
-    reset: () => setDraft(initial), load: inputs => setDraft(inputs),
-  };
-}
-
-/** A framed plot with one shared scale for everything drawn on it. */
+/** A plot with one shared scale for everything drawn on it. Tick labels sit in
+ * the margins, outside the plotting box, and the box clips what is drawn in it,
+ * so no curve or grid line can run through a label. */
 export function Plot({
-  caption, describe, width = 340, height = 200,
-  padding = { left: 44, right: 14, top: 16, bottom: 32 },
-  domain, range, ticks, valueTicks, formatTick = value => round(value, 2), children,
+  describe, width = 300, height = 190,
+  padding = { left: 46, right: 14, top: 14, bottom: 36 },
+  domain, range, ticks, valueTicks, formatTick = value => round(value, 2), xLabel, yLabel, children, overlay,
 }) {
+  const clip = `rgclip${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const scaleX = value => padding.left + (width - padding.left - padding.right) * (value - domain[0]) / (domain[1] - domain[0]);
   const scaleY = value => height - padding.bottom - (height - padding.top - padding.bottom) * (value - range[0]) / (range[1] - range[0]);
   const marks = ticks ?? Array.from({ length: 5 }, (_, index) => domain[0] + (domain[1] - domain[0]) * index / 4);
   const sideMarks = valueTicks ?? [range[0], (range[0] + range[1]) / 2, range[1]];
-  return <figure className="rg-plot">
-    {caption && <figcaption>{caption}</figcaption>}
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={describe}>
-      {marks.map(value => <g key={`x${value}`}>
-        <line className="rg-grid" x1={scaleX(value)} x2={scaleX(value)} y1={padding.top} y2={height - padding.bottom} />
-        <text x={scaleX(value)} y={height - padding.bottom + 18} textAnchor="middle">{formatTick(value)}</text>
-      </g>)}
-      {/* Clamped inside the drawn box, so the lowest value label never lands on
-          the row of horizontal tick labels beneath the axis. */}
-      {sideMarks.map(value => <text key={`y${value}`} x={padding.left - 6} textAnchor="end"
-        y={Math.min(Math.max(scaleY(value) + 4, padding.top + 9), height - padding.bottom - 2)}>{round(value, 3)}</text>)}
-      <line className="rg-axis" x1={padding.left} x2={width - padding.right} y1={height - padding.bottom} y2={height - padding.bottom} />
-      <line className="rg-axis" x1={padding.left} x2={padding.left} y1={padding.top} y2={height - padding.bottom} />
-      {children(scaleX, scaleY)}
-    </svg>
-  </figure>;
+  const bottom = height - padding.bottom;
+  return <svg className="rg-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={describe}>
+    <defs><clipPath id={clip}><rect x={padding.left} y={padding.top} width={width - padding.left - padding.right} height={bottom - padding.top} /></clipPath></defs>
+    {marks.map(value => <line key={`gx${value}`} className="rg-grid" x1={scaleX(value)} x2={scaleX(value)} y1={padding.top} y2={bottom} />)}
+    {sideMarks.map(value => <line key={`gy${value}`} className="rg-grid" x1={padding.left} x2={width - padding.right} y1={scaleY(value)} y2={scaleY(value)} />)}
+    <line className="rg-axis" x1={padding.left} x2={width - padding.right} y1={bottom} y2={bottom} />
+    <line className="rg-axis" x1={padding.left} x2={padding.left} y1={padding.top} y2={bottom} />
+    {marks.map(value => <text key={`x${value}`} x={scaleX(value)} y={bottom + 16} textAnchor="middle">{formatTick(value)}</text>)}
+    {sideMarks.map(value => <text key={`y${value}`} x={padding.left - 6} textAnchor="end"
+      y={Math.min(Math.max(scaleY(value) + 4, yLabel ? 30 : padding.top + 9), bottom - 2)}>{round(value, 3)}</text>)}
+    {xLabel && <text x={width - padding.right} y={height - 7} textAnchor="end">{xLabel}</text>}
+    {yLabel && <text x={4} y={12}>{yLabel}</text>}
+    <g clipPath={`url(#${clip})`}>{children(scaleX, scaleY)}</g>
+    {overlay && overlay(scaleX, scaleY)}
+  </svg>;
 }
 
 /** A polyline through a function on the plot's own scale. */
@@ -131,30 +129,4 @@ export function curve(scaleX, scaleY, domain, evaluate, samples = 241) {
     const x = domain[0] + (domain[1] - domain[0]) * index / (samples - 1);
     return `${scaleX(x).toFixed(2)},${scaleY(evaluate(x)).toFixed(2)}`;
   }).join(' ');
-}
-
-/** Signed contribution bars around a common zero line. A value that is exactly
- * zero gets its own mark and its own word, never a faint colour. */
-export function SignedBars({ caption, describe, items, unit = '', digits = 6, highlight = () => false }) {
-  const extent = Math.max(...items.map(item => Math.abs(item.value)), 1e-12);
-  return <div className="rg-bars" role="img" aria-label={describe}>
-    <p className="rg-caption">{caption}</p>
-    {items.map((item, index) => {
-      const share = 50 * Math.abs(item.value) / extent;
-      const zero = item.value === 0;
-      return <div className={`rg-bar-row${highlight(index) ? ' is-highlight' : ''}`} key={item.name}>
-        <span className="rg-bar-name">{item.name}</span>
-        <span className="rg-bar-track">
-          <span className="rg-bar-zero" />
-          {zero
-            ? <span className="rg-bar-exact-zero" aria-hidden="true">0</span>
-            : <span className={`rg-bar-fill ${item.value > 0 ? 'is-positive' : 'is-negative'}`}
-              style={item.value > 0
-                ? { left: '50%', width: `${share}%` }
-                : { right: '50%', width: `${share}%` }} />}
-        </span>
-        <span className="rg-bar-value">{zero ? 'exactly 0' : `${signed(item.value, digits)}${unit}`}</span>
-      </div>;
-    })}
-  </div>;
 }

@@ -1,0 +1,238 @@
+{
+  "topicId": "feature-selection-importance-shap-permutation-mutual-info",
+  "row": {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-01T22:34:00.377129+00:00",
+      "manuscript": "src/learn/data/topics/feature-selection-importance-shap-permutation-mutual-info.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/SelectionFigures.jsx",
+      "files": {
+        "src/learn/data/topics/feature-selection-importance-shap-permutation-mutual-info.jsx": "3c62b889592cbd74f41675f6a938c5a84b58332c604efe933b55b590650950a1",
+        "src/learn/components/lesson-labs/SelectionLabs.jsx": "43cf4f3222845bfcc78b6bf5f1f25fc4c35a6ace9ec10fe56a125462214f2358",
+        "src/learn/components/lesson-labs/SelectionFigures.jsx": "6879f88320bd4b4c7517afb34487dbec238db70944d7321f93477c2cf3a46e88",
+        "src/learn/components/lesson-labs/SelectionShared.jsx": "be43df844759e57b122193108c5acfc0e2e42f9ccbd176291f94b1c385cda2ae",
+        "src/learn/components/lesson-labs/selection-labs.css": "cfe4244b145031f723caf033fc23e90c0223761d1f6bf72011890208aef7872b",
+        "src/learn/data/selection-data.js": "070aec73e10bdb71828d72545df7be0eed5aa170ab827eecce5a5fd91f7f5c2c",
+        "src/learn/data/selection-models.js": "bdbf0c7972d337382a4d85a6ee9cf205822a99855c89ce3c5b7c188cf058d0dc",
+        "src/learn/data/selection-examples.js": "ac5dcbdbfb87adccb6dda4c42e646f5b0b144bc2e3d67236ae919ee64a5e0518",
+        "public/learn-assets/feature-selection/wine.data": "5cf75116f56edd3648f70e5b82bf14b5b372d0088c43c49a38486d6c76818820",
+        "public/learn-assets/feature-selection/ATTRIBUTION.txt": "1c84084c5142266d3e09a35c7608363b0c24381bbd18b8c3fba6d5c16dd27c38"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "completedAt": "2026-09-26T16:12:07.796Z",
+      "reviewedFiles": {
+        "src/learn/data/topics/feature-selection-importance-shap-permutation-mutual-info.jsx": "ddf7f903cebdc761b831f57cd746b94592e317cfaf343b1d0f6ffda76b3c89d6",
+        "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/review.md": "de10073e1f77e1e1175628b324c981afd74c2bb9e307384b55f92eb43cd960aa",
+        "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/author-checks.json": "5ea8d73efc476d482f3677f458935f657bcd72c564f7a499e1eec4086a007589",
+        "src/learn/data/curriculum/blueprints/feature-selection-importance-shap-permutation-mutual-info.js": "395b0e177db917a9d67729ea5657b68f9d5c46977ee42d0e83408e95422552b6",
+        "src/learn/data/selection-examples.js": "ac5dcbdbfb87adccb6dda4c42e646f5b0b144bc2e3d67236ae919ee64a5e0518",
+        "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92",
+        "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/independent-checks.json": "7972a2e730df9f3225ec84551650c66b552a213a764d509a5f827e42ba7c5675",
+        "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/independent-review.md": "e1b35235dbb46ebf8a149bb5a55ca9e42b8313194be92f2e4f9aa5716266c533",
+        "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/browser-checks.json": "466d5abf3d77ae5d5bcba9be1d2b80a91cccb26abb18d286b938c0ce19897123",
+        "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+        "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+        "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+        "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+        "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+        "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+        "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+        "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+        "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+        "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+        "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+        "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+        "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+        "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+        "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+        "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+        "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+      },
+      "evidence": {
+        "author": "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/author-checks.json",
+        "independent": "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/independent-checks.json",
+        "browser": "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/browser-checks.json",
+        "integration": "docs/teaching/concept-intuition/integration-checks.json"
+      },
+      "presentationReviews": [
+        "docs/teaching/lesson-navigation/presentation-review.json",
+        "docs/teaching/lesson-endings/presentation-review.json",
+        "docs/teaching/lesson-code-access/presentation-review.json",
+        "docs/teaching/lesson-code-access/copy-feedback-review.json"
+      ]
+    },
+    "nextAction": "Closure review of the skill-conformance fixes recorded in docs/teaching/skill-conformance-review/feature-selection-importance-shap-permutation-mutual-info/review.md (Corrections).",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/design.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/author-calculations.py": "e2240d90ec8b18696988b97bf50d025f7513af5f5a9a2e14a980a2b0103e1040",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/calculated-inputs.json": "f13f6d7a7897872e371f417154465e053a49e903047d161abf68ff205fe39109",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/data-provenance.md": "18f3d3698e5929b1a0d39e9f52b591a85fe162233d8ca3b5e5967dab5d5193c9",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/data-source.json": "4a9571485606571625e373ef1757b59e2a31d23a83db6c60d5f005807c3f6199",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/design.md": "50b05ad83c5078cd617934dc3d5b53c6887995379840509070757c16d6f6a95e",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/lesson.md": "2e4125594caf47ff5f108fa69beff804b67f55195503958d4ba0041fb017b035",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/visual-specifications.md": "499da63eaf6c2b1d9e3f3ef668a3bd679938caf19528ae1fb0a71d8c49bdf19e",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/wine.data": "6be6b1203f3d51df0b553a70e57b8a723cd405683958204f96d23d7cd6aea659"
+          },
+          "completedAt": "2026-09-12T13:46:45.034Z",
+          "correctedAt": "2026-09-14T22:53:42.635735+00:00",
+          "corrections": "Phase two appended its implementation section and the disposition of the independent review to the design record. The manuscript, visual specifications, recorded calculations, provenance and dataset are unchanged."
+        },
+        "implementation": {
+          "status": "complete",
+          "reviewedFiles": {
+            "src/learn/data/topics/feature-selection-importance-shap-permutation-mutual-info.jsx": "5e3fd265e17905591a42781745c1ee148bca68dd29baaea3527b9050066e9823",
+            "src/learn/data/selection-models.js": "bdbf0c7972d337382a4d85a6ee9cf205822a99855c89ce3c5b7c188cf058d0dc",
+            "src/learn/data/selection-data.js": "6bae5793a66a6531ba5470607b1bf554837430ddae86dcce6b2cb4dd68e45937",
+            "src/learn/data/selection-examples.js": "9dd716db1d8972318d41dd1f1acfe6e501f9765dd62b63d31d884f076612a76e",
+            "src/learn/components/lesson-labs/SelectionShared.jsx": "297e99b8bb23534514c6a86006e9802e84cd7ba7b69780993039c17a331cf3cd",
+            "src/learn/components/lesson-labs/SelectionLabs.jsx": "25d75fca677f495e5d80393f040f33ebbe1e6433a45cd18aa7cbc3e441bcb163",
+            "src/learn/components/lesson-labs/SelectionFigures.jsx": "f4ebfa82a60b564729eab5559b9013e4f7d04759afb5ba0dca98864e494d7ed4",
+            "src/learn/components/lesson-labs/selection-labs.css": "3f30b036ed45643d50c2b34df9dc51ceb633d9eea87069756f5c20ee8357756f",
+            "src/learn/data/curriculum/blueprints/feature-selection-importance-shap-permutation-mutual-info.js": "7a2af3ecb83aca4cb4a3d266bc6dbb2d77f95307c162a4ef2fe122b51aaded1c",
+            "public/learn-assets/feature-selection/wine.data": "6be6b1203f3d51df0b553a70e57b8a723cd405683958204f96d23d7cd6aea659",
+            "public/learn-assets/feature-selection/ATTRIBUTION.txt": "bd795e57af39e89adbbf90542330fa8efff5ccbe062d5928e0fee881ddfd635d"
+          },
+          "completedAt": "2026-09-14T22:53:42.635735+00:00",
+          "evidence": [
+            "docs/teaching/evidence/selection-models.json",
+            "docs/teaching/evidence/selection-native.json",
+            "docs/teaching/evidence/selection-data.json",
+            "docs/teaching/evidence/selection-browser.json",
+            "docs/teaching/FEATURE-SELECTION-INDEPENDENT-REVIEW.md"
+          ]
+        },
+        "nextAction": "Sequential audit complete16September; see docs/teaching/evidence/sequential-selection-review.md. Reuse source-current checks."
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:48.759Z",
+          "manuscript": "src/learn/data/topics/feature-selection-importance-shap-permutation-mutual-info.jsx",
+          "visualSpecifications": "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/live-exploration.md",
+          "files": {
+            "src/learn/data/topics/feature-selection-importance-shap-permutation-mutual-info.jsx": "f4dc76a9627e6e3d08cea91db76a7ef57af4620aa8d9f7f96fcea50070b6736f",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/live-exploration.md": "db16a09daba6c5eaaec5e41565d5e19eec39fca74909d64999f4ba15163209f2",
+            "src/learn/data/curriculum/blueprints/feature-selection-importance-shap-permutation-mutual-info.js": "f9fd348ffd13740cbc43bd5ae6f837ad210a85162d789947f64f0905dcb9bd74",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/author-calculations.py": "e2240d90ec8b18696988b97bf50d025f7513af5f5a9a2e14a980a2b0103e1040",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/calculated-inputs.json": "f13f6d7a7897872e371f417154465e053a49e903047d161abf68ff205fe39109",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/data-provenance.md": "18f3d3698e5929b1a0d39e9f52b591a85fe162233d8ca3b5e5967dab5d5193c9",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/data-source.json": "4a9571485606571625e373ef1757b59e2a31d23a83db6c60d5f005807c3f6199",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/design.md": "aad70a73153eb7c7d2886483168bd0073a5c7fdfce18f0bc5d99ba1b97704f8a",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/lesson.md": "e6876f88d66c3c4b484fcd11f784167cdfebffbb2a3e65fa5ded217b92d97e73",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/visual-specifications.md": "c2ad6da8262b6149fddd99f6a9c1d1deaec04b6ffd5f0f2fbc0619bce35be343",
+            "docs/teaching/drafts/feature-selection-importance-shap-permutation-mutual-info/wine.data": "6be6b1203f3d51df0b553a70e57b8a723cd405683958204f96d23d7cd6aea659",
+            "src/learn/data/selection-examples.js": "9dd716db1d8972318d41dd1f1acfe6e501f9765dd62b63d31d884f076612a76e"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:48.769Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/feature-selection-importance-shap-permutation-mutual-info.jsx": "f4dc76a9627e6e3d08cea91db76a7ef57af4620aa8d9f7f96fcea50070b6736f",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/SelectionLabs.jsx": "c520f9a294b6fb8f90a36c868cbb967b1423cf698d4fb77b0581cc02276102c2",
+            "src/learn/data/selection-models.js": "bdbf0c7972d337382a4d85a6ee9cf205822a99855c89ce3c5b7c188cf058d0dc",
+            "src/learn/data/selection-data.js": "6bae5793a66a6531ba5470607b1bf554837430ddae86dcce6b2cb4dd68e45937",
+            "src/learn/components/lesson-labs/SelectionShared.jsx": "a55e68432bb1fb8ea0b85383b70526531a2575d22b4b5e482354f48a1e16b9d5",
+            "src/learn/components/lesson-labs/LiveInvestigationState.js": "6ab50dd99db7c00d09a0a36057f584f516e93958b5d935b0bcdada076b60dd16",
+            "src/learn/components/lesson-labs/selection-labs.css": "3f30b036ed45643d50c2b34df9dc51ceb633d9eea87069756f5c20ee8357756f",
+            "src/learn/components/lesson-labs/SelectionFigures.jsx": "f4ebfa82a60b564729eab5559b9013e4f7d04759afb5ba0dca98864e494d7ed4",
+            "src/learn/data/selection-examples.js": "9dd716db1d8972318d41dd1f1acfe6e501f9765dd62b63d31d884f076612a76e",
+            "src/learn/data/curriculum/blueprints/feature-selection-importance-shap-permutation-mutual-info.js": "f9fd348ffd13740cbc43bd5ae6f837ad210a85162d789947f64f0905dcb9bd74"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/review.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:07:53.498Z",
+          "manuscript": "src/learn/data/topics/feature-selection-importance-shap-permutation-mutual-info.jsx",
+          "visualSpecifications": "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/review.md",
+          "files": {
+            "src/learn/data/topics/feature-selection-importance-shap-permutation-mutual-info.jsx": "ddf7f903cebdc761b831f57cd746b94592e317cfaf343b1d0f6ffda76b3c89d6",
+            "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/review.md": "de10073e1f77e1e1175628b324c981afd74c2bb9e307384b55f92eb43cd960aa",
+            "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/author-checks.json": "5ea8d73efc476d482f3677f458935f657bcd72c564f7a499e1eec4086a007589",
+            "src/learn/data/curriculum/blueprints/feature-selection-importance-shap-permutation-mutual-info.js": "395b0e177db917a9d67729ea5657b68f9d5c46977ee42d0e83408e95422552b6",
+            "src/learn/data/selection-examples.js": "ac5dcbdbfb87adccb6dda4c42e646f5b0b144bc2e3d67236ae919ee64a5e0518",
+            "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:12:07.796Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/feature-selection-importance-shap-permutation-mutual-info.jsx": "ddf7f903cebdc761b831f57cd746b94592e317cfaf343b1d0f6ffda76b3c89d6",
+            "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/review.md": "de10073e1f77e1e1175628b324c981afd74c2bb9e307384b55f92eb43cd960aa",
+            "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/author-checks.json": "5ea8d73efc476d482f3677f458935f657bcd72c564f7a499e1eec4086a007589",
+            "src/learn/data/curriculum/blueprints/feature-selection-importance-shap-permutation-mutual-info.js": "395b0e177db917a9d67729ea5657b68f9d5c46977ee42d0e83408e95422552b6",
+            "src/learn/data/selection-examples.js": "ac5dcbdbfb87adccb6dda4c42e646f5b0b144bc2e3d67236ae919ee64a5e0518",
+            "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92",
+            "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/independent-checks.json": "7972a2e730df9f3225ec84551650c66b552a213a764d509a5f827e42ba7c5675",
+            "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/independent-review.md": "e1b35235dbb46ebf8a149bb5a55ca9e42b8313194be92f2e4f9aa5716266c533",
+            "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/browser-checks.json": "466d5abf3d77ae5d5bcba9be1d2b80a91cccb26abb18d286b938c0ce19897123",
+            "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+            "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+            "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+            "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+          },
+          "evidence": {
+            "author": "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/author-checks.json",
+            "independent": "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/independent-checks.json",
+            "browser": "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/browser-checks.json",
+            "integration": "docs/teaching/concept-intuition/integration-checks.json"
+          },
+          "presentationReviews": [
+            "docs/teaching/lesson-navigation/presentation-review.json",
+            "docs/teaching/lesson-endings/presentation-review.json",
+            "docs/teaching/lesson-code-access/presentation-review.json",
+            "docs/teaching/lesson-code-access/copy-feedback-review.json"
+          ]
+        },
+        "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+      }
+    ]
+  }
+}

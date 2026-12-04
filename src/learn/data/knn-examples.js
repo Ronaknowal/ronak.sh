@@ -51,7 +51,7 @@ export const knnExamples = [
   {
     "id": "dimension",
     "title": "Separate a volume identity from a noisy-feature experiment",
-    "question": "Why is explaining99% of input variance not a guarantee of preserving a useful label signal?",
+    "question": "Why is explaining 99% of input variance not a guarantee of preserving a useful label signal?",
     "code": "import numpy as np\nfrom sklearn.decomposition import PCA\nfrom sklearn.metrics import accuracy_score\nfrom sklearn.neighbors import KNeighborsClassifier\nrng = np.random.default_rng(7)\nfor d in [1,2,10,100]:\n    side = .01**(1/d)\n    distances = np.linalg.norm(rng.normal(size=(4000,d)),axis=1)\n    print('dimension',d,'1% side',f'{side:.6f}',\n          'Gaussian radius CV',f'{distances.std()/distances.mean():.6f}')\n# Deterministic balanced Cartesian data: high-variance noise and tiny label signal.\nnoise = np.arange(-10,11,dtype=float)\nX = np.array([[z,s] for z in noise for s in [-.01,.01]])\ny = (X[:,1]>0).astype(int)\npca = PCA(n_components=1).fit(X)\nprint('Kept variance fraction:',f'{pca.explained_variance_ratio_[0]:.8f}')\nprint('First component:',pca.components_)\nprojected = pca.transform(X)\nprint('Opposite-label rows at same z collapse:',np.allclose(projected[::2],projected[1::2]))\n# This is a representation counterexample, not a held-out classifier benchmark.",
     "expected": "dimension 1 1% side 0.010000 Gaussian radius CV 0.756561\ndimension 2 1% side 0.100000 Gaussian radius CV 0.521401\ndimension 10 1% side 0.630957 Gaussian radius CV 0.226468\ndimension 100 1% side 0.954993 Gaussian radius CV 0.071239\nKept variance fraction: 0.99999727\nFirst component: [[1. 0.]]\nOpposite-label rows at same z collapse: True"
   },
@@ -65,7 +65,7 @@ export const knnExamples = [
   {
     "id": "haversine-outputs",
     "title": "Find a nearby station across the date line",
-    "question": "Which station is close to longitude179.8°, and why are raw degree differences misleading?",
+    "question": "Which station is close to longitude 179.8°, and why are raw degree differences misleading?",
     "code": "import numpy as np\nfrom sklearn.neighbors import BallTree, KNeighborsRegressor\n# Coordinates are latitude, longitude, converted from degrees to radians.\nstations = np.array([[0.,-179.9],[0.,179.],[1.,179.8]])\nquery = np.array([[0.,179.8]])\ntree = BallTree(np.radians(stations),metric='haversine')\nangle,ids = tree.query(np.radians(query),k=3)\nprint('Nearest station IDs:',ids)\nprint('Spherical distances km:',np.round(angle*6371.,3))\n# A separate synthetic analog task: input temperature, outputs pressure and load.\nX = np.array([[10.],[20.],[30.]])\nY = np.array([[100.,2.],[110.,4.],[130.,8.]])\nmodel = KNeighborsRegressor(n_neighbors=2).fit(X,Y)\nprint('Joint output shape:',model.predict([[24.]]).shape)\nprint('Mean of the same two neighbors:',model.predict([[24.]]))",
     "expected": "Nearest station IDs: [[0 1 2]]\nSpherical distances km: [[ 33.358  88.956 111.195]]\nJoint output shape: (1, 2)\nMean of the same two neighbors: [[120.   6.]]"
   },

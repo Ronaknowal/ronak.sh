@@ -1,0 +1,297 @@
+390 heap default steps=6 {"bad":[],"outside":[],"textHits":["1|i = 0","2|i = 1","9|i = 2","7|i = 3","5|i = 4","0|i = 5","0|i = 2","9|i = 5","0|i = 0","1|i = 2"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.7}
+390 heap push -99 steps=6 arr=i = 0 -99 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1  {"bad":[],"outside":[],"textHits":["0|i = 0","2|i = 1","1|i = 2","7|i = 3","5|i = 4","9|i = 5","-99|i = 6","-99|i = 2","1|i = 6","-99|i = 0"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.7}
+390 heap push 99 steps=0 arr=i = 0 -99 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1 This drawing holds 7 positions, three full levels. Pop the minimum first. The cu {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+390 heap pop  steps=7 arr=i = 0 0 i = 1 2 i = 2 1 i = 3 7 i = 4 5 i = 5 9  {"bad":[],"outside":[],"textHits":["1|i = 0","2|i = 1","0|i = 2","7|i = 3","5|i = 4","9|i = 5","0|i = 0","1|i = 2"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.7}
+390 heap build  steps=14 arr=i = 0 1 i = 1 2 i = 2 9 i = 3 7 i = 4 5  {"bad":[],"outside":[],"textHits":["7|i = 0","2|i = 1","9|i = 2","1|i = 3","5|i = 4","1|i = 1","2|i = 3","1|i = 0","7|i = 1","7|i = 3"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.7}
+390 heap push 0 steps=6 arr=i = 0 0 i = 1 2 i = 2 1 i = 3 7 i = 4 5 i = 5 9  {"bad":[],"outside":[],"textHits":["1|i = 0","2|i = 1","9|i = 2","7|i = 3","5|i = 4","0|i = 5","0|i = 2","9|i = 5","0|i = 0","1|i = 2"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.7}
+390 heap push -50 steps=6 arr=i = 0 -50 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1  {"bad":[],"outside":[],"textHits":["0|i = 0","2|i = 1","1|i = 2","7|i = 3","5|i = 4","9|i = 5","-50|i = 6","-50|i = 2","1|i = 6","-50|i = 0"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.7}
+390 heap push 42 steps=0 arr=i = 0 -50 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1 This drawing holds 7 positions, three full levels. Pop the minimum first. The cu {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+390 heap push 7 steps=0 arr=i = 0 -50 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1 This drawing holds 7 positions, three full levels. Pop the minimum first. The cu {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+390 heap push 8 steps=0 arr=i = 0 -50 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1 This drawing holds 7 positions, three full levels. Pop the minimum first. The cu {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+390 heap pop  steps=7 arr=i = 0 0 i = 1 2 i = 2 1 i = 3 7 i = 4 5 i = 5 9  {"bad":[],"outside":[],"textHits":["1|i = 0","2|i = 1","0|i = 2","7|i = 3","5|i = 4","9|i = 5","0|i = 0","1|i = 2"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.7}
+390 heap pop  steps=5 arr=i = 0 1 i = 1 2 i = 2 9 i = 3 7 i = 4 5  {"bad":[],"outside":[],"textHits":["9|i = 0","2|i = 1","1|i = 2","7|i = 3","5|i = 4","1|i = 0","9|i = 2"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.7}
+390 topk k=1 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","9|#3"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.7}
+390 topk k=2 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","1|#2","9|#3","9|#5"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.7}
+390 topk k=3 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","1|#2","9|#3","3|#4","9|#5"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.7}
+390 topk k=4 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","1|#2","9|#3","3|#4","9|#5"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.7}
+390 topk k=5 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","1|#2","9|#3","3|#4","9|#5","2|#6"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.7}
+390 topk k=6 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","1|#2","9|#3","3|#4","9|#5","2|#6"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.7}
+390 trie [default] exact q=ab steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [default] exact q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [default] exact q=abcde steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [default] exact q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [default] prefix q=ab steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [default] prefix q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [default] prefix q=abcde steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [default] prefix q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [default] insert q=ab steps=5  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [default] insert q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [default] insert q=abcde steps=11  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [default] insert q=zz steps=5  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [default] delete q=ab steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [default] delete q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [default] delete q=abcde steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [default] delete q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [aaaaa, bbbbb, cc] exact q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [aaaaa, bbbbb, cc] exact q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [aaaaa, bbbbb, cc] exact q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [aaaaa, bbbbb, cc] exact q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [aaaaa, bbbbb, cc] prefix q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [aaaaa, bbbbb, cc] prefix q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [aaaaa, bbbbb, cc] prefix q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [aaaaa, bbbbb, cc] prefix q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [aaaaa, bbbbb, cc] insert q=ab steps=0  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+390 trie [aaaaa, bbbbb, cc] insert q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [aaaaa, bbbbb, cc] insert q=abcde steps=0  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+390 trie [aaaaa, bbbbb, cc] insert q=zz steps=0  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+390 trie [aaaaa, bbbbb, cc] delete q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [aaaaa, bbbbb, cc] delete q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [aaaaa, bbbbb, cc] delete q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [aaaaa, bbbbb, cc] delete q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [abcde, abcdf, ab] exact q=ab steps=3  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [abcde, abcdf, ab] exact q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [abcde, abcdf, ab] exact q=abcde steps=6  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [abcde, abcdf, ab] exact q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [abcde, abcdf, ab] prefix q=ab steps=3  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [abcde, abcdf, ab] prefix q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [abcde, abcdf, ab] prefix q=abcde steps=6  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [abcde, abcdf, ab] prefix q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [abcde, abcdf, ab] insert q=ab steps=3  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [abcde, abcdf, ab] insert q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [abcde, abcdf, ab] insert q=abcde steps=6  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [abcde, abcdf, ab] insert q=zz steps=0  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+390 trie [abcde, abcdf, ab] delete q=ab steps=3  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [abcde, abcdf, ab] delete q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [abcde, abcdf, ab] delete q=abcde steps=9  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [abcde, abcdf, ab] delete q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [toolongword, x] exact q=ab steps=3 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [toolongword, x] exact q= steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [toolongword, x] exact q=abcde steps=6 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [toolongword, x] exact q=zz steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [toolongword, x] prefix q=ab steps=3 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [toolongword, x] prefix q= steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [toolongword, x] prefix q=abcde steps=6 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [toolongword, x] prefix q=zz steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [toolongword, x] insert q=ab steps=3 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [toolongword, x] insert q= steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [toolongword, x] insert q=abcde steps=6 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [toolongword, x] insert q=zz steps=0 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+390 trie [toolongword, x] delete q=ab steps=3 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [toolongword, x] delete q= steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [toolongword, x] delete q=abcde steps=9 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [toolongword, x] delete q=zz steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":15.1}
+390 trie [a, ε] exact q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [a, ε] exact q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [a, ε] exact q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [a, ε] exact q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [a, ε] prefix q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [a, ε] prefix q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [a, ε] prefix q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [a, ε] prefix q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [a, ε] insert q=ab steps=4  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [a, ε] insert q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [a, ε] insert q=abcde steps=10  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [a, ε] insert q=zz steps=5  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [a, ε] delete q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [a, ε] delete q= steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [a, ε] delete q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 trie [a, ε] delete q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":22.6}
+390 errors []
+768 heap default steps=6 {"bad":[],"outside":[],"textHits":["1|i = 0","2|i = 1","9|i = 2","7|i = 3","5|i = 4","0|i = 5","0|i = 2","9|i = 5","0|i = 0","1|i = 2"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+768 heap push -99 steps=6 arr=i = 0 -99 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1  {"bad":[],"outside":[],"textHits":["0|i = 0","2|i = 1","1|i = 2","7|i = 3","5|i = 4","9|i = 5","-99|i = 6","-99|i = 2","1|i = 6","-99|i = 0"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+768 heap push 99 steps=0 arr=i = 0 -99 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1 This drawing holds 7 positions, three full levels. Pop the minimum first. The cu {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+768 heap pop  steps=7 arr=i = 0 0 i = 1 2 i = 2 1 i = 3 7 i = 4 5 i = 5 9  {"bad":[],"outside":[],"textHits":["1|i = 0","2|i = 1","0|i = 2","7|i = 3","5|i = 4","9|i = 5","0|i = 0","1|i = 2"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+768 heap build  steps=14 arr=i = 0 1 i = 1 2 i = 2 9 i = 3 7 i = 4 5  {"bad":[],"outside":[],"textHits":["7|i = 0","2|i = 1","9|i = 2","1|i = 3","5|i = 4","1|i = 1","2|i = 3","1|i = 0","7|i = 1","7|i = 3"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+768 heap push 0 steps=6 arr=i = 0 0 i = 1 2 i = 2 1 i = 3 7 i = 4 5 i = 5 9  {"bad":[],"outside":[],"textHits":["1|i = 0","2|i = 1","9|i = 2","7|i = 3","5|i = 4","0|i = 5","0|i = 2","9|i = 5","0|i = 0","1|i = 2"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+768 heap push -50 steps=6 arr=i = 0 -50 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1  {"bad":[],"outside":[],"textHits":["0|i = 0","2|i = 1","1|i = 2","7|i = 3","5|i = 4","9|i = 5","-50|i = 6","-50|i = 2","1|i = 6","-50|i = 0"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+768 heap push 42 steps=0 arr=i = 0 -50 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1 This drawing holds 7 positions, three full levels. Pop the minimum first. The cu {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+768 heap push 7 steps=0 arr=i = 0 -50 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1 This drawing holds 7 positions, three full levels. Pop the minimum first. The cu {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+768 heap push 8 steps=0 arr=i = 0 -50 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1 This drawing holds 7 positions, three full levels. Pop the minimum first. The cu {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+768 heap pop  steps=7 arr=i = 0 0 i = 1 2 i = 2 1 i = 3 7 i = 4 5 i = 5 9  {"bad":[],"outside":[],"textHits":["1|i = 0","2|i = 1","0|i = 2","7|i = 3","5|i = 4","9|i = 5","0|i = 0","1|i = 2"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+768 heap pop  steps=5 arr=i = 0 1 i = 1 2 i = 2 9 i = 3 7 i = 4 5  {"bad":[],"outside":[],"textHits":["9|i = 0","2|i = 1","1|i = 2","7|i = 3","5|i = 4","1|i = 0","9|i = 2"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+768 topk k=1 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","9|#3"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+768 topk k=2 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","1|#2","9|#3","9|#5"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+768 topk k=3 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","1|#2","9|#3","3|#4","9|#5"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+768 topk k=4 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","1|#2","9|#3","3|#4","9|#5"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+768 topk k=5 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","1|#2","9|#3","3|#4","9|#5","2|#6"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+768 topk k=6 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","1|#2","9|#3","3|#4","9|#5","2|#6"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+768 trie [default] exact q=ab steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [default] exact q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [default] exact q=abcde steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [default] exact q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [default] prefix q=ab steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [default] prefix q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [default] prefix q=abcde steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [default] prefix q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [default] insert q=ab steps=5  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [default] insert q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [default] insert q=abcde steps=11  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [default] insert q=zz steps=5  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [default] delete q=ab steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [default] delete q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [default] delete q=abcde steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [default] delete q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [aaaaa, bbbbb, cc] exact q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [aaaaa, bbbbb, cc] exact q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [aaaaa, bbbbb, cc] exact q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [aaaaa, bbbbb, cc] exact q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [aaaaa, bbbbb, cc] prefix q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [aaaaa, bbbbb, cc] prefix q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [aaaaa, bbbbb, cc] prefix q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [aaaaa, bbbbb, cc] prefix q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [aaaaa, bbbbb, cc] insert q=ab steps=0  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+768 trie [aaaaa, bbbbb, cc] insert q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [aaaaa, bbbbb, cc] insert q=abcde steps=0  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+768 trie [aaaaa, bbbbb, cc] insert q=zz steps=0  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+768 trie [aaaaa, bbbbb, cc] delete q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [aaaaa, bbbbb, cc] delete q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [aaaaa, bbbbb, cc] delete q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [aaaaa, bbbbb, cc] delete q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [abcde, abcdf, ab] exact q=ab steps=3  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [abcde, abcdf, ab] exact q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [abcde, abcdf, ab] exact q=abcde steps=6  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [abcde, abcdf, ab] exact q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [abcde, abcdf, ab] prefix q=ab steps=3  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [abcde, abcdf, ab] prefix q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [abcde, abcdf, ab] prefix q=abcde steps=6  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [abcde, abcdf, ab] prefix q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [abcde, abcdf, ab] insert q=ab steps=3  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [abcde, abcdf, ab] insert q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [abcde, abcdf, ab] insert q=abcde steps=6  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [abcde, abcdf, ab] insert q=zz steps=0  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+768 trie [abcde, abcdf, ab] delete q=ab steps=3  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [abcde, abcdf, ab] delete q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [abcde, abcdf, ab] delete q=abcde steps=9  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [abcde, abcdf, ab] delete q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [toolongword, x] exact q=ab steps=3 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [toolongword, x] exact q= steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [toolongword, x] exact q=abcde steps=6 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [toolongword, x] exact q=zz steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [toolongword, x] prefix q=ab steps=3 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [toolongword, x] prefix q= steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [toolongword, x] prefix q=abcde steps=6 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [toolongword, x] prefix q=zz steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [toolongword, x] insert q=ab steps=3 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [toolongword, x] insert q= steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [toolongword, x] insert q=abcde steps=6 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [toolongword, x] insert q=zz steps=0 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+768 trie [toolongword, x] delete q=ab steps=3 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [toolongword, x] delete q= steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [toolongword, x] delete q=abcde steps=9 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [toolongword, x] delete q=zz steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] exact q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] exact q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] exact q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] exact q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] prefix q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] prefix q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] prefix q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] prefix q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] insert q=ab steps=4  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] insert q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] insert q=abcde steps=10  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] insert q=zz steps=5  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] delete q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] delete q= steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] delete q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 trie [a, ε] delete q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+768 errors []
+1280 heap default steps=6 {"bad":[],"outside":[],"textHits":["1|i = 0","2|i = 1","9|i = 2","7|i = 3","5|i = 4","0|i = 5","0|i = 2","9|i = 5","0|i = 0","1|i = 2"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+1280 heap push -99 steps=6 arr=i = 0 -99 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1  {"bad":[],"outside":[],"textHits":["0|i = 0","2|i = 1","1|i = 2","7|i = 3","5|i = 4","9|i = 5","-99|i = 6","-99|i = 2","1|i = 6","-99|i = 0"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+1280 heap push 99 steps=0 arr=i = 0 -99 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1 This drawing holds 7 positions, three full levels. Pop the minimum first. The cu {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+1280 heap pop  steps=7 arr=i = 0 0 i = 1 2 i = 2 1 i = 3 7 i = 4 5 i = 5 9  {"bad":[],"outside":[],"textHits":["1|i = 0","2|i = 1","0|i = 2","7|i = 3","5|i = 4","9|i = 5","0|i = 0","1|i = 2"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+1280 heap build  steps=14 arr=i = 0 1 i = 1 2 i = 2 9 i = 3 7 i = 4 5  {"bad":[],"outside":[],"textHits":["7|i = 0","2|i = 1","9|i = 2","1|i = 3","5|i = 4","1|i = 1","2|i = 3","1|i = 0","7|i = 1","7|i = 3"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+1280 heap push 0 steps=6 arr=i = 0 0 i = 1 2 i = 2 1 i = 3 7 i = 4 5 i = 5 9  {"bad":[],"outside":[],"textHits":["1|i = 0","2|i = 1","9|i = 2","7|i = 3","5|i = 4","0|i = 5","0|i = 2","9|i = 5","0|i = 0","1|i = 2"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+1280 heap push -50 steps=6 arr=i = 0 -50 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1  {"bad":[],"outside":[],"textHits":["0|i = 0","2|i = 1","1|i = 2","7|i = 3","5|i = 4","9|i = 5","-50|i = 6","-50|i = 2","1|i = 6","-50|i = 0"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+1280 heap push 42 steps=0 arr=i = 0 -50 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1 This drawing holds 7 positions, three full levels. Pop the minimum first. The cu {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+1280 heap push 7 steps=0 arr=i = 0 -50 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1 This drawing holds 7 positions, three full levels. Pop the minimum first. The cu {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+1280 heap push 8 steps=0 arr=i = 0 -50 i = 1 2 i = 2 0 i = 3 7 i = 4 5 i = 5 9 i = 6 1 This drawing holds 7 positions, three full levels. Pop the minimum first. The cu {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+1280 heap pop  steps=7 arr=i = 0 0 i = 1 2 i = 2 1 i = 3 7 i = 4 5 i = 5 9  {"bad":[],"outside":[],"textHits":["1|i = 0","2|i = 1","0|i = 2","7|i = 3","5|i = 4","9|i = 5","0|i = 0","1|i = 2"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+1280 heap pop  steps=5 arr=i = 0 1 i = 1 2 i = 2 9 i = 3 7 i = 4 5  {"bad":[],"outside":[],"textHits":["9|i = 0","2|i = 1","1|i = 2","7|i = 3","5|i = 4","1|i = 0","9|i = 2"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+1280 topk k=1 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","9|#3"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+1280 topk k=2 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","1|#2","9|#3","9|#5"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+1280 topk k=3 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","1|#2","9|#3","3|#4","9|#5"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+1280 topk k=4 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","1|#2","9|#3","3|#4","9|#5"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+1280 topk k=5 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","1|#2","9|#3","3|#4","9|#5","2|#6"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+1280 topk k=6 steps=13 {"bad":[],"outside":[],"textHits":["5|#1","1|#2","9|#3","3|#4","9|#5","2|#6"],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":25.6}
+1280 trie [default] exact q=ab steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [default] exact q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [default] exact q=abcde steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [default] exact q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [default] prefix q=ab steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [default] prefix q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [default] prefix q=abcde steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [default] prefix q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [default] insert q=ab steps=5  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [default] insert q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [default] insert q=abcde steps=11  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [default] insert q=zz steps=5  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [default] delete q=ab steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [default] delete q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [default] delete q=abcde steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [default] delete q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [aaaaa, bbbbb, cc] exact q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [aaaaa, bbbbb, cc] exact q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [aaaaa, bbbbb, cc] exact q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [aaaaa, bbbbb, cc] exact q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [aaaaa, bbbbb, cc] prefix q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [aaaaa, bbbbb, cc] prefix q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [aaaaa, bbbbb, cc] prefix q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [aaaaa, bbbbb, cc] prefix q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [aaaaa, bbbbb, cc] insert q=ab steps=0  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+1280 trie [aaaaa, bbbbb, cc] insert q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [aaaaa, bbbbb, cc] insert q=abcde steps=0  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+1280 trie [aaaaa, bbbbb, cc] insert q=zz steps=0  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+1280 trie [aaaaa, bbbbb, cc] delete q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [aaaaa, bbbbb, cc] delete q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [aaaaa, bbbbb, cc] delete q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [aaaaa, bbbbb, cc] delete q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [abcde, abcdf, ab] exact q=ab steps=3  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [abcde, abcdf, ab] exact q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [abcde, abcdf, ab] exact q=abcde steps=6  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [abcde, abcdf, ab] exact q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [abcde, abcdf, ab] prefix q=ab steps=3  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [abcde, abcdf, ab] prefix q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [abcde, abcdf, ab] prefix q=abcde steps=6  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [abcde, abcdf, ab] prefix q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [abcde, abcdf, ab] insert q=ab steps=3  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [abcde, abcdf, ab] insert q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [abcde, abcdf, ab] insert q=abcde steps=6  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [abcde, abcdf, ab] insert q=zz steps=0  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+1280 trie [abcde, abcdf, ab] delete q=ab steps=3  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [abcde, abcdf, ab] delete q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [abcde, abcdf, ab] delete q=abcde steps=9  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [abcde, abcdf, ab] delete q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [toolongword, x] exact q=ab steps=3 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [toolongword, x] exact q= steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [toolongword, x] exact q=abcde steps=6 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [toolongword, x] exact q=zz steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [toolongword, x] prefix q=ab steps=3 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [toolongword, x] prefix q= steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [toolongword, x] prefix q=abcde steps=6 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [toolongword, x] prefix q=zz steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [toolongword, x] insert q=ab steps=3 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [toolongword, x] insert q= steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [toolongword, x] insert q=abcde steps=6 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [toolongword, x] insert q=zz steps=0 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":99}
+1280 trie [toolongword, x] delete q=ab steps=3 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [toolongword, x] delete q= steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [toolongword, x] delete q=abcde steps=9 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [toolongword, x] delete q=zz steps=1 Use at most 6 comma‑separated lowercase a–z words of 1–5 letters. Use ε for an e {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] exact q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] exact q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] exact q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] exact q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] prefix q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] prefix q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] prefix q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] prefix q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] insert q=ab steps=4  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] insert q= steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] insert q=abcde steps=10  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] insert q=zz steps=5  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] delete q=ab steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] delete q= steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] delete q=abcde steps=2  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 trie [a, ε] delete q=zz steps=1  {"bad":[],"outside":[],"textHits":[],"lineHits":[],"scr":[],"labOver":false,"docOver":0,"minPx":24}
+1280 errors []

@@ -1,0 +1,12 @@
+{
+ "A": [],
+ "C": [
+  "−0.8 :: …1 x = 2 draw 1 −0.62 −0.52 −0.25 draw 2 0.79 0.67 −0.89 draw 3 −1.17 −0.42 −0.8 0 1 2 −1 0 1 positio…",
+  "optimizer=None :: …rocessRegressor( kernel=RBF(1.0), alpha=0.25, optimizer=None, normalize_y=False, ).fit(x[:, None…"
+ ],
+ "D": [],
+ "E": [],
+ "B": [
+  "k(x,z)=1 :: …Gaussian weights, so this is a GP with m(x)=0 and k(x,z)=1+xz. Bayesian linear regression already gi…"
+ ]
+}

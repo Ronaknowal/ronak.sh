@@ -26,7 +26,7 @@ def compare(actual, expected, path='root'):
         assert actual == expected, (path, actual, expected)
 
 stdout = {}
-for script, output in [('metrics-calculations.py', 'metric-fixtures.json'), ('banknote-evaluation.py', 'banknote-evaluation-results.json')]:
+for script, output in [('metrics-calculations.py', 'metric-results.json'), ('banknote-evaluation.py', 'banknote-evaluation-results.json')]:
     assert (ASSETS/script).read_bytes() == (DRAFT/script).read_bytes()
     capture = io.StringIO()
     with contextlib.redirect_stdout(capture):
@@ -35,7 +35,7 @@ for script, output in [('metrics-calculations.py', 'metric-fixtures.json'), ('ba
     compare(json.loads((ASSETS/output).read_text()), json.loads((DRAFT/output).read_text()))
 
 measured = json.loads((ASSETS/'banknote-evaluation-results.json').read_text())
-fixture = json.loads((ASSETS/'metric-fixtures.json').read_text())
+fixture = json.loads((ASSETS/'metric-results.json').read_text())
 assert measured['reports']['fixed_0.5']['cost_fp1_fn5'] == 24
 assert measured['reports']['development_selected']['cost_fp1_fn5'] == 26
 assert set(measured['source_rows']['train']).isdisjoint(measured['source_rows']['test'])

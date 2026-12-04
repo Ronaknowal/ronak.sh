@@ -1,4 +1,4 @@
-"""N10: bounded sparse dictionary descent and fixed-penalty robust PCP ADMM."""
+"""Bounded sparse dictionary descent and fixed-penalty robust PCP ADMM."""
 
 import numpy as np
 

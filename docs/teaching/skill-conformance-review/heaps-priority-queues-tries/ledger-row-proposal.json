@@ -1,0 +1,98 @@
+{
+  "topicId": "heaps-priority-queues-tries",
+  "row": {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/heaps-priority-queues-tries/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T16:03:51.319Z",
+      "manuscript": "src/learn/data/topics/heaps-priority-queues-tries.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/HeapTrieLabs.jsx",
+      "files": {
+        "src/learn/data/topics/heaps-priority-queues-tries.jsx": "9996f93366a10170c3110d90db6fe868088cf1b2e57111d34b10d1b68de06999",
+        "src/learn/components/lesson-labs/HeapTrieLabs.jsx": "65bcd415963b6401c5aeb522992d7d93c9da057a16ec3a7a13136475e2f9c578",
+        "src/learn/components/lesson-labs/heap-trie-geometry.js": "a9530492e0598320eefee3fecef5dcedf3ef9f60a46f6f637bc820f3de56836e",
+        "src/learn/components/lesson-labs/heap-trie-labs.css": "9bb79c06e5022a1ccb735ab1ffdf0d7c20ae67dea4884a7fd187e7e8a9e4f891",
+        "src/learn/data/heap-trie-models.js": "66a10353329eafe0afba3674e175090457dcac3147f90db9ed06f21fed516ce5",
+        "src/learn/data/heap-trie-examples.js": "805d1c309b855df2e8278d05a3167426abb88b5ca1c2ef906594cc2c2e2f8469",
+        "src/learn/data/practice/heaps-priority-queues-tries.js": "a88fcc29152c33ff3764e0782e24ae6c846aa6dc8bbf039c1e546701f54a216f"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "DSA-CORE-STRUCTURES-IMPLEMENTATION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.146Z",
+          "manuscript": "src/learn/data/topics/heaps-priority-queues-tries.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/heaps-priority-queues-tries.jsx": "55d04706e460b7131d51b4e5c55f29b7bbcd897f82fa2057e7619f0205b0da13",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/heaps-priority-queues-tries.js": "74405182146ed96cbcd1d3c73179e57cbff5779be9ecdf4ef7b94b1a1800816f",
+            "src/learn/data/heap-trie-examples.js": "626e7b533f1de59e96d97e799bf43deff3a1ea2bd59b369c7d5dae29ce6a9780"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.148Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/heaps-priority-queues-tries.jsx": "55d04706e460b7131d51b4e5c55f29b7bbcd897f82fa2057e7619f0205b0da13",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/HeapTrieLabs.jsx": "84af96de7cefe6647286948f137ab5666e18740c0bb9b8c7b11ebc5925942283",
+            "src/learn/data/heap-trie-models.js": "de81c39b5aacae3da16f3b802deb632c354022056d3c881448dbd73c546f5a02",
+            "src/learn/components/lesson-labs/heap-trie-labs.css": "95b0207f6eb4eba3a7d6be12a6f9c8afc17b522d986510e758f9f287cb7c1522",
+            "src/learn/data/heap-trie-examples.js": "626e7b533f1de59e96d97e799bf43deff3a1ea2bd59b369c7d5dae29ce6a9780",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/data/practice/heaps-priority-queues-tries.js": "d298dd026d7147d4582bf3edf31b6d633b48eb2f68700c7ab2592ceb7148c96b",
+            "src/learn/data/curriculum/blueprints/heaps-priority-queues-tries.js": "74405182146ed96cbcd1d3c73179e57cbff5779be9ecdf4ef7b94b1a1800816f"
+          }
+        },
+        "previousRevisions": [
+          {
+            "revision": 1,
+            "deliveryMode": "full",
+            "content": {
+              "status": "complete"
+            },
+            "implementation": {
+              "status": "complete"
+            },
+            "record": "DSA-CORE-STRUCTURES-IMPLEMENTATION.md",
+            "legacyReview": true
+          }
+        ],
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      }
+    ],
+    "nextAction": "Independent re-review of the 2026-11-27 conformance corrections (practice rewrites, rem-sized labs, top-down trie, new stale-entry/merge/build/prefix drawings), then close implementation."
+  }
+}

@@ -8,10 +8,10 @@ export function CoxCompetitionFigure() {
   const {coefficient,setCoefficient}=useSurvivalState(),model=riskCompetition(coefficient);
   return <Drawing id="D24" label="Features become scores, positive weights and current event shares">
     <RiskMembers rows={COX_ROWS} eventIds={['A']} caption="All six are observed at day 1; A is the observed failure"/>
-    <div className="survival-score-rows">{model.members.map(row=><div key={row.id}><strong>{row.id}</strong><Value label="Feature x">{row.x}</Value><Arrow label={`× β ${n(coefficient)}`}/><Value label="Score">{n(row.score)}</Value><Arrow label="exp"/><Value label="Weight">{n(row.weight)}</Value></div>)}</div>
-    <MassStrip label={`Divide each weight by their sum ${n(Math.exp(model.logDenominator))}`} segments={model.members.map((row,index)=>({label:row.id,value:row.share,color:[colors.event,colors.observed,colors.computed,'#df9e77','#8db9c0','#c7a7bd'][index]}))}/>
     <QuantityControl label="Cox coefficient" value={coefficient} onChange={setCoefficient} min={-2} max={2} step={.05} reset={()=>setCoefficient(Math.log(2))}/>
     <FlowReadout>A's share is <strong>{n(model.members[0].share)}</strong>; C's is {n(model.members[2].share)}. At the starting β = log 2, A has 1/14 and C has 2/7. β = 0 gives every current subject 1/6. The linked feature-balance drawing below uses this same coefficient.</FlowReadout>
+    <div className="survival-score-rows">{model.members.map(row=><div key={row.id}><strong>{row.id}</strong><Value label="Feature x">{row.x}</Value><Arrow label={`× β ${n(coefficient)}`}/><Value label="Score">{n(row.score)}</Value><Arrow label="exp"/><Value label="Weight">{n(row.weight)}</Value></div>)}</div>
+    <MassStrip label={`Divide each weight by their sum ${n(Math.exp(model.logDenominator))}`} segments={model.members.map((row,index)=>({label:row.id,value:row.share,color:[colors.event,colors.observed,colors.computed,'#df9e77','#8db9c0','#c7a7bd'][index]}))}/>
   </Drawing>;
 }
 

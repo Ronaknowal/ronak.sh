@@ -1,0 +1,36 @@
+L1a Selected IDABCDEF 0.2
+L1a C’s binLR 0.2
+L1a Reset 0.2
+L1b C coordinate [−20, 20] 0.45
+L1b Reset 0.45
+L1c Double every coordinate 0.38
+L1c Reset 0.38
+L2a Unordered pairABACADAEAFAGAH 0.2
+L2a Reset 0.2
+L2b Candidate bin for D01 0.2
+L2b Candidate bin for E01 0.2
+L2b Reset 0.32
+L2c Rename 0→7 and 1→3 0.13
+L2c Reset 0.13
+L3a Known membershipUV 0.2
+L3a NMI normalizerarithmeticgeom 0.2
+L3a Reset 0.2
+L3b a bin size 0.2
+L3b b bin size 0.2
+L3b Overlap r 0.39
+L4a Representationraw cmstandard 0.47
+L4a Groups k23 0.47
+L4a Specimen ID 0.66
+L4b Petal-width weight 0.25
+L4b Specimen ID 0.25
+L4b Reset 0.25
+L4c no drawing 
+L5a Copies of A in run 1 0.3
+L5a Reset 0.3
+L5b Resolution k123 0.3
+L5b Reset 0.3
+L5c C location: 1 < C < 5 0.3
+L5c Reset 0.3
+L5d Triple every location 0.23
+L5d Reset 0.23
+MAX 1280 0.66 errors 0

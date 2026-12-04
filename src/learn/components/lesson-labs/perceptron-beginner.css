@@ -37,27 +37,11 @@
 .target-positive { fill: #e8c36f; stroke: #fff1cc; stroke-width: 1.5; }
 .target-negative { fill: #141414; stroke: #83b4e8; stroke-width: 3; }
 .trace-current { fill: none; stroke: #ffffff; stroke-width: 3; }
-.perceptron-trace-plane { max-width: 340px; }
 
-.hidden-space-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr); gap: 1rem; align-items: center; }
-.hidden-space-arrow { color: #d8d3cc; font-size: .85rem; line-height: 1.6; text-align: center; }
-.hidden-space-arrow .arrow-narrow { display: none; }
-
-.nudge-cards { display: none; list-style: none; padding: 0; margin: .75rem 0; }
-.nudge-cards li { display: grid; gap: 2px; padding: .5rem 0 .5rem .75rem; margin-bottom: .5rem; border-left: 3px solid #5a5a5a; font-size: .95rem; font-variant-numeric: tabular-nums; }
-.nudge-cards li.is-jump { border-left-color: #83b4e8; }
-.nudge-cards strong { color: #e8e3d8; }
-.nudge-cards b { color: #f3d48f; font-weight: 600; }
-
-@container (max-width: 520px) {
-  #neuron-nudge-slope .perceptron-table { display: none; }
-  #neuron-nudge-slope .nudge-cards { display: block; }
-}
-@container (max-width: 640px) {
-  .hidden-space-layout { grid-template-columns: 1fr; }
-  .hidden-space-arrow .arrow-wide { display: none; }
-  .hidden-space-arrow .arrow-narrow { display: inline; }
-  .template-example-cases { grid-template-columns: 1fr; }
+/* Three worked images side by side only when each has room for its two grids at the
+   reader's text size; the query is in rem so a large default font stacks them. */
+@container (max-width: 56rem) {
+  .template-example-cases { grid-template-columns: minmax(0, 1fr); }
 }
 @container (max-width: 560px) {
   .pixel-grids { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -1,0 +1,42 @@
+{
+ "date": "2026-11-27",
+ "server": "vite preview of dist-fix-greedy, port 5987",
+ "profile": "Edge persistent, default_font_size 32",
+ "widths": {
+  "390": {
+   "htmlFont": "32px",
+   "pageOverflowPx": 0,
+   "widePastViewport": 0,
+   "badText": [],
+   "consoleErrors": 0,
+   "visuals": 12
+  },
+  "768": {
+   "htmlFont": "32px",
+   "pageOverflowPx": 0,
+   "widePastViewport": 0,
+   "badText": [],
+   "consoleErrors": 0,
+   "visuals": 12
+  },
+  "1280": {
+   "htmlFont": "32px",
+   "pageOverflowPx": 0,
+   "widePastViewport": 0,
+   "badText": [],
+   "consoleErrors": 0,
+   "visuals": 12
+  }
+ },
+ "minLabelPx": {
+  "390": 12.9,
+  "768": 25.4,
+  "1280": 26.7
+ },
+ "labSweep": "clean (sweep.cjs: intervals 9 inputs x 3 rules open/end; deadlines 10 inputs, every exchange and sort; capacity 0-60 both modes; all figures)",
+ "reviewerChecks": {
+  "boxedge": "clean",
+  "wordbreak": "clean after j-th non-breaking hyphen fix",
+  "arrowtext": "only grid lines beneath opaque interval bars and the 1px visually hidden lab title"
+ }
+}

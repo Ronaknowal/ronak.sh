@@ -1,31 +1,45 @@
-# Dropout experiment provenance
+# Dropout experiment: data and results
 
-Research/write packet originally prepared 2026-09-12. The original experiment and its data remain unchanged. On 22 September the complete 27-fit/100-draw program was rerun, and the browser lesson and bounded live mechanisms were implemented. Formal independent review, production browser checks and visual closure remain pending at this author checkpoint.
+This folder holds the program, data and saved results behind the dropout lesson's digit experiment.
 
-digits-400.csv contains 400 real records derived from scikit-learn load_digits (1,797 examples in the historical UCI test partition). Dataset: E. Alpaydin and C. Kaynak, [Optical Recognition of Handwritten Digits](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits), 1998, [DOI 10.24432/C50P49](https://doi.org/10.24432/C50P49), CC BY 4.0. Retain attribution. This is not MNIST.
+## Files
 
-The file is unchanged from preceding prepared lessons: first 40 occurrences of each digit0–9, concatenated by class. source_id is one-based row in load_digits; pixel_0–63 are row-major8×8 integers0–16; digit is the label. SHA-256 a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672.
+- `dropout-experiments.py` trains every model, runs the worked mask examples and writes `calculated-inputs.json`.
+- `dropout-library-checks.py` checks PyTorch's `Dropout`, `Dropout2d` and `stochastic_depth` against the mask contract, and includes a locked-feature mask for `[N, T, D]` sequences. It prints a JSON report ending in `"passed": true`.
+- `digits-400.csv` is the dataset.
+- `calculated-inputs.json` is the saved output of `dropout-experiments.py` that the lesson's tables and plots read.
 
-Split is stratified280/120 training/validation, random_state22. Both source-ID arrays are saved. Known pixel maximum16 scales all inputs; no preprocessing is fitted on validation. No test report, official UCI protocol, independent-writer assessment or population-wide confidence claim.
+## Data
 
-## Executed program
+`digits-400.csv` contains 400 real 8 × 8 handwritten digit images: the first 40 examples of each digit 0–9 from scikit-learn's `load_digits`, concatenated by class. `source_id` is the one-based row number in `load_digits`; `pixel_0` to `pixel_63` are the row-major grayscale values, integers from 0 to 16; `digit` is the label. SHA-256 of the file: `a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672`.
 
-dropout-experiments.py ran with Python3.12.14, PyTorch2.14.0+cpu, NumPy2.3.5, scikit-learn1.9.1, one torch CPU thread. Existing shared runtime was unchanged.
+Dataset: E. Alpaydin and C. Kaynak, [Optical Recognition of Handwritten Digits](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits), 1998, [DOI 10.24432/C50P49](https://doi.org/10.24432/C50P49), licensed CC BY 4.0. Keep this attribution if you reuse the file. This is not MNIST.
 
-27 complete fits: seeds1/2/3 and nine configurations each. MLP64→64→64→10, tanh, dropout after both hidden activations, p0/.2/.5/.8. Residual model uses64→64 tanh stem, four corrections .5*tanh(Linear64),64→10 head, no normalization. Its five conditions are unmasked, row endpoint.2/.5, batch endpoint.2/.5, all zero-first depth ramps. MLP8,970 parameters; residual21,450. All initial parameters are matched within family and seed; families are not parameter matched.
+## Split and preprocessing
 
-Adam learning rate.003,400 full-batch updates, no weight decay, augmentation, scheduler or early stopping. Initialization seed1/2/3 is separate from training-mask seed1001/1002/1003. Traces at0/1/25/100/200/400 evaluate both train and validation in eval mode/no_grad. Stored CE is mean negative log predicted target probability; Brier is mean sum of squared class-probability errors. These finite experiments yielded no zero target probabilities.
+A stratified split with `random_state=22` puts 280 images in training and 120 in validation; both lists of source IDs are saved in `calculated-inputs.json`. Every pixel is divided by its known maximum, 16, so nothing is fitted on validation data. This small split is for teaching; it is not an official benchmark or a final test set.
 
-MC inference is predeclared seed1 MLPp.5 after training,100 draws with seed7001. Only nn.Dropout modules are enabled; no BatchNorm exists in these fitted models. Full mean/std/entropy/disagreement and labels for120 validation rows are retained, but individual100×10 draws are retained only for the first three rows (source IDs251,40,149). Do not fabricate draw-level views for other rows. The model is restored to eval.
+## Models and training
 
-Exact float64/autograd mechanisms were run: two-value update; full probability-weighted mask enumeration; structured grids; branch/whole-sum placement; both schedule conventions including L1; BatchNorm moments and actual unbiased running variance; separate no_grad/train and selective-MC state; LN contrast; attention row; p0/p1 boundaries and gradient; eager-versus-lazy branch call counter. Added boundary/counter/hypothetical entropy fixtures by rerunning fixtures() only and preserving all trained outputs.
+- **MLP:** 64 → 64 → 64 → 10 with tanh hidden activations and element dropout after both hidden activations, at drop probability 0, 0.2, 0.5 or 0.8. It has 8,970 parameters.
+- **Residual MLP:** a 64 → 64 tanh stem, four corrections `0.5 * tanh(Linear(64, 64))` and a 64 → 10 head, without normalization. It has 21,450 parameters. Its five conditions are no masking, and row or batch branch masking with zero-first schedules ending at 0.2 or 0.5.
 
-Shared-mask covariance0/2 and the small practice examples are explicitly derived arithmetic, not empirical estimators. Hypothetical binary probabilities and specialized-family cartoons are labeled illustrative. No pretrained model, large dataset, hardware timing, calibrated uncertainty, human-review deployment or active-learning trial was run.
+Each model is trained with Adam at learning rate 0.003 for 400 full-batch updates, with no weight decay, augmentation, scheduler or early stopping. Seeds 1, 2 and 3 set the initial weights, and seeds 1001, 1002 and 1003 set the dropout masks; within a family and seed, every masking condition starts from the same weights. That gives 27 fits. At updates 0, 1, 25, 100, 200 and 400 the program measures training and validation data in evaluation mode without gradient tracking. Cross-entropy is the mean negative log probability of the true class, in nats; the Brier score is the mean over examples of the sum of squared class-probability errors.
 
-## Original content-first retention checkpoint — 12 September
+## Monte Carlo dropout
 
-Retain program, CSV, calculated-inputs.json and packet documents for phase-two production. No package was installed and no disposable experiment directory remains. Website rendering, visual/lab implementation, translated calculation parity, download UI, accessibility/mobile/performance and formal integration checks are deferred.
+After training, the seed-1 MLP with drop probability 0.5 makes 100 predictions per validation image with fresh masks (seed 7001), with only its `nn.Dropout` modules switched to training mode; the model has no BatchNorm. The saved results include the mean probabilities, their standard deviation, the predictive entropy and the disagreement for all 120 validation images, but the individual 100 passes only for the first three validation images (source IDs 251, 40 and 149). The model is returned to evaluation mode afterwards.
 
-## Implementation author checkpoint — 22 September
+## Worked examples
 
-All 7,629 compared numerical values from the complete replay matched the retained record exactly. The downloadable `dropout-library-checks.py` was also executed with PyTorch 2.14.0+cpu and torchvision 0.29.0+cpu; its forward, gradient, boundary, grouped-mask and locked-feature checks passed. Torchvision was isolated in a task-owned dependency folder, without changing the shared lesson runtime. The browser computes tiny exact mask mechanisms and selects saved fits/MC draws; it performs no model fitting. Current source-bound author evidence lives in `docs/teaching/evidence/dropout-implementation/` in the repository. Historical deferrals above describe the content-only checkpoint, while final browser and independent-review closure are tracked separately by the current implementation record.
+`worked_examples()` computes the small calculations the lesson uses: the two-value update, every mask with its probability, the masked grids, the residual-branch placements, both depth schedules, BatchNorm statistics with and without gradient tracking, the LayerNorm contrast, the attention row, the p = 0 and p = 1 boundaries and the branch call counts. The shared-mask covariance and the practice examples are exact arithmetic, not estimates from data.
+
+## Software versions
+
+The saved results in `calculated-inputs.json` come from Python 3.12.14, PyTorch 2.14.0 (CPU, one thread), NumPy 2.3.5 and scikit-learn 1.9.1. `dropout-library-checks.py` passes with PyTorch 2.14.0 and Torchvision 0.29.0, and with PyTorch 2.6.0 and Torchvision 0.21.0.
+
+Running `dropout-experiments.py` with PyTorch 2.6.0 reproduces the unmasked baselines exactly, but every masked fit differs, because PyTorch's stream of random dropout bits differs between versions. For example, seed 1's MLP with element dropout 0.2 reaches validation cross-entropy 0.078873 with PyTorch 2.6.0 against 0.090138 with PyTorch 2.14.0; both get 118 of 120 correct. Expect your masked numbers to match only when your PyTorch version matches.
+
+## Limits
+
+No pretrained model, large dataset, hardware timing, calibrated uncertainty, human-review deployment or active-learning trial is part of this experiment.

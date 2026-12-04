@@ -1,0 +1,153 @@
+{
+ "topicId": "pytorch",
+ "row": {
+  "revision": 2,
+  "deliveryMode": "full",
+  "record": "docs/teaching/core-frameworks/pytorch/design.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-12-02T13:33:17.188434+00:00",
+   "manuscript": "src/learn/data/topics/pytorch.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/PyTorchFigures.jsx",
+   "files": {
+    "src/learn/data/topics/pytorch.jsx": "73708d8f0501690ca1dd31e4e773f6591652d13836f09657375acc06ce2083d3",
+    "src/learn/components/lesson-labs/PyTorchLabs.jsx": "d5b2bc7bddf7d18021b684eae3511915a4caab7404a32163ad27054a56679b29",
+    "src/learn/components/lesson-labs/PyTorchFigures.jsx": "ab751053746ec6b96be5d3537b1f72b8fb67bae3aa2e872d3cb194bf6a647bf9",
+    "src/learn/components/lesson-labs/PyTorchShared.jsx": "f52baca3125668f7aa0dff1d0f4452d41e3eebf309da84289f33fa6c8aac7faf",
+    "src/learn/components/lesson-labs/pytorch-labs.css": "f37df2cade050f11cf041296bfc55b07eb7781104434e6909ff91e7a36c0e72d",
+    "src/learn/components/lesson-labs/pytorch-models.js": "1afe402f50a9f9541e39a0c9b4b8a2bdfc7ee310ce9a2c2d5d71cf76862ce9ef",
+    "public/learn-code/pytorch/pytorch_workflow.py": "93c56fe1d32d10a83407a4092add1f7cb88d384007e2febe0f480ef9b4681677",
+    "public/learn-code/pytorch/pytorch_state_and_gradients.py": "c86b0256bd4a1096895a16f8e1cd682db4d8a7a4621db01e460c977e097dbb9a",
+    "public/learn-assets/neural-training-diagnostics-reproducible-experiments/wine.csv": "68386101f5ee41ef2a03d50bb8fe6dc5d4ac86aac31b6e987616be00a8c9c728"
+   }
+  },
+  "implementation": {
+   "status": "in-progress",
+   "reviewedFiles": {
+    "public/learn-assets/neural-training-diagnostics-reproducible-experiments/wine.csv": "68386101f5ee41ef2a03d50bb8fe6dc5d4ac86aac31b6e987616be00a8c9c728",
+    "public/learn-code/pytorch/pytorch_state_and_gradients.py": "c86b0256bd4a1096895a16f8e1cd682db4d8a7a4621db01e460c977e097dbb9a",
+    "public/learn-code/pytorch/pytorch_workflow.py": "93c56fe1d32d10a83407a4092add1f7cb88d384007e2febe0f480ef9b4681677",
+    "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+    "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+    "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+    "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+    "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+    "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+    "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+    "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+    "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+    "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+    "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+    "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+    "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+    "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+    "src/learn/components/lesson-labs/PyTorchLabs.jsx": "46dd755be0d4268e46ff4fc7c25fff7a55aecd91625fcc19694ed02deb83b36c",
+    "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+    "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+    "src/learn/components/lesson-labs/neural-lesson-neutral.css": "d4273f8dee9703647c6e54762c7f0e79ccaf1d2e868a31a3f9f7a82aa2758063",
+    "src/learn/components/lesson-labs/pytorch-labs.css": "42e92361df021bf1f9ff47f7aeb0bd376d44c2e6baa6ca40d1b5d9925a4c094b",
+    "src/learn/components/lesson-labs/pytorch-models.js": "eba2ccbd42e89c27567a2dc93ae3596c5a7221b829ef1ff92906a836be97fd80",
+    "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+    "src/learn/data/curriculum/blueprints/pytorch.js": "2ade96ddf56774e05614aff423c32b564a74694d53c19d8f79e4d485b83a36b9",
+    "src/learn/data/topics/pytorch.jsx": "de493d364dba4508976ed339a2366a8a419f9a8812bf569d7ad48232c7eacf5d",
+    "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+   },
+   "completedAt": "2026-09-28",
+   "presentationReviews": [
+    {
+     "date": "2026-10-22",
+     "record": "docs/teaching/reader-text-size/presentation-review.json",
+     "review": "docs/teaching/reader-text-size/README.md",
+     "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+    },
+    {
+     "date": "2026-11-27",
+     "record": "docs/teaching/table-presentation/presentation-review.json",
+     "review": "docs/teaching/table-presentation/README.md",
+     "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+    },
+    {
+     "date": "2026-11-27",
+     "record": "docs/teaching/code-presentation/presentation-review.json",
+     "review": "docs/teaching/code-presentation/README.md",
+     "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+    }
+   ]
+  },
+  "nextAction": "Closure review of the skill-conformance fixes (docs/teaching/skill-conformance-review/pytorch/review.md, Corrections).",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/core-frameworks/pytorch/design.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "src/learn/data/topics/pytorch.jsx",
+     "visualSpecifications": "docs/teaching/core-frameworks/pytorch/design.md",
+     "files": {
+      "docs/teaching/core-frameworks/pytorch/design.md": "1016b61070c63f97cce5df48b2cdceeca0bfb75ef3ad39b475a4646b20848c30",
+      "public/learn-assets/neural-training-diagnostics-reproducible-experiments/wine.csv": "68386101f5ee41ef2a03d50bb8fe6dc5d4ac86aac31b6e987616be00a8c9c728",
+      "public/learn-code/pytorch/pytorch_state_and_gradients.py": "c86b0256bd4a1096895a16f8e1cd682db4d8a7a4621db01e460c977e097dbb9a",
+      "public/learn-code/pytorch/pytorch_workflow.py": "93c56fe1d32d10a83407a4092add1f7cb88d384007e2febe0f480ef9b4681677",
+      "src/learn/data/topics/pytorch.jsx": "de493d364dba4508976ed339a2366a8a419f9a8812bf569d7ad48232c7eacf5d"
+     },
+     "completedAt": "2026-09-28"
+    },
+    "implementation": {
+     "status": "complete",
+     "reviewedFiles": {
+      "public/learn-assets/neural-training-diagnostics-reproducible-experiments/wine.csv": "68386101f5ee41ef2a03d50bb8fe6dc5d4ac86aac31b6e987616be00a8c9c728",
+      "public/learn-code/pytorch/pytorch_state_and_gradients.py": "c86b0256bd4a1096895a16f8e1cd682db4d8a7a4621db01e460c977e097dbb9a",
+      "public/learn-code/pytorch/pytorch_workflow.py": "93c56fe1d32d10a83407a4092add1f7cb88d384007e2febe0f480ef9b4681677",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+      "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+      "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+      "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+      "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+      "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+      "src/learn/components/lesson-labs/PyTorchLabs.jsx": "46dd755be0d4268e46ff4fc7c25fff7a55aecd91625fcc19694ed02deb83b36c",
+      "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+      "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+      "src/learn/components/lesson-labs/neural-lesson-neutral.css": "d4273f8dee9703647c6e54762c7f0e79ccaf1d2e868a31a3f9f7a82aa2758063",
+      "src/learn/components/lesson-labs/pytorch-labs.css": "42e92361df021bf1f9ff47f7aeb0bd376d44c2e6baa6ca40d1b5d9925a4c094b",
+      "src/learn/components/lesson-labs/pytorch-models.js": "eba2ccbd42e89c27567a2dc93ae3596c5a7221b829ef1ff92906a836be97fd80",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/data/curriculum/blueprints/pytorch.js": "2ade96ddf56774e05614aff423c32b564a74694d53c19d8f79e4d485b83a36b9",
+      "src/learn/data/topics/pytorch.jsx": "de493d364dba4508976ed339a2366a8a419f9a8812bf569d7ad48232c7eacf5d",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+     },
+     "completedAt": "2026-09-28",
+     "presentationReviews": [
+      {
+       "date": "2026-10-22",
+       "record": "docs/teaching/reader-text-size/presentation-review.json",
+       "review": "docs/teaching/reader-text-size/README.md",
+       "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+      },
+      {
+       "date": "2026-11-27",
+       "record": "docs/teaching/table-presentation/presentation-review.json",
+       "review": "docs/teaching/table-presentation/README.md",
+       "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+      },
+      {
+       "date": "2026-11-27",
+       "record": "docs/teaching/code-presentation/presentation-review.json",
+       "review": "docs/teaching/code-presentation/README.md",
+       "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+      }
+     ]
+    },
+    "nextAction": "None for this completed increment; do not begin another topic without a new user request."
+   }
+  ]
+ }
+}

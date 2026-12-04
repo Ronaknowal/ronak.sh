@@ -1,0 +1,10 @@
+ok   default: approve, 1 failure, limit 3 -> complete after 2 attempts, 1 effect
+ok   reject -> rejected, 0 attempts, 0 effects
+ok   3 failures, limit 2 -> exhausted (drawn as failed), 2 attempts, 0 effects
+ok   every state: the limit ends the run exactly when limit <= failures; effects only on complete
+ok   default: after effect, 2 deliveries, key check -> complete, counter 1, delivery 2 reuses the receipt
+ok   no key check -> complete, counter 2
+ok   before effect, 1 delivery -> ready, counter 0
+ok   before effect and after checkpoint never double the counter, with or without key check
+ok   with the key check the counter never exceeds 1
+9/9 passed

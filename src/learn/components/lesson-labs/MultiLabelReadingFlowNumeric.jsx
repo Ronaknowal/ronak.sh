@@ -137,12 +137,13 @@ export function SeparateMatrixSolveFigure() {
     job="D43"
     description="Saved original-unit coefficients are traced through centered input products and independent output columns; Gram factorization work is shared without a cross-output penalty"
   >
+    <p>A saved numerical construction with original-unit outputs U0 and U1, separate from the °C/Wh example.</p>
     <MultiLabelCanvas
       width={1050}
       height={590}
+      bands={[[0, 52, 384, 200], [376, 52, 300, 200], [700, 52, 340, 345], [0, 258, 384, 160], [372, 258, 300, 180], [0, 444, 470, 146]]}
       title="Actual saved 24-row OLS: centered X is 24×3; Y is 24×2; coefficients W are 3×2"
     >
-      <text x={16} y={30}>Saved numerical construction; original-unit outputs U0/U1. Separate from the °C/Wh example.</text>
       <text x={16} y={76}>First four centered X rows</text>
       <MatrixGrid
         matrix={state.centeredX.slice(0, 4)}
@@ -186,28 +187,27 @@ export function SeparateMatrixSolveFigure() {
         color={outputColors[output]}
       />
       <path d="M593,354 H660 V199 H716" stroke="#c3b1ce" fill="none" />
-      <text x={607} y={425}>solve each column</text>
+      <text x={393} y={432}>solve each column</text>
       <text x={716} y={302}>Full centered rank = 3</text>
       <text x={716} y={337}>Saved NumPy OLS W above</text>
       <text x={716} y={377}>No penalty links U0 to U1</text>
-      <text x={16} y={453}>Selected centered row {row}, output U{output}: multiply each feature by its own W column.</text>
       {state.products.map((value, index) => <g key={index}>
         <text
-          x={16 + index * 240}
-          y={490}
+          x={16}
+          y={470 + index * 40}
           style={{
             fill: outputColors[output]
           }}
-        >{number(state.centeredX[row][index])} × {number(saved.olsWeights[index][output])}</text>
-        <text x={16 + index * 240} y={527}>= {number(value)}</text>
-        <path d={'M' + (120 + index * 240) + ',539 V555 H790'} stroke={outputColors[output]} fill="none" />
+        >{number(state.centeredX[row][index])} × {number(saved.olsWeights[index][output])} = {number(value)}</text>
+        <path d={`M352,${464 + index * 40} H372 V504 H398`} stroke={outputColors[output]} fill="none" />
       </g>)}
-      <circle cx={814} cy={555} r={22} fill="#111114" stroke={outputColors[output]} />
-      <text x={814} y={561} textAnchor="middle">Σ</text>
-      <text x={848} y={561}>
+      <circle cx={420} cy={504} r={22} fill="#111114" stroke={outputColors[output]} />
+      <text x={420} y={510} textAnchor="middle">Σ</text>
+      <text x={420} y={562} textAnchor="middle">
         {number(state.centeredPrediction)}
       </text>
     </MultiLabelCanvas>
+    <p>The lowest rows take the selected centered row {row} and output U{output}: each feature is multiplied by its own W entry, and Σ adds the three products.</p>
     <FlowControls>
       <label>Saved OLS row<select aria-label="Saved OLS row" value={row} onChange={event => setRow(Number(event.target.value))}>
         {saved.inputs.map((_, index) => <option key={index} value={index}>Recorded row {index}</option>)}
@@ -266,39 +266,37 @@ export function LinearChainCancellationFigure() {
     job="D44"
     description="Actual served predecessor substitution is drawn into effective coefficient columns and the matching-penalty normal equation before declaring cancellation"
   >
+    <p>Training feeds the true previous targets Y_prev; serving feeds X B_prev. These are different inputs.</p>
     <MultiLabelCanvas
-      width={1000}
-      height={615}
+      width={470}
+      height={520}
       title="Centered true-label linear chain: matching original-feature penalties make the served effective column solve the independent equation"
     >
-      <text x={16} y={30}>Training uses Y_prev; serving uses X B_prev. Their identities are different.</text>
-      <text x={16} y={91}>Serve original X</text>
-      <path d="M155,85 H210 V142 H250 M210,85 H560 V142 H615" stroke="#c7b3d2" fill="none" />
-      <rect x={250} y={119} width={145} height={90} fill="#111114" stroke="#f0b45b" />
-      <text x={322} y={150} textAnchor="middle">β_x</text>
-      <text x={322} y={184} textAnchor="middle">d × 1</text>
-      <rect x={615} y={119} width={255} height={90} fill="#111114" stroke="#75adff" />
-      <text x={742} y={150} textAnchor="middle">B_prev β_p</text>
-      <text x={742} y={184} textAnchor="middle">(d × k)(k × 1)</text>
-      <path d="M322,209 V248 H470 M742,209 V248 H514" stroke="#c7b3d2" fill="none" />
-      <circle cx={492} cy={248} r={22} fill="#111114" stroke="#c7b3d2" />
-      <text x={492} y={255} textAnchor="middle">+</text>
-      <path d="M492,270 V303" stroke="#c7b3d2" />
-      <text x={492} y={332} textAnchor="middle">Effective B = β_x + B_prev β_p</text>
-      <text x={16} y={389}>A = XᵀX + λI</text>
-      <text x={16} y={426}>Training: Aβ_x + (XᵀY_prev)β_p = Xᵀy</text>
-      <path d="M263,435 V458 H548 V435" stroke="#75adff" fill="none" />
+      <text x={16} y={60}>serve original X</text>
+      <path d="M156,54 H176 V110 H200 M176,110 V220 H200" stroke="#c7b3d2" fill="none" />
+      <rect x={200} y={75} width={120} height={70} fill="#111114" stroke="#f0b45b" />
+      <text x={260} y={100} textAnchor="middle">β_x</text>
+      <text x={260} y={136} textAnchor="middle">d × 1</text>
+      <rect x={200} y={185} width={200} height={70} fill="#111114" stroke="#75adff" />
+      <text x={300} y={210} textAnchor="middle">B_prev β_p</text>
+      <text x={300} y={246} textAnchor="middle">(d × k)(k × 1)</text>
+      <path d="M320,110 H430 V148 M400,220 H430 V192" stroke="#c7b3d2" fill="none" />
+      <circle cx={430} cy={170} r={22} fill="#111114" stroke="#c7b3d2" />
+      <text x={430} y={177} textAnchor="middle">+</text>
+      <path d="M430,192 V290" stroke="#c7b3d2" />
+      <text x={452} y={318} textAnchor="end">Effective B = β_x + B_prev β_p</text>
+      <text x={16} y={380}>A = XᵀX + λI</text>
+      <text x={16} y={418}>Training: Aβ_x + (XᵀY_prev)β_p = Xᵀy</text>
       <text
-        x={580}
-        y={457}
+        x={16}
+        y={456}
         style={{
           fill: '#75adff'
         }}
-      >XᵀY_prev = A B_prev</text>
-      <text x={16} y={503}>Substitute: A(β_x + B_prev β_p) = Xᵀy</text>
-      <text x={16} y={548}>Unique matching solve → independent coefficient column.</text>
-      <text x={16} y={594}>Ridge keeps λ: XᵀY_prev ≠ XᵀX B_prev in general.</text>
+      >with XᵀY_prev = A B_prev</text>
+      <text x={16} y={500}>Substitute: A(β_x + B_prev β_p) = Xᵀy</text>
     </MultiLabelCanvas>
+    <p>With a unique matching solve, the effective column equals the independent coefficient column. Ridge keeps λ, so XᵀY_prev ≠ XᵀX B_prev in general and the equality needs the matching penalty.</p>
     <FlowReadout>The proof uses centered matching preprocessing, unpenalized intercepts, true previous training targets and one matching slope penalty. Full column rank is needed for unique OLS; positive ridge λ gives a unique slope solve. OOF inputs, unequal penalties or nonlinear stages remove the stated premise. No pseudoinverse extension is claimed.</FlowReadout>
     <MultiLabelTable
       caption="Actual saved matching-λ=.7 columns: chain effective coefficients and separate ridge coefficients"
@@ -365,14 +363,10 @@ export function RootReductionFigure() {
   >
     <MultiLabelCanvas
       width={736}
-      height={564}
+      height={470}
       title="Compare operation order on two declared compatible-scale MSE inputs"
     >
-      <text x={16} y={30}>
-        <tspan x={16}>{'Only combine outputs after choosing compatible units '}</tspan>
-        <tspan x={16} dy={26}>or explicit dimensionless scales.</tspan>
-      </text>
-      <g transform="translate(0 28)">
+      <g transform="translate(0 -20)">
       {[first, second].map((value, index) => <g key={index}>
         <circle cx={100 + index * 210} cy={99} r={34} fill="#111114" stroke={outputColors[index]} />
         <text x={100 + index * 210} y={105} textAnchor="middle">
@@ -391,7 +385,7 @@ export function RootReductionFigure() {
         <text x={100 + index * 210} y={277} textAnchor="middle">
           {number(state.roots[index])}
         </text>
-        <path d={'M' + (100 + index * 210) + ',293 V326 H184'} stroke={outputColors[index]} fill="none" />
+        <path d={'M' + (100 + index * 210) + ',293 V326 H' + (index ? 227 : 183)} stroke={outputColors[index]} fill="none" />
       </g>)}
       <circle cx={205} cy={326} r={22} fill="#111114" stroke="#c9b5d4" />
       <text x={205} y={333} textAnchor="middle">μ</text>
@@ -407,9 +401,9 @@ export function RootReductionFigure() {
       <path d="M497,348 V389" stroke="#c9b5d4" />
       <text x={497} y={422} textAnchor="middle">Root of mean {number(state.meanThenRoot)}</text>
       <text x={16} y={476}>Raw-value port before averaging: [{state.roots.map(value => number(value)).join(', ')}]</text>
-      <text x={16} y={522}>The two orders agree when the two MSE inputs agree, including both zero.</text>
       </g>
     </MultiLabelCanvas>
+    <p>Only combine outputs after choosing compatible units or explicit dimensionless scales. The two orders agree when the two MSE inputs agree, including both zero.</p>
     <FlowControls>
       <MultiLabelQuantity
         label="MSE U0"
@@ -436,6 +430,6 @@ export function RootReductionFigure() {
         }}
       >Reset root order</button>
     </FlowControls>
-    <FlowReadout>Per-output roots are [{state.roots.map(value => number(value)).join(', ')}]. Their mean is {number(state.rootsThenMean)}, matching uniform-average root_mean_squared_error. Averaging MSE first gives {number(state.mean)}, whose root is {number(state.meanThenRoot)}. Raw-values reporting keeps each original output visible before a combined decision.</FlowReadout>
+    <FlowReadout>Per-output roots are [{state.roots.map(value => number(value)).join(', ')}]. Their mean is {number(state.rootsThenMean)}, matching uniform-average <code>root_mean_squared_error</code>. Averaging MSE first gives {number(state.mean)}, whose root is {number(state.meanThenRoot)}. Raw-values reporting keeps each original output visible before a combined decision.</FlowReadout>
   </MultiLabelFigure>;
 }

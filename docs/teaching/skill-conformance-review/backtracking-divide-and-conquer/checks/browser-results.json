@@ -1,0 +1,240 @@
+{
+ "environment": "production build (vite build --outDir dist-fix-btdc) served by vite preview on port 5986; Edge persistent profile, default_font_size 32; widths 390x844, 768x1024, 1280x900",
+ "pageLevel": {
+  "390": {
+   "htmlFont": "32px",
+   "overflowPx": 0,
+   "wideTextOutsideScrollers": [],
+   "literalUndefinedNullNaNInfinity": [],
+   "consoleErrors": []
+  },
+  "768": {
+   "htmlFont": "32px",
+   "overflowPx": 0,
+   "wideTextOutsideScrollers": [],
+   "literalUndefinedNullNaNInfinity": [],
+   "consoleErrors": []
+  },
+  "1280": {
+   "htmlFont": "32px",
+   "overflowPx": 0,
+   "wideTextOutsideScrollers": [],
+   "literalUndefinedNullNaNInfinity": [],
+   "consoleErrors": []
+  }
+ },
+ "allSolutionsOpen": {
+  "390": {
+   "overflowPx": 0,
+   "note": "underscore hits are code identifiers inside <code> (search_design.py, current_sum, remaining_sum)"
+  },
+  "768": {
+   "overflowPx": 0,
+   "note": "underscore hits are code identifiers inside <code> (search_design.py, current_sum, remaining_sum)"
+  },
+  "1280": {
+   "overflowPx": 0,
+   "note": "underscore hits are code identifiers inside <code> (search_design.py, current_sum, remaining_sum)"
+  }
+ },
+ "minLabelPerDrawing": {
+  "390": [
+   {
+    "drawing": "Two small trees. In the first, a root asks whether",
+    "minPx": 13.4,
+    "minText": "take",
+    "under12": "0/31"
+   },
+   {
+    "drawing": "Choose, explore, undo: a temporary path is not a s",
+    "minPx": 13.4,
+    "minText": "+2",
+    "under12": "0/39"
+   },
+   {
+    "drawing": "Two permutation trees for the values 1, 1, 2. The",
+    "minPx": 13.4,
+    "minText": "repeat",
+    "under12": "0/62"
+   },
+   {
+    "drawing": "N-Queens: reject a threatened square before search",
+    "minPx": 25.6,
+    "minText": "0",
+    "under12": "0/16"
+   },
+   {
+    "drawing": "A two by two board with rows A B and C A. The witn",
+    "minPx": 13.4,
+    "minText": "0",
+    "under12": "0/19"
+   },
+   {
+    "drawing": "Two copies of a board with rows A B X and B A Y. I",
+    "minPx": 13.4,
+    "minText": "0",
+    "under12": "0/30"
+   },
+   {
+    "drawing": "The recursion on 3, 1, 2, 1 drawn as an indented t",
+    "minPx": 13.4,
+    "minText": "call on region",
+    "under12": "0/39"
+   },
+   {
+    "drawing": "Three moments in the merge of sorted halves 2, 6,",
+    "minPx": 13.4,
+    "minText": "left",
+    "under12": "0/43"
+   },
+   {
+    "drawing": "Divide tree for maximum subarray: a crossing answe",
+    "minPx": 12.0,
+    "minText": "0",
+    "under12": "0/48"
+   }
+  ],
+  "768": [
+   {
+    "drawing": "Two small trees. In the first, a root asks whether",
+    "minPx": 25.7,
+    "minText": "take",
+    "under12": "0/31"
+   },
+   {
+    "drawing": "Choose, explore, undo: a temporary path is not a s",
+    "minPx": 24.0,
+    "minText": "TOP",
+    "under12": "0/39"
+   },
+   {
+    "drawing": "Two permutation trees for the values 1, 1, 2. The",
+    "minPx": 25.7,
+    "minText": "repeat",
+    "under12": "0/62"
+   },
+   {
+    "drawing": "N-Queens: reject a threatened square before search",
+    "minPx": 25.6,
+    "minText": "0",
+    "under12": "0/16"
+   },
+   {
+    "drawing": "A two by two board with rows A B and C A. The witn",
+    "minPx": 25.7,
+    "minText": "0",
+    "under12": "0/19"
+   },
+   {
+    "drawing": "Two copies of a board with rows A B X and B A Y. I",
+    "minPx": 25.7,
+    "minText": "0",
+    "under12": "0/30"
+   },
+   {
+    "drawing": "The recursion on 3, 1, 2, 1 drawn as an indented t",
+    "minPx": 25.7,
+    "minText": "call on region",
+    "under12": "0/39"
+   },
+   {
+    "drawing": "Three moments in the merge of sorted halves 2, 6,",
+    "minPx": 25.7,
+    "minText": "left",
+    "under12": "0/43"
+   },
+   {
+    "drawing": "Divide tree for maximum subarray: a crossing answe",
+    "minPx": 19.4,
+    "minText": "0",
+    "under12": "0/48"
+   }
+  ],
+  "1280": [
+   {
+    "drawing": "Two small trees. In the first, a root asks whether",
+    "minPx": 25.7,
+    "minText": "take",
+    "under12": "0/31"
+   },
+   {
+    "drawing": "Choose, explore, undo: a temporary path is not a s",
+    "minPx": 24.0,
+    "minText": "TOP",
+    "under12": "0/39"
+   },
+   {
+    "drawing": "Two permutation trees for the values 1, 1, 2. The",
+    "minPx": 25.7,
+    "minText": "repeat",
+    "under12": "0/62"
+   },
+   {
+    "drawing": "N-Queens: reject a threatened square before search",
+    "minPx": 25.6,
+    "minText": "0",
+    "under12": "0/16"
+   },
+   {
+    "drawing": "A two by two board with rows A B and C A. The witn",
+    "minPx": 25.7,
+    "minText": "0",
+    "under12": "0/19"
+   },
+   {
+    "drawing": "Two copies of a board with rows A B X and B A Y. I",
+    "minPx": 25.7,
+    "minText": "0",
+    "under12": "0/30"
+   },
+   {
+    "drawing": "The recursion on 3, 1, 2, 1 drawn as an indented t",
+    "minPx": 25.7,
+    "minText": "call on region",
+    "under12": "0/39"
+   },
+   {
+    "drawing": "Three moments in the merge of sorted halves 2, 6,",
+    "minPx": 25.7,
+    "minText": "left",
+    "under12": "0/43"
+   },
+   {
+    "drawing": "Divide tree for maximum subarray: a crossing answe",
+    "minPx": 21.3,
+    "minText": "0",
+    "under12": "0/48"
+   }
+  ]
+ },
+ "labSweep": {
+  "390": {
+   "states": 1154,
+   "min": 12,
+   "minText": "0 @summary[-2, 4, -1, 3, -5, 2] node0 best",
+   "issues": {},
+   "errors": []
+  },
+  "768": {
+   "states": 651,
+   "min": 19.3541,
+   "minText": "0 @summary[-2, 4, -1, 3, -5, 2] node0 best",
+   "issues": {},
+   "errors": []
+  },
+  "1280": {
+   "states": 651,
+   "min": 21.28,
+   "minText": "0 @summary[-2, 4, -1, 3, -5, 2] node0 best",
+   "issues": {},
+   "errors": []
+  }
+ },
+ "labSweepScope": "subset: [2,4,5]/5 pruning on and off, [9,9,9]/27, [1,1,1]/2, [3,3]/3, empty/0, [7]/30, invalid [4,12]; every event. queens: 4x4 every event at all widths, 5x5 every event at 390, start and end at 768/1280. summary: 6 arrays (default, eight -9s, [-9], [0,0], alternating +-9, [10] rejected), every node x every highlight. Checks per state: min text px, SVG text outside its svg, SVG text overlaps, strokes through SVG text, page/lab overflow, NaN/undefined/null/Infinity.",
+ "closureScripts": {
+  "arrowtext": "no stroke-through-text hits",
+  "boxedge": "no text crossing box edges",
+  "wordbreak": "no broken words"
+ },
+ "note": "The lab sweep and minimum-size runs used the build before the last text-only edits (spaced arrows in exercise prose, <Code> around current_sum + remaining_sum). Page-level and open-solution checks used the build with those edits. The only later change is the subset lab finish message saying \"1 answer\" instead of \"1 answers\" (model string; verify-backtracking-divide-models.mjs re-run and rebuilt)."
+}

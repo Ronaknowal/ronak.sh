@@ -29,7 +29,7 @@ def produce():
     examples = []
     for filename, title, program in zip(
         ["gp_conditioning.py", "co2_gp.py"],
-        ["Exact conditioning with triangular solves", "A fixed historical forecast"], programs
+        ["Exact conditioning with triangular solves", "Forecast monthly CO₂ and score it"], programs
     ):
         output = io.StringIO()
         with contextlib.redirect_stdout(output):

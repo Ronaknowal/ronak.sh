@@ -8,5 +8,5 @@ ordinary_same_fit_inverse True
 remove_first [[ 4.51000622 -2.32367127]
  [ 3.85777167 -2.1726866 ]
  [ 2.32854246 -1.81868792]]
-retained_projection [[1. 2. 0.]] residual [[-4.4408921e-16  0.0000000e+00  3.0000000e+00]] restore_residual_policy [[1. 2. 3.]]
+kept_projection [[1. 2. 0.]] residual [[-4.4408921e-16  0.0000000e+00  3.0000000e+00]] restore_residual_policy [[1. 2. 3.]]
 refused Removal indices must be unique valid component integers

@@ -1,0 +1,113 @@
+{
+  "topicId": "matplotlib-scientific-plotting",
+  "row": {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T11:38:34.301Z",
+      "manuscript": "src/learn/data/topics/matplotlib-scientific-plotting.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/PlottingFigures.jsx",
+      "files": {
+        "src/learn/data/topics/matplotlib-scientific-plotting.jsx": "06b8344772bc984695d7ccb873b0b07e644eb79032618d2fc33234142db0ecdf",
+        "src/learn/components/lesson-labs/PlottingFigures.jsx": "a21d2989e81dfad55a4606279f3508bfb7fe0b90a926271e1052f70b279795dd",
+        "src/learn/components/lesson-labs/plotting-figures.css": "5f27a09d7bfdc3e4b7e5c77b17179a951897fe5c63fef8ccfde78db3efeec380",
+        "src/learn/components/lesson-labs/PlottingFoundationsLabs.jsx": "3c8073503a44a13b61cab0c041749c17058c7af35a132608a56f7a38297ae889",
+        "src/learn/data/plotting-foundations-model.js": "c02c71faf64b62a521749488ca98f14f4e6f0b572309bcc7ca6c74d279afe826",
+        "src/learn/components/lesson-labs/PlotOutput.jsx": "3e3f2251c9c97764d555b9de5dc1a2a7605b9d1b19bbc76381914d5ff4f9668b",
+        "src/learn/components/lesson-labs/plot-output.css": "76d7dc0d1d5d3717e57bf69171497d9a47b5b7b7fcae27d016c547382f403576",
+        "src/learn/data/plotting-examples.js": "58b3103cc9b0fcec9bb3612c02895681e395afc89e1d9d95269868d56ace6d1e",
+        "src/learn/data/plotting-practice-examples.js": "83c59787ae7a2d6a0a58b98578e6ea6769d45654b341f856281ed35158542144",
+        "public/learn-assets/plots/training-curves.svg": "d8b87647bc400eda185713176c65ebaaf69c9234cf31ab81b23b9230b3b0b2ca",
+        "public/learn-assets/plots/regional-revenue.svg": "4933d8e47ab79a36991cad8b2001ea2db33e0ff59280dce3229604bd7afbc3bd",
+        "public/learn-assets/plots/payload-latency.svg": "139197023a533b5f686397954d6ad592428db5c2ca9491b8ef1fb809474d61d5",
+        "public/learn-assets/plots/histogram-density.svg": "59d34566d0887d72047b3d452f52af8806deb89c84fe042f21122efc46e80be6",
+        "public/learn-assets/plots/run-variation.svg": "e93c945c22d93fee03af68d179cb28d8fa3932454a45282f6a85cd5642a3b126",
+        "public/learn-assets/plots/confusion-counts.svg": "fecfccec8acba49658913ba6aab972ed8c27d07c1b96bfa694f0cbf21e63f9dd",
+        "public/learn-assets/plots/linear-log.svg": "2a6b47a30da7453d36d9796cc9167b9d1bca3983b9095999599c51b16e744642",
+        "public/learn-assets/plots/residual-diagnostic.svg": "cd493b3c3842dac285359f55638cba701126a3f8cdf600ab04a7126df6682b49",
+        "public/learn-assets/plots/residual-practice.svg": "923c89c0e0c85fba7086039133b25d48f19b9e568b203b3a24e93a1891e718a7"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "NEXT-THREE-REIMPLEMENTATION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.838Z",
+          "manuscript": "src/learn/data/topics/matplotlib-scientific-plotting.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/matplotlib-scientific-plotting.jsx": "794362d1acb4c2d188c8b453b3788a7a9ccd91adf272d54937ba0717899bb6eb",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/matplotlib-scientific-plotting.js": "d7bf4a12c0c010942d9e262800f699d525ce3262befdb3e86cabae0b866a65f2",
+            "src/learn/data/plotting-examples.js": "c8072430f280fb0d087bfc9c6e504418ab76221eb2b427bb955bcfe4f0e4d8ec",
+            "src/learn/data/plotting-practice-examples.js": "9b28b8c02b4b860f80db0fdf75e9d952a526b3791ce5cb75dcfc0c9868093f3c"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.840Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/matplotlib-scientific-plotting.jsx": "794362d1acb4c2d188c8b453b3788a7a9ccd91adf272d54937ba0717899bb6eb",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+            "src/learn/components/lesson-labs/PlotOutput.jsx": "f6efa0244689eccc779415bd0f2b8b2b25d3f121845a5bf99f8e53dd4463352c",
+            "src/learn/components/lesson-labs/plot-output.css": "6cb41c462e83d8ba00c1a10dc4ff3d9ac297ef7c645dca5b2cefa8469d205cd8",
+            "src/learn/data/plotting-examples.js": "c8072430f280fb0d087bfc9c6e504418ab76221eb2b427bb955bcfe4f0e4d8ec",
+            "src/learn/data/plotting-practice-examples.js": "9b28b8c02b4b860f80db0fdf75e9d952a526b3791ce5cb75dcfc0c9868093f3c",
+            "src/learn/components/lesson-labs/PlottingFoundationsLabs.jsx": "95043d84f71e209ab88ef5b54a75868bd59b9b580d74686be10f5be8c816a890",
+            "src/learn/components/lesson-labs/LessonInvestigation.jsx": "0ade79e700801808e8b2de48818a5c9895ab04bdbf73251c0e13124ef0363bd5",
+            "src/learn/components/lesson-labs/lesson-investigations.css": "ea2d4645ec0cbaa96aa1833f9ff38d6f6b8c2f0d8882db8b6d76571bf7614c69",
+            "src/learn/data/plotting-foundations-model.js": "af7a4e10a94f8b245822d5e0713b690ca9a9304638ba04a4748458efdb652312",
+            "src/learn/components/lesson-labs/PlotOwnershipFigure.jsx": "810cfd7fdb653453cde49bafd07ba07263bcea0178be5e9b80d4933630b922dc",
+            "src/learn/components/lesson-labs/scientific-concept-visuals.css": "6ee7e1cee6f26992fa7cc4457573d982661478a156a1d3fd1fd38299499f45ea",
+            "src/learn/data/curriculum/blueprints/matplotlib-scientific-plotting.js": "d7bf4a12c0c010942d9e262800f699d525ce3262befdb3e86cabae0b866a65f2"
+          }
+        },
+        "previousRevisions": [
+          {
+            "revision": 1,
+            "deliveryMode": "full",
+            "content": {
+              "status": "complete"
+            },
+            "implementation": {
+              "status": "complete"
+            },
+            "record": "NEXT-THREE-REIMPLEMENTATION.md",
+            "legacyReview": true
+          }
+        ],
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      }
+    ],
+    "nextAction": "Independent closure review of the skill-conformance corrections (docs/teaching/skill-conformance-review/matplotlib-scientific-plotting/review.md#corrections), then record implementation complete."
+  }
+}

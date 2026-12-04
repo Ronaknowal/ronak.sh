@@ -1,145 +1,155 @@
-import { useId, useState } from 'react';
-import { sensorValues, shapeText, coordinates, selectionCases, selectionResult, memoryCases, memoryState, broadcastCases, broadcastResult, reductionResult } from '../../data/numpy-foundations-model';
+import { useState } from 'react';
+import { Investigation } from './LessonInvestigation.jsx';
+import { sensorValues, sensorOf, shapeText, coordinates, selectionCases, selectionResult, memoryCases, memoryState, broadcastCases, broadcastResult, reductionResult, ITEMSIZE } from '../../data/numpy-foundations-model';
+import { Arrow, BroadcastDrawing, Cell, Drawing, NpDefs, broadcastTone, cellAt, coordText, gridOf, useNpIds } from './NumpyFigures.jsx';
 import './numpy-foundations-labs.css';
-function ArrayGrid({
-  values,
-  shape,
-  label,
-  selected = [],
-  onSelect,
-  sourceLabels,
-  sensorLabels = false
-}) {
-  const cols = shape.length >= 2 ? shape.at(-1) : Math.max(values.length, 1);
-  const locations = coordinates(shape);
-  return <figure className="numpy-array">
-    <figcaption><strong>{label}</strong><span>{shape.length ? `shape ${shapeText(shape)}` : 'scalar · no axes'}</span></figcaption>
-    {sensorLabels && <div className="numpy-sensor-labels"><span>A · °C</span><span>B · °C</span></div>}
-    <div className="numpy-array__grid" style={{
-      '--numpy-columns': cols
-    }}>
-      {values.map((value, index) => {
-        const coordinate = locations[index]?.join(', ') || 'scalar';
-        const labelText = `${label} ${coordinate}: ${value}${selected.includes(index) ? ', highlighted' : ''}`;
-        const contents = <><small>{shape.length ? `[${coordinate}]` : 'value'}</small><strong>{value}</strong>{sourceLabels && <small>{sourceLabels[index]}</small>}</>;
-        return onSelect ? <button type="button" key={index} aria-label={labelText} aria-pressed={selected.includes(index)} className={selected.includes(index) ? 'is-selected' : ''} onClick={() => onSelect(index)}>{contents}</button> : <div key={index} aria-label={labelText} className={selected.includes(index) ? 'is-selected' : ''}>{contents}</div>;
-      })}
-    </div>
-  </figure>;
+
+export { NumpyDataDiagram } from './NumpyFigures.jsx';
+
+/** X as a (3, 2) grid with time and sensor labels, drawn at the top of a lab drawing. */
+function SensorGrid({ selected = [], groups, activeGroup }) {
+  const x0 = 86, y0 = 42, w = 120, h = 48, gap = 6;
+  const at = i => cellAt(i, 2, x0, y0, w, h, gap);
+  return <g>
+    <text x="0" y="14" className="np-t-b np-t-m">X (3, 2)</text>
+    {['sensor A', 'sensor B'].map((t, c) => <text key={t} x={x0 + c * (w + gap) + w / 2} y="34" textAnchor="middle" className={`np-t-b ${c ? 'np-t-bl' : 'np-t-a'}`}>{t}</text>)}
+    {[0, 1, 2].map(r => <text key={r} x={x0 - 10} y={y0 + r * (h + gap) + h / 2 + 5} textAnchor="end" className="np-t-s">time {r}</text>)}
+    {groups && groups.map((g, k) => {
+      const first = at(g[0]), last = at(g[g.length - 1]);
+      return <rect key={k} x={first.x - 3} y={first.y - 3} width={last.x - first.x + w + 6} height={last.y - first.y + h + 6} rx="5" className={k === activeGroup ? 'np-group np-group--on' : 'np-group'} />;
+    })}
+    {sensorValues.map((v, i) => <Cell key={i} {...at(i)} w={w} h={h} tone={sensorOf(i)} value={v} sub={coordText(coordinates([3, 2])[i])} selected={selected.includes(i)} />)}
+  </g>;
 }
-function Lab({
-  name,
-  eyebrow,
-  title,
-  children
-}) {
-  const uid = useId();
-  return <section className={`lesson-lab numpy-lab numpy-${name}-lab`} aria-labelledby={`${uid}-title`}><div className="lesson-eyebrow">{eyebrow}</div><h3 id={`${uid}-title`}>{title}</h3>{children}</section>;
+
+/** A result array drawn in its own shape: a 1-D array is one row, (3, 1) is one column. */
+function ResultGrid({ shape, values, tones, selected, onPick, y0 = 242, name }) {
+  const { cols } = gridOf(shape);
+  const w = cols === 4 ? 80 : 96, h = 48, gap = 6;
+  const x0 = (360 - (cols * w + (cols - 1) * gap)) / 2;
+  const coords = shape.length ? coordinates(shape) : [[]];
+  return <g>
+    <text x="0" y={y0 - 12} className="np-t-b">{name} · {shape.length ? `shape ${shapeText(shape)}` : 'scalar, no axes'}</text>
+    {values.map((v, i) => { const p = cellAt(i, cols, x0, y0, w, h, gap); return <Cell key={i} {...p} w={w} h={h} tone={tones[i]} value={v} sub={shape.length ? coordText(coords[i]) : 'no index'}
+      selected={i === selected} onPick={values.length > 1 ? () => onPick(i) : undefined} label={`${name} ${shape.length ? coordText(coords[i]) : ''}: ${v}`} />; })}
+  </g>;
 }
-export function NumpyDataDiagram() {
-  return <figure className="numpy-data-diagram"><figcaption>One row is one time; one column is one sensor.</figcaption>
-    <div className="numpy-data-layout"><span className="numpy-axis-label">axis 0<br />time<br />0 ↓ 1 ↓ 2</span><ArrayGrid values={sensorValues} shape={[3, 2]} label="X · temperature in °C" sensorLabels /></div>
-    <p>Axis 1 moves across sensors: A → B. Cell <code>X[1, 0]</code> is 24 °C: time 1, sensor A. The visible grid organises coordinates; it is not a physical drawing of memory.</p>
-  </figure>;
-}
+
+/** Height of a lab drawing whose result grid starts at y = 242. */
+const resultHeight = shape => 242 + gridOf(shape).rows * 54 - 6 + 6;
+
+// Section 2: which cells survive a selection.
 export function NumpySelectionLab() {
   const [choice, setChoice] = useState('column');
   const [cell, setCell] = useState(0);
   const result = selectionResult(choice);
-  const choose = id => {
-    setChoice(id);
-    setCell(0);
-  };
-  return <Lab name="selection" eyebrow="COORDINATES · FOLLOW A VALUE" title="Which cells survive this selection?">
-    <p>Change the selection and watch the output values and shape update. Select an output cell to trace its original coordinate. Compare the two column selections: the numbers match, but one keeps an extra axis.</p>
-    <div className="lesson-controls"><label>Array selection<select value={choice} onChange={e => choose(e.target.value)}>{selectionCases.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label></div>
-    <div className="numpy-code-line"><code>{result.code}</code></div>
-    <div className="numpy-linked-arrays"><ArrayGrid values={sensorValues} shape={[3, 2]} label="Original X" sensorLabels selected={[result.source[cell]]} />
-      <span className="numpy-flow-arrow" aria-hidden="true">→</span>
-      <ArrayGrid values={result.values} shape={result.shape} label="Selection result" selected={[cell]} onSelect={setCell} />
+  const pick = Math.min(cell, result.values.length - 1);
+  const choose = id => { setChoice(id); setCell(0); };
+  const src = result.source[pick];
+  const label = `${result.code} keeps ${result.values.length === 1 ? 'one value' : `${result.values.length} values`} from X, shape ${shapeText(result.shape)}. Result ${shapeText(result.shape) === '()' ? 'value' : coordText(coordinates(result.shape)[pick])} comes from X[${Math.floor(src / 2)}, ${src % 2}] = ${result.values[pick]}.`;
+  return <Investigation id="numpy-selection" kicker="Coordinates" title="Which cells survive this selection?">
+    <div className="np-lab-body">
+      <Drawing W={360} H={resultHeight(result.shape)} label={label} interactive>
+        <SensorGrid selected={[src]} />
+        <ResultGrid shape={result.shape} values={result.values} tones={result.source.map(sensorOf)} selected={pick} onPick={setCell} name="result" />
+      </Drawing>
+      <div className="np-controls"><label>Selection<select value={choice} onChange={e => choose(e.target.value)}>{selectionCases.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label></div>
+      <p className="np-code"><code>{result.code}</code></p>
+      <p className="np-readout" aria-live="polite">{result.why} <strong>Traced:</strong> result {result.shape.length ? coordText(coordinates(result.shape)[pick]) : 'value'} is X[{Math.floor(src / 2)},&nbsp;{src % 2}] = {result.values[pick]} °C.</p>
     </div>
-    <div className="numpy-feedback" role="status"><><p>{result.why}</p><p><strong>Selected link:</strong> result {shapeText(coordinates(result.shape)[cell])} ← X[{Math.floor(result.source[cell] / 2)}, {result.source[cell] % 2}] = {result.values[cell]} °C.</p></></div>
-    <div className="numpy-actions"><button type="button" onClick={() => choose('column')}>Reset selection lab</button></div>
-    <details><summary>Transfer: same values, different question</summary><p>Compare “Whole rows” with “Individual cells”. They happen to contain the same four numbers here. Explain why only one still records time–sensor pairs. Then compare transpose with reshape: both produce (2, 3), but do their cells mean the same thing?</p><details><summary>Explain the difference</summary><p>The row selection keeps a two-column table; the cell mask flattens selected values. Transpose makes each sensor a row. Reshape merely regroups [18, 20, 24, 26, 30, 32], mixing sensor identities. Matching shape or values alone cannot validate the meaning of an array.</p></details></details>
-    <p className="lesson-note">This model supports only the displayed fixed numeric array and selections. Output coordinates are local to the new array; highlighted source coordinates identify their origin. Memory sharing is investigated separately below.</p>
-  </Lab>;
+  </Investigation>;
 }
+
+// Section 3: does writing through picked change X?
 export function NumpyMemoryLab() {
   const [kind, setKind] = useState('view');
   const [index, setIndex] = useState(1);
-  const [written, setWritten] = useState(false);
+  const [written, setWritten] = useState(true);
   const state = memoryState(kind, written ? index : null);
-  const choose = value => {
-    setKind(value);
-    setWritten(false);
-  };
-  return <Lab name="memory" eyebrow="VIEWS & COPIES · FOLLOW THE STORAGE" title="Does writing through picked change X?">
-    <p>Start with a fresh X each time. Write through the selected sensor reading and compare which buffer changes. The labels A and B identify separate data buffers, not Python variable names.</p>
-    <div className="lesson-controls"><label>Selection storage<select value={kind} onChange={e => choose(e.target.value)}>{memoryCases.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label><label>Write to selected position<select value={index} onChange={e => {
-          setIndex(Number(e.target.value));
-          setWritten(false);
-        }}><option value={0}>picked[0]</option><option value={1}>picked[1]</option><option value={2}>picked[2]</option></select></label></div>
-    <div className="numpy-code-line"><code>{state.code}<br />{`picked[${index}] = 99`}</code></div>
-    <div className="numpy-linked-arrays"><ArrayGrid values={state.original} shape={[3, 2]} label="X → buffer A" selected={written && state.shares ? [index * 2] : []} sourceLabels={[0, 8, 16, 24, 32, 40].map(offset => `A + ${offset} bytes`)} /><span className="numpy-flow-arrow" aria-hidden="true" style={state.shares ? undefined : {
-        transform: 'none'
-      }}>{state.shares ? '↔' : '≠'}</span><ArrayGrid values={state.picked} shape={[3]} label={`picked → buffer ${state.buffer}`} selected={written ? [index] : []} sourceLabels={state.offsets.map(offset => `${state.buffer} + ${offset} bytes`)} /></div>
-    <div className="numpy-storage-track"><strong>Buffer A · six float64 slots, 8 bytes each</strong><div>{state.original.map((value, i) => <span key={i} className={state.shares && i === index * 2 ? 'is-selected' : ''}><small>+{i * 8} B</small><b>{value}</b></span>)}</div></div>
-    {!state.shares && <p className="numpy-memory-copy">Buffer B is a separate three-slot allocation. Equal numbers do not make its addresses the same as buffer A.</p>}
-    <div className="numpy-feedback" role="status"><p>{written ? state.shares ? `Both names now expose 99 at buffer A + ${index * 16} bytes. X[${index}, 0] changed because the view points to that same storage slot.` : `Only buffer B changed. X[${index}, 0] remains ${sensorValues[index * 2]} because the selected data was copied before the write.` : 'Compare the address labels first. A view carries a different coordinate-to-address map to the SAME buffer; a copy owns independent numeric storage.'}</p><p><code>np.shares_memory(X, picked)</code>: {state.shares ? 'True' : 'False'}.</p></div>
-    <div className="numpy-actions"><button type="button" disabled={written} onClick={() => setWritten(true)}>Write 99 through picked</button><button type="button" onClick={() => setWritten(false)}>Undo write</button><button type="button" onClick={() => {
-        setKind('view');
-        setIndex(1);
-        setWritten(false);
-      }}>Reset memory lab</button></div>
-    <details><summary>Transfer: where should you copy?</summary><p>You want to correct sensor A privately and preserve raw measurements. Which expression gives independent storage before the first write?</p><details><summary>Explain the solution</summary><p><code>picked = X[:, 0].copy()</code> makes independence explicit. <code>picked = X[:, 0]</code> followed by a write has already changed the raw array; copying afterwards cannot undo that change.</p></details></details>
-    <p className="lesson-note">This model uses a contiguous (3, 2) float64 numeric array. A and B name buffers; their address offsets are measured in bytes. These are relative offsets, not actual machine addresses. Object dtypes, negative strides and general reshape decisions are outside this simulation.</p>
-  </Lab>;
+  const ids = useNpIds();
+  const slotX = k => 12 + k * 56, sw = 54;
+  const stripTop = 44, sh = 60, pickTop = 150;
+  const pickX = k => (state.shares ? slotX(2 * k) : slotX(k));
+  const coords = coordinates([3, 2]);
+  const label = `${state.code}. X's buffer holds ${state.original.join(', ')} at byte offsets 0 to 40. ${state.shares
+    ? `picked has no buffer of its own: its three cells read X's slots at +0, +16 and +32 bytes, a stride of 16 bytes.`
+    : `picked owns a separate three-slot buffer, ${state.picked.join(', ')}, at +0, +8 and +16 bytes.`} ${written ? `After picked[${index}] = 99, ${state.shares ? `X[${index}, 0] is 99 too.` : `X[${index}, 0] is still ${sensorValues[index * 2]}.`}` : 'Nothing has been written yet.'}`;
+  return <Investigation id="numpy-memory" kicker="Views and copies" title="Does writing through picked change X?">
+    <div className="np-lab-body">
+      <Drawing W={360} H={state.shares ? 230 : 292} label={label}>
+        <NpDefs ids={ids} />
+        <text x="348" y="14" textAnchor="end" className="np-t-b">X&apos;s buffer</text>
+        {state.shares && [0, 1].map(k => <g key={k}>
+          <text x={slotX(2 * k + 1) + sw / 2} y="14" textAnchor="middle" className="np-t-s">+16 B</text>
+          <Arrow ids={ids} d={`M${slotX(2 * k) + sw / 2},${stripTop - 2} Q${slotX(2 * k + 1) + sw / 2},6 ${slotX(2 * k + 2) + sw / 2},${stripTop - 2}`} />
+        </g>)}
+        {state.original.map((v, k) => <Cell key={k} x={slotX(k)} y={stripTop} w={sw} h={sh} tone={sensorOf(k)} top={coordText(coords[k])} value={v} sub={`+${k * ITEMSIZE} B`} selected={written && state.shares && k === index * 2} />)}
+        {state.shares && [0, 1, 2].map(k => <Arrow key={k} ids={ids} d={`M${slotX(2 * k) + sw / 2},${pickTop - 2} L${slotX(2 * k) + sw / 2},${stripTop + sh + 3}`} />)}
+        {state.picked.map((v, k) => <Cell key={k} x={pickX(k)} y={pickTop} w={sw} h={state.shares ? 52 : sh} tone="a" top={`[${k}]`} value={v} sub={state.shares ? undefined : `+${state.offsets[k]} B`} selected={written && k === index} />)}
+        {!state.shares && [0, 1].map(k => <g key={k}>
+          <Arrow ids={ids} d={`M${slotX(k) + sw / 2},${pickTop + sh + 2} Q${slotX(k) + sw},${pickTop + sh + 30} ${slotX(k + 1) + sw / 2},${pickTop + sh + 2}`} />
+          <text x={slotX(k) + sw} y={pickTop + sh + 46} textAnchor="middle" className="np-t-s">+8 B</text>
+        </g>)}
+        {!state.shares && <text x="190" y={pickTop + 36} className="np-t-s">a separate buffer</text>}
+        <text x="0" y={state.shares ? pickTop + 74 : pickTop + sh + 76} className="np-t-s">{state.shares ? 'picked: strides (16,), no buffer of its own' : "picked's own buffer: strides (8,)"}</text>
+      </Drawing>
+      <div className="np-controls">
+        <label>Make picked<select value={kind} onChange={e => setKind(e.target.value)}>{memoryCases.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
+        <label>Write to<select value={index} onChange={e => setIndex(Number(e.target.value))}>{[0, 1, 2].map(k => <option key={k} value={k}>{`picked[${k}]`}</option>)}</select></label>
+        <button type="button" aria-pressed={written} onClick={() => setWritten(!written)}>{written ? 'Undo write' : 'Write 99'}</button>
+      </div>
+      <p className="np-code"><code>{state.code}</code>{written && <><br /><code>{`picked[${index}] = 99`}</code></>}</p>
+      <p className="np-readout" aria-live="polite">{written
+        ? state.shares ? <>X[{index},&nbsp;0] is now <strong>99</strong>: picked[{index}] is the slot at +{index * 16} B of X&apos;s buffer.</> : <>Only picked&apos;s own buffer changed; X[{index},&nbsp;0] is still <strong>{sensorValues[index * 2]}</strong>.</>
+        : 'No write yet: both arrays read 18, 24 and 30.'} {state.shares ? "picked shares X's memory" : "picked does not share X's memory"}: <code>np.shares_memory</code> is {state.shares ? 'True' : 'False'}.</p>
+    </div>
+  </Investigation>;
 }
+
+// Section 4: which operand values reach each output cell.
 export function NumpyBroadcastLab() {
-  const [choice, setChoice] = useState('sensor');
-  const [cell, setCell] = useState(0);
+  const [choice, setChoice] = useState('time');
+  const [cell, setCell] = useState(5);
   const result = broadcastResult(broadcastCases.find(item => item.id === choice));
-  const active = result.cells[cell];
-  const choose = id => {
-    setChoice(id);
-    setCell(0);
-  };
-  return <Lab name="broadcast" eyebrow="BROADCASTING · ONE RESULT, TWO INPUTS" title="Which offset reaches this exact reading?">
-    <p>Change the operand shapes and inspect the resulting array or shape error immediately. Select result cells to follow both inputs. The highlighted operands and equation show exactly which values are reused.</p>
-    <div className="lesson-controls"><label>Broadcast investigation<select value={choice} onChange={e => choose(e.target.value)}>{broadcastCases.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label></div>
-    <div className="numpy-code-line"><code>{result.code}</code></div>
-    <div className="numpy-alignment" aria-label="Shapes aligned at their last dimension"><div><span>Left</span>{result.aAligned.map((n, i) => <b key={i}>{n}</b>)}</div><div><span>Right</span>{result.bAligned.map((n, i) => <b key={i}>{n}</b>)}</div><p>Compare rightmost dimensions first. Missing leading axes are shown as 1.</p></div>
-    <div className="numpy-operand-arrays"><ArrayGrid values={result.a} shape={result.aShape} label="Left operand" selected={active ? [active.aIndex] : []} /><span className="numpy-flow-arrow" aria-hidden="true">−</span><ArrayGrid values={result.b} shape={result.bShape} label="Right operand" selected={active ? [active.bIndex] : []} /></div>
-    {result.valid && <div className="numpy-output"><ArrayGrid values={result.values} shape={result.shape} label="Broadcast result" selected={[cell]} onSelect={setCell} /><p className="numpy-equation">{result.a[active.aIndex]} − {result.b[active.bIndex]} = <strong>{active.value}</strong></p></div>}
-    <div className="numpy-feedback" role="status">{result.valid ? <><p><strong>Output shape {shapeText(result.shape)}.</strong> {result.meaning}</p><p>Output {shapeText(active.coordinate)} uses left {shapeText(active.aCoordinate)} and right {shapeText(active.bCoordinate)}. A length-one input axis always uses coordinate 0; values are reused along the expanded output axis.</p></> : <p><strong>ValueError: no compatible broadcast.</strong> At aligned axis {result.mismatchAxis}, {result.aAligned[result.mismatchAxis]} and {result.bAligned[result.mismatchAxis]} differ and neither is 1. {result.meaning} Add the intended singleton sensor axis with <code>[:, None]</code>; do not tile or delete data to force a fit.</p>}</div>
-    <div className="numpy-actions"><button type="button" onClick={() => choose('sensor')}>Reset broadcast lab</button></div>
-    <details><summary>Transfer: the operation works, but is it the one you intended?</summary><p>Choose the square-result case. Select a diagonal cell and then one below it to compare their input operands. Explain why there are nine results when v has only three values.</p><details><summary>Explain the result</summary><p>Shapes (3, 1) and (3,) align as (3, 1) and (1, 3). Both singleton axes expand, producing (3, 3). The diagonal subtracts each reading from itself (zero); below it, a later warmer reading minus an earlier one is positive. For three self-differences, use <code>v - v</code>.</p></details></details>
-    <p className="lesson-note">This fixed-data model supports subtraction, scalars and up to two displayed axes. It maps operand coordinates; it does not allocate tiled copies, execute Python, or simulate NumPy's internal loops. Broadcasting avoids requiring repeated input storage, but a real computed output still needs storage.</p>
-  </Lab>;
+  const pick = result.valid ? Math.min(cell, result.cells.length - 1) : 0;
+  const active = result.valid ? result.cells[pick] : null;
+  const choose = id => { setChoice(id); setCell(id === 'outer' ? 3 : 5); };
+  return <Investigation id="numpy-broadcast" kicker="Broadcasting" title="Which offset reaches this exact reading?">
+    <div className="np-lab-body">
+      <BroadcastDrawing result={result} selected={pick} onPick={setCell} toneOf={broadcastTone(result)} />
+      <div className="np-controls"><label>Offsets<select value={choice} onChange={e => choose(e.target.value)}>{broadcastCases.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label></div>
+      <p className="np-code"><code>{result.code}</code></p>
+      <p className="np-readout" aria-live="polite">{result.valid
+        ? <><strong>Result {shapeText(result.shape)}.</strong> {result.meaning} Output {coordText(active.coordinate)} reads {result.a[active.aIndex]} from the left operand at {active.aCoordinate.length ? coordText(active.aCoordinate) : 'its only value'} and {result.b[active.bIndex]} from the right operand at {active.bCoordinate.length ? coordText(active.bCoordinate) : 'its only value'}: a stretched axis is always read at coordinate 0.</>
+        : <><strong>ValueError: operands could not be broadcast together.</strong> {result.meaning} Insert the intended axis with <code>t[:, None]</code>; do not tile or drop data to force a fit.</>}</p>
+    </div>
+  </Investigation>;
 }
+
+// Section 5: which values contribute to each mean.
 export function NumpyReductionLab() {
   const [axis, setAxis] = useState(0);
   const [keepdims, setKeepdims] = useState(false);
   const [cell, setCell] = useState(0);
   const result = reductionResult(axis, keepdims);
-  const change = next => {
-    setAxis(next);
-    setCell(0);
-  };
-  return <Lab name="reduction" eyebrow="REDUCTIONS · FOLLOW THE CONTRIBUTING CELLS" title="Which values contribute to this mean?">
-    <p>Change the reduction axis or keepdims setting and watch the means and shape update. Select a mean to see its contributing readings. Here all readings are temperatures in °C, so both a per-sensor mean and a per-time mean have an interpretable unit.</p>
-    <div className="lesson-controls"><label>Axis to average over<select value={axis} onChange={e => change(Number(e.target.value))}><option value={0}>axis=0 · combine times</option><option value={1}>axis=1 · combine sensors</option></select></label><label>Keep the reduced axis<select value={String(keepdims)} onChange={e => {
-          setKeepdims(e.target.value === 'true');
-        }}><option value="false">keepdims=False</option><option value="true">keepdims=True</option></select></label></div>
-    <div className="numpy-code-line"><code>{`X.mean(axis=${axis}, keepdims=${keepdims ? 'True' : 'False'})`}</code></div>
-    <div className="numpy-linked-arrays"><ArrayGrid values={sensorValues} shape={[3, 2]} label="Input readings" sensorLabels selected={result.groups[cell]} /><span className="numpy-flow-arrow" aria-hidden="true">→</span><ArrayGrid values={result.values} shape={result.shape} label="Mean result" selected={[cell]} onSelect={setCell} /></div>
-    <div className="numpy-feedback" role="status"><><p className="numpy-equation">({result.groups[cell].map(i => sensorValues[i]).join(' + ')}) ÷ {result.groups[cell].length} = <strong>{result.values[cell]} °C</strong></p><p>{axis === 0 ? 'Time varies within each selected group; the sensor coordinate stays fixed. One result survives per sensor.' : 'Sensor varies within each selected group; the time coordinate stays fixed. One result survives per time.'} {keepdims ? `The reduced axis remains with length 1: ${shapeText(result.shape)}.` : `The reduced axis is removed: ${shapeText(result.shape)}.`}</p></></div>
-    <div className="numpy-actions"><button type="button" onClick={() => {
-        setAxis(0);
-        setKeepdims(false);
-        setCell(0);
-      }}>Reset reduction lab</button></div>
-    <details><summary>Transfer: subtract each time's mean from its two sensors</summary><p>Which axis and keepdims setting let the mean broadcast back to X?</p><details><summary>Explain the solution</summary><p><code>X - X.mean(axis=1, keepdims=True)</code> uses shape (3, 1), repeating each time's mean across its sensors. The result is three rows of [-1, 1]. Without keepdims, (3,) meets (3, 2) at incompatible trailing dimensions 3 and 2.</p></details></details>
-    <p className="lesson-note">Only arithmetic means of this finite (3, 2) dataset are modelled. There are no missing values, weights, rounding changes or empty groups here; those need explicit handling in real data.</p>
-  </Lab>;
+  const pick = Math.min(cell, result.values.length - 1);
+  const group = result.groups[pick];
+  const tones = axis === 0 ? ['a', 'b'] : ['n', 'n', 'n'];
+  const label = `X.mean(axis=${axis}, keepdims=${keepdims ? 'True' : 'False'}) has shape ${shapeText(result.shape)}: ${result.values.join(', ')}. The outlined groups are the cells averaged together; result ${pick} averages ${group.map(i => sensorValues[i]).join(', ')}.`;
+  const toggle = (name, options, value, set) => <div role="group" aria-label={name}><span className="np-group-label" aria-hidden="true">{name}</span>
+    {options.map(([v, text]) => <button key={String(v)} type="button" aria-pressed={value === v} onClick={() => set(v)}><code>{text}</code></button>)}</div>;
+  return <Investigation id="numpy-reduction" kicker="Reductions" title="Which values contribute to this mean?">
+    <div className="np-lab-body">
+      <Drawing W={360} H={resultHeight(result.shape)} label={label} interactive>
+        <SensorGrid selected={group} groups={result.groups} activeGroup={pick} />
+        <ResultGrid shape={result.shape} values={result.values} tones={tones} selected={pick} onPick={setCell} name="mean" />
+      </Drawing>
+      <div className="np-controls">
+        {toggle('Average over', [[0, 'axis=0'], [1, 'axis=1']], axis, v => { setAxis(v); setCell(0); })}
+        {toggle('Reduced axis', [[false, 'keepdims=False'], [true, 'keepdims=True']], keepdims, setKeepdims)}
+      </div>
+      <p className="np-code"><code>{`X.mean(axis=${axis}, keepdims=${keepdims ? 'True' : 'False'})`}</code></p>
+      <p className="np-readout" aria-live="polite">({group.map(i => sensorValues[i]).join(' + ')}) ÷ {group.length} = <strong>{result.values[pick]} °C</strong>. {axis === 0 ? 'Time varies inside each group and the sensor stays fixed, so one mean survives per sensor.' : 'Sensor varies inside each group and the time stays fixed, so one mean survives per time.'} {keepdims ? `The reduced axis stays with length 1: ${shapeText(result.shape)}.` : `The reduced axis is removed: ${shapeText(result.shape)}.`}</p>
+    </div>
+  </Investigation>;
 }

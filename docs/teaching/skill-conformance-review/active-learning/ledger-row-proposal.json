@@ -1,0 +1,311 @@
+{
+ "topicId": "active-learning",
+ "row": {
+  "revision": 5,
+  "deliveryMode": "full",
+  "record": "docs/teaching/concept-intuition/active-learning/review.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-12-02T04:14:04.473463+00:00",
+   "manuscript": "src/learn/data/topics/active-learning.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/ActiveLearningFigures.jsx",
+   "files": {
+    "src/learn/data/topics/active-learning.jsx": "059b98b738c69996d51d8ae6c64e9e7e2441a89db79633e8f309e7585266ab15",
+    "src/learn/components/lesson-labs/ActiveLearningFigures.jsx": "29f7b4b66b094145d9e8645a13cded2ec6b7267d4c28b59d8c100c31461c25d1",
+    "src/learn/components/lesson-labs/ActiveLearningLabs.jsx": "34d3af7975dbdb6445286a9ae929fba54066c8564ed5c7d91fd806cd08c2fec6",
+    "src/learn/components/lesson-labs/ActiveLearningShared.jsx": "effb788721eb2e78dd36aedb7880d6c4f364370c7d7e0cbb9028e650106a9bc8",
+    "src/learn/components/lesson-labs/ActiveLearningIntuition.jsx": "e960cf12e46e3c7dfed38f2abdbc5c650333e1bdf5e4aaf12ffe02f0add00f9d",
+    "src/learn/components/lesson-labs/active-learning.css": "9fc039a96161e51c5cfd126127791317de3d0f0b5b8345ba4f77d7adde57da8b",
+    "src/learn/data/active-learning-models.js": "1a089667d6341aa06157fe9596bd83fcb12ccb330ff7163c16e5b8c85b5fd4df",
+    "src/learn/data/active-learning-examples.js": "b19119a91ff3cc43d3500449f05b98e9f4a4dfa65fe09710a313710fc6a6d9fc",
+    "src/learn/data/active-learning-experiment.json": "3befab1a8639cdefc4a1ce025a537b34a1dfbba3edb073babc004d55967c9fa7",
+    "src/learn/data/active-mechanism-program.js": "18611a5ca973c2bfe69049c02704a3d5d18edddcb0fbcf4c2d843608460c00a7",
+    "public/learn/downloads/active-learning/banknote-active-learning.py": "a60cf44610e06593acaf469f5261c9e97af38d4e32ba6d52c6a4567656c8a36f",
+    "public/learn/downloads/active-learning/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+    "public/learn/downloads/active-learning/data-provenance.md": "88d8d0146f91ea8b9b9a80e33f226e638c464b246de96cef8a1aca6695187e68",
+    "public/learn-assets/active-learning/query-library-bridge.py": "2de2b74b5aaaa97fed543bf0fcc853d2eb7c0935fdff710b83606ea95d40b96f"
+   }
+  },
+  "implementation": {
+   "status": "in-progress",
+   "completedAt": "2026-09-26T16:12:08.036Z",
+   "reviewedFiles": {
+    "docs/teaching/drafts/active-learning/lesson.md": "899da37839c543701d0d58edb5ef7b54006f3d99958c62823280d9fcf8c4c446",
+    "docs/teaching/concept-intuition/active-learning/review.md": "c5fc0721006502684aac741a38820d983eb6ff22077aff9b194e4bcfce197a4b",
+    "docs/teaching/concept-intuition/active-learning/author-checks.json": "9f3bbd7c9ee22838b032839a9425e237bc3b1bf4d4ff7793f1ffc6b8a1ca7691",
+    "src/learn/data/topics/active-learning.jsx": "a62b7bd3547e2682dc214b3c77a0182ad51f5de73bbbd0654606c299b276759d",
+    "src/learn/data/curriculum/blueprints/active-learning.js": "201431e4c8d60a90b76269d0e9943b737cef21934c7233d48153342f8deab6ae",
+    "src/learn/data/active-learning-examples.js": "beb5cfce5537faf2635442410d35eefb5cfa88168fbc63081e626f4bc63d3717",
+    "public/learn-assets/active-learning/query-library-bridge.py": "2de2b74b5aaaa97fed543bf0fcc853d2eb7c0935fdff710b83606ea95d40b96f",
+    "src/learn/data/active-mechanism-program.js": "18611a5ca973c2bfe69049c02704a3d5d18edddcb0fbcf4c2d843608460c00a7",
+    "src/learn/components/lesson-labs/ActiveLearningIntuition.jsx": "2ab31ee678da00b05b566b862a3c21442d038d1ab21d5293f7d97b80289ba18f",
+    "src/learn/components/lesson-labs/active-learning-intuition.css": "6133e74096e18879e4a6e5d853506a58bcf2087e84e7a8a4564820e64dd3dc35",
+    "scripts/build-active-learning-lesson.py": "1bcb821d51cbec54bde9a93f513bf99afec234085bf49c7f1997be0def5d9c20",
+    "docs/teaching/concept-intuition/active-learning/independent-review.md": "ddf7393313d6dfd06748ce4e1c84a5149e5b2a660321e076277649783559d1da",
+    "scripts/review-probabilistic-learning-intuition.mjs": "a49b42abfdb91cae81d578068628788f50b5b4f6e825ddca795e29ff19b4f106",
+    "docs/teaching/concept-intuition/active-learning/independent-checks.json": "112679bd92c9307df94020f9ee7b0ef0dba642b63d918faface48bb5aabf92e1",
+    "docs/teaching/concept-intuition/active-learning/browser-checks.json": "3b841ec99c3f92db88615a3b5667bf6d497b75b77fe3d436c1e5bcf659e112c4",
+    "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+    "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+    "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+    "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+    "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+    "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+    "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+    "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+    "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+    "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+    "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+    "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+    "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+    "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+    "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+    "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+    "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+   },
+   "evidence": {
+    "author": "docs/teaching/concept-intuition/active-learning/author-checks.json",
+    "independent": "docs/teaching/concept-intuition/active-learning/independent-checks.json",
+    "browser": "docs/teaching/concept-intuition/active-learning/browser-checks.json",
+    "integration": "docs/teaching/concept-intuition/integration-checks.json"
+   },
+   "presentationReviews": [
+    "docs/teaching/lesson-navigation/presentation-review.json",
+    "docs/teaching/lesson-endings/presentation-review.json",
+    "docs/teaching/lesson-code-access/presentation-review.json",
+    "docs/teaching/lesson-code-access/copy-feedback-review.json"
+   ]
+  },
+  "nextAction": "Closure review of the skill-conformance fixes (docs/teaching/skill-conformance-review/active-learning/review.md, Corrections and Corrections (closure round 2)).",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "content-first",
+    "record": "docs/teaching/drafts/active-learning/implementation.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "docs/teaching/drafts/active-learning/lesson.md",
+     "visualSpecifications": "docs/teaching/drafts/active-learning/visual-specifications.md",
+     "files": {
+      "docs/teaching/drafts/active-learning/author-calculations.py": "a675e174a22df16ac9fdae58820d6ca141ef2fbf645ca0c2668555357ecb1e90",
+      "docs/teaching/drafts/active-learning/banknote-active-learning.py": "2b31d98bd4402385ca48ef588ff133da75261f31c8bb1edda632e02633221c74",
+      "docs/teaching/drafts/active-learning/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+      "docs/teaching/drafts/active-learning/checked-results.json": "801273aaa32c8e66bab31ef154e74af67985272b5cd3fc6212426c213b4bf08b",
+      "docs/teaching/drafts/active-learning/data-provenance.md": "55c3c10542818a6f608d2eb5d6563d288f584c39a211343dc5a290a9a9cd7d10",
+      "docs/teaching/drafts/active-learning/data-source.json": "6317c8fbf52bfaa03b76eade0c73d759e3b0c5763ca20ea897db8ca4408f66fb",
+      "docs/teaching/drafts/active-learning/design.md": "a109a006ce206a875635a80855553a0ff25744adcc5cbfaddba3ad67a70d977a",
+      "docs/teaching/drafts/active-learning/lesson.md": "c1e4bf8ba7fd6076fa93d3ea05813421f732d78a42d512ce6937c9e298775953",
+      "docs/teaching/drafts/active-learning/visual-specifications.md": "6591f1d25e3f6ffcd1ee84ed1976ccd84ec2bbd680f10454d6677fce9e749198"
+     },
+     "completedAt": "2026-09-12T13:39:29.283Z"
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-19T10:18:41.484Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/active-learning.jsx": "8b9625ede081ede0346d115c7a663e73bfff7546d48e146b388e0b3de67a2354",
+      "src/learn/data/active-learning-models.js": "c81e43283416988c407902a82b44ae00abfa6a57c0e10e9ddd2071e10d243b77",
+      "src/learn/data/active-learning-experiment.json": "3befab1a8639cdefc4a1ce025a537b34a1dfbba3edb073babc004d55967c9fa7",
+      "src/learn/data/active-learning-examples.js": "beb5cfce5537faf2635442410d35eefb5cfa88168fbc63081e626f4bc63d3717",
+      "src/learn/components/lesson-labs/ActiveLearningFigures.jsx": "13da1373decb1d6a906efc75ac96e61625743f87ab848b391954167f26782926",
+      "src/learn/components/lesson-labs/ActiveLearningLabs.jsx": "c4e12b49b2889ebd17dfd6b79b48f81f67c66ecc29f393200485934e9b57dc7d",
+      "src/learn/components/lesson-labs/active-learning.css": "38ab68e14876fa820c23c7e52e0f7bafae1a11abd5ac98f4028b7265a4b999be",
+      "src/learn/data/curriculum/blueprints/active-learning.js": "79678ef5fcaa210993bef9c3867f51033acfc9d260babbcf388dcf663b0ae425",
+      "public/learn/downloads/active-learning/banknote-active-learning.py": "2b31d98bd4402385ca48ef588ff133da75261f31c8bb1edda632e02633221c74",
+      "public/learn/downloads/active-learning/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+      "public/learn/downloads/active-learning/data-provenance.md": "55c3c10542818a6f608d2eb5d6563d288f584c39a211343dc5a290a9a9cd7d10"
+     },
+     "evidence": [
+      "docs/teaching/evidence/active-learning-author-review.json",
+      "docs/teaching/ACTIVE-LEARNING-INDEPENDENT-REVIEW.md",
+      "docs/teaching/evidence/classical-query-evaluation-integration.json"
+     ]
+    },
+    "nextAction": "Both phases complete for the reviewed source. Reuse the implementation and independent-review records; user acceptance is separate."
+   },
+   {
+    "revision": 2,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:49.229Z",
+     "manuscript": "src/learn/data/topics/active-learning.jsx",
+     "visualSpecifications": "docs/teaching/drafts/active-learning/live-exploration.md",
+     "files": {
+      "src/learn/data/topics/active-learning.jsx": "4e99e9f30065621cfc3210d91117365dd45dc3da9dde880de2da4428e190d885",
+      "docs/teaching/drafts/active-learning/live-exploration.md": "4e0f71d88745eaed9409f0bd40b4a7e0ee958c7e1177cd1797e400e7bbdae0e6",
+      "src/learn/data/curriculum/blueprints/active-learning.js": "01615b621c34fdabc5cf1be2b6b622f8d91fc8a6dc2736ffb8c2741613142732",
+      "docs/teaching/drafts/active-learning/author-calculations.py": "a675e174a22df16ac9fdae58820d6ca141ef2fbf645ca0c2668555357ecb1e90",
+      "docs/teaching/drafts/active-learning/banknote-active-learning.py": "2b31d98bd4402385ca48ef588ff133da75261f31c8bb1edda632e02633221c74",
+      "docs/teaching/drafts/active-learning/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+      "docs/teaching/drafts/active-learning/checked-results.json": "801273aaa32c8e66bab31ef154e74af67985272b5cd3fc6212426c213b4bf08b",
+      "docs/teaching/drafts/active-learning/data-provenance.md": "55c3c10542818a6f608d2eb5d6563d288f584c39a211343dc5a290a9a9cd7d10",
+      "docs/teaching/drafts/active-learning/data-source.json": "6317c8fbf52bfaa03b76eade0c73d759e3b0c5763ca20ea897db8ca4408f66fb",
+      "docs/teaching/drafts/active-learning/design.md": "29f0406244eba65e984d9624106f1e5f9646983e31b84b0815d4c2e2426ca913",
+      "docs/teaching/drafts/active-learning/lesson.md": "dacddb27d4cf00abd5e093b414e710ed52d1a8ef04b7a6d129804d6cf12ea42e",
+      "docs/teaching/drafts/active-learning/visual-specifications.md": "d00f29072f48971966bf3044b109656f31673a9d9dbd36e0511e41a384183bf0",
+      "src/learn/data/active-learning-examples.js": "beb5cfce5537faf2635442410d35eefb5cfa88168fbc63081e626f4bc63d3717"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:49.239Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/active-learning.jsx": "4e99e9f30065621cfc3210d91117365dd45dc3da9dde880de2da4428e190d885",
+      "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+      "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+      "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+      "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+      "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+      "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+      "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+      "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+      "src/learn/components/lesson-labs/ActiveLearningFigures.jsx": "13da1373decb1d6a906efc75ac96e61625743f87ab848b391954167f26782926",
+      "src/learn/data/active-learning-models.js": "c81e43283416988c407902a82b44ae00abfa6a57c0e10e9ddd2071e10d243b77",
+      "src/learn/data/active-learning-experiment.json": "3befab1a8639cdefc4a1ce025a537b34a1dfbba3edb073babc004d55967c9fa7",
+      "src/learn/data/active-learning-examples.js": "beb5cfce5537faf2635442410d35eefb5cfa88168fbc63081e626f4bc63d3717",
+      "src/learn/components/lesson-labs/active-learning.css": "38ab68e14876fa820c23c7e52e0f7bafae1a11abd5ac98f4028b7265a4b999be",
+      "src/learn/components/lesson-labs/ActiveLearningLabs.jsx": "6f8461b3afdf19a410357a02b51a56b779e8cc0ccd508ae170975cf739b34cec",
+      "src/learn/data/curriculum/blueprints/active-learning.js": "01615b621c34fdabc5cf1be2b6b622f8d91fc8a6dc2736ffb8c2741613142732"
+     }
+    },
+    "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+   },
+   {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/implementation-depth/CLASSICAL-REMEDIATION.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-21T20:08:18.664Z",
+     "manuscript": "src/learn/data/topics/active-learning.jsx",
+     "visualSpecifications": "docs/teaching/drafts/active-learning/live-exploration.md",
+     "files": {
+      "src/learn/data/topics/active-learning.jsx": "b1948a929b1849d06d3247fb6708a1eaf0dab7502c7602d313718e8be766138d",
+      "docs/teaching/drafts/active-learning/live-exploration.md": "4e0f71d88745eaed9409f0bd40b4a7e0ee958c7e1177cd1797e400e7bbdae0e6",
+      "src/learn/data/curriculum/blueprints/active-learning.js": "01615b621c34fdabc5cf1be2b6b622f8d91fc8a6dc2736ffb8c2741613142732",
+      "docs/teaching/drafts/active-learning/author-calculations.py": "a675e174a22df16ac9fdae58820d6ca141ef2fbf645ca0c2668555357ecb1e90",
+      "docs/teaching/drafts/active-learning/banknote-active-learning.py": "2b31d98bd4402385ca48ef588ff133da75261f31c8bb1edda632e02633221c74",
+      "docs/teaching/drafts/active-learning/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+      "docs/teaching/drafts/active-learning/checked-results.json": "801273aaa32c8e66bab31ef154e74af67985272b5cd3fc6212426c213b4bf08b",
+      "docs/teaching/drafts/active-learning/data-provenance.md": "55c3c10542818a6f608d2eb5d6563d288f584c39a211343dc5a290a9a9cd7d10",
+      "docs/teaching/drafts/active-learning/data-source.json": "6317c8fbf52bfaa03b76eade0c73d759e3b0c5763ca20ea897db8ca4408f66fb",
+      "docs/teaching/drafts/active-learning/design.md": "29f0406244eba65e984d9624106f1e5f9646983e31b84b0815d4c2e2426ca913",
+      "docs/teaching/drafts/active-learning/lesson.md": "dacddb27d4cf00abd5e093b414e710ed52d1a8ef04b7a6d129804d6cf12ea42e",
+      "docs/teaching/drafts/active-learning/visual-specifications.md": "d00f29072f48971966bf3044b109656f31673a9d9dbd36e0511e41a384183bf0",
+      "src/learn/data/active-learning-examples.js": "beb5cfce5537faf2635442410d35eefb5cfa88168fbc63081e626f4bc63d3717",
+      "public/learn-assets/active-learning/query-library-bridge.py": "25623ae120cf18f2ca02096e4779848b66cb5d0fd8e30bdb485fe6b6e060a716",
+      "src/learn/data/active-mechanism-program.js": "18611a5ca973c2bfe69049c02704a3d5d18edddcb0fbcf4c2d843608460c00a7"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-21T20:08:18.720Z",
+     "reviewedFiles": {
+      "public/learn-assets/active-learning/query-library-bridge.py": "25623ae120cf18f2ca02096e4779848b66cb5d0fd8e30bdb485fe6b6e060a716",
+      "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+      "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+      "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+      "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+      "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+      "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+      "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+      "src/learn/components/lesson-labs/ActiveLearningFigures.jsx": "13da1373decb1d6a906efc75ac96e61625743f87ab848b391954167f26782926",
+      "src/learn/components/lesson-labs/ActiveLearningLabs.jsx": "6f8461b3afdf19a410357a02b51a56b779e8cc0ccd508ae170975cf739b34cec",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+      "src/learn/components/lesson-labs/MechanismProgram.jsx": "347fde8eefd4ce624c0db36597d4a421412a7c70a60e4a553a708f30f4b9d920",
+      "src/learn/components/lesson-labs/active-learning.css": "38ab68e14876fa820c23c7e52e0f7bafae1a11abd5ac98f4028b7265a4b999be",
+      "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+      "src/learn/components/lesson-labs/mechanism-program.css": "a2758dfc67cd54052aebf4f753b08fa66a054766da862bdb9aa6fa0c54e83316",
+      "src/learn/data/active-learning-examples.js": "beb5cfce5537faf2635442410d35eefb5cfa88168fbc63081e626f4bc63d3717",
+      "src/learn/data/active-learning-experiment.json": "3befab1a8639cdefc4a1ce025a537b34a1dfbba3edb073babc004d55967c9fa7",
+      "src/learn/data/active-learning-models.js": "c81e43283416988c407902a82b44ae00abfa6a57c0e10e9ddd2071e10d243b77",
+      "src/learn/data/active-mechanism-program.js": "18611a5ca973c2bfe69049c02704a3d5d18edddcb0fbcf4c2d843608460c00a7",
+      "src/learn/data/curriculum/blueprints/active-learning.js": "01615b621c34fdabc5cf1be2b6b622f8d91fc8a6dc2736ffb8c2741613142732",
+      "src/learn/data/topics/active-learning.jsx": "b1948a929b1849d06d3247fb6708a1eaf0dab7502c7602d313718e8be766138d",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+     }
+    },
+    "nextAction": "Scoped implementation-depth revision complete; retain source-bound evidence. User acceptance remains separate."
+   },
+   {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/active-learning/review.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:07:53.573Z",
+     "manuscript": "docs/teaching/drafts/active-learning/lesson.md",
+     "visualSpecifications": "docs/teaching/concept-intuition/active-learning/review.md",
+     "files": {
+      "docs/teaching/drafts/active-learning/lesson.md": "899da37839c543701d0d58edb5ef7b54006f3d99958c62823280d9fcf8c4c446",
+      "docs/teaching/concept-intuition/active-learning/review.md": "c5fc0721006502684aac741a38820d983eb6ff22077aff9b194e4bcfce197a4b",
+      "docs/teaching/concept-intuition/active-learning/author-checks.json": "9f3bbd7c9ee22838b032839a9425e237bc3b1bf4d4ff7793f1ffc6b8a1ca7691",
+      "src/learn/data/topics/active-learning.jsx": "a62b7bd3547e2682dc214b3c77a0182ad51f5de73bbbd0654606c299b276759d",
+      "src/learn/data/curriculum/blueprints/active-learning.js": "201431e4c8d60a90b76269d0e9943b737cef21934c7233d48153342f8deab6ae",
+      "src/learn/data/active-learning-examples.js": "beb5cfce5537faf2635442410d35eefb5cfa88168fbc63081e626f4bc63d3717",
+      "public/learn-assets/active-learning/query-library-bridge.py": "2de2b74b5aaaa97fed543bf0fcc853d2eb7c0935fdff710b83606ea95d40b96f",
+      "src/learn/data/active-mechanism-program.js": "18611a5ca973c2bfe69049c02704a3d5d18edddcb0fbcf4c2d843608460c00a7",
+      "src/learn/components/lesson-labs/ActiveLearningIntuition.jsx": "2ab31ee678da00b05b566b862a3c21442d038d1ab21d5293f7d97b80289ba18f",
+      "src/learn/components/lesson-labs/active-learning-intuition.css": "6133e74096e18879e4a6e5d853506a58bcf2087e84e7a8a4564820e64dd3dc35",
+      "scripts/build-active-learning-lesson.py": "1bcb821d51cbec54bde9a93f513bf99afec234085bf49c7f1997be0def5d9c20"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:12:08.036Z",
+     "reviewedFiles": {
+      "docs/teaching/drafts/active-learning/lesson.md": "899da37839c543701d0d58edb5ef7b54006f3d99958c62823280d9fcf8c4c446",
+      "docs/teaching/concept-intuition/active-learning/review.md": "c5fc0721006502684aac741a38820d983eb6ff22077aff9b194e4bcfce197a4b",
+      "docs/teaching/concept-intuition/active-learning/author-checks.json": "9f3bbd7c9ee22838b032839a9425e237bc3b1bf4d4ff7793f1ffc6b8a1ca7691",
+      "src/learn/data/topics/active-learning.jsx": "a62b7bd3547e2682dc214b3c77a0182ad51f5de73bbbd0654606c299b276759d",
+      "src/learn/data/curriculum/blueprints/active-learning.js": "201431e4c8d60a90b76269d0e9943b737cef21934c7233d48153342f8deab6ae",
+      "src/learn/data/active-learning-examples.js": "beb5cfce5537faf2635442410d35eefb5cfa88168fbc63081e626f4bc63d3717",
+      "public/learn-assets/active-learning/query-library-bridge.py": "2de2b74b5aaaa97fed543bf0fcc853d2eb7c0935fdff710b83606ea95d40b96f",
+      "src/learn/data/active-mechanism-program.js": "18611a5ca973c2bfe69049c02704a3d5d18edddcb0fbcf4c2d843608460c00a7",
+      "src/learn/components/lesson-labs/ActiveLearningIntuition.jsx": "2ab31ee678da00b05b566b862a3c21442d038d1ab21d5293f7d97b80289ba18f",
+      "src/learn/components/lesson-labs/active-learning-intuition.css": "6133e74096e18879e4a6e5d853506a58bcf2087e84e7a8a4564820e64dd3dc35",
+      "scripts/build-active-learning-lesson.py": "1bcb821d51cbec54bde9a93f513bf99afec234085bf49c7f1997be0def5d9c20",
+      "docs/teaching/concept-intuition/active-learning/independent-review.md": "ddf7393313d6dfd06748ce4e1c84a5149e5b2a660321e076277649783559d1da",
+      "scripts/review-probabilistic-learning-intuition.mjs": "a49b42abfdb91cae81d578068628788f50b5b4f6e825ddca795e29ff19b4f106",
+      "docs/teaching/concept-intuition/active-learning/independent-checks.json": "112679bd92c9307df94020f9ee7b0ef0dba642b63d918faface48bb5aabf92e1",
+      "docs/teaching/concept-intuition/active-learning/browser-checks.json": "3b841ec99c3f92db88615a3b5667bf6d497b75b77fe3d436c1e5bcf659e112c4",
+      "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+      "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+      "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+      "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+      "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+      "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+     },
+     "evidence": {
+      "author": "docs/teaching/concept-intuition/active-learning/author-checks.json",
+      "independent": "docs/teaching/concept-intuition/active-learning/independent-checks.json",
+      "browser": "docs/teaching/concept-intuition/active-learning/browser-checks.json",
+      "integration": "docs/teaching/concept-intuition/integration-checks.json"
+     },
+     "presentationReviews": [
+      "docs/teaching/lesson-navigation/presentation-review.json",
+      "docs/teaching/lesson-endings/presentation-review.json",
+      "docs/teaching/lesson-code-access/presentation-review.json",
+      "docs/teaching/lesson-code-access/copy-feedback-review.json"
+     ]
+    },
+    "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+   }
+  ]
+ }
+}

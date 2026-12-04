@@ -1,0 +1,32 @@
+[
+ {
+  "w": 1280,
+  "html": "32px",
+  "docWidth": 1280,
+  "figures": 8,
+  "labs": 4,
+  "errors": [],
+  "states": 106,
+  "hits": []
+ },
+ {
+  "w": 390,
+  "html": "32px",
+  "docWidth": 390,
+  "figures": 8,
+  "labs": 4,
+  "errors": [],
+  "states": 106,
+  "hits": []
+ },
+ {
+  "w": 768,
+  "html": "32px",
+  "docWidth": 768,
+  "figures": 8,
+  "labs": 4,
+  "errors": [],
+  "states": 106,
+  "hits": []
+ }
+]

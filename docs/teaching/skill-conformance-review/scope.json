@@ -1,0 +1,1430 @@
+{
+ "scope": "Every tracked lesson outside Mathematics, last completed before the lesson-authoring skill updates of 10 and 22 October 2026 (commits f5f36926, 3f426dcd). Revamped sequentially in ML Foundations path order. Published lessons without a ledger row follow afterwards.",
+ "skillUpdatedAt": "2026-10-22 (3f426dcd)",
+ "topics": [
+  {
+   "id": "python-basics-types-control-flow-functions-modules",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 1
+  },
+  {
+   "id": "object-oriented-programming-in-python",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 2
+  },
+  {
+   "id": "iterators-iterables-generators",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 3
+  },
+  {
+   "id": "decorators-context-managers",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 4
+  },
+  {
+   "id": "code-documentation-type-hints-api-design",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 5
+  },
+  {
+   "id": "testing-debugging-dependency-management",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 6
+  },
+  {
+   "id": "git-github-collaborative-version-control",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 7
+  },
+  {
+   "id": "linux-basics-filesystems-processes",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 8
+  },
+  {
+   "id": "bash-scripting-command-line-automation",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LESSON-USABILITY-REVIEW.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+   "position": 9
+  },
+  {
+   "id": "os-processes-virtual-memory-isolation",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 10
+  },
+  {
+   "id": "threads-concurrency-locks-deadlocks",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 11
+  },
+  {
+   "id": "reproducible-notebooks-experiment-structure",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 12
+  },
+  {
+   "id": "scientific-file-formats-schemas-reliable-data-i-o",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 13
+  },
+  {
+   "id": "numpy-arrays-broadcasting-vectorization",
+   "section": "Programming & data foundations",
+   "ledgerSection": "implementation-depth",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/implementation-depth/numpy-arrays-broadcasting-vectorization.md",
+   "position": 14
+  },
+  {
+   "id": "pandas-data-wrangling-joins-grouping",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 15
+  },
+  {
+   "id": "matplotlib-scientific-plotting",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 16
+  },
+  {
+   "id": "sql-relational-data-transactions-for-ml",
+   "section": "Programming & data foundations",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 17
+  },
+  {
+   "id": "complexity-analysis-recursion",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "LESSON-USABILITY-REVIEW.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+   "position": 18
+  },
+  {
+   "id": "arrays-strings-hash-maps",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "LESSON-USABILITY-REVIEW.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+   "position": 19
+  },
+  {
+   "id": "linked-lists-stacks-queues",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 20
+  },
+  {
+   "id": "hashing-collision-resolution-amortized-analysis",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 21
+  },
+  {
+   "id": "heaps-priority-queues-tries",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 22
+  },
+  {
+   "id": "trees-binary-search-trees",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "implementation-depth",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+   "position": 23
+  },
+  {
+   "id": "binary-search-sorting-two-pointer-patterns",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "LESSON-USABILITY-REVIEW.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+   "position": 24
+  },
+  {
+   "id": "algorithm-correctness-loop-invariants-termination",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "LESSON-USABILITY-REVIEW.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+   "position": 25
+  },
+  {
+   "id": "backtracking-divide-and-conquer",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "LESSON-USABILITY-REVIEW.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+   "position": 26
+  },
+  {
+   "id": "greedy-algorithms-exchange-arguments",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "LESSON-USABILITY-REVIEW.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+   "position": 27
+  },
+  {
+   "id": "dynamic-programming-states-transitions-optimization",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "LESSON-USABILITY-REVIEW.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+   "position": 28
+  },
+  {
+   "id": "graphs-representations-bfs-dfs",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "implementation-depth",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+   "position": 29
+  },
+  {
+   "id": "shortest-paths-spanning-trees-topological-ordering",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "implementation-depth",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+   "position": 30
+  },
+  {
+   "id": "disjoint-sets-union-find",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "LESSON-USABILITY-REVIEW.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+   "position": 31
+  },
+  {
+   "id": "network-flow-minimum-cuts-bipartite-matching",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "implementation-depth",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+   "position": 32
+  },
+  {
+   "id": "string-matching-prefix-functions-rolling-hashes",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "implementation-depth",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+   "position": 33
+  },
+  {
+   "id": "segment-trees-fenwick-trees-range-queries",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "implementation-depth",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+   "position": 34
+  },
+  {
+   "id": "persistent-data-structures-structural-sharing-versioned-queries",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "implementation-depth",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+   "position": 35
+  },
+  {
+   "id": "randomized-algorithms-sampling-error-guarantees",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "implementation-depth",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+   "position": 36
+  },
+  {
+   "id": "computational-geometry-robust-predicates-convex-hulls",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "implementation-depth",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+   "position": 37
+  },
+  {
+   "id": "external-memory-algorithms-b-trees-i-o-complexity",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "implementation-depth",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+   "position": 38
+  },
+  {
+   "id": "reductions-p-np-computational-intractability",
+   "section": "Algorithms & data structures",
+   "ledgerSection": "LIVE-EXPLORATION-FOUNDATIONS.md",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+   "position": 39
+  },
+  {
+   "id": "decision-trees-random-forests",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/classical-ml-reading-flow/decision-trees-random-forests/reading-flow-integration.md",
+   "position": 40
+  },
+  {
+   "id": "ensemble-methods-stacking",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/classical-ml-reading-flow/ensemble-methods-stacking/reading-flow-integration.md",
+   "position": 41
+  },
+  {
+   "id": "gradient-boosted-trees-xgboost-lightgbm-catboost",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/classical-ml-reading-flow/gradient-boosted-trees-xgboost-lightgbm-catboost/reading-flow-integration.md",
+   "position": 42
+  },
+  {
+   "id": "k-means-hierarchical-clustering",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/classical-ml-reading-flow/k-means-hierarchical-clustering/publication/root-normal-integration-acceptance.json",
+   "position": 43
+  },
+  {
+   "id": "k-nearest-neighbors-knn",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/classical-ml-reading-flow/k-nearest-neighbors-knn/reading-flow-integration.md",
+   "position": 44
+  },
+  {
+   "id": "linear-logistic-regression",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/classical-ml-reading-flow/linear-logistic-regression/reading-flow-revision.md",
+   "position": 45
+  },
+  {
+   "id": "multi-label-multi-output-learning",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/classical-ml-reading-flow/multi-label-multi-output-learning/reading-flow-integration.md",
+   "position": 46
+  },
+  {
+   "id": "naive-bayes-probabilistic-classifiers",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/classical-ml-reading-flow/naive-bayes-probabilistic-classifiers/reading-flow-integration.md",
+   "position": 47
+  },
+  {
+   "id": "recommender-systems-collaborative-filtering-matrix-factorization",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/classical-ml-reading-flow/recommender-systems-collaborative-filtering-matrix-factorization/reading-flow-integration.md",
+   "position": 48
+  },
+  {
+   "id": "support-vector-machines-svm",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/classical-ml-reading-flow/support-vector-machines-svm/reading-flow-integration.md",
+   "position": 49
+  },
+  {
+   "id": "survival-analysis-cox-regression-kaplan-meier-hazard-models",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/classical-ml-reading-flow/survival-analysis-cox-regression-kaplan-meier-hazard-models/reading-flow-integration.md",
+   "position": 50
+  },
+  {
+   "id": "pca-dimensionality-reduction",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/classical-ml-reading-flow/pca-dimensionality-reduction/publication/root-normal-integration-acceptance.json",
+   "position": 51
+  },
+  {
+   "id": "clustering-evaluation-validation-silhouette-ari-nmi",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/classical-ml-reading-flow/clustering-evaluation-validation-silhouette-ari-nmi/reading-flow-integration.md",
+   "position": 52
+  },
+  {
+   "id": "dbscan-density-based-clustering",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/classical-ml-reading-flow/dbscan-density-based-clustering/reading-flow-revision.md",
+   "position": 53
+  },
+  {
+   "id": "anomaly-outlier-detection-isolation-forest-one-class-svm-lof",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/classical-ml-reading-flow/anomaly-outlier-detection-isolation-forest-one-class-svm-lof/reading-flow-revision.md",
+   "position": 54
+  },
+  {
+   "id": "gaussian-mixture-models-gmm-em-algorithm",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/classical-ml-reading-flow/gaussian-mixture-models-gmm-em-algorithm/reading-flow-revision.md",
+   "position": 55
+  },
+  {
+   "id": "t-sne-umap-manifold-learning",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/classical-ml-reading-flow/t-sne-umap-manifold-learning/reading-flow-revision.md",
+   "position": 56
+  },
+  {
+   "id": "independent-component-analysis-ica",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/classical-ml-reading-flow/independent-component-analysis-ica/reading-flow-revision.md",
+   "position": 57
+  },
+  {
+   "id": "non-negative-matrix-factorization-nmf",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "implementation-incomplete",
+   "record": "docs/teaching/classical-ml-reading-flow/non-negative-matrix-factorization-nmf/reading-flow-revision.md",
+   "position": 58
+  },
+  {
+   "id": "feature-scaling-encoding-imputation",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "implementation-incomplete",
+   "record": "docs/teaching/classical-ml-reading-flow/feature-scaling-encoding-imputation/reading-flow-revision.md",
+   "position": 59
+  },
+  {
+   "id": "cross-validation-hyperparameter-tuning",
+   "section": "Classical ML",
+   "ledgerSection": "classical-ml-reading-flow",
+   "ledgerState": "content-incomplete",
+   "record": "docs/teaching/classical-ml-reading-flow/cross-validation-hyperparameter-tuning/reading-flow-revision.md",
+   "position": 60
+  },
+  {
+   "id": "regularization-l1-l2-elastic-net-dropout",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/regularization-l1-l2-elastic-net-dropout/review.md",
+   "position": 61
+  },
+  {
+   "id": "feature-selection-importance-shap-permutation-mutual-info",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/feature-selection-importance-shap-permutation-mutual-info/review.md",
+   "position": 62
+  },
+  {
+   "id": "bias-variance-tradeoff-learning-curves",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/review.md",
+   "position": 63
+  },
+  {
+   "id": "imbalanced-learning-smote-cost-sensitive-learning",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/imbalanced-learning-smote-cost-sensitive-learning/review.md",
+   "position": 64
+  },
+  {
+   "id": "automl-neural-architecture-search-nas",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/review.md",
+   "position": 65
+  },
+  {
+   "id": "hidden-markov-models-hmm",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/hidden-markov-models-hmm/review.md",
+   "position": 66
+  },
+  {
+   "id": "bayesian-networks-causal-graphical-models",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/bayesian-networks-causal-graphical-models/review.md",
+   "position": 67
+  },
+  {
+   "id": "conditional-random-fields-crf",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/conditional-random-fields-crf/review.md",
+   "position": 68
+  },
+  {
+   "id": "gaussian-processes-gp",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/gaussian-processes-gp/review.md",
+   "position": 69
+  },
+  {
+   "id": "semi-supervised-learning-label-propagation-self-training-co-training",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/semi-supervised-learning-label-propagation-self-training-co-training/review.md",
+   "position": 70
+  },
+  {
+   "id": "active-learning",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/active-learning/review.md",
+   "position": 71
+  },
+  {
+   "id": "evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae/review.md",
+   "position": 72
+  },
+  {
+   "id": "pac-learning-vc-dimension",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/pac-learning-vc-dimension/review.md",
+   "position": 73
+  },
+  {
+   "id": "calibration-conformal-prediction",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/calibration-conformal-prediction/review.md",
+   "position": 74
+  },
+  {
+   "id": "rademacher-complexity-generalization-bounds",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/review.md",
+   "position": 75
+  },
+  {
+   "id": "ml-problem-formulation-baselines-data-leakage",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/ml-problem-formulation-baselines-data-leakage/review.md",
+   "position": 76
+  },
+  {
+   "id": "time-series-validation-forecasting-baselines",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/time-series-validation-forecasting-baselines/review.md",
+   "position": 77
+  },
+  {
+   "id": "end-to-end-supervised-learning-error-analysis",
+   "section": "Classical ML theory & practice",
+   "ledgerSection": "concept-intuition",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/concept-intuition/end-to-end-supervised-learning-error-analysis/review.md",
+   "position": 78
+  },
+  {
+   "id": "pytorch",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/pytorch/design.md",
+   "position": 79
+  },
+  {
+   "id": "jax",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/jax/design.md",
+   "position": 80
+  },
+  {
+   "id": "tensorflow-keras",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/tensorflow-keras/design.md",
+   "position": 81
+  },
+  {
+   "id": "experiment-tracking-tools-weights-biases-mlflow-neptune",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/experiment-tracking-tools-weights-biases-mlflow-neptune/design.md",
+   "position": 82
+  },
+  {
+   "id": "training-acceleration",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/training-acceleration/README.md",
+   "position": 83
+  },
+  {
+   "id": "llm-fine-tuning-platforms",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/llm-fine-tuning-platforms/README.md",
+   "position": 84
+  },
+  {
+   "id": "data-processing-loading",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/data-processing-loading/README.md",
+   "position": 85
+  },
+  {
+   "id": "data-annotation-labeling",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/data-annotation-labeling/README.md",
+   "position": 86
+  },
+  {
+   "id": "nlp-libraries",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/nlp-libraries/README.md",
+   "position": 87
+  },
+  {
+   "id": "computer-vision-libraries",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/computer-vision-libraries/README.md",
+   "position": 88
+  },
+  {
+   "id": "visualization",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/visualization/design.md",
+   "position": 89
+  },
+  {
+   "id": "gpu-accelerated-computing",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/gpu-accelerated-computing/design.md",
+   "position": 90
+  },
+  {
+   "id": "vector-databases",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/vector-databases/design.md",
+   "position": 91
+  },
+  {
+   "id": "data-annotation-labeling-extended",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/data-annotation-labeling-extended/design.md",
+   "position": 92
+  },
+  {
+   "id": "llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm/design.md",
+   "position": 93
+  },
+  {
+   "id": "llm-application-frameworks-langchain-llamaindex-haystack",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/llm-application-frameworks-langchain-llamaindex-haystack/design.md",
+   "position": 94
+  },
+  {
+   "id": "agent-workflow-frameworks-crewai-autogen-langgraph",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/agent-workflow-frameworks-crewai-autogen-langgraph/design.md",
+   "position": 95
+  },
+  {
+   "id": "tensor-shapes-autograd-graphs-device-boundaries",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/tensor-shapes-autograd-graphs-device-boundaries/design.md",
+   "position": 96
+  },
+  {
+   "id": "dataset-loaders-checkpoints-exact-resume-contracts",
+   "section": "Core frameworks",
+   "ledgerSection": "core-frameworks",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/core-frameworks/dataset-loaders-checkpoints-exact-resume-contracts/design.md",
+   "position": 97
+  },
+  {
+   "id": "perceptrons-neurons-activation-functions",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/perceptrons-neurons-activation-functions/reading-flow-revision.md",
+   "position": 98
+  },
+  {
+   "id": "backpropagation-automatic-differentiation",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/backpropagation-automatic-differentiation/reading-flow-revision.md",
+   "position": 99
+  },
+  {
+   "id": "loss-functions-ce-mse-focal-contrastive-triplet",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/loss-functions-ce-mse-focal-contrastive-triplet/reading-flow-revision.md",
+   "position": 100
+  },
+  {
+   "id": "batch-layer-group-rms-normalization",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/batch-layer-group-rms-normalization/reading-flow-revision.md",
+   "position": 101
+  },
+  {
+   "id": "transfer-learning-fine-tuning-strategies",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/transfer-learning-fine-tuning-strategies/reading-flow-revision.md",
+   "position": 102
+  },
+  {
+   "id": "weight-initialization-xavier-kaiming-p",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/weight-initialization-xavier-kaiming-p/reading-flow-revision.md",
+   "position": 103
+  },
+  {
+   "id": "residual-connections-skip-connections",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/reading-flow-revision.md",
+   "position": 104
+  },
+  {
+   "id": "dropout-droppath-stochastic-depth",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/dropout-droppath-stochastic-depth/reading-flow-revision.md",
+   "position": 105
+  },
+  {
+   "id": "convolution-pooling-receptive-fields",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/reading-flow-revision.md",
+   "position": 106
+  },
+  {
+   "id": "landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/reading-flow-revision.md",
+   "position": 107
+  },
+  {
+   "id": "depthwise-separable-dilated-convolutions",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/drawings-revision.md",
+   "position": 108
+  },
+  {
+   "id": "convnext-modern-cnn-designs",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-revision.md",
+   "position": 109
+  },
+  {
+   "id": "capsule-networks",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-revision.md",
+   "position": 110
+  },
+  {
+   "id": "rnns-lstms-grus",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-revision.md",
+   "position": 111
+  },
+  {
+   "id": "sequence-to-sequence-encoder-decoder",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/sequence-to-sequence-encoder-decoder/reading-flow-revision.md",
+   "position": 112
+  },
+  {
+   "id": "attention-mechanism-bahdanau-luong",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/attention-mechanism-bahdanau-luong/reading-flow-revision.md",
+   "position": 113
+  },
+  {
+   "id": "long-context-sequence-models-transformer-xl-griffin-perceiver",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/long-context-sequence-models-transformer-xl-griffin-perceiver/reading-flow-revision.md",
+   "position": 114
+  },
+  {
+   "id": "state-space-models-s4-mamba-mamba-2",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/state-space-models-s4-mamba-mamba-2/reading-flow-revision.md",
+   "position": 115
+  },
+  {
+   "id": "rwkv-linear-attention-models",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/rwkv-linear-attention-models/reading-flow-revision.md",
+   "position": 116
+  },
+  {
+   "id": "self-attention-multi-head-attention",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-revision.md",
+   "position": 117
+  },
+  {
+   "id": "transformer-block-architecture",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/transformer-block-architecture/reading-flow-design.md",
+   "position": 118
+  },
+  {
+   "id": "positional-encodings-sinusoidal-learned-rope-alibi",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/positional-encodings-sinusoidal-learned-rope-alibi/reading-flow-design.md",
+   "position": 119
+  },
+  {
+   "id": "grouped-query-attention-gqa-multi-query-attention-mqa",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/grouped-query-attention-gqa-multi-query-attention-mqa/reading-flow-design.md",
+   "position": 120
+  },
+  {
+   "id": "multi-head-latent-attention-mla",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/multi-head-latent-attention-mla/reading-flow-revision.md",
+   "position": 121
+  },
+  {
+   "id": "sparse-linear-attention-variants",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/sparse-linear-attention-variants/reading-flow-revision.md",
+   "position": 122
+  },
+  {
+   "id": "vision-transformers-vit-deit-swin-dinov2",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/vision-transformers-vit-deit-swin-dinov2/reading-flow-design.md",
+   "position": 123
+  },
+  {
+   "id": "mixture-of-experts-transformers-moe",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/mixture-of-experts-transformers-moe/reading-flow-integration.md",
+   "position": 124
+  },
+  {
+   "id": "interleaved-cross-attention-architectures",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/interleaved-cross-attention-architectures/reading-flow-integration.md",
+   "position": 125
+  },
+  {
+   "id": "message-passing-graph-convolutions-gcn-gat-graphsage",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/deep-learning-beginner/message-passing-graph-convolutions-gcn-gat-graphsage/reading-flow-integration.md",
+   "position": 126
+  },
+  {
+   "id": "graph-transformers-geometric-deep-learning",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/deep-learning-beginner/graph-transformers-geometric-deep-learning/message-passing-prerequisite-continuation.md",
+   "position": 127
+  },
+  {
+   "id": "boltzmann-machines-restricted-boltzmann-machines-rbm",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/boltzmann-machines-restricted-boltzmann-machines-rbm/reading-flow-revision.md",
+   "position": 128
+  },
+  {
+   "id": "spectral-normalization-gradient-penalty",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/spectral-normalization-gradient-penalty/reading-flow-design.md",
+   "position": 129
+  },
+  {
+   "id": "modern-hopfield-networks",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/modern-hopfield-networks/reading-flow-design.md",
+   "position": 130
+  },
+  {
+   "id": "xlstm-extended-lstm",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/xlstm-extended-lstm/reading-flow-revision.md",
+   "position": 131
+  },
+  {
+   "id": "hyena-long-convolution-models",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/hyena-long-convolution-models/reading-flow-revision.md",
+   "position": 132
+  },
+  {
+   "id": "ring-attention-sequence-parallelism",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/ring-attention-sequence-parallelism/reading-flow-revision.md",
+   "position": 133
+  },
+  {
+   "id": "advanced-optimizers-lion-sophia-prodigy-schedule-free",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/advanced-optimizers-lion-sophia-prodigy-schedule-free/reading-flow-revision.md",
+   "position": 134
+  },
+  {
+   "id": "neural-ode-continuous-depth-models",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/neural-ode-continuous-depth-models/reading-flow-revision.md",
+   "position": 135
+  },
+  {
+   "id": "hybrid-ssm-transformer-architectures-jamba",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/hybrid-ssm-transformer-architectures-jamba/reading-flow-revision.md",
+   "position": 136
+  },
+  {
+   "id": "titans-multi-memory-architecture",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/titans-multi-memory-architecture/reading-flow-integration-closure.md",
+   "position": 137
+  },
+  {
+   "id": "mini-batches-training-loops-gradient-accumulation",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/deep-learning-beginner/mini-batches-training-loops-gradient-accumulation/reading-flow-integration.md",
+   "position": 138
+  },
+  {
+   "id": "neural-training-diagnostics-reproducible-experiments",
+   "section": "Deep learning",
+   "ledgerSection": "deep-learning-beginner",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/deep-learning-beginner/neural-training-diagnostics-reproducible-experiments/reading-flow-integration.md",
+   "position": 139
+  },
+  {
+   "id": "byte-pair-encoding-bpe-wordpiece-sentencepiece-unigram",
+   "section": "Tokenization",
+   "ledgerSection": "tokenization",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/tokenization/byte-pair-encoding-bpe-wordpiece-sentencepiece-unigram/reading-flow-revision.md",
+   "position": 140
+  },
+  {
+   "id": "byte-level-tokenization-token-free-models",
+   "section": "Tokenization",
+   "ledgerSection": "tokenization",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/tokenization/byte-level-tokenization-token-free-models/reading-flow-revision.md",
+   "position": 141
+  },
+  {
+   "id": "vocabulary-design-multilingual-tokenization",
+   "section": "Tokenization",
+   "ledgerSection": "tokenization",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/tokenization/vocabulary-design-multilingual-tokenization/reading-flow-revision.md",
+   "position": 142
+  },
+  {
+   "id": "multimodal-tokenization-visual-audio-video",
+   "section": "Tokenization",
+   "ledgerSection": "tokenization",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/delivery.md",
+   "position": 143
+  },
+  {
+   "id": "dynamic-tokenization-adat-boundlessbpe-litetoken",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/delivery.md",
+   "position": 144
+  },
+  {
+   "id": "causal-language-modeling-next-token-prediction",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/delivery.md",
+   "position": 145
+  },
+  {
+   "id": "masked-language-modeling-bert-style",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/delivery.md",
+   "position": 146
+  },
+  {
+   "id": "data-curation-deduplication-minhash-bloom-filters",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/data-curation-deduplication-minhash-bloom-filters/delivery.md",
+   "position": 147
+  },
+  {
+   "id": "scaling-laws-kaplan-chinchilla-beyond",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/delivery.md",
+   "position": 148
+  },
+  {
+   "id": "curriculum-learning-data-mixing-strategies",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/curriculum-learning-data-mixing-strategies/delivery.md",
+   "position": 149
+  },
+  {
+   "id": "fp8-training-low-precision-pre-training",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/fp8-training-low-precision-pre-training/delivery.md",
+   "position": 150
+  },
+  {
+   "id": "moe-training-expert-load-balancing",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/moe-training-expert-load-balancing/delivery.md",
+   "position": 151
+  },
+  {
+   "id": "multimodal-pre-training-vision-encoders-cross-modal-alignment",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/multimodal-pre-training-vision-encoders-cross-modal-alignment/delivery.md",
+   "position": 152
+  },
+  {
+   "id": "data-curation-pipelines-curator-models-quality-filtering",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/data-curation-pipelines-curator-models-quality-filtering/delivery.md",
+   "position": 153
+  },
+  {
+   "id": "synthetic-data-generation-for-pre-training",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/synthetic-data-generation-for-pre-training/delivery.md",
+   "position": 154
+  },
+  {
+   "id": "supervised-fine-tuning-sft",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/supervised-fine-tuning-sft/delivery.md",
+   "position": 155
+  },
+  {
+   "id": "rlhf-reinforcement-learning-from-human-feedback",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/llm-architecture-training/rlhf-reinforcement-learning-from-human-feedback/delivery.md",
+   "position": 156
+  },
+  {
+   "id": "dpo-direct-preference-optimization",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/llm-architecture-training/dpo-direct-preference-optimization/delivery.md",
+   "position": 157
+  },
+  {
+   "id": "simpo-simple-preference-optimization",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/simpo-simple-preference-optimization/delivery.md",
+   "position": 158
+  },
+  {
+   "id": "p-tuning-soft-prompt-methods",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/p-tuning-soft-prompt-methods/delivery.md",
+   "position": 159
+  },
+  {
+   "id": "grpo-rloo-kto-advanced-preference-methods",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/delivery.md",
+   "position": 160
+  },
+  {
+   "id": "constitutional-ai-cai",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/constitutional-ai-cai/delivery.md",
+   "position": 161
+  },
+  {
+   "id": "process-reward-models-prm-vs-outcome-reward-models-orm",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/llm-architecture-training/process-reward-models-prm-vs-outcome-reward-models-orm/delivery.md",
+   "position": 162
+  },
+  {
+   "id": "rlaif-ipo-orpo-emerging-alignment-methods",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "implementation-stale",
+   "record": "docs/teaching/llm-architecture-training/rlaif-ipo-orpo-emerging-alignment-methods/delivery.md",
+   "position": 163
+  },
+  {
+   "id": "rlvr-reinforcement-learning-with-verifiable-rewards",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/rlvr-reinforcement-learning-with-verifiable-rewards/delivery.md",
+   "position": 164
+  },
+  {
+   "id": "dapo-dynamic-adaptive-policy-optimization",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/dapo-dynamic-adaptive-policy-optimization/delivery.md",
+   "position": 165
+  },
+  {
+   "id": "knowledge-distillation-for-llms-deepseek-r1-distill-cot-distillation",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "content-stale",
+   "record": "docs/teaching/llm-architecture-training/knowledge-distillation-for-llms-deepseek-r1-distill-cot-distillation/delivery.md",
+   "position": 166
+  },
+  {
+   "id": "rl-for-reasoning-deepseek-r1-style",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/rl-for-reasoning-deepseek-r1-style/delivery.md",
+   "position": 167
+  },
+  {
+   "id": "typed-decision-models-calibrated-neural-decision-systems",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/typed-decision-models-calibrated-neural-decision-systems/delivery.md",
+   "position": 168
+  },
+  {
+   "id": "kv-cache-memory-management",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/kv-cache-memory-management/delivery.md",
+   "position": 169
+  },
+  {
+   "id": "decoding-strategies-greedy-beam-top-k-top-p-temperature",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/decoding-strategies-greedy-beam-top-k-top-p-temperature/delivery.md",
+   "position": 170
+  },
+  {
+   "id": "structured-output-constrained-decoding-outlines-xgrammar",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/structured-output-constrained-decoding-outlines-xgrammar/delivery.md",
+   "position": 171
+  },
+  {
+   "id": "continuous-batching-pagedattention",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/delivery.md",
+   "position": 172
+  },
+  {
+   "id": "queueing-theory-for-llm-serving",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/queueing-theory-for-llm-serving/delivery.md",
+   "position": 173
+  },
+  {
+   "id": "speculative-decoding",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/speculative-decoding/delivery.md",
+   "position": 174
+  },
+  {
+   "id": "prefix-caching-prompt-caching",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/prefix-caching-prompt-caching/delivery.md",
+   "position": 175
+  },
+  {
+   "id": "inference-cost-economics-compute-scaling",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/inference-cost-economics-compute-scaling/delivery.md",
+   "position": 176
+  },
+  {
+   "id": "test-time-compute-scaling",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/test-time-compute-scaling/delivery.md",
+   "position": 177
+  },
+  {
+   "id": "inference-engines-serving",
+   "section": "LLM architecture & training",
+   "ledgerSection": "llm-architecture-training",
+   "ledgerState": "current-but-pre-skill-update",
+   "record": "docs/teaching/llm-architecture-training/inference-engines-serving/delivery.md",
+   "position": 178
+  }
+ ]
+}

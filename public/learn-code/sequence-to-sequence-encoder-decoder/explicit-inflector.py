@@ -19,7 +19,7 @@ def load_module(name, path):
     return module
 
 
-# In the website checkout the earlier lesson has its own canonical directory.
+# On the website, recurrent-cells.py is served from the RNN lesson folder.
 # A learner's downloaded copy can keep all dependencies beside this file.
 cell_path = ROOT / "recurrent-cells.py"
 if not cell_path.exists():
@@ -88,7 +88,7 @@ def main():
     print("encoder input-weight gradient norm:", model.encoder.weight_ih_l0.grad.norm().item())
     print("shared embedding gradient norm:", model.embedding.weight.grad.norm().item())
 
-    # Use the recorded weights to investigate inference, without refitting.
+    # Use the saved weights to investigate inference, without refitting.
     payload = json.loads((ROOT / "seed-one-inference.json").read_text())
     model.load_state_dict({name: torch.tensor(value, dtype=torch.float64)
                            for name, value in payload["weights"].items()})

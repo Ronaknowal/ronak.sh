@@ -18,11 +18,30 @@
 }
 .reader-article .lesson-code .lesson-code__actions :is(a,button):hover,
 .lesson-code-downloads li > :is(a,button):hover { border-color: #e2b55a; background: #211c12; }
+/* Code follows the reader's text size: 0.8125rem is 13px at the default 16px, about 0.8 of the
+   prose (clamp(1rem, 1.25vw, 1.08rem)). Long lines scroll inside the block, never wrap, so Python
+   indentation reads as written. Edge shadows (Lea Verou's local/scroll background pattern) show
+   that more code lies beyond the visible edge; they appear only while the block can scroll. */
 .reader-article .lesson-code pre {
   max-width: 100%; max-height: 34rem; overflow: auto; padding: 16px; margin: 0; border: 0;
-  background: transparent; color: #c9c9c9; font-family: 'JetBrains Mono', 'Fira Code', monospace;
-  font-size: 12px; line-height: 1.75; white-space: pre; tab-size: 4; text-align: left;
+  color: #c9c9c9; font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: .8125rem; line-height: 1.7; white-space: pre; overflow-wrap: normal; word-break: normal; tab-size: 4; text-align: left;
+  overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: #6f5a33 #161616;
+  background:
+    linear-gradient(to right, #0b0b0b 30%, rgba(11, 11, 11, 0)) left center / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, #0b0b0b 30%, rgba(11, 11, 11, 0)) right center / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(226, 181, 90, .32), rgba(226, 181, 90, 0)) left center / .875rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(226, 181, 90, .32), rgba(226, 181, 90, 0)) right center / .875rem 100% no-repeat scroll,
+    #0b0b0b;
 }
+/* Inline code written as a bare <code> (lab notes, investigations, disclosures, tables) otherwise
+   gets the browser's bare `monospace` at a fixed 13px, which ignores the reader's text size.
+   Zero specificity: the Code component's inline style and any lesson rule still win. */
+:where(.reader-article code:not(pre code)) { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: .9em; }
+/* Ligatures would join ==, >=, != and -> into single glyphs; beginners must see the characters
+   they type. !important because some lesson styles reset fonts with the font shorthand. */
+.reader-article :is(code, pre, kbd, samp),
+.lesson-code-downloads__filename { font-variant-ligatures: none !important; font-feature-settings: "liga" 0, "calt" 0 !important; }
 .reader-article .lesson-code pre > code { display: block; background: transparent; color: inherit; font: inherit; line-height: inherit; white-space: inherit; padding: 0; border: 0; }
 .reader-article .lesson-code__status { flex-basis: 100%; font-size: .8rem; color: #e2b55a; white-space: normal; }
 .reader-article .lesson-code__status:empty { display: none; }

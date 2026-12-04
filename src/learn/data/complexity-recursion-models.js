@@ -1,16 +1,19 @@
 export const loopPatterns = {
   square: {
     label: 'All ordered pairs',
+    inner: 'for j in range(n)',
     code: 'for i in range(n):\n    for j in range(n):\n        work(i, j)',
     bound: 'Θ(n²)'
   },
   triangle: {
     label: 'Earlier-index pairs',
+    inner: 'for j in range(i)',
     code: 'for i in range(n):\n    for j in range(i):\n        work(i, j)',
     bound: 'Θ(n²)'
   },
   doubling: {
     label: 'Doubling inner index',
+    inner: 'j = 1, 2, 4, … while j < n',
     code: 'for i in range(n):\n    j = 1\n    while j < n:\n        work(i, j)\n        j *= 2',
     bound: 'Θ(n log n)'
   }
@@ -167,4 +170,29 @@ export function recurrenceLevels(pattern, size) {
     totalCalls: levels.reduce((total, level) => total + level.nodes, 0),
     peakFrames: levels.length
   };
+}
+
+/** Naive Fibonacci call tree: one node per call, children in call order (n − 1 first).
+ * Each node gets an in-order column so nodes on one row never share a column. */
+export function fibonacciCallTree(n) {
+  if (!Number.isInteger(n) || n < 0 || n > 6) throw new RangeError('The drawn call tree supports n from 0 to 6.');
+  const nodes = [];
+  let column = 0;
+  function visit(index, depth, parent) {
+    const node = { id: nodes.length, index, depth, parent, children: [] };
+    nodes.push(node);
+    if (index >= 2) {
+      const left = visit(index - 1, depth + 1, node.id);
+      node.column = column;
+      column += 1;
+      const right = visit(index - 2, depth + 1, node.id);
+      node.children = [left, right];
+    } else {
+      node.column = column;
+      column += 1;
+    }
+    return node.id;
+  }
+  visit(n, 0, null);
+  return { nodes, columns: column, depth: Math.max(...nodes.map(node => node.depth)) + 1 };
 }

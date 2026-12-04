@@ -1,0 +1,135 @@
+{
+ "widths": {
+  "390": {
+   "hits": [],
+   "min": [
+    [
+     "12.8",
+     "Edge V1 to V2: triangle O, V1, V2 with doubled signed area \u00e2\u02c6\u20196.",
+     "O"
+    ],
+    [
+     "12.8",
+     "Edge V3 to V4: triangle O, V3, V4 with doubled signed area 12.",
+     "O"
+    ],
+    [
+     "12.8",
+     "Edge V4 to V5: triangle O, V4, V5 with doubled signed area \u00e2\u02c6\u201915.",
+     "O"
+    ]
+   ],
+   "scrollWidth": 390,
+   "width": 390,
+   "bad": [
+    "raw _"
+   ],
+   "wide": [],
+   "precisionLines": 0,
+   "htmlFont": "32px"
+  },
+  "768": {
+   "hits": [],
+   "min": [
+    [
+     "17.7",
+     "Segment A(0,0) to B(3,3) and segment C(0,2) to D(3,0) cross at X=(6/5,6/5), two fifths of the way from A to B. The grid point R=(1,1) lies on AB but below CD.",
+     "0"
+    ],
+    [
+     "17.7",
+     "Segment A(0,0) to B(3,3) and segment C(0,2) to D(3,0) cross at X=(6/5,6/5), two fifths of the way from A to B. The grid point R=(1,1) lies on AB but below CD.",
+     "0"
+    ],
+    [
+     "17.7",
+     "Segment A(0,0) to B(3,3) and segment C(0,2) to D(3,0) cross at X=(6/5,6/5), two fifths of the way from A to B. The grid point R=(1,1) lies on AB but below CD.",
+     "1"
+    ]
+   ],
+   "scrollWidth": 768,
+   "width": 768,
+   "bad": [
+    "raw _"
+   ],
+   "wide": [],
+   "precisionLines": 0,
+   "htmlFont": "32px"
+  },
+  "1280": {
+   "hits": [],
+   "min": [
+    [
+     "17.7",
+     "Segment A(0,0) to B(3,3) and segment C(0,2) to D(3,0) cross at X=(6/5,6/5), two fifths of the way from A to B. The grid point R=(1,1) lies on AB but below CD.",
+     "0"
+    ],
+    [
+     "17.7",
+     "Segment A(0,0) to B(3,3) and segment C(0,2) to D(3,0) cross at X=(6/5,6/5), two fifths of the way from A to B. The grid point R=(1,1) lies on AB but below CD.",
+     "0"
+    ],
+    [
+     "17.7",
+     "Segment A(0,0) to B(3,3) and segment C(0,2) to D(3,0) cross at X=(6/5,6/5), two fifths of the way from A to B. The grid point R=(1,1) lies on AB but below CD.",
+     "1"
+    ]
+   ],
+   "scrollWidth": 1280,
+   "width": 1280,
+   "bad": [
+    "raw _"
+   ],
+   "wide": [],
+   "precisionLines": 0,
+   "htmlFont": "32px"
+  }
+ },
+ "sweeps": {
+  "counts": {
+   "orientation": 162,
+   "segment": 360,
+   "precision": 11,
+   "hull": 160,
+   "hull-typed": 1,
+   "polygon": 243,
+   "polygon-edges": 8
+  },
+  "fails": [
+   "precision 20: raw _",
+   "precision 21: raw _",
+   "precision 22: raw _",
+   "precision 23: raw _",
+   "precision 24: raw _",
+   "precision 25: raw _",
+   "precision 26: raw _",
+   "precision 27: raw _",
+   "precision 28: raw _",
+   "precision 29: raw _",
+   "precision 30: raw _",
+   "precision input: raw _"
+  ],
+  "failCount": 12
+ },
+ "errors": [],
+ "closureChecks": {
+  "wordbreak": {
+   "statesWithHits": 0,
+   "hits": 0,
+   "kinds": []
+  },
+  "boxedge": {
+   "statesWithHits": 0,
+   "hits": 0,
+   "kinds": []
+  },
+  "arrowtext": {
+   "statesWithHits": 270,
+   "hits": 1134,
+   "kinds": [
+    "geometry-grid"
+   ]
+  }
+ },
+ "note": "Port 5997, Edge persistent profile with default_font_size 32. Sweeps at 390 px: orientation 162 states, segment 360, precision 11 plus input stage, hull 160 plus 20 typed records, polygon 243 plus 8 edges. raw _ flags are filenames and code identifiers (download link text), not notation; all arrowtext hits are background grid lines behind haloed labels."
+}

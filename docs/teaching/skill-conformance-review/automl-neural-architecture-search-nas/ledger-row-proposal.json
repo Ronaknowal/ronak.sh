@@ -1,0 +1,238 @@
+{
+  "topicId": "automl-neural-architecture-search-nas",
+  "row": {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-02T00:29:24.000Z",
+      "manuscript": "src/learn/data/topics/automl-neural-architecture-search-nas.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/AutomlFigures.jsx",
+      "files": {
+        "src/learn/data/topics/automl-neural-architecture-search-nas.jsx": "1f6e4f3ea4c5708199779e15b9c49184ad173e73c47d358f88f67b2d056a3411",
+        "src/learn/components/lesson-labs/AutomlShared.jsx": "9282039fc1c7c8d33da75e811183d196e1e37bbea56ced16fffc2b8774390a33",
+        "src/learn/components/lesson-labs/AutomlFigures.jsx": "621944bff744113d025a37db9d099ab7609b9fd96b0f0e5251299afba50f0eca",
+        "src/learn/components/lesson-labs/AutomlLabs.jsx": "0f5747b64d12223a3f121d8065e15953c257aef8e41831d82d58e68ccda3f527",
+        "src/learn/components/lesson-labs/automl-labs.css": "8f2221025348e2b5e70f738489227be02855d8c21142c9672cc3f8bb0e7c44ab",
+        "src/learn/data/automl-models.js": "935241012e2d37e378e4c8500d73012ac0d764c79f1e181180401cc7ac3f27d3",
+        "src/learn/data/automl-data.js": "6e3c2f263b81df72fd085e7235b9225cd1a07aec4cb8f2d3d7a2ffcbc500dc1a",
+        "src/learn/data/automl-examples.js": "07f72b7176cf284f9783eb3b9e840c8a60b85e2c4a096bac1d0e4d49da0a5d27",
+        "public/learn-assets/automl-nas/banknote-data.csv": "d0539aaed2139ba7a587b3e34fb345ce503ff7d5d33dbf9912d8e195ce425cb9",
+        "public/learn-assets/automl-nas/ATTRIBUTION.txt": "40d9c2db27771f6bac6df06ed1d396f1f8e238f62053415e6122de95f250c341"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "completedAt": "2026-09-26T16:12:07.869Z",
+      "reviewedFiles": {
+        "src/learn/data/topics/automl-neural-architecture-search-nas.jsx": "eb3c91f887854d02bd30f677fb59d3a14c645a828112d61ea76b62cd0b2868ab",
+        "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/review.md": "e9a9dcf257d2bba4ea7e3126c4b810d09e5d8ef63124ef0a0e02113afbc3f952",
+        "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/author-checks.json": "f91cf4c8dd0c7f987dfe59a21a7404a39540d0f58859d82b57f28d784c546f06",
+        "src/learn/data/curriculum/blueprints/automl-neural-architecture-search-nas.js": "c59531c362fa949b89914100119883f26011e5ee8d92f54c87562728a4419185",
+        "src/learn/data/automl-examples.js": "07f72b7176cf284f9783eb3b9e840c8a60b85e2c4a096bac1d0e4d49da0a5d27",
+        "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92",
+        "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/independent-checks.json": "4f3c1f810a4f7d3219c1d8846ec247a1f1a768b64b8ea600962979f0ba957772",
+        "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/independent-review.md": "86e69c3458b2e33fc290074b1a3e696fea4d5fcb2ff1e2a3f0f7b44c04799643",
+        "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/browser-checks.json": "26d0743c320c100a2a42e68df7d7cb1b177b35dba24e9ade115b282f90923c94",
+        "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+        "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+        "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+        "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+        "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+        "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+        "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+        "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+        "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+        "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+        "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+        "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+        "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+        "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+        "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+        "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+        "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+      },
+      "evidence": {
+        "author": "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/author-checks.json",
+        "independent": "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/independent-checks.json",
+        "browser": "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/browser-checks.json",
+        "integration": "docs/teaching/concept-intuition/integration-checks.json"
+      },
+      "presentationReviews": [
+        "docs/teaching/lesson-navigation/presentation-review.json",
+        "docs/teaching/lesson-endings/presentation-review.json",
+        "docs/teaching/lesson-code-access/presentation-review.json",
+        "docs/teaching/lesson-code-access/copy-feedback-review.json"
+      ]
+    },
+    "nextAction": "Independent closure review of the skill-conformance corrections (review.md, Corrections) at 1280/768/390 with a 32 px default font.",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/drafts/automl-neural-architecture-search-nas/design.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/automl-neural-architecture-search-nas/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/automl-neural-architecture-search-nas/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/author-calculations.py": "9f3a030b8d4e85e3cf0628bbeca7ae87cd604a3245eeeb6f512ac03411b24086",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/banknote-data.csv": "d0539aaed2139ba7a587b3e34fb345ce503ff7d5d33dbf9912d8e195ce425cb9",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/calculated-inputs.json": "e7a839cc100331322fe856325f6068050a9f5af9fa24382ff8b5f5d87cb8fba6",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/data-provenance.md": "20caef14b955255e592806c878d2da3a396accdae18d9bfea983651b7cb42077",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/data-source.json": "ef9830a5970a4a9dcfe79e3cfa3bc9d400440f3d6119f252c9011cebd30578ef",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/design.md": "7128c81dbafd2d6c30db52535fdf377fb775b41ea80d46605737c1af060e34fd",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/lesson.md": "068d358d9ce3aaeed784056a34765dfbd9fbed63484e828451efce2f53ec59bc",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/visual-specifications.md": "4c542c2aa472aa6c8707046a9ed2c966c4b27e9c4b6bcb76ef30128d9b010420"
+          },
+          "completedAt": "2026-09-12T15:09:34.590Z",
+          "correctedAt": "2026-09-15T20:18:11.122063+00:00",
+          "corrections": "Phase two appended its implementation section and the disposition of the independent review to the design record. The manuscript, visual specifications, recorded calculations, provenance and dataset are unchanged."
+        },
+        "implementation": {
+          "status": "complete",
+          "reviewedFiles": {
+            "src/learn/data/topics/automl-neural-architecture-search-nas.jsx": "287c1935b720e7ca5ea3a008bdb1c4fbcf09feec08ccb1ba89462e145d34f85f",
+            "src/learn/data/automl-models.js": "f4e2ec1c7c419c41c44e1e824d37457983c98501a10cf3662a2092ed9737ad86",
+            "src/learn/data/automl-data.js": "a4a40b3c2d37c21595d6c5d63ae0deff3eb1664846dcb34661de600411c4d78d",
+            "src/learn/data/automl-examples.js": "5fac2302b73d265fd2605460ea7c80fd02e1bc85fc261ce3927a29b0117bccf9",
+            "src/learn/components/lesson-labs/AutomlShared.jsx": "9a7ac0ab867791d4cc5ac6c8be519c158bc573166bc479ed8b659d7946085fd4",
+            "src/learn/components/lesson-labs/AutomlLabs.jsx": "9823efeb6843219b73eb12a7b0551bdff6c2b1a53ddec8378c8da2743f9985cf",
+            "src/learn/components/lesson-labs/AutomlFigures.jsx": "90664bb12b96a07e8d61842c9bb9182efdbb49d473b9ba1ba079d632cf8de169",
+            "src/learn/components/lesson-labs/automl-labs.css": "024ed044b9ddfdd5279f97e1b5d493a112035918d753cdf0acc7f8a68fdf3612",
+            "src/learn/data/curriculum/blueprints/automl-neural-architecture-search-nas.js": "eef499984c5008cd4d1d7d23288e9989f4e5d4dc0bb1444eb6f4fdb541e30a89",
+            "public/learn-assets/automl-nas/banknote-data.csv": "d0539aaed2139ba7a587b3e34fb345ce503ff7d5d33dbf9912d8e195ce425cb9",
+            "public/learn-assets/automl-nas/ATTRIBUTION.txt": "195efb05c2ac5d1e28e9d2e4f6d94c6230d9104307b4474d497dc85ab8f52587"
+          },
+          "completedAt": "2026-09-15T20:18:11.122063+00:00",
+          "evidence": [
+            "docs/teaching/evidence/automl-models.json",
+            "docs/teaching/evidence/automl-native.json",
+            "docs/teaching/evidence/automl-data.json",
+            "docs/teaching/evidence/automl-browser.json",
+            "docs/teaching/AUTOML-NAS-INDEPENDENT-REVIEW.md"
+          ]
+        },
+        "nextAction": "Sequential implementation audit closed 16 September 2026; see docs/teaching/CLASSICAL-ML-IMPLEMENTATION-AUDIT.md. Both phases remain complete; reuse source-current evidence. User acceptance is separate."
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:48.933Z",
+          "manuscript": "src/learn/data/topics/automl-neural-architecture-search-nas.jsx",
+          "visualSpecifications": "docs/teaching/drafts/automl-neural-architecture-search-nas/live-exploration.md",
+          "files": {
+            "src/learn/data/topics/automl-neural-architecture-search-nas.jsx": "f7b8ac03ed1a570da32394a32d00db67aa457ca02989ff80b20f17c2483d4fec",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/live-exploration.md": "411f6aa03a1aabda27391af30a35571ebf3e98bee8532390ea462611fed4adef",
+            "src/learn/data/curriculum/blueprints/automl-neural-architecture-search-nas.js": "13c7d5a320187626a97c1f698b99f04f954597d71eeac145f58e4076af7d16a6",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/author-calculations.py": "9f3a030b8d4e85e3cf0628bbeca7ae87cd604a3245eeeb6f512ac03411b24086",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/banknote-data.csv": "d0539aaed2139ba7a587b3e34fb345ce503ff7d5d33dbf9912d8e195ce425cb9",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/calculated-inputs.json": "e7a839cc100331322fe856325f6068050a9f5af9fa24382ff8b5f5d87cb8fba6",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/data-provenance.md": "20caef14b955255e592806c878d2da3a396accdae18d9bfea983651b7cb42077",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/data-source.json": "ef9830a5970a4a9dcfe79e3cfa3bc9d400440f3d6119f252c9011cebd30578ef",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/design.md": "4b8dd3a273a8213aaf859fd552e972c23f29ac550341f3b8049a166fa003ebaa",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/lesson.md": "96c866b6393db0d36b45afccc280872f96d19cdd404aafc1ab40dc81ce9dc411",
+            "docs/teaching/drafts/automl-neural-architecture-search-nas/visual-specifications.md": "1a9d9e84233afe8f0c218556092cd7e02c0888df32467f44b3ddb3982dbe1d54",
+            "src/learn/data/automl-examples.js": "5fac2302b73d265fd2605460ea7c80fd02e1bc85fc261ce3927a29b0117bccf9"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:48.942Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/automl-neural-architecture-search-nas.jsx": "f7b8ac03ed1a570da32394a32d00db67aa457ca02989ff80b20f17c2483d4fec",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/AutomlLabs.jsx": "c3522d2987c3a9a88d07ce44f9c9757b36dc905cfa3345ce9ef92ab6ac32ce9a",
+            "src/learn/data/automl-models.js": "f4e2ec1c7c419c41c44e1e824d37457983c98501a10cf3662a2092ed9737ad86",
+            "src/learn/data/automl-data.js": "a4a40b3c2d37c21595d6c5d63ae0deff3eb1664846dcb34661de600411c4d78d",
+            "src/learn/components/lesson-labs/AutomlShared.jsx": "df0ef8b508da372ca0fb5116ff20e68a2a07b7aa4a35ac1da5b397c058583549",
+            "src/learn/components/lesson-labs/LiveInvestigationState.js": "6ab50dd99db7c00d09a0a36057f584f516e93958b5d935b0bcdada076b60dd16",
+            "src/learn/components/lesson-labs/automl-labs.css": "024ed044b9ddfdd5279f97e1b5d493a112035918d753cdf0acc7f8a68fdf3612",
+            "src/learn/components/lesson-labs/AutomlFigures.jsx": "90664bb12b96a07e8d61842c9bb9182efdbb49d473b9ba1ba079d632cf8de169",
+            "src/learn/data/automl-examples.js": "5fac2302b73d265fd2605460ea7c80fd02e1bc85fc261ce3927a29b0117bccf9",
+            "src/learn/data/curriculum/blueprints/automl-neural-architecture-search-nas.js": "13c7d5a320187626a97c1f698b99f04f954597d71eeac145f58e4076af7d16a6"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/review.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:07:53.519Z",
+          "manuscript": "src/learn/data/topics/automl-neural-architecture-search-nas.jsx",
+          "visualSpecifications": "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/review.md",
+          "files": {
+            "src/learn/data/topics/automl-neural-architecture-search-nas.jsx": "eb3c91f887854d02bd30f677fb59d3a14c645a828112d61ea76b62cd0b2868ab",
+            "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/review.md": "e9a9dcf257d2bba4ea7e3126c4b810d09e5d8ef63124ef0a0e02113afbc3f952",
+            "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/author-checks.json": "f91cf4c8dd0c7f987dfe59a21a7404a39540d0f58859d82b57f28d784c546f06",
+            "src/learn/data/curriculum/blueprints/automl-neural-architecture-search-nas.js": "c59531c362fa949b89914100119883f26011e5ee8d92f54c87562728a4419185",
+            "src/learn/data/automl-examples.js": "07f72b7176cf284f9783eb3b9e840c8a60b85e2c4a096bac1d0e4d49da0a5d27",
+            "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:12:07.869Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/automl-neural-architecture-search-nas.jsx": "eb3c91f887854d02bd30f677fb59d3a14c645a828112d61ea76b62cd0b2868ab",
+            "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/review.md": "e9a9dcf257d2bba4ea7e3126c4b810d09e5d8ef63124ef0a0e02113afbc3f952",
+            "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/author-checks.json": "f91cf4c8dd0c7f987dfe59a21a7404a39540d0f58859d82b57f28d784c546f06",
+            "src/learn/data/curriculum/blueprints/automl-neural-architecture-search-nas.js": "c59531c362fa949b89914100119883f26011e5ee8d92f54c87562728a4419185",
+            "src/learn/data/automl-examples.js": "07f72b7176cf284f9783eb3b9e840c8a60b85e2c4a096bac1d0e4d49da0a5d27",
+            "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92",
+            "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/independent-checks.json": "4f3c1f810a4f7d3219c1d8846ec247a1f1a768b64b8ea600962979f0ba957772",
+            "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/independent-review.md": "86e69c3458b2e33fc290074b1a3e696fea4d5fcb2ff1e2a3f0f7b44c04799643",
+            "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/browser-checks.json": "26d0743c320c100a2a42e68df7d7cb1b177b35dba24e9ade115b282f90923c94",
+            "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+            "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+            "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+            "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+          },
+          "evidence": {
+            "author": "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/author-checks.json",
+            "independent": "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/independent-checks.json",
+            "browser": "docs/teaching/concept-intuition/automl-neural-architecture-search-nas/browser-checks.json",
+            "integration": "docs/teaching/concept-intuition/integration-checks.json"
+          },
+          "presentationReviews": [
+            "docs/teaching/lesson-navigation/presentation-review.json",
+            "docs/teaching/lesson-endings/presentation-review.json",
+            "docs/teaching/lesson-code-access/presentation-review.json",
+            "docs/teaching/lesson-code-access/copy-feedback-review.json"
+          ]
+        },
+        "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+      }
+    ]
+  }
+}

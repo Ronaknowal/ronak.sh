@@ -1,0 +1,94 @@
+{
+ "topic": "persistent-data-structures-structural-sharing-versioned-queries",
+ "date": "2026-11-28",
+ "role": "fixer (author), not independent",
+ "environment": {
+  "server": "vite preview of dist-fix-pers on port 5995",
+  "browser": "Edge (Playwright channel msedge), persistent profile default_font_size 32; computed html font-size 32px"
+ },
+ "stateSweep": {
+  "390": {
+   "states": 277,
+   "minLabelPx": 12.6,
+   "pageOverflowPx": 0,
+   "issues": 0,
+   "consoleErrors": 0
+  },
+  "768": {
+   "states": 277,
+   "minLabelPx": 25,
+   "pageOverflowPx": 0,
+   "issues": 0,
+   "consoleErrors": 0
+  },
+  "1280": {
+   "states": 277,
+   "minLabelPx": 27.4,
+   "pageOverflowPx": 0,
+   "issues": 0,
+   "consoleErrors": 0
+  }
+ },
+ "stateSweepCovers": "4 figures; branch lab 30 single branches (v0/v1 x index 0-4 x -99/99/existing), a chain to the 5-version limit, a fan-out, bad inputs empty/150/2.5; query lab every version x [l,r); ownership 8 subsets; history 15; rank every l<r, k and step. Checks: text/text overlap, stroke through text (occlusion-aware, 1px clearance), text outside viewBox, literal undefined/null/NaN/Infinity, page overflow, console errors.",
+ "minfont390": [
+  "390 prose 23.04",
+  "   0 ps-figure | min 13.6 (root A) median 13.6 | <12px: 0/13",
+  "   1 ps-figure | min 13.6 (v0 root) median 13.6 | <12px: 0/21",
+  "   2 Branch from any version and see what is allocated | min 13.6 (v0) median 13.6 | <12px: 0/25",
+  "   3 Historical range query on a chosen version | min 13.6 (v1 root) median 13.6 | <12px: 0/35",
+  "   4 ps-figure | min 13.6 (v2 root) median 13.6 | <12px: 0/56",
+  "   5 Release root handles and count what stays reachabl | min 13.6 (v2 root) median 13.6 | <12px: 0/49",
+  "   6 Find the last write no later than a saved snapshot | min 12.6 (1) median 14.6 | <12px: 0/18",
+  "   7 Subtract two prefix roots and follow the rank | min 13.6 (1) median 14.6 | <12px: 0/46",
+  "   8 ps-figure | min 13.6 (v1 root) median 13.6 | <12px: 0/21"
+ ],
+ "reviewerClosureScripts": [
+  "== wordbreak",
+  "no broken words",
+  "== boxedge",
+  "no text crossing box edges",
+  "== arrowtext",
+  "no stroke-through-text hits"
+ ],
+ "renderedText": {
+  "disclosuresOpen": true,
+  "pageOverflowPx": 0,
+  "literalWords": 0,
+  "rawNotation": "none outside code identifiers and file names"
+ },
+ "leakCheck": "node docs/teaching/skill-conformance-review/persistent-data-structures-structural-sharing-versioned-queries/check-practice-leaks.mjs: 21 phrases, 0 failures",
+ "python": {
+  "interpreter": "CPython 3.12 with -B",
+  "exercise3": {
+   "v0Nodes": 11,
+   "both": 15,
+   "onlyV1": 11,
+   "path": [
+    "[0,6)",
+    "[3,6)",
+    "[4,6)",
+    "[5,6)"
+   ]
+  },
+  "exercise7": {
+   "values": [
+    10,
+    4,
+    5,
+    6,
+    0,
+    2
+   ],
+   "rootTotal": 27,
+   "tagOn_0_3": 4,
+   "versionBTotal": 31
+  },
+  "notRun": "persistent_map_library.py (immutables not installed; no packages installed)"
+ },
+ "screenshots": [
+  "version-graphs-390-32px.png",
+  "history-timeline-390-32px.png",
+  "rank-descent-390-32px.png",
+  "stack-figure-390-32px.png"
+ ]
+}

@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { packedSetView, parityTrace, sparseBitTrace, toggleMember, twoSingletonPartition, wordBits, wordInterpretation } from '../../data/bitwise-foundations-models.js';
+import { Arrow, Markers } from './ArrayMapFigures.jsx';
+import './array-map-figures.css';
 import './bitwise-foundations-labs.css';
 const showSet = members => `{${members.join(', ')}}`;
 function BitRow({
@@ -7,8 +9,7 @@ function BitRow({
   width,
   label,
   onToggle,
-  emphasis = [],
-  annotations
+  emphasis = []
 }) {
   const cells = wordBits(value, width);
   return <div className="bitwise-row">
@@ -16,9 +17,9 @@ function BitRow({
     <div className="bitwise-cells" style={{
       '--bit-columns': width
     }}>
-      {cells.map((cell, index) => {
+      {cells.map(cell => {
         const cellClass = `bitwise-cell${cell.bit ? ' is-one' : ''}${emphasis.includes(cell.position) ? ' is-emphasized' : ''}`;
-        const content = <><small>{annotations ? annotations[index] : `b${cell.position}`}</small><strong>{cell.bit}</strong></>;
+        const content = <><small>b{cell.position}</small><strong>{cell.bit}</strong></>;
         return onToggle ? <button type="button" className={cellClass} key={cell.position} aria-label={`${label}, bit ${cell.position}`} aria-pressed={cell.bit === 1} onClick={() => onToggle(cell.position)}>{content}</button> : <span className={cellClass} key={cell.position}>{content}</span>;
       })}
     </div>
@@ -37,6 +38,10 @@ function StepButtons({
     <button type="button" disabled={step === count - 1} onClick={() => setStep(step + 1)}>Next</button>
     <button type="button" onClick={() => setStep(0)}>Restart trace</button>
   </div>;
+}
+function LabFrame({ id, title, children }) {
+  const titleId = `${id}-title`;
+  return <section className="bitwise-lab" id={id} aria-labelledby={titleId}><h3 id={titleId} className="am-sr">{title}</h3>{children}</section>;
 }
 export function PackedSetLab() {
   const [width, setWidth] = useState(6);
@@ -59,24 +64,7 @@ export function PackedSetLab() {
     setOperation('intersection');
     setNotice('Reset to A = {0, 2, 5}, B = {1, 2, 4}, with six possible members.');
   }
-  return <section className="bitwise-lab" id="packed-set-lab" aria-labelledby="packed-set-title">
-    <p className="bitwise-kicker">ONE COLUMN · ONE MEMBERSHIP DECISION</p>
-    <h3 id="packed-set-title">Can one integer answer a set query?</h3>
-    <p>Inspect the shared members before choosing intersection. A lit cell means present; its label fixes which member it represents. Repeatedly adding a member would leave that bit at 1.</p>
-    <div className="bitwise-controls">
-      <label>Universe width<select aria-label="Universe width" value={width} onChange={event => {
-          const nextWidth = Number(event.target.value);
-          setWidth(nextWidth);
-          setLeft(left % 2 ** nextWidth);
-          setRight(right % 2 ** nextWidth);
-          setNotice(`Universe is now 0 through ${nextWidth - 1}. Higher positions were discarded; expanding does not restore them.`);
-        }}><option value="4">4 members</option><option value="6">6 members</option><option value="8">8 members</option></select></label>
-      <label>Set query<select aria-label="Set query" value={operation} onChange={event => setOperation(event.target.value)}>
-        <option value="intersection">AND · both</option><option value="union">OR · either</option>
-        <option value="difference">A minus B</option><option value="symmetric">XOR · exactly one</option>
-        <option value="complement">Complement A</option>
-      </select></label>
-    </div>
+  return <LabFrame id="packed-set-lab" title="Can one integer answer a set query?">
     <BitRow value={left} width={width} label="A" onToggle={position => setLeft(toggleMember(left, width, position))} />
     <p className="bitwise-members">A = {showSet(view.leftMembers)}</p>
     <BitRow value={right} width={width} label="B" onToggle={position => setRight(toggleMember(right, width, position))} />
@@ -84,56 +72,103 @@ export function PackedSetLab() {
     <div className="bitwise-result"><BitRow value={view.result} width={width} label="Result" />
       <p aria-live="polite">{operationLabels[operation]} = <strong>{showSet(view.resultMembers)}</strong> · mask {view.result}</p>
     </div>
-    <p className="bitwise-note">Columns run from high bit to bit 0. The decimal mask is the sum of the occupied powers of two; its numerical size is not the number of members. Complement ignores B and depends on the displayed universe.</p>
+    <div className="bitwise-controls">
+      <label>Set query<select aria-label="Set query" value={operation} onChange={event => setOperation(event.target.value)}>
+        <option value="intersection">AND · both</option><option value="union">OR · either</option>
+        <option value="difference">A minus B</option><option value="symmetric">XOR · exactly one</option>
+        <option value="complement">Complement A</option>
+      </select></label>
+      <label>Universe width<select aria-label="Universe width" value={width} onChange={event => {
+          const nextWidth = Number(event.target.value);
+          setWidth(nextWidth);
+          setLeft(left % 2 ** nextWidth);
+          setRight(right % 2 ** nextWidth);
+          setNotice(`Universe is now 0 through ${nextWidth - 1}. Higher positions were discarded; expanding does not restore them.`);
+        }}><option value="4">4 members</option><option value="6">6 members</option><option value="8">8 members</option></select></label>
+    </div>
     <p role="status">{notice}</p><button type="button" onClick={reset}>Reset sets</button>
-  </section>;
+    <p className="bitwise-note">Columns run from the high bit down to bit 0. The decimal mask is the sum of the occupied powers of two; its size is not the number of members. Complement ignores B and depends on the universe width.</p>
+  </LabFrame>;
 }
+
+/** A shift drawn as movement: an arrow from each surviving source bit to its destination,
+ * dotted cells for bits that fall out, blue dashed cells for positions the shift fills. */
+function ShiftDrawing({ pattern, width, shift, direction, results }) {
+  const id = useId();
+  const gap = 4, cw = (344 - gap * (width - 1)) / width, cx = c => 8 + c * (cw + gap) + cw / 2;
+  const right = direction === 'right';
+  const dest = c => right ? c + shift : c - shift;
+  const dropped = c => right ? c >= width - shift : c < shift;
+  const filled = c => right ? c < shift : c >= width - shift;
+  const cells = (bits, y, kind) => bits.map((cell, c) => {
+    const out = kind === 'source' && dropped(c), fill = kind === 'result' && filled(c);
+    const cls = out ? ' is-out' : fill ? ' is-fill' : cell.bit ? ' is-one' : '';
+    return <g key={c}>
+      <rect x={cx(c) - cw / 2} y={y} width={cw} height="46" className={`am-slot${cls}`} />
+      <text x={cx(c)} y={y + 15} textAnchor="middle" className="t13 is-dim">b{cell.position}</text>
+      <text x={cx(c)} y={y + 39} textAnchor="middle" className={`t18 am-mono is-bold${out ? ' is-dim' : fill ? ' is-blue' : cell.bit ? ' is-amber' : ''}`}>{cell.bit}</text>
+    </g>;
+  });
+  const height = 20 + 46 + 40 + results.length * 76;
+  return <svg className="am-svg" viewBox={`0 0 360 ${height}`} role="img" aria-label={`${right ? 'Right' : 'Left'} shift by ${shift} of pattern ${pattern.map(c => c.bit).join('')}. ${results.map(r => `${r.label}: ${r.bits.map(c => c.bit).join('')}`).join('. ')}.`}>
+    <Markers id={id} />
+    <text x="8" y="14" className="t14">Pattern {pattern.map(c => c.bit).join('')}{shift ? ' · dotted bits fall out' : ''}</text>
+    {cells(pattern, 20, 'source')}
+    {pattern.map((cell, c) => dropped(c) ? null : <Arrow key={c} id={id} hue={shift ? 'amber' : 'sand'} d={`M${cx(c)} 68 L${cx(dest(c))} 104`} />)}
+    {results.map((result, r) => {
+      const y = 106 + r * 76;
+      return <g key={result.label}>
+        {cells(result.bits, y, 'result')}
+        <text x="8" y={y + 66} className={`t14${r === 0 ? ' is-amber' : ''}`}>{result.label}</text>
+      </g>;
+    })}
+  </svg>;
+}
+
 export function WordInterpretationLab() {
   const [width, setWidth] = useState(8);
   const [unsigned, setUnsigned] = useState(246);
   const [shift, setShift] = useState(2);
   const view = wordInterpretation(unsigned, width, shift);
-  const rightLabels = view.rightOrigins.map(cell => cell.source === null ? 'fill' : `←b${cell.source}`);
-  const leftLabels = view.leftOrigins.map(cell => cell.source === null ? 'fill' : `←b${cell.source}`);
-  const weightSum = signed => view.cells.filter(cell => cell.bit).map(cell => signed ? cell.signedWeight : cell.weight).join(' + ') || '0';
-  return <section className="bitwise-lab" id="word-interpretation-lab" aria-labelledby="word-interpretation-title">
-    <p className="bitwise-kicker">SAME PATTERN · TWO VALUE CONTRACTS</p>
-    <h3 id="word-interpretation-title">What does the highest bit mean?</h3>
-    <p>Toggle the highest bit. Explore how its contribution changes between unsigned and signed interpretation. Then follow each source position through a shift; “fill” means no source bit moved there.</p>
-    <div className="bitwise-controls">
-      <label>Word width<select aria-label="Word width" value={width} onChange={event => {
+  const pattern = wordBits(unsigned, width);
+  const signBit = view.cells[0].bit;
+  const weightSum = signed => view.cells.filter(cell => cell.bit).map(cell => signed ? cell.signedWeight : cell.weight).join(' + ').replace(/\+ -/g, '− ').replace(/^-/, '−') || '0';
+  const signedText = value => String(value).replace('-', '−');
+  return <LabFrame id="word-interpretation-lab" title="What does the highest bit mean?">
+    <BitRow value={unsigned} width={width} label="Pattern" onToggle={position => setUnsigned(toggleMember(unsigned, width, position))} />
+    <div className="bitwise-controls"><label>Word width<select aria-label="Word width" value={width} onChange={event => {
           const nextWidth = Number(event.target.value);
           setWidth(nextWidth);
           setUnsigned(unsigned % 2 ** nextWidth);
           setShift(Math.min(shift, nextWidth));
-        }}><option value="4">4 bits</option><option value="8">8 bits</option></select></label>
-      <label>Shift positions<select aria-label="Shift positions" value={shift} onChange={event => setShift(Number(event.target.value))}>
+        }}><option value="4">4 bits</option><option value="8">8 bits</option></select></label></div>
+    <div className="bitwise-interpretations">
+      <div><h4>Unsigned weights</h4><p>{weightSum(false)} = <strong>{unsigned}</strong></p></div>
+      <div><h4>Signed: highest weight is negative</h4><p>{weightSum(true)} = <strong>{signedText(view.signed)}</strong></p></div>
+    </div>
+    <h4>Right shift by {shift}</h4>
+    <ShiftDrawing pattern={pattern} width={width} shift={shift} direction="right" results={[
+      { label: `Logical · fill 0 → ${view.logical}`, bits: wordBits(view.logical, width) },
+      { label: `Arithmetic · fill sign bit ${signBit} → ${signedText(view.arithmetic)}`, bits: wordBits(view.arithmeticWord, width) }
+    ]} />
+    <p>Blue dashed cells are filled, not moved; both right shifts make the same moves and differ only in the fill. The arithmetic result's stored word has unsigned value {view.arithmeticWord}; read with the signed contract it is {signedText(view.arithmetic)}.</p>
+    <h4>Left shift by {shift}</h4>
+    <ShiftDrawing pattern={pattern} width={width} shift={shift} direction="left" results={[
+      { label: `Bounded · fill 0 → ${view.leftWord}`, bits: wordBits(view.leftWord, width) }
+    ]} />
+    <div className="bitwise-controls"><label>Shift positions<select aria-label="Shift positions" value={shift} onChange={event => setShift(Number(event.target.value))}>
         {Array.from({
             length: width + 1
           }, (_, value) => <option key={value} value={value}>{value}</option>)}
-      </select></label>
-    </div>
-    <BitRow value={unsigned} width={width} label="Pattern" onToggle={position => setUnsigned(toggleMember(unsigned, width, position))} />
-    <div className="bitwise-interpretations">
-      <div><h4>Unsigned weights</h4><p>{weightSum(false)} = <strong>{unsigned}</strong></p></div>
-      <div><h4>Signed: highest weight is negative</h4><p>{weightSum(true)} = <strong>{view.signed}</strong></p></div>
-    </div>
-    <h4>Right shift by {shift}</h4>
-    <p className="bitwise-note">Each result column names its source bit. Positions above b{width - 1} are filled; the lowest {shift} original position{shift === 1 ? '' : 's'} fall out.</p>
-    <BitRow value={view.logical} width={width} label="Logical" annotations={rightLabels} />
-    <p>Fill with 0 → unsigned result <strong>{view.logical}</strong>.</p>
-    <BitRow value={view.arithmeticWord} width={width} label="Arithmetic" annotations={rightLabels} />
-    <p>Fill with the original sign bit ({view.cells[0].bit}) → signed result <strong>{view.arithmetic}</strong>. Its stored word has unsigned value {view.arithmeticWord}.</p>
-    <h4>Left shift by {shift}</h4>
-    <BitRow value={view.leftWord} width={width} label="Bounded" annotations={leftLabels} />
-    <p aria-live="polite">Discarding overflow gives {view.leftWord}. Python’s unbounded nonnegative integer shift gives {view.unboundedLeft}; masking it to {width} bits gives the bounded result.</p>
+      </select></label></div>
+    <p aria-live="polite">Discarding overflow gives {view.leftWord}. Python’s unbounded nonnegative shift gives {view.unboundedLeft}; masking it to {width} bits gives the bounded result.</p>
     <button type="button" onClick={() => {
       setWidth(8);
       setUnsigned(246);
       setShift(2);
     }}>Reset word</button>
     <p className="bitwise-note">Narrowing the width discards higher bits; widening zero-extends the retained unsigned pattern. This explicit word model is not a claim about every language’s signed overflow or shift rules. Python right shift of a negative integer uses floor division.</p>
-  </section>;
+  </LabFrame>;
 }
 const parityPresets = {
   single: [12, 5, 12, 9, 5],
@@ -170,32 +205,30 @@ export function XorParityLab() {
     }
   }
   const promise = trace.oneSingletonPromise ? 'Exactly one singleton; every other value is paired.' : trace.twoSingletonPromise ? 'Two singletons; one XOR gives their combined parity, not either answer.' : 'The paired-plus-one promise fails. The XOR remains defined, but its singleton interpretation does not.';
-  return <section className="bitwise-lab" id="xor-parity-lab" aria-labelledby="xor-parity-title">
-    <p className="bitwise-kicker">STREAM PREFIX · ODD OR EVEN CONTRIBUTIONS</p>
-    <h3 id="xor-parity-title">What survives when matching events cancel?</h3>
-    <p>Inspect the final accumulator as you step. Try the triple-occurrence preset: a nonzero result alone does not prove that its value occurred exactly once.</p>
-    <label>Parity scenario<select aria-label="Parity scenario" value={preset} onChange={event => install(parityPresets[event.target.value], event.target.value)}>
-      <option value="single">One singleton</option><option value="two">Two singletons</option>
-      <option value="triple">Odd triple · no singleton</option><option value="absent">XOR result is absent</option>
-      <option value="zero">Zero is the singleton</option>{preset === 'custom' && <option value="custom">Custom input</option>}
-    </select></label>
-    <form onSubmit={apply} className="bitwise-controls">
-      <label>Events · 1–12 integers from 0–255<input aria-label="Events · 1–12 integers from 0–255" value={draft} onChange={event => setDraft(event.target.value)} maxLength={72} /></label>
-      <button type="submit">Apply events</button>
-    </form>
-    {error && <p role="alert">{error}</p>}
+  return <LabFrame id="xor-parity-lab" title="What survives when matching events cancel?">
     <div className="bitwise-stream" aria-label="Event order">{values.map((value, index) => <span key={index} className={index < step ? 'is-consumed' : ''}><small>event {index}</small><strong>{value}</strong><small>{index < step ? 'processed' : 'waiting'}</small></span>)}</div>
     <BitRow value={state.before} width={8} label="Before" />
     <BitRow value={state.value ?? 0} width={8} label={state.value === null ? 'No input' : 'XOR input'} />
     <div className="bitwise-result"><BitRow value={state.accumulator} width={8} label="Parity" /></div>
     <p role="status">{step === 0 ? 'Empty prefix: start at 0.' : `After ${step} event${step === 1 ? '' : 's'}, the prefix XOR is ${state.accumulator}. Each 1 marks a bit supplied an odd number of times so far.`}</p>
     <StepButtons step={step} count={trace.states.length} setStep={setStep} />
+    <div className="bitwise-controls">
+      <label>Parity scenario<select aria-label="Parity scenario" value={preset} onChange={event => install(parityPresets[event.target.value], event.target.value)}>
+        <option value="single">One singleton</option><option value="two">Two singletons</option>
+        <option value="triple">Odd triple · no singleton</option><option value="absent">XOR result is absent</option>
+        <option value="zero">Zero is the singleton</option>{preset === 'custom' && <option value="custom">Custom input</option>}
+      </select></label>
+    </div>
+    <form onSubmit={apply} className="bitwise-controls">
+      <label>Events · 1–12 integers from 0–255<input aria-label="Events · 1–12 integers from 0–255" value={draft} onChange={event => setDraft(event.target.value)} maxLength={72} /></label>
+      <button type="submit">Apply events</button>
+    </form>
+    {error && <p role="alert">{error}</p>}
     <h4>Diagnostic frequency audit · extra storage</h4>
     <div className="bitwise-frequencies">{trace.frequencies.map(([value, count]) => <span key={value}>{value} × {count}</span>)}</div>
     <p>{promise}</p>
-    <p className="bitwise-note">The algorithm needs the current value and one accumulator. This teaching trace and whole-input frequency audit retain extra data; they are not part of its constant-word workspace claim. The browser uses bounded unsigned bytes; the complete Python program also checks signed and zero examples.</p>
-    <button type="button" onClick={() => install(parityPresets.single, 'single')}>Reset parity lab</button>
-  </section>;
+    <p className="bitwise-note">The algorithm needs the current value and one accumulator. This trace and the whole-input frequency audit keep extra data; they are not part of the constant-word workspace claim. The browser uses unsigned bytes; the complete Python program also checks signed and zero examples.</p>
+  </LabFrame>;
 }
 export function SparseBitLab() {
   const [value, setValue] = useState(180);
@@ -203,10 +236,7 @@ export function SparseBitLab() {
   const trace = sparseBitTrace(value);
   const state = trace.states[step];
   const removedPositions = state.clearedPosition === null ? [] : [state.clearedPosition];
-  return <section className="bitwise-lab" id="sparse-bit-lab" aria-labelledby="sparse-bit-title">
-    <p className="bitwise-kicker">BORROW ON SUBTRACTION · REMOVE ONE OCCUPIED PLACE</p>
-    <h3 id="sparse-bit-title">Why does x AND (x − 1) remove exactly one bit?</h3>
-    <p>Build a byte and watch which 1 disappears at each step. Compare subtraction with the final AND: borrowing also flips lower zeroes, but the AND prevents those new ones from surviving.</p>
+  return <LabFrame id="sparse-bit-lab" title="Why does x AND (x − 1) remove exactly one bit?">
     <BitRow value={value} width={8} label="Start" onToggle={position => {
       setValue(toggleMember(value, 8, position));
       setStep(0);
@@ -226,15 +256,15 @@ export function SparseBitLab() {
       <div className="bitwise-result"><BitRow value={state.next} width={8} label="AND" emphasis={removedPositions} /></div>
       <p role="status">Remove bit {state.clearedPosition}, whose weight is {2 ** state.clearedPosition}: {state.current} becomes {state.next}. The outlined suffix shows the borrow; the outlined result cell is the one removed.</p>
     </> : <p role="status">Reached 0. Stop before subtracting again: {state.removed} one{state.removed === 1 ? '' : 's'} were removed.</p>}
-    <div className="bitwise-count"><strong>{state.removed}</strong><span>removed</span><span>+</span><strong>{trace.population - state.removed}</strong><span>remaining</span><span>=</span><strong>{trace.population}</strong><span>original ones</span></div>
     <StepButtons step={step} count={trace.states.length} setStep={setStep} />
+    <div className="bitwise-count"><strong>{state.removed}</strong><span>removed</span><span>+</span><strong>{trace.population - state.removed}</strong><span>remaining</span><span>=</span><strong>{trace.population}</strong><span>original ones</span></div>
     <p>The original value {value} {trace.isPowerOfTwo ? 'is' : 'is not'} a positive power of two: it has {trace.population} set bit{trace.population === 1 ? '' : 's'}. Zero satisfies the raw AND equality but fails the positive-value guard.</p>
     <button type="button" onClick={() => {
       setValue(180);
       setStep(0);
     }}>Reset counting lab</button>
     <p className="bitwise-note">At most eight removal steps are needed here. A Python helper must reject negative input or explicitly choose a finite word width; infinite sign extension does not have a finite count of set positions.</p>
-  </section>;
+  </LabFrame>;
 }
 export function SingletonPartitionFigure() {
   const view = twoSingletonPartition([4, 9, 4, 12, 9, 7]);
@@ -245,6 +275,6 @@ export function SingletonPartitionFigure() {
       <h4>Bit 0 is {index}</h4><p>{group.join(' → ')}</p><span className="bitwise-down" aria-hidden="true">↓</span>
       <p>Matching {index === 0 ? '4s' : '9s'} cancel</p><strong>Survivor {view.answers[index]}</strong>
     </div>)}</div>
-    <p className="bitwise-note">The input promise gives exactly two singletons. Equal pairs always enter the same bucket. The result is the unordered pair {'{12, 7}'}, not two positions in the original input.</p>
+    <p className="bitwise-note">The input promise gives exactly two singletons. Equal pairs always enter the same group. The result is the unordered pair {'{12, 7}'}, not two positions in the original input.</p>
   </figure>;
 }

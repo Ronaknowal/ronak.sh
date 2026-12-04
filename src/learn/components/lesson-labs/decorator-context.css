@@ -1,0 +1,32 @@
+/* Decorators & Context Managers: figures and labs sit in the reading flow
+   (no card frame); every size is relative to the reader's text. */
+.dcl-lesson .dcl-figure, .dcl-lesson .dcl-lab { margin: 1.8em 0 2em; padding: 0; border: 0; background: none; min-width: 0; font-size: clamp(1rem, 1.25vw, 1.08rem); }
+.dcl-lesson .dcl-figure code, .dcl-lesson .dcl-lab code { color: #e6c47f; font-family: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace; font-size: .92em; overflow-wrap: break-word; background: none; }
+.dcl-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .55em .6em; margin: .9em 0 .2em; }
+.dcl-controls button, .dcl-controls select { min-height: 2.75em; max-width: 100%; padding: .45em .8em; border: 1px solid #77684a; border-radius: .2em; background: #1e1c17; color: #f0dfb4; font: inherit; font-size: .88em; line-height: 1.3; cursor: pointer; overflow-wrap: break-word; text-align: left; }
+.dcl-controls button:disabled { cursor: not-allowed; opacity: .45; }
+.dcl-controls button[aria-pressed="true"] { border-color: #f0c66f; background: #3a301d; color: #fff1cf; }
+.dcl-controls button:hover:not(:disabled) { background: #2f281b; }
+.dcl-controls label { display: grid; gap: .3em; color: #d6cfbf; font-size: .88em; max-width: 100%; }
+.dcl-controls label select { font-size: 1em; width: 100%; }
+.dcl-controls button:focus-visible, .dcl-controls select:focus-visible { outline: 2px solid #efbf61; outline-offset: 3px; }
+.dcl-readout { margin: .7em 0 0; padding: .1em 0 .1em .9em; border-left: 3px solid #e8b85c; color: #e4dfd2; line-height: 1.65; overflow-wrap: break-word; }
+.dcl-readout p { margin: 0; }
+.dcl-readout strong { color: #fff1cf; }
+.dcl-readout .dcl-current { color: #e8b85c; font-weight: 700; }
+
+/* Tables: ordinary rows at reading width; stacked label/value rows when the column is narrow. */
+.dcl-table { container-type: inline-size; margin: 20px 0; }
+.dcl-table table { width: 100%; border-collapse: collapse; font-size: .875em; line-height: 1.65; }
+.dcl-table caption { text-align: left; color: #efefef; font-weight: 600; padding: 8px 0; }
+.dcl-table th, .dcl-table td { padding: .6em .75em; border-bottom: 1px solid #333; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+.dcl-table thead th { color: #e0e0e0; }
+.dcl-table tbody th { color: #e0e0e0; font-weight: 600; }
+@container (max-width: 34em) {
+  .dcl-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .dcl-table table, .dcl-table tbody, .dcl-table tr, .dcl-table th, .dcl-table td { display: block; width: auto; }
+  .dcl-table tbody tr { border-bottom: 1px solid #3a3a3a; padding: .5em 0 .7em; }
+  .dcl-table tbody th, .dcl-table td { border: 0; padding: .2em 0; }
+  .dcl-table tbody th { padding-top: .3em; color: #f0dfb4; }
+  .dcl-table td::before { content: attr(data-label) ": "; color: #a8a296; }
+}

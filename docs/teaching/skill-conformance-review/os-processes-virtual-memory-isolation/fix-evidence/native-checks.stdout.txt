@@ -1,0 +1,14 @@
+PASS fork gives the child a new PID: parent 641, child 642
+PASS the child reports the PID fork returned
+PASS exec keeps the PID: fork returned 643, exec'd program printed 643
+PASS an exited, unwaited child is a zombie: state Z
+PASS wait collects exit status 0
+PASS after wait the record is gone
+PASS C's virtual 31 reaches 159: 159
+PASS C's virtual 32 reaches 128: 128
+PASS 32-byte pages: B's virtual 50 reaches 178: 178
+PASS 16-byte pages: virtual 50 is unmapped
+PASS worked example 22 -> 54 (A) and 86 (B)
+PASS worker -2 -> 4
+PASS worker empty -> status 2, invalid integer
+all native checks passed

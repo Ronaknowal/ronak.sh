@@ -1,0 +1,367 @@
+{
+  "ranAt": "2026-11-27T10:18:12.052Z",
+  "base": "http://localhost:5970",
+  "route": "/learn/topic/os-processes-virtual-memory-isolation",
+  "report": {
+    "real32-1280": {
+      "html": "32px",
+      "prosePx": "32px",
+      "column": 760,
+      "overflow": 0,
+      "sizes": {
+        "anatomy": [
+          26.8,
+          28.9
+        ],
+        "fork-exec-wait": [
+          26.8,
+          28.9
+        ],
+        "states": [
+          26.8,
+          28.9
+        ],
+        "os-scheduler": [
+          26.8,
+          28.9
+        ],
+        "address-space": [
+          26.8,
+          26.8
+        ],
+        "page-tables": [
+          26.8,
+          28.9
+        ],
+        "offset": [
+          26.8,
+          26.8
+        ],
+        "os-translation": [
+          26.8,
+          28.9
+        ],
+        "os-sharing": [
+          26.8,
+          26.8
+        ],
+        "isolation": [
+          26.8,
+          26.8
+        ]
+      },
+      "minLabelPx": 26.8,
+      "labs": [
+        {
+          "id": "os-scheduler",
+          "lead": "The lab asks where a paused calculation keeps its place. A adds 1 to its own cou"
+        },
+        {
+          "id": "os-translation",
+          "lead": "The lab asks whether the same address can identify different data. Choose a virt"
+        },
+        {
+          "id": "os-sharing",
+          "lead": "The lab asks why copying can wait until the first write. Just after a fork-like "
+        }
+      ],
+      "problems": [],
+      "sweeps": {
+        "os-scheduler": 28,
+        "os-translation": 256,
+        "os-sharing": 8
+      },
+      "keyboard": "Process A reads value 17 from physical byte 55 (3 × 16 + 7).",
+      "translationDefault": "Process A reads value 17 from physical byte 54 (3 × 16 + 6).",
+      "errors": []
+    },
+    "real32-768": {
+      "html": "32px",
+      "prosePx": "32px",
+      "column": 691.21875,
+      "overflow": 0,
+      "sizes": {
+        "anatomy": [
+          24.4,
+          26.3
+        ],
+        "fork-exec-wait": [
+          24.4,
+          26.3
+        ],
+        "states": [
+          24.4,
+          26.3
+        ],
+        "os-scheduler": [
+          24.4,
+          26.3
+        ],
+        "address-space": [
+          24.4,
+          24.4
+        ],
+        "page-tables": [
+          24.4,
+          26.3
+        ],
+        "offset": [
+          24.4,
+          24.4
+        ],
+        "os-translation": [
+          24.4,
+          26.3
+        ],
+        "os-sharing": [
+          24.4,
+          24.4
+        ],
+        "isolation": [
+          24.4,
+          24.4
+        ]
+      },
+      "minLabelPx": 24.4,
+      "labs": [
+        {
+          "id": "os-scheduler",
+          "lead": "The lab asks where a paused calculation keeps its place. A adds 1 to its own cou"
+        },
+        {
+          "id": "os-translation",
+          "lead": "The lab asks whether the same address can identify different data. Choose a virt"
+        },
+        {
+          "id": "os-sharing",
+          "lead": "The lab asks why copying can wait until the first write. Just after a fork-like "
+        }
+      ],
+      "problems": [],
+      "sweeps": {
+        "os-scheduler": 28,
+        "os-translation": 256,
+        "os-sharing": 8
+      },
+      "keyboard": "Process A reads value 17 from physical byte 55 (3 × 16 + 7).",
+      "translationDefault": "Process A reads value 17 from physical byte 54 (3 × 16 + 6).",
+      "errors": []
+    },
+    "real32-390": {
+      "html": "32px",
+      "prosePx": "32px",
+      "column": 350,
+      "overflow": 0,
+      "sizes": {
+        "anatomy": [
+          12.4,
+          13.3
+        ],
+        "fork-exec-wait": [
+          12.4,
+          13.3
+        ],
+        "states": [
+          12.4,
+          13.3
+        ],
+        "os-scheduler": [
+          12.4,
+          13.3
+        ],
+        "address-space": [
+          12.4,
+          12.4
+        ],
+        "page-tables": [
+          12.4,
+          13.3
+        ],
+        "offset": [
+          12.4,
+          12.4
+        ],
+        "os-translation": [
+          12.4,
+          13.3
+        ],
+        "os-sharing": [
+          12.4,
+          12.4
+        ],
+        "isolation": [
+          12.4,
+          12.4
+        ]
+      },
+      "minLabelPx": 12.4,
+      "labs": [
+        {
+          "id": "os-scheduler",
+          "lead": "The lab asks where a paused calculation keeps its place. A adds 1 to its own cou"
+        },
+        {
+          "id": "os-translation",
+          "lead": "The lab asks whether the same address can identify different data. Choose a virt"
+        },
+        {
+          "id": "os-sharing",
+          "lead": "The lab asks why copying can wait until the first write. Just after a fork-like "
+        }
+      ],
+      "problems": [],
+      "sweeps": {
+        "os-scheduler": 28,
+        "os-translation": 256,
+        "os-sharing": 8
+      },
+      "keyboard": "Process A reads value 17 from physical byte 55 (3 × 16 + 7).",
+      "translationDefault": "Process A reads value 17 from physical byte 54 (3 × 16 + 6).",
+      "errors": []
+    },
+    "default-1280": {
+      "html": "16px",
+      "prosePx": "16px",
+      "column": 760,
+      "overflow": 0,
+      "sizes": {
+        "anatomy": [
+          13.4,
+          14.4
+        ],
+        "fork-exec-wait": [
+          13.4,
+          14.4
+        ],
+        "states": [
+          13.4,
+          14.4
+        ],
+        "os-scheduler": [
+          13.4,
+          14.4
+        ],
+        "address-space": [
+          13.4,
+          13.4
+        ],
+        "page-tables": [
+          13.4,
+          14.4
+        ],
+        "offset": [
+          13.4,
+          13.4
+        ],
+        "os-translation": [
+          13.4,
+          14.4
+        ],
+        "os-sharing": [
+          13.4,
+          13.4
+        ],
+        "isolation": [
+          13.4,
+          13.4
+        ]
+      },
+      "minLabelPx": 13.4,
+      "labs": [
+        {
+          "id": "os-scheduler",
+          "lead": "The lab asks where a paused calculation keeps its place. A adds 1 to its own cou"
+        },
+        {
+          "id": "os-translation",
+          "lead": "The lab asks whether the same address can identify different data. Choose a virt"
+        },
+        {
+          "id": "os-sharing",
+          "lead": "The lab asks why copying can wait until the first write. Just after a fork-like "
+        }
+      ],
+      "problems": [],
+      "sweeps": {
+        "os-scheduler": 28,
+        "os-translation": 256,
+        "os-sharing": 8
+      },
+      "keyboard": "Process A reads value 17 from physical byte 55 (3 × 16 + 7).",
+      "translationDefault": "Process A reads value 17 from physical byte 54 (3 × 16 + 6).",
+      "errors": []
+    },
+    "default-390": {
+      "html": "16px",
+      "prosePx": "16px",
+      "column": 350,
+      "overflow": 0,
+      "sizes": {
+        "anatomy": [
+          12.4,
+          13.3
+        ],
+        "fork-exec-wait": [
+          12.4,
+          13.3
+        ],
+        "states": [
+          12.4,
+          13.3
+        ],
+        "os-scheduler": [
+          12.4,
+          13.3
+        ],
+        "address-space": [
+          12.4,
+          12.4
+        ],
+        "page-tables": [
+          12.4,
+          13.3
+        ],
+        "offset": [
+          12.4,
+          12.4
+        ],
+        "os-translation": [
+          12.4,
+          13.3
+        ],
+        "os-sharing": [
+          12.4,
+          12.4
+        ],
+        "isolation": [
+          12.4,
+          12.4
+        ]
+      },
+      "minLabelPx": 12.4,
+      "labs": [
+        {
+          "id": "os-scheduler",
+          "lead": "The lab asks where a paused calculation keeps its place. A adds 1 to its own cou"
+        },
+        {
+          "id": "os-translation",
+          "lead": "The lab asks whether the same address can identify different data. Choose a virt"
+        },
+        {
+          "id": "os-sharing",
+          "lead": "The lab asks why copying can wait until the first write. Just after a fork-like "
+        }
+      ],
+      "problems": [],
+      "sweeps": {
+        "os-scheduler": 28,
+        "os-translation": 256,
+        "os-sharing": 8
+      },
+      "keyboard": "Process A reads value 17 from physical byte 55 (3 × 16 + 7).",
+      "translationDefault": "Process A reads value 17 from physical byte 54 (3 × 16 + 6).",
+      "errors": []
+    }
+  }
+}

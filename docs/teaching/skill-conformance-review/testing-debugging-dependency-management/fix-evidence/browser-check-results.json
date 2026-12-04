@@ -1,0 +1,237 @@
+{
+ "real32-1280": {
+  "problems": [],
+  "sizes": {
+   "execution": [
+    [
+     24.8,
+     28.9
+    ]
+   ],
+   "test-run": [
+    [
+     24.8,
+     28.9
+    ]
+   ],
+   "test-boundary": [
+    [
+     24.8,
+     28.9
+    ]
+   ],
+   "traceback-stack": [
+    [
+     24.8,
+     28.9
+    ]
+   ],
+   "environments": [
+    [
+     24.8,
+     28.9
+    ]
+   ],
+   "dependencies": [
+    [
+     24.8,
+     28.9
+    ]
+   ]
+  },
+  "prosePx": "32px",
+  "html": "32px",
+  "overflow": 0,
+  "sweepStates": 69,
+  "sweepProblems": [],
+  "errors": []
+ },
+ "real32-768": {
+  "problems": [],
+  "sizes": {
+   "execution": [
+    [
+     24.8,
+     28.9
+    ]
+   ],
+   "test-run": [
+    [
+     24.4,
+     28.5
+    ]
+   ],
+   "test-boundary": [
+    [
+     24.4,
+     28.5
+    ]
+   ],
+   "traceback-stack": [
+    [
+     24.4,
+     28.5
+    ]
+   ],
+   "environments": [
+    [
+     24.4,
+     28.5
+    ]
+   ],
+   "dependencies": [
+    [
+     24.4,
+     28.5
+    ]
+   ]
+  },
+  "prosePx": "32px",
+  "html": "32px",
+  "overflow": 0,
+  "sweepStates": 69,
+  "sweepProblems": [],
+  "errors": []
+ },
+ "real32-390": {
+  "problems": [],
+  "sizes": {
+   "execution": [
+    [
+     14,
+     16.3
+    ]
+   ],
+   "test-run": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "test-boundary": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "traceback-stack": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "environments": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "dependencies": [
+    [
+     12.4,
+     14.4
+    ]
+   ]
+  },
+  "prosePx": "32px",
+  "html": "32px",
+  "overflow": 0,
+  "sweepStates": 69,
+  "sweepProblems": [],
+  "errors": []
+ },
+ "default-1280": {
+  "problems": [],
+  "sizes": {
+   "execution": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "test-run": [
+    [
+     12.4,
+     14.5
+    ]
+   ],
+   "test-boundary": [
+    [
+     12.4,
+     14.5
+    ]
+   ],
+   "traceback-stack": [
+    [
+     12.4,
+     14.5
+    ]
+   ],
+   "environments": [
+    [
+     12.4,
+     14.5
+    ]
+   ],
+   "dependencies": [
+    [
+     12.4,
+     14.5
+    ]
+   ]
+  },
+  "prosePx": "16px",
+  "html": "16px",
+  "overflow": 0,
+  "sweepStates": 69,
+  "sweepProblems": [],
+  "errors": []
+ },
+ "default-390": {
+  "problems": [],
+  "sizes": {
+   "execution": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "test-run": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "test-boundary": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "traceback-stack": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "environments": [
+    [
+     12.4,
+     14.4
+    ]
+   ],
+   "dependencies": [
+    [
+     12.4,
+     14.4
+    ]
+   ]
+  },
+  "prosePx": "16px",
+  "html": "16px",
+  "overflow": 0,
+  "sweepStates": 69,
+  "sweepProblems": [],
+  "errors": []
+ }
+}

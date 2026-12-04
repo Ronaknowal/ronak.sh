@@ -1,0 +1,751 @@
+{
+ "minima": {
+  "1280:pandas-dataframe-anatomy": {
+   "min": 23,
+   "text": "index",
+   "state": "static",
+   "states": 1
+  },
+  "1280:pandas-alignment": {
+   "min": 22.4,
+   "text": "label",
+   "state": "labels,false",
+   "states": 4
+  },
+  "1280:pandas-cleaning": {
+   "min": 22.4,
+   "text": "string",
+   "state": "known",
+   "states": 2
+  },
+  "1280:pandas-join": {
+   "min": 23,
+   "text": "→ 1 row",
+   "state": "left,cb0=false,cb1=false",
+   "states": 12
+  },
+  "1280:pandas-grouping": {
+   "min": 23,
+   "text": "amount",
+   "state": "true,false",
+   "states": 4
+  },
+  "1280:pandas-transform": {
+   "min": 22.4,
+   "text": "region_mean",
+   "state": "static",
+   "states": 1
+  },
+  "1280:pandas-pivot": {
+   "min": 24.5,
+   "text": "→ the selected cell",
+   "state": "unique,pivot",
+   "states": 45
+  },
+  "1280:pandas-merge-asof": {
+   "min": 22.4,
+   "text": "0",
+   "state": "static",
+   "states": 1
+  },
+  "1280:pandas-audit": {
+   "min": 24,
+   "text": "raw CSV",
+   "state": "static",
+   "states": 1
+  },
+  "390:pandas-dataframe-anatomy": {
+   "min": 12.6,
+   "text": "index",
+   "state": "static",
+   "states": 1
+  },
+  "390:pandas-alignment": {
+   "min": 12.2,
+   "text": "label",
+   "state": "labels,false",
+   "states": 4
+  },
+  "390:pandas-cleaning": {
+   "min": 12.2,
+   "text": "string",
+   "state": "known",
+   "states": 2
+  },
+  "390:pandas-join": {
+   "min": 12.6,
+   "text": "→ 1 row",
+   "state": "left,cb0=false,cb1=false",
+   "states": 12
+  },
+  "390:pandas-grouping": {
+   "min": 12.6,
+   "text": "amount",
+   "state": "true,false",
+   "states": 4
+  },
+  "390:pandas-transform": {
+   "min": 12.2,
+   "text": "region_mean",
+   "state": "static",
+   "states": 1
+  },
+  "390:pandas-pivot": {
+   "min": 24.5,
+   "text": "→ the selected cell",
+   "state": "unique,pivot",
+   "states": 45
+  },
+  "390:pandas-merge-asof": {
+   "min": 12.3,
+   "text": "0",
+   "state": "static",
+   "states": 1
+  },
+  "390:pandas-audit": {
+   "min": 13.1,
+   "text": "raw CSV",
+   "state": "static",
+   "states": 1
+  },
+  "768:pandas-dataframe-anatomy": {
+   "min": 23,
+   "text": "index",
+   "state": "static",
+   "states": 1
+  },
+  "768:pandas-alignment": {
+   "min": 22.4,
+   "text": "label",
+   "state": "labels,false",
+   "states": 4
+  },
+  "768:pandas-cleaning": {
+   "min": 22.4,
+   "text": "string",
+   "state": "known",
+   "states": 2
+  },
+  "768:pandas-join": {
+   "min": 23,
+   "text": "→ 1 row",
+   "state": "left,cb0=false,cb1=false",
+   "states": 12
+  },
+  "768:pandas-grouping": {
+   "min": 23,
+   "text": "amount",
+   "state": "true,false",
+   "states": 4
+  },
+  "768:pandas-transform": {
+   "min": 22.4,
+   "text": "region_mean",
+   "state": "static",
+   "states": 1
+  },
+  "768:pandas-pivot": {
+   "min": 24.5,
+   "text": "→ the selected cell",
+   "state": "unique,pivot",
+   "states": 45
+  },
+  "768:pandas-merge-asof": {
+   "min": 22.4,
+   "text": "0",
+   "state": "static",
+   "states": 1
+  },
+  "768:pandas-audit": {
+   "min": 24,
+   "text": "raw CSV",
+   "state": "static",
+   "states": 1
+  }
+ },
+ "results": [
+  {
+   "w": 1280,
+   "htmlFont": "32px",
+   "errors": []
+  },
+  {
+   "w": 390,
+   "name": "pandas-dataframe-anatomy",
+   "state": "static",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-alignment",
+   "state": "labels,false",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-alignment",
+   "state": "labels,true",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-alignment",
+   "state": "positions,false",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-alignment",
+   "state": "positions,true",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-cleaning",
+   "state": "known",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-cleaning",
+   "state": "positive",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-join",
+   "state": "left,cb0=false,cb1=false",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-join",
+   "state": "left,cb0=false,cb1=true",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-join",
+   "state": "left,cb0=true,cb1=false",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-join",
+   "state": "left,cb0=true,cb1=true",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-join",
+   "state": "inner,cb0=false,cb1=false",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-join",
+   "state": "inner,cb0=false,cb1=true",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-join",
+   "state": "inner,cb0=true,cb1=false",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-join",
+   "state": "inner,cb0=true,cb1=true",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-join",
+   "state": "outer,cb0=false,cb1=false",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-join",
+   "state": "outer,cb0=false,cb1=true",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-join",
+   "state": "outer,cb0=true,cb1=false",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-join",
+   "state": "outer,cb0=true,cb1=true",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-grouping",
+   "state": "true,false",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-grouping",
+   "state": "true,true",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-grouping",
+   "state": "false,false",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-grouping",
+   "state": "false,true",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-transform",
+   "state": "static",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "unique,pivot",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "unique,pivot,cell0",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "unique,pivot,cell1",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "unique,pivot,cell2",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "unique,pivot,cell3",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "unique,sum",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "unique,sum,cell0",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "unique,sum,cell1",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "unique,sum,cell2",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "unique,sum,cell3",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "unique,mean",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "unique,mean,cell0",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "unique,mean,cell1",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "unique,mean,cell2",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "unique,mean,cell3",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "duplicate,pivot",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "duplicate,pivot,cell0",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "duplicate,pivot,cell1",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "duplicate,pivot,cell2",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "duplicate,pivot,cell3",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "duplicate,sum",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "duplicate,sum,cell0",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "duplicate,sum,cell1",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "duplicate,sum,cell2",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "duplicate,sum,cell3",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "duplicate,mean",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "duplicate,mean,cell0",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "duplicate,mean,cell1",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "duplicate,mean,cell2",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "duplicate,mean,cell3",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "missing,pivot",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "missing,pivot,cell0",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "missing,pivot,cell1",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "missing,pivot,cell2",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "missing,pivot,cell3",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "missing,sum",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "missing,sum,cell0",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "missing,sum,cell1",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "missing,sum,cell2",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "missing,sum,cell3",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "missing,mean",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "missing,mean,cell0",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "missing,mean,cell1",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "missing,mean,cell2",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-pivot",
+   "state": "missing,mean,cell3",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-merge-asof",
+   "state": "static",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "name": "pandas-audit",
+   "state": "static",
+   "issues": [
+    "page-overflow"
+   ]
+  },
+  {
+   "w": 390,
+   "htmlFont": "32px",
+   "errors": []
+  },
+  {
+   "w": 768,
+   "htmlFont": "32px",
+   "errors": []
+  }
+ ]
+}

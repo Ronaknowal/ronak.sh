@@ -1,5 +1,5 @@
 export function initialRace(locked = false) {
-  return { value: 0, locked, owner: null, workers: { A: { phase: 0, local: null }, B: { phase: 0, local: null } }, log: [] };
+  return { value: 0, locked, owner: null, workers: { A: { phase: 0, local: null }, B: { phase: 0, local: null } }, log: [], events: [] };
 }
 
 export function raceStep(input, id) {
@@ -9,11 +9,23 @@ export function raceStep(input, id) {
   if (state.locked && state.owner && state.owner !== id) {
     state.log.push(`${id} waits for the lock held by ${state.owner}; no read occurs.`); return state;
   }
+  const before = state.value;
   if (worker.phase === 0) { if (state.locked) state.owner = id; worker.local = state.value; state.log.push(`${id} reads shared ${state.value} into its local snapshot${state.locked ? ' while holding the lock' : ''}.`); }
   if (worker.phase === 1) { worker.local += 1; state.log.push(`${id} computes local ${worker.local}; shared value is still ${state.value}.`); }
   if (worker.phase === 2) { state.value = worker.local; state.log.push(`${id} writes shared ${state.value}${state.locked ? ' and releases the lock' : ''}.`); if (state.locked) state.owner = null; }
+  state.events = [...(state.events || []), { id, kind: ['read', 'add', 'write'][worker.phase], local: worker.local, before, shared: state.value, lost: worker.phase === 2 && state.value <= before }];
   worker.phase += 1;
   return state;
+}
+
+/** Apply a sequence of worker choices, skipping a choice the lock would block. */
+export function raceSchedule(order, locked = false) {
+  return order.split('').reduce((state, id) => (state.locked && state.owner && state.owner !== id) || state.workers[id].phase === 3 ? state : raceStep(state, id), initialRace(locked));
+}
+
+/** True when this worker would wait for the lock if it tried to advance now. */
+export function raceBlocked(state, id) {
+  return Boolean(state.locked && state.owner && state.owner !== id && state.workers[id].phase < 3);
 }
 
 export function initialLocks(ordered = false) {
@@ -43,20 +55,26 @@ export function deadlocked(state) {
   return edges.some(([a,b]) => edges.some(([c,d]) => a === d && b === c));
 }
 
+/* Each stage also records where every participant is: `owner` (holds the condition lock),
+ * `waitset` (asleep inside wait(), lock released), `lockq` (runnable, waiting to acquire the
+ * lock) or `elsewhere` (running code outside the condition block). `notify` marks the stage in
+ * which a notification moves a waiter from the wait set to the lock queue. */
 export function conditionTrace(scenario = 'empty') {
-  const stages = [{ action: 'Consumer holds the condition lock and checks queue', queue: [], owner: 'consumer', consumer: 'predicate false' },
-    { action: 'wait() atomically releases the lock and starts waiting', queue: [], owner: 'none', consumer: 'waiting' }];
+  if (!['empty', 'item', 'stolen'].includes(scenario)) throw new Error('Unknown condition scenario');
+  const two = scenario === 'stolen';
+  const at = (places) => two ? places : Object.fromEntries(Object.entries(places).filter(([who]) => who !== 'C2'));
+  const stages = [{ action: 'C1 holds the condition lock and checks the queue: it is empty, so the predicate is false.', queue: [], owner: 'consumer', consumer: 'predicate false', places: at({ C1: 'owner', C2: 'elsewhere', P: 'elsewhere' }) },
+    { action: 'C1 calls wait(): it releases the lock and sleeps in the wait set in one atomic step.', queue: [], owner: 'none', consumer: 'waiting', places: at({ C1: 'waitset', C2: 'elsewhere', P: 'elsewhere' }) }];
   if (scenario === 'empty') stages.push(
-    { action: 'Producer notifies without adding an item', queue: [], owner: 'producer', consumer: 'notified; cannot reacquire yet' },
-    { action: 'Producer releases; consumer reacquires and checks again', queue: [], owner: 'consumer', consumer: 'still false → wait again' });
+    { action: 'The producer takes the lock and calls notify() without adding an item. C1 leaves the wait set but cannot run until the lock is free.', queue: [], owner: 'producer', consumer: 'notified; cannot reacquire yet', notify: true, places: { C1: 'lockq', P: 'owner' } },
+    { action: 'The producer releases the lock. C1 reacquires it, checks again, finds the queue still empty and waits again.', queue: [], owner: 'consumer', consumer: 'still false → wait again', places: { C1: 'owner', P: 'elsewhere' } });
   else if (scenario === 'item') stages.push(
-    { action: 'Producer adds item 7 and notifies', queue: [7], owner: 'producer', consumer: 'notified; cannot reacquire yet' },
-    { action: 'Producer releases; consumer reacquires and checks', queue: [7], owner: 'consumer', consumer: 'predicate true' },
-    { action: 'Consumer takes 7 while still holding the lock', queue: [], owner: 'consumer', consumer: 'consumed 7, then releases' });
-  else if (scenario === 'stolen') stages.push(
-    { action: 'Producer adds item 7 and notifies', queue: [7], owner: 'producer', consumer: 'notified' },
-    { action: 'After release, another consumer acquires first and takes 7', queue: [], owner: 'other consumer', consumer: 'waiting to reacquire' },
-    { action: 'Original consumer reacquires and checks again', queue: [], owner: 'consumer', consumer: 'false again → wait again' });
-  else throw new Error('Unknown condition scenario');
+    { action: 'The producer takes the lock, appends 7 and calls notify(). C1 leaves the wait set but cannot run until the lock is free.', queue: [7], owner: 'producer', consumer: 'notified; cannot reacquire yet', notify: true, places: { C1: 'lockq', P: 'owner' } },
+    { action: 'The producer releases the lock. C1 reacquires it and checks again: the queue holds 7, so the predicate is true.', queue: [7], owner: 'consumer', consumer: 'predicate true', places: { C1: 'owner', P: 'elsewhere' } },
+    { action: 'C1 takes 7 while it still holds the lock, then releases the lock.', queue: [], owner: 'consumer', consumer: 'consumed 7, then releases', took: 'C1', places: { C1: 'owner', P: 'elsewhere' } });
+  else stages.push(
+    { action: 'The producer takes the lock, appends 7 and calls notify(). C1 leaves the wait set; C2 has also arrived and is waiting for the same lock.', queue: [7], owner: 'producer', consumer: 'notified', notify: true, places: { C1: 'lockq', C2: 'lockq', P: 'owner' } },
+    { action: 'The producer releases the lock. C2 acquires it first, finds 7 and takes it. C1 is still waiting for the lock.', queue: [], owner: 'other consumer', consumer: 'waiting to reacquire', took: 'C2', places: { C1: 'lockq', C2: 'owner', P: 'elsewhere' } },
+    { action: 'C2 releases the lock. C1 reacquires it, checks again, finds the queue empty and waits again.', queue: [], owner: 'consumer', consumer: 'false again → wait again', places: { C1: 'owner', C2: 'elsewhere', P: 'elsewhere' } });
   return stages;
 }

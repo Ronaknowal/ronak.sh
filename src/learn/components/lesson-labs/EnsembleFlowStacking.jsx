@@ -1,155 +1,175 @@
 import { ensembleNumber, oofOwnershipState } from '../../data/ensemble-methods-models.js';
 import { ensembleProductNumber } from '../../data/ensemble-combination-flow-models.js';
-import { EnsembleFlowFigure, EnsembleFlowCanvas } from './EnsembleFlowCombination.jsx';
+import { EnsembleFitTable, EnsembleFlowFigure, EnsembleFlowCanvas } from './EnsembleFlowCombination.jsx';
 import { EnsembleQuantity } from './EnsembleFlowControls.jsx';
 import { CombinerMatrixEntry, useStackingOwnership, useEditedCombiner } from './EnsembleFlowStackingControls.jsx';
 import './ensemble-flow-stacking.css';
 
-const hues = ['#7fc9ba', '#b2b7e1', '#db96af', '#80b3e8', '#d8aece'];
+// §7 members: the saved line keeps its teal from §1; the neighbour is rose.
+const lineHue = '#7fc9ba';
+const neighbourHue = '#db96af';
+const memberHues = ['#7fc9ba', '#b2b7e1', '#db96af', '#80b3e8', '#d8aece'];
 const mix = '#e8bb60';
+const fitGrey = '#4a4a53';
 const id = index => String.fromCharCode(65 + index);
 const names = indices => indices.map(id).join(', ');
 const number = value => Number.isFinite(value) && Math.abs(value) >= 1e7 ? value.toExponential(5) : ensembleNumber(value, 8);
 const completeHonest = oofOwnershipState('honest', 3, 2.5);
+const minus = text => text.replace(/(^|[\s[(,=])-(?=\d|\.)/g, '$1−');
 
-function OwnershipReset({ reset }) {
-  return <button type="button" onClick={reset}>Reset OOF trace, provenance and query</button>;
-}
-
-function RowSelector({ label, row, setRow }) {
-  return <label>{label}<select aria-label={label} value={row} onChange={event => setRow(Number(event.target.value))}>
-    {Array.from({ length: 6 }, (_, index) => <option key={index} value={index}>{id(index)}</option>)}
-  </select></label>;
-}
-
-function PredictionMatrix({ state, caption, selected = null }) {
-  return <div className="ensemble-stacking-table" tabIndex={0} role="region" aria-label={`${caption}; pan if needed`}>
-    <table><caption>{caption}</caption>
-      <thead><tr><th>Original row</th><th>x</th><th style={{ color: hues[0] }}>Member A: nearest</th>
-        <th style={{ color: hues[1] }}>Member B: line</th><th>Separate target y</th></tr></thead>
-      <tbody>{[1, 2, 2, 6, 7, 8].map((target, index) => <tr key={index} aria-current={selected === index ? 'true' : undefined}>
-        <th scope="row">{id(index)}</th><td>{index}</td>
-        <td>{state.matrix[index][0] === null ? 'unavailable' : number(state.matrix[index][0])}</td>
-        <td>{state.matrix[index][1] === null ? 'unavailable' : number(state.matrix[index][1])}</td><td>{target}</td>
-      </tr>)}</tbody>
-    </table>
-  </div>;
-}
-
-function Wire({ x1, y1, x2, y2, color = '#92929b' }) {
-  return <g stroke={color} fill="none">
-    <path d={`M${x1},${y1} H${(x1 + x2) / 2} V${y2} H${x2}`} />
-    <path d={`M${x2 - 7},${y2 - 4} L${x2},${y2} L${x2 - 7},${y2 + 4}`} />
-  </g>;
-}
-
-function Operand({ x, y, width = 220, title, lines, color = '#bdbdc5' }) {
+function Box({ x, y, width, title, lines = [], color = '#bdbdc5', dashed = false }) {
   return <g>
-    <rect x={x} y={y} width={width} height={42 + lines.length * 26} fill="#17171b" stroke={color} />
-    <text x={x + 12} y={y + 25} fill={color}>{title}</text>
-    {lines.map((line, index) => <text key={index} x={x + 12} y={y + 53 + index * 26}>{line}</text>)}
+    <rect x={x} y={y} width={width} height={34 + lines.length * 24} fill="#17171b" stroke={color} strokeDasharray={dashed ? '5 4' : undefined} />
+    <text x={x + 10} y={y + 23} fill={color}>{title}</text>
+    {lines.map((line, index) => <text key={index} x={x + 10} y={y + 47 + index * 24}>{line}</text>)}
   </g>;
 }
 
-export function CompleteOOFMatrixFigure() {
-  return <EnsembleFlowFigure job="D24" title="Complete honest P, observed y and learned w are separate objects">
-    <EnsembleFlowCanvas title="Fold-specific permitted fit rows produce original-position cells, then P/y fit the two-vector" width={1040} height={385}>
-      <text x={16} y={25}>Six all-training rows A–F → six unseen-row meta examples</text>
-      {completeHonest.stages.map((fold, index) => <g key={index}>
-        <Operand x={16} y={53 + index * 99} width={245} title={`Fit fresh bases on ${names(fold.train)}`} lines={[`held destinations ${names(fold.held)}`]} />
-        <Wire x1={261} y1={87 + index * 99} x2={307} y2={87 + index * 99} />
-        <Operand x={307} y={53 + index * 99} width={365} title={`Write P[${names(fold.held)}, nearest/line]`} lines={fold.held.map((row, position) => `${id(row)} → [${fold.predictions[position].map(number).join(', ')}]`)} color={hues[0]} />
-        <Wire x1={672} y1={87 + index * 99} x2={711} y2={184} />
+function Arrow({ d, color = '#92929b', dashed = false, end }) {
+  const [x, y, direction] = end;
+  const head = direction === 'down' ? `M${x - 4},${y - 6} L${x},${y} L${x + 4},${y - 6}`
+    : direction === 'left' ? `M${x + 6},${y - 4} L${x},${y} L${x + 6},${y + 4}`
+      : `M${x - 6},${y - 4} L${x},${y} L${x - 6},${y + 4}`;
+  return <g stroke={color} fill="none">
+    <path d={d} strokeDasharray={dashed ? '5 4' : undefined} />
+    <path d={head} />
+  </g>;
+}
+
+const foldX = fold => 46 + fold * 42;
+const rowY = row => 96 + row * 40;
+
+export function OwnershipGridFigure() {
+  const state = useStackingOwnership();
+  const trace = state.trace;
+  const completed = state.completed;
+  const pX = [226, 296];
+  const done = completed === 3;
+  const bottom = rowY(5) + 22;
+  return <EnsembleFlowFigure job="D24" title="Each row is held in exactly one fold; that fold's fresh fits write the row's cells of P">
+    <EnsembleFlowCanvas title={`Six rows by three folds; ${completed} of 3 folds have written their held rows into P`} width={420} height={done ? bottom + 140 : bottom + 96}>
+      <text x={106} y={34} textAnchor="middle">folds</text>
+      {[0, 1, 2].map(fold => <text key={fold} x={foldX(fold) + 18} y={62} textAnchor="middle">{fold + 1}</text>)}
+      <text x={291} y={34} textAnchor="middle">P, out of fold</text>
+      <text x={256} y={62} textAnchor="middle" fill={neighbourHue}>neighbour</text>
+      <text x={326} y={62} textAnchor="middle" fill={lineHue}>line</text>
+      <text x={388} y={62} textAnchor="middle">y</text>
+      {trace.stages.map((stage, fold) => stage.held.map(row => fold < completed ? <path key={row}
+        d={`M${foldX(fold) + 36},${rowY(row)} H${foldX(fold) + 39} V${rowY(row) + 20} H214 V${rowY(row)} H222`} stroke={mix} fill="none" /> : null))}
+      {trace.stages.map((stage, fold) => stage.held.map(row => fold < completed ? <path key={`head-${row}`}
+        d={`M216,${rowY(row) - 4} L222,${rowY(row)} L216,${rowY(row) + 4}`} stroke={mix} fill="none" /> : null))}
+      {state.rows.map((source, row) => <g key={source.id}>
+        <text x={16} y={rowY(row) + 6}>{source.id}</text>
+        {trace.stages.map((stage, fold) => {
+          const held = stage.held.includes(row);
+          const pending = fold >= completed;
+          return <rect key={fold} x={foldX(fold)} y={rowY(row) - 14} width={36} height={28}
+            fill={held ? 'none' : fitGrey} fillOpacity={pending ? .45 : 1}
+            stroke={held ? mix : '#6a6a73'} strokeWidth={held ? 2 : 1} strokeDasharray={held && pending ? '4 3' : undefined} />;
+        })}
+        {[0, 1].map(member => {
+          const value = trace.matrix[row][member];
+          return <g key={member}>
+            <rect x={pX[member]} y={rowY(row) - 14} width={60} height={28} fill="#17171b"
+              stroke={value === null ? '#55555e' : member ? lineHue : neighbourHue} strokeDasharray={value === null ? '3 3' : undefined} />
+            <text x={pX[member] + 30} y={rowY(row) + 6} textAnchor="middle" fill={value === null ? '#92929b' : '#ededf0'}>{value === null ? '—' : minus(number(value))}</text>
+          </g>;
+        })}
+        <text x={388} y={rowY(row) + 6} textAnchor="middle">{source.y}</text>
       </g>)}
-      <Operand x={711} y={110} width={310} title="Completed P[6,2] with y[6]" lines={[
-        'fit combiner; no held y in base fits',
-        `wA=${number(completeHonest.weightNearest)}`,
-        `wB=${number(1 - completeHonest.weightNearest)}`
-      ]} color={mix} />
-      <text x={16} y={371}>This complete honest matrix remains visible while the separate construction trace below is partial.</text>
+      <rect x={366} y={rowY(0) - 20} width={44} height={rowY(5) - rowY(0) + 40} fill="none" stroke="#a5a5ae" strokeDasharray="5 4" />
+      <text x={16} y={bottom + 28}>grey: fit rows · amber: held rows</text>
+      <text x={404} y={bottom + 56} textAnchor="end">y teaches only the combiner</text>
+      {done && <>
+        <path d={`M320,${bottom + 64} V${bottom + 80}`} stroke={mix} fill="none" />
+        <path d={`M316,${bottom + 74} L320,${bottom + 80} L324,${bottom + 74}`} stroke={mix} fill="none" />
+        <rect x={16} y={bottom + 82} width={394} height={52} fill="#17171b" stroke={mix} />
+        <text x={28} y={bottom + 114} fill={mix}>fit on P and y: w = {number(trace.weightNearest)} neighbour</text>
+      </>}
+      {!done && <text x={16} y={bottom + 84} fill="#a5a5ae">the combiner waits for every row</text>}
     </EnsembleFlowCanvas>
-    <PredictionMatrix state={completeHonest} caption="Complete honest row-by-member matrix; target column is outside the base inputs" />
+    <div className="ensemble-flow-controls">
+      <button type="button" disabled={completed === 0} onClick={() => state.setCompleted(completed - 1)}>Back one fold</button>
+      <button type="button" disabled={completed === 3} onClick={() => state.setCompleted(completed + 1)}>Fill the next fold</button>
+      <button type="button" onClick={state.reset}>Reset</button>
+    </div>
+    <p aria-live="polite">{completed === 0 ? 'No fold has run yet, so every cell of P is unavailable (—), not zero.' : (() => {
+      const fold = trace.stages[completed - 1];
+      return minus(`Fold ${completed} fits fresh copies of both bases on ${names(fold.train)} only: the line is ${number(fold.line.intercept)} + ${number(fold.line.slope)}x. It then reads the held features: ${fold.held.map((row, position) => `${id(row)} at x=${row} gives [${fold.predictions[position].map(number).join(', ')}]`).join('; ')}. ${completed * 2} of 6 rows are filled.`);
+    })()}</p>
   </EnsembleFlowFigure>;
 }
 
-export function HeldFoldConstructionFigure() {
-  const state = useStackingOwnership();
-  const fold = state.active;
-  return <EnsembleFlowFigure job="D25" title="Fresh fits omit held targets and write into their original row positions">
-    <EnsembleFlowCanvas title={`Honest fold ${Math.max(1, state.completed)} permitted/held ownership and actual cell writes`} width={1060} height={292}>
-      <text x={16} y={25}>{state.completed ? `Most recently filled fold ${state.completed}` : 'No fold filled; first pending fold shown without a write'}</text>
-      <Operand x={16} y={65} width={257} title={`Permitted fit rows ${names(fold.train)}`} lines={[
-        `x=[${fold.train.join(', ')}]`,
-        `y=[${fold.train.map(index => state.rows[index].y).join(', ')}]`
-      ]} />
-      <Wire x1={273} y1={106} x2={314} y2={106} />
-      <Operand x={314} y={65} width={277} title="Fresh cloned member fits" lines={[
-        'nearest on permitted rows',
-        `line: b=${number(fold.line.intercept)}`,
-        `slope=${number(fold.line.slope)}`
-      ]} color={hues[0]} />
-      <Wire x1={591} y1={106} x2={631} y2={106} />
-      <Operand x={631} y={65} width={411} title={`Held x only: ${names(fold.held)}`} lines={fold.held.map((index, position) =>
-        `${id(index)} x=${index} → [${fold.predictions[position].map(number).join(', ')}]`)} color={hues[1]} />
-      <text x={16} y={232}>Held targets do not enter these base fits. Original IDs are the matrix destinations.</text>
-      <text x={16} y={265} fill={mix}>Inspected {id(state.row)}: {state.trace.matrix[state.row][0] === null ? 'both cells unavailable in this partial trace' : `[${state.trace.matrix[state.row].map(number).join(', ')}] written at original row position`}</text>
+export function StackingSystemFigure() {
+  const node = (x, y, title, line, color) => <Box x={x} y={y} width={186} title={title} lines={line ? [line] : []} color={color} />;
+  return <EnsembleFlowFigure job="D24-system" title="Fitting a stack uses targets in two places; serving it uses none">
+    <EnsembleFlowCanvas title="Training lane: rows, fold fits, out-of-fold matrix, meta fit, saved weight. Serving lane: query, full-refit bases, outputs, weighted sum, forecast" width={420} height={524}>
+      <text x={109} y={24} textAnchor="middle">fit</text>
+      <text x={311} y={24} textAnchor="middle">serve</text>
+      {node(16, 40, 'training rows', 'x and y, A–F')}
+      {node(16, 136, 'fold fits, K = 3', 'each omits its y', '#a5a5ae')}
+      {node(16, 232, 'OOF matrix P', '6 rows × 2 bases', mix)}
+      {node(16, 328, 'meta fit', 'on P and y', mix)}
+      {node(16, 424, 'saved weight w', null, mix)}
+      {node(218, 40, 'query x', 'no target')}
+      {node(218, 136, 'full-refit bases', 'fit on A–F')}
+      {node(218, 232, 'base outputs', 'neighbour, line')}
+      {node(218, 328, '× saved w, add', null, mix)}
+      {node(218, 424, 'forecast', null, mix)}
+      <Arrow d="M109,98 V134" dashed color={mix} end={[109, 134, 'down']} />
+      <Arrow d="M109,194 V230" end={[109, 230, 'down']} />
+      <Arrow d="M109,290 V326" end={[109, 326, 'down']} />
+      <Arrow d="M109,362 V422" end={[109, 422, 'down']} />
+      <Arrow d="M16,70 H8 V345 H14" dashed color={mix} end={[14, 345, 'right']} />
+      <Arrow d="M202,70 H210 V160 H216" dashed color={mix} end={[216, 160, 'right']} />
+      <Arrow d="M311,98 V134" end={[311, 134, 'down']} />
+      <Arrow d="M311,194 V230" end={[311, 230, 'down']} />
+      <Arrow d="M311,290 V326" end={[311, 326, 'down']} />
+      <Arrow d="M311,362 V422" end={[311, 422, 'down']} />
+      <Arrow d="M202,441 H210 V345 H216" color={mix} end={[216, 345, 'right']} />
+      <text x={16} y={492}>dashed amber: carries targets y</text>
+      <text x={16} y={516}>w crosses over; the fold fits stay behind</text>
     </EnsembleFlowCanvas>
-    <PredictionMatrix state={state.trace} caption={`${state.completed} of 3 honest folds filled; unavailable cells are not zeros`} selected={state.row} />
-    <div className="ensemble-flow-controls">
-      <EnsembleQuantity label="Completed honest folds" value={state.completed} onChange={state.setCompleted} min={0} max={3} integer revision={state.revision} />
-      <RowSelector label="Inspect construction row" row={state.row} setRow={state.setRow} />
-      <OwnershipReset reset={state.reset} />
-    </div>
-    <p aria-live="polite">{state.completed * 2} of 6 rows are covered in this partial construction.
-      Complete honest P and the current complete inference remain available independently.
-      The named leakage comparison changes a separate provenance mode, not this honest fold protocol.</p>
   </EnsembleFlowFigure>;
 }
 
 export function MemorizationContrastFigure() {
   const state = useStackingOwnership();
-  const row = state.row;
-  const heldFold = state.honest.stages.find(fold => fold.held.includes(row));
-  const target = state.rows[row].y;
-  return <EnsembleFlowFigure job="D26" title="The same target-copying neighbor needs a different provenance interpretation">
-    <div className="ensemble-stacking-table" tabIndex={0} role="region" aria-label="Honest unseen-row nearest forecasts beside target-copy in-sample forecasts; pan if needed">
-      <table><caption>All six original identities stay fixed across the two ownership modes</caption>
-        <thead><tr><th>Row / target</th><th>Honest neighbor</th><th>Target-copy neighbor</th><th>Current neighbor residual</th></tr></thead>
-        <tbody>{state.rows.map((source, index) => <tr key={source.id} aria-current={index === row ? 'true' : undefined}>
+  const leaked = oofOwnershipState('leaky', 3, state.query).weightNearest;
+  const honest = state.honest.weightNearest;
+  const px = weight => 40 + weight * 340;
+  return <EnsembleFlowFigure job="D26" title="The same target-copying neighbour needs a different provenance interpretation">
+    <EnsembleFitTable label="Out-of-fold neighbour forecasts beside in-sample target-copy forecasts">
+      <table><caption>The six rows stay fixed; only the provenance of the neighbour column changes</caption>
+        <thead><tr><th>Row / target</th><th>Out-of-fold neighbour</th><th>In-sample neighbour</th><th>Current residual</th></tr></thead>
+        <tbody>{state.rows.map((source, index) => <tr key={source.id}>
           <th scope="row">{source.id} / {source.y}</th><td>{state.honest.matrix[index][0]}</td><td>{source.y}</td>
           <td>{number(state.full.matrix[index][0] - source.y)}</td>
         </tr>)}</tbody>
       </table>
-    </div>
-    <EnsembleFlowCanvas title="Inspected row ownership causes either legal nearest reading or in-sample memorization, before the weight fit" width={1090} height={240}>
-      <text x={16} y={25}>Current mode: {state.mode === 'honest' ? 'honest unseen-row forecasts' : 'leaked: fit all rows before predicting them'}</text>
-      <Operand x={16} y={62} width={269} title={state.mode === 'honest' ? `Fit rows ${names(heldFold.train)}` : 'Fit rows A,B,C,D,E,F'} lines={[
-        state.mode === 'honest' ? `${id(row)} target excluded` : `${id(row)} target ${target} used in this fit`,
-        `read x=${row}`
-      ]} />
-      <Wire x1={285} y1={103} x2={325} y2={103} />
-      <Operand x={325} y={62} width={285} title={`Nearest column, row ${id(row)}`} lines={[
-        `forecast=${number(state.full.matrix[row][0])}`,
-        `target=${target}; residual=${number(state.full.matrix[row][0] - target)}`
-      ]} color={hues[0]} />
-      <Wire x1={610} y1={103} x2={650} y2={103} />
-      <Operand x={650} y={62} width={424} title="Fit using the complete current P and y" lines={[
-        `neighbor w=${number(state.full.weightNearest)}`,
-        `line w=${number(1 - state.full.weightNearest)}`,
-        `meta-training MSE=${number(state.full.trainMse)}`
-      ]} color={mix} />
-      <text x={16} y={227}>Zero residual follows target-copy ownership here; a small error alone does not establish that ownership.</text>
+    </EnsembleFitTable>
+    <EnsembleFlowCanvas title="The neighbour weight learned from out-of-fold predictions and from in-sample predictions on one 0 to 1 scale" width={420} height={156}>
+      <text x={16} y={24}>neighbour weight learned from P</text>
+      <line x1={40} x2={380} y1={96} y2={96} stroke="#92929b" />
+      {[0, .5, 1].map(tick => <g key={tick}><line x1={px(tick)} x2={px(tick)} y1={96} y2={104} stroke="#92929b" /><text x={px(tick)} y={126} textAnchor="middle">{tick}</text></g>)}
+      {[['out of fold', honest, 'honest'], ['in-sample', leaked, 'leaky']].map(([label, weight, mode]) => {
+        const active = state.mode === mode;
+        return <g key={mode}>
+          <path d={`M${px(weight) - 8},${active ? 72 : 76} L${px(weight) + 8},${active ? 72 : 76} L${px(weight)},90 Z`} fill={active ? mix : '#6a6a73'} />
+          <text x={px(weight)} y={60} textAnchor={weight > .8 ? 'end' : 'start'} dx={weight > .8 ? 8 : -8} fill={active ? mix : '#a5a5ae'}>{label} {number(weight)}</text>
+        </g>;
+      })}
+      <text x={16} y={150}>amber: the mode used below</text>
     </EnsembleFlowCanvas>
     <div className="ensemble-flow-controls">
-      <label>Combiner-training provenance<select aria-label="Combiner-training provenance" value={state.mode} onChange={event => state.setMode(event.target.value)}>
-        <option value="honest">Honest held-row predictions</option><option value="leaky">Incorrect in-sample target-copy predictions</option>
+      <label>Neighbour column<select value={state.mode} onChange={event => state.setMode(event.target.value)}>
+        <option value="honest">Out-of-fold predictions</option><option value="leaky">In-sample predictions (wrong)</option>
       </select></label>
-      <RowSelector label="Inspect contrast row" row={state.row} setRow={state.setRow} />
-      <OwnershipReset reset={state.reset} />
+      <button type="button" onClick={state.reset}>Reset</button>
     </div>
-    <p aria-live="polite">The current complete matrix learns neighbor weight {number(state.full.weightNearest)}.
-      {state.mode === 'leaky' ? ' Its target-copy column contains the answers, so zero fitted error and weight 1 do not assess unseen-row behavior.' : ' Every honest cell came from a fit excluding that row’s target.'}{' '}
-      This mode supplies the saved combination used below.</p>
+    <p aria-live="polite">The current matrix learns neighbour weight {number(state.full.weightNearest)} with meta-training MSE {number(state.full.trainMse)}.
+      {state.mode === 'leaky' ? ' Its in-sample neighbour column copies the targets, so zero error and weight 1 say nothing about unseen rows.' : ' Every cell came from a fit that excluded that row’s target.'}{' '}
+      The saved rule below uses this weight.</p>
   </EnsembleFlowFigure>;
 }
 
@@ -159,113 +179,87 @@ export function FullRefitInferenceFigure() {
   const weight = current.weightNearest;
   const selected = state.rows.reduce((best, source, index) => Math.abs(source.x - state.query) < Math.abs(state.rows[best].x - state.query) ? index : best, 0);
   return <EnsembleFlowFigure job="D27" title="Read full-training saved bases and the already learned combining weight">
-    <EnsembleFlowCanvas title="Full six-row nearest/line rules read a new query, multiply by saved weights and add" width={1240} height={314}>
-      <text x={16} y={25}>Query x={number(state.query)} · bases refitted on A–F · saved {state.mode === 'honest' ? 'honest OOF' : 'leaked in-sample'} weight</text>
-      <Operand x={16} y={101} width={170} title="New feature only" lines={[`x=${number(state.query)}`]} />
-      <Wire x1={186} y1={133} x2={230} y2={80} />
-      <Wire x1={186} y1={133} x2={230} y2={215} />
-      <Operand x={230} y={46} width={328} title={`Full nearest chooses row ${id(selected)}`} lines={[
-        `distance=${number(Math.abs(selected - state.query))}`,
-        `target read=${number(current.nearest)}`
-      ]} color={hues[0]} />
-      <Operand x={230} y={179} width={328} title="Full saved line: slope × x + b" lines={[
-        `${number(current.fullLine.slope)} × ${number(state.query)}`,
-        `+ ${number(current.fullLine.intercept)} = ${number(current.linear)}`
-      ]} color={hues[1]} />
-      <Wire x1={558} y1={80} x2={600} y2={80} color={hues[0]} />
-      <Wire x1={558} y1={215} x2={600} y2={215} color={hues[1]} />
-      <Operand x={600} y={46} width={277} title={`× saved wA=${number(weight)}`} lines={[`product=${number(weight * current.nearest)}`]} color={hues[0]} />
-      <Operand x={600} y={179} width={277} title={`× saved wB=${number(1 - weight)}`} lines={[`product=${number((1 - weight) * current.linear)}`]} color={hues[1]} />
-      <Wire x1={877} y1={80} x2={919} y2={145} color={hues[0]} />
-      <Wire x1={877} y1={215} x2={919} y2={145} color={hues[1]} />
-      <Operand x={919} y={107} width={302} title="Add both weighted forecasts" lines={[`forecast=${number(current.ensemble)}`]} color={mix} />
-      <text x={16} y={307}>Equal nearest distances choose the earliest original row. Neither a new target nor the partial OOF trace enters inference.</text>
+    <EnsembleFlowCanvas title="Full six-row neighbour and line read a new query, are multiplied by the saved weights and added" width={420} height={430}>
+      <Box x={126} y={16} width={168} title={`query x = ${number(state.query)}`} />
+      <Arrow d="M180,50 V70 H110 V96" end={[110, 96, 'down']} />
+      <Arrow d="M240,50 V70 H310 V96" end={[310, 96, 'down']} />
+      <Box x={16} y={98} width={188} title="full neighbour" color={neighbourHue} lines={[`nearest: row ${id(selected)}`, `distance ${number(Math.abs(selected - state.query))}`, `reads y = ${number(current.nearest)}`]} />
+      <Box x={216} y={98} width={188} title="full line" color={lineHue} lines={[`${number(current.fullLine.slope)} × ${number(state.query)}`, `+ ${number(current.fullLine.intercept)}`, `= ${number(current.linear)}`]} />
+      <Arrow d="M110,204 V236" color={neighbourHue} end={[110, 236, 'down']} />
+      <Arrow d="M310,204 V236" color={lineHue} end={[310, 236, 'down']} />
+      <Box x={16} y={238} width={188} title={`× w ${number(weight)}`} color={neighbourHue} lines={[`= ${number(weight * current.nearest)}`]} />
+      <Box x={216} y={238} width={188} title={`× (1 − w) ${number(1 - weight)}`} color={lineHue} lines={[`= ${number((1 - weight) * current.linear)}`]} />
+      <Arrow d="M110,296 V318 H200 V340" color={neighbourHue} end={[200, 340, 'down']} />
+      <Arrow d="M310,296 V318 H220 V340" color={lineHue} end={[220, 340, 'down']} />
+      <Box x={86} y={342} width={248} title="add" color={mix} lines={[`forecast ${number(current.ensemble)}`]} />
     </EnsembleFlowCanvas>
     <div className="ensemble-flow-controls">
-      <EnsembleQuantity label="Full-refit query x" value={state.query} onChange={state.setQuery} min={0} max={5} step={.1} revision={state.revision} />
-      <OwnershipReset reset={state.reset} />
+      <EnsembleQuantity label="Query x" value={state.query} onChange={state.setQuery} min={0} max={5} step={.1} revision={state.revision} />
+      <button type="button" onClick={state.reset}>Reset</button>
     </div>
-    <p aria-live="polite">Nearest {number(current.nearest)} and line {number(current.linear)} combine to {number(current.ensemble)}{' '}
-      under the saved {state.mode === 'honest' ? 'honest' : 'leaked'} weight. The construction trace currently has {state.completed} completed folds;
-      that trace does not remove this complete saved rule.</p>
+    <p aria-live="polite">Neighbour {number(current.nearest)} and line {number(current.linear)} combine to {number(current.ensemble)} under the saved {state.mode === 'honest' ? 'out-of-fold' : 'in-sample'} weight.
+      Equally near rows go to the earlier row. Neither the query's later target nor the fold trace above is an input.</p>
   </EnsembleFlowFigure>;
 }
 
 export function GeneralCombinerFitFigure() {
   const state = useEditedCombiner();
   const count = state.weights.length;
-  const sumX = 100 + 195 * count;
-  const width = sumX + 340;
-  const height = 128 + 64 * state.rows.length;
+  const first = state.rows[0];
   const gradientProducts = state.rows.map(row => row.forecasts.map(value => value * row.residual));
+  const sums = state.weights.map((_, member) => gradientProducts.reduce((sum, row) => sum + row[member], 0));
+  const lineY = member => 56 + member * 32;
+  const busBottom = lineY(count - 1) + 20;
   return <EnsembleFlowFigure job="D28" title="Each row sends a weighted prediction forward and derivative products back">
-    <div className="ensemble-stacking-table" tabIndex={0} role="region" aria-label="Complete current prediction matrix and separate target vector; pan if needed">
-      <table><caption>P[{state.rows.length},{count}] and y[{state.rows.length}], current constraint {state.constraint}</caption>
-        <thead><tr><th>Row</th>{Array.from({ length: count }, (_, member) => <th key={member} style={{ color: hues[member] }}>Member {id(member)}</th>)}<th>Target y</th></tr></thead>
+    <EnsembleFlowCanvas title="Row 1: each forecast times its coefficient, the sum, and the residual" width={420} height={busBottom + 112}>
+      <text x={16} y={24}>Row {first.id} forward · {state.status === 'converged' ? 'fitted w' : 'current w'}</text>
+      {first.forecasts.map((value, member) => <g key={member}>
+        <text x={16} y={lineY(member)} fill={memberHues[member]}>{id(member)}: {number(value)} × {number(state.weights[member])}</text>
+        <path d={`M300,${lineY(member) - 5} H330`} stroke={memberHues[member]} fill="none" />
+      </g>)}
+      <path d={`M330,${lineY(0) - 5} V${busBottom}`} stroke={mix} fill="none" />
+      <circle cx={330} cy={busBottom + 14} r={13} fill="#17171b" stroke={mix} />
+      <text x={330} y={busBottom + 20} textAnchor="middle" fill={mix}>Σ</text>
+      <text x={16} y={busBottom + 56}>Pw = {number(first.prediction)}</text>
+      <text x={16} y={busBottom + 86} fill={mix}>r = Pw − y = {number(first.residual)}</text>
+    </EnsembleFlowCanvas>
+    <div className="ensemble-flow-controls">
+      <label>Constraint<select value={state.constraint} onChange={event => state.setConstraint(event.target.value)}>
+        <option value="simplex">Simplex: nonnegative, sum 1</option><option value="nonnegative">Nonnegative only</option><option value="unrestricted">Unrestricted ridge</option>
+      </select></label>
+      <EnsembleQuantity label="Ridge strength λ" value={state.strength} onChange={state.setStrength} min={0} max={10} step={.1} revision={state.revision} />
+      <CombinerMatrixEntry problem={state.problem} onChange={state.setProblem} revision={state.revision} />
+      <button type="button" onClick={state.reset}>Reset</button>
+    </div>
+    <p aria-live="polite">Status: {state.status}. {state.message} Coefficients [{state.weights.map(number).join(', ')}] sum to {number(state.weights.reduce((a, b) => a + b, 0))};
+      objective {number(state.objective)}; projected-gradient residual {number(state.mapping)}, stationarity {number(state.stationarity)},
+      feasibility {number(state.feasibility)}; {state.iteration} steps. {state.uniqueness}.
+      {state.residualScale !== 0 && state.scaledResidualSquares !== 0 && state.objective === 0 && <>
+        {' '}The positive residual objective {ensembleProductNumber([state.residualScale, state.residualScale, state.scaledResidualSquares], 6)} is below the smallest floating-point product.
+      </>}{' '}
+      Editing P, y or the constraint refits only this combiner; no base model is refitted. Each matrix line holds 2–5 member forecasts separated by commas, then =&gt; and the target; 1–20 lines, values within ±10⁶.</p>
+    <p>{state.constraint === 'simplex' ? 'At a simplex optimum the active coefficients share one gradient value. Moving mass between them keeps the sum fixed, so projection removes that common value; the raw gradient need not be zero.' :
+      state.constraint === 'nonnegative' ? 'A positive coefficient needs gradient zero. At a zero coefficient a nonnegative gradient asks for a forbidden negative step, which satisfies the boundary condition.' :
+      'Without constraints every gradient coordinate must approach zero.'}</p>
+    <EnsembleFitTable label="Current prediction matrix and target vector">
+      <table><caption>P has {state.rows.length} rows and {count} member columns; y is separate</caption>
+        <thead><tr><th>Row</th>{Array.from({ length: count }, (_, member) => <th key={member} style={{ color: memberHues[member] }}>{id(member)}</th>)}<th>y</th></tr></thead>
         <tbody>{state.rows.map(row => <tr key={row.id}><th scope="row">{row.id}</th>
           {row.forecasts.map((value, member) => <td key={member}>{number(value)}</td>)}<td>{number(row.target)}</td></tr>)}</tbody>
       </table>
-    </div>
-    <EnsembleFlowCanvas title="Actual per-row member products, sum and residual under current coefficients" width={width} height={height}>
-      <text x={16} y={25}>{state.status === 'converged' ? 'Fitted weights' : 'Current iterate; no converged fitted rule'} · w[{count}]</text>
-      {state.weights.map((weight, member) => <text key={member} x={95 + 195 * member} y={55} fill={hues[member]}>w{id(member)}={number(weight)}</text>)}
-      <text x={sumX} y={55}>sum P w → residual P w − y</text>
-      {state.rows.map((row, index) => <g key={row.id}>
-        <text x={16} y={94 + 64 * index}>{row.id}</text>
-        {row.forecasts.map((value, member) => <g key={member}>
-          <text x={95 + 195 * member} y={90 + 64 * index} fill={hues[member]}>{number(value)} × {number(state.weights[member])}</text>
-          <text x={95 + 195 * member} y={113 + 64 * index} fill={hues[member]}>= {ensembleProductNumber([value, state.weights[member]], 6)}</text>
-          <path d={`M${265 + 195 * member},${118 + 64 * index} V${134 + 64 * index} H${sumX - 45} V${100 + 64 * index} H${sumX - 28}`} stroke={hues[member]} fill="none" />
-        </g>)}
-        <circle cx={sumX - 15} cy={100 + 64 * index} r={12} fill="#17171b" stroke={mix} />
-        <text x={sumX - 15} y={106 + 64 * index} textAnchor="middle" fill={mix}>Σ</text>
-        <text x={sumX} y={91 + 64 * index}>{row.id}: forecast {number(row.prediction)}</text>
-        <text x={sumX} y={116 + 64 * index}>{number(row.prediction)} − {number(row.target)} = {number(row.residual)}</text>
-      </g>)}
-      <text x={16} y={height - 8}>Products retain underflow magnitudes in scientific notation. Sum uses scaled row coordinates.</text>
-    </EnsembleFlowCanvas>
-    <div className="ensemble-stacking-table" tabIndex={0} role="region" aria-label="Each row residual times every prediction column feeds its coefficient derivative; pan if needed">
-      <table><caption>Transpose return: derivative contribution P[i,j] × residual[i]</caption>
-        <thead><tr><th>Row / residual</th>{Array.from({ length: count }, (_, member) => <th key={member} style={{ color: hues[member] }}>to coefficient {id(member)}</th>)}</tr></thead>
-        <tbody>{state.rows.map((row, index) => <tr key={row.id}><th scope="row">{row.id} / {number(row.residual)}</th>
-          {row.forecasts.map((value, member) => <td key={member}>{number(value)} × {number(row.residual)} = {ensembleProductNumber([value, row.residual], 6)}</td>)}
+    </EnsembleFitTable>
+    <EnsembleFitTable label="Each residual times every prediction column feeds its coefficient derivative">
+      <table><caption>The transpose step: each row's residual times its forecasts, summed per coefficient</caption>
+        <thead><tr><th>Row / residual</th>{Array.from({ length: count }, (_, member) => <th key={member} style={{ color: memberHues[member] }}>to {id(member)}</th>)}</tr></thead>
+        <tbody>{state.rows.map(row => <tr key={row.id}><th scope="row">{row.id} / {number(row.residual)}</th>
+          {row.forecasts.map((value, member) => <td key={member}>{ensembleProductNumber([value, row.residual], 6)}</td>)}
         </tr>)}</tbody>
-        <tfoot><tr><th>Sum all rows</th>{state.weights.map((_, member) => <td key={member}>{number(gradientProducts.reduce((sum, row) => sum + row[member], 0))}</td>)}</tr></tfoot>
+        <tfoot>
+          <tr><th scope="row">Sum of rows</th>{sums.map((sum, member) => <td key={member}>{number(sum)}</td>)}</tr>
+          <tr><th scope="row">÷ {state.rows.length} + λw</th>{state.weights.map((weight, member) => <td key={member}>{`${number(sums[member] / state.rows.length)} + ${number(state.strength * weight)}`}</td>)}</tr>
+          <tr><th scope="row">Gradient g</th>{state.gradient.map((value, member) => <td key={member}>{number(value)}</td>)}</tr>
+        </tfoot>
       </table>
-    </div>
-    <EnsembleFlowCanvas title="Actual derivative sums divide by row count and add ridge coordinate; gradient returns to projected coefficient step" width={Math.max(850, count * 235 + 30)} height={244}>
-      {state.weights.map((weight, member) => {
-        const x = 16 + member * 235;
-        return <g key={member}>
-          <Operand x={x} y={24} width={218} title={`Coefficient ${id(member)}`} lines={[
-            `Σ P r=${number(gradientProducts.reduce((sum, row) => sum + row[member], 0))}`,
-            `÷ ${state.rows.length}; add λw=${number(state.strength * weight)}`,
-            `g${id(member)}=${number(state.gradient[member])}`
-          ]} color={hues[member]} />
-          <path d={`M${x + 109},145 V174`} fill="none" stroke={hues[member]} />
-          <text x={x} y={198}>w{id(member)} − η g{id(member)}</text>
-        </g>;
-      })}
-      <text x={16} y={233}>{state.status === 'numerical-resolution' ? 'No finite next step is certified; retain the entered matrix and current iterate' :
-        `η=${number(state.step)} → ${state.constraint === 'simplex' ? 'Euclidean simplex projection' : state.constraint === 'nonnegative' ? 'clip negative coordinates to 0' : 'unrestricted next coordinates'}`}</text>
-    </EnsembleFlowCanvas>
-    <div className="ensemble-flow-controls">
-      <label>Coefficient constraint<select aria-label="Coefficient constraint" value={state.constraint} onChange={event => state.setConstraint(event.target.value)}>
-        <option value="simplex">Simplex: nonnegative and sum 1</option><option value="nonnegative">Nonnegative only; sum free</option><option value="unrestricted">Unrestricted ridge</option>
-      </select></label>
-      <EnsembleQuantity label="Combiner ridge strength" value={state.strength} onChange={state.setStrength} min={0} max={10} step={.1} revision={state.revision} />
-      <CombinerMatrixEntry problem={state.problem} onChange={state.setProblem} revision={state.revision} />
-      <button type="button" onClick={state.reset}>Reset general matrix fit</button>
-    </div>
-    <p aria-live="polite">Status: {state.status}. {state.message} Coefficient sum {number(state.weights.reduce((a, b) => a + b, 0))};
-      objective {number(state.objective)}; projected mapping {number(state.mapping)}, direct stationarity {number(state.stationarity)},
-      feasibility {number(state.feasibility)}; steps {state.iteration}. {state.uniqueness}.
-      {state.residualScale !== 0 && state.scaledResidualSquares !== 0 && state.objective === 0 && <>
-        Positive residual objective magnitude {ensembleProductNumber([state.residualScale, state.residualScale, state.scaledResidualSquares], 6)} lies below a floating-point product.
-      </>}{' '}
-      Changing P, y or its constraint fits this combining problem; it does not refit any base model.</p>
-    <p>{state.constraint === 'simplex' ? 'At a simplex optimum, active coefficients share a gradient. Redistributing mass keeps their sum fixed, so the common gradient shift is removed by projection; the raw gradient need not be zero.' :
-      state.constraint === 'nonnegative' ? 'A positive coefficient needs gradient zero. At a zero coefficient, a nonnegative gradient asks for a forbidden negative step and can satisfy the boundary condition.' :
-      'Without coefficient constraints, every gradient coordinate must approach zero.'}</p>
+    </EnsembleFitTable>
   </EnsembleFlowFigure>;
 }

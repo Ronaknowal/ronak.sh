@@ -1,0 +1,35 @@
+cap 5: choose B (index 1)
+  A: accuracy 0.80 cost 10 eligible False
+  B: accuracy 0.85 cost 3 eligible True
+  C: incomplete, not eligible
+cap 2: refused (No complete candidate meets the cost cap.)
+cap 10: choose B (index 1)
+  A: accuracy 0.80 cost 10 eligible True
+  B: accuracy 0.85 cost 3 eligible True
+  C: incomplete, not eligible
+cap 10, A edited: choose A (index 0)
+  A: accuracy 0.90 cost 10 eligible True
+  B: accuracy 0.85 cost 3 eligible True
+  C: incomplete, not eligible
+search rows [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22]
+protected rows [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23]
+warning: FitFailedWarning
+  3 fits failed out of a total of 9.
+  cause: The 'n_neighbors' parameter of KNeighborsClassifier must
+  be an int in the range [1, inf) or None. Got 0 instead.
+warning: UserWarning
+  One or more of the test scores are non-finite: [0.91666667
+  0.91666667        nan]
+k=1 accuracy [1.0, 1.0, 0.75]
+    balanced [1.0, 1.0, 0.75]
+k=3 accuracy [1.0, 1.0, 0.75]
+    balanced [1.0, 1.0, 0.75]
+k=0 accuracy [nan, nan, nan]
+    balanced [nan, nan, nan]
+best_index_ 1 best_params_ {'classify__n_neighbors': 3}
+has best_score_ False
+selected accuracy 0.9166666667
+protected accuracy 1.0
+refit scaler mean [11.0]
+attempted fits 10 failed fits 3
+repaired: index 1 selected accuracy 0.9166666667 fits 7

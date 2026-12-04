@@ -1,81 +1,97 @@
+/* Figures sit in the reading flow: no rules, fills or title banners. */
 .ensemble-flow-figure {
-  margin: 1.6rem 0;
-  padding: 1.2rem 0;
-  border-top: 1px solid var(--learn-border, #34343b);
-  border-bottom: 1px solid var(--learn-border, #34343b);
+  margin: 1.4rem 0 1.8rem;
+  padding: 0;
   min-width: 0;
   font-family: "Space Grotesk", sans-serif;
-  font-size: 1rem;
-  line-height: 1.65;
+  font-size: inherit;
+  line-height: 1.6;
 }
-.ensemble-flow-figure figcaption {
-  margin-bottom: 1rem;
-  font-weight: 650;
-  color: var(--learn-text, #ededf0);
+.ensemble-flow-figure > p,
+.ensemble-flow-figure p {
+  margin: .7rem 0;
 }
-.ensemble-flow-pan {
+
+/* Drawings fit the column. Labels are 16 user units and the drawing is never
+   wider than width/16 rem, so its labels never exceed the root text size. */
+.ensemble-flow-canvas {
   max-width: 100%;
-  overflow-x: auto;
-  margin: .75rem 0;
+  margin: .9rem 0;
 }
-.ensemble-flow-pan svg {
+.ensemble-flow-canvas svg {
   display: block;
-  max-width: none;
-  flex-shrink: 0;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
 }
-.ensemble-flow-pan svg text {
-  font-family: inherit;
+.ensemble-flow-canvas svg text {
+  font-family: "Space Grotesk", sans-serif;
   font-size: 16px;
 }
+.ensemble-flow-continue {
+  display: block;
+  width: 0;
+  height: 1.1em;
+  margin: .1em 0 .1em 1.2em;
+  border-left: 1px dashed #77777f;
+}
+
+/* One compact control per quantity: label, current value and its slider. */
 .ensemble-flow-controls {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-top: 1.1rem;
+  align-items: flex-end;
+  gap: .6rem 1.2rem;
+  margin-top: .6rem;
 }
 .ensemble-flow-quantity {
   min-width: 0;
-  flex: 1 1 14rem;
-  padding: .7rem;
-  border: 1px solid #44444b;
+  flex: 1 1 12em;
   margin: 0;
+  padding: 0;
+  border: 0;
 }
-.ensemble-flow-quantity legend {
-  padding: 0 .35rem;
-  white-space: normal;
-  overflow-wrap: anywhere;
+.ensemble-flow-quantity > label {
+  display: block;
+  margin: 0 0 .2rem;
+}
+.ensemble-flow-quantity output {
+  color: #e8bb60;
+  font-variant-numeric: tabular-nums;
 }
 .ensemble-flow-quantity input[type="range"] {
+  display: block;
   width: 100%;
   accent-color: #e8bb60;
 }
-.ensemble-flow-quantity label {
+.ensemble-flow-quantity input[type="text"],
+.ensemble-flow-quantity textarea {
   display: block;
-  font-size: 1rem;
-  margin: .45rem 0;
-}
-.ensemble-flow-quantity input[type="text"] {
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
   font: inherit;
-  padding: .6rem;
+  padding: .4rem .55rem;
   color: #ededf0;
   background: #18191d;
   border: 1px solid #66666f;
 }
 .ensemble-flow-controls button {
   font: inherit;
-  padding: .65rem .9rem;
+  padding: .45rem .8rem;
   color: #e8bb60;
   background: #18191d;
   border: 1px solid #806c3f;
   cursor: pointer;
 }
+.ensemble-flow-controls button:disabled {
+  color: #92929b;
+  border-color: #414148;
+  cursor: default;
+}
 .ensemble-flow-controls > label {
   min-width: 0;
-  flex: 1 1 14rem;
+  flex: 1 1 12em;
 }
 .ensemble-flow-controls select {
   display: block;
@@ -83,8 +99,8 @@
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  margin-top: .5rem;
-  padding: .55rem;
+  margin-top: .2rem;
+  padding: .4rem;
   font: inherit;
   color: #ededf0;
   background: #18191d;
@@ -93,84 +109,150 @@
 .ensemble-flow-error {
   display: block;
   color: #efa3a3;
-  margin-top: .5rem;
-  overflow-wrap: anywhere;
+  margin-top: .3rem;
 }
 .ensemble-flow-roles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+  gap: 0 1.5rem;
 }
-.ensemble-flow-row-tokens {
-  display: flex;
-  gap: .5rem;
-  flex-wrap: wrap;
-  margin: 1rem 0;
-}
-.ensemble-flow-row-tokens span {
-  border: 1px solid #92929d;
-  padding: .6rem 1rem;
-}
-.ensemble-flow-probabilities {
-  overflow-x: auto;
-}
-.ensemble-flow-probability-heading,
-.ensemble-flow-probability-row,
-.ensemble-flow-probability-summary {
-  display: grid;
-  grid-template-columns: 10rem 12rem 12rem 7rem;
-  gap: 1rem;
-  min-width: 44rem;
-  padding: .8rem .3rem;
-  align-items: center;
-}
+
+/* Probability bars for the vote views. */
 .ensemble-flow-probability-row {
+  padding: .5rem 0;
   border-top: 1px solid #34343b;
 }
-.ensemble-flow-probability-row > strong {
+.ensemble-flow-probability-name strong {
   color: var(--member-hue);
 }
-.ensemble-flow-probability-row small {
-  display: block;
-  font-size: 1rem;
-  margin-top: .4rem;
+.ensemble-flow-bar {
+  margin: .2rem 0 .45rem;
+}
+.ensemble-flow-bar b {
+  font-weight: 600;
+  color: #ededf0;
 }
 .ensemble-flow-probability-track {
+  display: block;
   width: 100%;
-  height: .7rem;
+  height: .6rem;
   background: #24252b;
   border: 1px solid #61616a;
-  margin: .6rem 0;
+  margin-top: .2rem;
 }
 .ensemble-flow-probability-track i {
   display: block;
   height: 100%;
-  background: var(--member-hue);
 }
 .ensemble-flow-probability-summary {
   border-top: 1px solid #806c3f;
   color: #e8bb60;
 }
-.ensemble-flow-scale {
-  min-width: 44rem;
-  margin: .6rem 0;
+
+/* Tables fit the column; a table that cannot fit becomes one block per row. */
+.ensemble-fit-table {
+  max-width: 100%;
+  margin: 1rem 0;
+}
+.ensemble-fit-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .95em;
+}
+.ensemble-fit-table caption {
+  text-align: left;
+  padding-bottom: .5rem;
+}
+.ensemble-fit-table th,
+.ensemble-fit-table td {
+  padding: .4rem .55rem;
+  border: 1px solid #414148;
+  text-align: left;
+  vertical-align: top;
+}
+.ensemble-fit-table code {
+  overflow-wrap: break-word;
+}
+.ensemble-fit-table tr[aria-current="true"] > * {
+  color: #e8bb60;
+}
+/* Each value carries its column name, so the header row is not shown. */
+.ensemble-fit-table.is-stacked thead {
+  display: none;
+}
+.ensemble-fit-table.is-stacked table,
+.ensemble-fit-table.is-stacked tbody,
+.ensemble-fit-table.is-stacked tfoot,
+.ensemble-fit-table.is-stacked tr,
+.ensemble-fit-table.is-stacked th,
+.ensemble-fit-table.is-stacked td {
+  display: block;
+  width: auto;
+}
+.ensemble-fit-table.is-stacked caption {
+  display: block;
+}
+.ensemble-fit-table.is-stacked tr {
+  padding: .45rem 0;
+  border-top: 1px solid #414148;
+}
+.ensemble-fit-table.is-stacked th,
+.ensemble-fit-table.is-stacked td {
+  border: 0;
+  padding: .1rem 0;
+  overflow-wrap: break-word;
+}
+.ensemble-fit-table.is-stacked [data-label]:not([data-label=""])::before {
+  content: attr(data-label) ": ";
+  color: #a5a5ae;
 }
 
-.ensemble-copied-error-tables > div {
+/* Short dataflow chains drawn in HTML so they wrap with the text. */
+.ensemble-flow-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  margin: 1rem 0;
+  padding: 0;
+}
+.ensemble-flow-steps li {
+  position: relative;
   min-width: 0;
-  overflow-x: auto;
+  max-width: 34em;
+  padding: .45rem .7rem;
+  border: 1px solid var(--step-hue);
 }
-.ensemble-copied-error-tables table {
-  border-collapse: collapse;
-  margin-top: .65rem;
-  width: max-content;
+.ensemble-flow-steps li strong {
+  display: block;
+  color: var(--step-hue);
+  font-weight: 600;
 }
-.ensemble-copied-error-tables th,
-.ensemble-copied-error-tables td {
-  padding: .4rem .75rem;
-  text-align: left;
+.ensemble-flow-steps li span {
+  display: block;
 }
-.ensemble-copied-error-tables th:first-child,
-.ensemble-copied-error-tables td:first-child {
-  padding-left: 0;
+.ensemble-flow-steps li + li::before {
+  content: "";
+  position: absolute;
+  left: 1.5rem;
+  top: -1.3rem;
+  height: 1.05rem;
+  border-left: 1px solid #9a9aa4;
+}
+.ensemble-flow-steps li + li::after {
+  content: "";
+  position: absolute;
+  left: calc(1.5rem - .3rem + .5px);
+  top: -.35rem;
+  border: .3rem solid transparent;
+  border-top-color: #9a9aa4;
+  border-bottom-width: 0;
+}
+.ensemble-flow-boundary {
+  margin: 1rem 0;
+  padding: .3rem .8rem .1rem;
+  border: 1px dashed var(--boundary-hue, #80b3e8);
+}
+.ensemble-flow-boundary > p:first-child {
+  color: var(--boundary-hue, #80b3e8);
 }

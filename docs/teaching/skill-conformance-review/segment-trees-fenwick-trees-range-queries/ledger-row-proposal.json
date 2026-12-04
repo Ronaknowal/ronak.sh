@@ -1,0 +1,238 @@
+{
+  "segment-trees-fenwick-trees-range-queries": {
+    "revision": 5,
+    "deliveryMode": "full",
+    "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T21:37:15.000Z",
+      "manuscript": "src/learn/data/topics/segment-trees-fenwick-trees-range-queries.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/RangeQueryLabs.jsx",
+      "files": {
+        "src/learn/data/topics/segment-trees-fenwick-trees-range-queries.jsx": "0668c7d1d7c5d02d905694dab0b065e5171ab1c8cc575aced6c0e3ad54cdc398",
+        "src/learn/components/lesson-labs/RangeQueryLabs.jsx": "fa8e49b9eb79debe20beb49a721c14c9bca65910b5f5a485af713d62830b308d",
+        "src/learn/components/lesson-labs/RangeQueryDrawings.jsx": "62e74ef4e9d0c44dc3bd7a59c7a28479b83d9c18c8b472e6b0677000a789ab0a",
+        "src/learn/components/lesson-labs/RangeDequeLabs.jsx": "004220e1e9735243bcc7b191c4f6e6479df4e269df7a64cfc877e4d0370ac4d1",
+        "src/learn/components/lesson-labs/RangeQueryLibraryBridge.jsx": "60f93dd6bb7855e8474a53eb6e66cf9a5481adeea7e3a644f54b405f31f957a2",
+        "src/learn/components/lesson-labs/range-query-labs.css": "ca4db0623339fc61a021e387aeafddfdb6ef001ed7452e86aa18fe63eba94f6b",
+        "src/learn/data/range-query-examples.js": "6022b0f40048ef4c0ad48bed7ca6d49554ad109fb7ab34e5145360f8705c9ab4",
+        "src/learn/data/range-query-models.js": "bf14a21901e599b1916b849b734ab55ec3c4170b5c96a96a8a3c6b640cd39ce7",
+        "src/learn/data/range-deque-models.js": "ca34b5d173f2eb4973e4735650afb2d7071b159c000f49503c46a03f2ef38ec1",
+        "src/learn/data/range-query-library-output.json": "390b968d7e4bcb1e049cded8972a1c2e37a9387a3362ad301565c66feef396d1",
+        "src/learn/data/practice/segment-trees-fenwick-trees-range-queries.js": "d92b37e3ec0054851136af3405aac115a4c77aea14cede2067fb531eab35eab5",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-provenance.json": "f13ee290eaf0e3e1220cc3929c07eafe84acd3a90a6e29f6e9502c301296e30b",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6-range-headers.zip": "1d8b024d9bb88af172e943273e5bd4dff66a0bbc66b0410f32bc65ee576ad05c",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/LICENSE": "084bc2aebf95358b73255bd38213fdb27bfd19c6819ae7c1d0679400cf01cea1",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/fenwicktree": "f5023313802e88bfb7e2a298a316c3eed6626c007fb2e110b5d2e4de504623c7",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/fenwicktree.hpp": "c5f271cf7405fad978b586df832e618b5e92734d983b95efdab4fe0483eb9c81",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/internal_bit": "cd17d2eec861f3ecdd37c497bb3284a7e5e43c8f61d2b588d57f9fbc166fcf5d",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/internal_bit.hpp": "62fd072c4ddc0fe221b63bc0ea3f40a65a20e90549e1cfbf149cc4a3d6bb47c9",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/internal_type_traits": "0dfc0e661e012cfbf83446ceab2fd9e319b0d65b03f948a543a12cb3980eb849",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/internal_type_traits.hpp": "07615271893b85a24e19cabb24f7d44f42e3bf4d666b68b79a74ad3037e8c3c2",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/lazysegtree": "5b9d751e0f20be751d12991087eb573ba16f260e06fdf04aac9c7bb49607dff5",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/lazysegtree.hpp": "d8fb963006548d1b7f4177e29215b5061bf5dc95720928381b32e0ed725a4b68",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/segtree": "585bebf870b3133f778db173bb462b861e32b3b308f109e3422d127134073fc5",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/segtree.hpp": "086dc5d9905dcfd7f21d6f8df153f486b89e13e8c1a197dd6d60293914a84d92",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/range_library.cpp": "89e54c62a116ba5f94f42be5ad31f107b91a07adfa27411cd854cac4d288bd5e",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/range_library_reference.py": "3d0e7067c432c68002a297c9a462927c745787c2ccfb011510a91bf22e67fd0e",
+        "public/learn-assets/segment-trees-fenwick-trees-range-queries/range_query_mechanisms.py": "d591289a0360b2675b6940d24d17e51304abf6558d1ed761a51c6ddd1642941d"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "docs/teaching/RANGE-QUERIES-VERIFICATION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.357Z",
+          "manuscript": "src/learn/data/topics/segment-trees-fenwick-trees-range-queries.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/segment-trees-fenwick-trees-range-queries.jsx": "ca95db9999f077481ac6d544f7785f254700e844fc69d0ffce4fb834ea7272bd",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/segment-trees-fenwick-trees-range-queries.js": "f1cb8704449a70142d23216aac7a207e9357a330350e7005825027bf4e350db9",
+            "src/learn/data/range-query-examples.js": "da98e9b037ca8f5863983772c4cadf29c14caa55c6538b17fa8e09598f883ec1"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.359Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/segment-trees-fenwick-trees-range-queries.jsx": "ca95db9999f077481ac6d544f7785f254700e844fc69d0ffce4fb834ea7272bd",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/RangeQueryLabs.jsx": "10f60b4d1f3601f73e51aa2e61dd6629c7e488484b7ada80d1cf539d205741dc",
+            "src/learn/data/range-query-models.js": "5944d2dd0ca621c8cca9e78a5115317a2a4435047cb28bc54264a30d1053877e",
+            "src/learn/components/lesson-labs/range-query-labs.css": "bc92ad1faed5a34378e50e17627575682dd33112da3ec21f86cbd303ce6da7bf",
+            "src/learn/components/lesson-labs/RangeDequeLabs.jsx": "2b9775dc565e0aeacdeda5044e197581e13939c6084ebf03d593ae115b82d8b7",
+            "src/learn/data/range-deque-models.js": "b55835f4b29ffab6c2a6147f1a312fc7cec5131b93594dbd35b7f530643f785e",
+            "src/learn/components/lesson-labs/range-deque-labs.css": "a48a322dd0cfbc7ce4ffb82b19a4757d50ffecf831c6a1f223b934c4ba4a16a9",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/data/range-query-examples.js": "da98e9b037ca8f5863983772c4cadf29c14caa55c6538b17fa8e09598f883ec1",
+            "src/learn/data/practice/segment-trees-fenwick-trees-range-queries.js": "bdf62a7e31ecec6f1fe9c06ec6088b2985cd1ad944533744de665c2d31292d61",
+            "src/learn/data/curriculum/blueprints/segment-trees-fenwick-trees-range-queries.js": "f1cb8704449a70142d23216aac7a207e9357a330350e7005825027bf4e350db9"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "manuscript": "src/learn/data/topics/segment-trees-fenwick-trees-range-queries.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/segment-trees-fenwick-trees-range-queries.jsx": "ca95db9999f077481ac6d544f7785f254700e844fc69d0ffce4fb834ea7272bd",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/segment-trees-fenwick-trees-range-queries.js": "f1cb8704449a70142d23216aac7a207e9357a330350e7005825027bf4e350db9",
+            "src/learn/data/range-query-examples.js": "da98e9b037ca8f5863983772c4cadf29c14caa55c6538b17fa8e09598f883ec1",
+            "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/segment-trees-fenwick-trees-range-queries.jsx": "ca95db9999f077481ac6d544f7785f254700e844fc69d0ffce4fb834ea7272bd",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/RangeQueryLabs.jsx": "0b71795717efb3b0480a6814059f67b0063cd5e4638b92e95beeb4177a537713",
+            "src/learn/data/range-query-models.js": "5944d2dd0ca621c8cca9e78a5115317a2a4435047cb28bc54264a30d1053877e",
+            "src/learn/components/lesson-labs/range-query-labs.css": "bc92ad1faed5a34378e50e17627575682dd33112da3ec21f86cbd303ce6da7bf",
+            "src/learn/components/lesson-labs/RangeDequeLabs.jsx": "2b9775dc565e0aeacdeda5044e197581e13939c6084ebf03d593ae115b82d8b7",
+            "src/learn/data/range-deque-models.js": "b55835f4b29ffab6c2a6147f1a312fc7cec5131b93594dbd35b7f530643f785e",
+            "src/learn/components/lesson-labs/range-deque-labs.css": "a48a322dd0cfbc7ce4ffb82b19a4757d50ffecf831c6a1f223b934c4ba4a16a9",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/data/range-query-examples.js": "da98e9b037ca8f5863983772c4cadf29c14caa55c6538b17fa8e09598f883ec1",
+            "src/learn/data/practice/segment-trees-fenwick-trees-range-queries.js": "bdf62a7e31ecec6f1fe9c06ec6088b2985cd1ad944533744de665c2d31292d61",
+            "src/learn/data/curriculum/blueprints/segment-trees-fenwick-trees-range-queries.js": "f1cb8704449a70142d23216aac7a207e9357a330350e7005825027bf4e350db9"
+          }
+        },
+        "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+      },
+      {
+        "revision": 4,
+        "deliveryMode": "full",
+        "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T20:08:19.920Z",
+          "manuscript": "src/learn/data/topics/segment-trees-fenwick-trees-range-queries.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/segment-trees-fenwick-trees-range-queries.jsx": "6466ca9179125054f9a40032e713f76644bbd60ec1b95322a00b744943fde55e",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/segment-trees-fenwick-trees-range-queries.js": "f1cb8704449a70142d23216aac7a207e9357a330350e7005825027bf4e350db9",
+            "src/learn/data/range-query-examples.js": "da98e9b037ca8f5863983772c4cadf29c14caa55c6538b17fa8e09598f883ec1",
+            "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b",
+            "src/learn/components/lesson-labs/RangeQueryLibraryBridge.jsx": "8a37ce9dbd87632574ecb59c2d4f0f3ff65c96187c01a1ddca95638f6e9b3a5c",
+            "src/learn/data/range-query-library-output.json": "23f7c980b277b5df898f9ef2f227b05eb7908d72ddedd21ad0ec66348d304b33",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-provenance.json": "f13ee290eaf0e3e1220cc3929c07eafe84acd3a90a6e29f6e9502c301296e30b",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/fenwicktree": "1930647b3fbf79a49e5b47f294372924b9af6ac5deb24df15428b9e042122370",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/fenwicktree.hpp": "b31862994a547ef34f1f7c68136ed6bcab66bd402371390acc8a21cb24a01bb9",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/internal_bit": "d6f98d5e58cbb741457eeb22b82325fe21a20364d98b307fb1515d99a4b05c15",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/internal_bit.hpp": "50424c02770861540b977b81727af496d41805f3543e47b0dfc6d3bbb98bb81e",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/internal_type_traits": "502e0352f7710940687521f51f0b9efdded15b698c9445cb7537d080c137d405",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/internal_type_traits.hpp": "52c1c0d56535043c2b8f2f776d534fd8e931cf92a511d697fb56649cd4935000",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/lazysegtree": "f8ab4f39585e8072a0e3f580ff7d70b5f1e50f366f7940d2d1397bdeff8d294d",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/lazysegtree.hpp": "3685280a17ef0d8cd3c3510b1a6b494fa674debfc3c8651c87cf50c77cfe09da",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/segtree": "9b8f38b0507fcb7c2fab5540867afd2818ace320f31bb5019126dd2afaa207ff",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/segtree.hpp": "6b959283e1faeaa3de5b473eee5e774220eee60a89fe4b483ce26e652532dabb",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/LICENSE": "5537d4d10b76b81b6e8dfd8b644480a4b1efa332fbb0cdb61126c5be781ef7b4",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6-range-headers.zip": "1d8b024d9bb88af172e943273e5bd4dff66a0bbc66b0410f32bc65ee576ad05c",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/range_library.cpp": "e827ece695f15a55e021e1ac1c958f3fb4cb2777efa967e472683a35bf64c139",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/range_library_reference.py": "c8aa12e1f4d1b35fa972d23d0e0c052e17e64d9c03f0bbe2c838e7c5c2420c64",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/range_query_mechanisms.py": "9413acd5339f0c15c9a0dc3d6a03313dbe7bd07487e7efa081d7731fffd9f029"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T20:08:19.970Z",
+          "reviewedFiles": {
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-provenance.json": "f13ee290eaf0e3e1220cc3929c07eafe84acd3a90a6e29f6e9502c301296e30b",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6-range-headers.zip": "1d8b024d9bb88af172e943273e5bd4dff66a0bbc66b0410f32bc65ee576ad05c",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/LICENSE": "5537d4d10b76b81b6e8dfd8b644480a4b1efa332fbb0cdb61126c5be781ef7b4",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/fenwicktree": "1930647b3fbf79a49e5b47f294372924b9af6ac5deb24df15428b9e042122370",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/fenwicktree.hpp": "b31862994a547ef34f1f7c68136ed6bcab66bd402371390acc8a21cb24a01bb9",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/internal_bit": "d6f98d5e58cbb741457eeb22b82325fe21a20364d98b307fb1515d99a4b05c15",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/internal_bit.hpp": "50424c02770861540b977b81727af496d41805f3543e47b0dfc6d3bbb98bb81e",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/internal_type_traits": "502e0352f7710940687521f51f0b9efdded15b698c9445cb7537d080c137d405",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/internal_type_traits.hpp": "52c1c0d56535043c2b8f2f776d534fd8e931cf92a511d697fb56649cd4935000",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/lazysegtree": "f8ab4f39585e8072a0e3f580ff7d70b5f1e50f366f7940d2d1397bdeff8d294d",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/lazysegtree.hpp": "3685280a17ef0d8cd3c3510b1a6b494fa674debfc3c8651c87cf50c77cfe09da",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/segtree": "9b8f38b0507fcb7c2fab5540867afd2818ace320f31bb5019126dd2afaa207ff",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/ac-library-v1.6/atcoder/segtree.hpp": "6b959283e1faeaa3de5b473eee5e774220eee60a89fe4b483ce26e652532dabb",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/range_library.cpp": "e827ece695f15a55e021e1ac1c958f3fb4cb2777efa967e472683a35bf64c139",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/range_library_reference.py": "c8aa12e1f4d1b35fa972d23d0e0c052e17e64d9c03f0bbe2c838e7c5c2420c64",
+            "public/learn-assets/segment-trees-fenwick-trees-range-queries/range_query_mechanisms.py": "9413acd5339f0c15c9a0dc3d6a03313dbe7bd07487e7efa081d7731fffd9f029",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/MechanismProgram.jsx": "347fde8eefd4ce624c0db36597d4a421412a7c70a60e4a553a708f30f4b9d920",
+            "src/learn/components/lesson-labs/RangeDequeLabs.jsx": "2b9775dc565e0aeacdeda5044e197581e13939c6084ebf03d593ae115b82d8b7",
+            "src/learn/components/lesson-labs/RangeQueryLabs.jsx": "0b71795717efb3b0480a6814059f67b0063cd5e4638b92e95beeb4177a537713",
+            "src/learn/components/lesson-labs/RangeQueryLibraryBridge.jsx": "8a37ce9dbd87632574ecb59c2d4f0f3ff65c96187c01a1ddca95638f6e9b3a5c",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/mechanism-program.css": "a2758dfc67cd54052aebf4f753b08fa66a054766da862bdb9aa6fa0c54e83316",
+            "src/learn/components/lesson-labs/range-deque-labs.css": "a48a322dd0cfbc7ce4ffb82b19a4757d50ffecf831c6a1f223b934c4ba4a16a9",
+            "src/learn/components/lesson-labs/range-query-labs.css": "bc92ad1faed5a34378e50e17627575682dd33112da3ec21f86cbd303ce6da7bf",
+            "src/learn/data/curriculum/blueprints/segment-trees-fenwick-trees-range-queries.js": "f1cb8704449a70142d23216aac7a207e9357a330350e7005825027bf4e350db9",
+            "src/learn/data/practice/segment-trees-fenwick-trees-range-queries.js": "bdf62a7e31ecec6f1fe9c06ec6088b2985cd1ad944533744de665c2d31292d61",
+            "src/learn/data/range-deque-models.js": "b55835f4b29ffab6c2a6147f1a312fc7cec5131b93594dbd35b7f530643f785e",
+            "src/learn/data/range-query-examples.js": "da98e9b037ca8f5863983772c4cadf29c14caa55c6538b17fa8e09598f883ec1",
+            "src/learn/data/range-query-library-output.json": "23f7c980b277b5df898f9ef2f227b05eb7908d72ddedd21ad0ec66348d304b33",
+            "src/learn/data/range-query-models.js": "5944d2dd0ca621c8cca9e78a5115317a2a4435047cb28bc54264a30d1053877e",
+            "src/learn/data/topics/segment-trees-fenwick-trees-range-queries.jsx": "6466ca9179125054f9a40032e713f76644bbd60ec1b95322a00b744943fde55e",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+          }
+        },
+        "nextAction": "Scoped implementation-depth revision complete; retain source-bound evidence. User acceptance remains separate."
+      }
+    ],
+    "nextAction": "Skill-conformance corrections applied (see review.md Corrections); awaiting independent closure review of the six material findings and four core diagram gaps."
+  }
+}

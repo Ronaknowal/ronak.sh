@@ -10,12 +10,12 @@
     "Constructed signed maps match allnative cases; all80saved class scores reconstruct independently"
   ],
   "sources": {
-    "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx": "1930fb8b84725d60380bc69c54cd934c21b4c1bbf7698f55a62ea6883b878545",
-    "src/learn/components/lesson-labs/LandmarkArchitectureLabs.jsx": "f0e3747cb5067975e4a9e7bed240f842c49a9513c5418ced9cd8d66e4e174843",
-    "src/learn/components/lesson-labs/landmark-architectures.css": "dd9c6afc446e87e8520f8d4121eda867714bcf9f0269ed26b0f5de3753506674",
-    "src/learn/data/landmark-architecture-models.js": "3770bbbfb9426b2ba4870a753c6918088542114b0497bf7e16f242279723be28",
-    "src/learn/data/landmark-architecture-measurements.json": "4f2e93335ec3ce52affbf903514cda7211c37bd42f9b60d77cc86e131bc9a7dc",
-    "scripts/generate-landmark-architecture-lesson.mjs": "f18be9f2d63c86d7a51df1fa0dd1fdc4e241a12871b87fd3cdc3b4abebeb459b"
+    "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx": "f998330f275a6b5ccdf4d7e757411b20945117b127f8e260d61d93fa90e262ac",
+    "src/learn/components/lesson-labs/LandmarkArchitectureLabs.jsx": "b0403450f2bed931e01ff55b20c20648539a6241802dfe6c2b0281970a744317",
+    "src/learn/components/lesson-labs/landmark-architectures.css": "f8225a14533cf221cd30016f365c6298348880224bf39ba90c85e938a02a9167",
+    "src/learn/data/landmark-architecture-models.js": "f75253f9afcd2b933b2db0d1a46647817067117f5e9355163accb8ef99795d23",
+    "src/learn/data/landmark-architecture-measurements.json": "fd07f3545fa4eb84637da8297fd0551404e462ffd2b6cd425f1f5c3b04099876",
+    "scripts/generate-landmark-architecture-lesson.mjs": "b8eb4c515d69832136869468658bca400b24980d6ee30d13fccdf00741addf4d"
   },
   "limits": "Author model/content source checks. Native execution, independent review and browser integration have separate records."
 }

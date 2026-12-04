@@ -1,7 +1,7 @@
 """Complete mask-contract checks and a locked-feature customization.
 
-Run with compatible torch/torchvision installations. The website's retained
-verification uses PyTorch 2.14 and Torchvision 0.29 on CPU.
+Run with compatible torch/torchvision installations. These checks pass with
+PyTorch 2.14 and Torchvision 0.29 on CPU, and with PyTorch 2.6 and Torchvision 0.21.
 """
 import json
 import torch

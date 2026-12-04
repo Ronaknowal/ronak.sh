@@ -1,0 +1,244 @@
+{
+  "topicId": "hidden-markov-models-hmm",
+  "row": {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/hidden-markov-models-hmm/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-02T01:36:15.106Z",
+      "manuscript": "src/learn/data/topics/hidden-markov-models-hmm.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/HmmFigures.jsx",
+      "files": {
+        "src/learn/data/topics/hidden-markov-models-hmm.jsx": "c69ca6e4284d62ea42d43cc1ce3f23e8e2053203ff4d777e6d1cd8926a423562",
+        "src/learn/components/lesson-labs/HmmFigures.jsx": "b01351b3410211f01ccd1f989d08a2b1ff2703ff9dbb765e8e9684344ad86dec",
+        "src/learn/components/lesson-labs/HmmLabs.jsx": "aeb8ceeec8c51df0f48ddae4c0b3a27fd17b549b450a5835ab3a867ca751ad3b",
+        "src/learn/components/lesson-labs/HmmShared.jsx": "aced9bbc841447870f501c03b381e18b789d87329a4356e75bf3694877267c67",
+        "src/learn/components/lesson-labs/hmm-labs.css": "875f57bfc51ce13479142b8ca204c692109c019225102b8b8ed80dff535f6286",
+        "src/learn/data/hmm-models.js": "c95862823b41c2c98d56779325eae1bd47b33f4ccf2b9fa0eab165f48df7765c",
+        "src/learn/data/hmm-data.js": "fc643316a5aab4410de82f984c6e4032baa9dbf74ba116c000bafdf8ecc4d697",
+        "src/learn/data/hmm-examples.js": "f71c54d52f0453f9c63d3eace0c7b7b549b6c1e5c8f4ea893b3c9f42dc4e05f4",
+        "public/learn-assets/hmm/hmm-experiments.py": "297d81b6f916dea997a6165ec3eabe232b71990103043b79c3f0df816542ecdd",
+        "public/learn-assets/hmm/hmmlearn-examples.py": "23af1dd563ea3bef1b9b46d0abb925c2b5e9bde1c402ed38722ab0ed5c9d107a",
+        "public/learn-assets/hmm/ewt-sequences.json": "e801e665c4e2a6fa002e04ebb52b00b4fbc1421c7f029494565c0ecbaa016a4d",
+        "public/learn-assets/hmm/ATTRIBUTION.txt": "e7547cdabb27c238d75db9883ae865ce6e0d2c6225dad5559d10c09b0513c6da"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "completedAt": "2026-09-26T16:12:07.895Z",
+      "reviewedFiles": {
+        "src/learn/data/topics/hidden-markov-models-hmm.jsx": "88b5926fac579e4a0b1dc21ddb096a9eaab8c9c952d2361e0efce19fa4a9525e",
+        "docs/teaching/concept-intuition/hidden-markov-models-hmm/review.md": "dd79a79d1e47fd132e4707f3443cf5c1b6876f1f69778d073b6e5bd3d7815f0c",
+        "docs/teaching/concept-intuition/hidden-markov-models-hmm/author-checks.json": "a3a749990cb1822dfb54db8d640626da55874c0ed6f00f893ff83fbfa5887f8b",
+        "src/learn/data/curriculum/blueprints/hidden-markov-models-hmm.js": "4ba0ec3175d943ece90189af1bd954d7862faefe79e275427cda00701aa94db8",
+        "src/learn/data/hmm-examples.js": "dca59ca58572cd00199984784e2e21c9a922549855fd27729b912abfe8d325aa",
+        "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92",
+        "docs/teaching/concept-intuition/hidden-markov-models-hmm/independent-checks.json": "ec4c58ea36e294a1e3c6d85f782f7f8397bc4f106ba5ba4a984078afe21fa96d",
+        "docs/teaching/concept-intuition/hidden-markov-models-hmm/independent-review.md": "ab31c247021e30a4fab520eef64933fe6d7cb193a5984a4493024008c35d91e9",
+        "docs/teaching/concept-intuition/hidden-markov-models-hmm/browser-checks.json": "01eed60e293eae1c120a4d5632ded2df33b82fe4050c6892b1f2267bbb00680c",
+        "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+        "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+        "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+        "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+        "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+        "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+        "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+        "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+        "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+        "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+        "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+        "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+        "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+        "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+        "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+        "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+        "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+      },
+      "evidence": {
+        "author": "docs/teaching/concept-intuition/hidden-markov-models-hmm/author-checks.json",
+        "independent": "docs/teaching/concept-intuition/hidden-markov-models-hmm/independent-checks.json",
+        "browser": "docs/teaching/concept-intuition/hidden-markov-models-hmm/browser-checks.json",
+        "integration": "docs/teaching/concept-intuition/integration-checks.json"
+      },
+      "presentationReviews": [
+        "docs/teaching/lesson-navigation/presentation-review.json",
+        "docs/teaching/lesson-endings/presentation-review.json",
+        "docs/teaching/lesson-code-access/presentation-review.json",
+        "docs/teaching/lesson-code-access/copy-feedback-review.json"
+      ]
+    },
+    "nextAction": "Independent closure review of the skill-conformance corrections (docs/teaching/skill-conformance-review/hidden-markov-models-hmm/review.md), then record implementation completion.",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/drafts/hidden-markov-models-hmm/design.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/hidden-markov-models-hmm/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/hidden-markov-models-hmm/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/hidden-markov-models-hmm/calculated-inputs.json": "d05a1926402b07a36bb994ac9c0614df417c4bccfc35c8902b8438fec61268f9",
+            "docs/teaching/drafts/hidden-markov-models-hmm/data-provenance.md": "c9f6acbe5943df0f09d0cba6c7c00648f371d35bb13d591aafb157f61d8a40ed",
+            "docs/teaching/drafts/hidden-markov-models-hmm/data-sources.json": "823bc17d95f6bc22a80ce857b6c53841fb6872aa04c10769feb5521c3f5a032a",
+            "docs/teaching/drafts/hidden-markov-models-hmm/design.md": "ae06dc769e70cfe472c622c945093543392a5e1d162360ee700f877ab6aceb21",
+            "docs/teaching/drafts/hidden-markov-models-hmm/ewt-sequences.json": "e801e665c4e2a6fa002e04ebb52b00b4fbc1421c7f029494565c0ecbaa016a4d",
+            "docs/teaching/drafts/hidden-markov-models-hmm/hmm-experiments.py": "25e7e4016c5420b7aae33a21e869275564d6951bc22865fd173f566c1d7b2f77",
+            "docs/teaching/drafts/hidden-markov-models-hmm/hmmlearn-examples.py": "991ccca13385eb983d1364fb736bc4a5ac2640a05ef375bab5dae257fb8f033e",
+            "docs/teaching/drafts/hidden-markov-models-hmm/lesson.md": "d79e5e4a20eb6aea4247cdabe805ce1c018d3849cdf9ef19953119fbfe5a28fb",
+            "docs/teaching/drafts/hidden-markov-models-hmm/visual-specifications.md": "a4c9e04d23edfb42cf88966d874507ba5b89e79d794173dce13b4ec3399fa66f"
+          },
+          "completedAt": "2026-09-12T14:29:38.374Z",
+          "correctedAt": "2026-09-16T15:16:51.888983+00:00",
+          "corrections": "Phase two appended its implementation section and the disposition of the independent review to the design record. The manuscript, visual specifications, recorded calculations, provenance and dataset are unchanged."
+        },
+        "implementation": {
+          "status": "complete",
+          "reviewedFiles": {
+            "src/learn/data/topics/hidden-markov-models-hmm.jsx": "f93d52d857cb90fe9fe40943f2bd2bdb14b2f08e97816c37da8ecc923847324b",
+            "src/learn/data/hmm-models.js": "5d2d8fe6c5be6ded73a7ff80146895db8e5e11a9a67e24a9b8a8c923e74a9624",
+            "src/learn/data/hmm-data.js": "8af3a3bcd2cfcdc280102ded1fc2dc3d24c3da60cf7079e0e65bf49dae3b837b",
+            "src/learn/data/hmm-examples.js": "4b8be65ed0ba6380b3f1e4ec8a0c4251ebade58d657239621d11a3a993273c44",
+            "src/learn/components/lesson-labs/HmmShared.jsx": "4a8131962f8b0d45e0b007ac98d525bf45c5a107cfdc592af16cf2576d13469b",
+            "src/learn/components/lesson-labs/HmmLabs.jsx": "af6f6b9aee00a0a2df02d0ea393af1df0db37ac82a9a26bde9062951348601fb",
+            "src/learn/components/lesson-labs/HmmFigures.jsx": "fae283d7e010e167a54ad7c2787bf74b5451da601d46071ed501b35ca09f5565",
+            "src/learn/components/lesson-labs/hmm-labs.css": "086d0ee02371f5e62241daae2b899b72c6c2a5941397a3ebccf86c8c4cfa0ddf",
+            "src/learn/data/curriculum/blueprints/hidden-markov-models-hmm.js": "405c2ae4424e47b94fca1ee404535aef4b4c142297954d8116f5e390f479e839",
+            "public/learn-assets/hmm/ATTRIBUTION.txt": "6ad4ef6e4197b5a350f7669fcd68944501f5ad78eef5d43f9be83ecb36f1e2ba",
+            "public/learn-assets/hmm/ewt-sequences.json": "e801e665c4e2a6fa002e04ebb52b00b4fbc1421c7f029494565c0ecbaa016a4d",
+            "public/learn-assets/hmm/hmm-experiments.py": "25e7e4016c5420b7aae33a21e869275564d6951bc22865fd173f566c1d7b2f77",
+            "public/learn-assets/hmm/hmmlearn-examples.py": "991ccca13385eb983d1364fb736bc4a5ac2640a05ef375bab5dae257fb8f033e"
+          },
+          "completedAt": "2026-09-16T15:16:51.888983+00:00",
+          "evidence": [
+            "docs/teaching/evidence/hmm-models.json",
+            "docs/teaching/evidence/hmm-native.json",
+            "docs/teaching/evidence/hmm-data.json",
+            "docs/teaching/evidence/hmm-browser.json",
+            "docs/teaching/HMM-INDEPENDENT-REVIEW.md"
+          ]
+        },
+        "nextAction": "Sequential implementation audit closed 16 September 2026; see docs/teaching/CLASSICAL-ML-IMPLEMENTATION-AUDIT.md. Both phases remain complete; reuse source-current evidence. User acceptance is separate."
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.012Z",
+          "manuscript": "src/learn/data/topics/hidden-markov-models-hmm.jsx",
+          "visualSpecifications": "docs/teaching/drafts/hidden-markov-models-hmm/live-exploration.md",
+          "files": {
+            "src/learn/data/topics/hidden-markov-models-hmm.jsx": "466789ee993a24f125db87cdff21ef7ce37d0f590449b1710556dcb876bde6c6",
+            "docs/teaching/drafts/hidden-markov-models-hmm/live-exploration.md": "ac68fdd91dbf39eebffb0abb222bc6c4b67c50c73dbde4f0a6bc9b484ffb6a56",
+            "src/learn/data/curriculum/blueprints/hidden-markov-models-hmm.js": "177ddd8759537032dd38fa76fc46c6d2aae3bfd8b3dc25b3361bb95a4b0e497d",
+            "docs/teaching/drafts/hidden-markov-models-hmm/calculated-inputs.json": "d05a1926402b07a36bb994ac9c0614df417c4bccfc35c8902b8438fec61268f9",
+            "docs/teaching/drafts/hidden-markov-models-hmm/data-provenance.md": "c9f6acbe5943df0f09d0cba6c7c00648f371d35bb13d591aafb157f61d8a40ed",
+            "docs/teaching/drafts/hidden-markov-models-hmm/data-sources.json": "823bc17d95f6bc22a80ce857b6c53841fb6872aa04c10769feb5521c3f5a032a",
+            "docs/teaching/drafts/hidden-markov-models-hmm/design.md": "304682db26c978bab16f404973c8cd196e35462d647485e680eb21e7170de263",
+            "docs/teaching/drafts/hidden-markov-models-hmm/ewt-sequences.json": "e801e665c4e2a6fa002e04ebb52b00b4fbc1421c7f029494565c0ecbaa016a4d",
+            "docs/teaching/drafts/hidden-markov-models-hmm/hmm-experiments.py": "25e7e4016c5420b7aae33a21e869275564d6951bc22865fd173f566c1d7b2f77",
+            "docs/teaching/drafts/hidden-markov-models-hmm/hmmlearn-examples.py": "991ccca13385eb983d1364fb736bc4a5ac2640a05ef375bab5dae257fb8f033e",
+            "docs/teaching/drafts/hidden-markov-models-hmm/lesson.md": "339abb3be3b744b26a51cc6e11da0f108797822f9d27c33330715c7740c6107e",
+            "docs/teaching/drafts/hidden-markov-models-hmm/visual-specifications.md": "5126e2a8cd627999836b07cbfb97c1ae704ead64c27b8cf2c65136138757884d",
+            "src/learn/data/hmm-examples.js": "4b8be65ed0ba6380b3f1e4ec8a0c4251ebade58d657239621d11a3a993273c44"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.024Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/hidden-markov-models-hmm.jsx": "466789ee993a24f125db87cdff21ef7ce37d0f590449b1710556dcb876bde6c6",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/HmmLabs.jsx": "405df356438e0dcc418bcbdf6f7bb7811851f37afab433b36837a5c9650cd561",
+            "src/learn/data/hmm-models.js": "5d2d8fe6c5be6ded73a7ff80146895db8e5e11a9a67e24a9b8a8c923e74a9624",
+            "src/learn/data/hmm-data.js": "8af3a3bcd2cfcdc280102ded1fc2dc3d24c3da60cf7079e0e65bf49dae3b837b",
+            "src/learn/components/lesson-labs/HmmFigures.jsx": "fae283d7e010e167a54ad7c2787bf74b5451da601d46071ed501b35ca09f5565",
+            "src/learn/components/lesson-labs/HmmShared.jsx": "6abd0d8fc78049a612a122ec76b5ef7105512e8bcdd1c3838921f85cacdcab90",
+            "src/learn/components/lesson-labs/LiveInvestigationState.js": "6ab50dd99db7c00d09a0a36057f584f516e93958b5d935b0bcdada076b60dd16",
+            "src/learn/components/lesson-labs/hmm-labs.css": "086d0ee02371f5e62241daae2b899b72c6c2a5941397a3ebccf86c8c4cfa0ddf",
+            "src/learn/data/hmm-examples.js": "4b8be65ed0ba6380b3f1e4ec8a0c4251ebade58d657239621d11a3a993273c44",
+            "src/learn/data/curriculum/blueprints/hidden-markov-models-hmm.js": "177ddd8759537032dd38fa76fc46c6d2aae3bfd8b3dc25b3361bb95a4b0e497d"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/concept-intuition/hidden-markov-models-hmm/review.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:07:53.527Z",
+          "manuscript": "src/learn/data/topics/hidden-markov-models-hmm.jsx",
+          "visualSpecifications": "docs/teaching/concept-intuition/hidden-markov-models-hmm/review.md",
+          "files": {
+            "src/learn/data/topics/hidden-markov-models-hmm.jsx": "88b5926fac579e4a0b1dc21ddb096a9eaab8c9c952d2361e0efce19fa4a9525e",
+            "docs/teaching/concept-intuition/hidden-markov-models-hmm/review.md": "dd79a79d1e47fd132e4707f3443cf5c1b6876f1f69778d073b6e5bd3d7815f0c",
+            "docs/teaching/concept-intuition/hidden-markov-models-hmm/author-checks.json": "a3a749990cb1822dfb54db8d640626da55874c0ed6f00f893ff83fbfa5887f8b",
+            "src/learn/data/curriculum/blueprints/hidden-markov-models-hmm.js": "4ba0ec3175d943ece90189af1bd954d7862faefe79e275427cda00701aa94db8",
+            "src/learn/data/hmm-examples.js": "dca59ca58572cd00199984784e2e21c9a922549855fd27729b912abfe8d325aa",
+            "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:12:07.895Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/hidden-markov-models-hmm.jsx": "88b5926fac579e4a0b1dc21ddb096a9eaab8c9c952d2361e0efce19fa4a9525e",
+            "docs/teaching/concept-intuition/hidden-markov-models-hmm/review.md": "dd79a79d1e47fd132e4707f3443cf5c1b6876f1f69778d073b6e5bd3d7815f0c",
+            "docs/teaching/concept-intuition/hidden-markov-models-hmm/author-checks.json": "a3a749990cb1822dfb54db8d640626da55874c0ed6f00f893ff83fbfa5887f8b",
+            "src/learn/data/curriculum/blueprints/hidden-markov-models-hmm.js": "4ba0ec3175d943ece90189af1bd954d7862faefe79e275427cda00701aa94db8",
+            "src/learn/data/hmm-examples.js": "dca59ca58572cd00199984784e2e21c9a922549855fd27729b912abfe8d325aa",
+            "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92",
+            "docs/teaching/concept-intuition/hidden-markov-models-hmm/independent-checks.json": "ec4c58ea36e294a1e3c6d85f782f7f8397bc4f106ba5ba4a984078afe21fa96d",
+            "docs/teaching/concept-intuition/hidden-markov-models-hmm/independent-review.md": "ab31c247021e30a4fab520eef64933fe6d7cb193a5984a4493024008c35d91e9",
+            "docs/teaching/concept-intuition/hidden-markov-models-hmm/browser-checks.json": "01eed60e293eae1c120a4d5632ded2df33b82fe4050c6892b1f2267bbb00680c",
+            "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+            "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+            "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+            "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+          },
+          "evidence": {
+            "author": "docs/teaching/concept-intuition/hidden-markov-models-hmm/author-checks.json",
+            "independent": "docs/teaching/concept-intuition/hidden-markov-models-hmm/independent-checks.json",
+            "browser": "docs/teaching/concept-intuition/hidden-markov-models-hmm/browser-checks.json",
+            "integration": "docs/teaching/concept-intuition/integration-checks.json"
+          },
+          "presentationReviews": [
+            "docs/teaching/lesson-navigation/presentation-review.json",
+            "docs/teaching/lesson-endings/presentation-review.json",
+            "docs/teaching/lesson-code-access/presentation-review.json",
+            "docs/teaching/lesson-code-access/copy-feedback-review.json"
+          ]
+        },
+        "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+      }
+    ]
+  }
+}

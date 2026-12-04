@@ -1,23 +1,31 @@
-# Digits source used by the autodiff example
+# digits-400.csv: source and transformations
 
-The accompanying digits-400.csv is byte-identical to the Perceptrons packet's retained fixture and full provenance (reproduced below), SHA256 `a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672`.
+This file holds the 400 handwritten-digit images used by teaching-autodiff.py. It is the same file the Perceptrons lesson uses. SHA-256 `a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672`, 61,444 bytes.
 
-Source: E.Alpaydin and C.Kaynak,1998, [UCI Optical Recognition of Handwritten Digits](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+), DOI[10.24432/C50P49](https://doi.org/10.24432/C50P49), [CC BY4.0](https://creativecommons.org/licenses/by/4.0/). License, source pixel construction and loader description were inspected12September2026.
+## Source and licence
 
-Selection: first40images of each class0…9 in scikit-learn1.9.1load_digits, concatenated by class,400rows. Added source_id=originalrow+1 and column namespixel_0…63,digit. Pixels are unmodified integer counts0…16 in row-major8×8order. Data measures digit images formed by block counts from handwritten source bitmaps. source_id is an identifier, never an input feature.
+E. Alpaydin and C. Kaynak, 1998, [Optical Recognition of Handwritten Digits](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+), UCI Machine Learning Repository, DOI [10.24432/C50P49](https://doi.org/10.24432/C50P49), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep this attribution with the file if you share it.
 
-This is a selected subset of the historical UCI test partition; the instructional split newly uses280train/120validation, stratifylabels andrandom_state22. It is not the original writer-separated benchmark, a new independent test, or evidence of unseen-writer generalization. The program divides by known pixel bound16; there is no learned preprocessing statistic or runtime dataset download.
+The images come through scikit-learn's [`load_digits()`](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html), which returns 1,797 images from the historical UCI **test** partition.
 
-Copying this small input into the packet makes its download self-contained. Keep attribution and selection limitations with it on publication. XOR rows, gradient fixtures and finite-difference examples are constructed mathematical examples, not observations from this dataset.
+## Selection
 
+For each digit 0 to 9, the file takes the first 40 images with that label in `load_digits()` order and concatenates the ten groups: 400 rows, no missing values. These are real observed images, not synthetic digits. The selection is balanced by label, so it is not a random sample of the original collection.
 
-# Digits fixture provenance
+## Columns
 
-- Source: E.Alpaydin and C.Kaynak,1998, [Optical Recognition of Handwritten Digits](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+), UCI, DOI[10.24432/C50P49](https://doi.org/10.24432/C50P49). Source dataset page states [CC BY4.0](https://creativecommons.org/licenses/by/4.0/) and was inspected12September2026.
-- Distribution used: scikit-learn1.9.1 `load_digits()`,1797images, explicitly the historical UCI **test** partition. Our exercise repartitions a subset; it is not the original writer-separated benchmark. [Loader documentation](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) and local DESCR were inspected.
-- Selection: for each label0…9, take the first40positions in source order with that label; concatenate these ten groups. These are actual observed images, not synthetic digits. Balanced selection uses labels and is not a random sample of the original collection. There are400rows, no missing data.
-- `source_id` is original zero-based load_digits row position plus1, for identification only. `pixel_0`…`pixel_63` contain unmodified integer counts0…16 in row-major8×8 order. `digit` is the actual label0…9. Pixel counts originate from4×4 blocks of32×32 binary bitmaps, not the display grayscale alone.
-- Transformations: subset selection; added stable source ID and descriptive column names; integer CSV serialization. No feature fitting or pixel modification. The program divides values by the known bound16. Train/validation split uses stratify=labels,random_state22,test_size120, giving28train/12validation per class. Every source ID is retained in digits-400.csv; the program reproduces the instructional split.
-- Size61,444bytes. SHA256 `a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672`.
-- The supplied CSV lets the lesson run offline after package installation. Carry this attribution and transformation record with downloadable data. No writer IDs are present in this fixture; do not claim writer-independent transfer.
-- Constructed Boolean examples, coefficient edits and activation curves are explicitly mathematical teaching fixtures, not UCI observations. Numerical outputs retain package versions in calculated-inputs.json.
+- `source_id`: the image's zero-based row position in `load_digits()` plus 1. It identifies the image and is never used as an input feature.
+- `pixel_0` to `pixel_63`: unmodified integer counts from 0 to 16 in row-major 8 × 8 order. Each count is the number of set pixels in a 4 × 4 block of the original 32 × 32 binary bitmap.
+- `digit`: the label, 0 to 9.
+
+## Transformations
+
+Subset selection, the added `source_id`, descriptive column names and integer CSV serialisation. Pixel values are not changed. The programme divides them by the known bound 16; nothing is fitted to the data before training, and nothing is downloaded at run time.
+
+The programme splits the 400 rows into 280 training and 120 validation images with `stratify=labels` and `random_state=22`, giving 28 training and 12 validation images per digit.
+
+## Limitations
+
+This is a repartitioned subset of the historical UCI test partition. It is not the original writer-separated benchmark and not a new independent test set. The file has no writer IDs, so results on it say nothing about generalisation to unseen writers.
+
+The XOR rows, gradient-check inputs and finite-difference examples in the lesson are constructed mathematical examples, not observations from this dataset.

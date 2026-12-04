@@ -1,21 +1,20 @@
 /* Convolution lesson: labs and prose in one reading flow (see lesson-flow.css and
-   convolution-foundations.css for the colour vocabulary). */
+   convolution-foundations.css for the colour vocabulary). Nothing scrolls sideways: rulers,
+   grids and drawings share the column width. */
 .convolution-lesson { color: #ddd; overflow-wrap: anywhere; }
 .convolution-lesson a { color: #e4b752; text-underline-offset: 3px; }
 .convolution-lesson li { line-height: 1.8; margin-block: 8px; }
 .convolution-lesson details { margin-block: 20px; }
 .convolution-lesson summary { cursor: pointer; color: #edc572; line-height: 1.7; }
 .convolution-lesson :focus-visible { outline: 2px solid #e4b752; outline-offset: 3px; }
-.convolution-lesson .neural-table-scroll { background: transparent; }
-.convolution-lesson .neural-table-scroll th,
-.convolution-lesson .neural-table-scroll td { border-color: #444; }
 
 .cl-label { margin: 0.6rem 0 0.35rem; font-size: 0.85rem; color: #d2d2d2; line-height: 1.4; }
+.cl-legend { margin: 0.4rem 0 0; font-size: 0.8rem; color: #b5b5b5; line-height: 1.5; }
 
 /* Indexed rows of values. */
 .cl-rail ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.cl-rail li { display: grid; gap: 4px; margin: 0; min-width: 3rem; padding: 6px 8px; border: 1px solid #444; border-radius: 3px; text-align: center; }
-.cl-rail li span { font-size: 0.7rem; color: #a8a8a8; }
+.cl-rail li { display: grid; gap: 4px; margin: 0; min-width: 3rem; padding: 6px 8px; border: 1px solid #444; border-radius: 3px; text-align: center; line-height: 1.3; }
+.cl-rail li span { font-size: max(12px, 0.7rem); color: #a8a8a8; }
 .cl-rail strong { font-size: 0.9rem; font-variant-numeric: tabular-nums; font-weight: 500; }
 .cl-rail li.is-positive { background: rgba(228, 183, 82, 0.16); border-color: #8c7337; }
 .cl-rail li.is-negative { background: rgba(131, 180, 232, 0.16); border-color: #557696; }
@@ -23,52 +22,110 @@
 .cl-rail li.is-traced strong { font-weight: 700; }
 .cl-input li { border-color: var(--cv-input, #7dd5e9); }
 .cl-computed li { border-color: var(--cv-computed, #c7a5ee); }
-.cl-grad li { border: 1px dashed var(--cv-grad, #f0965a); }
-.cl-grad strong { color: var(--cv-grad, #f0965a); }
-.cl-sum li { border-width: 2px; }
+.cl-rail li.is-max { border-bottom: 4px double #c7a5ee; }
 .cl-mode { min-width: 0; }
 
-/* One-axis rulers. */
-.cl-ruler-scroll { max-width: 100%; overflow-x: auto; padding: 4px; }
-.cl-ruler { display: flex; flex-wrap: nowrap; gap: 4px; margin: 0.5rem 0; }
-.cl-ruler span { display: grid; align-content: start; justify-items: center; min-width: 2.2rem; min-height: 3.2rem; padding: 4px 2px; border: 1px solid #555; border-radius: 3px; font-size: 0.85rem; }
-.cl-ruler-tight span { min-width: 1.6rem; min-height: 2rem; }
-.cl-ruler small { font-size: 0.68rem; color: #a8a8a8; }
-.cl-ruler em { font-style: normal; font-size: 0.66rem; color: #f4f4f4; }
+/* Two drawings side by side while each still gets about 300 px. */
+.cl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+@container (max-width: 620px) { .cl-pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* One-axis rulers: equal cells that share the column; label text never below 12 px. */
+.cl-ruler { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; grid-template-columns: repeat(var(--cells), minmax(0, 1fr)); gap: 3px; max-width: calc(var(--cells) * 2.6em); }
+.cl-ruler li { display: grid; align-content: start; justify-items: center; gap: 2px; margin: 0; min-width: 0; padding: 4px 0; border: 1px solid #555; border-radius: 3px; line-height: 1.25; }
+.cl-ruler small { font-size: clamp(12px, 2.7cqi, 0.7rem); color: #a8a8a8; font-variant-numeric: tabular-nums; }
+.cl-ruler b { font-weight: 600; font-size: clamp(12px, 3.2cqi, 0.9rem); min-height: 1.2em; }
 .cl-ruler .is-input { border-color: var(--cv-input, #7dd5e9); }
 .cl-ruler .is-padding { border-style: dashed; color: #8a8a8a; background: #141414; }
 .cl-ruler .is-hole { border-style: dashed; color: #8a8a8a; }
-.cl-ruler .is-traced { outline: 3px solid var(--cv-trace, #f4f4f4); outline-offset: -3px; font-weight: 700; background: rgba(125, 213, 233, 0.14); }
+.cl-ruler .is-traced { outline: 3px solid var(--cv-trace, #f4f4f4); outline-offset: -3px; background: rgba(125, 213, 233, 0.2); }
+.cl-ruler .is-traced b, .cl-ruler .is-traced small { color: #fff; font-weight: 700; }
+/* The 32-pixel trace folds into rows of eight (sixteen in a wide column). */
+.cl-ruler.cl-ruler-fold { --cells: 8 !important; }
+.cl-ruler.cl-ruler-fold b { display: none; }
+.cl-ruler.cl-ruler-fold small { font-size: clamp(12px, 3.4cqi, 0.75rem); padding-block: 0.3em; }
+@container (min-width: 700px) { .cl-ruler.cl-ruler-fold { --cells: 16 !important; } }
 
 /* Signed value grids (value-grid rule: amber positive, blue negative, numbers shown). */
 .cl-grid-block { min-width: 0; }
-.cl-grid-scroll { overflow-x: auto; max-width: 100%; padding: 2px; }
-.cl-grid { display: grid; grid-template-columns: repeat(var(--columns), minmax(2.2rem, 1fr)); gap: 3px; max-width: 26rem; }
-.cl-grid span { display: grid; place-items: center; min-height: 2rem; border: 1px solid #3a3a3a; border-radius: 2px; font-size: 0.7rem; font-variant-numeric: tabular-nums; white-space: nowrap; padding: 1px; }
+.cl-grid { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 2px; max-width: min(100%, calc(var(--columns) * 2.3em)); }
+.cl-grid span { display: grid; place-items: center; min-width: 0; aspect-ratio: 1; border: 1px solid #3a3a3a; border-radius: 2px; font-size: clamp(12px, calc(26cqi / var(--columns)), 0.7rem); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; padding: 0; letter-spacing: -0.02em; }
+.cl-pair .cl-grid span { font-size: clamp(12px, calc(13cqi / var(--columns)), 0.7rem); }
+@container (max-width: 620px) { .cl-pair .cl-grid span { font-size: clamp(12px, calc(26cqi / var(--columns)), 0.7rem); } }
+.cl-ink-grid span { background: rgba(236, 236, 236, calc(var(--ink) * 0.55)); color: #fff; border-color: #4a4a4a; }
 
 /* Influence profile. */
 .cl-profile { height: 150px; display: flex; gap: 2px; align-items: end; border-bottom: 1px solid #777; margin-top: 0.5rem; }
 .cl-profile > span { flex: 1; height: 100%; display: flex; align-items: end; }
 .cl-profile i { display: block; width: 100%; min-height: 1px; background: #6c6c6c; }
 .cl-profile i.is-kept { background: #c7a5ee; }
-.cl-axis { display: flex; justify-content: space-between; font-size: 0.8rem; color: #a8a8a8; margin: 0.3rem 0 0; }
+.cl-axis { position: relative; height: 1.5em; font-size: 0.8rem; line-height: 1.5; color: #a8a8a8; margin: 0.3rem 0 0; }
+.cl-axis > span { position: absolute; top: 0; white-space: nowrap; }
+.cl-axis > span:nth-child(1) { left: 0; }
+.cl-axis > span:nth-child(2) { left: 50%; transform: translateX(-50%); }
+.cl-axis > span:nth-child(3) { right: 0; }
 
-/* Recorded training trace. */
-.cl-trace { display: block; width: 100%; height: auto; max-width: 560px; margin: 0.5rem 0; }
-.cl-trace text { fill: #ddd; font-size: 12px; }
-.cl-trace .cl-axis-label { fill: #a8a8a8; font-size: 11px; }
-.cl-series-run polyline { stroke: #c7a5ee; stroke-width: 2.2; }
+/* SVG drawings in these labs: viewBox text sizes, scaled with the reading text. */
+.convolution-lesson svg.cl-svg { display: block; width: 100%; height: auto; margin: 0.25rem 0; }
+.convolution-lesson svg.cl-routes { max-width: 24em; }
+.convolution-lesson svg.cl-scatter-svg { max-width: 24em; }
+.convolution-lesson svg.cl-trace { max-width: 26em; }
+.convolution-lesson svg.cl-svg .cl-grad-svg { fill: var(--cv-grad, #f0965a); font-weight: 600; }
+.convolution-lesson svg.cl-svg .cl-svg-muted { fill: #b8b8b8; }
+.convolution-lesson svg.cl-svg .cl-dual-svg { fill: #f0f0f0; font-weight: 600; }
+.convolution-lesson svg.cl-svg .cl-strong-svg { font-weight: 700; }
+.cl-cell-in { fill: #142024; stroke: var(--cv-input, #7dd5e9); stroke-width: 1.6; }
+.cl-cell-out { fill: #1d1a24; stroke: var(--cv-computed, #c7a5ee); stroke-width: 1.6; }
+.cl-route { stroke: var(--cv-grad, #f0965a); stroke-width: 2.2; stroke-dasharray: 6 4; }
+.cl-route-head { fill: var(--cv-grad, #f0965a); }
+.cl-foot { stroke: var(--cv-param, #e8c36f); stroke-width: 2; }
+.cl-foot-1 { stroke-dasharray: 6 3; }
+.cl-sum-cell { stroke: var(--cv-computed, #c7a5ee); stroke-width: 2; }
+.cl-pos { fill: rgba(228, 183, 82, 0.28); }
+.cl-neg { fill: rgba(131, 180, 232, 0.28); }
+.cl-zero { fill: #1a1a1a; }
+.cl-overlap-band { fill: rgba(199, 165, 238, 0.09); }
+.cl-sum-rule { stroke: #8a8a8a; stroke-width: 1.5; }
+
+/* Scatter: drawing plus the transpose matrix with matching outlines. */
+.cl-scatter { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; }
+.cl-scatter > svg { flex: 1 1 18em; min-width: 0; }
+.cl-matrix { flex: 1 1 10em; min-width: 0; }
+.cl-matrix-grid { display: grid; grid-template-columns: repeat(2, 2.4em); gap: 3px; }
+.cl-matrix-grid span { display: grid; place-items: center; height: 2em; border: 2px solid var(--cv-param, #e8c36f); border-radius: 3px; color: #f6e3b4; font-variant-numeric: tabular-nums; }
+.cl-matrix-grid span.cl-foot-1 { border-style: dashed; }
+
+/* Saved training curves. */
+.cl-plot-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; margin: 0.5rem 0 0; font-size: 0.85rem; color: #d2d2d2; }
+.cl-key { display: inline-block; width: 1.8em; height: 0; border-top: 3px solid #c7a5ee; margin-left: 0.6rem; }
+.cl-key:first-child { margin-left: 0; }
+.cl-key-base { border-top: 3px dashed #9a9a9a; }
+.cl-trace .cl-gridline { stroke: #333; stroke-width: 1; }
+.convolution-lesson svg.cl-trace text { font-size: 17px; }
+.convolution-lesson svg.cl-trace .cl-axis-label { fill: #b5b5b5; }
+.cl-series-run polyline { stroke: #c7a5ee; stroke-width: 2.4; }
 .cl-series-run circle { fill: #c7a5ee; }
-.cl-series-run text { fill: #c7a5ee; }
 .cl-series-base polyline { stroke: #9a9a9a; stroke-width: 2; stroke-dasharray: 5 4; }
 .cl-series-base circle { fill: #9a9a9a; }
-.cl-series-base text { fill: #b5b5b5; }
 
 .cl-figure figcaption { margin-top: 0.75rem; }
-
-/* Reading-flow review closure (4 October 2026). */
-.cl-trace .cl-gridline { stroke: #333; stroke-width: 1; }
-.cl-rail li.is-max { border-bottom: 4px double #c7a5ee; }
-.cl-rail li.is-max span { color: #e6d6ff; }
-.cl-ink-grid span { background: rgba(236, 236, 236, calc(var(--ink) * 0.55)); color: #fff; border-color: #4a4a4a; }
 .cl-note { color: #b9b9b9; font-size: 0.9rem; line-height: 1.6; align-self: center; }
+
+/* Long display equations scroll inside their own region instead of widening the page. */
+/* Wrap only at real break opportunities; a long token still breaks rather than overflowing. */
+.neural-lesson.convolution-lesson, .neural-lesson.convolution-lesson :not(pre) > code { overflow-wrap: break-word; }
+.convolution-lesson .neural-equation { position: relative; max-width: 100%; min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.convolution-lesson svg.cl-routes text { font-size: 18px; }
+
+/* Compact control rows: the pooling inputs share one row, so the two route drawings, the
+   sliders and the readout stay within one screen of each other. */
+.cl-inline-sliders .flow-controls { flex-wrap: nowrap; gap: 0.6rem; }
+.lesson-flow .cl-inline-sliders .flow-controls .flow-slider { min-width: 0; flex: 1 1 0; }
+.cl-geometry-controls .flow-controls { row-gap: 0.5rem; margin-top: 0.5rem; }
+
+/* Overlap counts: compact count cells and a grid capped near the column's reading size. */
+.cl-rail-compact li { min-width: 1.9em; padding: 4px 6px; }
+.cl-coverage-grid .cl-grid { max-width: min(100%, calc(var(--columns) * 1.5em)); }
+.cl-coverage-grid .cl-grid span { font-size: clamp(12px, calc(26cqi / var(--columns)), 0.62rem); }
+
+/* Inline maths that must stay with its suffix ("d-th"). */
+.cv-nowrap { white-space: nowrap; }

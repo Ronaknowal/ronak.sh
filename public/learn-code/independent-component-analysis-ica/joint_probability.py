@@ -1,4 +1,4 @@
-"""N2: inspect every cell; covariance alone cannot certify independence."""
+"""Inspect every cell; covariance alone cannot certify independence."""
 import numpy as np
 
 

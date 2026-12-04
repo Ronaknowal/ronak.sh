@@ -8,7 +8,7 @@
         "bytes": 4586,
         "sha256": "21246557a18f1b495196f65a73804eebb9e956a19e7946fc7d98bfe3ceb527b0"
       },
-      "role": "existing new complete source; ordinary fitting functions source-only"
+      "role": "Complete program; its main block runs the worked examples"
     },
     {
       "destination": "programs/classical_geometry.py",
@@ -17,7 +17,7 @@
         "bytes": 4114,
         "sha256": "0cd7ae86ddbba606da79acbdd8d269608fd37b91256ae63db8579e4faaef42d6"
       },
-      "role": "unchanged complete current source; scratch numeric stream belongs checked predecessor; ordinary-only return completion source-only"
+      "role": "Complete program; its main block runs the worked examples"
     },
     {
       "destination": "programs/gaussian_rows.py",
@@ -26,7 +26,7 @@
         "bytes": 3070,
         "sha256": "22b027b6683bc6a106da83f0d478fb3c1ca700a1556242e44f423de2a9fdd63e"
       },
-      "role": "corrected complete solver; scoped callable check only; saved main stream belongs to predecessor"
+      "role": "Complete program; its main block runs the worked examples"
     },
     {
       "destination": "programs/graph_spectrum.py",
@@ -35,7 +35,7 @@
         "bytes": 2603,
         "sha256": "f48eefd33c78bd4e24bbc876f0dce2fd4b435b66e37e38a78c8c6c310fee5965"
       },
-      "role": "existing new complete source; ordinary fitting functions source-only"
+      "role": "Complete program; its main block runs the worked examples"
     },
     {
       "destination": "programs/isomap_routes.py",
@@ -44,7 +44,7 @@
         "bytes": 2854,
         "sha256": "d4aa583b327c37566c120c80ae534cddef48092d808c2ab45a43816e84b5af05"
       },
-      "role": "existing new complete source; ordinary fitting functions source-only"
+      "role": "Complete program; its main block runs the worked examples"
     },
     {
       "destination": "programs/lle_recipes.py",
@@ -53,7 +53,7 @@
         "bytes": 3239,
         "sha256": "ff115c9c9d62262ba8192fad62d0157c024d674256c58cedaa61e105bf17c378"
       },
-      "role": "existing new complete source; ordinary fitting functions source-only"
+      "role": "Complete program; its main block runs the worked examples"
     },
     {
       "destination": "programs/local_density_radius.py",
@@ -62,7 +62,7 @@
         "bytes": 2138,
         "sha256": "166ed917a514c08ab7e9620b475c42f78e78e70c403d081644d1afa62e24dfe1"
       },
-      "role": "existing new complete source; ordinary fitting functions source-only"
+      "role": "Complete program; its main block runs the worked examples"
     },
     {
       "destination": "programs/local_tangent_patch.py",
@@ -71,7 +71,7 @@
         "bytes": 2989,
         "sha256": "c7eae35d006b759f42e061def70c9928242a52fc30dc34c3fb61f37e80d4453b"
       },
-      "role": "existing new complete source; ordinary fitting functions source-only"
+      "role": "Complete program; its main block runs the worked examples"
     },
     {
       "destination": "programs/reference_map_routes.py",
@@ -80,7 +80,7 @@
         "bytes": 3842,
         "sha256": "96d065b7c9cf119002e89d3cf508f788a4918bcec38d4fa993839f570aef7ac9"
       },
-      "role": "existing new complete source; ordinary fitting functions source-only"
+      "role": "Complete program; its main block runs the worked examples"
     },
     {
       "destination": "programs/sampled_pair_events.py",
@@ -89,7 +89,7 @@
         "bytes": 2473,
         "sha256": "a6a56714b6b88cd846437b52d844a8aa01db774dc66050bdec67cca563cc57a9"
       },
-      "role": "existing new complete source; ordinary fitting functions source-only"
+      "role": "Complete program; its main block runs the worked examples"
     },
     {
       "destination": "programs/compare_transforms.py",
@@ -98,7 +98,7 @@
         "bytes": 1095,
         "sha256": "1e6b522a310b7d4de580754e071bd0f195ebde6f38b8ba4050a94c98076608b7"
       },
-      "role": "exact original full programme copy; not rerun"
+      "role": "Complete program that fitted the saved results"
     },
     {
       "destination": "programs/inspect_digits.py",
@@ -107,7 +107,7 @@
         "bytes": 1243,
         "sha256": "19973ec6d6ecf8bf74cfda89a3bedd5b223ecb33a8587a01d5173766b995d111"
       },
-      "role": "exact original full programme copy; not rerun"
+      "role": "Complete program that fitted the saved results"
     },
     {
       "destination": "programs/inspect_umap.py",
@@ -116,7 +116,7 @@
         "bytes": 1043,
         "sha256": "21541157bdf2626cc494ce772d68638431dc9daca576f10ba88f24832bd58595"
       },
-      "role": "exact original full programme copy; not rerun"
+      "role": "Complete program that fitted the saved results"
     },
     {
       "destination": "programs/tiny_tsne.py",
@@ -125,7 +125,7 @@
         "bytes": 1523,
         "sha256": "b1f1660c9bb9da66aa7edb5a928a95b489da6e73c8d6d3edd4b47d9dcc3e7d53"
       },
-      "role": "exact original full programme copy; not rerun"
+      "role": "Complete program that fitted the saved results"
     },
     {
       "destination": "programs/umap-mechanism.py",
@@ -134,7 +134,7 @@
         "bytes": 6947,
         "sha256": "2f0b96f5e9ffef6c3818f5f36040d39c27950aff34e74484add3062bb04bd7fc"
       },
-      "role": "exact original full programme copy; not rerun"
+      "role": "Complete program that fitted the saved results"
     },
     {
       "destination": "data/calculated-inputs.json",
@@ -143,7 +143,7 @@
         "bytes": 125183,
         "sha256": "ef8ab5d5a20e14013ebffb5b067810ce29b808dfa9ff1d2bf3d4b116d6a98884"
       },
-      "role": "exact preserved support/data copy"
+      "role": "Ten saved maps at full precision, their scores and the CSV hash"
     },
     {
       "destination": "data/data-provenance.md",
@@ -152,7 +152,7 @@
         "bytes": 6097,
         "sha256": "b48bdb1363b8e9123b3405d231a0c40172be8cbd947ce2c21a300ea68d210f6e"
       },
-      "role": "exact preserved support/data copy"
+      "role": "Where the 300 digit records come from and how they were chosen"
     },
     {
       "destination": "data/digits-300.csv",
@@ -161,7 +161,7 @@
         "bytes": 46235,
         "sha256": "d93f963c4b2610eb07122a312eec3ddceac18a031477370d71e33835eced728e"
       },
-      "role": "exact preserved support/data copy"
+      "role": "300 digit records: source ID, label and 64 block counts"
     },
     {
       "destination": "data/runtime-versions.json",
@@ -170,7 +170,7 @@
         "bytes": 230,
         "sha256": "6d50b51386a007ff43f7c2983cb1dab72b75958c46c6b3a299a942ab9d1b2f46"
       },
-      "role": "exact preserved support/data copy"
+      "role": "Software versions used for the saved maps"
     },
     {
       "destination": "data/umap-digits.csv",
@@ -179,7 +179,7 @@
         "bytes": 30448,
         "sha256": "57a6ec04fca5c3739a49402bb5b06a9688664c38c5b2017065dd70918e380c01"
       },
-      "role": "exact preserved support/data copy"
+      "role": "Saved UMAP coordinates of the 300 records"
     },
     {
       "destination": "outputs/audit_saved_neighbors.txt",
@@ -188,7 +188,7 @@
         "bytes": 1034,
         "sha256": "7882072ba4dc6b427fbced8853e8500346fd6a0f8c53120a7598b382b33e21a7"
       },
-      "role": "already executed new deterministic stream; not rerun"
+      "role": "Printed output of audit_saved_neighbors.py"
     },
     {
       "destination": "outputs/classical_geometry.txt",
@@ -197,7 +197,7 @@
         "bytes": 460,
         "sha256": "eaebb28b62c1c3044269372513bdcffa665ae267c578d27c88207377be7f600e"
       },
-      "role": "retained checked-predecessor scratch main stream; no current ordinary-estimator execution"
+      "role": "Printed output of classical_geometry.py"
     },
     {
       "destination": "outputs/gaussian_rows.txt",
@@ -206,7 +206,7 @@
         "bytes": 1050,
         "sha256": "86f66f5dd88b8f6d66a5bc875464b5359f3d85aed14d0f8e1f58196430f60482"
       },
-      "role": "retained exact predecessor main stream, not corrected-main execution"
+      "role": "Printed output of gaussian_rows.py"
     },
     {
       "destination": "outputs/graph_spectrum.txt",
@@ -215,7 +215,7 @@
         "bytes": 168,
         "sha256": "2f0768aca4ec37081344442250d5651292aa3aac0363d935af84465ff71b3052"
       },
-      "role": "already executed new deterministic stream; not rerun"
+      "role": "Printed output of graph_spectrum.py"
     },
     {
       "destination": "outputs/isomap_routes.txt",
@@ -224,7 +224,7 @@
         "bytes": 478,
         "sha256": "927a07922cc9c0fe80eed41244cf44d0151d9296333eb32b358b9a5d16288e63"
       },
-      "role": "already executed new deterministic stream; not rerun"
+      "role": "Printed output of isomap_routes.py"
     },
     {
       "destination": "outputs/lle_recipes.txt",
@@ -233,7 +233,7 @@
         "bytes": 426,
         "sha256": "a11bbb8992488dd8bd7e7d361709f78301c80c5f3d32e1045156d87cc6969539"
       },
-      "role": "already executed new deterministic stream; not rerun"
+      "role": "Printed output of lle_recipes.py"
     },
     {
       "destination": "outputs/local_density_radius.txt",
@@ -242,7 +242,7 @@
         "bytes": 294,
         "sha256": "a818a30441964c4ca1032ad41f705e3c7b21141f32fe4aaeffafa8f2e3d71c0d"
       },
-      "role": "already executed new deterministic stream; not rerun"
+      "role": "Printed output of local_density_radius.py"
     },
     {
       "destination": "outputs/local_tangent_patch.txt",
@@ -251,7 +251,7 @@
         "bytes": 202,
         "sha256": "dc02cd27e0e74b51bd9d7ca48268737aeb1945fa072a6613315a209f6dfa0893"
       },
-      "role": "already executed new deterministic stream; not rerun"
+      "role": "Printed output of local_tangent_patch.py"
     },
     {
       "destination": "outputs/reference_map_routes.txt",
@@ -260,52 +260,52 @@
         "bytes": 80,
         "sha256": "721d27d5db1f4620819ff56a1c085e088408917aa1cac5be631f229431659d83"
       },
-      "role": "already executed new deterministic stream; not rerun"
+      "role": "Printed output of reference_map_routes.py"
     },
     {
-      "destination": "outputs/retained-compare_transforms.txt",
+      "destination": "outputs/compare_transforms-output.txt",
       "source": {
         "path": "docs/teaching/classical-ml-reading-flow/t-sne-umap-manifold-learning/content-authoring/outputs/retained-compare_transforms.txt",
         "bytes": 70,
         "sha256": "ae1d22ebf46557c88492627eb984ae4a7600070a33c43f98b6364bddefce6b04"
       },
-      "role": "retained stream LF display copy; source selector in original intake"
+      "role": "Printed output of compare_transforms.py"
     },
     {
-      "destination": "outputs/retained-inspect_digits.txt",
+      "destination": "outputs/inspect_digits-output.txt",
       "source": {
         "path": "docs/teaching/classical-ml-reading-flow/t-sne-umap-manifold-learning/content-authoring/outputs/retained-inspect_digits.txt",
         "bytes": 124,
         "sha256": "f7aba164ab1607a1a75b7bb250e98ba7802e4f0c86943dfb30912d47277bad32"
       },
-      "role": "retained stream LF display copy; source selector in original intake"
+      "role": "Printed output of inspect_digits.py"
     },
     {
-      "destination": "outputs/retained-inspect_umap.txt",
+      "destination": "outputs/inspect_umap-output.txt",
       "source": {
         "path": "docs/teaching/classical-ml-reading-flow/t-sne-umap-manifold-learning/content-authoring/outputs/retained-inspect_umap.txt",
         "bytes": 38,
         "sha256": "8e70f3d0787ca9597e3807eba7ae66966487ea7687e505581d484eb267635aa7"
       },
-      "role": "retained stream LF display copy; source selector in original intake"
+      "role": "Printed output of inspect_umap.py"
     },
     {
-      "destination": "outputs/retained-tiny_tsne.txt",
+      "destination": "outputs/tiny_tsne-output.txt",
       "source": {
         "path": "docs/teaching/classical-ml-reading-flow/t-sne-umap-manifold-learning/content-authoring/outputs/retained-tiny_tsne.txt",
         "bytes": 80,
         "sha256": "eda61654eb0ca052d4469c80532e2a5ff5a0f81f42f74602f381c0ade3095841"
       },
-      "role": "retained stream LF display copy; source selector in original intake"
+      "role": "Printed output of tiny_tsne.py"
     },
     {
-      "destination": "outputs/retained-umap-mechanism.txt",
+      "destination": "outputs/umap-mechanism-output.txt",
       "source": {
         "path": "docs/teaching/classical-ml-reading-flow/t-sne-umap-manifold-learning/content-authoring/outputs/retained-umap-mechanism.txt",
         "bytes": 259,
         "sha256": "a5acbbbf1dc23667b42d1a6b9921b05669e94e5cf5e10cba18d6e2ec1194755f"
       },
-      "role": "retained stream LF display copy; source selector in original intake"
+      "role": "Printed output of umap-mechanism.py"
     },
     {
       "destination": "outputs/sampled_pair_events.txt",
@@ -314,7 +314,7 @@
         "bytes": 323,
         "sha256": "39ed590e69e1f9f7dafc29c762cb88728670740430c6cdede7d850cc3fc5706e"
       },
-      "role": "already executed new deterministic stream; not rerun"
+      "role": "Printed output of sampled_pair_events.py"
     }
   ],
   "localImports": [

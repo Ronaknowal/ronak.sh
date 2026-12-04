@@ -1,0 +1,144 @@
+{
+ "tool": "scratchpad/fix-gp/check.cjs (labelcheck-fill CHECK incl. stroke and fill tests, textclip, sideways scrollers, min SVG label size, literal/raw-notation/author-word scans, lab grid sweeps, per-control drawing-diff distance, drawing-to-controls gap); Edge persistent profile default_font_size 32; build dist-fix-gp on :7029",
+ "widths": {
+  "390": {
+   "rootFont": "32px",
+   "pageOverflow": 0,
+   "consoleErrors": 0,
+   "svgs": 40,
+   "labelIssues": 0,
+   "minSvgLabelPx": 12,
+   "clippedWords": 0,
+   "sidewaysScrollers": 0,
+   "literals": [],
+   "labs": [
+    {
+     "id": "gp-one-reading",
+     "statesSwept": 27,
+     "issues": 0,
+     "minLabelPx": 14.6,
+     "drawingToControlsPx": 19,
+     "maxControlDistanceScreens": 0.43
+    },
+    {
+     "id": "gp-drag-readings",
+     "statesSwept": 19,
+     "issues": 0,
+     "minLabelPx": 14.6,
+     "drawingToControlsPx": 19,
+     "maxControlDistanceScreens": 0.23
+    },
+    {
+     "id": "gp-forecast-origin",
+     "statesSwept": 6,
+     "issues": 0,
+     "minLabelPx": 14.6,
+     "drawingToControlsPx": 19,
+     "maxControlDistanceScreens": 0.28
+    },
+    {
+     "id": "gp-next-measurement",
+     "statesSwept": 6,
+     "issues": 0,
+     "minLabelPx": 14.6,
+     "drawingToControlsPx": 19,
+     "maxControlDistanceScreens": 0.23
+    }
+   ]
+  },
+  "768": {
+   "rootFont": "32px",
+   "pageOverflow": 0,
+   "consoleErrors": 0,
+   "svgs": 40,
+   "labelIssues": 0,
+   "minSvgLabelPx": 20.9,
+   "clippedWords": 0,
+   "sidewaysScrollers": 0,
+   "literals": [],
+   "labs": [
+    {
+     "id": "gp-one-reading",
+     "statesSwept": 27,
+     "issues": 0,
+     "minLabelPx": 24,
+     "drawingToControlsPx": 19,
+     "maxControlDistanceScreens": 0.25
+    },
+    {
+     "id": "gp-drag-readings",
+     "statesSwept": 19,
+     "issues": 0,
+     "minLabelPx": 24,
+     "drawingToControlsPx": 19,
+     "maxControlDistanceScreens": 0.08
+    },
+    {
+     "id": "gp-forecast-origin",
+     "statesSwept": 6,
+     "issues": 0,
+     "minLabelPx": 24,
+     "drawingToControlsPx": 19,
+     "maxControlDistanceScreens": 0.13
+    },
+    {
+     "id": "gp-next-measurement",
+     "statesSwept": 6,
+     "issues": 0,
+     "minLabelPx": 24,
+     "drawingToControlsPx": 19,
+     "maxControlDistanceScreens": 0.08
+    }
+   ]
+  },
+  "1280": {
+   "rootFont": "32px",
+   "pageOverflow": 0,
+   "consoleErrors": 0,
+   "svgs": 40,
+   "labelIssues": 0,
+   "minSvgLabelPx": 22.9,
+   "clippedWords": 0,
+   "sidewaysScrollers": 0,
+   "literals": [],
+   "labs": [
+    {
+     "id": "gp-one-reading",
+     "statesSwept": 27,
+     "issues": 0,
+     "minLabelPx": 24,
+     "drawingToControlsPx": 19,
+     "maxControlDistanceScreens": 0.29
+    },
+    {
+     "id": "gp-drag-readings",
+     "statesSwept": 19,
+     "issues": 0,
+     "minLabelPx": 24,
+     "drawingToControlsPx": 19,
+     "maxControlDistanceScreens": 0.1
+    },
+    {
+     "id": "gp-forecast-origin",
+     "statesSwept": 6,
+     "issues": 0,
+     "minLabelPx": 24,
+     "drawingToControlsPx": 19,
+     "maxControlDistanceScreens": 0.1
+    },
+    {
+     "id": "gp-next-measurement",
+     "statesSwept": 6,
+     "issues": 0,
+     "minLabelPx": 24,
+     "drawingToControlsPx": 19,
+     "maxControlDistanceScreens": 0.1
+    }
+   ]
+  }
+ },
+ "practiceLeaks": "practice-leak-check.cjs/.out: no answer or setup phrase of A, C, D or E outside section 7; three hits are unrelated (draw value −0.8, optimizer=None in the library check, k(x,z)=1+xz). Labs fix unit variances and noise 0.25 (A needs variances 4/2, noise 1, reading 6: unreachable); no lab refits, forecasts weekly data or models a change point.",
+ "selects": "No <select> elements remain in the lesson.",
+ "jsxCommaText": "node scripts/find-jsx-comma-text.mjs on the topic entry and gaussian-process-reading-flow/*.jsx: no findings",
+ "numbers": "fix-recompute.py and practice-c-refit-check.py (+ .out) recompute every stated number"
+}

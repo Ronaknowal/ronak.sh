@@ -5,4 +5,4 @@ import {LofFigure} from './LofFigures.jsx';
 import {OneClassFigure} from './OneClassFigures.jsx';
 import {PolicyFigure,TemperatureProvider} from './AnomalyPolicyFigures.jsx';
 export function AnomalyContext({children}){return <IsolationProvider><TemperatureProvider>{children}</TemperatureProvider></IsolationProvider>;}
-export function Mechanism({id}){const n=Number(id.slice(1));if(n>=1&&n<=12)return <ObservationFigure id={id}/>;if(n<=27)return <IsolationFigure id={id}/>;if(n<=42)return <LofFigure id={id}/>;if(n<=55)return <OneClassFigure id={id}/>;if(n<=70)return <PolicyFigure id={id}/>;throw Error('Unknown accepted mechanism '+id);}
+export function Mechanism({id}){const n=Number(id.slice(1));if(n>=1&&n<=12)return <ObservationFigure id={id}/>;if(n<=27)return <IsolationFigure id={id}/>;if(n<=42)return <LofFigure id={id}/>;if(n<=55)return <OneClassFigure id={id}/>;if(n<=71)return <PolicyFigure id={id}/>;throw Error('Unknown accepted mechanism '+id);}

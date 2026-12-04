@@ -1,0 +1,238 @@
+{
+  "topicId": "bias-variance-tradeoff-learning-curves",
+  "row": {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-01T22:15:59.748862+00:00",
+      "manuscript": "src/learn/data/topics/bias-variance-tradeoff-learning-curves.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/BiasVarianceFigures.jsx",
+      "files": {
+        "src/learn/data/topics/bias-variance-tradeoff-learning-curves.jsx": "51e228bc43de2b16fbb6f880ee6825474afe9d69df38c58b5d07aaf4543c75cd",
+        "src/learn/components/lesson-labs/BiasVarianceFigures.jsx": "35fcb4c5096a3123a56810f4f239232f7ba2c8019d97dee757d65f55c671e141",
+        "src/learn/components/lesson-labs/BiasVarianceLabs.jsx": "250181348ef42ec5958d5a8c065e1521f35d93f66eda659a19bb815660f2d50c",
+        "src/learn/components/lesson-labs/BiasVarianceShared.jsx": "d34e1cfc2dd6b7a87c232aca4a642be2d880de34552cbd31bd2aa1aa7cef4ac9",
+        "src/learn/components/lesson-labs/bias-variance-labs.css": "10341c5dbbc65904894ad88434a0307f3c95a069b2337587f93d4789b7a3ad41",
+        "src/learn/data/bias-variance-data.js": "9e712590dacfbea01ae3477bd2f2205b164d9739b0937995de2744193194fe05",
+        "src/learn/data/bias-variance-models.js": "a713f807828bee985319035b30532bf32902bee792c6383e4d72c005ca74a65e",
+        "src/learn/data/bias-variance-examples.js": "67249c6cca8bd02501a746d872bf953f56121913eba9a50f2b0788ad9d81c0fb",
+        "public/learn-assets/bias-variance/airfoil-self-noise.dat": "74c75fd71783f1e6b71f8a622b993dc592897a97cd689c5090a07147a1b097b3",
+        "public/learn-assets/bias-variance/ATTRIBUTION.txt": "ed0966d05e2c5bff95a8ded580469243b4f792e73e7fccbce6801a431013580d"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "completedAt": "2026-09-26T16:12:07.819Z",
+      "reviewedFiles": {
+        "src/learn/data/topics/bias-variance-tradeoff-learning-curves.jsx": "e23b2da84d6a1108675ad7dc9ba4a56c41390c60225099ffc209a6d6d66aa780",
+        "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/review.md": "bf5ecec5728740008904b33b9224c7a106e1bffde9a060d4779a3f96ed74b77f",
+        "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/author-checks.json": "91d1e275c642f315166a007d61f50bc45df4d72806155bb670e0611e3547c5f4",
+        "src/learn/data/curriculum/blueprints/bias-variance-tradeoff-learning-curves.js": "d2066f4bc34570fcb46f61c2bc2f68de369adeea4e53e307ceaaf236aee0abec",
+        "src/learn/data/bias-variance-examples.js": "320487d7df5dc290257dabf87da2a483e0ef00feb9a20f8d3df919159cc289cf",
+        "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92",
+        "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/independent-checks.json": "ff7756f1b7d4004349f77f5fd67fbc43db7a17b5e29e57c9d38e2fba4a4947e9",
+        "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/independent-review.md": "e274adfc8965bfa0d54cf12490c7431a71c50ac2147dfd085661f55378714d95",
+        "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/browser-checks.json": "9c11c476dd154b8f438a8cd85066d6988659608a317b3065c77d18f0ff91b623",
+        "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+        "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+        "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+        "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+        "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+        "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+        "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+        "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+        "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+        "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+        "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+        "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+        "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+        "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+        "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+        "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+        "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+      },
+      "evidence": {
+        "author": "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/author-checks.json",
+        "independent": "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/independent-checks.json",
+        "browser": "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/browser-checks.json",
+        "integration": "docs/teaching/concept-intuition/integration-checks.json"
+      },
+      "presentationReviews": [
+        "docs/teaching/lesson-navigation/presentation-review.json",
+        "docs/teaching/lesson-endings/presentation-review.json",
+        "docs/teaching/lesson-code-access/presentation-review.json",
+        "docs/teaching/lesson-code-access/copy-feedback-review.json"
+      ]
+    },
+    "nextAction": "Closure review of the skill-conformance fixes (docs/teaching/skill-conformance-review/bias-variance-tradeoff-learning-curves/review.md, Corrections).",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/design.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/airfoil-self-noise.dat": "74c75fd71783f1e6b71f8a622b993dc592897a97cd689c5090a07147a1b097b3",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/author-calculations.py": "45cddf478785c6b56441f87122171ec86ac80a7d46ee9e79444564c874a024ab",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/calculated-inputs.json": "eac92529128d58691b4c771d47fdb8ac0be2097ca817359092f23e5718f3888e",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/data-provenance.md": "3b646e2e6e036eeb689c1b05d9812962b1d2545adca2b210c63610d26e7a576d",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/data-source.json": "b7b3c52373972b363c51b8a7055e3ba8e960abc3a7f59746587e9eb1cc876a71",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/design.md": "d08f3354d6dea1880d6db0cb786dbfc806eddbdbacaafef9bc60c4562e1840a2",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/lesson.md": "70f2c70817e26a1e52a7805b72befc3efa8b76e9428b1fd687adcf988f40fa8e",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/visual-specifications.md": "c9cbdb2f8f0ba667aa1969f931d67ef971861ad2e7e472e63b7bc214111fe379"
+          },
+          "completedAt": "2026-09-12T12:50:56.152Z",
+          "correctedAt": "2026-09-14T22:09:43.095797+00:00",
+          "corrections": "Phase two appended its implementation section and the disposition of the independent review to the design record. The manuscript, visual specifications, recorded calculations, provenance and dataset are unchanged."
+        },
+        "implementation": {
+          "status": "complete",
+          "reviewedFiles": {
+            "src/learn/data/topics/bias-variance-tradeoff-learning-curves.jsx": "b5654b19703e712e557462d095f8995ad120253eba17ef371a67b1a6c5eed0ef",
+            "src/learn/data/bias-variance-models.js": "0c02c8e0772cd2eed0f690d4c27611942fa42ac98a7975bd6c3bee15b95d9379",
+            "src/learn/data/bias-variance-data.js": "f6e4a912ab961c03c633aaef9a5ba645774c8cabf5fe22169e5be109ef9a3a82",
+            "src/learn/data/bias-variance-examples.js": "fb2acb3099d5898f07939043b7dcccaa51146aa9c310011a579708436ff815a7",
+            "src/learn/components/lesson-labs/BiasVarianceShared.jsx": "93ce7e4676434eef3708e8a1bf15cb38b80c9277f0c2c81c71d7cd6cc5eca3eb",
+            "src/learn/components/lesson-labs/BiasVarianceLabs.jsx": "7a54f50f40264e9842165061fef5d483b98da7dfe744ed53053b3d1a4264b5fb",
+            "src/learn/components/lesson-labs/BiasVarianceFigures.jsx": "f5028401937fbee9df678a6db74fc2b37108f81937872df61091b111c6206e80",
+            "src/learn/components/lesson-labs/bias-variance-labs.css": "6c7ad43d001785f22ef0189d07371727ec4b882f14a8eda0f60ab2c753e3bf93",
+            "src/learn/data/curriculum/blueprints/bias-variance-tradeoff-learning-curves.js": "4b796e6cd32e0a4dc5b4662441faa923f4b26e5089a0d34a98d5d65755501682",
+            "public/learn-assets/bias-variance/airfoil-self-noise.dat": "74c75fd71783f1e6b71f8a622b993dc592897a97cd689c5090a07147a1b097b3",
+            "public/learn-assets/bias-variance/ATTRIBUTION.txt": "b09c425802df6e7ddf8f259257b5fff3fbc89fffe27813d38dcd6b038ee27db9"
+          },
+          "completedAt": "2026-09-14T22:09:43.095797+00:00",
+          "evidence": [
+            "docs/teaching/evidence/bias-variance-models.json",
+            "docs/teaching/evidence/bias-variance-native.json",
+            "docs/teaching/evidence/bias-variance-data.json",
+            "docs/teaching/evidence/bias-variance-browser.json",
+            "docs/teaching/BIAS-VARIANCE-INDEPENDENT-REVIEW.md"
+          ]
+        },
+        "nextAction": "Sequential audit complete16September; see docs/teaching/evidence/sequential-bias-variance-review.md. Reuse source-current checks."
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:48.814Z",
+          "manuscript": "src/learn/data/topics/bias-variance-tradeoff-learning-curves.jsx",
+          "visualSpecifications": "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/live-exploration.md",
+          "files": {
+            "src/learn/data/topics/bias-variance-tradeoff-learning-curves.jsx": "f3a3f9d346854c1f74a924a7afa2d4b2660571aa84bb3de73b883c6cd91ab6ac",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/live-exploration.md": "cbd4e592a9c28eacf1471c289d5b23d8c0f21b4787804298555b84949fbb5a03",
+            "src/learn/data/curriculum/blueprints/bias-variance-tradeoff-learning-curves.js": "3fbe5c6878bb97c3c72a9fc37232b32b8d0caa9b41c28202dd865b44fdc7cd8d",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/airfoil-self-noise.dat": "74c75fd71783f1e6b71f8a622b993dc592897a97cd689c5090a07147a1b097b3",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/author-calculations.py": "45cddf478785c6b56441f87122171ec86ac80a7d46ee9e79444564c874a024ab",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/calculated-inputs.json": "eac92529128d58691b4c771d47fdb8ac0be2097ca817359092f23e5718f3888e",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/data-provenance.md": "3b646e2e6e036eeb689c1b05d9812962b1d2545adca2b210c63610d26e7a576d",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/data-source.json": "b7b3c52373972b363c51b8a7055e3ba8e960abc3a7f59746587e9eb1cc876a71",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/design.md": "1a386549ce28611c6989197a354325305ffc19d9e1c65417d0d96585331cf7ad",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/lesson.md": "bf4e6f39128481151cb4748a1f8a7f8186263d3de918f4afeee99fef47d8c7b1",
+            "docs/teaching/drafts/bias-variance-tradeoff-learning-curves/visual-specifications.md": "06f5c21c3e71e6c06b10ec1c34c30f6a42a5ebb2bc0930a1f94979eb97819394",
+            "src/learn/data/bias-variance-examples.js": "fb2acb3099d5898f07939043b7dcccaa51146aa9c310011a579708436ff815a7"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:48.823Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/bias-variance-tradeoff-learning-curves.jsx": "f3a3f9d346854c1f74a924a7afa2d4b2660571aa84bb3de73b883c6cd91ab6ac",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/BiasVarianceLabs.jsx": "36e138f87ce071ccd35b6b84b457299b2a6d5e16f7c75736931ccd84d3ecb47b",
+            "src/learn/data/bias-variance-models.js": "0c02c8e0772cd2eed0f690d4c27611942fa42ac98a7975bd6c3bee15b95d9379",
+            "src/learn/components/lesson-labs/BiasVarianceShared.jsx": "cb8c4a80d6718635a813b65d663f5b7d202f2cf918c6539197a4af837b71e87c",
+            "src/learn/components/lesson-labs/LiveInvestigationState.js": "6ab50dd99db7c00d09a0a36057f584f516e93958b5d935b0bcdada076b60dd16",
+            "src/learn/components/lesson-labs/bias-variance-labs.css": "6c7ad43d001785f22ef0189d07371727ec4b882f14a8eda0f60ab2c753e3bf93",
+            "src/learn/components/lesson-labs/BiasVarianceFigures.jsx": "f5028401937fbee9df678a6db74fc2b37108f81937872df61091b111c6206e80",
+            "src/learn/data/bias-variance-data.js": "f6e4a912ab961c03c633aaef9a5ba645774c8cabf5fe22169e5be109ef9a3a82",
+            "src/learn/data/bias-variance-examples.js": "fb2acb3099d5898f07939043b7dcccaa51146aa9c310011a579708436ff815a7",
+            "src/learn/data/curriculum/blueprints/bias-variance-tradeoff-learning-curves.js": "3fbe5c6878bb97c3c72a9fc37232b32b8d0caa9b41c28202dd865b44fdc7cd8d"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/review.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:07:53.504Z",
+          "manuscript": "src/learn/data/topics/bias-variance-tradeoff-learning-curves.jsx",
+          "visualSpecifications": "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/review.md",
+          "files": {
+            "src/learn/data/topics/bias-variance-tradeoff-learning-curves.jsx": "e23b2da84d6a1108675ad7dc9ba4a56c41390c60225099ffc209a6d6d66aa780",
+            "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/review.md": "bf5ecec5728740008904b33b9224c7a106e1bffde9a060d4779a3f96ed74b77f",
+            "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/author-checks.json": "91d1e275c642f315166a007d61f50bc45df4d72806155bb670e0611e3547c5f4",
+            "src/learn/data/curriculum/blueprints/bias-variance-tradeoff-learning-curves.js": "d2066f4bc34570fcb46f61c2bc2f68de369adeea4e53e307ceaaf236aee0abec",
+            "src/learn/data/bias-variance-examples.js": "320487d7df5dc290257dabf87da2a483e0ef00feb9a20f8d3df919159cc289cf",
+            "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:12:07.819Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/bias-variance-tradeoff-learning-curves.jsx": "e23b2da84d6a1108675ad7dc9ba4a56c41390c60225099ffc209a6d6d66aa780",
+            "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/review.md": "bf5ecec5728740008904b33b9224c7a106e1bffde9a060d4779a3f96ed74b77f",
+            "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/author-checks.json": "91d1e275c642f315166a007d61f50bc45df4d72806155bb670e0611e3547c5f4",
+            "src/learn/data/curriculum/blueprints/bias-variance-tradeoff-learning-curves.js": "d2066f4bc34570fcb46f61c2bc2f68de369adeea4e53e307ceaaf236aee0abec",
+            "src/learn/data/bias-variance-examples.js": "320487d7df5dc290257dabf87da2a483e0ef00feb9a20f8d3df919159cc289cf",
+            "scripts/verify-model-selection-sequence-intuition.mjs": "aed7d76adb84de450a55418b72b1019c2ce39cf6b947993ec93d15802a365f92",
+            "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/independent-checks.json": "ff7756f1b7d4004349f77f5fd67fbc43db7a17b5e29e57c9d38e2fba4a4947e9",
+            "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/independent-review.md": "e274adfc8965bfa0d54cf12490c7431a71c50ac2147dfd085661f55378714d95",
+            "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/browser-checks.json": "9c11c476dd154b8f438a8cd85066d6988659608a317b3065c77d18f0ff91b623",
+            "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+            "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+            "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+            "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+          },
+          "evidence": {
+            "author": "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/author-checks.json",
+            "independent": "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/independent-checks.json",
+            "browser": "docs/teaching/concept-intuition/bias-variance-tradeoff-learning-curves/browser-checks.json",
+            "integration": "docs/teaching/concept-intuition/integration-checks.json"
+          },
+          "presentationReviews": [
+            "docs/teaching/lesson-navigation/presentation-review.json",
+            "docs/teaching/lesson-endings/presentation-review.json",
+            "docs/teaching/lesson-code-access/presentation-review.json",
+            "docs/teaching/lesson-code-access/copy-feedback-review.json"
+          ]
+        },
+        "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+      }
+    ]
+  }
+}

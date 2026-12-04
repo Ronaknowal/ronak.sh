@@ -1,32 +1,38 @@
 import { Prose, H2, H3, CodeBlock } from "../../components/content";
 import {
   LessonIntro,
-  LessonTable,
   Sources,
 } from "../../components/lesson-labs/LessonElements.jsx";
 import RemoteCodeBlock from "../../components/content/RemoteCodeBlock.jsx";
 import {
-  VisualizationPipelineFigure,
+  ObservationToMarkFigure,
   HistogramMeaningLab,
+  PixelScaleFigure,
   ScaleMeaningLab,
+  TruncatedBarsFigure,
+  IntervalsFigure,
   WineDistributionFigure,
 } from "../../components/lesson-labs/VisualizationLabs.jsx";
+import { Table } from "../../components/lesson-labs/visualization-reading-flow/VizShared.jsx";
 
 export default {
   title: "Visualization",
   readTime: "~40 min read + plotting workflow and practice",
   content: () => (
-    <div className="neural-lesson neural-lesson-neutral">
+    <div className="lesson-pilot vz-lesson">
       <LessonIntro
         prerequisites="Python arrays, a mean, proportions and units. The NumPy lesson supplies array operations; uncertainty is distinguished here and developed in the statistics lessons."
         exampleKind="Python + SVG"
       >
         Follow one question from observations to a figure somebody else can
-        inspect. Sections 1–5 build the visual/statistical mechanism; sections
-        6–7 run scratch and ordinary plotting routes on real Wine measurements.
-        Section 8 explains export and scale. The two live investigations use
-        declared small fixtures so every mark can be checked by hand.
+        inspect, and learn what each plotting decision preserves or hides.
       </LessonIntro>
+      <Prose opening="route">
+        Sections 1–5 build the visual and statistical mechanism; sections 6–7
+        run scratch and ordinary plotting routes on real Wine measurements, and
+        section 8 covers export and scale. The two live investigations use
+        small constructed examples, so every mark can be checked by hand.
+      </Prose>
       <Prose>
         You have the same measurements in two figures. One looks like two
         distinct populations; the other looks like a single mound. Nothing was
@@ -52,10 +58,38 @@ export default {
         with a line invents an order; plotting only their average removes the
         variability we wanted to inspect.
       </Prose>
-      <VisualizationPipelineFigure />
-      <LessonTable
+      <Prose>
+        Take the second question for alcohol. Every bar of a histogram is built
+        from three things you can point to: observations, a statistic computed
+        from them, and a mark that displays the statistic. Follow one wine
+        through all three.
+      </Prose>
+      <ObservationToMarkFigure />
+      <Prose>
+        The strip at the top holds the observations: eight of the 178 rows, each
+        with its <code>row_id</code> and alcohol value. Row 1 has alcohol 13.2.
+        The arrow drops it onto an alcohol axis whose ticks are the bin edges,
+        every 0.5 from 10.5 to 15.5. It lands between 13 and 13.5, so it adds one
+        to that bin’s count; rows 2 and 4 land in the same bin, and the other
+        five rows land in [14, 14.5). The statistic is that count over all 178
+        rows: 35. The mark is the amber rectangle. Its left and right sides sit
+        on the bin edges, so its width is 0.5, and its height is the count
+        divided by n × width, 35 / (178 × 0.5) ≈ 0.393. Height times width,
+        0.393 × 0.5 ≈ 0.197, is the fraction of the sample in that bin: 35/178.
+      </Prose>
+      <Prose>
+        Change any of the three and the picture changes meaning. A different
+        rule for the statistic, such as raw counts instead of count / (n ×
+        width), gives the same rectangle a different height. A library may
+        aggregate repeated x values before drawing a line or add a confidence
+        interval by default. That operation can be useful, but it is part of
+        your analysis: read the estimator and interval settings rather than
+        treating the picture as a neutral view of raw rows. The question also
+        decides the mark:
+      </Prose>
+      <Table
         caption="Choose the comparison before the chart"
-        headers={["Question", "Useful mark", "Contract to preserve"]}
+        headings={["Question", "Useful mark", "Contract to preserve"]}
         rows={[
           [
             "Compare category amounts",
@@ -65,7 +99,7 @@ export default {
           [
             "Inspect a distribution",
             "Histogram, ECDF, boxplot with points",
-            "Bin/quantile conventions, sample sizes and outliers.",
+            "Bin and quantile conventions, sample sizes and outliers.",
           ],
           [
             "Inspect two measurements together",
@@ -75,11 +109,11 @@ export default {
           [
             "Track an ordered process",
             "Line plus observation markers",
-            "Actual time/order, missing intervals and irregular spacing.",
+            "Actual time or order, missing intervals and irregular spacing.",
           ],
           [
             "Inspect a matrix",
-            "Heatmap plus a color key",
+            "Heatmap plus a colour key",
             "Cell semantics, common normalization and missing cells.",
           ],
         ]}
@@ -92,31 +126,33 @@ export default {
         adds perspective without adding data. Use an extra visual dimension only
         when it carries a needed variable.
       </Prose>
-      <Prose>
-        Separate the original observations, the statistic computed from them and
-        the mark that displays it. A library may aggregate repeated x values
-        before drawing a line or show a confidence interval by default. That
-        operation can be useful, but it is part of your analysis. Read the
-        estimator and interval settings rather than treating the picture as a
-        neutral view of raw rows.
-      </Prose>
       <H2>2. Build a histogram from counts, widths and area</H2>
       <Prose>
-        Take eight constructed measurements: [1,1,2,2,3,4,7,8]. With edges
-        [0,2,4,8], the first bin contains the two 1s, the second contains 2,2,3,
-        and the final bin contains 4,7,8. We use intervals closed on the left
-        and open on the right, except that the final right edge is included.
-        Every observation belongs to exactly one bin; a value of 2 belongs to
-        the second, and 8 belongs to the last.
+        Now take eight constructed measurements small enough to check by hand:
+        [1, 1, 2, 2, 3, 4, 7, 8]. Use the edges [0, 2, 4, 8], so the last bin is twice as wide
+        as the others. Intervals are closed on the left and open on the right,
+        except that the final right edge is included, so every observation
+        belongs to exactly one bin.
+      </Prose>
+      <Prose>
+        What does each rectangle&apos;s height mean when the widths differ? The
+        drawing below shows the eight values as dots, each coloured by the bin
+        that contains it, then the same bins drawn twice on one x axis: heights as
+        counts, and heights as densities. Move the eighth observation or switch
+        to equal widths.
       </Prose>
       <HistogramMeaningLab />
       <Prose>
-        The counts are [2,3,3], but the widths are [2,2,4]. If heights equal
-        counts, rectangle areas become [4,6,12]: the widest bin looks twice as
-        large as the middle bin despite containing the same number of
-        observations. For unequal-width bins, use a density height: count
-        divided by included sample count and bin width. Here the heights are
-        [0.125,0.1875,0.09375], and areas [0.25,0.375,0.375] sum to one.
+        At the start, the dots at 2 sit exactly on an edge; the small arrows
+        under them point into [2, 4), the bin that contains them, and the 8
+        belongs to the last bin because its right edge is included. The counts
+        are [2, 3, 3], but the widths are [2, 2, 4]. If heights equal counts,
+        rectangle areas become [4, 6, 12]: the widest bin looks twice as large
+        as the middle bin despite containing the same number of observations.
+        For unequal-width bins, use a density height: count divided by the
+        number of included observations and by the bin width. Here the heights
+        are [0.125, 0.1875, 0.09375], and the areas 2/8, 3/8 and 3/8 sum to one.
+        Switch to equal widths and the two panels take the same shape.
       </Prose>
       <Prose>
         A density height is not a probability. The probability mass represented
@@ -130,8 +166,8 @@ export default {
       <Prose>
         Changing edges reassigns observations. It can expose structure or create
         a misleading appearance from a small sample. Inspect more than one
-        defensible width/origin and show sample size. A smooth density curve
-        also makes a choice: its bandwidth controls how much neighboring
+        defensible width and origin, and show the sample size. A smooth density
+        curve also makes a choice: its bandwidth controls how much neighbouring
         observations blend. It can extend beyond physically meaningful values.
         When binning is the main concern, an empirical cumulative distribution
         offers another view: at x it reports the fraction of observations at or
@@ -139,43 +175,62 @@ export default {
       </Prose>
       <Prose>
         If a display range excludes observations, record how many. The scratch
-        function's density normalizes over included observations, matching the
-        NumPy histogram contract. That conditional view differs from silently
-        claiming to show the full sample. The supplied Wine edges include all
-        178 rows; the small lab always includes its eight values.
+        function&apos;s density normalizes over included observations, matching
+        the NumPy histogram contract. That conditional view differs from
+        silently claiming to show the full sample. The half-unit Wine edges in
+        section 6 cover all 178 rows; the lab above always includes its eight
+        values.
       </Prose>
       <H2>3. A scale translates a number into a position</H2>
       <Prose>
         Suppose a horizontal plotting region begins at pixel 40 and ends at
-        pixel 440. Data range [0,100] maps 25 to pixel 140: start at 40, then
-        travel one quarter of the 400-pixel width. In general, position =
-        pixel_start + (value−data_min)/(data_max−data_min) × pixel_width. SVG y
-        coordinates increase downward, so its vertical pixel range is reversed
-        when larger values should appear higher.
+        pixel 440, and the data range is [0, 100]. Where does the value 25 go?
+      </Prose>
+      <PixelScaleFigure />
+      <Prose>
+        Start at pixel 40, then travel one quarter of the 400-pixel width: 25 is
+        a quarter of the way from 0 to 100, so it lands at 40 + 100 = 140. In
+        general, position = first pixel + (value − data minimum) / (data
+        maximum − data minimum) × pixel width. SVG y coordinates increase downward, so the
+        vertical pixel range is reversed when larger values should appear
+        higher.
+      </Prose>
+      <Prose>
+        That rule gives equal space to equal differences. A logarithmic axis
+        replaces the difference by a ratio. Where does the same value sit on
+        each kind of axis, when both run from 1 to 100?
       </Prose>
       <ScaleMeaningLab />
       <Prose>
-        A linear axis gives equal space to equal differences. A logarithmic axis
-        gives equal space to equal ratios: 1→10 and 10→100 occupy the same
-        distance. The tick labels can remain in original data units; you have
-        changed the coordinate mapping, not secretly replaced the measurement by
-        a logarithm. Ordinary logarithms require positive values. Zeros and
-        negative residuals need another declared representation, not a tiny
-        invented replacement.
+        At 10 the two markers part company: the linear axis puts 10 just 9/99
+        of the way along, the logarithmic axis halfway, because 1→10 and
+        10→100 are both a factor of ten. Equal ratios occupy equal distances,
+        so the ticks 1, 2, 5, 10, 20, 50 and 100 spread across the whole
+        logarithmic axis, while on the linear axis 1, 2 and 5 would all sit in
+        its first 5%. The tick labels stay in the
+        data's own units; you have changed the coordinate mapping, not secretly
+        replaced the measurement by its logarithm. Ordinary logarithms require
+        positive values. Zeros and negative residuals need another declared
+        representation, not a tiny invented replacement.
       </Prose>
       <Prose>
-        Bars encode length from their baseline. Counts 100 and 110 are a 10%
-        increase, but bars starting at 99 have lengths 1 and 11. That turns a
-        modest difference into an elevenfold length contrast. For a focused
-        nonzero range, a labeled dot plot can compare positions without
-        pretending those truncated lengths represent amounts. A line plot need
-        not always start at zero, but its limits and scientific comparison still
-        need to be clear.
+        A bar adds one more rule: its length runs from a baseline. The drawing
+        shows the amounts 100 and 110 as bars from two different baselines.
+      </Prose>
+      <TruncatedBarsFigure />
+      <Prose>
+        From 0, the lengths are 100 and 110 and the bars look nearly equal,
+        which is honest: 110 is 10% more than 100. From 99, the lengths are 1
+        and 11, and the second bar looks eleven times larger. Bar length is read
+        as amount, so a bar chart needs its zero. When the small difference is
+        the point, show the values as positions on a focused axis instead of as
+        truncated lengths. A line plot need not always start at zero, but its
+        limits must still be clear.
       </Prose>
       <Prose>
         Aspect ratio changes the apparent steepness of a trend. For geometry
         where a circle must remain circular or distance in the same physical
-        units matters, use equal axis scaling. For alcohol versus color
+        units matters, use equal axis scaling. For alcohol versus colour
         intensity, the units differ; choose a readable layout and label both
         units. Two panels intended for direct comparison should share a scale
         unless their differing scales are conspicuous and justified.
@@ -183,71 +238,69 @@ export default {
       <H2>4. Show what the summary leaves out</H2>
       <Prose>
         Two groups can have the same mean and very different observations.
-        Values [4,4,4,4] and [1,1,7,7] both average 4; only the second is spread
+        Values [4, 4, 4, 4] and [1, 1, 7, 7] both average 4; only the second is spread
         out. Draw the points or a distribution when that spread matters.
         Overplotting creates another failure: ten identical points can look like
         one. Transparency, a count-based two-dimensional bin, or explicitly
-        labeled jitter can reveal multiplicity. Jitter changes the displayed
+        labelled jitter can reveal multiplicity. Jitter changes the displayed
         position and must not be mistaken for a new measurement.
       </Prose>
-      <LessonTable
-        caption="Intervals answer different questions"
-        headers={["Display", "Meaning", "What it does not establish"]}
-        rows={[
-          [
-            "Mean ± one sample standard deviation",
-            "Spread of the observed sample around its mean.",
-            "A 95% interval or uncertainty in the mean.",
-          ],
-          [
-            "Confidence interval for a mean",
-            "An estimation procedure under stated sampling/model assumptions.",
-            "Where 95% of individual future observations lie.",
-          ],
-          [
-            "Prediction interval",
-            "A stated model’s uncertainty for a future observation.",
-            "The same width or assumptions as a mean interval.",
-          ],
-          [
-            "Quantiles / percentile interval",
-            "Positions enclosing a stated fraction of observed values.",
-            "A confidence statement about a parameter.",
-          ],
-        ]}
-      />
       <Prose>
-        The Wine program shows mean ± one sample standard deviation and labels
-        it as spread. It does not infer a population confidence interval from an
-        unspecified sampling design. Repeated runs of one fixed dataset
+        An error bar has the same problem in a smaller space: a bracket around a
+        mean can describe three different things. Here are ten constructed
+        measurements with all three drawn around the same mean.
+      </Prose>
+      <IntervalsFigure />
+      <Prose>
+        Read the brackets from top to bottom. The first is the mean ± one sample
+        standard deviation, 6 ± 2.211: it describes the observed values, and
+        eight of these ten lie inside it. The second is a 95%
+        confidence interval for the mean. Its half-width is a t quantile times
+        the standard error SD/√n: 2.262 × 2.211/√10 ≈ 1.58, so it runs from 4.42
+        to 7.58. It is narrower because averaging ten values cancels much of
+        their variation, and it says nothing about where single values lie. The
+        third is a 95% prediction interval for one new measurement, 2.262 ×
+        2.211 × √(1 + 1/10) ≈ 5.25 on either side, from 0.75 to 11.25: wider than
+        the spread, because a new value carries its own variation plus the
+        uncertainty in the mean. Both 95% intervals assume independent draws
+        from one roughly normal population; the SD bracket assumes nothing. A
+        percentile interval, the range enclosing a stated fraction of the
+        observed values, is a fourth display and also describes values, not a
+        parameter.
+      </Prose>
+      <Prose>
+        So a bracket needs a caption that says which of these it is. The Wine
+        program in section 6 shows mean ± one sample standard deviation and
+        labels it as spread. It does not infer a population confidence interval
+        from an unspecified sampling design. Repeated runs of one fixed dataset
         introduce another unit: an interval across random seeds measures run
         variability under that experiment, not automatically uncertainty across
         new people, instruments or sites. The{" "}
         <a href="/learn/topic/sampling-measurement-experimental-design">
           sampling lesson
         </a>{" "}
-        and{" "}
+        and the{" "}
         <a href="/learn/topic/hypothesis-testing-confidence-intervals">
           confidence interval lesson
         </a>{" "}
-        own those inferential mechanisms.
+        develop the sampling assumptions behind these intervals.
       </Prose>
       <Prose>
-        Use color for a reason. Unordered cultivar labels need distinguishable
+        Use colour for a reason. Unordered cultivar labels need distinguishable
         categories, not a rainbow suggesting rank. A nonnegative magnitude uses
         a sequential scale; a signed difference can use a diverging scale
-        centered at its meaningful zero. Keep missingness distinct from a
-        measured zero. Supplement color with symbols, line styles, direct labels
-        or an exact table, so the interpretation survives grayscale and
-        different color perception.
+        centred at its meaningful zero. Keep missingness distinct from a
+        measured zero. Supplement colour with symbols, line styles, direct labels
+        or an exact table, so the interpretation survives greyscale and
+        different colour perception.
       </Prose>
       <H2>5. Own the transformation, then use the plotting engine</H2>
       <Prose>
-        Our scratch route owns two operations: assign observations to explicit
+        Our scratch route handles two operations: assign observations to explicit
         bins, then map data coordinates to drawing coordinates. It does not
         attempt to rebuild text layout, fonts and every interactive renderer.
-        The same count/density arrays go into an SVG written from rectangles and
-        into Matplotlib. Matching the numerical representation first is more
+        The same count and density arrays go into an SVG written from rectangles
+        and into Matplotlib. Matching the numerical representation first is more
         informative than judging whether two screenshots look similar.
       </Prose>
       <RemoteCodeBlock
@@ -257,8 +310,8 @@ export default {
       />
       <Prose>
         <code>bisect_right</code> finds the bin boundary in logarithmic time for
-        arbitrary sorted edges. A special final-edge rule preserves the closed
-        last interval. With n observations and k bins, this implementation uses
+        arbitrary sorted edges. A special final-edge rule keeps the last interval
+        closed. With n observations and k bins, this implementation uses
         O(n log k) time and O(k) additional count storage. For uniform bins, a
         careful arithmetic index or an optimized NumPy histogram can do the
         repeated assignment efficiently; use the tested library path for large
@@ -266,17 +319,18 @@ export default {
         conventions and diagnostics.
       </Prose>
       <Prose>
-        The SVG function applies the scale formula to each bin's left/right
-        edges and density height. Rectangle width is the transformed interval
-        width, not an arbitrary fixed number. Reversing the y pixel range puts
-        zero at the bottom. It writes actual tick values and units. The
-        Matplotlib route delegates rendering to <code>Axes.stairs</code>,
-        preserving our exact edges and densities. This is the
-        from-scratch/library bridge: the same statistic, two rendering routes.
+        The SVG function applies the section 3 scale formula to each bin&apos;s
+        left and right edges and density height. Rectangle width is the
+        transformed interval width, not an arbitrary fixed number. Reversing the
+        y pixel range puts zero at the bottom. It writes actual tick values and
+        units. The Matplotlib route delegates rendering to{" "}
+        <code>Axes.stairs</code>, which draws our exact edges and densities.
+        This is the bridge between the two routes: the same statistic, rendered
+        twice.
       </Prose>
       <H2>6. Run a real question on an inspectable dataset</H2>
       <Prose>
-        Download the existing{" "}
+        Download the{" "}
         <a
           href="/learn-assets/neural-training-diagnostics-reproducible-experiments/wine.csv"
           download
@@ -285,10 +339,10 @@ export default {
         </a>
         : 178 samples, 13 chemical measurements and three cultivar labels. UCI
         attributes the dataset to Stefan Aeberhard and M. Forina and distributes
-        it under CC BY 4.0. The local file uses labels 0, 1, 2. This
-        observational collection supports exploratory comparisons within its
-        source setting; it is not a wine-quality score or a representative
-        survey of every wine.
+        it under CC BY 4.0. The file uses labels 0, 1, 2. This observational
+        collection supports exploratory comparisons within its source setting;
+        it is not a wine-quality score or a representative survey of every
+        wine.
       </Prose>
       <CodeBlock
         language="bash"
@@ -301,41 +355,49 @@ python visualization_pipeline.py --data wine.csv --output figures`}</CodeBlock>
         identical edges and then shows their means with sample-spread bars.
         Normalizing each cultivar to area 1 allows shape comparison despite
         group counts 59, 71 and 48. It removes absolute count information from
-        height; the legend keeps n visible. The separate JSON retains counts,
-        edges, group summaries, package versions and the CSV digest.
+        height; the legend keeps n visible. The separate JSON file keeps counts,
+        edges, group summaries, package versions and the CSV digest. Do the
+        three cultivars differ in alcohol? The drawing below overlays their
+        density outlines on one axis, from the counts in that JSON file.
       </Prose>
       <WineDistributionFigure />
       <Prose>
-        The on-page panels preserve the executed program's counts and
-        normalization. Cultivar 0 has mean alcohol about 13.745, cultivar 1
-        about 12.279 and cultivar 2 about 13.154, with substantial within-group
-        spread. The shifted distributions show an association in this dataset;
-        their overlap explains why one alcohol threshold is not a complete
-        cultivar classifier. One-dimensional summaries cannot capture the
-        relationships among thirteen measurements. The next program adds a
-        second measurement without pretending to estimate a causal effect.
+        The outlines and the table use the counts{" "}
+        <code>visualization_<wbr />pipeline.py</code> writes to{" "}
+        <code>figure-<wbr />data.json</code> (run with NumPy 2.3.5 and Matplotlib
+        3.11.2; a rerun with NumPy 2.4.4 and Matplotlib 3.10.7 writes the same
+        counts, means and standard deviations). Cultivar 1, the dashed outline,
+        sits toward lower alcohol, with mean 12.279; cultivar 0 is highest at
+        13.745 and cultivar 2 lies between at 13.154. Each has a sample SD
+        near 0.5, and the cultivar 2 bar below the outlines overlaps both of
+        the others. The shifted
+        distributions show an association in this dataset; their overlap
+        explains why one alcohol threshold is not a complete cultivar
+        classifier. One-dimensional summaries cannot capture the relationships
+        among thirteen measurements. The next program adds a second measurement
+        without pretending to estimate a causal effect.
       </Prose>
       <H2>7. Matplotlib, seaborn and Plotly are different layers of control</H2>
       <Prose>
-        Matplotlib's Figure is the complete canvas; an Axes is a plotting region
-        with scales, labels and artists such as lines. An axis is one coordinate
-        direction, so “Axes” does not mean only the x and y tick marks. Keep
-        explicit <code>fig, ax</code> references when building multi-panel
-        figures; it avoids accidentally drawing into whichever plot happens to
-        be current.
+        Matplotlib&apos;s Figure is the complete canvas; an Axes is a plotting
+        region with scales, labels and artists such as lines. An axis is one
+        coordinate direction, so “Axes” does not mean only the x and y tick
+        marks. Keep explicit <code>fig, ax</code> references when building
+        multi-panel figures; it avoids accidentally drawing into whichever plot
+        happens to be current.
       </Prose>
       <Prose>
         seaborn maps table columns to visual roles and supplies statistical
         plotting conventions. Its <code>histplot</code> example declares edges,
         density and <code>common_norm=False</code> so each cultivar is
         normalized independently. Otherwise a grouped density may represent each
-        group's contribution to the combined sample. Inspect defaults for
+        group&apos;s contribution to the combined sample. Inspect defaults for
         estimators and error bars on other plot types; an API call can include
         an analysis choice.
       </Prose>
       <Prose>
         Plotly provides interactive traces, hover and browser export. Here each
-        trace retains a cultivar, row ID, alcohol value and color-intensity
+        trace keeps a cultivar, row ID, alcohol value and colour-intensity
         value. Hover adds inspection but does not replace visible axis labels or
         a static description. The complete program exports a self-contained HTML
         file with its JavaScript bundled; a CDN-backed file is smaller but needs
@@ -353,17 +415,18 @@ python visualization_pipeline.py --data wine.csv --output figures`}</CodeBlock>
 python visualization_library_views.py --data wine.csv --output figures`}</CodeBlock>
       <H2>8. Make the exported figure a reproducible result</H2>
       <Prose>
-        A figure's delivery format changes what remains usable. SVG/PDF preserve
-        vector geometry and are useful for lines, labels and print; millions of
-        points can make them enormous. PNG fixes a pixel resolution and is often
-        efficient for dense raster content. A high-DPI file does not repair tiny
-        text or a misleading axis. Export at the intended physical size, inspect
-        that size, and check clipped labels before sharing.
+        A figure&apos;s delivery format changes what remains usable. SVG and PDF
+        keep vector geometry and are useful for lines, labels and print;
+        millions of points can make them enormous. PNG fixes a pixel resolution
+        and is often efficient for dense raster content. A high-DPI file does
+        not repair tiny text or a misleading axis. Export at the intended
+        physical size, inspect that size, and check clipped labels before
+        sharing.
       </Prose>
       <Prose>
         For very large scatterplots, rendering fewer points can hide rare
-        events. Use aggregation with a declared count/density interpretation, or
-        a representative sampling policy with rare-event inspection. Keep the
+        events. Use aggregation with a declared count or density interpretation,
+        or a representative sampling policy with rare-event inspection. Keep the
         full numerical analysis separate from any display reduction. In a
         microscope field, for example, a handful of rare objects may be the
         scientific result: replacing all pixels with a smooth average destroys
@@ -371,8 +434,8 @@ python visualization_library_views.py --data wine.csv --output figures`}</CodeBl
       </Prose>
       <Prose>
         Keep the figure-generation code, input identity, transformations, seeds
-        where used, scale/normalization settings and software versions with the
-        result. Include a caption stating observation unit, sample sizes and
+        where used, scale and normalization settings and software versions with
+        the result. Include a caption stating observation unit, sample sizes and
         interval meaning. Check a monochrome view and a narrow display. A
         beautiful figure becomes research evidence only when another person can
         recover what each mark represents and reproduce the important
@@ -384,73 +447,93 @@ python visualization_library_views.py --data wine.csv --output figures`}</CodeBl
       >
         <H2>9. Practice: defend the figure, not just its style</H2>
         <div className="lesson-exercise" data-lesson-exercise="">
-          <H3>1. Unequal bins</H3>
+          <H3>1. Another library&apos;s edge rule</H3>
           <Prose>
-            Four values [0,1,2,4] use edges [0,2,5]. Find counts, density
-            heights and areas. Which bin owns 2?
+            A colleague bins five values [1, 3, 3, 6, 9] with{" "}
+            <code>pandas.cut(values, [0, 3, 9])</code>, whose default intervals
+            are closed on the right: (0, 3] and (3, 9]. Find the counts, density
+            heights and areas, and say which bin contains 3. Then recount with this
+            lesson&apos;s left-closed rule on the same edges.
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
-              Divide by both n and width; use the declared half-open convention.
+              Divide each count by both n and the bin width. Only the values on
+              an edge can change bins when the convention changes.
             </Prose>
           </details>
           <details>
             <summary>Solution</summary>
             <Prose>
-              Counts [2,2], widths [2,3], densities [1/4,1/6], areas [1/2,1/2].
-              Value 2 enters the second bin. Equal counts need unequal heights
-              when the widths differ.
+              Closed on the right, both 3s belong to (0, 3]: counts [3, 2], widths
+              [3, 6], densities 3/(5 × 3) = 1/5 and 2/(5 × 6) = 1/15, areas 3/5
+              and 2/5. With the left-closed rule, [0, 3) holds only the 1 and
+              [3, 9] holds 3, 3, 6, 9: counts [1, 4], densities 1/15 and 2/15, areas
+              1/5 and 4/5. The data did not change; the edge convention moved
+              two observations, so a caption should name it.
             </Prose>
           </details>
         </div>
         <div className="lesson-exercise" data-lesson-exercise="">
           <H3>2. Repair a compelling exaggeration</H3>
           <Prose>
-            A plot of counts 100 and 110 starts its bars at 99. Explain what the
-            lengths now encode and propose a better figure.
+            A report draws counts 10 and 1000 as bars on a logarithmic y axis,
+            with both bars starting at 1. Measure each bar&apos;s length in
+            decades, compare the length ratio with the data ratio, and propose a
+            better figure.
           </Prose>
           <details>
             <summary>Hint</summary>
-            <Prose>Compare the visual length ratio with the data ratio.</Prose>
+            <Prose>
+              On a logarithmic axis, length from 1 to a value v is log₁₀(v)
+              decades. Ask what happens if the bars start at 0.1 instead.
+            </Prose>
           </details>
           <details>
             <summary>Solution</summary>
             <Prose>
-              Lengths 1 and 11 encode differences from 99, not amounts 100 and
-              110. Use bars from 0 with direct values, or a labeled dot plot
-              focused on the 100–110 region when the small position difference
-              is the question. State the 10% relative increase.
+              The bars are 1 and 3 decades long, a length ratio of 3 for a data
+              ratio of 100. The baseline 1 is arbitrary: starting at 0.1 gives
+              lengths 2 and 4, a ratio of 2, and a logarithmic axis has no zero
+              to start from. Bar length on a logarithmic axis therefore encodes
+              nothing about amount. Draw the two counts as points on the
+              logarithmic axis, where position compares ratios, or as bars from
+              0 on a linear axis with the values printed; state that 1000 is 100
+              times 10.
             </Prose>
           </details>
         </div>
         <div className="lesson-exercise" data-lesson-exercise="">
-          <H3>3. Choose the uncertainty</H3>
+          <H3>3. Name the interval that was drawn</H3>
           <Prose>
-            Twenty measurements have sample standard deviation 4. A colleague
-            labels mean±4 “95% confidence”. What is missing, and what should the
-            caption say for the displayed interval?
+            Twenty-five measurements have sample standard deviation 10. A figure
+            shows the mean with a bar of ± 2 and the caption “mean ± SD”. What
+            was actually drawn, and what caption fits it?
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
-              Spread of observations and uncertainty in a mean are different.
+              Compare 2 with 10 and with 10 divided by the square root of the
+              sample size.
             </Prose>
           </details>
           <details>
             <summary>Solution</summary>
             <Prose>
-              The shown interval is mean±one sample SD. Label it that way. A
-              confidence interval requires the sampling unit, assumptions and an
-              estimation procedure; neither the SD nor 20 alone establishes a
-              valid 95% confidence statement.
+              10/√25 = 2, so the bar is ± one standard error of the mean, not ±
+              one SD; a spread bar would be ± 10, five times wider. Caption it
+              “mean ± 1 standard error (SD/√n, n = 25)” and say it describes the
+              uncertainty of the mean, not where individual measurements lie.
+              Even ± 1 standard error is not a 95% interval: under the usual
+              independent, roughly normal assumptions that needs about
+              t(0.975, 24) × 2 ≈ 2.064 × 2 ≈ 4.13 on either side.
             </Prose>
           </details>
         </div>
         <div className="lesson-exercise" data-lesson-exercise="">
           <H3>4. Make a figure somebody else can reproduce</H3>
           <Prose>
-            Change the Wine workflow to malic_acid. Compare an ECDF and a
+            Change the Wine workflow to <code>malic_acid</code>. Compare an ECDF and a
             common-edge histogram by cultivar. Include row counts, a numerical
             table and one deliberate bin-width change. Explain which conclusion
             survives the change.
@@ -529,7 +612,7 @@ python visualization_library_views.py --data wine.csv --output figures`}</CodeBl
           <a href="https://clauswilke.com/dataviz/coordinate-systems-axes.html">
             Wilke: coordinate systems and axes
           </a>{" "}
-          — linear/log mappings and aspect ratios;{" "}
+          — linear and logarithmic mappings and aspect ratios;{" "}
           <a href="https://clauswilke.com/dataviz/visualizing-uncertainty.html">
             uncertainty chapter
           </a>{" "}
@@ -543,8 +626,7 @@ python visualization_library_views.py --data wine.csv --output figures`}</CodeBl
         </li>
         <li>
           <a href="https://archive.ics.uci.edu/dataset/109/wine">UCI Wine</a> —
-          dataset provenance, task and license. Source bodies reviewed 28
-          September 2026; no video viewing is claimed.
+          dataset provenance, task and licence.
         </li>
       </Sources>
     </div>

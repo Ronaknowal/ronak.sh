@@ -1,4 +1,4 @@
-import { GaussianTableRegion } from "./GaussianTableRegion.jsx";
+import { GaussianTable } from "./GaussianTableRegion.jsx";
 import { GaussianDrawing } from "./GaussianScalarFigures.jsx";
 import { IRIS_ROLES, irisObservation } from "./gaussian-observation-data.mjs";
 
@@ -20,7 +20,7 @@ export function GaussianObservedPlant() {
       </span>
     </div>
     <GaussianDrawing id="D01" title="One observed plant becomes one point with two measured coordinates" width={680} height={width => rawPlane(width).height} adaptive
-      description="Observation ID34 is the filled point at sepal length5.5cm and width4.2cm. Peach guides its length to the horizontal ruler; blue guides its width to the vertical ruler. Both axes use equal centimetre scale. ID is outside the feature pair and is not a fitting coordinate.">
+      description="Observation ID 34 is the filled point at sepal length 5.5 cm and width 4.2 cm. Peach guides its length to the horizontal ruler; blue guides its width to the vertical ruler. Both axes use equal centimetre scale. ID is outside the feature pair and is not a fitting coordinate.">
       {width => {
         const p = rawPlane(width), bottom = p.Y(1), right = p.X(9);
         return <>
@@ -67,8 +67,8 @@ const roleLayout = width => {
 
 export function GaussianObservationRoles() {
   return <div>
-    <GaussianDrawing id="D02" title="Every retained observation ID has exactly one of three roles" width={760} height={width => roleLayout(width).height} adaptive
-      description="The label-blind retained seed16 split has90 training IDs,30 validation IDs and30 reserved test IDs. Every mark is one source-order ID in its saved role order. Labelled arrows route filled training points to fitting and validation diamonds to choosing. A dashed fence separates hollow reserved test points; no test arrow enters fitting or choosing. No species, fitted result or test outcome is shown.">
+    <GaussianDrawing id="D02" title="Every observation ID has exactly one of three roles" width={760} height={width => roleLayout(width).height} adaptive
+      description="The label-blind seed-16 split has 90 training IDs, 30 validation IDs and 30 reserved test IDs. Every mark is one source-order ID in its saved role order. Labelled arrows route filled training points to fitting and validation diamonds to choosing. A dashed fence separates hollow reserved test points; no test arrow enters fitting or choosing. No species, fitted result or test outcome is shown.">
       {width => roleLayout(width).groups.map(role => <g key={role.name} data-role-group={role.name}>
         <text x="20" y={role.top} fill={role.name === 'validation' ? AMBER : INK}>{role.label} · {role.ids.length} IDs</text>
         <text x="20" y={role.top + 26} fill={MUTED}>One {role.symbol}: one ID</text>
@@ -92,11 +92,7 @@ export function GaussianObservationRoles() {
         </>}
       </g>)}
     </GaussianDrawing>
-    <p>The retained label-blind permutation uses seed 16. ID 34 is the first test ID; ID 35 is a training ID. These are observation counts, not probabilities.</p>
-    <GaussianTableRegion><table className="gmm-role-table">
-      <caption>Exact observation IDs in their retained role order</caption>
-      <thead><tr><th scope="col">Role</th><th scope="col">IDs</th></tr></thead>
-      <tbody>{roles.map(role => <tr key={role.name}><th scope="row">{role.name}</th><td>{role.ids.join(', ')}</td></tr>)}</tbody>
-    </table></GaussianTableRegion>
+    <p>The label-blind permutation uses seed 16. ID 34 is the first test ID; ID 35 is a training ID. These are observation counts, not probabilities.</p>
+    <GaussianTable caption="Observation IDs in split order for each role" headers={['Role', 'IDs']} rows={roles.map(role => [role.name, role.ids.join(', ')])} />
   </div>;
 }

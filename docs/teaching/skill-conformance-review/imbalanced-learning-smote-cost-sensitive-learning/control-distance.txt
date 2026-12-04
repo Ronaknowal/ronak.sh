@@ -1,0 +1,166 @@
+width 390 (screen 844): 102 controls, 78 over one screen, 24 changed no drawing
+  Move the gate through actual scored records: 21 controls; over 20; none 1; max 12935; min 9686
+      A — scoreKeep it between 0 and 1. 10526
+      A — actual truth0 — actually negative1 — 10289
+      B — score 10203
+      B — actual truth0 — actually negative1 — 9967
+      C — score 9922
+      C — actual truth0 — actually negative1 — 9686
+      Add a record 10636
+      D — actual truth0 — actually negative1 — 10932
+      Add a record 10932
+      E — actual truth0 — actually negative1 — 11228
+      Add a record 11273
+      F — actual truth0 — actually negative1 — 11569
+      Add a record 11569
+      G — actual truth0 — actually negative1 — 11865
+      Add a record 11961
+      H — actual truth0 — actually negative1 — 12257
+      Add a record 12257
+      I — actual truth0 — actually negative1 — 12553
+      Add a record 12598
+      J — actual truth0 — actually negative1 — 12935
+  Two action costs cross: 16 controls; over 15; none 1; max 5935; min 1684
+      Reset 5935
+      Posterior p for this case0.1 4263
+      Posterior p for this case — exact value 4043
+      Cost of a false alarm, c_FP1 units 3796
+      Cost of a false alarm, c_FP — exact valu 3576
+      Cost of a missed positive, c_FN12 units 3329
+      Cost of a missed positive, c_FN — exact  3057
+      Declared setup: p = 0.1, costs 1 and 12 2832
+      Contrast: lower the posterior to 0.05 2624
+      Null: multiply both costs by 3, holding  2415
+      Practice 3: costs 2 and 7 at p = .2 2258
+      Equal costs at a rare p = .01 2101
+      Corner: a false alarm costs nothing 1893
+      Corner: a missed positive costs nothing 1684
+      Corner: both costs zero 1856
+  A score of one half can mean another probability: 14 controls; over 11; none 3; max 4726; min 2239
+      Population probability p0.1 4726
+      Population probability p — exact value 4506
+      Positive class weight w₊9 4303
+      Positive class weight w₊ — exact value 4084
+      Negative class weight w₋1 3837
+      Negative class weight w₋ — exact value 3572
+      Declared setup: p = .1 with weights 9 an 3392
+      Contrast: the same p with equal weights  3183
+      Null: double both weights to 18 and 2 2930
+      Practice 4: p = .2 with weights 4 and 1 2766
+      Inverse mode: recover p from a weighted  2239
+  Move the endpoints and inspect what the rule ignor: 32 controls; over 32; none 0; max 8510; min 3995
+      Reset 8510
+      A — x 6410
+      A — y 6242
+      A — classminoritymajority 6088
+      B — x 5920
+      B — y 5751
+      B — classminoritymajority 5597
+      C — x 5429
+      C — y 5261
+      C — classminoritymajority 5107
+      M — x 4939
+      M — y 4771
+      M — classminoritymajority 4617
+      N — x 4449
+      N — y 4281
+      N — classminoritymajority 4126
+      Add a point 3995
+      F — y 4281
+      F — classminoritymajority 4126
+      Add a point 3995
+      G — y 4281
+      G — classminoritymajority 4126
+      Add a point 3995
+      H — y 4281
+      H — classminoritymajority 4126
+      Add a point 3995
+      I — y 4281
+      I — classminoritymajority 4126
+      Add a point 3995
+      J — y 4281
+      J — classminoritymajority 4126
+      Add a point 3995
+  Change an actual tuning policy and inspect the sel: 19 controls; over 0; none 19; max -; min -
+width 1280 (screen 900): 102 controls, 75 over one screen, 24 changed no drawing
+  Move the gate through actual scored records: 21 controls; over 20; none 1; max 4670; min 3520
+      A — scoreKeep it between 0 and 1. 3856
+      A — actual truth0 — actually negative1 — 3870
+      B — score 3688
+      B — actual truth0 — actually negative1 — 3702
+      C — score 3520
+      C — actual truth0 — actually negative1 — 3534
+      Add a record 3690
+      D — actual truth0 — actually negative1 — 3836
+      Add a record 3822
+      E — actual truth0 — actually negative1 — 3967
+      Add a record 3954
+      F — actual truth0 — actually negative1 — 4099
+      Add a record 4085
+      G — actual truth0 — actually negative1 — 4231
+      Add a record 4217
+      H — actual truth0 — actually negative1 — 4362
+      Add a record 4393
+      I — actual truth0 — actually negative1 — 4539
+      Add a record 4525
+      J — actual truth0 — actually negative1 — 4670
+  Two action costs cross: 16 controls; over 15; none 1; max 3240; min 930
+      Reset 3240
+      Posterior p for this case0.1 2472
+      Posterior p for this case — exact value 2252
+      Cost of a false alarm, c_FP1 units 2420
+      Cost of a false alarm, c_FP — exact valu 2200
+      Cost of a missed positive, c_FN12 units 1953
+      Cost of a missed positive, c_FN — exact  1681
+      Declared setup: p = 0.1, costs 1 and 12 1560
+      Contrast: lower the posterior to 0.05 1455
+      Null: multiply both costs by 3, holding  1350
+      Practice 3: costs 2 and 7 at p = .2 1245
+      Equal costs at a rare p = .01 1140
+      Corner: a false alarm costs nothing 1035
+      Corner: a missed positive costs nothing 930
+      Corner: both costs zero 1002
+  A score of one half can mean another probability: 14 controls; over 8; none 3; max 1901; min 570
+      Population probability p0.1 1901
+      Population probability p — exact value 1681
+      Positive class weight w₊9 1486
+      Positive class weight w₊ — exact value 1266
+      Negative class weight w₋1 1434
+      Negative class weight w₋ — exact value 1214
+      Declared setup: p = .1 with weights 9 an 1093
+      Contrast: the same p with equal weights  937
+  Move the endpoints and inspect what the rule ignor: 32 controls; over 32; none 0; max 3854; min 2195
+      Reset 3854
+      A — x 2999
+      A — y 2999
+      A — classminoritymajority 3012
+      B — x 2831
+      B — y 2831
+      B — classminoritymajority 2844
+      C — x 2662
+      C — y 2662
+      C — classminoritymajority 2676
+      M — x 2494
+      M — y 2494
+      M — classminoritymajority 2508
+      N — x 2326
+      N — y 2326
+      N — classminoritymajority 2340
+      Add a point 2195
+      F — y 2326
+      F — classminoritymajority 2340
+      Add a point 2195
+      G — y 2326
+      G — classminoritymajority 2340
+      Add a point 2195
+      H — y 2326
+      H — classminoritymajority 2340
+      Add a point 2195
+      I — y 2326
+      I — classminoritymajority 2340
+      Add a point 2195
+      J — y 2326
+      J — classminoritymajority 2340
+      Add a point 2195
+  Change an actual tuning policy and inspect the sel: 19 controls; over 0; none 19; max -; min -
+

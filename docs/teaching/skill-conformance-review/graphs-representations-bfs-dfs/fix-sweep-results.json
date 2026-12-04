@@ -1,0 +1,195 @@
+{
+ "states": 1576,
+ "minLabel": 16,
+ "problems": [
+  {
+   "w": 390,
+   "label": "figure 4",
+   "issues": [
+    "text-in-circle:B"
+   ]
+  },
+  {
+   "w": 390,
+   "label": "rep undirected [A-B, A-C, B-D, C-D, ] sel A",
+   "issues": [
+    "scrolls: 379/312"
+   ]
+  },
+  {
+   "w": 390,
+   "label": "rep undirected [A-B, A-C, B-D, C-D, ] sel D",
+   "issues": [
+    "scrolls: 379/312"
+   ]
+  },
+  {
+   "w": 390,
+   "label": "rep undirected [A-B, A-C, B-D, C-D, ] sel H",
+   "issues": [
+    "scrolls: 379/312"
+   ]
+  },
+  {
+   "w": 390,
+   "label": "rep directed [A-B, A-C, B-D, C-D, ] sel A",
+   "issues": [
+    "scrolls: 379/312"
+   ]
+  },
+  {
+   "w": 390,
+   "label": "rep directed [A-B, A-C, B-D, C-D, ] sel D",
+   "issues": [
+    "scrolls: 379/312"
+   ]
+  },
+  {
+   "w": 390,
+   "label": "rep directed [A-B, A-C, B-D, C-D, ] sel H",
+   "issues": [
+    "scrolls: 379/312"
+   ]
+  },
+  {
+   "w": 390,
+   "label": "rep undirected [A-E, B-G, F-H, A-H, ] sel A",
+   "issues": [
+    "scrolls: 1544/312"
+   ]
+  },
+  {
+   "w": 390,
+   "label": "rep undirected [A-E, B-G, F-H, A-H, ] sel D",
+   "issues": [
+    "scrolls: 1544/312"
+   ]
+  },
+  {
+   "w": 390,
+   "label": "rep undirected [A-E, B-G, F-H, A-H, ] sel H",
+   "issues": [
+    "scrolls: 1544/312"
+   ]
+  },
+  {
+   "w": 390,
+   "label": "rep directed [A-E, B-G, F-H, A-H, ] sel A",
+   "issues": [
+    "scrolls: 1544/312"
+   ]
+  },
+  {
+   "w": 390,
+   "label": "rep directed [A-E, B-G, F-H, A-H, ] sel D",
+   "issues": [
+    "scrolls: 1544/312"
+   ]
+  },
+  {
+   "w": 390,
+   "label": "rep directed [A-E, B-G, F-H, A-H, ] sel H",
+   "issues": [
+    "scrolls: 1544/312"
+   ]
+  },
+  {
+   "w": 768,
+   "label": "figure 4",
+   "issues": [
+    "text-in-circle:B"
+   ]
+  },
+  {
+   "w": 768,
+   "label": "rep undirected [A-E, B-G, F-H, A-H, ] sel A",
+   "issues": [
+    "scrolls: 1544/415"
+   ]
+  },
+  {
+   "w": 768,
+   "label": "rep undirected [A-E, B-G, F-H, A-H, ] sel D",
+   "issues": [
+    "scrolls: 1544/415"
+   ]
+  },
+  {
+   "w": 768,
+   "label": "rep undirected [A-E, B-G, F-H, A-H, ] sel H",
+   "issues": [
+    "scrolls: 1544/415"
+   ]
+  },
+  {
+   "w": 768,
+   "label": "rep directed [A-E, B-G, F-H, A-H, ] sel A",
+   "issues": [
+    "scrolls: 1544/415"
+   ]
+  },
+  {
+   "w": 768,
+   "label": "rep directed [A-E, B-G, F-H, A-H, ] sel D",
+   "issues": [
+    "scrolls: 1544/415"
+   ]
+  },
+  {
+   "w": 768,
+   "label": "rep directed [A-E, B-G, F-H, A-H, ] sel H",
+   "issues": [
+    "scrolls: 1544/415"
+   ]
+  },
+  {
+   "w": 1280,
+   "label": "figure 4",
+   "issues": [
+    "text-in-circle:B"
+   ]
+  },
+  {
+   "w": 1280,
+   "label": "rep undirected [A-E, B-G, F-H, A-H, ] sel A",
+   "issues": [
+    "scrolls: 1544/484"
+   ]
+  },
+  {
+   "w": 1280,
+   "label": "rep undirected [A-E, B-G, F-H, A-H, ] sel D",
+   "issues": [
+    "scrolls: 1544/484"
+   ]
+  },
+  {
+   "w": 1280,
+   "label": "rep undirected [A-E, B-G, F-H, A-H, ] sel H",
+   "issues": [
+    "scrolls: 1544/484"
+   ]
+  },
+  {
+   "w": 1280,
+   "label": "rep directed [A-E, B-G, F-H, A-H, ] sel A",
+   "issues": [
+    "scrolls: 1544/484"
+   ]
+  },
+  {
+   "w": 1280,
+   "label": "rep directed [A-E, B-G, F-H, A-H, ] sel D",
+   "issues": [
+    "scrolls: 1544/484"
+   ]
+  },
+  {
+   "w": 1280,
+   "label": "rep directed [A-E, B-G, F-H, A-H, ] sel H",
+   "issues": [
+    "scrolls: 1544/484"
+   ]
+  }
+ ]
+}

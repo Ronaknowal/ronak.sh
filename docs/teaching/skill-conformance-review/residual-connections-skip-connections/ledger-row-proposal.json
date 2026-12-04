@@ -1,0 +1,351 @@
+{
+  "revision": 7,
+  "deliveryMode": "full",
+  "record": "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/reading-flow-revision.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-12-03T02:10:28.000Z",
+    "manuscript": "src/learn/data/topics/residual-connections-skip-connections.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/ResidualBuildupFigures.jsx",
+    "files": {
+      "src/learn/data/topics/residual-connections-skip-connections.jsx": "87dba3f9637fa8c6c5b721fe8b34edc5c5b96aea117d4701a6d0d1f4aeb54359",
+      "src/learn/components/lesson-labs/ResidualBuildupFigures.jsx": "568ee2732e15db1c042c74d1f73ad7c51cb971645245a596d21cb9fa9bed8f9a",
+      "src/learn/components/lesson-labs/ResidualConnectionsLabs.jsx": "eab03a9ffc5c8ff5da9592fcc1c1d684e2039b5ad2a5f652dda74630d57d92be",
+      "src/learn/components/lesson-labs/ResidualGateIntuition.jsx": "a8d5bfc6a5c877d2b55e0bdf7f2c2d45d85de5f456533f9e86817e224e9124ea",
+      "src/learn/components/lesson-labs/ResidualDraw.jsx": "116aa420eebd97dba23e47f67b9d1c9244b4f24237f67afc7e7bbce8fd267037",
+      "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+      "src/learn/components/lesson-labs/residual-buildup.css": "5090fad223a5d33f4f693dbe0491908397a9ab8cd499001b123c7c0a5ec0e63a",
+      "src/learn/components/lesson-labs/residual-connections.css": "964673bc0b524859e3613114919bb9c421ec8c203d1580d7dc6e5653a39a2b72",
+      "src/learn/components/lesson-labs/residual-gate-intuition.css": "20df443bc01ff55cf4052453407b57c2d211d2112fc8b2f42565029c443bdf96",
+      "src/learn/components/lesson-labs/residual-draw.css": "2d50595de238e457029b2ee44788f7dca950107403ee40c881f29a61a7d00fcc",
+      "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+      "src/learn/components/lesson-labs/mechanism-program.css": "4e58d1ceab2455d0c586c5e76355c1243ede894a2ed25b689a4f30bedd70712d",
+      "src/learn/data/residual-buildup-model.js": "0aabc06c9112de689d1324b1124286e931291dda22302b1366b35788952741e1",
+      "src/learn/data/residual-connections-model.js": "51170c3940e6e9655d22e4083706bb9cfe6027b6d347cb1ef6a50af0cb26aa59",
+      "public/learn-assets/residual-connections/browser-measurements.json": "e68dccde9f8f1fcaca68abbf4173a8fc026d6a5ec2a6cfe4f61054dbbdff0466",
+      "public/learn-assets/residual-connections/calculated-inputs.json": "b5dbee711bb8edef1a7763fe4b46217b9773afe8174803694cc580886ae0d31a",
+      "public/learn-assets/residual-connections/data-provenance.md": "752ba2897f7cb6b6aa57ca015966ae8eab5f0b57b195f83c2931f0290c9e1275",
+      "public/learn-assets/residual-connections/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+      "public/learn-assets/residual-connections/residual-experiments.py": "ed5d2aac144bf7b09c2f5525cdbca3ef63bdc701f7ea951d4b1b208619cece8d"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "nextAction": "Closure round 2 fixes applied (correction-lab cell layout, practice 7 on dx/dt = -4x, Euler end labels); closure re-check next.",
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "content-first",
+      "record": "docs/teaching/drafts/residual-connections-skip-connections/design.md",
+      "content": {
+        "status": "complete",
+        "manuscript": "docs/teaching/drafts/residual-connections-skip-connections/lesson.md",
+        "visualSpecifications": "docs/teaching/drafts/residual-connections-skip-connections/visual-specifications.md",
+        "files": {
+          "docs/teaching/drafts/residual-connections-skip-connections/calculated-inputs.json": "b5dbee711bb8edef1a7763fe4b46217b9773afe8174803694cc580886ae0d31a",
+          "docs/teaching/drafts/residual-connections-skip-connections/data-provenance.md": "e3f5e009fe7f266eb685e264862df2e2926d6e03466d895b70e862c0199ad92e",
+          "docs/teaching/drafts/residual-connections-skip-connections/design.md": "2758cc25dad28641d7ee8c94cbec2c4cd12786cd584d640b8c621c3e9719c89d",
+          "docs/teaching/drafts/residual-connections-skip-connections/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "docs/teaching/drafts/residual-connections-skip-connections/lesson.md": "e6f666f6b88a1829ca883467277f6684522c94b0a75865e0726fcc98b438050f",
+          "docs/teaching/drafts/residual-connections-skip-connections/residual-experiments.py": "9ece8d262eab9ad80814d185138faa2b60faa524e8446cdedd0bda979e24d93d",
+          "docs/teaching/drafts/residual-connections-skip-connections/visual-specifications.md": "a4d48fcee12e48ae901d1dd8b4fbf3acebd655d42adb6903b9ce2bd51605472f"
+        },
+        "completedAt": "2026-09-12T14:37:49.320Z"
+      },
+      "implementation": {
+        "status": "not-started"
+      },
+      "nextAction": "On an explicit finish request, pass --work finish and consume the complete manuscript, specifications, design/research and offline inputs. Implement the lesson and visuals/labs, execute final displayed programs, complete independent correctness and learning-experience review, applicable fixes/checks and integration. Content is complete; implementation has not started."
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "content-first",
+      "record": "docs/teaching/drafts/residual-connections-skip-connections/design.md",
+      "content": {
+        "status": "complete",
+        "manuscript": "docs/teaching/drafts/residual-connections-skip-connections/lesson.md",
+        "visualSpecifications": "docs/teaching/drafts/residual-connections-skip-connections/visual-specifications.md",
+        "files": {
+          "docs/teaching/drafts/residual-connections-skip-connections/calculated-inputs.json": "b5dbee711bb8edef1a7763fe4b46217b9773afe8174803694cc580886ae0d31a",
+          "docs/teaching/drafts/residual-connections-skip-connections/data-provenance.md": "e3f5e009fe7f266eb685e264862df2e2926d6e03466d895b70e862c0199ad92e",
+          "docs/teaching/drafts/residual-connections-skip-connections/design.md": "6078d61e10806ed4a09533c1ed439a84aa6e005e488411664aebc8701e817b05",
+          "docs/teaching/drafts/residual-connections-skip-connections/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "docs/teaching/drafts/residual-connections-skip-connections/lesson.md": "685e35554afc03a6f1bb8681a2243b778b07a510395cd401e716ed30fe61a371",
+          "docs/teaching/drafts/residual-connections-skip-connections/residual-experiments.py": "9ece8d262eab9ad80814d185138faa2b60faa524e8446cdedd0bda979e24d93d",
+          "docs/teaching/drafts/residual-connections-skip-connections/visual-specifications.md": "b426cdd0b0949584b315141abda8f763d8399fba672793ba07a0215dd39c87af"
+        },
+        "completedAt": "2026-09-21T15:07:05.734Z"
+      },
+      "implementation": {
+        "status": "not-started"
+      },
+      "nextAction": "Content and topic-specific live-exploration specifications are complete. Under an authorized finish request, implement the prepared packet without learner prediction inputs or gates, then complete model/runtime, independent, accessibility and production review. See docs/teaching/LIVE-EXPLORATION-PREPARED-CONTENT.md."
+    },
+    {
+      "revision": 3,
+      "deliveryMode": "content-first",
+      "record": "docs/teaching/DEEP-LEARNING-CNN-IMPLEMENTATION.md",
+      "content": {
+        "status": "complete",
+        "manuscript": "docs/teaching/drafts/residual-connections-skip-connections/lesson.md",
+        "visualSpecifications": "docs/teaching/drafts/residual-connections-skip-connections/visual-specifications.md",
+        "files": {
+          "docs/teaching/drafts/residual-connections-skip-connections/calculated-inputs.json": "b5dbee711bb8edef1a7763fe4b46217b9773afe8174803694cc580886ae0d31a",
+          "docs/teaching/drafts/residual-connections-skip-connections/data-provenance.md": "e3f5e009fe7f266eb685e264862df2e2926d6e03466d895b70e862c0199ad92e",
+          "docs/teaching/drafts/residual-connections-skip-connections/design.md": "d87ffc461cc9e5d1c850aeed48d4347168b7686f94ddcb3043381d02b4ec45ed",
+          "docs/teaching/drafts/residual-connections-skip-connections/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "docs/teaching/drafts/residual-connections-skip-connections/lesson.md": "8048f8e871ae0808dd16555aaecdef043e92f1c06bc2a04722c309f40b9ea801",
+          "docs/teaching/drafts/residual-connections-skip-connections/residual-experiments.py": "9ece8d262eab9ad80814d185138faa2b60faa524e8446cdedd0bda979e24d93d",
+          "docs/teaching/drafts/residual-connections-skip-connections/visual-specifications.md": "7b5dc2df99417b6b5c2f672bb754fc1a366a72f01205b0572dbf0d7a8740868f"
+        },
+        "completedAt": "2026-09-21T21:02:01.458Z"
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-22T00:09:20.012673+00:00",
+        "reviewedFiles": {
+          "public/learn-assets/residual-connections/browser-measurements.json": "e68dccde9f8f1fcaca68abbf4173a8fc026d6a5ec2a6cfe4f61054dbbdff0466",
+          "public/learn-assets/residual-connections/calculated-inputs.json": "b5dbee711bb8edef1a7763fe4b46217b9773afe8174803694cc580886ae0d31a",
+          "public/learn-assets/residual-connections/data-provenance.md": "cddc263f51a24358bc1179a2a9dba70bd1752cd3d5644d9f645ea232a5cc3880",
+          "public/learn-assets/residual-connections/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "public/learn-assets/residual-connections/residual-experiments.py": "9ece8d262eab9ad80814d185138faa2b60faa524e8446cdedd0bda979e24d93d",
+          "src/learn/components/lesson-labs/ResidualConnectionsLabs.jsx": "61de07849ac93d7db319c153d46407e5d57d615350a4d8c509ccf841a4d95d51",
+          "src/learn/components/lesson-labs/residual-connections.css": "1e5390d4b2c19a0d7a8faec9b3915390ddbef255ec0d1025ea50069bf92f2c63",
+          "src/learn/data/curriculum/blueprints/residual-connections-skip-connections.js": "a6d8915614c80aa21791241556b86f9e3be42329913bdbfb7af94b600bbd0a95",
+          "src/learn/data/residual-connections-model.js": "0cb0b8d3fef9c3b141246bb7e3ab41470008001648dd04ec8a19dd984c469bf5",
+          "src/learn/data/topics/residual-connections-skip-connections.jsx": "baf2f3044f7a66a4185f602f57b9d5c9d0b4265f1976a34842db3635da8c10f0"
+        },
+        "independentReview": "docs/teaching/evidence/residual-connections-independent-review.json",
+        "integrationRecord": "docs/teaching/DEEP-LEARNING-CNN-IMPLEMENTATION.md"
+      },
+      "nextAction": "Both phases complete at revision 3. Preserve the original prepared checkpoint and reuse source-bound verification. New changes require a scoped request; learner/user acceptance is separate."
+    },
+    {
+      "revision": 4,
+      "deliveryMode": "full",
+      "record": "docs/teaching/concept-intuition/residual-connections-skip-connections/review.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-26T16:07:53.741Z",
+        "manuscript": "docs/teaching/drafts/residual-connections-skip-connections/lesson.md",
+        "visualSpecifications": "docs/teaching/concept-intuition/residual-connections-skip-connections/review.md",
+        "files": {
+          "docs/teaching/drafts/residual-connections-skip-connections/lesson.md": "75a210dded04d90f5270d988038b4baaeb2d3703fb5400d9f604ac63ad51485f",
+          "docs/teaching/concept-intuition/residual-connections-skip-connections/review.md": "21f64c3acaa107c6f4ac271c5bd53ac83b34e5eb111571ce285a841871c05838",
+          "docs/teaching/concept-intuition/residual-connections-skip-connections/author-checks.json": "ba01600c6e39dd819b358892eb0b78a86098da6f3a5771cd8a600eec2f228f82",
+          "src/learn/data/topics/residual-connections-skip-connections.jsx": "914716a5c16142299bf42c40c37521d910cdc01df6fd625217ae07e0e8cecc60",
+          "src/learn/components/lesson-labs/ResidualGateIntuition.jsx": "5c8c433beba7cc479c15890f3e721ca9b01cfb1ba765d0930875921c0822f55f",
+          "src/learn/components/lesson-labs/residual-gate-intuition.css": "46bef1d18a254e3ac69fb6d58d4befcf099475e83c56493c773ce437b9b32081",
+          "scripts/build-residual-connections-lesson.mjs": "ce0bc66480a5ef4e6b8b5113d92283d24ec1ad1f324b272ca0c9cdb141dc0b05"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-26T16:12:08.423Z",
+        "reviewedFiles": {
+          "docs/teaching/drafts/residual-connections-skip-connections/lesson.md": "75a210dded04d90f5270d988038b4baaeb2d3703fb5400d9f604ac63ad51485f",
+          "docs/teaching/concept-intuition/residual-connections-skip-connections/review.md": "21f64c3acaa107c6f4ac271c5bd53ac83b34e5eb111571ce285a841871c05838",
+          "docs/teaching/concept-intuition/residual-connections-skip-connections/author-checks.json": "ba01600c6e39dd819b358892eb0b78a86098da6f3a5771cd8a600eec2f228f82",
+          "src/learn/data/topics/residual-connections-skip-connections.jsx": "914716a5c16142299bf42c40c37521d910cdc01df6fd625217ae07e0e8cecc60",
+          "src/learn/components/lesson-labs/ResidualGateIntuition.jsx": "5c8c433beba7cc479c15890f3e721ca9b01cfb1ba765d0930875921c0822f55f",
+          "src/learn/components/lesson-labs/residual-gate-intuition.css": "46bef1d18a254e3ac69fb6d58d4befcf099475e83c56493c773ce437b9b32081",
+          "scripts/build-residual-connections-lesson.mjs": "ce0bc66480a5ef4e6b8b5113d92283d24ec1ad1f324b272ca0c9cdb141dc0b05",
+          "docs/teaching/concept-intuition/residual-connections-skip-connections/independent-review.md": "ac46f4f6472846d920f0d25138a0b4e7286eaa89b848202e49775f21e9b8fbfa",
+          "scripts/review-network-architecture-intuition.mjs": "5185333ed3ee2340f3d1f1d25474db08870c76a3bd6fee4311dac897be3a78c7",
+          "docs/teaching/concept-intuition/residual-connections-skip-connections/independent-checks.json": "5268668bde842810e26ea3ade9923eeebfa84494fde17146bae7009af3bf4361",
+          "docs/teaching/concept-intuition/residual-connections-skip-connections/browser-checks.json": "896a737ea6d2eb4d0f2ec0cc010fcc44c477ce0b77516083f0e37832c884a30c",
+          "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+          "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+          "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+          "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+          "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+          "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+          "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+          "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+          "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+          "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+          "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+          "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+          "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+          "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+          "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+          "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+        },
+        "evidence": {
+          "author": "docs/teaching/concept-intuition/residual-connections-skip-connections/author-checks.json",
+          "independent": "docs/teaching/concept-intuition/residual-connections-skip-connections/independent-checks.json",
+          "browser": "docs/teaching/concept-intuition/residual-connections-skip-connections/browser-checks.json",
+          "integration": "docs/teaching/concept-intuition/integration-checks.json"
+        },
+        "presentationReviews": [
+          "docs/teaching/lesson-navigation/presentation-review.json",
+          "docs/teaching/lesson-endings/presentation-review.json",
+          "docs/teaching/lesson-code-access/presentation-review.json",
+          "docs/teaching/lesson-code-access/copy-feedback-review.json"
+        ]
+      },
+      "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+    },
+    {
+      "revision": 5,
+      "deliveryMode": "full",
+      "record": "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/beginner-revision.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-29T16:16:57.121Z",
+        "manuscript": "src/learn/data/topics/residual-connections-skip-connections.jsx",
+        "visualSpecifications": "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/beginner-revision.md",
+        "files": {
+          "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/beginner-revision.md": "91688ee38bec418935239832f4124acf72595e18dcc933de4d87348f4e735d81",
+          "public/learn-assets/residual-connections/data-provenance.md": "70f58fe4721d60ca29f24afc5078ef7b5907c9f00c9b73883e17bad0296eee3f",
+          "public/learn-assets/residual-connections/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "public/learn-assets/residual-connections/residual-experiments.py": "ed5d2aac144bf7b09c2f5525cdbca3ef63bdc701f7ea951d4b1b208619cece8d",
+          "src/learn/data/topics/residual-connections-skip-connections.jsx": "16fe7cb4cf07de284ff59f4946cb0a2552305b1978ba61756987db3ba7ff9cf7"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-29T16:16:57.121Z",
+        "reviewedFiles": {
+          "docs/teaching/deep-learning-beginner/initialization-to-landmark-cnns-checks.json": "24f5d276886423c3c1ea80369b36019af5db8211490c2bcf63903c98b576745e",
+          "docs/teaching/deep-learning-beginner/initialization-to-landmark-cnns.md": "b78406dedd289b0667caf8f789ec8ae478bd320f40a0184f7945a814135dfa14",
+          "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/author-checks.json": "0d51acdeced447b61ba70803362f4628e337f13d8766d04cdfb151b80d492a83",
+          "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/beginner-review.md": "045332b6d51366b4fca63c39c84f893a5324907df719a64d40ce2711ca6b7fac",
+          "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/beginner-revision.md": "91688ee38bec418935239832f4124acf72595e18dcc933de4d87348f4e735d81",
+          "public/learn-assets/residual-connections/data-provenance.md": "70f58fe4721d60ca29f24afc5078ef7b5907c9f00c9b73883e17bad0296eee3f",
+          "public/learn-assets/residual-connections/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "public/learn-assets/residual-connections/residual-experiments.py": "ed5d2aac144bf7b09c2f5525cdbca3ef63bdc701f7ea951d4b1b208619cece8d",
+          "scripts/verify-residual-beginner.mjs": "3cda51d1b04ca38764adf88830b34621b75494fe4edea53b8df3e72d49f7b1f3",
+          "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+          "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+          "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+          "src/learn/components/content/Callout.jsx": "810f228309aa7c3e616fcbbb87bc76e768e1ef5c599e57699a9595bee873e758",
+          "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+          "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+          "src/learn/components/content/Math.jsx": "427a466aaa33b2733c7b87cf9c2c8e2ed338a2f234764590b69fafc1b5952459",
+          "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+          "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+          "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+          "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+          "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+          "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+          "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+          "src/learn/components/lesson-labs/MechanismProgram.jsx": "fbfc528a749cc8d372a2ec73ab6b18787271432aac3cc59130eadd82a2752cf2",
+          "src/learn/components/lesson-labs/ResidualBuildupFigures.jsx": "98ce3fd814d6890ff1010fd286f32a1f6db39726e89f52d7c91ddc6fcfae1437",
+          "src/learn/components/lesson-labs/ResidualConnectionsLabs.jsx": "765a0bcc62b135951b4d7fd902faf4effd3dfe3136b5bff905e42606d7c8b3be",
+          "src/learn/components/lesson-labs/ResidualGateIntuition.jsx": "5c8c433beba7cc479c15890f3e721ca9b01cfb1ba765d0930875921c0822f55f",
+          "src/learn/components/lesson-labs/mechanism-program.css": "4e58d1ceab2455d0c586c5e76355c1243ede894a2ed25b689a4f30bedd70712d",
+          "src/learn/components/lesson-labs/residual-buildup.css": "166f8e59753d7d38a25b68f26758546563e338eb879728578fcc4a5a3d64f95e",
+          "src/learn/components/lesson-labs/residual-connections.css": "94117d60dc573b9c5d97d649d77fb4750b0537b458122531556991b67fd3b6b9",
+          "src/learn/components/lesson-labs/residual-gate-intuition.css": "46bef1d18a254e3ac69fb6d58d4befcf099475e83c56493c773ce437b9b32081",
+          "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+          "src/learn/data/residual-buildup-model.js": "910ab97044b62ff14d6788461db6555f27da36bcf2dd60f1a0b08c0ccdaba358",
+          "src/learn/data/residual-connections-model.js": "51170c3940e6e9655d22e4083706bb9cfe6027b6d347cb1ef6a50af0cb26aa59",
+          "src/learn/data/topics/residual-connections-skip-connections.jsx": "16fe7cb4cf07de284ff59f4946cb0a2552305b1978ba61756987db3ba7ff9cf7",
+          "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+        },
+        "evidence": {
+          "author": "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/author-checks.json",
+          "independent": "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/beginner-review.md",
+          "integration": "docs/teaching/deep-learning-beginner/initialization-to-landmark-cnns-checks.json"
+        }
+      },
+      "nextAction": "Beginner buildup revision 5 (foundational anatomy, traced operation, composition and contrast throughout) is implemented, independently reviewed and integrated. User acceptance remains separate; revision 4 and the protected rollback copies are preserved. Further topics need a new scoped request."
+    },
+    {
+      "revision": 6,
+      "deliveryMode": "full",
+      "record": "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/reading-flow-revision.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-10-04T14:09:51.410Z",
+        "manuscript": "src/learn/data/topics/residual-connections-skip-connections.jsx",
+        "visualSpecifications": "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/reading-flow-revision.md",
+        "files": {
+          "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/reading-flow-revision.md": "293c325de513cdc15ff3d7eda63c40d9d4552e595f4d9cdb58534a2c90b6be24",
+          "public/learn-assets/residual-connections/data-provenance.md": "70f58fe4721d60ca29f24afc5078ef7b5907c9f00c9b73883e17bad0296eee3f",
+          "public/learn-assets/residual-connections/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "public/learn-assets/residual-connections/residual-experiments.py": "ed5d2aac144bf7b09c2f5525cdbca3ef63bdc701f7ea951d4b1b208619cece8d",
+          "src/learn/data/topics/residual-connections-skip-connections.jsx": "9f787fd87fb861f170a554fbeccfa26410c01524549b654b073d202c26e2f724"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-10-04T14:09:51.410Z",
+        "reviewedFiles": {
+          "docs/teaching/deep-learning-beginner/reading-flow-checks.json": "a485047de79156b7de04ce236a37407598cf3b7317dfc41f91fd96eb70ba2817",
+          "docs/teaching/deep-learning-beginner/reading-flow.md": "23896b3fb228efc2f80f1283ec33319faea8529cc8f36aa56328148e97048dab",
+          "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/author-checks-flow.json": "048830edd252403a9c54315a583e42524858a0652687233345aacf04f2166f82",
+          "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/reading-flow-review.md": "eb791a3507ae9dbd86e44ce8a42ac76f400b4c92ebd42e8887f431d60199b283",
+          "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/reading-flow-revision.md": "293c325de513cdc15ff3d7eda63c40d9d4552e595f4d9cdb58534a2c90b6be24",
+          "docs/teaching/deep-learning-beginner/visual-vocabulary.md": "175f9b38a2db3182381992b57c1fbdf2d78d9bfe1aede2ba0131b5049797b37d",
+          "public/learn-assets/residual-connections/data-provenance.md": "70f58fe4721d60ca29f24afc5078ef7b5907c9f00c9b73883e17bad0296eee3f",
+          "public/learn-assets/residual-connections/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+          "public/learn-assets/residual-connections/residual-experiments.py": "ed5d2aac144bf7b09c2f5525cdbca3ef63bdc701f7ea951d4b1b208619cece8d",
+          "scripts/verify-residual-flow.mjs": "1182d77667530402ab5e03d252982377fda915e25f9d8dbb662314b925b1f530",
+          "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+          "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+          "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+          "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+          "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+          "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+          "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+          "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+          "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+          "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+          "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+          "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+          "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+          "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+          "src/learn/components/lesson-endings.css": "62ca8c3249d3e360b0198e60c20ae6e459b5cf519233cb79f8fdc2be247e4f2a",
+          "src/learn/components/lesson-guide.css": "39ee8bb8a81f4a65517702cafe897c74967af59989cc0a0c64a747be3d0de6d1",
+          "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+          "src/learn/components/lesson-labs/MechanismProgram.jsx": "fbfc528a749cc8d372a2ec73ab6b18787271432aac3cc59130eadd82a2752cf2",
+          "src/learn/components/lesson-labs/ResidualBuildupFigures.jsx": "d1930508166ccff4bd1559db31330fb00162b09e69144fc6d4a4f7fe71ee7976",
+          "src/learn/components/lesson-labs/ResidualConnectionsLabs.jsx": "e395e7b7df7c342a08220ddc76ca0e83186b77b07a659eada36a9d95a60168ec",
+          "src/learn/components/lesson-labs/ResidualGateIntuition.jsx": "d46559d7b42148adb7ead121857ba65ad03627c36eb1733a0b153098c5ac387b",
+          "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+          "src/learn/components/lesson-labs/mechanism-program.css": "4e58d1ceab2455d0c586c5e76355c1243ede894a2ed25b689a4f30bedd70712d",
+          "src/learn/components/lesson-labs/residual-buildup.css": "5090fad223a5d33f4f693dbe0491908397a9ab8cd499001b123c7c0a5ec0e63a",
+          "src/learn/components/lesson-labs/residual-connections.css": "964673bc0b524859e3613114919bb9c421ec8c203d1580d7dc6e5653a39a2b72",
+          "src/learn/components/lesson-labs/residual-gate-intuition.css": "20df443bc01ff55cf4052453407b57c2d211d2112fc8b2f42565029c443bdf96",
+          "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+          "src/learn/data/residual-buildup-model.js": "910ab97044b62ff14d6788461db6555f27da36bcf2dd60f1a0b08c0ccdaba358",
+          "src/learn/data/residual-connections-model.js": "51170c3940e6e9655d22e4083706bb9cfe6027b6d347cb1ef6a50af0cb26aa59",
+          "src/learn/data/topics/residual-connections-skip-connections.jsx": "9f787fd87fb861f170a554fbeccfa26410c01524549b654b073d202c26e2f724",
+          "src/learn/learning-base.css": "78c1e8b17f8595cd67dc5c2515b9215de404adbf9b13f84f4b6a90f23e119d34",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/proposed-reconciliation-packet.json": "f0997fe6a934359b582244070833b6e135fe35390426dc90e9ee5237f9dcc014",
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/report.md": "77e1b1b5375773669ade95cb009824ce59f7e6b5e6f5b10d6a64e13a6d9eb07f",
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-reconciliation-acceptance.json": "e7bf0a244d3d46fb7c7bc9083e93df62068bd33d440bd7fbb87283a5452ea298"
+        },
+        "evidence": {
+          "author": "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/author-checks-flow.json",
+          "independent": "docs/teaching/deep-learning-beginner/residual-connections-skip-connections/reading-flow-review.md",
+          "integration": "docs/teaching/deep-learning-beginner/reading-flow-checks.json"
+        },
+        "presentationReviews": [
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-reconciliation-acceptance.json",
+          {
+            "date": "2026-10-22",
+            "record": "docs/teaching/reader-text-size/presentation-review.json",
+            "review": "docs/teaching/reader-text-size/README.md",
+            "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+          },
+          {
+            "date": "2026-11-27",
+            "record": "docs/teaching/code-presentation/presentation-review.json",
+            "review": "docs/teaching/code-presentation/README.md",
+            "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+          }
+        ]
+      },
+      "nextAction": "Reading-flow revision (picture first, no card chrome, minimal in-flow labs, continuous bridges, module visual vocabulary) is implemented, independently reviewed with confirmed closure, and integrated. User acceptance remains separate; earlier revisions and the protected rollback copies are preserved. Further topics need a new scoped request."
+    }
+  ]
+}

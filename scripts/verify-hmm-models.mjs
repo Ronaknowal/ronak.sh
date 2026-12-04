@@ -1207,11 +1207,11 @@ record('EM track');
 
 /* =========================================== the generated examples module */
 
-assert.equal(hmmExamples.experiments.sha256, '25e7e4016c5420b7aae33a21e869275564d6951bc22865fd173f566c1d7b2f77',
+assert.equal(hmmExamples.experiments.sha256, '23850036fa173b202888ce1a1f08e21af2e533ffa5bdaaa7a105187f0c2642f4',
   'the complete program is the pinned revision');
 assert(hmmExamples.experiments.executed, 'and it was executed');
 assert.equal(hmmExamples.experiments.setup, 'python hmm-experiments.py', 'with the manuscript’s own run command');
-assert(hmmExamples.experiments.expected.includes('Recorded exact mechanisms'),
+assert(hmmExamples.experiments.expected.includes('Wrote exact mechanisms'),
   'and its recorded output is the line it prints');
 nonEmpty(hmmExamples.experiments.excerpts, 4, 'displayed excerpts');
 const programSource = fs.readFileSync(`${packetDirectory}/hmm-experiments.py`, 'utf8');

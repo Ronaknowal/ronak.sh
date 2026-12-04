@@ -1,4 +1,4 @@
-// Exact small fixtures behind the convolution lesson's foundational figures.
+// Exact small values behind the convolution lesson's foundational figures.
 import { initialImage, initialKernel } from './convolution-models.js';
 
 export const anatomyImage = initialImage;

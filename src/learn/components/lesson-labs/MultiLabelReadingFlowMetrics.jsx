@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { metricLabels, metricPooling, metricPredictions, metricTruth, multilabelMetricCounts, rankPairTrace } from '../../data/multilabel-reading-flow-metric-models.js';
 import { labelIdentities } from '../../data/multilabel-reading-flow-foundation-models.js';
-import { FlowControls, FlowReadout, MultiLabelCanvas, MultiLabelFigure, MultiLabelQuantity, MultiLabelTable, multilabelNumber as number } from './MultiLabelReadingFlowControls.jsx';
+import { FlowControls, FlowReadout, MultiLabelCanvas, MultiLabelFigure, MultiLabelQuantity, MultiLabelTable, MultiLabelFitTable, multilabelNumber as number } from './MultiLabelReadingFlowControls.jsx';
 
 const kindDescription = { TP: 'true positive', TN: 'true negative', FP: 'false positive', FN: 'false negative', '?': 'unobserved truth' };
 const knownMetricMask = () => metricTruth.map(row => row.map(() => true));
@@ -40,14 +40,14 @@ export function WrongBitsFigure() {
     </MultiLabelCanvas>
     <FlowControls>
       <fieldset className="mlf-bit-editor"><legend>Edit the prediction grid · each button toggles one binary cell</legend>
-        <div className="mlf-table-scroll" tabIndex={0} role="region" aria-label="Editable prediction matrix; pan if needed">
+        <MultiLabelFitTable>
           <table><thead><tr><th>Message</th>{metricLabels.map(label => <th key={label.id} style={{ color: label.color }}>{label.name}</th>)}</tr></thead>
             <tbody>{predictions.map((row, index) => <tr key={index}><th scope="row">{index + 1}</th>{row.map((value, column) => <td key={column}>
               <button type="button" className="mlf-bit" style={{ '--label-color': metricLabels[column].color }} data-positive={value === 1}
                 aria-label={`Message ${index + 1}, ${metricLabels[column].name} predicted bit ${value}; toggle`} aria-pressed={value === 1}
                 onClick={() => setPredictions(previous => previous.map((values, other) => values.map((bit, output) => other === index && output === column ? 1 - bit : bit)))}>{value}</button>
             </td>)}</tr>)}</tbody></table>
-        </div>
+        </MultiLabelFitTable>
       </fieldset>
       <label><input type="checkbox" checked={unknownHardware} onChange={event => setUnknownHardware(event.target.checked)} />Message 4 Hardware truth is unknown</label>
       <button type="button" onClick={() => { setPredictions(metricPredictions()); setUnknownHardware(false); }}>Reset predictions and observation mask</button>
@@ -86,10 +86,6 @@ export function PoolingFigure() {
   const emptyComparison = metricPooling([...metricTruth, [0, 0, 0]], [...metricPredictions(), [0, 0, 0]], zeroDivision);
   return <MultiLabelFigure job="D08" description="Micro pools counters, macro pools named-output scores and samples pools observation scores">
     <PoolingStructure state={state} rule={rule} />
-    <MultiLabelTable caption="All three pooling results on the same original complete arrays">
-      <thead><tr><th>Pooling</th><th>F1</th><th>Jaccard</th><th>What receives equal weight?</th></tr></thead>
-      <tbody>{['micro', 'macro', 'samples'].map(name => <tr key={name} aria-current={name === rule ? 'true' : undefined}><th scope="row">{name}</th><td>{number(state[name].f1)}</td><td>{number(state[name].jaccard)}</td><td>{name === 'micro' ? 'One pooled collection of cell counts' : name === 'macro' ? 'Each named output' : 'Each message'}</td></tr>)}</tbody>
-    </MultiLabelTable>
     <p>Separate constructed comparison: append one fully observed, correctly empty message. Its F1 and Jaccard are {zeroDivision} by the selected zero-division convention; samples F1 becomes {number(emptyComparison.samples.f1)}. No empty observation is inserted into the original table.</p>
     <FlowControls>
       <label>Inspect pooling<select aria-label="Metric averaging rule" value={rule} onChange={event => setRule(event.target.value)}>{['micro', 'macro', 'samples'].map(name => <option key={name}>{name}</option>)}</select></label>
@@ -97,6 +93,10 @@ export function PoolingFigure() {
       <button type="button" onClick={() => { setRule('micro'); setZeroDivision(0); }}>Reset pooling and convention</button>
     </FlowControls>
     <FlowReadout>{rule} F1 is {number(state[rule].f1)} and Jaccard is {number(state[rule].jaccard)}. {rule === 'micro' ? 'Add TP/FP/FN first, then divide once.' : rule === 'macro' ? 'Compute Code, Hardware and Energy scores separately; their supports do not weight this mean.' : 'Compute each message score separately, then give the four messages equal weight.'} The appended empty-message comparison makes the selected convention visible.</FlowReadout>
+    <MultiLabelTable caption="All three pooling results on the same original complete arrays">
+      <thead><tr><th>Pooling</th><th>F1</th><th>Jaccard</th><th>What receives equal weight?</th></tr></thead>
+      <tbody>{['micro', 'macro', 'samples'].map(name => <tr key={name} aria-current={name === rule ? 'true' : undefined}><th scope="row">{name}</th><td>{number(state[name].f1)}</td><td>{number(state[name].jaccard)}</td><td>{name === 'micro' ? 'One pooled collection of cell counts' : name === 'macro' ? 'Each named output' : 'Each message'}</td></tr>)}</tbody>
+    </MultiLabelTable>
   </MultiLabelFigure>;
 }
 
@@ -123,7 +123,7 @@ export function NonlinearAverageFigure() {
       {strategies.map(strategy => <g key={strategy.name} style={{ color: strategy.color }}>
         {strategy.state.rows.filter((_, index) => strategy.name === 'A' || index === 0).map((row, index) => <g key={index}>
           <circle cx={80 + row.jaccard * 380} cy={260 - row.f1 * 200} r={strategy.name === 'A' ? 7 : 10} fill="#111114" stroke={strategy.color} strokeWidth={2} />
-          <text x={strategy.name === 'A' ? 94 + row.jaccard * 350 : 251} y={strategy.name === 'A' ? 248 - row.f1 * 180 : 125}>{strategy.name === 'B' ? 'B1 / B2' : `${strategy.name}${index + 1}`}</text>
+          <text x={strategy.name === 'B' ? 250 : row.jaccard ? 92 + row.jaccard * 380 : 68} y={strategy.name === 'B' ? 175 : row.jaccard ? 86 - (1 - row.f1) * 200 : 245} textAnchor={strategy.name === 'A' && !row.jaccard ? 'end' : 'start'}>{strategy.name === 'B' ? 'B1 / B2' : `${strategy.name}${index + 1}`}</text>
         </g>)}
         <text x={510} y={90 + (strategy.name === 'A' ? 0 : 95)}>{strategy.name}: mean J {number(strategy.state.samples.jaccard)}</text>
         <text x={510} y={119 + (strategy.name === 'A' ? 0 : 95)}>mean F1 {number(strategy.state.samples.f1)}</text>
@@ -155,14 +155,6 @@ export function RankingFigure() {
         <text x={125 + index * 165} y={409} textAnchor="middle">rank {object.rank}</text>
       </g>)}
     </MultiLabelCanvas>
-    <MultiLabelTable caption="Oriented pairs: a relevant label must score strictly above an irrelevant label">
-      <thead><tr><th>Relevant → irrelevant</th><th>Scores</th><th>Current API comparison</th></tr></thead>
-      <tbody>{state.pairs.map(pair => <tr key={`${pair.positive}${pair.negative}`}><th scope="row"><span style={{ color: labels[pair.positive].color }}>{labels[pair.positive].id}</span> → <span style={{ color: labels[pair.negative].color }}>{labels[pair.negative].id}</span></th><td>{number(scores[pair.positive])} {pair.tied ? '=' : pair.wrong ? '<' : '>'} {number(scores[pair.negative])}</td><td>{pair.tied ? 'tie · counts as a rank-loss error' : pair.wrong ? 'reversed · error' : 'correct order'}</td></tr>)}</tbody>
-    </MultiLabelTable>
-    <MultiLabelTable caption="Relevant labels use their maximal tied rank, with all scores at least as large counted">
-      <thead><tr><th>Label</th><th>Relevant at or above / all at or above</th><th>LRAP term</th></tr></thead>
-      <tbody>{state.labels.filter(object => object.relevant).map(object => <tr key={object.id}><th scope="row" style={{ color: labels[object.id].color }}>{labels[object.id].id}</th><td>{object.relevantAtOrAbove} / {object.rank}</td><td>{number(object.precision)}</td></tr>)}</tbody>
-    </MultiLabelTable>
     <FlowControls>
       <label>Inspected label<select aria-label="Ranking label" value={selected} onChange={event => setSelected(Number(event.target.value))}>{labels.map((label, index) => <option key={label.id} value={index}>{label.id}</option>)}</select></label>
       <MultiLabelQuantity label="Inspected label score" value={scores[selected]} min={0} max={1} step={.01} revision={`${revision}:${selected}`}
@@ -171,6 +163,14 @@ export function RankingFigure() {
       <button type="button" onClick={() => { setScores([.8, .8, .3, .1]); setTruth([1, 0, 1, 0]); setSelected(0); setRevision(value => value + 1); }}>Reset rankings and relevance</button>
     </FlowControls>
     <FlowReadout>{state.pairs.filter(pair => pair.wrong).length} / {state.pairs.length} reversed-or-tied pairs give ranking loss {number(state.rankingLoss)}. LRAP is {number(state.lrap)}; coverage is {state.coverage} of four positions. {state.positiveCount === 0 ? 'With no relevant labels, the API conventions are rank loss 0, LRAP 1 and coverage 0.' : state.negativeCount === 0 ? 'With all labels relevant, rank loss is 0, LRAP 1 and coverage 4.' : 'Coverage uses the worst maximal rank among the relevant labels.'}</FlowReadout>
+    <MultiLabelTable caption="Oriented pairs: a relevant label must score strictly above an irrelevant label">
+      <thead><tr><th>Relevant → irrelevant</th><th>Scores</th><th>Current API comparison</th></tr></thead>
+      <tbody>{state.pairs.map(pair => <tr key={`${pair.positive}${pair.negative}`}><th scope="row"><span style={{ color: labels[pair.positive].color }}>{labels[pair.positive].id}</span> → <span style={{ color: labels[pair.negative].color }}>{labels[pair.negative].id}</span></th><td>{number(scores[pair.positive])} {pair.tied ? '=' : pair.wrong ? '<' : '>'} {number(scores[pair.negative])}</td><td>{pair.tied ? 'tie · counts as a rank-loss error' : pair.wrong ? 'reversed · error' : 'correct order'}</td></tr>)}</tbody>
+    </MultiLabelTable>
+    <MultiLabelTable caption="Relevant labels use their maximal tied rank, with all scores at least as large counted">
+      <thead><tr><th>Label</th><th>Relevant at or above / all at or above</th><th>LRAP term</th></tr></thead>
+      <tbody>{state.labels.filter(object => object.relevant).map(object => <tr key={object.id}><th scope="row" style={{ color: labels[object.id].color }}>{labels[object.id].id}</th><td>{object.relevantAtOrAbove} / {object.rank}</td><td>{number(object.precision)}</td></tr>)}</tbody>
+    </MultiLabelTable>
     <figcaption>Different axis: per-label average precision ranks observations for one fixed output. In the separate constructed observation order O1=.9 (positive), O2=.6 (negative), O3=.2 (positive), the two positive precisions are 1 and 2/3, giving AP=5/6. LRAP above instead ranks labels within one observation.</figcaption>
   </MultiLabelFigure>;
 }

@@ -38,11 +38,11 @@ claim and not full part-of-speech tagging. Development words never change the vo
 reserved sentences are not scored anywhere in this lesson; educational reuse elsewhere does not make
 them a fresh research holdout.
 
-hmm-experiments.py (15364 bytes, SHA-256
-25e7e4016c5420b7aae33a21e869275564d6951bc22865fd173f566c1d7b2f77) is the complete offline NumPy
+hmm-experiments.py (15370 bytes, SHA-256
+23850036fa173b202888ce1a1f08e21af2e533ffa5bdaaa7a105187f0c2642f4) is the complete offline NumPy
 program the lesson displays and describes. Run it beside ewt-sequences.json.
-hmmlearn-examples.py (2640 bytes, SHA-256
-991ccca13385eb983d1364fb736bc4a5ac2640a05ef375bab5dae257fb8f033e) is the optional hmmlearn 0.3.3
+hmmlearn-examples.py (2686 bytes, SHA-256
+7ca83e413518ffa8622db1861f53699e34eb31eaf8c35aa881b5b134ec656059) is the optional hmmlearn 0.3.3
 program. Both are served here so the lesson's code and its data stay together.
 
 This lesson serves its own copy of every file above, so that no other lesson's asset change can move

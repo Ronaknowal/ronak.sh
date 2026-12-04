@@ -1,0 +1,195 @@
+{
+  "revision": 4,
+  "deliveryMode": "full",
+  "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-11-27T21:49:41.719Z",
+    "manuscript": "src/learn/data/topics/randomized-algorithms-sampling-error-guarantees.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/RandomizedAlgorithmDrawings.jsx",
+    "files": {
+      "src/learn/data/topics/randomized-algorithms-sampling-error-guarantees.jsx": "52605d7852c718653f7c449dfe2e2d0e7559f97718153b047ace7f478dd9cb0f",
+      "src/learn/components/lesson-labs/RandomizedAlgorithmLabs.jsx": "e26cdf3d207b8e7638b923dbafb0a88bafc8e46b4495a23d1ec01c97a71aee8f",
+      "src/learn/components/lesson-labs/RandomizedAlgorithmDrawings.jsx": "75565f5aea90c0abd361807507fe1fa7e58f405de8726946ddd56c02ad899d85",
+      "src/learn/components/lesson-labs/randomized-algorithm-labs.css": "49490c9058e57e08a70d8a3f75771cba7487479328fadb256b52112592613b22",
+      "src/learn/components/lesson-labs/SamplingLibraryBridge.jsx": "06fe942be8973945f2631a7a6ea88efe56f9dd2f5e8afd4ec38c8c7bf0b41f55",
+      "src/learn/data/randomized-algorithm-examples.js": "5317f63c5b45664c86a082341f02f1b6c6d6d5846ced9cab34e3d6c359eacab0",
+      "src/learn/data/randomized-algorithm-models.js": "93e130aa80ad10997546bb93807b45e5eea316e3d7e7f52cbfd980ab7da22ba4",
+      "src/learn/data/randomized-algorithm-library-output.json": "50dedc7ebe7eb85e1543ef6ff1346a750c48e8f24b0180e0271201bda096d87f",
+      "src/learn/data/practice/randomized-algorithms-sampling-error-guarantees.js": "02420f71d3112136d5d041c203b310445844c48cdbdc6fac1fc5e912760ac9d9",
+      "public/learn-assets/randomized-algorithms-sampling-error-guarantees/randomized_algorithm_mechanisms.py": "f36f9d373e8a32ce096be81f0e14ed72e8388e3fc8b121011e580d00753a6fbc",
+      "public/learn-assets/randomized-algorithms-sampling-error-guarantees/sampling_library.py": "54710608e50588d0957fbd10633bf6e2621fe2eed11ec4aa0ffa8ff767a75b74"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+        "status": "complete"
+      },
+      "implementation": {
+        "status": "complete"
+      },
+      "record": "docs/teaching/RANDOMIZED-ALGORITHMS-VERIFICATION.md",
+      "legacyReview": true
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.495Z",
+        "manuscript": "src/learn/data/topics/randomized-algorithms-sampling-error-guarantees.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/randomized-algorithms-sampling-error-guarantees.jsx": "410c36f6376fa5b24b70e46429139863c0b4b09938b723d98f3b29d229a61137",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/randomized-algorithms-sampling-error-guarantees.js": "ea970bcbbe2dfee6f126a09b1a4e040cdc3e1fd96b4cf19a7b594b53481f6172",
+          "src/learn/data/randomized-algorithm-examples.js": "59a3e6399781b18d4810a8b76ece8172741b5570b152178c63399ee486fa04b2"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.497Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/randomized-algorithms-sampling-error-guarantees.jsx": "410c36f6376fa5b24b70e46429139863c0b4b09938b723d98f3b29d229a61137",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/components/lesson-labs/RandomizedAlgorithmLabs.jsx": "df56dfda4746ef46fa979a32af83d76b67df84c35fb81e000e6b36507860ad75",
+          "src/learn/data/randomized-algorithm-models.js": "637f2f9b4ede19506348a0c5ade5f8d18eba3bc688e00e4ac7c892d49c3817b7",
+          "src/learn/components/lesson-labs/randomized-algorithm-labs.css": "02d76f9ff6214b5984a26a7ae147e4205421035b2aeba558220c7ad158e94fa1",
+          "src/learn/data/randomized-algorithm-examples.js": "59a3e6399781b18d4810a8b76ece8172741b5570b152178c63399ee486fa04b2",
+          "src/learn/data/practice/randomized-algorithms-sampling-error-guarantees.js": "67b00ac1a2c5532617866462e36c096f62289ed1e344b5b0bf7cd17349d13996",
+          "src/learn/data/curriculum/blueprints/randomized-algorithms-sampling-error-guarantees.js": "ea970bcbbe2dfee6f126a09b1a4e040cdc3e1fd96b4cf19a7b594b53481f6172"
+        }
+      },
+      "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+    },
+    {
+      "revision": 3,
+      "deliveryMode": "full",
+      "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:20.080Z",
+        "manuscript": "src/learn/data/topics/randomized-algorithms-sampling-error-guarantees.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/randomized-algorithms-sampling-error-guarantees.jsx": "ff789e86d876ac09f42e5fa840665cc01bb28b04e91ee08b2646731331e89b11",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/randomized-algorithms-sampling-error-guarantees.js": "ea970bcbbe2dfee6f126a09b1a4e040cdc3e1fd96b4cf19a7b594b53481f6172",
+          "src/learn/data/randomized-algorithm-examples.js": "59a3e6399781b18d4810a8b76ece8172741b5570b152178c63399ee486fa04b2",
+          "src/learn/components/lesson-labs/SamplingLibraryBridge.jsx": "e1456240241a1e0870b617b6ed92a46f73c601eaa609a35dee6ddd9e6b4804d5",
+          "src/learn/data/randomized-algorithm-library-output.json": "db6cdc2e14488d26e00689c7335caef234262ced8566d4a674becc18c9877899",
+          "public/learn-assets/randomized-algorithms-sampling-error-guarantees/randomized_algorithm_mechanisms.py": "4d749bdf06d3bc542e390ba96a646b8393bebd40fcb79e4ec6e041c6a6613a0a",
+          "public/learn-assets/randomized-algorithms-sampling-error-guarantees/sampling_library.py": "ea3dac902e442d6af24940539006f3e176f61369dfcca5c403557b8c98f90fc2"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:20.112Z",
+        "reviewedFiles": {
+          "public/learn-assets/randomized-algorithms-sampling-error-guarantees/randomized_algorithm_mechanisms.py": "4d749bdf06d3bc542e390ba96a646b8393bebd40fcb79e4ec6e041c6a6613a0a",
+          "public/learn-assets/randomized-algorithms-sampling-error-guarantees/sampling_library.py": "ea3dac902e442d6af24940539006f3e176f61369dfcca5c403557b8c98f90fc2",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/MechanismProgram.jsx": "347fde8eefd4ce624c0db36597d4a421412a7c70a60e4a553a708f30f4b9d920",
+          "src/learn/components/lesson-labs/RandomizedAlgorithmLabs.jsx": "df56dfda4746ef46fa979a32af83d76b67df84c35fb81e000e6b36507860ad75",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/SamplingLibraryBridge.jsx": "e1456240241a1e0870b617b6ed92a46f73c601eaa609a35dee6ddd9e6b4804d5",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/mechanism-program.css": "a2758dfc67cd54052aebf4f753b08fa66a054766da862bdb9aa6fa0c54e83316",
+          "src/learn/components/lesson-labs/randomized-algorithm-labs.css": "02d76f9ff6214b5984a26a7ae147e4205421035b2aeba558220c7ad158e94fa1",
+          "src/learn/data/curriculum/blueprints/randomized-algorithms-sampling-error-guarantees.js": "ea970bcbbe2dfee6f126a09b1a4e040cdc3e1fd96b4cf19a7b594b53481f6172",
+          "src/learn/data/practice/randomized-algorithms-sampling-error-guarantees.js": "67b00ac1a2c5532617866462e36c096f62289ed1e344b5b0bf7cd17349d13996",
+          "src/learn/data/randomized-algorithm-examples.js": "59a3e6399781b18d4810a8b76ece8172741b5570b152178c63399ee486fa04b2",
+          "src/learn/data/randomized-algorithm-library-output.json": "db6cdc2e14488d26e00689c7335caef234262ced8566d4a674becc18c9877899",
+          "src/learn/data/randomized-algorithm-models.js": "637f2f9b4ede19506348a0c5ade5f8d18eba3bc688e00e4ac7c892d49c3817b7",
+          "src/learn/data/topics/randomized-algorithms-sampling-error-guarantees.jsx": "ff789e86d876ac09f42e5fa840665cc01bb28b04e91ee08b2646731331e89b11",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+        }
+      },
+      "previousRevisions": [
+        {
+          "revision": 1,
+          "deliveryMode": "full",
+          "content": {
+            "status": "complete"
+          },
+          "implementation": {
+            "status": "complete"
+          },
+          "record": "docs/teaching/RANDOMIZED-ALGORITHMS-VERIFICATION.md",
+          "legacyReview": true
+        },
+        {
+          "revision": 2,
+          "deliveryMode": "full",
+          "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "content": {
+            "status": "complete",
+            "completedAt": "2026-09-21T15:16:50.495Z",
+            "manuscript": "src/learn/data/topics/randomized-algorithms-sampling-error-guarantees.jsx",
+            "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+            "files": {
+              "src/learn/data/topics/randomized-algorithms-sampling-error-guarantees.jsx": "410c36f6376fa5b24b70e46429139863c0b4b09938b723d98f3b29d229a61137",
+              "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+              "src/learn/data/curriculum/blueprints/randomized-algorithms-sampling-error-guarantees.js": "ea970bcbbe2dfee6f126a09b1a4e040cdc3e1fd96b4cf19a7b594b53481f6172",
+              "src/learn/data/randomized-algorithm-examples.js": "59a3e6399781b18d4810a8b76ece8172741b5570b152178c63399ee486fa04b2"
+            }
+          },
+          "implementation": {
+            "status": "complete",
+            "completedAt": "2026-09-21T15:16:50.497Z",
+            "reviewedFiles": {
+              "src/learn/data/topics/randomized-algorithms-sampling-error-guarantees.jsx": "410c36f6376fa5b24b70e46429139863c0b4b09938b723d98f3b29d229a61137",
+              "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+              "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+              "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+              "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+              "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+              "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+              "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+              "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+              "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+              "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+              "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+              "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+              "src/learn/components/lesson-labs/RandomizedAlgorithmLabs.jsx": "df56dfda4746ef46fa979a32af83d76b67df84c35fb81e000e6b36507860ad75",
+              "src/learn/data/randomized-algorithm-models.js": "637f2f9b4ede19506348a0c5ade5f8d18eba3bc688e00e4ac7c892d49c3817b7",
+              "src/learn/components/lesson-labs/randomized-algorithm-labs.css": "02d76f9ff6214b5984a26a7ae147e4205421035b2aeba558220c7ad158e94fa1",
+              "src/learn/data/randomized-algorithm-examples.js": "59a3e6399781b18d4810a8b76ece8172741b5570b152178c63399ee486fa04b2",
+              "src/learn/data/practice/randomized-algorithms-sampling-error-guarantees.js": "67b00ac1a2c5532617866462e36c096f62289ed1e344b5b0bf7cd17349d13996",
+              "src/learn/data/curriculum/blueprints/randomized-algorithms-sampling-error-guarantees.js": "ea970bcbbe2dfee6f126a09b1a4e040cdc3e1fd96b4cf19a7b594b53481f6172"
+            }
+          },
+          "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+        }
+      ],
+      "nextAction": "Scoped implementation-depth revision complete; retain source-bound evidence. User acceptance remains separate."
+    }
+  ],
+  "nextAction": "Skill-conformance corrections applied (see review.md Corrections); awaiting closure review by the independent reviewer, then implementation sign-off."
+}

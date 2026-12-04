@@ -61,7 +61,7 @@ MODULE = ROOT / "src/learn/data/timeseries-examples.js"
 EVIDENCE = ROOT / "docs/teaching/evidence/timeseries-native.json"
 WORKSPACE = ROOT / "scratch/timeseries/programs"
 
-EXPERIMENTS_SHA = "dd2ac9ff03e226b43859524bb260f442ee1e1c87718928a30778f4d21df75ee6"
+EXPERIMENTS_SHA = "ee47cfc09c85573c6fd95f99ba4333d72a8ea74c582479e812a702e15817da43"
 MANUSCRIPT_SHA = "5e672c664079e62eaac0c33893bf95a2db90532fc1973f5128c463303e0baab6"
 
 NEWLINE = chr(10)

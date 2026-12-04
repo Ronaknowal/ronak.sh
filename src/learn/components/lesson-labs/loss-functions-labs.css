@@ -11,6 +11,7 @@
 .lf-rail-head { position: absolute; top: -.85rem; left: -.72rem; color: var(--lf-param); font-size: 1.1rem; line-height: 1; }
 .lf-rail-label { position: absolute; top: 50%; left: -.2rem; transform: translate(-50%, -50%) rotate(-90deg); white-space: nowrap; font-size: .75rem; color: var(--lf-param-text); background: #111; padding: 0 .3rem; }
 .lf-cycle-body { min-width: 0; }
+.lf-nowrap { white-space: nowrap; }
 .lf-forward, .lf-backward { display: grid; grid-template-columns: minmax(0, 1fr) 1.3rem minmax(0, 1fr) 1.3rem minmax(0, 1fr); align-items: center; gap: .3rem; }
 .lf-stage { display: flex; flex-direction: column; align-items: center; gap: .3rem; min-width: 0; }
 .lf-stage-name { margin: 0; color: var(--lf-muted); font-size: .78rem; letter-spacing: .02em; }
@@ -40,7 +41,7 @@
 .lf-fit-rows { container: lf-figure / inline-size; }
 .lf-fit-scale { position: relative; height: 1.4rem; margin: 0 6.5rem 0 8.5rem; font-size: .8rem; color: var(--lf-muted); }
 .lf-fit-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-.lf-fit-scale span:last-child { transform: translateX(-80%); }
+.lf-fit-scale span:last-child { transform: translateX(-100%); }
 .lf-fit-row { display: grid; grid-template-columns: 8rem minmax(0, 1fr) 6rem; gap: .5rem; align-items: center; margin: .55rem 0; }
 .lf-fit-name { font-size: .9rem; font-weight: 600; }
 .lf-fit-track { position: relative; height: 1.6rem; border-bottom: 1px solid #5d584e; }
@@ -50,7 +51,8 @@
 .lf-readout-lines .flow-readout { margin-block: .25rem; }
 @container lf-figure (max-width: 30rem) {
   .lf-fit-scale { margin: 0; }
-  .lf-fit-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .lf-fit-row { grid-template-columns: max-content minmax(0, 1fr); }
+  .lf-fit-value { text-align: right; }
   .lf-fit-track { grid-column: 1 / -1; grid-row: 2; }
 }
 
@@ -73,19 +75,19 @@
 }
 
 /* Threshold strip and decisions. */
-.lf-strip { display: block; width: 100%; max-width: 40rem; height: auto; }
 .lf-strip-called { fill: rgba(228, 183, 82, .07); }
-.lf-strip-note, .lf-strip-tick { fill: #c9c5bd; font: 13px system-ui, sans-serif; }
-.lf-strip-row { fill: #ecebe6; font: 600 13px system-ui, sans-serif; }
 .lf-strip-axis { stroke: #77736a; }
 .lf-strip-threshold { stroke: #f2efe7; stroke-width: 2; stroke-dasharray: 5 4; }
 .lf-strip-dot { cursor: pointer; fill-opacity: .9; }
 .lf-strip-nine { fill: var(--lf-pos); }
 .lf-strip-other { fill: var(--lf-neg); }
 .lf-strip-selected { stroke: #fff; stroke-width: 3; }
-.lf-decision { margin-top: .6rem; }
-.lf-confusion { display: grid; gap: .25rem; font-size: .9rem; font-variant-numeric: tabular-nums; align-self: start; }
-.lf-confusion > div { display: grid; grid-template-columns: minmax(0, 6.5rem) minmax(min-content, 1fr) minmax(min-content, 1fr); gap: .5rem; padding: .3rem 0; border-bottom: 1px solid var(--lf-rule); }
+.lf-decision { margin-top: .9rem; }
+/* One grid for the whole table, so headers and counts share the same column tracks. */
+.lf-confusion { display: grid; grid-template-columns: minmax(min-content, max-content) minmax(min-content, 1fr) minmax(min-content, 1fr); column-gap: .6rem; font-size: .9rem; font-variant-numeric: tabular-nums; align-self: start; }
+.lf-confusion > div { display: contents; }
+.lf-confusion > div > span { padding: .3rem 0; border-bottom: 1px solid var(--lf-rule); }
+.lf-confusion [role='columnheader'], .lf-confusion [role='rowheader'] { overflow-wrap: normal; word-break: keep-all; hyphens: none; }
 .lf-confusion [role='columnheader'], .lf-confusion [role='rowheader'] { color: var(--lf-muted); }
 .lf-cm-good { color: #ecebe6; }
 /* Readout names match their loss row colours. */
@@ -94,33 +96,33 @@
 .lesson-flow .lf-fn-huber .lf-fn-name { color: var(--lf-huber); }
 .lf-confusion [role='cell'] { overflow-wrap: normal; word-break: keep-all; hyphens: none; }
 .lf-cm-bad { color: var(--lf-back); }
-.lf-specimen { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .75rem; align-items: start; }
-.lf-specimen p { margin: 0; font-size: .9rem; line-height: 1.6; }
-.lf-pixels { display: grid; grid-template-columns: repeat(8, 1fr); width: 6.5rem; aspect-ratio: 1; border: 1px solid #555; }
+/* The scan sits right under the strip whose dots select it; its sentence wraps below the scan when the column is narrow. */
+.lf-specimen { display: flex; flex-wrap: wrap; gap: .4rem .75rem; align-items: start; margin-top: .5rem; }
+.lf-specimen p { flex: 1 1 11em; min-width: 0; margin: 0; font-size: .9rem; line-height: 1.5; }
+.lf-pixels { display: grid; grid-template-columns: repeat(8, 1fr); width: 5rem; flex: none; aspect-ratio: 1; border: 1px solid #555; }
 .lf-pixels span { background: var(--pixel); }
 
 /* Triplet board. */
 .lf-board { display: block; width: min(100%, 27rem); height: auto; touch-action: none; }
 .lf-board-axis { stroke: #6f6a60; }
-.lf-board-tick { fill: #bdb8ad; font: 13px system-ui, sans-serif; }
-.lf-board-band { fill: none; stroke: rgba(228, 183, 82, .16); }
+.lf-board text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.lf-board-tick { fill: #bdb8ad; }
 .lf-board-ring { fill: none; stroke: var(--lf-pos); stroke-width: 1.5; stroke-dasharray: 6 4; }
 .lf-board-edge { fill: none; stroke: #a59e8f; stroke-width: 1.2; stroke-dasharray: 3 4; }
-.lf-board-zone { fill: #d6d1c6; font: italic 13px system-ui, sans-serif; paint-order: stroke; stroke: #111; stroke-width: 4px; }
+.lf-board-zone { font-style: italic; paint-order: stroke; stroke: #111; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
 .lf-board-spoke { stroke: #6b665c; stroke-dasharray: 3 4; }
 .lf-board-anchor { fill: #f2efe7; stroke: #111; stroke-width: 1.5; }
 .lf-board-positive { fill: var(--lf-pos); stroke: #111; stroke-width: 1.5; }
 .lf-board-negative { fill: var(--lf-neg); stroke: #1c2733; stroke-width: 1.5; }
 .lf-board-selected { fill: none; stroke: #fff; stroke-width: 3; }
-.lf-board-hit { fill: transparent; }
+.lf-board-hit { fill: none; pointer-events: all; }
 .lf-board-handle { cursor: grab; outline: none; }
 .lf-board-handle:focus-visible .lf-board-hit { stroke: var(--flow-accent, #e4b752); stroke-width: 2; }
-.lf-board-label { font: 700 15px system-ui, sans-serif; fill: #ecebe6; paint-order: stroke; stroke: #111; stroke-width: 4px; pointer-events: none; }
+.lf-board-label { font-weight: 700; paint-order: stroke; stroke: #111; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
 .lf-board-pull { stroke: var(--lf-pos); stroke-width: 3; }
 .lf-board-push { stroke: var(--lf-neg); stroke-width: 3; }
 .lf-board-pull-head { fill: var(--lf-pos); }
 .lf-board-push-head { fill: var(--lf-neg); }
-@media (max-width: 600px) { .lf-board-label { font-size: 18px; } .lf-board-tick, .lf-board-zone { font-size: 15px; } }
 
 /* Score-matrix sizes and reductions. */
 .lf-matrix-area { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-end; }
@@ -142,12 +144,7 @@
   .lf-ways li { grid-template-columns: minmax(0, 1fr); }
   .lf-tokens > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lf-tokens [role='rowheader'] { grid-column: 1 / -1; }
-  .lf-confusion > div { grid-template-columns: minmax(0, 5.5rem) minmax(min-content, 1fr) minmax(min-content, 1fr); font-size: .85rem; }
-}
-/* On narrow screens the 600-unit strip scales down; enlarge its labels so they stay readable. */
-@media (max-width: 34rem) {
-  .lf-strip-note, .lf-strip-tick { font-size: 22px; }
-  .lf-strip-row { font-size: 21px; }
+  .lf-confusion { column-gap: .4rem; font-size: .85rem; }
 }
 
 /* Lab blocks that sit in an unnamed flow-lab container query their own width. */

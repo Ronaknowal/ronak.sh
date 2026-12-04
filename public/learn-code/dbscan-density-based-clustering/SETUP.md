@@ -1,10 +1,10 @@
 # Run the complete density-clustering programs
 
-Keep the files linked in the lesson's file index together. `programs/` contains the new instructional programs, `iris.csv`, `recorded_iris_fits.json`, the Iris attribution, and the reused `disjoint_set.py` and `silhouette_chunked.py` helpers. `original-programs/` contains nine independent earlier demonstrations and their recorded expected text. A program imports siblings from its own directory; run it from that directory so its relative input paths resolve. For the standalone original `dbscan_iris.py`, copy the supplied [iris.csv](programs/iris.csv) beside that original file before running it: its `Path(__file__).with_name("iris.csv")` resolves beside the source. The new offline reader already receives the CSV beside its own source. The original demonstrations are separate files, not modules imported by the new programs.
+Keep the files linked in the lesson's file index together. `programs/` contains the instructional programs, `iris.csv`, `recorded_iris_fits.json`, the Iris attribution, and the reused `disjoint_set.py` and `silhouette_chunked.py` helpers. `original-programs/` contains nine independent standalone demonstrations and their outputs. A program imports siblings from its own directory; run it from that directory so its relative input paths resolve. For the standalone original `dbscan_iris.py`, copy the supplied [iris.csv](programs/iris.csv) beside that original file before running it: its `Path(__file__).with_name("iris.csv")` resolves beside the source. The new offline reader already receives the CSV beside its own source. The original demonstrations are separate files, not modules imported by the new programs.
 
 ## Prepare Python
 
-The recorded new executions used Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and scikit-learn 1.9.1. Create a virtual environment with Python 3.12 and install these versions when you want the same instructional library interfaces. The selected examples compare specific finite cases; matching package versions does not promise identical floating-point text on every platform.
+The outputs match under NumPy 2.3.5, SciPy 1.18.1 and scikit-learn 1.9.1 and under NumPy 2.4.4, SciPy 1.16.2 and scikit-learn 1.7.2. Create a virtual environment with Python 3.12 and install one of these sets when you want the same library interfaces. The selected examples compare specific finite cases; matching package versions does not promise identical floating-point text on every platform.
 
 On Windows PowerShell:
 
@@ -48,21 +48,13 @@ The file index supplies every dependency, not only the file whose main function 
 
 The template's default eight rows are a constructed computational example, not a new real-data benchmark. Its optional CSV reader accepts an ID column and finite feature columns; that input branch is explained in the source but was not exercised in the recorded default execution. Supply data only after deciding which columns represent observations, which metric is appropriate, and which annotations must remain outside the fitting features.
 
-## Read outputs with their source versions
+## Read the outputs
 
-The nine earlier demonstrations have `*.recorded.txt` files containing the preserved recorded text. They were not rerun for this manuscript. Their standalone sources remain complete, including their original fitting operations. The seven Iris fit reports retain their original descriptive sample, settings, labels and scores; the offline reader validates and displays those records rather than refreshing their dates or recomputing their science. Missing numerical scaler arrays are drawn symbolically with their dimensions in the lesson.
+The outputs were first recorded with Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and scikit-learn 1.9.1. Every program in `programs/` and `original-programs/` was then run again with Python 3.12.8, NumPy 2.4.4, SciPy 1.16.2 and scikit-learn 1.7.2 and printed the same text. `optics_xi_extraction.py` and `density_hierarchy.py` later lost two and one comparison rows that duplicated practice answers; their outputs come from that second environment. Outputs are stored beside each program as `*.stdout.txt` (in `programs/`) or `*.recorded.txt` (in `original-programs/`).
 
-The new programs each have their once-recorded `*.stdout.txt`, empty `*.stderr.txt`, and execution receipt. Three displays require a version distinction:
+The seven Iris fit reports in `recorded_iris_fits.json` keep their original sample, settings, labels and scores; `iris_density_analysis.py` validates and prints those records and does not refit. The standardizer state drawn in the lesson (four means and four population scales) is computed from the 150 rows, exactly as `StandardScaler` computes it.
 
-| Current source | Displayed stream | What was checked after that execution |
-| --- | --- | --- |
-| `density_validity.py` | Preceding source version's once-executed stream | Current finite-overflow status handling and the optional Euclidean-only metric guard were checked with bounded function probes; its full main was not rerun |
-| `density_query_extensions.py` | Preceding source version's once-executed stream | Current sparse adjacency construction visits stored entries instead of scanning absent columns; supplied sparse-state function probes checked copied input and explicit zeros; its full main was not rerun |
-| `density_analysis_template.py` | The unchanged template's once-executed stream with preceding versions of those two helpers | The template source is unchanged; its displayed output is not claimed to be a new execution against the current helper bundle |
-
-The executed predecessors of the two changed helpers are preserved in `source-review/predecessors/`. `source-review/source-deltas.json` records the exact forward and inverse changes; `source-review/function-checks.json` records the separate current bounded probes. All other new source/stream displays refer to their actual once-executed sources. Copying current files gives the current implementation; copying an attributed stream gives recorded text, not a promise that an unexecuted route produced it.
-
-The original radius-extraction execution receipt's import inventory omitted an indented main import of `dbscan_on_demand`. That receipt remains unchanged. A subsequent Xi dependency inventory includes that unchanged source and its transitive dependencies; it is a later dependency check, not a retroactive execution guard for the earlier run.
+The optional route `ordinary_contrib_validity` in `density_validity.py` needs the separate `hdbscan` package and is not called by `main`, so no output is shown for it. The CSV branch of `density_analysis_template.py` is likewise optional; the stored output comes from its default eight-row construction.
 
 ## Ordinary tools and convention boundaries
 
@@ -72,4 +64,4 @@ The ordinary routes use the actual NumPy/SciPy/scikit-learn APIs shown in the co
 
 `density_hierarchy.py` teaches finite positive merge-tree operations. Its supplied trees are not claimed to be fitted Euclidean mutual-reachability trees. The ordinary HDBSCAN source in the original demonstrations and the manuscript's documented API route have their own clearly attributed roles. A membership strength and GLOSH number are hierarchy-relative quantities, not calibrated posterior probabilities.
 
-For scientific interpretation, read the lesson's annotated sources and convention explanations before comparing numbers from different packages. The author did not read the full 2013/2015 original HDBSCAN paper bodies or view the main DBCV Figures 1/2 pixels; the documented access limits and qualified finite claims remain explicit. Scientific interpretation therefore follows the stated geometry, population and source convention.
+For scientific interpretation, read the lesson's annotated sources and convention explanations before comparing numbers from different packages. The lesson's finite calculations follow the stated geometry, population and source convention; they do not reproduce the original HDBSCAN density-consistency proofs or the DBCV paper's experiments.

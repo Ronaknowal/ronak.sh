@@ -20,7 +20,8 @@ export function joinModel({ join = 'left', duplicate = false, cutoff = 10, place
     const measured = group.filter(pair => pair.reading?.value != null).map(pair => pair.reading.value);
     return { id, rows: group.length, readings: group.filter(pair => pair.reading !== null).length, measured: measured.length, mean: measured.length ? measured.reduce((a,b) => a+b,0) / measured.length : null };
   });
-  return { sensors, readings: sqlReadings, pairs: result, grouped };
+  // formed: the joined rows before any WHERE filter (identical to pairs when the condition is in ON).
+  return { sensors, readings: sqlReadings, formed: pairs, pairs: result, grouped };
 }
 
 export function transactionTrace({ atomic = true, fail = true } = {}) {

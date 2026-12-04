@@ -54,7 +54,7 @@ MODULE = ROOT / "src/learn/data/pac-examples.js"
 EVIDENCE = ROOT / "docs/teaching/evidence/pac-native.json"
 WORKSPACE = ROOT / "scratch/pac-programs"
 
-CALCULATIONS_SHA = "33bad8e470ef16a5e5052620d0b747d1b880e734c9e440eff9a39d3db26ea51e"
+CALCULATIONS_SHA = "9b4a55774627eeb1b0100bfb5a91508850d971651d8cacc72df5aee33286e48e"
 CURVES_SHA = "ab4f7106bd5c33ea07f5f199c530b269997328c2c96a3f9df67b296c5f9a29d9"
 
 DISPLAYED = [

@@ -15,7 +15,7 @@ const replay = JSON.parse(readFileSync(assets + 'calculated-inputs.json'));
 if (JSON.stringify(packet) !== JSON.stringify(replay)) throw new Error('Native replay differs from conserved manuscript; reconcile before rendering.');
 const compact = { exact: replay.exact, fits: replay.fits.map(({ observations, head_weight, head_bias, ...rest }) => rest) };
 writeFileSync('src/learn/data/landmark-architecture-measurements.json', JSON.stringify(compact) + '\n');
-writeFileSync(assets + 'recorded-feature-maps.json', JSON.stringify(replay.fits.filter(row => row.seed === 1).map(({ kind, observations, head_weight, head_bias }) => ({ kind, observations, head_weight, head_bias }))) + '\n');
+writeFileSync(assets + 'saved-feature-maps.json', JSON.stringify(replay.fits.filter(row => row.seed === 1).map(({ kind, observations, head_weight, head_bias }) => ({ kind, observations, head_weight, head_bias }))) + '\n');
 let manuscript = readFileSync(`docs/teaching/drafts/${id}/lesson.md`, 'utf8');
 manuscript = manuscript.replace(/<!--.*?-->/g, '').replace(/<details><summary>(.*?)<\/summary>(.*?)<\/details>/g, '<details>\n<summary>$1</summary>\n\n$2\n\n</details>');
 manuscript = manuscript.replace(/\]\(\.\.\/([^/]+)\/lesson\.md\)/g, '](/learn/path/full-curriculum/$1?module=deep-learning-fundamentals)');
@@ -39,9 +39,9 @@ const rendered = renderPreparedLesson(manuscript, { preserveOpeningFrom: `src/le
     ['The same support does', '<LandmarkKernelFigure />'],
     ['**Add versus concatenate.**', '<LandmarkBranchFigure />'],
     ['This reverses the wide', '<LandmarkInvertedRoute />'],
-    ['The model source is intentionally', '<LandmarkProgram file="landmark_builders.py" title="Read all five explicit architecture builders and the library comparison" /><Prose>The reusable mobile block accepts branch-drop probability from 0 through 1. At 1 it keeps only the identity path during training without dividing by zero; out-of-range values are rejected. Default B0 probabilities remain below 1. <a href={landmarkAsset + "native-verification.json"}>Executed construction, boundary and environment checks</a>.</Prose>'],
+    ['The model source is intentionally', '<LandmarkProgram file="landmark_builders.py" title="Read all five explicit architecture builders and the library comparison" /><Prose>The reusable mobile block accepts branch-drop probability from 0 through 1. At 1 it keeps only the identity path during training without dividing by zero; out-of-range values are rejected. Default B0 probabilities remain below 1.</Prose>'],
     ['This does not turn a random', '<Prose>The photograph/IMAGENET1K_V1 download example is a complete usage route, but it was not executed here: no external photograph or pretrained weights were downloaded. The offline matched-state construction comparisons above were executed. To reproduce this environment, create and activate a separate Python environment, then install <code>torch==2.14.0 torchvision==0.29.0 numpy==2.3.5 scikit-learn==1.9.1 pillow</code> with <code>python -m pip install</code>.</Prose>'],
-    ['The complete program defines every body,', '<LandmarkProgram /><p><a href={landmarkAsset + "calculated-inputs.json"}>Complete measured experiment record</a> · <a href={landmarkAsset + "native-verification.json"}>Execution evidence and limits</a></p>'],
+    ['The complete program defines every body,', '<LandmarkProgram /><p><a href={landmarkAsset + "calculated-inputs.json"}>Complete measured experiment record</a></p>'],
     ['The saved features, all ten class maps,', '<LandmarkRecordedMaps />'],
   ],
 });

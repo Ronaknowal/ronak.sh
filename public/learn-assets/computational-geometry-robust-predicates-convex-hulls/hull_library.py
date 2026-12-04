@@ -1,4 +1,4 @@
-"""Run beside computational_geometry_mechanisms.py; NumPy 2.3.5, SciPy 1.18.1."""
+"""Run beside computational_geometry_mechanisms.py; checked with Python 3.12.8, NumPy 2.4.4, SciPy 1.16.2."""
 from math import isclose
 import numpy as np
 from scipy.spatial import ConvexHull, QhullError

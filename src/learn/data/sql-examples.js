@@ -73,24 +73,34 @@ finally:
     filename: 'transfer_credits.py',
     code: String.raw`import sqlite3
 
+DEBIT = "UPDATE credits SET balance = balance - ? WHERE name = ?"
+CREDIT = "UPDATE credits SET balance = balance + ? WHERE name = ?"
+BAD_CREDIT = "UPDATE credits SET balance = -1 WHERE name = ?"
+
 connection = sqlite3.connect(":memory:", isolation_level=None)
 try:
-    connection.execute("CREATE TABLE credits (name TEXT PRIMARY KEY, balance INTEGER NOT NULL CHECK(balance >= 0))")
-    connection.executemany("INSERT INTO credits VALUES (?, ?)", [("A", 6), ("B", 4)])
+    connection.execute("""
+        CREATE TABLE credits (
+            name TEXT PRIMARY KEY,
+            balance INTEGER NOT NULL CHECK (balance >= 0)
+        )""")
+    connection.executemany("INSERT INTO credits VALUES (?, ?)",
+                           [("A", 6), ("B", 4)])
     for fail in [True, False]:
         connection.execute("BEGIN")
         try:
-            connection.execute("UPDATE credits SET balance = balance - ? WHERE name = ?", (2, "A"))
+            connection.execute(DEBIT, (2, "A"))
             if fail:
                 # Inject a bug that violates the nonnegative-balance rule.
-                connection.execute("UPDATE credits SET balance = -1 WHERE name = ?", ("B",))
+                connection.execute(BAD_CREDIT, ("B",))
             else:
-                connection.execute("UPDATE credits SET balance = balance + ? WHERE name = ?", (2, "B"))
+                connection.execute(CREDIT, (2, "B"))
             connection.execute("COMMIT")
         except sqlite3.IntegrityError:
             connection.execute("ROLLBACK")
             print("rolled back")
-        print(connection.execute("SELECT name, balance FROM credits ORDER BY name").fetchall())
+        balances = "SELECT name, balance FROM credits ORDER BY name"
+        print(connection.execute(balances).fetchall())
 finally:
     connection.close()`,
     output: "rolled back\n[('A', 6), ('B', 4)]\n[('A', 4), ('B', 6)]",
@@ -113,5 +123,83 @@ try:
 finally:
     connection.close()`,
     output: "('A', 1, 1, 18.0)\n('B', 2, 1, 0.0)\n('C', 0, 0, None)\n('D', 0, 0, None)",
+  },
+  repair: {
+    filename: 'edit_check.py',
+    code: `from sensor_db import connect_demo
+
+SELECT = """
+    SELECT s.sensor_id,
+           COUNT(r.reading_id) AS n_readings,
+           COUNT(r.value) AS n_measured,
+           AVG(r.value) AS mean_temperature
+"""
+EDITS = {
+    "value test in WHERE": """
+    FROM sensors AS s
+    LEFT JOIN readings AS r
+      ON r.sensor_id = s.sensor_id AND r.minute <= ?
+    WHERE r.value IS NOT NULL
+""",
+    "readings on the left": """
+    FROM readings AS r
+    LEFT JOIN sensors AS s
+      ON r.sensor_id = s.sensor_id AND r.minute <= ?
+""",
+}
+GROUP = "GROUP BY s.sensor_id ORDER BY s.sensor_id"
+
+connection = connect_demo()
+try:
+    connection.execute("INSERT INTO readings VALUES (?, ?, ?, ?)", (4, "B", 5, 0))
+    connection.execute("INSERT INTO sensors VALUES (?, ?)", ("D", "west"))
+    for name, source in EDITS.items():
+        print(name)
+        for row in connection.execute(SELECT + source + GROUP, (5,)):
+            print("  ", row)
+finally:
+    connection.close()`,
+    output: "value test in WHERE\n   ('A', 1, 1, 18.0)\n   ('B', 1, 1, 0.0)\nreadings on the left\n   (None, 1, 1, 22.0)\n   ('A', 1, 1, 18.0)\n   ('B', 2, 1, 0.0)",
+  },
+  retry: {
+    filename: 'retry_transfer.py',
+    code: String.raw`import sqlite3
+
+def open_ledger():
+    connection = sqlite3.connect(":memory:", isolation_level=None)
+    connection.executescript("""
+        CREATE TABLE credits (
+            name TEXT PRIMARY KEY,
+            balance INTEGER NOT NULL CHECK (balance >= 0)
+        );
+        CREATE TABLE transfers (transfer_id TEXT PRIMARY KEY);
+        INSERT INTO credits VALUES ('P', 9), ('Q', 1);
+    """)
+    return connection
+
+def transfer(connection, transfer_id, record_id):
+    connection.execute("BEGIN")
+    try:
+        if record_id:
+            connection.execute("INSERT INTO transfers VALUES (?)", (transfer_id,))
+        connection.execute("UPDATE credits SET balance = balance - 3 WHERE name = 'P'")
+        connection.execute("UPDATE credits SET balance = balance + 3 WHERE name = 'Q'")
+        connection.execute("COMMIT")
+        return "committed"
+    except sqlite3.IntegrityError:
+        connection.execute("ROLLBACK")
+        return "rejected"
+
+for record_id in [False, True]:
+    connection = open_ledger()
+    try:
+        first = transfer(connection, "t-17", record_id)  # COMMIT succeeded
+        retry = transfer(connection, "t-17", record_id)  # acknowledgement lost
+        balances = connection.execute(
+            "SELECT name, balance FROM credits ORDER BY name").fetchall()
+        print("record transfer_id:", record_id, first, retry, balances)
+    finally:
+        connection.close()`,
+    output: "record transfer_id: False committed committed [('P', 3), ('Q', 7)]\nrecord transfer_id: True committed rejected [('P', 6), ('Q', 4)]",
   },
 };

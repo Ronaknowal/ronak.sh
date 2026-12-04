@@ -7,9 +7,9 @@ export function ConcordancePairsFigure() {
   const [score,setScore]=useState(2),model=concordanceFixture(score);
   return <Drawing id="D34a" label="Concordance counts only observable endpoint comparisons">
     <Lifelines rows={model.rows.map(row=>({...row,note:`${row.event?'Failure':'Censor'} at ${row.time}; risk score ${n(row.score)}`}))} max={4} ticks={[0,1,2,4]}/>
-    <div className="survival-metric-pairs">{model.pairs.map(pair=><div key={pair.a.id+pair.b.id}><strong>{pair.a.id} ↔ {pair.b.id}</strong><span>{pair.credit===null?'Not comparable: the earlier endpoint is censored':`${pair.event.id} is the observed earlier event${pair.event.time===pair.other.time?' (equal-time censor convention)':''}`}</span><strong>{pair.credit===null?'Excluded':`Credit ${pair.credit}`}</strong></div>)}</div>
     <QuantityControl label="M2 risk score" value={score} onChange={setScore} min={0} max={4} step={.1} reset={()=>setScore(2)}/>
     <FlowReadout><strong>{n(model.credit)} credits / {model.count} comparable pairs = {n(model.concordance)}</strong>. At the starting score 2, the M2/M3 score tie contributes half, giving 0.9. Increasing risk score means predicting an earlier event.</FlowReadout>
+    <div className="survival-metric-pairs">{model.pairs.map(pair=><div key={pair.a.id+pair.b.id}><strong>{pair.a.id} ↔ {pair.b.id}</strong><span>{pair.credit===null?'Not comparable: the earlier endpoint is censored':`${pair.event.id} is the observed earlier event${pair.event.time===pair.other.time?' (equal-time censor convention)':''}`}</span><strong>{pair.credit===null?'Excluded':`Credit ${pair.credit}`}</strong></div>)}</div>
   </Drawing>;
 }
 
@@ -17,10 +17,8 @@ export function FenwickConcordanceFigure() {
   return <Drawing id="D34b" label="A descending endpoint scan asks prefix counts rather than every pair">
     <div className="survival-suffix-scan"><div><strong>Day 4</strong><span>M4 queries the empty pool, then enters at score 0.</span></div><div><strong>Day 2</strong><span>Insert censored M2 at score 2 before querying failing M3 at score 2. Then insert M3.</span></div><div><strong>Day 1</strong><span>M1 at score 3 finds three lower-score competitors.</span></div></div>
     <div className="survival-dp-cells">{[{score:0,count:1},{score:2,count:1},{score:3,count:0}].map(row=><div key={row.score}><span>Score coordinate {row.score}</span><strong>{row.count}</strong><span>before M3's query</span></div>)}</div>
-    <div className="survival-fenwick-scroll" role="region" tabIndex={0} aria-label="Fenwick node ranges" aria-describedby="survival-fenwick-scroll-help">
-    <div className="survival-fenwick-tree"><div style={{gridColumn:'1'}}>Node 1: coordinate 1<br/><strong>1</strong></div><div style={{gridColumn:'1 / 3'}}>Node 2: coordinates 1–2<br/><strong>2</strong></div><div style={{gridColumn:'3'}}>Node 3: coordinate 3<br/><strong>0</strong></div></div>
-    </div>
-    <p id="survival-fenwick-scroll-help" className="survival-fenwick-scroll-note">The three score coordinates stay side by side, so node 2 spans coordinates 1–2. Scroll horizontally to inspect every node; with the diagram focused, use the left and right arrow keys.</p>
+    <div className="survival-fenwick-tree" role="group" aria-label="Fenwick nodes over score coordinates 1 to 3"><div style={{gridColumn:'1'}}><span>Node 1</span><span>covers 1</span><strong>1</strong></div><div style={{gridColumn:'1 / 3'}}><span>Node 2</span><span>covers 1–2</span><strong>2</strong></div><div style={{gridColumn:'3'}}><span>Node 3</span><span>covers 3</span><strong>0</strong></div></div>
+    <p>Each node sits under the score coordinates it covers, so node 2 spans coordinates 1 and 2.</p>
     <Operation><Value label="M3 lower count">1</Value><Arrow label="plus half × equal count"/><Value label="M3 credit">1 + ½ × 1 = 1.5</Value><Arrow label="plus M1's three credits"/><Value label="Total">4.5 / 5</Value></Operation>
     <p>A node covers the interval ending at its index with length given by its lowest set bit. For index 6 (binary 110), that interval is 5–6; the next prefix node is index 4 (100), covering 1–4. These are index ranges, not extra subjects.</p>
   </Drawing>;
@@ -39,24 +37,26 @@ export function HorizonClassificationFigure() {
 export function CensorWeightedLossFigure() {
   const [forecast,setForecast]=useState(.6),model=weightedLosses(forecast),branches=knownObservationBranches(forecast);
   return <Drawing id="D36" label="Inverse observation weights reconstruct a known population loss">
-    <div className="survival-law-tree">
-      <div className="survival-law-root"><strong>Known population law</strong><span>Lifetime T and follow-up limit C are independent.</span><span>Day-5 survival forecast p = {n(forecast)}</span></div>
-      <ul className="survival-law-lifetimes">{[2,8].map(life=><li key={life} style={{'--law-color':life===2?colors.event:colors.survivor}}>
-        <div className="survival-law-lifetime"><strong>T = {life} days</strong><span>Lifetime branch probability {life===2?'0.4':'0.6'}</span></div>
-        <ul className="survival-law-observations">{branches.filter(row=>row.life===life).map(row=><li key={row.follow} className="survival-law-leaf" data-law-leaf={`${row.life}-${row.follow}`}>
-          <div className="survival-law-observation"><strong>C = {row.follow} days</strong><span>Independent branch probability 0.5</span><span>Joint mass {n(row.lifeMass)} × 0.5 = {n(row.mass)}</span></div>
-          <div className="survival-law-record"><Value label="Hidden lifetime socket">T = {row.life}</Value><span className="survival-law-record-arrow"><span aria-hidden="true">↓</span><span>Record min(T, C) and the event flag</span></span><Value label="Recorded outcome socket">Y = {row.observedTime}, δ = {row.event?1:0}</Value></div>
-          <div className="survival-law-target"><span aria-hidden="true">↓</span><strong>{row.target===null?'Day-5 target is unknown from this record':`Known day-5 target I(T > 5) = ${row.target}`}</strong><span>{row.target===null?'Logging stopped at day 3; this record does not reveal survival to day 5.':row.target===0?'Failure at day 2 establishes target 0.':'The event is at day 8: this subject is still alive at day 5.'}</span></div>
-          <dl className="survival-law-operands"><div><dt>Current squared loss</dt><dd data-leaf-loss="">{row.loss===null?'Unavailable':`(${row.target} − ${n(forecast)})² = ${n(row.loss)}`}</dd></div><div><dt>Chance this target is observed</dt><dd>{row.chance===null?'No eligible observed target':n(row.chance)}</dd></div></dl>
-          <div className="survival-law-contribution"><span aria-hidden="true">↓</span><span>Known-law weighted contribution</span><strong data-leaf-contribution="">{row.contribution===null?'Unavailable; excluded from the observed-target sum':`${n(row.mass)} × ${n(row.loss)} / ${n(row.chance)} = ${n(row.contribution)}`}</strong></div>
+    <p className="survival-ctree-legend">Each leaf records Y = min(T, C) and δ = 1 if T ≤ C; its day-5 target I(T &gt; 5) is known only when that record settles it, and “target ?” marks a path whose record cannot.</p>
+    <div className="survival-ctree" role="group" aria-label="Known population law: lifetime branches T = 2 (0.4) and T = 8 (0.6), each splitting into follow-up limits C = 3 and C = 10 (0.5 each)">
+      <div className="survival-ctree-root"><strong>Known law</strong><span>T and C independent</span></div>
+      <svg className="survival-ctree-fork" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M50,0 V4 M25,4 H75 M25,4 V10 M75,4 V10" fill="none" stroke="#999" strokeWidth="2" vectorEffect="non-scaling-stroke"/></svg>
+      <div className="survival-ctree-columns">{[2,8].map(life=><div key={life} className="survival-ctree-column" style={{'--law-color':life===2?colors.event:colors.survivor}}>
+        <div className="survival-ctree-life"><strong>T = {life}</strong><span>prob. {life===2?'0.4':'0.6'}</span></div>
+        <ul>{branches.filter(row=>row.life===life).map(row=><li key={row.follow} className="survival-ctree-leaf" data-law-leaf={`${row.life}-${row.follow}`}>
+          <strong>C = {row.follow}</strong><span>prob. 0.5</span>
+          <span>mass {n(row.mass)}</span>
+          <span><span className="survival-nowrap">Y = {row.observedTime},</span> <span className="survival-nowrap">δ = {row.event?1:0}</span></span>
+          <span>{row.target===null?'target ?':`target ${row.target}`}</span>
+          <span>{row.chance===null?'not scored':`chance ${n(row.chance)}`}</span>
         </li>)}</ul>
-      </li>)}</ul>
+      </div>)}</div>
     </div>
-    <p>The connected branches are a supplied probability law, not four sampled records. In the observed-target sum, the unknown leaf supplies no target or weighted term; its loss is not replaced by zero.</p>
-    <div className="survival-area-products"><div><span>Full-law expectation</span><strong>0.4 × {n(forecast)}² + 0.6 × (1 − {n(forecast)})² = {n(model.full)}</strong></div><div><span>Sum of eligible weighted branches</span><strong>{branches.filter(row=>row.contribution!==null).map(row=>n(row.contribution)).join(' + ')} = {n(model.ipcw)}</strong></div></div>
-    <NumberBars rows={[{label:'Known-law full-population error',value:model.full},{label:'Known-G IPCW expectation',value:model.ipcw,color:colors.computed},{label:'Complete-case conditional error',value:model.completeCase,color:'#df9e77'},{label:'Censor-as-failure error',value:model.censorAsFailure,color:colors.danger}]} max={1}/>
     <QuantityControl label="Day-5 survival forecast" value={forecast} onChange={setForecast} min={0} max={1} step={.01} reset={()=>setForecast(.6)}/>
-    <FlowReadout>Forecast {n(forecast)} changes the leaf losses. Observation chances stay 1 for short failures and 0.5 for day-5 survivors. Full-law and known-G weighted error are both <strong>{n(model.full)}</strong>. The observed survivor mass 0.3 receives inverse weight 2, restoring its population mass 0.6.</FlowReadout>
+    <div className="survival-path-tiles" role="group" aria-label={`Loss terms at forecast p = ${n(forecast)}, one tile per path of the tree above`}>{branches.map(row=><div key={`${row.life}-${row.follow}`} style={{'--law-color':row.life===2?colors.event:colors.survivor}}><strong>T {row.life}, C {row.follow}</strong><span>loss {row.loss===null?'none':n(row.loss)}</span><span>weighted {row.contribution===null?'excluded':n(row.contribution)}</span></div>)}</div>
+    <NumberBars rows={[{label:'Full-law error',value:model.full},{label:'Known-G IPCW',value:model.ipcw,color:colors.computed},{label:'Complete case',value:model.completeCase,color:'#df9e77'},{label:'Censor as failure',value:model.censorAsFailure,color:colors.danger}]} max={1}/>
+    <FlowReadout>Full-law error 0.4 × {n(forecast)}² + 0.6 × (1 − {n(forecast)})² = <strong>{n(model.full)}</strong> = weighted sum {branches.filter(row=>row.contribution!==null).map(row=>n(row.contribution)).join(' + ')}. Weight 2 on the observed survivor mass 0.3 restores its population mass 0.6.</FlowReadout>
+    <p>The connected branches are a given probability law, not four sampled records. In the observed-target sum, the unknown path supplies no target or weighted term; its loss is not replaced by zero.</p>
   </Drawing>;
 }
 

@@ -1,0 +1,146 @@
+{
+ "python": "3.12.8",
+ "numpy": "2.4.4",
+ "total": 23,
+ "matching": 23,
+ "results": [
+  {
+   "group": "numpyFoundationsExamples",
+   "key": "create",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyFoundationsExamples",
+   "key": "select",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyFoundationsExamples",
+   "key": "memory",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyFoundationsExamples",
+   "key": "broadcast",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyFoundationsExamples",
+   "key": "reduce",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyFoundationsExamples",
+   "key": "loopReference",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyFoundationsExamples",
+   "key": "shapes",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyFoundationsExamples",
+   "key": "weighted",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyFoundationsExamples",
+   "key": "numerical",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyFoundationsExamples",
+   "key": "workflow",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyFoundationsExamples",
+   "key": "transfer",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyReferenceExamples",
+   "key": "numpyCreate",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyReferenceExamples",
+   "key": "numpyDtype",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyReferenceExamples",
+   "key": "numpyIndex",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyReferenceExamples",
+   "key": "numpyMask",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyReferenceExamples",
+   "key": "numpyShapes",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyReferenceExamples",
+   "key": "numpyBroadcast",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyReferenceExamples",
+   "key": "numpyReduce",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyReferenceExamples",
+   "key": "numpyMissing",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyReferenceExamples",
+   "key": "numpySort",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyReferenceExamples",
+   "key": "numpyAlgebra",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyReferenceExamples",
+   "key": "numpyRandomIO",
+   "match": true,
+   "error": null
+  },
+  {
+   "group": "numpyReferenceExamples",
+   "key": "numpyProject",
+   "match": true,
+   "error": null
+  }
+ ]
+}

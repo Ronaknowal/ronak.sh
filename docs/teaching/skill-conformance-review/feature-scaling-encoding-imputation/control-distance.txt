@@ -1,0 +1,120 @@
+== width 390 screen 844 controls 59 over one screen 34
+true | Reset | 5098 | TABLE. 
+true | Q bill length (mm) | 3332 | TABLE. 
+true | Q body mass (g) | 3151 | TABLE. 
+true | A bill length (mm) | 2970 | TABLE. 
+true | A body mass (g) | 2789 | TABLE. 
+true | B bill length (mm) | 2608 | TABLE. 
+true | B body mass (g) | 2427 | TABLE. 
+true | Bill divisor (mm per unit) | 2195 | TABLE. 
+true | Bill divisor (mm per unit) slider | 2151 | TABLE. 
+true | Mass divisor (g per unit) | 1899 | TABLE. 
+true | Mass divisor (g per unit) slider | 1855 | TABLE. 
+true | Raw units: 1 mm, 1 g | 811 | TABLE. 
+true | Declared: 1 mm, 100 g | 654 | TABLE. 
+true | Both divisors doubled: 2 mm, 200 g | 445 | TABLE. 
+true | Translate everything by +5 mm, +500 g | 1984 | svg. 
+true | Reset | 2831 | TABLE. 
+true | query a | 0 | TABLE. 
+true | query b | 0 | TABLE. 
+true | D1 a | 0 | TABLE. 
+true | D1 b | 0 | TABLE. 
+true | D1 c | 0 | TABLE. 
+true | D2 a | 0 | TABLE. 
+true | D2 b | null |  could not operate: Error: elementHandle.fill: Error: Cannot type text into inpu
+true | D2 c | 0 | TABLE. 
+true | D3 a | null |  could not operate: Error: elementHandle.fill: Error: Cannot type text into inpu
+true | D3 b | 0 | TABLE. 
+true | D3 c | 0 | TABLE. 
+true | Target column to estimatecolumn acolumn  | 216 | TABLE. 
+true | Neighbours k | 35 | TABLE. 
+true | Reset | 3293 | TABLE. 
+true | Held-out record (zero-based source row)r | 1592 | TABLE. 
+true | bill length (mm) | 1411 | TABLE. 
+true | bill depth (mm) | 1230 | TABLE. 
+true | flipper length (mm) | 1049 | TABLE. 
+true | body mass (g) | 868 | TABLE. 
+true | Recorded sexfemalemaleabsent (not record | null |  
+true | Output coordinate to inspectnumeric__bil | 483 | TABLE. 
+true | Reset | 3127 | svg. 
+true | row 0 categoryABCD | 1428 | svg. 
+true | row 0 target01 | 1428 | svg. 
+true | row 0 foldfold 0fold 1 | 1428 | svg. 
+true | row 1 categoryABCD | 1264 | svg. 
+true | row 1 target01 | 1264 | svg. 
+true | row 1 foldfold 0fold 1 | 1264 | svg. 
+true | row 2 categoryABCD | 1101 | svg. 
+true | row 2 target01 | 1101 | svg. 
+true | row 2 foldfold 0fold 1 | 1101 | svg. 
+true | row 3 categoryABCD | 937 | svg. 
+true | row 3 target01 | 937 | svg. 
+true | row 3 foldfold 0fold 1 | 937 | svg. 
+true | row 4 categoryABCD | 773 | svg. 
+true | row 4 target01 | 773 | svg. 
+true | row 4 foldfold 0fold 1 | 773 | svg. 
+true | row 5 categoryABCD | 609 | svg. 
+true | row 5 target01 | 609 | svg. 
+true | row 5 foldfold 0fold 1 | 609 | svg. 
+true | Smoothing α | 1352 | TABLE. 
+true | Smoothing α slider | 1308 | TABLE. 
+true | Inspect rowrow 0 (A)row 1 (A)row 2 (B)ro | 175 | svg. 
+== width 1280 screen 900 controls 59 over one screen 20
+true | Reset | 2150 | TABLE. 
+true | Q bill length (mm) | 1318 | TABLE. 
+true | Q body mass (g) | 1318 | TABLE. 
+true | A bill length (mm) | 1318 | TABLE. 
+true | A body mass (g) | 1086 | TABLE. 
+true | B bill length (mm) | 1086 | TABLE. 
+true | B body mass (g) | 1086 | TABLE. 
+true | Bill divisor (mm per unit) | 853 | TABLE. 
+true | Bill divisor (mm per unit) slider | 809 | TABLE. 
+true | Mass divisor (g per unit) | 853 | TABLE. 
+true | Mass divisor (g per unit) slider | 809 | TABLE. 
+true | Raw units: 1 mm, 1 g | 332 | TABLE. 
+true | Declared: 1 mm, 100 g | 332 | TABLE. 
+true | Both divisors doubled: 2 mm, 200 g | 227 | TABLE. 
+true | Translate everything by +5 mm, +500 g | 908 | svg. 
+true | Reset | 1769 | TABLE. 
+true | query a | 0 | TABLE. 
+true | query b | 0 | TABLE. 
+true | D1 a | 0 | TABLE. 
+true | D1 b | 0 | TABLE. 
+true | D1 c | 0 | TABLE. 
+true | D2 a | 0 | TABLE. 
+true | D2 b | null |  could not operate: Error: elementHandle.fill: Error: Cannot type text into inpu
+true | D2 c | 0 | TABLE. 
+true | D3 a | null |  could not operate: Error: elementHandle.fill: Error: Cannot type text into inpu
+true | D3 b | 0 | TABLE. 
+true | D3 c | 0 | TABLE. 
+true | Target column to estimatecolumn acolumn  | 35 | TABLE. 
+true | Neighbours k | 73 | TABLE. 
+true | Reset | 1649 | TABLE. 
+true | Held-out record (zero-based source row)r | 728 | TABLE. 
+true | bill length (mm) | 818 | TABLE. 
+true | bill depth (mm) | 870 | TABLE. 
+true | flipper length (mm) | 496 | TABLE. 
+true | body mass (g) | 547 | TABLE. 
+true | Recorded sexfemalemaleabsent (not record | null |  
+true | Output coordinate to inspectnumeric__bil | 225 | TABLE. 
+true | Reset | 2127 | svg. 
+true | row 0 categoryABCD | 1261 | svg. 
+true | row 0 target01 | 1261 | svg. 
+true | row 0 foldfold 0fold 1 | 1261 | svg. 
+true | row 1 categoryABCD | 1097 | svg. 
+true | row 1 target01 | 1097 | svg. 
+true | row 1 foldfold 0fold 1 | 1097 | svg. 
+true | row 2 categoryABCD | 934 | svg. 
+true | row 2 target01 | 934 | svg. 
+true | row 2 foldfold 0fold 1 | 934 | svg. 
+true | row 3 categoryABCD | 770 | svg. 
+true | row 3 target01 | 770 | svg. 
+true | row 3 foldfold 0fold 1 | 770 | svg. 
+true | row 4 categoryABCD | 606 | svg. 
+true | row 4 target01 | 606 | svg. 
+true | row 4 foldfold 0fold 1 | 606 | svg. 
+true | row 5 categoryABCD | 442 | svg. 
+true | row 5 target01 | 442 | svg. 
+true | row 5 foldfold 0fold 1 | 442 | svg. 
+true | Smoothing α | 260 | TABLE. 
+true | Smoothing α slider | 216 | TABLE. 
+true | Inspect rowrow 0 (A)row 1 (A)row 2 (B)ro | 101 | TABLE. 

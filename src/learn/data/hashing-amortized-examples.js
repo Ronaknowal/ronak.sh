@@ -183,18 +183,8 @@ print("before rebuild:", sorted(table.items()))
 table.rebuild(16)
 print("after rebuild:", sorted(table.items()))
 print("positions:", [(index, entry[0]) for index, entry in enumerate(table.slots)
-                     if entry is not EMPTY and entry is not DELETED])
-full = ProbeMap(2)
-full.put(-1, 0)
-full.put(1, 10)
-print("absent in full table:", full.find(3))
-try:
-    full.put(3, 30)
-except OverflowError as error:
-    print("full insertion:", error)
-full.remove(-1)
-print("reuse without EMPTY:", full.put(3, 30), sorted(full.items()))`,
-    expected: "lookup past deletion: (True, 170)\nreplace past deletion: False size: 2\nstored None: (True, None)\nbefore rebuild: [(9, 90), (17, 171), (25, None)]\nafter rebuild: [(9, 90), (17, 171), (25, None)]\npositions: [(1, 17), (9, 25), (10, 9)]\nabsent in full table: (False, None)\nfull insertion: no free slot; rebuild or remove first\nreuse without EMPTY: True [(1, 10), (3, 30)]",
+                     if entry is not EMPTY and entry is not DELETED])`,
+    expected: "lookup past deletion: (True, 170)\nreplace past deletion: False size: 2\nstored None: (True, None)\nbefore rebuild: [(9, 90), (17, 171), (25, None)]\nafter rebuild: [(9, 90), (17, 171), (25, None)]\npositions: [(1, 17), (9, 25), (10, 9)]",
   },
   deletionFailure: {
     title: "Expose an incorrect deletion and a duplicate insertion",

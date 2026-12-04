@@ -127,7 +127,7 @@ function SavedClassCircuit({
           <text x={term.x} y={y - 28} textAnchor="middle">w{index + 1}={number(term.weight)}</text>
           <circle cx={term.x} cy={y} r={21} fill="#111114" stroke="#cbb4d5" />
           <text x={term.x} y={y + 6} textAnchor="middle">×</text>
-          <text x={term.x} y={y + 37} textAnchor="middle">
+          <text x={index ? term.x + 4 : term.x + 26} y={index ? y + 40 : y - 4} textAnchor="start">
             {number(term.product)}
           </text>
         </g>)}

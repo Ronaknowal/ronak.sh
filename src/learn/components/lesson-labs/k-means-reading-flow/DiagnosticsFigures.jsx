@@ -8,7 +8,7 @@ function RecordedChart({log,selected}) {
   const x=(k,seed)=>left+(k-1)*(width-left-right)/7+(seed-2)*3;
   const y=value=>height-bottom-(transform(value)-low)/(high-low)*(height-top-bottom);
   return <div ref={ref} className="km-recorded-chart"><p>Inertia axis: {log?'natural-log position of positive SSE':'linear SSE'}, same forty measured markers. Horizontal columns name integer k; small offsets distinguish start IDs.</p>
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Forty retained inertia points; exact values are in the adjacent table">
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Forty recorded inertia points; exact values are in the adjacent table">
       <path d={`M${left} ${top}V${height-bottom}H${width-right}`} fill="none" stroke="#888"/>
       {faithfulDiagnostics.flatMap(record=>record.inertias.map((value,seed)=><circle key={`${record.k}:${seed}`} cx={x(record.k,seed)} cy={y(value)} r={record.k===selected?5:3} fill={record.k===selected?'#e2b55a':'#8ab6ee'}/>))}
     </svg><ArrayRow label="integer k columns" values={[1,2,3,4,5,6,7,8]}/><ArrayRow label="SSE axis limits" values={[20,550]}/>
@@ -17,8 +17,8 @@ function RecordedChart({log,selected}) {
 export function RecordedDiagnostics() {
   const [axis,setAxis]=useState('log'),[k,setK]=useState(2),record=faithfulDiagnostics[k-1];
   return <Local id="D40" question="What changes when the axis changes but the recorded errors do not?" controls={<><Select label="Inertia axis" value={axis} onChange={setAxis} options={['linear','log']}/><Numeric label="Inspected k" value={k} onChange={setK} min={1} max={8}/></>} reset={()=>{setAxis('log');setK(2);}}
-    readout={<>k={k} keeps its five recorded errors {vector(record.inertias)}. {record.medianSilhouette===null?'One group makes silhouette undefined; null is not zero.':`The recorded median of five run-mean silhouettes is ${number(record.medianSilhouette)}; individual run scores were not retained.`} An axis edit performs no new fit.</>}>
-    <RecordedChart log={axis==='log'} selected={k}/><Table caption="All forty retained starts and seven summary scores" headers={['k','seed 0','seed 1','seed 2','seed 3','seed 4','median run-mean silhouette']} rows={faithfulDiagnostics.map(row=>[row.k,...row.inertias,row.medianSilhouette??'undefined for k=1'])} highlight={k-1}/>
+    readout={<>k={k} keeps its five recorded errors {vector(record.inertias)}. {record.medianSilhouette===null?'One group makes silhouette undefined; null is not zero.':`The recorded median of five run-mean silhouettes is ${number(record.medianSilhouette)}; individual run scores were not saved.`} An axis edit performs no new fit.</>}>
+    <RecordedChart log={axis==='log'} selected={k}/><Table caption="All forty recorded starts and seven summary scores" headers={['k','seed 0','seed 1','seed 2','seed 3','seed 4','median run-mean silhouette']} rows={faithfulDiagnostics.map(row=>[row.k,...row.inertias,row.medianSilhouette??'undefined for k=1'])} highlight={k-1}/>
     <Bars title="Separate silhouette score axis" signed rows={faithfulDiagnostics.filter(row=>row.medianSilhouette!==null).map(row=>({label:`k ${row.k} median of run means`,value:row.medianSilhouette}))}/>
   </Local>;
 }
@@ -55,7 +55,7 @@ export function SharedProbes() {
       <div><ArrayRow label="Bootstrap B source IDs" values={['T0','T1','T2']} selected={1}/><Arrow label="separately fitted training scaler and centers"/><ArrayRow label="same common probe IDs" values={['Q0','Q1','Q2']} selected={probe}/><ArrayRow label="supplied B decisions" values={b} selected={probe}/></div></div>
     <Table caption="Common-probe pair witness" headers={['pair','A same?','B same?']} rows={result.pairs.map(pair=>[`Q${pair.a}–Q${pair.b}`,String(pair.left),String(pair.right)])}/>
     <p>Separate recorded capstone lane, with unavailable arrays drawn by their actual dimensions:</p>
-    <ArrayRow label="resample seeds" values={[30,31,32,33,34,35,36,37]}/><Arrow label="240 training positions per resample → separate scaler/fit"/><ArrayRow label="historical fitted parameter sockets" values={['means: 2 (not retained numerically)','scales: 2 (not retained numerically)','centers: k×2 (not retained numerically)']}/><Arrow label="predict the same sixty validation probes"/><ArrayRow label="retained median ARI at k2/k3/k4" values={[1,1,.935727]}/>
+    <ArrayRow label="resample seeds" values={[30,31,32,33,34,35,36,37]}/><Arrow label="240 training positions per resample → separate scaler/fit"/><ArrayRow label="historical fitted parameter sockets" values={['means: 2 (not saved numerically)','scales: 2 (not saved numerically)','centers: k×2 (not saved numerically)']}/><Arrow label="predict the same sixty validation probes"/><ArrayRow label="recorded median ARI at k2/k3/k4" values={[1,1,.935727]}/>
   </Local>;
 }
 export function ReferenceGeometry() {
@@ -86,9 +86,9 @@ export function SelectionProtocol() {
   return <Local id="D46" question="Which evidence locks the candidate before test scoring?" controls={<><Select label="Saved candidate highlight" value={candidate} onChange={value=>setCandidate(Number(value))} options={[2,3,4]}/><Select label="Recorded task identity" value={record} onChange={setRecord} options={['17/23','29/31']}/></>} reset={()=>{setCandidate(3);setRecord('17/23');}}
     readout={<>Recorded task {record} locked k3 before test, with test distortion {isOriginal?'.342295':'.253428'} and baseline {isOriginal?'2.167591':'2.043875'}. Highlighting k{candidate} changes no saved selection and creates no losing-candidate test value.</>}>
     <ArrayRow label="constructed source responsibilities" values={['360 synthetic device rows','data seed '+record.split('/')[0],'split seed '+record.split('/')[1],'coordinates × [3,.5] + [40,5]']}/>
-    <div className="km-lanes"><div><ArrayRow label="training ID lane" values={['240 positions in the fixed permutation']}/><Arrow label="fit training-owned StandardScaler and k2/3/4 centers"/><ArrayRow label="fitted state ports" values={['mean: 2','scale: 2','centers: k×2','not retained numerically']}/></div>
+    <div className="km-lanes"><div><ArrayRow label="training ID lane" values={['240 positions in the fixed permutation']}/><Arrow label="fit training-owned StandardScaler and k2/3/4 centers"/><ArrayRow label="fitted state ports" values={['mean: 2','scale: 2','centers: k×2','not saved numerically']}/></div>
       <div><ArrayRow label="validation ID lane" values={['same sixty positions for every candidate']}/><Arrow label="fixed prediction + eight common-probe stability comparisons"/><Scalar label="selection rule" value="eligible maximum silhouette; smaller k ties"/></div></div>
-    {isOriginal?<Table caption="Complete saved original candidate outcomes" headers={['k','silhouette','mean squared distance','median ARI','min train size','eligible']} rows={originalCandidates.map(row=>[...row,'yes'])} highlight={candidate-2}/>:<Scalar label="Changed-seed record" value="separate recorded comparison; full original stdout belongs to 17/23"/>}
+    {isOriginal?<Table caption="Complete saved original candidate outcomes" headers={['k','silhouette','mean squared distance','median ARI','min train size','eligible']} rows={originalCandidates.map(row=>[...row,'yes'])} highlight={candidate-2}/>:<Scalar label="Changed-seed record" value="separate recorded comparison; the complete stdout belongs to seeds 17/23"/>}
     <Arrow label="lock k3 and its original training state → one test scoring port"/><ArrayRow label="test outcome cells" values={[`60 test rows`,`counts ${isOriginal?'20/15/25':'18/17/25'}`,`distance ${isOriginal?'.342295':'.253428'}`,`baseline ${isOriginal?'2.167591':'2.043875'}`]}/>
   </Local>;
 }

@@ -1,0 +1,53 @@
+/* Transfer-learning lesson: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in TransferShared.jsx; every colour also has a printed label. */
+
+.transfer-lesson .tr-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .6rem 0; contain: inline-size; overflow: hidden; }
+.transfer-lesson .tr-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; overflow: visible; }
+.transfer-lesson .tr-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; fill: #cfc9bd; }
+.transfer-lesson .tr-label { paint-order: stroke; stroke: #0a0a0a; stroke-width: 4px; stroke-linejoin: round; }
+
+.transfer-lesson .tr-figure { margin: 2rem 0 1.6rem; padding: 0; border: 0; min-width: 0; max-width: 100%; color: #dedbd3; }
+.transfer-lesson .tr-figure figcaption { margin: .8rem 0 1rem; line-height: 1.7; }
+.transfer-lesson .tr-figure p { line-height: 1.7; }
+
+.transfer-lesson .tr-key { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .3rem 0 .6rem; font-size: .9rem; line-height: 1.6; color: #cfc9bd; }
+.transfer-lesson .tr-key > span { display: inline-flex; align-items: center; gap: .4rem; }
+.transfer-lesson .tr-key svg { flex: none; width: 30px; height: 14px; max-width: none; margin: 0; display: inline-block; }
+
+/* Two drawings side by side when there is room; stacked otherwise. */
+.transfer-lesson .tr-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem 1.4rem; container-type: inline-size; }
+@container (min-width: 0) { .transfer-lesson .tr-pair > * { min-width: 0; } }
+@media (min-width: 900px) { .transfer-lesson .tr-pair.is-wide-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.transfer-lesson .tr-panel-title { font-weight: 600; color: #ece8df; margin: .6rem 0 0; line-height: 1.55; }
+
+/* Strategy small multiples: text in HTML, the network strip drawn below it. */
+.transfer-lesson .tr-strategies { list-style: none; padding: 0; margin: .6rem 0; display: grid; gap: .4rem; }
+.transfer-lesson .tr-strategies > li { margin: 0; padding: 0; min-width: 0; }
+.transfer-lesson .tr-strategies p { margin: .5rem 0 0; line-height: 1.6; }
+.transfer-lesson .tr-strategies .tr-canvas { margin: .25rem 0 .4rem; }
+
+/* Tables: wrap first, then cards. */
+.transfer-lesson .tr-table-wrap { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.transfer-lesson .tr-table { border-collapse: collapse; width: 100%; line-height: 1.55; }
+.transfer-lesson .tr-table caption, .transfer-lesson .tr-table-caption { text-align: left; font-weight: 500; padding: .4rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.transfer-lesson .tr-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .6rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.transfer-lesson .tr-table th { font-weight: 500; }
+.transfer-lesson .tr-table thead th { color: #cfc9bd; }
+.transfer-lesson .tr-cards ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.transfer-lesson .tr-cards li { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0; min-width: 0; }
+.transfer-lesson .tr-cards dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; min-width: 0; }
+.transfer-lesson .tr-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.transfer-lesson .tr-cards dt { color: #b3ada2; }
+.transfer-lesson .tr-cards dt::after { content: ':'; }
+.transfer-lesson .tr-cards dd { margin: 0; overflow-wrap: break-word; min-width: 0; max-width: 100%; }
+.transfer-lesson .tr-excerpt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; line-height: 1.6; }
+.transfer-lesson .tr-excerpt button { font: inherit; color: #e5ddce; background: #151515; border: 1px solid #5a5650; border-radius: 3px; min-height: 2.75rem; padding: .4rem .7rem; cursor: pointer; }
+
+/* Count cells in confusion and vote tables: the number is always printed; shading adds emphasis. */
+.transfer-lesson .tr-count { display: inline-block; min-width: 1.8em; padding: 0 .3em; border-radius: 3px; text-align: center; }
+.transfer-lesson .tr-count.is-diagonal { outline: 2px solid #f4f0e6; outline-offset: -2px; }
+.transfer-lesson .tr-count.is-some { background: rgba(199, 165, 238, .22); }
+.transfer-lesson .tr-count.is-collision { background: #c7a5ee; color: #120f17; font-weight: 700; }
+
+/* Program output blocks. */
+.transfer-lesson .tr-output-note { color: #b9b4aa; line-height: 1.7; margin: .6rem 0 .2rem; }

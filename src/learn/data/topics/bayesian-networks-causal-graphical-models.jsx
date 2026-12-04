@@ -1,13 +1,14 @@
-import { Callout, H2, H3, Prose, Code } from '../../components/content';
+import { H2, H3, Prose, Code } from '../../components/content';
 import { Math, MathBlock } from '../../components/content/Math.jsx';
 import { LessonIntro, LessonTable, Checkpoint, Sources } from '../../components/lesson-labs/LessonElements.jsx';
 import { RunnableExample } from '../../components/lesson-labs/RunnableExample.jsx';
 import {
-  EvidenceLab, InterventionLab, MeasurementLab, PathLab,
+  EvidenceLab, InterventionLab, MeasurementLab, PathLab, ServiceGraphsFigure,
 } from '../../components/lesson-labs/BayesNetLabs.jsx';
 import {
-  CounterfactualFigure, EliminationGeometryFigure, EquivalenceFigure, FactorWorkbenchFigure,
-  FrontdoorFigure, MeasuredContrastFigure, WorldAssemblyFigure, measuredContrast,
+  BackdoorFigure, ClassifierStructuresFigure, CounterfactualFigure, CptGraphFigure, EliminationGeometryFigure,
+  EquivalenceFigure, FactorWorkbenchFigure, FrontdoorFigure, FrontdoorGraphFigure, MarkovBlanketFigure, MeasuredContrastFigure,
+  SegmentPatternsFigure, measuredContrast,
 } from '../../components/lesson-labs/BayesNetFigures.jsx';
 import { bayesnetExamples } from '../bayesnet-examples.js';
 import { DoCalculusSurgeryFigure, JunctionMessageFigure } from '../../components/lesson-labs/BayesNetIntuition.jsx';
@@ -43,7 +44,14 @@ const johnOnly = posteriors.find(entry => entry.label === 'John calls');
 const elimination = eliminationRun(alarmNetwork, fixtures.eliminationEvidence, fixtures.eliminationOrder);
 const earthquakeStep = elimination.steps.find(step => step.variable === 'E');
 const alarmParameters = freeParameters(fixtures.alarmParameters);
-const practiceParameters = freeParameters(fixtures.practiceParameters);
+/* Practice 3: a three-state C with four binary features and one feature-to-feature arrow, F1 to F2. */
+const practiceParameters = freeParameters([
+  { name: 'C', states: 3, parentStates: [] },
+  { name: 'F1', states: 2, parentStates: [3] },
+  { name: 'F2', states: 2, parentStates: [3, 2] },
+  { name: 'F3', states: 2, parentStates: [3] },
+  { name: 'F4', states: 2, parentStates: [3] },
+]);
 const naiveParameters = freeParameters(fixtures.naiveBayesParameters);
 const treeParameters = freeParameters(fixtures.treeAugmentedParameters);
 
@@ -59,11 +67,19 @@ const educationWithDirect = fixtures.educationCandidateSets.slice(1).map(set => 
   set, ...backdoorCriterion(fixtures.educationWithDirectEffect, 'T', 'Y', set),
 }));
 const soleBackdoorPath = educationSets[0].backdoorPaths[0];
+const directOnlyS = educationWithDirect.find(entry => entry.set.join() === 'S');
+/* Practice 5: a different added arrow, status directly into training. */
+const statusToTraining = [...fixtures.educationEdges, ['S', 'T']];
+const statusSets = fixtures.educationCandidateSets.slice(1).map(set => ({
+  set, ...backdoorCriterion(statusToTraining, 'T', 'Y', set),
+}));
+const setName = set => `{${set.join(', ')}}`;
 
 const service = serviceModel(fixtures.service);
-const randomised = serviceModel(fixtures.serviceRandomised);
-const changedResponse = serviceModel(fixtures.serviceChangedResponse);
 const noOverlap = serviceModel(fixtures.serviceNoOverlap);
+/* Practice 7: the high-load response with the procedure, .20 changed to .14. */
+const practiceResponse = { assignment: fixtures.service.assignment, outcome: [fixtures.service.outcome[0], [fixtures.service.outcome[1][0], 0.14]] };
+const changedResponse = serviceModel(practiceResponse);
 const servicedHighLoad = service.lanes[1].observedShares[1];
 
 const frontdoor = frontdoorModel();
@@ -84,12 +100,29 @@ const practiceUnit = counterfactualOfUnit(
 const mapQuery = queryFamilies(fixtures.queryMasses);
 const practiceMap = queryFamilies(fixtures.practiceQueryMasses);
 
-const uninformativeMary = queryPosterior(
-  withCallerRow(withCallerRow(alarmNetwork, 'M', 0, fixtures.uninformativeCallRow), 'M', 1, fixtures.uninformativeCallRow),
-  { J: 1, M: 1 });
-const uninformativeMaryAlone = queryPosterior(
-  withCallerRow(withCallerRow(alarmNetwork, 'M', 0, fixtures.uninformativeCallRow), 'M', 1, fixtures.uninformativeCallRow),
-  { M: 1 });
+/* Practice 1: a third caller, a neighbour N, whose two rows are equal. */
+const neighbourRow = 0.3;
+const neighbourNetwork = {
+  ...alarmNetwork,
+  nodes: [...alarmNetwork.nodes, 'N'],
+  parents: { ...alarmNetwork.parents, N: ['A'] },
+  chance: { ...alarmNetwork.chance, N: { 0: neighbourRow, 1: neighbourRow } },
+};
+const neighbourWithCalls = queryPosterior(neighbourNetwork, { J: 1, M: 1, N: 0 });
+const neighbourAlone = queryPosterior(neighbourNetwork, { N: 0 });
+/* Practice 6: accuracy and log loss can rank two models in opposite orders. */
+const practiceSix = { a: [0.95, 0.95, 0.2], b: [0.5, 0.5, 0.5] };
+practiceSix.lossA = -practiceSix.a.reduce((sum, p) => sum + globalThis.Math.log(p), 0) / 3;
+practiceSix.lossB = -practiceSix.b.reduce((sum, p) => sum + globalThis.Math.log(p), 0) / 3;
+const short3 = value => String(value).replace(/^0\./, '.');
+const num6 = value => value.toFixed(6);
+/* Practice 2: two colliders on one path, D → F ← G → H ← K, with F → L. */
+const twoColliderEdges = [['D', 'F'], ['G', 'F'], ['G', 'H'], ['K', 'H'], ['F', 'L']];
+const twoColliderCases = [[], ['L'], ['L', 'H'], ['L', 'H', 'G']]
+  .map(observed => ({ observed, ...dSeparation(twoColliderEdges, 'D', 'K', observed) }));
+/* John's table made impossible: the evidence J = 1 has probability zero. */
+const impossibleJohn = queryPosterior(
+  withCallerRow(withCallerRow(alarmNetwork, 'J', 0, 0), 'J', 1, 0), { J: 1 });
 
 const contrast = measuredContrast();
 const treeParentNames = trainingModels.treeAugmented.parents
@@ -148,16 +181,16 @@ const bayesianNetworksContent = {
       of {num(bothCalls.posterior)}, watch that number collapse to {num(withEarthquake.posterior)} when an earthquake
       turns up, find a clue that changes it by exactly nothing, decide by hand which observation sets a graph
       guarantees independence for, and then take four chemical measurements on {provenance.specimens} real wine
-      specimens and ask which one is worth buying. Change valid controls to see the relevant posterior,
+      specimens and ask which one tells you most about the cultivar. Change valid controls to see the relevant posterior,
       path or decision update immediately, with the information available to the model kept explicit.
     </LessonIntro>
 
-    <div className="bn-route"><Prose opening="route"><strong>First pass.</strong> Read sections 1–6 and do practice 1–6. That route
+    <Prose opening="route"><strong>First pass.</strong> Read sections 1–6 and do practice 1–6. That route
       gets you a working network, a posterior you calculated yourself, a path you can read, a real fitted classifier,
       and the difference between observing something and doing it. Run the two programs on the way. Sections 7 and 8
       are deeper branches: 7 develops identification, do-calculus and counterfactuals, and 8 covers structure search,
       junction trees, sampling and the neighbouring model families. Come back to them once the small sums feel
-      natural.</Prose></div>
+      natural.</Prose>
 
     <Prose>A <strong>Bayesian network</strong> describes a joint probability distribution using small local
       probability models connected by arrows. Its first job is bookkeeping: state which variables each local model
@@ -168,13 +201,6 @@ const bayesianNetworksContent = {
       an alarm is sounding and deliberately switching it on are different events. The first may tell you about a
       burglary; the second need not.</Prose>
 
-    <Callout title="Which numbers here are measurements">
-      All alarm, maintenance and mediation probabilities in this lesson are <strong>constructed teaching
-      models</strong>. They are not measured crime statistics, engineering reliability data or clinical results.
-      The Wine experiment in section 5 is the one place real observations appear, and it is attributed there.
-      This caution is stated once; the rest of the lesson refers back to it rather than repeating it.
-    </Callout>
-
     {/* ============================================================ §1 */}
     <H2>{headings[0]}</H2>
     <Prose>Name five binary variables. <Math>{'B'}</Math> is a burglary, <Math>{'E'}</Math> an
@@ -184,34 +210,29 @@ const bayesianNetworksContent = {
       Such a graph is a <strong>directed acyclic graph</strong>, or DAG. A <strong>parent</strong> points directly
       into a node; an <strong>ancestor</strong> reaches it through one or more arrows, and a{' '}
       <strong>descendant</strong> is reachable by following arrows away from it.</Prose>
+    <Prose>Each variable carries a small table that says how likely it is to be 1 for every combination of its
+      parents' states. These alarm numbers, like every probability in the maintenance and mediation examples
+      later, are constructed for teaching; they are not measured crime, engineering or clinical data. Here is the
+      graph with each variable's table drawn inside its box:</Prose>
 
-    <LessonTable caption="The five variables, what state 1 means, and which variables each one listens to"
-      headers={['Variable', 'State 1 means', 'Parents']}
-      rows={alarmNetwork.nodes.map(node => [
-        node, alarmNetwork.labels[node], alarmNetwork.parents[node].join(', ') || 'none',
-      ])} />
+    <CptGraphFigure />
 
-    <Prose>The root probabilities are <Math>{'P(B=1)=0.001'}</Math> and <Math>{'P(E=1)=0.002'}</Math>.
-      The alarm table gives a complete distribution for each of the four parent settings. This is
-      a <strong>conditional probability table</strong>, or CPT.</Prose>
-    <LessonTable caption="The alarm's conditional probability table. Each row is a distribution and sums to one."
-      headers={['B', 'E', 'P(A = 1 | B, E)', 'P(A = 0 | B, E)']}
-      rows={Object.entries(alarmNetwork.chance.A).map(([key, chance]) => [
-        key.split(',')[0], key.split(',')[1], num(chance), num(1 - chance),
-      ])} />
-    <Prose>John calls with probability {num(alarmNetwork.chance.J[1])} if the alarm sounds
-      and {num(alarmNetwork.chance.J[0])} otherwise. Mary's corresponding probabilities
+    <Prose>Read the boxes from the top. Burglary and Earthquake have no parents, so each table has one row: the
+      root probabilities <Math>{'P(B=1)=0.001'}</Math> and <Math>{'P(E=1)=0.002'}</Math>. The alarm's table has a
+      row for each of the four settings of its parents <Math>{'(B,E)'}</Math>, and each row is a complete
+      distribution whose two entries sum to one. That is a <strong>conditional probability table</strong>, or CPT.
+      John calls with probability {num(alarmNetwork.chance.J[1])} if the alarm sounds
+      and {num(alarmNetwork.chance.J[0])} otherwise; Mary's corresponding probabilities
       are {num(alarmNetwork.chance.M[1])} and {num(alarmNetwork.chance.M[0])}.</Prose>
 
     <Prose>The model's factorisation is the product of those five local models:</Prose>
     <MathBlock>{'\\begin{gathered}P(b,e,a,j,m)=\\\\P(b)\\,P(e)\\,P(a\\mid b,e)\\\\\\times P(j\\mid a)\\,P(m\\mid a).\\end{gathered}'}</MathBlock>
-    <Prose>Take the world <Math>{'B=1,E=0,A=1,J=1,M=1'}</Math>. Each node contributes the entry its own parents
-      select:</Prose>
+    <Prose>Take the world <Math>{'B=1,E=0,A=1,J=1,M=1'}</Math>, the one ticked under the drawing. Each node
+      contributes the entry its own parents select, outlined in amber in its box:</Prose>
     <MathBlock>{'\\begin{gathered}(.001)(.998)(.94)(.90)(.70)\\\\=' + num(assembled) + '.\\end{gathered}'}</MathBlock>
-    <Prose>Multiply, rather than adding five confidence scores. Change a state in the figure below and watch which
-      row of each table is read.</Prose>
-
-    <WorldAssemblyFigure />
+    <Prose>Multiply, rather than adding five confidence scores. Tick or untick a variable under the drawing and
+      watch which entry of each table is read: the parents choose the row, and the variable's own state chooses
+      the column.</Prose>
 
     <Prose>That is one world, not the probability of a burglary. Other worlds also produce two calls, and section 2
       adds them up.</Prose>
@@ -270,7 +291,18 @@ const bayesianNetworksContent = {
       that information. “More evidence always increases the posterior” is not a rule, and neither is “more evidence
       always changes it”.</Prose>
 
+    <Prose>Which clue moves the burglary posterior a long way, and which moves it not at all? In the graph below,
+      blue marks an observed variable and amber the variable being asked about. Set each of the other four
+      variables to unknown, 0 or 1, and read the posterior inside the Burglary box.</Prose>
+
     <EvidenceLab />
+
+    <Prose>Start from both calls and set the earthquake to 1: the posterior falls, because an earthquake explains
+      the calls. Then go back to both calls, set the alarm to 1, switch Mary to unknown, and change John between
+      unknown and 1: nothing moves. Unknown is not the state 0. An unknown variable is summed over both of its states, while 0 is evidence
+      that removes every world in which it is 1. One more case has no number at all. If John's table made a call
+      impossible, the evidence <Math>{'J=1'}</Math> would have probability {num(impossibleJohn.evidenceProbability)},
+      leaving nothing to renormalise: the posterior has no value, which is different from a posterior of 0.</Prose>
 
     <H3>A short executable calculation</H3>
     <Prose>Every loop below corresponds to one compatible world. It uses only the standard library.</Prose>
@@ -302,6 +334,10 @@ const bayesianNetworksContent = {
       products.</strong> That correspondence is worth holding onto: it is why a faster algorithm here is not an
       approximation.</Prose>
 
+    <Prose>The same two eliminations can be followed on the graph. In the drawing below, amber marks the query,
+      blue the two observed calls, violet the variables of the factor a step has just produced, and a dashed grey
+      box a variable already summed out. Step through it and watch the factor shrink.</Prose>
+
     <FactorWorkbenchFigure />
 
     <H3>The four steps, and the one mistake</H3>
@@ -312,9 +348,15 @@ const bayesianNetworksContent = {
       the query can often be pruned entirely.</Prose>
 
     <Prose>The order changes the cost, even though correct arithmetic gives the same marginal. Eliminating a highly
-      connected node can create a large factor coupling all of its neighbours.</Prose>
+      connected node can create a large factor coupling all of its neighbours. Here is the same four-variable chain
+      eliminated in two orders; the number under each node is its position in the order, and a dashed amber arc is
+      a coupling the order creates:</Prose>
 
     <EliminationGeometryFigure />
+
+    <Prose>The dashed arcs are the whole structural difference. Eliminating an interior node couples its remaining
+      neighbours: removing B joins A and C, and then removing C joins A and D in turn. Doubling the cell count on four
+      binary variables is a small price, and both counts are exact, not measured runtimes.</Prose>
 
     <Prose>For an order with <strong>induced width</strong> <Math>{'w'}</Math>, the largest ordinary dense
       intermediate over binary variables can have <Math>{'2^{w+1}'}</Math> entries; with equal <Math>{'r'}</Math>-state
@@ -332,14 +374,17 @@ const bayesianNetworksContent = {
     <Prose>The arrows do two jobs: they locate the CPTs, and they encode conditional-independence
       guarantees. <strong>D-separation</strong> is the graphical test for the second job. A path may follow edges in
       either direction; it is not restricted to directed ancestry.</Prose>
-    <Prose>Inspect the middle node of each three-node segment:</Prose>
-    <LessonTable caption="The three segment patterns, and what observing the middle node does to each"
-      headers={['Pattern', 'Middle node unobserved', 'Middle node observed']}
-      rows={[
-        ['Chain X → Z → Y, or reversed', 'can carry dependence', 'blocks this path'],
-        ['Fork X ← Z → Y', 'can carry dependence', 'blocks this path'],
-        ['Collider X → Z ← Y', 'blocks, unless a descendant of Z is observed', 'opens this part of the path'],
-      ]} />
+    <Prose>Everything depends on the middle node of each three-node segment, and there are only three ways its
+      two arrows can meet. Below, each pattern is drawn with its middle node Z unobserved and then observed (blue),
+      and the collider once more with Z's child D observed. A rose trail along the arrows marks a path that is open;
+      a grey dashed trail marks one that is blocked.</Prose>
+
+    <SegmentPatternsFigure />
+
+    <Prose>In a <strong>chain</strong> X → Z → Y, influence passes through Z, and knowing Z cuts it. A{' '}
+      <strong>fork</strong> X ← Z → Y is the same: a common cause links its two effects until the cause is known.
+      A <strong>collider</strong> X → Z ← Y behaves the opposite way. Two causes of an unknown common effect stay
+      unlinked, and learning the effect, or any descendant of it such as D, links them.</Prose>
     <Prose>A path is <strong>active</strong> when every noncollider along it is unobserved and every collider is
       either observed or has an observed descendant. Two variables are d-separated by an observation set
       when <strong>all</strong> connecting paths are blocked. One blocked route does not cancel another active one.</Prose>
@@ -349,26 +394,39 @@ const bayesianNetworksContent = {
       alarm itself — and it opens too: {colliderByDescendant.paths[0].reason}. A checker that tests only whether the
       collider itself is observed misses that case entirely.</Prose>
 
+    <Prose>Does an observation set guarantee independence between two variables, or leave dependence possible?
+      Choose a graph and two endpoints (amber), then tick the variables you observe (blue). Every path between the
+      endpoints is drawn as a trail along its arrows: rose when open, grey and dashed when blocked.</Prose>
+
     <PathLab />
 
-    <Callout title="An active path is not a correlation">
-      For DAG-factorising distributions, d-separation <em>guarantees</em> conditional independence wherever the
-      conditioning event has support. The converse does not hold: an active path says only that the graph does not
-      guarantee independence, and particular numerical parameters can still cancel the dependence.{' '}
-      <strong>Faithfulness</strong> is the additional assumption that no such extra independence occurs. Setting every
-      alarm row to the same number makes the alarm independent of its stated parents in that distribution while the
-      graph still shows an active conditioned collider path; the independence came from the numbers, not from a new
+    <Prose>Try the second route: with B → K → E added, observing K blocks the added path, but observing J as well opens
+      the old one through the collider's descendant, so the pair is no longer separated. One open path is enough.</Prose>
+
+    <Prose><strong>An active path is not a correlation.</strong> For DAG-factorising distributions, d-separation{' '}
+      <em>guarantees</em> conditional independence wherever the conditioning event has support. The converse does not
+      hold: an active path says only that the graph does not guarantee independence, and particular numerical
+      parameters can still cancel the dependence. <strong>Faithfulness</strong> is the additional assumption that no
+      such extra independence occurs. Setting every alarm row to the same number makes the alarm independent of its
+      stated parents in that distribution while the graph still shows an active conditioned collider path; the
+      independence came from the numbers, not from a
       d-separation. <a href="https://ermongroup.github.io/cs228-notes/representation/directed/">Stanford's
-      directed-model notes</a> develop the distinction.
-    </Callout>
+      directed-model notes</a> develop the distinction.</Prose>
 
     <H3>The Markov blanket</H3>
-    <Prose>For a node <Math>{'Y'}</Math>, its parents, its children and its children's other parents form
+    <Prose>Which variables do you need to know before nothing else in the graph can tell you more about one of
+      them? For a node <Math>{'Y'}</Math>, its parents, its children and its children's other parents form
       a <strong>Markov blanket</strong>: once those variables are known, the graph guarantees that no other node adds
-      information about <Math>{'Y'}</Math>. For <Math>{'B'}</Math> the blanket
-      is <Math>{'\\{' + blanket.blanket.join(',') + '\\}'}</Math>. The earthquake belongs there precisely because
-      learning the common effect can associate its possible causes — the same explaining-away mechanism, now read off
-      the picture.</Prose>
+      information about <Math>{'Y'}</Math>. Pick a focus variable (amber); its blanket is drawn in violet with each
+      member's role, and the variables outside it are greyed.</Prose>
+
+    <MarkovBlanketFigure />
+
+    <Prose>For <Math>{'B'}</Math> the blanket is <Math>{'\\{' + blanket.blanket.join(',') + '\\}'}</Math>: its child,
+      the alarm, and the alarm's other parent, the earthquake. The earthquake belongs there precisely because learning
+      the common effect can associate its possible causes — the same explaining-away mechanism, now read off the
+      picture. Once the alarm and the earthquake are known, neither caller adds anything about a burglary. With the
+      alarm as the focus, every other variable is in the blanket.</Prose>
     <Prose>This connects to <a href="/learn/path/full-curriculum/feature-selection-importance-shap-permutation-mutual-info?module=classical-ml">Feature
       Selection &amp; Importance</a>: a sufficient blanket can make every other input redundant for a specified
       distribution. Marginal mutual information and pairwise correlations generally cannot identify that set on their
@@ -395,7 +453,7 @@ const bayesianNetworksContent = {
     <H3>Does modelling extra dependencies improve cultivar probabilities?</H3>
     <Prose>The <a href={provenance.doi}>UCI Wine dataset</a> holds {provenance.specimens} specimens from{' '}
       {provenance.cultivars} cultivars grown in one region of Italy, with {provenance.measurementsInFile} chemical
-      measurements each. This page serves <a href={provenance.file} download>its own unchanged
+      measurements each. This page serves <a href={provenance.file} download>its own exact
       copy</a>, {provenance.bytes.toLocaleString('en-US')} bytes, SHA-256 <Code>{provenance.sha256}</Code>, beside
       its <a href={provenance.attribution}>attribution</a>; it is licensed{' '}
       <a href={provenance.licenseUrl}>{provenance.license}</a>, created by {provenance.creator}. This is cultivar
@@ -405,12 +463,17 @@ const bayesianNetworksContent = {
       small enough to inspect, at the cost of losing detail. Median thresholds are a data-processing choice, not a
       chemical law.</Prose>
 
-    <Prose>Two recipes are compared. <strong>Naive Bayes</strong> makes the cultivar <Math>{'C'}</Math> the parent of
-      each measurement. <strong>Tree-augmented naive Bayes</strong> also allows each measurement at most one
-      measurement parent; it picks a maximum-weight spanning tree using conditional mutual
-      information <Math>{'I(X_i;X_j\\mid C)'}</Math>, orients that tree outward from the first feature and
-      adds <Math>{'C\\to X_i'}</Math>. The extra arrows model residual associations between measurements within a
-      cultivar group; they are not discovered chemical causes.{' '}
+    <Prose>Two recipes are compared, and the difference between them is a difference of graph. Here are both
+      structures as fitted on the training specimens, with the cultivar in amber:</Prose>
+
+    <ClassifierStructuresFigure />
+
+    <Prose><strong>Naive Bayes</strong>, the first drawing, makes the cultivar <Math>{'C'}</Math> the only parent
+      of each measurement. <strong>Tree-augmented naive Bayes</strong> keeps those four arrows and also allows each
+      measurement at most one measurement parent, drawn in violet. It picks a maximum-weight spanning tree using
+      conditional mutual information <Math>{'I(X_i;X_j\\mid C)'}</Math>, orients that tree outward from the first
+      feature, alcohol, and adds <Math>{'C\\to X_i'}</Math>. The extra arrows model residual associations between
+      measurements within a cultivar group; they are not discovered chemical causes.{' '}
       <a href="https://dang.cs.technion.ac.il/journal_papers/friedman1997Bayesian.pdf">Friedman, Geiger and
       Goldszmidt, section 4</a> establishes the tree construction.</Prose>
     <MathBlock>{'\\begin{gathered}\\hat I(X_i;X_j\\mid C)=\\\\\\sum_{c,a,b}\\hat P(c,a,b)\\log\\frac{\\hat P(a,b\\mid c)}{\\hat P(a\\mid c)\\hat P(b\\mid c)}.\\end{gathered}'}</MathBlock>
@@ -421,15 +484,13 @@ const bayesianNetworksContent = {
       naive Bayes has {naiveParameters.free} free parameters and the tree-augmented model {treeParameters.free}; more
       expressive tables also divide the observations into smaller groups.</Prose>
 
-    <Callout title="The protocol, fixed before any score was read">
-      Split into {protocol.trainSize} training, {protocol.validationSize} validation
-      and {protocol.testSize} test specimens, stratified by cultivar with seeds {protocol.testSeed} and{' '}
-      {protocol.validationSeed}. Fit medians, tree structure and CPTs on the training specimens only. Both models use
-      one pseudo-count per state and the same four measurements. Choose whichever has the lower validation mean log
-      loss, breaking an exact tie in favour of naive Bayes. Refit the chosen recipe on
-      the {protocol.trainSize + protocol.validationSize} development specimens and assess it once on the
-      reserved {protocol.testSize}.
-    </Callout>
+    <Prose><strong>The protocol, fixed before any score was read.</strong> Split
+      into {protocol.trainSize} training, {protocol.validationSize} validation and {protocol.testSize} test
+      specimens, stratified by cultivar with seeds {protocol.testSeed} and {protocol.validationSeed}. Fit medians,
+      tree structure and CPTs on the training specimens only. Both models use one pseudo-count per state and the same
+      four measurements. Choose whichever has the lower validation mean log loss, breaking an exact tie in favour of
+      naive Bayes. Refit the chosen recipe on the {protocol.trainSize + protocol.validationSize} development specimens
+      and assess it once on the reserved {protocol.testSize}.</Prose>
 
     <Prose>Log loss is the average <Math>{'-\\log p'}</Math> assigned to the observed class; lower is better. A
       confident wrong prediction costs more than a tentative one. Accuracy counts only which class has the largest
@@ -448,6 +509,11 @@ const bayesianNetworksContent = {
       split cannot establish a universal ordering between the two recipes, and no collection dates or grouping
       metadata accompany these specimens to support a claim about other regions or later vintages.</Prose>
 
+    <Prose>How can two models get the same number of specimens right and still differ in log loss? The table below
+      recomputes, in your browser from the saved fitted tables, the probability each model gave every validation
+      specimen's true cultivar. It is sorted with the largest disagreement first, and its column means are the two
+      validation log losses above.</Prose>
+
     <MeasuredContrastFigure />
 
     <H3>Missing a measurement means summing possibilities</H3>
@@ -458,7 +524,18 @@ const bayesianNetworksContent = {
       cultivars. Do not fill an unknown measurement with its more likely state: that throws away part of the joint
       probability mass.</Prose>
 
+    <Prose>Which measurement leaves less uncertainty about a specimen's cultivar once the model may use it? Each row
+      of the drawing below is one measurement of a real validation specimen: the dot is its value and the tick is
+      the training median, and only the side of the median enters the model. A filled blue dot is a measurement the
+      model uses; a hollow dot is summed over. The bars are the model's cultivar probabilities. Choose a specimen,
+      tick measurements on and off, and read the table for what one more measurement would do next.</Prose>
+
     <MeasurementLab />
+
+    <Prose>A single extra measurement does not always reduce the uncertainty: on some specimens the table shows a
+      positive change, because the extra evidence points away from the class the model was leaning towards. The
+      readout uses the tree-augmented model fitted to the training specimens, so the probabilities are not those of
+      the selected naive Bayes recipe, and no test specimen can be chosen.</Prose>
 
     <Prose>This is a demonstration of conditional inference under a fixed fitted model, not a validated
       measurement-purchasing policy. Missingness that is caused by the unobserved value itself may require modelling
@@ -492,7 +569,7 @@ const bayesianNetworksContent = {
       probability {num(service.lanes[0].observedRisk)}. The observed difference
       is {num(service.associationDifference)}.</Prose>
     <Prose>Suppose we instead assign <strong>every</strong> system the procedure, leaving the load and the failure
-      mechanism unchanged. The high-load share stays at one half, so</Prose>
+      mechanism as they are. The high-load share stays at one half, so</Prose>
     <MathBlock>{'\\begin{gathered}P(Y=1\\mid do(X=1))\\\\=.5(.05)+.5(.20)=' + num(service.lanes[1].interventionRisk) + '.\\end{gathered}'}</MathBlock>
     <Prose>Assigning no system the procedure gives {num(service.lanes[0].interventionRisk)}. The causal risk
       difference is <strong>{num(service.causalDifference)}</strong>. The observational difference overstates it
@@ -501,18 +578,29 @@ const bayesianNetworksContent = {
     <Prose>The <strong>do operator</strong> denotes the intervention that replaces the mechanism
       assigning <Math>{'X'}</Math> with a fixed value. In a causally interpreted, fully observed DAG with independent
       external disturbances, the post-intervention joint is the old factor product
-      with <Math>{'P(x\\mid pa_X)'}</Math> removed, <Math>{'X'}</Math> fixed, and every other mechanism retained.
+      with <Math>{'P(x\\mid pa_X)'}</Math> removed, <Math>{'X'}</Math> fixed, and every other mechanism kept.
       That is the <strong>truncated factorisation</strong>. Conditioning on <Math>{'X=x'}</Math> instead keeps the
-      assignment factor and renormalises, which changes the composition of the group you are looking at.</Prose>
+      assignment factor and renormalises, which changes the composition of the group you are looking at. In the
+      graph, the intervention cuts the one arrow into the procedure and leaves every other arrow in place:</Prose>
+
+    <ServiceGraphsFigure />
+
+    <Prose>Does changing who receives the procedure change its effect? Each bar below is a population split into low
+      load (blue) and high load (peach), with the failure rate that mixture produces. The first two bars are the
+      observed groups; the last two are the whole population assigned one way, which keeps the half-and-half load
+      mix. Move the two assignment probabilities.</Prose>
 
     <InterventionLab />
 
-    <Callout title="A causal graph is an assumption, not a fitted result">
-      Fitting a Bayesian network to observations does not license reading its arrows as mechanisms. A randomised
-      experiment can justify an assignment mechanism; domain knowledge, temporal constraints and scientific arguments
-      support other arrows or exclusions. Observational fit alone never establishes that replacing a table describes
-      a real intervention.
-    </Callout>
+    <Prose>Only the observed bars change shape. Set both probabilities to .4, an assignment at random, and the
+      observed difference falls to the causal one, because both observed groups now have the population's load mix.
+      The causal difference never moves, because the failure table it averages is fixed.</Prose>
+
+    <Prose><strong>A causal graph is an assumption, not a fitted result.</strong> Fitting a Bayesian network to
+      observations does not license reading its arrows as mechanisms. A randomised experiment can justify an
+      assignment mechanism; domain knowledge, temporal constraints and scientific arguments support other arrows or
+      exclusions. Observational fit alone never establishes that replacing a table describes a real
+      intervention.</Prose>
 
     <H3>Adjustment: block the paths that enter the treatment</H3>
     <Prose>In the service model, <Math>{'X\\leftarrow Z\\to Y'}</Math> is a <strong>backdoor path</strong>. Comparing
@@ -523,8 +611,8 @@ const bayesianNetworksContent = {
       points into <Math>{'X'}</Math>. You also need the required treatment levels to occur within the strata being
       averaged — <strong>positivity</strong> — and measurements and causal assumptions appropriate to the
       question.</Prose>
-    <Prose>Set the two assignment probabilities to 0 and 1 in the investigation above and procedure status identifies
-      load perfectly. The fully specified teaching model still returns a causal difference
+    <Prose>Drag the low-load assignment probability to 0 and the high-load one to 1 in the bars above, and procedure
+      status identifies load perfectly. The fully specified teaching model still returns a causal difference
       of {num(noOverlap.causalDifference)}, but observed data alone never reveal the missing
       low-load-with-procedure and high-load-without-procedure response cells. Do not present the adjustment
       calculation as estimated from those data. Knowing a generative model and identifying a quantity from available
@@ -536,26 +624,25 @@ const bayesianNetworksContent = {
       edge <Math>{'T\\to Y'}</Math>, which is the causal path we are trying to measure, and{' '}
       <Code>{soleBackdoorPath.path.join('–')}</Code>, whose first arrow points into <Math>{'T'}</Math>. That second
       path is the only backdoor route, and both of its interior nodes are noncolliders.</Prose>
-    <LessonTable caption="Every candidate adjustment set for the effect of T on Y in that graph, checked against both parts of the criterion"
-      headers={['Set', 'Contains a descendant of T?', 'Backdoor path blocked?', 'Valid']}
-      rows={educationSets.map(entry => [
-        entry.set.length ? `{${entry.set.join(', ')}}` : 'the empty set',
-        entry.descendantViolations.length ? entry.descendantViolations.join(', ') : 'no',
-        entry.openPaths.length ? 'no' : 'yes',
-        entry.valid ? 'yes' : 'no',
-      ])} />
+    <Prose>Which sets of variables block it? In the drawing below, status <Math>{'S'}</Math>, education{' '}
+      <Math>{'E'}</Math>, training <Math>{'T'}</Math> and salary <Math>{'Y'}</Math> keep the colours used so far:
+      the treatment and outcome are amber, an adjusted variable is blue, and each backdoor path is a trail, rose
+      while open and grey dashed once blocked. Choose an adjustment set.</Prose>
+
+    <BackdoorFigure />
+
     <Prose>So <Math>{'\\{E\\}'}</Math> <strong>and</strong> <Math>{'\\{S\\}'}</Math> both work, and so does their
-      union, subject to the data actually supporting the strata. Conditioning on <Math>{'E'}</Math> creates no new
+      union, subject to the data actually supporting the strata. Conditioning on <Math>{'E'}</Math> opens no
       path here, because the only collider in this graph is <Math>{'Y'}</Math> itself, which is an endpoint of the
       query rather than an interior node of any <Math>{'T'}</Math>-to-<Math>{'Y'}</Math> path. The graph does not
       declare the more upstream variable universally better. Measurement quality, cost, support and statistical
       efficiency can distinguish valid choices; being earlier in the drawing cannot.</Prose>
-    <Prose>Add one arrow, <Math>{'E\\to Y'}</Math>, and that changes. Practice 5 asks you to work it out; the answer
-      is that <Math>{'\\{S\\}'}</Math> stops being valid while <Math>{'\\{E\\}'}</Math> and <Math>{'\\{E,S\\}'}</Math> remain
-      so. Investigation 2 answers a different question — d-separation over the whole graph, which counts the
-      direct causal path that the backdoor criterion deliberately sets aside — so it will not confirm this table.
-      The practice-5 graph is one of its presets under a question it <em>can</em> settle: whether status and
-      training can be separated at all.</Prose>
+    <Prose>Now choose “add E → Y”. That arrow creates a second backdoor
+      route, <Code>{directOnlyS.openPaths.map(entry => entry.path.join('–')).join(', ')}</Code>, which passes
+      through <Math>{'E'}</Math> but not <Math>{'S'}</Math>, so adjusting for status alone no longer blocks every
+      backdoor path. Being earlier in the graph was never sufficient to be a valid adjustment variable. The path
+      checker in section 4 answers a different question, d-separation over the whole graph, which counts the direct
+      causal arrow that the backdoor criterion deliberately sets aside.</Prose>
 
     <Checkpoint prompt={'A colleague proposes adjusting for every variable that was measured, on the grounds that '
       + 'more control is safer. Name three separate ways that can go wrong, using the vocabulary of this section.'}>
@@ -576,9 +663,15 @@ const bayesianNetworksContent = {
 
     <H3>A measured mediator can sometimes bypass an unmeasured cause</H3>
     <Prose>Suppose an unobserved <Math>{'U'}</Math> influences both <Math>{'X'}</Math> and <Math>{'Y'}</Math>, while{' '}
-      <Math>{'X\\to M\\to Y'}</Math>, with no direct <Math>{'X\\to Y'}</Math> arrow. Under this graph
-      the <strong>frontdoor criterion</strong> can identify the total effect using only the
-      observed <Math>{'X,M,Y'}</Math>. It has three conditions, and they hold here:</Prose>
+      <Math>{'X\\to M\\to Y'}</Math>, with no direct <Math>{'X\\to Y'}</Math> arrow. The unobserved cause is drawn
+      dashed, with dashed arrows:</Prose>
+
+    <FrontdoorGraphFigure />
+
+    <Prose>No adjustment set exists here, because the backdoor path through <Math>{'U'}</Math> cannot be blocked
+      by a variable nobody measured. Under this graph the <strong>frontdoor criterion</strong> can still identify the
+      total effect using only the observed <Math>{'X,M,Y'}</Math>. It has three conditions, and they hold
+      here:</Prose>
     <LessonTable caption="The three frontdoor conditions, checked against the stated graph rather than asserted"
       headers={['Condition', 'Holds here', 'Why']}
       rows={[
@@ -594,21 +687,21 @@ const bayesianNetworksContent = {
     <Prose>Written as two steps, because that is how it is computed. The inner
       average <Math>{'q(m)'}</Math> estimates the response to setting the mediator to <Math>{'m'}</Math>, corrected
       for the mediator's association with the upstream treatment. The outer sum then combines those two responses
-      using the mediator distribution that setting <Math>{'X=x'}</Math> induces. Figure 5 below is those two steps as
-      two trays. Simply conditioning on the mediator is a different calculation.
-      These conditions and the formula appear in <a href="https://ftp.cs.ucla.edu/pub/stat_ser/uai12-mohan-pearl.pdf">Mohan
-      and Pearl's graphical-model tutorial</a>.</Prose>
+      using the mediator distribution that setting <Math>{'X=x'}</Math> induces. Simply conditioning on the mediator
+      is a different calculation. These conditions and the formula appear in{' '}
+      <a href="https://ftp.cs.ucla.edu/pub/stat_ser/uai12-mohan-pearl.pdf">Mohan and Pearl's graphical-model
+      tutorial</a>. Below are the declared model behind the graph, then the two steps as two tables, the inner
+      average first:</Prose>
 
     <FrontdoorFigure />
 
-    <Callout title="An unobserved common cause does not settle the question">
-      Lack of a valid backdoor set is not the same as nonidentification. An unobserved common cause blocks <em>ordinary
-      adjustment</em> only on the paths where no observed noncollider lies: if a backdoor route runs through an
-      observed noncollider elsewhere, conditioning on that variable blocks it, and the frontdoor construction above
-      identifies an effect in a graph where no adjustment set exists at all. The reverse also holds: observing a
-      mediator does not by itself license the frontdoor formula. Check the exact graph and name which criterion you
-      are appealing to.
-    </Callout>
+    <Prose><strong>An unobserved common cause does not settle the question.</strong> Lack of a valid backdoor set
+      is not the same as nonidentification. An unobserved common cause blocks <em>ordinary adjustment</em> only on
+      the paths where no observed noncollider lies: if a backdoor route runs through an observed noncollider
+      elsewhere, conditioning on that variable blocks it, and the frontdoor construction above identifies an effect
+      in a graph where no adjustment set exists at all. The reverse also holds: observing a mediator does not by
+      itself license the frontdoor formula. Check the exact graph and name which criterion you are appealing
+      to.</Prose>
 
     <Prose>Two small changes break it, in two different ways. Adding <Math>{'U\\to M'}</Math> opens{' '}
       <Math>{'X\\leftarrow U\\to M'}</Math>, so the second condition fails
@@ -622,7 +715,7 @@ const bayesianNetworksContent = {
     <Prose>For disjoint variable sets <Math>{'X,Y,Z,W'}</Math>, let <Math>{'G_{\\bar X}'}</Math> remove the arrows
       entering <Math>{'X'}</Math>, and <Math>{'G_{\\underline Z}'}</Math> remove the arrows
       leaving <Math>{'Z'}</Math>. Combined subscripts apply both. Each rule transforms an expression when the
-      indicated d-separation holds <em>in its own modified graph</em>; ordinary d-separation in the original graph
+      indicated d-separation holds <em>in its own modified graph</em>; ordinary d-separation in the unmodified graph
       cannot substitute for these tests.</Prose>
     <Prose><strong>Rule 1 — drop an irrelevant observation.</strong> If <Math>{'Y\\perp Z\\mid X,W'}</Math> in{' '}
       <Math>{'G_{\\bar X}'}</Math>:</Prose>
@@ -636,7 +729,12 @@ const bayesianNetworksContent = {
     <Prose>Here <Math>{'Z(W)'}</Math> contains the <Math>{'Z'}</Math>-nodes that are <em>not</em> ancestors of
       any <Math>{'W'}</Math>-node in <Math>{'G_{\\bar X}'}</Math>; when <Math>{'W'}</Math> is empty it is all
       of <Math>{'Z'}</Math>.</Prose>
+    <Prose>Each rule asks its question in a specifically edited graph. Below are three small causal models, one per
+      rule, each with independent external noises and the required probability support. Amber marks a variable
+      already fixed by an action, and an amber dashed arrow with a cross is one the test deletes.</Prose>
     <DoCalculusSurgeryFigure />
+    <Prose>These small cases show the operations. In a larger graph, use the full rule, including its conditioning
+      set and, for rule 3, the ancestor restriction, rather than matching a familiar-looking fragment.</Prose>
     <Prose>A worked case: in a causally sufficient <Math>{'X\\to Y'}</Math> model with no other paths, delete the
       outgoing arrow from <Math>{'X'}</Math>. Now <Math>{'X'}</Math> and <Math>{'Y'}</Math> are separated in that
       modified graph, so rule 2 justifies <Math>{'P(y\\mid do(x))=P(y\\mid x)'}</Math>. Add an unobserved common
@@ -685,7 +783,7 @@ const bayesianNetworksContent = {
     <H3>A graph can predict well without revealing a unique direction</H3>
     <Prose>With complete discrete training data, fixed-graph likelihood is easy to evaluate. Structure search can add,
       remove or reverse an edge while preserving acyclicity, scoring fit against complexity. Under the usual
-      regular-model approximation, a BIC score to <strong>maximise</strong>
+      regular-model approximation, a BIC score to <strong>maximise</strong>{' '}
       is <Math>{'\\ell(\\hat\\theta)-(k/2)\\log n'}</Math>; equivalently minimise <Math>{'-2\\ell+k\\log n'}</Math>,
       using the actual CPT parameter count for <Math>{'k'}</Math>. That is a statistical approximation with
       assumptions, not a universal penalty for arbitrary latent or singular models.</Prose>
@@ -697,7 +795,7 @@ const bayesianNetworksContent = {
       approaches such as FCI address a different assumption set and represent partially determined structure.</Prose>
     <Prose>For ordinary DAG independence models, <strong>Markov-equivalent</strong> graphs share the same skeleton and
       the same unshielded colliders. The skeleton forgets arrowheads; an unshielded
-      collider <Math>{'X\\to Z\\leftarrow Y'}</Math> has no <Math>{'X{-}Y'}</Math> edge.</Prose>
+      collider <Math>{'X\\to Z\\leftarrow Y'}</Math> has no <Math>{'X{-}Y'}</Math> edge. Here are all four orientations of the skeleton X–Z–Y, drawn in the same places:</Prose>
 
     <EquivalenceFigure />
 
@@ -718,7 +816,8 @@ const bayesianNetworksContent = {
       fill edges to remove chordless cycles of length four or more, then organise the cliques. Triangulation does not
       remove every cycle from the graph, and its large clusters are where treewidth reappears.{' '}
       <a href="https://ermongroup.github.io/cs228-notes/inference/jt/">Stanford's junction-tree chapter</a> is a
-      useful derivation after the factor workbench in section 3.</Prose>
+      useful derivation after the elimination steps in section 3. Here is one message between two clusters,
+      with small unnormalised factors:</Prose>
     <JunctionMessageFigure />
     <Prose>Think of the separator as the questions the next cluster can still ask. In the example, that cluster needs
       to distinguish B=0 from B=1, but it cannot ask about A directly. A message therefore keeps one accumulated value
@@ -776,8 +875,8 @@ const bayesianNetworksContent = {
       not raw discrete state jumps, so discrete enumeration, marginalisation, custom samplers or variational
       approximations may be needed.</Prose>
     <Prose>A useful application beyond classification is <strong>diagnosis with selectively missing sensors</strong>:
-      maintain a distribution over underlying faults while measurements arrive, exactly as investigation 3 does with
-      chemical measurements. A separate utility model is needed to compare the expected value of a test against its
+      maintain a distribution over underlying faults while measurements arrive, exactly as the Wine measurement
+      drawing in section 5 does with chemical measurements. A separate utility model is needed to compare the expected value of a test against its
       cost; probability alone does not decide what action is worthwhile. Reliability planning similarly distinguishes
       observing a component failure from replacing a component's failure mechanism. Genomic and neural applications
       can use graphs to state competing explanations, provided correlated signals and selection effects are not
@@ -785,15 +884,13 @@ const bayesianNetworksContent = {
 
     <H3>A current library route</H3>
     <Prose>The program below builds the same five-node network through pgmpy, with the state order and the
-      parent-column order written out explicitly. The content phase left it written but unexecuted. This
-      implementation installed <strong>pgmpy {bayesnetExamples.pgmpy.environment.pgmpy}</strong> into an isolated
-      environment and ran it there, so the output shown below is what it actually printed. The isolation was not
-      ceremony: resolving pgmpy moved NumPy
-      to {bayesnetExamples.pgmpy.environment.numpy} and pandas to {bayesnetExamples.pgmpy.environment.pandas},
-      against the {bayesnetExamples.enumerate.environment.numpy} and {bayesnetExamples.enumerate.environment.pandas} the
-      other programs on this page ran on, and every recorded output in this curriculum depends on those exact
-      versions. The code follows the currently
-      inspected <a href="https://pgmpy.org/api/generated/models/pgmpy.models.DiscreteBayesianNetwork.html">DiscreteBayesianNetwork</a> and{' '}
+      parent-column order written out explicitly. The output shown is what it printed
+      with <strong>pgmpy {bayesnetExamples.pgmpy.environment.pgmpy}</strong>, installed in an environment of its
+      own. Give it one too: installing pgmpy moved NumPy to {bayesnetExamples.pgmpy.environment.numpy} and pandas
+      to {bayesnetExamples.pgmpy.environment.pandas}, against the {bayesnetExamples.enumerate.environment.numpy}{' '}
+      and {bayesnetExamples.enumerate.environment.pandas} the other programs on this page ran on, and a shared
+      environment would change those versions under them. The code uses
+      pgmpy's <a href="https://pgmpy.org/api/generated/models/pgmpy.models.DiscreteBayesianNetwork.html">DiscreteBayesianNetwork</a> and{' '}
       <a href="https://pgmpy.org/api/generated/inference/pgmpy.inference.VariableElimination.html">VariableElimination</a> APIs.</Prose>
     <Program example={bayesnetExamples.pgmpy}>
       <Prose>The second state is the burglary probability, and it agrees with the enumeration in section 2 to the last
@@ -808,38 +905,46 @@ const bayesianNetworksContent = {
     <Prose>Work through 1–6 before the deeper problems. Each one changes a mechanism or an assumption rather than
       asking you to repeat the preceding trace.</Prose>
 
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="1. A different caller"
-      question={<>Replace Mary's table by <Math>{'P(M=1\\mid A=0)=P(M=1\\mid A=1)=0.4'}</Math>. With only Mary
-        calling, what is the burglary posterior? With both John and Mary calling, which earlier posterior should
-        reappear?</>}
-      hint={<>The factor for Mary's evidence is now the same constant in every remaining world.</>}>
-      <Prose>It cancels between numerator and denominator. Mary alone gives back the
-        prior, {num(uninformativeMaryAlone.posterior)}. Both calls give John's posterior,
-        approximately {num(uninformativeMary.posterior)} — the same {num(johnOnly.posterior)} as before. Equal
-        conditional rows remove Mary's information from this distribution, even though the drawn graph still shows the
-        arrow. Investigation 1 has both of Mary's rows as editable fields and a “Practice 1” setup that applies this
-        exact change, so you can reproduce both numbers there.</Prose>
+    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="1. A neighbour who always might call"
+      question={<>Add a third caller to the alarm network: a neighbour <Math>{'N'}</Math> with the single
+        parent <Math>{'A'}</Math> and the table <Math>{'P(N=1\\mid A=0)=P(N=1\\mid A=1)=' + neighbourRow}</Math>.
+        John and Mary both call and the neighbour does not, so the evidence
+        is <Math>{'J=1,M=1,N=0'}</Math>. What is the burglary posterior? And with only <Math>{'N=0'}</Math> observed?</>}
+      hint={<>Write the factor the evidence <Math>{'N=0'}</Math> contributes to each world. Does it depend on the
+        alarm?</>}>
+      <Prose>The neighbour's evidence contributes <Math>{'P(N=0\\mid a)=' + num(1 - neighbourRow)}</Math> to every
+        world, whatever the alarm does, so the same constant multiplies the numerator and the denominator and cancels.
+        With both calls as well, the posterior is {num(neighbourWithCalls.posterior)}, exactly the two-call
+        posterior {num(bothCalls.posterior)} from section 2. With only <Math>{'N=0'}</Math> it is the
+        prior, {num(neighbourAlone.posterior)}. Equal conditional rows carry no information about their parent in
+        this distribution, even though the drawn graph shows an arrow from the alarm to the neighbour, and observing
+        0 is just as uninformative as observing 1.</Prose>
     </Practice></div>
 
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="2. A descendant opens a path"
-      question={<>Draw <Math>{'R\\to S\\leftarrow T'}</Math> and <Math>{'S\\to V\\to W'}</Math>.
-        Are <Math>{'R'}</Math> and <Math>{'T'}</Math> d-separated with no observations, with <Math>{'W'}</Math> observed,
-        and with both <Math>{'S'}</Math> and <Math>{'W'}</Math> observed? Does the graph specify a negative
-        correlation in the latter two cases?</>}
-      hint={<>Ask whether the collider has an observed descendant; then separate “active” from the sign of any
-        association.</>}>
-      <Prose>{dSeparation(fixtures.colliderChainEdges, 'R', 'T', []).summary} With <Math>{'W'}</Math> observed
-        the path opens, because {dSeparation(fixtures.colliderChainEdges, 'R', 'T', ['W']).paths[0].reason}. With
-        both <Math>{'S'}</Math> and <Math>{'W'}</Math> observed it is open
-        too: {dSeparation(fixtures.colliderChainEdges, 'R', 'T', ['S', 'W']).paths[0].reason}. The graph supplies no
-        numerical sign or strength at all. Explaining away in section 2 was a consequence of the alarm's particular
-        probabilities, not a universal negative-correlation theorem. This graph is a preset in investigation 2.</Prose>
+    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="2. Two colliders on one path"
+      question={<>Draw <Math>{'D\\to F\\leftarrow G\\to H\\leftarrow K'}</Math> and add <Math>{'F\\to L'}</Math>.
+        Are <Math>{'D'}</Math> and <Math>{'K'}</Math> d-separated with nothing observed, with <Math>{'L'}</Math> observed,
+        with <Math>{'L'}</Math> and <Math>{'H'}</Math> observed, and with <Math>{'L'}</Math>, <Math>{'H'}</Math> and{' '}
+        <Math>{'G'}</Math> observed? Does an open path tell you the sign of the association?</>}
+      hint={<>There is only one path. Check each of its three interior nodes separately: which are colliders, and
+        does each collider have itself or a descendant observed?</>}>
+      <Prose>The only path is <Code>{twoColliderCases[0].paths[0].path.join('–')}</Code>. With nothing observed it
+        is {twoColliderCases[0].separated ? 'blocked' : 'open'}: {twoColliderCases[0].paths[0].reason}.
+        Observing <Math>{'L'}</Math> opens the first collider, but the path is
+        still {twoColliderCases[1].separated ? 'blocked' : 'open'}, because {twoColliderCases[1].paths[0].reason}.
+        With <Math>{'L'}</Math> and <Math>{'H'}</Math> observed the path
+        is {twoColliderCases[2].separated ? 'blocked' : 'open'}: {twoColliderCases[2].paths[0].reason}.
+        Observing <Math>{'G'}</Math> as well makes it {twoColliderCases[3].separated ? 'blocked' : 'open'} again,
+        because {twoColliderCases[3].paths[0].reason}. Each collider needs its own observed node or descendant, and
+        one blocked node is enough. The graph supplies no numerical sign or strength at all: explaining away in
+        section 2 was a consequence of the alarm's particular probabilities, not a universal negative-correlation
+        theorem.</Prose>
     </Practice></div>
 
     <div className="lesson-exercise" data-lesson-exercise=""><Practice title="3. Count a different network"
-      question={<>Let a three-state <Math>{'C'}</Math> parent three binary
-        features <Math>{'F_1,F_2,F_3'}</Math>, and add <Math>{'F_1\\to F_2'}</Math>. How many free CPT parameters are
-        there? Compare with a fully unrestricted joint over the four variables.</>}
+      question={<>Let a three-state <Math>{'C'}</Math> parent four binary
+        features <Math>{'F_1,F_2,F_3,F_4'}</Math>, and add <Math>{'F_1\\to F_2'}</Math>. How many free CPT parameters are
+        there? Compare with a fully unrestricted joint over the five variables.</>}
       hint={<>Count each node's parent configurations, then multiply by its number of states minus one.</>}>
       <Prose>{practiceParameters.rows.map(row =>
         `${row.name} contributes ${row.configurations} × ${row.states - 1} = ${row.free}`).join('; ')}, for a total
@@ -854,70 +959,78 @@ const bayesianNetworksContent = {
         with <Math>{'P(G=1\\mid F=0)=0.1'}</Math> and <Math>{'P(G=1\\mid F=1)=0.9'}</Math>.
         Calculate <Math>{'P(C=1\\mid G=1)'}</Math> by summing over <Math>{'F'}</Math>.</>}
       hint={<>First obtain the two likelihoods <Math>{'P(G=1\\mid C)'}</Math>.</>}>
-      <Prose>They are <Math>{'0.8(0.1)+0.2(0.9)=0.26'}</Math> for <Math>{'C=0'}</Math>
+      <Prose>They are <Math>{'0.8(0.1)+0.2(0.9)=0.26'}</Math> for <Math>{'C=0'}</Math>{' '}
         and <Math>{'0.2(0.1)+0.8(0.9)=0.74'}</Math> for <Math>{'C=1'}</Math>. So the answer
         is <Math>{'0.4(0.74)/[0.6(0.26)+0.4(0.74)]=0.296/0.452\\approx0.654867'}</Math>. Choosing the most
         likely <Math>{'F'}</Math> first and then conditioning on it would solve a different problem, and would give a
         different number.</Prose>
     </Practice></div>
 
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="5. Valid adjustment sets, changed graph"
-      question={<>For <Math>{'S\\to E,\\ S\\to Y,\\ E\\to T,\\ T\\to Y'}</Math>, check <Math>{'\\{E\\}'}</Math> and{' '}
-        <Math>{'\\{S\\}'}</Math>. Now add <Math>{'E\\to Y'}</Math>. Which of <Math>{'\\{E\\},\\{S\\},\\{E,S\\}'}</Math> still
-        satisfy the backdoor criterion for the total effect of <Math>{'T'}</Math> on <Math>{'Y'}</Math>?</>}
-      hint={<>List the new route that begins <Math>{'T\\leftarrow E'}</Math>.</>}>
-      <Prose>Originally both singleton sets work, as the table in section 6 shows. Adding <Math>{'E\\to Y'}</Math> creates
-        a second backdoor route, <Code>{educationWithDirect[0].backdoorPaths.find(entry => entry.path.length === 3)?.path.join('–')}</Code>,
-        which <Math>{'S'}</Math> does not touch.</Prose>
-      <LessonTable caption="The same three candidate sets after the arrow from E to Y is added"
+    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="5. Status also chooses who is trained"
+      question={<>Start again from section 6's graph <Math>{'S\\to E,\\ S\\to Y,\\ E\\to T,\\ T\\to Y'}</Math>, without
+        the arrow from <Math>{'E'}</Math> to <Math>{'Y'}</Math>. Suppose status also decides directly who is offered
+        training, so add <Math>{'S\\to T'}</Math>. Which of <Math>{'\\{E\\},\\{S\\},\\{E,S\\}'}</Math> satisfy the
+        backdoor criterion for the total effect of <Math>{'T'}</Math> on <Math>{'Y'}</Math>?</>}
+      hint={<>List every path whose first arrow points into <Math>{'T'}</Math>; one of them now
+        begins <Math>{'T\\leftarrow S'}</Math>.</>}>
+      <Prose>That arrow creates a second backdoor
+        route, <Code>{statusSets[0].backdoorPaths.find(entry => entry.path.length === 3)?.path.join('–')}</Code>, which
+        does not pass through <Math>{'E'}</Math>. The full list of backdoor paths
+        is {statusSets[0].backdoorPaths.map(entry => entry.path.join('–')).join(' and ')}.</Prose>
+      <LessonTable caption="The three candidate sets after the arrow from S to T is added"
         headers={['Set', 'Backdoor paths open', 'Valid']}
-        rows={educationWithDirect.map(entry => [
-          `{${entry.set.join(', ')}}`,
+        rows={statusSets.map(entry => [
+          setName(entry.set),
           entry.openPaths.length ? entry.openPaths.map(path => path.path.join('–')).join(', ') : 'none',
           entry.valid ? 'yes' : 'no',
         ])} />
-      <Prose>So <Math>{'\\{E\\}'}</Math> and <Math>{'\\{E,S\\}'}</Math> work
-        while <Math>{'\\{S\\}'}</Math> does not. Required support and correct graph assumptions still apply. Being
-        earlier in the graph was never sufficient to be a valid adjustment variable, and this is the counterexample
-        that shows why.</Prose>
+      <Prose>So {statusSets.filter(entry => entry.valid).map(entry => setName(entry.set)).join(' and ')} work
+        while {statusSets.filter(entry => !entry.valid).map(entry => setName(entry.set)).join(' and ')} does not. This
+        is the mirror image of adding <Math>{'E\\to Y'}</Math>: there the downstream variable was needed, here the
+        upstream one is. Neither position in the drawing is a rule; the paths decide. Required support and correct
+        graph assumptions still apply.</Prose>
     </Practice></div>
 
     <div className="lesson-exercise" data-lesson-exercise=""><Practice title="6. A more cautious real-data claim"
-      question={<>The two Wine recipes classify the same number of validation specimens correctly, but naive Bayes has
-        the lower log loss. Explain how that can happen. Would reporting the tree-augmented model's test result after
-        seeing naive Bayes's test loss preserve the declared selection protocol? And in investigation 3, why must
-        changing a <em>hidden</em> alcohol value leave the posterior unchanged?</>}
-      hint={<>Distinguish the largest-probability label from the whole probability vector, and distinguish information
-        available to a query from a value stored in a record.</>}>
-      <Prose>Two models can differ in confidence while agreeing on the label, and can even make different errors with
-        the same total count. Log loss reads the true-class probability on every row; accuracy reads only which entry
-        is largest. In figure 4 both models misclassify the same number of specimens, and the difference between{' '}
-        {num(scores.naiveBayesValidation.logLoss)} and {num(scores.treeAugmentedValidation.logLoss)} is assembled
-        entirely from confidence.</Prose>
+      question={<>Two three-class models score the same three test cases. Model A gives the true class
+        probabilities {practiceSix.a.map(short3).join(', ')}, and in the third case puts .7 on a wrong class. Model B gives
+        the true class {practiceSix.b.map(short3).join(', ')}, with .25 on each of the other two classes every time. Which
+        model has the higher accuracy, and which the lower log loss? Back in the Wine comparison, would reporting the tree-augmented model's test result after
+        seeing naive Bayes's test loss preserve the declared selection protocol? And in the measurement drawing of
+        section 5, why would a different stored alcohol value make no difference while alcohol is unticked?</>}
+      hint={<>Accuracy asks which class has the largest probability; log loss averages <Math>{'-\\log p'}</Math> of the
+        true class. Then distinguish information available to a query from a value stored in a record.</>}>
+      <Prose>Model A is right twice and wrong once, accuracy 2/3; model B leads with the true class every time,
+        accuracy 3/3. But A's log loss is <Math>{'-(2\\log 0.95+\\log 0.2)/3=' + num6(practiceSix.lossA)}</Math> and
+        B's is <Math>{'-\\log 0.5=' + num6(practiceSix.lossB)}</Math>, so the less accurate model has the lower
+        log loss. Accuracy reads only which entry is largest; log loss rewards A's confidence on the two cases it gets
+        right more than it punishes the one confident miss. The two criteria can rank models in opposite
+        orders.</Prose>
       <Prose>No, it would not preserve the protocol. Choosing or emphasising a second model after inspecting the
         held-out result reuses test information for selection; a new selection needs new evaluation, or a
         transparently exploratory report that says the assessment is no longer independent.</Prose>
       <Prose>A hidden measurement is marginalised over: the query sums across both of its states and the stored value
-        never enters the calculation. It cannot be read until it becomes evidence. That is why the “edit a hidden
-        value” case in investigation 3 is an exact null rather than a small change.</Prose>
+        never enters the calculation. It cannot be read until it becomes evidence, so changing it changes nothing
+        at all, not merely a little.</Prose>
     </Practice></div>
 
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="7. Change a causal response, not its assignment"
-      question={<>In the service example, change the low-load procedure failure probability
-        from {num(fixtures.service.outcome[1][0])} to {num(fixtures.serviceChangedResponse.outcome[1][0])}, leaving
-        everything else fixed. What is the new causal difference? Under the original assignment probabilities, what is
-        the observed difference?</>}
+    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="7. A gentler procedure under high load"
+      question={<>In the service example, suppose a design change lowers the failure probability of high-load
+        systems that receive the procedure from {num(fixtures.service.outcome[1][1])} to{' '}
+        {num(practiceResponse.outcome[1][1])}, with everything else as before, including the assignment
+        probabilities {num(fixtures.service.assignment[0])} and {num(fixtures.service.assignment[1])}. What is the
+        causal difference? What is the observed difference?</>}
       hint={<>Use population weights <Math>{'[1/2,1/2]'}</Math> for the intervention and serviced-group
         weights <Math>{'[1/4,3/4]'}</Math> for the observation.</>}>
       <Prose>The intervention probability with the procedure
-        becomes <Math>{'0.5(0.01)+0.5(0.20)=' + num(changedResponse.lanes[1].interventionRisk)}</Math>.
-        Without it, {num(changedResponse.lanes[0].interventionRisk)} is unchanged, so the causal difference
+        becomes <Math>{'0.5(' + num(practiceResponse.outcome[1][0]) + ')+0.5(' + num(practiceResponse.outcome[1][1]) + ')=' + num(changedResponse.lanes[1].interventionRisk)}</Math>.
+        Without it the probability stays {num(changedResponse.lanes[0].interventionRisk)}, so the causal difference
         is {num(changedResponse.causalDifference)}. The observed serviced risk
-        becomes {num(changedResponse.lanes[1].observedRisk)}; subtracting the
-        unchanged {num(changedResponse.lanes[0].observedRisk)} gives {num(changedResponse.associationDifference)}.
-        Changing one response cell moves the two averages by different amounts, because their weights differ —
-        {' '}<Math>{'[1/2,1/2]'}</Math> against <Math>{'[1/4,3/4]'}</Math>. Investigation 4 has this exact edit as a
-        suggested setup.</Prose>
+        becomes <Math>{'0.25(' + num(practiceResponse.outcome[1][0]) + ')+0.75(' + num(practiceResponse.outcome[1][1]) + ')=' + num(changedResponse.lanes[1].observedRisk)}</Math>;
+        subtracting the unserviced {num(changedResponse.lanes[0].observedRisk)} gives{' '}
+        {num(changedResponse.associationDifference)}. Changing one response cell moves the two averages by different
+        amounts, because their weights differ: the high-load cell carries weight one half in the intervention and
+        three quarters among the serviced.</Prose>
     </Practice></div>
 
     <div className="lesson-exercise" data-lesson-exercise=""><Practice title="8. Marginal answer versus best world"
@@ -930,7 +1043,7 @@ const bayesianNetworksContent = {
         is <Math>{'(' + practiceMap.mostProbableWorld.query + ',' + practiceMap.mostProbableWorld.hidden + ')'}</Math>,
         and the marginal-MAP value is also <Math>{'Q=' + practiceMap.marginalMapQuery}</Math>, whose mass
         is {num(practiceMap.marginalMapMass)} against {num(practiceMap.rowMasses[1 - practiceMap.marginalMapQuery])}.
-        They coincide here. Section 8's original table is a counterexample to the proposed general shortcut, and one
+        They coincide here. The table in section 8 is a counterexample to the proposed general shortcut, and one
         coincidence cannot establish an algebraic identity.</Prose>
     </Practice></div>
 
@@ -958,7 +1071,7 @@ const bayesianNetworksContent = {
         predicts <Math>{'Y=' + practiceUnit[0].prediction}</Math>. Model B
         infers <Math>{'U=' + practiceUnit[1].inferredExternalState}</Math> and
         predicts <Math>{'Y=' + practiceUnit[1].prediction}</Math> after the change. Both models still give a
-        fair <Math>{'Y'}</Math> under either intervention — the column averages in figure 6
+        fair <Math>{'Y'}</Math> under either intervention — the column averages in the two unit tables of section 7
         are {num(counterfactuals.models[0].averageUnderZero)} and {num(counterfactuals.models[0].averageUnderOne)} in
         both — and the same observational distribution over <Math>{'X,Y'}</Math>. They disagree about paired,
         unit-level outcomes, which those distributions never specified.</Prose>
@@ -974,20 +1087,20 @@ const bayesianNetworksContent = {
     <LessonTable caption="Readiness check"
       headers={['you should be able to', 'where it was taught']}
       rows={[
-        ['Assemble one world as a product of five local table entries', 'Section 1, figure 1'],
-        ['Add the compatible worlds and renormalise to get a posterior', 'Section 2, investigation 1, practice 4'],
-        ['Say when extra evidence changes nothing, and when a posterior has no value at all', 'Section 2, investigation 1, practice 1'],
-        ['Eliminate a variable and explain why the answer does not change', 'Section 3, figure 2'],
-        ['Read an elimination order off the moral graph and count its largest factor', 'Section 3, figure 3'],
-        ['Decide whether an observation set d-separates two variables, including a collider descendant', 'Section 4, investigation 2, practice 2'],
-        ['Name a Markov blanket and say what it makes redundant', 'Section 4'],
+        ['Assemble one world as a product of five local table entries', 'Section 1, the graph with its tables'],
+        ['Add the compatible worlds and renormalise to get a posterior', 'Section 2, the evidence graph, practice 4'],
+        ['Say when extra evidence changes nothing, and when a posterior has no value at all', 'Section 2, practice 1'],
+        ['Eliminate a variable and explain why the answer does not change', 'Section 3, the elimination steps'],
+        ['Read an elimination order off the moral graph and count its largest factor', 'Section 3, the two chain orders'],
+        ['Decide whether an observation set d-separates two variables, including a collider descendant', 'Section 4, the three segments and the path checker, practice 2'],
+        ['Name a Markov blanket and say what it makes redundant', 'Section 4, the blanket drawing'],
         ['Fit a discrete CPT by counting, and say what a Dirichlet pseudo-count changes', 'Section 5'],
-        ['Read a real two-recipe comparison where accuracy ties and log loss does not', 'Section 5, figure 4, practice 6'],
-        ['Answer a query with measurements missing, and say why a hidden edit is a null', 'Section 5, investigation 3'],
-        ['Separate an observed difference from a causal one and name the bias', 'Section 6, investigation 4, practice 7'],
-        ['Check the backdoor criterion on a stated graph and find every valid set', 'Section 6, practice 5'],
-        ['Check the three frontdoor conditions, and break them two different ways', 'Section 7, figure 5, practice 9'],
-        ['Run abduction, action and prediction on one unit', 'Section 7, figure 6, practice 10'],
+        ['Read a real two-recipe comparison where accuracy ties and log loss does not', 'Section 5, the validation table, practice 6'],
+        ['Answer a query with measurements missing, and say why a hidden value cannot matter', 'Section 5, the measurement drawing, practice 6'],
+        ['Separate an observed difference from a causal one and name the bias', 'Section 6, the population bars, practice 7'],
+        ['Check the backdoor criterion on a stated graph and find every valid set', 'Section 6, the adjustment drawing, practice 5'],
+        ['Check the three frontdoor conditions, and break them two different ways', 'Section 7, the frontdoor tables, practice 9'],
+        ['Run abduction, action and prediction on one unit', 'Section 7, the unit tables, practice 10'],
         ['Tell a most probable world from a marginal-MAP answer', 'Section 8, practice 8'],
       ]} />
 
@@ -1010,7 +1123,7 @@ const bayesianNetworksContent = {
       <li><a href="https://dang.cs.technion.ac.il/journal_papers/friedman1997Bayesian.pdf">Bayesian Network
         Classifiers</a>, Friedman, Geiger and Goldszmidt, 1997. Section 4 explains the conditional-information tree
         and why a constrained graph search is tractable. Our discretisation, split, smoothing choice and choice of
-        measurements are an original small experiment here, not a reproduction of the paper's benchmark.</li>
+        measurements make a small separate experiment, not a reproduction of the paper's benchmark.</li>
       <li><a href="https://ftp.cs.ucla.edu/pub/stat_ser/uai12-mohan-pearl.pdf">Graphical Models for Causal
         Inference</a>, Mohan and Pearl — a slide-form walkthrough. Use its d-separation, intervention and frontdoor
         diagrams as an alternative visual explanation; the presentation is more formal than this lesson's first pass.</li>
@@ -1021,14 +1134,14 @@ const bayesianNetworksContent = {
         lesson's core route.</li>
       <li><a href="https://pgmpy.org/examples/Inference_Discrete_BN.html">pgmpy discrete inference examples</a> and{' '}
         <a href="https://pgmpy.org/examples/Parameter_Learning_Discrete_BN.html">parameter-learning examples</a> —
-        a reusable API beside our small explicit sums. Documentation inspected September 2026; the version this page
-        actually executed is named beside the program in section 8.</li>
+        a reusable API beside our small explicit sums. The pgmpy version the program in section 8 ran with is named
+        beside it.</li>
       <li><a href="https://ermongroup.github.io/cs228-notes/inference/jt/">CS228 — junction trees</a> and{' '}
         <a href="https://ermongroup.github.io/cs228-notes/inference/sampling/">CS228 — sampling</a>, the two chapters
         section 8 refers to directly.</li>
       <li><a href={provenance.doi}>UCI Wine</a>, {provenance.creator}, licensed{' '}
         <a href={provenance.licenseUrl}>{provenance.license}</a> — the actual observations. This page serves{' '}
-        <a href={provenance.file} download>its own unchanged copy</a>, {provenance.bytes.toLocaleString('en-US')} bytes,
+        <a href={provenance.file} download>its own exact copy</a>, {provenance.bytes.toLocaleString('en-US')} bytes,
         SHA-256 <Code>{provenance.sha256}</Code>, beside its <a href={provenance.attribution}>attribution</a>, which
         records the extraction, the column meanings and what the source record does not supply. Reuse the measurements
         to inspect probabilities, not to infer chemical causality.</li>
@@ -1039,9 +1152,10 @@ const bayesianNetworksContent = {
       failure probabilities of {num(fixtures.service.outcome[1][1])} and {num(fixtures.service.outcome[0][1])} are a
       declared teaching assumption describing a deliberately harmful procedure, not an engineering figure. The Wine
       results are calculations on the identified real dataset under one declared protocol, with
-      the {protocol.testSize} reserved test specimens never reachable from any investigation on this page and scored
-      exactly once. The {contrast.length} rows of figure 4 are recomputed in your browser from the saved fitted tables
-      and reproduce the two recorded log losses exactly; they are not a second experiment. None of this is a benchmark
+      the {protocol.testSize} reserved test specimens never reachable from any drawing on this page and scored
+      exactly once. The {contrast.length} rows of the validation table in section 5 are recomputed in your browser
+      from the saved fitted tables and reproduce the two validation log losses exactly; they are not a second
+      experiment. None of this is a benchmark
       or a claim about any future dataset.</Prose>
   </div>,
 };

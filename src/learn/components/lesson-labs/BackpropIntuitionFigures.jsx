@@ -1,13 +1,47 @@
-import { BackpropFigure, BackpropTable } from './BackpropShared.jsx';
+import { BackpropFigure, BackpropTable, Canvas, Flow, cellStyle, flowLayout, gridItem, ink, opItem, titleItem } from './BackpropShared.jsx';
 import './backprop-intuition.css';
 
-// §3: an input used by two outputs, and a weight used by two example rows.
+// §3: the two reuses inside Y = AB, drawn on the arrays. One entry of A reaches a whole
+// row of Y; one entry of B is used by every example row. Values are a small constructed case.
+const A = [[2, -1], [5, 1]];
+const B = [[3, -2, 1], [1, 4, 0]];
+const G = [[2, -1, 1], [-1, 3, 2]];
+const Y = A.map(row => B[0].map((_, j) => row.reduce((sum, value, k) => sum + value * B[k][j], 0)));
+const s = value => String(value).replace('-', '−');
+
+function reuseItems(which) {
+  return fs => {
+    const c = 2.2 * fs;
+    const g = spec => gridItem({ cw: c, ...spec }, fs);
+    const aEntry = which === 'A';
+    return [
+      titleItem(aEntry ? 'A₁₁ = 2 reaches every output in row 1' : 'B₁₁ = 3 is used by every example row'),
+      g({ label: 'A [N,D]', colour: ink.data, rows: 2, cols: 2, style: () => cellStyle.data, text: (r, k) => s(A[r][k]), trace: aEntry ? { cells: [[0, 0]] } : { col: 0 } }),
+      opItem('×', fs),
+      g({ label: 'B [D,H]', colour: ink.param, rows: 2, cols: 3, style: () => cellStyle.param, text: (r, k) => s(B[r][k]), trace: aEntry ? { row: 0 } : { cells: [[0, 0]] } }),
+      opItem('=', fs),
+      g({ label: 'Y [N,H]', colour: ink.computed, rows: 2, cols: 3, style: () => cellStyle.computed, text: (r, k) => s(Y[r][k]), trace: aEntry ? { row: 0 } : { col: 0 } }),
+      opItem('', fs),
+      g({ label: 'G = ∂L/⁠∂Y', colour: ink.grad, rows: 2, cols: 3, style: () => cellStyle.grad, text: (r, k) => s(G[r][k]), trace: aEntry ? { row: 0 } : { col: 0 } }),
+    ];
+  };
+}
+
+function ReuseCanvas({ which }) {
+  const items = reuseItems(which);
+  const describe = which === 'A'
+    ? 'A is 2 by 2 with rows (2, −1) and (5, 1); B is 2 by 3 with rows (3, −2, 1) and (1, 4, 0); Y = AB has rows (5, −8, 2) and (16, −6, 5); the incoming sensitivities G have rows (2, −1, 1) and (−1, 3, 2). Outlined: entry A11, row 1 of B, row 1 of Y and row 1 of G.'
+    : 'The same arrays. Outlined: entry B11, column 1 of A, column 1 of Y and column 1 of G.';
+  return <Canvas label={describe} maxWidth={680} size={(width, rem) => Math.max(13, Math.min(17, 0.75 * rem, width / 30))} height={(W, fs) => flowLayout(items(fs), W - 2, fs).height}>{({ width: W, fs }) => <g transform="translate(1 0)"><Flow layout={flowLayout(items(fs), W - 2, fs)} fs={fs} /></g>}</Canvas>;
+}
+
 export function MatrixSensitivityFigure() {
-  return <BackpropFigure id="matrix-sensitivity" title="One input reaches two outputs; one weight is used by two rows">
-    <div className="backprop-intuition-fork"><div><strong className="bpi-input">input a₁ = 2</strong><p className="backprop-small">other input a₂ = −1</p></div><div className="backprop-intuition-paths"><p>forward: coefficient 3 → y₁ = 3a₁ + a₂ = 5, <span className="bpi-sens">sensitivity ∂L/∂y₁ = 2</span><br /><span className="bpi-sens">backward: 2 × 3 = 6</span></p><p>forward: coefficient −2 → y₂ = −2a₁ + 4a₂ = −8, <span className="bpi-sens">sensitivity ∂L/∂y₂ = −1</span><br /><span className="bpi-sens">backward: (−1) × (−2) = 2</span></p></div></div>
-    <p>Collect at a₁: <strong className="bpi-sens">6 + 2 = 8</strong>. Increasing a₁ by ε changes the outputs by (3ε, −2ε); with output sensitivities (2, −1), the loss changes by 2(3ε) − 1(−2ε) = 8ε.</p>
-    <BackpropTable caption="The same collection rule for a weight used by two example rows" headers={['Use of weight w', 'Input multiplying w', 'Output sensitivity', 'Contribution to w']} rows={[[1, 2, 2, '2 × 2 = 4'], [2, 5, '−1', '5 × (−1) = −5'], ['both uses', 'two example rows', 'add', '4 − 5 = −1']]} />
-    <figcaption>A constructed linear example. The output sensitivities (2, −1) already include everything downstream. The first collection sums across output columns for one input; the second sums across example rows for one shared weight. Those are the two sums written as GBᵀ and AᵀG.</figcaption>
+  return <BackpropFigure id="matrix-sensitivity" title="One entry of A reaches a row of outputs; one entry of B is used by every row">
+    <ReuseCanvas which="A" />
+    <p className="bp-equation">Collect at A₁₁ along row 1: <span className="bp-c-grad">∂L/⁠∂A₁₁</span> = G₁₁B₁₁ + G₁₂B₁₂ + G₁₃B₁₃ = 2 × 3 + (−1) × (−2) + 1 × 1 = <strong className="bp-c-grad">9</strong>. The sum runs over the output column j.</p>
+    <ReuseCanvas which="B" />
+    <p className="bp-equation">Collect at B₁₁ down column 1: <span className="bp-c-grad">∂L/⁠∂B₁₁</span> = A₁₁G₁₁ + A₂₁G₂₁ = 2 × 2 + 5 × (−1) = <strong className="bp-c-grad">−1</strong>. The sum runs over the example row i.</p>
+    <figcaption>A small constructed case: N = 2 example rows, D = 2 inputs, H = 3 outputs. The sensitivities G already include everything downstream of Y. Nudging A₁₁ by ε moves row 1 of Y by ε times row 1 of B, (3, −2, 1)ε, so the loss moves by 9ε. Nudging B₁₁ moves column 1 of Y by ε times column 1 of A, (2, 5)ε, so the loss moves by −ε. Those are the two sums that the next paragraph writes as GBᵀ and AᵀG.</figcaption>
   </BackpropFigure>;
 }
 

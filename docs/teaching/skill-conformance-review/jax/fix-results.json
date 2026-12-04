@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-02",
+  "build": "dist-fix-jax served on http://localhost:7040 (vite preview, strictPort); Edge persistent profile with default_font_size 32, computed html 32px at 390, 768 and 1280",
+  "labelcheck_fill_grid": {
+    "note": "stroke-through-label, fill-over-label, overlap, outside, under 12 px, literals; every SVG at default, then each lab through every select option x each slider at 0, 1/4, 1/2, 3/4, 1, slider ends, combined extremes, buttons and typed extremes",
+    "390": { "page_svgs": 18, "labels": 174, "issues": 0, "gradient_lab_states": 45, "cache_lab_states": 55, "lab_issues": 0, "console_errors": 0 },
+    "768": { "page_svgs": 18, "labels": 174, "issues": 0, "gradient_lab_states": 46, "cache_lab_states": 55, "lab_issues": 0, "console_errors": 0 },
+    "1280": { "page_svgs": 18, "labels": 174, "issues": 0, "gradient_lab_states": 46, "cache_lab_states": 55, "lab_issues": 0, "console_errors": 0 }
+  },
+  "labelcheck_stroke_only_390": "0 issues (page and both labs)",
+  "minfont_smallest_label_px": { "390": 14.6, "768": 24.0, "1280": 24.0 },
+  "control_distance_ctrldiffg": {
+    "390": { "controls": 13, "over_one_screen": 0, "largest_px": 592 },
+    "1280": { "controls": 13, "over_one_screen": 0, "largest_px": 478 },
+    "no_drawing_change": "the typed twin of Value offset: the script types 0.1, which the whole-number field rejects; its slider twin changes the cache drawing (260 px away)"
+  },
+  "drawing_to_controls_gap_ctrlgap2_screens": { "390": { "gradient": 0.61, "cache": 0.02 }, "1280": { "gradient": 0.82, "cache": 0.02 } },
+  "textclip_details_open": "no clipped words at 390, 768 or 1280 apart from the visually hidden lab kicker and title of the shared Investigation wrapper; scrollWidth equals viewport width at all three",
+  "selects": "the one select (Requested dtype, 3 options) fits its inner width at 390, 768 and 1280",
+  "wordbreak_boxedge_arrowtext": "no broken words, no text crossing box edges, no stroke through text (figures and labs, all states)",
+  "rendered_text_scan": {
+    "revision_words": "none of new/original/earlier/unchanged/retained/preserved/witness/supplied/accepted/fixture/author/manuscript/draft/preset; the remaining hits are subject uses of 'recorded' (scan records outputs, a recorded root key)",
+    "raw_notation": "only code identifiers and literal code (in_axes, value_and_grad, the dict {\"w\": ...} and the printed jaxpr)",
+    "literals_undefined_null_NaN_Infinity": 0,
+    "left_right": 0,
+    "run_ons": "only dtype names float32/float64",
+    "find_jsx_comma_text": "clean on jax.jsx, JaxLabs.jsx, JaxFigures.jsx, JaxShared.jsx"
+  },
+  "practice_leak_check": "practice-leak-check.cjs: only coincidences outside practice ('2.5' in f(2.5) − f(2) in section 8; positive_mean.py in the shared downloads list); see practice-leak-check.out.txt",
+  "numbers_recomputed": {
+    "tool": "Python 3.12.8, NumPy 2.4.4, JAX/jaxlib 0.7.2, float32",
+    "section3": "residuals [3, 1, -3, -5]; r*x [-6, -1, -3, -10]; gradient (-5, -1); loss 5.5; next (0.5, 0.1) loss 3.2175; rate 1 from the start -> (5, 1) loss 11.25",
+    "vmap": "per-example grads w [-6, -1, -3, -10], b [3, 1, -3, -5]; means -5, -1",
+    "jaxpr": "{ lambda ; a:f32[4]. let b:f32[4] = mul a a; c:f32[] = reduce_sum[axes=(0,)] b in (c,) } (jax.make_jaxpr, 0.7.2)",
+    "tracing": "jit on a Python if raises TracerBoolConversionError; jnp.arange(4, dtype=float64) with x64 off gives float32 with a truncation warning",
+    "scan_carry": "scratch momentum (rate 0.1, momentum 0.8): carries 0..2 (0,0|0,0), (0.5,0.1|-5,-1), (1.275,0.27|-7.75,-1.7); pre-update losses 5.5, 3.2175, 0.9235; carry 39 (2.0005,0.9879|-0.1443,0.0102), loss before step 40 7.31e-5; carry 40 (2.0119,0.9883|-0.1141,-0.0039), recomputed loss 2.46e-4",
+    "practice_B": "vmap(mean_loss, in_axes=(0, None, None)) -> shape (3,), [3.5, 0, 1]; in_axes=(0, 0, 0) -> [0.5, 0, 0.5]; with a 4-measurement batch -> ValueError 'vmap got inconsistent sizes for array axes to be mapped'"
+  },
+  "programme_runs": {
+    "jax_transform_diagnostics.py": "run here (Python 3.12.8, NumPy 2.4.4, JAX 0.7.2, CPU), exit 0; its stdout is shown verbatim as public/learn-code/jax/jax_transform_diagnostics_output.txt (CRLF converted to LF only); programme source unchanged",
+    "jax_functional_training.py": "not run (needs Optax, not installed); source unchanged; no output shown"
+  }
+}

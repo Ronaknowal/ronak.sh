@@ -13,3 +13,18 @@
 .recurrent-slots li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; border-bottom: 1px solid #363636; padding-bottom: 5px; margin: 0; }
 .recurrent-checkbox { display: flex; align-items: center; gap: 12px; margin: 24px 0; line-height: 1.6; }
 .recurrent-checkbox input { flex: 0 0 20px; width: 20px; accent-color: #e4b752; }
+/* Tables wrap first, then become one labelled card per row. */
+.recurrent-lesson .recurrent-table-wrap { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.recurrent-lesson .recurrent-table { border-collapse: collapse; width: 100%; line-height: 1.55; }
+.recurrent-lesson .recurrent-table caption, .recurrent-lesson .recurrent-table-caption { text-align: left; font-weight: 500; padding: .4rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.recurrent-lesson .recurrent-table :is(th, td) { border-bottom: 1px solid #3d3d3d; padding: .5rem .6rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.recurrent-lesson .recurrent-table th { font-weight: 500; }
+.recurrent-lesson .recurrent-table thead th { color: #cfc9bd; }
+.recurrent-lesson .recurrent-cards ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.recurrent-lesson .recurrent-cards li { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0; min-width: 0; }
+.recurrent-lesson .recurrent-cards dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; min-width: 0; }
+.recurrent-lesson .recurrent-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.recurrent-lesson .recurrent-cards dt { color: #b3ada2; }
+.recurrent-lesson .recurrent-cards dt::after { content: ':'; }
+.recurrent-lesson .recurrent-cards dd { margin: 0; overflow-wrap: break-word; min-width: 0; max-width: 100%; }
+.recurrent-path svg text { paint-order: stroke; stroke: #0b0b0b; stroke-width: 3px; stroke-linejoin: round; }

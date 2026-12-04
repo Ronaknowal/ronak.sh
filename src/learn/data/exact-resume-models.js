@@ -81,3 +81,24 @@ export function prefetchResume(completed, prefetch, strategy) {
     next: next === 12 ? null : next
   };
 }
+/** The scalar model's generator: state after each of `count` draws from `seed`, and the input noise each draw gives. */
+export function lcgDraws(seed = 7, count = 8) {
+  let state = seed;
+  return Array.from({
+    length: count
+  }, (_, i) => {
+    state = Math.imul(1664525, state) + 1013904223 >>> 0;
+    return {
+      draw: i + 1,
+      state,
+      noise: (state / 2 ** 32 - .5) * .2
+    };
+  });
+}
+export const SCALAR_INITIAL = {
+  w: .5,
+  v: 0,
+  cursor: 0,
+  rng: 7,
+  clock: 0
+};

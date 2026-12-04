@@ -1,4 +1,4 @@
-"""Offline evidence retrieval. Python 3.12+. Authored summaries of linked Python docs."""
+"""Offline evidence retrieval over four short summaries of the linked Python docs. Python 3.12+."""
 from collections import Counter, defaultdict
 import heapq
 import json
@@ -69,7 +69,7 @@ def pack_evidence(ranked, word_budget):
 
 
 def evidence_response(packet):
-    # An honest extractive viewer. No synthetic text is passed off as an LLM answer.
+    # Extractive response: the admitted excerpts themselves. No text is generated here.
     return {'status': 'evidence' if packet['documents'] else 'no_evidence',
             'excerpts': [{'id': d['id'], 'text': d['text'], 'url': d['url']}
                          for d in packet['documents']]}

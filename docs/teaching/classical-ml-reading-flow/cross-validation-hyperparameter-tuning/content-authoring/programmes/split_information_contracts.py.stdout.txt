@@ -1,13 +1,34 @@
-time 3 {"train": [0, 1, 2], "held": [3], "reasons": {"0": [], "1": [], "2": [], "3": ["held", "event not strictly earlier", "label not arrived"], "4": ["event not strictly earlier", "label not arrived"], "5": ["event not strictly earlier", "label not arrived"]}}
-time 4 {"train": [0, 1], "held": [3], "reasons": {"0": [], "1": [], "2": ["label not arrived"], "3": ["held", "event not strictly earlier", "label not arrived"], "4": ["event not strictly earlier", "label not arrived"], "5": ["event not strictly earlier", "label not arrived"]}}
-joint {"train": [1], "held": [3], "reasons": {"0": ["held subject"], "1": [], "2": ["held subject"], "3": ["held", "event not strictly earlier", "label not arrived", "held subject"], "4": ["event not strictly earlier", "label not arrived"], "5": ["event not strictly earlier", "label not arrived"]}}
-group held [([1, 4, 5], [0, 2, 3]), ([0, 2, 3, 5], [1, 4]), ([0, 1, 2, 3, 4], [5])]
-mapped [1, 5, 9, 13]
-coverage [0, 0, 0, 0, 1, 1, 1, 1] full OOF False
-aligned {'source_ids': [4, 5, 6, 7], 'features': [4, 5, 6, 7], 'targets': [0, 1, 1, 1], 'predictions': [0, 1, 1, 1]}
-GroupKFold [([0, 1, 2, 3, 6, 7, 8, 9], [4, 5, 10, 11]), ([0, 1, 4, 5, 6, 7, 10, 11], [2, 3, 8, 9]), ([2, 3, 4, 5, 8, 9, 10, 11], [0, 1, 6, 7])] group disjoint True
-StratifiedGroupKFold [([2, 3, 4, 5, 8, 9, 10, 11], [0, 1, 6, 7]), ([0, 1, 4, 5, 6, 7, 10, 11], [2, 3, 8, 9]), ([0, 1, 2, 3, 6, 7, 8, 9], [4, 5, 10, 11])] group disjoint True
-TimeSeriesSplit [([0, 1, 2, 3, 4, 5, 6], [8, 9]), ([0, 1, 2, 3, 4, 5, 6, 7, 8], [10, 11])]
-PredefinedSplit [([0, 1, 4, 5], [2, 3]), ([0, 1, 2, 3], [4, 5])]
+delay 3 -> train [0, 1, 2] held [3]
+  3: held, event not earlier, label not arrived
+  4: event not earlier, label not arrived
+  5: event not earlier, label not arrived
+delay 4 -> train [0, 1] held [3]
+  2: label not arrived
+  3: held, event not earlier, label not arrived
+  4: event not earlier, label not arrived
+  5: event not earlier, label not arrived
+joint, delay 3 -> train [1] held [3]
+  0: held subject
+  2: held subject
+  3: held, event not earlier, label not arrived, held subject
+  4: event not earlier, label not arrived
+  5: event not earlier, label not arrived
+subject-held sets [[0, 2, 3], [1, 4], [5]]
+local [0, 2, 4, 6] -> [1, 5, 9, 13]
+coverage [0, 0, 0, 0, 1, 1, 1, 1] every row once False
+  kept source_ids: [4, 5, 6, 7]
+  kept features: [4, 5, 6, 7]
+  kept targets: [0, 1, 1, 1]
+  kept predictions: [0, 1, 1, 1]
+GroupKFold groups disjoint True
+  held [[4, 5, 10, 11], [2, 3, 8, 9], [0, 1, 6, 7]]
+StratifiedGroupKFold groups disjoint True
+  held [[0, 1, 6, 7], [2, 3, 8, 9], [4, 5, 10, 11]]
+TimeSeriesSplit, gap 1 row:
+  train [0, 1, 2, 3, 4, 5, 6] held [8, 9]
+  train [0, 1, 2, 3, 4, 5, 6, 7, 8] held [10, 11]
+PredefinedSplit:
+  train [0, 1, 4, 5] held [2, 3]
+  train [0, 1, 2, 3] held [4, 5]
 RepeatedKFold coverage [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
-LeavePOut count 10 combination count 10
+LeavePOut(2) splits of 5 rows 10 pairs 10

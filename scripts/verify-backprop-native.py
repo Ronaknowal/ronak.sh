@@ -67,7 +67,7 @@ for name in json.loads((assets / "programs.json").read_text()):
 
 _, engine_output, engine_warnings = execute(assets / "teaching-autodiff.py")
 record["programs"]["teaching-autodiff.py"] = {"stdout": engine_output, "warnings": engine_warnings}
-saved = json.loads((assets / "calculated-inputs.json").read_text())
+saved = json.loads((assets / "gradient-checks-output.json").read_text())
 traces = {line.split(" ", 1)[0]: json.loads(line.split(" ", 1)[1]) for line in engine_output.splitlines()}
 for actual, expected in zip(traces["XOR"], saved["xorTraining"]):
     check(actual["step"] == expected["step"] and np.isclose(actual["mse"], expected["mse"], rtol=1e-8, atol=1e-28), "XOR recorded trace")
@@ -79,11 +79,11 @@ for actual, expected in zip(traces["Digits"], saved["digitTraining"]):
 # The authored calculation script writes beside itself: replay an isolated copy.
 with tempfile.TemporaryDirectory(prefix="backprop-native-") as working:
     directory = Path(working)
-    for name in ["author-calculations.py", "teaching-autodiff.py", "digits-400.csv"]:
+    for name in ["gradient-checks.py", "teaching-autodiff.py", "digits-400.csv"]:
         shutil.copyfile(assets / name, directory / name)
-    _, author_output, author_warnings = execute(directory / "author-calculations.py")
-    actual = json.loads((directory / "calculated-inputs.json").read_text())
-    record["programs"]["author-calculations.py"] = {"stdout": author_output, "warnings": author_warnings}
+    _, author_output, author_warnings = execute(directory / "gradient-checks.py")
+    actual = json.loads((directory / "gradient-checks-output.json").read_text())
+    record["programs"]["gradient-checks.py"] = {"stdout": author_output, "warnings": author_warnings}
     for case in actual["primitiveChecks"]:
         check(case["maxAbsError"] < 1e-12, case["case"])
     for case in actual["networkGradientChecks"]:

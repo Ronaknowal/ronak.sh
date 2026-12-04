@@ -3,14 +3,14 @@ import { Math, MathBlock } from '../../components/content/Math.jsx';
 import { LessonIntro, Sources } from '../../components/lesson-labs/LessonElements.jsx';
 import { PerfectSampleIntervalFigure } from '../../components/lesson-labs/EndToEndIntuitionFigures.jsx';
 import {
-  CandidateComparisonFigure, FitAndGeneralisationFigure, InformationLaneFigure, PairedChangeFigure,
-  RecallComparisonFigure, StudyHeldOutOutput, StudyProgram,
+  DeferCostFigure, FitAndGeneralisationFigure, InformationLaneFigure, PairedChangeFigure, PairedResampleFigure,
+  RecallComparisonFigure, ScalerRulerFigure, SelectionOptimismFigure, StudyProgram,
 } from '../../components/lesson-labs/EndToEndFigures.jsx';
 import {
-  AcceptanceCostLab, DevelopmentErrorLab, FreezeAndReportLab,
+  AcceptanceCostLab, CandidateSelectionLab, DevelopmentErrorLab,
 } from '../../components/lesson-labs/EndToEndLabs.jsx';
 import {
-  Count, HeldOutOnly, HeldOutProvider, Score, Table, fixed,
+  Count, NAMES, Score, Table, featureList, fixed,
 } from '../../components/lesson-labs/EndToEndShared.jsx';
 import { endToEndData } from '../endtoend-data.js';
 import {
@@ -19,20 +19,13 @@ import {
 } from '../endtoend-models.js';
 
 /* `Math` in this module is the KaTeX component imported above, not the global
-   object: writing `Math.sqrt` here would resolve to that component and yield
-   undefined rather than a number. Every quantity on this page therefore comes
-   from `endtoend-models.js` or from the recorded data, never from arithmetic
-   typed into the prose.
-
-   The same discipline applies to score roles. No number reaches the reader
-   except through `<Score>` or `<Count>`, both of which refuse a record without
-   one of the four roles, so a quantity cannot arrive on the page unlabelled.
-   That is the mistake this lesson teaches a learner to catch, and it would be
-   the easiest one for the lesson itself to make. */
+   object, so every quantity on this page comes from `endtoend-models.js` or from
+   the recorded data rather than from arithmetic typed into the prose. Every
+   score of this study's models is printed through `<Score>` or `<Count>`, which
+   carry the role that says what the number is evidence about. */
 
 const linearTwo = candidateByKey.linear_two;
 const linearThree = candidateByKey.linear_three;
-const forestTwo = candidateByKey.forest_two;
 const majority = candidateByKey.majority;
 const change = pairedChange('linear_two', 'linear_three');
 const forestChange = pairedChange('linear_two', 'forest_two');
@@ -42,21 +35,15 @@ const lowerSlice = sliceComparison({
 const upperSlice = sliceComparison({
   reference: 'linear_two', candidate: 'linear_three', cutoffHundredths: 400, side: 'upper',
 });
-const classOneSlice = endToEndData.colourSliceReference.slices;
 const twoRecalls = classRecallTable(linearTwo.validationConfusion);
 const threeRecalls = classRecallTable(linearThree.validationConfusion);
 const heldOut = endToEndData.heldOut;
 const wilson = wilsonInterval(heldOut.wilson.successes, heldOut.wilson.trials, heldOut.wilson.z);
-/* A Wilson bound is computed from the held-out accuracy, so it is held-out
-   evidence and is badged as such. `scoreRecord` refuses any other role. */
 const wilsonBound = value => scoreRecord('Wilson bound on accuracy', value, 'held-out');
 const looseRule = acceptanceLedger({ thresholdHundredths: 60, wrongCost: 10, deferCost: 2 });
 const strictRule = acceptanceLedger({ thresholdHundredths: 80, wrongCost: 10, deferCost: 2 });
-const cheapErrorLoose = acceptanceLedger({ thresholdHundredths: 60, wrongCost: 2, deferCost: 2 });
-const cheapErrorStrict = acceptanceLedger({ thresholdHundredths: 80, wrongCost: 2, deferCost: 2 });
-/* Derived, not typed: which cultivar went backwards is whatever the recalls say
-   went backwards, and asserting it in a literal would make the claim
-   unfalsifiable if the data ever changed. */
+const cheapLoose = acceptanceLedger({ thresholdHundredths: 60, wrongCost: 2, deferCost: 2 });
+const cheapStrict = acceptanceLedger({ thresholdHundredths: 80, wrongCost: 2, deferCost: 2 });
 const worsened = twoRecalls
   .filter((row, index) => threeRecalls[index].recall < row.recall)
   .map(row => row.actual);
@@ -74,14 +61,8 @@ const headings = [
 ];
 const headingId = heading => heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/* `constructedFixture` marks a practice whose numbers come from an invented
-   scenario rather than from this study. Badging practice 1's balanced accuracy
-   "validation" would claim it was measured on the 36 wine development rows,
-   which is the same mislabelling the acceptance queue is declared out of. The
-   practices that quote this study's real quantities — 4 and 6 — are deliberately
-   NOT exempted, so their badges stay under the sweep. */
-function Practice({ title, question, hint, children, constructedFixture }) {
-  return <section className="ete-practice" data-constructed-fixture={constructedFixture}>
+function Practice({ title, question, hint, children }) {
+  return <section className="ete-practice">
     <H3>{title}</H3>
     <Prose>{question}</Prose>
     {hint && <details><summary>Get a hint</summary><Prose>{hint}</Prose></details>}
@@ -93,39 +74,38 @@ const endToEndContent = {
   title: 'End-to-End Supervised Learning & Error Analysis',
   readTime: '~50 min first pass · ~90 min complete read + 60–90 min code and practice',
   hasIntegratedGuide: true,
-  content: () => <HeldOutProvider><div className="lesson-pilot endtoend-lesson">
+  content: () => <div className="lesson-pilot endtoend-lesson">
     <LessonIntro
       prerequisites={<>A fitted model, a train/test split and the ordinary classification measures. Accuracy is
         the share of specimens predicted correctly; recall for one class is the share of that class predicted
         correctly. Both are refreshed in section 3 before anything depends on them. The
         preceding <a href="/learn/path/full-curriculum/time-series-validation-forecasting-baselines?module=classical-ml">Time-Series
-        Validation &amp; Forecasting Baselines</a> lesson supplies the discipline of choosing a split for a
-        reason; here the unit changes from a time origin to a measured specimen, and the reason changes with
-        it.</>}
+        Validation &amp; Forecasting Baselines</a> lesson teaches choosing a split for a reason; here the unit
+        changes from a time origin to a measured specimen, and the reason changes with it.</>}
       sections={headings.map(heading => [headingId(heading), heading.replace(/^\d+\. /, '')])}>
       A classifier is useful only as part of a chain: someone asks a question, measurements arrive, a fitted
       transformation turns them into inputs, a model makes a prediction, and someone acts on the result. A good
-      score in a notebook does not tell you whether that chain answers the original question. Here we build one
+      score in a notebook does not tell you whether that chain answers the question that started it. Here we build one
       small, complete study on {endToEndData.provenance.rows} real wine specimens: can we identify a specimen&apos;s
       recorded cultivar from its chemical measurements? The interesting result is that an additional
-      measurement helps overall — {change.repaired.length} development specimens repaired
-      against {change.broken.length} newly wrong — while making cultivar {worsened.join(' and ')} worse. That
+      measurement helps overall ({change.repaired.length} development specimens repaired
+      against {change.broken.length} newly wrong) while making cultivar {worsened.join(' and ')} worse. That
       is the kind of tradeoff an average hides. Every score on this page is labelled with what it is evidence
-      about, and the held-out result is not in this document until you have frozen the decision it reports on.
+      about, and the held-out result is read once, in section 6, after the decision it reports on is frozen.
     </LessonIntro>
 
-    <div className="ete-route"><Prose opening="route"><strong>First pass.</strong> Read sections 1–7, run the offline study in
-      section 4, and do practice 1–4. Follow figure A where it appears and work investigation B before reading
-      the paragraph after it. Section 8 is a deeper branch on uncertainty, selective prediction and iteration
-      design; return to it with practice 5–6. Allow about 45–60 minutes for the core and another 60–90 to
-      reproduce and extend the study.</Prose></div>
+    <div className="ete-route"><Prose opening="route"><strong>First pass.</strong> Read sections 1–7, run the
+      offline study in section 4, and do practice 1–4. Follow the information-lane drawing in section 2, and try
+      the colour-slice explorer in section 5 before reading the paragraph after it. Section 8 is a deeper branch
+      on uncertainty, selective prediction and iteration design; return to it with practice 5–6. Allow about
+      45–60 minutes for the core and another 60–90 to reproduce and extend the study.</Prose></div>
 
     <Callout title="Four kinds of number appear on this page, and they are never mixed">
       A <strong>training</strong> score is computed on the {endToEndData.contract.trainRows} rows the model was
       fitted on; it describes the fit. A <strong>validation</strong> score is computed on
       the {endToEndData.contract.validationRows} development rows; it is the evidence this study may inspect
       and choose with. A <strong>selection</strong> quantity is a validation score in its role as the declared
-      choice criterion — the same number, a different claim. A <strong>held-out</strong> score is computed once
+      choice criterion: the same number, a different claim. A <strong>held-out</strong> score is computed once
       on the {endToEndData.contract.testRows} test rows, after the candidate was frozen. Every printed score
       carries its role beside it, so you never have to reconstruct which one you are reading.
     </Callout>
@@ -138,14 +118,13 @@ const endToEndContent = {
       timestamp. Copying a time split merely because a table has an order would change the experiment for the
       wrong reason.</Prose>
 
-    <Prose>Our data are the UCI Wine collection — chemical analyses
+    <Prose>Our data are the UCI Wine collection: chemical analyses
       of {endToEndData.provenance.rows} wines from three cultivars grown in the same Italian region, with
-      {' '}{endToEndData.provenance.measurementColumns} recorded measurement columns. The lesson supplies all
-      rows in <a href={endToEndData.provenance.file} download>wine.csv</a>, with an added specimen ID and
-      cultivar codes 0, 1 and 2 holding {endToEndData.provenance.classCounts.join(', ')} specimens. These codes
-      are names, not an ordering of wine quality. Its
-      identity, licence and every change made to produce this file are
-      in <a href={endToEndData.provenance.attribution}>the attribution note</a> served beside
+      {' '}{endToEndData.provenance.measurementColumns} recorded measurement columns. All rows are
+      in <a href={endToEndData.provenance.file} download>wine.csv</a>, with a specimen ID column and cultivar codes
+      0, 1 and 2 holding {endToEndData.provenance.classCounts.join(', ')} specimens. These codes are names, not an
+      ordering of wine quality. The dataset&apos;s identity, licence and every change made to produce this file
+      are in <a href={endToEndData.provenance.attribution}>the attribution note</a> served beside
       it; <a href={endToEndData.provenance.doi}>the dataset record</a> is the canonical source.</Prose>
 
     <Prose>Write an <strong>experiment contract</strong>: the short statement of what information is available,
@@ -156,7 +135,7 @@ const endToEndContent = {
       rows={[
         ['Prediction unit', endToEndData.contract.predictionUnit],
         ['Target', endToEndData.contract.target],
-        ['Initial inputs', endToEndData.contract.initialInputs.join(' and ')],
+        ['Initial inputs', featureList(endToEndData.contract.initialInputs).replace(' + ', ' and ')],
         ['Candidate added input',
           `${endToEndData.contract.candidateAddedInput}, measured before classification`],
         ['Primary selection metric',
@@ -177,7 +156,7 @@ const endToEndContent = {
       within a small historical collection. The file does not give enough sampling, winery, repeated-specimen
       or time metadata to establish independent future-vintage performance. A deployment study would need those
       fields and a split matched to its users and future measurements. The random stratified split below
-      preserves class representation for this limited exercise; it does not create missing population
+      keeps class representation for this limited exercise; it does not create missing population
       evidence.</Prose>
 
     {/* ============================================================ section 2 */}
@@ -191,31 +170,39 @@ const endToEndContent = {
       all {endToEndData.provenance.rows} rows, scale everything, and then separate training and test sets. The
       test specimens have already influenced the coordinate system the model sees. The proper sequence is to
       choose the rows first, calculate the training mean and standard deviation, and apply those same values to
-      the other rows. <Code>Pipeline</Code> keeps those fitted operations attached to the model.</Prose>
+      the other rows. What does applying them to a later specimen look like? The drawing puts the training
+      alcohol values on one ruler and reads a validation specimen against it.</Prose>
 
-    <Prose>For a feature <Math>{'x'}</Math>, training
-      estimates <Math>{'\\mu_{\\mathrm{train}}'}</Math> and <Math>{'s_{\\mathrm{train}}'}</Math>. Every later
-      specimen is represented as</Prose>
+    <ScalerRulerFigure />
+
+    <Prose>Read it from the top. Fitting the scaler means computing two numbers from the training ticks: their
+      mean <Math>{'\\mu_{\\mathrm{train}}'}</Math> and standard deviation <Math>{'s_{\\mathrm{train}}'}</Math>.
+      Applying it means reading any later specimen&apos;s own measured <Math>{'x'}</Math> against that fixed
+      ruler:</Prose>
 
     <MathBlock>{'z=\\frac{x-\\mu_{\\mathrm{train}}}{s_{\\mathrm{train}}}.'}</MathBlock>
 
-    <Prose>The transformation of a validation specimen uses its own measured <Math>{'x'}</Math>, but not a
-      newly fitted validation mean. Learning a coordinate system and applying that coordinate system are
-      different operations.</Prose>
+    <Prose>The validation specimen keeps its own measurement, but it does not get a validation mean of its own.
+      Learning a coordinate system and applying that coordinate system are different operations,
+      and <Code>Pipeline</Code> keeps the fitted one attached to the model so that every later specimen is read
+      against the same ruler.</Prose>
+
+    <Prose>The same separation holds for the whole study. Which specimens may reach which fitted object, and
+      where may each result go?</Prose>
 
     <InformationLaneFigure />
 
-    <Prose>This picture also explains why hiding the test target from <Code>fit</Code> is insufficient. If a
-      researcher reads test errors, adds a feature to repair them, and reports the improved score on those same
-      rows, the test has become development data. Continuing to work is reasonable; calling that revised score
-      an untouched final estimate is the mistake. Use a new holdout or a nested outer evaluation for the next
+    <Prose>The amber route is why hiding the test target from <Code>fit</Code> is not enough. If a researcher
+      reads test errors, adds a feature to repair them, and reports the improved score on those same rows, the
+      test has become development data. Continuing to work is reasonable; calling that revised score an
+      untouched final estimate is the mistake. Use a fresh holdout or a nested outer evaluation for the next
       confirmatory comparison.</Prose>
 
     <Prose>Before training, check the table at the level that affects this contract: row identity, label
       meaning, feature units, duplicates or repeated entities, missing values, impossible values, and which
-      fields exist when predictions will be made. In our supplied file
+      fields exist when predictions will be made. In wine.csv
       all {endToEndData.provenance.measurementColumns} measurements are finite and the ID is excluded from
-      features. The ID preserves traceability; it carries no chemical meaning.</Prose>
+      features. The ID keeps each row traceable; it carries no chemical meaning.</Prose>
 
     {/* ============================================================ section 3 */}
     <H2 id={headingId(headings[2])}>{headings[2]}</H2>
@@ -225,8 +212,8 @@ const endToEndContent = {
 
     <Table caption="The four candidates, and the doubt each one is there to answer"
       headings={['Candidate', 'What it is', 'Inputs', 'Declared settings', 'The doubt it answers']}
-      rows={[majority, linearTwo, forestTwo, linearThree].map(candidate => [
-        candidate.short, candidate.family, candidate.features.join(' + '), candidate.settings,
+      rows={[majority, linearTwo, candidateByKey.forest_two, linearThree].map(candidate => [
+        NAMES[candidate.key], candidate.family, featureList(candidate.features), <Code key="s">{candidate.settings}</Code>,
         candidate.purpose,
       ])}
       footnote={'Only the last three are eligible for selection. The majority baseline is there to make "does '
@@ -258,9 +245,9 @@ const endToEndContent = {
     <Callout title="Refresh the measures before anything depends on them">
       If a cultivar has {twoRecalls[0].support} validation specimens and {twoRecalls[0].correct} are correctly
       classified, its recall is {twoRecalls[0].correct}/{twoRecalls[0].support} = {fixed(twoRecalls[0].recall, 2)}.
-      <strong> Balanced accuracy</strong> averages the recalls of the three cultivars, so a cultivar with fewer
+      {' '}<strong>Balanced accuracy</strong> averages the recalls of the three cultivars, so a cultivar with fewer
       rows still contributes one third. <strong>Overall accuracy</strong> gives each specimen equal weight.
-      <strong> Log loss</strong> averages <Math>{'-\\log p_{\\text{actual}}'}</Math>, in natural-log units
+      {' '}<strong>Log loss</strong> averages <Math>{'-\\log p_{\\text{actual}}'}</Math>, in natural-log units
       called nats: assigning 0.8 to the true class costs about {fixed(natsFor(0.8), 3)} nats; assigning 0.2
       costs about {fixed(natsFor(0.2), 3)}. It distinguishes probabilities even when the winning class is
       unchanged. These quantities answer different questions; choose one primary measure before comparing
@@ -270,24 +257,37 @@ const endToEndContent = {
     {/* ============================================================ section 4 */}
     <H2 id={headingId(headings[3])}>{headings[3]}</H2>
 
-    <Prose>The program below exposes the research sequence. <Code>test</Code> is an index list until the final
-      block. It selects the winning candidate by validation balanced accuracy; ties use the stated candidate
-      order, and that deterministic tie rule is part of the protocol.</Prose>
+    <Prose>The program below runs the whole research sequence. <Code>test</Code> is an index list until the
+      final block. The program selects the winning candidate by validation balanced accuracy; ties use the
+      stated candidate order, and that deterministic tie rule is part of the protocol. Only then does the study
+      open the test set, once, for the selected model.</Prose>
 
     <StudyProgram />
 
-    <CandidateComparisonFigure />
+    <Prose>The program names the candidates <Code>majority</Code>, <Code>linear_two</Code>, <Code>forest_two</Code> and{' '}
+      <Code>linear_three</Code>; this page calls them the majority baseline and the two-feature linear,
+      two-feature forest and three-feature linear models. The three numbers after each name are balanced
+      accuracy, accuracy and log loss on the 36 development specimens. The <Code>paired</Code> lines count repairs
+      and new errors against the two-feature linear model, the <Code>slice</Code> lines count errors on either
+      side of a colour-intensity cutoff of 4, and the last four lines, after <Code>selected</Code>, are the
+      held-out report that section 6 reads.</Prose>
 
-    <Prose>Now interpret the result rather than stopping at the printout. Both measured-input models improve
-      greatly over the majority predictor, whose balanced accuracy
+    <Prose>Would a different measure have chosen differently? The drawing shows all four candidates under the
+      measure you pick; the amber outline marks the one the rule selects among the three eligible models.</Prose>
+
+    <CandidateSelectionLab />
+
+    <Prose>All three measures pick the three-feature linear model on these rows, but the margins differ, and
+      only balanced accuracy was declared before any score was seen. Both measured-input models improve greatly
+      over the majority predictor, whose balanced accuracy
       of <Score record={majority.validationBalancedAccuracy} /> is what predicting the most frequent training
       cultivar every time is worth. The forest improves the two-feature linear model
       by {forestChange.net} validation {forestChange.net === 1 ? 'specimen' : 'specimens'}. Adding flavanoids
       repairs {change.repaired.length} previously wrong predictions and breaks {change.broken.length} previously
-      correct one — a net gain of {change.net}, from <Count part={change.referenceCorrect} whole={change.total}
+      correct one: a net gain of {change.net}, from <Count part={change.referenceCorrect} whole={change.total}
         role="validation" noun="correct" /> to <Count part={change.candidateCorrect} whole={change.total}
-        role="validation" noun="correct" />. The improvement is not just a higher aggregate: we can name the
-      changed cases and investigate them.</Prose>
+        role="validation" noun="correct" />. Which specimens moved? The drawing lines the 36 development
+      specimens up in identifier order, once per model.</Prose>
 
     <PairedChangeFigure />
 
@@ -305,7 +305,7 @@ const endToEndContent = {
       an action. Always show the denominator. “Three errors” means something different among five cases and
       among five hundred.</Prose>
 
-    <Table caption={`The validation confusion matrix for ${linearTwo.short}, rows actual and columns predicted`}
+    <Table caption={`The validation confusion matrix for the ${NAMES.linear_two} model, rows actual and columns predicted`}
       headings={['Actual cultivar', 'Predicted 0', 'Predicted 1', 'Predicted 2', 'Support']}
       rows={linearTwo.validationConfusion.map((row, index) => [
         `Actual ${index}`, ...row.map(String), String(twoRecalls[index].support),
@@ -313,22 +313,22 @@ const endToEndContent = {
       footnote={<>Its balanced accuracy is the mean of {twoRecalls.map(row =>
         `${row.correct}/${row.support}`).join(', ')}, which
         is <Score record={linearTwo.validationBalancedAccuracy} />. The confusion matrix and the score
-        summarize the SAME predictions through different aggregations; you can reconstruct one from the
-        other only if you retain enough counts, and a single average loses the pattern.</>} />
+        summarize the same predictions through different aggregations; a single average loses the pattern.</>} />
 
-    <Prose>After adding flavanoids, every validation specimen of cultivars 1 and 2 is correct, but cultivar
-      {' '}{worsened.join(' and ')} has {threeRecalls[worsened[0]].errors} errors rather
-      than {twoRecalls[worsened[0]].errors}. The mean of recalls nevertheless improves
-      to <Score record={linearThree.validationBalancedAccuracy} />. A model can improve balanced accuracy and
-      still worsen one class.</Prose>
+    <Prose>What does the added measurement do to each cultivar? The drawing puts the two linear models&apos;
+      recalls side by side, one pair of bars per actual cultivar.</Prose>
 
     <RecallComparisonFigure />
 
-    <Prose>Whether that is acceptable depends on the contract, including the consequences for the affected
-      cultivar. The colour-intensity split tells a related story, and it points the other way:</Prose>
+    <Prose>Cultivar {worsened.join(' and ')} has {threeRecalls[worsened[0]].errors} errors rather
+      than {twoRecalls[worsened[0]].errors} after the change, while the mean of recalls improves
+      to <Score record={linearThree.validationBalancedAccuracy} />. A model can improve balanced accuracy and
+      still worsen one class. Whether that is acceptable depends on the contract, including the consequences
+      for the affected cultivar. The colour-intensity split tells a related story, and it points the other
+      way:</Prose>
 
     <Table caption="Errors inside two fixed colour-intensity slices of the development rows"
-      headings={['Validation slice', 'Support', `${linearTwo.short} errors`, `${linearThree.short} errors`]}
+      headings={['Validation slice', 'Support', `${NAMES.linear_two} errors`, `${NAMES.linear_three} errors`]}
       rows={[
         [`Colour intensity < ${endToEndData.colourSliceReference.cutoff}`, String(lowerSlice.slice.n),
           <Count key="l2" part={lowerSlice.referenceErrors} whole={lowerSlice.slice.n} role="validation" />,
@@ -338,13 +338,18 @@ const endToEndContent = {
           <Count key="u3" part={upperSlice.candidateErrors} whole={upperSlice.slice.n} role="validation" />],
       ]}
       footnote={'This threshold is an explicit exploratory diagnostic, not a known biological discontinuity. We '
-        + 'keep it fixed when comparing the candidates. Searching hundreds of cutoffs until one looks dramatic '
-        + 'would turn chance variation into a story. Treat this live view as development exploration; any claim selected after looking needs a fresh evaluation.'} />
+        + 'keep it fixed when comparing the candidates.'} />
+
+    <Prose>Is that reversal a property of the cutoff 4, or does it survive other cutoffs? Move the cutoff and
+      switch the side; the rings mark, inside the chosen slice, which specimens each linear model gets
+      wrong.</Prose>
 
     <DevelopmentErrorLab />
 
-    <Prose>What could explain a persistent error? There are several distinguishable hypotheses, and they call
-      for different next actions:</Prose>
+    <Prose>The pattern is not tied to one exact cutoff, but trying many cutoffs until one looks dramatic would
+      turn chance variation into a story. Treat this explorer as development exploration: any slice you choose
+      after looking needs a fresh evaluation before it becomes a claim. What could explain a persistent error?
+      There are several distinguishable hypotheses, and they call for different next actions:</Prose>
 
     <Table caption="Reading an error pattern as a hypothesis with a next step"
       headings={['Observed pattern', 'Plausible hypothesis', 'Next discriminating action']}
@@ -358,8 +363,8 @@ const endToEndContent = {
           'Inspect group metadata and raw records; acquire representative validation data'],
         ['Confident mistakes cluster around suspect labels',
           'Label convention or annotation issue, among other possibilities',
-          'Review original records without replacing labels merely to agree with the model'],
-        ['A new feature fixes many cases but breaks a coherent subgroup',
+          'Review the source records without replacing labels merely to agree with the model'],
+        ['A further feature fixes many cases but breaks a coherent subgroup',
           'Useful information with a changed decision surface',
           'Quantify both directions and investigate the subgroup\'s decision costs'],
       ]}
@@ -370,37 +375,29 @@ const endToEndContent = {
     {/* ============================================================ section 6 */}
     <H2 id={headingId(headings[5])}>{headings[5]}</H2>
 
-    <Prose>Under our declared primary metric, the choice is made by reading the validation balanced accuracies
-      and taking the best. That reading is what turns a validation measurement into a selection criterion. Change
-      the candidates or criterion below to see the choice update, then inspect the report for the study's
-      declared comparison.</Prose>
+    <Prose>Under the declared primary metric the choice is made by reading the validation balanced accuracies
+      and taking the best, which selects the three-feature linear model with a selection criterion
+      of <Score record={asSelectionCriterion(linearThree.validationBalancedAccuracy)} />. That reading is what
+      turns a validation measurement into a selection criterion. The decision is now frozen: the selected
+      model&apos;s fitted scaler and coefficients remain exactly those learned on
+      the {endToEndData.contract.trainRows} training rows. The study then opens
+      the {endToEndData.contract.testRows}-row test set once; the last four lines of the program&apos;s output in
+      section 4 are that report.</Prose>
 
-    <FreezeAndReportLab />
+    <Table caption={`The held-out confusion matrix for the ${NAMES[heldOut.selected]} model, rows actual and columns predicted`}
+      headings={['Actual cultivar', 'Predicted 0', 'Predicted 1', 'Predicted 2', 'Support']}
+      rows={heldOut.confusion.map((row, index) => [
+        `Actual ${index}`, ...row.map(String),
+        String(row.reduce((sum, value) => sum + value, 0)),
+      ])}
+      footnote={'One cultivar-2 specimen is predicted as cultivar 1; everything else is correct.'} />
 
-    <HeldOutOnly>
-     <div className="ete-heldout-report">
-      <Prose>The selected model&apos;s fitted scaler and coefficients remain exactly those learned on
-        the {endToEndData.contract.trainRows} training rows. Opening
-        the {endToEndData.contract.testRows}-row test set once gives the last four lines the study program
-        printed:</Prose>
-      <StudyHeldOutOutput />
-
-      <Table caption={`The held-out confusion matrix for ${candidateByKey[heldOut.selected].short}, `
-        + 'rows actual and columns predicted'}
-        headings={['Actual cultivar', 'Predicted 0', 'Predicted 1', 'Predicted 2', 'Support']}
-        rows={heldOut.confusion.map((row, index) => [
-          `Actual ${index}`, ...row.map(String),
-          String(row.reduce((sum, value) => sum + value, 0)),
-        ])}
-        footnote={'One cultivar-2 specimen is predicted as cultivar 1; everything else is correct.'} />
-
-      <Prose>That is <Count part={heldOut.correct} whole={heldOut.total} role="held-out" noun="correct" />, an
-        accuracy of <Score record={heldOut.accuracy} /> and a balanced accuracy
-        of <Score record={heldOut.balancedAccuracy} />. The held-out estimate happens to exceed the validation
-        estimate of <Score record={linearThree.validationBalancedAccuracy} />. A test set is not required to
-        score worse: its cases are different and the estimate varies with sampling.</Prose>
-     </div>
-    </HeldOutOnly>
+    <Prose>That is <Count part={heldOut.correct} whole={heldOut.total} role="held-out" noun="correct" />, an
+      accuracy of <Score record={heldOut.accuracy} /> and a balanced accuracy
+      of <Score record={heldOut.balancedAccuracy} />. The held-out estimate happens to exceed the validation
+      estimate of <Score record={linearThree.validationBalancedAccuracy} />. A test set is not required to
+      score worse: its cases are different and the estimate varies with sampling. What the test set may not
+      do is send the study back to revise the model and report again on the same rows.</Prose>
 
     <Prose>Would refitting on all {endToEndData.contract.trainRows + endToEndData.contract.validationRows}
       {' '}development rows be wrong? No, if specified before test evaluation. It would produce a different
@@ -408,39 +405,35 @@ const endToEndContent = {
       model. This study keeps the training-only fitted model so that its development diagnostics and its final
       report refer to the same artifact. Do not silently switch between those protocols.</Prose>
 
-    <HeldOutOnly placeholder={'The compact final report quotes the held-out result, so it opens with the rest '
-      + 'of the report above.'}>
-      <Callout title="A compact final report someone else could reproduce">
-        We evaluated cultivar classification within the supplied {endToEndData.provenance.rows}-specimen Wine
-        collection. A fixed stratified {endToEndData.contract.trainRows}/{endToEndData.contract.validationRows}/
-        {endToEndData.contract.testRows} train/validation/test protocol compared a majority baseline,
-        two-feature logistic regression, a bounded two-feature forest and three-feature logistic regression.
-        Validation balanced accuracy selected the three-feature
-        model (<Score record={asSelectionCriterion(linearThree.validationBalancedAccuracy)} />). Its added
-        flavanoid input fixed {change.repaired.length} and broke {change.broken.length} validation predictions
-        relative to the two-feature linear model; the low-colour slice worsened
-        from {lowerSlice.referenceErrors}/{lowerSlice.slice.n} to {lowerSlice.candidateErrors}/{lowerSlice.slice.n}
-        {' '}errors. The selected training-only fitted pipeline achieved test
-        accuracy <Count part={heldOut.correct} whole={heldOut.total} role="held-out" /> and balanced
-        accuracy <Score record={heldOut.balancedAccuracy} />. The source file, split IDs, software versions and
-        settings accompany the report. Broader winery or future-vintage performance requires representative
-        metadata and evaluation.
-      </Callout>
-    </HeldOutOnly>
+    <Callout title="A compact final report someone else could reproduce">
+      We evaluated cultivar classification within the {endToEndData.provenance.rows}-specimen Wine collection. A
+      fixed stratified {endToEndData.contract.trainRows}/{endToEndData.contract.validationRows}/<wbr />
+      {endToEndData.contract.testRows} train/validation/test protocol compared a majority baseline,
+      two-feature logistic regression, a bounded two-feature forest and three-feature logistic regression.
+      Validation balanced accuracy selected the three-feature
+      model (<Score record={asSelectionCriterion(linearThree.validationBalancedAccuracy)} />). Its added
+      flavanoid input fixed {change.repaired.length} and broke {change.broken.length} validation predictions
+      relative to the two-feature linear model; the low-colour slice worsened
+      from {lowerSlice.referenceErrors}/{lowerSlice.slice.n} to {lowerSlice.candidateErrors}/{lowerSlice.slice.n}
+      {' '}errors. The selected training-only fitted pipeline achieved test
+      accuracy <Count part={heldOut.correct} whole={heldOut.total} role="held-out" /> and balanced
+      accuracy <Score record={heldOut.balancedAccuracy} />. The source file, split IDs, software versions and
+      settings accompany the report. Broader winery or future-vintage performance requires representative
+      metadata and evaluation.
+    </Callout>
 
     <Prose>This is a worked reporting example, not a suggested claim about wine production. Keep the
       implementation details that affect reproducibility beside the artifact: input schema, units, class
-      encoding, fitted transformations, model settings, split IDs, seeds and versions — for this study, NumPy
+      encoding, fitted transformations, model settings, split IDs, seeds and versions; for this study, NumPy
       {' '}{endToEndData.versions.numpy}, scikit-learn {endToEndData.versions.sklearn} and Python
       {' '}{endToEndData.versions.python}. Model cards provide a useful framework for recording intended use,
-      evaluation and limitations, and the source paper also emphasizes evaluation across relevant
-      groups.</Prose>
+      evaluation and limitations, and their authors also emphasize evaluation across relevant groups.</Prose>
 
     {/* ============================================================ section 7 */}
     <H2 id={headingId(headings[6])}>{headings[6]}</H2>
 
     <Prose>Maintain an experiment record with the hypothesis, the changed factor, the evidence already
-      consumed, the result, the decision and the next action. You do not need a new framework for every run; a
+      consumed, the result, the decision and the next action. You do not need a framework for every run; a
       small table is enough.</Prose>
 
     <Table caption="This study's own experiment record"
@@ -451,7 +444,7 @@ const endToEndContent = {
           'Useful small gain; compare against the added measurement'],
         ['Add flavanoids, same linear family', 'Training and validation',
           `${change.repaired.length} repaired, ${change.broken.length} broken`,
-          'Select under balanced accuracy; retain the subgroup regression in the report'],
+          'Select under balanced accuracy; report the subgroup regression'],
         ['Final selected pipeline', 'Test, used for reporting',
           'Reported once, after the candidate was frozen',
           'Record the frozen result; use fresh evaluation for later tuning'],
@@ -465,13 +458,13 @@ const endToEndContent = {
       inputs and eventual outcomes will be monitored. A dropped column or a unit change can break the chain
       even if the classifier&apos;s coefficients are untouched. Save and apply the whole fitted pipeline, and
       validate the incoming schema before prediction.</Prose>
-    <div data-constructed-fixture="Original unit-conversion illustration, not Wine measurements">
-      <Prose>For an invented mass feature, suppose the fitted scaler expects grams with mean 10 and scale 2.
-        A 12-gram input becomes (12−10)/2=1. If an upstream sensor switches to milligrams and sends 12,000 under
-        the same field name, the unchanged scaler produces 5,995. The object has not changed; the measurement
-        contract has. A schema that checks only “is this a number?” misses the failure. Store the unit, permitted
-        range and explicit conversion with the feature definition, and keep the training-time transformation attached.</Prose>
-    </div>
+
+    <Prose>For an invented mass feature, suppose the fitted scaler expects grams with mean 10 and scale 2.
+      A 12-gram input becomes (12 − 10)/2 = 1. If an upstream sensor switches to milligrams and sends 12,000
+      under the same field name, the same fitted scaler produces 5,995. The object has not changed; the
+      measurement contract has. A schema that checks only “is this a number?” misses the failure. Store the
+      unit, permitted range and explicit conversion with the feature definition, and keep the training-time
+      transformation attached.</Prose>
 
     <Prose>The next module starts
       with <a href="/learn/path/full-curriculum/perceptrons-neurons-activation-functions?module=deep-learning-fundamentals">Perceptrons,
@@ -488,11 +481,11 @@ const endToEndContent = {
 
     <H3>A small test is uncertain, even when the score looks impressive</H3>
 
-    <Prose>Think of a confidence interval as a set of candidate population rates that the observed count does not
-      rule out under a stated sampling model. For each candidate rate p, an independent binomial sample has
-      standard deviation <Math>{'\\sqrt{p(1-p)/n}'}</Math> in its observed fraction. Wilson's construction keeps
-      candidate rates satisfying <Math>{'|\\hat p-p|\\le z\\sqrt{p(1-p)/n}'}</Math>. Notice that the uncertainty
-      on the right uses the candidate p, not simply the observed fraction. Solving this inequality gives the
+    <Prose>Think of a confidence interval as a set of candidate population rates that the observed count does
+      not rule out under a stated sampling model. For each candidate rate p, an independent binomial sample has
+      standard deviation <Math>{'\\sqrt{p(1-p)/n}'}</Math> in its observed fraction. Wilson&apos;s construction
+      keeps candidate rates satisfying <Math>{'|\\hat p-p|\\le z\\sqrt{p(1-p)/n}'}</Math>. The uncertainty on
+      the right uses the candidate p, not simply the observed fraction. Solving this inequality gives the
       center and radius below. This is inversion of an approximate score test, not posterior probability that
       a fixed unknown rate lies in this particular interval.</Prose>
 
@@ -502,42 +495,33 @@ const endToEndContent = {
     <MathBlock>{'\\begin{gathered}c=\\frac{\\hat p+z^2/(2n)}{1+z^2/n},\\\\'
       + 'r=\\frac{z\\sqrt{\\hat p(1-\\hat p)/n+z^2/(4n^2)}}{1+z^2/n},\\end{gathered}'}</MathBlock>
 
-    <Prose>and reports <Math>{'c\\pm r'}</Math>.</Prose>
-    <PerfectSampleIntervalFigure />
+    <Prose>and reports <Math>{'c\\pm r'}</Math>. How wide is that for a perfect small sample, and for this
+      study&apos;s held-out count?</Prose>
 
-    <HeldOutOnly placeholder={'This scale check is computed from the held-out accuracy, so it opens with the '
-      + 'report in section 6.'}>
-      {/* Badged, because these bounds are computed from the held-out accuracy
-          and section 8 goes on to warn against misattributing the interval.
-          A learner reading it most needs to know what kind of evidence it is. */}
-      <Prose>With <Math>{'k=35'}</Math>, <Math>{'n=36'}</Math> and <Math>{'z=1.96'}</Math>, it is
-        approximately [<Score record={wilsonBound(wilson.lower)} digits={3} />,{' '}
-        <Score record={wilsonBound(wilson.upper)} digits={3} />]. That is a useful scale check for
-        the accuracy estimate under an independent common-probability model. Our stratified three-class
-        sampling fixes class counts, so a formal interval targeted to that design, or to balanced accuracy,
-        would have to account for the sampling and the class weights. Do not attach this binomial interval to
-        balanced accuracy by renaming its axis.</Prose>
-    </HeldOutOnly>
+    <PerfectSampleIntervalFigure heldOut={heldOut.wilson} />
+
+    <Prose>With <Math>{'k=35'}</Math>, <Math>{'n=36'}</Math> and <Math>{'z=1.96'}</Math>, the interval is
+      approximately [<Score record={wilsonBound(wilson.lower)} digits={3} />,{' '}
+      <Score record={wilsonBound(wilson.upper)} digits={3} />]. That is a useful scale check for the accuracy
+      estimate under an independent common-probability model. Our stratified three-class sampling fixes class
+      counts, so a formal interval targeted to that design, or to balanced accuracy, would have to account for
+      the sampling and the class weights. Do not attach this binomial interval to balanced accuracy by renaming
+      its axis.</Prose>
 
     <Prose>For model comparisons, pairing matters. On the development rows the three-feature and two-feature
       models agree on {change.total - change.repaired.length - change.broken.length} of {change.total}
       {' '}specimens. The informative changed cases are the {change.repaired.length} repairs and
       the {change.broken.length} new error. Treating two accuracy estimates as independent discards that
       pairing. A paired bootstrap resamples the same row indices for both models, then recomputes their score
-      difference; dependent specimens would instead require group or block resampling. An interval around a
-      validation-selected winner also does not undo the optimism caused by the selection.</Prose>
-    <div data-constructed-fixture="Original four-case paired-loss illustration, unrelated to Wine predictions">
-      <Table caption="Pairing keeps the same case on both sides of the comparison (constructed)"
-        headings={['Case ID', 'Reference error indicator', 'Candidate error indicator', 'Repair contribution: reference − candidate']}
-        rows={[
-          ['A','0','0','0'], ['B','1','0','+1'], ['C','0','1','−1'], ['D','1','0','+1'],
-        ]} />
-      <Prose>The accuracy improvement is the mean of the last column: one quarter. A paired resample selecting
-        A, B, B and D carries both models' results for each selected ID, giving improvement three quarters.
-        Resampling the two model columns independently could compare an easy case under one model with a hard case
-        under the other; it no longer preserves their within-case relationship. This is one possible resample to
-        explain the mechanism, not a confidence interval from four cases.</Prose>
-    </div>
+      difference; dependent specimens would instead require group or block resampling. What does
+      &ldquo;the same row indices for both models&rdquo; mean in practice? Four constructed cases show it.</Prose>
+
+    <PairedResampleFigure />
+
+    <Prose>The accuracy improvement is the mean of the diff column: one quarter. The resample drawing A, B, B
+      and D carries both models&apos; results for each drawn ID, giving an improvement of three quarters. This is
+      one possible resample to explain the mechanism, not a confidence interval from four cases. An interval
+      around a validation-selected winner also does not undo the optimism caused by the selection.</Prose>
 
     <H3>More development experiments consume more development evidence</H3>
 
@@ -546,56 +530,58 @@ const endToEndContent = {
       selection process. Nested cross-validation repeats selection inside each outer training portion and
       evaluates the selected procedure on that outer holdout. It estimates the <strong>procedure</strong>, not
       just one handpicked fit; its computation and interpretation differ from repeatedly retesting the same
-      favorite model.</Prose>
-    <div data-constructed-fixture="Original finite score-noise model, not an estimate of this study's selection bias">
-      <Table caption="Selecting the larger of two unbiased scores can make the reported score optimistic"
-        headings={['Equally likely noise outcome', 'Candidate A score', 'Candidate B score', 'Selected score']}
-        rows={[
-          ['Both high','.6','.6','.6'], ['A high, B low','.6','.4','.6'],
-          ['A low, B high','.4','.6','.6'], ['Both low','.4','.4','.4'],
-        ]} />
-      <Prose>In this deliberately simple model both candidates have true score .5 and independent equally likely
-        score noise of ±.1. Each candidate's reported score averages .5, yet their selected maximum averages .55.
-        Selection favors fortunate noise along with any genuine signal. Real candidate scores often share correlated
-        errors and different true quality, so .05 is not a universal correction. An untouched outer evaluation asks
-        whether the selected procedure's advantage survives new evidence.</Prose>
-    </div>
+      favorite model. Why should selecting the best of several honest scores be optimistic at all?</Prose>
+
+    <SelectionOptimismFigure />
+
+    <Prose>Selection favors fortunate noise along with any genuine signal. Real candidate scores often share
+      correlated errors and different true quality, so .05 is not a universal correction. An untouched outer
+      evaluation asks whether the selected procedure&apos;s advantage survives fresh evidence.</Prose>
 
     <H3>A system can choose to defer</H3>
 
     <Prose>Suppose an invented binary inspection service has {looseRule.cases.length} equally weighted
-      validation cases. At one declared confidence rule it answers {looseRule.accepted} and
-      gets {looseRule.accepted - looseRule.wrong} of those correct. Coverage
-      is {looseRule.accepted}/{looseRule.cases.length} = {fixed(looseRule.coverage, 1)}; conditional error
-      among answered cases is {looseRule.wrong}/{looseRule.accepted} = {fixed(looseRule.conditionalError, 3)}.
-      At a stricter rule it answers {strictRule.accepted} and all are correct: coverage
-      {' '}{fixed(strictRule.coverage, 1)}, observed conditional error {fixed(strictRule.conditionalError, 0)}.
-      A useful comparison must include the cost and quality of the {strictRule.deferred} deferred cases&apos;
-      alternative handling. Plotting accuracy only on answered cases would hide half the work.</Prose>
+      validation cases, each with a confidence score and a recorded outcome. A rule answers every case at or
+      above its threshold and defers the rest to a person. At threshold {looseRule.threshold} it
+      answers {looseRule.accepted} and gets {looseRule.accepted - looseRule.wrong} of those right: coverage
+      is {looseRule.accepted}/{looseRule.cases.length} = {fixed(looseRule.coverage, 1)} and conditional error
+      among answered cases is {looseRule.wrong}/{looseRule.accepted} = {fixed(looseRule.conditionalError, 3)}. At
+      threshold {strictRule.threshold} it answers {strictRule.accepted}, all correct: coverage
+      {' '}{fixed(strictRule.coverage, 1)}, observed conditional error {fixed(strictRule.conditionalError, 0)}. A
+      useful comparison must include the cost and quality of the {strictRule.deferred} deferred cases&apos;
+      alternative handling; plotting accuracy only on answered cases would hide that work. Where should the
+      threshold sit, and how does the answer depend on what a wrong answer costs? Each deferral costs {strictRule.deferCost} here.</Prose>
 
     <AcceptanceCostLab />
-    <Prose>To connect the cost controls to a decision, suppose p is a justified probability that the proposed
-      automatic answer is correct. If correct answers cost zero, wrong answers cost C&gt;0 and a reliable defer path costs d≥0,
-      the automatic answer has expected cost <Math>{'C(1-p)'}</Math>. Prefer it when
-      <Math>{'p\\ge1-d/C'}</Math>, with the tie rule declared. If C=0, the automatic answer instead has zero
-      cost for every p; compare that directly with d rather than divide by zero. The lab's observed ledger measures actual wrong
-      and deferred cases; this formula instead requires probabilities valid for the relevant decision. Human errors,
-      queue delays, capacity or case-specific costs change the comparison. A high uncalibrated score cannot be
-      substituted for p merely because both are between zero and one.</Prose>
+
+    <Prose>At the default costs, moving from {looseRule.threshold} to {strictRule.threshold} removes {looseRule.wrong - strictRule.wrong} wrong
+      answer and adds {strictRule.deferred - looseRule.deferred} deferrals, and the total falls
+      from {looseRule.cost} to {strictRule.cost}. Lower the cost of a wrong answer to {cheapLoose.wrongCost} and the same
+      move raises it, from {cheapLoose.cost} to {cheapStrict.cost}. To see why, suppose p is
+      a justified probability that the proposed automatic answer is correct. If correct answers cost zero, wrong
+      answers cost C &gt; 0 and a reliable defer path costs d ≥ 0, the automatic answer has expected
+      cost <Math>{'C(1-p)'}</Math> and deferral costs d. The drawing plots both against p.</Prose>
+
+    <DeferCostFigure />
+
+    <Prose>Prefer the automatic answer when <Math>{'p\\ge1-d/C'}</Math>, with the tie rule declared. If C = 0,
+      the automatic answer instead has zero cost for every p; compare that directly with d rather than divide by
+      zero. The explorer&apos;s observed ledger counts actual wrong and deferred cases; this formula instead
+      requires probabilities valid for the relevant decision. Human errors, queue delays, capacity or
+      case-specific costs change the comparison. A high uncalibrated score cannot be substituted for p merely
+      because both are between zero and one.</Prose>
 
     <Prose>The threshold is another decision chosen on development evidence. Confidence rankings, calibration
       and acceptance rules are distinct; a high score should not be advertised as a verified probability
-      without calibration evidence. This extension connects the model to a service-level decision and to the
-      earlier <a href="/learn/path/full-curriculum/calibration-conformal-prediction?module=classical-ml">Calibration
+      without calibration evidence. This extension connects the model to a service-level decision and to
+      the <a href="/learn/path/full-curriculum/calibration-conformal-prediction?module=classical-ml">Calibration
       &amp; Conformal Prediction</a> lesson.</Prose>
 
     {/* ============================================================ section 9 */}
     <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2 id={headingId(headings[8])}>{headings[8]}</H2>
 
     <div className="lesson-exercise" data-lesson-exercise=""><Practice title="1. Reconstruct a score from changed counts"
-      constructedFixture={'an invented confusion matrix from a different study, so none of the four evidence '
-        + 'roles of this one applies to the scores derived from it'}
-      question={<>A new validation study has this confusion matrix, with rows actual and columns predicted:
+      question={<>A different validation study has this confusion matrix, with rows actual and columns predicted:
         <MathBlock>{'\\begin{pmatrix}8&2&0\\\\1&5&0\\\\0&2&2\\end{pmatrix}.'}</MathBlock>
         Compute accuracy and balanced accuracy. Which class would you inspect first if the three classes have
         equal importance?</>}
@@ -615,32 +601,31 @@ const endToEndContent = {
       <Prose>Outside the subgroup, A makes 11 of 95 errors and B makes 7 of 95. B gains four there and loses
         two in the subgroup. It improves aggregate accuracy while worsening the small subgroup. The decision
         depends on the consequences and the subgroup&apos;s relevance, along with uncertainty and whether the
-        subgroup was predeclared or discovered during exploration. A testable follow-up is a new representative
+        subgroup was predeclared or discovered during exploration. A testable follow-up is a fresh representative
         sample of that subgroup with a fixed comparison; “B is better everywhere” contradicts the given
         results.</Prose>
     </Practice></div>
 
     <div className="lesson-exercise" data-lesson-exercise=""><Practice title="3. Repair the experiment, not just the code"
-      question="A team opens test predictions, notices that large purchases fail, adds a purchase-size interaction, and reports the new score on the same test rows. No test labels enter fit. Explain what happened and propose a valid continuation."
-      hint="Draw the information arrow from the researcher to the feature decision.">
-      <Prose>Test outcomes influenced feature selection through the team. Those rows now belong to development
-        history. Keep the result as exploratory evidence and freeze the revised procedure before evaluating on
-        fresh appropriate holdout data; alternatively use a genuinely independent outer evaluation of the
-        selection procedure. Deleting the notebook cell does not erase the information consumed.</Prose>
+      question="A spam-filter team fits its classifier on training mail and freezes it. It then scores the 2,000 test emails at 50 candidate decision thresholds, keeps the threshold with the best test F1, and reports that F1 of 0.91 as the expected performance in deployment. The classifier's weights never saw a test label. Explain what happened and propose a valid continuation."
+      hint="Ask whether the threshold is part of the model, and which rows chose it.">
+      <Prose>The threshold is a fitted setting of the deployed system, and it was chosen by reading test outcomes:
+        the test emails acted as development data for that choice. Reporting the best of 50 test scores is also a
+        maximum over noisy estimates, so 0.91 is optimistic. Choose the threshold on validation data or inside an
+        inner cross-validation loop, freeze the classifier and threshold together, and estimate F1 once on fresh
+        holdout mail. The 0.91 can be kept as exploratory evidence about the threshold curve, labelled as such.</Prose>
     </Practice></div>
 
-    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="4. Guided diagnosis: inspect a different error slice"
-      question="In the supplied validation predictions, compare both linear models on the actual cultivar-1 specimens rather than the displayed colour slices. Reproduce the support and the errors, then explain why the result can coexist with the low-colour regression."
-      hint="Use (y[valid] == 1) as the mask. Cultivar and colour range are different, overlapping partitions.">
-      <Prose>Cultivar 1 has {classOneSlice.linear_two.class1.n} validation specimens. The two-feature linear
-        model makes <Count part={classOneSlice.linear_two.class1.errors} whole={classOneSlice.linear_two.class1.n}
-          role="validation" noun="wrong" /> and the three-feature model
-        makes <Count part={classOneSlice.linear_three.class1.errors} whole={classOneSlice.linear_three.class1.n}
-          role="validation" noun="wrong" />. The low-colour slice groups by a feature rather than by the label
-        and contains specimens from more than one cultivar. Overlapping subsets need not move in the same
-        direction. Record both definitions so that the figures do not imply one partition is the other — and
-        note that investigation B above will reproduce the cultivar comparison only if you group by the label,
-        which is a different control from the cutoff it offers.</Prose>
+    <div className="lesson-exercise" data-lesson-exercise=""><Practice title="4. Guided diagnosis: inspect a slice the page does not show"
+      question="Using the study program's arrays, compare the two-feature forest and the three-feature linear model on the validation specimens whose flavanoid measurement is at least 2. Reproduce the size of that slice and each model's errors in it, then explain how the result can coexist with the three-feature model's higher overall validation balanced accuracy."
+      hint={<>Flavanoids is the third column of the three-feature matrix, so a mask is <Code>three[valid, 2] &gt;= 2</Code>. Compare <Code>validation_predictions[name]</Code> with <Code>y[valid]</Code> inside the mask.</>}>
+      <Prose>The slice holds 19 validation specimens. The two-feature forest gets 3 of them wrong and the
+        three-feature linear model gets 4 wrong, so on this slice the overall winner is slightly worse. Below a
+        flavanoid value of 2 the picture reverses: the forest makes its other 3 errors there and the three-feature
+        model makes none, which is where its overall lead comes from. An aggregate ranking is an average over
+        slices that can move in opposite directions; flavanoids is also the very input the three-feature model
+        uses, so a slice defined by it is not neutral. Record the slice definition and the fact that it was
+        chosen after looking before treating it as anything more than a development hypothesis.</Prose>
     </Practice></div>
 
     <div className="lesson-exercise" data-lesson-exercise=""><Practice title="5. Deeper: assess an acceptance policy"
@@ -648,23 +633,20 @@ const endToEndContent = {
       hint="Account for both wrong automatic answers and all deferred cases.">
       <Prose>The first rule has coverage 0.75 and conditional error 0.10; its cost is 6(10) + 20(2) = 100. The
         stricter rule has coverage 0.50 and conditional error 0.05; its cost is 2(10) + 40(2) = 100. Better
-        conditional accuracy need not improve total cost. The same reversal is available in investigation C: at
-        the ten-case fixture&apos;s default costs, tightening the threshold moves cost
-        from {looseRule.cost} to {strictRule.cost}, but with a wrong answer priced at 2 rather than 10 the same
-        move goes from {cheapErrorLoose.cost} to {cheapErrorStrict.cost} — the opposite direction. The
-        calculation changes again if human errors, delay or capacity are included. Use development data to
-        choose the policy before its final evaluation.</Prose>
+        conditional accuracy need not improve total cost: the four errors it avoids save 40 units, and the 20
+        extra deferrals spend exactly 40. The calculation changes again if human errors, delay or capacity are
+        included. Use development data to choose the policy before its final evaluation.</Prose>
     </Practice></div>
 
     <div className="lesson-exercise" data-lesson-exercise=""><Practice title="6. Deliver your own reproducible study"
-      question="Before opening any new holdout outcomes, declare one additional candidate using the supplied training and development rows — for example a different fixed regularization strength for the three-feature model. State why the change should help, what remains fixed, and how you will choose. Produce a prediction table with IDs, an aggregate comparison, a paired repair and regression count, and one clearly defined development slice. Write a final paragraph separating evidence already consumed from the independent evidence your next conclusion would require."
-      hint="A useful study may reject the new candidate. Do not choose a new split seed just because it improves the result.">
+      question="Before opening any further holdout outcomes, declare one additional candidate using the study's training and development rows, for example a different fixed regularization strength for the three-feature model. State why the change should help, what stays fixed, and how you will choose. Produce a prediction table with IDs, an aggregate comparison, a paired repair and regression count, and one clearly defined development slice. Write a final paragraph separating evidence already consumed from the independent evidence your next conclusion would require."
+      hint="A useful study may reject the candidate. Do not choose a different split seed just because it improves the result.">
       <Prose><strong>Evaluation criteria.</strong> The packet should reproduce the candidate and its
         predictions from named inputs, keep preprocessing fitted on the correct training rows, state the
         selection measure, and report unfavorable results as well as gains. An acceptable conclusion is: “The
-        lower-regularization candidate did not improve the declared development score; we retain the original
-        choice. Because this lesson already disclosed its test result, this extension does not create a new
-        independent test of the modified research process.” A production continuation would reserve new,
+        lower-regularization candidate did not improve the declared development score; we keep the three-feature
+        model with C=1. Because this lesson already disclosed its test result, this extension does not create an
+        independent test of the modified research process.” A production continuation would reserve fresh,
         appropriately sampled evaluation data.</Prose>
     </Practice></div>
 
@@ -679,15 +661,14 @@ const endToEndContent = {
       <h4>Another way to learn it</h4>
       <ul>
         <li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Google
-          Machine Learning Crash Course: dividing datasets</a> — short worked explanations and
+          Machine Learning Crash Course: dividing datasets</a>: short worked explanations and
           check-your-understanding exercises about development and test roles and about duplicates. Use it
-          before section 2 if the information boundary is unfamiliar. The written page and its exercises were
-          reviewed; no video was watched.</li>
-        <li><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn: common pitfalls</a> —
+          before section 2 if the information boundary is unfamiliar.</li>
+        <li><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn: common pitfalls</a>:
           runnable wrong-and-right examples for preprocessing, selection leakage and randomness. Useful after
-          section 4; the {endToEndData.versions.sklearn} documentation was inspected.</li>
+          section 4.</li>
         <li><a href="https://www.deeplearningbook.org/contents/guidelines.html">Goodfellow, Bengio and
-          Courville, <em>Practical Methodology</em></a> — the canonical methodological chapter behind this
+          Courville, <em>Practical Methodology</em></a>: the canonical methodological chapter behind this
           topic: metrics, baselines, data needs, tuning, debugging and a complete application. Read it after
           the core. It is a 2016 treatment; its model-default recommendations and its use of the word “test”
           during tuning need to be read in their historical context, against this lesson&apos;s explicit
@@ -695,20 +676,18 @@ const endToEndContent = {
       </ul>
     </>}>
       <li><a href="https://scikit-learn.org/stable/modules/cross_validation.html">The scikit-learn
-        cross-validation guide</a> — a deeper reference for evaluating procedures and choosing splitters;
+        cross-validation guide</a>: a deeper reference for evaluating procedures and choosing splitters;
         bring the preceding module&apos;s resampling foundations.</li>
       <li><a href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm">NIST&apos;s Wilson
-        interval formulas</a> — the formula used in section 8, with its naming note. The arithmetic here is
-        calculated independently.</li>
-      <li><a href="https://arxiv.org/abs/1810.03993">Model Cards for Model Reporting</a> — the authors&apos;
-        reporting proposal, useful for turning a private experiment into an interpretable handoff. The abstract
-        and its stated reporting scope were reviewed; this lesson&apos;s report is its own worked example, not
-        a reproduction of the paper&apos;s full template.</li>
-      <li><a href={endToEndData.provenance.doi}>UCI Wine</a> — the original dataset identity, contributors and
-        licence. The supplied extraction and every change made to it are documented
-        in <a href={endToEndData.provenance.attribution}>the attribution note</a> served beside the file.</li>
+        interval formulas</a>: the formula used in section 8, with its naming note.</li>
+      <li><a href="https://arxiv.org/abs/1810.03993">Model Cards for Model Reporting</a>: the authors&apos;
+        reporting proposal, useful for turning a private experiment into an interpretable handoff. This
+        lesson&apos;s report is its own worked example, not the paper&apos;s full template.</li>
+      <li><a href={endToEndData.provenance.doi}>UCI Wine</a>: the dataset&apos;s identity, contributors and
+        licence. The file this lesson serves and every change made to it are described
+        in <a href={endToEndData.provenance.attribution}>the attribution note</a> served beside it.</li>
     </Sources>
-  </div></HeldOutProvider>,
+  </div>,
 };
 
 export default endToEndContent;

@@ -1,0 +1,104 @@
+/* Drawings and labs for Algorithm Correctness, Loop Invariants & Termination.
+   Vocabulary (docs/teaching/algorithms-data-structures/visual-vocabulary.md):
+   - An array cell is a charcoal box with a sand outline, its value in bold and its index (or #k occurrence
+     label) in small text. A boundary between cells is a thin tick in the gap.
+   - Pointer names (i, read, write, low, middle, high) are outlined tags above the boundary or cell they
+     name, with a line dropping to it: amber for the first pointer, blue for the second, sand for a third.
+   - Region roles keep one look in every drawing: an unknown or unread cell is a plain sand cell; established
+     output (kept prefix, classified 0s/1s/2s) has a light neutral fill; a cell that no longer matters
+     (rejected search position, compaction gap) is dashed and dimmed. Brackets under the cells name regions.
+   - The cell being read, compared or written has an amber outline and tint. A copied value is a dashed amber
+     arrow. A cell that contradicts the claimed region, and a counterexample state, are rose.
+   - Identity hues (blue, rose, violet, cream) follow one occurrence across rows; everything else is sand.
+   No green or olive. Text sizes are explicit classes in viewBox units; drawings are at most 350 units wide,
+   so labels stay at 12 CSS px or more in the narrowest reading column. */
+.ac-figure { font-size: .72rem; margin: 1.6em 0 1.4em; min-width: 0; max-width: 100%; color: #ddd5c6; }
+.ac-figure figcaption { margin: .4em 0 .8em; color: #cfc6b6; line-height: 1.65; }
+.ac-panel-title { margin: .9em 0 0; color: #e6dccb; font-weight: 600; line-height: 1.5; }
+.ac-panel-note { margin: .2em 0 .2em; color: #eec06a; line-height: 1.5; }
+.ac-svg { display: block; width: 100%; height: auto; margin: .45em 0; overflow: visible; }
+.ac-svg text { font-family: inherit; fill: #e6dccb; }
+.ac-svg .t13 { font-size: 13px; }
+.ac-svg .t14 { font-size: 14px; }
+.ac-svg .t15 { font-size: 15px; }
+.ac-svg .t16 { font-size: 16px; }
+.ac-svg .is-code { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; font-variant-ligatures: none; }
+.ac-svg .is-bold { font-weight: 700; }
+.ac-svg .is-dim { fill: #bfb39c; }
+.ac-svg .is-faint { fill: #8f8574; }
+.ac-svg .is-amber { fill: #eec06a; }
+.ac-svg .is-blue { fill: #8dbcf0; }
+.ac-svg .is-rose { fill: #ee9f8d; }
+.ac-svg .is-violet { fill: #c6b0f0; }
+.ac-svg .is-cream { fill: #f1e6c8; }
+.ac-svg .is-dark { fill: #1d1a15; }
+.ac-svg .ac-cell { fill: #1d1a15; stroke: #b8a988; stroke-width: 1.6; }
+.ac-svg .ac-cell.is-output { fill: #3a352c; }
+.ac-svg .ac-cell.is-proved, .ac-svg .ac-cell.is-stale { fill: none; stroke: #6f6552; stroke-dasharray: 4 3; }
+.ac-svg .ac-cell.is-empty { fill: none; stroke: #8f8574; stroke-dasharray: 5 4; }
+.ac-svg .ac-cell.is-active { fill: #3b2e16; stroke: #eec06a; stroke-width: 3; }
+.ac-svg .ac-cell.is-missed { stroke: #ee9f8d; stroke-width: 2.6; }
+.ac-svg .ac-cell.hue-blue { stroke: #8dbcf0; stroke-width: 2.4; }
+.ac-svg .ac-cell.hue-rose { stroke: #ee9f8d; stroke-width: 2.4; }
+.ac-svg .ac-cell.hue-violet { stroke: #c6b0f0; stroke-width: 2.4; }
+.ac-svg .ac-cell.hue-cream { stroke: #f1e6c8; stroke-width: 2.4; }
+.ac-svg .ac-cell.is-active.hue-blue, .ac-svg .ac-cell.is-active.hue-rose, .ac-svg .ac-cell.is-active.hue-violet, .ac-svg .ac-cell.is-active.hue-cream { stroke: #eec06a; stroke-width: 3; }
+.ac-svg .ac-tick { stroke: #8f8574; stroke-width: 1.2; }
+.ac-svg .ac-tick.is-amber { stroke: #eec06a; stroke-width: 2.4; }
+.ac-svg .ac-tick.is-blue { stroke: #8dbcf0; stroke-width: 2.4; }
+.ac-svg .ac-tick.is-sand { stroke: #d4c6a6; stroke-width: 2.4; }
+.ac-svg .ac-bracket { fill: none; stroke: #b8a988; stroke-width: 1.6; }
+.ac-svg .ac-bracket.is-dashed { stroke: #8f8574; stroke-dasharray: 4 3; }
+.ac-svg .ac-bracket.is-rose { stroke: #ee9f8d; }
+.ac-svg .ac-tag rect { fill: #2a2112; stroke: #eec06a; stroke-width: 1.6; }
+.ac-svg .ac-tag text { fill: #eec06a; }
+.ac-svg .ac-tag line { stroke: #eec06a; stroke-width: 1.6; }
+.ac-svg .ac-tag.is-blue rect { fill: #14202c; stroke: #8dbcf0; }
+.ac-svg .ac-tag.is-blue text { fill: #8dbcf0; }
+.ac-svg .ac-tag.is-blue line { stroke: #8dbcf0; }
+.ac-svg .ac-tag.is-sand rect { fill: #24211b; stroke: #d4c6a6; }
+.ac-svg .ac-tag.is-sand text { fill: #e6dccb; }
+.ac-svg .ac-tag.is-sand line { stroke: #d4c6a6; }
+.ac-svg .ac-arrow { fill: none; stroke: #b8a988; stroke-width: 1.8; }
+.ac-svg .ac-arrow.is-amber { stroke: #eec06a; stroke-width: 2.2; }
+.ac-svg .ac-arrow.is-rose { stroke: #ee9f8d; stroke-width: 2; }
+.ac-svg .ac-arrow.is-dashed { stroke-dasharray: 7 4; }
+.ac-svg .ac-node { fill: #1d1a15; stroke: #b8a988; stroke-width: 1.6; }
+.ac-svg .ac-node.is-amber { fill: #2a2112; stroke: #eec06a; stroke-width: 2; }
+.ac-svg .ac-node.is-exit { fill: #24211b; stroke: #d4c6a6; stroke-width: 1.6; }
+.ac-svg .ac-axis { stroke: #8f8574; stroke-width: 1.4; }
+.ac-svg .ac-grid { stroke: #3a352c; stroke-width: 1; }
+.ac-svg .ac-dot { fill: #d4c6a6; }
+.ac-svg .ac-dot.is-amber { fill: #eec06a; }
+.ac-svg .ac-dot.is-faint { fill: #5e574a; }
+.ac-svg .ac-dot.is-open { fill: none; stroke: #8f8574; stroke-width: 1.6; }
+.ac-svg .ac-ring { fill: none; stroke: #ee9f8d; stroke-width: 2.4; }
+.ac-svg .ac-strike { fill: none; stroke: #ee9f8d; stroke-width: 2.2; stroke-linecap: round; }
+.ac-svg .ac-block { fill: #1d1a15; stroke: #b8a988; stroke-width: 1.2; }
+.ac-svg .ac-block.is-remainder { fill: #eec06a; stroke: #eec06a; }
+.ac-svg .ac-block.is-result { fill: #3b2e16; stroke: #eec06a; stroke-width: 2; }
+.ac-svg .ac-group { fill: none; stroke: #d4c6a6; stroke-width: 1.4; }
+
+/* Labs sit inline in the reading flow (shared Investigation wrapper): drawing first, then one control row
+   and the stepper, then the live sentence. */
+.ac-lab { font-size: .72rem; min-width: 0; }
+.ac-lab .ac-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .6em .9em; margin: .4em 0 .6em; }
+.ac-lab .ac-controls label { display: grid; gap: .3em; flex: 1 1 9em; min-width: 0; font-size: .9em; }
+.ac-lab .ac-controls label.is-wide { flex: 2 1 13em; }
+.ac-lab .ac-controls input, .ac-lab .ac-controls select { width: 100%; box-sizing: border-box; }
+.ac-lab .nt-stepper { margin-top: .4em; padding-top: .6em; }
+.ac-readout { margin: .6em 0; color: #eec06a; font-weight: 600; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ac-note { margin: .5em 0; color: #cfc6b6; line-height: 1.65; }
+.ac-alert { color: #ffb7aa; margin: .4em 0; }
+.ac-obligations { margin: .6em 0; padding: 0; list-style: none; line-height: 1.6; }
+.ac-obligations li { margin: .35em 0; }
+.ac-obligations b { color: #e6dccb; }
+.ac-obligations .is-fail { color: #ffb7aa; }
+.ac-obligations .is-pass { color: #cfc6b6; }
+.ac-divisors { display: flex; flex-wrap: wrap; gap: .35em .55em; margin: .3em 0 .6em; padding: 0; list-style: none; }
+.ac-divisors li { border-bottom: 2px solid #b8913f; padding: .1em .35em; font-variant-numeric: tabular-nums; }
+.ac-lab :is(button, input, select):focus-visible { outline: 2px solid #f0c86a; outline-offset: 3px; }
+
+/* Closing practice keeps its framing: exercises, hints and solutions. */
+.correctness-practice { margin: 1.6rem 0; padding-top: 1rem; border-top: 1px solid #4a4231; }
+.correctness-practice summary { cursor: pointer; color: #efcd83; padding: .55rem 0; }

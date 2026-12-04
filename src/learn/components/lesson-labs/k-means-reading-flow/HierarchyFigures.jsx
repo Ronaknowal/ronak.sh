@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
-import { Local, Plot, Axis, Tree, Table, Numeric, Select, ArrayRow, Arrow, Scalar, Members, Bars, number, vector, palette,ThreeCoordinates,useDrawingBox } from './Drawing.jsx';
+import { Local, Plot, Axis, Tree, Table, Numeric, Select, ArrayRow, Arrow, Scalar, Members, Bars, number, vector, palette,ThreeCoordinates,useDrawingBox,After } from './Drawing.jsx';
 import { clusteringPoints, hierarchyFixtures, hierarchyTrace, cutHierarchy, activeGroups, groupDistance, length, mean, squared, scatter, sum,
   faithfulPoints, faithfulTwoGroups, faithfulStandardization, faithfulSubsample, faithfulWardLinkage, linkageTree, fitSmall, primTrace, components, chainTrace, centroidWitness } from './models.js';
 
 export function SavedFits() {
   const [row,setRow]=useState(0),raw=[[2.094,54.75],[4.298,80.285]];
   return <Local id="D23" question="Which geometry produced these recorded representatives?" controls={<Numeric label="Observed row ID" value={row} onChange={setRow} min={0} max={271}/>} reset={()=>setRow(0)}
-    readout={<>Row {row} is {vector(faithfulPoints[row])} minutes. Its retained standardized-fit label is C{faithfulTwoGroups.labels[row]}; its raw-fit row label was not retained. The aggregate four changed memberships do not supply four row IDs.</>}>
-    <div className="km-lanes"><div><Plot independentAxes points={faithfulPoints} centers={raw} selected={row} showRows={false} title="Recorded raw-unit fit; row memberships unavailable" box={[1,6,40,100]} units={['duration (min)','wait (min)']}/><Table caption="Recorded raw aggregate; rounded centers" headers={['group','center (min)','count']} rows={raw.map((center,i)=>[`C${i}`,vector(center),[100,172][i]])}/></div>
-      <div><Plot independentAxes points={faithfulPoints} centers={faithfulTwoGroups.centers} labels={faithfulTwoGroups.labels} selected={row} showRows={false} title="Recorded standardized fit, shown back in minutes" box={[1,6,40,100]} units={['duration (min)','wait (min)']}/><Table caption="Retained standardized aggregate; centers rounded to four decimals" headers={['group','center (min)','count']} rows={faithfulTwoGroups.centers.map((center,i)=>[`C${i}`,vector(center),faithfulTwoGroups.sizes[i]])}/></div></div>
+    readout={<>Row {row} is {vector(faithfulPoints[row])} minutes. Its saved standardized-fit label is C{faithfulTwoGroups.labels[row]}; its raw-fit row label was not saved. The aggregate four changed memberships do not supply four row IDs.</>}>
+    <div className="km-lanes"><div><Plot independentAxes points={faithfulPoints} centers={raw} selected={row} showRows={false} title="Recorded raw-unit fit; row memberships unavailable" box={[1,6,40,100]} units={['duration (min)','wait (min)']}/><Table inspect caption="Recorded raw aggregate; rounded centers" headers={['group','center (min)','count']} rows={raw.map((center,i)=>[`C${i}`,vector(center),[100,172][i]])}/></div>
+      <div><Plot independentAxes points={faithfulPoints} centers={faithfulTwoGroups.centers} labels={faithfulTwoGroups.labels} selected={row} showRows={false} title="Recorded standardized fit, shown back in minutes" box={[1,6,40,100]} units={['duration (min)','wait (min)']}/><Table inspect caption="Saved standardized aggregate; centers rounded to four decimals" headers={['group','center (min)','count']} rows={faithfulTwoGroups.centers.map((center,i)=>[`C${i}`,vector(center),faithfulTwoGroups.sizes[i]])}/></div></div>
   </Local>;
 }
 export function RoundedQuery() {
@@ -16,9 +16,9 @@ export function RoundedQuery() {
   const transform=row=>row.map((value,i)=>(value-state.mean[i])/state.scale[i]);
   const q=[duration,wait],z=transform(q),centers=faithfulTwoGroups.centers.map(transform),distances=centers.map(center=>squared(z,center)),label=distances[1]<distances[0]?1:0;
   return <Local id="D24" question="Which learned cells stay fixed for a separate query?" controls={<><Numeric label="Query duration (min)" value={duration} onChange={setDuration} min={1} max={6} step={.1}/><Numeric label="Query wait (min)" value={wait} onChange={setWait} min={30} max={120} step={1}/></>} reset={()=>{setDuration(3.6);setWait(79);}}
-    readout={<>The rounded-center projection assigns query {vector(q)} to C{label} with squared standardized distance {number(distances[label])}. It is new arithmetic over retained rounded centers, not an exact call to the unavailable unrounded historical model.</>}>
-    <ArrayRow label="query in original minutes" values={q}/><ArrayRow label="fixed training mean" values={state.mean}/><ArrayRow label="fixed population scale" values={state.scale}/><Arrow label="(query − training mean) / training scale"/><ArrayRow label="standardized query" values={z}/>
+    readout={<>The rounded-center projection assigns query {vector(q)} to C{label} with squared standardized distance {number(distances[label])}. It is new arithmetic over saved rounded centers, not an exact call to the unsaved unrounded model.</>}>
     <Plot points={[]} centers={centers} query={z} title="Rounded centers transformed through saved scaler" edges={centers.map((center,i)=>({a:z,b:center,color:palette[i],strong:i===label}))} units={['standardized duration','standardized wait']}/>
+    <ArrayRow label="query in original minutes" values={q}/><ArrayRow label="fixed training mean" values={state.mean}/><ArrayRow label="fixed population scale" values={state.scale}/><Arrow label="(query − training mean) / training scale"/><ArrayRow label="standardized query" values={z}/>
     <ArrayRow label="candidate squared distances" values={distances} selected={label}/><Arrow label="nearest center; lower-ID tie"/><Scalar label="projection label" value={`C${label}`}/>
   </Local>;
 }
@@ -75,20 +75,23 @@ export function WardAndLloyd() {
   </Local>;
 }
 function LinkageAnatomy({tree,node,rotation}) {
-  const {ref,width,font}=useDrawingBox(),w=Math.max(width,32*font),h=27*font,fields=[['left child',node.left],['right child',node.right],['height',number(node.height)],['leaf count',node.size]],order=rotation?[node.right,node.left]:[node.left,node.right];
-  const childX=new Map(order.map((id,i)=>[id,w*(i?.72:.28)])),rootX=w/2,rootY=11*font,baseline=20*font,scale=(baseline-rootY)/Math.max(node.height,1e-12),childY=id=>baseline-tree.nodes[id].height*scale;
-  const fieldX=i=>w*(i+.5)/4,fieldBottom=4.5*font,colors=[palette[0],palette[1],'#e2b55a',palette[2]],bracketY=24*font;
-  return <div ref={ref}><p>Four stored cells connect to this actual node’s child ports, measured height and descendant count. Rotating the picture moves child ports while their stored IDs stay fixed.</p><div className="km-scroll" tabIndex={0} role="region" aria-label="Linkage cells connected to branch anatomy"><svg width={w} height={h} role="img" aria-label={`Stored row fields connected to persistent node ${node.id}, its two children, vertical height and all ${node.size} descendants`}>
-    {fields.map(([label,value],i)=><g key={label}><rect x={fieldX(i)-3.4*font} y={font} width={6.8*font} height={3.5*font} fill="#202025" stroke={colors[i]}/><text x={fieldX(i)} y={2.4*font} fontSize={font} textAnchor="middle" fill={colors[i]}>{label}</text><text x={fieldX(i)} y={3.7*font} fontSize={font} textAnchor="middle" fill="#eee">{value}</text></g>)}
-    {[node.left,node.right].map((id,i)=><path key={id} data-field-wire={i===0?'left':'right'} d={`M${fieldX(i)} ${fieldBottom}V${(6+i)*font}H${childX.get(id)}V${childY(id)}`} fill="none" stroke={colors[i]} strokeDasharray="5 4"/>)}
-    <path data-field-wire="height" d={`M${fieldX(2)} ${fieldBottom}V${8*font}H${font*2}V${rootY}`} fill="none" stroke={colors[2]} strokeDasharray="5 4"/>
-    <path data-field-wire="count" d={`M${fieldX(3)} ${fieldBottom}H${w-font}V${bracketY}H${rootX}`} fill="none" stroke={colors[3]} strokeDasharray="5 4"/>
-    <path d={`M${2*font} ${rootY}V${baseline}M${1.6*font} ${rootY}H${2.4*font}M${1.6*font} ${baseline}H${2.4*font}`} fill="none" stroke={colors[2]} strokeWidth="2"/><text x={3*font} y={(rootY+baseline)/2} fill={colors[2]} fontSize={font}>{number(node.height)}</text><text x={2*font} y={baseline+1.5*font} fill={colors[2]} fontSize={font}>0</text>
+  // Field cells are an HTML row whose colours mark the part each cell describes;
+  // the drawing below is sized to the column, so nothing pans.
+  const {ref,width,font}=useDrawingBox(),size=Math.max(12,font*.75),w=width,colors=[palette[0],palette[1],'#e2b55a',palette[2]],order=rotation?[node.right,node.left]:[node.left,node.right];
+  const rootY=2.4*size,baseline=9*size,bracketY=baseline+2.2*size,h=bracketY+2.2*size,scale=(baseline-rootY)/Math.max(node.height,1e-12),childY=id=>baseline-tree.nodes[id].height*scale;
+  const childX=new Map(order.map((id,i)=>[id,w*(i?.82:.4)])),rootX=(childX.get(order[0])+childX.get(order[1]))/2,barX=size*.9,childColor=id=>id===node.left?colors[0]:colors[1];
+  return <div ref={ref}><p>The four stored cells of this row describe the node drawn below; each cell's colour marks its part. Rotating the picture moves the child ports while their stored IDs stay fixed.</p>
+    <ArrayRow label={`linkage row → node ${node.id}`} values={[`left child ${node.left}`,`right child ${node.right}`,`height ${number(node.height)}`,`leaf count ${node.size}`]} colors={colors}/>
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`Persistent node ${node.id}, its two children, vertical height and all ${node.size} descendants`} style={{display:'block',maxWidth:'100%'}}>
+    <path d={`M${barX} ${rootY}V${baseline}M${barX-.4*size} ${rootY}H${barX+.4*size}M${barX-.4*size} ${baseline}H${barX+.4*size}`} fill="none" stroke={colors[2]} strokeWidth="2"/>
+    <text x={size*.2} y={rootY-.6*size} fill={colors[2]} fontSize={size}>h = {number(node.height)}</text><text x={barX+.5*size} y={baseline+.35*size} fill={colors[2]} fontSize={size}>0</text>
     <path d={`M${childX.get(order[0])} ${childY(order[0])}V${rootY}H${childX.get(order[1])}V${childY(order[1])}`} fill="none" stroke="#ddd" strokeWidth="2"/>
-    <circle cx={rootX} cy={rootY} r={font*.3} fill="#e2b55a"/><text x={rootX} y={rootY-font*.6} fontSize={font} fill="#ddd" textAnchor="middle">node {node.id}</text>
-    {order.map(id=><g key={id}><circle cx={childX.get(id)} cy={childY(id)} r={font*.3} fill={id===node.left?colors[0]:colors[1]}/><text x={childX.get(id)} y={childY(id)+1.4*font} textAnchor="middle" fontSize={font} fill="#ddd">child {id}</text><text x={childX.get(id)} y={baseline+2.8*font} textAnchor="middle" fontSize={font} fill="#ddd">{tree.nodes[id].members.map(i=>`P${i}`).join('/')}</text></g>)}
-    <path d={`M${w*.18} ${bracketY-font*.5}V${bracketY}H${w*.82}V${bracketY-font*.5}`} fill="none" stroke={colors[3]} strokeWidth="2"/><text x={rootX} y={bracketY+1.5*font} fontSize={font} fill={colors[3]} textAnchor="middle">{node.size} descendant leaves</text>
-  </svg></div><p>A child port can already stand for a subtree: its displayed vertical position uses that child’s actual stored height. The complete branch drawing below preserves those internal branches. Horizontal spacing and leader paths are layout.</p></div>;
+    <circle cx={rootX} cy={rootY} r={size*.3} fill="#e2b55a"/><text x={rootX+.5*size} y={rootY-.6*size} fontSize={size} fill="#ddd">node {node.id}</text>
+    {order.map(id=><g key={id}><circle cx={childX.get(id)} cy={childY(id)} r={size*.3} fill={childColor(id)}/><text x={childX.get(id)} y={childY(id)+1.3*size} textAnchor="middle" fontSize={size} fill={childColor(id)} stroke="#080809" strokeWidth="3" paintOrder="stroke">{id}</text></g>)}
+    <path d={`M${w*.18} ${bracketY-size*.5}V${bracketY}H${w*.88}V${bracketY-size*.5}`} fill="none" stroke={colors[3]} strokeWidth="2"/><text x={w*.53} y={bracketY+1.3*size} fontSize={size} fill={colors[3]} textAnchor="middle">{node.size} descendant leaves</text>
+  </svg>
+  <After><ArrayRow label="members under each child" values={order.map(id=>`${id}: ${tree.nodes[id].members.map(i=>`P${i}`).join('/')}`)} colors={order.map(childColor)}/>
+  <p>Each child is labelled with its node ID. A child port can already stand for a subtree: its vertical position uses that child’s actual stored height. The complete branch drawing below preserves those internal branches. Horizontal spacing is layout.</p></After></div>;
 }
 export function LinkageRow() {
   const [row,setRow]=useState(0),[rotate,setRotate]=useState('normal'),tree=hierarchyTrace(clusteringPoints),node=tree.merges[row];
@@ -102,11 +105,11 @@ export function TiedCuts() {
   return <Local id="D33" question="Why can a tied height cut skip an exact group count?" controls={<><Select label="Stored linkage rule" value={method} onChange={value=>{setMethod(value);setHeight(0);setCount(6);}} options={['single','complete','average','ward']}/><Select label="Cut operation" value={policy} onChange={setPolicy} options={[['height','inclusive height'],['count','exact merge-count prefix']]}/>
     {policy==='height'?<Numeric label="Inclusive threshold" value={height} onChange={setHeight} min={0} max={maximum} step="any"/>:<Numeric label="Requested exact count" value={count} onChange={setCount} min={1} max={6}/>}</>} reset={()=>{setMethod('ward');setPolicy('height');setHeight(0);setCount(6);}}
     readout={<>This {policy==='height'?'inclusive-height':'count-prefix'} operation includes {cut.mergesUsed} joins and returns {cut.count} groups. At the stored tied Ward height √.5, both joins enter together: five groups become three; exact four groups selects a stored tie order.</>}>
-    <Tree tree={tree} prefix={5} threshold={policy==='height'?height:undefined}/><Members groups={cut.groups}/>
+    <Tree tree={tree} prefix={5} threshold={policy==='height'?height:undefined} leafColors={cut.labels.map(group=>palette[group%palette.length])}/><Members groups={cut.groups}/>
     <Table caption="Endpoint contracts are separate API operations" headers={['API','height endpoint','count meaning']} rows={[
       ['fcluster(distance)','≤','threshold components'],['cut_tree(height)','<','strict threshold'],['Agglomerative distance_threshold','<','strict threshold'],['stored merge prefix','not a height','exact requested count'],['fcluster(maxclust=4)','not exact count','at most four; recorded tied result three'],
     ]}/>
-    <ArrayRow label="Exact stored boundary values for numeric entry" values={tree.merges.map(row=>String(row.height))}/>
+    <ArrayRow label="Stored branch heights, rounded to four decimals" values={tree.merges.map(row=>number(row.height,4))}/><p className="km-exact-values">Exact values to type at a tie: <code>{tree.merges.map(row=>String(row.height)).join(', ')}</code></p>
   </Local>;
 }
 export function CondensedInterface() {
@@ -144,7 +147,7 @@ export function ReciprocalChain() {
     <Table caption={method==='ward'?'Active squared-height q matrix':'Active ordinary group-distance matrix'} headers={['active ID',...state.active.map(String)]} rows={state.active.map((id,i)=>[id,...(state.matrix[i]||[]).map(value=>method==='ward'?value*value:value)])}/>
     {state.merged&&<><ArrayRow label="real child operands before commit" values={[`A=${state.from}`,`B=${state.to}`,`nA=${state.nodes[state.from].members.length}`,`nB=${state.nodes[state.to].members.length}`]}/><Arrow label={method==='ward'?'((nA+nC)qAC+(nB+nC)qBC−nCqAB)/(nA+nB+nC)':method==='average'?'(nA dAC + nB dBC)/(nA+nB)':'max(dAC,dBC)'}/><ArrayRow label="new node and its real members" values={[state.merged.id,...state.merged.members]}/></>}
       {state.updates&&<Table caption="Actual child-to-C update operands and committed values" headers={['Other C','nA/nB/nC',method==='ward'?'qAC/qBC/qAB':'dAC/dBC/dAB','new stored value']} rows={state.updates.map(row=>[row.c,[row.nA,row.nB,row.nC],[row.ac,row.bc,row.ab],row.value])}/>}
-      <p>This executable schedule follows the complete program: after closing0→1→0, an empty chain restarts at the smallest active ID2 and closes2→3→2. Starting a valid chain from newID4 could instead walk4→2→3→2; that is a different discovery schedule, with the same reducible merge invariants.</p>
+      <p>This executable schedule follows the complete program: after closing 0→1→0, an empty chain restarts at the smallest active ID 2 and closes 2→3→2. Starting a valid chain from new ID 4 could instead walk 4→2→3→2; that is a different discovery schedule, with the same reducible merge invariants.</p>
       <Table caption="Actual discovered joins; source program sorts and reconstructs IDs" headers={['node','children','height','count']} rows={model.discovered.map(row=>[row.id,`${row.left}/${row.right}`,row.height,row.size])}/>
   </Local>;
 }
@@ -165,6 +168,7 @@ export function PairStorage() {
   </Local>;
 }
 function PairBuffer({count}) {
- const visible=Math.min(count,5);
- return <div className="km-scroll" tabIndex={0} role="region" aria-label="Upper-triangular pair slots; the browser counts rather than allocating the full buffer"><p>Each shown indexed socket represents one float64 pair entry (8 bytes). Only the first {visible} row IDs are drawn; {count>visible?'the omitted continuation is counted by the formula, not allocated.':'these are all pairs in the current small input.'}</p><table className="km-table"><thead><tr><th>i / j</th>{Array.from({length:visible},(_,i)=><th key={i}>{i}</th>)}</tr></thead><tbody>{Array.from({length:visible},(_,i)=><tr key={i}><th>{i}</th>{Array.from({length:visible},(_,j)=><td key={j}>{j>i?<span className="km-pair-slot">({i},{j})</span>:'—'}</td>)}</tr>)}</tbody></table></div>;
+ // Draw only as many row IDs as fit the column; the formula counts the rest.
+ const {ref,width,font}=useDrawingBox(),visible=Math.max(2,Math.min(count,5,Math.floor(width/(font*2.9))-1));
+ return <div className="km-pair-buffer" ref={ref} aria-label="Upper-triangular pair slots; the browser counts rather than allocating the full buffer"><p>Each shown indexed socket represents one float64 pair entry (8 bytes). Only the first {visible} row IDs are drawn; {count>visible?'the omitted continuation is counted by the formula, not allocated.':'these are all pairs in the current small input.'}</p><table className="km-table"><thead><tr><th>i / j</th>{Array.from({length:visible},(_,i)=><th key={i}>{i}</th>)}</tr></thead><tbody>{Array.from({length:visible},(_,i)=><tr key={i}><th>{i}</th>{Array.from({length:visible},(_,j)=><td key={j}>{j>i?<span className="km-pair-slot">({i},{j})</span>:'—'}</td>)}</tr>)}</tbody></table></div>;
 }

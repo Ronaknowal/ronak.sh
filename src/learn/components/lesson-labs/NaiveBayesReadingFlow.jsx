@@ -5,6 +5,7 @@ import * as Probabilities from './NaiveBayesReadingFlowProbabilities.jsx';
 import './naive-bayes-reading-flow.css';
 import { useCallback } from 'react';
 import { useCodeDownload } from '../content/LessonCodeDownloads.jsx';
+export { Sym as NaiveBayesSymbol } from './NaiveBayesReadingFlowElements.jsx';
 function SupportingFile({
   filename
 }) {
@@ -16,7 +17,7 @@ function SupportingFile({
     language: 'text',
     kind: 'asset',
     downloadUrl: source,
-    title: 'Retained offline data, schema, provenance or frozen study record',
+    title: 'Offline data, schema, provenance or saved study record',
     getText,
     inPractice
   });
@@ -80,6 +81,6 @@ export function NaiveBayesReadingFlowAssets() {
     'SPAMBASE-LICENSE.txt', 'spambase-validation-lock.json', 'spambase-frozen-state.json', 'spambase-study-results.json'];
   return <>
     {filenames.map(filename => <SupportingFile key={filename} filename={filename} />)}
-    <p>Offline data, licence, provenance and the unchanged study records are in the common file index. Save the three Python companions with nb-spambase-study.py for a clean declared study. Inspect the supplied selection, state and outcomes to reproduce this report without running another study.</p>
+    <p>Offline data, licence, provenance and the study records are in the common file index. Save the three Python companions with nb-spambase-study.py to run the declared study in a clean directory, or inspect the saved selection, state and outcomes without running it.</p>
   </>;
 }

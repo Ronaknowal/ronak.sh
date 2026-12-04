@@ -1,4 +1,4 @@
-"""Complete instructional metrics program. Constructed fixtures, never model benchmarks."""
+"""Complete instructional metrics program. Constructed teaching examples, not model benchmarks."""
 from pathlib import Path
 import json
 import numpy as np
@@ -135,7 +135,7 @@ def examples():
     precision, recall, _ = precision_recall_curve(y, score)
     core["trapezoidal_pr_area"] = float(auc(recall, precision))
     core["probability_scores"] = {}
-    for name, probability in {"original": score, "squared": score**2, "constant": np.full(8, .5)}.items():
+    for name, probability in {"given": score, "squared": score**2, "constant": np.full(8, .5)}.items():
         core["probability_scores"][name] = {"probabilities": probability.tolist(), "log_loss": float(log_loss(y, probability)),
                                           "brier": float(brier_score_loss(y, probability)),
                                           "roc_auc": float(roc_auc_score(y, probability)),
@@ -170,13 +170,13 @@ def examples():
                                            "evaluation_mean": [4]*5, "training_mean3": [3]*5,
                                            "perfect": [1,2,3,4,10]}.items()}
     regression["constant_target"] = regression_metrics([4]*5, [4]*5)
-    retrieval = {"original": retrieval_metrics([0,3,1,2,0], 3),
+    retrieval = {"displayed_order": retrieval_metrics([0,3,1,2,0], 3),
                  "changed_order": retrieval_metrics([3,0,1,2,0], 3),
                  "all_zero": retrieval_metrics([0,0,0,0,0], 3)}
     relevance = np.array([0,3,1,2,0]); scores = -np.arange(5)
     retrieval["sklearn_linear_gain"] = float(ndcg_score([relevance], [scores], k=3))
     retrieval["sklearn_exponential_gain"] = float(ndcg_score([2**relevance-1], [scores], k=3))
-    assert np.isclose(retrieval["original"]["ndcg"], retrieval["sklearn_exponential_gain"])
+    assert np.isclose(retrieval["displayed_order"]["ndcg"], retrieval["sklearn_exponential_gain"])
     prevalence = {str(pi): {"tpr": .8, "fpr": .1, "precision": (.8*pi)/(.8*pi+.1*(1-pi)),
                             "tp_per10000": .8*pi*10000, "fp_per10000": .1*(1-pi)*10000}
                   for pi in [.5,.01]}
@@ -188,11 +188,7 @@ def examples():
     assert retrieval_metrics([0,3,1,2,0], 3) == retrieval_metrics(np.array([0,3,1,2,0])[[4,1,2,3,0]], 3)
     practice_y = [1,0,1,0,1,0]; practice_score = [.9,.2,.7,.8,.1,.05]
     practice_batches = [binary_counts(practice_y[:2],practice_score[:2],.5), binary_counts(practice_y[2:],practice_score[2:],.5)]
-    practice = {"tied_ranking": threshold_curve([1,1,0,0],[.7,.4,.7,.1]),
-                "probability_losses": {str(p): {"log_loss": float(log_loss([0,1],[p,1-p])), "brier":float(brier_score_loss([0,1],[p,1-p]))} for p in [.49,.1]},
-                "r2": regression_metrics([2,4,6],[3,3,3]),
-                "retrieval": [retrieval_metrics(r,3) for r in [[0,2,1],[2,0,1]]],
-                "streaming": {"labels":practice_y,"scores":practice_score,"threshold":.5,"batches":practice_batches,
+    practice = {"streaming": {"labels":practice_y,"scores":practice_score,"threshold":.5,"batches":practice_batches,
                               "pooled":binary_counts(practice_y,practice_score,.5),
                               "pooled_f1":rates(binary_counts(practice_y,practice_score,.5))["f1"],
                               "mean_batch_f1":float(np.mean([rates(c)["f1"] for c in practice_batches]))}}
@@ -203,7 +199,7 @@ def examples():
 
 if __name__ == "__main__":
     result = examples()
-    (HERE / "metric-fixtures.json").write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
+    (HERE / "metric-results.json").write_text(json.dumps(result, indent=2, allow_nan=False), encoding="utf-8")
     print("core ROC-AUC", result["core"]["pair_auc"], "AP", result["core"]["curve"]["ap"])
     print("trapezoidal PR area", result["core"]["trapezoidal_pr_area"])
     print("AUC/AP counterexample", result["auc_ap_counterexample"])

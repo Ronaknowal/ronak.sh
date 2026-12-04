@@ -1,0 +1,294 @@
+{
+  "when": "2026-11-27T10:53:15.396Z",
+  "kernel": {
+    "sequences": 55987,
+    "replayedByPython": 55987,
+    "outputs": [
+      "18.0",
+      "15.0",
+      "NameError: name 'mean' is not defined"
+    ],
+    "means": [
+      "18.0",
+      "15.0",
+      "not defined yet"
+    ],
+    "offsets": [
+      "2",
+      "5",
+      "not defined yet"
+    ],
+    "statuses": [
+      "edited, not run",
+      "stale",
+      "current",
+      "not run in this kernel",
+      "from an earlier kernel",
+      "error"
+    ],
+    "notes": [
+      "The input cell now says offset = 5, but the kernel still holds offset 2 and mean 18.0, and the saved output still shows 18.0.",
+      "The kernel's offset is now 5. The mean and the saved output did not change: no formula links them to offset.",
+      "mean = (10 + 20 + 30) / 3 − 5 = 15.0, read from the kernel's offset.",
+      "The display printed 18.0, the kernel's stored mean. Saving the notebook keeps that text.",
+      "Restart cleared the kernel: values, offset and mean are not defined. The document still shows its old execution counts and saved output.",
+      "The input cell now says offset = 2. Editing changed only the document: the kernel and the saved output have not run.",
+      "The input cell now says offset = 5. Editing changed only the document: the kernel and the saved output have not run.",
+      "The display printed 15.0, the kernel's stored mean. Saving the notebook keeps that text.",
+      "NameError: name 'values' is not defined. No cell has written values in this kernel yet.",
+      "NameError: name 'mean' is not defined. The display reads mean from the kernel, and this kernel has none.",
+      "The kernel's offset is now 2. The mean and the saved output did not change: no formula links them to offset.",
+      "mean = (10 + 20 + 30) / 3 − 2 = 18.0, read from the kernel's offset."
+    ]
+  },
+  "programmes": {
+    "state": {
+      "ok": true,
+      "status": 0,
+      "stdout": "20\r\n20\r\nfresh kernel: cost is not defined\r\n30",
+      "stderr": ""
+    },
+    "pure": {
+      "ok": true,
+      "status": 0,
+      "stdout": "{'count': 3, 'mean': 18.0}\r\nrepeat agrees: True\r\ninput unchanged: [10, 20, 30]",
+      "stderr": ""
+    },
+    "random": {
+      "ok": true,
+      "status": 0,
+      "stdout": "fresh generators agree: True\r\nsuccessive draws agree: False\r\nmodel stream untouched: True",
+      "stderr": ""
+    },
+    "leakage": {
+      "ok": true,
+      "status": 0,
+      "stdout": "training mean: 20.0\r\nvalidation centred with training mean: [80.0]\r\nleaked mean: 40.0\r\nincorrect centred validation: [60.0]",
+      "stderr": ""
+    },
+    "manifest": {
+      "ok": true,
+      "status": 0,
+      "stdout": "saved keys: ['code_revision', 'config', 'data_sha256', 'numpy', 'python', 'result']\r\nsame data: True\r\nreplay: {'count': 3, 'mean': 18.0}\r\nsame result: True",
+      "stderr": ""
+    },
+    "replay_temperatures": {
+      "ok": true,
+      "status": 0,
+      "stdout": "identity matches: True\r\nreplay: {'count': 3, 'mean_c': 16.0}\r\nsame result: True\r\ndifferent identity: True",
+      "stderr": ""
+    },
+    "execute": {
+      "ok": null,
+      "note": "not run: nbformat and nbconvert are not installed for Python 3.12 here (no packages installed); unchanged from the reviewed version"
+    }
+  },
+  "claims": {
+    "python": "3.12.8",
+    "nameerrors": [
+      "NameError: name 'values' is not defined",
+      "NameError: name 'mean' is not defined"
+    ],
+    "dirty_display": "18000.0",
+    "clean_display": "NameError: name 'scale' is not defined",
+    "sha": {
+      "[10,20,30]": "7784d2c7",
+      "[9,20,31]": "5df413db",
+      "[10,20,60]": "703331bb",
+      "[10, 20, 30]": "15d98dad"
+    },
+    "json_int_float": [
+      "{\"calibration_c\": 3}",
+      "{\"calibration_c\": 3.0}"
+    ],
+    "offset8": {
+      "adjusted": [
+        2,
+        12,
+        22
+      ],
+      "mean": 12
+    },
+    "practice": {
+      "mean": 16,
+      "alternate": 16
+    },
+    "leakage": {
+      "train_mean": 20,
+      "centred": 80,
+      "leaked_mean": 40,
+      "leaked_centred": 60
+    },
+    "provenance_results": [
+      18,
+      18,
+      28,
+      15
+    ]
+  },
+  "leaks": {
+    "[12,18,27]": [],
+    "12, 18, 27": [],
+    "[11,19,27]": [],
+    "16.0": [],
+    "mean_c": [],
+    "calibration": [],
+    "greenhouse": [],
+    "temperature": [],
+    "°C": [],
+    "offset 8": [],
+    "offset = 8": [],
+    "[2,12,22]": [],
+    "2, 12, 22": [],
+    "12.0": [],
+    "3.0 instead": [],
+    "json.dumps": [],
+    "oldPracticePhrasesRemoved": true
+  },
+  "labs": {
+    "streams": [
+      {
+        "separate": false,
+        "extra": false,
+        "split": [
+          4
+        ],
+        "model": 8
+      },
+      {
+        "separate": false,
+        "extra": true,
+        "split": [
+          4,
+          8
+        ],
+        "model": 1
+      },
+      {
+        "separate": true,
+        "extra": false,
+        "split": [
+          4
+        ],
+        "model": 7
+      },
+      {
+        "separate": true,
+        "extra": true,
+        "split": [
+          4,
+          8
+        ],
+        "model": 7
+      }
+    ],
+    "provenance": [
+      {
+        "change": "none",
+        "complete": false,
+        "hit": true,
+        "result": 18,
+        "differs": [],
+        "data": "[10,20,30]",
+        "offset": 2
+      },
+      {
+        "change": "none",
+        "complete": true,
+        "hit": true,
+        "result": 18,
+        "differs": [],
+        "data": "[10,20,30]",
+        "offset": 2
+      },
+      {
+        "change": "sameMean",
+        "complete": false,
+        "hit": true,
+        "result": 18,
+        "differs": [
+          "data"
+        ],
+        "data": "[9,20,31]",
+        "offset": 2
+      },
+      {
+        "change": "sameMean",
+        "complete": true,
+        "hit": false,
+        "result": 18,
+        "differs": [
+          "data"
+        ],
+        "data": "[9,20,31]",
+        "offset": 2
+      },
+      {
+        "change": "data",
+        "complete": false,
+        "hit": true,
+        "result": 28,
+        "differs": [
+          "data"
+        ],
+        "data": "[10,20,60]",
+        "offset": 2
+      },
+      {
+        "change": "data",
+        "complete": true,
+        "hit": false,
+        "result": 28,
+        "differs": [
+          "data"
+        ],
+        "data": "[10,20,60]",
+        "offset": 2
+      },
+      {
+        "change": "offset",
+        "complete": false,
+        "hit": true,
+        "result": 15,
+        "differs": [
+          "offset"
+        ],
+        "data": "[10,20,30]",
+        "offset": 5
+      },
+      {
+        "change": "offset",
+        "complete": true,
+        "hit": false,
+        "result": 15,
+        "differs": [
+          "offset"
+        ],
+        "data": "[10,20,30]",
+        "offset": 5
+      },
+      {
+        "change": "code",
+        "complete": false,
+        "hit": true,
+        "result": 18,
+        "differs": [
+          "code"
+        ],
+        "data": "[10,20,30]",
+        "offset": 2
+      },
+      {
+        "change": "code",
+        "complete": true,
+        "hit": false,
+        "result": 18,
+        "differs": [
+          "code"
+        ],
+        "data": "[10,20,30]",
+        "offset": 2
+      }
+    ]
+  }
+}

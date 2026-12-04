@@ -1,6 +1,7 @@
 // Independently runnable testing examples; verified code/output pairs.
 export const testingExamples = {
 testingRed: {
+    filename: "early_return.py",
     code: `def wrong_mean(values):
     total = 0
     for value in values:
@@ -65,6 +66,7 @@ failures: 0 errors: 0
 passed: True`,
   },
 testingIsolation: {
+    filename: "mock_reader.py",
     code: `from unittest.mock import Mock
 
 def load_mean(read_text):
@@ -85,6 +87,7 @@ except OSError as error:
 OSError unavailable`,
   },
 testingIntegration: {
+    filename: "file_integration.py",
     code: `from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -105,6 +108,7 @@ mean: 21.0
 temporary directory removed: True`,
   },
 testingTolerance: {
+    filename: "temperature_checks.py",
     code: `from math import isclose
 
 def fahrenheit(celsius):

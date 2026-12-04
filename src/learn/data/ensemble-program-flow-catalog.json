@@ -51,7 +51,7 @@
   },
   {
     "id": "api-conventions",
-    "title": "Check the installed ensemble contracts",
+    "title": "Check the installed ensemble conventions",
     "question": "Which meta-feature is a probability and which is a margin? Why do stored SAMME weights differ from the signed-vote alpha?",
     "output": "sklearn: 1.9.1\nSAMME errors: [0.166667, 0.2, 0.1875]\nSAMME weights: [1.609438, 1.386294, 1.466337]\nsigned binary alpha: [0.804719, 0.693147, 0.733169]\nselected methods: ['predict_proba', 'decision_function']\nfull-refit transform shape: (8, 2)\ncolumn 0 = P(class 1); column 1 = margin: checked",
     "filename": "api-conventions.py",
@@ -101,9 +101,9 @@
   },
   {
     "id": "changed-protocol",
-    "title": "A checkable changed capstone",
-    "question": "Change the seed to 83, noise to .20 and omit the tree base. What changes in the selected rule, loss and decision cost?",
-    "output": "split sizes: 216 72 72\nline: valLL=0.704993, testLL=0.699142, Brier=0.252991, accuracy=0.430556\nneighbor: valLL=0.271679, testLL=1.243178, Brier=0.099794, accuracy=0.888889\nsoft: valLL=0.441607, testLL=0.462221, Brier=0.140547, accuracy=0.888889\nstack: valLL=0.301336, testLL=0.329349, Brier=0.092337, accuracy=0.888889\nprior: valLL=0.693147, testLL=0.693147, Brier=0.250000, accuracy=0.500000\nselected on validation: neighbor\nselected validation cost threshold: 0.333333\ntest confusion [TN,FP;FN,TP]: [[21, 15], [1, 35]]\ntest action cost: 19\nKeep this finite report separate from a guarantee of calibration or superiority.",
+    "title": "A changed comparison to report",
+    "question": "Change the seed to 47, the noise to .26, drop the neighbour base and make a missed event cost 6. What does validation select, and what do the test losses and the action cost show?",
+    "output": "split sizes: 216 72 72\nline: valLL=0.693613, testLL=0.692937, Brier=0.249895, accuracy=0.541667\ntree: valLL=1.494110, testLL=1.866263, Brier=0.149746, accuracy=0.833333\nsoft: valLL=0.538213, testLL=0.505764, Brier=0.160283, accuracy=0.833333\nstack: valLL=0.519692, testLL=0.470703, Brier=0.145863, accuracy=0.833333\nprior: valLL=0.693147, testLL=0.693147, Brier=0.250000, accuracy=0.500000\nselected on validation: stack\nselected validation cost threshold: 0.172550\ntest confusion [TN,FP;FN,TP]: [[4, 32], [1, 35]]\ntest action cost: 38\nKeep this finite report separate from a guarantee of calibration or superiority.",
     "filename": "changed-protocol.py",
     "sections": [
       13

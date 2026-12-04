@@ -1,0 +1,13 @@
+state: median 2.0 mean 2.0 variance 2.0
+       scale 1.4142135624
+vocabulary ['__missing__', 'a', 'b']
+scratch  [[5.6568542495, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 0.0]]
+ordinary [[5.6568542495, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 0.0]]
+train [3, 4, 5, 6] held [0, 1, 2]
+  predictions [1, 1, 1] correct 0/3 mean 4.5 variance 1.25
+train [0, 1, 2, 5, 6] held [3, 4]
+  predictions [0, 1] correct 1/2 mean 2.8 variance 5.36
+train [0, 1, 2, 3, 4] held [5, 6]
+  predictions [1, 1] correct 2/2 mean 2.0 variance 2.0
+fold mean 0.5 pooled 0.42857142857142855
+ordinary fold scores [0.0, 0.5, 1.0]

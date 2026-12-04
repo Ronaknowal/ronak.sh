@@ -1,0 +1,34 @@
+3.55 gap 1755 firstSvgTop->ctrl 3.55 above 1 below 0 | D05 mechanism | BUTTON:Step | One queue: pending position slots
+3.14 gap 138 firstSvgTop->ctrl 3.14 above 1 below 0 | D17 mechanism | SELECT:0.30.50.81 | ● Core expands○ Border attaches× Noise lacks core supportAmb
+3.06 gap 1457 firstSvgTop->ctrl 6.24 above 2 below 0 | D10 mechanism | INPUT: | Squares mark distance values on the common0–5 ruler. Filled 
+3 gap 1259 firstSvgTop->ctrl 3 above 1 below 0 | D09 mechanism | BUTTON:Step | C and D remain separate observations at x=1; their mutual le
+2.79 gap 98 firstSvgTop->ctrl 2.79 above 1 below 1 | D32 mechanism | INPUT: | Each edge #i → #(i+1) follows processing order: left to righ
+2.25 gap 42 firstSvgTop->ctrl 2.25 above 1 below 0 | D57 mechanism | BUTTON:Step | Stage: halo. Left owns A/B and needs halo IDs A/B/C/D. Every
+2.23 gap 42 firstSvgTop->ctrl 4.76 above 2 below 3 | D29 mechanism | BUTTON:Step | Processing permutation connects the physical IDs to the bars
+2.2 gap 1337 firstSvgTop->ctrl 2.2 above 1 below 0 | D11 mechanism | INPUT: | At ε=1, fourth-neighbour support qualifies A, B, C, D, E, F,
+1.92 gap 292 firstSvgTop->ctrl 1.92 above 1 below 0 | D12 mechanism | INPUT: | Causal roster for I
+1.75 gap 138 firstSvgTop->ctrl 2.53 above 2 below 0 | D04 mechanism | INPUT: | ● Core expands○ Border attaches× Noise lacks core supportAmb
+1.71 gap 98 firstSvgTop->ctrl 3.59 above 3 below 0 | D01 mechanism | SELECT:A (-1.75)B (-1.5)C (-1.25)D (-1)E | Selected observation P — two numeric feature cells
+1.71 gap 98 firstSvgTop->ctrl 1.71 above 1 below 0 | D07 mechanism | SELECT:Left A–D firstRight E–H first | ● Core expands○ Border attaches× Noise lacks core supportAmb
+1.71 gap 98 firstSvgTop->ctrl 3.46 above 2 below 0 | D14 mechanism | INPUT: | Every coordinate and ε is multiplied by a=1. D's interval is
+1.71 gap 98 firstSvgTop->ctrl 3.98 above 2 below 1 | D55 mechanism | INPUT: | Representative positions are zero0, half.5 and four4. Each d
+1.71 gap 98 firstSvgTop->ctrl 1.71 above 1 below 0 | D58 mechanism | INPUT: | Query at -1.5: one_component; eligible reference-core IDs {A
+1.66 gap 755 firstSvgTop->ctrl 1.66 above 1 below 1 | D15 mechanism | INPUT: | Latitude +90°, longitude λ₁ or λ₂: one physical point, angul
+1.64 gap 42 firstSvgTop->ctrl 1.64 above 1 below 1 | D30 mechanism | BUTTON:Step | Right-trim physical positions in identity order
+1.58 gap 98 firstSvgTop->ctrl 1.58 above 1 below 0 | D26 mechanism | INPUT: | Cut ε = 1 within construction cap 2 yields 2 groups and 9/10
+1.49 gap 138 firstSvgTop->ctrl 1.49 above 1 below 0 | D33 mechanism | INPUT: | Unchanged second edge: A–B has both endpoint operands
+1.45 gap 42 firstSvgTop->ctrl 3.05 above 2 below 0 | D24 mechanism | BUTTON:Step | Ordered position → stable ID; this is not a spatial axis
+1.39 gap 42 firstSvgTop->ctrl 2.42 above 2 below 0 | D31 mechanism | BUTTON:Step | Main graph counterexample: a high endpoint can still have an
+1.18 gap 98 firstSvgTop->ctrl 2.42 above 2 below 0 | D53 mechanism | INPUT: | For these group trees, filled circles mean degree greater th
+1.09 gap 98 firstSvgTop->ctrl 1.09 above 1 below 1 | D19 mechanism | SELECT:Petal length / widthSepal length  | Fixed four-feature observation0
+1.04 gap 138 firstSvgTop->ctrl 2.07 above 2 below 0 | D39 mechanism | INPUT: | Condensation minimum 3: root born 0. 0 eligible nonroot iden
+1 gap 98 firstSvgTop->ctrl 1.98 above 2 below 0 | D35 mechanism | INPUT: | Complete mutual graph; all four self-inclusive cores are 1.
+0.94 gap 42 firstSvgTop->ctrl 0.94 above 1 below 0 | D37 mechanism | BUTTON:Step | Only the newly admitted row proposes candidate improvements.
+0.94 gap 42 firstSvgTop->ctrl 0.94 above 1 below 0 | D38 mechanism | BUTTON:Step | Equal-weight event; both distance-1 edges enter together
+0.94 gap 42 firstSvgTop->ctrl 1.97 above 2 below 0 | D40 mechanism | BUTTON:Step | λ = 1: split: create qualifying child identities. At 1, ABC 
+0.93 gap 178 firstSvgTop->ctrl 3.09 above 3 below 0 | D13 mechanism | INPUT: | Copied q coordinate cells
+0.83 gap 138 firstSvgTop->ctrl 2.14 above 2 below 0 | D43 mechanism | INPUT: | Child departure x = 4: DEFGHI area 12 versus child sum 6. Pa
+0.8 gap 42 firstSvgTop->ctrl 0.8 above 1 below 0 | D23 mechanism | BUTTON:Step | Pending slot → row
+0.77 gap 42 firstSvgTop->ctrl 2.46 above 2 below 1 | D27 mechanism | BUTTON:Step | b’s closed interval [0, 4] includes all four rows; a’s [−2, 
+0.76 gap 98 firstSvgTop->ctrl 2.62 above 2 below 0 | D25 mechanism | SELECT:∞: all distances1: closed cap | Raw connecting lengths
+0.66 gap 138 firstSvgTop->ctrl 2.06 above 2 below 0 | D20 mechanism | INPUT: | Diffuse spacing δ=0.75 requires ε≥0.75. Avoiding the closed 

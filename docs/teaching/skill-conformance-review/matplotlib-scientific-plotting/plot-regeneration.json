@@ -1,0 +1,88 @@
+{
+  "python": "3.12.8",
+  "numpy": "2.4.4",
+  "matplotlib": "3.10.7",
+  "charts": [
+    {
+      "id": "curves",
+      "artifact": "training-curves.svg",
+      "viewBoxWidth": 324,
+      "svgTextElements": 16,
+      "smallestFontPt": 13,
+      "smallestPxAt340": 13.64,
+      "outputMatches": true
+    },
+    {
+      "id": "bars",
+      "artifact": "regional-revenue.svg",
+      "viewBoxWidth": 324,
+      "svgTextElements": 11,
+      "smallestFontPt": 13,
+      "smallestPxAt340": 13.64,
+      "outputMatches": true
+    },
+    {
+      "id": "scatter",
+      "artifact": "payload-latency.svg",
+      "viewBoxWidth": 324,
+      "svgTextElements": 12,
+      "smallestFontPt": 13,
+      "smallestPxAt340": 13.64,
+      "outputMatches": true
+    },
+    {
+      "id": "histogram",
+      "artifact": "histogram-density.svg",
+      "viewBoxWidth": 324,
+      "svgTextElements": 22,
+      "smallestFontPt": 13,
+      "smallestPxAt340": 13.64,
+      "outputMatches": true
+    },
+    {
+      "id": "uncertainty",
+      "artifact": "run-variation.svg",
+      "viewBoxWidth": 324,
+      "svgTextElements": 11,
+      "smallestFontPt": 13,
+      "smallestPxAt340": 13.64,
+      "outputMatches": true
+    },
+    {
+      "id": "heatmap",
+      "artifact": "confusion-counts.svg",
+      "viewBoxWidth": 324,
+      "svgTextElements": 18,
+      "smallestFontPt": 13,
+      "smallestPxAt340": 13.64,
+      "outputMatches": true
+    },
+    {
+      "id": "scales",
+      "artifact": "linear-log.svg",
+      "viewBoxWidth": 324,
+      "svgTextElements": 24,
+      "smallestFontPt": 13,
+      "smallestPxAt340": 13.64,
+      "outputMatches": true
+    },
+    {
+      "id": "residual",
+      "artifact": "residual-diagnostic.svg",
+      "viewBoxWidth": 324,
+      "svgTextElements": 19,
+      "smallestFontPt": 13,
+      "smallestPxAt340": 13.64,
+      "outputMatches": true
+    },
+    {
+      "id": "transfer",
+      "artifact": "residual-practice.svg",
+      "viewBoxWidth": 324,
+      "svgTextElements": 22,
+      "smallestFontPt": 13,
+      "smallestPxAt340": 13.64,
+      "outputMatches": true
+    }
+  ]
+}

@@ -1,478 +1,387 @@
 import { useState } from 'react';
-import {
-  coordinateFit, dropoutEnumeration, limits, modelPrediction, nonlinearInset,
-  scalarObjective, scalarSlopes, scalarSolution, termsTouchedBy,
-} from '../../data/regularization-models';
-import {
-  featureNames, inferenceFixture, rawFeatureLabels, rawFeatureRanges, rawFeatureUnits, ridgeModel,
-} from '../../data/regularization-data';
-import { Field, Investigation, NumberField, Plot, SignedBars, Table, coefficientText, curve, fixed, round, signed, useInvestigation } from './RegularizationShared.jsx';
+import { coordinateFit, dropoutEnumeration, modelPrediction, scalarObjective, scalarSolution, termsTouchedBy } from '../../data/regularization-models';
+import { featureNames, inferenceFixture, ridgeModel } from '../../data/regularization-data';
+import { Choice, Lab, Plot, Slider, Table, coefficientText, curve, fixed, round, signed } from './RegularizationShared.jsx';
 import './regularization-labs.css';
 
-const familyRatio = { ridge: 0, 'elastic net (ρ = 0.5)': 0.5, lasso: 1 };
+const familyRatio = { ridge: 0, 'elastic net, ρ = 0.5': 0.5, lasso: 1 };
+const subscript = ['₁', '₂'];
 
-/* ============================================================ §2 · I1 */
+/* ====================================================== §2 · threshold */
 
-const thresholdPresets = {
-  base: { label: 'Baseline: z = 0.4, λ = 1, lasso', z: 0.4, strength: 1, ratio: 1 },
-  crossed: { label: 'Contrast: z = 1.4', z: 1.4, strength: 1, ratio: 1 },
-  stillZero: { label: 'Null: z = −0.6', z: -0.6, strength: 1, ratio: 1 },
-  noPenalty: { label: 'Null: λ = 0', z: 0.4, strength: 0, ratio: 1 },
-  family: { label: 'Family comparison at z = 3', z: 3, strength: 1, ratio: 1 },
-};
-
-/** Where does a coefficient disappear? */
+/** Where does a coefficient disappear? Drawing, then three sliders, then the readout. */
 export function ThresholdLab() {
-  const state = useInvestigation(thresholdPresets.base);
-  const active = state.active;
-  const solution = scalarSolution(active.z, active.strength, active.ratio);
-  const slopes = scalarSlopes(solution.coefficient, active.z, active.strength, active.ratio);
-  const zeroSlopes = scalarSlopes(0, active.z, active.strength, active.ratio);
-  
-  // Whole-number bounds, so the tick labels under the plot are readable numbers.
-  const span = [Math.floor(Math.min(-1, active.z - 1.5)), Math.ceil(Math.max(1, active.z + 1.5))];
-  const objective = w => scalarObjective(w, active.z, active.strength, active.ratio).total;
-  const peak = Math.max(objective(span[0]), objective(span[1]));
+  const [z, setZ] = useState(0.4);
+  const [strength, setStrength] = useState(1);
+  const [ratio, setRatio] = useState(1);
+  const solution = scalarSolution(z, strength, ratio);
+  const span = [-4.5, 4.5];
+  const parts = w => scalarObjective(w, z, strength, ratio);
+  const best = parts(solution.coefficient);
   const zSpan = [-4, 4];
-  const mapped = z => scalarSolution(z, active.strength, active.ratio).coefficient;
-  const families = Object.entries(familyRatio).map(([name, ratio]) => ({
-    name, ratio, solution: scalarSolution(active.z, active.strength, ratio),
-  }));
-  return <Investigation
-    title="Where does a coefficient disappear?"
-    question="One normalized coefficient, one data preference z, one strength λ and one mixing fraction ρ. Move the controls to see the fitted coefficient cross the threshold or remain exactly zero."
-    note="The threshold interval is where the data preference is not strong enough to buy a nonzero coefficient. Inside it the answer is exactly zero, not a small number rounded for display."
-    onReset={state.reset}>
-    <div className="rg-controls">
-      <NumberField label="Data preference z" value={state.draft.z} min={limits.preference.minimum} max={limits.preference.maximum}
-        step="0.1" decimals={4} onChange={z => state.edit({ z })} />
-      <NumberField label="Strength λ" value={state.draft.strength} min={limits.strength.minimum} max={limits.strength.maximum}
-        step="0.1" decimals={4} onChange={strength => state.edit({ strength })} />
-      <NumberField label="Mixing fraction ρ" value={state.draft.ratio} min={limits.ratio.minimum} max={limits.ratio.maximum}
-        step="0.1" decimals={4} onChange={ratio => state.edit({ ratio })} />
-    </div>
-    <div className="rg-buttons">
-      {Object.entries(thresholdPresets).map(([key, preset]) => (
-        <button key={key} type="button" onClick={() => state.load(preset)}>{preset.label}</button>
-      ))}
-    </div>
-    <p className="rg-caption">
-      Ranges: z from {round(limits.preference.minimum)} to {round(limits.preference.maximum)}, λ from {round(limits.strength.minimum)} to
-      {' '}{round(limits.strength.maximum)}, ρ from {round(limits.ratio.minimum)} to {round(limits.ratio.maximum)}.
-      The threshold is λρ = {round(state.draft.strength * state.draft.ratio, 6)} and the denominator is
-      1 + λ(1 − ρ) = {round(1 + state.draft.strength * (1 - state.draft.ratio), 6)} for the values in the fields now.
-      A preset fills in inputs only; it never preselects the outcome.
+  const mapped = value => scalarSolution(value, strength, ratio).coefficient;
+  const families = Object.entries(familyRatio).map(([name, value]) => ({ name, value, solution: scalarSolution(z, strength, value) }));
+  const smoothAtZero = -z;
+  return <Lab title="Where does a coefficient become exactly zero?">
+    <p className="rg-key" aria-hidden="true">
+      <span><i style={{ borderColor: 'var(--rg-amber)' }} />total objective</span>
+      <span><i className="is-dashed" style={{ borderColor: 'var(--rg-blue)' }} />data cost ½(w − z)²</span>
+      <span><i className="is-dotted" style={{ borderColor: 'var(--rg-rose)' }} />penalty</span>
     </p>
-    <p className="lesson-live-note">{`S(${round(active.z, 4)}, ${round(solution.threshold, 6)}) = ${round(solution.thresholded, 9)}, divided by ${round(solution.denominator, 6)}, gives ${coefficientText(solution.coefficient, 9)}.`}</p>
-
-    {<>
-      <div className="rg-panels is-pair">
-        <div className="rg-panel">
-          <h4>The objective along the coefficient axis</h4>
-          <Plot caption="" width={300} height={170} domain={span} range={[0, peak]} padding={{
-        left: 42,
-        right: 12,
-        top: 14,
-        bottom: 30
-      }} describe={`The total objective against the coefficient w. Its minimum is at ${round(solution.coefficient, 9)} with value ${round(scalarObjective(solution.coefficient, active.z, active.strength, active.ratio).total, 9)}. The slope just left of that point is ${round(slopes.fromLeft, 6)} and just right of it ${round(slopes.fromRight, 6)}.`}>
-            {(scaleX, scaleY) => <>
-              <polyline className="rg-curve is-data" points={curve(scaleX, scaleY, span, w => scalarObjective(w, active.z, active.strength, active.ratio).data)} />
-              <polyline className="rg-curve is-penalty" points={curve(scaleX, scaleY, span, w => scalarObjective(w, active.z, active.strength, active.ratio).penalty)} />
-              <polyline className="rg-curve is-total" points={curve(scaleX, scaleY, span, objective)} />
-              <circle className="rg-mark" cx={scaleX(solution.coefficient)} cy={scaleY(objective(solution.coefficient))} r="4.5" />
-              <text x={scaleX(solution.coefficient)} y={scaleY(objective(solution.coefficient)) - 16} textAnchor="middle">w* = {round(solution.coefficient, 4)}</text>
-            </>}
-          </Plot>
-          <p>Gold: the total. Dashed green: the data term. Dotted blue: the penalty. The corner at w = 0 exists when λρ &gt; 0; without that absolute-value penalty the curve is smooth.</p>
-        </div>
-        <div className="rg-panel">
-          <h4>The data preference, and the coefficient it produces</h4>
-          <Plot caption="" width={300} height={170} domain={zSpan} range={[-4, 4]} padding={{
-        left: 42,
-        right: 12,
-        top: 14,
-        bottom: 30
-      }} valueTicks={[-4, 0, 4]} describe={`The map from the data preference z to the fitted coefficient. Between minus ${round(solution.threshold, 6)} and ${round(solution.threshold, 6)} the output is exactly zero; outside it the output is the soft-thresholded value divided by ${round(solution.denominator, 6)}. The current z is ${round(active.z, 4)} and its output is ${round(solution.coefficient, 9)}.`}>
-            {(scaleX, scaleY) => <>
-              {solution.threshold > 0 && <rect x={scaleX(-solution.threshold)} y={scaleY(3)} width={Math.max(0, scaleX(solution.threshold) - scaleX(-solution.threshold))} height={scaleY(-3) - scaleY(3)} fill="#1d2119" stroke="#9a8347" strokeDasharray="3 3" />}
-              <line className="rg-grid" x1={scaleX(zSpan[0])} x2={scaleX(zSpan[1])} y1={scaleY(0)} y2={scaleY(0)} />
-              <polyline className="rg-curve is-total" points={curve(scaleX, scaleY, zSpan, mapped, 401)} />
-              <circle className="rg-mark" cx={scaleX(active.z)} cy={scaleY(solution.coefficient)} r="4.5" />
-              <text x={scaleX(0)} y={scaleY(3) + 14} textAnchor="middle">threshold band</text>
-              <text x={scaleX(zSpan[1])} y={scaleY(0) + 26} textAnchor="end">z</text>
-            </>}
-          </Plot>
-          <p>A flat output over a whole interval of data preferences is the mechanism behind sparsity: the data term keeps changing and the answer does not.</p>
-        </div>
-      </div>
-
-      <p className="rg-readout" aria-live="polite">
-        Threshold λρ = {round(solution.threshold, 6)}, interval [{round(-solution.threshold, 6)}, {round(solution.threshold, 6)}];
-        denominator 1 + λ(1 − ρ) = {round(solution.denominator, 6)}. The coefficient is {coefficientText(solution.coefficient, 9)}.
-        {solution.coefficient === 0 ? ` At w = 0 the smooth part of the derivative is ${round(zeroSlopes.smooth, 6)}, which lies inside [−${round(solution.threshold, 6)}, ${round(solution.threshold, 6)}], so zero is the minimum.` : ` At the minimum the derivative from the left is ${round(slopes.fromLeft, 6)} and from the right ${round(slopes.fromRight, 6)}.`}
-        {solution.atEndpoint && ' This z sits on a threshold endpoint: the coefficient is zero and the subgradient condition holds with equality. The strictly convex quadratic makes zero the unique minimizer of this scalar problem.'}
-        {active.strength === 0 && ' With λ = 0 the answer is z for every ρ, so changing ρ alone does nothing here.'}
-      </p>
-
-      <Table caption="The same z and λ under three families. These are minima of three different objectives, and the smallest of them is not a way to choose a family." headings={['family', 'ρ', 'threshold λρ', 'denominator', 'coefficient']} rows={families.map(entry => [entry.name, entry.ratio, round(entry.solution.threshold, 6), round(entry.solution.denominator, 6), coefficientText(entry.solution.coefficient, 9)])} />
-    </>}
-  </Investigation>;
+    <Plot width={300} height={206} domain={span} range={[0, 8]} ticks={[-4, -2, 0, 2, 4]} valueTicks={[0, 4, 8]} xLabel="w" yLabel="cost"
+      padding={{ left: 40, right: 14, top: 26, bottom: 44 }}
+      describe={`The objective along the coefficient w for z = ${round(z, 2)}, λ = ${round(strength, 2)}, ρ = ${round(ratio, 2)}: the data cost, the penalty and their sum. The sum is smallest at w = ${round(solution.coefficient, 6)}, where it equals ${round(best.total, 6)}.`}>
+      {(scaleX, scaleY) => <>
+        <polyline className="rg-curve is-data" points={curve(scaleX, scaleY, span, w => parts(w).data)} />
+        <polyline className="rg-curve is-penalty" points={curve(scaleX, scaleY, span, w => parts(w).penalty)} />
+        <polyline className="rg-curve is-total" points={curve(scaleX, scaleY, span, w => parts(w).total)} />
+        <circle className="rg-mark" cx={scaleX(solution.coefficient)} cy={scaleY(best.total)} r="5" />
+      </>}
+    </Plot>
+    <p className="rg-caption">The dot is the smallest total, at w* = {coefficientText(solution.coefficient, 4)}. Below, the same rule applied to every data preference z from −4 to 4; the dot is the current z.</p>
+    <Plot width={300} height={216} domain={zSpan} range={[-4, 4]} ticks={[-4, -2, 0, 2, 4]} valueTicks={[-4, 0, 4]} xLabel="z" yLabel="w*"
+      padding={{ left: 40, right: 14, top: 30, bottom: 44 }}
+      describe={`The fitted coefficient against the data preference z. Between −${round(solution.threshold, 4)} and ${round(solution.threshold, 4)} the fitted coefficient is exactly zero. The current z is ${round(z, 2)}, giving ${round(solution.coefficient, 6)}.`}
+      overlay={scaleX => solution.threshold > 0 && <text x={scaleX(0)} y={14} textAnchor="middle" className="is-small">zero band ±{round(solution.threshold, 2)}</text>}>
+      {(scaleX, scaleY) => <>
+        {solution.threshold > 0 && <rect className="rg-band" x={scaleX(-solution.threshold)} y={scaleY(4)} width={Math.max(0, scaleX(solution.threshold) - scaleX(-solution.threshold))} height={scaleY(-4) - scaleY(4)} />}
+        <line className="rg-axis" x1={scaleX(-4)} x2={scaleX(4)} y1={scaleY(0)} y2={scaleY(0)} />
+        <polyline className="rg-curve is-total" points={curve(scaleX, scaleY, zSpan, mapped, 401)} />
+        <circle className="rg-mark" cx={scaleX(z)} cy={scaleY(solution.coefficient)} r="5" />
+      </>}
+    </Plot>
+    <div className="rg-controls">
+      <Slider label="Data preference z" value={z} min={-4} max={4} step={0.1} onChange={setZ} format={v => round(v, 2)} />
+      <Slider label="Strength λ" value={strength} min={0} max={3} step={0.1} onChange={setStrength} format={v => round(v, 2)} />
+      <Slider label="Mixing fraction ρ" value={ratio} min={0} max={1} step={0.1} onChange={setRatio} format={v => round(v, 2)} />
+    </div>
+    <p className="rg-readout" aria-live="polite">
+      Threshold λρ = {round(solution.threshold, 4)}; denominator 1 + λ(1 − ρ) = {round(solution.denominator, 4)}.
+      {' '}S({round(z, 2)}, {round(solution.threshold, 4)}) = {round(solution.thresholded, 6)}, so w* = {coefficientText(solution.coefficient, 6)}.
+      {solution.coefficient === 0
+        ? ` At w = 0 the data cost slopes by ${round(smoothAtZero, 4)}, which lies inside [−${round(solution.threshold, 4)}, ${round(solution.threshold, 4)}]: the corner of the penalty absorbs it, so zero is the minimum.`
+        : ` |z| exceeds the threshold, so the coefficient survives, shrunk toward zero.`}
+      {strength === 0 && ' With λ = 0 there is no penalty and w* = z for every ρ.'}
+    </p>
+    <Table caption="The same z and λ under the three families: minima of three different objectives" headings={['family', 'ρ', 'threshold λρ', 'denominator', 'w*']}
+      rows={families.map(entry => [entry.name, entry.value, round(entry.solution.threshold, 4), round(entry.solution.denominator, 4), coefficientText(entry.solution.coefficient, 6)])} />
+  </Lab>;
 }
 
-/* ============================================================ §3 · I2 */
+/* ====================================================== §3 · coordinate descent */
 
-const coordinatePresets = {
-  standard: { label: 'Four constructed rows', rows: [[1, 1, 3.4], [1, -1, 2.6], [-1, 1, -2.6], [-1, -1, -3.4]], strength: 1, ratio: 1, reversed: false },
-  changed: { label: 'Contrast: row 0 target 3.4 → 7.4', rows: [[1, 1, 7.4], [1, -1, 2.6], [-1, 1, -2.6], [-1, -1, -3.4]], strength: 1, ratio: 1, reversed: false },
-  shifted: { label: 'Null: add 7 to every target', rows: [[1, 1, 10.4], [1, -1, 9.6], [-1, 1, 4.4], [-1, -1, 3.6]], strength: 1, ratio: 1, reversed: false },
-  reordered: { label: 'Null: the same rows in a different order', rows: [[-1, -1, -3.4], [1, 1, 3.4], [-1, 1, -2.6], [1, -1, 2.6]], strength: 1, ratio: 1, reversed: false },
-  duplicate: { label: 'Two rows of duplicate sensors', rows: [[-1, -1, -2], [1, 1, 2]], strength: 1, ratio: 1, reversed: false },
-  constant: { label: 'A constant second feature', rows: [[1, 2, 3], [1, 2, 3], [-1, 2, -3], [-1, 2, -3]], strength: 1, ratio: 1, reversed: false },
+export const coordinateRowSets = {
+  orthogonal: {
+    label: 'orthogonal rows',
+    X: [[1, 1], [1, -1], [-1, 1], [-1, -1]], y: [3.4, 2.6, -2.6, -3.4],
+  },
+  correlated: {
+    label: 'correlated rows',
+    X: [[3, 2], [3, 1], [1, 1], [1, 0]], y: [13.4, 11, 9, 6.6],
+  },
 };
-const rowNames = ['row 0', 'row 1', 'row 2', 'row 3'];
+
+/** Cells and the coefficient readout use a short fixed format: three decimals,
+ * so round-off left after convergence (below 0.0005) prints as 0 and every
+ * value fits its cell. */
+const short = (value, digits) => {
+  const text = (Math.abs(value) < 0.5 * 10 ** -digits ? 0 : value).toFixed(digits).replace(/0+$/, '').replace(/\.$/, '');
+  return (text === '-0' ? '0' : text).replace('-', '−');
+};
+const cellText = value => short(value, 3);
+
+const final0 = fit => fit.weights;
+
+function CoordinateDrawing({ fit, Z, target, visit, path }) {
+  const step = visit.step;
+  const column = step.column;
+  const before = visit.residualBefore;
+  const cols = [
+    { head: 'Z₁', values: Z.map(row => row[0]), selected: column === 0 },
+    { head: 'Z₂', values: Z.map(row => row[1]), selected: column === 1 },
+    { head: 'r', values: before },
+    { head: `r${subscript[column]}`, values: step.partial, changed: true },
+    { head: 'r′', values: step.residual, changed: true },
+  ];
+  const left = 30;
+  const width = 56;
+  const gap = 5;
+  const cx = index => left + index * (width + gap);
+  const top = 64;
+  const rowHeight = 26;
+  // The plane is scaled to the range this fit visits (equal aspect, origin
+  // included), and stays fixed while the visits are stepped.
+  const plane = { x: 40, y: 206, size: 160 };
+  const xs = [0, final0(fit)[0], ...path.map(point => point[0])];
+  const ys = [0, final0(fit)[1], ...path.map(point => point[1])];
+  const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), 1) * 1.25;
+  const lowX = (Math.max(...xs) + Math.min(...xs)) / 2 - span / 2;
+  const lowY = (Math.max(...ys) + Math.min(...ys)) / 2 - span / 2;
+  const px = value => plane.x + plane.size * (value - lowX) / span;
+  const py = value => plane.y + plane.size - plane.size * (value - lowY) / span;
+  const tickStep = span > 2.6 ? 1 : 0.5;
+  const ticksFrom = low => Array.from({ length: 12 }, (_, index) => Math.ceil((low + 0.04 * span) / tickStep) * tickStep + index * tickStep)
+    .filter(value => value <= low + 0.96 * span);
+  const shown = path.slice(0, visit.index + 2);
+  const final = fit.weights;
+  const current = shown.at(-1);
+  return <svg className="rg-svg is-wide" viewBox="0 0 340 402" role="img"
+    aria-label={`Visit ${visit.index + 1}, sweep ${visit.sweep}, feature ${column + 1}. Centred columns Z₁ and Z₂, the residual r before the visit, the partial residual r${subscript[column]} that adds feature ${column + 1}'s old contribution back, and the residual r′ after the update. Below, the coefficient plane: the path of (w₁, w₂) one axis-parallel move per visit, now at (${round(current[0], 4)}, ${round(current[1], 4)}); the converged fit is (${round(final[0], 4)}, ${round(final[1], 4)}).`}>
+    <text x={cx(2) + width + gap / 2} y={16} textAnchor="middle" className="is-small">r{subscript[column]} = r + Z{subscript[column]}·w{subscript[column]} (before)</text>
+    <text x={246} y={34} textAnchor="middle" className="is-small">r′ = r{subscript[column]} − Z{subscript[column]}·w{subscript[column]} (after)</text>
+    {cols.map((col, index) => <text key={col.head} x={cx(index) + width / 2} y={56} textAnchor="middle" className={col.selected || col.changed ? 'is-strong' : undefined}>{col.head}</text>)}
+    {[0, 1, 2, 3].map(row => <text key={row} x={4} y={top + row * rowHeight + 17} className="is-muted">{row}</text>)}
+    {cols.map((col, index) => col.values.map((value, row) => <g key={`${index}-${row}`}>
+      <rect className={`rg-cell${col.selected ? ' is-selected' : ''}${col.changed ? ' is-changed' : ''}`} x={cx(index)} y={top + row * rowHeight} width={width} height={rowHeight - 3} />
+      <text x={cx(index) + width - 5} y={top + row * rowHeight + 17} textAnchor="end">{cellText(value)}</text>
+    </g>))}
+    <text x={4} y={top + 4 * rowHeight + 18} className="is-muted">t = ({target.map(cellText).join(', ')})</text>
+    {/* coefficient plane */}
+    <line className="rg-axis" x1={plane.x} x2={plane.x + plane.size} y1={py(0)} y2={py(0)} />
+    <line className="rg-axis" x1={px(0)} x2={px(0)} y1={plane.y} y2={plane.y + plane.size} />
+    <rect x={plane.x} y={plane.y} width={plane.size} height={plane.size} fill="none" stroke="var(--rg-grid)" />
+    {ticksFrom(lowX).map(value => <text key={`x${value}`} x={px(value)} y={plane.y + plane.size + 15} textAnchor="middle" className="is-small">{round(value, 1)}</text>)}
+    {ticksFrom(lowY).map(value => <text key={`y${value}`} x={plane.x - 6} y={py(value) + 4} textAnchor="end" className="is-small">{round(value, 1)}</text>)}
+    <text x={plane.x + plane.size} y={plane.y + plane.size + 31} textAnchor="end" className="is-small">w₁</text>
+    <text x={plane.x - 6} y={plane.y - 4} textAnchor="end" className="is-small">w₂</text>
+    <polyline className="rg-curve is-faint" points={path.map(point => `${px(point[0]).toFixed(2)},${py(point[1]).toFixed(2)}`).join(' ')} />
+    <polyline className="rg-curve is-total" points={shown.map(point => `${px(point[0]).toFixed(2)},${py(point[1]).toFixed(2)}`).join(' ')} />
+    <circle className="rg-mark is-hollow" cx={px(final[0])} cy={py(final[1])} r="7" />
+    <circle className="rg-mark" cx={px(current[0])} cy={py(current[1])} r="4.5" />
+    <text x={214} y={plane.y + 14}>now</text>
+    <text x={214} y={plane.y + 32}>w₁ = {cellText(current[0])}</text>
+    <text x={214} y={plane.y + 50}>w₂ = {cellText(current[1])}</text>
+    <text x={214} y={plane.y + 80} className="is-muted">ring:</text>
+    <text x={214} y={plane.y + 98} className="is-muted">converged</text>
+    <text x={214} y={plane.y + 116} className="is-muted">({cellText(final[0])}, {cellText(final[1])})</text>
+    <text x={214} y={plane.y + 146} className="is-muted">sweep {visit.sweep}</text>
+  </svg>;
+}
 
 export function CoordinateLab() {
-  const [output, setOutput] = useState('coefficient1');
-  const [row, setRow] = useState(0);
-  const [sweep, setSweep] = useState(1);
-  const state = useInvestigation(coordinatePresets.standard);
-  const active = state.active;
-  const design = active.rows.map(entry => [entry[0], entry[1]]);
-  const targets = active.rows.map(entry => entry[2]);
-  const order = active.reversed ? [1, 0] : [0, 1];
-  const fit = coordinateFit(design, targets, active.strength, active.ratio, { order });
-  const selectedRow = Math.min(row, active.rows.length - 1);
-  const shownSweep = Math.min(sweep, fit.history.length);
-  const record = fit.history[shownSweep - 1];
-
-  const edit = (index, column, value) => state.edit({
-    rows: state.draft.rows.map((entry, position) => (position === index
-      ? entry.map((old, spot) => (spot === column ? value : old)) : entry)),
-  });
-  return <Investigation
-    title="Fit the residual, then inspect the prediction"
-    question="Edit the actual rows, the targets, the strength, the mixing fraction and the coordinate order. Choose an output to inspect and step through the partial residuals that produce it; every valid edit recomputes the fit."
-    note="Each coordinate update uses the current values of the other coefficients. The stopping rule is the optimality condition itself, not a small step."
-    onReset={() => { state.reset(); setOutput('coefficient1'); setRow(0); setSweep(1); }}>
-    <div className="rg-buttons">
-      {Object.entries(coordinatePresets).map(([key, preset]) => (
-        <button key={key} type="button" onClick={() => { state.load(preset); setSweep(1); setRow(0); }}>{preset.label}</button>
-      ))}
-    </div>
-    <div className="rg-controls is-wide">
-      {state.draft.rows.map((entry, index) => <fieldset key={index} className="rg-row-group">
-        <legend>{rowNames[index]}</legend>
-        <NumberField label={`${rowNames[index]} x₁`} value={entry[0]} min={limits.entry.minimum} max={limits.entry.maximum} step="0.2" decimals={4}
-          onChange={value => edit(index, 0, value)} />
-        <NumberField label={`${rowNames[index]} x₂`} value={entry[1]} min={limits.entry.minimum} max={limits.entry.maximum} step="0.2" decimals={4}
-          onChange={value => edit(index, 1, value)} />
-        <NumberField label={`${rowNames[index]} target`} value={entry[2]} min={limits.entry.minimum} max={limits.entry.maximum} step="0.2" decimals={4}
-          onChange={value => edit(index, 2, value)} />
-      </fieldset>)}
-    </div>
-    <p className="rg-caption">
-      Ranges: every feature value and target from {round(limits.entry.minimum)} to {round(limits.entry.maximum)}, λ from
-      {' '}{round(limits.strength.minimum)} to {round(limits.strength.maximum)}, ρ from {round(limits.ratio.minimum)} to {round(limits.ratio.maximum)}.
-    </p>
+  const [set, setSet] = useState('orthogonal');
+  const [strength, setStrength] = useState(1);
+  const [position, setPosition] = useState(1);
+  const rows = coordinateRowSets[set];
+  const fit = coordinateFit(rows.X, rows.y, strength, 1, { order: [0, 1] });
+  const Z = rows.X.map(row => row.map((value, index) => value - fit.featureMeans[index]));
+  const target = rows.y.map(value => value - fit.targetMean);
+  const visits = [];
+  const path = [[0, 0]];
+  let residual = target.slice();
+  fit.history.forEach(entry => entry.steps.forEach(step => {
+    const previous = path.at(-1).slice();
+    previous[step.column] = step.weight;
+    path.push(previous);
+    visits.push({ index: visits.length, sweep: entry.sweep, step, residualBefore: residual, kkt: entry.kktResidual, last: false });
+    residual = step.residual;
+  }));
+  visits.at(-1).last = true;
+  const count = visits.length;
+  const shownPosition = Math.min(position, count);
+  const visit = visits[shownPosition - 1];
+  const { step } = visit;
+  const j = subscript[step.column];
+  const weights = path[shownPosition];
+  const intercept = fit.targetMean - fit.featureMeans[0] * weights[0] - fit.featureMeans[1] * weights[1];
+  const sweepEnd = (shownPosition % 2 === 0) || visit.last;
+  return <Lab title="One coordinate update, visit by visit">
+    <CoordinateDrawing fit={fit} Z={Z} target={target} visit={visit} path={path} />
     <div className="rg-controls">
-      <NumberField label="Strength λ" value={state.draft.strength} min={limits.strength.minimum} max={limits.strength.maximum}
-        step="0.1" decimals={4} onChange={strength => state.edit({ strength })} />
-      <NumberField label="Mixing fraction ρ" value={state.draft.ratio} min={limits.ratio.minimum} max={limits.ratio.maximum}
-        step="0.1" decimals={4} onChange={ratio => state.edit({ ratio })} />
-      <Field label="Coordinate order">
-        <select value={state.draft.reversed ? 'reversed' : 'forward'}
-          onChange={event => state.edit({ reversed: event.target.value === 'reversed' })}>
-          <option value="forward">feature 1, then feature 2</option>
-          <option value="reversed">feature 2, then feature 1</option>
-        </select>
-      </Field>
-      <Field label="Output to predict">
-        <select value={output} onChange={event => { setOutput(event.target.value); state.edit({}); }}>
-          <option value="coefficient1">sign of coefficient 1</option>
-          <option value="coefficient2">sign of coefficient 2</option>
-          <option value="row">fitted value of a chosen row</option>
-        </select>
-      </Field>
-      {output === 'row' && <Field label="Which row">
-        <select value={selectedRow} onChange={event => { setRow(Number(event.target.value)); state.edit({}); }}>
-          {state.draft.rows.map((entry, index) => <option key={index} value={index}>{rowNames[index]}</option>)}
-        </select>
-      </Field>}
+      <Choice label="Rows" value={set} options={Object.entries(coordinateRowSets).map(([key, entry]) => [key, entry.label])}
+        onChange={value => { setSet(value); setPosition(1); }} />
+      <Slider label="Lasso strength λ" value={strength} min={0} max={3} step={0.1} format={v => round(v, 2)}
+        onChange={value => { setStrength(value); }} />
+      <Slider label="Coordinate visit" value={shownPosition} min={1} max={count} step={1} format={v => `${v} of ${count}`}
+        onChange={setPosition} />
     </div>
-    <p className="lesson-live-note">{`The recorded coordinate order was ${order.map(column => `feature ${column + 1}`).join(', then ')}.`}</p>
-
-    {<>
-      <div className="rg-stage">
-        <h4>1. Centre the rows on their own training means</h4>
-        <Table caption="Original values, the training means subtracted from them, and the centred target" headings={['row', 'x₁', 'x₂', 'target', 'centred x₁', 'centred x₂', 'centred target']} rows={active.rows.map((entry, index) => [rowNames[index], round(entry[0], 6), round(entry[1], 6), round(entry[2], 6), round(entry[0] - fit.featureMeans[0], 6), round(entry[1] - fit.featureMeans[1], 6), round(entry[2] - fit.targetMean, 6)])} />
-        <p className="rg-caption">
-          Feature means {fit.featureMeans.map(value => round(value, 6)).join(' and ')}; target mean {round(fit.targetMean, 6)}.
-          The intercept is recovered afterwards as ȳ − x̄ᵀw and is never penalised.
-        </p>
-      </div>
-
-      <div className="rg-stage">
-        <h4>2. One coordinate at a time, inside sweep {shownSweep} of {fit.history.length}</h4>
-        <div className="rg-controls">
-          <Field label="Inspect sweep">
-            <select value={shownSweep} onChange={event => setSweep(Number(event.target.value))}>
-              {fit.history.map(entry => <option key={entry.sweep} value={entry.sweep}>sweep {entry.sweep}</option>)}
-            </select>
-          </Field>
-        </div>
-        <Table caption="Each coordinate's partial residual association, curvature, threshold, divisor and resulting coefficient. A constant column has no data curvature: a positive penalty still minimizes at zero; only an unpenalized zero-curvature coordinate is flat and takes a declared zero." headings={['visit', 'feature', 'association c', 'curvature a', 'threshold λρ', 'divisor a + λ(1 − ρ)', 'coefficient']} rows={record.steps.map((step, index) => [index + 1, `feature ${step.column + 1}`, round(step.association, 9), round(step.curvature, 9), round(step.threshold, 6), round(step.denominator, 9), step.flat ? 'declared 0 · flat' : coefficientText(step.weight, 9)])} />
-        <Table caption="The residual after every coordinate in this sweep, one column per row" headings={['after visiting', ...active.rows.map((entry, index) => rowNames[index])]} rows={record.steps.map((step, index) => [`feature ${step.column + 1}`, ...step.residual.map(value => round(value, 9))])} />
-      </div>
-
-      <div className="rg-stage">
-        <h4>3. The fit, and what it predicts</h4>
-        <Table caption="Coefficients, the recovered intercept and each row's fitted value" headings={['quantity', 'value']} rows={[['coefficient 1', coefficientText(fit.weights[0], 9)], ['coefficient 2', coefficientText(fit.weights[1], 9)], ['intercept', round(fit.intercept, 9)], ['sweeps used', `${fit.sweeps} of ${fit.maxSweeps}`], ['largest optimality violation', round(fit.kktResidual, 12)], ['objective', round(fit.objective, 9)], ['data term', round(fit.data, 9)], ['penalty', round(fit.penalty, 9)], ['mean squared error of the fit', round(fit.meanSquaredError, 9)], ['Pure-lasso λ threshold for all coefficients to be zero', round(fit.lambdaMax, 9)]]} />
-        <Table caption="Row by row" headings={['row', 'target', 'fitted value', 'residual']} rows={active.rows.map((entry, index) => [rowNames[index], round(entry[2], 6), round(fit.fitted[index], 9), signed(entry[2] - fit.fitted[index], 9)])} rowClass={index => output === 'row' && index === selectedRow ? 'is-selected' : undefined} />
-        <p className="rg-readout" aria-live="polite">
-          {fit.converged ? `Converged: the largest optimality violation is ${round(fit.kktResidual, 12)}, at or below the tolerance ${fit.tolerance}, after ${fit.sweeps} sweep${fit.sweeps === 1 ? '' : 's'}.` : `Not converged: the sweep cap of ${fit.maxSweeps} was reached with a largest optimality violation of ${round(fit.kktResidual, 12)}. The values above are the current iterate and are inspectable, but they are not an exact optimum.`}
-          {' '}The objective is not a mean squared error: it adds the penalty, and a smaller objective under a different penalty means nothing across families.
-        </p>
-      </div>
-
-      {fit.history.length > 1 && <Plot caption="Objective by sweep, from the actual computed history" width={340} height={170} domain={[1, fit.history.length]} range={[Math.min(...fit.history.map(entry => entry.objective)) - 0.05, Math.max(...fit.history.map(entry => entry.objective)) + 0.05]} ticks={fit.history.filter(entry => entry.sweep % Math.max(1, Math.ceil(fit.history.length / 5)) === 0 || entry.sweep === 1).map(entry => entry.sweep)} describe={`The objective after each sweep: ${fit.history.map(entry => `sweep ${entry.sweep} gives ${round(entry.objective, 9)}`).join('; ')}.`}>
-        {(scaleX, scaleY) => <>
-          <polyline className="rg-curve is-total" points={fit.history.map(entry => `${scaleX(entry.sweep)},${scaleY(entry.objective)}`).join(' ')} />
-          {fit.history.map(entry => <circle key={entry.sweep} className="rg-mark" cx={scaleX(entry.sweep)} cy={scaleY(entry.objective)} r="3" />)}
-        </>}
-      </Plot>}
-      {fit.history.length === 1 && <p className="rg-caption">
-        One sweep was enough here, so there is no history to plot: the optimality condition already held after the first pass.
-      </p>}
-    </>}
-  </Investigation>;
+    <p className="rg-readout" aria-live="polite">
+      Visit {shownPosition} is sweep {visit.sweep}, feature {step.column + 1}. Adding back its old contribution gives
+      r{j} = ({step.partial.map(cellText).join(', ')}). Then a{j} = {short(step.curvature, 4)}, c{j} = Z{j}·r{j}/4 = {short(step.association, 4)},
+      and w{j} = S({short(step.association, 4)}, {round(step.threshold, 2)})/{short(step.denominator, 4)} = {step.weight === 0 ? 'exactly 0' : short(step.weight, 4)}.
+      {' '}The residual becomes ({step.residual.map(cellText).join(', ')}); the intercept ȳ − x̄ᵀw is now {short(intercept, 4)}.
+      {sweepEnd && (visit.last
+        ? ` This completes sweep ${visit.sweep}: every optimality condition now holds to within ${round(fit.tolerance, 12)}, so the fit has converged after ${fit.sweeps} sweep${fit.sweeps === 1 ? '' : 's'}.`
+        : ` After sweep ${visit.sweep} the largest optimality violation is ${round(visit.kkt, 4)}, so another sweep follows.`)}
+    </p>
+  </Lab>;
 }
 
-/* ============================================================ §5 · I3 */
+/* ====================================================== §5 · one airfoil prediction */
 
-const step = [50, 0.1, 0.0001, 0.1, 0.0001];
-const decimals = [4, 4, 6, 4, 9];
+const symbols = ['f', 'α', 'c', 'U', 'δ'];
+const termSymbols = (() => {
+  const names = [...symbols];
+  for (let i = 0; i < 5; i += 1) for (let k = i; k < 5; k += 1) names.push(i === k ? `${symbols[i]}²` : `${symbols[i]}·${symbols[k]}`);
+  return names;
+})();
+const frequencyRange = [200, 4000];
+const withFrequency = frequency => [frequency, ...inferenceFixture.rawFeatures.slice(1)];
+const chain = trace => {
+  let level = trace.intercept;
+  return trace.contributions.map(value => { const start = level; level += value; return [start, level]; });
+};
+const ruler = (() => {
+  let low = Infinity;
+  let high = -Infinity;
+  for (let frequency = frequencyRange[0]; frequency <= frequencyRange[1]; frequency += 50) {
+    const trace = modelPrediction(ridgeModel, withFrequency(frequency));
+    chain(trace).flat().concat(trace.intercept).forEach(value => { low = Math.min(low, value); high = Math.max(high, value); });
+  }
+  return [Math.floor(low / 5) * 5, Math.ceil(high / 5) * 5];
+})();
+const touchedByFrequency = new Set(termsTouchedBy(0));
+
+function AirfoilDrawing({ trace, base, frequency }) {
+  const rowHeight = 15;
+  const top = 92;
+  const left = 50;
+  const right = 330;
+  const x = value => left + (right - left) * (value - ruler[0]) / (ruler[1] - ruler[0]);
+  const steps = chain(trace);
+  const baseSteps = chain(base);
+  const ticks = [];
+  for (let value = ruler[0]; value <= ruler[1]; value += 10) ticks.push(value);
+  const height = top + (steps.length + 2) * rowHeight + 10;
+  const changed = frequency !== inferenceFixture.rawFeatures[0];
+  const raw = withFrequency(frequency);
+  const rawText = [String(frequency), '17.4', '0.0254', '31.7', '0.01766'];
+  return <svg className="rg-svg is-wide" viewBox={`0 0 340 ${height}`} role="img"
+    aria-label={`Five measurements, frequency ${frequency} hertz and the other four fixed, feed twenty terms. Each term's contribution in decibels is drawn as a step on one decibel ruler, starting at the intercept ${round(trace.intercept, 3)} and ending at the prediction ${round(trace.prediction, 3)}. The six terms that contain frequency are outlined.${changed ? ` Thin grey outlines show the same steps at 1,250 hertz, which end at ${round(base.prediction, 3)}.` : ''}`}>
+    {symbols.map((symbol, index) => <g key={symbol}>
+      <rect className={`rg-cell${index === 0 ? ' is-selected' : ''}`} x={4 + index * 67} y={4} width={62} height={40} />
+      <text x={35 + index * 67} y={20} textAnchor="middle" className={index === 0 ? 'is-strong' : 'is-muted'}>{symbol}</text>
+      <text x={35 + index * 67} y={37} textAnchor="middle" className="is-small">{rawText[index]}</text>
+    </g>)}
+    <text x={4} y={62} className="is-small is-muted">twenty terms, standardized, × coefficient (dB)</text>
+    {ticks.map(value => <g key={value}>
+      <line className="rg-grid" x1={x(value)} x2={x(value)} y1={top - 6} y2={height - 8} />
+      <text x={x(value)} y={top - 10} textAnchor="middle" className="is-small">{value}</text>
+    </g>)}
+    <text x={4} y={top + 11} className="is-muted">b</text>
+    <line className="rg-mark" stroke="var(--rg-amber)" strokeWidth="3" x1={x(trace.intercept)} x2={x(trace.intercept)} y1={top} y2={top + rowHeight - 3} />
+    {steps.map(([start, end], index) => {
+      const y = top + (index + 1) * rowHeight;
+      const touched = touchedByFrequency.has(index);
+      const [baseStart, baseEnd] = baseSteps[index];
+      return <g key={index}>
+        <text x={4} y={y + 11} className={touched ? 'is-strong is-small' : 'is-muted is-small'}>{termSymbols[index]}</text>
+        {changed && touched && <rect x={Math.min(x(baseStart), x(baseEnd))} y={y + 1} width={Math.max(1, Math.abs(x(baseEnd) - x(baseStart)))} height={rowHeight - 5} fill="none" stroke="#9aa0a6" strokeDasharray="2 2" />}
+        <rect x={Math.min(x(start), x(end))} y={y + 2} width={Math.max(1.2, Math.abs(x(end) - x(start)))} height={rowHeight - 7}
+          fill={end >= start ? 'var(--rg-blue)' : 'var(--rg-rose)'} stroke={touched ? 'var(--rg-amber)' : 'none'} strokeWidth="1.4" />
+        <line style={{ stroke: '#5b6168' }} x1={x(end)} x2={x(end)} y1={y + rowHeight - 4} y2={y + rowHeight + 2} />
+      </g>;
+    })}
+    <text x={4} y={top + (steps.length + 1) * rowHeight + 11} className="is-strong">ŷ</text>
+    <circle className="rg-mark" cx={x(trace.prediction)} cy={top + (steps.length + 1) * rowHeight + 6} r="5" />
+    {changed && <circle fill="none" style={{ stroke: '#9aa0a6', strokeWidth: 1.8 }} cx={x(base.prediction)} cy={top + (steps.length + 1) * rowHeight + 6} r="5" />}
+  </svg>;
+}
 
 export function AirfoilTraceLab() {
-  const start = { raw: inferenceFixture.rawFeatures.slice(), target: inferenceFixture.observedTarget };
-  const state = useInvestigation(start);
-  const active = state.active;
-  const trace = modelPrediction(ridgeModel, active.raw);
-  const baseline = modelPrediction(ridgeModel, inferenceFixture.rawFeatures);
-  const changed = active.raw.map((value, index) => value !== inferenceFixture.rawFeatures[index]);
-  const touched = new Set(changed.flatMap((isChanged, index) => (isChanged ? termsTouchedBy(index) : [])));
-  
-  // The browser recomputes the saved model rather than reading a stored answer,
-  // so an unchanged row differs from the recorded value by floating-point dust.
-  // Anything below the agreement tolerance is reported as the exact zero it is.
-  const agreement = 1e-9;
-  const drift = value => (Math.abs(value) <= agreement ? 0 : value);
-  const change = drift(trace.prediction - inferenceFixture.basePrediction);
-  const changeText = digits => (change === 0 ? 'no change' : `${signed(change, digits)} dB`);
-  const ranked = trace.contributions
-    .map((value, index) => ({ name: featureNames[index], value, index }))
-    .sort((left, right) => Math.abs(right.value) - Math.abs(left.value));
-  return <Investigation
-    title="Trace one airfoil prediction through its terms"
-    question={`Development row ${inferenceFixture.rowId} under the saved final ridge model at λ = 0.001. Edit the five physical measurements, watch the predicted sound-pressure level change, then inspect the twenty polynomial terms and their signed contributions.`}
-    note="No fitting happens here. The coefficients, means and scales are read from the saved model; changing the reference target cannot change the prediction."
-    onReset={state.reset}>
-    <div className="rg-controls is-wide">
-      {rawFeatureLabels.map((label, index) => (
-        <NumberField key={label} label={`${label} (${rawFeatureUnits[index]})`} value={state.draft.raw[index]}
-          min={limits.raw[index].minimum} max={limits.raw[index].maximum} step={String(step[index])} decimals={decimals[index]}
-          onChange={value => state.edit({ raw: state.draft.raw.map((old, position) => (position === index ? value : old)) })} />
-      ))}
-      <NumberField label="Reference target (dB), a comparison value only" value={state.draft.target}
-        min={80} max={160} step="0.1" decimals={3} onChange={target => state.edit({ target })} />
-    </div>
-    <div className="rg-buttons">
-      <button type="button" onClick={() => state.load(start)}>Recorded measurements</button>
-      <button type="button" onClick={() => state.load({ ...state.draft, raw: inferenceFixture.changedFeatures.slice() })}>
-        Contrast: frequency 1,250 → 1,750 Hz
-      </button>
-      <button type="button" onClick={() => state.load({ ...state.draft, raw: inferenceFixture.rawFeatures.slice(), target: 130 })}>
-        Null: change only the reference target
-      </button>
-    </div>
-    <p className="rg-caption">
-      Observed development ranges: {rawFeatureLabels.map((label, index) => `${label} ${rawFeatureRanges[index][0]} to ${rawFeatureRanges[index][1]} ${rawFeatureUnits[index]}`).join('; ')}.
-      An edited combination can be hypothetical even inside the observed ranges: treat a changed row as a model scenario, not a guaranteed
-      feasible new experiment and not a causal effect. This deterministic trace carries no interval.
+  const [frequency, setFrequency] = useState(inferenceFixture.rawFeatures[0]);
+  const trace = modelPrediction(ridgeModel, withFrequency(frequency));
+  const base = modelPrediction(ridgeModel, inferenceFixture.rawFeatures);
+  const change = trace.prediction - base.prediction;
+  return <Lab title="Follow one airfoil prediction through its twenty terms">
+    <p className="rg-key" aria-hidden="true">
+      <span><i style={{ borderColor: 'var(--rg-blue)' }} />raises the prediction</span>
+      <span><i style={{ borderColor: 'var(--rg-rose)' }} />lowers it</span>
+      <span><i style={{ borderColor: 'var(--rg-amber)' }} />term contains f</span>
     </p>
-    <p className="lesson-live-note">{`The prediction is ${fixed(trace.prediction, 9)} dB, ${change === 0 ? 'unchanged from' : `a change of ${signed(change, 6)} dB from`} the recorded row.`}</p>
-
-    {<>
-      <div className="rg-stage">
-        <h4>1. Five physical measurements</h4>
-        <Table caption="The edited row against the recorded one" headings={['measurement', 'unit', 'recorded', 'now', 'observed range']} rows={rawFeatureLabels.map((label, index) => [label, rawFeatureUnits[index], round(inferenceFixture.rawFeatures[index], 7), round(active.raw[index], 7), `${rawFeatureRanges[index][0]} to ${rawFeatureRanges[index][1]}`])} rowClass={index => changed[index] ? 'is-selected' : undefined} />
-      </div>
-      <div className="rg-stage">
-        <h4>2. Twenty polynomial terms, in the model's own order</h4>
-        <p className="rg-caption">
-          {touched.size === 0 ? 'Nothing is edited, so no term is highlighted.' : `Changing ${rawFeatureLabels.filter((label, index) => changed[index]).join(' and ')} moves ${touched.size} of the twenty terms together: its own value, its square and every product it takes part in.`}
-        </p>
-        <div className="rg-chips">
-          {featureNames.map((name, index) => <span key={name} className={`rg-chip${touched.has(index) ? ' is-touched' : ''}`}>{name}</span>)}
-        </div>
-      </div>
-      <div className="rg-stage">
-        <h4>3. Signed contributions, all in decibels</h4>
-        <SignedBars caption="Each term's standardized value times its saved coefficient. The raw terms carry compound units; every contribution here is in target decibels." describe={`Twenty signed contributions in decibels: ${ranked.slice(0, 5).map(item => `${item.name} contributes ${round(item.value, 6)}`).join('; ')}, and fifteen more.`} items={featureNames.map((name, index) => ({
-      name,
-      value: trace.contributions[index]
-    }))} unit=" dB" digits={6} highlight={index => touched.has(index)} />
-        <p className="rg-readout" aria-live="polite">
-          Intercept {fixed(trace.intercept, 9)} dB plus the twenty contributions {signed(trace.total, 9)} dB
-          gives <strong>{fixed(trace.prediction, 9)} dB</strong>.
-          The recorded row predicted {fixed(inferenceFixture.basePrediction, 9)} dB, so this is {changeText(9)}.
-          Against the reference target {round(active.target, 3)} dB the residual is
-          {' '}{signed(active.target - trace.prediction, 6)} dB — a comparison value, never a feature.
-        </p>
-      </div>
-      <section data-lesson-teaching="" className="lesson-teaching-section">
-        <h4 className="lesson-teaching-section__title">Inspect every term: raw value, saved mean and scale, standardized value, coefficient and contribution</h4>
-        <Table caption="The full twenty-term trace, exactly as the saved model computes it" headings={['term', 'raw value', 'saved mean', 'saved scale', 'standardized', 'coefficient', 'contribution (dB)']} rows={featureNames.map((name, index) => [name, round(trace.terms[index], 6), round(ridgeModel.scaleMean[index], 6), round(ridgeModel.scaleScale[index], 6), round(trace.standardized[index], 6), round(ridgeModel.coefficients[index], 6), round(trace.contributions[index], 6)])} rowClass={index => touched.has(index) ? 'is-selected' : undefined} scroll />
-      </section>
-      <p className="rg-caption">
-        The twenty terms are not twenty independent dials: they are determined by the five measurements, which is why this investigation
-        edits the measurements and not the scaled terms. This page recomputes the saved model here rather than reading a stored answer,
-        and agrees with the recorded {fixed(inferenceFixture.basePrediction, 9)} dB to better than 10⁻⁹ dB; a difference inside that
-        tolerance is reported as zero. Recomputed baseline {fixed(baseline.prediction, 9)} dB.
-      </p>
-    </>}
-  </Investigation>;
+    <AirfoilDrawing trace={trace} base={base} frequency={frequency} />
+    <div className="rg-controls">
+      <Slider label="Frequency f (Hz)" value={frequency} min={frequencyRange[0]} max={frequencyRange[1]} step={50}
+        format={v => v.toLocaleString('en-US')} onChange={setFrequency} />
+      <button type="button" onClick={() => setFrequency(inferenceFixture.rawFeatures[0])}>Back to 1,250 Hz</button>
+    </div>
+    <p className="rg-readout" aria-live="polite">
+      At f = {frequency.toLocaleString('en-US')} Hz the intercept {fixed(trace.intercept, 3)} dB plus the twenty contributions
+      ({signed(trace.total, 3)} dB) gives a prediction of <strong>{fixed(trace.prediction, 6)} dB</strong>.
+      {Math.abs(change) < 1e-9
+        ? ' This is the measured row itself; its observed level is 128.306 dB.'
+        : ` That is ${signed(change, 6)} dB from the 1,250 Hz prediction, and all of the change comes from the six terms that contain f; the other fourteen steps keep their length.`}
+    </p>
+    <Table caption={`The twenty-term trace at ${frequency.toLocaleString('en-US')} Hz`}
+      headings={['term', 'raw value', 'training mean', 'training scale', 'standardized', 'coefficient', 'contribution (dB)']}
+      rows={featureNames.map((name, index) => [termSymbols[index], round(trace.terms[index], 6), round(ridgeModel.scaleMean[index], 6), round(ridgeModel.scaleScale[index], 6), round(trace.standardized[index], 6), round(ridgeModel.coefficients[index], 6), round(trace.contributions[index], 6)])}
+      rowClass={index => (touchedByFrequency.has(index) ? 'is-selected' : undefined)} />
+  </Lab>;
 }
 
-/* ============================================================ §6 · I4 */
+/* ====================================================== §6 · dropout masks */
 
-const dropoutPresets = {
-  base: { label: 'Baseline: x = (2, 1), w = (1, −1), y = 1, q = 0.5', x: [2, 1], w: [1, -1], y: 1, keep: 0.5 },
-  deterministic: { label: 'Contrast: q = 1', x: [2, 1], w: [1, -1], y: 1, keep: 1 },
-  practice: { label: 'Practice 5: x = (1, 2), w = (2, 0), y = 1, q = 0.75', x: [1, 2], w: [2, 0], y: 1, keep: 0.75 },
-  shiftedTarget: { label: 'Null: change the target to 3', x: [2, 1], w: [1, -1], y: 3, keep: 0.5 },
-};
+const dropoutSetup = { inputs: [2, 1], weights: [1, -1], target: 1 };
+const inputColour = ['var(--rg-blue)', 'var(--rg-rose)'];
 
-/** Enumerate the masks. */
-export function DropoutLab() {
-  const state = useInvestigation(dropoutPresets.base);
-  const active = state.active;
-  const enumeration = dropoutEnumeration(active.x, active.w, active.y, active.keep);
-  const inset = nonlinearInset();
-  
-  // Two masks can give the same output; draw one stem per distinct value with
-  // the combined probability, rather than stacking identical labels.
-  const outputs = [...new Map(enumeration.branches.map(branch => [
-    branch.prediction,
-    {
-      value: branch.prediction,
-      masks: enumeration.branches.filter(other => other.prediction === branch.prediction).map(other => other.mask),
-      probability: enumeration.branches
-        .filter(other => other.prediction === branch.prediction)
-        .reduce((sum, other) => sum + other.probability, 0),
-    },
-  ])).values()];
-  const lowOutput = Math.min(...outputs.map(entry => entry.value), 0);
-  const highOutput = Math.max(...outputs.map(entry => entry.value), 0);
-  const place = value => highOutput === lowOutput ? 150 : 44 + 212 * (value - lowOutput) / (highOutput - lowOutput);
-  return <Investigation
-    title="Enumerate the masks"
-    question="Two contributions, one target and one keep probability. Change the keep probability and watch the exact mask tree, mean noisy output and expected loss respond together."
-    note="Every branch below is enumerated with its actual probability. There is no seed, no sampling and no displayed realisation: this is the exact expectation."
-    onReset={state.reset}>
-    <div className="rg-controls">
-      <NumberField label="Input x₁" value={state.draft.x[0]} min={limits.contribution.minimum} max={limits.contribution.maximum}
-        step="0.5" decimals={4} onChange={value => state.edit({ x: [value, state.draft.x[1]] })} />
-      <NumberField label="Input x₂" value={state.draft.x[1]} min={limits.contribution.minimum} max={limits.contribution.maximum}
-        step="0.5" decimals={4} onChange={value => state.edit({ x: [state.draft.x[0], value] })} />
-      <NumberField label="Coefficient w₁" value={state.draft.w[0]} min={limits.contribution.minimum} max={limits.contribution.maximum}
-        step="0.5" decimals={4} onChange={value => state.edit({ w: [value, state.draft.w[1]] })} />
-      <NumberField label="Coefficient w₂" value={state.draft.w[1]} min={limits.contribution.minimum} max={limits.contribution.maximum}
-        step="0.5" decimals={4} onChange={value => state.edit({ w: [state.draft.w[0], value] })} />
-      <NumberField label="Target y" value={state.draft.y} min={limits.target.minimum} max={limits.target.maximum}
-        step="0.5" decimals={4} onChange={y => state.edit({ y })} />
-      <NumberField label="Keep probability q" value={state.draft.keep} min={limits.keep.minimum} max={limits.keep.maximum}
-        step="0.05" decimals={4} onChange={keep => state.edit({ keep })} />
-    </div>
-    <div className="rg-buttons">
-      {Object.entries(dropoutPresets).map(([key, preset]) => (
-        <button key={key} type="button" onClick={() => state.load(preset)}>{preset.label}</button>
-      ))}
-    </div>
-    <p className="rg-caption">
-      Ranges: each input and coefficient from {round(limits.contribution.minimum)} to {round(limits.contribution.maximum)}, the target
-      from {round(limits.target.minimum)} to {round(limits.target.maximum)}, and the keep probability from
-      {' '}{round(limits.keep.minimum)} to {round(limits.keep.maximum)}. A keep probability of zero is refused: every activation would
-      be dropped and the rescaling would divide by zero.
-    </p>
-    <p className="lesson-live-note">{`The clean prediction is ${round(enumeration.cleanPrediction, 9)} and the mean noisy prediction is ${round(enumeration.expectedPrediction, 9)}; the clean half-loss is ${round(enumeration.cleanLoss, 9)} and the expected noisy half-loss ${round(enumeration.expectedLoss, 9)}. The analytic excess is ${round(enumeration.analyticExtra, 9)}; subtracting two nearly equal floating-point losses may round this away.`}</p>
+function MiniUnit({ branch, x, y }) {
+  const nodes = [[x + 26, y + 34], [x + 26, y + 70]];
+  const sum = [x + 112, y + 52];
+  return <g>
+    <text x={x + 4} y={y + 15} className="is-small">mask ({branch.mask.join(', ')})</text>
+    {nodes.map(([nx, ny], index) => <g key={index}>
+      <line className={`rg-edge${branch.mask[index] ? '' : ' is-dropped'}`} stroke={inputColour[index]} x1={nx} y1={ny} x2={sum[0]} y2={sum[1]} />
+      <circle cx={nx} cy={ny} r="5" fill={inputColour[index]} />
+      <text x={x + 4} y={ny + 4} className="is-small is-muted">x{subscript[index]}</text>
+    </g>)}
+    <circle cx={sum[0]} cy={sum[1]} r="6" fill="#e9ecef" />
+    <text x={x + 4} y={y + 98} className="is-small">ŷ = {round(branch.prediction, 3)}, loss {round(branch.halfSquaredLoss, 3)}</text>
+    <text x={x + 4} y={y + 116} className="is-small">p = {round(branch.probability, 4)}</text>
+    <rect x={x + 82} y={y + 107} width={(76 * branch.probability).toFixed(1)} height="9" fill="#c9ccd0" />
+    <rect x={x + 82} y={y + 107} width="76" height="9" fill="none" stroke="var(--rg-line)" />
+  </g>;
+}
 
-    {<>
-      <div className="rg-stage">
-        <h4>The four masks, with their actual probabilities</h4>
-        <svg viewBox="0 0 340 270" role="img" aria-label={`A probability tree with four branches. ${enumeration.branches.map(branch => `mask ${branch.mask.join(' and ')} has probability ${round(branch.probability, 6)}, output ${round(branch.prediction, 6)} and half-loss ${round(branch.halfSquaredLoss, 6)}`).join('; ')}. Each branch carries a bar of its own probability, so the four are not drawn as equal shares; a branch drawn with a dashed outline has probability zero and cannot occur.`}>
-          <rect className="rg-lane" x="6" y="122" width="70" height="26" rx="3" />
-          <text x="41" y="139" textAnchor="middle">q = {round(active.keep, 4)}</text>
-          {enumeration.branches.map((branch, index) => {
-        const top = 12 + index * 64;
-        const centre = top + 25;
-        return <g key={branch.mask.join('')}>
-              <path className="rg-flow" d={`M78,135 C106,135 118,${centre} 146,${centre}`} />
-              <rect className="rg-lane" x="148" y={top} width="186" height="50" rx="3" strokeDasharray={branch.possible ? undefined : '4 3'} />
-              <text x="154" y={top + 15}>({branch.mask.join(', ')})</text>
-              <text x="154" y={top + 32}>→ {round(branch.prediction, 4)}</text>
-              <text x="328" y={top + 15} textAnchor="end">{round(branch.probability, 4)}</text>
-              <rect x="154" y={top + 41} width={Math.max(0, 174 * branch.probability).toFixed(1)} height="4" fill="#8eb9a5" />
-            </g>;
-      })}
-        </svg>
-        <p className="rg-caption">
-          The green strip inside each branch is that branch's own probability, drawn to one shared scale; the number beside the curve is
-          the same value, printed at the right of each branch. A branch with a dashed outline and no strip has probability zero and cannot occur under this keep
-          probability, so it is listed rather than deleted. Nothing here is sampled.
-        </p>
-      </div>
-      <Table caption="Every branch: the rescaled inputs, the output and what it contributes to the expectation" headings={['mask', 'probability', 'rescaled inputs', 'noisy output', 'half-squared loss', 'probability × loss']} rows={enumeration.branches.map(branch => [`(${branch.mask.join(', ')})`, round(branch.probability, 9), branch.scaled.map(value => round(value, 6)).join(', '), round(branch.prediction, 9), round(branch.halfSquaredLoss, 9), round(branch.probability * branch.halfSquaredLoss, 9)])} rowClass={index => enumeration.branches[index].possible ? undefined : 'is-zero'} />
-
-      <div className="rg-panels is-pair">
-        <div className="rg-panel">
-          <h4>The discrete distribution of the output</h4>
-          <svg viewBox="0 0 300 140" role="img" aria-label={`The distinct outputs and their combined probabilities: ${outputs.map(entry => `${round(entry.value, 6)} with probability ${round(entry.probability, 6)} from mask${entry.masks.length > 1 ? 's' : ''} ${entry.masks.map(mask => mask.join(' and ')).join(', ')}`).join('; ')}. The mean is ${round(enumeration.expectedPrediction, 6)} and the clean prediction is ${round(enumeration.cleanPrediction, 6)}.`}>
-            <line className="rg-axis" x1="30" x2="296" y1="104" y2="104" />
-            {outputs.map((entry, index) => <g key={entry.masks.map(mask => mask.join('')).join('-')}>
-                <line className="rg-stem is-penalty" x1={place(entry.value)} x2={place(entry.value)} y1="104" y2={104 - 76 * entry.probability} />
-                <circle className={entry.probability > 0 ? 'rg-mark' : 'rg-mark is-hollow'} cx={place(entry.value)} cy={104 - 76 * entry.probability} r="3.5" />
-                <text x={place(entry.value)} y={index % 2 === 0 ? 120 : 134} textAnchor="middle">{String.fromCharCode(65 + index)}</text>
-              </g>)}
-            <line className="rg-stem is-data" x1={place(enumeration.expectedPrediction)} x2={place(enumeration.expectedPrediction)} y1="104" y2="20" />
-            <text x="150" y="16" textAnchor="middle">mean {round(enumeration.expectedPrediction, 4)}</text>
-          </svg>
-          <p>Stem height is the combined probability. The mean output equals the clean prediction; the spread around it is what the loss responds to.</p>
-          <Table caption="Output labels and combined probabilities" headings={['label', 'output', 'probability']} rows={outputs.map((entry, index) => [String.fromCharCode(65 + index), round(entry.value, 9), round(entry.probability, 9)])} />
-        </div>
-        <div className="rg-panel">
-          <h4>Two independent routes to the same extra loss</h4>
-          <Table caption="Summed over branches, and from the closed formula" headings={['quantity', 'value']} rows={[['clean prediction wᵀx', round(enumeration.cleanPrediction, 9)], ['mean noisy prediction', round(enumeration.expectedPrediction, 9)], ['clean half-squared loss', round(enumeration.cleanLoss, 9)], ['expected noisy half-squared loss', round(enumeration.expectedLoss, 9)], ['difference, from the enumeration', round(enumeration.extraLoss, 9)], ['(1 − q)/(2q) × Σ (wⱼxⱼ)²', round(enumeration.analyticExtra, 9)]]} />
-          <p>
-            {enumeration.agrees ? 'The two routes agree within the floating-point check tolerance; the identity is exact in real arithmetic. Subtracting nearly equal losses can lose relative accuracy, so use the analytic excess for very small effects.' : 'These two floating-point routes disagree beyond the check tolerance; inspect numerical accuracy before drawing a conclusion.'}
-            {active.keep === 1 && ' At q = 1 the zero-probability branches remain listed as impossible; nothing is divided by zero.'}
-            {(active.w[0] === 0 || active.w[1] === 0) && ' A zero coefficient makes its mask irrelevant: that branch changes no output.'}
-          </p>
-        </div>
-      </div>
-      <p className="rg-readout" aria-live="polite">
-        Mean output {round(enumeration.expectedPrediction, 9)}; expected noisy half-loss {round(enumeration.expectedLoss, 9)} against a
-        clean {round(enumeration.cleanLoss, 9)}. The analytic excess {round(enumeration.analyticExtra, 9)} depends on x, w and q and <em>not</em> on
-        the target, so changing y alone moves both losses and leaves their difference where it was.
-      </p>
-      <section data-lesson-teaching="" className="lesson-teaching-section">
-        <h4 className="lesson-teaching-section__title">Why a mean-preserving mask is not exact model averaging through a nonlinearity</h4>
-        <p className="rg-caption">
-          Let a value be {inset.values.join(' or ')} with equal probability and pass it through f(u) = max(0, u − {inset.shift}).
-          The mean of f is {round(inset.meanOutput, 6)}, while f of the mean input {round(inset.meanInput, 6)} is {round(inset.outputOfMean, 6)}.
-          Ordinary dropout-off inference is therefore not generally an exact average over every masked nonlinear network. This inset is
-          fixed; it takes no input of its own.
-        </p>
-      </section>
+function DropoutDrawing({ enumeration, keep, training }) {
+  const gateText = index => (training ? `m${subscript[index]}/q` : '× 1');
+  const rowsY = [34, 98];
+  const height = training ? 156 + 2 * 126 + 8 : 150;
+  return <svg className="rg-svg is-wide" viewBox={`0 0 340 ${height}`} role="img"
+    aria-label={training
+      ? `A linear unit with inputs x₁ = 2 and x₂ = 1, each passed through a mask gate m divided by q = ${round(keep, 2)}, then weighted by w₁ = 1 and w₂ = −1 and summed. Below, the four masks as four copies of the unit with dropped edges dashed: ${enumeration.branches.map(branch => `mask ${branch.mask.join(' and ')} gives ${round(branch.prediction, 4)}, half-loss ${round(branch.halfSquaredLoss, 4)}, probability ${round(branch.probability, 4)}`).join('; ')}.`
+      : 'The same unit in evaluation: each gate passes its input unchanged, so the output is the clean prediction 1 with half-loss 0.'}>
+    {[0, 1].map(index => <g key={index}>
+      <text x={4} y={rowsY[index] + 5}>x{subscript[index]} = {dropoutSetup.inputs[index]}</text>
+      <circle cx={70} cy={rowsY[index]} r="6" fill={inputColour[index]} />
+      <line className="rg-edge" stroke={inputColour[index]} x1={76} y1={rowsY[index]} x2={104} y2={rowsY[index]} />
+      <rect className="rg-cell is-selected" x={104} y={rowsY[index] - 13} width={58} height={26} />
+      <text x={133} y={rowsY[index] + 5} textAnchor="middle" className="is-small">{gateText(index)}</text>
+      <line className="rg-edge" stroke={inputColour[index]} x1={162} y1={rowsY[index]} x2={248} y2={66} />
+    </g>)}
+    <text x={196} y={22} textAnchor="middle" className="is-small">w₁ = 1</text>
+    <text x={196} y={124} textAnchor="middle" className="is-small">w₂ = −1</text>
+    <circle cx={258} cy={66} r="11" fill="none" stroke="#e9ecef" strokeWidth="1.6" />
+    <text x={258} y={71} textAnchor="middle">Σ</text>
+    <line className="rg-arrow" x1={270} y1={66} x2={296} y2={66} />
+    <polygon className="rg-arrow-head" points="296,61 304,66 296,71" />
+    <text x={308} y={71}>ŷ</text>
+    {training && <>
+      <text x={4} y={150} className="is-muted is-small">training: four possible masks</text>
+      {enumeration.branches.map((branch, index) => <MiniUnit key={branch.mask.join('')} branch={branch} x={(index % 2) * 172} y={156 + Math.floor(index / 2) * 126} />)}
     </>}
-  </Investigation>;
+  </svg>;
+}
+
+export function DropoutLab() {
+  const [keep, setKeep] = useState(0.5);
+  const [training, setTraining] = useState(true);
+  const enumeration = dropoutEnumeration(dropoutSetup.inputs, dropoutSetup.weights, dropoutSetup.target, keep);
+  return <Lab title="Every mask, with its probability">
+    <DropoutDrawing enumeration={enumeration} keep={keep} training={training} />
+    <div className="rg-controls">
+      <Slider label="Keep probability q" value={keep} min={0.05} max={1} step={0.05} format={v => round(v, 2)} onChange={setKeep} />
+      <button type="button" aria-pressed={training} onClick={() => setTraining(true)}>Training masks</button>
+      <button type="button" aria-pressed={!training} onClick={() => setTraining(false)}>Evaluation</button>
+    </div>
+    <p className="rg-readout" aria-live="polite">
+      {training
+        ? <>Mean noisy output Σ p·ŷ = {round(enumeration.expectedPrediction, 6)}, the same as the clean output {round(enumeration.cleanPrediction, 6)}.
+          Expected half-loss Σ p·loss = {round(enumeration.expectedLoss, 6)} against the clean {round(enumeration.cleanLoss, 6)}; the excess
+          {' '}(1 − q)/(2q)·Σ(wⱼxⱼ)² = {round(enumeration.analyticExtra, 6)}.{keep === 1 && ' At q = 1 only the mask (1, 1) can occur, and the three others have probability 0.'}</>
+        : <>In evaluation the gates pass every input unchanged: ŷ = wᵀx = {round(enumeration.cleanPrediction, 6)} and the half-loss is {round(enumeration.cleanLoss, 6)}. The keep probability plays no part.</>}
+    </p>
+    {training && <Table caption="Every mask: its probability, output and contribution to the expected loss" headings={['mask', 'probability p', 'noisy output', 'half-squared loss', 'p × loss']}
+      rows={enumeration.branches.map(branch => [`(${branch.mask.join(', ')})`, round(branch.probability, 6), round(branch.prediction, 6), round(branch.halfSquaredLoss, 6), round(branch.probability * branch.halfSquaredLoss, 6)])}
+      rowClass={index => (enumeration.branches[index].possible ? undefined : 'is-zero')} />}
+  </Lab>;
 }

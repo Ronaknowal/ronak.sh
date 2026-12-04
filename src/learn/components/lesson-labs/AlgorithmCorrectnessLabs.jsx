@@ -1,47 +1,32 @@
-import { useState } from 'react';
-import { compactionTrace, euclidTrace, parseProofValues, partitionTrace, searchObligations, searchProofTrace } from '../../data/algorithm-correctness-models.js';
-import './algorithm-correctness-labs.css';
-function StepControls({
-  position,
-  count,
-  setPosition,
-  reset
-}) {
-  return <div className="proof-controls">
-    <button type="button" onClick={() => setPosition(position - 1)} disabled={position === 0}>Previous state</button>
-    <button type="button" onClick={() => setPosition(position + 1)} disabled={position === count - 1}>Next state</button>
-    <button type="button" onClick={() => setPosition(count - 1)} disabled={position === count - 1}>Finish trace</button>
-    <button type="button" onClick={reset}>Reset investigation</button>
-    <span>State {position + 1} of {count}</span>
-  </div>;
-}
-function Check({
-  valid,
-  children
-}) {
-  return <span className={valid ? 'proof-check is-valid' : 'proof-check is-false'}>
-    {valid ? '✓ ' : '✗ '}{children}
-  </span>;
-}
+import { useId, useState } from 'react';
+import { compactionTrace, euclidTrace, parseProofValues, partitionTrace, searchClaim, searchObligations, searchProofTrace } from '../../data/algorithm-correctness-models.js';
+import { Investigation, Stepper } from './LessonInvestigation.jsx';
+import { Arrow, Cell, Drawing, Markers, PartitionRow, Regions, SearchStrip, Tag, cellLeft, fmt, gapX, layoutRegions } from './AlgorithmCorrectnessFigures.jsx';
+import './algorithm-correctness-figures.css';
+
+/* Labs for Algorithm Correctness, Loop Invariants & Termination. Each sits inline under the shared
+   Investigation wrapper (no frame; title kept as the accessible name only): drawing, then one control
+   row and the stepper, then one live sentence. The lesson prose states each lab's question first. */
 function validateTarget(draft) {
-  if (!/^-?\d+$/.test(draft.trim())) throw new Error('Use an integer target from −20 to 20.');
+  if (!/^-?\d+$/.test(draft.trim())) throw new Error('Use an integer from −20 to 20.');
   const target = Number(draft);
-  if (target < -20 || target > 20) throw new Error('Use an integer target from −20 to 20.');
+  if (target < -20 || target > 20) throw new Error('Use an integer from −20 to 20.');
   return target;
 }
+const listText = values => (values.length ? values.map(fmt).join(', ') : 'empty');
+
+/** §2: step the ordinary search and watch the boundary and its two regions. */
 export function SearchInvariantLab() {
   const [draft, setDraft] = useState('4, 9, 2, 9');
   const [targetDraft, setTargetDraft] = useState('9');
   const [values, setValues] = useState([4, 9, 2, 9]);
   const [target, setTarget] = useState(9);
-  const [skip, setSkip] = useState(false);
-  const [claim, setClaim] = useState('prefix');
   const [position, setPosition] = useState(0);
   const [error, setError] = useState('');
-  const states = searchProofTrace(values, target, skip);
-  const state = states[position];
-  const obligations = searchObligations(values, target, claim, skip);
-  const expected = values.indexOf(target);
+  const states = searchProofTrace(values, target, false);
+  const step = Math.min(position, states.length - 1);
+  const state = states[step];
+  const current = state.finished ? (state.result >= 0 ? state.result : null) : (state.index < values.length ? state.index : null);
   function apply(event) {
     event.preventDefault();
     try {
@@ -60,70 +45,151 @@ export function SearchInvariantLab() {
     setTargetDraft('9');
     setValues([4, 9, 2, 9]);
     setTarget(9);
-    setSkip(false);
-    setClaim('prefix');
     setPosition(0);
     setError('');
   }
-  const witnessMessages = {
-    initialization: witness => `At i=${witness.index}, the initialized state does not satisfy this claim.`,
-    preservation: witness => `An admitted state i=${witness.index} advances to i=${witness.next}, where the claim is false.`,
-    matchExit: witness => `An admitted state returns ${witness.index}, but an earlier match exists at ${witness.earlier}.`,
-    absentExit: witness => `At admitted exit i=${witness.index}, return −1 is wrong: position ${witness.missed} matches.`
-  };
-  return <section className="proof-lab" data-lab="search-invariant" aria-label="Search invariant investigation">
-    <h3>Which positions have actually been ruled out?</h3>
-    <p>Inspect the first match. Follow the growing rejected prefix, then try the faulty two-position jump. Changing the claim below changes the proof question, not the running algorithm. Use up to eight integers from −20 to 20; an empty list is allowed.</p>
-    <form onSubmit={apply} className="proof-inputs">
-      <label>Search values<input value={draft} onChange={event => setDraft(event.target.value)} placeholder="Empty list is allowed" /></label>
-      <label>Target<input value={targetDraft} onChange={event => setTargetDraft(event.target.value)} /></label>
-      <button type="submit">Apply search input</button>
-    </form>
-    {error && <p role="alert">{error} The last applied input remains active.</p>}
-    <label className="proof-checkbox"><input type="checkbox" checked={skip} onChange={event => {
-        setSkip(event.target.checked);
-        setPosition(0);
-      }} />Try the faulty jump: i = min(i + 2, n)</label>
-    <p className="proof-state-label">Target {target} · i = {state.index} · n − i = {state.variant}</p>
-    <div className="proof-array-scroll" tabIndex={0} role="region" aria-label="Rejected and unexamined search positions">
-      <div className="proof-array">{values.map((value, index) => <div key={index} className={'proof-cell ' + (index < state.index ? value === target ? 'is-false' : 'is-known' : 'is-unknown') + (index === state.index ? ' is-current' : '')}>
-        <small>index {index}</small><strong>{value}</strong><small>{index < state.index ? 'rejected' : index === state.index ? 'next' : 'unknown'}</small>
-      </div>)}{values.length === 0 && <p>Empty list: the rejected prefix and remaining region are both empty.</p>}</div>
+  const sentence = !state.finished
+    ? `${state.action} The measure n − i is ${state.variant}.`
+    : state.result >= 0
+      ? `${state.action} Every earlier position is in the rejected region, so ${state.result} is the first match.`
+      : `${state.action} The rejected region is now the whole list, so −1 is justified.`;
+  return <Investigation id="search-invariant" kicker="Investigation" title="Which positions have actually been ruled out?">
+    <div className="ac-lab">
+      <SearchStrip values={values} target={target} index={state.index} current={current} label={`Search for ${fmt(target)} in ${listText(values)}. Boundary i = ${state.index}; positions before it are rejected and the rest are unknown.`} />
+      <form onSubmit={apply} className="ac-controls">
+        <label className="is-wide">Values (up to eight, −20 to 20)<input value={draft} onChange={event => setDraft(event.target.value)} placeholder="Empty list is allowed" /></label>
+        <label>Target<input value={targetDraft} onChange={event => setTargetDraft(event.target.value)} /></label>
+        <button type="submit">Apply</button>
+      </form>
+      {error && <p role="alert" className="ac-alert">{error} The last applied input remains active.</p>}
+      <Stepper step={step} count={states.length} setStep={setPosition} onReset={reset} />
+      <p className="ac-readout" aria-live="polite" data-result="search-action">{sentence}</p>
     </div>
-    <p data-result="search-action">{state.action}</p>
-    <Check valid={state.prefixValid}>No rejected position contains the target</Check>
-    {state.finished && <p data-result="search-result">Returned {state.result}. <Check valid={state.result === expected}>First-occurrence contract {state.result === expected ? 'holds' : 'fails'}</Check></p>}
-    <StepControls position={position} count={states.length} setPosition={setPosition} reset={reset} />
-    <div className="proof-obligations">
-      <label>Candidate invariant<select aria-label="Candidate invariant" value={claim} onChange={event => setClaim(event.target.value)}>
-        <option value="prefix">Bounds and no match before i</option>
-        <option value="bounds">Bounds only: 0 ≤ i ≤ n</option>
-        <option value="whole">Bounds and no match anywhere</option>
-      </select></label>
-      <p>This finite check examines all {obligations.examined} index boundaries for the applied list, including hypothetical states permitted by the claim. It does not prove the algorithm for all lists. A failed initialization makes later conditional checks insufficient.</p>
-      <dl>{[['initialization', 'Initialize'], ['preservation', 'Preserve across a continuing step'], ['matchExit', 'Justify a matching return'], ['absentExit', 'Justify an absent return']].map(([key, label]) => <div key={key}><dt>{label}</dt><dd className={obligations[key] ? 'proof-failure' : ''}>
-        {obligations[key] ? witnessMessages[key](obligations[key]) : 'No counterexample among the applicable states for this input.'}
-      </dd></div>)}</dl>
+  </Investigation>;
+}
+
+const CANDIDATE_INPUTS = {
+  present: { values: [4, 9, 2, 9], target: 9, text: '4, 9, 2, 9; target 9' },
+  absent: { values: [4, 2, 7], target: 9, text: '4, 2, 7; target 9' },
+  empty: { values: [], target: 9, text: 'empty; target 9' }
+};
+const CLAIMS = {
+  prefix: 'No target in [0, i)',
+  bounds: 'Bounds only',
+  whole: 'No target anywhere'
+};
+
+/** §3: which boundary states does a candidate claim admit, and does any admitted state break an obligation? */
+export function InvariantCandidateLab() {
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const [inputName, setInputName] = useState('present');
+  const [claim, setClaim] = useState('prefix');
+  const [rule, setRule] = useState('ordinary');
+  const { values, target } = CANDIDATE_INPUTS[inputName];
+  const skip = rule === 'faulty';
+  const result = searchObligations(values, target, claim, skip);
+  const n = values.length;
+  const W = 350;
+  const cellY = 44;
+  const admitted = Array.from({ length: n + 1 }, (_, k) => searchClaim(values, target, k, claim));
+  const rings = new Set();
+  const missed = new Set();
+  if (result.initialization) rings.add(0);
+  if (result.preservation) rings.add(result.preservation.index);
+  if (result.matchExit) { rings.add(result.matchExit.index); missed.add(result.matchExit.earlier); }
+  if (result.absentExit) { rings.add(result.absentExit.index); missed.add(result.absentExit.missed); }
+  const items = [
+    ['initialization', 'Initialize', w => `the claim is false at i = ${w.index}, the starting state.`],
+    ['preservation', 'Preserve', w => `admitted i = ${w.index} is not a match, but the update moves to i = ${w.next}, where the claim is false.`],
+    ['matchExit', 'Exit: match', w => `admitted i = ${w.index} returns ${w.index}, but position ${w.earlier} matches earlier.`],
+    ['absentExit', 'Exit: guard false', w => `admitted i = ${w.index} returns −1, but position ${w.missed} matches.`]
+  ];
+  const label = `${CANDIDATE_INPUTS[inputName].text}. Claim: ${CLAIMS[claim]}. Admitted boundaries: ${admitted.map((ok, k) => (ok ? k : null)).filter(k => k !== null).join(', ') || 'none'}.${rings.size ? ` Counterexample at boundary ${[...rings].join(', ')}.` : ''}`;
+  return <Investigation id="invariant-candidates" kicker="Investigation" title="Which candidate claim survives every obligation?">
+    <div className="ac-lab">
+      <Drawing w={W} h={cellY + 104} label={label}>
+        <Markers id={id} />
+        {values.map((value, k) => <Cell key={k} x={cellLeft(k)} y={cellY} value={fmt(value)} state={missed.has(k) ? 'missed' : ''} />)}
+        {values.map((_, k) => <text key={k} x={cellLeft(k) + 16} y={cellY + 56} textAnchor="middle" className="t13 is-faint">{k}</text>)}
+        {admitted.map((_, k) => <line key={`t${k}`} x1={gapX(k)} y1={cellY - 4} x2={gapX(k)} y2={cellY + 44} className="ac-tick" />)}
+        {result.preservation && <Arrow id={id} d={`M${gapX(result.preservation.index) + 3} 18 C${gapX(result.preservation.index) + 10} 2 ${gapX(result.preservation.next) - 10} 2 ${gapX(result.preservation.next) - 3} 18`} hue="rose" dashed />}
+        {admitted.map((ok, k) => <circle key={`d${k}`} cx={gapX(k)} cy="28" r={ok ? 5 : 4.4} className={ok ? 'ac-dot is-amber' : 'ac-dot is-open'} />)}
+        {[...rings].map(k => <circle key={`r${k}`} cx={gapX(k)} cy="28" r="9.5" className="ac-ring" />)}
+        {n === 0 && <text x={gapX(0) + 14} y={cellY + 26} className="t13 is-dim">empty list: only boundary 0</text>}
+        <circle cx="12" cy={cellY + 82} r="5" className="ac-dot is-amber" />
+        <text x="22" y={cellY + 87} className="t13 is-dim">claim true</text>
+        <circle cx="116" cy={cellY + 82} r="4.4" className="ac-dot is-open" />
+        <text x="126" y={cellY + 87} className="t13 is-dim">claim false</text>
+        <circle cx="228" cy={cellY + 82} r="8" className="ac-ring" />
+        <text x="242" y={cellY + 87} className="t13 is-rose">fails here</text>
+      </Drawing>
+      <div className="ac-controls">
+        <label className="is-wide">Input<select value={inputName} onChange={event => setInputName(event.target.value)}>{Object.entries(CANDIDATE_INPUTS).map(([key, option]) => <option key={key} value={key}>{option.text}</option>)}</select></label>
+        <label className="is-wide">Candidate claim<select value={claim} onChange={event => setClaim(event.target.value)}>{Object.entries(CLAIMS).map(([key, text]) => <option key={key} value={key}>{text}</option>)}</select></label>
+        <label className="is-wide">Update on a mismatch<select value={rule} onChange={event => setRule(event.target.value)}><option value="ordinary">i ← i + 1</option><option value="faulty">faulty jump: i ← min(i + 2, n)</option></select></label>
+      </div>
+      <p className="ac-note">Each obligation is checked at all {result.examined} boundaries of this input; a finite check, not a proof for every list.</p>
+      <ul className="ac-obligations" aria-live="polite" data-result="candidate-obligations">{items.map(([key, name, message]) => <li key={key}><b>{name}:</b> {result[key] ? <span className="is-fail">✗ {message(result[key])}</span> : <span className="is-pass">✓ no counterexample</span>}</li>)}</ul>
     </div>
-    <details><summary>Try a changed proof</summary><p>Choose bounds only. The real correct trace still works, but the claim permits i=n even when a match exists. It cannot justify the failure return. Now use the prefix claim with the faulty jump: preservation exposes the missed match. Restore the ordinary update and try an absent target and an empty list.</p></details>
-  </section>;
+  </Investigation>;
 }
-function OccurrenceRow({
-  items,
-  label,
-  read,
-  write,
-  active,
-  zone
-}) {
-  return <div className="proof-array-scroll" tabIndex={0} role="region" aria-label={label}>
-    <p className="proof-row-label">{label}</p>
-    <div className="proof-array">{items.map((item, index) => <div key={index} className={'proof-cell ' + (zone ? zone(index) : '') + (active?.includes(index) ? ' is-current' : '')}>
-      <small>slot {index}</small><strong>{item.value}</strong><small>from #{item.origin}</small>
-      {(read === index || write === index) && <span className="proof-pointer">{read === index ? 'read ' : ''}{write === index ? 'write' : ''}</span>}
-    </div>)}{items.length === 0 && <p>No occurrences. The empty regions already meet the exit contract.</p>}</div>
-  </div>;
+
+/** Stable compaction drawn as the fixed original A₀ above the working array, with read and write tags. */
+function CompactionDrawing({ original, state, label }) {
+  const W = 350;
+  const x0 = 14;
+  const n = original.length;
+  const cx = k => cellLeft(k, x0) + 16;
+  const topY = 22;
+  const botY = 128;
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const counts = {};
+  original.forEach(item => { counts[item.value] = (counts[item.value] || 0) + 1; });
+  const palette = ['blue', 'rose', 'violet', 'cream'];
+  const hues = {};
+  let next = 0;
+  original.forEach(item => { if (item.kept && counts[item.value] > 1) hues[item.origin] = palette[next++ % palette.length]; });
+  const layout = layoutRegions([
+    { x1: gapX(0, x0), x2: gapX(state.write, x0), text: 'kept' },
+    { x1: gapX(state.write, x0), x2: gapX(state.read, x0), text: 'gap', style: 'dashed' },
+    { x1: gapX(state.read, x0), x2: gapX(n, x0), text: 'unread' }
+  ], W);
+  const height = botY + 85 + layout.maxTier * 16 + 8;
+  const copy = state.destination !== null && state.source !== null;
+  return <Drawing w={W} h={height} label={label}>
+    <Markers id={id} />
+    <text x={x0} y="14" className="t13 is-dim">A₀, the original (proof reference only)</text>
+    {original.map((item, k) => <Cell key={`o${k}`} x={cellLeft(k, x0)} y={topY} value={fmt(item.value)} sub={`#${item.origin}`} hue={hues[item.origin] || ''} state={k === state.source ? 'active' : ''} />)}
+    {copy && <Arrow id={id} d={cx(state.source) === cx(state.destination) ? `M${cx(state.source)} 63 V125` : `M${cx(state.source)} 63 V68 H${cx(state.destination)} V125`} hue="amber" dashed />}
+    {state.working.map((item, k) => {
+      const zone = k < state.write ? 'output' : k < state.read ? 'stale' : '';
+      return <Cell key={`w${k}`} x={cellLeft(k, x0)} y={botY} value={fmt(item.value)} sub={`#${item.origin}`} hue={hues[item.origin] || ''} state={k === state.destination ? 'active' : zone} />;
+    })}
+    {state.working.map((_, k) => <text key={`i${k}`} x={cx(k)} y={botY + 56} textAnchor="middle" className="t13 is-faint">{k}</text>)}
+    <Tag cx={cx(state.write)} y={100} text="write" hue="blue" toY={botY - 2} W={W} />
+    <Tag cx={cx(state.read)} y={76} text="read" toY={state.read === state.write ? 100 : botY - 2} W={W} />
+    {n === 0 ? <text x={x0} y={botY + 26} className="t13 is-dim">empty list: every region is empty</text> : <Regions layout={layout} y={botY + 64} />}
+  </Drawing>;
 }
+function compactionLabel(trace, state) {
+  return `Original ${listText(trace.original.map(item => item.value))}. Working array ${listText(state.working.map(item => item.value))}. read = ${state.read}, write = ${state.write}: kept prefix [0, ${state.write}), gap [${state.write}, ${state.read}), unread suffix [${state.read}, ${trace.original.length}).`;
+}
+function withKept(trace, removed) {
+  return trace.original.map(item => ({ ...item, kept: item.value !== removed }));
+}
+
+/** §4: a mid-trace snapshot of compaction, drawn before the invariant clauses are listed. */
+export function CompactionSnapshotFigure() {
+  const values = [5, 0, 5, 2, 0, 7];
+  const trace = compactionTrace(values, 0);
+  const state = trace.states[3];
+  return <figure className="ac-figure" aria-label="Stable compaction after three reads">
+    <CompactionDrawing original={withKept(trace, 0)} state={state} label={compactionLabel(trace, state)} />
+    <figcaption>Removing 0s from 5, 0, 5, 2, 0, 7, three positions have been read. The upper row is the original A₀, and each #k names one original occurrence: the blue 5 is #0 and the rose 5 is #2. The lower row is the array itself. The dashed arrow shows the last copy, #2 into slot 1. The kept prefix holds #0 and #2 in order. The dashed gap cell no longer matters, and the unread suffix still matches A₀.</figcaption>
+  </figure>;
+}
+
+/** §4: step stable compaction on any short list. */
 export function CompactionInvariantLab() {
   const [draft, setDraft] = useState('5, 0, 5, 2, 0, 7');
   const [removedDraft, setRemovedDraft] = useState('0');
@@ -132,7 +198,8 @@ export function CompactionInvariantLab() {
   const [position, setPosition] = useState(0);
   const [error, setError] = useState('');
   const trace = compactionTrace(values, removed);
-  const state = trace.states[position];
+  const step = Math.min(position, trace.states.length - 1);
+  const state = trace.states[step];
   function apply(event) {
     event.preventDefault();
     try {
@@ -154,25 +221,25 @@ export function CompactionInvariantLab() {
     setPosition(0);
     setError('');
   }
-  return <section className="proof-lab" data-lab="compaction-invariant" aria-label="Stable compaction invariant investigation">
-    <h3>Overwrite only storage that is no longer needed</h3>
-    <p>Each # label is an original occurrence, so the two 5s remain distinguishable. Inspect the destination of the next kept occurrence. The upper row is a teaching reference; the native algorithm does not make that copy. Use up to eight integers from −20 to 20, or an empty list.</p>
-    <form onSubmit={apply} className="proof-inputs">
-      <label>Compaction values<input value={draft} onChange={event => setDraft(event.target.value)} /></label>
-      <label>Value to remove<input value={removedDraft} onChange={event => setRemovedDraft(event.target.value)} /></label>
-      <button type="submit">Apply compaction input</button>
-    </form>
-    {error && <p role="alert">{error} The last input remains active.</p>}
-    <OccurrenceRow items={trace.original} label="Original occurrences · fixed proof reference" active={state.source === null ? [] : [state.source]} />
-    <p className="proof-state-label">read = {state.read} · write = {state.write} · n − read = {state.variant}</p>
-    <OccurrenceRow items={state.working} label="Actual array · kept prefix / reusable gap / unread suffix" read={state.read} write={state.write} active={state.destination === null ? [] : [state.destination]} zone={index => index < state.write ? 'is-known' : index < state.read ? 'is-unused' : 'is-unknown'} />
-    <p data-result="compaction-action">{state.action}</p>
-    <div className="proof-checks"><Check valid={state.boundsValid}>write ≤ read ≤ n</Check><Check valid={state.prefixValid}>Kept prefix has exactly the retained original occurrences in order</Check><Check valid={state.unreadValid}>Unread suffix is unchanged</Check></div>
-    <p data-result="compaction-result">Logical result so far: [{state.working.slice(0, state.write).map(item => item.value).join(', ')}]. {state.read === values.length ? `Return ${state.write}; slots from ${state.write} onward are unspecified by this contract.` : 'It describes only the original positions already processed.'}</p>
-    <StepControls position={position} count={trace.states.length} setPosition={setPosition} reset={reset} />
-    <details><summary>Transfer: are trailing duplicate values an error?</summary><p>No. This contract returns a count and a valid prefix; it does not shorten the physical list. A second zero-filling loop can establish a stronger full-list result without changing the retained prefix. Compare all-kept, all-removed and empty inputs.</p></details>
-  </section>;
+  const kept = state.working.slice(0, state.write).map(item => fmt(item.value));
+  const holds = state.boundsValid && state.prefixValid && state.unreadValid;
+  const sentence = `${state.action} Logical result so far: [${kept.join(', ')}]. ${holds ? 'All three invariant clauses hold.' : 'An invariant clause fails.'}${state.read === values.length ? ` Return ${state.write}; slots from ${state.write} onward are unspecified.` : ''}`;
+  return <Investigation id="compaction-invariant" kicker="Investigation" title="Overwrite only storage that is no longer needed">
+    <div className="ac-lab">
+      <CompactionDrawing original={withKept(trace, removed)} state={state} label={compactionLabel(trace, state)} />
+      <form onSubmit={apply} className="ac-controls">
+        <label className="is-wide">Values (up to eight, −20 to 20)<input value={draft} onChange={event => setDraft(event.target.value)} placeholder="Empty list is allowed" /></label>
+        <label>Value to remove<input value={removedDraft} onChange={event => setRemovedDraft(event.target.value)} /></label>
+        <button type="submit">Apply</button>
+      </form>
+      {error && <p role="alert" className="ac-alert">{error} The last applied input remains active.</p>}
+      <Stepper step={step} count={trace.states.length} setStep={setPosition} onReset={reset} />
+      <p className="ac-readout" aria-live="polite" data-result="compaction-action">{sentence}</p>
+    </div>
+  </Investigation>;
 }
+
+/** §5: step the four-region partition, with the correct or the faulty update after a swap from high. */
 export function PartitionInvariantLab() {
   const [draft, setDraft] = useState('1, 2, 0');
   const [values, setValues] = useState([1, 2, 0]);
@@ -180,13 +247,12 @@ export function PartitionInvariantLab() {
   const [position, setPosition] = useState(0);
   const [error, setError] = useState('');
   const states = partitionTrace(values, faulty);
-  const state = states[position];
+  const step = Math.min(position, states.length - 1);
+  const state = states[step];
   function apply(event) {
     event.preventDefault();
     try {
-      setValues(parseProofValues(draft, {
-        categories: true
-      }));
+      setValues(parseProofValues(draft, { categories: true }));
       setPosition(0);
       setError('');
     } catch (failure) {
@@ -200,34 +266,57 @@ export function PartitionInvariantLab() {
     setPosition(0);
     setError('');
   }
-  function zone(index) {
-    if (index < state.low) return 'is-zero';
-    if (index < state.middle) return 'is-one';
-    if (index < state.high) return 'is-unknown';
-    return 'is-two';
-  }
-  return <section className="proof-lab" data-lab="partition-invariant" aria-label="Four-region partition investigation">
-    <h3>What do you know about the swapped-in occurrence?</h3>
-    <p>The regions represent established claims, not just colors in the input. Follow the unknown region until it vanishes; then compare the faulty extra increment on the same input. Use up to eight values, each 0, 1 or 2; an empty list is allowed.</p>
-    <form onSubmit={apply} className="proof-inputs">
-      <label>Partition categories<input value={draft} onChange={event => setDraft(event.target.value)} /></label>
-      <button type="submit">Apply partition input</button>
-    </form>
-    {error && <p role="alert">{error} The last valid categories remain active.</p>}
-    <label className="proof-checkbox"><input type="checkbox" checked={faulty} onChange={event => {
-        setFaulty(event.target.checked);
-        setPosition(0);
-      }} />Try the faulty increment after swapping from high</label>
-    <p className="proof-state-label">low = {state.low} · middle = {state.middle} · high = {state.high} · {state.variant < 0 ? `high − middle = ${state.variant}: invalid region boundaries` : `unknown count = ${state.variant}`}</p>
-    <div className="proof-zone-key"><span className="is-zero">0s: [0,{state.low})</span><span className="is-one">1s: [{state.low},{state.middle})</span><span className="is-unknown">Unknown: [{state.middle},{state.high})</span><span className="is-two">2s: [{state.high},{values.length})</span></div>
-    <OccurrenceRow items={state.working} label="Category occurrences · region boundaries above are exclusive on the right" active={state.changed} zone={zone} />
-    <p data-result="partition-action">{state.action}</p>
-    <div className="proof-checks">{[['bounds', 'Ordered boundaries'], ['zero', 'Every claimed 0 is a 0'], ['one', 'Every claimed 1 is a 1'], ['two', 'Every claimed 2 is a 2'], ['occurrences', 'Every original occurrence remains exactly once']].map(([key, label]) => <Check key={key} valid={state.checks[key]}>{label}</Check>)}</div>
-    {position === states.length - 1 && <p data-result="partition-result">Trace ended: [{state.working.map(item => item.value).join(', ')}]. {Object.values(state.checks).every(Boolean) ? 'The invariant and empty unknown region establish the ordered result.' : 'The loop ended, but its invariant failed: termination did not establish correctness.'}</p>}
-    <StepControls position={position} count={states.length} setPosition={setPosition} reset={reset} />
-    <details><summary>Transfer: why is the other swap different?</summary><p>When low &lt; middle, the occurrence at low is already known to be a 1. Moving it to middle is safe before both boundaries advance. The occurrence at high−1 comes from the unknown region, so the same argument is unavailable.</p></details>
-  </section>;
+  const incoming = !faulty && state.action.startsWith('Category 2') ? state.middle : null;
+  const cells = state.working.map((item, k) => ({ value: item.value, sub: `#${item.origin}`, active: state.changed.includes(k), mark: k === incoming ? '?' : '' }));
+  const failed = Object.entries(state.checks).filter(([, ok]) => !ok).map(([key]) => ({ bounds: 'ordered boundaries', zero: 'the 0s region', one: 'the 1s region', two: 'the 2s region', occurrences: 'occurrence conservation' })[key]);
+  const done = step === states.length - 1;
+  const sentence = `${state.action} ${failed.length ? `The claim fails for ${failed.join(' and ')}.` : `All regions hold; ${state.variant} unknown ${state.variant === 1 ? 'cell remains' : 'cells remain'}.`}${done ? (failed.length ? ' The loop ended, but termination did not establish correctness.' : ' The unknown region is empty, so the array is grouped.') : ''}`;
+  return <Investigation id="partition-invariant" kicker="Investigation" title="What do you know about the swapped-in occurrence?">
+    <div className="ac-lab">
+      <PartitionRow cells={cells} low={state.low} middle={state.middle} high={state.high} label={`Categories ${listText(state.working.map(item => item.value))}. low = ${state.low}, middle = ${state.middle}, high = ${state.high}.`} />
+      <form onSubmit={apply} className="ac-controls">
+        <label className="is-wide">Categories (up to eight of 0, 1, 2)<input value={draft} onChange={event => setDraft(event.target.value)} placeholder="Empty list is allowed" /></label>
+        <button type="submit">Apply</button>
+        <label className="is-wide">After swapping in from high<select value={faulty ? 'faulty' : 'correct'} onChange={event => { setFaulty(event.target.value === 'faulty'); setPosition(0); }}><option value="correct">keep middle</option><option value="faulty">faulty: also advance middle</option></select></label>
+      </form>
+      {error && <p role="alert" className="ac-alert">{error} The last valid categories remain active.</p>}
+      <Stepper step={step} count={states.length} setStep={setPosition} onReset={reset} />
+      <p className="ac-readout" aria-live="polite" data-result="partition-action">{sentence}</p>
+    </div>
+  </Investigation>;
 }
+
+/** Euclid as tiled multiples: each row is a drawn to one shared scale, q tiles of b plus the amber remainder. */
+function EuclidRows({ states, upto }) {
+  const rows = states.slice(0, upto + 1);
+  const W = 350;
+  const span = 325;
+  const scale = span / Math.max(states[0].a, states[0].b, 1);
+  const pitch = 50;
+  return <Drawing w={W} h={10 + rows.length * pitch} label={rows.map(row => (row.terminal ? `(${row.a}, 0): return ${row.a}` : `${row.a} = ${row.quotient} × ${row.b} + ${row.remainder}`)).join('; ')}>
+    {rows.map((row, k) => {
+      const y = 6 + k * pitch;
+      if (row.terminal) return <text key={k} x="10" y={y + 16} className="t13 is-bold is-amber">({row.a}, 0): b = 0, so return {row.a}</text>;
+      const tile = row.b * scale;
+      const remainderX = 10 + row.quotient * tile;
+      const remainderW = row.remainder * scale;
+      const remainderText = String(row.remainder);
+      const fitsInside = remainderW >= remainderText.length * 8 + 6;
+      const fitsAfter = remainderX + remainderW + 6 + remainderText.length * 8 <= W - 2;
+      return <g key={k}>
+        <text x="10" y={y + 12} className="t13">{row.a} = {row.quotient} × {row.b} + {row.remainder}</text>
+        {Array.from({ length: row.quotient }, (_, j) => <rect key={j} x={10 + j * tile} y={y + 18} width={tile} height="22" className="ac-block" />)}
+        {tile >= String(row.b).length * 8 + 6 && Array.from({ length: row.quotient }, (_, j) => <text key={`l${j}`} x={10 + (j + 0.5) * tile} y={y + 34} textAnchor="middle" className="t13 is-dim">{row.b}</text>)}
+        {row.remainder > 0 && <rect x={remainderX} y={y + 18} width={remainderW} height="22" className="ac-block is-remainder" />}
+        {row.remainder > 0 && (fitsInside
+          ? <text x={remainderX + remainderW / 2} y={y + 34} textAnchor="middle" className="t13 is-bold is-dark">{row.remainder}</text>
+          : fitsAfter && <text x={remainderX + remainderW + 5} y={y + 34} className="t13 is-bold is-amber">{row.remainder}</text>)}
+      </g>;
+    })}
+  </Drawing>;
+}
+
+/** §6: Euclid preserves the common divisors while the second coordinate falls. */
 export function EuclidTerminationLab() {
   const [firstDraft, setFirstDraft] = useState('84');
   const [secondDraft, setSecondDraft] = useState('30');
@@ -235,11 +324,12 @@ export function EuclidTerminationLab() {
   const [position, setPosition] = useState(0);
   const [error, setError] = useState('');
   const states = euclidTrace(...pair);
-  const state = states[position];
+  const step = Math.min(position, states.length - 1);
+  const state = states[step];
   function apply(event) {
     event.preventDefault();
     try {
-      if (![firstDraft, secondDraft].every(value => /^\d+$/.test(value.trim()))) throw new Error('Use two nonnegative integers from 0 to 96.');
+      if (![firstDraft, secondDraft].every(value => /^\d+$/.test(value.trim()))) throw new Error('Use two whole numbers from 0 to 96.');
       const next = [Number(firstDraft), Number(secondDraft)];
       euclidTrace(...next);
       setPair(next);
@@ -256,68 +346,22 @@ export function EuclidTerminationLab() {
     setPosition(0);
     setError('');
   }
-  return <section className="proof-lab" data-lab="euclid-termination" aria-label="Euclid invariant and termination investigation">
-    <h3>Preserve the answer while shrinking the question</h3>
-    <p>Inspect the remainder, then advance to (b,remainder). The divisor list stays the same while the second coordinate decreases. Use integers from 0 to 96 with at least one positive value, so every divisor stays visible; (0,0) is handled separately in the native example.</p>
-    <form onSubmit={apply} className="proof-inputs">
-      <label>First integer<input value={firstDraft} onChange={event => setFirstDraft(event.target.value)} /></label>
-      <label>Second integer<input value={secondDraft} onChange={event => setSecondDraft(event.target.value)} /></label>
-      <button type="submit">Apply Euclid input</button>
-    </form>
-    {error && <p role="alert">{error} The last pair remains active.</p>}
-    <p className="proof-division" data-result="euclid-equation">{state.terminal ? `b = 0: return a = ${state.a}` : `${state.a} = ${state.quotient} × ${state.b} + ${state.remainder}`}</p>
-    {!state.terminal && <>
-      <div className="proof-remainder-bar" role="img" aria-label={`${state.quotient * state.b} units in whole multiples of ${state.b}, followed by remainder ${state.remainder}. Total ${state.a}.`}>
-        <span className="proof-multiples" style={{
-          width: `${100 * state.quotient * state.b / Math.max(1, state.a)}%`
-        }} />
-        <span className="proof-remainder" style={{
-          width: `${100 * state.remainder / Math.max(1, state.a)}%`
-        }} />
-      </div>
-      <p>Whole multiples: {state.quotient * state.b}. Remainder: {state.remainder}. {state.a === 0 ? 'The dividend is zero, so both contributions have zero length.' : `Bar lengths are exact portions of a=${state.a}.`} Each new row has its own total, so this is not a cross-step magnitude chart.</p>
-      <p data-result="euclid-descent">Next pair ({state.b},{state.remainder}); 0 ≤ {state.remainder} &lt; {state.b}. The measure b strictly decreases.</p>
-    </>}
-    <p>Positive common divisors of the current pair:</p>
-    <div className="proof-divisors" data-result="euclid-divisors">{state.commonDivisors.map(divisor => <span key={divisor}>{divisor}</span>)}</div>
-    <p>Compare with the original pair ({pair.join(', ')}): [{states[0].commonDivisors.join(', ')}]. Preserving these divisors preserves their greatest member.</p>
-    <p className="proof-measure-history">Second-coordinate history: {states.slice(0, position + 1).map(entry => entry.b).join(' → ')}</p>
-    <StepControls position={position} count={states.length} setPosition={setPosition} reset={reset} />
-    <details><summary>Transfer: reverse the two starting inputs</summary><p>Try (30,84). The first quotient is zero and the remainder is 30. The measure still falls from 84 to 30. If b starts at zero, no division occurs and the loop already meets its return condition.</p></details>
-  </section>;
-}
-export function ProofBoundaryFigure() {
-  return <figure className="proof-inline" aria-label="Search proof follows initialization, continuing edges and separate exits">
-    <div className="proof-flow-entry">Initialize i=0 → <strong>Boundary: no match before i</strong></div>
-    <div className="proof-flow-branches">
-      <div><strong>i = n</strong><span>All positions are rejected</span><b>Return −1</b></div>
-      <div><strong>i &lt; n, a[i] = target</strong><span>Earlier positions rejected; current position matches</span><b>Return i</b></div>
-      <div><strong>i &lt; n, a[i] ≠ target</strong><span>Reject this one position; i ← i+1</span><b>↶ Re-establish the boundary claim</b></div>
+  const sentence = state.terminal
+    ? `b = 0, so return a = ${state.a}. The second coordinate went ${states.map(entry => entry.b).join(' → ')}.`
+    : `${state.a} = ${state.quotient} × ${state.b} + ${state.remainder}, with 0 ≤ ${state.remainder} < ${state.b}. Next pair (${state.b}, ${state.remainder}): the measure b falls from ${state.b} to ${state.remainder}.`;
+  return <Investigation id="euclid-termination" kicker="Investigation" title="Preserve the answer while shrinking the question">
+    <div className="ac-lab">
+      <EuclidRows states={states} upto={step} />
+      <p className="ac-note">Common positive divisors of ({state.a}, {state.b}):</p>
+      <ul className="ac-divisors" data-result="euclid-divisors">{state.commonDivisors.map(divisor => <li key={divisor}>{divisor}</li>)}</ul>
+      <form onSubmit={apply} className="ac-controls">
+        <label>First number (0 to 96)<input value={firstDraft} onChange={event => setFirstDraft(event.target.value)} /></label>
+        <label>Second number (0 to 96)<input value={secondDraft} onChange={event => setSecondDraft(event.target.value)} /></label>
+        <button type="submit">Apply</button>
+      </form>
+      {error && <p role="alert" className="ac-alert">{error} The last pair remains active.</p>}
+      <Stepper step={step} count={states.length} setStep={setPosition} onReset={reset} />
+      <p className="ac-readout" aria-live="polite" data-result="euclid-equation">{sentence}</p>
     </div>
-    <figcaption>The preservation argument follows the continuing edge. Each return has its own obligation. The changing region is the meaning of the invariant; the current value of i is not constant.</figcaption>
-  </figure>;
-}
-export function AssignmentHistoryFigure() {
-  return <figure className="proof-inline" aria-label="Old-value dependency in a swap">
-    <table className="proof-history"><caption>Start left=3, right=8</caption><thead><tr><th>Program point</th><th>Faulty overwrite</th><th>Save before replacing</th></tr></thead><tbody>
-      <tr><th>Read old left</th><td>Not saved</td><td>saved=3</td></tr>
-      <tr><th>left ← right</th><td>left=8, right=8</td><td>left=8, right=8, saved=3</td></tr>
-      <tr><th>Assign right</th><td>right ← left gives 8</td><td>right ← saved gives 3</td></tr>
-    </tbody></table>
-    <figcaption>Once the only copy of 3 is overwritten, later assignments cannot recover it from left. The temporary is a dependency, not incidental syntax.</figcaption>
-  </figure>;
-}
-export function DescentFigure() {
-  return <figure className="proof-inline" aria-label="Strict real decrease versus lexicographic natural-number decrease">
-    <div className="proof-descent"><strong>Positive exact reals</strong><p>1 → 1/2 → 1/4 → 1/8 → …</p><span>Strictly decreasing and bounded below, but never reaches 0. This alone cannot prove a loop with guard x&gt;0 stops.</span></div>
-    <div className="proof-descent"><strong>Natural-number pairs, compared left first</strong><p>(2,1) → (2,0) → (1,2) → (1,1)</p><span>The second coordinate can reset upward when the first drops. With both coordinates nonnegative, this order admits no infinite descent.</span></div>
-    <figcaption>The number system and comparison rule are part of a termination proof. Floating-point underflow would describe a different program from exact real halving.</figcaption>
-  </figure>;
-}
-export function SortedContractFigure() {
-  return <figure className="proof-inline" aria-label="Sorted output alone does not establish a sorting contract">
-    <p>Original occurrences: <strong>[2,1,2]</strong></p>
-    <div className="proof-contract-comparison"><div><strong>[1,2]</strong><span>Sorted: yes</span><span>All original multiplicities: no</span><b>One copy of 2 was lost</b></div><div><strong>[1,2,2]</strong><span>Sorted: yes</span><span>All original multiplicities: yes</span><b>Both obligations hold</b></div></div>
-    <figcaption>A set comparison also loses multiplicity information. Correctness is relative to the whole specification, including what must be preserved.</figcaption>
-  </figure>;
+  </Investigation>;
 }

@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-01",
+ "server": "vite preview of dist-fix-anom on :7015, Edge profile default_font_size 32",
+ "pages": {
+  "390": {
+   "html": "32px",
+   "docW": 390,
+   "scrollers": 0,
+   "small": 0,
+   "literal": 17,
+   "textOverlap": 0,
+   "figures": 72,
+   "errors": 0,
+   "labGapMax": 738,
+   "labsOverOneScreen": 0,
+   "controlsOverOneScreen": 0
+  },
+  "768": {
+   "html": "32px",
+   "docW": 768,
+   "scrollers": 0,
+   "small": 0,
+   "literal": 17,
+   "textOverlap": 0,
+   "figures": 72,
+   "errors": 0
+  },
+  "1280": {
+   "html": "32px",
+   "docW": 1280,
+   "scrollers": 0,
+   "small": 0,
+   "literal": 17,
+   "textOverlap": 0,
+   "figures": 72,
+   "errors": 0,
+   "labGapMax": 550,
+   "labsOverOneScreen": 0,
+   "controlsOverOneScreen": 0
+  }
+ },
+ "minLabel390px": 13.0,
+ "sweep390": "63 labs, every select option and number-input end plus 0 and -1e-6: 0 literal undefined/NaN/Infinity/null, 0 unbounded inputs, 0 console errors; bracket-outside flags fixed afterwards",
+ "closureScripts390": {
+  "wordbreak": "only hyphen breaks in compounds and unbreakable code tokens after table fix",
+  "boxedge": "no text crossing box edges",
+  "arrowtext": "no stroke-through-text hits"
+ },
+ "leakcheck": "No leaks found for 17 tasks",
+ "refit": "detector_regions.py: max |refit - saved| IF 1.11e-16, OCSVM 8.88e-16, LOF 1.78e-15 (scikit-learn 1.7.2)"
+}

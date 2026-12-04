@@ -15,3 +15,15 @@
 .reader-article .ensemble-lesson [data-lesson-ending] > h2 {
   font-size: 1.375rem !important;
 }
+
+/* Displayed equations are broken into lines so they fit the column. */
+.ensemble-lesson .ensemble-equation {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.ensemble-lesson .ensemble-equation .katex-display {
+  font-size: .8em;
+}
+.ensemble-lesson .lesson-inline-math .katex {
+  white-space: normal;
+}

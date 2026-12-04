@@ -110,12 +110,12 @@ export function sampledEvent(initial, head, tail, negatives, rate) {
   const attraction = delta.map(v => clip(-2 * v / (1 + distance)));
   y[head] = y[head].map((v, j) => v + rate * attraction[j]);
   y[tail] = y[tail].map((v, j) => v - rate * attraction[j]);
-  snapshots.push({ operation: 'positive:both endpoints', y: y.map(row => [...row]) });
+  snapshots.push({ operation: 'Positive event: both endpoints move', y: y.map(row => [...row]) });
   for (const other of negatives) {
-    if (other === head) { snapshots.push({ operation: `negative${other}:skip self`, y: y.map(row => [...row]) }); continue; }
+    if (other === head) { snapshots.push({ operation: `Negative event with noise ID ${other}: skipped as self`, y: y.map(row => [...row]) }); continue; }
     delta = y[head].map((v, j) => v - y[other][j]); distance = sum(delta.map(v => v * v));
     if (distance > 0) y[head] = y[head].map((v, j) => v + rate * clip(2 * delta[j] / ((.001 + distance) * (1 + distance))));
-    snapshots.push({ operation: `negative${other}:head only`, y: y.map(row => [...row]) });
+    snapshots.push({ operation: `Negative event with noise ID ${other}: head only`, y: y.map(row => [...row]) });
   }
   return { y, snapshots };
 }

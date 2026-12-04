@@ -16,3 +16,11 @@ export const sourceIdScores = Object.fromEntries(auditStream.trim().split(/\r?\n
     continuity: Number(match[4])
   }];
 }));
+// Readable names for the saved map keys, used in selectors, captions and tables.
+export const layoutLabel = name => {
+  if (name === 'pca') return 'PCA';
+  if (name.startsWith('umap')) return 'UMAP, 15 neighbors, minimum distance .1, seed 7';
+  const match = name.match(/^tsne-p(\d+)-(random-)?s(\d+)$/);
+  if (!match) return name;
+  return `t-SNE, perplexity ${match[1]}, ${match[2] ? 'random start, ' : ''}seed ${match[3]}`;
+};

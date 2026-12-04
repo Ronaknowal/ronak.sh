@@ -267,6 +267,15 @@ export function CoverageBoundaryFigure() {
           {label.id}
         </text>
       </g>)}
+      {state.groups.map((group, row) => <g key={group.name} opacity={group.included ? 1 : .3}>
+        {group.columns.map(column => <path
+          key={column}
+          d={`M${96 + column * 108},65 V${137 + row * 86 - 20}`}
+          stroke={labels[column].color}
+          fill="none"
+          strokeDasharray={row === selected ? undefined : '3 4'}
+        />)}
+      </g>)}
       {state.groups.map((group, row) => {
         const y = 137 + row * 86;
         return <g key={group.name} opacity={group.included ? 1 : .3}>
@@ -274,12 +283,6 @@ export function CoverageBoundaryFigure() {
             {group.name}
           </text>
           {group.columns.map((column, local) => <g key={column}>
-            <path
-              d={`M${96 + column * 108},65 V${y - 20}`}
-              stroke={labels[column].color}
-              fill="none"
-              strokeDasharray={row === selected ? undefined : '3 4'}
-            />
             <Bit
               x={96 + column * 108}
               y={y}
@@ -290,8 +293,8 @@ export function CoverageBoundaryFigure() {
           </g>)}
         </g>;
       })}
-      <text x={16} y={379}>CEF’s F vote is changed to 0: F has (1+0)/2=.5 before removal.</text>
     </MultiLabelCanvas>
+    <p>In this witness CEF’s F vote is changed to 0, so F has (1+0)/2=.5 before any group is removed.</p>
     <FlowControls>
       <label>Selected witness subset<select
         aria-label="Coverage subset"
@@ -361,18 +364,18 @@ export function CoverageBoundaryFigure() {
     </MultiLabelTable>
     <FlowReadout>At strict threshold {number(threshold)}, named decisions are {state.decisions.map(value => value === null ? '?' : value).join('')}. {state.coverage.some(value => value === 0) ? 'A question mark means no covering group, not a negative prediction.' : 'Every label is covered.'} With all groups included, F’s .5 mean is negative at the default strict &gt;.5 rule. This changed-vote witness does not assert fitted coefficients.</FlowReadout>
     <MultiLabelCanvas
-      width={736}
-      height={495}
+      width={816}
+      height={412}
       title="Actual recorded constructors: disjoint ACDF/BE and overlapping ADF/BCE/BDE/AEF memberships"
     >
-      {['Disjoint · a last shorter group', 'Overlapping · four distinct groups'].map((title, side) => <g key={title} transform={`translate(${16 + side * 372},0)`}>
+      {['Disjoint · a last shorter group', 'Overlapping · four distinct groups'].map((title, side) => <g key={title} transform={`translate(${16 + side * 400},0)`}>
         <text x={0} y={32}>
           {title}
         </text>
         {labels.map((label, column) => <g key={label.id}>
-          <circle cx={24 + column * 55} cy={90} r={17} fill="#111114" stroke={label.color} />
+          <circle cx={94 + column * 55} cy={90} r={17} fill="#111114" stroke={label.color} />
           <text
-            x={24 + column * 55}
+            x={94 + column * 55}
             y={96}
             textAnchor="middle"
             style={{
@@ -383,22 +386,21 @@ export function CoverageBoundaryFigure() {
           </text>
         </g>)}
         {(side ? [[0, 3, 5], [1, 2, 4], [1, 3, 4], [0, 4, 5]] : [[0, 2, 3, 5], [1, 4]]).map((columns, row) => <g key={row}>
-          <text x={0} y={164 + row * 72}>
+          <text x={0} y={187 + row * 72}>
             {columns.map(column => labels[column].id).join('')}
           </text>
           {columns.map(column => <g key={column}>
             <path
-              d={`M${24 + column * 55},109 V${181 + row * 72}`}
+              d={`M${94 + column * 55},109 V${181 + row * 72}`}
               stroke={labels[column].color}
               fill="none"
             />
-            <circle cx={24 + column * 55} cy={181 + row * 72} r={5} fill={labels[column].color} />
+            <circle cx={94 + column * 55} cy={181 + row * 72} r={5} fill={labels[column].color} />
           </g>)}
         </g>)}
       </g>)}
-      <text x={16} y={450}>Left: one group per label. Right: coverage 2,2,1,2,3,2.</text>
-      <text x={16} y={486}>These memberships differ from the changed-vote witness above.</text>
     </MultiLabelCanvas>
+    <p>In the disjoint constructor every label belongs to exactly one group. In the overlapping constructor the coverage of A…F is 2, 2, 1, 2, 3, 2. These memberships differ from the changed-vote witness above.</p>
     <figcaption>Removing a witness vote changes its aggregation only. It does not refit a categorical model, replace a training vocabulary or turn unsupported labels into negative classes. The fitted systems’ complete class mappings remain in the preceding system view.</figcaption>
   </MultiLabelFigure>;
 }

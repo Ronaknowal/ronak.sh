@@ -1,0 +1,141 @@
+{
+  "revision": 4,
+  "deliveryMode": "full",
+  "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-11-28T01:03:14.723Z",
+    "manuscript": "src/learn/data/topics/external-memory-algorithms-b-trees-i-o-complexity.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/ExternalMemoryDrawings.jsx",
+    "files": {
+      "src/learn/data/topics/external-memory-algorithms-b-trees-i-o-complexity.jsx": "e1951c7d0c6503c0a09aa4a23bed901d9aff526c6bf0fd8a0948a45d4b8cc047",
+      "src/learn/components/lesson-labs/ExternalMemoryDrawings.jsx": "955ce2a17dd552c18949d31feb7eab90698e6a5b19b307528a8be2e40460e4e7",
+      "src/learn/components/lesson-labs/ExternalMemoryLabs.jsx": "ce534ddf9e1a05666a632543777092d2daefb970aa5446883d4309a3fd981c11",
+      "src/learn/components/lesson-labs/external-memory-labs.css": "01c127e12053ea8468cd694f7bb341e7434927c6557e8859a1c2c7259795ccdc",
+      "src/learn/components/lesson-labs/ExternalMemoryLibraryBridge.jsx": "ea4c38dc0a18b70b305daa6e359954403f78cb3d2264573e97bfa7e225ae0135",
+      "src/learn/data/external-memory-models.js": "eacf0f47d584419b8406873540f5ace0b0fdb0087245e4d7aeb7759a36366dfd",
+      "src/learn/data/external-memory-examples.js": "07e9f4e8dfc45f615b99f0d32606a628073a5970e5908eed440202c9e0f1d1e6",
+      "src/learn/data/external-memory-library-output.json": "048ba685cebde15b2d371fc394f13450f4a15e3f896157894e1752f3034e9fe7",
+      "src/learn/data/practice/external-memory-algorithms-b-trees-i-o-complexity.js": "82e32506872263e8f1f756004014dc39871b57d7825f8afeb987b504197ed784",
+      "public/learn-assets/external-memory-algorithms-b-trees-i-o-complexity/external_memory_mechanisms.py": "071a92d731b5a4578fefef956ce0c305bf5c63e963a6d891185f17037016777f",
+      "public/learn-assets/external-memory-algorithms-b-trees-i-o-complexity/external_sort_stream.py": "42351f4dd836596581953d943cbd691fb120b751d338d1519689d07102e778f0",
+      "public/learn-assets/external-memory-algorithms-b-trees-i-o-complexity/sqlite_index_library.py": "88e06028fd72b6d54481f6f3b144c11396aa643399a58685f22a255827db0cff"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+        "status": "complete"
+      },
+      "implementation": {
+        "status": "complete"
+      },
+      "record": "docs/teaching/EXTERNAL-MEMORY-VERIFICATION.md",
+      "legacyReview": true
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.565Z",
+        "manuscript": "src/learn/data/topics/external-memory-algorithms-b-trees-i-o-complexity.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/external-memory-algorithms-b-trees-i-o-complexity.jsx": "60c6b3a2ec9f590aa4dc67ef3c95b97d49dfee5602d8328b70a2f93ac9f3384f",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/external-memory-algorithms-b-trees-i-o-complexity.js": "492d9b3dcef07d702962d4d4532e11e9c09b4e3589b934358c7567d2de04ffa0",
+          "src/learn/data/external-memory-examples.js": "0a0f8f74b5f28879e9c352de6d7629bb6c63d78b92ce0b95b1dbde7eae6d68a4"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.567Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/external-memory-algorithms-b-trees-i-o-complexity.jsx": "60c6b3a2ec9f590aa4dc67ef3c95b97d49dfee5602d8328b70a2f93ac9f3384f",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/components/lesson-labs/ExternalMemoryLabs.jsx": "18a56e4332aa0a300a6b677aa01ea0e4e366bf24d48fe9a11c035bef192b629b",
+          "src/learn/data/external-memory-models.js": "daf2d5500705d464b79a16a981e1ccccc528b3dd31f427a45cfcb822ff68582b",
+          "src/learn/components/lesson-labs/external-memory-labs.css": "4051c60ceb370b9bb6f86ead6f5b72443d2c99d7e94372a90e946d925821c3a1",
+          "src/learn/data/external-memory-examples.js": "0a0f8f74b5f28879e9c352de6d7629bb6c63d78b92ce0b95b1dbde7eae6d68a4",
+          "src/learn/data/practice/external-memory-algorithms-b-trees-i-o-complexity.js": "cc61cade0a230cfdb77d80fb6c16f18c7a6d349de9f545b2c4e3fdaa919956cd",
+          "src/learn/data/curriculum/blueprints/external-memory-algorithms-b-trees-i-o-complexity.js": "492d9b3dcef07d702962d4d4532e11e9c09b4e3589b934358c7567d2de04ffa0"
+        }
+      },
+      "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+    },
+    {
+      "revision": 3,
+      "deliveryMode": "full",
+      "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:20.255Z",
+        "manuscript": "src/learn/data/topics/external-memory-algorithms-b-trees-i-o-complexity.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/external-memory-algorithms-b-trees-i-o-complexity.jsx": "e634650a43ad66479c1f299b2f1b6ddaf3444c5b5ae5c4a26e55be7c8c122c3a",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/external-memory-algorithms-b-trees-i-o-complexity.js": "492d9b3dcef07d702962d4d4532e11e9c09b4e3589b934358c7567d2de04ffa0",
+          "src/learn/data/external-memory-examples.js": "0a0f8f74b5f28879e9c352de6d7629bb6c63d78b92ce0b95b1dbde7eae6d68a4",
+          "src/learn/components/lesson-labs/ExternalMemoryLibraryBridge.jsx": "73e4818a1edb4bf0d8810c674494b0e9ca9db2fec3644d95aaadb6ded98ad57b",
+          "src/learn/data/external-memory-library-output.json": "5f57024b8ad7c0060630afb459d1e4152f43ad8a94a7c383eb7bed395fcf4f10",
+          "public/learn-assets/external-memory-algorithms-b-trees-i-o-complexity/external_memory_mechanisms.py": "4e4bcce2b463dcfffbc92b2602bfa137cab3ad517fe58523c7f639558f26ed04",
+          "public/learn-assets/external-memory-algorithms-b-trees-i-o-complexity/external_sort_stream.py": "545310f36b438387bc0f337c20e767474f68167400e53d70af989391bdfcb633",
+          "public/learn-assets/external-memory-algorithms-b-trees-i-o-complexity/sqlite_index_library.py": "832a557411fd722d3f7645a1981613019e6e8691f513eac6e60f2f968475b6f8"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:20.294Z",
+        "reviewedFiles": {
+          "public/learn-assets/external-memory-algorithms-b-trees-i-o-complexity/external_memory_mechanisms.py": "4e4bcce2b463dcfffbc92b2602bfa137cab3ad517fe58523c7f639558f26ed04",
+          "public/learn-assets/external-memory-algorithms-b-trees-i-o-complexity/external_sort_stream.py": "545310f36b438387bc0f337c20e767474f68167400e53d70af989391bdfcb633",
+          "public/learn-assets/external-memory-algorithms-b-trees-i-o-complexity/sqlite_index_library.py": "832a557411fd722d3f7645a1981613019e6e8691f513eac6e60f2f968475b6f8",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/ExternalMemoryLabs.jsx": "18a56e4332aa0a300a6b677aa01ea0e4e366bf24d48fe9a11c035bef192b629b",
+          "src/learn/components/lesson-labs/ExternalMemoryLibraryBridge.jsx": "73e4818a1edb4bf0d8810c674494b0e9ca9db2fec3644d95aaadb6ded98ad57b",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/MechanismProgram.jsx": "347fde8eefd4ce624c0db36597d4a421412a7c70a60e4a553a708f30f4b9d920",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/components/lesson-labs/external-memory-labs.css": "4051c60ceb370b9bb6f86ead6f5b72443d2c99d7e94372a90e946d925821c3a1",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/mechanism-program.css": "a2758dfc67cd54052aebf4f753b08fa66a054766da862bdb9aa6fa0c54e83316",
+          "src/learn/data/curriculum/blueprints/external-memory-algorithms-b-trees-i-o-complexity.js": "492d9b3dcef07d702962d4d4532e11e9c09b4e3589b934358c7567d2de04ffa0",
+          "src/learn/data/external-memory-examples.js": "0a0f8f74b5f28879e9c352de6d7629bb6c63d78b92ce0b95b1dbde7eae6d68a4",
+          "src/learn/data/external-memory-library-output.json": "5f57024b8ad7c0060630afb459d1e4152f43ad8a94a7c383eb7bed395fcf4f10",
+          "src/learn/data/external-memory-models.js": "daf2d5500705d464b79a16a981e1ccccc528b3dd31f427a45cfcb822ff68582b",
+          "src/learn/data/practice/external-memory-algorithms-b-trees-i-o-complexity.js": "cc61cade0a230cfdb77d80fb6c16f18c7a6d349de9f545b2c4e3fdaa919956cd",
+          "src/learn/data/topics/external-memory-algorithms-b-trees-i-o-complexity.jsx": "e634650a43ad66479c1f299b2f1b6ddaf3444c5b5ae5c4a26e55be7c8c122c3a",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+        }
+      },
+      "nextAction": "Scoped implementation-depth revision complete; retain source-bound evidence. User acceptance remains separate."
+    }
+  ],
+  "nextAction": "Closure review of docs/teaching/skill-conformance-review/external-memory-algorithms-b-trees-i-o-complexity/review.md (Corrections); scripts/build-dsa-library-bridges.mjs needs its header updated to match the hand-edited download, then coordinator CI and Reader check before recording implementation complete."
+}

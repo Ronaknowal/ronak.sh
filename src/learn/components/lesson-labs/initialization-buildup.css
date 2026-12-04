@@ -82,8 +82,8 @@
   .init-chain li:not(:last-child)::after { content: '↓'; right: auto; left: 1.1rem; top: auto; bottom: -1.25rem; transform: none; }
 }
 .init-digits { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
-.init-digit { display: grid; gap: 0.25rem; width: 5rem; font-size: 0.8rem; color: var(--init-muted); }
-.init-digit .neural-pixels { width: 5rem; border-color: var(--learn-border-strong, #505050); }
+.init-digit { display: grid; gap: 0.25rem; width: min(5rem, 96px); font-size: 0.8rem; color: var(--init-muted); }
+.init-digit .neural-pixels { width: min(5rem, 96px); border-color: var(--learn-border-strong, #505050); }
 .init-digit .neural-pixels > span { background: var(--pixel); }
 
 /* ReLU half-mass figure. */

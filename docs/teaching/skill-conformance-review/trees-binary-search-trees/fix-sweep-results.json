@@ -1,0 +1,414 @@
+{
+  "390": {
+    "info": {
+      "html": "32px",
+      "prose": "32px",
+      "column": 350
+    },
+    "roots": {
+      "figure0": {
+        "min": 18,
+        "minText": "left",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "tree-search": {
+        "min": 24,
+        "minText": "1",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "tree-traversal": {
+        "min": 24,
+        "minText": "1",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "tree-deletion": {
+        "min": 16.9,
+        "minText": "n4",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure4": {
+        "min": 24,
+        "minText": "5",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure5": {
+        "min": 24,
+        "minText": "1",
+        "overlaps": [],
+        "strokes": [
+          "3<tree-band>",
+          "6<tree-band>",
+          "4<tree-band>",
+          "8<tree-band>"
+        ],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure6": {
+        "min": 24,
+        "minText": "1",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure7": {
+        "min": 24,
+        "minText": "10",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure8": {
+        "min": 22.4,
+        "minText": "×",
+        "overlaps": [],
+        "strokes": [
+          "×<line>",
+          "+<line>",
+          "−<line>",
+          "2<line>",
+          "3<line>",
+          "9<line>",
+          "4<line>"
+        ],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure9": {
+        "min": 12,
+        "minText": "h 0",
+        "overlaps": [],
+        "strokes": [
+          "3<tree-band>",
+          "6<tree-band>",
+          "4<tree-band>",
+          "8<tree-band>",
+          "10<tree-band>",
+          "14<tree-band>",
+          "13<tree-band>",
+          "2<tree-band>",
+          "1<tree-band>",
+          "7<tree-band>"
+        ],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      }
+    },
+    "states": 484,
+    "minAcrossStates": 16.9,
+    "flagged": [],
+    "flaggedCount": 0
+  },
+  "768": {
+    "info": {
+      "html": "32px",
+      "prose": "32px",
+      "column": 691
+    },
+    "roots": {
+      "figure0": {
+        "min": 18,
+        "minText": "left",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "tree-search": {
+        "min": 24,
+        "minText": "1",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "tree-traversal": {
+        "min": 24,
+        "minText": "1",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "tree-deletion": {
+        "min": 18,
+        "minText": "n4",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure4": {
+        "min": 24,
+        "minText": "5",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure5": {
+        "min": 24,
+        "minText": "1",
+        "overlaps": [],
+        "strokes": [
+          "3<tree-band>",
+          "6<tree-band>",
+          "4<tree-band>",
+          "8<tree-band>"
+        ],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure6": {
+        "min": 24,
+        "minText": "1",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure7": {
+        "min": 24,
+        "minText": "10",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure8": {
+        "min": 32.7,
+        "minText": "×",
+        "overlaps": [],
+        "strokes": [
+          "×<line>",
+          "+<line>",
+          "−<line>",
+          "2<line>",
+          "3<line>",
+          "9<line>",
+          "4<line>"
+        ],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure9": {
+        "min": 18,
+        "minText": "h 0",
+        "overlaps": [],
+        "strokes": [
+          "3<tree-band>",
+          "6<tree-band>",
+          "4<tree-band>",
+          "8<tree-band>",
+          "10<tree-band>",
+          "14<tree-band>",
+          "13<tree-band>",
+          "2<tree-band>",
+          "1<tree-band>",
+          "7<tree-band>"
+        ],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      }
+    },
+    "states": 484,
+    "minAcrossStates": 18,
+    "flagged": [],
+    "flaggedCount": 0
+  },
+  "1280": {
+    "info": {
+      "html": "32px",
+      "prose": "32px",
+      "column": 760
+    },
+    "roots": {
+      "figure0": {
+        "min": 18,
+        "minText": "left",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "tree-search": {
+        "min": 24,
+        "minText": "1",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "tree-traversal": {
+        "min": 24,
+        "minText": "1",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "tree-deletion": {
+        "min": 18,
+        "minText": "n4",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure4": {
+        "min": 24,
+        "minText": "5",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure5": {
+        "min": 24,
+        "minText": "1",
+        "overlaps": [],
+        "strokes": [
+          "3<tree-band>",
+          "6<tree-band>",
+          "4<tree-band>",
+          "8<tree-band>"
+        ],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure6": {
+        "min": 24,
+        "minText": "1",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure7": {
+        "min": 24,
+        "minText": "10",
+        "overlaps": [],
+        "strokes": [],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure8": {
+        "min": 32.7,
+        "minText": "×",
+        "overlaps": [],
+        "strokes": [
+          "×<line>",
+          "+<line>",
+          "−<line>",
+          "2<line>",
+          "3<line>",
+          "9<line>",
+          "4<line>"
+        ],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      },
+      "figure9": {
+        "min": 18,
+        "minText": "h 0",
+        "overlaps": [],
+        "strokes": [
+          "3<tree-band>",
+          "6<tree-band>",
+          "4<tree-band>",
+          "8<tree-band>",
+          "10<tree-band>",
+          "14<tree-band>",
+          "13<tree-band>",
+          "2<tree-band>",
+          "1<tree-band>",
+          "7<tree-band>"
+        ],
+        "circles": [],
+        "outside": [],
+        "words": [],
+        "docOver": 0
+      }
+    },
+    "states": 484,
+    "minAcrossStates": 18,
+    "flagged": [],
+    "flaggedCount": 0
+  },
+  "errors": []
+}

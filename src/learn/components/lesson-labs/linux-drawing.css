@@ -1,0 +1,135 @@
+/* Linux lesson: drawings and labs sit in the reading flow (no card frame, banner or fill).
+   Sizes are in em of the reader's prose size, so they follow the reader's text setting.
+   Vocabulary: neutral charcoal boxes are layers, processes, directories and files; amber is the traced
+   command, the current state, the path being looked up and stdout; pale blue dashes are stderr;
+   grey dashes are unused, not reached or absent; a drawn x marks where an operation stops. No green or olive. */
+.linux-lesson .lx-fig,
+.linux-lesson .lx-lab { margin: 1.6em 0 1.9em; font-size: clamp(1rem, 1.25vw, 1.08rem); color: #d8d3c6; line-height: 1.6; }
+.linux-lesson p { overflow-wrap: break-word; }
+.linux-lesson p code, .linux-lesson li code { overflow-wrap: anywhere; }
+
+/* SVG drawings: width in em so 14-unit labels render near 0.9em of prose, capped by the column. */
+.linux-lesson .lx-svg { display: block; width: min(100%, var(--lx-w, 22em)); height: auto; margin: 0 auto; overflow: visible; }
+.linux-lesson .lx-svg text { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; fill: #ece6d6; font-variant-ligatures: none; }
+.linux-lesson .lx-svg .lx-t-s { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; fill: #bdb7a8; }
+.linux-lesson .lx-svg .lx-t-b { font-weight: 600; fill: #f3ede0; }
+.linux-lesson .lx-svg .lx-t-h { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; font-weight: 600; fill: #f3ede0; }
+.linux-lesson .lx-svg .lx-t-amber { fill: #ecc06a; }
+.linux-lesson .lx-svg .lx-t-blue { fill: #b9d3e1; }
+.linux-lesson .lx-svg .lx-t-dim { fill: #8f8a80; }
+.linux-lesson .lx-svg .lx-t-stop { fill: #f0b8a0; }
+.linux-lesson .lx-svg .lx-t-dark { fill: #1b1710; font-weight: 600; }
+.lx-ln { fill: none; stroke-width: 1.7; }
+.lx-ln--n { stroke: #bdb6a6; }
+.lx-ln--a { stroke: #e2b55a; stroke-width: 2.3; }
+.lx-ln--b { stroke: #a9c5d5; stroke-width: 2; stroke-dasharray: 6 4; }
+.lx-ln--d { stroke: #77726a; stroke-dasharray: 5 4; }
+.lx-head { fill: #bdb6a6; }
+.lx-head--a { fill: #e2b55a; }
+.lx-head--b { fill: #a9c5d5; }
+.lx-head--d { fill: #77726a; }
+.lx-stop-mark { stroke: #f0b8a0; stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.lx-band rect { fill: #151412; stroke: #5d584e; stroke-width: 1.1; }
+.lx-box rect { fill: #1d1c19; stroke: #7d776b; stroke-width: 1.2; }
+.lx-box.is-active rect, .lx-cell.is-active rect { fill: #2c2517; stroke: #e2b55a; stroke-width: 2.2; }
+.lx-box.is-unused rect, .lx-cell.is-unused rect { fill: none; stroke: #5f5b52; stroke-dasharray: 4 3; }
+.lx-box.is-unused text { fill: #8f8a80; }
+.lx-box.is-blocked rect { fill: #241a16; stroke: #c98d79; stroke-width: 1.8; }
+.lx-chip rect { fill: #262420; stroke: #8f8676; stroke-width: 1.2; }
+.lx-chip.is-active rect { fill: #3a2f19; stroke: #e2b55a; stroke-width: 1.6; }
+.lx-chip.is-active text { fill: #f6d58f; }
+.lx-cell rect { fill: #1d1c19; stroke: #5d584e; stroke-width: 1.1; }
+.lx-cell.is-on rect { fill: #33291a; stroke: #b8924a; }
+.lx-cell.is-on text { fill: #f0ce8d; }
+.lx-cell.is-off text { fill: #8f8a80; }
+.lx-port circle { fill: #1d1c19; stroke: #bdb6a6; stroke-width: 1.4; }
+.lx-port.is-out circle { stroke: #e2b55a; stroke-width: 2; }
+.lx-port.is-err circle { stroke: #a9c5d5; stroke-width: 2; }
+.lx-port.is-unused circle { stroke: #77726a; stroke-dasharray: 3 2; }
+.lx-port text { font-size: 11.5px; }
+.lx-pipe { fill: #2c2517; stroke: #e2b55a; stroke-width: 1.6; }
+.lx-shell-mark { fill: #d8d3c6; }
+
+/* Labs: controls sit directly under the drawing they change; the result is one live sentence. */
+.linux-lesson .lx-lab :is(button, select, input) { font: inherit; font-size: 0.9em; color: #e5ddce; background: #191711; border: 1px solid #726345; border-radius: 3px; min-height: 44px; padding: 0.4em 0.65em; max-width: 100%; min-width: 0; }
+.linux-lesson .lx-lab :is(button, select) { cursor: pointer; }
+.linux-lesson .lx-lab button:hover:not(:disabled), .linux-lesson .lx-lab button[aria-pressed="true"] { border-color: #e0b853; background: #2b2415; color: #f3dba8; }
+.linux-lesson .lx-lab button:disabled { opacity: .45; cursor: not-allowed; }
+.linux-lesson .lx-lab :focus-visible { outline: 2px solid #f0c86a; outline-offset: 3px; }
+.linux-lesson .lx-lab input[type="checkbox"] { min-height: 0; width: 1.1em; height: 1.1em; padding: 0; accent-color: #e2b55a; flex: 0 0 auto; margin-top: 0.3em; }
+.lx-controls { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 0.9em 0 0.4em; align-items: flex-end; }
+.lx-controls label { display: grid; gap: 0.25em; font-size: 0.9em; min-width: 0; }
+.lx-controls label > :is(select, input) { font-size: 1em; }
+.lx-controls .lx-grow { flex: 1 1 12em; }
+.lx-controls .lx-grow input { width: 100%; }
+.lx-controls button code { font-size: 0.95em; margin-left: 0.35em; color: inherit; }
+.lx-checks { display: flex; flex-wrap: wrap; gap: 0.4em 1.4em; margin: 0.9em 0 0.4em; }
+.lx-checks label { display: flex; align-items: flex-start; gap: 0.5em; min-height: 44px; cursor: pointer; font-size: 0.95em; }
+.lx-readout { margin: 0.6em 0 0; }
+.lx-readout code { color: #efcf8e; }
+.lx-outputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13em, 100%), 1fr)); gap: 0.6em 1.4em; margin: 0.7em 0 0; }
+.lx-outputs > div { min-width: 0; }
+.lx-outputs span { display: block; font-size: 0.9em; color: #bdb7a8; }
+.lx-outputs output { display: block; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.9em; white-space: pre-wrap; overflow-wrap: anywhere; color: #ede3d2; border-left: 2px solid #5d584e; padding-left: 0.6em; }
+.lx-outputs output.is-denied { color: #f0b8a0; border-left-color: #c98d79; }
+.lx-oplist { list-style: none; padding: 0; margin: 0.6em 0 0; display: grid; gap: 0.3em; }
+.lx-oplist li { overflow-wrap: anywhere; display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 0.6em; }
+.lx-oplist b { color: #f0ce8d; }
+.lx-oplist .is-no b { color: #a09a8e; font-weight: 500; }
+.lx-oplist small { display: block; color: #bdb7a8; font-size: 0.9em; }
+
+/* Path lab: the tree is HTML because each entry is a name to read; the markers are shapes, not only colour. */
+.lx-tree { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.95em; }
+.lx-tree ul { list-style: none; margin: 0; padding: 0; }
+.lx-tree ul ul { margin-left: 0.55em; padding-left: 1.1em; border-left: 1px solid #565046; }
+.lx-tree li { position: relative; padding: 0.12em 0; }
+.lx-tree li li::before { content: ""; position: absolute; left: -1.1em; top: 1.25em; width: 0.95em; height: 1px; background: #565046; }
+.lx-node { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.6em; padding: 0.25em 0.4em; border: 1px solid transparent; border-radius: 3px; min-width: 0; }
+.lx-node-name { overflow-wrap: anywhere; min-width: 0; color: #d4cec2; }
+.lx-node.is-visited .lx-node-name { color: #efd293; }
+.lx-node.is-current { border: 2px solid #e2b55a; background: #292215; }
+.lx-node .lx-kind { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.8em; color: #9f998d; }
+.lx-tag-shell { display: inline-flex; align-items: center; gap: 0.3em; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.8em; font-weight: 600; color: #1b1710; background: #d8d3c6; border-radius: 1em; padding: 0 0.6em 0 0.35em; }
+.lx-tag-shell::before { content: ""; width: 0.55em; height: 0.55em; border-radius: 50%; background: #1b1710; }
+.lx-tag-lookup { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.8em; font-weight: 600; color: #f4ca72; }
+.lx-examples { display: flex; flex-wrap: wrap; gap: 0.4em; align-items: center; margin: 0.5em 0 0; font-size: 0.95em; }
+.lx-examples > span { color: #bdb7a8; margin-right: 0.2em; }
+.lx-examples button { font-size: 0.85em; }
+.lx-command { margin: 0.7em 0 0; }
+.lx-command code { color: #efcf8e; overflow-wrap: anywhere; }
+.lx-segments { display: flex; flex-wrap: wrap; gap: 0.35em; list-style: none; padding: 0; margin: 0.8em 0 0.3em; }
+.lx-segments li { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.9em; border: 1px solid #50483b; border-radius: 3px; padding: 0.1em 0.55em; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
+.lx-segments li.is-active { background: #332919; border-color: #e2b55a; color: #f6d69a; }
+.lx-segments li.is-done { color: #cfc7b6; border-style: dashed; }
+.lx-step { margin: 0.4em 0 0; overflow-wrap: anywhere; }
+.lx-step strong { color: #f0e8d8; }
+.lx-step.is-error strong { color: #f0b8a0; }
+@container (max-width: 22em) {
+  .lx-tree { font-size: 0.85em; }
+  .lx-tree ul ul { margin-left: 0.3em; padding-left: 0.7em; }
+  .lx-tree li li::before { left: -0.7em; width: 0.55em; }
+}
+.lx-lab[data-lx-lab="path"] { container-type: inline-size; }
+.lx-step-count { color: #bdb7a8; font-size: 0.9em; }
+.lx-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+.linux-lesson .linux-deeper { margin: 1.4em 0; border-block: 1px solid #39362d; padding: 0.2em 0; }
+.linux-lesson .linux-command { white-space: pre-wrap; overflow-wrap: anywhere; color: #e5c67f; }
+.linux-mission { margin: 1.5em 0; border: 1px solid #655b43; padding: clamp(14px, 3vw, 24px); background: #12110e; }
+.linux-mission > h3 { color: #efefef; margin-top: 0; }
+.linux-mission details > summary { cursor: pointer; padding: 12px 0; color: #e2b55a; min-height: 44px; }
+.linux-mission li { margin: 8px 0; }
+
+/* Narrow redirection-order table: one row of full-size text per step; the descriptor a step sets is amber and outlined. */
+.lx-order-steps ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45em; }
+.lx-order-steps li { display: grid; gap: 0.1em; padding-bottom: 0.4em; border-bottom: 1px solid #39362d; }
+.lx-order-token code { color: #efcf8e; }
+.lx-order-n { color: #efcf8e; }
+.lx-fd { display: block; width: fit-content; max-width: 100%; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.9em; padding: 0 0.2em; }
+.lx-fd.is-set { color: #f6d58f; outline: 2px solid #e2b55a; outline-offset: 1px; border-radius: 2px; background: #2c2517; }
+.lx-order-steps p { margin: 0.5em 0 0; }
+.lx-order-dest { color: #bdb7a8; }
+.lx-order-steps .lx-out { color: #ecc06a; }
+.lx-order-steps .lx-err { color: #b9d3e1; }
+.lx-order-steps .lx-dim { color: #8f8a80; }
+.lx-nowrap { white-space: nowrap; }

@@ -1,0 +1,54 @@
+{
+ "date": "2026-11-28",
+ "server": "vite preview dist-fix-clev on 7012",
+ "browser": "Edge persistent profile, default_font_size 32",
+ "audit": {
+  "390": {
+   "htmlFont": "32px",
+   "clientWidth": 390,
+   "scrollWidth": 390,
+   "wordsPastViewport": 0,
+   "scrollingRegionsOutsideCode": 0,
+   "clippedText": 0,
+   "minSvgLabelPx": 14.2,
+   "tablesAsCards": "56/67",
+   "internalNames": [],
+   "consoleErrors": 0
+  },
+  "768": {
+   "htmlFont": "32px",
+   "clientWidth": 768,
+   "scrollWidth": 768,
+   "wordsPastViewport": 0,
+   "scrollingRegionsOutsideCode": 0,
+   "clippedText": 0,
+   "minSvgLabelPx": 13.4,
+   "tablesAsCards": "24/67",
+   "internalNames": [],
+   "consoleErrors": 0
+  },
+  "1280": {
+   "htmlFont": "32px",
+   "clientWidth": 1280,
+   "scrollWidth": 1280,
+   "wordsPastViewport": 0,
+   "scrollingRegionsOutsideCode": 0,
+   "clippedText": 0,
+   "minSvgLabelPx": 14.8,
+   "tablesAsCards": "18/67",
+   "internalNames": [],
+   "consoleErrors": 0
+  }
+ },
+ "controlGapScreens": {
+  "390": "max 0.94 (L4a)",
+  "768": "max 0.67 (L1a)",
+  "1280": "max 0.72 (L1a)"
+ },
+ "labSweep390": "15 labs, every option/range end/number extreme/button: no issues, no console errors",
+ "arrowtext": "no stroke-through-text hits",
+ "boxedge": "no text crossing box edges",
+ "wordbreak": "only line breaks at existing hyphens (e.g. full-comparator, one-to-one); no mid-token breaks",
+ "findJsxCommaText": "clean",
+ "practiceCheck": "practice-check.py: all numbers recomputed; phrase hits outside practice are coordinate substrings only"
+}

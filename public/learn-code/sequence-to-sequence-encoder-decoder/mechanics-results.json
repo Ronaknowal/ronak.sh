@@ -1783,8 +1783,8 @@
         2
       ],
       "ended_with_eos": true,
-      "native_encoder_max_error": 4.491676466322758e-07,
-      "native_decoder_probability_max_error": 1.5766473748790588e-07
+      "native_encoder_max_error": 4.295795676678704e-07,
+      "native_decoder_probability_max_error": 1.7334665158852403e-07
     },
     "fresh_emmove_past": {
       "lemma": "emmove",
@@ -3136,7 +3136,7 @@
         2
       ],
       "ended_with_eos": true,
-      "native_encoder_max_error": 3.313786961500753e-07,
+      "native_encoder_max_error": 3.1975303538267497e-07,
       "native_decoder_probability_max_error": 1.6020526283355707e-07
     },
     "fresh_emmove_participle": {
@@ -4699,8 +4699,8 @@
         2
       ],
       "ended_with_eos": true,
-      "native_encoder_max_error": 5.175993064848727e-07,
-      "native_decoder_probability_max_error": 1.6953299319943937e-07
+      "native_encoder_max_error": 4.6544524230640594e-07,
+      "native_decoder_probability_max_error": 4.635473849212701e-07
     },
     "fresh_source_edit_emmode": {
       "lemma": "emmode",
@@ -6157,7 +6157,7 @@
         2
       ],
       "ended_with_eos": true,
-      "native_encoder_max_error": 3.313786961500753e-07,
+      "native_encoder_max_error": 2.7959164500268585e-07,
       "native_decoder_probability_max_error": 5.866943916799094e-07
     },
     "fresh_forced_first_a": {
@@ -10224,126 +10224,6 @@
       0.36000000000000004
     ]
   },
-  "tree_fresh_greedy": {
-    "parameters": [
-      0.55,
-      0.6,
-      0.85
-    ],
-    "beam_width": 1,
-    "history": [
-      [
-        [
-          "A",
-          0.55
-        ]
-      ],
-      [
-        [
-          "A!",
-          0.33
-        ]
-      ],
-      [
-        [
-          "A!",
-          0.33
-        ]
-      ]
-    ],
-    "best": [
-      "A!",
-      0.33
-    ]
-  },
-  "tree_fresh_beam2": {
-    "parameters": [
-      0.55,
-      0.6,
-      0.85
-    ],
-    "beam_width": 2,
-    "history": [
-      [
-        [
-          "A",
-          0.55
-        ],
-        [
-          "B",
-          0.44999999999999996
-        ]
-      ],
-      [
-        [
-          "B!",
-          0.38249999999999995
-        ],
-        [
-          "A!",
-          0.33
-        ]
-      ],
-      [
-        [
-          "B!",
-          0.38249999999999995
-        ],
-        [
-          "A!",
-          0.33
-        ]
-      ]
-    ],
-    "best": [
-      "B!",
-      0.38249999999999995
-    ]
-  },
-  "tree_fresh_branch_edit": {
-    "parameters": [
-      0.55,
-      0.9,
-      0.85
-    ],
-    "beam_width": 2,
-    "history": [
-      [
-        [
-          "A",
-          0.55
-        ],
-        [
-          "B",
-          0.44999999999999996
-        ]
-      ],
-      [
-        [
-          "A!",
-          0.49500000000000005
-        ],
-        [
-          "B!",
-          0.38249999999999995
-        ]
-      ],
-      [
-        [
-          "A!",
-          0.49500000000000005
-        ],
-        [
-          "B!",
-          0.38249999999999995
-        ]
-      ]
-    ],
-    "best": [
-      "A!",
-      0.49500000000000005
-    ]
-  },
   "length_score": [
     {
       "length": 3,
@@ -10485,20 +10365,5 @@
         "no_eos": 0
       }
     }
-  },
-  "fresh_cap_3": {
-    "prediction": "emo",
-    "tokens": [
-      10,
-      18,
-      20
-    ],
-    "ended_with_eos": false,
-    "log_probability": -0.8332651145756245,
-    "token_log_probabilities": [
-      -0.4982315003871918,
-      -0.03151952102780342,
-      -0.3035140931606293
-    ]
   }
 }

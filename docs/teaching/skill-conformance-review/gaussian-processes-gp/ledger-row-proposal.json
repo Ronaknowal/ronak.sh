@@ -1,0 +1,345 @@
+{
+ "topicId": "gaussian-processes-gp",
+ "row": {
+  "revision": 6,
+  "deliveryMode": "full",
+  "record": "docs/teaching/concept-intuition/gaussian-processes-gp/review.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-12-02T03:23:16.977836+00:00",
+   "manuscript": "src/learn/data/topics/gaussian-processes-gp.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/gaussian-process-reading-flow/GpFigures.jsx",
+   "files": {
+    "src/learn/data/topics/gaussian-processes-gp.jsx": "667e5603361f632b86f7895f5e04464a7e16443b4215f36d9e0e096304133944",
+    "src/learn/components/lesson-labs/gaussian-process-reading-flow/GpFigures.jsx": "272ddb4cf0768b0e8ed39ab7f6e8fea4c8587fc188618c37e798644ab6fafed8",
+    "src/learn/components/lesson-labs/gaussian-process-reading-flow/GpLabs.jsx": "243891fcb71c1df12e9c5536eab0ab5312d926f379edd07364f3e20721c81e43",
+    "src/learn/components/lesson-labs/gaussian-process-reading-flow/GpShared.jsx": "287803fdd1ba7b51f24cb80ff1708420ff2de7a9122322dd0d1c6949a1ea44b5",
+    "src/learn/components/lesson-labs/gaussian-process-reading-flow/gp-reading-flow.css": "308154d151e5bc9e677fd50c99d40e3dbce133ebcdbbf0ca381108f75054eb26",
+    "src/learn/data/gaussian-process-flow.js": "e8ef5742ca7a5bd102814646f3c9c140e320efba309091887049cbe187b7df25",
+    "src/learn/data/gaussian-process-model.js": "5af96779860ae275b9458044cda19b95e8af7017e4226832063c89a0255667bf",
+    "src/learn/data/gaussian-process-data.js": "c144e5d09b730b480aed9fb454bdeda58de63a7ab4df2da3d548227b5a2a9b7f",
+    "src/learn/data/gaussian-process-examples.js": "5686771cd525e09eff21bfd54a02254dc0768f184c2b5866cf2f48f5a9173842",
+    "public/learn/examples/gaussian-processes-gp/gp_conditioning.py": "d658370c8a8b85cc342e50a86f5548e586eea52bc987a42e4d4dcd82ee2f54c2",
+    "public/learn/examples/gaussian-processes-gp/co2_gp.py": "2f03a685a4cc846befccd8d90a7167ea01d70e6e0236a5fde44da55558a394ad",
+    "public/learn/examples/gaussian-processes-gp/mauna-loa-monthly.csv": "2cfdb2e70ae5dd23b866dae81bae495d3f2906c1450019dae046b474a9301309",
+    "public/learn/examples/gaussian-processes-gp/README.md": "71ef5181c3c1bd6508ed3a3959430cd064916afbf6e2381061427da4f6aeefd6"
+   }
+  },
+  "implementation": {
+   "status": "in-progress",
+   "completedAt": "2026-09-26T16:12:07.977Z",
+   "reviewedFiles": {
+    "src/learn/data/topics/gaussian-processes-gp.jsx": "0a30c78b27c652ca09f27a160b6923953158b48728e804aa992247073128d062",
+    "docs/teaching/concept-intuition/gaussian-processes-gp/review.md": "96567e86c974a4f4239f5b898ffaf43bd86f276ca90409b4d7948f2a61f32573",
+    "docs/teaching/concept-intuition/gaussian-processes-gp/author-checks.json": "2d84b7f37e563a21aff2fcd88d66ce69e97ad0dfab1bf0e3adbbb1a4f1dbc9ee",
+    "src/learn/data/curriculum/blueprints/gaussian-processes-gp.js": "ae4caf5db324fb907d229f23919346bd357378609eedba3d1c6a3825113fcf0d",
+    "src/learn/data/gaussian-process-examples.js": "b1055ad85365bd1f95118a2518691b44550ca87777e02d2eca7c1889cdbbd04a",
+    "src/learn/components/lesson-labs/GaussianProcessIntuition.jsx": "09ed0841589f0fcfbc178002928c222e2facff043cf1e3456463db04470bc6cb",
+    "src/learn/components/lesson-labs/gaussian-process-intuition.css": "70a32fe55aaa20384e477b8ef80eb18116bf1c9d1ea3043d0fddca064bc006cc",
+    "docs/teaching/concept-intuition/gaussian-processes-gp/independent-review.md": "77f96ddbd1195e3920b9a05cf73cceaa0df581d46c07e577c02fc79f1c561570",
+    "scripts/review-probabilistic-learning-intuition.mjs": "a49b42abfdb91cae81d578068628788f50b5b4f6e825ddca795e29ff19b4f106",
+    "docs/teaching/concept-intuition/gaussian-processes-gp/independent-checks.json": "a1f130ec29c91dfa0f5d612662fda065c5913c0ed1120a71ee9dd23c2aa3ede8",
+    "docs/teaching/concept-intuition/gaussian-processes-gp/browser-checks.json": "afb82c5f3facf6f65bf5aafff0d5b404c45ac7a8e5f875a4c8791cf016b1f462",
+    "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+    "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+    "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+    "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+    "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+    "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+    "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+    "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+    "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+    "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+    "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+    "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+    "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+    "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+    "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+    "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+    "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+   },
+   "evidence": {
+    "author": "docs/teaching/concept-intuition/gaussian-processes-gp/author-checks.json",
+    "independent": "docs/teaching/concept-intuition/gaussian-processes-gp/independent-checks.json",
+    "browser": "docs/teaching/concept-intuition/gaussian-processes-gp/browser-checks.json",
+    "integration": "docs/teaching/concept-intuition/integration-checks.json"
+   },
+   "presentationReviews": [
+    "docs/teaching/lesson-navigation/presentation-review.json",
+    "docs/teaching/lesson-endings/presentation-review.json",
+    "docs/teaching/lesson-code-access/presentation-review.json",
+    "docs/teaching/lesson-code-access/copy-feedback-review.json"
+   ]
+  },
+  "nextAction": "Reading-flow rework of the skill-conformance review implemented (docs/teaching/skill-conformance-review/gaussian-processes-gp/review.md, Corrections); awaiting independent closure review.",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "content-first",
+    "record": "docs/teaching/drafts/gaussian-processes-gp/implementation.md",
+    "content": {
+     "status": "complete",
+     "manuscript": "docs/teaching/drafts/gaussian-processes-gp/lesson.md",
+     "visualSpecifications": "docs/teaching/drafts/gaussian-processes-gp/visual-specifications.md",
+     "files": {
+      "docs/teaching/drafts/gaussian-processes-gp/author-calculations.py": "90c54b42c88351ee9ae3eb0846b8fe091a915a3127f892a46d76ff6746589bc6",
+      "docs/teaching/drafts/gaussian-processes-gp/checked-results.json": "dbcd8b704f91e03966db3838ff7f11e0e302ecb916dbc83eeb243c2aadb7f1ac",
+      "docs/teaching/drafts/gaussian-processes-gp/data-provenance.md": "978aede94ae17ff46a3292e06d6ea025a5aef9f6ca80a080a65316f41db5aefb",
+      "docs/teaching/drafts/gaussian-processes-gp/data-source.json": "cad7fa099676e137a3424e438ae9a504ee6ad6c2ecae8d9d0ad2a953ad4831dc",
+      "docs/teaching/drafts/gaussian-processes-gp/design.md": "619e3c4c322019f2eef849d0a3abff25e689796d6864b7c5760be40c163d7134",
+      "docs/teaching/drafts/gaussian-processes-gp/lesson.md": "efd88ed7e201e09372ef429da7ffe04fda183e5973f80ee193c67282803c8ff0",
+      "docs/teaching/drafts/gaussian-processes-gp/mauna-loa-monthly.csv": "7520cb0e1129ea29658e6d6b1d271da3dc4507e69fdcb17fe46225124cf7c90d",
+      "docs/teaching/drafts/gaussian-processes-gp/visual-specifications.md": "37fd9c077d219fbb1d7587bfa102353bf71d059510ca0ada092ef66dc55a5063"
+     },
+     "completedAt": "2026-09-12T12:21:27.667Z"
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-19T10:18:41.484Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/gaussian-processes-gp.jsx": "9fcb1beae5e2261240b3f43b60a334ba60633f33fab83ee65fbe4924647a3446",
+      "src/learn/data/gaussian-process-model.js": "5af96779860ae275b9458044cda19b95e8af7017e4226832063c89a0255667bf",
+      "src/learn/data/gaussian-process-data.js": "c144e5d09b730b480aed9fb454bdeda58de63a7ab4df2da3d548227b5a2a9b7f",
+      "src/learn/data/gaussian-process-examples.js": "e2effc3ffb00e2091ff7c5d03e3cf24681f317bd037891988b753af3c84cf178",
+      "src/learn/components/lesson-labs/GaussianProcessFigures.jsx": "6c746b14b9ed32ab73b81f0c69710ac32a37f979b2149f591127be04c6632b4d",
+      "src/learn/components/lesson-labs/GaussianProcessLabs.jsx": "eaf567f102f8fcdd380adc9b1fd6cf6fab02c1430d1bad1842c33bc6d5e4d7df",
+      "src/learn/components/lesson-labs/gaussian-process.css": "e31c28a6a18a9971eaa9a9a4a74383d8b9d49cc5c24f5606b3f34a5d6361a0db",
+      "src/learn/data/curriculum/blueprints/gaussian-processes-gp.js": "c5fe7e03eeb8561b490a4781c5446d4e99bca7a275d7560cfacf54aa86d592ce",
+      "public/learn/examples/gaussian-processes-gp/gp_conditioning.py": "d658370c8a8b85cc342e50a86f5548e586eea52bc987a42e4d4dcd82ee2f54c2",
+      "public/learn/examples/gaussian-processes-gp/co2_gp.py": "2f03a685a4cc846befccd8d90a7167ea01d70e6e0236a5fde44da55558a394ad",
+      "public/learn/examples/gaussian-processes-gp/mauna-loa-monthly.csv": "2cfdb2e70ae5dd23b866dae81bae495d3f2906c1450019dae046b474a9301309",
+      "public/learn/examples/gaussian-processes-gp/README.md": "978aede94ae17ff46a3292e06d6ea025a5aef9f6ca80a080a65316f41db5aefb"
+     },
+     "evidence": [
+      "docs/teaching/evidence/gaussian-process-author-review.json",
+      "docs/teaching/GAUSSIAN-PROCESSES-INDEPENDENT-REVIEW.md",
+      "docs/teaching/evidence/classical-query-evaluation-integration.json"
+     ]
+    },
+    "nextAction": "Both phases complete for the reviewed source. Reuse the implementation and independent-review records; user acceptance is separate."
+   },
+   {
+    "revision": 2,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:49.153Z",
+     "manuscript": "src/learn/data/topics/gaussian-processes-gp.jsx",
+     "visualSpecifications": "docs/teaching/drafts/gaussian-processes-gp/live-exploration.md",
+     "files": {
+      "src/learn/data/topics/gaussian-processes-gp.jsx": "bdfb3e16df7155ed8a0e7dee791dfdd89452f9620f56192063be42931855ff6c",
+      "docs/teaching/drafts/gaussian-processes-gp/live-exploration.md": "b28e42a63a5ea295cda0a69216152c0c31ded4b22c127a4fb3cf4d69118e1e95",
+      "src/learn/data/curriculum/blueprints/gaussian-processes-gp.js": "2e1d4972ee89a95993fd9dfe47780485e18fe795e6e4d2bbfba745b820dfa031",
+      "docs/teaching/drafts/gaussian-processes-gp/author-calculations.py": "90c54b42c88351ee9ae3eb0846b8fe091a915a3127f892a46d76ff6746589bc6",
+      "docs/teaching/drafts/gaussian-processes-gp/checked-results.json": "dbcd8b704f91e03966db3838ff7f11e0e302ecb916dbc83eeb243c2aadb7f1ac",
+      "docs/teaching/drafts/gaussian-processes-gp/data-provenance.md": "978aede94ae17ff46a3292e06d6ea025a5aef9f6ca80a080a65316f41db5aefb",
+      "docs/teaching/drafts/gaussian-processes-gp/data-source.json": "cad7fa099676e137a3424e438ae9a504ee6ad6c2ecae8d9d0ad2a953ad4831dc",
+      "docs/teaching/drafts/gaussian-processes-gp/design.md": "040f412454e4ff586ed93cecc30d2b895e76c5ba6be8d5a2bcc3c5c659d09509",
+      "docs/teaching/drafts/gaussian-processes-gp/lesson.md": "f46561b3044eee651df58fd89c35e12620464966c37a4c7dc50cb0998621cb9a",
+      "docs/teaching/drafts/gaussian-processes-gp/mauna-loa-monthly.csv": "7520cb0e1129ea29658e6d6b1d271da3dc4507e69fdcb17fe46225124cf7c90d",
+      "docs/teaching/drafts/gaussian-processes-gp/visual-specifications.md": "24abc97d1a0c1d83b54e1f1fa5e4b996b00be9e59009ee7bf9fa02bc70485756",
+      "src/learn/data/gaussian-process-examples.js": "e2effc3ffb00e2091ff7c5d03e3cf24681f317bd037891988b753af3c84cf178"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-21T15:16:49.160Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/gaussian-processes-gp.jsx": "bdfb3e16df7155ed8a0e7dee791dfdd89452f9620f56192063be42931855ff6c",
+      "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+      "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+      "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+      "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+      "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+      "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+      "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+      "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+      "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+      "src/learn/components/lesson-labs/GaussianProcessFigures.jsx": "6c746b14b9ed32ab73b81f0c69710ac32a37f979b2149f591127be04c6632b4d",
+      "src/learn/data/gaussian-process-data.js": "c144e5d09b730b480aed9fb454bdeda58de63a7ab4df2da3d548227b5a2a9b7f",
+      "src/learn/data/gaussian-process-model.js": "5af96779860ae275b9458044cda19b95e8af7017e4226832063c89a0255667bf",
+      "src/learn/components/lesson-labs/gaussian-process.css": "e31c28a6a18a9971eaa9a9a4a74383d8b9d49cc5c24f5606b3f34a5d6361a0db",
+      "src/learn/components/lesson-labs/GaussianProcessLabs.jsx": "c1d11cc9a95b0bc7f9050d69bcedadb6aca8e6d26495a92f734dd28f31c5e2c6",
+      "src/learn/data/gaussian-process-examples.js": "e2effc3ffb00e2091ff7c5d03e3cf24681f317bd037891988b753af3c84cf178",
+      "src/learn/data/curriculum/blueprints/gaussian-processes-gp.js": "2e1d4972ee89a95993fd9dfe47780485e18fe795e6e4d2bbfba745b820dfa031"
+     }
+    },
+    "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+   },
+   {
+    "revision": 3,
+    "deliveryMode": "full",
+    "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-21T16:34:19.619Z",
+     "manuscript": "src/learn/data/topics/gaussian-processes-gp.jsx",
+     "visualSpecifications": "docs/teaching/drafts/gaussian-processes-gp/live-exploration.md",
+     "files": {
+      "src/learn/data/topics/gaussian-processes-gp.jsx": "bdfb3e16df7155ed8a0e7dee791dfdd89452f9620f56192063be42931855ff6c",
+      "docs/teaching/drafts/gaussian-processes-gp/live-exploration.md": "b28e42a63a5ea295cda0a69216152c0c31ded4b22c127a4fb3cf4d69118e1e95",
+      "src/learn/data/curriculum/blueprints/gaussian-processes-gp.js": "2e1d4972ee89a95993fd9dfe47780485e18fe795e6e4d2bbfba745b820dfa031",
+      "docs/teaching/drafts/gaussian-processes-gp/author-calculations.py": "90c54b42c88351ee9ae3eb0846b8fe091a915a3127f892a46d76ff6746589bc6",
+      "docs/teaching/drafts/gaussian-processes-gp/checked-results.json": "dbcd8b704f91e03966db3838ff7f11e0e302ecb916dbc83eeb243c2aadb7f1ac",
+      "docs/teaching/drafts/gaussian-processes-gp/data-provenance.md": "978aede94ae17ff46a3292e06d6ea025a5aef9f6ca80a080a65316f41db5aefb",
+      "docs/teaching/drafts/gaussian-processes-gp/data-source.json": "cad7fa099676e137a3424e438ae9a504ee6ad6c2ecae8d9d0ad2a953ad4831dc",
+      "docs/teaching/drafts/gaussian-processes-gp/design.md": "040f412454e4ff586ed93cecc30d2b895e76c5ba6be8d5a2bcc3c5c659d09509",
+      "docs/teaching/drafts/gaussian-processes-gp/lesson.md": "f46561b3044eee651df58fd89c35e12620464966c37a4c7dc50cb0998621cb9a",
+      "docs/teaching/drafts/gaussian-processes-gp/mauna-loa-monthly.csv": "7520cb0e1129ea29658e6d6b1d271da3dc4507e69fdcb17fe46225124cf7c90d",
+      "docs/teaching/drafts/gaussian-processes-gp/visual-specifications.md": "24abc97d1a0c1d83b54e1f1fa5e4b996b00be9e59009ee7bf9fa02bc70485756",
+      "src/learn/data/gaussian-process-examples.js": "e2effc3ffb00e2091ff7c5d03e3cf24681f317bd037891988b753af3c84cf178",
+      "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-21T16:34:19.619Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/gaussian-processes-gp.jsx": "bdfb3e16df7155ed8a0e7dee791dfdd89452f9620f56192063be42931855ff6c",
+      "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+      "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+      "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+      "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+      "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+      "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+      "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+      "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+      "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+      "src/learn/components/lesson-labs/GaussianProcessFigures.jsx": "6c746b14b9ed32ab73b81f0c69710ac32a37f979b2149f591127be04c6632b4d",
+      "src/learn/data/gaussian-process-data.js": "c144e5d09b730b480aed9fb454bdeda58de63a7ab4df2da3d548227b5a2a9b7f",
+      "src/learn/data/gaussian-process-model.js": "5af96779860ae275b9458044cda19b95e8af7017e4226832063c89a0255667bf",
+      "src/learn/components/lesson-labs/gaussian-process.css": "8e5287ffe113c0b6ef3fa95ce58f8ffe85ea67249661eefb511c6769bb702847",
+      "src/learn/components/lesson-labs/GaussianProcessLabs.jsx": "99ea679e91a491b98fefa57598f958b9ce61919be796ed98dd3b5b18dc14cf65",
+      "src/learn/data/gaussian-process-examples.js": "e2effc3ffb00e2091ff7c5d03e3cf24681f317bd037891988b753af3c84cf178",
+      "src/learn/data/curriculum/blueprints/gaussian-processes-gp.js": "2e1d4972ee89a95993fd9dfe47780485e18fe795e6e4d2bbfba745b820dfa031"
+     }
+    },
+    "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+   },
+   {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/implementation-depth/CLASSICAL-REMEDIATION.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-21T20:08:18.791Z",
+     "manuscript": "src/learn/data/topics/gaussian-processes-gp.jsx",
+     "visualSpecifications": "docs/teaching/drafts/gaussian-processes-gp/live-exploration.md",
+     "files": {
+      "src/learn/data/topics/gaussian-processes-gp.jsx": "3d706687fecee8f1357fe926b0d342ee126c31546d2d39ec5e14b0aaf702ece7",
+      "docs/teaching/drafts/gaussian-processes-gp/live-exploration.md": "b28e42a63a5ea295cda0a69216152c0c31ded4b22c127a4fb3cf4d69118e1e95",
+      "src/learn/data/curriculum/blueprints/gaussian-processes-gp.js": "2e1d4972ee89a95993fd9dfe47780485e18fe795e6e4d2bbfba745b820dfa031",
+      "docs/teaching/drafts/gaussian-processes-gp/author-calculations.py": "90c54b42c88351ee9ae3eb0846b8fe091a915a3127f892a46d76ff6746589bc6",
+      "docs/teaching/drafts/gaussian-processes-gp/checked-results.json": "dbcd8b704f91e03966db3838ff7f11e0e302ecb916dbc83eeb243c2aadb7f1ac",
+      "docs/teaching/drafts/gaussian-processes-gp/data-provenance.md": "978aede94ae17ff46a3292e06d6ea025a5aef9f6ca80a080a65316f41db5aefb",
+      "docs/teaching/drafts/gaussian-processes-gp/data-source.json": "cad7fa099676e137a3424e438ae9a504ee6ad6c2ecae8d9d0ad2a953ad4831dc",
+      "docs/teaching/drafts/gaussian-processes-gp/design.md": "040f412454e4ff586ed93cecc30d2b895e76c5ba6be8d5a2bcc3c5c659d09509",
+      "docs/teaching/drafts/gaussian-processes-gp/lesson.md": "f46561b3044eee651df58fd89c35e12620464966c37a4c7dc50cb0998621cb9a",
+      "docs/teaching/drafts/gaussian-processes-gp/mauna-loa-monthly.csv": "7520cb0e1129ea29658e6d6b1d271da3dc4507e69fdcb17fe46225124cf7c90d",
+      "docs/teaching/drafts/gaussian-processes-gp/visual-specifications.md": "24abc97d1a0c1d83b54e1f1fa5e4b996b00be9e59009ee7bf9fa02bc70485756",
+      "src/learn/data/gaussian-process-examples.js": "e2effc3ffb00e2091ff7c5d03e3cf24681f317bd037891988b753af3c84cf178",
+      "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-21T20:08:18.862Z",
+     "reviewedFiles": {
+      "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+      "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+      "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+      "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+      "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+      "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+      "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+      "src/learn/components/lesson-labs/GaussianProcessFigures.jsx": "6c746b14b9ed32ab73b81f0c69710ac32a37f979b2149f591127be04c6632b4d",
+      "src/learn/components/lesson-labs/GaussianProcessLabs.jsx": "99ea679e91a491b98fefa57598f958b9ce61919be796ed98dd3b5b18dc14cf65",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+      "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+      "src/learn/components/lesson-labs/gaussian-process.css": "8e5287ffe113c0b6ef3fa95ce58f8ffe85ea67249661eefb511c6769bb702847",
+      "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+      "src/learn/data/curriculum/blueprints/gaussian-processes-gp.js": "2e1d4972ee89a95993fd9dfe47780485e18fe795e6e4d2bbfba745b820dfa031",
+      "src/learn/data/gaussian-process-data.js": "c144e5d09b730b480aed9fb454bdeda58de63a7ab4df2da3d548227b5a2a9b7f",
+      "src/learn/data/gaussian-process-examples.js": "e2effc3ffb00e2091ff7c5d03e3cf24681f317bd037891988b753af3c84cf178",
+      "src/learn/data/gaussian-process-model.js": "5af96779860ae275b9458044cda19b95e8af7017e4226832063c89a0255667bf",
+      "src/learn/data/topics/gaussian-processes-gp.jsx": "3d706687fecee8f1357fe926b0d342ee126c31546d2d39ec5e14b0aaf702ece7",
+      "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+     }
+    },
+    "nextAction": "Scoped implementation-depth revision complete; retain source-bound evidence. User acceptance remains separate."
+   },
+   {
+    "revision": 5,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/gaussian-processes-gp/review.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:07:53.556Z",
+     "manuscript": "src/learn/data/topics/gaussian-processes-gp.jsx",
+     "visualSpecifications": "docs/teaching/concept-intuition/gaussian-processes-gp/review.md",
+     "files": {
+      "src/learn/data/topics/gaussian-processes-gp.jsx": "0a30c78b27c652ca09f27a160b6923953158b48728e804aa992247073128d062",
+      "docs/teaching/concept-intuition/gaussian-processes-gp/review.md": "96567e86c974a4f4239f5b898ffaf43bd86f276ca90409b4d7948f2a61f32573",
+      "docs/teaching/concept-intuition/gaussian-processes-gp/author-checks.json": "2d84b7f37e563a21aff2fcd88d66ce69e97ad0dfab1bf0e3adbbb1a4f1dbc9ee",
+      "src/learn/data/curriculum/blueprints/gaussian-processes-gp.js": "ae4caf5db324fb907d229f23919346bd357378609eedba3d1c6a3825113fcf0d",
+      "src/learn/data/gaussian-process-examples.js": "b1055ad85365bd1f95118a2518691b44550ca87777e02d2eca7c1889cdbbd04a",
+      "src/learn/components/lesson-labs/GaussianProcessIntuition.jsx": "09ed0841589f0fcfbc178002928c222e2facff043cf1e3456463db04470bc6cb",
+      "src/learn/components/lesson-labs/gaussian-process-intuition.css": "70a32fe55aaa20384e477b8ef80eb18116bf1c9d1ea3043d0fddca064bc006cc"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-09-26T16:12:07.977Z",
+     "reviewedFiles": {
+      "src/learn/data/topics/gaussian-processes-gp.jsx": "0a30c78b27c652ca09f27a160b6923953158b48728e804aa992247073128d062",
+      "docs/teaching/concept-intuition/gaussian-processes-gp/review.md": "96567e86c974a4f4239f5b898ffaf43bd86f276ca90409b4d7948f2a61f32573",
+      "docs/teaching/concept-intuition/gaussian-processes-gp/author-checks.json": "2d84b7f37e563a21aff2fcd88d66ce69e97ad0dfab1bf0e3adbbb1a4f1dbc9ee",
+      "src/learn/data/curriculum/blueprints/gaussian-processes-gp.js": "ae4caf5db324fb907d229f23919346bd357378609eedba3d1c6a3825113fcf0d",
+      "src/learn/data/gaussian-process-examples.js": "b1055ad85365bd1f95118a2518691b44550ca87777e02d2eca7c1889cdbbd04a",
+      "src/learn/components/lesson-labs/GaussianProcessIntuition.jsx": "09ed0841589f0fcfbc178002928c222e2facff043cf1e3456463db04470bc6cb",
+      "src/learn/components/lesson-labs/gaussian-process-intuition.css": "70a32fe55aaa20384e477b8ef80eb18116bf1c9d1ea3043d0fddca064bc006cc",
+      "docs/teaching/concept-intuition/gaussian-processes-gp/independent-review.md": "77f96ddbd1195e3920b9a05cf73cceaa0df581d46c07e577c02fc79f1c561570",
+      "scripts/review-probabilistic-learning-intuition.mjs": "a49b42abfdb91cae81d578068628788f50b5b4f6e825ddca795e29ff19b4f106",
+      "docs/teaching/concept-intuition/gaussian-processes-gp/independent-checks.json": "a1f130ec29c91dfa0f5d612662fda065c5913c0ed1120a71ee9dd23c2aa3ede8",
+      "docs/teaching/concept-intuition/gaussian-processes-gp/browser-checks.json": "afb82c5f3facf6f65bf5aafff0d5b404c45ac7a8e5f875a4c8791cf016b1f462",
+      "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+      "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+      "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+      "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+      "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+      "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+      "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+      "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+      "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+      "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+      "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+      "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+      "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+      "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+     },
+     "evidence": {
+      "author": "docs/teaching/concept-intuition/gaussian-processes-gp/author-checks.json",
+      "independent": "docs/teaching/concept-intuition/gaussian-processes-gp/independent-checks.json",
+      "browser": "docs/teaching/concept-intuition/gaussian-processes-gp/browser-checks.json",
+      "integration": "docs/teaching/concept-intuition/integration-checks.json"
+     },
+     "presentationReviews": [
+      "docs/teaching/lesson-navigation/presentation-review.json",
+      "docs/teaching/lesson-endings/presentation-review.json",
+      "docs/teaching/lesson-code-access/presentation-review.json",
+      "docs/teaching/lesson-code-access/copy-feedback-review.json"
+     ]
+    },
+    "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+   }
+  ]
+ }
+}

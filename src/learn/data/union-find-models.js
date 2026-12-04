@@ -139,7 +139,7 @@ export function traceUnion(initial, left, right, policy = 'size', compress = fal
     state.size[b] += state.size[a];
   }
   state.count--;
-  frames.push(frame(state, `Merged whole components. ${state.count} components remain.`, [a, b]));
+  frames.push(frame(state, `Merged whole components. ${state.count} ${state.count === 1 ? 'component remains' : 'components remain'}.`, [a, b]));
   return {
     state: freezeState(state),
     frames,

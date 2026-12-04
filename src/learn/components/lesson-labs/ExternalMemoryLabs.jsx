@@ -1,153 +1,118 @@
 import { useId, useMemo, useState } from 'react';
 import { bplusRange, btreeTrace, bufferTrace, mergePlan, shadowCommitTrace } from '../../data/external-memory-models.js';
+import { Arrow, Markers, PageTree, clamp, keepLists, textWidth, useMeasure } from './ExternalMemoryDrawings.jsx';
 import './external-memory-labs.css';
-function StepControls({
-  step,
-  count,
-  setStep,
-  name
-}) {
-  return <div className="external-actions">
-    <button disabled={step === 0} onClick={() => setStep(step - 1)}>Previous {name}</button>
-    <button disabled={step >= count - 1} onClick={() => setStep(step + 1)}>Next {name}</button>
-    <button onClick={() => setStep(count - 1)}>Finish {name}</button>
-    <button onClick={() => setStep(0)}>Restart {name}</button>
-  </div>;
+
+export { BPlusContrastFigure, BorrowFigure, HeightFigure, MergeFigure, MergeFrontierFigure, SplitFigure } from './ExternalMemoryDrawings.jsx';
+
+/* Labs sit inline in the reading flow: the drawing first, one control row and the stepper beneath it,
+   then one live sentence. The heading is kept for screen readers only; the prose states the question. */
+function Lab({ name, title, children }) {
+  const uid = useId();
+  return <section className="xm-lab" data-live-exploration="" data-lab={name} aria-labelledby={uid}><h3 id={uid} className="xm-sr-only">{title}</h3>{children}</section>;
 }
-function Facts({
-  values
-}) {
-  return <dl className="external-facts">{values.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>;
+function Steps({ step, count, setStep, finish = false }) {
+  return <>
+    <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</button>
+    <button type="button" disabled={step >= count - 1} onClick={() => setStep(step + 1)}>Next</button>
+    {finish && <button type="button" disabled={step >= count - 1} onClick={() => setStep(count - 1)}>Finish</button>}
+    <button type="button" disabled={step === 0} onClick={() => setStep(0)}>Restart</button>
+  </>;
 }
-function PageKeys({
-  keys
-}) {
-  return <span className="external-keys">{keys.length ? keys.map((key, index) => <span key={index}>{key}</span>) : <em>empty</em>}</span>;
+function Choice({ label, value, onChange, options }) {
+  const id = useId();
+  return <label className="xm-field" htmlFor={id}>{label}<select id={id} value={value} onChange={event => onChange(event.target.value)}>{options.map(([optionValue, text]) => <option key={optionValue} value={optionValue}>{text}</option>)}</select></label>;
 }
-function PageTree({
-  root,
-  active = [],
-  plus = false
-}) {
-  return <ul className="external-tree"><li>
-    <div className={`external-page ${active.includes(root.id) ? 'is-active' : ''}`}>
-      <strong>{root.id} · {root.children.length ? plus ? 'separator copies' : 'internal keys' : plus ? 'leaf records' : 'leaf keys'}</strong>
-      <PageKeys keys={root.keys} />
-      {plus && !root.children.length && <small>next → {root.next || 'end'}</small>}
-      {root.children.length > 0 && <small>children in key order: {root.children.map(child => child.id).join(' · ')}</small>}
-    </div>
-    {root.children.length > 0 && <div className="external-branches">{root.children.map((child, index) => <div className="external-branch" key={child.id}>
-      <span className="external-child-label">↳ child {index + 1}</span>
-      <PageTree root={child} active={active} plus={plus} />
-    </div>)}</div>}
-  </li></ul>;
-}
+
 export function PageBufferLab() {
   const [pageSize, setPageSize] = useState(4);
   const [capacity, setCapacity] = useState(2);
   const [pattern, setPattern] = useState('sequential');
   const [step, setStep] = useState(0);
   const state = useMemo(() => bufferTrace(pageSize, capacity, pattern), [pageSize, capacity, pattern]);
-  const frame = state.frames[Math.min(step, state.frames.length - 1)];
-  const choose = (setter, value) => {
-    setter(value);
-    setStep(0);
-  };
-  const id = useId();
-  return <section className="external-lab" aria-label="Pages and buffer residency">
-    <h3>Follow the page, not just the record</h3>
-    <p>Inspect the next load. Sequential and strided cases visit exactly the same 16 record addresses. The write case adds dirty-page eviction and a final flush.</p>
-    <div className="external-controls">
-      <label htmlFor={`${id}-size`}>Records per page<select id={`${id}-size`} value={pageSize} onChange={event => choose(setPageSize, Number(event.target.value))}>{[1, 2, 4, 8].map(value => <option key={value}>{value}</option>)}</select></label>
-      <label htmlFor={`${id}-frames`}>Buffer frames<select id={`${id}-frames`} value={capacity} onChange={event => choose(setCapacity, Number(event.target.value))}>{[1, 2, 4].map(value => <option key={value}>{value}</option>)}</select></label>
-      <label htmlFor={`${id}-pattern`}>Request pattern<select id={`${id}-pattern`} value={pattern} onChange={event => choose(setPattern, event.target.value)}><option value="sequential">Sequential addresses</option><option value="strided">Column-first addresses</option><option value="reuse">Repeated working set</option><option value="writes">Reads and writes</option></select></label>
+  const at = Math.min(step, state.frames.length - 1);
+  const frame = state.frames[at];
+  const choose = setter => value => { setter(value); setStep(0); };
+  const evicted = frame.evicted ? ` P${frame.evicted.id} was evicted ${frame.evicted.dirty ? 'dirty, so it was written back' : 'clean, so it was discarded without a write'}.` : '';
+  return <Lab name="page-buffer" title="Follow the page, not just the record">
+    <div className="xm-buffer" role="group" aria-label={`Storage holds 16 records in pages of ${pageSize}; the buffer has ${capacity} frame${capacity > 1 ? 's' : ''}`}>
+      <p className="xm-strip-label">Storage · 16 records in pages of {pageSize}</p>
+      <div className="xm-storage">{Array.from({ length: Math.ceil(16 / pageSize) }, (_, index) => <div className={`xm-hpage${frame.page === index ? ' is-active' : ''}`} key={index}>
+        <span className="xm-hpage-id">P{index}</span>
+        <span className="xm-hcells">{Array.from({ length: Math.min(pageSize, 16 - index * pageSize) }, (_, offset) => { const address = index * pageSize + offset; return <span key={address} className={frame.address === address ? 'is-request' : ''}>{address}</span>; })}</span>
+      </div>)}</div>
+      <p className="xm-transfer" aria-hidden="true">↕ whole pages move between storage and memory</p>
+      <p className="xm-strip-label">Buffer frames in RAM · least recently used first</p>
+      <div className="xm-frames">{Array.from({ length: capacity }, (_, index) => {
+        const resident = frame.resident[index];
+        return <div className={`xm-frame${resident ? '' : ' is-free'}${resident?.dirty ? ' is-dirty' : ''}${resident && resident.id === frame.page ? ' is-active' : ''}`} key={index}>{resident ? <><strong>P{resident.id}</strong><span>{resident.dirty ? 'dirty: write owed' : 'clean'}</span></> : <span>free frame</span>}</div>;
+      })}</div>
     </div>
-    <figure className="external-buffer-map">
-      <div><h4>Storage layout · 16 record addresses</h4><div className="external-storage-pages">{Array.from({
-            length: Math.ceil(16 / pageSize)
-          }, (_, page) => <div className={`external-page ${frame.page === page ? 'is-active' : ''}`} key={page}><strong>P{page}</strong><PageKeys keys={Array.from({
-              length: Math.min(pageSize, 16 - page * pageSize)
-            }, (_, index) => page * pageSize + index)} /></div>)}</div></div>
-      <div className="external-transfer" aria-hidden="true">↕ page-sized transfers</div>
-      <div><h4>Resident frames · LRU → MRU</h4><div className="external-resident">{Array.from({
-            length: capacity
-          }, (_, index) => {
-            const page = frame.resident[index];
-            return <div className={`external-page ${page?.dirty ? 'is-dirty' : ''}`} key={index}>{page ? <><strong>P{page.id}</strong><span>{page.dirty ? 'dirty · write owed' : 'clean'}</span></> : <em>free frame</em>}</div>;
-          })}</div></div>
-      <figcaption>Page identity stays the same in storage and memory. A dirty badge means the resident version differs from storage. LRU is the leftmost occupied frame; every read or write makes its page most recent.</figcaption>
-    </figure>
-    <p className="external-current" aria-live="polite">Step {Math.min(step, state.frames.length - 1) + 1}/{state.frames.length}: {frame.action}.</p>
-    <Facts values={[["Page reads", frame.reads], ['Page writes', frame.writes], ['Resident hits', frame.hits], ['Evicted page', frame.evicted ? `P${frame.evicted.id}, ${frame.evicted.dirty ? 'dirty: written' : 'clean: discarded'}` : 'none in this step']]} />
-    <StepControls step={step} count={state.frames.length} setStep={setStep} name="request" />
-    <button onClick={() => {
-      setPageSize(4);
-      setCapacity(2);
-      setPattern('sequential');
-      setStep(0);
-    }}>Reset buffer experiment</button>
-    <p>Cold fully associative LRU, write-allocate and write-back; one page transfer per miss or dirty write. Counters exclude CPU work and do not measure physical disk requests, time or durability. Finish both read orders, then increase the buffer from two to four frames.</p>
-  </section>;
+    <div className="xm-row">
+      <Choice label="Records per page" value={pageSize} onChange={value => choose(setPageSize)(Number(value))} options={[1, 2, 4, 8].map(value => [value, value])} />
+      <Choice label="Buffer frames" value={capacity} onChange={value => choose(setCapacity)(Number(value))} options={[1, 2, 4].map(value => [value, value])} />
+      <Choice label="Requests" value={pattern} onChange={choose(setPattern)} options={[['sequential', 'Addresses 0, 1, 2, …'], ['strided', 'Column-first 0, 4, 8, …'], ['reuse', 'Repeated working set'], ['writes', 'Reads and writes']]} />
+    </div>
+    <div className="xm-row"><Steps step={at} count={state.frames.length} setStep={setStep} finish /></div>
+    <p className="xm-status" aria-live="polite">Step {at + 1} of {state.frames.length}. <strong>{frame.action}.</strong>{evicted} So far: {frame.reads} page read{frame.reads === 1 ? '' : 's'}, {frame.writes} page write{frame.writes === 1 ? '' : 's'}, {frame.hits} hit{frame.hits === 1 ? '' : 's'}.</p>
+  </Lab>;
 }
+
+function startStep(state, preset) {
+  if (preset !== 'insert') return 0;
+  const split = state.frames.findIndex(frame => frame.action.startsWith('Split'));
+  return split > 0 ? split - 1 : 0;
+}
+const pathEdge = visited => { const ids = new Set(visited); return (node, index) => ids.has(node.id) && ids.has(node.children[index]?.id) ? 'is-path' : ''; };
+
 export function BTreePageLab() {
   const [degree, setDegree] = useState(2);
   const [preset, setPreset] = useState('insert');
   const [extra, setExtra] = useState([]);
-  const [step, setStep] = useState(0);
-  const [key, setKey] = useState(8);
-  const [operation, setOperation] = useState('insert');
-  const [lookup, setLookup] = useState(null);
   const state = useMemo(() => btreeTrace(degree, preset, extra), [degree, preset, extra]);
-  const frame = state.frames[Math.min(step, state.frames.length - 1)];
+  const [step, setStep] = useState(() => startStep(btreeTrace(2, 'insert'), 'insert'));
+  const [key, setKey] = useState(8);
+  const [lookup, setLookup] = useState(null);
+  const at = Math.min(step, state.frames.length - 1);
+  const frame = state.frames[at];
   const id = useId();
-  const reset = (nextPreset = 'insert', nextDegree = 2) => {
+  const reset = (nextPreset, nextDegree) => {
+    const next = btreeTrace(nextDegree, nextPreset, []);
     setPreset(nextPreset);
     setDegree(nextDegree);
     setExtra([]);
-    setStep(0);
+    setStep(startStep(next, nextPreset));
     setLookup(null);
   };
-  return <section className="external-lab" aria-label="B-tree page repairs">
-    <h3>Keep the page tree valid as keys move</h3>
-    <p>First follow the split sequence. Then load deletion to see keys rotate through a parent or pages merge. Page IDs retain identity; a removed page disappears from the reachable tree.</p>
-    <div className="external-controls"><label htmlFor={`${id}-degree`}>Minimum degree t<select id={`${id}-degree`} value={degree} onChange={event => reset(preset, Number(event.target.value))}>{[2, 3, 4].map(value => <option key={value}>{value}</option>)}</select></label><label htmlFor={`${id}-scenario`}>Tree scenario<select id={`${id}-scenario`} value={preset} onChange={event => reset(event.target.value, degree)}><option value="insert">Insertion and splits</option><option value="delete">Deletion to empty</option><option value="duplicates">Duplicate and missing keys</option></select></label></div>
-    <Facts values={[["Nonroot key range", `${degree - 1}…${2 * degree - 1}`], ['Maximum children', 2 * degree], ['Current event', `${Math.min(step, state.frames.length - 1) + 1}/${state.frames.length}`]]} />
-    <p className="external-current" aria-live="polite">{frame.action}.</p>
-    <StepControls step={step} count={state.frames.length} setStep={value => {
-      setStep(value);
-      setLookup(null);
-    }} name="tree event" />
-    <figure><PageTree root={frame.root} active={lookup ? lookup.visited : frame.pages} /><figcaption>Each outlined group is one abstract page. Child branches preserve key order; on narrow screens they stack with explicit parent/child labels. Gold marks pages involved in this event or the selected final-tree search. This is a textbook B-tree: internal keys are records, not copied leaf separators.</figcaption></figure>
-    <p>A replacement step temporarily shows two occurrences before its recursive leaf removal. A merge can temporarily leave an empty root before promotion. “Complete” events restore the full public invariant; those intermediate states are not separate committed updates.</p>
-    <div className="external-controls"><label htmlFor={`${id}-key`}>Key to try<input id={`${id}-key`} type="range" min="0" max="99" value={key} onChange={event => {
-          setKey(Number(event.target.value));
-          setLookup(null);
-        }} /><output>{key}</output></label><label htmlFor={`${id}-operation`}>Operation<select id={`${id}-operation`} value={operation} onChange={event => setOperation(event.target.value)}><option value="insert">Insert</option><option value="delete">Delete</option></select></label></div>
-    <div className="external-actions"><button disabled={extra.length >= 12} onClick={() => {
-        const next = [...extra, [operation, key]];
-        const nextState = btreeTrace(degree, preset, next);
-        setExtra(next);
-        setStep(nextState.frames.length - 1);
-        setLookup(null);
-      }}>Apply to final tree</button><button onClick={() => {
-        setLookup(state.search(key));
-        setStep(state.frames.length - 1);
-      }}>Search final tree</button><button onClick={() => {
-        reset();
-        setKey(8);
-        setOperation('insert');
-      }}>Reset tree experiment</button></div>
-    {lookup && <p role="status">{key} is {lookup.found ? 'present' : 'absent'}; final-tree path {lookup.visited.join(' → ')} ({lookup.visited.length} page visits). Cached pages would reduce actual reads.</p>}
-    <p>Added operations apply after the preset's complete sequence, at most twelve per experiment. Search counts visited page identities, not cache misses; the page-buffer investigation explains that separate step. The model runs in memory and does not implement disk locking or recovery.</p>
-  </section>;
+  const apply = operation => {
+    const next = [...extra, [operation, key]];
+    setExtra(next);
+    setStep(btreeTrace(degree, preset, next).frames.length - 1);
+    setLookup(null);
+  };
+  const visited = lookup ? lookup.visited : frame.kind === 'lookup' ? frame.pages : [];
+  const active = lookup ? [lookup.visited.at(-1)] : frame.kind === 'lookup' ? [] : frame.pages;
+  const pageClass = node => active.includes(node.id) ? 'is-active' : visited.includes(node.id) ? 'is-path' : '';
+  return <Lab name="btree-repairs" title="Keep the page tree valid as keys move">
+    <PageTree root={frame.root} label={`B-tree with minimum degree ${degree}, ${lookup ? `search for ${key}` : `event ${at + 1} of ${state.frames.length}`}`} pageClass={pageClass} edgeClass={pathEdge(visited)} />
+    <div className="xm-row"><Steps step={at} count={state.frames.length} setStep={value => { setStep(value); setLookup(null); }} finish /></div>
+    <p className="xm-status" aria-live="polite">{lookup ? <><strong>{key} is {lookup.found ? 'present' : 'absent'}</strong>: {keepLists(lookup.steps.join(' → '))}. {lookup.visited.length} page visit{lookup.visited.length === 1 ? '' : 's'}.</> : <>Step {at + 1} of {state.frames.length}. <strong>{keepLists(frame.action)}.</strong>{frame.kind === 'lookup' ? ' Blue: the pages this search reads.' : frame.kind === 'repair' ? ' Amber: the pages this step changes.' : ''}</>}</p>
+    <details className="xm-more"><summary>Try your own keys</summary>
+      <div className="xm-row">
+        <Choice label="Start from" value={preset} onChange={value => reset(value, degree)} options={[['insert', 'Insertions with splits'], ['delete', 'Deleting 16 keys'], ['duplicates', 'Duplicate and missing keys']]} />
+        <Choice label="Minimum degree t" value={degree} onChange={value => reset(preset, Number(value))} options={[2, 3, 4].map(value => [value, value])} />
+      </div>
+      <div className="xm-row">
+        <label className="xm-field is-wide" htmlFor={`${id}-key`}>Key: {key}<input id={`${id}-key`} type="range" min="0" max="99" value={key} onChange={event => { setKey(Number(event.target.value)); setLookup(null); }} /></label>
+        <button type="button" disabled={extra.length >= 12} onClick={() => apply('insert')}>Insert</button>
+        <button type="button" disabled={extra.length >= 12} onClick={() => apply('delete')}>Delete</button>
+        <button type="button" onClick={() => { setStep(state.frames.length - 1); setLookup(state.search(key)); }}>Search</button>
+      </div>
+      <p className="xm-note-text">Insert and Delete act on the finished tree and add their events to the steps, up to twelve operations. Search counts page visits; a cached upper page would avoid its read.</p>
+    </details>
+  </Lab>;
 }
-export function BPlusContrastFigure() {
-  return <figure className="external-inline external-contrast">
-    <div><h4>Textbook B-tree · record 20 moves up</h4><div className="external-page"><strong>parent</strong><PageKeys keys={[20]} /></div><div className="external-pair"><div className="external-page"><strong>left child</strong><PageKeys keys={[5, 10]} /></div><div className="external-page"><strong>right child</strong><PageKeys keys={[25, 30]} /></div></div><p>20 is found in the parent; it is not repeated below.</p></div>
-    <div><h4>B+ tree · separator 20 is copied</h4><div className="external-page"><strong>internal guide</strong><PageKeys keys={[20]} /></div><div className="external-pair"><div className="external-page"><strong>left leaf</strong><PageKeys keys={[5, 10]} /><small>next → right leaf</small></div><div className="external-page"><strong>right leaf</strong><PageKeys keys={[20, 25, 30]} /></div></div><p>Equality follows the right child to record 20; leaves carry the records.</p></div>
-    <figcaption>Both store the same five records. These are schematic record-placement conventions, not a claim that their occupancy parameters or byte layouts are identical.</figcaption>
-  </figure>;
-}
+
 export function BPlusRangeLab() {
   const [low, setLow] = useState(10),
     [high, setHigh] = useState(27);
@@ -155,82 +120,153 @@ export function BPlusRangeLab() {
     [fanout, setFanout] = useState(3),
     [step, setStep] = useState(0);
   const state = useMemo(() => bplusRange(low, high, capacity, fanout), [low, high, capacity, fanout]);
-  const frame = state.frames[Math.min(step, state.frames.length - 1)];
-  const choose = (setter, value) => {
-    setter(value);
-    setStep(0);
-  };
+  const at = Math.min(step, state.frames.length - 1);
+  const frame = state.frames[at];
   const id = useId();
-  return <section className="external-lab" aria-label="B-plus linked leaf range">
-    <h3>Descend once, then walk the leaf records</h3>
-    <p>Inspect which separator handles equality at 20. Change the range to [20,20], then compare it with a range spanning several leaves.</p>
-    <div className="external-controls">{[['Start', low, setLow], ['End', high, setHigh]].map(([label, value, setter]) => <label key={label} htmlFor={`${id}-${label}`}>{label} of inclusive range: {value}<input id={`${id}-${label}`} aria-label={`${label} of inclusive range`} type="range" min="0" max="40" value={value} onChange={event => choose(setter, Number(event.target.value))} /></label>)}<label htmlFor={`${id}-capacity`}>Records per leaf<select id={`${id}-capacity`} value={capacity} onChange={event => choose(setCapacity, Number(event.target.value))}>{[2, 3, 4].map(value => <option key={value}>{value}</option>)}</select></label><label htmlFor={`${id}-fanout`}>Internal fanout<select id={`${id}-fanout`} value={fanout} onChange={event => choose(setFanout, Number(event.target.value))}>{[2, 3, 4].map(value => <option key={value}>{value}</option>)}</select></label></div>
-    <p className="external-current" aria-live="polite">{frame.action}.</p>
-    <StepControls step={step} count={state.frames.length} setStep={setStep} name="range page" />
-    <figure><PageTree root={state.root} active={frame.page ? [frame.page] : []} plus /><figcaption>The tree is bulk-built from sorted unique records. Internal separators copy the minimum of the right child's subtree. The next links connect leaves in record order; they need not be adjacent disk addresses.</figcaption></figure>
-    <Facts values={[["Records returned so far", frame.result.join(', ') || 'none'], ['Cold query page reads so far', frame.page ? Math.min(step + 1, state.visited.length) : 0], ['Final query page path', state.visited.join(' → ') || 'none; reversed range']]} />
-    <button onClick={() => {
-      setLow(10);
-      setHigh(27);
-      setCapacity(3);
-      setFanout(3);
-      setStep(0);
-    }}>Reset range experiment</button>
-    <p>The first leaf can contain no qualifying record when the lower bound falls in a gap; one extra leaf can prove the upper bound is passed. Each displayed query begins cold. This bulk-layout model does not implement dynamic B+ insertion/deletion.</p>
-  </section>;
+  const choose = setter => value => { setter(value); setStep(0); };
+  const readIds = state.visited.slice(0, frame.read);
+  const current = frame.page;
+  const descent = new Set(state.edges.slice(0, Math.min(at + 1, state.edges.length)).map(([page, index]) => `${page}:${index}`));
+  const leafOrder = state.leaves.map(leaf => leaf.id);
+  const shown = new Set(frame.result);
+  return <Lab name="bplus-range" title="Descend once, then walk the leaf records">
+    <PageTree root={state.root} plus label={`B+ tree built from records ${state.leaves.flatMap(leaf => leaf.keys).join(', ')}; range ${low} to ${high}, step ${at + 1} of ${state.frames.length}`}
+      pageClass={node => node.id === current ? 'is-active' : readIds.includes(node.id) ? 'is-path' : ''}
+      cellClass={(node, index, value) => !node.children.length && readIds.includes(node.id) && shown.has(value) ? 'is-out' : ''}
+      edgeClass={(node, index) => descent.has(`${node.id}:${index}`) ? 'is-path' : ''}
+      linkClass={leaf => { const position = leafOrder.indexOf(leaf.id); return readIds.includes(leaf.id) && readIds.includes(leafOrder[position + 1]) ? 'is-active' : ''; }} />
+    <div className="xm-row">
+      <label className="xm-field is-wide" htmlFor={`${id}-low`}>Start: {low}<input id={`${id}-low`} type="range" min="0" max="40" value={low} onChange={event => choose(setLow)(Number(event.target.value))} /></label>
+      <label className="xm-field is-wide" htmlFor={`${id}-high`}>End: {high}<input id={`${id}-high`} type="range" min="0" max="40" value={high} onChange={event => choose(setHigh)(Number(event.target.value))} /></label>
+    </div>
+    <div className="xm-row"><Steps step={at} count={state.frames.length} setStep={setStep} /></div>
+    <p className="xm-status" aria-live="polite">Step {at + 1} of {state.frames.length}. <strong>{keepLists(frame.action)}.</strong> {frame.read} page read{frame.read === 1 ? '' : 's'} from a cold start; records returned: {frame.result.length ? frame.result.join(', ') : 'none yet'}.</p>
+    <details className="xm-more"><summary>Change the page capacities</summary>
+      <div className="xm-row">
+        <Choice label="Records per leaf" value={capacity} onChange={value => choose(setCapacity)(Number(value))} options={[2, 3, 4].map(value => [value, value])} />
+        <Choice label="Children per guide page" value={fanout} onChange={value => choose(setFanout)(Number(value))} options={[2, 3, 4].map(value => [value, value])} />
+      </div>
+    </details>
+  </Lab>;
 }
+
 export function ExternalMergeLab() {
   const [records, setRecords] = useState(32),
     [pageSize, setPageSize] = useState(4),
     [memoryPages, setMemoryPages] = useState(3),
     [step, setStep] = useState(0);
   const state = useMemo(() => mergePlan(records, pageSize, memoryPages), [records, pageSize, memoryPages]);
-  const stage = state.stages[Math.min(step, state.stages.length - 1)];
-  const id = useId();
-  const choose = (setter, value) => {
-    setter(value);
-    setStep(0);
-  };
-  return <section className="external-lab" aria-label="External merge runs and transfers">
-    <h3>Spend memory on more input runs—or on bigger pages?</h3>
-    <p>Inspect the number of merge passes while changing the buffer budget. Every colored band below is an actual sorted run, grouped into separately materialized output files.</p>
-    <div className="external-controls"><label htmlFor={`${id}-records`}>Record count<select id={`${id}-records`} value={records} onChange={event => choose(setRecords, Number(event.target.value))}>{[0, 7, 12, 20, 32, 48].map(value => <option key={value}>{value}</option>)}</select></label><label htmlFor={`${id}-page`}>Records per transfer page<select id={`${id}-page`} value={pageSize} onChange={event => choose(setPageSize, Number(event.target.value))}>{[2, 4, 8].map(value => <option key={value}>{value}</option>)}</select></label><label htmlFor={`${id}-memory`}>Available record-buffer pages<select id={`${id}-memory`} value={memoryPages} onChange={event => choose(setMemoryPages, Number(event.target.value))}>{[3, 4, 5, 8].map(value => <option key={value}>{value}</option>)}</select></label></div>
-    <figure><div className="external-buffer-budget">{Array.from({
-          length: memoryPages
-        }, (_, index) => <div className={`external-page ${index === memoryPages - 1 ? 'is-output' : ''}`} key={index}><strong>{index === memoryPages - 1 ? 'output' : `input ${index + 1}`}</strong><span>{pageSize} records</span></div>)}</div><figcaption>During a merge: at most {state.fanIn} input page buffers and one output page buffer. Heap keys, cursors and language overhead require additional space in an implementation. During run formation the record workspace holds up to {state.memoryRecords} records.</figcaption></figure>
-    {stage ? <><h4>{stage.name}</h4><div className="external-runs">{stage.runs.map((run, index) => <div className="external-run" key={index}><strong>Output run {index + 1} · {run.length} records · {Math.ceil(run.length / pageSize)} pages</strong>{stage.groups[index] && <small>inputs {stage.groups[index].inputIndices.map(value => value + 1).join(' + ')} → this run</small>}<div className="external-run-pages">{Array.from({
-              length: Math.ceil(run.length / pageSize)
-            }, (_, page) => <PageKeys key={page} keys={run.slice(page * pageSize, (page + 1) * pageSize)} />)}</div></div>)}</div><Facts values={[["This pass: page reads", stage.reads], ['This pass: page writes', stage.writes], ['Materialized passes in complete sort', state.stages.length], ['Whole sort: reads + writes', `${state.totalReads} + ${state.totalWrites} = ${state.totalReads + state.totalWrites}`]]} /><StepControls step={step} count={state.stages.length} setStep={setStep} name="merge pass" /></> : <p role="status">Empty input: zero runs, zero transfers and no merge pass.</p>}
-    <button onClick={() => {
-      setRecords(32);
-      setPageSize(4);
-      setMemoryPages(3);
-      setStep(0);
-    }}>Reset merge experiment</button>
-    <p>Input is the deterministic reverse order 0…N−1. The browser stores tiny runs to expose their contents; it is not an external-memory engine. The native file program below performs real bounded-fan-in merges. Counts include every materialized singleton merge group and partial page, exclude input creation/output inspection, and are not device timings.</p>
-  </section>;
+  const at = Math.min(step, Math.max(0, state.stages.length - 1));
+  const stage = state.stages[at];
+  const choose = setter => value => { setter(Number(value)); setStep(0); };
+  return <Lab name="external-merge" title="Spend memory on more input runs or on bigger pages?">
+    <div className="xm-merge" role="group" aria-label={`${memoryPages} buffer pages of ${pageSize} records`}>
+      <p className="xm-strip-label">RAM during a merge · {memoryPages} buffer pages of {pageSize} records</p>
+      <div className="xm-frames">{Array.from({ length: memoryPages }, (_, index) => <div className={`xm-frame${index === memoryPages - 1 ? ' is-output' : ''}`} key={index}><strong>{index === memoryPages - 1 ? 'output' : `input ${index + 1}`}</strong></div>)}</div>
+      {stage ? <>
+        <p className="xm-strip-label">{stage.name === 'Form sorted runs' ? `Run formation: sort up to ${state.memoryRecords} records at a time` : `${stage.name}: merge up to ${state.fanIn} runs at a time`}</p>
+        <ol className="xm-runs">{stage.runs.map((run, index) => <li key={index}>
+          <span className="xm-run-label">{stage.groups[index] ? `runs ${stage.groups[index].inputIndices.map(value => value + 1).join(' + ')} →` : `run ${index + 1}`} {run.length} records, {Math.ceil(run.length / pageSize)} page{Math.ceil(run.length / pageSize) === 1 ? '' : 's'}</span>
+          <span className="xm-run-pages">{Array.from({ length: Math.ceil(run.length / pageSize) }, (_, pageIndex) => <span className="xm-hcells" key={pageIndex}>{run.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize).map(value => <span key={value}>{value}</span>)}</span>)}</span>
+        </li>)}</ol>
+      </> : null}
+    </div>
+    <div className="xm-row">
+      <Choice label="Records N" value={records} onChange={choose(setRecords)} options={[0, 7, 12, 20, 32, 48].map(value => [value, value])} />
+      <Choice label="Records per page B" value={pageSize} onChange={choose(setPageSize)} options={[2, 4, 8].map(value => [value, value])} />
+      <Choice label="Buffer pages P" value={memoryPages} onChange={choose(setMemoryPages)} options={[3, 4, 5, 8].map(value => [value, value])} />
+    </div>
+    {stage && <div className="xm-row"><Steps step={at} count={state.stages.length} setStep={setStep} /></div>}
+    <p className="xm-status" aria-live="polite">{stage ? <>Step {at + 1} of {state.stages.length}. <strong>{stage.name}: {stage.reads} page reads and {stage.writes} page writes.</strong> The whole sort takes {state.stages.length} materialized stage{state.stages.length === 1 ? '' : 's'}: {state.totalReads} + {state.totalWrites} = {state.totalReads + state.totalWrites} transfers.</> : <strong>Empty input: zero runs, zero transfers and no merge pass.</strong>}</p>
+  </Lab>;
 }
+
+const shadowNames = { oldRoot: 'old root', newRoot: 'new root', oldLeaf: 'old leaf', shared: 'shared leaf', newLeaf: 'new leaf' };
+
+function ShadowDrawing({ state, frame }) {
+  const uid = useId().replace(/:/g, '');
+  const [ref, { width, base }] = useMeasure();
+  const W = width || 640;
+  let f = clamp(base * 0.95, 13, 20), s, box;
+  for (; ; f -= 0.5) {
+    s = clamp(base * 0.8, 12, Math.min(16, f));
+    const w = Math.ceil(Math.max(textWidth('shared leaf', s), textWidth('not durable', s)) + s * 1.2);
+    const gap = Math.round(s * 1.2);
+    if (3 * w + 2 * gap <= W || f <= 12) { box = { w, gap }; break; }
+  }
+  const { w, gap } = box;
+  const lineH = Math.round(s * 1.35);
+  const x0 = Math.max(0, (W - (3 * w + 2 * gap)) / 2);
+  const col = index => x0 + index * (w + gap);
+  const metaW = Math.ceil(textWidth('durable metadata', s) + s * 1.2), metaH = Math.round(s * 2);
+  const conn = Math.round(f * 2.6);
+  const rootH = Math.round(lineH * 2 + s * 0.6), leafH = Math.round(lineH * 2 + f * 1.3);
+  const yRoot = metaH + conn, yLeaf = yRoot + rootH + conn;
+  const pos = {
+    oldRoot: { x: (col(0) + col(1)) / 2, y: yRoot, h: rootH },
+    newRoot: { x: (col(1) + col(2)) / 2, y: yRoot, h: rootH },
+    oldLeaf: { x: col(0), y: yLeaf, h: leafH },
+    shared: { x: col(1), y: yLeaf, h: leafH },
+    newLeaf: { x: col(2), y: yLeaf, h: leafH }
+  };
+  const meta = { x: col(1) + (w - metaW) / 2, y: 2, w: metaW, h: metaH };
+  const exists = new Set([...frame.durable, ...frame.pending]);
+  const height = yLeaf + leafH + 6;
+  const edge = (from, to, side) => {
+    const a = pos[from], b = pos[to];
+    return { x1: a.x + w * side, y1: a.y + a.h, x2: b.x + w / 2, y2: b.y - 2 };
+  };
+  const rootArrow = id => ({ from: [meta.x + meta.w / 2, meta.y + meta.h], to: [pos[id].x + w / 2, pos[id].y - 2] });
+  const broken = frame.missing.length > 0;
+  const current = rootArrow(frame.committedRoot);
+  const mid = [(current.from[0] + current.to[0]) / 2, (current.from[1] + current.to[1]) / 2];
+  const cross = Math.round(f * 0.45);
+  return <div className="xm-diagram" ref={ref}>
+    <svg width="100%" height={height} viewBox={`0 0 ${W} ${height}`} role="img" style={{ '--xm-key': `${f}px`, '--xm-small': `${s}px` }}
+      aria-label={`Durable metadata points at the ${shadowNames[frame.committedRoot]}. Durable pages: ${frame.durable.map(name => shadowNames[name]).join(', ')}. Not yet durable: ${frame.pending.length ? frame.pending.map(name => shadowNames[name]).join(', ') : 'none'}. Both roots point at the shared leaf.`}>
+      <Markers uid={uid} />
+      <rect className="xm-page-box is-meta" x={meta.x} y={meta.y} width={meta.w} height={meta.h} rx="2" />
+      <text className="xm-small is-strong" x={meta.x + meta.w / 2} y={meta.y + meta.h / 2 + s * 0.36} textAnchor="middle">durable metadata</text>
+      {frame.previousRoot && frame.previousRoot !== frame.committedRoot && (() => { const old = rootArrow(frame.previousRoot); const m = [(old.from[0] + old.to[0]) / 2, (old.from[1] + old.to[1]) / 2]; return <g className="xm-replaced"><line className="xm-edge is-dim" x1={old.from[0]} y1={old.from[1]} x2={old.to[0]} y2={old.to[1]} strokeDasharray="5 4" markerEnd={`url(#${uid}-dim)`} /><path className="xm-cross is-dim" d={`M${m[0] - 5} ${m[1] - 5} L${m[0] + 5} ${m[1] + 5} M${m[0] + 5} ${m[1] - 5} L${m[0] - 5} ${m[1] + 5}`} /></g>; })()}
+      <Arrow uid={uid} from={current.from} to={current.to} kind={frame.previousRoot ? 'active' : 'plain'} dashed={Boolean(frame.previousRoot)} />
+      {broken && <path className="xm-cross is-broken" d={`M${mid[0] - cross} ${mid[1] - cross} L${mid[0] + cross} ${mid[1] + cross} M${mid[0] + cross} ${mid[1] - cross} L${mid[0] - cross} ${mid[1] + cross}`} />}
+      {['oldRoot', 'newRoot'].filter(name => exists.has(name)).flatMap(name => state.pages[name].children.map((child, index) => {
+        const side = pos[child].x < pos[name].x ? 0.25 : 0.75;
+        const e = edge(name, child, side);
+        const volatile = frame.pending.includes(name);
+        return <line key={`${name}-${child}`} className={`xm-edge${volatile ? ' is-volatile' : ''}`} {...e} markerEnd={`url(#${uid}-plain)`} />;
+      }))}
+      {Object.keys(pos).filter(name => exists.has(name)).map(name => {
+        const p = pos[name], volatile = frame.pending.includes(name), leaf = 'value' in state.pages[name];
+        const reached = frame.committedRoot === name;
+        return <g key={name} className={`xm-page${volatile ? ' is-volatile' : ''}${reached && !broken ? ' is-active' : ''}${reached && broken ? ' is-invalid' : ''}`}>
+          <rect className="xm-page-box" x={p.x} y={p.y} width={w} height={p.h} rx="2" />
+          <text className="xm-small" x={p.x + w / 2} y={p.y + lineH * 0.85} textAnchor="middle">{shadowNames[name]}</text>
+          {leaf && <text className="xm-key" x={p.x + w / 2} y={p.y + lineH + f * 0.95} textAnchor="middle">{state.pages[name].value}</text>}
+          <text className={`xm-small${volatile ? ' is-warn' : ''}`} x={p.x + w / 2} y={p.y + p.h - s * 0.55} textAnchor="middle">{volatile ? 'not durable' : 'durable'}</text>
+        </g>;
+      })}
+    </svg>
+  </div>;
+}
+
 export function ShadowCommitLab() {
   const [early, setEarly] = useState(false),
     [step, setStep] = useState(0);
-  const state = shadowCommitTrace(early);
-  const frame = state.frames[Math.min(step, state.frames.length - 1)];
-  const id = useId();
-  return <section className="external-lab" aria-label="Shadow page crash recovery">
-    <h3>Interrupt the update before the next write</h3>
-    <p>Assume one writer, immutable old pages, completed page writes that are durable, and an atomic durable metadata-root switch. These are the model's assumptions, not promises about an ordinary file write.</p>
-    <label htmlFor={id}>Publication order<select id={id} value={early ? 'early' : 'safe'} onChange={event => {
-        setEarly(event.target.value === 'early');
-        setStep(0);
-      }}><option value="safe">Durable pages first (safe)</option><option value="early">Root first (broken)</option></select></label>
-    <figure className="external-durability"><div className="external-root-pointer"><strong>Durable metadata</strong><span>root → {frame.committedRoot}</span></div><div><h4>Durable page set</h4><div className="external-pair">{frame.durable.map(name => <div className={`external-page ${frame.committedRoot === name ? 'is-active' : ''}`} key={name}><strong>{name}</strong><span>{state.pages[name].child ? `child → ${state.pages[name].child}` : `value ${state.pages[name].value}`}</span></div>)}</div></div><div><h4>Volatile prepared pages</h4><div className="external-pair">{frame.pending.length ? frame.pending.map(name => <div className="external-page is-pending" key={name}><strong>{name}</strong><span>lost on crash</span></div>) : <p>none pending</p>}</div></div><figcaption>A crash discards volatile preparation and follows only the durable metadata/root/page chain. Old pages stay allocated here; reclaiming them safely is a separate concern.</figcaption></figure>
-    <p className="external-current" aria-live="polite">{frame.action}.</p>
-    <p className="external-recovery" role="status">Crash now: {frame.missing.length ? `invalid reachable root; missing ${frame.missing.join(', ')}` : `recover value ${frame.recoveredValue}`}.</p>
-    <StepControls step={step} count={state.frames.length} setStep={setStep} name="commit stage" />
-    <button onClick={() => {
-      setEarly(false);
-      setStep(0);
-    }}>Reset commit experiment</button>
-    <p>Safe ordering recovers either the old value 5 or complete new value 9. Early publication exposes a root whose page does not exist durably. This is an abstract shadow-page protocol, not SQLite's rollback journal, a real crash test or an implementation of fsync.</p>
-  </section>;
+  const state = useMemo(() => shadowCommitTrace(early), [early]);
+  const at = Math.min(step, state.frames.length - 1);
+  const frame = state.frames[at];
+  const crash = frame.missing.length
+    ? `If the power fails now, recovery follows the metadata to the new root, which was never written: ${frame.missing.map(name => shadowNames[name]).join(' and ')} ${frame.missing.length > 1 ? 'are' : 'is'} missing and the stored tree is broken.`
+    : `If the power fails now, recovery follows the metadata to the ${shadowNames[frame.committedRoot]} and finds ${frame.recoveredValue} beside the shared 7.`;
+  return <Lab name="shadow-commit" title="Interrupt the update before the next write">
+    <ShadowDrawing state={state} frame={frame} />
+    <div className="xm-row">
+      <Choice label="Write order" value={early ? 'early' : 'safe'} onChange={value => { setEarly(value === 'early'); setStep(0); }} options={[['safe', 'Pages first (safe)'], ['early', 'Root first (broken)']]} />
+      <Steps step={at} count={state.frames.length} setStep={setStep} />
+    </div>
+    <p className="xm-status" aria-live="polite">Step {at + 1} of {state.frames.length}. <strong>{frame.action}.</strong> <span className={frame.missing.length ? 'xm-warn' : ''}>{crash}</span></p>
+  </Lab>;
 }
+
+

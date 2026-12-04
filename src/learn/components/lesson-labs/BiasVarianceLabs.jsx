@@ -1,493 +1,242 @@
 import { useState } from 'react';
+import { finiteExperiment, fixtures, limits, predictionSpread } from '../../data/bias-variance-models';
+import { Investigation } from './LessonInvestigation.jsx';
 import {
-  degreeComparison, finiteExperiment, fixtures, limits, predictionSpread, spreadComparison,
-} from '../../data/bias-variance-models';
-import {
-  Field, Investigation, NumberField, Plot, LiveResult, Table, Waterfall,
-  round, signed, useInvestigation,
+  Axes, Canvas, Key, Label, NumberSlider, Table, clampX, ink, niceTicks, points, round, scales, signed,
+  termInk, textWidth,
 } from './BiasVarianceShared.jsx';
 import './bias-variance-labs.css';
 
-/* ============================================================ §1 · I1 */
+/* ============================================================ §1 · prediction ruler */
 
-/** Suggested setups. Each fills the draft only: the applied state stays where it
- * is until Apply, so the direction being predicted always has something to be a
- * direction from. */
-const spreadSetups = [
-  { key: 'baseline', label: 'Baseline: predictions 8, 10, 12', predictions: [8, 10, 12], trueMean: 10, noiseSpread: 1 },
-  { key: 'inward', label: 'Move the dots inward: 9, 10, 11', predictions: [9, 10, 11], trueMean: 10, noiseSpread: 1 },
-  { key: 'outward', label: 'Move them outward: 6, 10, 14', predictions: [6, 10, 14], trueMean: 10, noiseSpread: 1 },
-  { key: 'collapsed', label: 'Same average, no spread: 10, 10, 10', predictions: [10, 10, 10], trueMean: 10, noiseSpread: 1 },
-  { key: 'shifted', label: 'Same spread, shifted up: 9, 11, 13', predictions: [9, 11, 13], trueMean: 10, noiseSpread: 1 },
-  { key: 'constant', label: 'Procedure B: 9, 9, 9', predictions: [9, 9, 9], trueMean: 10, noiseSpread: 1 },
-  { key: 'permuted', label: 'Null: the same dots reordered, 12, 10, 8', predictions: [12, 10, 8], trueMean: 10, noiseSpread: 1 },
-  { key: 'translated', label: 'Null: move everything up 2', predictions: [10, 12, 14], trueMean: 12, noiseSpread: 1 },
-];
-const spreadBaseline = { predictions: [8, 10, 12], trueMean: 10, noiseSpread: 1 };
-const dotNames = ['D1', 'D2', 'D3', 'D4', 'D5', 'D6'];
+const dotNames = ['D1', 'D2', 'D3'];
+const spreadStart = [8, 10, 12];
+const spreadTruth = 10;
+const spreadSigma = 1;
+const rulerDomain = [0, 20];
 
-function Ruler({ title, describe, domain, rows, marks, bracket, height }) {
-  const width = 320;
-  // Wide enough for a row label that carries its own value, so no number has to
-  // float beside a dot where a reference line would run straight through it.
-  const left = 72;
-  const right = 306;
-  // A ruler that carries a bracket beneath its axis needs room for two extra
-  // rows: the bracket itself and its printed value.
-  const axisY = height - (bracket ? 58 : 42);
-  const place = value => left + (right - left) * (value - domain[0]) / (domain[1] - domain[0]);
-  const ticks = Array.from({ length: 5 }, (_, index) => domain[0] + (domain[1] - domain[0]) * index / 4);
-  return <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={describe}>
-    <title>{title}</title>
-    {ticks.map(value => <g key={value}>
-      <line className="bv-grid" x1={place(value)} x2={place(value)} y1={16} y2={axisY} />
-      <text x={place(value)} y={axisY + 16} textAnchor="middle">{round(value, 2)}</text>
+/** Stacked decomposition bar with one printed line per term. Returns the
+ * height it uses so callers can stack it under a drawing. */
+function decompositionRows(fs) { return 0.9 * fs + 6 + 0.85 * fs + 3 * 1.5 * fs + 0.35 * fs + 4; }
+function Decomposition({ x0, x1, y, fs, parts, totalName = 'total expected squared error' }) {
+  const total = parts.reduce((sum, part) => sum + part.value, 0);
+  const scale = total > 0 ? (x1 - x0) / total : 0;
+  let cursor = x0;
+  const barH = 0.9 * fs;
+  return <g>
+    {parts.map(part => {
+      const w = part.value * scale;
+      const rect = <rect key={part.name} x={cursor} y={y} width={Math.max(0, w)} height={barH} fill={part.colour} />;
+      cursor += w;
+      return rect;
+    })}
+    {parts.map((part, index) => <g key={`k${part.name}`}>
+      <rect x={x0} y={y + barH + 6 + 0.85 * fs + index * 1.5 * fs - 0.75 * fs} width={0.8 * fs} height={0.8 * fs} fill={part.colour} />
+      <Label x={x0 + 1.2 * fs} y={y + barH + 6 + 0.85 * fs + index * 1.5 * fs}>{part.name} {part.value === 0 ? '0' : round(part.value, 4)}</Label>
     </g>)}
-    <line className="bv-axis" x1={left} x2={right} y1={axisY} y2={axisY} />
-    {rows.map(row => <g key={row.name}>
-      <text x={4} y={row.y + 4}>{row.name} {round(row.value, 2)}</text>
-      <line className="bv-grid" x1={left} x2={right} y1={row.y} y2={row.y} />
-      <circle className={row.className} cx={place(row.value)} cy={row.y} r="5" />
-    </g>)}
-    {marks.map(mark => <g key={mark.name}>
-      <line className={mark.className} x1={place(mark.value)} x2={place(mark.value)} y1={16} y2={axisY} />
-      {/* The baseline leaves room for the glyph's full ascent: any higher and
-          the symbol's top edge leaves the viewBox once the drawing is scaled. */}
-      <text x={place(mark.value) + mark.side * 4} y={12} textAnchor={mark.side < 0 ? 'end' : 'start'}>{mark.symbol}</text>
-    </g>)}
-    {bracket && <g>
-      <line className="bv-axis" x1={place(bracket.from)} x2={place(bracket.to)} y1={axisY + 24} y2={axisY + 24} />
-      <line className="bv-axis" x1={place(bracket.from)} x2={place(bracket.from)} y1={axisY + 19} y2={axisY + 29} />
-      <line className="bv-axis" x1={place(bracket.to)} x2={place(bracket.to)} y1={axisY + 19} y2={axisY + 29} />
-      <text x={(place(bracket.from) + place(bracket.to)) / 2} y={axisY + 40} textAnchor="middle">{bracket.label}</text>
-    </g>}
-  </svg>;
+    <Label x={x0 + 1.2 * fs} y={y + barH + 6 + 0.85 * fs + 3 * 1.5 * fs} fill={ink.truth} weight="600">{totalName} {round(total, 4)}</Label>
+  </g>;
 }
 
+function RulerDrawing({ s }) {
+  const describe = `A prediction ruler from 0 to 20. Three fitted predictions from different training samples sit at ${s.predictions.map((value, index) => `${dotNames[index]} ${round(value, 2)}`).join(', ')}. Their average m is ${round(s.averagePrediction, 4)}; the true target mean f is ${spreadTruth}. A separate lane holds the two equally likely fresh outcomes ${s.outcomes.join(' and ')}. The bracket below the axis is m − f = ${signed(s.signedOffset, 4)}. The bar adds squared bias ${round(s.squaredBias, 4)}, prediction variance ${round(s.variance, 4)} and target noise ${round(s.noiseVariance, 4)} to ${round(s.total, 4)}.`;
+  return <Canvas label={describe} maxWidth={760} height={(W, fs) => {
+    const rowH = 1.7 * fs;
+    const yY = fs + 6 + 3.8 * rowH;
+    const yA = yY + 0.5 * rowH + fs + 12;
+    return yA + 2 * fs + 34 + fs + 18 + decompositionRows(fs) + 4;
+  }}>{({ width: W, fs }) => {
+    const rowH = 1.7 * fs;
+    const left = textWidth('D1 12.25', fs) + 10;
+    const right = W - 10;
+    const x = value => left + (right - left) * (value - rulerDomain[0]) / (rulerDomain[1] - rulerDomain[0]);
+    const top = fs + 6;
+    const lane = index => top + 0.5 * rowH + index * rowH;
+    const yY = top + 3.8 * rowH;
+    const yM = yY + 0.5 * rowH + fs + 6;
+    const yA = yM + 6;
+    const yTick = yA + 6 + fs;
+    const yB = yTick + 16;
+    const yBText = yB + fs + 8;
+    const yBar = yBText + 18;
+    const fx = x(spreadTruth);
+    const mx = x(s.averagePrediction);
+    const fText = `f = ${spreadTruth}`;
+    const mText = `m = ${round(s.averagePrediction, 3)}`;
+    const bText = `m − f = ${signed(s.signedOffset, 3)}`;
+    return <>
+      {/* lane guides stop short of the gutter labels */}
+      {[0, 1, 2].map(index => <line key={index} className="bv-guide" x1={left} x2={right} y1={lane(index)} y2={lane(index)} />)}
+      <line className="bv-guide" x1={left} x2={right} y1={yY} y2={yY} />
+      <line stroke={ink.truth} strokeWidth="2.4" x1={fx} x2={fx} y1={top} y2={yY + 0.5 * rowH} />
+      <line stroke={ink.average} strokeWidth="2.4" strokeDasharray="6 4" x1={mx} x2={mx} y1={top + 0.2 * rowH} y2={yM - fs - 2} />
+      <Label x={clampX(fx, textWidth(fText, fs), W)} y={fs} anchor="middle" fill={ink.truth}>{fText}</Label>
+      <Label x={clampX(mx, textWidth(mText, fs), W)} y={yM} anchor="middle" fill={ink.average}>{mText}</Label>
+      {s.predictions.map((value, index) => <g key={index}>
+        <Label x={4} y={lane(index) + 0.35 * fs} fill={ink.world}>{dotNames[index]} {round(value, 2)}</Label>
+        <circle cx={x(value)} cy={lane(index)} r="6" fill={ink.world} />
+      </g>)}
+      <Label x={4} y={yY + 0.35 * fs} fill={ink.outcome}>Y</Label>
+      {s.outcomes.map(value => <circle key={value} cx={x(value)} cy={yY} r="6" fill={ink.outcome} />)}
+      <Axes box={{ left, right, top: yA, bottom: yA }} sx={x} sy={() => yA} xTicks={[0, 5, 10, 15, 20]} yTicks={[]} fs={fs} width={W} />
+      {/* the bracket for the signed offset m − f */}
+      <line className="bv-bracket" x1={Math.min(fx, mx)} x2={Math.max(fx, mx)} y1={yB} y2={yB} />
+      <line className="bv-bracket" x1={fx} x2={fx} y1={yB - 5} y2={yB + 5} />
+      <line className="bv-bracket" x1={mx} x2={mx} y1={yB - 5} y2={yB + 5} />
+      <Label x={clampX((fx + mx) / 2, textWidth(bText, fs), W)} y={yBText} anchor="middle" fill={ink.average}>{bText}</Label>
+      <Decomposition x0={4} x1={W - 4} y={yBar} fs={fs} totalName="expected squared error" parts={[
+        { name: 'squared bias (m − f)²', value: s.squaredBias, colour: termInk.bias },
+        { name: 'prediction variance', value: s.variance, colour: termInk.variance },
+        { name: 'target noise σ²', value: s.noiseVariance, colour: termInk.noise },
+      ]} />
+    </>;
+  }}</Canvas>;
+}
 
 export function SpreadLab() {
-  const state = useInvestigation(spreadBaseline);
-  const draft = state.draft;
-  const shown = predictionSpread(draft.predictions, draft.trueMean, draft.noiseSpread);
-  const applied = predictionSpread(state.active.predictions, state.active.trueMean, state.active.noiseSpread);
-  const comparison = state.result
-    ? spreadComparison(state.previous, state.active)
-    : null;
-  const calculateInputs = (proposed, current) => {
-    const result = spreadComparison(current, proposed);
-    return { outcome: result.outcome, value: result.after.total };
-  };
-  const editPrediction = (index, value) => state.edit({
-    predictions: draft.predictions.map((old, position) => (position === index ? value : old)),
-  });
-  const domain = [
-    Math.min(shown.domain[0], applied.domain[0]),
-    Math.max(shown.domain[1], applied.domain[1]),
-  ];
-  const changedTerms = comparison
-    ? ['squaredBias', 'variance', 'noiseVariance'].filter(term => comparison.changed[term])
-    : [];
-  const termNames = { squaredBias: 'squared bias', variance: 'prediction variance', noiseVariance: 'target noise' };
-  return <Investigation
-    title="Move one prediction; watch which term moves"
-    question="Three equally likely fitted predictions at one input, a known target mean, and fresh outcomes at that same input. Change the dots and inspect the resulting total expected squared error."
-    note="The two rulers are different kinds of spread. The upper one holds predictions from different training samples; the lower one holds outcomes of the target at this one input. An outcome dot is never a fitted model."
-    onReset={state.reset}>
-
+  const [predictions, setPredictions] = useState(spreadStart);
+  const s = predictionSpread(predictions, spreadTruth, spreadSigma);
+  const set = (index, value) => setPredictions(current => current.map((old, position) => (position === index ? value : old)));
+  return <Investigation id="prediction-ruler" kicker="Investigation" title="Move one prediction; watch which term moves">
+    <Key items={[
+      { name: 'fitted predictions D1–D3', colour: ink.world, line: false, mark: 'dot' },
+      { name: 'average m', colour: ink.average, dash: '6 4' },
+      { name: 'true mean f', colour: ink.truth },
+      { name: 'fresh outcomes Y', colour: ink.outcome, line: false, mark: 'dot' },
+    ]} />
+    <RulerDrawing s={s} />
     <div className="bv-controls">
-      {draft.predictions.map((value, index) => (
-        <NumberField key={dotNames[index]} label={`Prediction ${dotNames[index]}`} value={value}
-          min={limits.prediction.minimum} max={limits.prediction.maximum} step="0.25" decimals={2}
-          onChange={next => editPrediction(index, next)} />
-      ))}
-      <NumberField label="True target mean f" value={draft.trueMean}
-        min={limits.trueMean.minimum} max={limits.trueMean.maximum} step="0.25" decimals={2}
-        onChange={trueMean => state.edit({ trueMean })} />
-      <NumberField label="Fresh-outcome spread σ" value={draft.noiseSpread}
-        min={limits.noiseSpread.minimum} max={limits.noiseSpread.maximum} step="0.25" decimals={2}
-        onChange={noiseSpread => state.edit({ noiseSpread })} />
+      {predictions.map((value, index) => <NumberSlider key={dotNames[index]} label={`Prediction ${dotNames[index]}`} value={value}
+        min={limits.prediction.minimum} max={limits.prediction.maximum} step={0.25} decimals={2}
+        onChange={next => set(index, next)} />)}
+      <button type="button" className="bv-reset" onClick={() => setPredictions(spreadStart)}>Reset</button>
     </div>
-    <div className="bv-buttons">
-      {spreadSetups.map(setup => (
-        <button key={setup.key} type="button" onClick={() => state.suggest({
-          predictions: setup.predictions, trueMean: setup.trueMean, noiseSpread: setup.noiseSpread,
-        })}>{setup.label}</button>
-      ))}
-    </div>
-    <p className="bv-state-strip">
-      <span>applied: <b>[{state.active.predictions.map(value => round(value, 2)).join(', ')}]</b>, f = <b>{round(state.active.trueMean, 2)}</b>, σ = <b>{round(state.active.noiseSpread, 2)}</b></span>
-      <span className={state.pending ? 'is-draft' : undefined}>draft: <b>[{draft.predictions.map(value => round(value, 2)).join(', ')}]</b>, f = <b>{round(draft.trueMean, 2)}</b>, σ = <b>{round(draft.noiseSpread, 2)}</b></span>
+    <p className="bv-readout" aria-live="polite">
+      The average prediction is {round(s.averagePrediction, 4)}, so the squared bias is {round(s.squaredBias, 4)}. The three
+      dots spread around their own average with variance {round(s.variance, 4)}. The outcomes 9 and 11 add target noise
+      {' '}{round(s.noiseVariance, 4)}. Total: {round(s.total, 4)}
+      {s.agrees ? `, the same as averaging the squared error over all ${s.pairs.length} prediction–outcome pairs below.` : '.'}
     </p>
-    <p className="bv-caption">
-      Ranges: every prediction and the true mean from {round(limits.prediction.minimum)} to {round(limits.prediction.maximum)},
-      the spread from {round(limits.noiseSpread.minimum)} to {round(limits.noiseSpread.maximum)}. Steps of 0.25.
-      A suggested setup fills the fields only; it never selects the outcome, and it does not apply itself.
-    </p>
-
-    <div className="bv-panels is-pair">
-      <div className="bv-panel">
-        <h4>Predictions after different training samples</h4>
-        <Ruler
-          title="Prediction ruler"
-          describe={`Three prediction rows on one scale from ${round(domain[0], 2)} to ${round(domain[1], 2)}. ${draft.predictions.map((value, index) => `${dotNames[index]} sits at ${round(value, 2)}`).join('; ')}. Their average m is ${round(shown.averagePrediction, 6)} and the true target mean f is ${round(draft.trueMean, 2)}. The bracket beneath the axis measures the signed offset m minus f, which is ${round(shown.signedOffset, 6)}.`}
-          domain={domain} height={164}
-          rows={draft.predictions.map((value, index) => ({
-            name: dotNames[index], value, y: 26 + index * 22, className: 'bv-mark is-world',
-          }))}
-          /* The truth is drawn first and the dashed mean over it, so that when the
-             two coincide — which is the default and most of the suggested setups —
-             the gold shows through the gaps instead of one line hiding the other. */
-          marks={[
-            { name: 'truth', value: draft.trueMean, symbol: 'f', side: 1, className: 'bv-curve is-truth' },
-            { name: 'mean', value: shown.averagePrediction, symbol: 'm', side: -1, className: 'bv-curve is-average' },
-          ]}
-          bracket={{ from: draft.trueMean, to: shown.averagePrediction, label: `m − f = ${signed(shown.signedOffset, 4)}` }} />
-        <p>
-          Dashed green line <strong>m</strong>: the average of the three predictions, {round(shown.averagePrediction, 6)}.
-          Solid gold line <strong>f</strong>: the true target mean, {round(draft.trueMean, 2)}.
-          {shown.signedOffset === 0
-            ? ' Here the two coincide, which is why you can see gold through the gaps in the green dashes: the average prediction is exactly right, the bracket has zero length, and the squared bias is exactly zero. The dots are still spread, and that spread is a separate term.'
-            : ' The bracket between them is the signed distance; squaring it gives the bias term, so a negative offset and a positive one of the same size cost the same.'}
-        </p>
-      </div>
-      <div className="bv-panel">
-        <h4>Fresh outcomes at the same input</h4>
-        <Ruler
-          title="Outcome ruler"
-          describe={`Two equally likely fresh outcomes on the same scale: ${shown.outcomes.map(value => round(value, 2)).join(' and ')}, constructed as the true mean ${round(draft.trueMean, 2)} plus or minus ${round(draft.noiseSpread, 2)}. Their variance is ${round(shown.noiseVariance, 6)}. These are outcomes of the target, not fitted models.`}
-          domain={domain} height={116}
-          rows={shown.outcomes.map((value, index) => ({
-            name: index === 0 ? 'y⁻' : 'y⁺', value, y: 26 + index * 22, className: 'bv-observation',
-          }))}
-          marks={[{ name: 'truth', value: draft.trueMean, symbol: 'f', side: 1, className: 'bv-curve is-truth' }]} />
-        <p>
-          Two equally likely outcomes at f ± σ, so their mean is f and their variance is σ² = {round(shown.noiseVariance, 6)}.
-          Nothing was fitted to produce them. Increasing σ cannot change the prediction dots above.
-        </p>
-      </div>
-    </div>
-
-    <LiveResult
-      
-      
-      state={state} calculateInputs={calculateInputs}
-      
-      
-      describe={comparison
-        ? `Total moved from ${round(comparison.before.total, 9)} to ${round(comparison.after.total, 9)}, a change of ${signed(comparison.difference, 9)}.`
-        : undefined} />
-
-    {state.result && comparison && <>
-      <Waterfall
-        caption={`The applied state: squared bias + prediction variance + target noise = total expected squared error.`}
-        describe={`An additive bar. Squared bias is ${round(applied.squaredBias, 9)}, prediction variance ${round(applied.variance, 9)} and target noise ${round(applied.noiseVariance, 9)}; they add to ${round(applied.total, 9)}.`}
-        parts={[
-          { name: 'squared bias (m − f)²', value: applied.squaredBias, className: 'is-bias' },
-          { name: 'prediction variance', value: applied.variance, className: 'is-variance' },
-          { name: 'target noise σ²', value: applied.noiseVariance, className: 'is-noise' },
-        ]}
-        totalLabel="total expected squared error" digits={9} />
-
-      <Table caption="What moved between the previous applied state and this one. Every term is nonnegative; the total is their sum."
-        headings={['term', 'before', 'now', 'change']}
-        rows={[
-          ['average prediction m', round(comparison.before.averagePrediction, 9), round(comparison.after.averagePrediction, 9), signed(comparison.after.averagePrediction - comparison.before.averagePrediction, 9)],
-          ['signed offset m − f', signed(comparison.before.signedOffset, 9), signed(comparison.after.signedOffset, 9), signed(comparison.after.signedOffset - comparison.before.signedOffset, 9)],
-          ['squared bias', round(comparison.before.squaredBias, 9), round(comparison.after.squaredBias, 9), signed(comparison.after.squaredBias - comparison.before.squaredBias, 9)],
-          ['prediction variance', round(comparison.before.variance, 9), round(comparison.after.variance, 9), signed(comparison.after.variance - comparison.before.variance, 9)],
-          ['target noise σ²', round(comparison.before.noiseVariance, 9), round(comparison.after.noiseVariance, 9), signed(comparison.after.noiseVariance - comparison.before.noiseVariance, 9)],
-          ['total', round(comparison.before.total, 9), round(comparison.after.total, 9), signed(comparison.difference, 9)],
-        ]}
-        rowClass={index => {
-          const term = { 2: 'squaredBias', 3: 'variance', 4: 'noiseVariance' }[index];
-          return term && changedTerms.includes(term) ? 'is-selected' : undefined;
-        }} />
-
-      <p className="bv-readout" aria-live="polite">
-        {changedTerms.length === 0
-          ? 'Squared bias, prediction variance and target noise are unchanged within the comparison tolerance. The average prediction itself can still move with the target mean, leaving their offset unchanged.'
-          : `Changed operand${changedTerms.length === 1 ? '' : 's'}: ${changedTerms.map(term => termNames[term]).join(', ')}.`}
-        {' '}Squared bias is {round(applied.squaredBias, 9)}, prediction variance {round(applied.variance, 9)} and target
-        noise {round(applied.noiseVariance, 9)}, totalling {round(applied.total, 9)}.
-        {applied.agrees
-          ? ` Averaging all ${applied.pairs.length} equally weighted prediction/outcome pairs gives the same ${round(applied.pairAverage, 9)}, which is what the decomposition claims.`
-          : ' The two numerical routes disagree beyond the tolerance; inspect the calculation before interpreting it.'}
-        {comparison.changed.variance && !comparison.changed.squaredBias && !comparison.changed.noiseVariance
-          && ' Squared bias and target noise did not move beyond the tolerance, so the change comes from prediction variance.'}
-        {comparison.changed.squaredBias && !comparison.changed.variance && !comparison.changed.noiseVariance
-          && ' Prediction variance and target noise did not move beyond the tolerance, so the change comes from squared bias.'}
-      </p>
-
-      <section data-lesson-teaching="" className="lesson-teaching-section">
-        <h4 className="lesson-teaching-section__title">Enumerate every prediction/outcome pair</h4>
-        <Table caption={`All ${applied.pairs.length} equally weighted pairs. Each has probability ${round(applied.pairs[0].probability, 6)}; their average squared error is the total above.`}
-          headings={['prediction', 'fresh outcome', 'probability', 'squared error']}
-          rows={applied.pairs.map(pair => [
-            `${dotNames[pair.predictionIndex]} = ${round(pair.prediction, 2)}`,
-            round(pair.outcome, 2), round(pair.probability, 6), round(pair.squaredError, 9),
-          ])} />
-        <p className="bv-caption">
-          This is the same number by a different route: average the squared error over every equally likely
-          (prediction, outcome) pair, rather than adding the three terms. Two setups can have the same average prediction
-          and different totals, which is the transfer task in the prose.
-        </p>
-      </section>
-    </>}
+    <Table caption={`Every equally likely prediction–outcome pair, each with probability 1/${s.pairs.length}; their average squared error is ${round(s.pairAverage, 4)}`}
+      headings={['prediction', 'fresh outcome Y', 'squared error']}
+      rows={s.pairs.map(pair => [`${dotNames[pair.predictionIndex]} = ${round(pair.prediction, 2)}`, round(pair.outcome, 2), round(pair.squaredError, 4)])} />
   </Investigation>;
 }
 
-/* ============================================================ §3 · I2 */
+/* ============================================================ §3 · every training world */
 
-const designs = {
-  three: { label: 'three inputs at −1, 0, 1', trainX: fixtures.threeInputs },
-  five: { label: 'five inputs at −1, −0.5, 0, 0.5, 1', trainX: fixtures.fiveInputs },
-};
 const degreeNames = ['constant', 'line', 'quadratic'];
-const worldsBaseline = { curvature: 1, sigma: 0.5, probe: 0.5, design: 'three', reference: 1, candidate: 2 };
-const worldsPresets = [
-  { key: 'default', label: 'Baseline: curvature 1, line against quadratic at x = 0.5', ...worldsBaseline },
-  { key: 'flat', label: 'Flat truth: curvature 0', ...worldsBaseline, curvature: 0 },
-  { key: 'coincide', label: 'Null: probe 0, constant against line', ...worldsBaseline, probe: 0, reference: 0, candidate: 1 },
-  { key: 'noiseless', label: 'Null: no noise and no curvature', ...worldsBaseline, curvature: 0, sigma: 0 },
-  { key: 'louder', label: 'Louder noise: σ = 1', ...worldsBaseline, sigma: 1 },
-  { key: 'fiveInputs', label: 'Five training inputs, constant against quadratic', ...worldsBaseline, design: 'five', reference: 0, candidate: 2 },
-  { key: 'negative', label: 'Negative curvature: c = −1', ...worldsBaseline, curvature: -1 },
-  { key: 'edge', label: 'Edge probe: x = −1.5', ...worldsBaseline, probe: -1.5 },
-];
+const worldsStart = { curvature: 1, sigma: 0.5, probe: 0.5 };
 
-function WorldsPanel({ role, record, range, selected, probe }) {
-  const domain = [-1.5, 1.5];
-  return <div className="bv-panel">
-    <h4>{role}: degree {record.degree}, the {degreeNames[record.degree]}</h4>
-    <Plot width={300} height={210} domain={domain} range={range}
-      padding={{ left: 40, right: 12, top: 14, bottom: 32 }}
-      ticks={[-1.5, -0.75, 0, 0.75, 1.5]}
-      describe={`${record.worldCount} fitted ${degreeNames[record.degree]} curves over inputs from −1.5 to 1.5, drawn from every equally likely training dataset. The true mean curve and the average fitted curve are drawn solid and dashed. At the probe ${round(record.probe, 4)} the true mean is ${round(record.probeTruth, 6)}, the average prediction is ${round(record.meanPrediction, 6)}, the prediction variance is ${round(record.variance, 9)} and the expected squared error is ${round(record.expectedError, 9)}. World ${selected + 1} is highlighted; its prediction at the probe is ${round(record.probePredictions[selected], 6)}.`}>
-      {(scaleX, scaleY) => <>
-        {record.curves.map((values, index) => (
-          <polyline key={index} className={`bv-curve ${index === selected ? 'is-selected-world' : 'is-world'}`}
-            points={record.grid.map((x, position) => `${scaleX(x).toFixed(2)},${scaleY(values[position]).toFixed(2)}`).join(' ')} />
-        ))}
-        <polyline className="bv-curve is-truth"
-          points={record.grid.map((x, position) => `${scaleX(x).toFixed(2)},${scaleY(record.truthCurve[position]).toFixed(2)}`).join(' ')} />
-        <polyline className="bv-curve is-average"
-          points={record.grid.map((x, position) => `${scaleX(x).toFixed(2)},${scaleY(record.averageCurve[position]).toFixed(2)}`).join(' ')} />
-        <line className="bv-stem is-probe" x1={scaleX(probe)} x2={scaleX(probe)} y1={scaleY(range[1])} y2={scaleY(range[0])} />
-        {record.probePredictions.map((value, index) => (
-          <circle key={index} className={index === selected ? 'bv-observation' : 'bv-mark is-world'}
-            cx={scaleX(probe)} cy={scaleY(value)} r={index === selected ? 4 : 2.4} />
-        ))}
-        <circle className="bv-mark is-hollow" cx={scaleX(probe)} cy={scaleY(record.probeTruth)} r="6" />
-        <rect className="bv-mark" x={scaleX(probe) - 4} y={scaleY(record.meanPrediction) - 4} width="8" height="8" />
-        {record.trainX.map(value => (
-          <line key={value} className="bv-grid" x1={scaleX(value)} x2={scaleX(value)} y1={scaleY(range[0])} y2={scaleY(range[0]) - 8} />
-        ))}
-      </>}
-    </Plot>
-    <p>
-      Faint lines: one fitted curve per training world, with world {selected + 1} — the one chosen in the selector below —
-      picked out in pale white. Solid gold: the true mean 1 + x + {round(record.curvature, 2)}x². Dashed green: the
-      average fitted curve.
-      {record.gridDecomposition.every(entry => entry.squaredBias <= 1e-12)
-        ? ' Those two run together everywhere here, so the gold shows through the gaps in the green dashes: this fit is unbiased at every input, and all that is left is spread.'
-        : ' Where the green leaves the gold, the average fitted curve misses the truth, and that gap squared is the bias term.'}
-      {' '}The dotted vertical is the probe; the hollow circle on it is the true mean there and the filled square is the
-      average prediction. Ticks along the bottom axis mark the fixed training inputs.
-    </p>
-  </div>;
+function worldsRange(records) {
+  const lowest = Math.min(...records.map(record => record.valueRange[0]));
+  const highest = Math.max(...records.map(record => record.valueRange[1]));
+  return [lowest, highest, niceTicks(lowest, highest, 4).filter(value => value >= lowest && value <= highest)];
+}
+
+/** One degree's eight fitted curves, on the vertical scale shared by all three. */
+function WorldsPanel({ record, range, probe }) {
+  const [lowest, highest, yTicks] = range;
+  const describe = `${degreeNames[record.degree]}, degree ${record.degree}: the ${record.worldCount} least-squares curves fitted to the ${record.worldCount} equally likely training datasets, the true mean curve and the average fitted curve, with the probe at x = ${round(probe, 2)}. Mean prediction ${round(record.meanPrediction, 4)} against truth ${round(record.probeTruth, 4)}; squared bias ${round(record.squaredBias, 4)}, variance ${round(record.variance, 4)}.`;
+  const plotHeight = W => Math.max(130, Math.min(230, W * 0.5));
+  return <Canvas label={describe} maxWidth={760} height={(W, fs) => 2 * fs + 6 + plotHeight(W) + fs + 22}>{({ width: W, fs }) => {
+    const padL = Math.max(...yTicks.map(value => textWidth(round(value, 2), fs))) + 12;
+    const box = { left: padL, right: W - 8, top: 2 * fs + 6, bottom: 2 * fs + 6 + plotHeight(W) };
+    const { x, y } = scales({ ...box, domain: [-1.5, 1.5], range: [lowest, highest] });
+    const curve = values => points(record.grid.map((gx, position) => [gx, values[position]]), x, y);
+    return <>
+      <Label x={2} y={fs}>{degreeNames[record.degree]}, degree {record.degree}</Label>
+      {record.curves.map((values, worldIndex) => <polyline key={worldIndex} fill="none" stroke={ink.worldFaint} strokeWidth="1.2" points={curve(values)} />)}
+      <polyline fill="none" stroke={ink.truth} strokeWidth="2.4" points={curve(record.truthCurve)} />
+      <polyline fill="none" stroke={ink.average} strokeWidth="2.4" strokeDasharray="7 4" points={curve(record.averageCurve)} />
+      <line stroke={ink.focus} strokeWidth="1.6" strokeDasharray="3 3" x1={x(probe)} x2={x(probe)} y1={box.top} y2={box.bottom} />
+      {record.probePredictions.map((value, worldIndex) => <circle key={worldIndex} cx={x(probe)} cy={y(value)} r="3.2" fill={ink.world} />)}
+      <circle cx={x(probe)} cy={y(record.probeTruth)} r="7" fill="none" stroke={ink.truth} strokeWidth="1.8" />
+      <rect x={x(probe) - 4.5} y={y(record.meanPrediction) - 4.5} width="9" height="9" fill={ink.average} />
+      <Axes box={box} sx={x} sy={y} xTicks={[-1, 0, 1]} yTicks={yTicks} fs={fs} width={W} formatX={value => round(value, 2)} />
+    </>;
+  }}</Canvas>;
+}
+
+/** Expected error at the probe for each degree, as bias² + variance + noise. */
+function WorldsBars({ records, probe }) {
+  const describe = `Expected squared error at x = ${round(probe, 2)}, one bar per degree, each split into squared bias, variance and noise: ${records.map(record => `${degreeNames[record.degree]} ${round(record.squaredBias, 4)} + ${round(record.variance, 4)} + ${round(record.noiseVariance, 4)} = ${round(record.expectedError, 4)}`).join('; ')}.`;
+  return <Canvas label={describe} maxWidth={760} height={(W, fs) => 1.2 * fs + 0.6 * fs + 3 * 1.8 * fs + 8}>{({ width: W, fs }) => {
+    const barsTop = 1.2 * fs;
+    const gutter = textWidth('quadratic', fs) + 10;
+    const valueW = Math.max(...records.map(record => textWidth(round(record.expectedError, 4), fs))) + 12;
+    const maxTotal = Math.max(...records.map(record => record.expectedError), 1e-12);
+    const scale = (W - gutter - valueW - 4) / maxTotal;
+    return <>
+      <Label x={2} y={barsTop}>expected error at x = {round(probe, 2)}</Label>
+      {records.map((record, index) => {
+        const yRow = barsTop + 0.6 * fs + index * 1.8 * fs;
+        const parts = [[record.squaredBias, termInk.bias], [record.variance, termInk.variance], [record.noiseVariance, termInk.noise]];
+        let cursor = gutter;
+        return <g key={record.degree}>
+          <Label x={2} y={yRow + 0.95 * fs}>{degreeNames[record.degree]}</Label>
+          {parts.map(([value, colour], part) => {
+            const rect = <rect key={part} x={cursor} y={yRow + 0.2 * fs} width={Math.max(0, value * scale)} height={fs} fill={colour} />;
+            cursor += value * scale;
+            return rect;
+          })}
+          <Label x={cursor + 6} y={yRow + 0.95 * fs} fill={ink.truth}>{round(record.expectedError, 4)}</Label>
+        </g>;
+      })}
+    </>;
+  }}</Canvas>;
 }
 
 /** Enumerate every possible tiny training set. */
 export function WorldsLab() {
-  const state = useInvestigation(worldsBaseline);
-  const [selected, setSelected] = useState(0);
-  const draft = state.draft;
-  const active = state.active;
-  const settings = {
-    trainX: designs[active.design].trainX,
-    curvature: active.curvature, sigma: active.sigma, probe: active.probe,
-  };
-  const reference = finiteExperiment({ ...settings, degree: active.reference });
-  const candidate = finiteExperiment({ ...settings, degree: active.candidate });
-  const comparison = degreeComparison(settings, active.reference, active.candidate);
-  const range = [
-    Math.min(reference.valueRange[0], candidate.valueRange[0]),
-    Math.max(reference.valueRange[1], candidate.valueRange[1]),
-  ];
-  const world = Math.min(selected, reference.worldCount - 1);
-  const calculateInputs = proposed => {
-    const result = degreeComparison({
-      trainX: designs[proposed.design].trainX,
-      curvature: proposed.curvature, sigma: proposed.sigma, probe: proposed.probe,
-    }, proposed.reference, proposed.candidate);
-    return { outcome: result.outcome, value: result.candidate.expectedError };
-  };
-  const bothDesigns = Object.entries(designs).flatMap(([key, design]) => [0, 1, 2].map(degree => {
-    const record = finiteExperiment({
-      trainX: design.trainX, curvature: active.curvature, sigma: active.sigma,
-      probe: active.probe, degree, grid: [active.probe],
-    });
-    return { design: key, label: design.label, degree, record };
-  }));
-  const describeRow = record => [
-    round(record.meanPrediction, 9), round(record.squaredBias, 9), round(record.variance, 9),
-    round(record.noiseVariance, 9), round(record.expectedError, 9),
-  ];
-  return <Investigation
-    title="Enumerate every possible tiny training set"
-    question="Fixed training inputs, a true curve you choose, and outcomes that are the truth plus or minus σ at each input. Every combination of signs is one equally likely training dataset, and all of them are fitted. Compare the candidate degrees and their expected squared error at the probe as you edit."
-    note="This experiment varies the training outcomes while holding the design points fixed. It is not a bootstrap, not a resample of rows and not a simulation of random input locations."
-    onReset={() => { state.reset(); setSelected(0); }}>
-
-    <div className="bv-buttons">
-      {worldsPresets.map(preset => (
-        <button key={preset.key} type="button" onClick={() => {
-          state.load({
-            curvature: preset.curvature, sigma: preset.sigma, probe: preset.probe,
-            design: preset.design, reference: preset.reference, candidate: preset.candidate,
-          });
-          setSelected(0);
-        }}>{preset.label}</button>
-      ))}
+  const [settings, setSettings] = useState(worldsStart);
+  const base = { trainX: fixtures.threeInputs, curvature: settings.curvature, sigma: settings.sigma, probe: settings.probe };
+  const records = [0, 1, 2].map(degree => finiteExperiment({ ...base, degree }));
+  const range = worldsRange(records);
+  const best = records.reduce((winner, record) => (record.expectedError < winner.expectedError - 1e-12 ? record : winner), records[0]);
+  const tied = records.filter(record => Math.abs(record.expectedError - best.expectedError) <= 1e-10).map(record => degreeNames[record.degree]);
+  const set = patch => setSettings(current => ({ ...current, ...patch }));
+  return <Investigation id="finite-worlds" kicker="Investigation" title="Enumerate every possible tiny training set">
+    <Key items={[
+      { name: 'one fitted curve per training dataset', colour: ink.worldFaint },
+      { name: 'average fitted curve', colour: ink.average, dash: '7 4' },
+      { name: 'true mean 1 + x + cx²', colour: ink.truth },
+      { name: 'probe', colour: ink.focus, dash: '3 3' },
+      { name: 'squared bias', colour: termInk.bias, line: false, mark: 'block' },
+      { name: 'variance', colour: termInk.variance, line: false, mark: 'block' },
+      { name: 'noise', colour: termInk.noise, line: false, mark: 'block' },
+    ]} />
+    <div className="bv-triple">
+      {records.map(record => <WorldsPanel key={record.degree} record={record} range={range} probe={settings.probe} />)}
     </div>
-    <div className="bv-controls is-wide">
-      <NumberField label="True curvature c" value={draft.curvature}
-        min={limits.curvature.minimum} max={limits.curvature.maximum} step="0.05" decimals={2}
-        onChange={curvature => state.edit({ curvature })} />
-      <NumberField label="Training noise σ" value={draft.sigma}
-        min={limits.sigma.minimum} max={limits.sigma.maximum} step="0.05" decimals={2}
-        onChange={sigma => state.edit({ sigma })} />
-      <NumberField label="Probe input x" value={draft.probe}
-        min={limits.probe.minimum} max={limits.probe.maximum} step="0.05" decimals={2}
-        onChange={probe => state.edit({ probe })} />
-      <Field label="Training design">
-        <select value={draft.design} onChange={event => { state.edit({ design: event.target.value }); setSelected(0); }}>
-          {Object.entries(designs).map(([key, design]) => (
-            <option key={key} value={key}>{design.label} · {2 ** design.trainX.length} worlds</option>
-          ))}
-        </select>
-      </Field>
-      <Field label="Reference degree">
-        <select value={draft.reference} onChange={event => state.edit({ reference: Number(event.target.value) })}>
-          {[0, 1, 2].map(degree => <option key={degree} value={degree}>{degree} · {degreeNames[degree]}</option>)}
-        </select>
-      </Field>
-      <Field label="Candidate degree">
-        <select value={draft.candidate} onChange={event => state.edit({ candidate: Number(event.target.value) })}>
-          {[0, 1, 2].map(degree => <option key={degree} value={degree}>{degree} · {degreeNames[degree]}</option>)}
-        </select>
-      </Field>
+    <div className="bv-controls">
+      <NumberSlider label="True curvature c" value={settings.curvature} min={limits.curvature.minimum} max={limits.curvature.maximum}
+        step={0.05} onChange={curvature => set({ curvature })} />
+      <NumberSlider label="Training noise σ" value={settings.sigma} min={limits.sigma.minimum} max={limits.sigma.maximum}
+        step={0.05} onChange={sigma => set({ sigma })} />
+      <NumberSlider label="Probe input x" value={settings.probe} min={limits.probe.minimum} max={limits.probe.maximum}
+        step={0.05} onChange={probe => set({ probe })} />
+      <button type="button" className="bv-reset" onClick={() => setSettings(worldsStart)}>Reset</button>
     </div>
-    <p className="bv-caption">
-      Ranges: curvature from {round(limits.curvature.minimum)} to {round(limits.curvature.maximum)}, noise from
-      {' '}{round(limits.sigma.minimum)} to {round(limits.sigma.maximum)}, probe from {round(limits.probe.minimum)} to
-      {' '}{round(limits.probe.maximum)}, all in steps of 0.05; degrees 0 to 2.
-      Switching to five inputs adds two particular measurement locations at −0.5 and 0.5 and changes the design; it is not
-      an extra independent sample from a population, and it changes which fits are possible as well as how many worlds
-      there are.
+    <WorldsBars records={records} probe={settings.probe} />
+    <p className="bv-readout" aria-live="polite">
+      At x = {round(settings.probe, 2)} the true mean is {round(records[0].probeTruth, 4)}.{' '}
+      {tied.length === 3 ? 'All three fits have the same expected error here' : tied.length === 2 ? `The ${tied.join(' and the ')} tie for the lowest expected error` : `The ${tied[0]} has the lowest expected error`},
+      {' '}{round(best.expectedError, 4)}. {records.map(record => `${degreeNames[record.degree]}: squared bias ${round(record.squaredBias, 4)}, variance ${round(record.variance, 4)}`).join('; ')}; noise {round(records[0].noiseVariance, 4)} for every fit.
+      {settings.sigma === 0 && ' With σ = 0 every training dataset has the same targets, so each fit has one curve and no prediction variance.'}
     </p>
-    <p className="bv-state-strip">
-      <span>applied: c = <b>{round(active.curvature, 2)}</b>, σ = <b>{round(active.sigma, 2)}</b>, x = <b>{round(active.probe, 2)}</b>, <b>{designs[active.design].label}</b>, reference <b>{degreeNames[active.reference]}</b>, candidate <b>{degreeNames[active.candidate]}</b></span>
-      <span className={state.pending ? 'is-draft' : undefined}>draft: c = <b>{round(draft.curvature, 2)}</b>, σ = <b>{round(draft.sigma, 2)}</b>, x = <b>{round(draft.probe, 2)}</b>, <b>{designs[draft.design].label}</b>, reference <b>{degreeNames[draft.reference]}</b>, candidate <b>{degreeNames[draft.candidate]}</b></span>
-    </p>
-
-    <LiveResult
-      
-      
-      state={state} calculateInputs={calculateInputs}
-      
-      
-      describe={`Reference ${round(comparison.reference.expectedError, 9)} against candidate ${round(comparison.candidate.expectedError, 9)}, a difference of ${signed(comparison.difference, 9)}.`} />
-
-    {state.result && <>
-      <div className="bv-panels is-pair">
-        <WorldsPanel role="Reference" record={reference} range={range} selected={world} probe={active.probe} />
-        <WorldsPanel role="Candidate" record={candidate} range={range} selected={world} probe={active.probe} />
-      </div>
-      <p className="bv-caption">
-        Both panels share one vertical scale, {round(range[0], 3)} to {round(range[1], 3)}, so the two bundles are
-        comparable. Nothing is clipped: the range follows the actual fitted curves.
-        There are {reference.worldCount} training worlds, each with probability {round(1 / reference.worldCount, 6)}.
-      </p>
-
-      <div className="bv-controls">
-        <Field label="Inspect one training world">
-          <select value={world} onChange={event => setSelected(Number(event.target.value))}>
-            {reference.worlds.map(entry => (
-              <option key={entry.index} value={entry.index}>
-                world {entry.index + 1}: targets {entry.targets.map(value => round(value, 2)).join(', ')}
-              </option>
-            ))}
-          </select>
-        </Field>
-      </div>
-      <p className="bv-caption">
-        World {world + 1} has observed targets {reference.worlds[world].targets.map(value => round(value, 4)).join(', ')} at
-        inputs {reference.trainX.map(value => round(value, 2)).join(', ')}. Its fitted curve is drawn pale in both panels and
-        its probe prediction is marked. Selecting a world is inspection only: the average and the error terms are taken over
-        all {reference.worldCount} of them and do not change with this control.
-      </p>
-
-      <Table caption={`Expected squared error at x = ${round(active.probe, 2)}, where the true mean is ${round(reference.probeTruth, 6)}`}
-        headings={['fit', 'mean prediction', 'squared bias', 'prediction variance', 'target noise σ²', 'expected error']}
-        rows={[
-          [`reference · ${degreeNames[active.reference]}`, ...describeRow(reference)],
-          [`candidate · ${degreeNames[active.candidate]}`, ...describeRow(candidate)],
-        ]}
-        rowClass={index => (index === 1 ? 'is-selected' : undefined)} />
-
-      <p className="bv-readout" aria-live="polite">
-        {comparison.outcome === 'same'
-          ? `The two expected errors agree within ${round(limits.tolerance * Math.max(1, Math.abs(reference.expectedError)), 12)}, the stated scaled tolerance.`
-          : `The candidate's expected error is ${comparison.outcome} by ${round(Math.abs(comparison.difference), 9)}.`}
-        {comparison.identicalPredictions
-          ? ' Every training world gives predictions within 10⁻¹² for these two degrees at this probe.'
-          : ` Squared bias ${comparison.movedBias ? 'moved' : 'did not move'} and prediction variance ${comparison.movedVariance ? 'moved' : 'did not move'}; both terms have to be read together.`}
-        {' '}The identity is exact here: the largest gap between the averaged squared error and bias² + variance is
-        {' '}{round(Math.max(reference.identityResidual, candidate.identityResidual), 12)}.
-        {active.sigma === 0 && ' With σ = 0 every world has the same targets, so there is one fitted curve and no prediction variance at all.'}
-      </p>
-
-      <Table caption={`Both designs at these settings, at x = ${round(active.probe, 2)}. Adding the two extra fixed inputs changes the design, so a pointwise error can rise even while its variance falls.`}
-        headings={['design', 'fit', 'mean prediction', 'squared bias', 'prediction variance', 'expected error']}
-        rows={bothDesigns.map(entry => [
-          entry.design === active.design ? `${entry.label} (applied)` : entry.label,
-          degreeNames[entry.degree],
-          round(entry.record.meanPrediction, 6), round(entry.record.squaredBias, 9),
-          round(entry.record.variance, 9), round(entry.record.expectedError, 9),
-        ])}
-        rowClass={index => (bothDesigns[index].design === active.design
-          && bothDesigns[index].degree === active.candidate ? 'is-selected' : undefined)} />
-
-      <section data-lesson-teaching="" className="lesson-teaching-section">
-        <h4 className="lesson-teaching-section__title">Interpolation weights: the probe prediction as a fixed combination of the training outcomes</h4>
-        <Table caption={`Each fit predicts at x = ${round(active.probe, 2)} by weighting the training outcomes. The weights depend on the design and the degree, never on the observed values, and they always sum to one.`}
-          headings={['fit', ...reference.trainX.map(value => `weight at x = ${round(value, 2)}`), 'sum', 'σ² × Σ w²']}
-          rows={[reference, candidate].map((record, index) => [
-            `${index === 0 ? 'reference' : 'candidate'} · ${degreeNames[record.degree]}`,
-            ...record.weights.map(value => round(value, 6)),
-            round(record.weightSum, 9), round(record.varianceFromWeights, 9),
-          ])} />
-        <p className="bv-caption">
-          A negative weight is normal for polynomial interpolation: the candidate has {candidate.negativeWeights} of them.
-          It is also why raising one observed target can push the prediction at another input downwards. Multiplying the
-          squared weights by σ² reproduces the prediction variance in the table above, by a route that never enumerates a
-          single world.
-        </p>
-      </section>
-
-      <section data-lesson-teaching="" className="lesson-teaching-section">
-        <h4 className="lesson-teaching-section__title">Every training world: its outcomes and its prediction at the probe</h4>
-        <Table caption={`All ${reference.worldCount} equally likely datasets, each with probability ${round(1 / reference.worldCount, 6)}.`}
-          headings={['world', 'signs', 'observed targets', `reference at x = ${round(active.probe, 2)}`, `candidate at x = ${round(active.probe, 2)}`]}
-          rows={reference.worlds.map((entry, index) => [
-            `world ${index + 1}`,
-            entry.signs.map(value => (value > 0 ? '+' : '−')).join(' '),
-            entry.targets.map(value => round(value, 4)).join(', '),
-            round(entry.probePrediction, 6),
-            round(candidate.worlds[index].probePrediction, 6),
-          ])} scroll />
-      </section>
-    </>}
+    <Table caption={`Expected squared error at x = ${round(settings.probe, 2)} over the ${records[0].worldCount} equally likely training datasets`}
+      headings={['fit', 'mean prediction', 'squared bias', 'variance', 'noise σ²', 'expected error']}
+      rows={records.map(record => [degreeNames[record.degree], round(record.meanPrediction, 4), round(record.squaredBias, 4),
+        round(record.variance, 4), round(record.noiseVariance, 4), round(record.expectedError, 4)])} />
+    <Table caption={`Each fit predicts at x = ${round(settings.probe, 2)} as a fixed weighted sum of the three training targets; σ² times the sum of squared weights is its variance`}
+      headings={['fit', 'weight on y at −1', 'weight on y at 0', 'weight on y at 1', 'sum', 'σ² × Σw²']}
+      rows={records.map(record => [degreeNames[record.degree], ...record.weights.map(value => round(value, 4)),
+        round(record.weightSum, 6), round(record.varianceFromWeights, 4)])} />
+    <Table caption={`All ${records[0].worldCount} training datasets and each fit's prediction at x = ${round(settings.probe, 2)}`}
+      headings={['dataset', 'noise signs', 'targets at −1, 0, 1', 'constant', 'line', 'quadratic']}
+      rows={records[0].worlds.map((world, index) => [String(index + 1), world.signs.map(value => (value > 0 ? '+' : '−')).join(' '),
+        world.targets.map(value => round(value, 3)).join(', '),
+        ...records.map(record => round(record.worlds[index].probePrediction, 4))])} />
   </Investigation>;
 }

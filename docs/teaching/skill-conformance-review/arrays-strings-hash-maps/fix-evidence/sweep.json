@@ -1,0 +1,208 @@
+{
+ "mins": {
+  "1:Four consecutive 8-byte slots.": {
+   "390": {
+    "v": 13.6,
+    "s": "MIN 13.6 bytes",
+    "state": "open "
+   },
+   "768": {
+    "v": 26.9,
+    "s": "MIN 26.9 bytes",
+    "state": "open "
+   },
+   "1280": {
+    "v": 29.6,
+    "s": "MIN 29.6 bytes",
+    "state": "open "
+   }
+  },
+  "2:Upper panel: a Python list wit": {
+   "390": {
+    "v": 13.6,
+    "s": "MIN 13.6 Slots hold references: [",
+    "state": "open "
+   },
+   "768": {
+    "v": 26.9,
+    "s": "MIN 26.9 Slots hold references: [",
+    "state": "open "
+   },
+   "1280": {
+    "v": 29.6,
+    "s": "MIN 29.6 Slots hold references: [",
+    "state": "open "
+   }
+  },
+  "3:array-movement": {
+   "390": {
+    "v": 13.6,
+    "s": "MIN 13.6 Backing array",
+    "state": "open front,false"
+   },
+   "768": {
+    "v": 26.9,
+    "s": "MIN 26.9 Backing array",
+    "state": "open front,false"
+   },
+   "1280": {
+    "v": 28,
+    "s": "MIN 28.0 Back",
+    "state": "open front,false"
+   }
+  },
+  "4:text-units": {
+   "390": {
+    "v": 12.6,
+    "s": "MIN 12.6 U+0063",
+    "state": "open ascii,false"
+   },
+   "768": {
+    "v": 25,
+    "s": "MIN 25.0 U+0063",
+    "state": "open ascii,false"
+   },
+   "1280": {
+    "v": 27.4,
+    "s": "MIN 27.4 U+0063",
+    "state": "open ascii,false"
+   }
+  },
+  "5:hash-buckets": {
+   "390": {
+    "v": 13.5,
+    "s": "MIN 13.5 empty",
+    "state": "open 10,4"
+   },
+   "768": {
+    "v": 26.7,
+    "s": "MIN 26.7 empty",
+    "state": "open 10,4"
+   },
+   "1280": {
+    "v": 28,
+    "s": "MIN 28.0 Back",
+    "state": "open 10,4"
+   }
+  },
+  "6:Three documents: 0 red fox red": {
+   "390": {
+    "v": 13.6,
+    "s": "MIN 13.6 doc",
+    "state": "open "
+   },
+   "768": {
+    "v": 26.9,
+    "s": "MIN 26.9 doc",
+    "state": "open "
+   },
+   "1280": {
+    "v": 29.6,
+    "s": "MIN 29.6 doc",
+    "state": "open "
+   }
+  },
+  "7:packed-set-lab": {
+   "390": {
+    "v": 21.8,
+    "s": "MIN 21.8 b",
+    "state": "open intersection,4"
+   },
+   "768": {
+    "v": 23,
+    "s": "MIN 23.0 b",
+    "state": "open intersection,4"
+   },
+   "1280": {
+    "v": 23,
+    "s": "MIN 23.0 b",
+    "state": "open intersection,4"
+   }
+  },
+  "8:word-interpretation-lab": {
+   "390": {
+    "v": 12.6,
+    "s": "MIN 12.6 b",
+    "state": "open 4,0"
+   },
+   "768": {
+    "v": 23,
+    "s": "MIN 23.0 b",
+    "state": "open 4,0"
+   },
+   "1280": {
+    "v": 23,
+    "s": "MIN 23.0 b",
+    "state": "open 4,0"
+   }
+  },
+  "9:xor-parity-lab": {
+   "390": {
+    "v": 21.8,
+    "s": "MIN 21.8 b",
+    "state": "open single"
+   },
+   "768": {
+    "v": 23,
+    "s": "MIN 23.0 b",
+    "state": "open single"
+   },
+   "1280": {
+    "v": 23,
+    "s": "MIN 23.0 b",
+    "state": "open single"
+   }
+  },
+  "10:sparse-bit-lab": {
+   "390": {
+    "v": 21.8,
+    "s": "MIN 21.8 b",
+    "state": "open 180"
+   },
+   "768": {
+    "v": 23,
+    "s": "MIN 23.0 b",
+    "state": "open 180"
+   },
+   "1280": {
+    "v": 23,
+    "s": "MIN 23.0 b",
+    "state": "open 180"
+   }
+  },
+  "11:bitwise-figure": {
+   "390": {
+    "v": 28.2,
+    "s": "MIN 28.2 The input promise gives ",
+    "state": "open "
+   },
+   "768": {
+    "v": 28.2,
+    "s": "MIN 28.2 The input promise gives ",
+    "state": "open "
+   },
+   "1280": {
+    "v": 28.2,
+    "s": "MIN 28.2 The input promise gives ",
+    "state": "open "
+   }
+  }
+ },
+ "out": [
+  {
+   "w": 1280,
+   "fontSize": "32px",
+   "errors": []
+  },
+  {
+   "w": 390,
+   "fontSize": "32px",
+   "errors": []
+  },
+  {
+   "w": 768,
+   "fontSize": "32px",
+   "errors": []
+  }
+ ]
+}

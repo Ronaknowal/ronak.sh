@@ -1,83 +1,83 @@
-.tree-lab, .tree-inline-figure { margin: 28px 0; padding: 22px 0; border-block: 1px solid #494132; color: #ded8cd; font-size: 14px; line-height: 1.7; }
-.tree-lab *, .tree-inline-figure * { box-sizing: border-box; }
-.tree-lab h3 { margin: 6px 0 14px; color: #f0e9dc; font-size: 22px; line-height: 1.35; }
-.tree-lab h4 { color: #e4d2ab; margin: 10px 0; font-size: 14px; }
-.tree-eyebrow { font-size: 11px; letter-spacing: .07em; color: #dfbd73; }
-.tree-lab :is(input, select, button), .tree-diagram-tools button { font: inherit; color: #eaddbd; background: #211d15; border: 1px solid #766443; border-radius: 3px; min-height: 44px; padding: 8px 10px; max-width: 100%; }
-.tree-lab button, .tree-diagram-tools button { cursor: pointer; }
-.tree-lab button:disabled { opacity: .5; cursor: default; }
-.tree-lab :is(button,input,select,summary):focus-visible, .tree-diagram :is(button,summary,[tabindex]):focus-visible { outline: 2px solid #f0cf84; outline-offset: 4px; }
-.tree-lab label { display: grid; gap: 5px; min-width: 0; }
-.tree-controls, .tree-build-form, .tree-preset-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; align-items: end; }
-.tree-build-form label { flex: 1 1 300px; }
-.tree-controls label { flex: 1 1 170px; }
-.tree-controls input { width: 100%; }
-.tree-preset-buttons button { font-size: 12px; }
-.tree-note, .tree-legend { font-size: 12px; color: #c4bbab; line-height: 1.6; }
-.tree-error, .tree-transient-note { color: #f0b7a4; border-left: 2px solid #c88874; padding-left: 12px; }
-.tree-readouts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 20px 0; font-variant-numeric: tabular-nums; color: #e3c685; }
-.tree-diagram { min-width: 0; margin: 16px 0; }
-.tree-diagram-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12px; }
-.tree-diagram-tools button { font-size: 12px; }
-.tree-diagram-scroll { overflow-x: auto; overscroll-behavior-x: contain; padding: 4px 0; }
-.tree-diagram svg { display: block; width: 100%; height: auto; max-height: none; }
-.tree-edge { color: #a3b39d; stroke: currentColor; }
-.tree-edge line { stroke-width: 1.8; }
-.tree-edge.is-active { color: #f0c568; }
-.tree-edge.is-active line { stroke-width: 3; }
-.tree-edge text { fill: #c5c5b5; stroke: none; font-size: 12px; }
-.tree-node > circle { fill: #17221a; stroke: #9aac91; stroke-width: 1.7; }
-.tree-node.is-path > circle { fill: #263126; stroke-width: 2.4; }
-.tree-node.is-emitted > circle { fill: #29432f; }
-.tree-node.is-active > circle { fill: #3b2d15; stroke: #efc469; stroke-width: 3; }
+/* Trees & BSTs: figures and labs sit inline in the reading flow (no frames or banners).
+   Text follows the reader's size (rem/em). Palette: charcoal and neutral structure,
+   amber for the active step, blue for path/pending/tracked identity, light neutral for output. */
+.tree-lab, .tree-figure { margin: 1.6em 0; padding: 0; color: #ddd6c9; font-size: 0.9375rem; line-height: 1.6; }
+.tree-lab *, .tree-figure * { box-sizing: border-box; }
+.tree-sr-only { position: absolute; left: -10000px; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.tree-diagram { min-width: 0; margin: 0.5em 0; font-size: inherit; }
+.tree-diagram svg { display: block; width: 100%; overflow: visible; }
+.tree-diagram svg text { font-family: 'Space Grotesk', sans-serif; }
+.tree-edge { stroke: #8f8676; stroke-width: 1.8; }
+.tree-edge.is-active { stroke: #efc469; stroke-width: 3; }
+.tree-edge.is-dashed { stroke: #7fa7d9; stroke-width: 2.2; stroke-dasharray: 6 5; }
+.tree-arrowhead { fill: #8f8676; }
+.tree-arrowhead.is-active { fill: #efc469; }
+.tree-arrowhead.is-dashed { fill: #7fa7d9; }
+.tree-band { stroke: rgba(239, 196, 105, 0.34); stroke-width: 9; stroke-linecap: round; }
+.tree-stub { fill: none; stroke: #8f8676; stroke-width: 1.8; }
+.tree-stub.is-active { stroke: #efc469; stroke-width: 3; }
+.tree-node > circle { fill: #1c1a17; stroke: #8f8676; stroke-width: 1.8; }
+.tree-node.is-path > circle { stroke: #7fa7d9; stroke-width: 2.6; }
+.tree-node.is-emitted > circle { fill: #e3d8c3; }
+.tree-node.is-emitted .tree-node-key { fill: #1a1712; }
 .tree-node.is-successor > circle { stroke-dasharray: 5 3; }
-.tree-node > .tree-target-ring { fill: none; stroke: #e4bc6a; stroke-dasharray: 2 3; stroke-width: 1.5; }
-.tree-node-key { fill: #f5e5bd; font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; }
-.tree-node-id, .tree-annotation { fill: #cbbfa5; font-size: 11px; }
-.tree-empty-label { fill: #ddc388; font-size: 18px; }
-.tree-structure-details summary, .tree-lab > details > summary { cursor: pointer; color: #e5bd6f; min-height: 44px; padding: 10px 0; }
+.tree-node.is-active > circle { fill: #3b2d15; stroke: #efc469; stroke-width: 3.2; }
+.tree-node.is-active .tree-node-key { fill: #f6e7c1; }
+.tree-node > .tree-track-ring { fill: none; stroke: #7fa7d9; stroke-width: 2.2; }
+.tree-node-key { fill: #f3ead7; font-size: var(--tree-key); font-weight: 650; font-variant-numeric: tabular-nums; }
+.tree-node-id, .tree-annotation, .tree-small-label { fill: #cbc1ad; font-size: var(--tree-small); }
+.tree-node-id.is-tracked { fill: #a9c6ec; font-weight: 700; }
+.tree-annotation { fill: #e0cfa6; }
+.tree-small-label.is-strong { fill: #e3c27e; }
+.tree-legend { margin: 0.35em 0 0; font-size: 0.8125rem; color: #b9b0a0; line-height: 1.55; }
+
+.tree-row { display: flex; flex-wrap: wrap; gap: 0.5em 0.6em; align-items: end; margin: 0.75em 0; }
+.tree-field { display: grid; gap: 0.2em; min-width: 0; max-width: 100%; font-size: 0.875rem; color: #d8cfbf; }
+.tree-field select { width: 100%; }
+.tree-field.is-wide { flex: 1 1 18em; }
+.tree-field.is-wide input { width: 100%; }
+.tree-lab :is(input, select, button) { font: inherit; font-size: 0.9375rem; color: #eaddbd; background: #1d1a15; border: 1px solid #6f634b; border-radius: 3px; min-height: 44px; padding: 0.35em 0.6em; max-width: 100%; }
+.tree-lab input[size] { width: 5em; }
+.tree-lab button { cursor: pointer; }
+.tree-lab button:hover:not(:disabled) { border-color: #e2b55a; }
+.tree-lab button:disabled { opacity: 0.5; cursor: default; }
+.tree-lab :is(button, input, select, summary):focus-visible, .tree-table-scroll:focus-visible { outline: 2px solid #f0cf84; outline-offset: 3px; }
+.tree-step-count { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; color: #c9bfae; font-variant-numeric: tabular-nums; }
+
+.tree-status { margin: 0.6em 0; padding-left: 0.75em; border-left: 2px solid #6b6456; }
+.tree-status.is-transient, .tree-error, .tree-transient-note { border-left: 2px solid #c88874; padding-left: 0.75em; color: #f0c2b1; }
+.tree-readout { display: flex; flex-wrap: wrap; gap: 0.25em 1.25em; margin: 0.6em 0; font-variant-numeric: tabular-nums; color: #d8cfbf; }
+.tree-readout strong { color: #ecd097; white-space: nowrap; }
+.tree-validity { color: #c9bfae; font-size: 0.875rem; }
+.tree-transient-note { font-size: 0.875rem; }
+
+.tree-links { margin: 0.6em 0; font-size: 0.875rem; }
+.tree-links > summary { cursor: pointer; color: #e2b55a; min-height: 44px; padding: 0.6em 0; }
 .tree-table-scroll { max-width: 100%; overflow-x: auto; }
-.tree-table-scroll table { border-collapse: collapse; width: 100%; font-size: 12px; }
-.tree-table-scroll :is(td, th) { border-bottom: 1px solid #454036; padding: 7px 9px; text-align: left; white-space: nowrap; }
-.tree-table-scroll caption { text-align: left; color: #d7c394; padding: 8px 0; }
-.tree-bounds { display: grid; gap: 4px; border-left: 2px solid #d9b35c; padding: 8px 14px; margin: 18px 0; }
-.tree-bounds strong { font-size: 20px; color: #ecd097; }
-.tree-bounds small { color: #c4bbab; }
-.tree-feedback { padding: 12px 14px; background: #192019; border-left: 2px solid #92ab87; margin: 18px 0; }
-.tree-feedback.is-transient { background: #2a211a; border-color: #d09676; }
-.tree-trace-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
-.tree-trace-controls > span { font-size: 12px; }
-.tree-traversal-state { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; margin: 18px 0; }
+.tree-table-scroll table { border-collapse: collapse; width: 100%; }
+.tree-table-scroll :is(td, th) { border-bottom: 1px solid #454036; padding: 0.3em 0.4em; text-align: left; }
+.tree-table-scroll caption { text-align: left; color: #d7c394; padding: 0.4em 0; }
+
+.tree-strips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr)); gap: 0.75em 1.5em; margin: 0.75em 0; }
+.tree-strip-label { margin: 0 0 0.35em; font-size: 0.875rem; color: #c9bfae; }
 .tree-frontier, .tree-output { list-style: none; padding: 0; margin: 0; }
-.tree-frontier { display: grid; gap: 5px; }
-.tree-frontier > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 3px 8px; padding: 8px 10px; border: 1px solid #7c7052; }
-.tree-frontier > li:first-child { border-width: 2px; border-color: #dfba69; }
-.tree-frontier strong { font-size: 19px; grid-row: span 2; }
-.tree-frontier span, .tree-frontier small { font-size: 11px; }
-.tree-frontier--queue > li { border-left-width: 4px; }
-.tree-output { display: flex; flex-wrap: wrap; gap: 6px; }
-.tree-output li { display: grid; justify-items: center; min-width: 44px; padding: 6px; border: 1px solid #8ba48a; background: #19271c; }
-.tree-output strong { font-size: 18px; color: #c5dbb9; }
-.tree-output small { font-size: 10px; }
-.tree-empty { color: #c4bbab; border: 1px dashed #686047; padding: 10px; }
-.tree-identity-readout { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12px; }
-.tree-validity { color: #bfd0b3; font-size: 12px; }
-.tree-inline-figure { padding: 18px 0; }
-.tree-inline-figure > figcaption { color: #e3c27e; margin-bottom: 12px; font-size: 16px; }
-.tree-inline-figure .tree-legend { font-size: 11px; }
-.tree-inline-figure > p { font-size: 14px; }
-.tree-bounds-chain { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.tree-bounds-chain > span:not([aria-hidden]) { border-bottom: 2px solid #96835a; padding: 8px 4px; }
+.tree-frontier { display: grid; gap: 0.3em; }
+.tree-frontier > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2em 0.6em; padding: 0.3em 0.6em; border: 1.5px solid #7fa7d9; border-radius: 3px; }
+.tree-frontier > li:first-child { border-color: #efc469; border-width: 2px; }
+.tree-frontier strong { font-size: 1.05rem; }
+.tree-frontier span { font-size: 0.8125rem; color: #c9bfae; }
+.tree-output { display: flex; flex-wrap: wrap; gap: 0.35em; }
+.tree-output li { min-width: 2.2em; padding: 0.2em 0.45em; text-align: center; background: #e3d8c3; color: #1a1712; font-weight: 650; border-radius: 3px; font-variant-numeric: tabular-nums; }
+.tree-empty { margin: 0; color: #b9b0a0; font-size: 0.875rem; }
+
+.tree-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: 0.5em 1.5em; align-items: start; }
+.tree-panels > .tree-panel-note { grid-column: 1 / -1; }
+.tree-panel-label { margin: 0; font-size: 0.875rem; color: #e3c27e; }
+.tree-panel-note { margin: 0.3em 0 0; font-size: 0.875rem; color: #cfc6b6; }
+.tree-walk { margin: 0.4em 0 0; padding-left: 1.4em; font-size: 0.875rem; color: #cfc6b6; }
+.tree-bounds-chain { display: flex; flex-wrap: wrap; gap: 0.5em 0.75em; align-items: center; font-size: 0.875rem; }
+.tree-bounds-chain > span:not([aria-hidden]) { border-bottom: 2px solid #8f7b55; padding: 0.3em 0.2em; }
 .tree-bounds-chain .is-invalid { color: #ecb2a0; border-color: #bd826e !important; }
-.tree-rotation-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
-.tree-rotation-pair h4 { color: #dfc38d; font-size: 14px; margin-bottom: 0; }
-.tree-inorder-proof { color: #d9c28a; font-variant-numeric: tabular-nums; }
-@media (max-width: 620px) {
-  .tree-controls > label, .tree-build-form > label { flex-basis: 100%; }
-  .tree-controls > button, .tree-build-form > button { flex: 1; }
-  .tree-traversal-state, .tree-rotation-pair { grid-template-columns: minmax(0, 1fr); }
-  .tree-trace-controls > button:nth-of-type(2) { flex: 1 1 200px; }
-  .tree-lab h3 { font-size: 20px; }
-  .tree-inline-figure .tree-node-key { font-size: 27px; }
-  .tree-inline-figure .tree-edge text { font-size: 20px; }
-}
+.tree-expression { display: block; width: 100%; max-width: 16rem; margin: 0 auto; }
+.tree-expression text { font-family: 'Space Grotesk', sans-serif; }

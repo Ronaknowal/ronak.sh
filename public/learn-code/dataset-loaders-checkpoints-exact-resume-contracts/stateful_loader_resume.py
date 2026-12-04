@@ -1,6 +1,6 @@
 """Restore the next ordered batches with TorchData's ordinary stateful loader.
 
-Install torch torchdata. Run python stateful_loader_resume.py --workers 0
+Install torch==2.14.0 torchdata==0.11.0. Run python stateful_loader_resume.py --workers 0
 and optionally --workers 2. The dataset is deterministic; this program tests
 ordered ID replay, not random transform state or distributed ranks.
 """

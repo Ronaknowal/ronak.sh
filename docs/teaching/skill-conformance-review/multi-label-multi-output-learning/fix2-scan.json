@@ -1,0 +1,103 @@
+{
+ "390": {
+  "pageOverflow": 0,
+  "consoleErrors": [],
+  "minDrawingLabelPx": 12.1,
+  "panCues": 0,
+  "scrollRegions": {
+   "": 2
+  },
+  "flagged": [
+   {
+    "job": "D33",
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1",
+     "p1:1"
+    ]
+   },
+   {
+    "job": "D40",
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1",
+     "p1:1",
+     "p1:0"
+    ]
+   },
+   {
+    "job": "D41",
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1",
+     "p1:1",
+     "p1:0"
+    ]
+   }
+  ]
+ },
+ "768": {
+  "pageOverflow": 0,
+  "consoleErrors": [],
+  "minDrawingLabelPx": 12.3,
+  "panCues": 0,
+  "scrollRegions": {
+   "": 2
+  },
+  "flagged": [
+   {
+    "job": "D33",
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1"
+    ]
+   },
+   {
+    "job": "D40",
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1"
+    ]
+   },
+   {
+    "job": "D41",
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1"
+    ]
+   }
+  ]
+ },
+ "1280": {
+  "pageOverflow": 0,
+  "consoleErrors": [],
+  "minDrawingLabelPx": 12.5,
+  "panCues": 0,
+  "scrollRegions": {
+   "": 2
+  },
+  "flagged": [
+   {
+    "job": "D33",
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1"
+    ]
+   },
+   {
+    "job": "D40",
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1"
+    ]
+   },
+   {
+    "job": "D41",
+    "lineThroughLabel": [
+     "p0:0",
+     "p0:1"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,155 @@
+{
+  "versions": {
+    "numpy": "2.3.5",
+    "sklearn": "1.9.1"
+  },
+  "inputs": {
+    "training": [
+      [
+        -1.4,
+        -0.2
+      ],
+      [
+        -0.7,
+        0.9
+      ],
+      [
+        -0.3,
+        -0.8
+      ],
+      [
+        0.45,
+        0.4
+      ],
+      [
+        1.2,
+        -0.6
+      ],
+      [
+        0.8,
+        1.1
+      ]
+    ],
+    "labels": [
+      "left",
+      "left",
+      "left",
+      "right",
+      "right",
+      "right"
+    ],
+    "queries": [
+      [
+        -0.25,
+        0.7
+      ],
+      [
+        0.35,
+        -0.9
+      ],
+      [
+        1.7,
+        0.2
+      ]
+    ],
+    "C": 0.65
+  },
+  "state": {
+    "schema": 1,
+    "kernel": "linear",
+    "classes": [
+      "left",
+      "right"
+    ],
+    "training": [
+      [
+        -1.4,
+        -0.2
+      ],
+      [
+        -0.7,
+        0.9
+      ],
+      [
+        -0.3,
+        -0.8
+      ],
+      [
+        0.45,
+        0.4
+      ],
+      [
+        1.2,
+        -0.6
+      ],
+      [
+        0.8,
+        1.1
+      ]
+    ],
+    "train_ids": [
+      "train-0",
+      "train-1",
+      "train-2",
+      "train-3",
+      "train-4",
+      "train-5"
+    ],
+    "feature_order": [
+      "first",
+      "second"
+    ],
+    "signed_coefficients": [
+      0.0,
+      -0.4485446937339855,
+      -0.6496080151363256,
+      0.65,
+      0.3322245125671377,
+      0.11592819630307906
+    ],
+    "bias": -0.36882128983777335,
+    "tie_column": 1
+  },
+  "query_gram_shape": [
+    3,
+    6
+  ],
+  "scores": [
+    -0.47908745810809783,
+    -0.190114054567993,
+    1.8897338352626591
+  ],
+  "ordinary_fit_status": 1,
+  "ordinary_iterations": [
+    100000
+  ],
+  "support_count": [
+    2,
+    3
+  ],
+  "wrong_column_scores": [
+    -0.6054690684049484,
+    -0.0640693712426007,
+    -0.4060246223110818
+  ],
+  "wrong_named_columns_rejected": true,
+  "callable_copy_scores": [
+    -0.47908744417652055,
+    -0.19011405373995985,
+    1.8897338197984375
+  ],
+  "precomputed_scores": [
+    -0.47908744417652055,
+    -0.19011405373995985,
+    1.8897338197984375
+  ],
+  "capped": {
+    "fit_status": 1,
+    "iterations": [
+      1
+    ],
+    "warnings": [
+      "Solver terminated early (max_iter=1).  Consider pre-processing your data with StandardScaler or MinMaxScaler."
+    ]
+  }
+}

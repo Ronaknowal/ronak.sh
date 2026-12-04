@@ -1,0 +1,372 @@
+{
+  "topicId": "convolution-pooling-receptive-fields",
+  "row": {
+    "revision": 7,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/convolution-pooling-receptive-fields/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-03T18:08:53.355306+00:00",
+      "manuscript": "src/learn/data/topics/convolution-pooling-receptive-fields.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ConvolutionFoundationFigures.jsx",
+      "files": {
+        "src/learn/data/topics/convolution-pooling-receptive-fields.jsx": "97b292997224399830febc8c37089bfacd77f713e6e180a7829e0a10989e4215",
+        "src/learn/components/lesson-labs/ConvolutionFoundationFigures.jsx": "211d73e69b4257cadf95c97ea63d2e874282eab1c2a159c665d38d9e540cd65b",
+        "src/learn/components/lesson-labs/ConvolutionLabs.jsx": "87bff4d99ae4383ba5f14c8c19cc55376c9c8ec2bc8b77a2c98a1ae0e6138647",
+        "src/learn/components/lesson-labs/ConvolutionOperatorIntuition.jsx": "2ca622e314710ef24e4a445d46e837a19f62fdf9b139aff7cd2598f0a0556277",
+        "src/learn/components/lesson-labs/convolution-foundations.css": "66c40f797bd6ebb0366400748b6446eb8d943e501ba527a6576de376d20c4977",
+        "src/learn/components/lesson-labs/convolution-labs.css": "899fe4d994e6f717ca2505905b520b51393382eff4af5e7f4c2b7e88d3eed430",
+        "src/learn/components/lesson-labs/convolution-operator-intuition.css": "f70e37b665358d35a93fdc30fef2ffedf0e549b3090bd057e71a4d146bff35d7",
+        "src/learn/data/convolution-foundations.js": "2b6aae75ce4644e5685bbda5abae2081a7b11d4fc3d29b0b2344cace153f09db",
+        "src/learn/data/convolution-models.js": "c6851f060bcc23ded03cf6e7ecc9bc058b9cba33c2eb974b675a9f17300a8982",
+        "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+        "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+        "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+        "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+        "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838",
+        "public/learn-code/convolution-pooling-receptive-fields/convolution-experiments.py": "1c375d0c69ca351df4a92786aab02af5a7cc97560c21b479fd999ac886813972",
+        "public/learn-code/convolution-pooling-receptive-fields/convolution_pullbacks.py": "5b090d9d0e18db8ef105db06c9bb9f01926cd2665e8b40beeab72657397e62ab",
+        "public/learn-code/convolution-pooling-receptive-fields/calculated-inputs.json": "a710ce504c6aae9003c67355931d75d6e54d32155adf0a8823ffe2da99c4358b",
+        "public/learn-code/convolution-pooling-receptive-fields/data-provenance.md": "713a437a0db4c1d2968cbe6d5c63e4efdd8e32c3f699c5559ecbe5aee4fcc62b",
+        "public/learn-code/convolution-pooling-receptive-fields/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure review round 2 of review.md ## Corrections (closure round 2), then integration; update the convolution verifier pins for the rerun programme and JSON.",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/drafts/convolution-pooling-receptive-fields/design.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/convolution-pooling-receptive-fields/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/convolution-pooling-receptive-fields/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/calculated-inputs.json": "d681f19e1af034c2ec2e188cc34f720700cd23bd129ccfd8b10edfd7a4881e6c",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/convolution-experiments.py": "d6dec2070465e8e00dbd2fad082e84fb7386375b10b30a52c551390ae2efde2c",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/data-provenance.md": "34ddfe9eee8f66e2f5365acdfef754894cb7a463bb5de960ded72e3d8695ab67",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/design.md": "6a3d2ca247b8dbb5bf23c4858ec593f6540eb51e4bc3515b02d38725b7103106",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/lesson.md": "be6a39ceadfdfe7e9377059ab6a72673e5ef52fe802a9857222c59aa3d41ca7a",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/visual-specifications.md": "8cc7e98b7538052bbb9c8b3edfc95037eb8cac1f84485e18da0ba3cf8cdc324e"
+          },
+          "completedAt": "2026-09-12T14:36:51.770Z"
+        },
+        "implementation": {
+          "status": "not-started"
+        },
+        "nextAction": "On an explicit finish request, pass --work finish and consume the complete manuscript, specifications, design/research and offline inputs. Implement the lesson and visuals/labs, execute final displayed programs, complete independent correctness and learning-experience review, applicable fixes/checks and integration. Content is complete; implementation has not started."
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/drafts/convolution-pooling-receptive-fields/design.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/convolution-pooling-receptive-fields/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/convolution-pooling-receptive-fields/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/calculated-inputs.json": "d681f19e1af034c2ec2e188cc34f720700cd23bd129ccfd8b10edfd7a4881e6c",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/convolution-experiments.py": "d6dec2070465e8e00dbd2fad082e84fb7386375b10b30a52c551390ae2efde2c",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/data-provenance.md": "34ddfe9eee8f66e2f5365acdfef754894cb7a463bb5de960ded72e3d8695ab67",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/design.md": "89018f5dea2fa5b6914879f550cd060de80066c4a03fa0b71923757650fdba38",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/lesson.md": "feb77392be6d9339d9528a6a4a1ceb87700301143629aef923f866f9cc356893",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/visual-specifications.md": "6a395352269d17da2554c6c6962984edf5c303ac0aff231e5e19213e0fa9fe71"
+          },
+          "completedAt": "2026-09-21T15:07:05.746Z"
+        },
+        "implementation": {
+          "status": "not-started"
+        },
+        "nextAction": "Content and topic-specific live-exploration specifications are complete. Under an authorized finish request, implement the prepared packet without learner prediction inputs or gates, then complete model/runtime, independent, accessibility and production review. See docs/teaching/LIVE-EXPLORATION-PREPARED-CONTENT.md."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/DEEP-LEARNING-CNN-IMPLEMENTATION.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/convolution-pooling-receptive-fields/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/convolution-pooling-receptive-fields/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/calculated-inputs.json": "d681f19e1af034c2ec2e188cc34f720700cd23bd129ccfd8b10edfd7a4881e6c",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/convolution-experiments.py": "d6dec2070465e8e00dbd2fad082e84fb7386375b10b30a52c551390ae2efde2c",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/data-provenance.md": "34ddfe9eee8f66e2f5365acdfef754894cb7a463bb5de960ded72e3d8695ab67",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/design.md": "3b71437edc729f1ab799d238f6609c5e55e9419a484dded0cd2d45232a94fec9",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/lesson.md": "686d11c9ee91d38110435d725311aada1683b89f978c08cc562646717e69bca5",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/visual-specifications.md": "a211d89b65002410d29f6ef7c1a519acee5c40fe53d5bd5bc2de8569daf6c56d",
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/convolution_pullbacks.py": "2ec86d85e950faca0726212decc6cfe749023e77d381915ccbafed9df0a87923"
+          },
+          "completedAt": "2026-09-21T21:02:01.458Z"
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-22T00:09:20.044042+00:00",
+          "reviewedFiles": {
+            "public/learn-code/convolution-pooling-receptive-fields/calculated-inputs.json": "d681f19e1af034c2ec2e188cc34f720700cd23bd129ccfd8b10edfd7a4881e6c",
+            "public/learn-code/convolution-pooling-receptive-fields/convolution-experiments.py": "d6dec2070465e8e00dbd2fad082e84fb7386375b10b30a52c551390ae2efde2c",
+            "public/learn-code/convolution-pooling-receptive-fields/convolution_pullbacks.py": "2ec86d85e950faca0726212decc6cfe749023e77d381915ccbafed9df0a87923",
+            "public/learn-code/convolution-pooling-receptive-fields/data-provenance.md": "8e1900ce8ee99e9db5ca80f139adc5b1c3884d63a44018edccee29f0d50f91b8",
+            "public/learn-code/convolution-pooling-receptive-fields/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+            "src/learn/components/lesson-labs/ConvolutionLabs.jsx": "621d961c4015a7f0bd034157cd76397a4a60c997f8db0f15a0b68cec09bf5644",
+            "src/learn/components/lesson-labs/convolution-labs.css": "398e4ae8fb66bfb61082c0deec029e2d90f9af04772f187ac7dac13f025a5340",
+            "src/learn/data/convolution-models.js": "57fddf3dc09c15eb277f228196b263e6a9b5a93d7b9fb5d520fb5877df9af136",
+            "src/learn/data/curriculum/blueprints/convolution-pooling-receptive-fields.js": "71e1b32e0c24bfcc7599595dd282ad72ec7abcba2f516fbd3ff9e9a665a2a478",
+            "src/learn/data/topics/convolution-pooling-receptive-fields.jsx": "fee2539841af0e4d7e3256e34b234007d269c4517d0c935b92e7acff54a50b9b"
+          },
+          "independentReview": "docs/teaching/evidence/convolution-independent-review.json",
+          "integrationRecord": "docs/teaching/DEEP-LEARNING-CNN-IMPLEMENTATION.md"
+        },
+        "nextAction": "Both phases complete at revision 3. Preserve the original prepared checkpoint and reuse source-bound verification. New changes require a scoped request; learner/user acceptance is separate."
+      },
+      {
+        "revision": 4,
+        "deliveryMode": "full",
+        "record": "docs/teaching/concept-intuition/convolution-pooling-receptive-fields/review.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:07:53.759Z",
+          "manuscript": "docs/teaching/drafts/convolution-pooling-receptive-fields/lesson.md",
+          "visualSpecifications": "docs/teaching/concept-intuition/convolution-pooling-receptive-fields/review.md",
+          "files": {
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/lesson.md": "96767131c2a81193e4b750e0fe103ab9b98afbdeaa3d6d5aec16873bd946770f",
+            "docs/teaching/concept-intuition/convolution-pooling-receptive-fields/review.md": "a6d2908cac2f3dada2b14968d537247beec9cecee550fd3248a719bafd401f53",
+            "docs/teaching/concept-intuition/convolution-pooling-receptive-fields/author-checks.json": "558a3589b3bbc695d644c6c3d6f94e67a97777de27885dc2f31b35c599dd5914",
+            "src/learn/data/topics/convolution-pooling-receptive-fields.jsx": "7329e5627ffc52a227fee2b0006b62d5e619770cea644beb118605abbc9d00c5",
+            "src/learn/components/lesson-labs/ConvolutionOperatorIntuition.jsx": "415207682f0f26a7552b640dc67139c7b84f8747410aad997d1c65b7262bbe9b",
+            "src/learn/components/lesson-labs/convolution-operator-intuition.css": "c33170e735986aa23b07c1696ba6bf20f7b4f24cbdc30b4998dfb8757b200854",
+            "scripts/generate-convolution-lesson.mjs": "7526631c3903f460858df6ea59203ab31a949d5fc9be1959b70aa9c749e38a7e"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:12:08.464Z",
+          "reviewedFiles": {
+            "docs/teaching/drafts/convolution-pooling-receptive-fields/lesson.md": "96767131c2a81193e4b750e0fe103ab9b98afbdeaa3d6d5aec16873bd946770f",
+            "docs/teaching/concept-intuition/convolution-pooling-receptive-fields/review.md": "a6d2908cac2f3dada2b14968d537247beec9cecee550fd3248a719bafd401f53",
+            "docs/teaching/concept-intuition/convolution-pooling-receptive-fields/author-checks.json": "558a3589b3bbc695d644c6c3d6f94e67a97777de27885dc2f31b35c599dd5914",
+            "src/learn/data/topics/convolution-pooling-receptive-fields.jsx": "7329e5627ffc52a227fee2b0006b62d5e619770cea644beb118605abbc9d00c5",
+            "src/learn/components/lesson-labs/ConvolutionOperatorIntuition.jsx": "415207682f0f26a7552b640dc67139c7b84f8747410aad997d1c65b7262bbe9b",
+            "src/learn/components/lesson-labs/convolution-operator-intuition.css": "c33170e735986aa23b07c1696ba6bf20f7b4f24cbdc30b4998dfb8757b200854",
+            "scripts/generate-convolution-lesson.mjs": "7526631c3903f460858df6ea59203ab31a949d5fc9be1959b70aa9c749e38a7e",
+            "docs/teaching/concept-intuition/convolution-pooling-receptive-fields/independent-review.md": "b31a47ede758428c13e723b369220573625c3b532da99137661ce71aff3d29bd",
+            "scripts/review-network-architecture-intuition.mjs": "5185333ed3ee2340f3d1f1d25474db08870c76a3bd6fee4311dac897be3a78c7",
+            "docs/teaching/concept-intuition/convolution-pooling-receptive-fields/independent-checks.json": "a5fb5c5b448848bffc4fb6cf378aa0c2c8d2e9e9157c80d884c28567a5b15192",
+            "docs/teaching/concept-intuition/convolution-pooling-receptive-fields/browser-checks.json": "bd49dda96e1727523ebf678e5e53463f11858367291abd2f36860516322c006d",
+            "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+            "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+            "scripts/lib/lesson-opening-annotations.mjs": "b88656acef65c27dc1c34921a2b9df6e6e1dc3aa849d84692fb4b6f6bd47a990",
+            "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+            "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+          },
+          "evidence": {
+            "author": "docs/teaching/concept-intuition/convolution-pooling-receptive-fields/author-checks.json",
+            "independent": "docs/teaching/concept-intuition/convolution-pooling-receptive-fields/independent-checks.json",
+            "browser": "docs/teaching/concept-intuition/convolution-pooling-receptive-fields/browser-checks.json",
+            "integration": "docs/teaching/concept-intuition/integration-checks.json"
+          },
+          "presentationReviews": [
+            "docs/teaching/lesson-navigation/presentation-review.json",
+            "docs/teaching/lesson-endings/presentation-review.json",
+            "docs/teaching/lesson-code-access/presentation-review.json",
+            "docs/teaching/lesson-code-access/copy-feedback-review.json"
+          ]
+        },
+        "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+      },
+      {
+        "revision": 5,
+        "deliveryMode": "full",
+        "record": "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/beginner-revision.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-29T16:16:57.121Z",
+          "manuscript": "src/learn/data/topics/convolution-pooling-receptive-fields.jsx",
+          "visualSpecifications": "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/beginner-revision.md",
+          "files": {
+            "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/beginner-revision.md": "98b7f4fa6502821c0ed2cdec61b7e8d83f93383c3a41b5a12b23c21ebcecff4f",
+            "public/learn-code/convolution-pooling-receptive-fields/convolution-experiments.py": "333a5282adb0c69cc432fc08b09d7737f1e880c65eb65d3d6eec20ae7f524f45",
+            "public/learn-code/convolution-pooling-receptive-fields/convolution_pullbacks.py": "5b090d9d0e18db8ef105db06c9bb9f01926cd2665e8b40beeab72657397e62ab",
+            "public/learn-code/convolution-pooling-receptive-fields/data-provenance.md": "4cfdf5daf80488b3971719cebe39a60822601f1ce175c33620c40cd485f32658",
+            "public/learn-code/convolution-pooling-receptive-fields/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+            "src/learn/data/topics/convolution-pooling-receptive-fields.jsx": "c081286727cf6813acf56d6b30d563bb377fc15e005295544026be4a95a92ac2"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-29T16:16:57.121Z",
+          "reviewedFiles": {
+            "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/author-checks.json": "c8a8b34ec8926292e94cb0012e07ee2db7bf76ac0350113a1d328f22b91c160c",
+            "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/beginner-review.md": "397cd949341e87fa0015571f7fa3e30d80313986fd6a2e8532145fefa68d01c2",
+            "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/beginner-revision.md": "98b7f4fa6502821c0ed2cdec61b7e8d83f93383c3a41b5a12b23c21ebcecff4f",
+            "docs/teaching/deep-learning-beginner/initialization-to-landmark-cnns-checks.json": "24f5d276886423c3c1ea80369b36019af5db8211490c2bcf63903c98b576745e",
+            "docs/teaching/deep-learning-beginner/initialization-to-landmark-cnns.md": "b78406dedd289b0667caf8f789ec8ae478bd320f40a0184f7945a814135dfa14",
+            "public/learn-code/convolution-pooling-receptive-fields/convolution-experiments.py": "333a5282adb0c69cc432fc08b09d7737f1e880c65eb65d3d6eec20ae7f524f45",
+            "public/learn-code/convolution-pooling-receptive-fields/convolution_pullbacks.py": "5b090d9d0e18db8ef105db06c9bb9f01926cd2665e8b40beeab72657397e62ab",
+            "public/learn-code/convolution-pooling-receptive-fields/data-provenance.md": "4cfdf5daf80488b3971719cebe39a60822601f1ce175c33620c40cd485f32658",
+            "public/learn-code/convolution-pooling-receptive-fields/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+            "scripts/verify-convolution-beginner.mjs": "3223f1a2d33f279d78c541820aee7555b104e25564699e1d631b691029d8a03f",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Callout.jsx": "810f228309aa7c3e616fcbbb87bc76e768e1ef5c599e57699a9595bee873e758",
+            "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/Math.jsx": "427a466aaa33b2733c7b87cf9c2c8e2ed338a2f234764590b69fafc1b5952459",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+            "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+            "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+            "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+            "src/learn/components/lesson-labs/ConvolutionFoundationFigures.jsx": "c58317d5e6d2f173a9f40b77fdfef2fc692e048f13808acf605aba0892e69f60",
+            "src/learn/components/lesson-labs/ConvolutionLabs.jsx": "83ef5642cd5e7a9e8b220ecebaafe2b18018bef2e507628163c2766463c597fd",
+            "src/learn/components/lesson-labs/ConvolutionOperatorIntuition.jsx": "415207682f0f26a7552b640dc67139c7b84f8747410aad997d1c65b7262bbe9b",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+            "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+            "src/learn/components/lesson-labs/convolution-foundations.css": "85acf236114e542667c75e4dd1a6565620d625fa8fef125a79fb38ee52077d9f",
+            "src/learn/components/lesson-labs/convolution-labs.css": "01837f04a0c2d68e9e2ffc5bf1d2d4e6ae2d138f715338ea397ed39e5d671fc0",
+            "src/learn/components/lesson-labs/convolution-operator-intuition.css": "c33170e735986aa23b07c1696ba6bf20f7b4f24cbdc30b4998dfb8757b200854",
+            "src/learn/components/lesson-labs/lessons.css": "83fec316b8b2c2665fba9ac98e68fbb961d90e7e6570bc416aed9f9f97369764",
+            "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/data/convolution-foundations.js": "f1b4ebbd869f41ce1eb37fd4de5574d62bc22ee27730a35d466c8725dc27cf28",
+            "src/learn/data/convolution-models.js": "c6851f060bcc23ded03cf6e7ecc9bc058b9cba33c2eb974b675a9f17300a8982",
+            "src/learn/data/topics/convolution-pooling-receptive-fields.jsx": "c081286727cf6813acf56d6b30d563bb377fc15e005295544026be4a95a92ac2",
+            "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+          },
+          "evidence": {
+            "author": "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/author-checks.json",
+            "independent": "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/beginner-review.md",
+            "integration": "docs/teaching/deep-learning-beginner/initialization-to-landmark-cnns-checks.json"
+          }
+        },
+        "nextAction": "Beginner buildup revision 5 (foundational anatomy, traced operation, composition and contrast throughout) is implemented, independently reviewed and integrated. User acceptance remains separate; revision 4 and the protected rollback copies are preserved. Further topics need a new scoped request."
+      },
+      {
+        "revision": 6,
+        "deliveryMode": "full",
+        "record": "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/reading-flow-revision.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-10-04T14:09:51.410Z",
+          "manuscript": "src/learn/data/topics/convolution-pooling-receptive-fields.jsx",
+          "visualSpecifications": "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/reading-flow-revision.md",
+          "files": {
+            "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/reading-flow-revision.md": "348823db21d8bf546c587b5c4979104f6b7ed641a1478c8c93a96086ef829185",
+            "public/learn-code/convolution-pooling-receptive-fields/convolution-experiments.py": "333a5282adb0c69cc432fc08b09d7737f1e880c65eb65d3d6eec20ae7f524f45",
+            "public/learn-code/convolution-pooling-receptive-fields/convolution_pullbacks.py": "5b090d9d0e18db8ef105db06c9bb9f01926cd2665e8b40beeab72657397e62ab",
+            "public/learn-code/convolution-pooling-receptive-fields/data-provenance.md": "4cfdf5daf80488b3971719cebe39a60822601f1ce175c33620c40cd485f32658",
+            "public/learn-code/convolution-pooling-receptive-fields/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+            "src/learn/data/topics/convolution-pooling-receptive-fields.jsx": "4890e19628c7f7e30f4fba986f3ffbf3e3c19e9dca09a94577e08f4f99974aff"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-10-04T14:09:51.410Z",
+          "reviewedFiles": {
+            "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/author-checks-flow.json": "35ff0cb44b2abd38801155ff8cf5ebf615b195c82b842f332321beeec838b5a6",
+            "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/reading-flow-review.md": "40c53a24dfb32c3462947bf28db608a48f8fc8418a9b5a0d5341f2225faf8935",
+            "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/reading-flow-revision.md": "348823db21d8bf546c587b5c4979104f6b7ed641a1478c8c93a96086ef829185",
+            "docs/teaching/deep-learning-beginner/reading-flow-checks.json": "a485047de79156b7de04ce236a37407598cf3b7317dfc41f91fd96eb70ba2817",
+            "docs/teaching/deep-learning-beginner/reading-flow.md": "23896b3fb228efc2f80f1283ec33319faea8529cc8f36aa56328148e97048dab",
+            "docs/teaching/deep-learning-beginner/visual-vocabulary.md": "175f9b38a2db3182381992b57c1fbdf2d78d9bfe1aede2ba0131b5049797b37d",
+            "public/learn-code/convolution-pooling-receptive-fields/convolution-experiments.py": "333a5282adb0c69cc432fc08b09d7737f1e880c65eb65d3d6eec20ae7f524f45",
+            "public/learn-code/convolution-pooling-receptive-fields/convolution_pullbacks.py": "5b090d9d0e18db8ef105db06c9bb9f01926cd2665e8b40beeab72657397e62ab",
+            "public/learn-code/convolution-pooling-receptive-fields/data-provenance.md": "4cfdf5daf80488b3971719cebe39a60822601f1ce175c33620c40cd485f32658",
+            "public/learn-code/convolution-pooling-receptive-fields/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+            "scripts/verify-convolution-beginner.mjs": "0aaeeaf4aff12c8b3c89557c5fe8e83ec03626b06c2827c1be8e19823ae6649f",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Callout.jsx": "0ab857ae0b59bd579df138a5ac3eab74250a1a585cfdca79322f8658eec4c092",
+            "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+            "src/learn/components/content/Figure.jsx": "b3fff584340fe0339c0feaf7219d6fe0225b167d78976ccb98c050f67a7eda54",
+            "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/index.js": "c7a7e0b98f308758c789b286ad74af82d762e48b29982506ef9a1307ce947c4f",
+            "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+            "src/learn/components/lesson-endings.css": "62ca8c3249d3e360b0198e60c20ae6e459b5cf519233cb79f8fdc2be247e4f2a",
+            "src/learn/components/lesson-guide.css": "39ee8bb8a81f4a65517702cafe897c74967af59989cc0a0c64a747be3d0de6d1",
+            "src/learn/components/lesson-labs/ConvolutionFoundationFigures.jsx": "830fd14c6a0127090e9156b794c6f57578816dce6481485a371ca09e3c91264d",
+            "src/learn/components/lesson-labs/ConvolutionLabs.jsx": "69440c613984caecd3d65b79efd77e3ef8e7b609bc75ea3be1b837eeb3068431",
+            "src/learn/components/lesson-labs/ConvolutionOperatorIntuition.jsx": "09d2432194294f6532f3d43b041cd25d9be12c0b0e36887234896ebd294d2c19",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+            "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+            "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+            "src/learn/components/lesson-labs/convolution-foundations.css": "f7814a53021b4c88d16f204b7fd4bf3bc32e45dba41a1083d719e313fc0c52c9",
+            "src/learn/components/lesson-labs/convolution-labs.css": "7b2b8958d5ba0726368b49361b0e27f424d5bd86c3b8818fd9670729426c83e1",
+            "src/learn/components/lesson-labs/convolution-operator-intuition.css": "729179bdbe3a086ca1d0497731c6deb8d8508a02a1e77ce997c6952b52a8f3d9",
+            "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+            "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+            "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/data/convolution-foundations.js": "2d4b898d3b7d80265d5f45994d3eb1ad6bcfc74ea32b6a4a5d6ff0ac5e3b1954",
+            "src/learn/data/convolution-models.js": "c6851f060bcc23ded03cf6e7ecc9bc058b9cba33c2eb974b675a9f17300a8982",
+            "src/learn/data/topics/convolution-pooling-receptive-fields.jsx": "4890e19628c7f7e30f4fba986f3ffbf3e3c19e9dca09a94577e08f4f99974aff",
+            "src/learn/learning-base.css": "78c1e8b17f8595cd67dc5c2515b9215de404adbf9b13f84f4b6a90f23e119d34",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/proposed-reconciliation-packet.json": "f0997fe6a934359b582244070833b6e135fe35390426dc90e9ee5237f9dcc014",
+            "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/report.md": "77e1b1b5375773669ade95cb009824ce59f7e6b5e6f5b10d6a64e13a6d9eb07f",
+            "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-reconciliation-acceptance.json": "e7bf0a244d3d46fb7c7bc9083e93df62068bd33d440bd7fbb87283a5452ea298"
+          },
+          "evidence": {
+            "author": "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/author-checks-flow.json",
+            "independent": "docs/teaching/deep-learning-beginner/convolution-pooling-receptive-fields/reading-flow-review.md",
+            "integration": "docs/teaching/deep-learning-beginner/reading-flow-checks.json"
+          },
+          "presentationReviews": [
+            "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-reconciliation-acceptance.json",
+            {
+              "date": "2026-10-22",
+              "record": "docs/teaching/reader-text-size/presentation-review.json",
+              "review": "docs/teaching/reader-text-size/README.md",
+              "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+            },
+            {
+              "date": "2026-11-27",
+              "record": "docs/teaching/table-presentation/presentation-review.json",
+              "review": "docs/teaching/table-presentation/README.md",
+              "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+            },
+            {
+              "date": "2026-11-27",
+              "record": "docs/teaching/code-presentation/presentation-review.json",
+              "review": "docs/teaching/code-presentation/README.md",
+              "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+            }
+          ]
+        },
+        "nextAction": "Reading-flow revision (picture first, no card chrome, minimal in-flow labs, continuous bridges, module visual vocabulary) is implemented, independently reviewed with confirmed closure, and integrated. User acceptance remains separate; earlier revisions and the protected rollback copies are preserved. Further topics need a new scoped request."
+      }
+    ]
+  }
+}

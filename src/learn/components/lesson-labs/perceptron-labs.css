@@ -98,3 +98,15 @@
   #perceptron-xor-lab .perceptron-table { display: none; }
   #perceptron-xor-lab .xor-repair-rows { display: block; }
 }
+
+/* Validation counts: on a narrow figure the activation name takes its own line so the
+   track keeps a readable width and the axis numbers keep their spacing. */
+@container (max-width: 30rem) {
+  .perceptron-counts { grid-template-columns: minmax(0, 1fr) 3rem; row-gap: .2rem; }
+  .perceptron-counts > span:first-child { grid-column: 1 / -1; }
+  .perceptron-count-axis { grid-template-columns: minmax(0, 1fr) 3rem; }
+  .perceptron-count-axis > span:first-child { display: none; }
+  .perceptron-count-axis div { gap: .3rem; }
+}
+.perceptron-plane-key { margin: .2rem 0 0; }
+.perceptron-key-pos { color: #e8c36f; } .perceptron-key-neg { color: #83b4e8; }

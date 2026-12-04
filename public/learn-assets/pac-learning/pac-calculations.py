@@ -43,8 +43,8 @@ def halfplane_patterns(points):
     """Finite LP feasibility checks, with numerical residual verification.
 
     A finite strictly separable labeling can be rescaled to signed margin >=1.
-    Numerical success/failure is evidence for fixtures, not a proof about every
-    point configuration. The manuscript supplies the geometric VC proof.
+    Numerical success or failure is evidence about these configurations, not a
+    proof about every point configuration; the geometric VC argument covers all.
     """
     x = np.asarray(points,float)
     augmented = np.c_[x,np.ones(len(x))]
@@ -171,28 +171,21 @@ def examples():
     negatives = fit_realizable_interval([.01,.1,.2,.35,.55,.65,.9,.99])
     assert base['interval'] == negatives['interval']
     sine = [sine_witness(label) for label in product([0,1],repeat=4)]
-    fixtures = {'growth':growth,'geometry':geometry,
-                'intervals':{'base':base,'closer_edges':fit_realizable_interval([.1,.2,.31,.35,.55,.65,.69,.9]),
-                             'negative_only_null':negatives,'no_positives':fit_realizable_interval([.1,.2,.8,.9]),
-                             'inconsistent':interval_witness([.2,.5,.8],[1,0,1])},
-                'finite_family':{'k25_n500_delta005':finite_radius(25,500,.05),
-                                 'single_n500_delta005':finite_radius(1,500,.05),
-                                 'k25_n2000_delta005':finite_radius(25,2000,.05),
-                                 'realizable_k32_eps005_delta001':ceil((log(32)+log(100))/.05)},
-                'bounds':[{'d':d,'n':n,'delta':.05,'uniform_radius_raw':vc_radius(d,n,.05)} for d in [1,2,10] for n in [100,1000,10000,100000]],
-                'realizable_sample_bounds':[{'d':d,'epsilon':e,'delta':.05,'sufficient_n':realizable_vc_sample_bound(d,e,.05)} for d in [1,2,10] for e in [.2,.1,.05]],
-                'sauer_n100_d5':sum(comb(100,i) for i in range(6)),
-                'sine_four_labels':sine,'finite_world':[finite_world(n) for n in [1,2,4,8,16,24]],
-                'finite_world_zero_target_null':finite_world(4,target=(0,0,0,0)),
-                'simulation':repeated_intervals(),
-                'practice':{'k12_n800_delta002':finite_radius(12,800,.02),
-                            'interval_patterns_n4':interval_patterns(4),
-                            'sauer_n6_d2':sum(comb(6,i) for i in range(3)),
-                            'uniform_bound_n2000_d2':vc_radius(2,2000,.05),
-                            'changed_target_interval':fit_realizable_interval([.05,.3,.4,.7,.95],(.25,.75)),
-                            'changed_target_positive':fit_realizable_interval([.05,.26,.3,.4,.7,.95],(.25,.75)),
-                            'changed_target_negative_null':fit_realizable_interval([.05,.3,.4,.7,.95,.99],(.25,.75))}}
-    return fixtures
+    checks = {'growth':growth,'geometry':geometry,
+              'intervals':{'base':base,'closer_edges':fit_realizable_interval([.1,.2,.31,.35,.55,.65,.69,.9]),
+                           'negative_only_null':negatives,'no_positives':fit_realizable_interval([.1,.2,.8,.9]),
+                           'inconsistent':interval_witness([.2,.5,.8],[1,0,1])},
+              'finite_family':{'k25_n500_delta005':finite_radius(25,500,.05),
+                               'single_n500_delta005':finite_radius(1,500,.05),
+                               'k25_n2000_delta005':finite_radius(25,2000,.05),
+                               'realizable_k32_eps005_delta001':ceil((log(32)+log(100))/.05)},
+              'bounds':[{'d':d,'n':n,'delta':.05,'uniform_radius_raw':vc_radius(d,n,.05)} for d in [1,2,10] for n in [100,1000,10000,100000]],
+              'realizable_sample_bounds':[{'d':d,'epsilon':e,'delta':.05,'sufficient_n':realizable_vc_sample_bound(d,e,.05)} for d in [1,2,10] for e in [.2,.1,.05]],
+              'sauer_n100_d5':sum(comb(100,i) for i in range(6)),
+              'sine_four_labels':sine,'finite_world':[finite_world(n) for n in [1,2,4,8,16,24]],
+              'finite_world_zero_target_null':finite_world(4,target=(0,0,0,0)),
+              'simulation':repeated_intervals()}
+    return checks
 
 
 if __name__ == '__main__':

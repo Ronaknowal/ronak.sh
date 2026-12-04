@@ -1,4 +1,4 @@
-"""N6: direct and externally whitened ordinary APIs on the same new fixture."""
+"""Direct and externally whitened scikit-learn FastICA on the same constructed experiment."""
 import warnings
 import numpy as np
 from sklearn.decomposition import FastICA
@@ -42,7 +42,7 @@ def main():
     print("raw_composition_equal", np.allclose(external_scores, (query - white.mean) @ raw_B.T))
     projector_direct = direct.mixing_ @ direct.components_
     projector_external = raw_decoder @ raw_B
-    print("retained_projectors_equal", np.allclose(projector_direct, projector_external))
+    print("kept_projectors_equal", np.allclose(projector_direct, projector_external))
     for name, scores, calibration_scores in [
         ("direct", direct_scores, direct.transform(f.observations[f.calibration])),
         ("external", external_scores, external.transform(white.transform(f.observations[f.calibration])))]:

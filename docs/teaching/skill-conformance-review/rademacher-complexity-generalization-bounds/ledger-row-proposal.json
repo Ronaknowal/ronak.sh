@@ -1,0 +1,256 @@
+{
+  "topicId": "rademacher-complexity-generalization-bounds",
+  "row": {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-02T12:51:53.355218+00:00",
+      "manuscript": "src/learn/data/topics/rademacher-complexity-generalization-bounds.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/rademacher-reading-flow/RademacherFigures.jsx",
+      "files": {
+        "src/learn/data/topics/rademacher-complexity-generalization-bounds.jsx": "b1ba406a522744565f169ea5dce9d2ccbc4eaf9493c68d7da46c74ae9eed1701",
+        "src/learn/components/lesson-labs/rademacher-reading-flow/RademacherKit.jsx": "7279d22bb51b5384cd38eeca25298edf70b9ce287bf92bad18e3cde8d94db3bc",
+        "src/learn/components/lesson-labs/rademacher-reading-flow/RademacherFigures.jsx": "a23face3c15d5ce86aab49f54b6227c477db9a634918f7e6b7855690c5b54380",
+        "src/learn/components/lesson-labs/rademacher-reading-flow/RademacherLabs.jsx": "2d48a78c32ee5c041078d0c6e5e609729650071358d29d49d2b9e3f27e139575",
+        "src/learn/components/lesson-labs/rademacher-reading-flow/rademacher-reader.css": "9148a220eeb6afce2b4f70881e458c0e33c78be86a06374da712e086236dfb7d",
+        "src/learn/data/rademacher-examples.js": "42d3a624307c19369c6d7e8cf7a75f0caff21709e05dd683eefabe1f14863bb4",
+        "src/learn/data/rademacher-models.js": "258cfd2b94f6ce633064a12be1992e849bce6f26288029ba8194d42c12f8a2d7",
+        "src/learn/data/rademacher-data.js": "98412e6ace98bc22574539fc94e63b62ead79d007650967dab46f2b0becffbb9",
+        "public/learn-assets/rademacher/complexity_calculations.py": "221a5f88079d738ad9867280a09acc152dcf6cd3fce5ae560f848beb517be9e7",
+        "public/learn-assets/rademacher/bounded_norm_experiment.py": "49afb50217f26f3880fb605a3213a4e57709f190f7912f4dc42d4156c29c48e8",
+        "public/learn-assets/rademacher/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+        "public/learn-assets/rademacher/ATTRIBUTION.txt": "33b7395a6225d0f4d45e4d3d03796698ee59caad4193885bd29a56f02191b1cc"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "completedAt": "2026-09-26T16:12:08.150Z",
+      "reviewedFiles": {
+        "src/learn/data/topics/rademacher-complexity-generalization-bounds.jsx": "13ca1556350469ef5aee1118345e910b21eb4d07347921c1492d952ae7afd7ae",
+        "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/review.md": "e02e472f3040551e5e292eef008447f3f09aefeecc34b08a0f53b5918878161c",
+        "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/author-checks.json": "a860f85d1a8b468aad80a8aa7d5e4ef906d8df103cb19b8ba693d406daa01b00",
+        "src/learn/data/curriculum/blueprints/rademacher-complexity-generalization-bounds.js": "145ed13595ec913cd50e8be265d01c6924d513192ad5b2cc58f42815ea9620c2",
+        "src/learn/data/rademacher-examples.js": "042a885525256c939e8ded18e05054c1e4dcded08ca70948f96ec53115d02a8b",
+        "src/learn/components/lesson-labs/RademacherIntuitionFigures.jsx": "d770049d3f0032e50e15389f7d5e5ea1ad66a4a2d4fc77d43054e48574893ba1",
+        "src/learn/components/lesson-labs/rademacher-intuition.css": "d2676e196ef2c89e1e2cc1e57f757525a2efbae550b69b34bef68d1040deadf4",
+        "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/independent-checks.json": "0aa0fb013dbb2699991c5d0dd3203e1c9ea8b27020974f734d491bd249993ddc",
+        "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/independent-review.md": "ed23c300113eb81750e9f8a6586517734fc3526366fe2a0a508641cb307bf04d",
+        "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/browser-checks.json": "90bec9dfb980df8269eba7c4e303c32e05af2bd0c4ef55e9ce679a4da8a0e870",
+        "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+        "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+        "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+        "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+        "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+        "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+        "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+        "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+        "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+        "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+        "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+        "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+        "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+        "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+        "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+        "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+        "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+      },
+      "evidence": {
+        "author": "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/author-checks.json",
+        "independent": "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/independent-checks.json",
+        "browser": "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/browser-checks.json",
+        "integration": "docs/teaching/concept-intuition/integration-checks.json"
+      },
+      "presentationReviews": [
+        "docs/teaching/lesson-navigation/presentation-review.json",
+        "docs/teaching/lesson-endings/presentation-review.json",
+        "docs/teaching/lesson-code-access/presentation-review.json",
+        "docs/teaching/lesson-code-access/copy-feedback-review.json"
+      ]
+    },
+    "nextAction": "Skill-conformance fixes applied (reading-flow rework, inline labs, new practice set); awaiting independent closure review of docs/teaching/skill-conformance-review/rademacher-complexity-generalization-bounds/review.md.",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/CLASSICAL-FINAL-RADEMACHER-FORMULATION-AUDIT.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/rademacher-complexity-generalization-bounds/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/rademacher-complexity-generalization-bounds/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/author-checks.json": "99811c8ffa5a0171cd4faaa65e8e07cbb90c83de9836418a463582edc59de0b3",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/bounded_norm_experiment.py": "ec054516c565d4f5c621fc7124ca8254e47c52f5aedefd3f470a2cbe4f48c836",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/checked-results.json": "aa990e932d68b371ca1e680b9ee52e97fec81bfbf17cb5dcf52ded190f8fcc6b",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/complexity_calculations.py": "fd1f1c8a1edc3ef30ce6e73850cdb5438bc397260c4f1cec12be3f3fa1649654",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/data-provenance.md": "0a08917c637fa3df737a75c49e4c6264ce5d0206f5a4457fd45c0dc4338e96f9",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/design.md": "4354e396231c38ff274523e22d6fdd01fa732008520de50eb7bf1d7fe26bc837",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/experiment-results.json": "26caac6ec64c9223a1ee225c01d7fe8adaf74e6e023fb1e6440ed88be1648c20",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/lesson.md": "a3a938040b9992076d0cd8bba500ec67149a0eda166bd7af7ae893496f77aef4",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/visual-specifications.md": "5eb4ced8251e25a2cabffc4cdec8fdfcb1827f72492b1a4a7a4d6d42c4dba317"
+          },
+          "completedAt": "2026-09-12T15:01:27.976Z",
+          "correctedAt": "2026-09-20T07:15:33.771127+00:00",
+          "corrections": "Phase two appended its implementation section and the disposition of the independent review to the design record. The manuscript, visual specifications, recorded calculations, provenance and dataset are unchanged."
+        },
+        "implementation": {
+          "status": "complete",
+          "reviewedFiles": {
+            "src/learn/data/topics/rademacher-complexity-generalization-bounds.jsx": "45e296f5283385254fb78a37a11fc6c2c3b74e99795758d9e5ca53cffc6d7020",
+            "src/learn/data/rademacher-models.js": "a1072262beb922f2a87822a1720a2fd5c2d1718b80ece9d1230d3784f4280c4b",
+            "src/learn/data/rademacher-data.js": "001572787c88eb965e334e50ac45e23e8f883f978642894019846fcaa0701701",
+            "src/learn/data/rademacher-examples.js": "f664f16c0bdb73aeddb2163d6f42505eaa18935f84a90de7a6716124f5c9398f",
+            "src/learn/components/lesson-labs/RademacherShared.jsx": "c3906e6c25c70b93cca9a9128c5dac5243ef03fcb313c600f42aa360aa405989",
+            "src/learn/components/lesson-labs/RademacherLabs.jsx": "bb6cc9d38cb3cd5f2b0fe0b0b3a3c867e0083a6ed8ee76958c5e11007443b57c",
+            "src/learn/components/lesson-labs/RademacherFigures.jsx": "65342fbbfcbcd36c1053b9c2cbda77f1a96d7528bb64450692a3f16f42b7de9b",
+            "src/learn/components/lesson-labs/rademacher-labs.css": "0d58d413f557a97d0815df8d46d8430b7dc44136d16ca2625f70bce5fb017488",
+            "src/learn/data/curriculum/blueprints/rademacher-complexity-generalization-bounds.js": "c2e20f91ccd60feed956382789f6b797bc314969a18a006f37ea461e2eaafc3a",
+            "public/learn-assets/rademacher/ATTRIBUTION.txt": "b86580a701352718985734c405b57a1249982e0b308a05ae11b42e01111f63d5",
+            "public/learn-assets/rademacher/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+            "public/learn-assets/rademacher/bounded_norm_experiment.py": "ec054516c565d4f5c621fc7124ca8254e47c52f5aedefd3f470a2cbe4f48c836",
+            "public/learn-assets/rademacher/complexity_calculations.py": "fd1f1c8a1edc3ef30ce6e73850cdb5438bc397260c4f1cec12be3f3fa1649654"
+          },
+          "completedAt": "2026-09-20T07:15:33.771127+00:00",
+          "evidence": [
+            "docs/teaching/evidence/rademacher-models.json",
+            "docs/teaching/evidence/rademacher-native.json",
+            "docs/teaching/evidence/rademacher-data.json",
+            "docs/teaching/evidence/rademacher-sources.json",
+            "docs/teaching/evidence/rademacher-browser.json",
+            "docs/teaching/evidence/rademacher-falsification.json",
+            "docs/teaching/RADEMACHER-INDEPENDENT-REVIEW.md",
+            "docs/teaching/CLASSICAL-FINAL-RADEMACHER-FORMULATION-AUDIT.md",
+            "docs/teaching/evidence/classical-final-audit-rademacher-formulation.json",
+            "docs/teaching/evidence/classical-final-audit-integration.json",
+            "docs/teaching/CLASSICAL-FINAL-TOPICS-AUDIT.md"
+          ],
+          "verifiedAt": "2026-09-21T13:10:55.056Z"
+        },
+        "nextAction": "Both phases complete. Independent final audit and production integration passed on 21 September 2026. The paired audit links the preserved manuscript, specifications and original implementation record. Reuse source-matching evidence; user acceptance is separate. No next module is authorized by this audit."
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-CLASSICAL-LATE.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.440Z",
+          "manuscript": "src/learn/data/topics/rademacher-complexity-generalization-bounds.jsx",
+          "visualSpecifications": "docs/teaching/drafts/rademacher-complexity-generalization-bounds/live-exploration.md",
+          "files": {
+            "src/learn/data/topics/rademacher-complexity-generalization-bounds.jsx": "ea6e7d1901099e4610589eeea9333e81d2e9ef8fd496069c4c6d222a722c747e",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/live-exploration.md": "3bc0e10f1e6f1d697bdc002290b68760c961c2a42efce920a61dece5f826ba10",
+            "src/learn/data/curriculum/blueprints/rademacher-complexity-generalization-bounds.js": "4bdd077ea9d8f927f1ba1ceb584816ed746c2912f47a94099ba69a640acf6743",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/author-checks.json": "99811c8ffa5a0171cd4faaa65e8e07cbb90c83de9836418a463582edc59de0b3",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/banknote-subset.csv": "d28fa993ed459d2f706816395475af08eebd2f394be67f2ad42dd9b511fc6b5a",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/bounded_norm_experiment.py": "ec054516c565d4f5c621fc7124ca8254e47c52f5aedefd3f470a2cbe4f48c836",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/checked-results.json": "aa990e932d68b371ca1e680b9ee52e97fec81bfbf17cb5dcf52ded190f8fcc6b",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/complexity_calculations.py": "fd1f1c8a1edc3ef30ce6e73850cdb5438bc397260c4f1cec12be3f3fa1649654",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/data-provenance.md": "0a08917c637fa3df737a75c49e4c6264ce5d0206f5a4457fd45c0dc4338e96f9",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/design.md": "42387a4b7ba5ca1d0668d2eb05dd4c2237354aabd2b8a84c0b0f905785caa572",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/experiment-results.json": "26caac6ec64c9223a1ee225c01d7fe8adaf74e6e023fb1e6440ed88be1648c20",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/lesson.md": "b6d84f6bf5652b3a8605440ed9b9e8f90dbad21d043b24905935e5d264db1c3b",
+            "docs/teaching/drafts/rademacher-complexity-generalization-bounds/visual-specifications.md": "887c833984e578ad0361cce0eb1865dc0d2b81ddbeff0a2a29a2b1ca40b20ffc",
+            "src/learn/data/rademacher-examples.js": "f664f16c0bdb73aeddb2163d6f42505eaa18935f84a90de7a6716124f5c9398f"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:49.449Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/rademacher-complexity-generalization-bounds.jsx": "ea6e7d1901099e4610589eeea9333e81d2e9ef8fd496069c4c6d222a722c747e",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/content/Math.jsx": "c09a0bdcef88192335fb880ef74387b4eb63b4296e855e71e7995b27a2b7f258",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/RademacherLabs.jsx": "7c06d70cd9d3f826ac5f8a8a25d1a79ac416bd7d180a7f33f4dc54deed8730db",
+            "src/learn/components/lesson-labs/RademacherShared.jsx": "e9c55b341c0f75404069bd64354cc1af753804b03f07b092a4a642ca4228102a",
+            "src/learn/components/lesson-labs/LiveInvestigationState.js": "6ab50dd99db7c00d09a0a36057f584f516e93958b5d935b0bcdada076b60dd16",
+            "src/learn/components/lesson-labs/rademacher-labs.css": "0d58d413f557a97d0815df8d46d8430b7dc44136d16ca2625f70bce5fb017488",
+            "src/learn/data/rademacher-models.js": "a1072262beb922f2a87822a1720a2fd5c2d1718b80ece9d1230d3784f4280c4b",
+            "src/learn/data/rademacher-data.js": "001572787c88eb965e334e50ac45e23e8f883f978642894019846fcaa0701701",
+            "src/learn/components/lesson-labs/RademacherFigures.jsx": "65342fbbfcbcd36c1053b9c2cbda77f1a96d7528bb64450692a3f16f42b7de9b",
+            "src/learn/data/rademacher-examples.js": "f664f16c0bdb73aeddb2163d6f42505eaa18935f84a90de7a6716124f5c9398f",
+            "src/learn/data/curriculum/blueprints/rademacher-complexity-generalization-bounds.js": "4bdd077ea9d8f927f1ba1ceb584816ed746c2912f47a94099ba69a640acf6743"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/review.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:07:53.600Z",
+          "manuscript": "src/learn/data/topics/rademacher-complexity-generalization-bounds.jsx",
+          "visualSpecifications": "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/review.md",
+          "files": {
+            "src/learn/data/topics/rademacher-complexity-generalization-bounds.jsx": "13ca1556350469ef5aee1118345e910b21eb4d07347921c1492d952ae7afd7ae",
+            "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/review.md": "e02e472f3040551e5e292eef008447f3f09aefeecc34b08a0f53b5918878161c",
+            "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/author-checks.json": "a860f85d1a8b468aad80a8aa7d5e4ef906d8df103cb19b8ba693d406daa01b00",
+            "src/learn/data/curriculum/blueprints/rademacher-complexity-generalization-bounds.js": "145ed13595ec913cd50e8be265d01c6924d513192ad5b2cc58f42815ea9620c2",
+            "src/learn/data/rademacher-examples.js": "042a885525256c939e8ded18e05054c1e4dcded08ca70948f96ec53115d02a8b",
+            "src/learn/components/lesson-labs/RademacherIntuitionFigures.jsx": "d770049d3f0032e50e15389f7d5e5ea1ad66a4a2d4fc77d43054e48574893ba1",
+            "src/learn/components/lesson-labs/rademacher-intuition.css": "d2676e196ef2c89e1e2cc1e57f757525a2efbae550b69b34bef68d1040deadf4"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:12:08.150Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/rademacher-complexity-generalization-bounds.jsx": "13ca1556350469ef5aee1118345e910b21eb4d07347921c1492d952ae7afd7ae",
+            "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/review.md": "e02e472f3040551e5e292eef008447f3f09aefeecc34b08a0f53b5918878161c",
+            "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/author-checks.json": "a860f85d1a8b468aad80a8aa7d5e4ef906d8df103cb19b8ba693d406daa01b00",
+            "src/learn/data/curriculum/blueprints/rademacher-complexity-generalization-bounds.js": "145ed13595ec913cd50e8be265d01c6924d513192ad5b2cc58f42815ea9620c2",
+            "src/learn/data/rademacher-examples.js": "042a885525256c939e8ded18e05054c1e4dcded08ca70948f96ec53115d02a8b",
+            "src/learn/components/lesson-labs/RademacherIntuitionFigures.jsx": "d770049d3f0032e50e15389f7d5e5ea1ad66a4a2d4fc77d43054e48574893ba1",
+            "src/learn/components/lesson-labs/rademacher-intuition.css": "d2676e196ef2c89e1e2cc1e57f757525a2efbae550b69b34bef68d1040deadf4",
+            "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/independent-checks.json": "0aa0fb013dbb2699991c5d0dd3203e1c9ea8b27020974f734d491bd249993ddc",
+            "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/independent-review.md": "ed23c300113eb81750e9f8a6586517734fc3526366fe2a0a508641cb307bf04d",
+            "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/browser-checks.json": "90bec9dfb980df8269eba7c4e303c32e05af2bd0c4ef55e9ce679a4da8a0e870",
+            "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+            "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+            "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+            "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+          },
+          "evidence": {
+            "author": "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/author-checks.json",
+            "independent": "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/independent-checks.json",
+            "browser": "docs/teaching/concept-intuition/rademacher-complexity-generalization-bounds/browser-checks.json",
+            "integration": "docs/teaching/concept-intuition/integration-checks.json"
+          },
+          "presentationReviews": [
+            "docs/teaching/lesson-navigation/presentation-review.json",
+            "docs/teaching/lesson-endings/presentation-review.json",
+            "docs/teaching/lesson-code-access/presentation-review.json",
+            "docs/teaching/lesson-code-access/copy-feedback-review.json"
+          ]
+        },
+        "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+      }
+    ]
+  }
+}

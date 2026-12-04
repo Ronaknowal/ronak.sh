@@ -1,0 +1,67 @@
+{
+ "checkedOn": "2026-11-27T22:23:21.814Z",
+ "exercise4": {
+  "onlyD": [
+   "T, T, F"
+  ],
+  "bAndE": [
+   "F, F, F",
+   "F, F, T",
+   "F, T, T",
+   "T, T, T"
+  ],
+  "allFalse": []
+ },
+ "exercise6": {
+  "cycle3": {
+   "cover": null,
+   "calls": 15
+  },
+  "cycle4": {
+   "cover": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "calls": 9
+  },
+  "complete2": {
+   "cover": null,
+   "calls": 7
+  }
+ },
+ "exercise7": {
+  "best": [
+   0,
+   4,
+   7,
+   7,
+   13
+  ],
+  "chosen": [
+   1,
+   3
+  ],
+  "trueOptimum": {
+   "value": 10,
+   "set": [
+    0,
+    3
+   ]
+  }
+ },
+ "leakPhrasesChecked": [
+  "4, 7, 3, 6",
+  "[4,7,3,6]",
+  "seven-cycle",
+  "0, 1, 3, 5",
+  "z3",
+  "b and e",
+  "positions 1 and 3",
+  "positions 0 and 3",
+  "(T, T, F)",
+  "complete graph on four"
+ ],
+ "leaks": []
+}

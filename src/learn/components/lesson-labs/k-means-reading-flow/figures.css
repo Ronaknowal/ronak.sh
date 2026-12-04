@@ -1,10 +1,12 @@
 .km-lesson { min-width:0; font-size:1rem; --km-blue:#8ab6ee; --km-rose:#efa0b4; }
-.km-lesson h2 { font-size:1.45rem; margin:3rem 0 1rem; line-height:1.4; }
+/* Long formula tokens in prose may break only where they cannot fit whole. */
+.km-lesson p,.km-lesson li { overflow-wrap:break-word; }
+.km-lesson h2,.km-lesson h3 { overflow-wrap:break-word; hyphens:auto; }
 .km-lesson .km-picture { margin:1.5rem 0; padding:0; border:0; min-width:0; }
 .km-lesson .km-picture p,.km-lesson .km-picture figcaption { line-height:1.6; font-size:1rem; overflow-wrap:anywhere; }
 .km-lesson .km-picture figcaption { color:#aaa; margin-top:1rem; }
 .km-lesson .km-lanes { display:flex; flex-wrap:wrap; gap:1.5rem; align-items:flex-start; }
-.km-lesson .km-lanes > * { flex:1 1 20rem; min-width:0; }
+.km-lesson .km-lanes > * { flex:1 1 11rem; min-width:0; }
 .km-lesson .km-array { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin:1rem 0; line-height:1.5; }
 .km-lesson .km-array-cells { display:flex; flex-wrap:wrap; gap:.5rem; border-left:2px solid #999; border-right:2px solid #999; padding:.4rem .8rem; }
 .km-lesson .km-array-cells > span { border-bottom:2px solid #777; padding:.15rem .3rem; font-variant-numeric:tabular-nums; }
@@ -17,14 +19,24 @@
 .km-lesson .km-scroll:focus-visible { outline:2px solid #e2b55a; outline-offset:3px; }
 .km-lesson .km-table { border-collapse:collapse; font-size:1rem; line-height:1.55; font-variant-numeric:tabular-nums; }
 .km-lesson .km-table caption { text-align:left; margin-bottom:.6rem; }
-.km-lesson .km-table th,.km-lesson .km-table td { white-space:nowrap; text-align:left; padding:.5rem .8rem; border-bottom:1px solid #414148; }
+.km-lesson .km-table th,.km-lesson .km-table td { white-space:normal; overflow-wrap:break-word; text-align:left; vertical-align:top; padding:.5rem .8rem; border-bottom:1px solid #414148; }
+/* A table that still exceeds its column after wrapping becomes one card per row. */
+.km-lesson .km-table-wrap[data-stacked] table,.km-lesson .km-table-wrap[data-stacked] tbody,.km-lesson .km-table-wrap[data-stacked] tr,.km-lesson .km-table-wrap[data-stacked] tbody th,.km-lesson .km-table-wrap[data-stacked] td { display:block; width:auto; }
+.km-lesson .km-table-wrap[data-stacked] caption { display:block; }
+.km-lesson .km-table-wrap[data-stacked] thead { display:none; }
+.km-lesson .km-table-wrap[data-stacked] tr { padding:.55rem 0; border-bottom:1px solid #414148; }
+.km-lesson .km-table-wrap[data-stacked] tbody th,.km-lesson .km-table-wrap[data-stacked] td { border:0; padding:.12rem 0; }
+.km-lesson .km-table-wrap[data-stacked] [data-label]::before { content:attr(data-label) ': '; color:#aaa; }
+.km-lesson .km-exact-values { line-height:1.6; }
+.km-lesson .km-exact-values code { overflow-wrap:anywhere; }
 .km-lesson .km-numeric,.km-lesson .km-select { display:flex; flex-direction:column; gap:.4rem; min-width:0; line-height:1.4; max-width:100%; }
 .km-lesson .km-numeric input { width:9rem; }
 .km-lesson .flow-controls input,.km-lesson .flow-controls select,.km-lesson .flow-controls button { font:inherit; color:inherit; max-width:100%; border:1px solid #777; background:#202025; padding:.45rem .6rem; min-height:2.6rem; }
 .km-lesson .flow-controls { align-items:end; gap:1rem; }
 .km-lesson .flow-readout { font-size:1rem; line-height:1.6; }
 .km-lesson .km-error { color:#efa0b4; max-width:23rem; }
-.km-lesson .km-plot { max-width:29rem; min-width:0; width:100%; }
+/* A plot never takes more than about two-thirds of the screen height, so its controls stay close. */
+.km-lesson .km-plot { max-width:min(29rem, 62vh); min-width:0; width:100%; }
 .km-lesson .km-plot svg { display:block; width:100%; height:auto; overflow:visible; }
 .km-lesson .km-axis-range { display:flex; flex-wrap:wrap; gap:.5rem 1rem; line-height:1.5; }
 .km-lesson .km-members { display:flex; flex-direction:column; gap:.7rem; margin:1rem 0; }
@@ -42,7 +54,7 @@
 .km-lesson .km-raster { display:grid; gap:1px; width:min(100%,24rem); }
 .km-lesson .km-raster-grid { display:grid; gap:1px; }
 .km-lesson .km-paired { display:flex; flex-wrap:wrap; gap:1.5rem; align-items:flex-start; }
-.km-lesson .km-paired > * { flex:1 1 19rem; min-width:0; }
+.km-lesson .km-paired > * { flex:1 1 11rem; min-width:0; }
 .km-lesson .km-colour-cube { width:min(100%,29rem); }
 .km-lesson .km-colour-cube svg { display:block; max-width:100%; height:auto; }
 .km-lesson .km-cf-children { display:flex; flex-wrap:wrap; gap:2rem; }
@@ -62,11 +74,19 @@
 .km-lesson .km-node-slots { border-left:2px solid #999; padding-left:1rem; margin:1rem 0; }
 .km-lesson .km-node-slots .km-array { margin:.65rem 0; }
 .km-lesson .lesson-code { max-width:100%; }
-@media(max-width:650px) { .km-lesson .km-lanes { display:block; } .km-lesson .km-lanes > * { margin-bottom:1.5rem; } }
-html[data-enlarged] .km-lesson .km-lanes { display:block; }
 @media(prefers-reduced-motion:reduce) { .km-lesson * { transition:none; animation:none; scroll-behavior:auto; } }
 
 .km-lesson .lesson-code-source__pending > a { overflow-wrap:anywhere; }
 
 /* Give KMeans section labels enough reading width as root text grows. */
 .reader-content:has(.km-lesson) .lesson-compass .lesson-compass__sections { grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); }
+
+.km-lesson .km-array-cells { min-width:0; max-width:100%; }
+.km-lesson .km-array-cells > span { overflow-wrap:anywhere; }
+.km-lesson .km-pair-buffer table { font-size:.8rem; }
+.km-lesson .km-pair-buffer td,.km-lesson .km-pair-buffer th { padding:.35rem .4rem; }
+.km-lesson .km-pair-buffer .km-table td,.km-lesson .km-pair-buffer .km-table th { white-space:nowrap; }
+.km-lesson .km-inspection:empty { display:none; }
+.km-lesson .km-inspection { margin-top:1.2rem; }
+.km-lesson .km-excerpt { line-height:1.6; margin:.5rem 0 0; }
+.km-lesson .km-show-all { font:inherit; color:inherit; border:1px solid #777; background:#202025; padding:.35rem .6rem; margin-left:.4rem; }

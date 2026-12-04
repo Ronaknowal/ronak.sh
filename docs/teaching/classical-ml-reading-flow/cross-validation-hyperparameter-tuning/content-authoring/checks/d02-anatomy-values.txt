@@ -1,0 +1,11 @@
+T 0 [np.float64(39.1), np.float64(18.7), np.float64(181.0), np.float64(3750.0), 'male'] Adelie
+T 1 [np.float64(39.5), np.float64(17.4), np.float64(186.0), np.float64(3800.0), 'female'] Adelie
+T 152 [np.float64(46.1), np.float64(13.2), np.float64(211.0), np.float64(4500.0), 'female'] Gentoo
+T 276 [np.float64(46.5), np.float64(17.9), np.float64(192.0), np.float64(3500.0), 'female'] Chinstrap
+V 153 [np.float64(50.0), np.float64(16.3), np.float64(230.0), np.float64(5700.0), 'male'] Gentoo
+V 277 [np.float64(50.0), np.float64(19.5), np.float64(196.0), np.float64(3900.0), 'male'] Chinstrap
+A 2 [np.float64(40.3), np.float64(18.0), np.float64(195.0), np.float64(3250.0), 'female'] Adelie
+k=1 state (bill length) median/mean/scale [np.float64(42.8), np.float64(42.8), np.float64(3.5057)] V predictions ['Gentoo', 'Chinstrap'] correct 2/2
+k=3 state (bill length) median/mean/scale [np.float64(42.8), np.float64(42.8), np.float64(3.5057)] V predictions ['Adelie', 'Adelie'] correct 0/2
+chosen k=1; refit state (bill length) median/mean/scale [np.float64(46.3), np.float64(45.2), np.float64(4.44)]
+A prediction ['Adelie'] target ['Adelie']

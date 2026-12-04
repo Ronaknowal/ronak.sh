@@ -1,60 +1,94 @@
 import { useState } from "react";
-import { Investigation, Stepper } from "./LessonInvestigation.jsx";
-import { cursorTrace, generatorTrace, pipelineTrace } from "../../data/iterator-models.js";
-import './iteration-decorators.css';
-import { CursorOwnershipMap } from "./IteratorFigures.jsx";
+import { cursorTrace, generatorTrace, pipelineTrace, teeSource, teeState } from "../../data/iterator-models.js";
+import { CursorOwnershipMap, GeneratorFrameDrawing, PipelineDrawing, TeeBufferDrawing } from "./IteratorFigures.jsx";
+import "./iterators.css";
+
+// Labs sit in the reading flow: the drawing, then one row of controls, then one live sentence.
+
+function Steps({ step, setStep, length }) {
+  return <>
+    <button type="button" onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0}>Back</button>
+    <button type="button" onClick={() => setStep(Math.min(length - 1, step + 1))} disabled={step === length - 1}>Next step</button>
+    <button type="button" onClick={() => setStep(0)} disabled={step === 0}>Replay from start</button>
+    <span className="itg-count" aria-label={`State ${step + 1} of ${length}`}>{step + 1} / {length}</span>
+  </>;
+}
+
+function Select({ label, value, onChange, options }) {
+  return <label className="itg-select">{label}<select value={value} onChange={e => onChange(e.target.value)}>{options.map(([v, text]) => <option key={v} value={v}>{text}</option>)}</select></label>;
+}
+
+// Section 2: does b have its own next item? Opens after one call on each name.
 export function CursorOwnershipLab() {
-  const [shared, setShared] = useState(false),
-    [empty, setEmpty] = useState(false),
-    [step, setStep] = useState(0),
-    trace = cursorTrace(shared, empty),
-    cursorState = trace[step];
-  return <Investigation id="iterator-ownership" kicker="ONE COLLECTION · HOW MANY POSITIONS?" title="Does b have its own next item?">
-    <p>The list stays unchanged. We alternate next(a, "END") and next(b, "END"). Each arrow points to the item its cursor would return next; END means nothing remains.</p>
-    <p className="lesson-note">Compare shared versus independent iterators and step through calls from a and b. Follow cursor ownership to see which value each call consumes.</p>
-    <div className="nt-controls"><label>Cursor setup<select value={String(shared)} onChange={e => {
-          setShared(e.target.value === 'true');
-          setStep(0);
-        }}><option value="false">a = iter(values); b = iter(values)</option><option value="true">a = iter(values); b = a</option></select></label><label>Source list<select value={String(empty)} onChange={e => {
-          setEmpty(e.target.value === 'true');
-          setStep(0);
-        }}><option value="false">[18, 21, 24]</option><option value="true">[]</option></select></label></div>
-    <CursorOwnershipMap state={cursorState} shared={shared} />
-    <p className="id-output">Returned so far: {cursorState.output.join(' → ') || 'none'}</p><p className="nt-feedback" aria-live="polite">{cursorState.note}</p><Stepper step={step} count={trace.length} setStep={setStep} />
-    <p className="lesson-note">Positions describe these fixed list iterators, not a universal iterator layout or actual memory pointers. Both independent cursors read the same source; sharing a cursor also shares its changing position. Transfer: choose empty input—why do both setups now produce the same returned values?</p>
-  </Investigation>;
+  const [shared, setShared] = useState(false), [empty, setEmpty] = useState(false), [step, setStep] = useState(2);
+  const trace = cursorTrace(shared, empty), state = trace[Math.min(step, trace.length - 1)];
+  return <div className="itg-lab" data-itg-lab="cursor-ownership" role="group" aria-label="Cursor ownership explorer">
+    <CursorOwnershipMap state={state} shared={shared} />
+    <div className="itg-row">
+      <Select label="Make b by" value={String(shared)} onChange={v => { setShared(v === "true"); setStep(2); }} options={[["false", "b = iter(values)"], ["true", "b = a"]]} />
+      <Select label="values" value={String(empty)} onChange={v => { setEmpty(v === "true"); setStep(2); }} options={[["false", "[18, 21, 24]"], ["true", "[]"]]} />
+      <Steps step={step} setStep={setStep} length={trace.length} />
+    </div>
+    <ol className="itg-calls" aria-label="Values returned so far">
+      {state.output.length ? state.output.map((text, i) => {
+        const [name, value] = text.split(": ");
+        return <li key={i} className={shared || name === "a" ? "is-a" : "is-b"}><code>{`next(${name})`}</code> <strong>{value}</strong></li>;
+      }) : <li className="is-none">no calls yet</li>}
+    </ol>
+    <p className="itg-live" role="status">{state.note}</p>
+  </div>;
 }
+
+// Section 3: where does execution wait after yield? Each script opens on its most telling state.
+const FOCUS = { exhaust: 2, "close-started": 2, "close-created": 1 };
 export function GeneratorFrameLab() {
-  const [action, setAction] = useState('exhaust'),
-    [step, setStep] = useState(0),
-    trace = generatorTrace(action),
-    generatorState = trace[step];
-  return <Investigation id="generator-frame" kicker="CALLER ⇄ SUSPENDED FUNCTION" title="Where does execution wait after yield?">
-    <p>This generator assigns remaining = 2, yields it while positive, then subtracts 1 after each resumption. A finally block records cleanup. Each step is one caller operation: creation, next, or close.</p><p className="lesson-note">Step across each yield and resume point. Inspect remaining work and the precise point at which cleanup runs.</p>
-    <div className="nt-controls"><label>Caller actions<select value={action} onChange={e => {
-          setAction(e.target.value);
-          setStep(0);
-        }}><option value="exhaust">next until exhausted, then next again</option><option value="close-started">next once, then close</option><option value="close-created">close before first next</option></select></label></div>
-    <div className="id-spatial"><div className="id-frame"><div><strong>Caller has received</strong><span>{generatorState.output.join(', ') || 'no items'}</span></div><div><strong>Generator: {generatorState.status}</strong><span>{generatorState.remaining === null ? 'No active local value to inspect' : 'remaining = ' + generatorState.remaining}</span></div></div><div className="id-flow"><div className="id-flow-node">Caller requests an item ↓</div><div className="id-flow-node" data-active={generatorState.status === 'SUSPENDED'}>{generatorState.position}</div><div className="id-flow-node">↑ Yielded value or end signal returns control</div></div></div>
-    <p className="nt-feedback" aria-live="polite">{generatorState.note}</p><Stepper step={step} count={trace.length} setStep={setStep} /><p className="lesson-note">The matching program below uses inspect.getgeneratorstate and real next/close calls. This picture abstracts Python's execution frame; it is not a memory-address diagram. Transfer: add a third initial count and predict the extra suspension before running it.</p>
-  </Investigation>;
+  const [action, setAction] = useState("exhaust"), [step, setStep] = useState(FOCUS.exhaust);
+  const trace = generatorTrace(action), state = trace[Math.min(step, trace.length - 1)];
+  return <div className="itg-lab" data-itg-lab="generator-frame" role="group" aria-label="Generator frame explorer">
+    <GeneratorFrameDrawing state={state} />
+    <div className="itg-row">
+      <Select label="The caller" value={action} onChange={v => { setAction(v); setStep(FOCUS[v]); }} options={[["exhaust", "calls next until the end"], ["close-started", "calls next once, then close()"], ["close-created", "calls close() before any next"]]} />
+      <Steps step={step} setStep={setStep} length={trace.length} />
+    </div>
+    <p className="itg-live" role="status">{state.note}</p>
+  </div>;
 }
+
+// Section 5: can one request read several lines? Opens on the finished trace.
 export function PullPipelineLab() {
-  const [limit, setLimit] = useState(2),
-    [bad, setBad] = useState(false),
-    [step, setStep] = useState(0),
-    trace = pipelineTrace(limit, bad),
-    pipelineState = trace[step];
-  return <Investigation id="iterator-pipeline" kicker="DEMAND GOES UPSTREAM · DATA COMES BACK" title="Can one next call read several lines?">
-    <p>A consumer wants one or two numeric readings. Its source has four lines; line 2 is blank. Select malformed line 3 to see when a delayed error appears.</p><p className="lesson-note">Change the requested result count and follow source consumption, parsing and filtering. Inspect when the bad third line becomes observable.</p>
-    <div className="nt-controls"><label>Results requested<select value={limit} onChange={e => {
-          setLimit(Number(e.target.value));
-          setStep(0);
-        }}><option value="1">1 reading</option><option value="2">2 readings</option></select></label><label>Line 3<select value={String(bad)} onChange={e => {
-          setBad(e.target.value === 'true');
-          setStep(0);
-        }}><option value="false">24 · valid</option><option value="true">bad · invalid</option></select></label></div>
-    <div className="id-spatial"><div className="id-slots">{pipelineState.lines.map((l, i) => <div key={i} className="id-slot" data-current={i === pipelineState.read - 1}><strong>{l || 'blank'}</strong><small>line {i + 1} · {i < pipelineState.read ? 'read' : 'unread'}</small></div>)}</div><div className="id-flow">{[['source', 'Source · next line'], ['filter', 'Strip and keep nonblank'], ['parse', 'Convert string to number'], ['consumer', 'Consumer · receive result']].map(([id, label], i) => <div key={id}><div className="id-flow-node" data-active={pipelineState.active === id}>{label}{pipelineState.active === id && pipelineState.item !== '' ? ' · ' + pipelineState.item : ''}</div>{i < 3 && <div className="id-flow-arrow">↓ data · ↑ next request</div>}</div>)}</div></div>
-    <p className="id-output">Read: {pipelineState.read} / 4 lines · Results: [{pipelineState.received.join(', ')}]{pipelineState.error ? ' · ' + pipelineState.error : ''}</p><p className="nt-feedback" aria-live="polite">{pipelineState.note}</p><Stepper step={step} count={trace.length} setStep={setStep} /><p className="lesson-note">A synchronous pull pipeline, with no background producer or network buffering. The fixture is already in memory; counts measure reads and results, not RAM bytes. A blank may require more upstream work for the same requested output.</p>
-  </Investigation>;
+  const [limit, setLimit] = useState(2), [bad, setBad] = useState(false);
+  const last = (l, b) => pipelineTrace(l, b).length - 1;
+  const [step, setStep] = useState(last(2, false));
+  const trace = pipelineTrace(limit, bad), state = trace[Math.min(step, trace.length - 1)];
+  return <div className="itg-lab" data-itg-lab="pipeline" role="group" aria-label="Pull pipeline explorer">
+    <PipelineDrawing state={state} />
+    <div className="itg-row">
+      <Select label="The consumer wants" value={String(limit)} onChange={v => { setLimit(Number(v)); setStep(last(Number(v), bad)); }} options={[["1", "1 reading"], ["2", "2 readings"]]} />
+      <Select label="Line 3 holds" value={String(bad)} onChange={v => { setBad(v === "true"); setStep(last(limit, v === "true")); }} options={[["false", "24"], ["true", "bad"]]} />
+      <Steps step={step} setStep={setStep} length={trace.length} />
+    </div>
+    <p className="itg-live" role="status">{state.note}</p>
+  </div>;
+}
+
+// Section 7: how many values does tee keep? Opens after a has read twice, as in the program.
+export function TeeBufferLab() {
+  const [moves, setMoves] = useState("aa");
+  const state = teeState(moves), n = teeSource.length, held = state.held.length;
+  const behind = state.pos.a === state.pos.b ? null : state.pos.a < state.pos.b ? "a" : "b";
+  const last = state.last;
+  return <div className="itg-lab" data-itg-lab="tee-buffer" role="group" aria-label="tee buffer explorer">
+    <TeeBufferDrawing state={state} />
+    <div className="itg-row">
+      <button type="button" onClick={() => setMoves(moves + "a")} disabled={state.pos.a >= n}>next(a)</button>
+      <button type="button" onClick={() => setMoves(moves + "b")} disabled={state.pos.b >= n}>next(b)</button>
+      <button type="button" onClick={() => setMoves(moves.slice(0, -1))} disabled={!moves}>Back</button>
+      <button type="button" onClick={() => setMoves("")} disabled={!moves}>Start again</button>
+      <span className="itg-count">{`held: ${held}`}</span>
+    </div>
+    <p className="itg-live" role="status">
+      {last ? `next(${last.name}) returned ${last.value}${last.fromSource ? ", made by the source just now" : ", replayed from the buffer"}. ` : "Nothing has been read yet. "}
+      {held ? `tee is keeping ${held} value${held === 1 ? "" : "s"} for ${behind}, the reader behind.` : "Both readers are level, so tee keeps nothing."}
+    </p>
+  </div>;
 }

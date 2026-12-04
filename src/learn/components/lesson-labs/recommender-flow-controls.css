@@ -1,6 +1,6 @@
 .rec-flow-figure { margin: 2.4rem 0; padding: 0; border: 0; max-width: 100%; font: 1rem/1.7 "Space Grotesk", sans-serif; color: #e8e8e8; }
 .rec-flow-picture { display: grid; gap: 1.5rem; min-width: 0; }
-.rec-flow-figure figcaption { margin-top: 1rem; line-height: 1.7; font-size: 1rem; }
+.rec-flow-figure .rec-flow-result { margin: 1rem 0 0; line-height: 1.7; font-size: 1rem; }
 .rec-flow-controls { display: flex; gap: 1rem; flex-wrap: wrap; align-items: start; margin-top: 1.25rem; }
 .rec-flow-controls > * { flex: 1 1 12rem; min-width: 0; }
 .rec-flow-controls > button { flex: 0 0 auto; min-height: 2.75rem; }
@@ -10,13 +10,14 @@
 .rec-flow-quantity input[type=range] { padding: .2rem; accent-color: #e8b44a; }
 .rec-flow-quantity input[type=checkbox] { width: 1.3rem; min-height: 1.3rem; height: 1.3rem; padding: 0; margin: 0 .65rem 0 0; vertical-align: middle; accent-color: #e8b44a; }
 .rec-flow-quantity textarea { resize: vertical; }
-.rec-flow-quantity [role=alert] { color: #ef9fae; overflow-wrap: anywhere; }
+.rec-flow-quantity [role=alert] { color: #ef9fae; overflow-wrap: break-word; }
 .rec-flow-select { display: grid; gap: .5rem; }
 .rec-flow-quantity p { margin: 0; font-size: 1rem; }
-.rec-flow-pan { min-width: 0; max-width: 100%; overflow: auto; padding-bottom: .6rem; }
+.rec-flow-pan { min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: visible; padding-bottom: .6rem; }
 .rec-flow-matrix { border-collapse: collapse; min-width: max-content; font-size: 1rem; font-variant-numeric: tabular-nums; }
 .rec-flow-matrix caption { text-align: left; padding-bottom: 1rem; line-height: 1.6; color: #ddd; }
-.rec-flow-matrix td, .rec-flow-matrix th { padding: .6rem .8rem; text-align: right; border-bottom: 1px solid #454545; white-space: nowrap; }
+.rec-flow-matrix td, .rec-flow-matrix th { padding: .5rem .65rem; text-align: right; border-bottom: 1px solid #454545; white-space: nowrap; }
+.rec-flow-matrix .rec-cell-label { display: none; }
 .rec-flow-matrix th { font-weight: 500; text-align: left; }
 .rec-flow-matrix th[scope=row], .rec-flow-matrix thead th:first-child { position: sticky; left: 0; z-index: 1; background: #080808; }
 .rec-flow-matrix td.is-missing { background: repeating-linear-gradient(135deg, transparent 0, transparent 7px, #313131 8px, #313131 9px); }
@@ -29,10 +30,26 @@
 .rec-flow-parallel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2rem; }
 .rec-flow-parallel > *, .rec-flow-picture > * { min-width: 0; }
 .rec-flow-values { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; line-height: 1.8; }
-.rec-flow-values > * { max-width: 100%; overflow-wrap: anywhere; }
+.rec-flow-values > * { max-width: 100%; overflow-wrap: break-word; }
 .rec-flow-token { border-bottom: 2px solid var(--rec-hue, #84b8ef); padding: .35rem .2rem; display: inline-block; font-variant-numeric: tabular-nums; }
 .rec-flow-wire { color: #ccc; font-size: 1.6rem; padding: 0 .5rem; }
 .rec-flow-operator { border: 1px solid #aaa; border-radius: 50%; width: 2.7rem; height: 2.7rem; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
 .recommender-flow-lesson .neural-equation { max-width: 100%; min-width: 0; overflow-x: auto; padding-bottom: .5rem; }
 .recommender-flow-lesson .neural-equation .katex-display { text-align: left; min-width: max-content; }
+/* Stacked form of a table that is wider than its column: one block per row, each value
+   preceded by its column name. Set by RecMatrix after measuring the natural width. */
+.rec-flow-matrix.is-stacked { display: block; min-width: 0; width: 100%; }
+.rec-flow-matrix.is-stacked caption { display: block; }
+.rec-flow-matrix.is-stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rec-flow-matrix.is-stacked tbody { display: block; }
+.rec-flow-matrix.is-stacked tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.3rem; padding: .7rem 0; border-bottom: 1px solid #454545; }
+.rec-flow-matrix.is-stacked th[scope=row] { flex: 1 0 100%; position: static; padding: 0; border: 0; background: none; font-weight: 600; white-space: normal; }
+.rec-flow-matrix.is-stacked td { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 .45em; padding: .15rem .2rem; border: 0; text-align: left; white-space: normal; max-width: 100%; }
+.rec-flow-matrix.is-stacked td .rec-cell-label { display: inline; color: #b4b4b4; }
+.rec-flow-matrix.is-stacked td .rec-cell-label:not([style*="color"]) { color: #b4b4b4; }
+.rec-flow-matrix.is-stacked td .rec-cell-value { overflow-wrap: break-word; min-width: 0; }
+.rec-flow-matrix.is-stacked td button { min-width: 2.75rem; text-align: left; }
 @media (max-width: 600px) { .rec-flow-controls { display: grid; } .rec-flow-parallel { grid-template-columns: minmax(0, 1fr); } }
+.rec-flow-excerpt { margin: .5rem 0 0; line-height: 1.6; color: #cfcfcf; }
+.rec-flow-excerpt button { margin-left: .3rem; }
+.rec-flow-inspection { margin-top: 1.5rem; }

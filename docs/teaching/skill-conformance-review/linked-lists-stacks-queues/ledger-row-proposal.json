@@ -1,0 +1,115 @@
+{
+  "revision": 3,
+  "deliveryMode": "full",
+  "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-11-27T15:24:23.000Z",
+    "manuscript": "src/learn/data/topics/linked-lists-stacks-queues.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/LinkedListFigures.jsx",
+    "files": {
+      "src/learn/data/topics/linked-lists-stacks-queues.jsx": "8332f0aaa2a2a5e17e8f3cda2cd2a7933939434091087943e7436630e7ea8efc",
+      "src/learn/components/lesson-labs/LinkedListFigures.jsx": "f528755f17dd1f0a797632e6560b32daf0d60598087460036f4ab889773af6db",
+      "src/learn/components/lesson-labs/linked-list-figures.css": "da16b61a9adda402b11330378cd93b6172397b46cf1e0b8f3d8fff7076b71e0e",
+      "src/learn/components/lesson-labs/LinkedFoundationsLabs.jsx": "d3b907637f47c65cd04d00d45a6684c86117832f8012ad52f109de607cec554b",
+      "src/learn/components/lesson-labs/LinkedTraversalLabs.jsx": "608a67ecf90ca8989a167b2d80392a92ae2ac8f3075cdaf3f144eab00cab9824",
+      "src/learn/components/lesson-labs/MonotonicStackLabs.jsx": "14603abf142b508b47e6efe5913d7b607f069a80ca6a8a803922c29acec86528",
+      "src/learn/data/linked-foundations-model.js": "60c3e74a91a817858ea174e4e615620f361ab711a491015fd3f2570f02b11591",
+      "src/learn/data/linked-traversal-models.js": "33270a1c86f69eae83e5f42e46b6e454cd422b7a5cb869b1346a94ff9ea8f998",
+      "src/learn/data/monotonic-stack-models.js": "826c8576a2123bc6994c7a87f9528ba3a45fcc83277abaaee148b80fbdb41288",
+      "src/learn/data/linked-foundations-examples.js": "9475c3330695dbeb902000251d3d277f77c8f4a4fd03ebe71cbb7e738dc2cfa5",
+      "src/learn/data/linked-traversal-examples.js": "0c85f8d1bc0cb17366f53085399544ef7cbb146c5cb8454d12703f1f5362d5f6",
+      "src/learn/data/monotonic-stack-examples.js": "45b502ef53773dc7628c549e18145f16de0c6427d753b2f80dcab3d3d5352f26",
+      "src/learn/data/practice/linked-lists-stacks-queues.js": "b09cb8bf2177da340a370fddf5fb702a676283c9107abca6814f0ca43cc5fac0"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+        "status": "complete"
+      },
+      "implementation": {
+        "status": "complete"
+      },
+      "record": "docs/teaching/LINKED-TRAVERSAL-MONOTONIC-INDEPENDENT-REVIEW.md",
+      "legacyReview": true
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.089Z",
+        "manuscript": "src/learn/data/topics/linked-lists-stacks-queues.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/linked-lists-stacks-queues.jsx": "a5880f21bc5a8990b37238691f16779f4c504894714e2c992c380b243741293a",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/linked-lists-stacks-queues.js": "06ef8962f95d3e10fa3a7d4c6e12b8c8041316cc8942050acbe28f661a3db2ab",
+          "src/learn/data/linked-foundations-examples.js": "7dd8627782a7218a227ad6822e91096bec74ed8e5b5efb439492adcbcb51055b",
+          "src/learn/data/linked-traversal-examples.js": "0c85f8d1bc0cb17366f53085399544ef7cbb146c5cb8454d12703f1f5362d5f6",
+          "src/learn/data/monotonic-stack-examples.js": "45b502ef53773dc7628c549e18145f16de0c6427d753b2f80dcab3d3d5352f26"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.091Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/linked-lists-stacks-queues.jsx": "a5880f21bc5a8990b37238691f16779f4c504894714e2c992c380b243741293a",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/LessonInvestigation.jsx": "0ade79e700801808e8b2de48818a5c9895ab04bdbf73251c0e13124ef0363bd5",
+          "src/learn/components/lesson-labs/lesson-investigations.css": "ea2d4645ec0cbaa96aa1833f9ff38d6f6b8c2f0d8882db8b6d76571bf7614c69",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/data/practice/linked-lists-stacks-queues.js": "5ca9a072692d218d53e052a4532feb3312f65e4cca3a353bc2bcc75704aa5a4e",
+          "src/learn/components/lesson-labs/LinkedFoundationsLabs.jsx": "eb91d61f6853758a517a081c8b63d58bd29b6daaeef541d5cde89374b8b54791",
+          "src/learn/data/linked-foundations-model.js": "956a7d18a0a473837c418ed2a8cbf4f7a37e44a8f160240fd27db3bc8ce35c5b",
+          "src/learn/components/lesson-labs/systems-structures.css": "f527533566232abe4779693b0bd9d82bbe78c8cd7390fc7b0cfc260055130b97",
+          "src/learn/components/lesson-labs/SystemsMechanismFigures.jsx": "8bab3f7e3310876a59e6896f4572821e71f4be5feb1205642eb4a76faebb8e4f",
+          "src/learn/components/lesson-labs/mechanism-figures.css": "d08c67822d24fa5e4b3b2df5e351656a81829f85d61787a61e6151f93af55266",
+          "src/learn/components/lesson-labs/PythonExample.jsx": "29082789abbebef68ef0a2c2a6657f535cc40c415dac949f8af4fc7602b8eef9",
+          "src/learn/data/linked-foundations-examples.js": "7dd8627782a7218a227ad6822e91096bec74ed8e5b5efb439492adcbcb51055b",
+          "src/learn/components/lesson-labs/LinkedTraversalLabs.jsx": "5b31229bd19e1b7d146d48ca52e006321133889f0b7804c6956a0cebcc577d9b",
+          "src/learn/data/linked-traversal-models.js": "78652b86d885d748f2829828c3a75d1f730b6c74109a59cfaeb9754dc8ecc9dd",
+          "src/learn/components/lesson-labs/linked-traversal-labs.css": "ebccad163198dbb2c2e35e1cad72881c09bbbd4866ddb3c118c9b9c53e6b8d6c",
+          "src/learn/components/lesson-labs/MonotonicStackLabs.jsx": "e8d8528800804ba029479a1de871691e8aea34683f28486855b32db35bac5cbd",
+          "src/learn/data/monotonic-stack-models.js": "e80be3ab7c989c28c07d15ea3a4f569181c6bd93b80fe0a493cde4ea7e3f64ca",
+          "src/learn/components/lesson-labs/monotonic-stack-labs.css": "d3c917337d41be71abb004b94f4cd6d6391d0ecd2225cf4241194d3263866f5a",
+          "src/learn/data/linked-traversal-examples.js": "0c85f8d1bc0cb17366f53085399544ef7cbb146c5cb8454d12703f1f5362d5f6",
+          "src/learn/data/monotonic-stack-examples.js": "45b502ef53773dc7628c549e18145f16de0c6427d753b2f80dcab3d3d5352f26",
+          "src/learn/data/curriculum/blueprints/linked-lists-stacks-queues.js": "06ef8962f95d3e10fa3a7d4c6e12b8c8041316cc8942050acbe28f661a3db2ab"
+        }
+      },
+      "previousRevisions": [
+        {
+          "revision": 1,
+          "deliveryMode": "full",
+          "content": {
+            "status": "complete"
+          },
+          "implementation": {
+            "status": "complete"
+          },
+          "record": "docs/teaching/LINKED-TRAVERSAL-MONOTONIC-INDEPENDENT-REVIEW.md",
+          "legacyReview": true
+        }
+      ],
+      "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+    }
+  ],
+  "nextAction": "Closure review of docs/teaching/skill-conformance-review/linked-lists-stacks-queues/review.md (Corrections), then coordinator CI and Reader check before recording implementation complete."
+}

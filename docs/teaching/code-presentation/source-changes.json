@@ -1,0 +1,41 @@
+{
+ "recordedOn": "2026-11-27",
+ "note": "SHA-256 of the working-tree bytes (before/after) and of the LF-normalised text (beforeLF/afterLF, equal to the Git blob content hash), with a zero-context line diff. The before copy was taken immediately before editing; the file was clean against HEAD (git blob 8b9772fe). lesson-code.css is LF in the working tree, so both forms are equal. update-ledger-bindings.py accepts either form and keeps the form each row used.",
+ "files": {
+  "src/learn/components/content/lesson-code.css": {
+   "before": "427d00c4bf68af965d0841e528d2f2e169dd1350f2b25fdca0c21071a1a570d0",
+   "after": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+   "beforeLF": "427d00c4bf68af965d0841e528d2f2e169dd1350f2b25fdca0c21071a1a570d0",
+   "afterLF": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+   "beforeIdentity": "working-tree bytes copied before editing; identical to the git HEAD blob (file was clean, LF)",
+   "diff": [
+    "@@ -20,0 +21,4 @@",
+    "+/* Code follows the reader's text size: 0.8125rem is 13px at the default 16px, about 0.8 of the",
+    "+   prose (clamp(1rem, 1.25vw, 1.08rem)). Long lines scroll inside the block, never wrap, so Python",
+    "+   indentation reads as written. Edge shadows (Lea Verou's local/scroll background pattern) show",
+    "+   that more code lies beyond the visible edge; they appear only while the block can scroll. */",
+    "@@ -23,2 +27,9 @@",
+    "-  background: transparent; color: #c9c9c9; font-family: 'JetBrains Mono', 'Fira Code', monospace;",
+    "-  font-size: 12px; line-height: 1.75; white-space: pre; tab-size: 4; text-align: left;",
+    "+  color: #c9c9c9; font-family: 'JetBrains Mono', 'Fira Code', monospace;",
+    "+  font-size: .8125rem; line-height: 1.7; white-space: pre; overflow-wrap: normal; word-break: normal; tab-size: 4; text-align: left;",
+    "+  overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: #6f5a33 #161616;",
+    "+  background:",
+    "+    linear-gradient(to right, #0b0b0b 30%, rgba(11, 11, 11, 0)) left center / 2.5rem 100% no-repeat local,",
+    "+    linear-gradient(to left, #0b0b0b 30%, rgba(11, 11, 11, 0)) right center / 2.5rem 100% no-repeat local,",
+    "+    radial-gradient(farthest-side at 0 50%, rgba(226, 181, 90, .32), rgba(226, 181, 90, 0)) left center / .875rem 100% no-repeat scroll,",
+    "+    radial-gradient(farthest-side at 100% 50%, rgba(226, 181, 90, .32), rgba(226, 181, 90, 0)) right center / .875rem 100% no-repeat scroll,",
+    "+    #0b0b0b;",
+    "@@ -25,0 +37,8 @@",
+    "+/* Inline code written as a bare <code> (lab notes, investigations, disclosures, tables) otherwise",
+    "+   gets the browser's bare `monospace` at a fixed 13px, which ignores the reader's text size.",
+    "+   Zero specificity: the Code component's inline style and any lesson rule still win. */",
+    "+:where(.reader-article code:not(pre code)) { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: .9em; }",
+    "+/* Ligatures would join ==, >=, != and -> into single glyphs; beginners must see the characters",
+    "+   they type. !important because some lesson styles reset fonts with the font shorthand. */",
+    "+.reader-article :is(code, pre, kbd, samp),",
+    "+.lesson-code-downloads__filename { font-variant-ligatures: none !important; font-feature-settings: \"liga\" 0, \"calt\" 0 !important; }"
+   ]
+  }
+ }
+}

@@ -1,0 +1,15 @@
+/* Matplotlib lesson drawings. Text sizes are SVG user units: each drawing is 360 units wide and
+   is capped at 30em, so labels stay at or above 12 CSS px in a phone column and near prose size on desktop.
+   The figure-qualified selectors outrank the shared lab rule that enlarges lab SVG text on phones,
+   which would make these labelled layouts collide. */
+figure.plot-fig { margin: 1.75rem 0; }
+figure.plot-fig svg { display: block; width: 100%; max-width: 30em; height: auto; overflow: visible; }
+figure.plot-fig svg text { font-family: inherit; font-size: 13.5px; fill: #d9d1c2; }
+figure.plot-fig svg text.pf-code { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; }
+figure.plot-fig svg text.pf-muted { fill: #b3ab9b; }
+.plot-fig-key { list-style: none; padding: 0; margin: 1rem 0 0; max-width: 34em; }
+.plot-fig-key li { border-left: 3px solid var(--pf-key, #cfc8b8); padding: 0.15em 0 0.15em 0.7em; margin: 0.55em 0; line-height: 1.6; color: #d7d1c5; }
+.plot-fig-key strong { color: var(--pf-key, #cfc8b8); font-weight: 600; }
+.plot-fig-key code { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 0.85em; overflow-wrap: break-word; }
+.plot-fig-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.9rem 0 0; }
+.plot-fig-readout { margin: 0.8rem 0 0; line-height: 1.7; color: #d7d1c5; }

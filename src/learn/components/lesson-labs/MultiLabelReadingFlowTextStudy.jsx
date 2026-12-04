@@ -122,42 +122,43 @@ export function RecordedTextInventoryFigure() {
     </FlowControls>
     <FlowReadout>Inspecting {family}/{threshold}: {isRecorded ? 'the recorded original selection has validation micro F1 10/11' : 'this declared recipe has no per-choice score retained'}. The recorded original selected test remains chain012/.6: TP {counts.tp}, FP {counts.fp}, FN {counts.fn}, micro F1 {number(counts.micro)}, exact {counts.exact}/8 and Hamming {counts.fp + counts.fn}/24. Inspecting another inventory cell does not generate a fitted outcome.</FlowReadout>
     <MultiLabelCanvas
-      width={1060}
+      width={760}
       height={610}
+      bands={[[0, 66, 430, 40], [0, 140, 306, 75], [300, 140, 460, 75], [0, 212, 386, 160], [376, 212, 384, 160], [0, 395, 458, 95], [458, 440, 302, 40]]}
       title="A literal training message creates lowercase words; four separate two-input joins form only adjacent bigrams, then words and pairs enter the training-only term set"
     >
       <text x={16} y={30}>Separate deterministic training-term construction · not recovered fitted TF–IDF numerical state</text>
-      <text x={16} y={92}>Training row 0: “Python loop raises an exception”</text>
-      <path d="M309,110 V150" fill="none" stroke="#bba4d9" />
+      <text x={16} y={92}>Row 0: “Python loop raises an exception”</text>
+      <path d="M381,110 V150" fill="none" stroke="#bba4d9" />
       {['python', 'loop', 'raises', 'an', 'exception'].map((term, i) => <g key={term}>
-        <rect x={16 + i * 205} y={159} width={189} height={42} fill="#111114" stroke="#bba4d9" />
-        <text x={111 + i * 205} y={187} textAnchor="middle">
+        <rect x={16 + i * 150} y={159} width={130} height={42} fill="#111114" stroke="#bba4d9" />
+        <text x={81 + i * 150} y={187} textAnchor="middle">
           {term}
         </text>
       </g>)}
       {['python loop', 'loop raises', 'raises an', 'an exception'].map((term, i) => {
-        const x = 213.5 + i * 205;
+        const x = 156 + i * 150;
         return <g key={term}>
           <path
-            d={`M${111 + i * 205},201 V226 H${x - 15} V254 M${316 + i * 205},201 V240 H${x + 15} V254 M${x},292 V322`}
+            d={`M${81 + i * 150},201 V226 H${x - 15} V254 M${231 + i * 150},201 V240 H${x + 15} V254 M${x},292 V322`}
             fill="none"
             stroke="#bba4d9"
           />
           <circle cx={x} cy={270} r={22} fill="#111114" stroke="#bba4d9" />
           <text x={x} y={276} textAnchor="middle" className="mlf-small-text">join</text>
-          <rect x={x - 94.5} y={322} width={189} height={42} fill="#111114" stroke="#bba4d9" />
+          <rect x={x - 65} y={322} width={130} height={42} fill="#111114" stroke="#bba4d9" />
           <text x={x} y={350} textAnchor="middle">
             {term}
           </text>
-          <path d={`M${x},364 V404 H531`} fill="none" stroke="#bba4d9" />
+          <path d={`M${x},364 V404 H381`} fill="none" stroke="#bba4d9" />
         </g>;
       })}
-      <path d="M8,151 H1043 V209 H8 Z M8,180 V462 H504 M531,404 V435" fill="none" stroke="#bba4d9" />
+      <path d="M8,151 H754 V209 H8 Z M8,180 V462 H354 M381,404 V435" fill="none" stroke="#bba4d9" />
       <text x={16} y={435}>Keep the five words too</text>
-      <circle cx={531} cy={462} r={27} fill="#111114" stroke="#bba4d9" />
-      <text x={531} y={469} textAnchor="middle">∪</text>
-      <path d="M558,462 H727" fill="none" stroke="#bba4d9" />
-      <text x={745} y={469}>this sentence: 5 words + 4 pairs</text>
+      <circle cx={381} cy={462} r={27} fill="#111114" stroke="#bba4d9" />
+      <text x={381} y={469} textAnchor="middle">∪</text>
+      <path d="M408,462 H452" fill="none" stroke="#bba4d9" />
+      <text x={466} y={469}>this sentence: 5 words + 4 pairs</text>
       <text x={16} y={549}>Merge all 16 literal training messages → sorted {saved.constructedTrainingTerms.length} word/bigram terms.</text>
       <text x={16} y={591}>Validation/test queries may use this constructed set; they contribute no terms to its construction.</text>
     </MultiLabelCanvas>

@@ -1,6 +1,6 @@
-import { Fragment, useId, useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { defaultFoundationMask, encodeFoundationCollections, foundationMaskTargets, groupedTextMembership, labelIdentities, labelOrders, multilabelAllocationTrace, observedFoundationTerms } from '../../data/multilabel-reading-flow-foundation-models.js';
-import { FlowControls, FlowReadout, MultiLabelCanvas, MultiLabelFigure, MultiLabelQuantity, MultiLabelTable, multilabelNumber } from './MultiLabelReadingFlowControls.jsx';
+import { FlowControls, FlowReadout, MultiLabelCanvas, MultiLabelFigure, MultiLabelQuantity, MultiLabelTable, MultiLabelFitTable, multilabelNumber } from './MultiLabelReadingFlowControls.jsx';
 
 const labels = labelIdentities.slice(0, 3);
 
@@ -13,14 +13,14 @@ function Bit({ label, value, unknown = false, selected = false }) {
 }
 
 function MessageCircuit({ row, features, outputs }) {
-  return <MultiLabelCanvas width={600} height={265} title={`${row}: two named feature coordinates reach three independent binary output sockets`}>
+  return <MultiLabelCanvas width={600} height={262} title={`${row}: two named feature coordinates reach three independent binary output sockets`}>
     {['sign_in', 'bill'].map((name, index) => <g key={name}>
       <text x={16} y={50 + index * 95}>{name} = {features[index]}</text>
       <circle cx={185} cy={44 + index * 95} r={10} fill={features[index] ? '#eee8f1' : '#111114'} stroke="#eee8f1" />
       <path d={`M195,${44 + index * 95} H245 V132 H278`} fill="none" stroke="#aca5b4" />
     </g>)}
     <path d="M277,92 V170 M277,132 H319" fill="none" stroke="#eee8f1" />
-    <text x={211} y={225}>one input row</text>
+    <text x={211} y={250}>one input row</text>
     {labels.map((label, index) => <g key={label.id} style={{ color: label.color }}>
       <path d={`M319,132 V${43 + index * 85} H396`} fill="none" stroke={label.color} />
       <circle cx={411} cy={43 + index * 85} r={15} fill={outputs[index] ? label.color : '#111114'} stroke={label.color} />
@@ -136,11 +136,11 @@ export function GroupBoundaryFigure() {
       </div>)}</div>
     </div>)}
     <MultiLabelCanvas width={770} height={220} title="Only training rows teach the text vocabulary; held messages use its frozen feature slots">
-      <text x={16} y={29}>training rows</text><path d="M162,23 H250 V60" fill="none" stroke="#aaa3b1" />
-      <text x={170} y={52}>fit only here ↓</text>
-      <path d="M223,76 H432 M223,68 V98 M432,68 V98" fill="none" stroke="#eee8f1" />
+      <text x={16} y={29}>training rows</text><path d="M162,23 H250 V64" fill="none" stroke="#aaa3b1" />
+      <text x={262} y={52}>fit only here ↓</text>
+      <path d="M223,68 H432 M223,64 V100 M432,64 V100" fill="none" stroke="#eee8f1" />
       <text x={239} y={91}>word₁ · word₂ · …</text>
-      <text x={449} y={91}>frozen vocabulary</text>
+      <text x={449} y={112}>frozen vocabulary</text>
       <text x={16} y={162}>held message</text><path d="M166,156 H327 V112" fill="none" stroke="#aaa3b1" />
       <text x={185} y={193}>look up fixed slots ↑</text>
       <path d="M432,83 H700 M691,76 L700,83 L691,90" fill="none" stroke="#eee8f1" />
@@ -197,11 +197,12 @@ export function ObservedMaskFigure() {
   const state = observedFoundationTerms(mask);
   const row = Math.floor(selected / 3), column = selected % 3;
   return <MultiLabelFigure job="D06" description="Each observation mask cell gates one binary loss and contributes only to its output's observed count">
-    <div className="mlf-table-scroll" tabIndex={0} role="region" aria-label="Aligned target and observation mask cells; pan if needed">
-      <div className="mlf-mask-grid"><span>Row</span>{labels.map(label => <strong key={label.id} style={{ color: label.color }}>{label.name}</strong>)}
-        {foundationMaskTargets.map((values, index) => <Fragment key={index}><strong>M{index + 1}</strong>{values.map((value, output) => <div key={output}><Bit label={labels[output]} value={value} unknown={!mask[index][output]} selected={index * 3 + output === selected} /><span>M={Number(mask[index][output])}</span></div>)}</Fragment>)}
-      </div>
-    </div>
+    <MultiLabelFitTable>
+      <table className="mlf-mask-table"><caption>Targets and observation mask; a hatched question mark is unobserved</caption>
+        <thead><tr><th>Row</th>{labels.map(label => <th key={label.id} style={{ color: label.color }}>{label.name}</th>)}</tr></thead>
+        <tbody>{foundationMaskTargets.map((values, index) => <tr key={index}><th scope="row">M{index + 1}</th>{values.map((value, output) => <td key={output}><Bit label={labels[output]} value={value} unknown={!mask[index][output]} selected={index * 3 + output === selected} /> M={Number(mask[index][output])}</td>)}</tr>)}</tbody>
+      </table>
+    </MultiLabelFitTable>
     <MultiLabelCanvas width={830} height={470} title="Three rows pass through explicit zero-or-one mask gates into three separate output loss sums and counts">
       <defs><pattern id={pattern} width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0,7 L7,0" stroke="#a8a0b2" /></pattern></defs>
       {labels.map((label, output) => <g key={label.id} style={{ color: label.color }}>

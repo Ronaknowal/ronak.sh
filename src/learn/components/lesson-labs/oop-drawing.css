@@ -1,0 +1,65 @@
+/* Names-and-objects drawings for the object-oriented programming lesson.
+   Every size is in em so labels follow the reader's text size. */
+.oopd { position: relative; margin: 1.6em 0 .5em; min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .2em 0 .4em; color: #e4dfd2;
+  --oopd-a: #e8b85c; --oopd-b: #8fbbec; --oopd-c: #bba8ee; --oopd-n: #b9b2a3; --oopd-hot: #fff1cf; }
+.oopd__grid { display: grid; width: max-content; font-family: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace; font-size: calc(.8em * var(--oopd-fit, 1)); line-height: 1.4; column-gap: 3.4em; row-gap: 1.9em; align-items: start; justify-items: stretch; padding: .3em 4.2em .3em 0; }
+.oopd__arrows { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+
+.oopd-box { position: relative; z-index: 1; min-width: max-content; border: 1px solid var(--tone); background: #121214; color: #ebe6da; }
+.oopd-tone-a { --tone: var(--oopd-a); } .oopd-tone-b { --tone: var(--oopd-b); } .oopd-tone-c { --tone: var(--oopd-c); } .oopd-tone-n { --tone: var(--oopd-n); }
+.oopd-box__title { padding: .32em .75em .3em; border-bottom: 1px solid #3b3934; color: var(--tone); font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: .9em; letter-spacing: .02em; width: 0; min-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+.oopd-box--frame { border-left-width: .3em; background: #17161a; }
+.oopd-box--frame .oopd-box__title { color: #f0e4c8; }
+.oopd-box--wrap { min-width: 0; max-width: 17em; }
+.oopd-box--wrap .oopd-box__title, .oopd-box--wrap .oopd-row { white-space: normal; }
+.oopd-box.is-active { box-shadow: 0 0 0 .16em var(--oopd-hot); }
+.oopd-box.is-muted { opacity: .45; }
+.oopd-box.is-hidden { visibility: hidden; }
+
+.oopd-dict-label { padding: .3em .75em 0; color: #a8a296; font-size: .82em; }
+.oopd-row { display: flex; align-items: center; justify-content: space-between; gap: 1.1em; padding: .22em .75em; white-space: nowrap; }
+.oopd-row:last-child { padding-bottom: .42em; }
+.oopd-row__key { color: #c9c2b2; }
+.oopd-row__value { margin-left: auto; color: #f1ecdf; }
+.oopd-row--link { border-bottom: 1px dashed #4a4741; padding-block: .3em; color: #b4aca0; }
+.oopd-row--link .oopd-row__key { color: var(--oopd-c); }
+.oopd-row.is-active { background: #2f2a1f; box-shadow: inset .22em 0 var(--oopd-hot); }
+.oopd-row.is-active .oopd-row__key, .oopd-row.is-active .oopd-row__value { color: var(--oopd-hot); }
+.oopd-row.is-miss { outline: 1px dashed var(--oopd-hot); outline-offset: -2px; }
+.oopd-row.is-miss .oopd-row__value { color: var(--oopd-hot); }
+.oopd-row.is-fresh .oopd-row__value { color: var(--oopd-hot); }
+.oopd-port { flex: none; width: .62em; height: .62em; border-radius: 50%; background: var(--tone, #ddd); }
+.oopd-row--link .oopd-port { background: var(--oopd-c); }
+
+.oopd-names { display: flex; flex-direction: column; align-items: flex-end; gap: .9em; padding-top: 1.8em; }
+.oopd-names--stack { flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: flex-start; gap: .4em 1.4em; padding-top: 0; }
+.oopd-names code { font-family: inherit; padding: .12em .4em; color: #f0dfb4; background: none; border: 1px solid transparent; font-size: 1em; }
+.oopd-names code.is-active { border-color: var(--oopd-hot); color: var(--oopd-hot); }
+
+.oopd-cells { display: inline-flex; flex-wrap: nowrap; }
+.oopd-cell { min-width: 2.2em; padding: .12em .45em; border: 1px solid #6c675c; text-align: center; color: #f1ecdf; }
+.oopd-cell + .oopd-cell { border-left: 0; }
+.oopd-cell--empty { color: #a8a296; border-style: dashed; font-style: italic; }
+.oopd-cell.is-fresh { color: #19160f; background: var(--oopd-hot); border-color: var(--oopd-hot); }
+.oopd-list-body { padding: .4em .75em .5em; }
+
+.oopd-arrow { fill: none; }
+.oopd-arrow__line { fill: none; stroke: #d3cab7; stroke-width: 1.6; }
+.oopd-arrow__head { fill: #d3cab7; stroke: none; }
+.oopd-arrow--class .oopd-arrow__line, .oopd-arrow--base .oopd-arrow__line { stroke: var(--oopd-c, #bba8ee); stroke-dasharray: 5 4; }
+.oopd-arrow--class .oopd-arrow__head, .oopd-arrow--base .oopd-arrow__head { fill: var(--oopd-c, #bba8ee); }
+.oopd-arrow--call .oopd-arrow__line { stroke: #e8b85c; }
+.oopd-arrow--call .oopd-arrow__head { fill: #e8b85c; }
+.oopd-arrow--return .oopd-arrow__line { stroke: #e8b85c; stroke-dasharray: 2 4; stroke-linecap: round; }
+.oopd-arrow--return .oopd-arrow__head { fill: #e8b85c; }
+.oopd-arrow.is-active .oopd-arrow__line { stroke: var(--oopd-hot, #fff1cf); stroke-width: 2.8; }
+.oopd-arrow.is-active .oopd-arrow__head { fill: var(--oopd-hot, #fff1cf); }
+.oopd-arrow.is-muted { opacity: .5; }
+
+.oopd-key { display: flex; flex-wrap: wrap; gap: .3em 1.6em; margin: .7em 0 0; font-size: .9em; color: #c9c2b2; line-height: 1.6; }
+.oopd-key__item { display: inline-flex; align-items: center; gap: .5em; }
+.oopd-key svg { width: 2.6em; height: .7em; flex: none; overflow: visible; }
+.oopd-key .oopd-arrow__line { stroke-width: 1.6; }
+
+/* Keep == and != as separate characters in a lesson that contrasts = with ==. */
+.oop-lesson code, .oopd__grid, .oopd__grid code { font-variant-ligatures: none; }

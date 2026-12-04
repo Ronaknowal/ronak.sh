@@ -1,0 +1,226 @@
+{
+ "server": "vite preview of dist-fix-recsys on :7004, Edge persistent profile with default_font_size 32",
+ "widths": {
+  "390": {
+   "rootFont": "32px",
+   "consoleErrors": [],
+   "pageOverflow": 0,
+   "topicPanningRegions": [],
+   "sharedNeuralTablePans": 7,
+   "svgDrawings": 22,
+   "smallestSvgLabelPx": [
+    12.64,
+    "D13a"
+   ],
+   "svgDefects": [],
+   "rawNotationOutsideSetNotation": [],
+   "sweepStatesWithDrawingDefects": [
+    {
+     "job": "D17",
+     "state": {
+      "kind": "range",
+      "r": 0,
+      "v": "-4"
+     },
+     "issues": {
+      "svgs": [
+       {
+        "fig": "D17",
+        "minFont": [
+         13.61,
+         "p′"
+        ],
+        "outside": [],
+        "textText": [],
+        "textStroke": [
+         "q′ × line"
+        ]
+       }
+      ],
+      "pans": [],
+      "rawText": [],
+      "pageOverflow": 0
+     }
+    },
+    {
+     "job": "D17",
+     "state": {
+      "kind": "range",
+      "r": 0,
+      "v": "4"
+     },
+     "issues": {
+      "svgs": [
+       {
+        "fig": "D17",
+        "minFont": [
+         13.61,
+         "p′"
+        ],
+        "outside": [],
+        "textText": [],
+        "textStroke": [
+         "p′ × line"
+        ]
+       }
+      ],
+      "pans": [],
+      "rawText": [],
+      "pageOverflow": 0
+     }
+    }
+   ]
+  },
+  "768": {
+   "rootFont": "32px",
+   "consoleErrors": [],
+   "pageOverflow": 0,
+   "topicPanningRegions": [],
+   "sharedNeuralTablePans": 3,
+   "svgDrawings": 22,
+   "smallestSvgLabelPx": [
+    16.33,
+    "D47"
+   ],
+   "svgDefects": [],
+   "rawNotationOutsideSetNotation": [],
+   "sweepStatesWithDrawingDefects": [
+    {
+     "job": "D17",
+     "state": {
+      "kind": "range",
+      "r": 0,
+      "v": "-4"
+     },
+     "issues": {
+      "svgs": [
+       {
+        "fig": "D17",
+        "minFont": [
+         26.88,
+         "p′"
+        ],
+        "outside": [],
+        "textText": [],
+        "textStroke": [
+         "q′ × line"
+        ]
+       }
+      ],
+      "pans": [],
+      "rawText": [],
+      "pageOverflow": 0
+     }
+    },
+    {
+     "job": "D17",
+     "state": {
+      "kind": "range",
+      "r": 0,
+      "v": "4"
+     },
+     "issues": {
+      "svgs": [
+       {
+        "fig": "D17",
+        "minFont": [
+         26.88,
+         "p′"
+        ],
+        "outside": [],
+        "textText": [],
+        "textStroke": [
+         "p′ × line"
+        ]
+       }
+      ],
+      "pans": [],
+      "rawText": [],
+      "pageOverflow": 0
+     }
+    }
+   ]
+  },
+  "1280": {
+   "rootFont": "32px",
+   "consoleErrors": [],
+   "pageOverflow": 0,
+   "topicPanningRegions": [],
+   "sharedNeuralTablePans": 1,
+   "svgDrawings": 22,
+   "smallestSvgLabelPx": [
+    16.33,
+    "D47"
+   ],
+   "svgDefects": [],
+   "rawNotationOutsideSetNotation": [],
+   "sweepStatesWithDrawingDefects": [
+    {
+     "job": "D17",
+     "state": {
+      "kind": "range",
+      "r": 0,
+      "v": "-4"
+     },
+     "issues": {
+      "svgs": [
+       {
+        "fig": "D17",
+        "minFont": [
+         29.56,
+         "q′"
+        ],
+        "outside": [],
+        "textText": [],
+        "textStroke": [
+         "q′ × line"
+        ]
+       }
+      ],
+      "pans": [],
+      "rawText": [],
+      "pageOverflow": 0
+     }
+    },
+    {
+     "job": "D17",
+     "state": {
+      "kind": "range",
+      "r": 0,
+      "v": "4"
+     },
+     "issues": {
+      "svgs": [
+       {
+        "fig": "D17",
+        "minFont": [
+         29.56,
+         "q′"
+        ],
+        "outside": [],
+        "textText": [],
+        "textStroke": [
+         "p′ × line"
+        ]
+       }
+      ],
+      "pans": [],
+      "rawText": [],
+      "pageOverflow": 0
+     }
+    }
+   ]
+  }
+ },
+ "recheckAfterPlaneLabelFix": {
+  "390": {
+   "svgDefects": [],
+   "sweepDefects": []
+  },
+  "768": {
+   "svgDefects": [],
+   "sweepDefects": []
+  }
+ },
+ "sweep": "every range control at min, max and initial value plus the first eight options of each select, per figure, then Reset"
+}

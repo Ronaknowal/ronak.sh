@@ -1,0 +1,758 @@
+{
+ "url": "http://localhost:7055/learn/topic/agent-workflow-frameworks-crewai-autogen-langgraph",
+ "widths": {
+  "390": {
+   "htmlFont": "32px",
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "column": 350,
+   "cut": {
+    "words": [],
+    "wordsInScrollers": 2
+   },
+   "tables": [
+    {
+     "mode": "cards",
+     "overflow": 0
+    },
+    {
+     "mode": "cards",
+     "overflow": 0
+    }
+   ],
+   "drawings": [
+    {
+     "name": "Workflow graph: start, plan writes the proposal, a",
+     "width": 349,
+     "height": 388,
+     "minLabel": 13.409
+    },
+    {
+     "name": "Two stores side by side, time running down. 2 deli",
+     "width": 349,
+     "height": 452,
+     "minLabel": 13.7764
+    },
+    {
+     "name": "One transaction in the effect store: BEGIN IMMEDIA",
+     "width": 349,
+     "height": 429,
+     "minLabel": 13.7195
+    },
+    {
+     "name": "The LangGraph programme in three checkpointer sess",
+     "width": 349,
+     "height": 368,
+     "minLabel": 13.5092
+    },
+    {
+     "name": "Three updates arrive in this order: e1 from the do",
+     "width": 350,
+     "height": 267,
+     "minLabel": 18.7206
+    }
+   ],
+   "defaultIssues": [
+    "literal:null"
+   ],
+   "minLabel": 13.409,
+   "labs": [
+    {
+     "lab": 0,
+     "states": 32,
+     "minLabel": 13.409,
+     "heights": [
+      388,
+      388
+     ],
+     "issueCount": 0,
+     "issues": [],
+     "controls": [
+      {
+       "control": "Reviewer: approve",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Reviewer: reject",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Transient failures before success: 0",
+       "changedDrawings": 1,
+       "distance": 262
+      },
+      {
+       "control": "Transient failures before success: 1",
+       "changedDrawings": 1,
+       "distance": 262
+      },
+      {
+       "control": "Transient failures before success: 2",
+       "changedDrawings": 1,
+       "distance": 262
+      },
+      {
+       "control": "Transient failures before success: 3",
+       "changedDrawings": 1,
+       "distance": 262
+      },
+      {
+       "control": "Attempt limit: 1",
+       "changedDrawings": 1,
+       "distance": 403
+      },
+      {
+       "control": "Attempt limit: 2",
+       "changedDrawings": 1,
+       "distance": 403
+      },
+      {
+       "control": "Attempt limit: 3",
+       "changedDrawings": 1,
+       "distance": 403
+      },
+      {
+       "control": "Attempt limit: 4",
+       "changedDrawings": 1,
+       "distance": 403
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 474,
+      "drawingHeight": 388,
+      "screen": 844
+     },
+     "buttonsClipped": []
+    },
+    {
+     "lab": 1,
+     "states": 24,
+     "minLabel": 13.7764,
+     "heights": [
+      220,
+      621
+     ],
+     "issueCount": 0,
+     "issues": [],
+     "controls": [
+      {
+       "control": "Delivery 1 crashes: before effect",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Delivery 1 crashes: after effect",
+       "changedDrawings": 1,
+       "distance": 157
+      },
+      {
+       "control": "Delivery 1 crashes: after checkpoint",
+       "changedDrawings": 1,
+       "distance": 240
+      },
+      {
+       "control": "Deliveries: 1",
+       "changedDrawings": 1,
+       "distance": 381
+      },
+      {
+       "control": "Deliveries: 2",
+       "changedDrawings": 1,
+       "distance": 381
+      },
+      {
+       "control": "Deliveries: 3",
+       "changedDrawings": 1,
+       "distance": 381
+      },
+      {
+       "control": "Deliveries: 4",
+       "changedDrawings": 1,
+       "distance": 381
+      },
+      {
+       "control": "Effect store: checks the key",
+       "changedDrawings": 1,
+       "distance": 522
+      },
+      {
+       "control": "Effect store: no key check",
+       "changedDrawings": 1,
+       "distance": 605
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 675,
+      "drawingHeight": 452,
+      "screen": 844
+     },
+     "buttonsClipped": []
+    }
+   ],
+   "errors": []
+  },
+  "768": {
+   "htmlFont": "32px",
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "column": 691,
+   "cut": {
+    "words": [],
+    "wordsInScrollers": 2
+   },
+   "tables": [
+    {
+     "mode": "table",
+     "overflow": 0
+    },
+    {
+     "mode": "cards",
+     "overflow": 0
+    }
+   ],
+   "drawings": [
+    {
+     "name": "Workflow graph: start, plan writes the proposal, a",
+     "width": 550,
+     "height": 617,
+     "minLabel": 21.3333
+    },
+    {
+     "name": "Two stores side by side, time running down. 2 deli",
+     "width": 444,
+     "height": 577,
+     "minLabel": 17.6
+    },
+    {
+     "name": "One transaction in the effect store: BEGIN IMMEDIA",
+     "width": 538,
+     "height": 666,
+     "minLabel": 21.3333
+    },
+    {
+     "name": "The LangGraph programme in three checkpointer sess",
+     "width": 546,
+     "height": 581,
+     "minLabel": 21.3333
+    },
+    {
+     "name": "Three updates arrive in this order: e1 from the do",
+     "width": 397,
+     "height": 304,
+     "minLabel": 21.3333
+    }
+   ],
+   "defaultIssues": [
+    "literal:null"
+   ],
+   "minLabel": 17.6,
+   "labs": [
+    {
+     "lab": 0,
+     "states": 32,
+     "minLabel": 21.3333,
+     "heights": [
+      617,
+      617
+     ],
+     "issueCount": 0,
+     "issues": [],
+     "controls": [
+      {
+       "control": "Reviewer: approve",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Reviewer: reject",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Transient failures before success: 0",
+       "changedDrawings": 1,
+       "distance": 214
+      },
+      {
+       "control": "Transient failures before success: 1",
+       "changedDrawings": 1,
+       "distance": 214
+      },
+      {
+       "control": "Transient failures before success: 2",
+       "changedDrawings": 1,
+       "distance": 214
+      },
+      {
+       "control": "Transient failures before success: 3",
+       "changedDrawings": 1,
+       "distance": 214
+      },
+      {
+       "control": "Attempt limit: 1",
+       "changedDrawings": 1,
+       "distance": 355
+      },
+      {
+       "control": "Attempt limit: 2",
+       "changedDrawings": 1,
+       "distance": 355
+      },
+      {
+       "control": "Attempt limit: 3",
+       "changedDrawings": 1,
+       "distance": 355
+      },
+      {
+       "control": "Attempt limit: 4",
+       "changedDrawings": 1,
+       "distance": 355
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 426,
+      "drawingHeight": 617,
+      "screen": 1024
+     },
+     "buttonsClipped": []
+    },
+    {
+     "lab": 1,
+     "states": 24,
+     "minLabel": 17.6,
+     "heights": [
+      281,
+      793
+     ],
+     "issueCount": 0,
+     "issues": [],
+     "controls": [
+      {
+       "control": "Delivery 1 crashes: before effect",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Delivery 1 crashes: after effect",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Delivery 1 crashes: after checkpoint",
+       "changedDrawings": 1,
+       "distance": 157
+      },
+      {
+       "control": "Deliveries: 1",
+       "changedDrawings": 1,
+       "distance": 298
+      },
+      {
+       "control": "Deliveries: 2",
+       "changedDrawings": 1,
+       "distance": 298
+      },
+      {
+       "control": "Deliveries: 3",
+       "changedDrawings": 1,
+       "distance": 298
+      },
+      {
+       "control": "Deliveries: 4",
+       "changedDrawings": 1,
+       "distance": 298
+      },
+      {
+       "control": "Effect store: checks the key",
+       "changedDrawings": 1,
+       "distance": 438
+      },
+      {
+       "control": "Effect store: no key check",
+       "changedDrawings": 1,
+       "distance": 438
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 509,
+      "drawingHeight": 577,
+      "screen": 1024
+     },
+     "buttonsClipped": []
+    }
+   ],
+   "errors": []
+  },
+  "1280": {
+   "htmlFont": "32px",
+   "scrollWidth": 1280,
+   "clientWidth": 1280,
+   "column": 760,
+   "cut": {
+    "words": [],
+    "wordsInScrollers": 2
+   },
+   "tables": [
+    {
+     "mode": "table",
+     "overflow": 0
+    },
+    {
+     "mode": "table",
+     "overflow": 0
+    }
+   ],
+   "drawings": [
+    {
+     "name": "Workflow graph: start, plan writes the proposal, a",
+     "width": 550,
+     "height": 617,
+     "minLabel": 21.3333
+    },
+    {
+     "name": "Two stores side by side, time running down. 2 deli",
+     "width": 444,
+     "height": 577,
+     "minLabel": 17.6
+    },
+    {
+     "name": "One transaction in the effect store: BEGIN IMMEDIA",
+     "width": 538,
+     "height": 666,
+     "minLabel": 21.3333
+    },
+    {
+     "name": "The LangGraph programme in three checkpointer sess",
+     "width": 546,
+     "height": 581,
+     "minLabel": 21.3333
+    },
+    {
+     "name": "Three updates arrive in this order: e1 from the do",
+     "width": 397,
+     "height": 304,
+     "minLabel": 21.3333
+    }
+   ],
+   "defaultIssues": [
+    "literal:null"
+   ],
+   "minLabel": 17.6,
+   "labs": [
+    {
+     "lab": 0,
+     "states": 32,
+     "minLabel": 21.3333,
+     "heights": [
+      617,
+      617
+     ],
+     "issueCount": 0,
+     "issues": [],
+     "controls": [
+      {
+       "control": "Reviewer: approve",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Reviewer: reject",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Transient failures before success: 0",
+       "changedDrawings": 1,
+       "distance": 214
+      },
+      {
+       "control": "Transient failures before success: 1",
+       "changedDrawings": 1,
+       "distance": 214
+      },
+      {
+       "control": "Transient failures before success: 2",
+       "changedDrawings": 1,
+       "distance": 214
+      },
+      {
+       "control": "Transient failures before success: 3",
+       "changedDrawings": 1,
+       "distance": 214
+      },
+      {
+       "control": "Attempt limit: 1",
+       "changedDrawings": 1,
+       "distance": 355
+      },
+      {
+       "control": "Attempt limit: 2",
+       "changedDrawings": 1,
+       "distance": 355
+      },
+      {
+       "control": "Attempt limit: 3",
+       "changedDrawings": 1,
+       "distance": 355
+      },
+      {
+       "control": "Attempt limit: 4",
+       "changedDrawings": 1,
+       "distance": 355
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 426,
+      "drawingHeight": 617,
+      "screen": 900
+     },
+     "buttonsClipped": []
+    },
+    {
+     "lab": 1,
+     "states": 24,
+     "minLabel": 17.6,
+     "heights": [
+      281,
+      793
+     ],
+     "issueCount": 0,
+     "issues": [],
+     "controls": [
+      {
+       "control": "Delivery 1 crashes: before effect",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Delivery 1 crashes: after effect",
+       "changedDrawings": 1,
+       "distance": 74
+      },
+      {
+       "control": "Delivery 1 crashes: after checkpoint",
+       "changedDrawings": 1,
+       "distance": 157
+      },
+      {
+       "control": "Deliveries: 1",
+       "changedDrawings": 1,
+       "distance": 298
+      },
+      {
+       "control": "Deliveries: 2",
+       "changedDrawings": 1,
+       "distance": 298
+      },
+      {
+       "control": "Deliveries: 3",
+       "changedDrawings": 1,
+       "distance": 298
+      },
+      {
+       "control": "Deliveries: 4",
+       "changedDrawings": 1,
+       "distance": 298
+      },
+      {
+       "control": "Effect store: checks the key",
+       "changedDrawings": 1,
+       "distance": 438
+      },
+      {
+       "control": "Effect store: no key check",
+       "changedDrawings": 1,
+       "distance": 438
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 509,
+      "drawingHeight": 577,
+      "screen": 900
+     },
+     "buttonsClipped": []
+    }
+   ],
+   "errors": []
+  }
+ },
+ "text": {
+  "rawNotation": [
+   "f repeating the change.durable_workflow.pyLoading program…Do",
+   "ading program…Download durable_workflow.py is the transactio",
+   "only), it prints:Outputdurable_workflow-output.txtCopyDownlo",
+   "r or separate fields.langgraph_workflow.pyLoading program…Do",
+   "ing program…Download langgraph_workflow.pybashinstall_and_ru",
+   "nggraph_workflow.pybashinstall_and_run.shCopyDownloadSave bo",
+   "aph_workflow.pybashinstall_and_run.shCopyDownloadSave both f",
+   "t a standalone program.durable_workflow.pyDownload durable_w",
+   "le_workflow.pyDownload durable_workflow.pyDownloadlanggraph_",
+   "e_workflow.pyDownloadlanggraph_workflow.pyDownload langgraph",
+   "_workflow.pyDownload langgraph_workflow.pyDownloadinstall_an",
+   "aph_workflow.pyDownloadinstall_and_run.shbash exampleDownloa",
+   "workflow.pyDownloadinstall_and_run.shbash exampleDownload○ M"
+  ],
+  "processWords": [
+   "angGraph examples run in your own environment.Change the ava",
+   "eted action. The hard part is preserving a trustworthy accou",
+   "l tools, whose safeguards and authorization must be stronger",
+   " does not prove the action is authorized, sensible or safe.T",
+   " invalid amount or a rejected authorization needs correction",
+   "tionAudit eventWho requested, authorized and observed the ac",
+   "receipt can masquerade as the new request. Persist the appro",
+   "age: completecheckpoint store,own transactionViolet steps ru",
+   " but neither encrypted nor an authorization system.The guara",
+   "each field has one sequential owner. Concurrent branches upd",
+   "closes it again, and builds a new graph object each time. Th",
+   " maintenance mode and directs new work toward Microsoft Agen",
+   "on time. Keep credentials and authorization in the applicati",
+   "ansitions, proposal identity, authorization, tool request ke",
+   "pt, counter 1; the checkpoint now contradicts the effect sto",
+   "the service documents that an accepted request appears in th",
+   "ose can still change while an earlier request is in flight?S",
+   "pt and save complete, with no new request. No booking: the t",
+   "licates through the service's own cancellation. The remote s",
+   "ing. Move the notice into its own node between and : that n"
+  ],
+  "runOns": [
+   "cs on this routeLearning compass10 sectionsMake multi-step w",
+   " tool callapply→ receiptattempts123retrylimitfailedno effect",
+   "ransient failures before success0123Attempt limit1234Attempt",
+   " before success0123Attempt limit1234Attempt 1 failed before ",
+   "torecounter, receiptsdelivery 1read: readycounter 0 → 1recei",
+   "ivery 1read: readycounter 0 → 1receipt storedprocess crashes",
+   "storedprocess crashesdelivery 2read: readyreceipt foundcount",
+   "adyreceipt foundcounter stays 1save: completeat the endstage",
+   "effectafter checkpointDeliveries1234Effect storechecks the k",
+   "int: paused at approvecounter 0close, reopen SqliteSaver2 · ",
+   "can:updates, in arrival ordere1docse2ticketse2againappend re",
+   "dates, in arrival ordere1docse2ticketse2againappend reducere",
+   " arrival ordere1docse2ticketse2againappend reducere1e2e2merg",
+   "ketse2againappend reducere1e2e2merge by event IDe1e2—Cyan ce"
+  ],
+  "leftRight": [
+   " sensible or safe.The drawing below is that workflow as a gr",
+   "er, and the retry loop on the left of apply runs once: attem",
+   " crash window is still there, below the box. What changed is",
+   " the two programmes; the labs above do not contain their inp",
+   "ion, labs, code and exercises above are self-contained.Code "
+  ]
+ },
+ "leaks": [
+  {
+   "task": 1,
+   "hits": []
+  },
+  {
+   "task": 2,
+   "hits": [
+    "receipt store … ounter, receiptsdelivery 1read: readycounter 0 → 1receipt storedprocess crashesdelivery 2r"
+   ]
+  },
+  {
+   "task": 3,
+   "hits": [
+    "notice … ndaries.AutoGen official repository — maintenance notice and successor guidance, as of 28 "
+   ]
+  }
+ ],
+ "practiceText": "7. Practice: recover without guessing\n\nSolve these on paper or against local copies of the two programmes; the labs above do not contain their inputs.\n\n1. Two reviewers answer at once\n\nTwo workers run the scratch coordinator against the same runs.sqlite and effects.sqlite, and the counter starts at 0. Run ticket-9 is awaiting approval. Worker A handles a rejection, advance('ticket-9', approval=False); worker B handles an approval, advance('ticket-9', approval=True). Both load the checkpoint before either saves. Trace two orders: (a) A saves before B; (b) B finishes its apply and its final save before A saves. For each, give the final stage, whether the checkpoint holds a receipt, and the counter. Then change save so that the second writer finds out.\n\nHint\n\nadvance loads the state once and later writes its whole state object back, and save is an upsert with no condition.\n\nSolution\n\n(a) A saves rejected. B, still holding the state it loaded, saves ready, applies (counter 0 → 1) and saves complete with the receipt. Final: complete, with a receipt, counter 1; the rejection was overwritten without a trace. (b) B saves ready, applies (counter 1) and saves complete; A then saves rejected. Final: rejected, no receipt, counter 1; the checkpoint now contradicts the effect store. Add a version column and make every save conditional, UPDATE runs SET state = ?, version = version + 1 WHERE id = ? AND version = ?, then require exactly one changed row. The loser's update changes nothing, so it reloads and finds that the stage has moved on. In (a) B then stops at rejected and the counter stays 0; in (b) A finds complete and reports a late rejection instead of saving it.\n\n2. Book a courier without an idempotency key\n\nA workflow books a courier pickup through a remote API that has no idempotency key. Each booking does accept a client reference of your choice, and a search by reference returns every booking made with it; the service documents that an accepted request appears in that search within 60 seconds. For run ship-41 the first booking request timed out after 30 seconds, and the checkpoint says ready. What must be stored before the first request, and what should recovery do for each answer the search can give?\n\nHint\n\nThe search can return no booking, one booking or more than one. Which of those can still change while an earlier request is in flight?\n\nSolution\n\nBefore the first request, save a reference derived from the run, such as ship-41:pickup:v1, in the checkpoint, and send that same reference on every attempt; a fresh reference per attempt would make the search useless. On recovery, search by the reference. One booking: record it as the receipt and save complete, with no new request. No booking: the timeout came after 30 seconds, inside the 60-second window, so absence is not yet evidence; wait until 60 seconds after the last request, search again, and only then send one more request with the same reference. Two or more bookings, or a search that keeps failing: stop, mark the run for a person, and cancel duplicates through the service's own cancellation. The remote search acts as the receipt store; the local checkpoint cannot decide any of these cases.\n\n3. A notice before the interrupt\n\nA colleague adds send_review_notice(state['run_id']) as the first line of approve in langgraph_workflow.py, before interrupt. Nothing else in the programme changes: ticket-1 is paused, resumed with True (apply commits and raises) and finished with invoke(None, config); ticket-2 is paused and resumed with False. How many notices does each ticket send, and where should the notice go so that each ticket sends one?\n\nHint\n\nList the node bodies that start in each call, for both tickets.\n\nSolution\n\nTwo per ticket, four in all. approve starts in the first invoke and starts again from its first line when the run is resumed, for ticket-1 and ticket-2 alike; invoke(None, config) reruns only apply, so it sends nothing. Move the notice into its own node between plan and approve: that node finishes and its step is checkpointed before approve pauses, so resuming reruns approve alone and each ticket sends one notice (checked with langgraph 1.0.9 and its in-memory checkpointer). A crash inside the notice node after sending, but before its step is saved, would still send twice, so also give the notice a stable key such as ticket-1:notice:v1 if the messaging service can deduplicate on it.",
+ "errors": [],
+ "independent": {
+  "labelcheck-out-390": {
+   "page": {
+    "svgs": 5,
+    "texts": 104,
+    "issues": []
+   },
+   "labs": [],
+   "errors": []
+  },
+  "labelcheck-out-768": {
+   "page": {
+    "svgs": 5,
+    "texts": 104,
+    "issues": []
+   },
+   "labs": [],
+   "errors": []
+  },
+  "labelcheck-out-1280": {
+   "page": {
+    "svgs": 5,
+    "texts": 104,
+    "issues": []
+   },
+   "labs": [],
+   "errors": []
+  },
+  "labelcheck-fill-out-390": {
+   "page": {
+    "svgs": 5,
+    "texts": 104,
+    "issues": []
+   },
+   "labs": [
+    {
+     "label": "Follow a bounded action through approval",
+     "states": 13,
+     "issues": []
+    },
+    {
+     "label": "Separate a saved checkpoint from a commi",
+     "states": 12,
+     "issues": []
+    }
+   ],
+   "errors": []
+  },
+  "labelcheck-fill-out-768": {
+   "page": {
+    "svgs": 5,
+    "texts": 104,
+    "issues": []
+   },
+   "labs": [
+    {
+     "label": "Follow a bounded action through approval",
+     "states": 13,
+     "issues": []
+    },
+    {
+     "label": "Separate a saved checkpoint from a commi",
+     "states": 12,
+     "issues": []
+    }
+   ],
+   "errors": []
+  },
+  "labelcheck-fill-out-1280": {
+   "page": {
+    "svgs": 5,
+    "texts": 104,
+    "issues": []
+   },
+   "labs": [
+    {
+     "label": "Follow a bounded action through approval",
+     "states": 13,
+     "issues": []
+    },
+    {
+     "label": "Separate a saved checkpoint from a commi",
+     "states": 12,
+     "issues": []
+    }
+   ],
+   "errors": []
+  }
+ }
+}

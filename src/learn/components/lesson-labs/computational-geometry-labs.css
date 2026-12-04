@@ -1,17 +1,23 @@
-.geometry-lab {
-  margin: 1.8rem 0;
-  padding: clamp(.85rem, 2vw, 1.4rem);
-  border: 1px solid #41443e;
-  background: #10140f;
-  border-radius: 6px;
+/* Computational geometry: figures and labs sit inline in the reading flow (no frame, fill or banner).
+   Text follows the reader's size (rem). Neutral charcoal and sand structure; amber for the first
+   segment, active chain, counted edge and positive terms; blue for the second segment, finished
+   chain, query ray and negative terms. No green or olive. */
+.geometry-lab, .geometry-figure {
+  margin: 1.6em 0;
+  padding: 0;
   min-width: 0;
+  color: #ddd6c9;
+  font-size: .9375rem;
+  line-height: 1.6;
 }
+
+.geometry-lab *, .geometry-figure * { box-sizing: border-box; }
 
 .geometry-calculation {
   margin: 1.4rem 0;
   padding: 1rem;
   border-left: 2px solid #b99b52;
-  background: #11150e;
+  background: #151412;
   color: #eed697;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -26,260 +32,218 @@
   font: inherit;
 }
 
-.geometry-lab h3 {
-  margin-top: 0;
-}
+.geometry-lab p, .geometry-figure p { margin: .6em 0; }
 
-.geometry-lab p {
-  line-height: 1.65;
-}
-
-.geometry-lab label {
-  display: grid;
-  gap: .5rem;
-  margin: .8rem 0;
-  color: #dddccf;
-}
-
-.geometry-lab input[type="range"] {
-  width: 100%;
-  min-height: 32px;
-  accent-color: #e1b45c;
-}
-
-.geometry-lab input[type="checkbox"] {
-  accent-color: #e1b45c;
-  width: 18px;
-  height: 18px;
-}
-
-.geometry-lab label.geometry-toggle {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  min-height: 44px;
-}
-
-.geometry-lab select, .geometry-lab textarea {
-  width: 100%;
-  min-width: 0;
-  padding: .7rem;
-  border: 1px solid #687260;
-  border-radius: 3px;
-  background: #181e16;
-  color: #f0e8d8;
-  font: inherit;
-  font-size: .9rem;
-}
-
-.geometry-lab textarea {
-  resize: vertical;
-  line-height: 1.6;
-}
-
-.geometry-actions, .geometry-controls {
+/* One control row under the drawing. */
+.geometry-row {
   display: flex;
   flex-wrap: wrap;
-  gap: .65rem 1rem;
-  margin: 1rem 0;
+  gap: .5em .75em;
+  align-items: end;
+  margin: .75em 0;
 }
 
-.geometry-controls label {
-  flex: 1 1 170px;
-}
-
-.geometry-lab button {
-  min-height: 44px;
-  padding: .55rem .7rem;
-  border: 1px solid #71674a;
-  border-radius: 3px;
-  background: #171b14;
-  color: #ecc879;
-  font: inherit;
+.geometry-field {
+  flex: 1 1 10em;
+  display: grid;
+  gap: .2em;
+  min-width: 0;
+  max-width: 100%;
   font-size: .875rem;
-  cursor: pointer;
+  color: #d8cfbf;
 }
 
-.geometry-lab button:disabled {
-  color: #92988b;
-  border-color: #454d40;
-  cursor: default;
+.geometry-slider { flex: 1 1 9em; }
+.geometry-slider input { width: 100%; }
+.geometry-wide { flex: 1 1 100%; margin: .75em 0; }
+
+.geometry-lab input[type="range"] {
+  min-height: 44px;
+  accent-color: #e1b45c;
 }
 
-.geometry-lab :focus-visible {
-  outline: 2px solid #f1cb77;
-  outline-offset: 4px;
+.geometry-lab :is(button, select, textarea) {
+  min-height: 44px;
+  max-width: 100%;
+  padding: .35em .6em;
+  border: 1px solid #6f634b;
+  border-radius: 3px;
+  background: #1d1a15;
+  color: #eaddbd;
+  font: inherit;
+  font-size: .9375rem;
 }
 
-.geometry-lab figure, .geometry-inline {
-  margin: 1.3rem 0;
+.geometry-lab select { width: 100%; }
+
+.geometry-lab textarea {
+  width: 100%;
+  resize: vertical;
+  line-height: 1.6;
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  font-variant-ligatures: none;
 }
 
+.geometry-lab button { cursor: pointer; }
+.geometry-lab button:hover:not(:disabled) { border-color: #e2b55a; }
+.geometry-lab button:disabled { opacity: .5; cursor: default; }
+
+.geometry-lab :is(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #f0cf84;
+  outline-offset: 3px;
+}
+
+.geometry-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 44px;
+  font-size: .875rem;
+}
+
+.geometry-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: #e1b45c;
+}
+
+.geometry-step-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+  color: #c9bfae;
+  font-variant-numeric: tabular-nums;
+}
+
+.geometry-current {
+  padding-left: .75em;
+  border-left: 2px solid #6b6456;
+  font-variant-numeric: tabular-nums;
+}
+
+.geometry-current strong { color: #ecd097; }
+
+.geometry-legend, .geometry-figure figcaption {
+  margin: .4em 0 0;
+  color: #b9b0a0;
+  font-size: .8125rem;
+  line-height: 1.55;
+}
+
+.geometry-error {
+  padding-left: .75em;
+  border-left: 2px solid #c88874;
+  color: #f0c2b1;
+  font-size: .875rem;
+}
+
+.geometry-more { margin: .6em 0; font-size: .875rem; }
+.geometry-more > summary { cursor: pointer; color: #e2b55a; min-height: 44px; padding: .6em 0; }
+
+/* Coordinate planes. */
 .geometry-plane {
   display: block;
   width: 100%;
   max-width: 450px;
   height: auto;
+  margin: .5em 0;
   overflow: visible;
 }
 
-.geometry-plane text {
-  fill: #c3c9b9;
-  font: 12px system-ui, sans-serif;
-}
+.geometry-lab svg text, .geometry-figure svg text { font-family: 'Space Grotesk', system-ui, sans-serif; }
 
-.geometry-plane .geometry-point-label {
-  fill: #f4ead6;
-  font-weight: 600;
+.geometry-plane .geometry-axis { fill: #a89f90; font-size: 13px; }
+
+.geometry-lab svg .geometry-point-label, .geometry-figure svg .geometry-point-label {
+  fill: #f3ead7;
+  font-size: 14px;
+  font-weight: 650;
   paint-order: stroke;
-  stroke: #10140f;
+  stroke: #0d0d0d;
   stroke-width: 3px;
+  stroke-linejoin: round;
 }
 
-.geometry-grid {
-  stroke: #30372b;
-  stroke-width: .7;
-}
+.geometry-grid { stroke: #2b2925; stroke-width: .7; }
+.geometry-fill { fill: #efc469; fill-opacity: .12; }
+.geometry-amber { stroke: #efc469; stroke-width: 2.5; fill: none; }
+.geometry-fill.geometry-amber { fill: #efc469; }
+.geometry-blue { stroke: #7fa7d9; stroke-width: 2.5; fill: none; }
+.geometry-dashed { stroke-dasharray: 5 4; }
+.geometry-thick { stroke-width: 4; }
+.geometry-muted { stroke: #8f8676; stroke-width: 1.8; }
+.geometry-overlap { stroke: #ebe6d4; stroke-width: 6; fill: none; }
+.geometry-uncounted { stroke: #8f8676; stroke-width: 2; stroke-dasharray: 4 3; fill: none; }
+.geometry-point { fill: #e8dcc4; stroke: #0d0d0d; stroke-width: 1.5; }
+.geometry-crossing { fill: #efc469; stroke: #0d0d0d; stroke-width: 1.5; }
+.geometry-rounded { fill: #0d0d0d; stroke: #e8dcc4; stroke-width: 2; }
+.geometry-gap { stroke: #e8dcc4; stroke-width: 1.6; stroke-dasharray: 2 3; fill: none; }
+.geometry-removed { fill: none; stroke: #df9a7b; stroke-width: 2; stroke-dasharray: 3 2; }
+.geometry-arrowhead-amber { fill: #efc469; }
+.geometry-arrowhead-blue { fill: #7fa7d9; }
 
-.geometry-fill {
-  fill: #d1b86c;
-  fill-opacity: .12;
-}
-
-.geometry-gold {
-  stroke: #e9bd64;
-  stroke-width: 2.5;
-  fill: none;
-}
-
-.geometry-fill.geometry-gold {
-  fill: #d1b86c;
-}
-
-.geometry-blue {
-  stroke: #8ab7c4;
-  stroke-width: 2.5;
-  fill: none;
-}
-
-.geometry-dashed {
-  stroke-dasharray: 5 4;
-}
-
-.geometry-muted {
-  stroke: #8c9881;
-  stroke-width: 1.8;
-}
-
-.geometry-overlap {
-  stroke: #ebe6d4;
-  stroke-width: 6;
-  fill: none;
-}
-
-.geometry-point {
-  fill: #e8dcac;
-  stroke: #10140f;
-  stroke-width: 1.5;
-}
-
-.geometry-removed {
-  fill: none;
-  stroke: #df9a7b;
-  stroke-width: 2;
-  stroke-dasharray: 3 2;
-}
-
-.geometry-lab figcaption, .geometry-inline figcaption {
-  color: #bfc7b6;
-  font-size: .875rem;
-  line-height: 1.65;
-  margin-top: .8rem;
-}
-
-.geometry-facts {
+/* Shoelace fan: nine small panels, three per row at every width. */
+.geometry-fan {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  gap: .8rem 1rem;
-  margin: 1rem 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5em;
+  max-width: 34rem;
 }
 
-.geometry-facts > div {
-  border-top: 1px solid #414a37;
-  padding-top: .6rem;
-  min-width: 0;
-}
+.geometry-fan-panel svg { display: block; width: 100%; height: auto; overflow: visible; }
+.geometry-fan-panel p { margin: .1em 0 0; font-size: .8125rem; line-height: 1.35; color: #cfc6b6; font-variant-numeric: tabular-nums; }
+.geometry-fan-panel p span { white-space: nowrap; }
+.geometry-fan-panel p strong { color: #ecd097; white-space: nowrap; }
+.geometry-fan-panel p strong.is-negative { color: #a9c6ec; }
+.geometry-fan-outline { fill: none; stroke: #6b6456; stroke-width: 1.2; }
+.geometry-fan-plus { fill: #efc469; fill-opacity: .34; stroke: #efc469; stroke-width: 1; }
+.geometry-fan-minus { stroke: #7fa7d9; stroke-width: 1; }
+.geometry-hatch-ground { fill: #7fa7d9; fill-opacity: .12; }
+.geometry-hatch-line { stroke: #7fa7d9; stroke-width: 1.6; }
+.geometry-figure svg .geometry-fan-label { fill: #e8dcc4; font-size: 13px; font-weight: 600; }
 
-.geometry-facts dt {
-  color: #bbc5b0;
-  font-size: .83rem;
-}
-
-.geometry-facts dd {
-  margin: .3rem 0 0;
-  color: #f1d58f;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-
-.geometry-arithmetic {
+/* Ray through a vertex: three cases side by side; they stay three across at narrow widths. */
+.geometry-ray-cases {
   display: grid;
-  gap: .65rem;
-  margin: 1.2rem 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: .5em .75em;
+  max-width: 36rem;
 }
 
-.geometry-arithmetic > div {
-  display: grid;
-  gap: .35rem;
-  padding-bottom: .65rem;
-  border-bottom: 1px solid #404932;
-}
+.geometry-ray-case svg { display: block; width: 100%; max-width: 15rem; height: auto; overflow: visible; }
+.geometry-ray-case p { margin: .2em 0 0; font-size: .8125rem; line-height: 1.4; color: #cfc6b6; }
+.geometry-ray-case p strong { color: #ecd097; }
 
-.geometry-arithmetic span, .geometry-arithmetic small, .geometry-arithmetic-paths p {
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-
-.geometry-arithmetic small {
-  color: #c7c7b5;
-}
-
-.geometry-arithmetic-paths {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.2rem;
-}
-
-.geometry-arithmetic-paths h4 {
-  font-size: 1rem;
-  margin-bottom: .6rem;
-}
-
-.geometry-arithmetic-paths strong {
-  color: #efc875;
-}
-
-.geometry-current {
-  border-block: 1px solid #50563e;
-  padding-block: .8rem;
-}
-
-.geometry-point-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem 1rem;
+/* Precision comparison: inputs, then two product columns stacked at every width. */
+.geometry-inputs {
   list-style: none;
   padding: 0;
-  font-size: .875rem;
-  color: #ced3c1;
+  margin: .5em 0;
+  display: grid;
+  gap: .4em;
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 520px) {
-  .geometry-arithmetic-paths {
-    grid-template-columns: 1fr;
-    gap: .3rem;
-  }
-  .geometry-lab select {
-    font-size: .85rem;
-  }
+.geometry-inputs span { color: #b9b0a0; }
+
+.geometry-path { margin: .75em 0; }
+.geometry-path-title { margin: 0 0 .25em; font-size: .875rem; color: #e3c27e; }
+
+/* The lab is a size container: a 19-digit product (N = 2³⁰) needs about 15 em, so the
+   product font follows the lab's width in narrow columns and never drops below 12 px. */
+.geometry-precision { container-type: inline-size; }
+
+.geometry-products {
+  display: grid;
+  grid-template-columns: 1.1em max-content;
+  justify-content: start;
+  column-gap: .25em;
+  font-size: max(12px, min(.8125rem, 6.2cqi));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
+
+.geometry-products > :nth-child(even) { text-align: right; }
+.geometry-products strong { color: #ecd097; border-top: 1px solid #6b6456; }

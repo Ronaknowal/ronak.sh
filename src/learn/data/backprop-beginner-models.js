@@ -72,7 +72,7 @@ export const unitTwoOffThreshold = x1 => x1 + 1.5;
 export const engineOrder = ['x', 'u', 'c', 'm', 'L'];
 export const engineTrace = [
   { node: 'seed', note: 'backward() clears every buffer, then sets L.grad = 1.', grads: { x: 0, u: 0, c: 0, m: 0, L: 1 } },
-  { node: 'L', note: 'L = u + m. Addition passes L.grad = 1 unchanged to both parents: u.grad += 1 and m.grad += 1.', grads: { x: 0, u: 1, c: 0, m: 1, L: 1 } },
+  { node: 'L', note: 'L = u + m. Addition passes L.grad = 1 as it is to both parents: u.grad += 1 and m.grad += 1.', grads: { x: 0, u: 1, c: 0, m: 1, L: 1 } },
   { node: 'm', note: 'm = u × 2. u receives 2 × m.grad = 2, so u.grad becomes 1 + 2 = 3. The constant 2 does not ask for a gradient (its requires_grad flag is false), so its share is discarded.', grads: { x: 0, u: 3, c: 0, m: 1, L: 1 } },
   { node: 'c', note: 'The constant 2 is a leaf with no parents. Its pullback does nothing.', grads: { x: 0, u: 3, c: 0, m: 1, L: 1 } },
   { node: 'u', note: 'u = x × x. Its pullback runs only now, after both consumers (L and m) have contributed. Slot 1 adds x × u.grad = 3 × 3 = 9; slot 2 adds another 9. x.grad = 18.', grads: { x: 18, u: 3, c: 0, m: 1, L: 1 } },

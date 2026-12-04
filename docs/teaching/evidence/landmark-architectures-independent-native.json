@@ -1,8 +1,8 @@
 {
   "passed": true,
   "reviewer": "/root/decision_depth_prose",
-  "torch": "2.14.0+cpu",
-  "sourceHash": "a2b4a7308d2e70c768dcea22d7d422cd7882d163d45e938ef31ce8c07d1c7cca",
+  "torch": "2.6.0+cu124",
+  "sourceHash": "e7d6f297112e55a7fb5944941d9aecf339b9b6b56e778cd88030085de52e2363",
   "completeBuilderParameters": {
     "lenet": 61706,
     "alexnet": 61100840,
@@ -10,7 +10,7 @@
     "resnet18": 11689512,
     "efficientnet_b0": 5288548
   },
-  "maxSavedCAMError": 7.099608438920768e-06,
+  "maxSavedCAMError": 7.099608431815341e-06,
   "checks": [
     "All five full builders: declared meta shapes and independent parameter totals",
     "Executed seven-class GAP head exercise at two image sizes; 3,591 head parameters",

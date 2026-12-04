@@ -57,7 +57,7 @@ export default {
           title: 'Sqrt(x)',
           slug: 'sqrtx',
           difficulty: 'Easy',
-          focus: 'Return an integer satisfying two inequalities; do not use a decimal approximation or a built-in exponent function.',
+          focus: 'This is the first closing exercise on the official judge. Close the local solution first, then reconstruct the invariant and code from memory: return an integer satisfying two inequalities, without a decimal approximation or a built-in exponent function.',
           hint: 'Can you maintain one feasible square boundary and one infeasible square boundary until they are consecutive?',
           transfer: 'Test each side of a perfect square. Explain how a fixed-width overflow would invalidate a correct mathematical comparison, then propose an arithmetic-safe comparison.',
         },

@@ -1,0 +1,12 @@
+3.36 gap 2619 firstSvgTop->ctrl 8.53 above 6 below 0 | Change Gaussian width | INPUT:Width σ range | Input distance ruler
+3.3 gap 2568 firstSvgTop->ctrl 8.48 above 6 below 0 | Edit one candidate distance | BUTTON:B | Input distance ruler
+2.91 gap 2011 firstSvgTop->ctrl 2.91 above 1 below 0 | Change radius and trace a route | INPUT:Radius ε range | U coordinates with unit ticks · horizontal ruler in coordina
+2.91 gap 2011 firstSvgTop->ctrl 2.91 above 1 below 0 | Move only vertex D | INPUT:D x range | U coordinates with unit ticks · horizontal ruler in coordina
+2.86 gap 1960 firstSvgTop->ctrl 2.86 above 1 below 0 | Choose path endpoints | SELECT:Start | U coordinates with unit ticks · horizontal ruler in coordina
+2.02 gap 1505 firstSvgTop->ctrl 2.02 above 1 below 0 | Take a simultaneous t-SNE step | BUTTON:A | Current coordinates; shared domain ±4
+1.87 gap 1364 firstSvgTop->ctrl 1.87 above 1 below 0 | Move C in a normalized map | INPUT:C coordinate range | Map ruler
+1.84 gap 1043 firstSvgTop->ctrl 1.84 above 1 below 0 | Combine reciprocal memberships | INPUT:v i→j range | Same physical pair, distance 2 · horizontal ruler in coordin
+1.76 gap 1358 firstSvgTop->ctrl 7.61 above 22 below 0 | Audit actual saved maps | INPUT:Source ID | tsne-p30-s7 coordinates; axes have no physical pixel units ·
+1.35 gap 895 firstSvgTop->ctrl 1.35 above 1 below 0 | Inspect ideal pair cross entropy | INPUT:Pair radius range | Map pair separation
+1.18 gap 744 firstSvgTop->ctrl 1.18 above 1 below 0 | Keep a local affine recipe | INPUT:Mapped query range | Map coordinates
+1.18 gap 744 firstSvgTop->ctrl 1.18 above 1 below 0 | Change graph energy | INPUT:Middle coordinate range | Map coordinates on fixed graph

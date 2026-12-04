@@ -104,11 +104,14 @@ def main(workers):
     reference = torch.nn.utils.rnn.pad_sequence([torch.tensor(row) for row in sequences], batch_first=True)
     torch.testing.assert_close(padded, reference)
     assert mask.sum().item() == 7 and padded.numel() == 12
-    print(json.dumps({"training_rows": len(dataset), "validation_rows": int((~train).sum()),
-                      "batch_sizes": [len(batch) for batch in actual], "first_batch_ids": actual[0],
-                      "train_mean_after_scaling": transformed[train].mean(0).tolist(),
-                      "stream_unique_rows": len(stream), "padding_cells": 5,
-                      "buffer_shuffle": shuffled, "workers": workers}, indent=2))
+    summary = {"training_rows": len(dataset), "validation_rows": int((~train).sum()),
+               "batch_sizes": [len(batch) for batch in actual], "first_batch_ids": actual[0],
+               "train_mean_after_scaling": transformed[train].mean(0).tolist(),
+               "row_id_1_scaled": [round(value, 4) for value in transformed[0].tolist()],
+               "stream_unique_rows": len(stream), "padding_cells": int((~mask).sum()),
+               "buffer_shuffle": shuffled, "workers": workers}
+    for key, value in summary.items():
+        print(f"{key}: {json.dumps(value)}")
 
 
 if __name__ == "__main__":

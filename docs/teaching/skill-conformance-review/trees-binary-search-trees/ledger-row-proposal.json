@@ -1,0 +1,198 @@
+{
+  "revision": 4,
+  "deliveryMode": "full",
+  "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-11-27T16:39:44.000Z",
+    "manuscript": "src/learn/data/topics/trees-binary-search-trees.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/TreeLabs.jsx",
+    "files": {
+      "src/learn/data/topics/trees-binary-search-trees.jsx": "7e205473e399422ae5e7573da040c68db6e75f343e3e37de8faac80e7d337ecd",
+      "src/learn/components/lesson-labs/TreeLabs.jsx": "710cb1406d467adf0b194bb64b460e083c21073febd29fd14902e689b34d5409",
+      "src/learn/components/lesson-labs/tree-labs.css": "95dacd2b0d12e4971d49ebf9e0183843f004450895aa18a4599ac1ff9c6a5bfd",
+      "src/learn/components/lesson-labs/ExpressionTreeFigure.jsx": "44ed67ddb4dfb056c9bd1596fa181059896c4d976db75a619f077f40aebb76ab",
+      "src/learn/components/lesson-labs/TreeLibraryBridge.jsx": "5961349eb8e4c6ef0fced9fd2de1f96272439c65b57edf030858386401bb869f",
+      "src/learn/data/tree-models.js": "80897843f76ccd894f550de3202c16f1cb2de2643f8a12ea126dc12d3e753f2a",
+      "src/learn/data/tree-examples.js": "74422931e73e028c0d3bd2edaf932068d35446cfccfacc2dbf67b04f07f25e4c",
+      "src/learn/data/tree-library-output.json": "28f01dffa7ead7458619758c8b0c1ba90823d535cb517e7cdcb6c2da4fb84838",
+      "src/learn/data/practice/trees-binary-search-trees.js": "c721f692a38897f360bd0ab24b7898b77fb9b1380b7a3eaca1092bdf7cf3c2a2",
+      "public/learn-assets/trees-binary-search-trees/tree_mechanisms.py": "38cbc8d473551fc994d9bb39449bf1faf4d5f606dc6b1be0ba2309e9c308399e",
+      "public/learn-assets/trees-binary-search-trees/ordered_set_library.py": "eec864a7dcd9083dbc2b1c56380cb785641e81bca09ce3d4aaa371164c6a03c9"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "content": {
+        "status": "complete"
+      },
+      "implementation": {
+        "status": "complete"
+      },
+      "record": "DSA-CORE-STRUCTURES-IMPLEMENTATION.md",
+      "legacyReview": true
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "full",
+      "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.121Z",
+        "manuscript": "src/learn/data/topics/trees-binary-search-trees.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/trees-binary-search-trees.jsx": "02452d9bbfdf1cd7d07be322a137822223097b01ba6e780824a5b389221b07b6",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/trees-binary-search-trees.js": "183ba1f4110c0cb978311822fe9a06b98dfae05e9214dfebf63bd2cc7143d2db",
+          "src/learn/data/tree-examples.js": "bd1a01c9b403ca276851cd860ec31433eb1fb2ec9a43602c02e540368c2742fd"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T15:16:50.122Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/trees-binary-search-trees.jsx": "02452d9bbfdf1cd7d07be322a137822223097b01ba6e780824a5b389221b07b6",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/TreeLabs.jsx": "70eb4d2b09ce20c1f4aed2f20a3a44eab8ebae81d9a71c698670a331b65d5cb6",
+          "src/learn/data/tree-models.js": "8bc1800ee83b3f340a27174d7db6b7e2c8011621da7ce94c8a79e2eccd2b4c67",
+          "src/learn/components/lesson-labs/tree-labs.css": "9c25f69eefd50bcba0ed9848bf9454e4c630850df67166a8f97aa7b0bdf5c8b1",
+          "src/learn/data/tree-examples.js": "bd1a01c9b403ca276851cd860ec31433eb1fb2ec9a43602c02e540368c2742fd",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/data/practice/trees-binary-search-trees.js": "2b144bd3d9b98326df5cde92b6649e3e2c4f30baf4b76f43b44122f1d1a7561e",
+          "src/learn/components/lesson-labs/ExpressionTreeFigure.jsx": "2fb28ee61e527647b74ebb774c3860407d0369f6cac87d79321fbf46be99c525",
+          "src/learn/data/curriculum/blueprints/trees-binary-search-trees.js": "183ba1f4110c0cb978311822fe9a06b98dfae05e9214dfebf63bd2cc7143d2db"
+        }
+      },
+      "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+    },
+    {
+      "revision": 3,
+      "deliveryMode": "full",
+      "record": "docs/teaching/implementation-depth/DSA-REMEDIATION.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:19.825Z",
+        "manuscript": "src/learn/data/topics/trees-binary-search-trees.jsx",
+        "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "files": {
+          "src/learn/data/topics/trees-binary-search-trees.jsx": "e99de1e5ec78d05c4f28f4907904536a4c479cfd8f35ec67a01c24ae58a15443",
+          "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+          "src/learn/data/curriculum/blueprints/trees-binary-search-trees.js": "183ba1f4110c0cb978311822fe9a06b98dfae05e9214dfebf63bd2cc7143d2db",
+          "src/learn/data/tree-examples.js": "bd1a01c9b403ca276851cd860ec31433eb1fb2ec9a43602c02e540368c2742fd",
+          "src/learn/components/lesson-labs/TreeLibraryBridge.jsx": "77f8662b5e5c0475bdde4b4d7c7ea4d7f9b0edf99800eae05a722862d33ebc49",
+          "src/learn/data/tree-library-output.json": "939e2c0668926484bb19e0ed3485e36ba6d15cc2eea679fa51929d2dda6858e1",
+          "public/learn-assets/trees-binary-search-trees/ordered_set_library.py": "8d02abdc6a518343fd74131634c7379f550d78c65eeaad4b1949a2b17044b16c",
+          "public/learn-assets/trees-binary-search-trees/tree_mechanisms.py": "39099f533ffb4b5e918b7ba3245548a1ce29a5b49d7d4e8f7824bb1bb070e50e"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-21T20:08:19.863Z",
+        "reviewedFiles": {
+          "public/learn-assets/trees-binary-search-trees/ordered_set_library.py": "8d02abdc6a518343fd74131634c7379f550d78c65eeaad4b1949a2b17044b16c",
+          "public/learn-assets/trees-binary-search-trees/tree_mechanisms.py": "39099f533ffb4b5e918b7ba3245548a1ce29a5b49d7d4e8f7824bb1bb070e50e",
+          "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+          "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+          "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+          "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+          "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+          "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+          "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+          "src/learn/components/lesson-labs/ExpressionTreeFigure.jsx": "2fb28ee61e527647b74ebb774c3860407d0369f6cac87d79321fbf46be99c525",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+          "src/learn/components/lesson-labs/MechanismProgram.jsx": "347fde8eefd4ce624c0db36597d4a421412a7c70a60e4a553a708f30f4b9d920",
+          "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+          "src/learn/components/lesson-labs/TreeLabs.jsx": "70eb4d2b09ce20c1f4aed2f20a3a44eab8ebae81d9a71c698670a331b65d5cb6",
+          "src/learn/components/lesson-labs/TreeLibraryBridge.jsx": "77f8662b5e5c0475bdde4b4d7c7ea4d7f9b0edf99800eae05a722862d33ebc49",
+          "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+          "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+          "src/learn/components/lesson-labs/mechanism-program.css": "a2758dfc67cd54052aebf4f753b08fa66a054766da862bdb9aa6fa0c54e83316",
+          "src/learn/components/lesson-labs/tree-labs.css": "9c25f69eefd50bcba0ed9848bf9454e4c630850df67166a8f97aa7b0bdf5c8b1",
+          "src/learn/data/curriculum/blueprints/trees-binary-search-trees.js": "183ba1f4110c0cb978311822fe9a06b98dfae05e9214dfebf63bd2cc7143d2db",
+          "src/learn/data/practice/trees-binary-search-trees.js": "2b144bd3d9b98326df5cde92b6649e3e2c4f30baf4b76f43b44122f1d1a7561e",
+          "src/learn/data/topics/trees-binary-search-trees.jsx": "e99de1e5ec78d05c4f28f4907904536a4c479cfd8f35ec67a01c24ae58a15443",
+          "src/learn/data/tree-examples.js": "bd1a01c9b403ca276851cd860ec31433eb1fb2ec9a43602c02e540368c2742fd",
+          "src/learn/data/tree-library-output.json": "939e2c0668926484bb19e0ed3485e36ba6d15cc2eea679fa51929d2dda6858e1",
+          "src/learn/data/tree-models.js": "8bc1800ee83b3f340a27174d7db6b7e2c8011621da7ce94c8a79e2eccd2b4c67",
+          "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5"
+        }
+      },
+      "previousRevisions": [
+        {
+          "revision": 1,
+          "deliveryMode": "full",
+          "content": {
+            "status": "complete"
+          },
+          "implementation": {
+            "status": "complete"
+          },
+          "record": "DSA-CORE-STRUCTURES-IMPLEMENTATION.md",
+          "legacyReview": true
+        },
+        {
+          "revision": 2,
+          "deliveryMode": "full",
+          "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "content": {
+            "status": "complete",
+            "completedAt": "2026-09-21T15:16:50.121Z",
+            "manuscript": "src/learn/data/topics/trees-binary-search-trees.jsx",
+            "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+            "files": {
+              "src/learn/data/topics/trees-binary-search-trees.jsx": "02452d9bbfdf1cd7d07be322a137822223097b01ba6e780824a5b389221b07b6",
+              "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+              "src/learn/data/curriculum/blueprints/trees-binary-search-trees.js": "183ba1f4110c0cb978311822fe9a06b98dfae05e9214dfebf63bd2cc7143d2db",
+              "src/learn/data/tree-examples.js": "bd1a01c9b403ca276851cd860ec31433eb1fb2ec9a43602c02e540368c2742fd"
+            }
+          },
+          "implementation": {
+            "status": "complete",
+            "completedAt": "2026-09-21T15:16:50.122Z",
+            "reviewedFiles": {
+              "src/learn/data/topics/trees-binary-search-trees.jsx": "02452d9bbfdf1cd7d07be322a137822223097b01ba6e780824a5b389221b07b6",
+              "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+              "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+              "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+              "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+              "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+              "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+              "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+              "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+              "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+              "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+              "src/learn/components/lesson-labs/TreeLabs.jsx": "70eb4d2b09ce20c1f4aed2f20a3a44eab8ebae81d9a71c698670a331b65d5cb6",
+              "src/learn/data/tree-models.js": "8bc1800ee83b3f340a27174d7db6b7e2c8011621da7ce94c8a79e2eccd2b4c67",
+              "src/learn/components/lesson-labs/tree-labs.css": "9c25f69eefd50bcba0ed9848bf9454e4c630850df67166a8f97aa7b0bdf5c8b1",
+              "src/learn/data/tree-examples.js": "bd1a01c9b403ca276851cd860ec31433eb1fb2ec9a43602c02e540368c2742fd",
+              "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+              "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+              "src/learn/data/practice/trees-binary-search-trees.js": "2b144bd3d9b98326df5cde92b6649e3e2c4f30baf4b76f43b44122f1d1a7561e",
+              "src/learn/components/lesson-labs/ExpressionTreeFigure.jsx": "2fb28ee61e527647b74ebb774c3860407d0369f6cac87d79321fbf46be99c525",
+              "src/learn/data/curriculum/blueprints/trees-binary-search-trees.js": "183ba1f4110c0cb978311822fe9a06b98dfae05e9214dfebf63bd2cc7143d2db"
+            }
+          },
+          "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+        }
+      ],
+      "nextAction": "Scoped implementation-depth revision complete; retain source-bound evidence. User acceptance remains separate."
+    }
+  ],
+  "nextAction": "Closure review of docs/teaching/skill-conformance-review/trees-binary-search-trees/review.md (Corrections); scripts/build-dsa-library-bridges.mjs still needs its tree entry and header updated to match the hand-edited download, then coordinator CI and Reader check before recording implementation complete."
+}

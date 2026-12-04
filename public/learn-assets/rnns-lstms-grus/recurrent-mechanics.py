@@ -1,4 +1,4 @@
-"""Independent arithmetic, native parity and changed-input author calculations."""
+"""Independent arithmetic, native parity and changed-input calculations."""
 from pathlib import Path
 import json
 import math

@@ -1,0 +1,4 @@
+sklearn 1.7.2
+first 1.8**2 * RBF(length_scale=5.03) 0.2468
+second 1.08**2 * RBF(length_scale=0.984) 1.1367
+fixed 1.8**2 * RBF(length_scale=5.03) 0.2385

@@ -1,7 +1,7 @@
 """CPU mechanics experiment: shifted/masked token loss and a PEFT update.
 
 The base is randomly initialized, not a pretrained useful language model.
-All token sequences are invented fixtures embedded here; no downloads.
+All token sequences are invented and embedded here; no downloads.
 """
 import json
 
@@ -90,7 +90,7 @@ def main():
     print(json.dumps({"active_shifted_targets": labels[:, 1:].ne(-100).sum().item(),
                       "manual_library_loss_error": abs(manual.item() - initial),
                       "loss_contract": loss_contract,
-                      "initial_fixture_loss": initial, "final_fixture_loss": final,
+                      "initial_loss": initial, "final_loss": final,
                       "trainable_parameters": sum(p.numel() for p in model.parameters() if p.requires_grad)}, indent=2))
 
 

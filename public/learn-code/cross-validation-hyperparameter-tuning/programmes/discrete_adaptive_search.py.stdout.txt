@@ -1,0 +1,59 @@
+[default history] fitted categorical history
+  better [0, 1] other [2, 3] pi 1/2
+            A      B      C
+  l       2/5    2/5    1/5
+  g       1/5    1/5    3/5
+  p      3/10   3/10    2/5
+  l/p     4/3    4/3    1/2
+  propose A
+appended trial 4: A, loss 1/10
+[after step] fitted categorical history
+  better [0, 4] other [1, 2, 3] pi 2/5
+            A      B      C
+  l       3/5    1/5    1/5
+  g       1/6    1/3    1/2
+  p     17/50   7/25  19/50
+  l/p   30/17    5/7  10/19
+  propose A
+[trial 0 loss -> 1/2] fitted categorical history
+  better [1, 2] other [3, 0] pi 1/2
+            A      B      C
+  l       1/5    2/5    2/5
+  g       2/5    1/5    2/5
+  p      3/10   3/10    2/5
+  l/p     2/3    4/3      1
+  propose B
+appended trial 4: B, loss 1/5
+[trial 1 loss -> 1/4] fitted categorical history
+  better [0, 1] other [2, 3] pi 1/2
+            A      B      C
+  l       2/5    2/5    1/5
+  g       1/5    1/5    3/5
+  p      3/10   3/10    2/5
+  l/p     4/3    4/3    1/2
+  propose A
+[gamma 1/4] fitted categorical history
+  better [0] other [1, 2, 3] pi 1/4
+            A      B      C
+  l       1/2    1/4    1/4
+  g       1/6    1/3    1/2
+  p       1/4   5/16   7/16
+  l/p       2    4/5    4/7
+  propose A
+startup proposals ['A', 'B', 'C', 'C']
+[all losses equal] uninformative uniform prior
+            A      B      C
+  l       1/3    1/3    1/3
+  g       1/3    1/3    1/3
+  p       1/3    1/3    1/3
+  l/p       1      1      1
+  propose A
+EI A: 1/50, mean loss 9/50
+EI B: 3/40, mean loss 1/4
+EI B, worse tail: 3/40, mean loss 19/40
+[worked table, gamma 1/4]
+            A      B      C
+  l       2/5    1/5    2/5
+  g      1/10    2/5    1/2
+  p      7/40   7/20  19/40
+  l/p    16/7    4/7  16/19

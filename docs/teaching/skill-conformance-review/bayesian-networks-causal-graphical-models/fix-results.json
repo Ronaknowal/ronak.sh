@@ -1,0 +1,190 @@
+{
+ "sweep390": {
+  "W": 390,
+  "states": 461,
+  "minLabel": 13,
+  "minWhere": "default: Burglary",
+  "hits": [],
+  "outside": [],
+  "bad": [],
+  "errors": []
+ },
+ "sweep768": {
+  "W": 768,
+  "states": 461,
+  "minLabel": 24.01,
+  "minWhere": "default: alcohol = 13.17 (summed over)",
+  "hits": [],
+  "outside": [],
+  "bad": [],
+  "errors": []
+ },
+ "sweep1280": {
+  "W": 1280,
+  "states": 461,
+  "minLabel": 24,
+  "minWhere": "default: Burglary (B)",
+  "hits": [],
+  "outside": [],
+  "bad": [],
+  "errors": []
+ },
+ "ctrldiffg390": "width 390 screen 844 controls 39 over one screen 0 changed no drawing 7 errors 0",
+ "ctrlgap390": [
+  "0.02 19 above 1 below 0 |  | The alarm network drawn with each variable's conditional pro",
+  "0.02 19 above 1 below 0 |  | The alarm network. Burglary: P(B=1) 0.284172; Earthquake: E ",
+  "0.02 19 above 1 below 1 |  | The alarm network after 2 of 2 eliminations in the order E, ",
+  "0.02 19 above 1 below 0 |  | All 1 path between B and E are blocked, so the graph guarant",
+  "0.02 19 above 1 below 0 |  | The alarm network with Burglary as the focus. Burglary: focu",
+  "0.02 19 above 1 below 0 |  | alcohol 13.17, training median 13.05, summed over; malic aci",
+  "0.02 19 above 1 below 0 |  | observed, procedure given: low load 0.25, high load 0.75, fa",
+  "0.02 19 above 1 below 0 |  | The graph S â†’ E, S â†’ Y, E â†’ T, T â†’ Y with adjustment no adju"
+ ],
+ "ctrldiffg1280": "width 1280 screen 900 controls 39 over one screen 0 changed no drawing 7 errors 0",
+ "ctrlgap1280": [
+  "0.02 19 above 1 below 0 |  | The alarm network drawn with each variable's conditional pro",
+  "0.02 19 above 1 below 0 |  | The alarm network. Burglary: P(B=1) 0.284172; Earthquake: E ",
+  "0.02 19 above 1 below 1 |  | The alarm network after 2 of 2 eliminations in the order E, ",
+  "0.02 19 above 1 below 0 |  | All 1 path between B and E are blocked, so the graph guarant",
+  "0.02 19 above 1 below 0 |  | The alarm network with Burglary as the focus. Burglary: focu",
+  "0.02 19 above 1 below 0 |  | alcohol 13.17, training median 13.05, summed over; malic aci",
+  "0.02 19 above 1 below 1 |  | observed, procedure given: low load 0.25, high load 0.75, fa",
+  "0.02 19 above 1 below 1 |  | The graph S â†’ E, S â†’ Y, E â†’ T, T â†’ Y with adjustment no adju"
+ ],
+ "selects": {
+  "390": {
+   "checked": 59,
+   "clipped": [],
+   "runons": [
+    "float64"
+   ]
+  },
+  "768": {
+   "checked": 59,
+   "clipped": [],
+   "runons": [
+    "float64"
+   ]
+  },
+  "1280": {
+   "checked": 59,
+   "clipped": [],
+   "runons": [
+    "float64"
+   ]
+  }
+ },
+ "leak": {
+  "lab_states": 1406,
+  "hits": [
+   {
+    "practice": 7,
+    "phrase": "0.0775",
+    "where": "lab state",
+    "context": " assignment probabilities  quantity observed groups without 0.0775 with 0.0875 difference 0.0100 quantity whole populati"
+   },
+   {
+    "practice": 7,
+    "phrase": ".0775",
+    "where": "lab state",
+    "context": "875 observed, procedure withheld low .25, high .75: failure .0775 everyone given the procedure low .5, high .5: failure "
+   },
+   {
+    "practice": 7,
+    "phrase": ".14",
+    "where": "lab state",
+    "context": "rocedure observed, procedure given low .4, high .6: failure .14 observed, procedure withheld low .67, high .33: failure "
+   }
+  ]
+ },
+ "overflow": "scrollWidth == viewport at 390, 768, 1280 (32 px default font); textclip: only the shared wrapper visually hidden titles",
+ "labelcheckFill": {
+  "390": "390 page svgs 29 texts 212 issues 0",
+  "1280": "1280 page svgs 29 texts 212 issues 0"
+ },
+ "closureRound2": {
+  "sweep390": {
+   "W": 390,
+   "states": 461,
+   "minLabel": 13,
+   "minWhere": "default: Burglary",
+   "hits": [],
+   "outside": [],
+   "bad": [],
+   "errors": []
+  },
+  "overflow390": {
+   "W": 390,
+   "sw": 390,
+   "out": [],
+   "n": 0,
+   "tall": []
+  },
+  "sweep768": {
+   "W": 768,
+   "states": 461,
+   "minLabel": 24.01,
+   "minWhere": "default: alcohol = 13.17 (summed over)",
+   "hits": [],
+   "outside": [],
+   "bad": [],
+   "errors": []
+  },
+  "overflow768": {
+   "W": 768,
+   "sw": 768,
+   "out": [],
+   "n": 0,
+   "tall": []
+  },
+  "sweep1280": {
+   "W": 1280,
+   "states": 461,
+   "minLabel": 24,
+   "minWhere": "default: Burglary (B)",
+   "hits": [],
+   "outside": [],
+   "bad": [],
+   "errors": []
+  },
+  "overflow1280": {
+   "W": 1280,
+   "sw": 1280,
+   "out": [],
+   "n": 0,
+   "tall": []
+  },
+  "leak": {
+   "lab_states": 1406,
+   "hits": [
+    {
+     "practice": 7,
+     "phrase": "0.0775",
+     "where": "lab state",
+     "context": " assignment probabilities  quantity observed groups without 0.0775 with 0.0875 difference 0.0100 quantity whole populati"
+    },
+    {
+     "practice": 7,
+     "phrase": ".0775",
+     "where": "lab state",
+     "context": "875 observed, procedure withheld low .25, high .75: failure .0775 everyone given the procedure low .5, high .5: failure "
+    },
+    {
+     "practice": 7,
+     "phrase": ".14",
+     "where": "lab state",
+     "context": "rocedure observed, procedure given low .4, high .6: failure .14 observed, procedure withheld low .67, high .33: failure "
+    }
+   ]
+  },
+  "pgmpyDocstringRerun": {
+   "pgmpy": "1.1.0 (local)",
+   "unedited": "[0.71582816 0.28417184]",
+   "edited": "[0.71582816 0.28417184]",
+   "packetSha256LF": {
+    "before": "65af22d06e68385fe4c12176d85e5434c626719a4c53dd30a7334fe76f4af6f1",
+    "after": "5f3420a1e2bd8d32e7356b35bf80b8cda36f50b9386e7a82f483a6162c02f779"
+   }
+  }
+ }
+}

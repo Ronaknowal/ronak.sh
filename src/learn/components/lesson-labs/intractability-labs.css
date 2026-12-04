@@ -1,356 +1,149 @@
+/* Reductions, P, NP & Computational Intractability: figures and labs, inline in the reading flow (no frames,
+   banners, filled panels or visible lab headings). Palette: charcoal and sand structure; amber for the selected
+   set, the accepting call and the value fixed by the current step; blue for a second set (the cover C, the
+   matching); dashed rose for a forbidden, uncovered or answer-breaking connection; a light neutral fill for
+   true literals, kept values and chosen output. No green or olive. SVG text sizes are explicit classes so the
+   shared narrow-width SVG rules do not change them. */
 .intract-lab, .intract-figure {
-  --it-line: #343b43;
-  --it-muted: #a8b2bd;
-  --it-amber: #e9bb58;
-  --it-green: #7cdeb2;
-  --it-red: #ef9292;
-  margin: 2rem 0;
-  padding: 1.2rem;
-  border: 1px solid var(--it-line);
-  background: #0b1015;
-  border-radius: 6px;
-  color: #e5e7eb;
+  margin: 1.6em 0;
   min-width: 0;
+  max-width: 100%;
+  color: #ddd5c6;
+  line-height: 1.7;
 }
-.intract-lab h3, .intract-figure h3 {
-  margin-top: 0;
-  font-size: 1.2rem;
-}
-.intract-lab p, .intract-figure p, .intract-figure figcaption {
-  line-height: 1.65;
-}
-.intract-figure figcaption {
-  margin-top: 1rem;
-  color: var(--it-muted);
-  font-size: .94rem;
-}
+.intract-lab *, .intract-figure * { box-sizing: border-box; }
+.intract-lab p, .intract-figure p { margin: .6em 0; }
+.intract-figure figcaption { margin: .5em 0 0; color: #c9c0b0; font-size: .92rem; line-height: 1.65; }
 .intract-lab button, .intract-lab select, .intract-figure select {
   font: inherit;
   font-size: .94rem;
-  border: 1px solid #60707f;
-  background: #101820;
-  color: #eee;
+  border: 1px solid #8a7d63;
+  background: #1c1a16;
+  color: #e6dccb;
   border-radius: 4px;
   min-height: 44px;
-  padding: .5rem .7rem;
+  padding: .45rem .7rem;
   cursor: pointer;
   max-width: 100%;
 }
 .intract-lab button:hover, .intract-lab button[aria-pressed=true] {
-  border-color: var(--it-amber);
-  color: var(--it-amber);
-  background: #292214;
+  border-color: #f0c46c;
+  color: #f3d18a;
+  background: #2b2415;
 }
-.intract-lab button:disabled {
-  opacity: .45;
-  cursor: default;
-}
-.intract-lab :focus-visible, .intract-figure :focus-visible {
-  outline: 2px solid var(--it-amber);
-  outline-offset: 3px;
-}
-.intract-lab label, .intract-figure label {
-  display: grid;
-  gap: .5rem;
-  margin: .8rem 0;
-}
+.intract-lab button[aria-pressed=true] { box-shadow: inset 0 0 0 1px #f0c46c; }
+.intract-lab button:disabled { opacity: .45; cursor: default; }
+.intract-lab :focus-visible, .intract-figure :focus-visible { outline: 2px solid #f0c46c; outline-offset: 3px; }
+.intract-lab label, .intract-figure label { display: grid; gap: .4rem; margin: .6rem 0; }
+.intract-lab label.it-inline-control, .intract-figure label.it-inline-control { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .intract-lab textarea {
-  box-sizing: border-box;
   width: 100%;
-  font: 1rem/1.5 monospace;
-  color: #eee;
-  background: #101820;
-  border: 1px solid #60707f;
+  font: 1rem/1.5 "JetBrains Mono", "Fira Code", Consolas, monospace;
+  font-variant-ligatures: none;
+  color: #e6dccb;
+  background: #1c1a16;
+  border: 1px solid #8a7d63;
   border-radius: 4px;
-  padding: .7rem;
+  padding: .6rem;
   resize: vertical;
 }
-.intract-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .6rem;
-  margin: .8rem 0;
-}
-.intract-lab details {
-  margin-top: 1.2rem;
-}
-.intract-lab summary {
-  cursor: pointer;
-  color: #e9bb58;
-  min-height: 36px;
-  line-height: 1.5;
-}
-.intract-lab [role=alert] {
-  color: var(--it-red);
-}
-.intract-switches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .6rem;
-  margin-bottom: 1.4rem;
-}
-.intract-switches button {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-.intract-circuit {
-  border-left: 3px solid #698999;
-  padding-left: .9rem;
-}
-.intract-clause {
-  display: flex;
-  gap: .65rem;
-  align-items: center;
-  margin: 1rem 0;
-  flex-wrap: wrap;
-}
-.intract-clause-name {
-  font-size: .85rem;
-  color: var(--it-muted);
-}
-.intract-literals {
-  display: flex;
-  gap: .5rem;
-  flex: 1;
-}
-.intract-literals > span {
+.intract-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; }
+.intract-lab details { margin-top: .8rem; }
+.intract-lab summary { cursor: pointer; color: #ecc06a; min-height: 36px; line-height: 1.5; }
+.intract-lab [role=alert] { color: #ee9f8d; }
+.intract-result { margin: .6em 0; }
+.it-nowrap { white-space: nowrap; }
+
+/* Certificate checker: one row per clause */
+.intract-circuit { border-left: 2px solid #8a7d63; padding-left: .8rem; }
+.intract-clause { display: flex; gap: .6rem; align-items: center; margin: .6rem 0; flex-wrap: wrap; }
+.intract-clause-name, .intract-or { font-size: .85rem; color: #c9c0b0; }
+.intract-literals { display: flex; gap: .45rem; flex-wrap: wrap; }
+.intract-literals > span, .intract-verdict {
   display: grid;
   text-align: center;
-  padding: .35rem .55rem;
-  border: 1px solid currentColor;
+  padding: .25rem .5rem;
+  border: 1.5px solid #8a7d63;
   border-radius: 4px;
-  min-width: 2rem;
+  min-width: 2.2rem;
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  font-variant-ligatures: none;
 }
-.intract-literals small {
-  font-size: .8rem;
-}
-.intract-literals .is-true {
-  color: var(--it-green);
-  background: #10251f;
-}
-.intract-literals .is-false {
-  color: #eab1b1;
-  background: #261a1b;
-}
-.intract-or {
-  font-size: .85rem;
-  color: var(--it-muted);
-}
-.intract-result {
-  border-top: 1px solid var(--it-line);
-  padding-top: 1rem;
-}
-.intract-oracle-boundary {
-  border: 1px dashed #698999;
-  padding: 1rem;
-}
-.intract-flow {
-  display: grid;
-  grid-template-columns: 1fr auto 1.3fr auto 1.2fr;
-  align-items: center;
-  gap: .7rem;
-  margin-top: 1rem;
-}
-.intract-flow div {
-  border-bottom: 2px solid #e9bb58;
-  padding: .5rem 0;
-}
-.intract-flow b, .intract-flow span, .intract-encoding span, .intract-encoding strong {
-  display: block;
-}
-.intract-flow div span {
-  color: var(--it-muted);
-  font-size: .86rem;
-}
-.intract-svg-scroll {
-  overflow-x: auto;
-  max-width: 100%;
-}
-.intract-svg-scroll svg {
-  display: block;
-  width: 100%;
-  max-width: 500px;
-  min-width: 0;
-  margin: auto;
-}
-.intract-svg-scroll svg text {
-  fill: #e5e7eb;
-  font-size: 18px;
-  font-family: ui-monospace, monospace;
-}
-.intract-svg-scroll svg .intract-svg-heading {
-  fill: #bac4cc;
-  font-size: 17px;
-  font-family: inherit;
-}
-.intract-lab[data-lab=cover] svg text {
-  font-size: 20px;
-}
-.intract-edge {
-  stroke: #64717f;
-  stroke-width: 1.3;
-  opacity: .65;
-}
-.intract-selected-edge {
-  stroke: #7cdeb2;
-  stroke-width: 3;
-}
-.intract-conflict {
-  stroke: #ef9292;
-  stroke-width: 3;
-  stroke-dasharray: 6 4;
-}
-.intract-matching-edge {
-  stroke: #e9bb58;
-  stroke-width: 4;
-}
-.intract-node {
-  fill: #101820;
-  stroke: #a3b1bd;
-  stroke-width: 1.5;
-}
-.intract-selected-node {
-  fill: #17382b;
-  stroke: #7cdeb2;
-  stroke-width: 2.5;
-}
-.intract-choice-columns {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .6rem;
-}
-.intract-choice-columns fieldset {
-  padding: .5rem;
-  border: 1px solid var(--it-line);
-  min-width: 0;
-}
-.intract-choice-columns legend {
-  color: var(--it-muted);
-  font-size: .87rem;
-}
-.intract-choice-columns button {
-  width: 100%;
-  margin: .25rem 0;
-}
-.intract-choice-columns small {
-  display: block;
-  font-size: .73rem;
-}
-.intract-encoding, .intract-bounds {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin: 1rem 0;
-}
-.intract-encoding > div, .intract-bounds > div {
-  border-left: 3px solid #e9bb58;
-  padding-left: .8rem;
-  min-width: 0;
-}
-.intract-encoding code {
-  display: block;
-  overflow-wrap: anywhere;
-  margin: .8rem 0;
-  color: #7cdeb2;
-}
-.intract-encoding strong, .intract-bounds strong {
-  display: block;
-  font-size: 1.15rem;
-  margin: .5rem 0;
-}
-.intract-bounds span {
-  font-size: .86rem;
-  color: var(--it-muted);
-}
-.intract-budget {
-  border-top: 1px solid var(--it-line);
-  margin-top: 1.5rem;
-  padding-top: .8rem;
-}
-.intract-branch {
-  list-style: none;
-  padding-left: 0;
-  font-size: .88rem;
-}
-.intract-branch li {
-  margin: .65rem 0;
-  padding-left: calc(var(--branch-depth) * .6rem);
-  border-left: 1px solid #698999;
-}
-.intract-path {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-  gap: .3rem;
-}
-.intract-path:before {
-  content: '';
-  position: absolute;
-  left: 7%;
-  right: 7%;
-  height: 2px;
-  background: #698999;
-  top: 65%;
-}
-.intract-path > div {
-  display: grid;
-  gap: .7rem;
-  text-align: center;
-  position: relative;
-}
-.intract-path span {
-  font-size: .75rem;
-  color: var(--it-muted);
-}
-.intract-path strong {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  margin: auto;
-  border: 1px solid #a3b1bd;
-  border-radius: 50%;
-  background: #101820;
-}
-.intract-path .is-chosen {
-  border-color: #7cdeb2;
-  background: #17382b;
-  color: #7cdeb2;
-}
-@media (max-width: 600px) {
-  .intract-lab, .intract-figure {
-    padding: .8rem;
-  }
-  .intract-flow {
-    grid-template-columns: 1fr;
-  }
-  .intract-flow > span {
-    transform: rotate(90deg);
-    width: 1rem;
-    margin: auto;
-  }
-  .intract-encoding, .intract-bounds {
-    grid-template-columns: 1fr;
-  }
-  .intract-choice-columns {
-    gap: .3rem;
-  }
-  .intract-choice-columns fieldset {
-    padding: .2rem;
-  }
-  .intract-choice-columns button {
-    padding: .4rem .1rem;
-  }
-  .intract-clause {
-    gap: .4rem;
-  }
-  .intract-literals {
-    gap: .3rem;
-  }
-  .intract-literals > span {
-    padding: .3rem;
-    min-width: 1.5rem;
-  }
-}
+.intract-literals small { font-size: .8rem; }
+.intract-literals .is-true, .intract-verdict.is-true { background: #d9cfbd; border-color: #efe6d4; color: #17140f; font-weight: 650; }
+.intract-literals .is-false, .intract-verdict.is-false { background: transparent; border-style: dashed; border-color: #6f6556; color: #a39882; }
+.intract-switches { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 .4rem; }
+.intract-switches button { display: flex; gap: .7rem; align-items: center; }
+
+/* Clause choice buttons under the occurrence graph: stack when the column is narrow */
+.intract-choice-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .5rem; margin: .6rem 0; }
+.intract-choice-columns fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .2rem 0; margin: 0; border: 0; min-width: 0; }
+.intract-choice-columns legend { padding: 0; margin-bottom: .2rem; color: #c9c0b0; font-size: .87rem; }
+.intract-choice-columns button { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; font-variant-ligatures: none; min-width: 3.2rem; }
+
+/* SVG drawings */
+.it-svg { display: block; width: 100%; height: auto; margin: .5em 0; overflow: visible; }
+.it-svg text { font-family: inherit; fill: #e6dccb; }
+.it-svg .it-t12-5 { font-size: 12.5px; }
+.it-svg .it-t13 { font-size: 13px; }
+.it-svg .it-t14 { font-size: 14px; }
+.it-svg .it-t15 { font-size: 15px; }
+.it-svg .it-t16 { font-size: 16px; }
+.it-svg .it-t20 { font-size: 20px; }
+.it-svg .it-mid { text-anchor: middle; }
+.it-svg .it-end { text-anchor: end; }
+.it-svg .it-strong { font-weight: 650; }
+.it-svg .it-label { fill: #d9cfbd; }
+.it-svg .it-dim { fill: #b3a891; }
+.it-svg .it-amber { fill: #f0c46c; }
+.it-svg .it-rose { fill: #ee9f8d; }
+.it-svg .it-mono { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; font-variant-ligatures: none; }
+.it-panels { display: flex; flex-wrap: wrap; gap: .4em 1.2em; align-items: flex-start; }
+.it-panels .it-panel { flex: 1 1 9em; }
+
+/* Instance universes */
+.it-region { fill: #15130f; stroke: #8a7d63; stroke-width: 1.4; }
+.it-divider { stroke: #8a7d63; stroke-width: 1.2; stroke-dasharray: 3 3; }
+.it-image { fill: none; stroke: #e8b85c; stroke-width: 1.6; stroke-dasharray: 6 4; }
+.it-dot { fill: #e6dccb; }
+.it-dot.is-hollow { fill: #15130f; stroke: #b3a891; stroke-width: 1.5; }
+.it-arrow line, .it-arrow polyline { stroke: #d9cfbd; stroke-width: 1.8; }
+.it-arrow.it-bad line { stroke: #ee9f8d; stroke-dasharray: 6 4; }
+.it-cross line { stroke: #ee9f8d; stroke-width: 2.4; stroke-linecap: round; }
+
+/* Graphs */
+.it-edge { stroke: #b9a983; stroke-width: 1.6; }
+.it-edge.is-faint { stroke: #6f6556; stroke-width: 1.1; opacity: .7; }
+.it-edge.is-amber { stroke: #f0c46c; stroke-width: 3; opacity: 1; }
+.it-edge.is-blue { stroke: #8dbcf0; stroke-width: 4; }
+.it-edge.is-dashed { stroke-dasharray: 7 4; }
+.it-edge.is-forbidden { stroke: #ee9f8d; stroke-width: 2.4; stroke-dasharray: 6 4; opacity: 1; }
+.it-edge.is-conflict { stroke: #b9a983; stroke-width: 2.4; }
+.it-cover-mark { stroke: #8dbcf0; stroke-width: 5; stroke-linecap: round; }
+.it-vertex circle { fill: #1c1a16; stroke: #b9a983; stroke-width: 1.6; }
+.it-vertex.is-amber circle { fill: #2b2415; stroke: #f0c46c; stroke-width: 3; }
+.it-vertex.is-blue circle { fill: #14202c; stroke: #8dbcf0; stroke-width: 3; }
+.it-vertex.is-output circle { fill: #d9cfbd; stroke: #efe6d4; }
+.it-svg .it-vertex.is-output text.it-strong { fill: #17140f; }
+.it-occurrence rect { fill: #1c1a16; stroke: #b9a983; stroke-width: 1.5; }
+.it-occurrence.is-amber rect { fill: #2b2415; stroke: #f0c46c; stroke-width: 3; }
+
+/* Cells: binary digits, table slots, assignment prefixes */
+.it-cell rect { fill: #1c1a16; stroke: #8a7d63; stroke-width: 1.3; }
+.it-cell.is-bit rect { stroke: #d9cfbd; }
+.it-cell.is-slot rect { fill: #15130f; stroke: #6f6556; }
+.it-cell.is-kept rect { fill: #d9cfbd; stroke: #efe6d4; }
+.it-svg .it-cell.is-kept text { fill: #17140f; font-weight: 650; }
+.it-cell.is-current rect { fill: #2b2415; stroke: #f0c46c; stroke-width: 3; }
+.it-svg .it-cell.is-current text { fill: #f3d18a; font-weight: 650; }
+.it-cell.is-unknown rect { fill: none; stroke: #6f6556; stroke-dasharray: 4 3; }
+.it-svg .it-cell.is-unknown text { fill: #a39882; }
+
+/* Branch tree of calls */
+.it-rule { stroke: #3a352c; stroke-width: 1; }
+.it-tree-edge { stroke: #b9a983; stroke-width: 1.5; }
+.it-call rect { fill: #1c1a16; stroke: #b9a983; stroke-width: 1.5; }
+.it-call.is-accept rect { fill: #2b2415; stroke: #f0c46c; stroke-width: 3; }
+.it-call.is-reject rect { fill: #14120f; stroke: #6f6556; stroke-dasharray: 5 3; }
+.it-svg .it-call.is-reject text { fill: #a39882; }
+.it-stub line { stroke: #6f6556; stroke-width: 1.4; stroke-dasharray: 3 3; }

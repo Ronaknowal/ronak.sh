@@ -1,0 +1,397 @@
+{
+  "when": "2026-11-27T08:30:28.355Z",
+  "examples": {
+    "arguments": {
+      "status": 0,
+      "matches": true
+    },
+    "scope": {
+      "status": 0,
+      "matches": true
+    },
+    "statuses": {
+      "status": 0,
+      "matches": true
+    },
+    "errexit": {
+      "status": 0,
+      "matches": true
+    },
+    "files": {
+      "status": 0,
+      "matches": true
+    }
+  },
+  "claims": {
+    "raw": "## bash version\nbash=5.2.21\n## section 1 figure: grep -c \"two words\" 'my file.txt'\nargv=<grep>\nargv=<-c>\nargv=<two words>\nargv=<my file.txt>\n## dash checkpoint: f=-n with echo\necho_quoted_bytes=\necho_quoted_len=0\necho_dashdash=<-- -n>\nprintf_safe=<-n>\necho_e_len=1\n## loop checkpoint: count matches from find in the parent\npipeline_parent_count=0\ncaptured_count=3\nprocess_substitution_count=3\nnul_delimited_count=3\n## publication lab fixtures\nfirst_status=0\nold={\"count\": 3, \"mean\": 4.0}\nstaged_failure_status=4\nafter_staged_failure={\"count\": 3, \"mean\": 4.0}\nstaging_left=0\nstaged_success_status=0\nafter_staged_success={\"count\": 0, \"mean\": null}\ndirect_failure_status=4\ndirect_failure_bytes=0\nsize_seen_while_worker_runs=0\nopen_reader_sees={\"count\": 3, \"mean\": 4.0}\nname_now={\"count\": 0, \"mean\": null}\n## CDPATH inside a captured cd\nwith_cdpath=<WORK/elsewhere/tools\nWORK/elsewhere/tools>\nwith_empty_cdpath=<WORK/here/tools>\n## trap statuses\nkilled_by_TERM=143\nkilled_by_INT=130\nkill_l_INT=2 kill_l_TERM=15\n## practice: TERM during a blocked collection run\ncollect_status=0\nstaging_during_run=1\nterm_status=143\nstaging_after_term=0\ncollection_unchanged=yes\n## practice checkpoint: float count and repeated input\nfloat_status=4\nfloat_diagnostic=collection failed: count must be a nonnegative integer\nfloat_published=no\npython_type=float is_integer=True\ntwice_status=0\ntwice=[{\"count\": 3, \"mean\": 4.0, \"source\": \"outputs/report.json\"}, {\"count\": 3, \"mean\": 4.0, \"source\": \"./outputs/report.json\"}]\nsame_file=True\n",
+    "bash": {
+      "got": "5.2.21",
+      "ok": true
+    },
+    "echo_quoted_len": {
+      "got": "0",
+      "ok": true
+    },
+    "echo_dashdash": {
+      "got": "<-- -n>",
+      "ok": true
+    },
+    "printf_safe": {
+      "got": "<-n>",
+      "ok": true
+    },
+    "pipeline_parent_count": {
+      "got": "0",
+      "ok": true
+    },
+    "captured_count": {
+      "got": "3",
+      "ok": true
+    },
+    "process_substitution_count": {
+      "got": "3",
+      "ok": true
+    },
+    "nul_delimited_count": {
+      "got": "3",
+      "ok": true
+    },
+    "first_status": {
+      "got": "0",
+      "ok": true
+    },
+    "old": {
+      "got": "{\"count\": 3, \"mean\": 4.0}",
+      "ok": true
+    },
+    "staged_failure_status": {
+      "got": "4",
+      "ok": true
+    },
+    "after_staged_failure": {
+      "got": "{\"count\": 3, \"mean\": 4.0}",
+      "ok": true
+    },
+    "staging_left": {
+      "got": "0",
+      "ok": true
+    },
+    "staged_success_status": {
+      "got": "0",
+      "ok": true
+    },
+    "after_staged_success": {
+      "got": "{\"count\": 0, \"mean\": null}",
+      "ok": true
+    },
+    "direct_failure_status": {
+      "got": "4",
+      "ok": true
+    },
+    "direct_failure_bytes": {
+      "got": "0",
+      "ok": true
+    },
+    "size_seen_while_worker_runs": {
+      "got": "0",
+      "ok": true
+    },
+    "open_reader_sees": {
+      "got": "{\"count\": 3, \"mean\": 4.0}",
+      "ok": true
+    },
+    "name_now": {
+      "got": "{\"count\": 0, \"mean\": null}",
+      "ok": true
+    },
+    "killed_by_TERM": {
+      "got": "143",
+      "ok": true
+    },
+    "killed_by_INT": {
+      "got": "130",
+      "ok": true
+    },
+    "with_empty_cdpath": {
+      "got": "<WORK/here/tools>",
+      "ok": true
+    },
+    "collect_status": {
+      "got": "0",
+      "ok": true
+    },
+    "staging_during_run": {
+      "got": "1",
+      "ok": true
+    },
+    "term_status": {
+      "got": "143",
+      "ok": true
+    },
+    "staging_after_term": {
+      "got": "0",
+      "ok": true
+    },
+    "collection_unchanged": {
+      "got": "yes",
+      "ok": true
+    },
+    "float_status": {
+      "got": "4",
+      "ok": true
+    },
+    "float_diagnostic": {
+      "got": "collection failed: count must be a nonnegative integer",
+      "ok": true
+    },
+    "float_published": {
+      "got": "no",
+      "ok": true
+    },
+    "python_type": {
+      "got": "float is_integer=True",
+      "ok": true
+    },
+    "twice_status": {
+      "got": "0",
+      "ok": true
+    },
+    "twice": {
+      "got": "[{\"count\": 3, \"mean\": 4.0, \"source\": \"outputs/report.json\"}, {\"count\": 3, \"mean\": 4.0, \"source\": \"./outputs/report.json\"}]",
+      "ok": true
+    },
+    "same_file": {
+      "got": "True",
+      "ok": true
+    },
+    "argv": [
+      "<grep>",
+      "<-c>",
+      "<two words>",
+      "<my file.txt>"
+    ],
+    "with_cdpath_two_lines": true,
+    "signal_numbers": "INT=2 TERM=15"
+  },
+  "models": {
+    "arguments": [
+      {
+        "kind": "spaces",
+        "quoted": true,
+        "argv": [
+          "run alpha.csv"
+        ]
+      },
+      {
+        "kind": "spaces",
+        "quoted": false,
+        "argv": [
+          "run",
+          "alpha.csv"
+        ]
+      },
+      {
+        "kind": "wildcard",
+        "quoted": true,
+        "argv": [
+          "*.csv"
+        ]
+      },
+      {
+        "kind": "wildcard",
+        "quoted": false,
+        "argv": [
+          "a.csv",
+          "run alpha.csv"
+        ]
+      },
+      {
+        "kind": "empty",
+        "quoted": true,
+        "argv": [
+          ""
+        ]
+      },
+      {
+        "kind": "empty",
+        "quoted": false,
+        "argv": []
+      }
+    ],
+    "statuses": [
+      {
+        "a": 0,
+        "b": 0,
+        "pf": false,
+        "status": 0,
+        "source": 1
+      },
+      {
+        "a": 0,
+        "b": 0,
+        "pf": true,
+        "status": 0,
+        "source": -1
+      },
+      {
+        "a": 0,
+        "b": 2,
+        "pf": false,
+        "status": 2,
+        "source": 1
+      },
+      {
+        "a": 0,
+        "b": 2,
+        "pf": true,
+        "status": 2,
+        "source": 1
+      },
+      {
+        "a": 4,
+        "b": 0,
+        "pf": false,
+        "status": 0,
+        "source": 1
+      },
+      {
+        "a": 4,
+        "b": 0,
+        "pf": true,
+        "status": 4,
+        "source": 0
+      },
+      {
+        "a": 4,
+        "b": 2,
+        "pf": false,
+        "status": 2,
+        "source": 1
+      },
+      {
+        "a": 4,
+        "b": 2,
+        "pf": true,
+        "status": 2,
+        "source": 1
+      }
+    ],
+    "publication": {
+      "failure": [
+        {
+          "step": "mktemp -d creates the private staging directory .report.XXXXXX/ inside outputs/.",
+          "report": "old",
+          "staging": true,
+          "result": null,
+          "orphan": false,
+          "status": null
+        },
+        {
+          "step": "The shell creates result.json in staging (0 bytes) and starts report.py with stdout redirected there.",
+          "report": "old",
+          "staging": true,
+          "result": "empty",
+          "orphan": false,
+          "status": null
+        },
+        {
+          "step": "report.py rejects the nonfinite reading in invalid.csv and exits 4; result.json is still empty.",
+          "report": "old",
+          "staging": true,
+          "result": "empty",
+          "orphan": false,
+          "status": 4
+        },
+        {
+          "step": "The wrapper skips mv and exits 4; the EXIT trap deletes the staging directory and its empty file.",
+          "report": "old",
+          "staging": false,
+          "result": null,
+          "orphan": false,
+          "status": 4
+        }
+      ],
+      "success": [
+        {
+          "step": "mktemp -d creates the private staging directory .report.XXXXXX/ inside outputs/.",
+          "report": "old",
+          "staging": true,
+          "result": null,
+          "orphan": false,
+          "status": null
+        },
+        {
+          "step": "The shell creates result.json in staging (0 bytes) and starts report.py with stdout redirected there.",
+          "report": "old",
+          "staging": true,
+          "result": "empty",
+          "orphan": false,
+          "status": null
+        },
+        {
+          "step": "report.py reads empty.csv, prints its JSON into result.json and exits 0.",
+          "report": "old",
+          "staging": true,
+          "result": "new",
+          "orphan": false,
+          "status": 0
+        },
+        {
+          "step": "mv renames result.json onto report.json in one step; the EXIT trap removes the staging directory.",
+          "report": "new",
+          "staging": false,
+          "result": null,
+          "orphan": true,
+          "status": 0
+        }
+      ],
+      "direct": [
+        {
+          "step": "The shell opens report.json for writing before python3 starts: its old bytes are truncated away.",
+          "report": "empty",
+          "staging": false,
+          "result": null,
+          "orphan": false,
+          "status": null
+        },
+        {
+          "step": "report.py reads invalid.csv; it has printed nothing yet.",
+          "report": "empty",
+          "staging": false,
+          "result": null,
+          "orphan": false,
+          "status": null
+        },
+        {
+          "step": "report.py rejects the nonfinite reading in invalid.csv and exits 4 without printing a report.",
+          "report": "empty",
+          "staging": false,
+          "result": null,
+          "orphan": false,
+          "status": 4
+        },
+        {
+          "step": "Nothing can restore the old bytes: report.json is an empty file and the count 3 report is gone.",
+          "report": "empty",
+          "staging": false,
+          "result": null,
+          "orphan": false,
+          "status": 4
+        }
+      ]
+    }
+  },
+  "leaks": {
+    "-- -n": [],
+    "no trailing newline": [],
+    "< <(": [],
+    "process substitution": [],
+    "-print0": [],
+    "samefile": [],
+    "is_integer": [],
+    "whole count as 2.0": [],
+    "not an int": [],
+    "logs/": []
+  },
+  "ok": true
+}

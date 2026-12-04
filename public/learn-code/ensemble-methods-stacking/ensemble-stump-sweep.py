@@ -1,8 +1,8 @@
 """Sorted block sweep, exhaustive oracle and signed AdaBoost saved inference.
 
 Run: python ensemble-stump-sweep.py
-Dependencies: NumPy, SciPy, scikit-learn. The eight rows below are a new fixture.
-The old NumPy/native comparison is neither imported nor executed.
+Dependencies: NumPy, SciPy, scikit-learn. The eight rows below form this program's own fixture.
+The NumPy comparison program is separate; this file neither imports nor runs it.
 """
 import hashlib
 import numpy as np

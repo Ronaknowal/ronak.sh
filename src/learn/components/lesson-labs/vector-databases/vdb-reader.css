@@ -1,0 +1,59 @@
+/* Vector Databases lesson: inline drawings, investigations and tables.
+   Neutral charcoal ground with the site's amber for the query and focus. Colour
+   roles are declared in VdbShared.jsx; every colour also has a label or shape. */
+
+.vdb-lesson { min-width: 0; }
+.vdb-lesson > * { min-width: 0; max-width: 100%; }
+.vdb-lesson p, .vdb-lesson li, .vdb-lesson figcaption { overflow-wrap: break-word; }
+.vdb-lesson a, .vdb-lesson code { overflow-wrap: anywhere; }
+
+/* Drawings: laid out in CSS pixels at their measured width. */
+.vdb-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .6rem 0; contain: inline-size; overflow: hidden; }
+.vdb-lesson .vdb-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; overflow: visible; }
+.vdb-lesson .vdb-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; fill: #d6d6d6; }
+.vdb-label { paint-order: stroke; stroke: #050505; stroke-width: 4px; stroke-linejoin: round; }
+
+/* Figures sit in the reading flow: no frame, no fill. */
+.vdb-figure { margin: 2rem 0 1.6rem; padding: 0; border: 0; min-width: 0; max-width: 100%; }
+.vdb-figure figcaption { margin: .8rem 0 1rem; line-height: 1.7; }
+
+/* Controls directly under the drawing they change. */
+.vdb-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem 1.2rem; margin: .6rem 0 .9rem; max-width: 100%; }
+.vdb-field { display: flex; flex-direction: column; gap: .2rem; flex: 1 1 13rem; max-width: 26rem; min-width: 0; line-height: 1.5; }
+.vdb-field output { color: #f0ce82; font-variant-numeric: tabular-nums; }
+.vdb-field input[type="range"] { width: 100%; min-width: 0; accent-color: #e0b16c; min-height: 1.6rem; padding: 0; border: 0; background: none; }
+.vdb-choice-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+.vdb-lesson :is(.vdb-controls, .vdb-excerpt) button {
+  font: inherit; color: #e5ddce; background: #151515; border: 1px solid #5a5f65; border-radius: 3px;
+  min-height: 2.2rem; padding: .2rem .6rem; max-width: 100%; box-sizing: border-box; cursor: pointer;
+  white-space: normal; text-align: left;
+}
+.vdb-lesson .vdb-controls button[aria-pressed="true"] { border-color: #e0b16c; background: #2b2415; color: #f6e3bd; }
+.vdb-lesson :is(.vdb-controls, .vdb-excerpt) :is(button, input):focus-visible { outline: 3px solid #e0b16c; outline-offset: 3px; }
+.vdb-readout { border-left: 2px solid #e0b16c; padding-left: .85rem; line-height: 1.75; margin: .6rem 0 1rem; }
+
+/* Tables: wrap first, then cards; long tables show a bounded excerpt. */
+.vdb-table-wrap { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.vdb-table { border-collapse: collapse; width: 100%; line-height: 1.55; }
+.vdb-table caption, .vdb-table-caption { text-align: left; font-weight: 500; padding: .4rem 0 .6rem; margin: 0; line-height: 1.55; }
+.vdb-table :is(th, td) { border-bottom: 1px solid #3a3e43; padding: .5rem .6rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.vdb-table th { font-weight: 500; }
+.vdb-table thead th { color: #c9ccd0; }
+.vdb-cards ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.vdb-cards li { border-left: 2px solid #4a4f55; padding: .3rem 0 .3rem .8rem; }
+.vdb-cards dl { margin: 0; display: grid; gap: .25rem; }
+.vdb-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; }
+.vdb-cards dt { color: #aeb3b8; }
+.vdb-cards dt::after { content: ':'; }
+.vdb-cards dd { margin: 0; overflow-wrap: break-word; min-width: 0; }
+.vdb-excerpt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; line-height: 1.6; }
+
+/* Practice keeps its disclosures. */
+.vdb-practice details { border-left: 2px solid #77623b; padding: .7rem 1rem; }
+.vdb-practice summary { color: #e2b55a; cursor: pointer; line-height: 1.6; }
+.vdb-practice details + details { margin-top: .65rem; }
+
+.vdb-key { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .3rem 0 .6rem; font-size: .85rem; line-height: 1.6; color: #c9ccd0; }
+.vdb-key > span { display: inline-flex; align-items: center; gap: .4rem; }
+.vdb-lesson .vdb-key svg { flex: none; width: 30px; height: 14px; max-width: none; margin: 0; display: inline-block; }
+.vdb-lesson .vdb-controls .vdb-reset { flex: none; }

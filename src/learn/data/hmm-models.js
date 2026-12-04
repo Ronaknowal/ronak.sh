@@ -760,7 +760,6 @@ export const fixtures = {
   /** Two independent recordings whose lengths sum to four. */
   splitRecordings: [[0, 1], [0, 2]],
   joinedRecording: [[0, 1, 0, 2]],
-  /** Practice 5: three recordings of lengths 4, 1 and 3. */
   practiceLengths: [4, 1, 3],
   /** Section 7's rare-event and impossible-event examples. */
   rareFactor: 0.01,
@@ -780,9 +779,7 @@ export const fixtures = {
   durationDefault: 0.7,
   durationContrasts: [0, 0.7, 0.95],
   durationPractice: 0.8,
-  /** The construction target of investigation A. */
   smoothedTarget: 0.41,
-  /** The construction target of investigation B. */
   legalPathTarget: 0.3,
 };
 

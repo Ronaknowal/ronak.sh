@@ -1,0 +1,35 @@
+{
+  "schema": "classical21-new-programme-execution/v1",
+  "at": "2026-12-01T17:56:41.261137+00:00",
+  "source": {
+    "file": "risk_and_covariance_exact.py",
+    "bytes": 2669,
+    "sha256": "5fc4e94820c71255b0fcee7c55fdc93235a7293734b0e112108d03159d24bfa3"
+  },
+  "python": "C:\\Users\\ronak\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "command": [
+    "C:\\Users\\ronak\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "C:\\Personal Projects and files\\Portfolio\\Portfolio\\docs\\teaching\\classical-ml-reading-flow\\cross-validation-hyperparameter-tuning\\content-authoring\\programmes\\risk_and_covariance_exact.py"
+  ],
+  "dependencies": [],
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.4.4",
+    "scipy": "1.16.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "returncode": 0,
+  "stdout": {
+    "file": "risk_and_covariance_exact.py.2.stdout.txt",
+    "bytes": 577,
+    "sha256": "e45618d6f3ee83f3c1882e5ad2c76a1bd36585ba9271fafd0eacc6153149c3d6"
+  },
+  "stderr": {
+    "file": "risk_and_covariance_exact.py.2.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": "One new constructed educational programme; no retained science or checker execution"
+}

@@ -1,4 +1,4 @@
-import { GaussianTableRegion } from "./GaussianTableRegion.jsx";
+import { GaussianTable } from "./GaussianTableRegion.jsx";
 import { useMemo, useState } from 'react';
 import { FlowLab, FlowControls, FlowSlider, FlowReadout, flowNumber } from "../LessonFlow.jsx";
 import { GaussianDrawing, GaussianQuantity } from "./GaussianScalarFigures.jsx";
@@ -19,15 +19,11 @@ const suppliedUpdate = () => fractionalScalarUpdate(defaultEmObservations(), sup
 const defaultParameters = defaultEmParameters();
 
 function Figure({ job, children }) {
-  return <section data-em-job={job} className="gmm-em-object" aria-label={`${job} mechanism`}>{children}</section>;
+  return <div data-em-job={job} className="gmm-em-object">{children}</div>;
 }
 
 function ExactTable({ caption, headings, rows }) {
-  return <div className="em-table-region" role="region" aria-label={caption} tabIndex={0}>
-    <table className="em-exact-table"><caption>{caption}</caption><thead><tr>{headings.map(heading => <th key={heading} scope="col">{heading}</th>)}</tr></thead>
-      <tbody>{rows.map((row, index) => <tr key={index}>{row.map((cell, column) => column === 0 ? <th scope="row" key={column}>{cell}</th> : <td key={column}>{cell}</td>)}</tr>)}</tbody>
-    </table>
-  </div>;
+  return <GaussianTable caption={caption} headers={headings} rows={rows} />;
 }
 
 function Ruler({ width, y, lower = -3.4, upper = 3.4, ticks = [-3, -2, -1, 0, 1, 2, 3], left = 45, right = 25 }) {
@@ -108,46 +104,54 @@ function RootExtent({ result }) {
   </>;
 }
 
-export function GaussianBoundaryLab() {
-  const [input, setInput] = useState({ variance: 0.25, weight: 0.5, query: 0 }), [reset, setReset] = useState(0);
+// Four fixed shapes of the equal-height set, before any control is introduced.
+export function GaussianBoundaryAnatomy() {
   const anatomy = [
     { label: 'Equal variances: one crossing', means: [-2, 2], variances: [1, 1], weights: [0.5, 0.5] },
     { label: 'Narrower Left: two crossings', means: [-2, 2], variances: [0.25, 1], weights: [0.5, 0.5] },
     { label: 'Identical densities, unequal priors: none', means: [0, 0], variances: [1, 1], weights: [0.2, 0.8] },
     { label: 'Identical densities and equal priors: everywhere', means: [0, 0], variances: [1, 1], weights: [0.5, 0.5] },
   ];
+  return <Figure job="crossing-anatomy"><div className="em-grid">{anatomy.map((entry, index) => <div key={entry.label}>
+    <p>{entry.label}</p><WeightedBells id={`D22-anatomy-${index}`} lower={-7} upper={7} parameters={{ ...entry, ids: ['Left', 'Right'] }} roots={weightedGaussianCrossings(entry.means, entry.variances, entry.weights).roots} />
+    <p>Means {entry.means.join(' / ')}; variances {entry.variances.join(' / ')}; weights {entry.weights.join(' / ')}.</p>
+  </div>)}</div></Figure>;
+}
+
+export function GaussianBoundaryLab() {
+  const [input, setInput] = useState({ variance: 0.25, weight: 0.5, query: 0 }), [reset, setReset] = useState(0);
   const parameters = { ids: ['Left', 'Right'], means: [-2, 2], variances: [input.variance, 1], weights: [input.weight, 1 - input.weight] };
   const result = weightedGaussianCrossings(parameters.means, parameters.variances, parameters.weights);
   const difference = logWeightedHeightDifference(input.query, parameters.means, parameters.variances, parameters.weights);
+  return <FlowLab id="gmm-d22" label="Move a query while changing Left variance and weight">
+    <WeightedBells id="D22" parameters={parameters} roots={result.roots} query={input.query} />
+    <FlowControls key={reset}>
+      <GaussianQuantity name="Left variance" value={input.variance} min={0.25} max={4} step={0.25} onChange={variance => setInput(previous => ({ ...previous, variance }))} />
+      <GaussianQuantity name="Left weight" value={input.weight} min={0.05} max={0.95} step={0.05} onChange={weight => setInput(previous => ({ ...previous, weight }))} />
+      <GaussianQuantity name="Query x" value={input.query} min={-6} max={6} step={0.25} onChange={query => setInput(previous => ({ ...previous, query }))} />
+      <button type="button" onClick={() => { setInput({ variance: 0.25, weight: 0.5, query: 0 }); setReset(value => value + 1); }}>Reset</button>
+    </FlowControls>
+    <FlowReadout data-live-boundary-status={result.status}>At x = {emNumber(input.query)}, log Left weighted height minus log Right weighted height is <strong>{emNumber(difference)}</strong>: {difference === 0 ? 'the heights are exactly equal' : difference > 0 ? 'Left is higher' : 'Right is higher'}. The equal-height status is <strong>{result.status}</strong>{result.roots.length ? `, at ${result.roots.map(emNumber).join(' and ')}` : ''}. Near-discriminant diagnosis is {result.nearDiscriminant ? 'present' : 'absent'}; near-linear diagnosis is {result.nearLinear ? 'present' : 'absent'}.</FlowReadout>
+    <RootExtent result={result} />
+    <Parameters parameters={parameters} label="Current weighted-curve parameters" />
+    <ExactTable caption="Log-height equality coefficients a·x²+b·x+c" headings={['Coefficient', 'Value']} rows={result.coefficients.map((value, index) => [['a', 'b', 'c'][index], emNumber(value)])} />
+  </FlowLab>;
+}
+
+// Three fixed witnesses after the lab: a distant root, an analytic tangent and unequal priors.
+export function GaussianBoundaryWitnesses() {
   const nearEqual = weightedGaussianCrossings([-2, 2], [1.000000001, 1], [0.5, 0.5]);
   const tangent = { ids: ['Left', 'Right'], means: [0, 0], variances: [1, 4], weights: [1 / 3, 2 / 3] };
   const floatingTangent = weightedGaussianCrossings(tangent.means, tangent.variances, tangent.weights);
-  return <Figure job="D22">
-    <div className="em-grid">{anatomy.map((entry, index) => <div key={entry.label}>
-      <p>{entry.label}</p><WeightedBells id={`D22-anatomy-${index}`} lower={-7} upper={7} parameters={{ ...entry, ids: ['Left', 'Right'] }} roots={weightedGaussianCrossings(entry.means, entry.variances, entry.weights).roots} />
-      <p>{entry.means.join(' / ')} means; {entry.variances.join(' / ')} variances; {entry.weights.join(' / ')} weights.</p>
-    </div>)}</div>
-    <FlowLab id="gmm-d22" label="Move a query while changing Left variance and weight">
-      <Parameters parameters={parameters} label="Current weighted-curve parameters" />
-      <WeightedBells id="D22" parameters={parameters} roots={result.roots} query={input.query} />
-      <RootExtent result={result} />
-      <FlowControls key={reset}>
-        <GaussianQuantity name="Left variance" value={input.variance} min={0.25} max={4} step={0.25} onChange={variance => setInput(previous => ({ ...previous, variance }))} />
-        <GaussianQuantity name="Left weight" value={input.weight} min={0.05} max={0.95} step={0.05} onChange={weight => setInput(previous => ({ ...previous, weight }))} />
-        <GaussianQuantity name="Query x" value={input.query} min={-6} max={6} step={0.25} onChange={query => setInput(previous => ({ ...previous, query }))} />
-        <button type="button" onClick={() => { setInput({ variance: 0.25, weight: 0.5, query: 0 }); setReset(value => value + 1); }}>Reset</button>
-      </FlowControls>
-      <FlowReadout data-live-boundary-status={result.status}>At x={emNumber(input.query)}, log Left weighted height minus log Right weighted height is <strong>{emNumber(difference)}</strong>: {difference === 0 ? 'literal equality' : difference > 0 ? 'Left is higher' : 'Right is higher'}. The full finite-root status is <strong>{result.status}</strong>. Exact branches use literal coefficients; near-discriminant diagnosis is {result.nearDiscriminant ? 'present' : 'absent'} and near-linear diagnosis is {result.nearLinear ? 'present' : 'absent'}.</FlowReadout>
-      <ExactTable caption="Log-height equality coefficients a·x²+b·x+c" headings={['Coefficient', 'Value']} rows={result.coefficients.map((value, index) => [['a', 'b', 'c'][index], emNumber(value)])} />
-    </FlowLab>
-    <p>A separate near-equal-variance witness keeps means −2/+2 and equal weights, but uses Left variance 1.000000001. Its distant root must remain visible without stretching the local query picture.</p>
+  return <Figure job="crossing-witnesses">
+    <p>A near-equal-variance case keeps means −2/+2 and equal weights, but uses Left variance 1.000000001. Its distant root must remain visible without stretching the local query picture.</p>
     <RootExtent result={nearEqual} />
     <div className="em-grid">
-      <div><p>Analytical tangent: means 0/0, variances 1/4, priors ⅓/⅔.</p><WeightedBells id="D22-tangent" parameters={tangent} roots={[0]} />
-        <p>In exact arithmetic the log-height difference is −3x²/8, so x=0 is a tangent. Floating coefficients give <strong>{floatingTangent.status}</strong>; the near-discriminant diagnostic is {String(floatingTangent.nearDiscriminant)}. These are distinct statements.</p></div>
-      <div><p>Separate practice witness: means 0/2, variances 1/1, priors ¼/¾.</p>
-        <WeightedBells id="D22-practice" parameters={{ ids: ['Left', 'Right'], means: [0, 2], variances: [1, 1], weights: [0.25, 0.75] }} roots={[1 - Math.log(3) / 2]} />
-        <p>The equality coordinate is 1−log(3)/2 = <strong>{emNumber(1 - Math.log(3) / 2)}</strong> units.</p></div>
+      <div><p>Analytic tangent: means 0/0, variances 1/4, priors ⅓/⅔.</p><WeightedBells id="D22-tangent" parameters={tangent} roots={[0]} />
+        <p>In exact arithmetic the log-height difference is −3x²/8, so x = 0 is a tangent. Floating coefficients give <strong>{floatingTangent.status}</strong>; the near-discriminant diagnostic is {String(floatingTangent.nearDiscriminant)}. These are distinct statements.</p></div>
+      <div><p>Unequal priors: means 0/2, variances 1/1, priors ¼/¾.</p>
+        <WeightedBells id="D22-priors" parameters={{ ids: ['Left', 'Right'], means: [0, 2], variances: [1, 1], weights: [0.25, 0.75] }} roots={[1 - Math.log(3) / 2]} />
+        <p>The equality coordinate is 1 − log(3)/2 = <strong>{emNumber(1 - Math.log(3) / 2)}</strong> units: the smaller prior pulls the crossing toward its own centre.</p></div>
     </div>
   </Figure>;
 }
@@ -231,7 +235,7 @@ export function GaussianEffectiveCounts() {
   return <Figure job="D24"><div className="em-grid">{update.components.map(component => <MassColumn key={component.id} component={component} />)}</div>
     <div className="em-mass-bracket" aria-label="All fractional mass totals four observations"><span style={{ color: LEFT }}>Left: 2</span><span>+</span><span style={{ color: RIGHT }}>Right: 2</span></div>
     <p className="em-total-mass">Total allocated mass 4 = four observed rows. This is a sum of fractions, not a count of hard labels.</p>
-    <ExactTable caption="Separate three-observation practice allocation" headings={['Observed row', 'Left fraction']} rows={[[1, 0.8], [2, 0.4], [3, 0.1], ['Effective count', '1.3'], ['Mixing weight', '1.3 / 3 = 13/30']]} />
+    <ExactTable caption="A three-observation allocation, reused in the paired example below" headings={['Observed row', 'Left fraction']} rows={[[1, 0.8], [2, 0.4], [3, 0.1], ['Effective count', '1.3'], ['Mixing weight', '1.3 / 3 = 13/30']]} />
     <p data-empty-component="Left">Empty-column comparison: shares [0,0,0] give Left count 0 and weight 0; its mean is <strong>unidentified</strong> (∅), not a number obtained by dividing by zero.</p>
   </Figure>;
 }
@@ -239,7 +243,7 @@ export function GaussianEffectiveCounts() {
 function CentreRuler({ component, oldMean = component.id === 'Left' ? -1 : 1, prefix = 'D25' }) {
   const index = component.id === 'Right' ? 1 : 0;
   return <GaussianDrawing id={`${prefix}-${component.id}`} title={`${component.id} old and new centre on one unchanged ruler`} width={430} height={240} adaptive
-    description={`Fixed observed coordinates minus two, minus one, one, two stay on the top ruler. ${component.id} old centre ${oldMean} is an open circle and new centre ${component.mean} is filled on the same minus3.4-to3.4 unit scale.`}>
+    description={`Fixed observed coordinates minus two, minus one, one, two stay on the top ruler. ${component.id} old centre ${oldMean} is an open circle and new centre ${component.mean} is filled on the same scale from minus 3.4 to 3.4 units.`}>
     {width => {
       const x = value => 45 + (value + 3.4) / 6.8 * (width - 70);
       return <>
@@ -297,7 +301,7 @@ export function GaussianNewCentreScatter() {
 }
 
 function Matrix({ values, label }) {
-  return <div className="em-matrix" role="group" aria-label={label}><span aria-hidden="true">[</span><GaussianTableRegion><table><caption>{label}</caption><tbody>{values.map((row, index) => <tr key={index}>{row.map((value, column) => <td key={column}>{compact(value)}</td>)}</tr>)}</tbody></table></GaussianTableRegion><span aria-hidden="true">]</span></div>;
+  return <div className="em-matrix" role="group" aria-label={label}><p className="em-matrix-label">{label}</p><div className="em-matrix-body"><span aria-hidden="true">[</span><table aria-label={label}><tbody>{values.map((row, index) => <tr key={index}>{row.map((value, column) => <td key={column}>{flowNumber(value, 4)}</td>)}</tr>)}</tbody></table><span aria-hidden="true">]</span></div></div>;
 }
 
 function ResidualPlane({ contribution, mean }) {
@@ -330,7 +334,7 @@ export function GaussianWeightedOuterScatter() {
     </div>)}</div>
     <p>↓ add corresponding cells across the three observed IDs</p><Matrix values={state.scatter} label="Full centered scatter sum / unit²" />
     <p>↓ divide every cell by effective count 1.3</p><Matrix values={state.covariance} label="Covariance / unit²" />
-    <p data-exact-covariance="D27">Exact result: [[144/169, −16/169], [−16/169, 48/169]]. Both negative cross cells remain. This is one supplied-allocation update, not a fitted experiment.</p>
+    <p data-exact-covariance="D27">Exact result: [[144/169, −16/169], [−16/169, 48/169]]. Both negative cross cells remain. This is one update from a given allocation, not a fitted experiment.</p>
   </Figure>;
 }
 
@@ -345,10 +349,10 @@ export function GaussianAllocationTimestamps() {
 }
 
 function RowDensityCircuit({ row, iteration }) {
-  return <GaussianDrawing id={`D29-row-${row.id}`} title={`${row.id} adds two alternative weighted heights before taking a log`} width={425} height={400} adaptive
-    description={`Observed ${row.id} at ${row.x} stays fixed. Under parameter time ${iteration}, Left weighted height ${row.components[0].weightedDensity}, Right ${row.components[1].weightedDensity}, their density sum ${row.density}, natural log ${row.logDensity}. These are source alternatives for one row.`}>
+  return <GaussianDrawing id={`D29-row-${row.id}`} title={`${row.id} adds two alternative weighted heights before taking a log`} width={425} height={400}
+    description={`Observed ${row.id} at ${row.x} stays fixed. Under parameter state θ${iteration}, Left weighted height ${row.components[0].weightedDensity}, Right ${row.components[1].weightedDensity}, their density sum ${row.density}, natural log ${row.logDensity}. These are source alternatives for one row.`}>
     {width => <>
-      <text x="20" y="25">ID {row.id} · x={compact(row.x)} · θ{iteration}</text>
+      <text x="20" y="25">ID {row.id} · x = {compact(row.x)} · θ{iteration}</text>
       {row.components.map((component, index) => {
         const x = width * (index ? 0.75 : 0.25);
         return <g key={component.id}>
@@ -367,47 +371,84 @@ function RowDensityCircuit({ row, iteration }) {
   </GaussianDrawing>;
 }
 
-function ObjectiveReduction({ objective, iteration }) {
-  return <><div className="em-grid">
-    <div><ReductionLane id="D29-product" operands={objective.rows.map(row => ({ id: row.id, value: row.density }))} operator="Π" total={objective.likelihood} operandUnit="Densities / coordinate unit" resultUnit="Likelihood / unit⁴" label="Across different IDs the likelihood multiplies densities" /><p>Across DIFFERENT observed IDs, conditional independent sampling multiplies densities:</p>
-      <div className="em-reduction-values">{objective.rows.map(row => <span key={row.id}>{row.id}: {emNumber(row.density)} / unit</span>)}</div>
-      <p className="em-reduction-port">Π → L(θ{iteration};X) = <strong>{emNumber(objective.likelihood)}</strong> / unit⁴</p>
-    </div>
-    <div><ReductionLane id="D29-log-sum" operands={objective.rows.map(row => ({ id: row.id, value: row.logDensity }))} total={objective.totalLogLikelihood} divisor={objective.rows.length} result={objective.meanLogLikelihood} operandUnit="Row natural logs / nats" resultUnit="Mean log density / nats per row" label="Row logs add before division produces a mean" /><p>Taking natural logs changes the outer product into a sum:</p>
-      <div className="em-reduction-values">{objective.rows.map(row => <span key={row.id}>{row.id}: {emNumber(row.logDensity)} nats</span>)}</div>
-      <p className="em-reduction-port">Σ → ℓ(θ{iteration};X) = <strong>{emNumber(objective.totalLogLikelihood)}</strong> nats</p>
-    </div>
-  </div><p>ln L = ℓ. Then ℓ ÷ n={objective.rows.length} → mean <strong>{emNumber(objective.meanLogLikelihood)}</strong> nats per row. Values use the same θ{iteration}; no responsibilities enter the product.</p></>;
+// The four rows under the starting parameters: each adds its two weighted heights, then takes a log.
+export function GaussianObjectivePorts() {
+  const objective = emExpectation(defaultEmObservations(), defaultParameters);
+  return <Figure job="objective-ports"><div className="em-grid">{objective.rows.map(row => <RowDensityCircuit key={row.id} row={row} iteration={0} />)}</div></Figure>;
 }
 
-function HalfStepCircuit({ snapshot, id }) {
-  return <GaussianDrawing id={id} title="A half-step holds one complete object fixed" width={600} height={500} adaptive
-    description={`Current parameter time ${snapshot.iteration}, next action ${snapshot.phase}. E holds parameters fixed and evaluates allocations. M holds used allocations from time ${snapshot.allocationIteration} fixed and updates parameters. Objective attaches to the current parameters, never to a hybrid.`}>
+// Across different rows the likelihood multiplies densities; logs turn that product into a sum.
+export function GaussianObjectiveReductions() {
+  const objective = emExpectation(defaultEmObservations(), defaultParameters);
+  return <Figure job="objective-reductions"><div className="em-grid">
+    <ReductionLane id="D29-product" operands={objective.rows.map(row => ({ id: row.id, value: row.density }))} operator="Π" total={objective.likelihood} operandUnit="Densities / coordinate unit" resultUnit="Likelihood / unit⁴" label="Across different IDs the likelihood multiplies densities" />
+    <ReductionLane id="D29-log-sum" operands={objective.rows.map(row => ({ id: row.id, value: row.logDensity }))} total={objective.totalLogLikelihood} divisor={objective.rows.length} result={objective.meanLogLikelihood} operandUnit="Row natural logs / nats" resultUnit="Mean log density / nats per row" label="Row logs add before division produces a mean" />
+  </div></Figure>;
+}
+
+// The alternation itself: E holds θ fixed and evaluates shares; M holds those used shares fixed and updates θ.
+export function GaussianHalfStepCircuit() {
+  return <GaussianDrawing id="D29" title="A half-step holds one complete object fixed" width={600} height={470}
+    description="Parameters θ feed the E-step, which holds them fixed and evaluates every row's shares r. The M-step holds those used shares fixed and produces the next θ. The next E-step then evaluates the new θ. The objective always belongs to one complete parameter state.">
     {width => {
       const center = width / 2;
       return <>
-        <text x="20" y="25">Parameter time θ{snapshot.iteration}</text>
-        <circle cx={center} cy="75" r="24" fill="none" stroke={INK} /><text x={center} y="81" textAnchor="middle">θ</text>
-        <MixtureArrow points={[[center, 99], [center, 138]]} /><circle cx={center} cy="162" r="24" fill="none" stroke={snapshot.phase === 'E' ? SUM : INK} />
-        <text x={center} y="168" textAnchor="middle">E</text><text x="20" y="210">θ held fixed → evaluate shares</text>
-        <MixtureArrow points={[[center, 215], [center, 246]]} /><circle cx={center} cy="270" r="24" fill="none" stroke={LEFT} /><text x={center} y="276" textAnchor="middle">r</text>
-        <text x="20" y="318">Used r from θ{snapshot.allocationIteration}</text>
-        <MixtureArrow points={[[center, 323], [center, 352]]} /><circle cx={center} cy="376" r="24" fill="none" stroke={snapshot.phase === 'M' ? SUM : INK} />
-        <text x={center} y="382" textAnchor="middle">M</text><text x="20" y="429">Used r held fixed → update θ</text>
-        <MixtureArrow points={[[center, 440], [center, 461]]} /><text x={center} y="492" textAnchor="middle">next θ · then next E</text>
+        <circle cx={center} cy="40" r="24" fill="none" stroke={INK} /><text x={center} y="46" textAnchor="middle">θ</text>
+        <MixtureArrow points={[[center, 64], [center, 103]]} /><circle cx={center} cy="127" r="24" fill="none" stroke={SUM} />
+        <text x={center} y="133" textAnchor="middle">E</text><text x="20" y="180">θ held fixed → evaluate shares</text>
+        <MixtureArrow points={[[center, 188], [center, 219]]} /><circle cx={center} cy="243" r="24" fill="none" stroke={LEFT} /><text x={center} y="249" textAnchor="middle">r</text>
+        <text x="20" y="292">Used r: the shares from that E</text>
+        <MixtureArrow points={[[center, 300], [center, 329]]} /><circle cx={center} cy="353" r="24" fill="none" stroke={SUM} />
+        <text x={center} y="359" textAnchor="middle">M</text><text x="20" y="406">Used r held fixed → update θ</text>
+        <MixtureArrow points={[[center, 414], [center, 435]]} /><text x={center} y="462" textAnchor="middle">next θ · then the next E</text>
       </>;
     }}
   </GaussianDrawing>;
 }
 
-function StepActions({ snapshot, history, setHistory, reset }) {
+// Current parameters as weighted bells over the fixed rows; bars show the used shares.
+function EmStateDrawing({ snapshot, id = 'D29-state' }) {
+  const parameters = snapshot.parameters;
+  return <GaussianDrawing id={id} title="Current component bells over the fixed rows, with each row's used shares" width={820} height={392}
+    description={`Parameter state θ${snapshot.iteration}: means ${parameters.means.map(emNumber).join(' and ')}, variances ${parameters.variances.map(emNumber).join(' and ')}, weights ${parameters.weights.map(emNumber).join(' and ')}. Each observed row keeps its coordinate; its bar splits one unit of mass into the used Left and Right shares from θ${snapshot.allocationIteration}.`}>
+    {width => {
+      const x = value => 45 + (value + 4) / 8 * (width - 70), y = value => 205 - value / 0.5 * 140;
+      return <>
+        <text x="20" y="25">Parameters θ{snapshot.iteration} · next step: {snapshot.phase}</text>
+        <line x1="45" x2="45" y1="60" y2="205" stroke={REFERENCE} />
+        {parameters.ids.map((component, index) => {
+          const path = Array.from({ length: 161 }, (_, point) => {
+            const value = -4 + point / 20;
+            return `${point ? 'L' : 'M'}${x(value)},${y(parameters.weights[index] * gaussianDetails(value, parameters.means[index], Math.sqrt(parameters.variances[index])).density)}`;
+          }).join(' ');
+          return <g key={component}>
+            <path d={path} fill="none" stroke={colours[index]} strokeWidth="2" strokeDasharray={index ? '7 4' : undefined} />
+            <path d={`M${x(parameters.means[index]) - 6},199 l12,12 m-12,0 l12,-12`} stroke={colours[index]} strokeWidth="2" />
+          </g>;
+        })}
+        <Ruler width={width} y={205} lower={-4} upper={4} ticks={[-4, -2, 0, 2, 4]} />
+        {snapshot.usedAllocations.map(row => {
+          const left = row.components[0].share;
+          return <g key={row.id} data-em-used-share={row.id} data-left-share={left}>
+            <text x={x(row.x)} y="266" textAnchor="middle">{row.id}</text>
+            <rect x={x(row.x) - 7} y={340 - left * 60} width="14" height={left * 60} fill={LEFT} />
+            <rect x={x(row.x) - 7} y="280" width="14" height={(1 - left) * 60} fill={RIGHT} />
+          </g>;
+        })}
+        <text x="20" y="378">Bars: used shares from θ{snapshot.allocationIteration}</text>
+      </>;
+    }}
+  </GaussianDrawing>;
+}
+
+function StepButtons({ snapshot, history, setHistory, reset }) {
   const cap = snapshot.iteration >= 50;
-  return <FlowControls>
+  return <>
     <button type="button" disabled={snapshot.phase !== 'E' || snapshot.status === 'refused' || cap} onClick={() => setHistory([...history, advanceEmHalfStep(snapshot)])}>E: evaluate allocations</button>
     <button type="button" disabled={snapshot.phase !== 'M' || snapshot.status === 'refused' || cap} onClick={() => setHistory([...history, advanceEmHalfStep(snapshot)])}>M: update parameters</button>
     <button type="button" disabled={history.length <= 1} onClick={() => setHistory(history.slice(0, -1))}>Back one half-step</button>
     <button type="button" onClick={reset}>Reset</button>
-  </FlowControls>;
+  </>;
 }
 
 function CurrentAllocations({ snapshot, caption }) {
@@ -416,23 +457,22 @@ function CurrentAllocations({ snapshot, caption }) {
 
 export function GaussianEmHalfSteps() {
   const [history, setHistory] = useState(() => [createEmSnapshot()]), snapshot = history.at(-1);
-  return <Figure job="D29"><FlowLab id="gmm-d29" label="Alternate E and M while retaining complete parameter and allocation times">
+  return <FlowLab id="gmm-d29" label="Alternate E and M while keeping parameter and allocation times apart">
+    <EmStateDrawing snapshot={snapshot} />
+    <FlowControls><StepButtons snapshot={snapshot} history={history} setHistory={setHistory} reset={() => setHistory([createEmSnapshot()])} /></FlowControls>
+    <FlowReadout data-em-time={snapshot.iteration} data-em-phase={snapshot.phase} data-total-log-likelihood={snapshot.objective.totalLogLikelihood}>Current total log likelihood <strong>{emNumber(snapshot.objective.totalLogLikelihood)}</strong>, mean <strong>{emNumber(snapshot.objective.meanLogLikelihood)}</strong> nats per row. {snapshot.phase === 'M' ? 'E evaluated these shares while θ stayed fixed; M is next.' : snapshot.iteration ? `M changed θ; the used shares still belong to θ${snapshot.allocationIteration}. The next E evaluates the new θ.` : 'The starting shares and objective are already visible; E records this allocation time.'} {snapshot.status === 'refused' && snapshot.reason}</FlowReadout>
     <Parameters parameters={snapshot.parameters} label={`Current parameters θ${snapshot.iteration}`} />
-    <div className="em-grid">{snapshot.objective.rows.map(row => <RowDensityCircuit key={row.id} row={row} iteration={snapshot.iteration} />)}</div>
+    <CurrentAllocations snapshot={snapshot} />
     <ExactTable caption={`Per-row objective operands under θ${snapshot.iteration}`} headings={['ID', 'x', 'Left weighted density', 'Right weighted density', 'Density sum', 'Natural log']} rows={snapshot.objective.rows.map(row => [row.id, row.x, emNumber(row.components[0].weightedDensity), emNumber(row.components[1].weightedDensity), emNumber(row.density), emNumber(row.logDensity)])} />
-    <ObjectiveReduction objective={snapshot.objective} iteration={snapshot.iteration} />
-    <HalfStepCircuit snapshot={snapshot} id="D29" /><CurrentAllocations snapshot={snapshot} />
-    <StepActions snapshot={snapshot} history={history} setHistory={setHistory} reset={() => setHistory([createEmSnapshot()])} />
-    <FlowReadout data-em-time={snapshot.iteration} data-em-phase={snapshot.phase} data-total-log-likelihood={snapshot.objective.totalLogLikelihood}>Current total log likelihood <strong>{emNumber(snapshot.objective.totalLogLikelihood)}</strong>, mean <strong>{emNumber(snapshot.objective.meanLogLikelihood)}</strong> nats per row. {snapshot.phase === 'M' ? 'E evaluated these shares while θ stayed fixed; M is next.' : snapshot.iteration ? `M changed θ; the used shares still belong to θ${snapshot.allocationIteration}. Next E evaluates the new θ.` : 'The default shares and objective are already visible; E records this allocation time.'} {snapshot.status === 'refused' && snapshot.reason}</FlowReadout>
-  </FlowLab></Figure>;
+  </FlowLab>;
 }
 
 export function GaussianEmTraceDrawing({ trace, selectedIteration = 0, id = 'D30-trace' }) {
   const values = trace.states.map(snapshot => snapshot.objective.totalLogLikelihood);
   const minimum = Math.min(...values), maximum = Math.max(...values), flat = minimum === maximum;
   const margin = flat ? 0.25 : Math.max(0.1, (maximum - minimum) * 0.08), lower = minimum - margin, upper = maximum + margin;
-  return <><GaussianDrawing id={id} title="Every computed parameter-state log likelihood on a linear axis" width={820} height={360} adaptive
-    description={`${trace.states.length} parameter states are stored. Total log likelihood in nats uses a linear range ${lower} to ${upper}${flat ? ', deliberately expanded around a true constant' : ''}. The horizontal axis is iteration zero to fifty, no data states are discarded when ticks are decimated.`}>
+  return <><GaussianDrawing id={id} title="Every computed parameter-state log likelihood on a linear axis" width={820} height={360}
+    description={`${trace.states.length} parameter states are stored. Total log likelihood in nats uses a linear range ${flowNumber(lower, 4)} to ${flowNumber(upper, 4)}${flat ? ', deliberately expanded around a true constant' : ''}. The horizontal axis is iteration zero to fifty; no stored state is discarded when ticks are thinned.`}>
     {width => {
       const x = iteration => 70 + iteration / 50 * (width - 100), y = value => 250 - (value - lower) / (upper - lower) * 180;
       return <>
@@ -442,26 +482,22 @@ export function GaussianEmTraceDrawing({ trace, selectedIteration = 0, id = 'D30
         <path data-trace-point-count={values.length} d={values.map((value, index) => `${index ? 'L' : 'M'}${x(index)},${y(value)}`).join(' ')} fill="none" stroke={SUM} strokeWidth="2" />
         {values.map((value, index) => <circle key={index} cx={x(index)} cy={y(value)} r={index === selectedIteration ? 5 : 2} fill={index === selectedIteration ? INK : SUM} />)}
         <line x1="70" x2={width - 30} y1="250" y2="250" stroke={REFERENCE} />
-        {[0, 10, 20, 30, 40, 50].map(iteration => <text key={iteration} x={x(iteration)} y="280" textAnchor="middle">{iteration}</text>)}
+        {(width < 500 ? [0, 25, 50] : [0, 10, 20, 30, 40, 50]).map(iteration => <text key={iteration} x={x(iteration)} y="280" textAnchor="middle">{iteration}</text>)}
         <text x="20" y="316">Iteration · 50-cycle cap</text>
-        <text x="20" y="346">{flat ? 'Expanded range · true constant line' : 'Linear vertical scale · all states kept'}</text>
+        <text x="20" y="346">{flat ? 'Expanded range · constant line' : 'Linear vertical scale · all states'}</text>
       </>;
     }}
-  </GaussianDrawing>{trace.status === 'refused' && <p role="status">The trace stops after {trace.states.length - 1} accepted cycles: {trace.reason} Earlier states remain readable.</p>}</>;
+  </GaussianDrawing>{trace.status === 'refused' && <p role="status">The trace stops after {trace.states.length - 1} completed cycles: {trace.reason} Earlier states remain readable.</p>}</>;
 }
 
 function EntityEditor({ mode }) {
   const initial = () => ({ observations: defaultEmObservations(), parameters: defaultEmParameters() });
   const [start, setStart] = useState(initial), [selection, setSelection] = useState(mode === 'observation' ? 'A' : 'Left');
-  const [drafts, setDrafts] = useState({}), [revision, setRevision] = useState(0), [history, setHistory] = useState(() => [createEmSnapshot()]);
+  const [revision, setRevision] = useState(0), [history, setHistory] = useState(() => [createEmSnapshot()]);
   const snapshot = history.at(-1), index = mode === 'observation' ? start.observations.findIndex(row => row.id === selection) : start.parameters.ids.indexOf(selection);
   const value = mode === 'observation' ? start.observations[index].x : start.parameters.means[index];
-  const draft = drafts[selection] ?? String(value), minimum = mode === 'observation' ? -4 : -3, maximum = mode === 'observation' ? 4 : 3;
-  const parsed = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(draft.trim()) ? Number(draft) : NaN;
-  const invalid = !Number.isFinite(parsed) || parsed < minimum || parsed > maximum;
-  const edit = text => {
-    setDrafts(previous => ({ ...previous, [selection]: text }));
-    const next = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text.trim()) ? Number(text) : NaN;
+  const minimum = mode === 'observation' ? -4 : -3, maximum = mode === 'observation' ? 4 : 3;
+  const edit = next => {
     if (!Number.isFinite(next) || next < minimum || next > maximum) return;
     const candidate = structuredClone(start);
     if (mode === 'observation') candidate.observations[index].x = next;
@@ -469,40 +505,28 @@ function EntityEditor({ mode }) {
     setStart(candidate); setHistory([createEmSnapshot(candidate.observations, candidate.parameters)]);
   };
   const reset = () => {
-    const fresh = initial(); setStart(fresh); setSelection(mode === 'observation' ? 'A' : 'Left'); setDrafts({}); setRevision(previous => previous + 1); setHistory([createEmSnapshot()]);
+    const fresh = initial(); setStart(fresh); setSelection(mode === 'observation' ? 'A' : 'Left'); setRevision(previous => previous + 1); setHistory([createEmSnapshot()]);
   };
   const trace = useMemo(() => scalarEmTrace(start.observations, start.parameters), [start]);
   const names = mode === 'observation' ? start.observations.map(row => row.id) : start.parameters.ids;
   const quantity = mode === 'observation' ? 'Observation x' : 'Initial mean';
-  return <FlowLab id={`gmm-d30-${mode}`} label={`Change one ${mode} and restart a coherent scalar EM history`}>
-    <p>{mode === 'observation' ? 'Edit one observed coordinate; all component starting parameters stay fixed.' : 'Edit one component starting centre; all observed coordinates stay fixed.'}</p>
-    <GaussianDrawing id={`D30-${mode}-positions`} title="Observed coordinates and current component centres share one ruler" width={820} height={310} adaptive
-      description="Observed IDs keep their own actual x coordinates. Coincident IDs share one neutral mark. Left and Right centre lanes have identical minus-four-to-four coordinate scales; coincident centres stay at the same horizontal coordinate.">
-      {width => {
-        const x = value => 45 + (value + 4) / 8 * (width - 70);
-        return <><text x="20" y="25">Observed IDs · unchanged by allocation</text><ObservationMarks observations={snapshot.observations} mapX={x} y={80} /><Ruler width={width} y={80} lower={-4} upper={4} ticks={[-4, -2, 0, 2, 4]} />
-          {snapshot.parameters.ids.map((component, index) => <g key={component}><text x="20" y={145 + index * 85} fill={colours[index]}>{component} centre · θ{snapshot.iteration}</text>
-            <Ruler width={width} y={170 + index * 85} lower={-4} upper={4} ticks={[-4, -2, 0, 2, 4]} /><circle cx={x(snapshot.parameters.means[index])} cy={170 + index * 85} r="5" fill={colours[index]} /></g>)}</>;
-      }}
-    </GaussianDrawing>
-    <Parameters parameters={snapshot.parameters} label={`Current θ${snapshot.iteration}; starting ${mode} editor is separate`} />
-    <CurrentAllocations snapshot={snapshot} />
+  return <FlowLab id={`gmm-d30-${mode}`} label={mode === 'observation' ? 'Change one observation and restart a coherent EM history' : 'Change one starting mean and restart a coherent EM history'}>
+    <EmStateDrawing snapshot={snapshot} id={`D30-${mode}-state`} />
     <FlowControls key={revision}>
       <label className="em-entity-selector">{mode === 'observation' ? 'Observed ID' : 'Component ID'}<select value={selection} onChange={event => setSelection(event.target.value)}>{names.map(name => <option value={name} key={name}>{name}</option>)}</select></label>
-      <div className="gmm-quantity"><FlowSlider name={quantity} value={value} min={minimum} max={maximum} step={0.25} onChange={next => edit(String(next))} />
-        <label htmlFor={`gmm-${mode}-decimal`}>Exact {quantity}<input id={`gmm-${mode}-decimal`} type="text" inputMode="decimal" value={draft} onChange={event => edit(event.target.value)} aria-invalid={invalid} aria-describedby={invalid ? `gmm-${mode}-error` : undefined} /></label>
-        {invalid && <p id={`gmm-${mode}-error`} role="status" className="gmm-input-error">Enter a finite value from {minimum} to {maximum}; {selection} keeps its last valid {emNumber(value)} units.</p>}
-      </div>
+      <div className="gmm-quantity"><FlowSlider name={`${selection} ${quantity.toLowerCase()}`} value={value} min={minimum} max={maximum} step={0.25} onChange={edit} /></div>
+      <StepButtons snapshot={snapshot} history={history} setHistory={setHistory} reset={reset} />
     </FlowControls>
-    <StepActions snapshot={snapshot} history={history} setHistory={setHistory} reset={reset} />
-    <FlowReadout data-editor={mode} data-em-time={snapshot.iteration} data-em-phase={snapshot.phase} data-current-entity={selection}>Selected {selection} has starting {quantity.toLowerCase()} {emNumber(value)} units. Current θ{snapshot.iteration} gives total log likelihood <strong>{emNumber(snapshot.objective.totalLogLikelihood)}</strong> and mean <strong>{emNumber(snapshot.objective.meanLogLikelihood)}</strong> nats per row. Used allocations belong to θ{snapshot.allocationIteration}. {snapshot.gain !== null && `Last M gain: ${emNumber(snapshot.gain)} nats.`} {snapshot.status === 'refused' && snapshot.reason}</FlowReadout>
-    {snapshot.update && <ExactTable caption="Last M sufficient statistics under the held used allocations" headings={['Component', 'Effective count', 'New mean / unit', 'Raw variance / unit²']} rows={snapshot.update.components.map(component => [component.id, emNumber(component.count), emNumber(component.mean), emNumber(component.variance)])} />}
+    <FlowReadout data-editor={mode} data-em-time={snapshot.iteration} data-em-phase={snapshot.phase} data-current-entity={selection}>{selection} has starting {quantity.toLowerCase()} {emNumber(value)} units. Current θ{snapshot.iteration} gives total log likelihood <strong>{emNumber(snapshot.objective.totalLogLikelihood)}</strong> and mean <strong>{emNumber(snapshot.objective.meanLogLikelihood)}</strong> nats per row. Used allocations belong to θ{snapshot.allocationIteration}. {snapshot.gain !== null && `Last M gain: ${emNumber(snapshot.gain)} nats.`} {snapshot.status === 'refused' && snapshot.reason}</FlowReadout>
     <GaussianEmTraceDrawing trace={trace} selectedIteration={snapshot.iteration} id={`D30-${mode}`} />
+    <Parameters parameters={snapshot.parameters} label={`Current θ${snapshot.iteration}`} />
+    <CurrentAllocations snapshot={snapshot} />
+    {snapshot.update && <ExactTable caption="Last M sufficient statistics under the held used allocations" headings={['Component', 'Effective count', 'New mean / unit', 'Raw variance / unit²']} rows={snapshot.update.components.map(component => [component.id, emNumber(component.count), emNumber(component.mean), emNumber(component.variance)])} />}
   </FlowLab>;
 }
 
 export function GaussianSingleEntityEm() {
-  return <Figure job="D30"><EntityEditor mode="observation" /><EntityEditor mode="component" /></Figure>;
+  return <Figure job="entity-editors"><EntityEditor mode="observation" /><p>The second editor holds every observation fixed and changes one component's starting centre instead.</p><EntityEditor mode="component" /></Figure>;
 }
 
 export function GaussianStationaryEm() {
@@ -510,14 +534,17 @@ export function GaussianStationaryEm() {
   const parameters = { ids: ['Left', 'Right'], weights: [0.5, 0.5], means: [-separation, separation], variances: [2.5, 2.5] };
   const trace = useMemo(() => scalarEmTrace(defaultEmObservations(), parameters), [separation]);
   const initial = trace.states[0], next = trace.states[1], exactNull = separation === 0 && trace.states.every(state => state.objective.totalLogLikelihood === initial.objective.totalLogLikelihood);
-  return <Figure job="D31"><FlowLab id="gmm-d31" label="Compare a symmetric stationary null with an explicitly different reference">
-    <div className="em-grid"><div><WeightedBells id="D31" parameters={parameters} lower={-4} upper={4} yMaximum={0.5} /><Parameters parameters={parameters} label="Current separation-only start: variance fixed at2.5" /></div>
-      <div><WeightedBells id="D31-separated-reference" parameters={defaultParameters} lower={-4} upper={4} yMaximum={0.5} /><Parameters parameters={defaultParameters} label="Separate ordinary reference: means±1, variance1" /></div></div>
-    <CurrentAllocations snapshot={initial} caption="Immediate initial conditional allocations" />
-    <Parameters parameters={next.parameters} label="After one complete cycle under the current start" />
-    <GaussianEmTraceDrawing trace={trace} id="D31-trace" />
+  return <Figure job="stationary"><FlowLab id="gmm-d31" label="Compare a symmetric stationary start with a separated one">
+    <WeightedBells id="D31" parameters={parameters} lower={-4} upper={4} yMaximum={0.5} />
     <FlowControls key={reset}><GaussianQuantity name="Initial separation" value={separation} min={0} max={2} step={0.25} onChange={setSeparation} />
       <button type="button" onClick={() => { setSeparation(1); setReset(value => value + 1); }}>Reset</button></FlowControls>
-    <FlowReadout data-stationary-null={exactNull}>Current initial total log likelihood <strong>{emNumber(initial.objective.totalLogLikelihood)}</strong>; after one cycle <strong>{emNumber(next.objective.totalLogLikelihood)}</strong>. {exactNull ? 'At literal zero separation, all shares are exactly.5; means0 and variances2.5 return unchanged through all50 cycles. This is an exact symmetric stationary null.' : 'The source centres can change after allocation; a small gain is a numerical comparison, not literal equality.'} The variance1 reference is a different model, not a separation-only edit. A plateau does not certify a strict local or global maximum.</FlowReadout>
-  </FlowLab></Figure>;
+    <FlowReadout data-stationary-null={exactNull}>Current initial total log likelihood <strong>{emNumber(initial.objective.totalLogLikelihood)}</strong>; after one cycle <strong>{emNumber(next.objective.totalLogLikelihood)}</strong>. {exactNull ? 'At zero separation, all shares are exactly 0.5; means 0 and variances 2.5 return unchanged through all 50 cycles. This is an exact symmetric stationary point.' : 'The source centres can move after allocation; a small gain is a numerical comparison, not literal equality.'} A plateau does not certify a strict local or global maximum.</FlowReadout>
+    <GaussianEmTraceDrawing trace={trace} id="D31-trace" />
+    <Parameters parameters={parameters} label="Current start: separation only, variances fixed at 2.5" />
+    <CurrentAllocations snapshot={initial} caption="Initial conditional allocations" />
+    <Parameters parameters={next.parameters} label="After one complete cycle from the current start" />
+  </FlowLab>
+    <p>For comparison, the earlier four-row start uses means ±1 and variance 1. It changes the variance as well as the separation, so it is a different model rather than one more setting of the slider above.</p>
+    <WeightedBells id="D31-separated-reference" parameters={defaultParameters} lower={-4} upper={4} yMaximum={0.5} />
+  </Figure>;
 }

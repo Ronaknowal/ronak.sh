@@ -4,3 +4,4 @@
 .recurrent-intuition svg text { font-size:12px; }
 .recurrent-intuition svg text:not([fill]) { fill:#ddd; }
 .recurrent-lesson .recurrent-intuition figcaption { color:#b9b9b9; font-size:.9rem; line-height:1.65; margin-top:1rem; font-weight:400; }
+.recurrent-intuition svg text { paint-order:stroke; stroke:#0b0b0b; stroke-width:3px; stroke-linejoin:round; }

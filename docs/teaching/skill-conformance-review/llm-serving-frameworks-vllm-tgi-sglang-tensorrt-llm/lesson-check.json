@@ -1,0 +1,505 @@
+{
+ "url": "http://localhost:7053/learn/topic/llm-serving-frameworks-vllm-tgi-sglang-tensorrt-llm",
+ "widths": {
+  "390": {
+   "htmlFont": "32px",
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "column": 350,
+   "cut": {
+    "words": [],
+    "wordsInScrollers": 3
+   },
+   "selects": 0,
+   "tables": [
+    {
+     "mode": "cards",
+     "overflow": 0
+    }
+   ],
+   "drawings": [
+    {
+     "name": "Four stacked layers of a serving system, from the ",
+     "width": 350,
+     "height": 418,
+     "minLabel": 14.5833
+    },
+    {
+     "name": "Two attention grids for the prompt “the red fox”. ",
+     "width": 350,
+     "height": 403,
+     "minLabel": 14.5833
+    },
+    {
+     "name": "Page size 4; the pool has 8 pages of 4 slots. Requ",
+     "width": 350,
+     "height": 212,
+     "minLabel": 14.5833
+    },
+    {
+     "name": "Page size 4. Request A has 10 positions in blocks ",
+     "width": 350,
+     "height": 212,
+     "minLabel": 14.5833
+    },
+    {
+     "name": "Two timelines on the same scale of 6 iterations, t",
+     "width": 350,
+     "height": 432,
+     "minLabel": 14.5833
+    },
+    {
+     "name": "Three ways to place a four-layer model on GPU 0 an",
+     "width": 350,
+     "height": 679,
+     "minLabel": 14.5833
+    }
+   ],
+   "defaultIssues": [],
+   "minLabel": 14.5833,
+   "labs": [
+    {
+     "lab": 0,
+     "states": 432,
+     "minLabel": 14.5833,
+     "sweepIssues": [],
+     "sweepIssueCount": 0,
+     "fullIssues": [],
+     "fullIssueCount": 0,
+     "controls": [
+      {
+       "control": "2",
+       "changedDrawings": 1,
+       "distance": 389
+      },
+      {
+       "control": "4",
+       "changedDrawings": 1,
+       "distance": 389
+      },
+      {
+       "control": "8",
+       "changedDrawings": 1,
+       "distance": 389
+      },
+      {
+       "control": "A positions: 5",
+       "changedDrawings": 1,
+       "distance": 78
+      },
+      {
+       "control": "B positions: 3",
+       "changedDrawings": 1,
+       "distance": 234
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 590,
+      "drawingHeight": 212,
+      "screen": 844
+     }
+    },
+    {
+     "lab": 1,
+     "states": 350,
+     "minLabel": 12,
+     "sweepIssues": [],
+     "sweepIssueCount": 0,
+     "fullIssues": [],
+     "fullIssueCount": 0,
+     "controls": [
+      {
+       "control": "A prompt positions: 6",
+       "changedDrawings": 1,
+       "distance": 126
+      },
+      {
+       "control": "B arrives at boundary: 1",
+       "changedDrawings": 1,
+       "distance": 282
+      },
+      {
+       "control": "Token budget per iteration: 4",
+       "changedDrawings": 1,
+       "distance": 485
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 669,
+      "drawingHeight": 432,
+      "screen": 844
+     }
+    }
+   ],
+   "errors": []
+  },
+  "768": {
+   "htmlFont": "32px",
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "column": 691,
+   "cut": {
+    "words": [],
+    "wordsInScrollers": 3
+   },
+   "selects": 0,
+   "tables": [
+    {
+     "mode": "table",
+     "overflow": 0
+    }
+   ],
+   "drawings": [
+    {
+     "name": "Four stacked layers of a serving system, from the ",
+     "width": 691,
+     "height": 592,
+     "minLabel": 24
+    },
+    {
+     "name": "Two attention grids for the prompt “the red fox”. ",
+     "width": 691,
+     "height": 735,
+     "minLabel": 24
+    },
+    {
+     "name": "Page size 4; the pool has 8 pages of 4 slots. Requ",
+     "width": 691,
+     "height": 413,
+     "minLabel": 23.3333
+    },
+    {
+     "name": "Page size 4. Request A has 10 positions in blocks ",
+     "width": 691,
+     "height": 413,
+     "minLabel": 23.3333
+    },
+    {
+     "name": "Two timelines on the same scale of 6 iterations, t",
+     "width": 691,
+     "height": 676,
+     "minLabel": 24
+    },
+    {
+     "name": "Three ways to place a four-layer model on GPU 0 an",
+     "width": 691,
+     "height": 1209,
+     "minLabel": 24
+    }
+   ],
+   "defaultIssues": [],
+   "minLabel": 23.3333,
+   "labs": [
+    {
+     "lab": 0,
+     "states": 432,
+     "minLabel": 23.3333,
+     "sweepIssues": [],
+     "sweepIssueCount": 0,
+     "fullIssues": [],
+     "fullIssueCount": 0,
+     "controls": [
+      {
+       "control": "2",
+       "changedDrawings": 1,
+       "distance": 389
+      },
+      {
+       "control": "4",
+       "changedDrawings": 1,
+       "distance": 389
+      },
+      {
+       "control": "8",
+       "changedDrawings": 1,
+       "distance": 389
+      },
+      {
+       "control": "A positions: 5",
+       "changedDrawings": 1,
+       "distance": 78
+      },
+      {
+       "control": "B positions: 3",
+       "changedDrawings": 1,
+       "distance": 234
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 477,
+      "drawingHeight": 413,
+      "screen": 1024
+     }
+    },
+    {
+     "lab": 1,
+     "states": 350,
+     "minLabel": 24,
+     "sweepIssues": [],
+     "sweepIssueCount": 0,
+     "fullIssues": [],
+     "fullIssueCount": 0,
+     "controls": [
+      {
+       "control": "A prompt positions: 6",
+       "changedDrawings": 1,
+       "distance": 78
+      },
+      {
+       "control": "B arrives at boundary: 1",
+       "changedDrawings": 1,
+       "distance": 234
+      },
+      {
+       "control": "Token budget per iteration: 4",
+       "changedDrawings": 1,
+       "distance": 389
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 459,
+      "drawingHeight": 676,
+      "screen": 1024
+     }
+    }
+   ],
+   "errors": []
+  },
+  "1280": {
+   "htmlFont": "32px",
+   "scrollWidth": 1280,
+   "clientWidth": 1280,
+   "column": 760,
+   "cut": {
+    "words": [],
+    "wordsInScrollers": 3
+   },
+   "selects": 0,
+   "tables": [
+    {
+     "mode": "table",
+     "overflow": 0
+    }
+   ],
+   "drawings": [
+    {
+     "name": "Four stacked layers of a serving system, from the ",
+     "width": 760,
+     "height": 625,
+     "minLabel": 24
+    },
+    {
+     "name": "Two attention grids for the prompt “the red fox”. ",
+     "width": 760,
+     "height": 808,
+     "minLabel": 24
+    },
+    {
+     "name": "Page size 4; the pool has 8 pages of 4 slots. Requ",
+     "width": 760,
+     "height": 455,
+     "minLabel": 23.3333
+    },
+    {
+     "name": "Page size 4. Request A has 10 positions in blocks ",
+     "width": 760,
+     "height": 455,
+     "minLabel": 23.3333
+    },
+    {
+     "name": "Two timelines on the same scale of 6 iterations, t",
+     "width": 760,
+     "height": 680,
+     "minLabel": 24
+    },
+    {
+     "name": "Three ways to place a four-layer model on GPU 0 an",
+     "width": 760,
+     "height": 1329,
+     "minLabel": 24
+    }
+   ],
+   "defaultIssues": [],
+   "minLabel": 23.3333,
+   "labs": [
+    {
+     "lab": 0,
+     "states": 432,
+     "minLabel": 23.3333,
+     "sweepIssues": [],
+     "sweepIssueCount": 0,
+     "fullIssues": [],
+     "fullIssueCount": 0,
+     "controls": [
+      {
+       "control": "2",
+       "changedDrawings": 1,
+       "distance": 389
+      },
+      {
+       "control": "4",
+       "changedDrawings": 1,
+       "distance": 389
+      },
+      {
+       "control": "8",
+       "changedDrawings": 1,
+       "distance": 389
+      },
+      {
+       "control": "A positions: 5",
+       "changedDrawings": 1,
+       "distance": 78
+      },
+      {
+       "control": "B positions: 3",
+       "changedDrawings": 1,
+       "distance": 234
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 477,
+      "drawingHeight": 455,
+      "screen": 900
+     }
+    },
+    {
+     "lab": 1,
+     "states": 350,
+     "minLabel": 24,
+     "sweepIssues": [],
+     "sweepIssueCount": 0,
+     "fullIssues": [],
+     "fullIssueCount": 0,
+     "controls": [
+      {
+       "control": "A prompt positions: 6",
+       "changedDrawings": 1,
+       "distance": 78
+      },
+      {
+       "control": "B arrives at boundary: 1",
+       "changedDrawings": 1,
+       "distance": 234
+      },
+      {
+       "control": "Token budget per iteration: 4",
+       "changedDrawings": 1,
+       "distance": 389
+      }
+     ],
+     "gap": {
+      "drawingToControls": 19,
+      "drawingBottomToLastControl": 459,
+      "drawingHeight": 680,
+      "screen": 900
+     }
+    }
+   ],
+   "errors": []
+  }
+ },
+ "text": {
+  "rawNotation": [
+   "me small Transformers model.kv_cache_bridge.pyLoading progra",
+   "ll Transformers model.kv_cache_bridge.pyLoading program…Down",
+   ".pyLoading program…Download kv_cache_bridge.pybashrun_kv_cac",
+   "ding program…Download kv_cache_bridge.pybashrun_kv_cache_bri",
+   "load kv_cache_bridge.pybashrun_kv_cache_bridge.shCopyDownloa",
+   "d kv_cache_bridge.pybashrun_kv_cache_bridge.shCopyDownloadRu",
+   "ache_bridge.pybashrun_kv_cache_bridge.shCopyDownloadRun on a",
+   "the programme printed:Outputkv_cache_bridge-output.txtCopyDo",
+   "ogramme printed:Outputkv_cache_bridge-output.txtCopyDownload",
+   "t’s gap between tokens.serving_scheduler.pyLoading program…D",
+   "ading program…Download serving_scheduler.pyThe programme use",
+   " none is shown here.bashlaunch_vllm.shCopyDownloadserving_cl",
+   "nch_vllm.shCopyDownloadserving_client.pyLoading program…Down",
+   "ading program…Download serving_client.pyThe client keeps the",
+   "ask semantics; compare with kv_cache_bridge.py.These are opt",
+   "mantics; compare with kv_cache_bridge.py.These are optional ",
+   "ake it a standalone program.kv_cache_bridge.pyDownload kv_ca",
+   " a standalone program.kv_cache_bridge.pyDownload kv_cache_br",
+   ".kv_cache_bridge.pyDownload kv_cache_bridge.pyDownloadservin",
+   "che_bridge.pyDownload kv_cache_bridge.pyDownloadserving_sche",
+   "cache_bridge.pyDownloadserving_scheduler.pyDownload serving_",
+   "g_scheduler.pyDownload serving_scheduler.pyDownloadserving_c",
+   "ng_scheduler.pyDownloadserving_client.pyDownload serving_cli",
+   "ving_client.pyDownload serving_client.pyDownloadrun_kv_cache",
+   "d serving_client.pyDownloadrun_kv_cache_bridge.shbash exampl",
+   "erving_client.pyDownloadrun_kv_cache_bridge.shbash exampleDo",
+   "_client.pyDownloadrun_kv_cache_bridge.shbash exampleDownload",
+   "e.shbash exampleDownloadlaunch_vllm.shbash exampleDownload○ "
+  ],
+  "processWords": [
+   " + shell examples run in your own environment.Change the ava",
+   "brid architectures need their own accounting.Build the incre",
+   "cal, but A continues with its own tokens at 6 and 7 and B wi",
+   "by two writers, so B gets its own page #2 for block 1 and st",
+   " wait of 4. Nothing about B’s own work changed, only the adm",
+   "d speculative decoding adds a draft-and-verify mechanism; ne",
+   "ch request stores them in its own page, and they count once "
+  ],
+  "runOns": [
+   "cs on this routeLearning compass10 sectionsTurn autoregressi",
+   "s, 2 KV heads, width 4 and float32 values of 4 bytes, that i",
+   "1000 cached positions need 128,000 bytes before allocation o",
+   "hin 2.2×10⁻¹⁶, the size of float64 rounding, and the cached ",
+   "d ones to within 1.5×10⁻⁸, float32 rounding. The cache ends ",
+   "s: 5B positions: 3Slots per page248ResetA: 5 positions in 2 ",
+   "utprefill chunk Pdecode step D1waitingunits used of the budg",
+   ": join at any boundaryAP4P2D1D1wait 2BP2D1wait 1CP1D1wait 20",
+   "ny boundaryAP4P2D1D1wait 2BP2D1wait 1CP1D1wait 20123456Stati",
+   "AP4P2D1D1wait 2BP2D1wait 1CP1D1wait 20123456Static batch: jo",
+   "hen the batch is emptyAP4P2D1D1wait 2BP2D1wait 4CP1D1wait 30",
+   "ch is emptyAP4P2D1D1wait 2BP2D1wait 4CP1D1wait 30123456A pro",
+   "AP4P2D1D1wait 2BP2D1wait 4CP1D1wait 30123456A prompt positio",
+   "U holds half ofevery layerGPU 0layer 1, halflayer 2, halflay",
+   "layer 3, halflayer 4, halfGPU 1layer 1, halflayer 2, halflay",
+   "PU holds half ofthe layersGPU 0layer 1layer 2GPU 1layer 3lay",
+   "s half ofthe layersGPU 0layer 1layer 2GPU 1layer 3layer 4act",
+   " layersGPU 0layer 1layer 2GPU 1layer 3layer 4activations pas",
+   "GPU 0layer 1layer 2GPU 1layer 3layer 4activations passed on ",
+   "yer 1layer 2GPU 1layer 3layer 4activations passed on once pe",
+   " GPU holds the whole modelGPU 0layer 1layer 2layer 3layer 4G",
+   "lds the whole modelGPU 0layer 1layer 2layer 3layer 4GPU 1lay",
+   " whole modelGPU 0layer 1layer 2layer 3layer 4GPU 1layer 1lay",
+   "modelGPU 0layer 1layer 2layer 3layer 4GPU 1layer 1layer 2lay",
+   "yer 1layer 2layer 3layer 4GPU 1layer 1layer 2layer 3layer 4n",
+   "yer 2layer 3layer 4GPU 1layer 1layer 2layer 3layer 4no traff",
+   "yer 3layer 4GPU 1layer 1layer 2layer 3layer 4no traffic betw",
+   "yer 4GPU 1layer 1layer 2layer 3layer 4no traffic between the",
+   "e its query 1 may read keys 0…p+1. Compare both outputs and ",
+   " p = 0; a generic top-left 2×(p+2) triangle is not that mask"
+  ],
+  "leftRight": [
+   "and test p = 0; a generic top-left 2×(p+2) triangle is not t"
+  ],
+  "exampleNames": []
+ },
+ "fileNames": [
+  "run_kv_cache_bridge.sh",
+  "kv_cache_bridge-output.txt",
+  "launch_vllm.sh"
+ ],
+ "leaks": [
+  {
+   "task": 1,
+   "hits": []
+  },
+  {
+   "task": 2,
+   "hits": []
+  },
+  {
+   "task": 3,
+   "hits": []
+  }
+ ],
+ "practiceText": "7. Practice: change the workload and defend the result\n1. Share a system prompt across three requests\n\nThree requests use pages of 16 slots. Their lengths are 40, 37 and 35 positions, and all three begin with the same 34-token system prompt. Pages are shared only when a complete block is identical. How many physical pages and slots do the three use, how many slots are occupied and how many are unused, and how many references does each shared page hold?\n\nHint\n\nCount each request’s logical blocks first. Only ⌊34 / 16⌋ blocks are complete and common to all three.\n\nSolution\n\nEach request has 3 logical blocks, 9 in all. Two complete blocks, positions 0–31, are identical in all three requests, so each is stored once and holds 3 references; that saves 2 × 2 = 4 pages, leaving 5 physical pages and 80 slots. Occupied slots: 40 + 37 + 35 − 2 × (2 × 16) = 48, because each shared position is stored once; so 32 slots are unused. Positions 32 and 33 are also common, but they sit in a partial block that each request continues differently, so each request stores them in its own page, and they count once per request among the 48.\n\n2. Break and repair an incremental read\n\nChange the cache programme to read the entire preallocated capacity before it is filled. Explain why that is invalid. Then append a two-token chunk with a correctly aligned causal mask and compare it against full attention.\n\nSolution and success criteria\n\nUninitialized slots are not past context, so restrict reads to the populated length. For a prefix of p tokens and a two-token chunk, the chunk’s query 0 may read keys 0…p, while its query 1 may read keys 0…p+1. Compare both outputs and test p = 0; a generic top-left 2×(p+2) triangle is not that mask when p > 0.\n\n3. Design a fair engine comparison\n\nDesign an experiment for short interactive answers mixed with long document prompts. Include one overload case and one repeated-prefix case.\n\nEvaluation criteria\n\nHold the model, template, sampling and maximum output constant; publish first-token, inter-token and completion percentiles, successful throughput, errors and memory conditions. Separate warm prefix hits from misses and randomize the test order. No timing claim follows from the unit-step scheduling model alone.",
+ "errors": []
+}

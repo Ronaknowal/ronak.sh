@@ -1,0 +1,76 @@
+/* Drawings and labs for the Bash lesson. Sizes are in em so everything follows the reader's text size.
+   Colour meanings: amber = data handed to a program (argument values, stdout bytes, a new report);
+   rose = stderr, cuts and lost data; blue = the parent shell and what it owns; violet = a child
+   process or subshell; neutral = structure, stdin and files. */
+.bshd-figure { margin: 1.6em 0 1.2em; min-width: 0; max-width: 100%; }
+.bshd-figure > .bshd-svg + .bshd-svg { margin-top: 1.4em; }
+.bshd-svg { display: block; max-width: 100%; height: auto; overflow: visible; margin: 0 auto 0 0; }
+
+.bshd-svg .bshd-t { fill: #d6cfbf; }
+.bshd-svg .bshd-t.is-ink { fill: #ece5d5; }
+.bshd-svg .bshd-t.is-dim { fill: #b3ab9c; }
+.bshd-svg .bshd-t.is-amber { fill: #f0c978; }
+.bshd-svg .bshd-t.is-rose { fill: #f29a8b; }
+.bshd-svg .bshd-t.is-blue { fill: #9cc4ef; }
+.bshd-svg .bshd-t.is-violet { fill: #c8b8f2; }
+.bshd-svg .bshd-t.is-hot { fill: #fff1cf; }
+
+.bshd-svg .bshd-box { fill: #141416; stroke: #8e8778; stroke-width: .06; }
+.bshd-svg .bshd-box.is-dashed { stroke-dasharray: .3 .2; }
+.bshd-svg .bshd-box.is-child { fill: #1a1724; stroke: #a995e6; }
+.bshd-svg .bshd-box.is-parent { fill: #121a24; stroke: #7fa9d8; }
+.bshd-svg .bshd-box.is-parent-inner { fill: #16212d; stroke: #9cc4ef; }
+.bshd-svg .bshd-box.is-term { fill: #18181a; stroke: #b9b2a3; }
+.bshd-svg .bshd-box.is-dir { fill: none; stroke: #6f6a60; }
+.bshd-svg .bshd-box.is-stage { fill: #19162200; stroke: #a995e6; }
+.bshd-svg .bshd-box.is-file { fill: #151517; stroke: #9c9487; }
+.bshd-svg .bshd-box.is-old { fill: #1b1a17; stroke: #cfc6b4; }
+.bshd-svg .bshd-box.is-new { fill: #2d2415; stroke: #e8b85c; stroke-width: .09; }
+.bshd-svg .bshd-box.is-orphan { fill: none; stroke: #6f6a60; }
+.bshd-svg .bshd-box.is-lost { fill: #2a1714; stroke: #e07f70; }
+.bshd-svg .bshd-box.is-empty { fill: none; stroke: #e8b85c; }
+
+.bshd-svg .bshd-cell.is-arg .bshd-box { fill: #2d2415; stroke: #e8b85c; }
+.bshd-svg .bshd-cell.is-arg .bshd-t { fill: #ffe2a6; }
+.bshd-svg .bshd-cell.is-name .bshd-box { fill: #18181a; stroke: #b9b2a3; }
+.bshd-svg .bshd-cell.is-name .bshd-t { fill: #ece5d5; }
+.bshd-svg .bshd-cell.is-index .bshd-box { fill: none; stroke: #6f6a60; }
+.bshd-svg .bshd-cell.is-index .bshd-t { fill: #c8b8f2; }
+.bshd-svg .bshd-cell.is-own .bshd-box { fill: #16212d; stroke: #9cc4ef; }
+.bshd-svg .bshd-cell.is-own .bshd-t { fill: #dbe9f8; }
+.bshd-svg .bshd-cell.is-own.is-hot .bshd-box { stroke: #fff1cf; stroke-width: .11; }
+.bshd-svg .bshd-cell.is-empty .bshd-box { fill: none; stroke: #e8b85c; }
+
+.bshd-svg .bshd-char .bshd-box { fill: #2d2415; stroke: #b98f45; stroke-width: .05; }
+.bshd-svg .bshd-char .bshd-t { fill: #ffe2a6; }
+.bshd-svg .bshd-space { fill: none; stroke: #ffe2a6; stroke-width: .07; }
+.bshd-svg .bshd-bracket { fill: none; stroke: #e8b85c; stroke-width: .07; }
+.bshd-svg .bshd-cut { fill: none; stroke: #f29a8b; stroke-width: .1; stroke-dasharray: .22 .14; }
+
+.bshd-svg .bshd-wire__line { fill: none; stroke: #b9b2a3; stroke-width: .08; }
+.bshd-svg .bshd-wire__head { fill: #b9b2a3; }
+.bshd-svg .bshd-wire.is-amber .bshd-wire__line { stroke: #e8b85c; stroke-width: .1; }
+.bshd-svg .bshd-wire.is-amber .bshd-wire__head { fill: #e8b85c; }
+.bshd-svg .bshd-wire.is-rose .bshd-wire__line { stroke: #e88c7d; }
+.bshd-svg .bshd-wire.is-rose .bshd-wire__head { fill: #e88c7d; }
+.bshd-svg .bshd-wire.is-blue .bshd-wire__line { stroke: #8fbbec; }
+.bshd-svg .bshd-wire.is-blue .bshd-wire__head { fill: #8fbbec; }
+.bshd-svg .bshd-wire.is-dashed .bshd-wire__line { stroke-dasharray: .3 .2; opacity: .75; }
+.bshd-svg .bshd-status.is-chosen .bshd-wire__line { stroke: #fff1cf; stroke-width: .12; }
+.bshd-svg .bshd-status.is-chosen .bshd-wire__head { fill: #fff1cf; }
+
+.bshd-svg .bshd-socket { fill: #141416; stroke-width: .07; }
+.bshd-svg .bshd-socket.is-in { stroke: #cfc6b4; }
+.bshd-svg .bshd-socket.is-out { stroke: #e8b85c; }
+.bshd-svg .bshd-socket.is-err { stroke: #e88c7d; }
+.bshd-svg .bshd-socket.is-hot { stroke: #fff1cf; stroke-width: .12; }
+
+/* Lab controls sit under the drawing, in one wrapping row; sizes in em follow the reader's text. */
+.bshd-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5em 1.2em; margin: .9em 0 .6em; }
+.wc-lab .bshd-controls label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .45em; margin: 0; }
+.bshd-controls select { max-width: 100%; }
+.bshd-controls input[type="checkbox"] { width: 1.1em; height: 1.1em; accent-color: #e1ba6e; }
+.bshd-stepper { display: flex; flex-wrap: wrap; align-items: center; gap: .5em .7em; }
+.bshd-stepper span { color: #d7d3c3; }
+.bshd-readout { margin: .4em 0 0; color: #ddd6c8; line-height: 1.6; }
+.wc-lab .bshd-readout code { font-family: "JetBrains Mono", "Fira Code", monospace; color: #f0c978; font-size: .92em; overflow-wrap: anywhere; }

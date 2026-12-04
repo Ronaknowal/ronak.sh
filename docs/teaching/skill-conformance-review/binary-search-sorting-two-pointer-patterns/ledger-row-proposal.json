@@ -1,0 +1,129 @@
+{
+  "topicId": "binary-search-sorting-two-pointer-patterns",
+  "row": {
+    "revision": 4,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/binary-search-sorting-two-pointer-patterns/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-11-27T16:09:37.000Z",
+      "manuscript": "src/learn/data/topics/binary-search-sorting-two-pointer-patterns.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/OrderedPatternFigures.jsx",
+      "files": {
+        "src/learn/data/topics/binary-search-sorting-two-pointer-patterns.jsx": "710f42e26899c49e6668d43516593ec156d2df60465b84867655da1eda59d395",
+        "src/learn/components/lesson-labs/OrderedPatternFigures.jsx": "6b6ceb6321cf615003f15fa99503186280cfb7140a1e98197fae81f006660e7e",
+        "src/learn/components/lesson-labs/ordered-pattern-figures.css": "da52310e8ea27922ee4039fce36b457cdd5af0eec4f099d4bea72fb09642c94a",
+        "src/learn/components/lesson-labs/OrderedPatternLabs.jsx": "be8afe6e084bdb5597e8f13ddf2eacedf18971aae1a9009ded81c666ff01d037",
+        "src/learn/components/lesson-labs/ordered-pattern-labs.css": "7364728df275ee1b7f6a66918cc8cae0d443a4b16f78e5e4fb28494978b4b680",
+        "src/learn/data/ordered-pattern-models.js": "e0f67bf5f1521bfe9311612a42afb926ada6921d735ee87295cdc709a9d7b1bb",
+        "src/learn/data/ordered-pattern-examples.js": "ba685de3c640e144a5b7ef0873faa9b849fff6a80e650cd063cfe301ba32e860",
+        "src/learn/data/practice/binary-search-sorting-two-pointer-patterns.js": "7697cf5ac8c7e2e7a73dfddb53c644bbd6d437ac76de106bfa68297851d50046"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "content": {
+          "status": "complete"
+        },
+        "implementation": {
+          "status": "complete"
+        },
+        "record": "docs/teaching/ORDERED-PATTERNS-VERIFICATION.md",
+        "legacyReview": true
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.244Z",
+          "manuscript": "src/learn/data/topics/binary-search-sorting-two-pointer-patterns.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/binary-search-sorting-two-pointer-patterns.jsx": "f92191b5613b42143dcab350480685c13659d1250214c38c979ee583b96ee0d9",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/binary-search-sorting-two-pointer-patterns.js": "02128a621a7cbed435fff7bfab686dbe2351ea213c5a89e3eaba494947222f12",
+            "src/learn/data/ordered-pattern-examples.js": "a90f753f72eb5e1d4c4cdc767c49c0d9503ba5cbadf7525427757a785d655e3f"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T15:16:50.247Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/binary-search-sorting-two-pointer-patterns.jsx": "f92191b5613b42143dcab350480685c13659d1250214c38c979ee583b96ee0d9",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/OrderedPatternLabs.jsx": "aee7e77fc6e1644aacc7e8a9aad36a22d7eff0ea601404c3291696f390e53e33",
+            "src/learn/data/ordered-pattern-models.js": "a4d5c1eed44de8cf49a3ef1ae51698e2d1426311ada9f15a777935c4127a8ae3",
+            "src/learn/components/lesson-labs/ordered-pattern-labs.css": "449492503f5d3fbc91d5497310a7c0b134d9a7a2d7cd03f9551be87bdcaf95b2",
+            "src/learn/data/ordered-pattern-examples.js": "a90f753f72eb5e1d4c4cdc767c49c0d9503ba5cbadf7525427757a785d655e3f",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/data/practice/binary-search-sorting-two-pointer-patterns.js": "e0fbae49f9095d1673fcbd7837bcc3caa362c69541731f13710aa581c3dd199a",
+            "src/learn/data/curriculum/blueprints/binary-search-sorting-two-pointer-patterns.js": "02128a621a7cbed435fff7bfab686dbe2351ea213c5a89e3eaba494947222f12"
+          }
+        },
+        "nextAction": "Live-exploration revision complete; no learner-prediction feature. Preserve this source-bound review and use the next explicit user request for further work. User acceptance is separate."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "full",
+        "record": "docs/teaching/LESSON-USABILITY-REVIEW.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "manuscript": "src/learn/data/topics/binary-search-sorting-two-pointer-patterns.jsx",
+          "visualSpecifications": "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md",
+          "files": {
+            "src/learn/data/topics/binary-search-sorting-two-pointer-patterns.jsx": "f92191b5613b42143dcab350480685c13659d1250214c38c979ee583b96ee0d9",
+            "docs/teaching/LIVE-EXPLORATION-FOUNDATIONS.md": "63d10df4785f30de35543833be8907a7ea7f9dbe4286434353e7571cc6fd23bf",
+            "src/learn/data/curriculum/blueprints/binary-search-sorting-two-pointer-patterns.js": "02128a621a7cbed435fff7bfab686dbe2351ea213c5a89e3eaba494947222f12",
+            "src/learn/data/ordered-pattern-examples.js": "a90f753f72eb5e1d4c4cdc767c49c0d9503ba5cbadf7525427757a785d655e3f",
+            "docs/teaching/LESSON-USABILITY-REVIEW.md": "7c129aecbbf1444ba59ef350d16b42b352faa8df7cf4a437096b4a9f7a8c244b"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-21T16:34:19.619Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/binary-search-sorting-two-pointer-patterns.jsx": "f92191b5613b42143dcab350480685c13659d1250214c38c979ee583b96ee0d9",
+            "src/learn/components/content/index.js": "26c20d7f01cb68ca5d6ce605c0d2da7e22af24ae034a7fb797ca789c2e3442d7",
+            "src/learn/components/content/Prose.jsx": "695387da03034ea99e2e5d71bd6cd778cbf89f10f5904ed8f7be6cbc4a076792",
+            "src/learn/styles.js": "5e0c632f2b39cc90a86c644298d56ac4a57ac2446097729bce73f6745e732cc5",
+            "src/learn/components/content/Headings.jsx": "95606c94815626419f9a9d082c148eacf202dd20cdb492be84f88cbef77b9688",
+            "src/learn/components/content/Code.jsx": "c444c151c70e8cbef2b734a94070516f47bc77072f938646077a8bfc9e078310",
+            "src/learn/components/content/Callout.jsx": "bfebe0e2cc5dd0548391136bae67d66a73d500a750fc2d3ca6cc50739510e97e",
+            "src/learn/components/content/Figure.jsx": "c8c890a3b7238ae4ae9e33e782ed7742b9f7d2756d710a935b5b0968c92819d1",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "232ff18e81cf9b79acd51a40e9e1683fad6f509083aeb0ab5f1ad8b7199f01e9",
+            "src/learn/components/lesson-labs/lessons.css": "a7fbce9cc83e7088ae93545f758e818996bacffa1344d4b0d3b3a04318aa3508",
+            "src/learn/components/lesson-labs/RunnableExample.jsx": "f4e797db7871565d0e3cae1f9c960747b713b74fd3b9d4ea9047967d2e4e8463",
+            "src/learn/components/lesson-labs/OrderedPatternLabs.jsx": "cce8e2f7e421214fc72eeef39bca798757c81d7715023f91520ff176995517b3",
+            "src/learn/data/ordered-pattern-models.js": "a4d5c1eed44de8cf49a3ef1ae51698e2d1426311ada9f15a777935c4127a8ae3",
+            "src/learn/components/lesson-labs/ordered-pattern-labs.css": "449492503f5d3fbc91d5497310a7c0b134d9a7a2d7cd03f9551be87bdcaf95b2",
+            "src/learn/data/ordered-pattern-examples.js": "a90f753f72eb5e1d4c4cdc767c49c0d9503ba5cbadf7525427757a785d655e3f",
+            "src/learn/components/lesson-labs/DsaPractice.jsx": "3bcdb1645ccd10446019f10fcb39f0796106a893e9f23731b0225ec58b6185f4",
+            "src/learn/components/lesson-labs/dsa-practice.css": "23f4b14f6be2227e8beb85e7fb98dea5fae5cb44e4587bbd95fa15b93fbc4540",
+            "src/learn/data/practice/binary-search-sorting-two-pointer-patterns.js": "e0fbae49f9095d1673fcbd7837bcc3caa362c69541731f13710aa581c3dd199a",
+            "src/learn/data/curriculum/blueprints/binary-search-sorting-two-pointer-patterns.js": "02128a621a7cbed435fff7bfab686dbe2351ea213c5a89e3eaba494947222f12"
+          }
+        },
+        "nextAction": "Scoped usability revision implemented and checked. Reuse the source-bound review; this does not authorize a new topic or assert user acceptance. Older content and unrelated prepared packets retain their separate statuses."
+      }
+    ],
+    "nextAction": "Closure review of docs/teaching/skill-conformance-review/binary-search-sorting-two-pointer-patterns/review.md (Corrections), then coordinator CI and Reader check before recording implementation complete."
+  }
+}

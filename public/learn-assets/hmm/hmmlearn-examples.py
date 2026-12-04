@@ -1,7 +1,8 @@
-"""Optional hmmlearn 0.3.3 examples; dependency unavailable during authoring.
+"""Optional hmmlearn 0.3.3 examples: the four activity reports through a fixed
+CategoricalHMM, a fit on two recordings that keeps their boundaries, and a
+two-state GaussianHMM on a constructed sensor.
 
-Run after installing compatible numpy and hmmlearn in a separate environment.
-No stdout or native results from this file are claimed until it is executed.
+Run it in a separate environment with hmmlearn installed (hmmlearn-setup.sh).
 """
 import numpy as np
 from hmmlearn.hmm import CategoricalHMM, GaussianHMM

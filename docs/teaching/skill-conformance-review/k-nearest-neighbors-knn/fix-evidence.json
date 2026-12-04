@@ -1,0 +1,289 @@
+{
+ "date": "2026-11-28",
+ "server": "vite preview of dist-fix-knn, Edge persistent profile default_font_size 32",
+ "page": {
+  "390": {
+   "htmlFont": "32px",
+   "pageOverflow": 0,
+   "nonCodeSidewaysScrollers": 0,
+   "codeAndKatexScrollers": 38,
+   "consoleErrors": 0,
+   "svgs": 47,
+   "literalHits": [
+    "e dissimilarity U 2 0 V 1 0.292893 2×U 5 0 zero 1 undefined direction For q=(1,0), U=(3,0), V=(1,1),",
+    " favors V while cosine favors U. The positive 2×U null keeps its direction; zero has no normalized d",
+    "h (0.1…3) − + Current: 1 Local data Curved Affine null Repeated x Reset local fit Every square-root-",
+    "at q=0 make both estimates exactly 2: a revealing null. Move q to 0.5. The constant becomes 2.800869",
+    "0 C 0.964862  Recall@3=1; class C  Separate all-A null: exact [2, 4, 7] versus approximate [2, 4, 9]",
+    "ence; it is provided, not fitted. Identity L is a null transformation. If L drops a direction, disti"
+   ]
+  },
+  "768": {
+   "htmlFont": "32px",
+   "pageOverflow": 0,
+   "nonCodeSidewaysScrollers": 0,
+   "codeAndKatexScrollers": 34,
+   "consoleErrors": 0,
+   "svgs": 47,
+   "literalHits": [
+    "e dissimilarity U 2 0 V 1 0.292893 2×U 5 0 zero 1 undefined direction For q=(1,0), U=(3,0), V=(1,1),",
+    " favors V while cosine favors U. The positive 2×U null keeps its direction; zero has no normalized d",
+    "h (0.1…3) − + Current: 1 Local data Curved Affine null Repeated x Reset local fit Every square-root-",
+    "at q=0 make both estimates exactly 2: a revealing null. Move q to 0.5. The constant becomes 2.800869",
+    "0 C 0.964862  Recall@3=1; class C  Separate all-A null: exact [2, 4, 7] versus approximate [2, 4, 9]",
+    "ence; it is provided, not fitted. Identity L is a null transformation. If L drops a direction, disti"
+   ]
+  },
+  "1280": {
+   "htmlFont": "32px",
+   "pageOverflow": 0,
+   "nonCodeSidewaysScrollers": 0,
+   "codeAndKatexScrollers": 28,
+   "consoleErrors": 0,
+   "svgs": 47,
+   "literalHits": [
+    "e dissimilarity U 2 0 V 1 0.292893 2×U 5 0 zero 1 undefined direction For q=(1,0), U=(3,0), V=(1,1),",
+    " favors V while cosine favors U. The positive 2×U null keeps its direction; zero has no normalized d",
+    "h (0.1…3) − + Current: 1 Local data Curved Affine null Repeated x Reset local fit Every square-root-",
+    "at q=0 make both estimates exactly 2: a revealing null. Move q to 0.5. The constant becomes 2.800869",
+    "0 C 0.964862  Recall@3=1; class C  Separate all-A null: exact [2, 4, 7] versus approximate [2, 4, 9]",
+    "ence; it is provided, not fitted. Identity L is a null transformation. If L drops a direction, disti"
+   ]
+  }
+ },
+ "labSweep": {
+  "390": {
+   "roots": 36,
+   "states": 173,
+   "issues": {
+    "L7": [
+     "literal:undefined",
+     "literal:null"
+    ],
+    "L13": [
+     "literal:null"
+    ],
+    "L26": [
+     "literal:null"
+    ]
+   }
+  },
+  "768": {
+   "roots": 36,
+   "states": 175,
+   "issues": {
+    "L7": [
+     "literal:undefined",
+     "literal:null"
+    ],
+    "L13": [
+     "literal:null"
+    ],
+    "L26": [
+     "literal:null"
+    ]
+   }
+  },
+  "1280": {
+   "roots": 36,
+   "states": 175,
+   "issues": {
+    "L7": [
+     "literal:undefined",
+     "literal:null"
+    ],
+    "L13": [
+     "literal:null"
+    ],
+    "L26": [
+     "literal:null"
+    ]
+   }
+  }
+ },
+ "minLabelPx": {
+  "390": {
+   "min": 12.7,
+   "under12": 0
+  },
+  "768": {
+   "min": 18.4,
+   "under12": 0
+  },
+  "1280": {
+   "min": 20.3,
+   "under12": 0
+  }
+ },
+ "closureChecks": {
+  "boxedge": "no text crossing box edges",
+  "wordbreak": "only hyphen breaks, long formula/exponent tokens, a long Wine feature name and the rotated axis label (false positive)",
+  "arrowtext": "remaining hits are table text against the display:none narrow/wide KD-tree layout and the rotated x2 axis label; checked visually at 390 and 768 (no stroke crosses text)"
+ },
+ "practiceCheck": {
+  "p1 k1 tie M,N at 2": true,
+  "p1 k3 fail 2:1": true,
+  "p2": true,
+  "p3 first": true,
+  "p3 second": true,
+  "p4": true,
+  "p6": true,
+  "p8": true,
+  "p9": true,
+  "p10": true,
+  "p11": true,
+  "p13 q=2": true,
+  "p13 q=3": true,
+  "p13 repeated": true,
+  "p13 sklearn parity": true,
+  "p14": true,
+  "p15": true,
+  "program outputs found": true,
+  "leak scan (rendered page)": true,
+  "affine fixtures differ from practice 13": true
+ },
+ "closureMinorD26": {
+  "390": {
+   "html": "32px",
+   "minPx": "12.5",
+   "subs": [
+    {
+     "label": "Yq=0",
+     "subPx": "12.5",
+     "labelPx": "13.3"
+    },
+    {
+     "label": "P(Yq)=0.2",
+     "subPx": "12.5",
+     "labelPx": "13.3"
+    },
+    {
+     "label": "Yq=1",
+     "subPx": "12.5",
+     "labelPx": "13.3"
+    },
+    {
+     "label": "P(Yq)=0.8",
+     "subPx": "12.5",
+     "labelPx": "13.3"
+    },
+    {
+     "label": "Yq=0",
+     "subPx": "12.5",
+     "labelPx": "13.3"
+    },
+    {
+     "label": "P(Yq)=0.2",
+     "subPx": "12.5",
+     "labelPx": "13.3"
+    },
+    {
+     "label": "Yq=1",
+     "subPx": "12.5",
+     "labelPx": "13.3"
+    },
+    {
+     "label": "P(Yq)=0.8",
+     "subPx": "12.5",
+     "labelPx": "13.3"
+    }
+   ],
+   "issues": []
+  },
+  "768": {
+   "html": "32px",
+   "minPx": "24.7",
+   "subs": [
+    {
+     "label": "Yq=0",
+     "subPx": "24.7",
+     "labelPx": "26.3"
+    },
+    {
+     "label": "P(Yq)=0.2",
+     "subPx": "24.7",
+     "labelPx": "26.3"
+    },
+    {
+     "label": "Yq=1",
+     "subPx": "24.7",
+     "labelPx": "26.3"
+    },
+    {
+     "label": "P(Yq)=0.8",
+     "subPx": "24.7",
+     "labelPx": "26.3"
+    },
+    {
+     "label": "Yq=0",
+     "subPx": "24.7",
+     "labelPx": "26.3"
+    },
+    {
+     "label": "P(Yq)=0.2",
+     "subPx": "24.7",
+     "labelPx": "26.3"
+    },
+    {
+     "label": "Yq=1",
+     "subPx": "24.7",
+     "labelPx": "26.3"
+    },
+    {
+     "label": "P(Yq)=0.8",
+     "subPx": "24.7",
+     "labelPx": "26.3"
+    }
+   ],
+   "issues": []
+  },
+  "1280": {
+   "html": "32px",
+   "minPx": "27.1",
+   "subs": [
+    {
+     "label": "Yq=0",
+     "subPx": "27.1",
+     "labelPx": "29.0"
+    },
+    {
+     "label": "P(Yq)=0.2",
+     "subPx": "27.1",
+     "labelPx": "29.0"
+    },
+    {
+     "label": "Yq=1",
+     "subPx": "27.1",
+     "labelPx": "29.0"
+    },
+    {
+     "label": "P(Yq)=0.8",
+     "subPx": "27.1",
+     "labelPx": "29.0"
+    },
+    {
+     "label": "Yq=0",
+     "subPx": "27.1",
+     "labelPx": "29.0"
+    },
+    {
+     "label": "P(Yq)=0.2",
+     "subPx": "27.1",
+     "labelPx": "29.0"
+    },
+    {
+     "label": "Yq=1",
+     "subPx": "27.1",
+     "labelPx": "29.0"
+    },
+    {
+     "label": "P(Yq)=0.8",
+     "subPx": "27.1",
+     "labelPx": "29.0"
+    }
+   ],
+   "issues": []
+  },
+  "sweep390States": 173
+ }
+}

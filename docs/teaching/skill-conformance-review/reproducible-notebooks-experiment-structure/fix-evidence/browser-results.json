@@ -1,0 +1,230 @@
+{
+ "when": "2026-11-27T10:53:15.291Z",
+ "server": "vite preview of a private build (dist-fix-notebooks) on port 5972, Edge persistent profile with default_font_size 32",
+ "capture": [
+  {
+   "width": 390,
+   "htmlFont": "32px",
+   "docWidth": 390,
+   "viewport": 390,
+   "scrollingTables": [],
+   "badWords": [],
+   "rawNotation": [],
+   "drawings": [
+    {
+     "visual": "notebook-three-stores",
+     "widthPx": 350,
+     "minLabelPx": 13.7,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-kernel-chain",
+     "widthPx": 350,
+     "minLabelPx": 13.1,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-hidden-state",
+     "widthPx": 350,
+     "minLabelPx": 13.1,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-data-lineage",
+     "widthPx": 350,
+     "minLabelPx": 13.1,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-run-collision",
+     "widthPx": 350,
+     "minLabelPx": 13.1,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-random-shared",
+     "widthPx": 350,
+     "minLabelPx": 13.1,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-evaluation-boundary",
+     "widthPx": 350,
+     "minLabelPx": 13.7,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-manifest-identity",
+     "widthPx": 350,
+     "minLabelPx": 13.1,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-provenance-lab",
+     "widthPx": 350,
+     "minLabelPx": 13.1,
+     "marksOutside": 0
+    }
+   ]
+  },
+  {
+   "width": 768,
+   "htmlFont": "32px",
+   "docWidth": 768,
+   "viewport": 768,
+   "scrollingTables": [],
+   "badWords": [],
+   "rawNotation": [],
+   "drawings": [
+    {
+     "visual": "notebook-three-stores",
+     "widthPx": 640,
+     "minLabelPx": 25,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-kernel-chain",
+     "widthPx": 640,
+     "minLabelPx": 24,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-hidden-state",
+     "widthPx": 640,
+     "minLabelPx": 24,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-data-lineage",
+     "widthPx": 640,
+     "minLabelPx": 24,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-run-collision",
+     "widthPx": 640,
+     "minLabelPx": 24,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-random-shared",
+     "widthPx": 640,
+     "minLabelPx": 24,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-evaluation-boundary",
+     "widthPx": 640,
+     "minLabelPx": 25,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-manifest-identity",
+     "widthPx": 640,
+     "minLabelPx": 24,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-provenance-lab",
+     "widthPx": 640,
+     "minLabelPx": 24,
+     "marksOutside": 0
+    }
+   ]
+  },
+  {
+   "width": 1280,
+   "htmlFont": "32px",
+   "docWidth": 1280,
+   "viewport": 1280,
+   "scrollingTables": [],
+   "badWords": [],
+   "rawNotation": [],
+   "drawings": [
+    {
+     "visual": "notebook-three-stores",
+     "widthPx": 640,
+     "minLabelPx": 25,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-kernel-chain",
+     "widthPx": 640,
+     "minLabelPx": 24,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-hidden-state",
+     "widthPx": 640,
+     "minLabelPx": 24,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-data-lineage",
+     "widthPx": 640,
+     "minLabelPx": 24,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-run-collision",
+     "widthPx": 640,
+     "minLabelPx": 24,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-random-shared",
+     "widthPx": 640,
+     "minLabelPx": 24,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-evaluation-boundary",
+     "widthPx": 640,
+     "minLabelPx": 25,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-manifest-identity",
+     "widthPx": 640,
+     "minLabelPx": 24,
+     "marksOutside": 0
+    },
+    {
+     "visual": "notebook-provenance-lab",
+     "widthPx": 640,
+     "minLabelPx": 24,
+     "marksOutside": 0
+    }
+   ]
+  }
+ ],
+ "consoleErrors": [],
+ "labSweep": {
+  "states": 554,
+  "problems": [],
+  "errors": []
+ },
+ "arrowText": {
+  "hits": 8,
+  "note": "every hit is the visually hidden (1 px, clipped) lab title h3 of the random-stream lab, which the shared MechanismLab renders for screen readers; no visible text is crossed",
+  "distinct": [
+   "stroke-through:Can an extra draw change <nbd-wire__line>"
+  ]
+ },
+ "sectionIndex": [
+  "#1-define-what-must-be-repeatable 1.Define what must be repeatable",
+  "#2-expose-hidden-notebook-state 2.Expose hidden notebook state",
+  "#3-move-calculations-into-explicit-functions 3.Move calculations into explicit functions",
+  "#4-separate-inputs-code-and-results 4.Separate inputs, code and results",
+  "#5-identify-the-actual-execution-environment 5.Identify the actual execution environment",
+  "#6-randomness-is-state-too 6.Randomness is state too",
+  "#7-preserve-the-experimental-boundary 7.Preserve the experimental boundary",
+  "#8-record-a-run-you-can-replay 8.Record a run you can replay",
+  "#9-execute-a-real-notebook-from-a-clean-kernel 9.Execute a real notebook from a clean kernel",
+  "#10-review-the-handoff-not-just-the-final-cell 10.Review the handoff, not just the final cell",
+  "#11-practise-a-handoff 11.Practise a handoff"
+ ],
+ "renderedBodyLeaks": [],
+ "renderedBadWords": [],
+ "docWidth390": 390
+}
